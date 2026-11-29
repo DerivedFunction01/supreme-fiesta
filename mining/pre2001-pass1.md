@@ -384,7 +384,15 @@ an adopted leaf:
   `isda master agreement`, `master agreement`, `master netting
   agreement`, `netting agreement` — plus the exchange/entity
   context forms `nymex`, `cftc`, `commodity futures trading
-  commission` for the CP stripper layer.
+  commission` for the CP stripper layer. The ISDA forms are
+  prose-side only: the classifier side priced ISDA-mention as a
+  table-geometry question (fire
+  `edgar-dtag-riskprice-20261129T080227Z`, exit 0) and read
+  0/0/0/0 across the content/substance/member/NONE-control
+  universes — the string occurs in no table window anywhere,
+  including the 24,068-row control side; verdict there: named
+  zero, no context class built. There is no table-side carrier
+  for this family to price.
 - **Era gates to drop pre-133**: designated NEAR gates in every
   class, `cash flow hedge(s)` phrase evidence, dedesignation
   leaves, AOCI-reclassification leaves — retained for FAS 133+
