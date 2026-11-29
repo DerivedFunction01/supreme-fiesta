@@ -69,6 +69,34 @@ Every label the stage produces carries decision-stage provenance (model id, form
 
 ## 5. Budget tiers
 
+**Cost is accounted per route, never blended (owner cost frame,
+2026-11-29).** Each classifier route carries its own cost in time,
+compute, and money, with its own prep — and the routes are not
+interchangeable, so trigger (e) is answered per route: what a tier
+buys on each route, in that route's own terms.
+
+- **Decision-model route** (the table below): prep was gold + the
+  stage assembly; the stage is built and bar-verified. Marginal cost
+  is money per decision, measured — d1.2 $0.000046/decision — plus
+  wall-clock against the provider's rate ceiling. The tiers below are
+  this route's account.
+- **ML route**: prep is gold + feature extraction (the extraction
+  pipeline of CORE.md's ML frame — bake-off instruments, NEAR-distance
+  derivation, per-cell activation on the census basis). Its account
+  prices **marginal cost per decision after training** — venue compute
+  time per decided span, expected near-zero money — against that prep,
+  not precision/recall alone. The route's tier pricing lands with
+  lane 03's bake-off deliverables, which carry the cost column per
+  form (wall time + compute home + money); until that column lands,
+  the ML route's tier is unpriced, named as such rather than asserted.
+- **EFTS route**: the most prep of the three (battery, counts,
+  harvest, the store — largely standing), but the compute loads onto
+  the SEC's servers: marginal cost per hit is ~zero money, paid
+  instead in prep and fair-access discipline — wall-clock at the
+  measured stream rate (~3 firm-years/min/session) under the
+  fair-access ceiling. A "tier" on this route buys sessions × time,
+  not dollars.
+
 The owner can raise the OpenRouter budget; the run is priced at tiers so the choice is a coverage choice, not a guess. Wall-clock assumes the planned fleet aggregate of ~630 decisions/min (eight client processes at the measured per-process rate), subject to the opening probe. **The single-stream basis is labelled as such**: one client process at ~79 decisions/min multiplies every figure below by eight (the full run on a single stream is a weeks-scale number, ~15 days of continuous deciding) — that figure prices one stream, never the run. The plan's expected duration is re-derived from the aggregate probe and stated per band in the first tranche account.
 
 | Tier | Budget | At Jev: decisions / coverage | At d1.2: decisions / coverage | Wall-clock (fleet) |
