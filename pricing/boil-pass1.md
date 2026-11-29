@@ -239,6 +239,42 @@ boilerplate — the stripper layer's proven yield on gold.
   real positions, separable at span level only by the R-D3 rule, not by
   filing-level stripping.
 
+## Detector account — per-class spotting (SPEC §7, owner direction 2026-11-29)
+
+"Detectors spot; nothing chains": this set is an independent detector —
+it chains nothing, refines no other set's detection, and its deposits are
+features, never states. Its account, restated per class from the pass-1
+data of record (deduplicated 219 filings; strip = share ≥ t and zero
+position-anchored windows):
+
+| class | register INACTIVE rows | spotted at t = 0.90 | ACTIVE_YE cost at 0.90 | cost at 0.80 |
+|---|---|---|---|---|
+| ir | 131 | 8 | 0 | 0 |
+| fx | 146 | 8 | 0 | 0 |
+| cp | 150 | 8 | 0 | **1** |
+| cr | 197 | 8 | 0 | 0 |
+| eq | 180 | 8 | 0 | 0 |
+
+Read plainly, with the limitation the pooled account concealed: the 8
+spotted filings are the *same* 8 filings in every class — each is
+INACTIVE in all five classes — so the set's spotting is filing-level,
+and the per-class account is uniform by construction, not five
+independent spottings. The one cost the pooled table carried also
+resolves per class: at t = 0.80 the entire cost is cp's (CIK 49648
+FY1997, cp ACTIVE_YE; its other four classes are INACTIVE and would
+have spotted correctly). And the boundary of the set's spotting is
+exact: **119 of the 219 filings are mixed** (ACTIVE_YE in at least one
+class, INACTIVE in at least one other), and inside those filings the
+set spots nothing — a genuine position anywhere in the filing blocks
+the strip everywhere, so a class whose surface in that filing is pure
+boilerplate goes unspotted. The set spots non-use only in the
+all-INACTIVE stratum (82 filings; 8 spotted at 0.90). That is the
+honest per-class account, and it names pass 2's conformance work:
+per-class stem frames — the cp-stem frame already queued, joined now
+by cr and eq stem families and an ir/fx rate-vs-currency split — so
+each class's share is computed on its own stems and the set spots per
+class inside mixed filings, as the direction requires.
+
 ## Deposits (gold set, this lane's own hand)
 
 - `register/FEATURES.md`: `boil.forms`, `boil.share`, `boil.residue`
