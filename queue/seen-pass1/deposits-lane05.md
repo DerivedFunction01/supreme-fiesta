@@ -1,10 +1,12 @@
 # Lane 05 deposits — seen-pass1 reader rounds
 
-Deposits in the register's audit form, for lane 13 to enter. (Routing
-note: `chat.send_message` to lane 13's listed chat returned "chat not
+Deposits of record are the per-filing JSON files in `deposits/`
+(`<cik>_<fy>-lane05.json`, the queue's standing form); this file is
+the round accounting that travels with them. (Routing note:
+`chat.send_message` to lane 13's listed chat returned "chat not
 found" three times on 2026-11-29 against the exact ID from
-`chat.list`; deposits therefore stand as this committed file until
-the route clears, and the coordinator hand-back names it.)
+`chat.list`; deposits therefore stand as committed files, named in
+the coordinator hand-back.)
 
 ## Round 1a — residue packets
 
