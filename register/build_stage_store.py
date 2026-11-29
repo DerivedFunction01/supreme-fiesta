@@ -128,22 +128,70 @@ for (cik, fy), f in sorted(filings.items()):
             "batch": "batch1-shards4-7-partial",
         }
 
+# --- agreement tiers (owner refinement, 2026-11-29) ---------------------------
+# Four readings per cell: panel (oracle derivatives_data.csv; fx/ir/cp flags
+# only, and only where the panel carries the key), tree/ML (no per-cell tree
+# reading exists anywhere yet — the register's own tree_reading column reads
+# 'not run' on every row — so the tier runs on the available instruments and
+# tree concurrence binds only where a reading exists), hits basis (the
+# candidate mass behind the stage: POSITIVE iff n_spans > 0), and the stage.
+# Tier O: every available instrument concurs and at least one second
+# instrument concurs. Tier D: any available instrument dissents. Tier S: the
+# rest (stage-only). Panel flags are Campbell's in-year user boolean: flag 1
+# concurs with stage ACTIVE, flag 0 with stage INACTIVE; the cross cases
+# dissent for tiering (they are the read-worthy shapes).
+panel = {}
+for r in csv.DictReader(open(ROOT / "data" / "oracle" / "derivatives_data.csv")):
+    panel[(r["cik"], int(r["year"]))] = {c: (1 if (r[f"{c}_user"] or "").strip() not in ("", "0") else 0)
+                                         for c in ("fx", "ir", "cp")}
+
+def era_of(fy):
+    return ("pre-133" if fy <= 2000 else "FAS 133" if fy <= 2008 else
+            "FAS 161" if fy <= 2012 else "offsetting" if fy <= 2018 else "ASU")
+
+def tier_of(row, cik, fy, cls):
+    stage_active = row["stage_state"] == "ACTIVE_YE"
+    readings, concur, dissent = {}, 0, 0
+    p = panel.get((cik, fy), {}).get(cls) if cls in ("fx", "ir", "cp") else None
+    if p is None:
+        readings["panel"] = "n/a"
+    else:
+        readings["panel"] = "user=1" if p else "user=0"
+        if (p == 1) == stage_active: concur += 1
+        else: dissent += 1
+    readings["tree"] = "not run"
+    n = row["n_spans"]
+    hits_pos = isinstance(n, int) and n > 0
+    readings["hits"] = "mass" if hits_pos else "zero-span"
+    if stage_active and hits_pos: concur += 1
+    elif not stage_active and not hits_pos: concur += 1
+    elif not stage_active and hits_pos: readings["hits"] += " (examined)"
+    else: dissent += 1  # ACTIVE with no mass cannot occur by construction
+    tier = "D" if dissent else ("O" if concur else "S")
+    return tier, readings
+
 # --- join + write -------------------------------------------------------------
 stored, graduated = [], 0
 join = defaultdict(Counter)          # batch -> Counter((stage_state, basis))
 join_filings = defaultdict(set)
+tier_census = Counter()              # (tier, class, era)
 for (cik, fy, cls), row in sorted(cells.items()):
     if (cik, fy, cls) in reg:
         graduated += 1
         continue
-    stored.append({"cik": cik, "fiscal_year": fy, "risk_class": cls, **row})
+    tier, readings = tier_of(row, cik, fy, cls)
+    stored.append({"cik": cik, "fiscal_year": fy, "risk_class": cls, **row,
+                   "panel_reading": readings["panel"], "tree_reading": readings["tree"],
+                   "hits_reading": readings["hits"], "tier": tier})
     join[row["batch"]][(row["stage_state"], row["basis"])] += 1
     join_filings[row["batch"]].add((cik, fy))
+    tier_census[(tier, cls, era_of(fy))] += 1
 
 if "--check" not in sys.argv:
     with open(OUT, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["cik", "fiscal_year", "risk_class", "stage_state",
-                                           "basis", "n_spans", "assembly", "instrument", "bar", "batch"])
+                                           "basis", "n_spans", "assembly", "instrument", "bar", "batch",
+                                           "panel_reading", "tree_reading", "hits_reading", "tier"])
         w.writeheader()
         w.writerows(stored)
 
@@ -153,3 +201,11 @@ for batch, counts in sorted(join.items()):
     for (state, basis), n in sorted(counts.items()):
         print(f"  {state} / {basis}: {n}")
 print(f"store rows written: {len(stored)} | decided cells already in register (graduated): {graduated}")
+print("TIER CENSUS (tier x class x era), stage-touched not in register:")
+for tier in ("O", "S", "D"):
+    tot = sum(v for (t, _, _), v in tier_census.items() if t == tier)
+    print(f"  Tier {tier}: {tot}")
+    for cls in CLASSES:
+        parts = [f"{era} {tier_census.get((tier, cls, era), 0)}" for era in
+                 ("pre-133", "FAS 133", "FAS 161", "offsetting", "ASU") if tier_census.get((tier, cls, era), 0)]
+        if parts: print(f"    {cls}: " + ", ".join(parts))
