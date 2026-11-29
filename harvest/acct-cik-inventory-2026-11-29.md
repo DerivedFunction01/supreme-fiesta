@@ -63,6 +63,27 @@ build their vocabularies inside functions, so their true list sizes are
 larger — the hourly mechanical comparison runs against this same
 extraction, so drift reads consistently.
 
+### Extraction-completeness additions (G-NU-1, 2026-11-29)
+
+The verb/negation and prefilter modules, carried in full:
+
+| Module | Lines | Lists | Entries | Note |
+|---|---|---|---|---|
+| defs/verb_core.py | 303 | 7 | 103 | **negation apparatus**: NEGATIVE_CONTRACTIONS (17), NEGATIVE_AUXILIARY (18), _DENIAL_MODIFIERS (46), SPECULATIVE_PHRASES (6), POTENTIAL_SUFFIX_ADVERBS (4), ROUTINE_SUFFIX_ADVERBS (9), ACTIVE_INDICATORS (3); build_negation_prefix_pattern() composes them |
+| defs/verb_regex.py | 725 | 71 list literals at any depth | 347 | function-level composition; the top-level-only count of 0 in the first table is the extraction bound, superseded by this row |
+| prefilter_tagging.py (database_filter root) | 738 | 4 | 23 | COUNTERPARTY_POLICY_TERMS (14), _HEDGING_CORE (2), _AUTH (3), _NOT_AUTH (4) |
+| prefilter_evidence.py (database_filter root) | 966 | 9 | 56 | NOTIONAL_TERMS, FAIR_VALUE_TERMS, ACTIVE_PREPOSITIONS, ACTIVE_ADJECTIVES, FINANCIAL_OUTCOME_VERBS, BALANCE_SHEET_LOCATIONS, REM_TERM_PHRASES, STRICT_FV_HIERARCHY_TERMS, TRADING_VALUE_TERMS |
+
+**Live-question settlement (lane 11's first look)**: the absence
+vocabulary is NOT absent from acct-cik — verb_core carries a
+substantial negation apparatus (81 entries across the three negation
+lists plus the negation-prefix builder) and prefilter_tagging carries
+an explicit not-authorised set. Lane 11's "absence vocabulary absent"
+finding is a finding about the battery extracts, which never pulled
+these modules; against acct-cik itself the vocabulary exists and
+enters the programme loose like everything else. All four modules are
+in the hourly diff's extraction set from this edition.
+
 ## Reconciliation, per tracked list (both directions)
 
 ### Currency-specific list (SPEC §7; programme leaves fx.cur_*, added 2026-11-29)

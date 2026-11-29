@@ -27,7 +27,15 @@ RELEVANT = ["ir_regex.py", "fx_regex.py", "cp_regex.py", "cr_regex.py",
             "prefiltered_lib.py", "shared_context.py", "verb_core.py",
             "verb_regex.py", "exclusion_regex.py", "hypo.py", "regul.py",
             "trading_regex.py", "misc_regex.py", "acct_std.py",
-            "contract.py", "table_definitions.py", "refer.py"]
+            "contract.py", "table_definitions.py", "refer.py",
+            "prefilter_tagging.py", "prefilter_evidence.py"]
+
+# Modules living at the database_filter root rather than under defs/.
+ROOT_MODULES = {"prefilter_tagging.py", "prefilter_evidence.py"}
+
+
+def module_path(name):
+    return (DEFS.parent / name) if name in ROOT_MODULES else (DEFS / name)
 
 CURRENCIES = ["euro", "japanese yen", "pound sterling", "canadian dollar",
               "australian dollar", "swiss franc", "mexican peso",
@@ -47,14 +55,14 @@ EQ_ACCT_SEEDS = ["conversion option", "bifurcated", "call spread",
 
 
 def module_text(name):
-    p = DEFS / name
+    p = module_path(name)
     raw = p.read_text(errors="ignore") if p.exists() else ""
     # Normalise regex escapes so plain-term probes match pattern text.
     return raw.replace("\\s+", " ").replace("\\s", " ").replace("\\", "")
 
 
 def module_lists(name):
-    p = DEFS / name
+    p = module_path(name)
     if not p.exists():
         return {}
     out = {}
