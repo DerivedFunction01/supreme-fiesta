@@ -90,15 +90,22 @@ def submissions(cik):
     return json.loads(data)
 
 
-def all_filings(cik):
+def all_filings(cik, fy):
     """Yield (form, accession, filing_date, report_date, primary_doc)
-    across recent + archive index files for one CIK."""
+    across the recent block + archive index files whose filing-date
+    range can contain a 10-K for fiscal year fy (a FY filing is filed
+    from mid-FY to ~FY+2 for late filers). Blocks outside the span
+    are never fetched — the unfiltered walk cost minutes per CIK."""
     subs = submissions(cik)
     filings = subs.get("filings", {})
     blocks = [filings.get("recent", {})]
+    span_lo, span_hi = f"{fy}-01-01", f"{fy + 2}-12-31"
     for f in filings.get("files", []):
         name = f.get("name")
         if not name:
+            continue
+        ffrom, fto = f.get("filingFrom", ""), f.get("filingTo", "")
+        if ffrom and fto and (fto < span_lo or ffrom > span_hi):
             continue
         cache = CACHE / name
         try:
@@ -126,7 +133,7 @@ def resolve(cik, fy):
     lo = date(fy, 6, 1)
     hi = date(fy + 1, 5, 31)
     in_window, widened = [], []
-    for form, acc, fdate, rdate, pdoc in all_filings(cik):
+    for form, acc, fdate, rdate, pdoc in all_filings(cik, fy):
         if form not in ("10-K", "10-K405") or not rdate:
             continue
         try:
