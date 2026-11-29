@@ -12,6 +12,8 @@ Bakeoff panel, 2026-11-28: 106 candidate spans from 16 gold filings (scratch/str
 
 ## Model rows
 
+SUPERSEDED 2026-11-29 by the fixed-panel run below (named year-end anchor + untruncated spans): the rows in this section priced a panel artefact — excerpts capped at 2,620 chars (50/106 sent truncated) and a bare-number fiscal year with no anchor rule. They stand as the artefact's price, not as model prices. Current model prices are the fixed-panel rows.
+
 | Model | Model id | Tier | Agreement | By type (present / false-friend / hist / potential) | Missed present-use | False present-use | Cost / decision | Cost / filing (6.6 spans) | Avg latency | Errors |
 |---|---|---|---|---|---|---|---|---|---|---|
 | DeepSeek | deepseek/deepseek-v4.1-flash-1017 | cheap, working set | 98/106 (.925) | 9/12 · 89/92 · 0/1 · 0/1 | 3 | 1 | $0.00030 | $0.0020 | 4.94s | 0 |
@@ -22,6 +24,8 @@ Bakeoff panel, 2026-11-28: 106 candidate spans from 16 gold filings (scratch/str
 Missed present-use spans, cheap singles: DeepSeek and Jev miss the same three (737468_2009_ir_irA3, 916540_2012_cp_cpA2, and 1581760_2024_eq_eqA2 — Jev by error, DeepSeek by decision); Terra misses a different one (1757898_2019_cp_cpA4). The cheap models' present-use errors are complementary across the DeepSeek/Jev bloc vs Terra, which is what the union form below prices.
 
 ## Combinations priced inside the cheap set (from the panel results, $0 additional spend)
+
+Also superseded by the fixed-panel re-price below (same artefact); the fixed-panel combination prices follow the fixed model rows.
 
 | Form | Routing yield | Agreement on decided | Missed present-use (decided / full panel) | False present-use | Cost / span |
 |---|---|---|---|---|---|
@@ -38,7 +42,7 @@ Reading: agreement forms price 0 missed only inside their decided subset — the
 
 ## Adoption state
 
-Not adopted. Union-present is the named candidate form, held at candidate status for two priced reasons: (1) its 0 missed rests on 12 present-use spans — a 0/12 count bounds the true missed rate only at roughly ≤25%, which is not ~zero priced; (2) the panel is span-level, and the guard prices missed present-use at the filing level (a filing's class is missed only when every candidate span for it is missed), which this panel does not yet measure. Next price owed: an enlarged panel (more present_use, historical_only, potential_only spans; filing-level roll-up) run cheap-only, after which adoption is proposed, if earned, as a CORE.md amendment with the price on record. Until then no model or triage form lightens `read.coverage`.
+Not adopted. (This section states the position as priced on the ORIGINAL panel; the fixed-panel re-price below supersedes the candidate form — see "Adoption state, updated" there.) Union-present is the named candidate form on the original panel, held at candidate status for two priced reasons: (1) its 0 missed rests on 12 present-use spans — a 0/12 count bounds the true missed rate only at roughly ≤25%, which is not ~zero priced; (2) the panel is span-level, and the guard prices missed present-use at the filing level (a filing's class is missed only when every candidate span for it is missed), which this panel does not yet measure. Next price owed: an enlarged panel (more present_use, historical_only, potential_only spans; filing-level roll-up) run cheap-only, after which adoption is proposed, if earned, as a CORE.md amendment with the price on record. Until then no model or triage form lightens `read.coverage`.
 
 ## Jev diagnosis (owner question, 2026-11-28)
 
@@ -95,6 +99,24 @@ Owner-commissioned 2×2 over Jev, Jev-only. Arms: A = original context + origina
 
 **Fix (applied in the fixed panel below):** every decision call now carries the filing's fiscal year-end date as a named ANCHOR field, the system prompt states the anchor reading rule (present_use = held at that date; span dates read relative to the anchor, never absolutely; inception before the anchor decides nothing alone), and spans go out at their natural span-map length — **truncated spans in the fixed panel: 0 of 106**.
 
+### Fixed-panel re-price (2026-11-29): anchor named, spans untruncated
+
+The fixed panel (scratch/stream/bakeoff/fixed/) re-ran all three cheap models over the same 106 spans with the year-anchor fix applied: named ANCHOR field carrying the actual fiscal year-end date, the anchor reading rule in the system prompt, spans at natural length (0/106 truncated). Same gold labels; the original panel's rows above are superseded by these.
+
+| Model | Agreement (was) | Missed present-use (was) | False present-use (was) | Cost / decision | Run cost |
+|---|---|---|---|---|---|
+| DeepSeek | 102/106 (.962) (.925) | 0 (3) | 1 (1) | $0.00031 | $0.0327 |
+| Jev | 100/106 (.943) (.925 on 105 scored) | 0 (3, incl. 1 by error) | 1 (1) | $0.00041 | $0.0436 |
+| Terra | 103/106 (.972) (.953) | 0 (1) | 0 (0) | $0.00287 | $0.3040 |
+
+What the fix cured, across all three models: every truncation artefact (916540 cpA2's hierarchy table and irA4's policy sentence sat in the cut tails) and the anchor case (737468 irA3, whose 2013 maturity is future only against the Dec 31, 2009 anchor). Terra's one missed present (1757898 cpA4) also clears. What remains on the plain fixed panel is a tight residue: the boilerplate/potential boundary pair (737468 irA2, 1624794 irA2 — all three models), the AOCI-residue span (916540 irA1 — all three), and the confident false present (1757898 fxA4 — DeepSeek and Jev; Terra reads it correctly). Jev additionally flips 916540 cpA4 to potential_only (it oscillated on this span across runs — an instability, noted, not a class). DeepSeek and Jev remain effectively one decision (identical on 104/106 fixed-panel spans).
+
+Combinations re-priced on the fixed panel: union-present and majority-of-three both score .962 with 0 missed and 1 false present (fxA4) — no gain over Terra alone (.972, 0/0), because the union inherits the DS/Jev bloc's one false present. The combination story of the original panel (complementary misses) is gone: the fix removed the misses the combinations existed to cover.
+
+**Fixed + enriched prompt** (the ablation's eight decision rules added to the fixed system prompt; Jev and DeepSeek run, $0.0569 / $0.0359): **both score 106/106 — 0 missed, 0 false present, no errors of any class.** The central limit on this number, stated plainly: the enriched rules were authored from this same panel's error autopsies (the ablation derived them knowing which spans failed and why), so a perfect score here prices the *fit* of the rules to this panel, not an out-of-sample rate. It proves the error classes are rule-curable; it does not price how the rules behave on spans nobody has autopsied. That price is owed on the enlarged panel — new filings and spans the rules have never seen — and until it lands, the 106/106 is a candidate's in-sample bound, never an adoption price. Terra + enriched was not run: its fixed-panel residue is the same three spans the rules were fitted to, so the run would price the fit a third time at ~10x the other runs' cost; it earns its price on the enlarged panel instead.
+
+Adoption state, updated: still **not adopted**, and the guard is unchanged — no model or triage form lightens `read.coverage`. The candidate form changes: the leading candidate is now a single cheap model (DeepSeek or Jev — their decisions remain near-identical) under the fixed + enriched prompt, at ~$0.0003–0.0005 per decision. What stands between it and a CORE.md amendment is unchanged in kind and now precisely scoped: the enlarged panel (more present_use / historical_only / potential_only spans, filing-level roll-up), run with the rules frozen, pricing the out-of-sample missed-present-use rate at the filing level.
+
 ## Spend accounting
 
-Bakeoff spend by model: DeepSeek $0.0317, Jev $0.0587, Terra $0.2260, Claude $2.8637 (sunk, reference only). Jev diagnosis re-run with probability capture: $0.0482 by this lane. H1/H2 ablation: $0.0344 by this lane (60 calls, 59 answered). Key state after the diagnosis (or.py key): $3.4556 spent of the $10 total limit, $6.5444 remaining; $20/day guardrail resets 2026-11-30T00:00Z. All combination pricing above is arithmetic over the stored panel results — $0 additional spend by this lane.
+Bakeoff spend by model: DeepSeek $0.0317, Jev $0.0587, Terra $0.2260, Claude $2.8637 (sunk, reference only). Jev diagnosis re-run with probability capture: $0.0482 by this lane. H1/H2 ablation: $0.0344 by this lane (60 calls, 59 answered). Fixed-panel re-price: $0.4731 by this lane (DeepSeek $0.0327, Jev $0.0436, Terra $0.3040, Jev+enriched $0.0569, DeepSeek+enriched $0.0359; 106/106 answered on every run). Key state after the diagnosis (or.py key): $3.4556 spent of the $10 total limit; cumulative key spend after the fixed panel ≈ $3.96 of $10. $20/day guardrail resets 2026-11-30T00:00Z. All combination pricing above is arithmetic over the stored panel results — $0 additional spend by this lane.
