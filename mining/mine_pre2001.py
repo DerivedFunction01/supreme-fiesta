@@ -200,6 +200,7 @@ LEAF_PARSED = {}     # id -> parsed form
 
 _DCTX = None
 DB_PATH = ""
+TEXTS_DB_PATH = ""
 PANEL = {}           # accession -> {fy, user, ir, fx, cp, stratum}
 KNOWN = {}           # accession -> {class: state}
 
@@ -242,18 +243,33 @@ def _doc_matcher() -> PhraseMatcher:
 
 def doc_work(job):
     (capture_id, accession, form, filing_date, report_date, sha) = job
-    con = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
-    blob = con.execute("SELECT compressed_body FROM body_blobs WHERE body_sha256 = ?",
-                       (sha,)).fetchone()
-    con.close()
-    if blob is None:
-        return {"accession": accession, "error": "blob missing"}
-    try:
-        raw = _DCTX.decompress(blob[0], max_output_size=256 * 1024 * 1024)
-    except Exception as exc:  # noqa: BLE001
-        return {"accession": accession, "error": f"decompress: {exc}"}
-    raw_text = raw.decode("utf-8", errors="replace")
-    text = html_to_text(raw)
+    if TEXTS_DB_PATH:
+        # Processed-store path (lane 09's texts store): accession -> text
+        # in one step; decompression and cleaning are already done. The
+        # raw-form census below prices over the cleaned text in this
+        # mode — its raw-store form is the store's named exception, and
+        # the proof attributes any movement to that section alone.
+        con = sqlite3.connect(f"file:{TEXTS_DB_PATH}?mode=ro", uri=True)
+        row = con.execute("SELECT text FROM texts WHERE accession = ?",
+                          (accession,)).fetchone()
+        con.close()
+        if row is None:
+            return {"accession": accession, "error": "text missing"}
+        text = row[0]
+        raw_text = text
+    else:
+        con = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+        blob = con.execute("SELECT compressed_body FROM body_blobs WHERE body_sha256 = ?",
+                           (sha,)).fetchone()
+        con.close()
+        if blob is None:
+            return {"accession": accession, "error": "blob missing"}
+        try:
+            raw = _DCTX.decompress(blob[0], max_output_size=256 * 1024 * 1024)
+        except Exception as exc:  # noqa: BLE001
+            return {"accession": accession, "error": f"decompress: {exc}"}
+        raw_text = raw.decode("utf-8", errors="replace")
+        text = html_to_text(raw)
     if len(text) < 500:
         return {"accession": accession, "error": "short text"}
     panel = PANEL.get(accession, {})
@@ -535,9 +551,13 @@ def build_cand_map(extra_old):
 
 
 def main() -> int:
-    global DB_PATH, PANEL, KNOWN, LEAVES, LEAF_PARSED
+    global DB_PATH, TEXTS_DB_PATH, PANEL, KNOWN, LEAVES, LEAF_PARSED
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", required=True)
+    ap.add_argument("--texts-db", default="",
+                    help="lane 09 processed-text store (texts table); when "
+                         "set, bodies resolve accession -> text from it "
+                         "instead of blob -> decompress -> clean")
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--knowns", required=True)
     ap.add_argument("--old-candidates", required=True)
@@ -548,6 +568,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
     DB_PATH = args.db
+    TEXTS_DB_PATH = args.texts_db
 
     old = json.load(open(args.old_candidates))
     candidates = build_cand_map(old["phrases"])
