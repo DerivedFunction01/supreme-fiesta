@@ -158,3 +158,25 @@ under a derivative-context requirement. CR has no trustworthy glue
 assigner. Everything else in the glue lists is context colour. This
 layer is where panel-vs-EFTS disagreement will concentrate; the
 register's disagreement rows should be sampled here first.
+
+## Pre-133 addendum (pass-1 mining over the 487-body pre-2001 store)
+
+Priced in full in `mining/pre2001-pass1.md` (data
+`mining/pre2001-pass1.json`); the shapes above are post-2001 shapes
+and do not carry into pre-133 unpriced. Era deltas, in brief:
+
+- NEAR 20 stands for notional / fair value anchors (w80 33 / 36);
+  the **designated anchor collapses pre-133** (swap × designated
+  1.5% within 20, vs 12% post-2001) — designated gates are
+  FAS 133+ forms only.
+- Era-earned candidate leaves (not yet in the 182): `forward
+  contracts`, `futures contracts`, `derivative transactions`,
+  `interest rate and currency swaps`, `hedging transactions`.
+- Documentation-context family (never evidence): `isda`, `isda
+  master agreement`, `master agreement`, `master netting
+  agreement`, `netting agreement`; exchange context: `nymex`,
+  `cftc`.
+- 56 of the 182 leaves never fire pre-2001 (all crypto, the
+  dedesignation and AOCI-reclassification families, the CDS
+  conjunction family, treasury locks, warrant-liability forms) —
+  the full grouped list is the pass-1 report's §3.
