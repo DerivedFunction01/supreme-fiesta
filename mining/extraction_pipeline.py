@@ -423,12 +423,20 @@ def hit_legs(hit_globs, knowns_path):
     svd = TruncatedSVD(n_components=n_comp, random_state=bp.SEED)
     Z = svd.fit_transform(X)
 
+    # HDBSCAN on the full capped matrix does not settle (baseline
+    # smoke run, 2026-11-29: 60+ CPU-minutes in this leg, killed).
+    # Cluster a seeded subsample; the noise share is the subsample's,
+    # stated as such.
+    hdb_n = min(len(docs), 15000)
+    hdb_idx = np.sort(np.random.default_rng(bp.SEED).choice(
+        len(docs), hdb_n, replace=False)) if hdb_n < len(docs) \
+        else np.arange(len(docs))
     hdb = HDBSCAN(min_cluster_size=30, min_samples=10)
-    labels = hdb.fit_predict(Z)
+    labels = hdb.fit_predict(Z[hdb_idx])
     noise = int((labels == -1).sum())
     clusters = []
     for lab in sorted(set(labels) - {-1}):
-        members = np.where(labels == lab)[0]
+        members = hdb_idx[np.where(labels == lab)[0]]
         rates = np.asarray(X[members].mean(axis=0)).ravel()
         top = np.argsort(-rates)[:5]
         clusters.append({"cluster": int(lab), "docs": int(len(members)),
@@ -436,8 +444,9 @@ def hit_legs(hit_globs, knowns_path):
                                         if rates[j] > 0]})
     clusters.sort(key=lambda c: -c["docs"])
     out["hdbscan"] = {"clusters": clusters[:15], "n_clusters": len(clusters),
+                      "clustered_docs": int(hdb_n),
                       "noise_docs": noise,
-                      "noise_share": round(noise / len(docs), 3)}
+                      "noise_share": round(noise / hdb_n, 3)}
 
     # leaf-graph neighbours (PPMI over co-firing)
     co = (X.T @ X).toarray().astype(float)
@@ -907,33 +916,40 @@ def main():
                                    kmax=14, battery=battery, kind="inactive")
     result["kmeans"] = km
     walls["kmeans"] = round(time.time() - t0, 1)
+    print("leg done: kmeans", walls["kmeans"], flush=True)
 
     t0 = time.time()
     result["ranking"] = {n: bp.leg_ranking(n, b, battery)
                          for n, b in bases.items()}
     walls["ranking"] = round(time.time() - t0, 1)
+    print("leg done: ranking", walls["ranking"], flush=True)
 
     t0 = time.time()
     firing = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)
     result["combinations"] = {n: bp.leg_combinations(n, b, firing)
                               for n, b in bases.items()}
     walls["combinations"] = round(time.time() - t0, 1)
+    print("leg done: combinations", walls["combinations"], flush=True)
 
     t0 = time.time()
     result["pmi"] = {n: bp.leg_pmi(n, b) for n, b in bases.items()}
     walls["pmi"] = round(time.time() - t0, 1)
+    print("leg done: pmi", walls["pmi"], flush=True)
 
     t0 = time.time()
     result["window_sweep"] = window_sweep(bases, result["pmi"])
     walls["window_sweep"] = round(time.time() - t0, 1)
+    print("leg done: window_sweep", walls["window_sweep"], flush=True)
 
     t0 = time.time()
     result["pass1_candidate_prices"] = bp.price_pass1(bases)
     walls["pass1_pricing"] = round(time.time() - t0, 1)
+    print("leg done: pass1_pricing", walls["pass1_pricing"], flush=True)
 
     t0 = time.time()
     result["subject_forms"] = leg_subject_forms(bases, result["ranking"])
     walls["subject_forms"] = round(time.time() - t0, 1)
+    print("leg done: subject_forms", walls["subject_forms"], flush=True)
 
     frame = {}
     if args.nonuse_data:
@@ -952,11 +968,13 @@ def main():
     result["combination_plus"] = leg_combination_plus(
         bases, firing, result["ranking"], frame, units)
     walls["combination_plus"] = round(time.time() - t0, 1)
+    print("leg done: combination_plus", walls["combination_plus"], flush=True)
 
     if args.hits_glob:
         t0 = time.time()
         result["hit_legs"] = hit_legs(args.hits_glob, args.knowns)
         walls["hit_legs"] = round(time.time() - t0, 1)
+    print("leg done: hit_legs", walls["hit_legs"], flush=True)
 
     result["walls_s"] = walls
     Path(args.out_json).write_text(json.dumps(result, indent=1))
