@@ -30,10 +30,13 @@ side only: whether a countable/harvestable pool exists, and its state.
   G7 (reference/incorporation, recall-side routing) and G3/G4 partially —
   all in the growth queue, none yet leaf-built. The EQ queue forms were
   the first of the queue to reach count scale (today).
-- **Counted but hit sets unreturned/unfinished**: all local hit sets
-  (the bulk-return route is the venue thread's open item); the c-series
-  remainders (403-cured, re-fire in bounded waves behind the cr1 probe);
-  the opal c16–c20 tranches; c21–c27 queued.
+- **Counted but hit sets unreturned/unfinished**: all local hit sets —
+  return in flight on the transport remote's export branches (each
+  venue pushes its own sets; assembly into store/efts/ on landing);
+  the c-series remainders (403-cured, re-fire in bounded waves behind
+  the cr1 probe); the opal c16–c20 tranches (records complete, pulls
+  empty — disposition from the session-side state); c21–c27 firing on
+  opal in bounded waves.
 - **Draw pools**: the register draw queue stands at its last measure
   with the offsetting:nonuser stratum below the buffer line; it deepens
   only as bodies and hit sets land.
