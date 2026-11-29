@@ -38,7 +38,7 @@ BODIES_DB = HERE / "regbodies.sqlite"
 KNOWNS_CSV = HERE / "knowns.csv"
 
 SPECIFIC = {"crude", "oil", "gasoline", "diesel", "propane", "butane", "ethane",
-            "ethanol", "electricity", "coal", "kerosene", "petroleum", "distillates",
+            "ethanol", "electricity", "coal", "kerosene", "petroleum", "distillates", "cattle", "coffee",
             "lng", "lpg", "heating", "gold", "silver", "copper", "aluminum",
             "aluminium", "steel", "corn", "soybean", "soybeans", "wheat", "rubber",
             "natural", "gas"}
