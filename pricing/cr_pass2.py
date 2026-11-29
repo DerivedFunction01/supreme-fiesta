@@ -4,8 +4,11 @@ register (243 CR rows: 13 ACTIVE_YE / 219 INACTIVE / 11 UNRESOLVED at the
 2026-11-29 snapshot), with the participation-protection family priced as
 its own stratum.
 
-VENUE FORM: runs only as a venue-run local job (MSI first). No local
-execution — pricing compute on the Muse VM is a venue-rule stop.
+VENUE FORM: runs only as a venue job, placed on a light or idle peer
+under the lane's placement rule (no single home venue; waves spread
+across the fleet, transport by branch-on-origin via the transport
+remote). No local execution — pricing compute on the Muse VM is a
+venue-rule stop.
 
 Corpora (each a fixture-store sqlite: cases + body_blobs, zstd bodies):
   main1000  the 1,000 renderer 10-K fixtures (population pricing)
