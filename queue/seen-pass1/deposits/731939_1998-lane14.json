@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "731939",
+  "fiscal_year": "1998",
+  "accession": "0000950134-99-001993",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (fx residue cell), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note K — Interest Rate Risk Management; MD&A interest rate sensitivity discussion; Derivative Financial Instruments note",
+    "evidence": "A four-part rate contract book standing at year end 1998, entered during the year against prepayment risk on the adjustable-rate mortgage assets: 'In 1998, Guaranty entered into interest rate floor and collar agreements to minimize the effect a decline in interest rates might have on earnings due to acceleration of prepayments on Guaranty's mortgage assets. At year end 1998, Guaranty was a party to interest rate floors with a notional amount of $850 million and interest rate collars with a notional amount of $850 million' (floors paying if the CMS indices fall below a 5.25% average strike; collars with a 5.02% floor and 5.60% cap; the agreements mature in 1999). Guaranty was additionally party to interest rate corridor agreements 'with notional amounts totaling $319 million... at year end 1998' (purchased and sold caps over the EDCOF index, maturing through 2003) and to an interest rate cap agreement at a $29 million notional (10% EDCOF strike, maturing 2004). MD&A attributes the changed year-end sensitivity profile to these agreements being in place.",
+    "note": "Keeper outside this filing's residue class (fx): the read is whole, so the ir verdict deposits with it."
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No foreign currency contract, hedge or exposure text anywhere in the filing — a domestic forest-products and thrift group whose market risk is interest rate and prepayment risk. The residue cell resolves INACTIVE."
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No commodity derivative text: the forest products operations' price discussion carries no futures, swaps or price contracts."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept (HF Bancorp merger passage)",
+    "evidence": "No equity derivative position: the equity content is the November 1998 agreement to acquire HF Bancorp for cash or stock consideration — an acquisition agreement, not an equity contract position."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note K (credit-risk closing passage); whole filing swept",
+    "evidence": "No credit derivative or protection text; Note K's closing passage is counterparty credit exposure over the rate contracts ('the streams of payments receivable... not the notional amounts'), which is context, not a credit position."
+   }
+  }
+ }
+]
