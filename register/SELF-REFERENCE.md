@@ -43,3 +43,11 @@ convergence sources the list; the promotion discipline (a form enters
 only with the specimen that priced it) is unchanged.
 
 Growth queue: *(empty — lane 02's reconciliation names the first gaps.)*
+
+**Cadence (standing form, 2026-11-29).** The convergence look is
+**periodic**: every lane re-looks against lane 02's acct-cik module-list
+inventory on its own pass cycle, and **each pass report carries a
+reconciliation line** — the inventory date checked, and the gaps found
+or none — for its own lists and vocabulary. A lane's reconciliation
+line is part of its pass record; a stale line (passes landing without
+one) is visible from this register's seat and is named when seen.
