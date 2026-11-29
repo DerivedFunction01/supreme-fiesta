@@ -253,3 +253,15 @@ assembly (the strict suffix restrictions and the swap guard in
 ambiguous bases receive those restrictions (strict assembly admits
 AMBIGUOUS_BASES under the restricted suffixes). The stripper modules
 themselves hold hand lists.
+
+**Provenance state (owner, 2026-11-29)**: every guard in this apparatus
+enters the guard account as **(a) inherited-unprovenanced** — acct-cik's
+tagging was exercised against filings but its provenance was never
+recorded nor reproduced, so the guards are hand lists with no test
+record and nothing inherited rides as if tested. Guards move off (a)
+only when lanes 09/03 price them (cascade-priced, pass named). The
+battery-side mirror is `harvest/leaf-provenance.json`: per leaf, the
+states attained — (a) inherited-unprovenanced, (b) EFTS-translated
+(counts/hits recorded, job named), (c) cascade-priced (P/R on gold,
+pass named), (d) ML-derived (pass named) — rebuilt by
+`scratch/build_provenance.py` after every counts merge.
