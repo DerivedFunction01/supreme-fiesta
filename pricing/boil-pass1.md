@@ -326,10 +326,21 @@ found, both directions:
   `defs/exclusion_regex.py`, `defs/prefiltered_lib.py` (the NoiseReason
   taxonomy), `defs/regul.py` are present in the scout clone and absent
   from `battery/` (its modules are the per-class regexes, gen, and
-  core). The set's policy / def / transition / aoci / reg vocabulary
-  therefore reconciles against the scout clone directly until the
-  inventory carries those modules; named here as an inventory gap for
-  lane 02, in both directions as the rule requires.
+  core). **Answered by lane 02 (2026-11-29):** the absence is in the
+  battery's extraction, not the inventory — all four modules are
+  carried in the dated inventory's first edition
+  (`harvest/acct-cik-inventory-2026-11-29.md`, afcb27b) at module
+  granularity with list inventories (acct_std 18 lists / 262 entries;
+  exclusion_regex 7 / 98; prefiltered_lib 5 / 32; regul 2 / 62), inside
+  lane 02's named relevant set, so the hourly scripted diff extracts
+  them every pass. The set's policy / def / transition / aoci / reg
+  families therefore reconcile against the dated inventory (2026-11-29
+  edition) for these four, not the scout clone directly; the battery
+  extraction gap stands as a battery-side fact only. One bound carried
+  from the artefact: function-level compositions count as zero in the
+  mechanical extraction — lane 09 needs no entry-level deepening this
+  cycle (pass-2 pricing reads patterns from source, as pass 1 did);
+  `acct_std.py` is named first in line if that changes.
 
 ## Principle of record — derivation is by combination (owner, 2026-11-29)
 
