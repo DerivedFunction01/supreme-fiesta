@@ -62,10 +62,20 @@ expectation does not hold in full; the named gaps:
   217 mentions. Same disposition: the register's Fund entry stands as
   carried, grown by specimen (Dean Witter Cornerstone Fund III).
   *Owner: lane 02 (inventory side); register side closed by specimen.*
-- **our — partial exposure**: present only inside the optional
-  determiner DET_OPT, not a listed pronoun beside we/us. Open until a
-  specimen or the priced exposure check closes it as a subject form in
-  its own right. *Owner: lane 13, at its next pass.*
+- **our — partial exposure in acct-cik; CLOSED by specimen at this
+  seat (2026-11-29)**: present only inside the optional determiner
+  DET_OPT, not a listed pronoun beside we/us — but the register's
+  reads attribute positions through it in both directions. Specimen
+  of record: **906345 FY2011 ir ACTIVE_YE** — "The fair value of
+  **our interest rate swap** totaled approximately $16.6 million as of
+  December 31, 2011": the position's attribution to the filer rides
+  on the possessive form. Second ACTIVE specimen: 906553 FY2003 ir
+  ("If we had terminated **our swaps** as of December 31, 2003…").
+  INACTIVE-side specimens stand too (75288 FY2005 ir, 1529377 FY2012
+  ir — "our hedging strategy/activities" programme prose read and
+  priced as non-use context). The form stands in the tracked list as
+  a priced subject form in its own right; the acct-cik-side partial
+  exposure remains lane 02's inventory fact. *Owner: lane 13 — closed.*
 
 Scoping fact carried with the intake: the prose capture the inventory
 reports against is web_data.db (sqlite), **not present in this
