@@ -40,6 +40,8 @@ The system builds; the run waits. The scaffold and dry-mode work proceed, but th
 - **(d) Samples sized to carry the run.** The enlarged panel states its per era × class sample counts for the cells the run's verification leans on; the instrument re-take was taken on those samples and the bar pass (decided 2026-11-29: Jev's bar stands at 0.80; the keeper set is three, Microsoft Decision-1.1 removed — RECONCILIATION.md §5 carries the account); the stage is single-instrument with **Liquid d1.2 named as the carrying instrument** (owner ruling, 2026-11-29; §3), its carrying bar 0.70 on its own per-instrument readings; and the verification sampling rates are re-derived from the enlarged panel's verified error — not from the 106-span fit. Running the whole corpus to discover an error the samples would have shown is the failure this condition exists to prevent.
 - **(e) A budget tier** (§5) funds the run.
 
+**The batch feed stands outside this trigger** (owner direction, 2026-11-29). The trigger above governs the corpus run — the consolidated pass over the full panel population — and nothing else. The decision stage does not hold for it: the stage runs over the buffer in batches as collections land, each landed tranche firing its batch in the seen-pass form at seen-pass scale, its residue issuing immediately as reader packets under the standing claim form. The batch feed is the standing interim form of stage work; certified batch cells carry as stage readings, and gold entry stays by blind read. No stage work waits on the consolidated run; the run, when its trigger is met, keeps the corpus scope the bands in §4 state.
+
 The lane-13 seat reads (a)–(e) off MODELS.md / RULES.md and declares the trigger met in `lanes/13-gold-register.md`; the coordinator countersigns at the programme seat. No new owner go is required past the trigger — this plan is the commission.
 
 ## 3. Fleet shape
@@ -115,6 +117,8 @@ The owner can raise the OpenRouter budget; the run is priced at tiers so the cho
 | **2** | $50 | ~455K — both priority bands complete | ~1.09M — priority bands + 51% of remainder | ~29 h |
 | **3** | $100 | ~909K — priority bands + 37% of remainder | **full run** ($78) inside the tier | ~45 h |
 | **Full** | $78 (d1.2, the carrying instrument; Jev $186 / ultra $163 stand as the priced alternatives if the budget update revisits the form) | 264,257 firm-years, all bands | same | ~45 h |
+
+**Batch-feed account line** (owner direction, 2026-11-29): beside the route tiers above, the batched stage feed is accounted per batch at seen-pass scale — the shards 1–3 batch decided 13,249 spans over 297 filings for $0.6293 at d1.2's measured rate, and each batch carries the same form (a per-batch spend cap of $1.50 in the driver; filings, spend, certified/residue split, and packets issued reported per batch). Batch spend is not drawn against a tier and is not gated on trigger (e): the tiers fund the corpus run; the batch feed is the standing interim form that runs while the run waits.
 
 Per-tranche ceilings from the original accounting stand as stop lines inside whichever tier funds the run (disagreement $40, near-threshold $60, remainder $300, overall $400): a ceiling breach stops the run at the tranche boundary and reports — it does not borrow from the next tranche.
 
