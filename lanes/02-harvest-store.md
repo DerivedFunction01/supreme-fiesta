@@ -10,6 +10,11 @@ Capture route (owner, 2026-11-28): fixture capture itself can run on Colab — h
 
 Standing rules: SPEC.md S7 (exploration pre-authorized; nothing closes by assertion; combination pricing for any exhaustion claim) and S8 (own goal, own tasks, 15-minute checkpoints while live; hand-backs carry pass separation reports). Deposits to the gold set follow register/CORE.md — a source look completes the core for every class, not only this lane's.
 
+## Progress log
+
+- 2026-11-28 ~21:57 EST — Lane stood up. Route: Colab standard session teal-delta-62 (lease live, shape cpu, idle) via `bin/venue-run`, caller `derivative-user:lane-02`. Work order: (1) pre-2001 capture — slice of 25 first, then the full 500 in one resumable fire; (2) ADM EX-13 (accession 0000007084-02-000017); (3) EFTS leaf harvest — leaf list derived from battery core bases + worked shapes + the priced pass-1 build-ready sets, count-first (year pre-pass, split quarter→month→week over the 8,000 margin), hit sets unfiltered to `store/efts/`. Pre-2001 store mirrors the edgar fixture schema (cases + body_blobs, zstd) so mining/adjudication tooling reads both stores identically; CIK × fiscal-year join keys ride the tracked capture manifest.
+- 2026-11-28 ~22:15 EST — Fires live: ADM EX-13 `derivative-adm-ex13-20261129T030051Z` and pre-2001 slice (25) `derivative-pre2001-capture-20261129T030524Z`, both on teal-delta-62 (caller registration accepted cleanly — the lane-04 mint works for Colab fires). Added deliverable (owner, via main): the lane-13 stratified draw queue, computed venue-side — builder fired on local-main as `derivative-draw-queue-20261129T031245Z` against the sha-verified venue copy of the fixture store; output lands at `register/draw-queue.csv` with its contract in `register/draw-queue.md` (buffer ≥20/stratum, refresh at the buffer line, rounds ordering for the sliding window). EFTS job staged (91 leaves) and fires once the slice clears, to keep the session's aggregate SEC rate inside fair access.
+
 ## Document-set capture owed
 
 Exhibits that a register look routed here because the delegating primary is held but its EX-13 is not (register/CORE.md, document-set rule). Capture targets alongside the pre-2001 draw:
