@@ -18,7 +18,7 @@ Records of record: pass reports `pricing/cp-enlarged-pass1.md` … `cp-enlarged-
 Owed items, checkable, each with its discharging record:
 - [ ] Repack bodies for the register rows added past the pass-1 basis and reprice the standing sets on the grown base — discharged by a pass report priced on the grown base. Job classification: source = local stores (bodies drawn from the held store + the register), compute-bound; failure-proofing = the lost-first-fire/reproduction form for run loss, and in-job the single-pass counting of the optimized extraction path (hoisted basis, parallel over workers).
 - [ ] Conflict resolutions priced back — discharged by a pass report that prices lane 13's returned resolutions against the deposited conflict register.
-- [ ] CP hunt-draw leaf composition (specifics × era × instrument forms) — discharged by a draw-input file deposited under `pricing/` when lane 13's draw specification names the CP hunt waves.
+- [x] CP hunt-draw leaf composition (specifics × era × instrument forms) — discharged by the draw-input file `pricing/cp-hunt-draw-composition.md`, deposited when the draw specification named the CP hunt waves.
 - [ ] Era-stratified anchor sets priced as their own sets (designated binds FAS 133 onward) — discharged by a pass report carrying those prices.
 - [ ] Post-2001 extraction derivation — discharged by an extraction report once post-2001 CP cells reach the floor via the hunt draws.
 - [ ] A reconciliation line in every pass report (inventory date checked; gaps found or none) — discharged per pass report, standing.
