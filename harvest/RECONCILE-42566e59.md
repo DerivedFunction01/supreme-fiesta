@@ -90,3 +90,49 @@ before the next).
   form — derivative-efts-counts-nd2l (…T232921Z, 37 leaves,
   local-main, running) in the free fourth EFTS slot. Running
   EFTS set: c25l, c26l, c22l, nd2l, plus counts-nd on opal.
+
+## Supplement 2 — the coordinator's placement directive (2026-11-29 ~18:31 EST), executed and named by run id
+
+- **c01 in Colab form on opal — ATTEMPTED, launch lost in
+  progress.** derivative-efts-hits-c01-20261129T233227Z: record
+  frozen at launch_phase uploading, last_evidence_at at
+  started_at 23:32:27Z; a --poll returned "record predates
+  launch" and a --resume attempt ran its full bound without the
+  record advancing. Named here as a launch loss in the standing
+  class, terminalization via the runner seat's spine; the c01
+  range's working fire is the local remainder below.
+- **c05 on calm — ATTEMPTED, FAILED at the pin, named.**
+  derivative-efts-hits-c05-20261129T233924Z: failed
+  pin-unavailable, "named session is shape cpu, not
+  cpu-highram" — the same named failure as counts-nd2
+  (…T232654Z). Calm's lease record pulses ok (last_pulse_result
+  ok in the pin's own record); the block is the shape, and every
+  lane-02 Colab job is cpu-highram. Two attempts in this
+  movement, both named — calm's discharge under the ruling.
+- **Opal liveness, read not assumed:** opal's original deadline
+  (23:06:11Z) has passed; counts-nd launched on it after the
+  deadline and advanced once (launched, evidence 23:26:22Z) and
+  c01's launch then froze — and a 240 s --poll of counts-nd at
+  ~23:47Z returned no fresh read inside its bound. Opal's state
+  at this account: launched work standing, fresh evidence not
+  obtainable in the poll bound; stated as that limit, in neither
+  direction.
+- **c25l completed** 23:18:21Z in the same window; the freed
+  local slot took the c01 remainder in local tranche form:
+  derivative-efts-hits-c01l-20261129T234624Z, local-main,
+  running (resumes from the predecessor's checkpointed cells).
+- **ndl pull LANDED and merged.** Readback
+  derivative-efts-counts-ndl-readback-20261129T234840Z,
+  sha-verified: 30 leaves, no overlap with the master, sum
+  1,060 — merged into harvest/efts-counts.json + CSV, provenance
+  rebuilt (285 (b) / 64 (b,c) / 84 (a) over the 433-leaf
+  battery). **nd3 pull still owed:** its results dir stands
+  empty at this read; the pull is re-driven until the counts
+  land, and the merge follows in the same form.
+- Still running at this account: c26l, c22l, nd2l (locals),
+  counts-nd (opal, as above), c01l (local). The c05l–c15l
+  remainder tranches place in Colab form behind counts-nd's
+  resolution on opal — serial launches only, each verified
+  advancing — or in local form as slots free; they are not
+  stacked concurrently on opal after this movement's c01
+  evidence.
