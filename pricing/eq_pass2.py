@@ -363,6 +363,7 @@ def main() -> int:
         "gold_issuer_rows_present": issuer_total,
         "forms": results,
     }
+    os.makedirs(args.outdir, exist_ok=True)
     with open(f"{args.outdir}/eq-pass2-results.json", "w") as f:
         json.dump(out, f, indent=1)
     for fid in all_ids:
