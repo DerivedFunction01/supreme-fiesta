@@ -37,13 +37,19 @@ era; the draw rides the priced forms until a width prices.
 
 ## Strata and pairing (same pass, same pool, era and class)
 
-- **Selected** — the NEAR combination fires. Sized **30** for the
-  target cell (the §4 floor), composed toward 100 where reads
-  and population carry it.
+- **Selected** — the NEAR combination fires. Sized **100** for
+  the target cell: the §4 floor is 30, and under the owner's
+  sizing rule (2026-11-29) a draw at 30 whose lane is not doing
+  anything else goes up to 100 — this lane's waits carry it and
+  the ASU populations carry it many times over, so the ASU draw
+  runs at the 100 form. Lane 13's accounting records which form
+  each draw ran at; this one runs at 100.
 - **Feature-negative** — a specifics leaf fires and no NEAR
-  leaf does. Sized **15**, drawn in the same pass.
+  leaf does. Sized **50**, drawn in the same pass (the paired
+  strata scale with the selected stratum under the symmetry
+  form, holding the composition's 2:1:1 ratio).
 - **Unselected** — pool members no selection in the pass chose
-  (ASU 10-K filers outside both sets above). Sized **15**, same
+  (ASU 10-K filers outside both sets above). Sized **50**, same
   pass.
 
 Readers are blind to stratum: the packet carries body +
