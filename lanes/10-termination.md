@@ -31,6 +31,7 @@ From `~/workspace/acct-cik-scout2/main/database_filter/` (inventory of record: l
 - A closure verb is an event spot, not a state: EXITED_YE additionally requires none of the class held at the anchor, attested by a read — a form leg cannot supply it (priced, pass 1).
 - "Not designated" is never "dedesignated" (R-B6); the dedesignated flag records an event on a named position, recorded on the class's row in the same deposit that finds it.
 - A termination form firing against an ACTIVE or INACTIVE register row is a conflict specimen for lane 13's queue with both readings named, not a pass-local note.
+- **Claim at claim time** (lane 13's cure, entered in `queue/seen-pass1/assignments.md` at `1db49d0` after this lane's 1004434 FY2003 duplicate read): a packet taken from lane 13's queues is named to lane 13 when it is taken, before reading — a register check at claim time does not hold a claim, because a deposit can land inside the read window. A duplicate read converts to a verification read in the round accounting, credited as such, never as a second primary deposit.
 - Sub-floor cells are specimen readings, never calibrations; the EXITED floor question settles on the hunt draw's blind-read return or this set's body price, not on evidence-string prices.
 
 ## Records of record
