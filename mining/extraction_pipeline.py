@@ -374,6 +374,38 @@ def hit_legs(hit_globs, knowns_path):
     out = {"ingest": {**meta, "docs": len(docs), "leaves": len(leaves)}}
     lidx = {l: j for j, l in enumerate(leaves)}
 
+    # leaf-redundancy diagnostic (external-proposal item, adopted as
+    # a reported diagnostic): Jaccard clustering of the leaves' hit
+    # sets at >= 0.8 — near-duplicate leaves named as groups; the
+    # matrix is not pruned (pricing decides what a group is worth).
+    csc = X.tocsc()
+    doc_sets = [set(csc.indices[csc.indptr[j]:csc.indptr[j + 1]].tolist())
+                for j in range(len(leaves))]
+    parent = list(range(len(leaves)))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for a in range(len(leaves)):
+        for b in range(a + 1, len(leaves)):
+            sa, sb = doc_sets[a], doc_sets[b]
+            if not sa or not sb:
+                continue
+            j = len(sa & sb) / len(sa | sb)
+            if j >= 0.8:
+                ra, rb = find(a), find(b)
+                if ra != rb:
+                    parent[ra] = rb
+    groups = {}
+    for j in range(len(leaves)):
+        groups.setdefault(find(j), []).append(leaves[j])
+    out["leaf_redundancy"] = {
+        "jaccard_threshold": 0.8,
+        "groups": [g for g in groups.values() if len(g) >= 2]}
+
     # NMF topics over the firing matrix
     k = 12
     nmf = NMF(n_components=k, random_state=bp.SEED, init="nndsvda",
@@ -545,8 +577,74 @@ def reconciliation_line(inventory_path):
 # tree) over it, under the shared harness.
 # ---------------------------------------------------------------------------
 
+def longitudinal_features(all_units, firing):
+    """Firm-year features per unit (external-proposal delta, taken in
+    2026-11-29): the firing matrix's filings stop being independent —
+    for the same (cik, class), the t-1/t+1 held neighbours contribute
+    persist: (leaf fires at t and in a held neighbour), novel: (fires
+    at t, held neighbours exist, none fires it), ghost: (a held
+    neighbour fires it, the unit does not — the comparative-year
+    ghost), the firm's firing-count delta against its own persistent
+    baseline (delta:above / delta:below), and era-peer heat (the
+    leaf's firing share in the unit's era x class at or above its
+    share in the other eras). Features in combination only, priced
+    under the shared harness; never panel-derived verdicts. The bar
+    they are read against is lane 11's priced EXITED boundary:
+    separation only in class-scoped conjunction reads.
+    Keyed by (accession, class)."""
+    by_key = {}
+    by_firm = {}
+    for u in all_units:
+        by_key[(u["accession"], u["class"])] = u
+        by_firm.setdefault((u["cik"], u["class"]), []).append(u)
+    era_class_leaf = {}
+    era_class_n = Counter()
+    for u in all_units:
+        era_class_n[(u["era"], u["class"])] += 1
+        for lid in firing.get(u["accession"], []):
+            era_class_leaf.setdefault((u["era"], u["class"]), Counter())[lid] += 1
+    out = {}
+    for u in all_units:
+        key = (u["accession"], u["class"])
+        mine = set(firing.get(u["accession"], []))
+        sibs = by_firm.get((u["cik"], u["class"]), [])
+        neigh = [s for s in sibs
+                 if abs(s["fy"] - u["fy"]) == 1]
+        feats = set()
+        if neigh:
+            nf = set()
+            for s in neigh:
+                nf |= set(firing.get(s["accession"], []))
+            for lid in mine & nf:
+                feats.add(f"persist:{lid}")
+            for lid in mine - nf:
+                feats.add(f"novel:{lid}")
+            for lid in nf - mine:
+                feats.add(f"ghost:{lid}")
+        others = [s for s in sibs if s is not u]
+        if others:
+            base = sum(len(firing.get(s["accession"], []))
+                       for s in others) / len(others)
+            if len(mine) > base:
+                feats.add("delta:above")
+            elif len(mine) < base:
+                feats.add("delta:below")
+        n_ec = era_class_n[(u["era"], u["class"])]
+        for lid in mine:
+            share_ec = era_class_leaf[(u["era"], u["class"])][lid] / n_ec
+            other = [(e, c) for (e, c) in era_class_n
+                     if c == u["class"] and e != u["era"]]
+            share_o = (sum(era_class_leaf.get(k, Counter())[lid]
+                           for k in other)
+                       / max(1, sum(era_class_n[k] for k in other)))
+            if share_ec >= share_o:
+                feats.add(f"peerhot:{lid}")
+        out[key] = feats
+    return out
+
+
 def extended_feature_sets(basis_name, basis, firing, ranking,
-                          frame_ngrams):
+                          frame_ngrams, longit=None):
     units = basis["units"]
     phrases = []
     seen = set()
@@ -560,6 +658,8 @@ def extended_feature_sets(basis_name, basis, firing, ranking,
     sets = []
     for i, u in enumerate(units):
         s = set(firing.get(u["accession"], []))
+        if longit:
+            s |= longit.get((u["accession"], u["class"]), set())
         for ph in phrases:
             if bp.phrase_fires(u, tuple(ph.split())):
                 s.add(f"ph:{ph}")
@@ -577,14 +677,53 @@ def extended_feature_sets(basis_name, basis, firing, ranking,
     return sets
 
 
-def leg_combination_plus(bases, firing, ranking, frame_ngrams):
-    from sklearn.tree import DecisionTreeClassifier
+def longitudinal_exited_readout(all_units, longit):
+    """Specimen readout against lane 11's priced EXITED boundary:
+    class-scoped conjunctions of longitudinal features, priced toward
+    EXITED_YE on the full held class population (no split — EXITED
+    counts are specimen-scale; named as such)."""
+    forms = {
+        "any_ghost": lambda f: any(x.startswith("ghost:") for x in f),
+        "any_persist": lambda f: any(x.startswith("persist:") for x in f),
+        "any_novel": lambda f: any(x.startswith("novel:") for x in f),
+        "ghost_and_persist": lambda f: (
+            any(x.startswith("ghost:") for x in f)
+            and any(x.startswith("persist:") for x in f)),
+        "ghost_and_delta_below": lambda f: (
+            any(x.startswith("ghost:") for x in f)
+            and "delta:below" in f),
+        "persist_and_delta_above": lambda f: (
+            any(x.startswith("persist:") for x in f)
+            and "delta:above" in f),
+    }
     out = {}
+    for cls in ("ir", "fx", "cp", "cr", "eq"):
+        pop = [u for u in all_units if u["class"] == cls]
+        n_ex = sum(1 for u in pop if u["state"] == "EXITED_YE")
+        rows = {}
+        for name, fn in forms.items():
+            fired = [u for u in pop
+                     if fn(longit.get((u["accession"], cls), set()))]
+            hits = sum(1 for u in fired if u["state"] == "EXITED_YE")
+            rows[name] = {"firings": len(fired), "exited": hits,
+                          "precision_to_exited": round(hits / len(fired), 3)
+                          if fired else None}
+        out[cls] = {"held_units": len(pop), "exited_units": n_ex,
+                    "forms": rows}
+    return out
+
+
+def leg_combination_plus(bases, firing, ranking, frame_ngrams,
+                         all_units):
+    from sklearn.tree import DecisionTreeClassifier
+    longit = longitudinal_features(all_units, firing)
+    out = {"longitudinal_exited_readout":
+           longitudinal_exited_readout(all_units, longit)}
     for bname, basis in bases.items():
         units, target = basis["units"], basis["target"]
         der, pri = bp.split_basis(units, target)
         sets = extended_feature_sets(bname, basis, firing, ranking,
-                                     frame_ngrams)
+                                     frame_ngrams, longit)
         y = np.array([1 if u["state"] == target else 0 for u in units])
         der_trans = [sets[i] for i in der]
         min_sup = max(3, int(0.10 * len(der)))
@@ -811,7 +950,7 @@ def main():
 
     t0 = time.time()
     result["combination_plus"] = leg_combination_plus(
-        bases, firing, result["ranking"], frame)
+        bases, firing, result["ranking"], frame, units)
     walls["combination_plus"] = round(time.time() - t0, 1)
 
     if args.hits_glob:
