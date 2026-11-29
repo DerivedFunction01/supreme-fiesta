@@ -2,11 +2,51 @@
 
 Deposits of record are the per-filing JSON files in `deposits/`
 (`<cik>_<fy>-lane05.json`, the queue's standing form); this file is
-the round accounting that travels with them. (Routing note:
-`chat.send_message` to lane 13's listed chat returned "chat not
-found" three times on 2026-11-29 against the exact ID from
-`chat.list`; deposits therefore stand as committed files, named in
-the coordinator hand-back.)
+the round accounting that travels with them. (Routing note,
+corrected 2026-11-29: the three "chat not found" failures earlier
+that day were against a mistyped chat ID at this seat; lane 13's
+chat at its listed ID accepts delivery, and deposits are notified
+there on landing.)
+
+## Amendment-originals verification round (3 filings, 15 cells, keepers 4)
+
+Commissioned by lane 13 (2026-11-29): the register rows for these
+filings rested on amendment-only captures (all five classes
+UNRESOLVED); the originals landed unread in `store/filings/`. Claim
+discharged by the canonical two-source check (register + deposits
+dir) and a claim notice to lane 13 at claim time; `reg.py claim`
+refuses registered filings by design, noted to lane 13. Deposits
+carry `supersede` for entry. Reads whole on the originals:
+
+- **765880 FY2007** (HCP, Inc.; original accession
+  0001047469-08-001116) — ir ACTIVE_YE (three swaps outstanding at
+  Dec 31, 2007, $945.6M notional; panel ir=1 confirmed); eq
+  ACTIVE_YE (two warrants on publicly traded corporations received
+  in the SEUSA acquisition, carried at $2,560K in other assets at
+  YE2007 — R-D6 positive leg; this cell was undecidable on the
+  amendment); fx / cp / cr INACTIVE (panel 0s confirmed).
+- **912544 FY2010** (Hollywood Media; original accession
+  0001144204-11-022092) — all five INACTIVE; panel user=0 confirmed
+  whole. The amendment read's named eq lead is decided: the firm
+  holds the Theatre Direct warrant (5% at $0.01, received in the
+  Dec 15, 2010 Broadway Sale) but the filing states it is not
+  recorded (collectability not reasonably assured), so R-D6's
+  carried-as-an-asset condition fails — INACTIVE under R-D6 as
+  written, deposited as a named boundary specimen for the register
+  seat.
+- **1130464 FY2011** (Black Hills; original accession
+  0001130464-12-000024) — ir ACTIVE_YE **dedesignated** ($250M
+  swaps de-designated December 2008, outstanding at YE2011, plus
+  $150M designated CF-hedge swaps; panel ir=1 confirmed); cp
+  ACTIVE_YE (commodity derivative assets/liabilities at YE2011
+  across Oil and Gas, Utilities and Energy Marketing; panel cp=1
+  confirmed); fx INACTIVE (no FX line in the Dec 31, 2011
+  fair-value table; the FX line stands at YE2010 only, inside the
+  discontinued segment — panel fx=0 confirmed); eq / cr INACTIVE.
+
+Accounting: stratum amendment-originals verification; reads 3;
+keepers 4 cells (765880 ir + eq, 1130464 ir + cp); 15 UNRESOLVED
+cells resolved, 0 carried.
 
 ## Round 1a — residue packets
 
