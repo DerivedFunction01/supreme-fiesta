@@ -431,3 +431,93 @@ _TAIL = [
 for _id, _cls, _kind, _q, _role in _TAIL:
     LEAVES.append({"id": _id, "class": _cls, "kind": _kind, "query": _q,
                    "source": "owner-tail-search", "role": _role})
+
+# SPEC S7 NEAR-draw family (lane 13 commission, commit 2c43015; counts first).
+# CR x FAS 133: cds_phrase NEAR lane 14's priced anchors (notional / fair
+# value, width 20 priced in pricing/cr-anchor-set.md). IR callable / CMS
+# and FX participating forward: anchor sets unlanded - anchor side counted
+# on the register's priced forms (notional / fair value) with the
+# substitution named; widths unpriced for these forms, so both standing
+# widths (20 and 8) are counted. EXITED x ir/fx: the generator's three
+# activity phrases NEAR the same substituted anchors, both widths.
+LEAVES += [
+    ("cr.nd_cds_near_notional", "cr", "near", '"credit default swap" NEAR(20) notional', "spec7-near-draw"),
+    ("cr.nd_cds_pl_near_notional", "cr", "near", '"credit default swaps" NEAR(20) notional', "spec7-near-draw"),
+    ("cr.nd_cds_near_fv", "cr", "near", '"credit default swap" NEAR(20) "fair value"', "spec7-near-draw"),
+    ("cr.nd_cds_pl_near_fv", "cr", "near", '"credit default swaps" NEAR(20) "fair value"', "spec7-near-draw"),
+    ("ir.nd_callable_swap", "ir", "phrase", '"callable swap"', "spec7-near-draw"),
+    ("ir.nd_callable_swaps", "ir", "phrase", '"callable swaps"', "spec7-near-draw"),
+    ("ir.nd_cms_swap", "ir", "phrase", '"cms swap"', "spec7-near-draw"),
+    ("ir.nd_cms_swaps", "ir", "phrase", '"cms swaps"', "spec7-near-draw"),
+    ("ir.nd_cm_swap", "ir", "phrase", '"constant maturity swap"', "spec7-near-draw"),
+    ("ir.nd_cm_swaps", "ir", "phrase", '"constant maturity swaps"', "spec7-near-draw"),
+]
+LEAVES += [
+    ("gen.nd_deriv_act_near20_notional", "gen", "near", '"derivative activities" NEAR(20) notional', "spec7-near-draw"),
+    ("gen.nd_deriv_act_near8_notional", "gen", "near", '"derivative activities" NEAR(8) notional', "spec7-near-draw"),
+    ("gen.nd_deriv_act_near20_fv", "gen", "near", '"derivative activities" NEAR(20) "fair value"', "spec7-near-draw"),
+    ("gen.nd_deriv_act_near8_fv", "gen", "near", '"derivative activities" NEAR(8) "fair value"', "spec7-near-draw"),
+    ("gen.nd_futures_act_near20_notional", "gen", "near", '"futures activities" NEAR(20) notional', "spec7-near-draw"),
+    ("gen.nd_futures_act_near8_notional", "gen", "near", '"futures activities" NEAR(8) notional', "spec7-near-draw"),
+    ("gen.nd_futures_act_near20_fv", "gen", "near", '"futures activities" NEAR(20) "fair value"', "spec7-near-draw"),
+    ("gen.nd_futures_act_near8_fv", "gen", "near", '"futures activities" NEAR(8) "fair value"', "spec7-near-draw"),
+    ("gen.nd_swap_act_near20_notional", "gen", "near", '"swap activities" NEAR(20) notional', "spec7-near-draw"),
+    ("gen.nd_swap_act_near8_notional", "gen", "near", '"swap activities" NEAR(8) notional', "spec7-near-draw"),
+    ("gen.nd_swap_act_near20_fv", "gen", "near", '"swap activities" NEAR(20) "fair value"', "spec7-near-draw"),
+    ("gen.nd_swap_act_near8_fv", "gen", "near", '"swap activities" NEAR(8) "fair value"', "spec7-near-draw"),
+    ("fx.nd_partfwd_near20_notional", "fx", "near", '"participating forward" NEAR(20) notional', "spec7-near-draw"),
+    ("fx.nd_partfwd_near8_notional", "fx", "near", '"participating forward" NEAR(8) notional', "spec7-near-draw"),
+    ("fx.nd_partfwd_near20_fv", "fx", "near", '"participating forward" NEAR(20) "fair value"', "spec7-near-draw"),
+    ("fx.nd_partfwd_near8_fv", "fx", "near", '"participating forward" NEAR(8) "fair value"', "spec7-near-draw"),
+    ("fx.nd_partfwds_near20_notional", "fx", "near", '"participating forwards" NEAR(20) notional', "spec7-near-draw"),
+    ("fx.nd_partfwds_near8_notional", "fx", "near", '"participating forwards" NEAR(8) notional', "spec7-near-draw"),
+    ("fx.nd_partfwds_near20_fv", "fx", "near", '"participating forwards" NEAR(20) "fair value"', "spec7-near-draw"),
+    ("fx.nd_partfwds_near8_fv", "fx", "near", '"participating forwards" NEAR(8) "fair value"', "spec7-near-draw"),
+]
+
+# IR NEAR-draw compositions on lane 04's priced anchor set
+# (pricing/ir-anchor-set.md, commit 2ab9ed9): anchors notional /
+# designated / fair value / outstanding at NEAR-20 (headline) and
+# NEAR-35 (priced sensitivity); the instrument operand is replaced by
+# the quoted target phrase. Designated is post-2001 - the EFTS grid
+# (2001-2025) sits inside that bound by construction. EXITED x ir
+# rides the plain-swap set whole: the NEAR-20 compositions are the
+# existing ir.near_swap_* leaves (counted); the NEAR-35 set is new.
+LEAVES += [
+    ("ir.nd_callable_near20_notional", "ir", "near", '"callable swap" NEAR(20) notional', "spec7-near-draw-ir"),
+    ("ir.nd_callable_near35_notional", "ir", "near", '"callable swap" NEAR(35) notional', "spec7-near-draw-ir"),
+    ("ir.nd_callable_near20_designated", "ir", "near", '"callable swap" NEAR(20) designated', "spec7-near-draw-ir"),
+    ("ir.nd_callable_near35_designated", "ir", "near", '"callable swap" NEAR(35) designated', "spec7-near-draw-ir"),
+    ("ir.nd_callable_near20_fv", "ir", "near", '"callable swap" NEAR(20) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_callable_near35_fv", "ir", "near", '"callable swap" NEAR(35) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_callable_near20_outstanding", "ir", "near", '"callable swap" NEAR(20) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_callable_near35_outstanding", "ir", "near", '"callable swap" NEAR(35) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near20_notional", "ir", "near", '"callable swaps" NEAR(20) notional', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near35_notional", "ir", "near", '"callable swaps" NEAR(35) notional', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near20_designated", "ir", "near", '"callable swaps" NEAR(20) designated', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near35_designated", "ir", "near", '"callable swaps" NEAR(35) designated', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near20_fv", "ir", "near", '"callable swaps" NEAR(20) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near35_fv", "ir", "near", '"callable swaps" NEAR(35) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near20_outstanding", "ir", "near", '"callable swaps" NEAR(20) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_callables_near35_outstanding", "ir", "near", '"callable swaps" NEAR(35) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near20_notional", "ir", "near", '"constant maturity swap" NEAR(20) notional', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near35_notional", "ir", "near", '"constant maturity swap" NEAR(35) notional', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near20_designated", "ir", "near", '"constant maturity swap" NEAR(20) designated', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near35_designated", "ir", "near", '"constant maturity swap" NEAR(35) designated', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near20_fv", "ir", "near", '"constant maturity swap" NEAR(20) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near35_fv", "ir", "near", '"constant maturity swap" NEAR(35) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near20_outstanding", "ir", "near", '"constant maturity swap" NEAR(20) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_cm_near35_outstanding", "ir", "near", '"constant maturity swap" NEAR(35) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near20_notional", "ir", "near", '"constant maturity swaps" NEAR(20) notional', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near35_notional", "ir", "near", '"constant maturity swaps" NEAR(35) notional', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near20_designated", "ir", "near", '"constant maturity swaps" NEAR(20) designated', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near35_designated", "ir", "near", '"constant maturity swaps" NEAR(35) designated', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near20_fv", "ir", "near", '"constant maturity swaps" NEAR(20) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near35_fv", "ir", "near", '"constant maturity swaps" NEAR(35) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near20_outstanding", "ir", "near", '"constant maturity swaps" NEAR(20) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_cms_near35_outstanding", "ir", "near", '"constant maturity swaps" NEAR(35) outstanding', "spec7-near-draw-ir"),
+    ("ir.nd_swap_near35_notional", "ir", "near", "swap NEAR(35) notional", "spec7-near-draw-ir"),
+    ("ir.nd_swap_near35_designated", "ir", "near", "swap NEAR(35) designated", "spec7-near-draw-ir"),
+    ("ir.nd_swap_near35_fv", "ir", "near", 'swap NEAR(35) "fair value"', "spec7-near-draw-ir"),
+    ("ir.nd_swap_near35_outstanding", "ir", "near", "swap NEAR(35) outstanding", "spec7-near-draw-ir"),
+]
