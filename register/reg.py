@@ -250,9 +250,25 @@ def cmd_open_head(_):
     claimed = {(r[0], str(r[1])): r[2] for r in con.execute(
         "SELECT cik, fiscal_year, lane FROM claims").fetchall()}
     con.close()
+    deposited = set()
+    dep_dir = os.path.join(REPO, "queue", "seen-pass1", "deposits")
+    if os.path.isdir(dep_dir):
+        for name in os.listdir(dep_dir):
+            if name.endswith(".json"):
+                try:
+                    d = json.loads(open(os.path.join(dep_dir, name)).read())
+                    for e in (d if isinstance(d, list) else [d]):
+                        deposited.add((str(e["cik"]), str(e["fiscal_year"])))
+                except Exception:
+                    pass
     for cik, fy in sorted(want - reg, key=lambda k: (int(k[1]), int(k[0]))):
         cells = [r["cls"] for r in residue if (r["cik"], str(r["fy"])) == (cik, fy)]
-        tag = f"claimed by lane {claimed[(cik, fy)]}" if (cik, fy) in claimed else "OPEN"
+        if (cik, fy) in claimed:
+            tag = f"CLAIMED by lane {claimed[(cik, fy)]}"
+        elif (cik, fy) in deposited:
+            tag = "DEPOSITED, awaiting entry"
+        else:
+            tag = "OPEN"
         print(f"{cik}_{fy} ({','.join(cells)}) — {tag}")
 
 

@@ -28,7 +28,15 @@ is the cheap cure. **A claim verifies against HEAD**: pull first,
 and the claim's grep runs against the register tip, not the lane's
 local checkout — a claim made on a stale tree is a queue-integrity
 defect of the same class as no claim (coordinator ruling,
-2026-11-29, on lane 14's stale-checkout crossings). **The claim
+2026-11-29, on lane 14's stale-checkout crossings). **The check is
+two-source, both directions (coordinator disposition, 2026-11-29)**:
+claims verify against the register **and** the deposits dir at
+HEAD, and the open head is named from the register and the deposits
+dir together — a register-only head lists already-deposited filings
+as open, and a register-only claim check misses deposits standing
+unentered; the one-source check, at either seat, was the defect.
+`reg.py open-head` carries the two-source form (OPEN / CLAIMED /
+DEPOSITED, awaiting entry). **The claim
 mechanism is now the register CLI** (`register/reg.py`, landed
 2026-11-29): `reg.py check CIK FY` reads the one store at its
 canonical path, and `reg.py claim CIK FY --lane N` takes the claim
