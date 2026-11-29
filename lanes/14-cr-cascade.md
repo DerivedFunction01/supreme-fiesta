@@ -8,6 +8,10 @@ Standing rules: SPEC.md S7 (exploration pre-authorized; nothing closes by assert
 
 Pointer-only: commission, cited rules, operative rules, records of record, owed items in checkable form. No state lines — pass results, prices, and gap enumerations live in the records named below, never restated here.
 
+## Venue placement (owner directive via coordinator, 2026-11-29)
+
+This lane's venue runs place on the light or idle peers — hp-envy and opal-delta-64 in the current fleet state — and never stack a new hits/counts wave on local-main while a peer sits idle; a new Colab session joins the rotation for the continuous waves when it appears. The rule binds placements this lane makes (the pass-3 venue run included); the CR-leaf fanout collection the FAS 133 draw waits on is lane 02's wave, placed under the same directive at that seat.
+
 ## Pass-3 binding inputs (operative form)
 
 1. **Pre-133 CR is a specimen-priced cell, not a tree-priced one** (lane 03 mining, `mining/pre2001-pass1.md`). The CDS conjunction family is unvoiced in the era and the CDS phrase family near-absent; pass 3 reports pre-133 CR per specimen and quotes no tree recall for the era.
