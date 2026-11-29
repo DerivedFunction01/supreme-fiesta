@@ -1,0 +1,332 @@
+{
+ "class": "crypto",
+ "source_module": "database_filter/defs/crypto_regex.py",
+ "backing_default": "loose",
+ "note": "Every entry backing='loose' per programme rule; acct_cik_tier is acct-cik's own filing only.",
+ "context_terms": {
+  "strict": [
+   {
+    "term": "bitcoin\\s+futures?",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "crypto(?:currenc(?:y|ies))?\\s+derivatives?",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "blockchain",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "distributed\\s+ledger",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "crypto\\s+wallets?",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "coinbase",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "digital\\s+tokens?",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "stablecoins?",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "DeFi",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "NFTs?",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "smart\\s+contracts?",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   },
+   {
+    "term": "crypto(?:currenc(?:y|ies))?[- ](?:exchanges?|platforms?|markets?|rates?|mining|fees?)",
+    "acct_cik_tier": "context_strict",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_STRICT_TERMS"
+   }
+  ],
+  "soft": [
+   {
+    "term": "bitcoin\\s+futures?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "crypto(?:currenc(?:y|ies))?\\s+derivatives?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "blockchain",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "distributed\\s+ledger",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "crypto\\s+wallets?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "coinbase",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "digital\\s+tokens?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "stablecoins?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "DeFi",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "NFTs?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "smart\\s+contracts?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   },
+   {
+    "term": "crypto(?:currenc(?:y|ies))?[- ](?:exchanges?|platforms?|markets?|rates?|mining|fees?)",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_SOFT_TERMS"
+   }
+  ],
+  "risk": [
+   {
+    "term": "(?:(?:(?:lock|capp?)(?:s|ed|ing)?\\s+(?:in|the)|guard(?:s|ed|ing)?\\s+(?:against)?|counter(?:act)?(?:s|ed|ing)?|respond(?:s|ed|ing)?\\s+to|to\\s+(?:deal|cope)\\s+with|neutraliz(?:e|es|ed|ing)|stabiliz(?:e|es|ed|ing)|alleviat(?:e|es|ed|ing)|mitigat(?:e|es|ed|ing)|control(?:s|led|ling)?|minimiz(?:e|es|ed|ing)|safeguard(?:s|ed|ing)?|address(?:es|ed|ing)?|manag(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|protect(?:s|ed|ing)?|prevent(?:s|ed|ing)?|curtail(?:s|ed|ing)?|contain(?:s|ed|ing)?|hedg(?:e|es|ed|ing)|shield(?:s|ed|ing)?|defend(?:s|ed|ing)?|lessen(?:s|ed|ing)?|limit(?:s|ed|ing)?|avoid(?:s|ed|ing)?|offset(?:s|ting)?)\\s+(?:(?:(?:\\S+\\s+){0,3}(?:(?:events?|factors?|developments?|trends?|scenarios?|circumstances?|situations?|conditions?)|(?:ris|aris|declin|increas|decreas)(?:es?|ed|ing)?|(?:un)?(?:favorable|anticipated|expected|foreseen)|(?:associat|relat)(?:ed|ing|es?|ion(?:s|ships?)?)?|(?:significant|substantial|severe|considerable)|(?:consequences?|outcomes?|effects?|impacts?)|(?:in|un)stab(?:ilit(?:y|ies)|le)|(?:in|de)creas(?:e|es|ed|ing)?|susceptib(?:ilit(?:y|ies)|le)|vulnerab(?:ilit(?:y|ies)|le)|sensitiv(?:it(?:y|ies)|e)|disrupt(?:ions?|ive|ing)?|(?<!raw\\s)material(?:s)?|(?:negative|detrimental)|volatil(?:ity|e|ities)?|(?:elevated|heightened)|fluctuat(?:ions?|ing)?|(?:up|down)ward(?:s)?|expos(?:ures?|ed?|es)|uncertaint(?:y|ies)|variabilit(?:y|ies)|chang(?:e|es|ing)?|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|result(?:ed|ing)?|inflation(?:ary)?|stress(?:es|ful)?|econom(?:ic|y)|fluctuations?|transactions?|hypothetical|impact(?:s)?|effect(?:s)?|managements?|drops?\\s+in|conditions?|movements?|management|exposures?|potential|markets?|inherent|pressure|changes?|falling|values?|adverse|turmoil|shocks?|against|prices?|risks?|future|costs?|rising|from))\\s+){0,3}(?:(?:\\S+\\s+){0,3}(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH))\\s+(?:(?:(?:\\S+\\s+){0,3}(?:(?:events?|factors?|developments?|trends?|scenarios?|circumstances?|situations?|conditions?)|(?:ris|aris|declin|increas|decreas)(?:es?|ed|ing)?|(?:un)?(?:favorable|anticipated|expected|foreseen)|(?:associat|relat)(?:ed|ing|es?|ion(?:s|ships?)?)?|(?:significant|substantial|severe|considerable)|(?:consequences?|outcomes?|effects?|impacts?)|(?:in|un)stab(?:ilit(?:y|ies)|le)|(?:in|de)creas(?:e|es|ed|ing)?|susceptib(?:ilit(?:y|ies)|le)|vulnerab(?:ilit(?:y|ies)|le)|sensitiv(?:it(?:y|ies)|e)|disrupt(?:ions?|ive|ing)?|(?<!raw\\s)material(?:s)?|(?:negative|detrimental)|volatil(?:ity|e|ities)?|(?:elevated|heightened)|fluctuat(?:ions?|ing)?|(?:up|down)ward(?:s)?|expos(?:ures?|ed?|es)|uncertaint(?:y|ies)|variabilit(?:y|ies)|chang(?:e|es|ing)?|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|result(?:ed|ing)?|inflation(?:ary)?|stress(?:es|ful)?|econom(?:ic|y)|fluctuations?|transactions?|hypothetical|impact(?:s)?|effect(?:s)?|managements?|drops?\\s+in|conditions?|movements?|management|exposures?|potential|markets?|inherent|pressure|changes?|falling|values?|adverse|turmoil|shocks?|against|prices?|risks?|future|costs?|rising|from))\\s+){0,3}(?:\\S+\\s+){0,3}(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)|(?:(?:lock|capp?)(?:s|ed|ing)?\\s+(?:in|the)|guard(?:s|ed|ing)?\\s+(?:against)?|counter(?:act)?(?:s|ed|ing)?|respond(?:s|ed|ing)?\\s+to|to\\s+(?:deal|cope)\\s+with|neutraliz(?:e|es|ed|ing)|stabiliz(?:e|es|ed|ing)|alleviat(?:e|es|ed|ing)|mitigat(?:e|es|ed|ing)|control(?:s|led|ling)?|minimiz(?:e|es|ed|ing)|safeguard(?:s|ed|ing)?|address(?:es|ed|ing)?|manag(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|protect(?:s|ed|ing)?|prevent(?:s|ed|ing)?|curtail(?:s|ed|ing)?|contain(?:s|ed|ing)?|hedg(?:e|es|ed|ing)|shield(?:s|ed|ing)?|defend(?:s|ed|ing)?|lessen(?:s|ed|ing)?|limit(?:s|ed|ing)?|avoid(?:s|ed|ing)?|offset(?:s|ting)?)\\s+(?:\\S+\\s+){0,3}(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)(?:\\s+(?:\\S+\\s+){0,3}(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)))",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_RISK_TERMS"
+   }
+  ]
+ },
+ "instrument_patterns": {
+  "strict": {
+   "acct_cik_tier": "strict",
+   "backing": "loose",
+   "source": "defs.crypto_regex.build_crypto_regex()[0]",
+   "pattern_length_chars": 3095,
+   "top_level_branch_count": 2,
+   "expanded_branch_count": 2,
+   "note": "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+   "top_level_branches": [
+    {
+     "term": "(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|contracts?|forwards?|options?|collars?|futures|swaps?))",
+     "acct_cik_tier": "strict",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[0]"
+    },
+    {
+     "term": "digital\\s+asset\\s+securities?",
+     "acct_cik_tier": "strict",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[0]"
+    }
+   ],
+   "expanded_branches": [
+    {
+     "term": "(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|contracts?|forwards?|options?|collars?|futures|swaps?))",
+     "acct_cik_tier": "strict",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[0]"
+    },
+    {
+     "term": "digital\\s+asset\\s+securities?",
+     "acct_cik_tier": "strict",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[0]"
+    }
+   ],
+   "pattern_source": "\\b(?:(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|contracts?|forwards?|options?|collars?|futures|swaps?))|digital\\s+asset\\s+securities?)\\b"
+  },
+  "soft": {
+   "acct_cik_tier": "soft",
+   "backing": "loose",
+   "source": "defs.crypto_regex.build_crypto_regex()[1]",
+   "pattern_length_chars": 3095,
+   "top_level_branch_count": 2,
+   "expanded_branch_count": 2,
+   "note": "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+   "top_level_branches": [
+    {
+     "term": "(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|contracts?|forwards?|options?|collars?|futures|swaps?))",
+     "acct_cik_tier": "soft",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[1]"
+    },
+    {
+     "term": "digital\\s+asset\\s+securities?",
+     "acct_cik_tier": "soft",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[1]"
+    }
+   ],
+   "expanded_branches": [
+    {
+     "term": "(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|contracts?|forwards?|options?|collars?|futures|swaps?))",
+     "acct_cik_tier": "soft",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[1]"
+    },
+    {
+     "term": "digital\\s+asset\\s+securities?",
+     "acct_cik_tier": "soft",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[1]"
+    }
+   ],
+   "pattern_source": "\\b(?:(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|contracts?|forwards?|options?|collars?|futures|swaps?))|digital\\s+asset\\s+securities?)\\b"
+  },
+  "loose": {
+   "acct_cik_tier": "loose",
+   "backing": "loose",
+   "source": "defs.crypto_regex.build_crypto_regex()[2]",
+   "pattern_length_chars": 837,
+   "top_level_branch_count": 2,
+   "expanded_branch_count": 2,
+   "note": "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+   "top_level_branches": [
+    {
+     "term": "(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|liabilit(?:ies|y)|activit(?:ies|y)|hedg(?:es?|ing)|arrangements?|transactions?|instruments?|derivatives?|commitments?|agreements?|contracts?|positions?|swaptions?|strangles?|straddles?|holdings?|forwards?|options?|collars?|floors?|assets?|futures|swaps?|locks?|calls?|caps?|puts?)",
+     "acct_cik_tier": "loose",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[2]"
+    },
+    {
+     "term": "digital\\s+asset\\s+securities?",
+     "acct_cik_tier": "loose",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[2]"
+    }
+   ],
+   "expanded_branches": [
+    {
+     "term": "(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|liabilit(?:ies|y)|activit(?:ies|y)|hedg(?:es?|ing)|arrangements?|transactions?|instruments?|derivatives?|commitments?|agreements?|contracts?|positions?|swaptions?|strangles?|straddles?|holdings?|forwards?|options?|collars?|floors?|assets?|futures|swaps?|locks?|calls?|caps?|puts?)",
+     "acct_cik_tier": "loose",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[2]"
+    },
+    {
+     "term": "digital\\s+asset\\s+securities?",
+     "acct_cik_tier": "loose",
+     "backing": "loose",
+     "source": "defs.crypto_regex.build_crypto_regex()[2]"
+    }
+   ],
+   "pattern_source": "\\b(?:(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|liabilit(?:ies|y)|activit(?:ies|y)|hedg(?:es?|ing)|arrangements?|transactions?|instruments?|derivatives?|commitments?|agreements?|contracts?|positions?|swaptions?|strangles?|straddles?|holdings?|forwards?|options?|collars?|floors?|assets?|futures|swaps?|locks?|calls?|caps?|puts?)|digital\\s+asset\\s+securities?)\\b"
+  }
+ },
+ "named_lists": {
+  "CRYPTO_CORE_TERMS": [
+   {
+    "term": "crypto(?:currenc(?:y|ies))?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   },
+   {
+    "term": "digital\\s+assets?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   },
+   {
+    "term": "(?:virtual|digital|crypto)[- ]currenc(?:y|ies)",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   },
+   {
+    "term": "bitcoins?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   },
+   {
+    "term": "ether(?:eum)?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   },
+   {
+    "term": "BTC",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   },
+   {
+    "term": "ETH",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   },
+   {
+    "term": "stablecoins?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.crypto_regex.CRYPTO_CORE_TERMS"
+   }
+  ]
+ }
+}
