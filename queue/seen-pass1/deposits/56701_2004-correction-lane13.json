@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950134-04-014343",
+  "cik": "56701",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity derivative contract appears anywhere in the filing at whole coverage; Item 7A states the company does not engage in material market risk sensitive activities and has no market risk sensitive instruments other than its credit facility.",
+    "location": "Whole filing (vocabulary sweep); Item 7A",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit derivative text appears anywhere in the filing at whole coverage.",
+    "location": "Whole filing (vocabulary sweep)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "eq.issuer payload: the company has an agreement with its Chairman, John C. Koss, to repurchase company common stock from his estate at the executor's request in the event of his death, at 95 percent of fair market value, in an amount sufficient to provide the lesser of $2,500,000 or the estate's taxes and administrative expenses. 'As such, this arrangement is accounted for as a written put option with the fair value of the put option recorded as a derivative liability. The fair value of the option at June 30, 2004 was $125,000' (recorded on SFAS 150 adoption effective July 1, 2003). A freestanding written put over the company's own shares, derivative-classified by the filer \u2014 an issuer instrument under R-B2, on the Darden written-put line; it is not an equity-derivative contract entered by the firm, so the state is INACTIVE with the payload carried here. No other equity derivative content appears at whole coverage. CORRECTION (lane 13, 2026-11-29): state corrected INACTIVE -> ACTIVE_YE under R-B2 v3 (the classification split generalized on specimen pricing, census addendum in pricing/eq-warrant-classification-specimens.md, lane 15 verified against the filing body): the written put is a FREESTANDING own-share instrument (a separate agreement with the chairman's estate), liability-classified under SFAS 150 / ASC 480 and carried on the balance sheet as 'Derivative Liability 125,000' at June 30, 2004 \u2014 the filing itself reports a derivative position at the anchor, so the eq row grounds on it. The operative line is freestanding-vs-embedded, not warrant-vs-put: freestanding own-share instruments follow the filing's classification; embedded features in own-issued instruments stay under R-B7's carve-out. The eq.issuer payload stands as the specimen record. Darden's written puts stand on their recorded facts (no derivative-liability classification in that read); only R-B10's categorical never-an-eq-position limb is qualified.",
+    "location": "Notes (SFAS 150 adoption passage; chairman repurchase agreement note)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign currency contract appears anywhere in the filing at whole coverage; Item 7A states the company has no market risk sensitive instruments other than its commercial credit facility.",
+    "location": "Whole filing (vocabulary sweep); Item 7A",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate derivative appears anywhere in the filing at whole coverage; Item 7A states the company does not engage in material market risk sensitive activities. The filing's 'not currently a party to derivative financial instruments' sentence (SFAS 149 passage) is written of the SFAS 133 scope and sits alongside the SFAS 150 derivative liability priced on the eq row.",
+    "location": "Whole filing (vocabulary sweep); Item 7A",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2004",
+  "reader": "lane14",
+  "source": "Blind read under lane 13's verification wave on Batch 1's completed portion (SPEC batch-feed form): claimed by lane 14 via reg.py claim in the canonical store before reading (CLAIMED, no states seen); packet scratch/stream/seen47/packets-partial/56701_2004/packet.txt (accession 0000950134-04-014343) read entire \u2014 the packet carries the whole filing text (4,989 lines; derivative-vocabulary sweep plus whole reads of the accounting pronouncements, Item 7A and the repurchase agreement note). Filer: Koss Corporation; fiscal year ended June 30, 2004 (the anchor for every row). | correction-lane13: eq INACTIVE -> ACTIVE_YE under R-B2 v3 (freestanding own-share instrument carried as a derivative liability grounds eq); reader's other classes and evidence preserved verbatim",
+  "supersede": true
+ }
+]
