@@ -16,7 +16,7 @@ Operative rules and binding inputs (owner directions of 2026-11-29, recorded on 
 Records of record: pass reports `pricing/cp-enlarged-pass1.md` … `cp-enlarged-pass6.md`, `pricing/cp-extraction-pass1.md` and `pricing/cp-extraction-pass2.md` (all findings and prices live there, never restated here); conflict register `pricing/cp-conflict-register.json`; results data and scripts under `pricing/` (cp-pass*-results.json, cp-extract*-results.json, cp_pass*.py, cp_extract*.py); venue runs of record named in each report.
 
 Owed items, checkable, each with its discharging record:
-- [ ] Repack bodies for the register rows added past the pass-1 basis and reprice the standing sets on the grown base — discharged by a pass report priced on the grown base.
+- [ ] Repack bodies for the register rows added past the pass-1 basis and reprice the standing sets on the grown base — discharged by a pass report priced on the grown base. Job classification: source = local stores (bodies drawn from the held store + the register), compute-bound; failure-proofing = the lost-first-fire/reproduction form for run loss, and in-job the single-pass counting of the optimized extraction path (hoisted basis, parallel over workers).
 - [ ] Conflict resolutions priced back — discharged by a pass report that prices lane 13's returned resolutions against the deposited conflict register.
 - [ ] CP hunt-draw leaf composition (specifics × era × instrument forms) — discharged by a draw-input file deposited under `pricing/` when lane 13's draw specification names the CP hunt waves.
 - [ ] Era-stratified anchor sets priced as their own sets (designated binds FAS 133 onward) — discharged by a pass report carrying those prices.
