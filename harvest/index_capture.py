@@ -45,21 +45,34 @@ def get(url):
     raise RuntimeError(f"GET failed after retries: {url}: {last}")
 
 
-def resolve_accession(cik, match):
-    data = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
-    recent = data["filings"]["recent"]
-    cands = []
-    for i, form in enumerate(recent["form"]):
+def _scan(table, match, cands):
+    for i, form in enumerate(table["form"]):
         if form != match["form"]:
             continue
-        if "filing_date" in match and recent["filingDate"][i] != match["filing_date"]:
+        if "filing_date" in match and table["filingDate"][i] != match["filing_date"]:
             continue
-        if "report_year" in match and not recent["reportDate"][i].startswith(str(match["report_year"])):
+        if "report_year" in match and not table["reportDate"][i].startswith(str(match["report_year"])):
             continue
-        if "report_month" in match and recent["reportDate"][i][5:7] != "%02d" % match["report_month"]:
+        if "report_month" in match and table["reportDate"][i][5:7] != "%02d" % match["report_month"]:
             continue
-        cands.append({"accession": recent["accessionNumber"][i], "filing_date": recent["filingDate"][i],
-                      "report_date": recent["reportDate"][i], "primary": recent["primaryDocument"][i]})
+        cands.append({"accession": table["accessionNumber"][i], "filing_date": table["filingDate"][i],
+                      "report_date": table["reportDate"][i], "primary": table["primaryDocument"][i]})
+
+
+def resolve_accession(cik, match):
+    data = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
+    cands = []
+    _scan(data["filings"]["recent"], match, cands)
+    if not cands:
+        # filings.recent covers only the newest filings; older targets live in
+        # the additional submissions files listed under filings.files.
+        for extra in data["filings"].get("files", []):
+            if "report_year" in match:
+                if int(extra["filingTo"][:4]) < match["report_year"] or int(extra["filingFrom"][:4]) > match["report_year"] + 1:
+                    continue
+            _scan(json.loads(get(f"https://data.sec.gov/submissions/{extra['name']}")), match, cands)
+            if cands:
+                break
     print("candidates:", json.dumps(cands, indent=1), flush=True)
     assert cands, f"no filing matches {match}"
     pick = cands[0]
