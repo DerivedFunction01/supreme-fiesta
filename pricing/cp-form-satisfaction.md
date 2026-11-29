@@ -5,12 +5,12 @@ passes. Census run `derivative-cp-forms-20261129-20261129T182857Z`
 (hp-envy, exit 0), script `pricing/cp_forms.py`, over the
 213-accession register basis with packed bodies. Counts below
 are gold specimens (ACTIVE_YE + EXITED_YE filings whose body
-carries the form) and INACTIVE fires on the same basis. The
-run's results file carries per-era splits and the specimen
-accession lists per form; its readback from hp-envy is pending
-in a lagging collector at this writing and appends to
-`pricing/cp-forms-results.json` when it settles — the counts
-here are from the run's own output.
+carries the form) and INACTIVE fires on the same basis. The run's results file carries per-era splits and the
+specimen accession lists per form; it stands deposited at
+`pricing/cp-forms-results.json` (readback
+`derivative-cp-forms-readback-20261129-20261129T183545Z`,
+complete exit 0, collected under the restart reconciliation
+of 2026-11-29).
 
 ## Gold specimens per form
 

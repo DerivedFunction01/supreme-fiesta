@@ -52,3 +52,25 @@ from this pass.
 **Reconciliation line (standing form):** lane 02's acct-cik
 module-list inventory re-checked, first edition dated
 2026-11-29 (unchanged). Gaps found: none new.
+
+## Per-specific cells (appended 2026-11-29, on the readback's collection)
+
+Data: `pricing/cp-options-results.json` (run
+`derivative-cp-options-readback-20261129-20261129T180016Z`,
+complete exit 0; collected under the restart reconciliation).
+Per specific, pooled over the 213 basis (opt8 / combo;
+combo_mech where it fires): **copper** opt8 and combo
+P 1.000, tp 3; **gold** opt8 P .750, tp 3, fp 1 (the fp is
+0001580808-16-000073, ASU era) → combo and combo_mech
+P 1.000, tp 3; **corn** opt8 and combo P 1.000, tp 1;
+**wheat** opt8 and combo P 1.000, tp 1; **silver** opt8
+P 1.000, tp 1, but combo 0 — the silver specimen's option
+mention carries no hedging/derivative anchor within 20, so
+the anchored form does not spot it. **Cattle, coffee,
+soybeans/soybean, aluminum/aluminium: zero fires in every
+form** — named zero cells for the draw (the specifics list
+stands as drawn; these specifics have no register specimen
+in the options form). The group readings in the body are
+unions over accessions (a miner filing carrying both gold
+and copper options counts once), which is why the group
+combo tp (5) is below the per-specific sum.

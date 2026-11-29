@@ -122,3 +122,30 @@ repack-and-reprice) as part of the frame/stem FP stages.
 **Reconciliation line (standing form):** lane 02's acct-cik
 module-list inventory re-checked, first edition dated
 2026-11-29 (unchanged). Gaps found: none new.
+
+## Per-era cells (appended 2026-11-29, on the readback's collection)
+
+Data: `pricing/cp-nearsuffix-results.json` (run
+`derivative-cp-nearsuffix-readback-20261129-20261129T175116Z`,
+complete exit 0; collected under the restart reconciliation).
+The pooled readings split by era into one shape: **the bare
+suffix forms are a pre-2001 phenomenon.** Bare precision by
+era — instruments .652 / .108 / .156 / .206 / .027; contracts
+.643 / .091 / .161 / .200 / .027; swaps .733 / .133 / .385 /
+.400 / .000 (pre-2001 / FAS 133 / FAS 161 / offsetting / ASU).
+From FAS 133 on, the suffix mass is neighbour-class prose,
+and in the ASU era every suffixed form is at or near zero —
+no suffix form spots ASU CP at all, which is the starved
+cell's vocabulary problem stated from the suffix side.
+
+Specifics context holds its precision in the middle eras
+where the pooled number averages it away: swaps + specific
+NEAR8 is P 1.000 in pre-2001, FAS 133, FAS 161 and offsetting
+alike (R .178 / .250 / .800 / .143); instruments + specific
+NEAR20 in FAS 161 is P 1.000 / R 1.000 (tp 5, fp 0) and
+instruments + specific NEAR8 the same. Contracts + specific
+forms hold .43–.74 precision pre-2013 and also die in ASU
+(tp 0). The era law for the matrix: context rescues the
+suffixes exactly in the eras where designated-hedge prose
+names the specific commodity next to the instrument; the ASU
+era's CP users write neither form.
