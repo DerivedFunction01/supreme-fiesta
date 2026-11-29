@@ -1,0 +1,8374 @@
+{
+ "bases": {
+  "A-fx": {
+   "units": 69,
+   "target": "ACTIVE_YE",
+   "target_units": 28
+  },
+  "A-cp": {
+   "units": 70,
+   "target": "ACTIVE_YE",
+   "target_units": 41
+  },
+  "B-ir": {
+   "units": 68,
+   "target": "INACTIVE",
+   "target_units": 40
+  },
+  "B-fx": {
+   "units": 69,
+   "target": "INACTIVE",
+   "target_units": 41
+  },
+  "B-cp": {
+   "units": 70,
+   "target": "INACTIVE",
+   "target_units": 27
+  },
+  "B-cr": {
+   "units": 69,
+   "target": "INACTIVE",
+   "target_units": 64
+  },
+  "B-eq": {
+   "units": 69,
+   "target": "INACTIVE",
+   "target_units": 58
+  }
+ },
+ "form": "pass 2 gold legs; shared pricing per mining/extraction-bakeoff-plan.md",
+ "ranking": {
+  "A-fx": {
+   "basis": "A-fx",
+   "methods": {
+    "l1_logreg": {
+     "top_terms": [
+      {
+       "term": "future",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "years",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "assets",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "under the",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "statements",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "certain",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "employees",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "fair",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "cash",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "total",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "purchase",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "time",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "including",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "accounting",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 35,
+        "precision": 0.4,
+        "recall_share": 1.0
+       },
+       "survives": false
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 32,
+        "precision": 0.406,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 30,
+        "precision": 0.433,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 29,
+        "precision": 0.448,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 28,
+        "precision": 0.429,
+        "recall_share": 0.857
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per",
+       "price": {
+        "firings": 28,
+        "precision": 0.464,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 29,
+        "precision": 0.448,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "market value",
+       "price": {
+        "firings": 30,
+        "precision": 0.433,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "date of grant",
+       "price": {
+        "firings": 29,
+        "precision": 0.448,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per share",
+       "price": {
+        "firings": 28,
+        "precision": 0.464,
+        "recall_share": 0.929
+       },
+       "survives": false
+      }
+     ]
+    },
+    "complement_nb": {
+     "top_terms": [
+      {
+       "term": "currency",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "the corporation",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "foreign currency",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "foreign exchange",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "foreign",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "of the corporation",
+       "rank": 6,
+       "ngram": 3
+      },
+      {
+       "term": "currency exchange",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "exchange rate",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "and currency",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "exchange contracts",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "dollars in",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "dollar",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "foreign currency exchange",
+       "rank": 13,
+       "ngram": 3
+      },
+      {
+       "term": "credit risk",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "forward contracts",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "exchange rates",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "in foreign",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "currencies",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "and interest rate",
+       "rank": 19,
+       "ngram": 3
+      },
+      {
+       "term": "u",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "u s",
+       "rank": 21,
+       "ngram": 2
+      },
+      {
+       "term": "currency exchange rates",
+       "rank": 22,
+       "ngram": 3
+      },
+      {
+       "term": "portfolio",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "notional",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "libor",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "currency exchange",
+       "price": {
+        "firings": 10,
+        "precision": 0.9,
+        "recall_share": 0.643
+       },
+       "survives": true
+      },
+      {
+       "term": "exchange rate",
+       "price": {
+        "firings": 8,
+        "precision": 1.0,
+        "recall_share": 0.571
+       },
+       "survives": true
+      },
+      {
+       "term": "exchange contracts",
+       "price": {
+        "firings": 6,
+        "precision": 1.0,
+        "recall_share": 0.429
+       },
+       "survives": true
+      },
+      {
+       "term": "foreign currency exchange",
+       "price": {
+        "firings": 6,
+        "precision": 1.0,
+        "recall_share": 0.429
+       },
+       "survives": true
+      },
+      {
+       "term": "forward contracts",
+       "price": {
+        "firings": 12,
+        "precision": 0.917,
+        "recall_share": 0.786
+       },
+       "survives": true
+      },
+      {
+       "term": "exchange rates",
+       "price": {
+        "firings": 14,
+        "precision": 0.929,
+        "recall_share": 0.929
+       },
+       "survives": true
+      },
+      {
+       "term": "u s",
+       "price": {
+        "firings": 20,
+        "precision": 0.65,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "currency exchange rates",
+       "price": {
+        "firings": 8,
+        "precision": 0.875,
+        "recall_share": 0.5
+       },
+       "survives": true
+      },
+      {
+       "term": "credit exposure",
+       "price": {
+        "firings": 5,
+        "precision": 1.0,
+        "recall_share": 0.357
+       },
+       "survives": true
+      },
+      {
+       "term": "option contracts",
+       "price": {
+        "firings": 12,
+        "precision": 0.75,
+        "recall_share": 0.643
+       },
+       "survives": false
+      }
+     ]
+    },
+    "chi2": {
+     "top_terms": [
+      {
+       "term": "currency",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "the corporation",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "foreign exchange",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "currency exchange",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "of the corporation",
+       "rank": 5,
+       "ngram": 3
+      },
+      {
+       "term": "exchange rate",
+       "rank": 6,
+       "ngram": 2
+      },
+      {
+       "term": "and currency",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "foreign currency",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "dollars in",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "foreign",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "exchange contracts",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "and interest rate",
+       "rank": 12,
+       "ngram": 3
+      },
+      {
+       "term": "foreign currency exchange",
+       "rank": 13,
+       "ngram": 3
+      },
+      {
+       "term": "credit risk",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "in foreign",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "credit exposure",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "dollar",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "forward foreign",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "currency and",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "fuel",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "currency exchange rates",
+       "rank": 21,
+       "ngram": 3
+      },
+      {
+       "term": "currencies",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "unrealized loss",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "portfolio",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "denominated",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "currency exchange",
+       "price": {
+        "firings": 10,
+        "precision": 0.9,
+        "recall_share": 0.643
+       },
+       "survives": true
+      },
+      {
+       "term": "exchange rate",
+       "price": {
+        "firings": 8,
+        "precision": 1.0,
+        "recall_share": 0.571
+       },
+       "survives": true
+      },
+      {
+       "term": "exchange contracts",
+       "price": {
+        "firings": 6,
+        "precision": 1.0,
+        "recall_share": 0.429
+       },
+       "survives": true
+      },
+      {
+       "term": "foreign currency exchange",
+       "price": {
+        "firings": 6,
+        "precision": 1.0,
+        "recall_share": 0.429
+       },
+       "survives": true
+      },
+      {
+       "term": "credit exposure",
+       "price": {
+        "firings": 5,
+        "precision": 1.0,
+        "recall_share": 0.357
+       },
+       "survives": true
+      },
+      {
+       "term": "forward foreign",
+       "price": {
+        "firings": 5,
+        "precision": 1.0,
+        "recall_share": 0.357
+       },
+       "survives": true
+      },
+      {
+       "term": "currency exchange rates",
+       "price": {
+        "firings": 8,
+        "precision": 0.875,
+        "recall_share": 0.5
+       },
+       "survives": true
+      },
+      {
+       "term": "unrealized loss",
+       "price": {
+        "firings": 6,
+        "precision": 0.833,
+        "recall_share": 0.357
+       },
+       "survives": true
+      },
+      {
+       "term": "currency contracts",
+       "price": {
+        "firings": 4,
+        "precision": 1.0,
+        "recall_share": 0.286
+       },
+       "survives": true
+      },
+      {
+       "term": "exchange rates",
+       "price": {
+        "firings": 14,
+        "precision": 0.929,
+        "recall_share": 0.929
+       },
+       "survives": true
+      }
+     ]
+    },
+    "mutual_info": {
+     "top_terms": [
+      {
+       "term": "currency",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "foreign",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "exchange rate",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "currencies",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "foreign currency",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "exchange rates",
+       "rank": 6,
+       "ngram": 2
+      },
+      {
+       "term": "and currency",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "other liabilities",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "ranging",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "weighted average exercise",
+       "rank": 10,
+       "ngram": 3
+      },
+      {
+       "term": "transactions and",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "foreign currencies",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "u",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "u s",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "exchange and",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "and option",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "unrealized gain on",
+       "rank": 17,
+       "ngram": 3
+      },
+      {
+       "term": "relating to",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "in foreign",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "floating rate",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "number exercise",
+       "rank": 21,
+       "ngram": 2
+      },
+      {
+       "term": "dollars in",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "income tax",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "values are",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "dollar",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "exchange rate",
+       "price": {
+        "firings": 8,
+        "precision": 1.0,
+        "recall_share": 0.571
+       },
+       "survives": true
+      },
+      {
+       "term": "exchange rates",
+       "price": {
+        "firings": 14,
+        "precision": 0.929,
+        "recall_share": 0.929
+       },
+       "survives": true
+      },
+      {
+       "term": "other liabilities",
+       "price": {
+        "firings": 11,
+        "precision": 0.818,
+        "recall_share": 0.643
+       },
+       "survives": true
+      },
+      {
+       "term": "weighted average exercise",
+       "price": {
+        "firings": 5,
+        "precision": 0.4,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "foreign currencies",
+       "price": {
+        "firings": 8,
+        "precision": 1.0,
+        "recall_share": 0.571
+       },
+       "survives": true
+      },
+      {
+       "term": "u s",
+       "price": {
+        "firings": 20,
+        "precision": 0.65,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "floating rate",
+       "price": {
+        "firings": 14,
+        "precision": 0.786,
+        "recall_share": 0.786
+       },
+       "survives": false
+      },
+      {
+       "term": "number exercise",
+       "price": {
+        "firings": 4,
+        "precision": 1.0,
+        "recall_share": 0.286
+       },
+       "survives": true
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 29,
+        "precision": 0.448,
+        "recall_share": 0.929
+       },
+       "survives": false
+      },
+      {
+       "term": "litigation reform act",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.071
+       },
+       "survives": false
+      }
+     ]
+    }
+   }
+  },
+  "A-cp": {
+   "basis": "A-cp",
+   "methods": {
+    "l1_logreg": {
+     "top_terms": [
+      {
+       "term": "future",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "years",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "assets",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "under the",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "statements",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "certain",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "employees",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "fair",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "cash",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "total",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "purchase",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "time",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "including",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "accounting",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 35,
+        "precision": 0.571,
+        "recall_share": 0.952
+       },
+       "survives": false
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 35,
+        "precision": 0.6,
+        "recall_share": 1.0
+       },
+       "survives": false
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 34,
+        "precision": 0.588,
+        "recall_share": 0.952
+       },
+       "survives": false
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 31,
+        "precision": 0.581,
+        "recall_share": 0.857
+       },
+       "survives": false
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 33,
+        "precision": 0.606,
+        "recall_share": 0.952
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per",
+       "price": {
+        "firings": 33,
+        "precision": 0.606,
+        "recall_share": 0.952
+       },
+       "survives": false
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 29,
+        "precision": 0.586,
+        "recall_share": 0.81
+       },
+       "survives": false
+      },
+      {
+       "term": "market value",
+       "price": {
+        "firings": 32,
+        "precision": 0.594,
+        "recall_share": 0.905
+       },
+       "survives": false
+      },
+      {
+       "term": "date of grant",
+       "price": {
+        "firings": 32,
+        "precision": 0.594,
+        "recall_share": 0.905
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per share",
+       "price": {
+        "firings": 33,
+        "precision": 0.606,
+        "recall_share": 0.952
+       },
+       "survives": false
+      }
+     ]
+    },
+    "complement_nb": {
+     "top_terms": [
+      {
+       "term": "commodity",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "futures",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "currency",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "by reference to",
+       "rank": 4,
+       "ngram": 3
+      },
+      {
+       "term": "reference to",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "commodities",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "uses",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "incorporated by",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "swap",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "underlying",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "commodity price",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "and commodity",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "incorporated by reference",
+       "rank": 13,
+       "ngram": 3
+      },
+      {
+       "term": "the price",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "commodity futures",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "foreign",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "foreign currency",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "futures contracts",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "by reference",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "derivative financial instruments",
+       "rank": 20,
+       "ngram": 3
+      },
+      {
+       "term": "trading",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "incorporated",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "margins",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "price risk",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "are deferred",
+       "rank": 25,
+       "ngram": 2
+      }
+     ],
+     "candidates": [
+      {
+       "term": "commodity price",
+       "price": {
+        "firings": 8,
+        "precision": 0.875,
+        "recall_share": 0.333
+       },
+       "survives": true
+      },
+      {
+       "term": "incorporated by reference",
+       "price": {
+        "firings": 17,
+        "precision": 0.765,
+        "recall_share": 0.619
+       },
+       "survives": false
+      },
+      {
+       "term": "futures contracts",
+       "price": {
+        "firings": 18,
+        "precision": 0.833,
+        "recall_share": 0.714
+       },
+       "survives": true
+      },
+      {
+       "term": "price risk",
+       "price": {
+        "firings": 8,
+        "precision": 1.0,
+        "recall_share": 0.381
+       },
+       "survives": true
+      },
+      {
+       "term": "forward contracts",
+       "price": {
+        "firings": 11,
+        "precision": 0.909,
+        "recall_share": 0.476
+       },
+       "survives": true
+      },
+      {
+       "term": "market prices",
+       "price": {
+        "firings": 20,
+        "precision": 0.8,
+        "recall_share": 0.762
+       },
+       "survives": true
+      },
+      {
+       "term": "company uses",
+       "price": {
+        "firings": 3,
+        "precision": 1.0,
+        "recall_share": 0.143
+       },
+       "survives": true
+      },
+      {
+       "term": "reference to exhibit",
+       "price": {
+        "firings": 6,
+        "precision": 1.0,
+        "recall_share": 0.286
+       },
+       "survives": true
+      },
+      {
+       "term": "derivative financial",
+       "price": {
+        "firings": 20,
+        "precision": 0.7,
+        "recall_share": 0.667
+       },
+       "survives": false
+      },
+      {
+       "term": "estimated fair",
+       "price": {
+        "firings": 12,
+        "precision": 0.917,
+        "recall_share": 0.524
+       },
+       "survives": true
+      }
+     ]
+    },
+    "chi2": {
+     "top_terms": [
+      {
+       "term": "employer",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "commodity",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "identification",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "futures",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "commodity price",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "texas",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "and incorporated herein",
+       "rank": 7,
+       "ngram": 3
+      },
+      {
+       "term": "incorporated by",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "sec",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "filed with the",
+       "rank": 10,
+       "ngram": 3
+      },
+      {
+       "term": "futures contracts",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "by reference to",
+       "rank": 12,
+       "ngram": 3
+      },
+      {
+       "term": "working capital",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "margins",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "price risk",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "and commodity",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "market prices",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "incorporated by reference",
+       "rank": 18,
+       "ngram": 3
+      },
+      {
+       "term": "purchase agreement",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "rate is",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "commodities",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "calculations",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "and incorporated",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "a participant",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "required in",
+       "rank": 25,
+       "ngram": 2
+      }
+     ],
+     "candidates": [
+      {
+       "term": "commodity price",
+       "price": {
+        "firings": 8,
+        "precision": 0.875,
+        "recall_share": 0.333
+       },
+       "survives": true
+      },
+      {
+       "term": "futures contracts",
+       "price": {
+        "firings": 18,
+        "precision": 0.833,
+        "recall_share": 0.714
+       },
+       "survives": true
+      },
+      {
+       "term": "working capital",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.048
+       },
+       "survives": false
+      },
+      {
+       "term": "price risk",
+       "price": {
+        "firings": 8,
+        "precision": 1.0,
+        "recall_share": 0.381
+       },
+       "survives": true
+      },
+      {
+       "term": "market prices",
+       "price": {
+        "firings": 20,
+        "precision": 0.8,
+        "recall_share": 0.762
+       },
+       "survives": true
+      },
+      {
+       "term": "incorporated by reference",
+       "price": {
+        "firings": 17,
+        "precision": 0.765,
+        "recall_share": 0.619
+       },
+       "survives": false
+      },
+      {
+       "term": "purchase agreement",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.286
+       },
+       "survives": false
+      },
+      {
+       "term": "uses derivative",
+       "price": {
+        "firings": 4,
+        "precision": 0.75,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "recognized in income",
+       "price": {
+        "firings": 14,
+        "precision": 0.929,
+        "recall_share": 0.619
+       },
+       "survives": true
+      },
+      {
+       "term": "estimated fair",
+       "price": {
+        "firings": 12,
+        "precision": 0.917,
+        "recall_share": 0.524
+       },
+       "survives": true
+      }
+     ]
+    },
+    "mutual_info": {
+     "top_terms": [
+      {
+       "term": "in income",
+       "rank": 1,
+       "ngram": 2
+      },
+      {
+       "term": "under the",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "plans for",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "such other",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "domestic and",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "vote",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "underlying",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "before income taxes",
+       "rank": 8,
+       "ngram": 3
+      },
+      {
+       "term": "commodity price",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "the securities",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "course of",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "agreements",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "company adopted the",
+       "rank": 13,
+       "ngram": 3
+      },
+      {
+       "term": "plan at",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "instruments and hedging",
+       "rank": 15,
+       "ngram": 3
+      },
+      {
+       "term": "commodity",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "of the state",
+       "rank": 17,
+       "ngram": 3
+      },
+      {
+       "term": "the table",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "uses",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "to comply with",
+       "rank": 20,
+       "ngram": 3
+      },
+      {
+       "term": "incorporated by",
+       "rank": 21,
+       "ngram": 2
+      },
+      {
+       "term": "the price",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "reform act",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "market risks",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "according",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "before income taxes",
+       "price": {
+        "firings": 13,
+        "precision": 0.615,
+        "recall_share": 0.381
+       },
+       "survives": false
+      },
+      {
+       "term": "commodity price",
+       "price": {
+        "firings": 8,
+        "precision": 0.875,
+        "recall_share": 0.333
+       },
+       "survives": true
+      },
+      {
+       "term": "instruments and hedging",
+       "price": {
+        "firings": 20,
+        "precision": 0.5,
+        "recall_share": 0.476
+       },
+       "survives": false
+      },
+      {
+       "term": "reform act",
+       "price": {
+        "firings": 7,
+        "precision": 0.429,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "market risks",
+       "price": {
+        "firings": 15,
+        "precision": 0.867,
+        "recall_share": 0.619
+       },
+       "survives": true
+      },
+      {
+       "term": "options have",
+       "price": {
+        "firings": 5,
+        "precision": 0.4,
+        "recall_share": 0.095
+       },
+       "survives": false
+      },
+      {
+       "term": "addition the company",
+       "price": {
+        "firings": 8,
+        "precision": 0.625,
+        "recall_share": 0.238
+       },
+       "survives": false
+      },
+      {
+       "term": "option grant",
+       "price": {
+        "firings": 4,
+        "precision": 1.0,
+        "recall_share": 0.19
+       },
+       "survives": true
+      },
+      {
+       "term": "share respectively",
+       "price": {
+        "firings": 10,
+        "precision": 0.9,
+        "recall_share": 0.429
+       },
+       "survives": true
+      },
+      {
+       "term": "pension plans",
+       "price": {
+        "firings": 8,
+        "precision": 0.25,
+        "recall_share": 0.095
+       },
+       "survives": false
+      }
+     ]
+    }
+   }
+  },
+  "B-ir": {
+   "basis": "B-ir",
+   "methods": {
+    "l1_logreg": {
+     "top_terms": [
+      {
+       "term": "future",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "years",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "assets",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "under the",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "statements",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "certain",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "employees",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "fair",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "cash",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "total",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "purchase",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "time",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "including",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "accounting",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 33,
+        "precision": 0.576,
+        "recall_share": 0.95
+       },
+       "survives": false
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 33,
+        "precision": 0.576,
+        "recall_share": 0.95
+       },
+       "survives": false
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 32,
+        "precision": 0.562,
+        "recall_share": 0.9
+       },
+       "survives": false
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 28,
+        "precision": 0.571,
+        "recall_share": 0.8
+       },
+       "survives": false
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 31,
+        "precision": 0.548,
+        "recall_share": 0.85
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per",
+       "price": {
+        "firings": 31,
+        "precision": 0.581,
+        "recall_share": 0.9
+       },
+       "survives": false
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 26,
+        "precision": 0.462,
+        "recall_share": 0.6
+       },
+       "survives": false
+      },
+      {
+       "term": "market value",
+       "price": {
+        "firings": 27,
+        "precision": 0.556,
+        "recall_share": 0.75
+       },
+       "survives": false
+      },
+      {
+       "term": "date of grant",
+       "price": {
+        "firings": 30,
+        "precision": 0.567,
+        "recall_share": 0.85
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per share",
+       "price": {
+        "firings": 30,
+        "precision": 0.567,
+        "recall_share": 0.85
+       },
+       "survives": false
+      }
+     ]
+    },
+    "complement_nb": {
+     "top_terms": [
+      {
+       "term": "status",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "the company",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "the company's",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "partnership",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "outstanding common",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "dividends on",
+       "rank": 6,
+       "ngram": 2
+      },
+      {
+       "term": "future the company",
+       "rank": 7,
+       "ngram": 3
+      },
+      {
+       "term": "in the foreseeable",
+       "rank": 8,
+       "ngram": 3
+      },
+      {
+       "term": "company's",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "exercise of stock",
+       "rank": 10,
+       "ngram": 3
+      },
+      {
+       "term": "rate is",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "company has not",
+       "rank": 12,
+       "ngram": 3
+      },
+      {
+       "term": "on february",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "company",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "the preferred stock",
+       "rank": 15,
+       "ngram": 3
+      },
+      {
+       "term": "expenditures",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "company believes",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "the company believes",
+       "rank": 18,
+       "ngram": 3
+      },
+      {
+       "term": "and the company",
+       "rank": 19,
+       "ngram": 3
+      },
+      {
+       "term": "name",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "availability",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "june and",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "actuarial",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "working capital",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "for options",
+       "rank": 25,
+       "ngram": 2
+      }
+     ],
+     "candidates": [
+      {
+       "term": "outstanding common",
+       "price": {
+        "firings": 5,
+        "precision": 0.6,
+        "recall_share": 0.15
+       },
+       "survives": false
+      },
+      {
+       "term": "future the company",
+       "price": {
+        "firings": 3,
+        "precision": 0.333,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "exercise of stock",
+       "price": {
+        "firings": 12,
+        "precision": 0.667,
+        "recall_share": 0.4
+       },
+       "survives": false
+      },
+      {
+       "term": "company believes",
+       "price": {
+        "firings": 12,
+        "precision": 0.667,
+        "recall_share": 0.4
+       },
+       "survives": false
+      },
+      {
+       "term": "working capital",
+       "price": {
+        "firings": 7,
+        "precision": 0.714,
+        "recall_share": 0.25
+       },
+       "survives": false
+      },
+      {
+       "term": "company's common stock",
+       "price": {
+        "firings": 15,
+        "precision": 0.867,
+        "recall_share": 0.65
+       },
+       "survives": true
+      },
+      {
+       "term": "company's common",
+       "price": {
+        "firings": 17,
+        "precision": 0.882,
+        "recall_share": 0.75
+       },
+       "survives": true
+      },
+      {
+       "term": "company does",
+       "price": {
+        "firings": 13,
+        "precision": 0.615,
+        "recall_share": 0.4
+       },
+       "survives": false
+      },
+      {
+       "term": "income loss",
+       "price": {
+        "firings": 10,
+        "precision": 0.8,
+        "recall_share": 0.4
+       },
+       "survives": true
+      },
+      {
+       "term": "company has",
+       "price": {
+        "firings": 27,
+        "precision": 0.63,
+        "recall_share": 0.85
+       },
+       "survives": false
+      }
+     ]
+    },
+    "chi2": {
+     "top_terms": [
+      {
+       "term": "swaps",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "notional",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "swaps and",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "forward contracts",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "rate swaps",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "interest rate swaps",
+       "rank": 6,
+       "ngram": 3
+      },
+      {
+       "term": "non-u",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "non-u s",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "floating",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "foreign exchange",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "movements",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "in foreign",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "the notional",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "swaps are",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "interest rate and",
+       "rank": 15,
+       "ngram": 3
+      },
+      {
+       "term": "currency swaps",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "swap",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "fair values",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "and currency",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "rate swap",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "manages",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "notional amounts",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "currency exchange rates",
+       "rank": 23,
+       "ngram": 3
+      },
+      {
+       "term": "currency",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "interest rate swap",
+       "rank": 25,
+       "ngram": 3
+      }
+     ],
+     "candidates": [
+      {
+       "term": "forward contracts",
+       "price": {
+        "firings": 8,
+        "precision": 0.25,
+        "recall_share": 0.1
+       },
+       "survives": false
+      },
+      {
+       "term": "rate swaps",
+       "price": {
+        "firings": 11,
+        "precision": 0.091,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "non-u s",
+       "price": {
+        "firings": 2,
+        "precision": 0.5,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "fair values",
+       "price": {
+        "firings": 11,
+        "precision": 0.273,
+        "recall_share": 0.15
+       },
+       "survives": false
+      },
+      {
+       "term": "rate swap",
+       "price": {
+        "firings": 13,
+        "precision": 0.077,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "notional amounts",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "currency exchange rates",
+       "price": {
+        "firings": 7,
+        "precision": 0.143,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "currency exchange",
+       "price": {
+        "firings": 8,
+        "precision": 0.125,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "floating rate",
+       "price": {
+        "firings": 12,
+        "precision": 0.167,
+        "recall_share": 0.1
+       },
+       "survives": false
+      },
+      {
+       "term": "notional principal",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.05
+       },
+       "survives": false
+      }
+     ]
+    },
+    "mutual_info": {
+     "top_terms": [
+      {
+       "term": "movements",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "rate swap",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "floating",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "floating rate",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "interest rate swap",
+       "rank": 5,
+       "ngram": 3
+      },
+      {
+       "term": "swap",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "notional",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "carried",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "swaps",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "committed to",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "carrying fair",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "underlying",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "interest rate swaps",
+       "rank": 13,
+       "ngram": 3
+      },
+      {
+       "term": "rate swaps",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "swaps are",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "movements in",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "recognized in income",
+       "rank": 17,
+       "ngram": 3
+      },
+      {
+       "term": "to meet",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "in foreign",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "transactions",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "products",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "types of",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "future",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "were million",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "values",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "rate swap",
+       "price": {
+        "firings": 13,
+        "precision": 0.077,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "floating rate",
+       "price": {
+        "firings": 12,
+        "precision": 0.167,
+        "recall_share": 0.1
+       },
+       "survives": false
+      },
+      {
+       "term": "carrying fair",
+       "price": {
+        "firings": 7,
+        "precision": 0.429,
+        "recall_share": 0.15
+       },
+       "survives": false
+      },
+      {
+       "term": "rate swaps",
+       "price": {
+        "firings": 11,
+        "precision": 0.091,
+        "recall_share": 0.05
+       },
+       "survives": false
+      },
+      {
+       "term": "recognized in income",
+       "price": {
+        "firings": 13,
+        "precision": 0.385,
+        "recall_share": 0.25
+       },
+       "survives": false
+      },
+      {
+       "term": "about stock",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.15
+       },
+       "survives": false
+      },
+      {
+       "term": "exchange rates",
+       "price": {
+        "firings": 14,
+        "precision": 0.286,
+        "recall_share": 0.2
+       },
+       "survives": false
+      },
+      {
+       "term": "outstanding options exercisable",
+       "price": {
+        "firings": 8,
+        "precision": 0.375,
+        "recall_share": 0.15
+       },
+       "survives": false
+      },
+      {
+       "term": "deemed appropriate",
+       "price": {
+        "firings": 4,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "financial instruments",
+       "price": {
+        "firings": 25,
+        "precision": 0.52,
+        "recall_share": 0.65
+       },
+       "survives": false
+      }
+     ]
+    }
+   }
+  },
+  "B-fx": {
+   "basis": "B-fx",
+   "methods": {
+    "l1_logreg": {
+     "top_terms": [
+      {
+       "term": "future",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "years",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "assets",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "under the",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "statements",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "certain",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "employees",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "fair",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "cash",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "total",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "purchase",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "time",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "including",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "accounting",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 35,
+        "precision": 0.6,
+        "recall_share": 1.0
+       },
+       "survives": false
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 34,
+        "precision": 0.588,
+        "recall_share": 0.952
+       },
+       "survives": false
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 33,
+        "precision": 0.576,
+        "recall_share": 0.905
+       },
+       "survives": false
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 31,
+        "precision": 0.613,
+        "recall_share": 0.905
+       },
+       "survives": false
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 32,
+        "precision": 0.562,
+        "recall_share": 0.857
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per",
+       "price": {
+        "firings": 31,
+        "precision": 0.581,
+        "recall_share": 0.857
+       },
+       "survives": false
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 28,
+        "precision": 0.5,
+        "recall_share": 0.667
+       },
+       "survives": false
+      },
+      {
+       "term": "market value",
+       "price": {
+        "firings": 30,
+        "precision": 0.567,
+        "recall_share": 0.81
+       },
+       "survives": false
+      },
+      {
+       "term": "date of grant",
+       "price": {
+        "firings": 32,
+        "precision": 0.562,
+        "recall_share": 0.857
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per share",
+       "price": {
+        "firings": 30,
+        "precision": 0.567,
+        "recall_share": 0.81
+       },
+       "survives": false
+      }
+     ]
+    },
+    "complement_nb": {
+     "top_terms": [
+      {
+       "term": "gas",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "management believes",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "natural gas",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "the company",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "expenditures",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "storage",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "the preferred stock",
+       "rank": 7,
+       "ngram": 3
+      },
+      {
+       "term": "energy",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "fuel",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "availability",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "utility",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "rental",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "actuarial",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "company",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "state",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "natural",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "rental expense",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "quantities",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "the company's",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "assurance",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "capacity",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "transportation",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "the shares",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "dividends on",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "in the foreseeable",
+       "rank": 25,
+       "ngram": 3
+      }
+     ],
+     "candidates": [
+      {
+       "term": "management believes",
+       "price": {
+        "firings": 6,
+        "precision": 0.667,
+        "recall_share": 0.19
+       },
+       "survives": false
+      },
+      {
+       "term": "natural gas",
+       "price": {
+        "firings": 14,
+        "precision": 0.643,
+        "recall_share": 0.429
+       },
+       "survives": false
+      },
+      {
+       "term": "rental expense",
+       "price": {
+        "firings": 4,
+        "precision": 1.0,
+        "recall_share": 0.19
+       },
+       "survives": true
+      },
+      {
+       "term": "future compensation",
+       "price": {
+        "firings": 6,
+        "precision": 1.0,
+        "recall_share": 0.286
+       },
+       "survives": true
+      },
+      {
+       "term": "option price",
+       "price": {
+        "firings": 15,
+        "precision": 0.733,
+        "recall_share": 0.524
+       },
+       "survives": false
+      },
+      {
+       "term": "discount rate",
+       "price": {
+        "firings": 8,
+        "precision": 0.875,
+        "recall_share": 0.333
+       },
+       "survives": true
+      },
+      {
+       "term": "exercise of stock",
+       "price": {
+        "firings": 11,
+        "precision": 0.727,
+        "recall_share": 0.381
+       },
+       "survives": false
+      },
+      {
+       "term": "company believes",
+       "price": {
+        "firings": 9,
+        "precision": 0.778,
+        "recall_share": 0.333
+       },
+       "survives": false
+      },
+      {
+       "term": "fixed price",
+       "price": {
+        "firings": 5,
+        "precision": 0.8,
+        "recall_share": 0.19
+       },
+       "survives": true
+      },
+      {
+       "term": "actual results",
+       "price": {
+        "firings": 20,
+        "precision": 0.65,
+        "recall_share": 0.619
+       },
+       "survives": false
+      }
+     ]
+    },
+    "chi2": {
+     "top_terms": [
+      {
+       "term": "currency",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "foreign exchange",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "foreign currency",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "and currency",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "currencies",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "foreign",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "dollar",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "forward contracts",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "u s",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "foreign currency exchange",
+       "rank": 10,
+       "ngram": 3
+      },
+      {
+       "term": "exchange contracts",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "exchange rates",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "european",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "and foreign",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "u",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "s dollar",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "u s dollar",
+       "rank": 17,
+       "ngram": 3
+      },
+      {
+       "term": "non-u",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "non-u s",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "currency exchange",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "in foreign",
+       "rank": 21,
+       "ngram": 2
+      },
+      {
+       "term": "international",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "denominated",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "to financial statements",
+       "rank": 24,
+       "ngram": 3
+      },
+      {
+       "term": "currency swaps",
+       "rank": 25,
+       "ngram": 2
+      }
+     ],
+     "candidates": [
+      {
+       "term": "forward contracts",
+       "price": {
+        "firings": 13,
+        "precision": 0.154,
+        "recall_share": 0.095
+       },
+       "survives": false
+      },
+      {
+       "term": "u s",
+       "price": {
+        "firings": 23,
+        "precision": 0.478,
+        "recall_share": 0.524
+       },
+       "survives": false
+      },
+      {
+       "term": "foreign currency exchange",
+       "price": {
+        "firings": 7,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "exchange contracts",
+       "price": {
+        "firings": 6,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "exchange rates",
+       "price": {
+        "firings": 14,
+        "precision": 0.071,
+        "recall_share": 0.048
+       },
+       "survives": false
+      },
+      {
+       "term": "s dollar",
+       "price": {
+        "firings": 11,
+        "precision": 0.273,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "u s dollar",
+       "price": {
+        "firings": 11,
+        "precision": 0.273,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "non-u s",
+       "price": {
+        "firings": 4,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "currency exchange",
+       "price": {
+        "firings": 11,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "credit exposure",
+       "price": {
+        "firings": 5,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      }
+     ]
+    },
+    "mutual_info": {
+     "top_terms": [
+      {
+       "term": "exchange",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "foreign",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "currency",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "transactions",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "s dollar",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "u s dollar",
+       "rank": 6,
+       "ngram": 3
+      },
+      {
+       "term": "u",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "swaps and",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "u s",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "foreign currency",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "s",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "exchange rates",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "currencies",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "foreign exchange",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "dollar",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "transactions and",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "and losses",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "the unrealized",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "years",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "carried",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "and foreign",
+       "rank": 21,
+       "ngram": 2
+      },
+      {
+       "term": "future compensation",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "within",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "through the use",
+       "rank": 24,
+       "ngram": 3
+      },
+      {
+       "term": "translation",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "s dollar",
+       "price": {
+        "firings": 11,
+        "precision": 0.273,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "u s dollar",
+       "price": {
+        "firings": 11,
+        "precision": 0.273,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "u s",
+       "price": {
+        "firings": 23,
+        "precision": 0.478,
+        "recall_share": 0.524
+       },
+       "survives": false
+      },
+      {
+       "term": "exchange rates",
+       "price": {
+        "firings": 14,
+        "precision": 0.071,
+        "recall_share": 0.048
+       },
+       "survives": false
+      },
+      {
+       "term": "future compensation",
+       "price": {
+        "firings": 6,
+        "precision": 1.0,
+        "recall_share": 0.286
+       },
+       "survives": true
+      },
+      {
+       "term": "through the use",
+       "price": {
+        "firings": 8,
+        "precision": 0.125,
+        "recall_share": 0.048
+       },
+       "survives": false
+      },
+      {
+       "term": "increase in future",
+       "price": {
+        "firings": 5,
+        "precision": 0.6,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "quoted market",
+       "price": {
+        "firings": 9,
+        "precision": 0.222,
+        "recall_share": 0.095
+       },
+       "survives": false
+      },
+      {
+       "term": "gains and losses",
+       "price": {
+        "firings": 25,
+        "precision": 0.52,
+        "recall_share": 0.619
+       },
+       "survives": false
+      },
+      {
+       "term": "unrealized loss",
+       "price": {
+        "firings": 5,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      }
+     ]
+    }
+   }
+  },
+  "B-cp": {
+   "basis": "B-cp",
+   "methods": {
+    "l1_logreg": {
+     "top_terms": [
+      {
+       "term": "future",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "years",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "assets",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "under the",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "statements",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "certain",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "employees",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "fair",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "cash",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "total",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "purchase",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "time",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "including",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "accounting",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 36,
+        "precision": 0.389,
+        "recall_share": 1.0
+       },
+       "survives": false
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 32,
+        "precision": 0.344,
+        "recall_share": 0.786
+       },
+       "survives": false
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 30,
+        "precision": 0.333,
+        "recall_share": 0.714
+       },
+       "survives": false
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 28,
+        "precision": 0.393,
+        "recall_share": 0.786
+       },
+       "survives": false
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 28,
+        "precision": 0.286,
+        "recall_share": 0.571
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per",
+       "price": {
+        "firings": 27,
+        "precision": 0.259,
+        "recall_share": 0.5
+       },
+       "survives": false
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 31,
+        "precision": 0.387,
+        "recall_share": 0.857
+       },
+       "survives": false
+      },
+      {
+       "term": "market value",
+       "price": {
+        "firings": 28,
+        "precision": 0.321,
+        "recall_share": 0.643
+       },
+       "survives": false
+      },
+      {
+       "term": "date of grant",
+       "price": {
+        "firings": 29,
+        "precision": 0.31,
+        "recall_share": 0.643
+       },
+       "survives": false
+      },
+      {
+       "term": "earnings per share",
+       "price": {
+        "firings": 27,
+        "precision": 0.259,
+        "recall_share": 0.5
+       },
+       "survives": false
+      }
+     ]
+    },
+    "complement_nb": {
+     "top_terms": [
+      {
+       "term": "flow from",
+       "rank": 1,
+       "ngram": 2
+      },
+      {
+       "term": "cash flow from",
+       "rank": 2,
+       "ngram": 3
+      },
+      {
+       "term": "filed with the",
+       "rank": 3,
+       "ngram": 3
+      },
+      {
+       "term": "with the securities",
+       "rank": 4,
+       "ngram": 3
+      },
+      {
+       "term": "texas",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "from operations",
+       "rank": 6,
+       "ngram": 2
+      },
+      {
+       "term": "and incorporated herein",
+       "rank": 7,
+       "ngram": 3
+      },
+      {
+       "term": "employer",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "filed as",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "future capital",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "to predict",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "union",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "and incorporated",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "company adopted the",
+       "rank": 14,
+       "ngram": 3
+      },
+      {
+       "term": "average exercise",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "the preferred stock",
+       "rank": 16,
+       "ngram": 3
+      },
+      {
+       "term": "interest on",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "net cash flows",
+       "rank": 18,
+       "ngram": 3
+      },
+      {
+       "term": "the preferred",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "filed with",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "filed as exhibit",
+       "rank": 21,
+       "ngram": 3
+      },
+      {
+       "term": "successful",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "board issued",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "standards board issued",
+       "rank": 24,
+       "ngram": 3
+      },
+      {
+       "term": "hereafter",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "future capital",
+       "price": {
+        "firings": 7,
+        "precision": 0.571,
+        "recall_share": 0.286
+       },
+       "survives": false
+      },
+      {
+       "term": "average exercise",
+       "price": {
+        "firings": 10,
+        "precision": 0.3,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "net cash flows",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "filed as exhibit",
+       "price": {
+        "firings": 4,
+        "precision": 0.25,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "board issued",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "standards board issued",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "ended june",
+       "price": {
+        "firings": 7,
+        "precision": 0.286,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "future the company",
+       "price": {
+        "firings": 6,
+        "precision": 0.667,
+        "recall_share": 0.286
+       },
+       "survives": false
+      },
+      {
+       "term": "determined based",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "during the company",
+       "price": {
+        "firings": 12,
+        "precision": 0.417,
+        "recall_share": 0.357
+       },
+       "survives": false
+      }
+     ]
+    },
+    "chi2": {
+     "top_terms": [
+      {
+       "term": "flow from",
+       "rank": 1,
+       "ngram": 2
+      },
+      {
+       "term": "cash flow from",
+       "rank": 2,
+       "ngram": 3
+      },
+      {
+       "term": "commodity",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "futures",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "filed with the",
+       "rank": 5,
+       "ngram": 3
+      },
+      {
+       "term": "with the securities",
+       "rank": 6,
+       "ngram": 3
+      },
+      {
+       "term": "employer",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "future capital",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "texas",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "company adopted the",
+       "rank": 10,
+       "ngram": 3
+      },
+      {
+       "term": "by reference to",
+       "rank": 11,
+       "ngram": 3
+      },
+      {
+       "term": "reference to",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "from operations",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "to predict",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "commodity instruments",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "commodity price",
+       "rank": 16,
+       "ngram": 2
+      },
+      {
+       "term": "interest on",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "union",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "portfolio",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "and incorporated herein",
+       "rank": 20,
+       "ngram": 3
+      },
+      {
+       "term": "futures and",
+       "rank": 21,
+       "ngram": 2
+      },
+      {
+       "term": "filed as",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "the preferred stock",
+       "rank": 23,
+       "ngram": 3
+      },
+      {
+       "term": "currency swaps",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "average exercise",
+       "rank": 25,
+       "ngram": 2
+      }
+     ],
+     "candidates": [
+      {
+       "term": "future capital",
+       "price": {
+        "firings": 7,
+        "precision": 0.571,
+        "recall_share": 0.286
+       },
+       "survives": false
+      },
+      {
+       "term": "commodity instruments",
+       "price": {
+        "firings": 3,
+        "precision": 0.333,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "commodity price",
+       "price": {
+        "firings": 7,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "average exercise",
+       "price": {
+        "firings": 10,
+        "precision": 0.3,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "derivative transactions",
+       "price": {
+        "firings": 6,
+        "precision": 0.167,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "future contributions",
+       "price": {
+        "firings": 8,
+        "precision": 0.375,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "net cash flows",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "board issued",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "standards board issued",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "credit exposure",
+       "price": {
+        "firings": 4,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      }
+     ]
+    },
+    "mutual_info": {
+     "top_terms": [
+      {
+       "term": "commodity",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "the risk of",
+       "rank": 2,
+       "ngram": 3
+      },
+      {
+       "term": "significant portion",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "in market",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "fair values",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "supplemental",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "risk of",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "including its",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "employee benefit",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "remaining average",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "thousands of",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "deferred compensation",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "hedge its",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "corp",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "addition",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "ownership",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "committee the",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "of grant and",
+       "rank": 18,
+       "ngram": 3
+      },
+      {
+       "term": "the rate of",
+       "rank": 19,
+       "ngram": 3
+      },
+      {
+       "term": "into account",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "models",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "board",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "flow from",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "tax assets and",
+       "rank": 24,
+       "ngram": 3
+      },
+      {
+       "term": "fair values of",
+       "rank": 25,
+       "ngram": 3
+      }
+     ],
+     "candidates": [
+      {
+       "term": "significant portion",
+       "price": {
+        "firings": 6,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "fair values",
+       "price": {
+        "firings": 11,
+        "precision": 0.091,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "employee benefit",
+       "price": {
+        "firings": 7,
+        "precision": 0.286,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "remaining average",
+       "price": {
+        "firings": 4,
+        "precision": 0.5,
+        "recall_share": 0.143
+       },
+       "survives": false
+      },
+      {
+       "term": "deferred compensation",
+       "price": {
+        "firings": 10,
+        "precision": 0.1,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "incorporated by reference",
+       "price": {
+        "firings": 17,
+        "precision": 0.176,
+        "recall_share": 0.214
+       },
+       "survives": false
+      },
+      {
+       "term": "interest income",
+       "price": {
+        "firings": 10,
+        "precision": 0.0,
+        "recall_share": 0.0
+       },
+       "survives": false
+      },
+      {
+       "term": "granted during",
+       "price": {
+        "firings": 21,
+        "precision": 0.381,
+        "recall_share": 0.571
+       },
+       "survives": false
+      },
+      {
+       "term": "stock stock",
+       "price": {
+        "firings": 6,
+        "precision": 0.167,
+        "recall_share": 0.071
+       },
+       "survives": false
+      },
+      {
+       "term": "recognize all derivatives",
+       "price": {
+        "firings": 7,
+        "precision": 0.286,
+        "recall_share": 0.143
+       },
+       "survives": false
+      }
+     ]
+    }
+   }
+  },
+  "B-cr": {
+   "basis": "B-cr",
+   "methods": {
+    "l1_logreg": {
+     "top_terms": [
+      {
+       "term": "future",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "years",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "assets",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "under the",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "statements",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "certain",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "employees",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "fair",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "cash",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "total",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "purchase",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "time",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "including",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "accounting",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 34,
+        "precision": 0.912,
+        "recall_share": 0.969
+       },
+       "survives": true
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 34,
+        "precision": 0.912,
+        "recall_share": 0.969
+       },
+       "survives": true
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 33,
+        "precision": 0.909,
+        "recall_share": 0.938
+       },
+       "survives": true
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 28,
+        "precision": 0.893,
+        "recall_share": 0.781
+       },
+       "survives": true
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 31,
+        "precision": 0.903,
+        "recall_share": 0.875
+       },
+       "survives": true
+      },
+      {
+       "term": "earnings per",
+       "price": {
+        "firings": 31,
+        "precision": 0.903,
+        "recall_share": 0.875
+       },
+       "survives": true
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 30,
+        "precision": 0.9,
+        "recall_share": 0.844
+       },
+       "survives": true
+      },
+      {
+       "term": "market value",
+       "price": {
+        "firings": 29,
+        "precision": 0.897,
+        "recall_share": 0.812
+       },
+       "survives": true
+      },
+      {
+       "term": "date of grant",
+       "price": {
+        "firings": 31,
+        "precision": 0.903,
+        "recall_share": 0.875
+       },
+       "survives": true
+      },
+      {
+       "term": "earnings per share",
+       "price": {
+        "firings": 30,
+        "precision": 0.9,
+        "recall_share": 0.844
+       },
+       "survives": true
+      }
+     ]
+    },
+    "complement_nb": {
+     "top_terms": [
+      {
+       "term": "the company",
+       "rank": 1,
+       "ngram": 2
+      },
+      {
+       "term": "company",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "stock",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "the company's",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "future",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "company's",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "million",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "options",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "gas",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "plan",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "value",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "price",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "shares",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "common",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "interest",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 34,
+        "precision": 0.912,
+        "recall_share": 0.969
+       },
+       "survives": true
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 33,
+        "precision": 0.909,
+        "recall_share": 0.938
+       },
+       "survives": true
+      },
+      {
+       "term": "company has",
+       "price": {
+        "firings": 23,
+        "precision": 0.957,
+        "recall_share": 0.688
+       },
+       "survives": true
+      },
+      {
+       "term": "natural gas",
+       "price": {
+        "firings": 12,
+        "precision": 0.917,
+        "recall_share": 0.344
+       },
+       "survives": true
+      },
+      {
+       "term": "financial instruments",
+       "price": {
+        "firings": 26,
+        "precision": 0.885,
+        "recall_share": 0.719
+       },
+       "survives": true
+      },
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 34,
+        "precision": 0.912,
+        "recall_share": 0.969
+       },
+       "survives": true
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 31,
+        "precision": 0.903,
+        "recall_share": 0.875
+       },
+       "survives": true
+      },
+      {
+       "term": "net income",
+       "price": {
+        "firings": 28,
+        "precision": 0.893,
+        "recall_share": 0.781
+       },
+       "survives": true
+      },
+      {
+       "term": "preferred stock",
+       "price": {
+        "firings": 19,
+        "precision": 0.895,
+        "recall_share": 0.531
+       },
+       "survives": true
+      },
+      {
+       "term": "actual results",
+       "price": {
+        "firings": 16,
+        "precision": 1.0,
+        "recall_share": 0.5
+       },
+       "survives": true
+      }
+     ]
+    },
+    "chi2": {
+     "top_terms": [
+      {
+       "term": "at market",
+       "rank": 1,
+       "ngram": 2
+      },
+      {
+       "term": "to financial statements",
+       "rank": 2,
+       "ngram": 3
+      },
+      {
+       "term": "for sale",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "currency swaps",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "reserve for",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "for losses",
+       "rank": 6,
+       "ngram": 2
+      },
+      {
+       "term": "invested",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "forwards",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "plan filed",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "unearned",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "positive",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "credit exposure",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "legally",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "non-u",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "non-u s",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "invest",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "borrowings under",
+       "rank": 17,
+       "ngram": 2
+      },
+      {
+       "term": "aircraft",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "from the issuance",
+       "rank": 19,
+       "ngram": 3
+      },
+      {
+       "term": "and currency",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "to market risk",
+       "rank": 21,
+       "ngram": 3
+      },
+      {
+       "term": "operations for",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "follows in millions",
+       "rank": 23,
+       "ngram": 3
+      },
+      {
+       "term": "type of",
+       "rank": 24,
+       "ngram": 2
+      },
+      {
+       "term": "the application of",
+       "rank": 25,
+       "ngram": 3
+      }
+     ],
+     "candidates": [
+      {
+       "term": "plan filed",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.094
+       },
+       "survives": false
+      },
+      {
+       "term": "credit exposure",
+       "price": {
+        "firings": 7,
+        "precision": 0.571,
+        "recall_share": 0.125
+       },
+       "survives": false
+      },
+      {
+       "term": "non-u s",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.094
+       },
+       "survives": false
+      },
+      {
+       "term": "borrowings under",
+       "price": {
+        "firings": 8,
+        "precision": 0.625,
+        "recall_share": 0.156
+       },
+       "survives": false
+      },
+      {
+       "term": "follows in millions",
+       "price": {
+        "firings": 4,
+        "precision": 0.5,
+        "recall_share": 0.062
+       },
+       "survives": false
+      },
+      {
+       "term": "investment grade",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.094
+       },
+       "survives": false
+      },
+      {
+       "term": "derivative transactions",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.188
+       },
+       "survives": false
+      },
+      {
+       "term": "december and december",
+       "price": {
+        "firings": 8,
+        "precision": 0.625,
+        "recall_share": 0.156
+       },
+       "survives": false
+      },
+      {
+       "term": "contracts at december",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.188
+       },
+       "survives": false
+      },
+      {
+       "term": "futures and options",
+       "price": {
+        "firings": 4,
+        "precision": 0.25,
+        "recall_share": 0.031
+       },
+       "survives": false
+      }
+     ]
+    },
+    "mutual_info": {
+     "top_terms": [
+      {
+       "term": "stock options",
+       "rank": 1,
+       "ngram": 2
+      },
+      {
+       "term": "than the",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "months",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "september",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "sale of",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "operations and",
+       "rank": 6,
+       "ngram": 2
+      },
+      {
+       "term": "the option to",
+       "rank": 7,
+       "ngram": 3
+      },
+      {
+       "term": "eligible",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "a portion of",
+       "rank": 9,
+       "ngram": 3
+      },
+      {
+       "term": "date the",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "be paid",
+       "rank": 11,
+       "ngram": 2
+      },
+      {
+       "term": "officers and",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "future tax",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "the market price",
+       "rank": 14,
+       "ngram": 3
+      },
+      {
+       "term": "in accounting",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "temporary",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "regulation",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "of debt",
+       "rank": 18,
+       "ngram": 2
+      },
+      {
+       "term": "under the terms",
+       "rank": 19,
+       "ngram": 3
+      },
+      {
+       "term": "of approximately million",
+       "rank": 20,
+       "ngram": 3
+      },
+      {
+       "term": "assets or liabilities",
+       "rank": 21,
+       "ngram": 3
+      },
+      {
+       "term": "whole or",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "whole or in",
+       "rank": 23,
+       "ngram": 3
+      },
+      {
+       "term": "option to purchase",
+       "rank": 24,
+       "ngram": 3
+      },
+      {
+       "term": "year-end",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "future tax",
+       "price": {
+        "firings": 17,
+        "precision": 0.824,
+        "recall_share": 0.438
+       },
+       "survives": true
+      },
+      {
+       "term": "under the terms",
+       "price": {
+        "firings": 16,
+        "precision": 0.812,
+        "recall_share": 0.406
+       },
+       "survives": true
+      },
+      {
+       "term": "assets or liabilities",
+       "price": {
+        "firings": 11,
+        "precision": 0.727,
+        "recall_share": 0.25
+       },
+       "survives": false
+      },
+      {
+       "term": "option to purchase",
+       "price": {
+        "firings": 13,
+        "precision": 0.769,
+        "recall_share": 0.312
+       },
+       "survives": false
+      },
+      {
+       "term": "weighted average number",
+       "price": {
+        "firings": 14,
+        "precision": 0.786,
+        "recall_share": 0.344
+       },
+       "survives": false
+      },
+      {
+       "term": "value per",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.188
+       },
+       "survives": false
+      },
+      {
+       "term": "incentive stock option",
+       "price": {
+        "firings": 11,
+        "precision": 0.727,
+        "recall_share": 0.25
+       },
+       "survives": false
+      },
+      {
+       "term": "minimum lease",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.188
+       },
+       "survives": false
+      },
+      {
+       "term": "minimum lease payments",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.188
+       },
+       "survives": false
+      },
+      {
+       "term": "value per share",
+       "price": {
+        "firings": 8,
+        "precision": 0.625,
+        "recall_share": 0.156
+       },
+       "survives": false
+      }
+     ]
+    }
+   }
+  },
+  "B-eq": {
+   "basis": "B-eq",
+   "methods": {
+    "l1_logreg": {
+     "top_terms": [
+      {
+       "term": "future",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 3,
+       "ngram": 1
+      },
+      {
+       "term": "financial",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "years",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "assets",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "under the",
+       "rank": 7,
+       "ngram": 2
+      },
+      {
+       "term": "statements",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "certain",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "employees",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "december",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "income",
+       "rank": 13,
+       "ngram": 1
+      },
+      {
+       "term": "rate",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "fair",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "have",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 19,
+       "ngram": 1
+      },
+      {
+       "term": "cash",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "total",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "purchase",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "time",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "including",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "accounting",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "financial statements",
+       "price": {
+        "firings": 34,
+        "precision": 0.824,
+        "recall_share": 0.966
+       },
+       "survives": true
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 32,
+        "precision": 0.844,
+        "recall_share": 0.931
+       },
+       "survives": true
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 30,
+        "precision": 0.833,
+        "recall_share": 0.862
+       },
+       "survives": true
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 26,
+        "precision": 0.808,
+        "recall_share": 0.724
+       },
+       "survives": true
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 29,
+        "precision": 0.862,
+        "recall_share": 0.862
+       },
+       "survives": true
+      },
+      {
+       "term": "earnings per",
+       "price": {
+        "firings": 29,
+        "precision": 0.862,
+        "recall_share": 0.862
+       },
+       "survives": true
+      },
+      {
+       "term": "income tax",
+       "price": {
+        "firings": 28,
+        "precision": 0.821,
+        "recall_share": 0.793
+       },
+       "survives": true
+      },
+      {
+       "term": "market value",
+       "price": {
+        "firings": 29,
+        "precision": 0.828,
+        "recall_share": 0.828
+       },
+       "survives": true
+      },
+      {
+       "term": "date of grant",
+       "price": {
+        "firings": 28,
+        "precision": 0.857,
+        "recall_share": 0.828
+       },
+       "survives": true
+      },
+      {
+       "term": "earnings per share",
+       "price": {
+        "firings": 29,
+        "precision": 0.862,
+        "recall_share": 0.862
+       },
+       "survives": true
+      }
+     ]
+    },
+    "complement_nb": {
+     "top_terms": [
+      {
+       "term": "the company",
+       "rank": 1,
+       "ngram": 2
+      },
+      {
+       "term": "company",
+       "rank": 2,
+       "ngram": 1
+      },
+      {
+       "term": "the company's",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "company's",
+       "rank": 4,
+       "ngram": 1
+      },
+      {
+       "term": "stock",
+       "rank": 5,
+       "ngram": 1
+      },
+      {
+       "term": "future",
+       "rank": 6,
+       "ngram": 1
+      },
+      {
+       "term": "options",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "plan",
+       "rank": 8,
+       "ngram": 1
+      },
+      {
+       "term": "common",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "shall",
+       "rank": 10,
+       "ngram": 1
+      },
+      {
+       "term": "has",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "company has",
+       "rank": 12,
+       "ngram": 2
+      },
+      {
+       "term": "the company has",
+       "rank": 13,
+       "ngram": 3
+      },
+      {
+       "term": "income",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "option",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "other",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "under",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "shares",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "common stock",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "price",
+       "rank": 20,
+       "ngram": 1
+      },
+      {
+       "term": "per",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "gas",
+       "rank": 22,
+       "ngram": 1
+      },
+      {
+       "term": "year",
+       "rank": 23,
+       "ngram": 1
+      },
+      {
+       "term": "net",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "costs",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "company has",
+       "price": {
+        "firings": 22,
+        "precision": 0.909,
+        "recall_share": 0.69
+       },
+       "survives": true
+      },
+      {
+       "term": "common stock",
+       "price": {
+        "firings": 32,
+        "precision": 0.844,
+        "recall_share": 0.931
+       },
+       "survives": true
+      },
+      {
+       "term": "per share",
+       "price": {
+        "firings": 30,
+        "precision": 0.833,
+        "recall_share": 0.862
+       },
+       "survives": true
+      },
+      {
+       "term": "stock option",
+       "price": {
+        "firings": 29,
+        "precision": 0.862,
+        "recall_share": 0.862
+       },
+       "survives": true
+      },
+      {
+       "term": "year ended",
+       "price": {
+        "firings": 25,
+        "precision": 0.88,
+        "recall_share": 0.759
+       },
+       "survives": true
+      },
+      {
+       "term": "natural gas",
+       "price": {
+        "firings": 14,
+        "precision": 0.929,
+        "recall_share": 0.448
+       },
+       "survives": true
+      },
+      {
+       "term": "exercise of stock",
+       "price": {
+        "firings": 7,
+        "precision": 1.0,
+        "recall_share": 0.241
+       },
+       "survives": true
+      },
+      {
+       "term": "forward-looking statements",
+       "price": {
+        "firings": 19,
+        "precision": 0.947,
+        "recall_share": 0.621
+       },
+       "survives": true
+      },
+      {
+       "term": "net income",
+       "price": {
+        "firings": 26,
+        "precision": 0.808,
+        "recall_share": 0.724
+       },
+       "survives": true
+      },
+      {
+       "term": "income taxes",
+       "price": {
+        "firings": 26,
+        "precision": 0.808,
+        "recall_share": 0.724
+       },
+       "survives": true
+      }
+     ]
+    },
+    "chi2": {
+     "top_terms": [
+      {
+       "term": "forwards",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "at market",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "credit exposure",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "follows in millions",
+       "rank": 4,
+       "ngram": 3
+      },
+      {
+       "term": "currency swaps",
+       "rank": 5,
+       "ngram": 2
+      },
+      {
+       "term": "to financial statements",
+       "rank": 6,
+       "ngram": 3
+      },
+      {
+       "term": "quality",
+       "rank": 7,
+       "ngram": 1
+      },
+      {
+       "term": "represent the",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "for sale",
+       "rank": 9,
+       "ngram": 2
+      },
+      {
+       "term": "equity and",
+       "rank": 10,
+       "ngram": 2
+      },
+      {
+       "term": "portfolio",
+       "rank": 11,
+       "ngram": 1
+      },
+      {
+       "term": "traded",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "and equity",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "unearned",
+       "rank": 14,
+       "ngram": 1
+      },
+      {
+       "term": "the derivatives",
+       "rank": 15,
+       "ngram": 2
+      },
+      {
+       "term": "under operating leases",
+       "rank": 16,
+       "ngram": 3
+      },
+      {
+       "term": "billion",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "counterparty",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "under operating",
+       "rank": 19,
+       "ngram": 2
+      },
+      {
+       "term": "principal amount of",
+       "rank": 20,
+       "ngram": 3
+      },
+      {
+       "term": "are reflected",
+       "rank": 21,
+       "ngram": 2
+      },
+      {
+       "term": "extent of",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "to financial",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "presents",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "country",
+       "rank": 25,
+       "ngram": 1
+      }
+     ],
+     "candidates": [
+      {
+       "term": "credit exposure",
+       "price": {
+        "firings": 5,
+        "precision": 0.2,
+        "recall_share": 0.034
+       },
+       "survives": false
+      },
+      {
+       "term": "follows in millions",
+       "price": {
+        "firings": 6,
+        "precision": 0.667,
+        "recall_share": 0.138
+       },
+       "survives": false
+      },
+      {
+       "term": "under operating leases",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.207
+       },
+       "survives": false
+      },
+      {
+       "term": "under operating",
+       "price": {
+        "firings": 11,
+        "precision": 0.727,
+        "recall_share": 0.276
+       },
+       "survives": false
+      },
+      {
+       "term": "approximately billion",
+       "price": {
+        "firings": 7,
+        "precision": 0.571,
+        "recall_share": 0.138
+       },
+       "survives": false
+      },
+      {
+       "term": "principal amount",
+       "price": {
+        "firings": 10,
+        "precision": 0.7,
+        "recall_share": 0.241
+       },
+       "survives": false
+      },
+      {
+       "term": "do not represent",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.103
+       },
+       "survives": false
+      },
+      {
+       "term": "gain or loss",
+       "price": {
+        "firings": 9,
+        "precision": 0.667,
+        "recall_share": 0.207
+       },
+       "survives": false
+      },
+      {
+       "term": "non-u s",
+       "price": {
+        "firings": 6,
+        "precision": 0.333,
+        "recall_share": 0.069
+       },
+       "survives": false
+      },
+      {
+       "term": "notional amount",
+       "price": {
+        "firings": 7,
+        "precision": 0.571,
+        "recall_share": 0.138
+       },
+       "survives": false
+      }
+     ]
+    },
+    "mutual_info": {
+     "top_terms": [
+      {
+       "term": "funds",
+       "rank": 1,
+       "ngram": 1
+      },
+      {
+       "term": "these agreements",
+       "rank": 2,
+       "ngram": 2
+      },
+      {
+       "term": "of transactions",
+       "rank": 3,
+       "ngram": 2
+      },
+      {
+       "term": "principal amount",
+       "rank": 4,
+       "ngram": 2
+      },
+      {
+       "term": "in exchange for",
+       "rank": 5,
+       "ngram": 3
+      },
+      {
+       "term": "exchange for",
+       "rank": 6,
+       "ngram": 2
+      },
+      {
+       "term": "excess of the",
+       "rank": 7,
+       "ngram": 3
+      },
+      {
+       "term": "contract is",
+       "rank": 8,
+       "ngram": 2
+      },
+      {
+       "term": "returns",
+       "rank": 9,
+       "ngram": 1
+      },
+      {
+       "term": "based on quoted",
+       "rank": 10,
+       "ngram": 3
+      },
+      {
+       "term": "on quoted market",
+       "rank": 11,
+       "ngram": 3
+      },
+      {
+       "term": "principally",
+       "rank": 12,
+       "ngram": 1
+      },
+      {
+       "term": "possible to",
+       "rank": 13,
+       "ngram": 2
+      },
+      {
+       "term": "commodity swaps",
+       "rank": 14,
+       "ngram": 2
+      },
+      {
+       "term": "maturity",
+       "rank": 15,
+       "ngram": 1
+      },
+      {
+       "term": "objectives",
+       "rank": 16,
+       "ngram": 1
+      },
+      {
+       "term": "index",
+       "rank": 17,
+       "ngram": 1
+      },
+      {
+       "term": "separate",
+       "rank": 18,
+       "ngram": 1
+      },
+      {
+       "term": "in addition the",
+       "rank": 19,
+       "ngram": 3
+      },
+      {
+       "term": "approximately billion",
+       "rank": 20,
+       "ngram": 2
+      },
+      {
+       "term": "evaluation",
+       "rank": 21,
+       "ngram": 1
+      },
+      {
+       "term": "on quoted",
+       "rank": 22,
+       "ngram": 2
+      },
+      {
+       "term": "termination of",
+       "rank": 23,
+       "ngram": 2
+      },
+      {
+       "term": "forwards",
+       "rank": 24,
+       "ngram": 1
+      },
+      {
+       "term": "ratably over",
+       "rank": 25,
+       "ngram": 2
+      }
+     ],
+     "candidates": [
+      {
+       "term": "principal amount",
+       "price": {
+        "firings": 10,
+        "precision": 0.7,
+        "recall_share": 0.241
+       },
+       "survives": false
+      },
+      {
+       "term": "based on quoted",
+       "price": {
+        "firings": 7,
+        "precision": 0.571,
+        "recall_share": 0.138
+       },
+       "survives": false
+      },
+      {
+       "term": "approximately billion",
+       "price": {
+        "firings": 7,
+        "precision": 0.571,
+        "recall_share": 0.138
+       },
+       "survives": false
+      },
+      {
+       "term": "ratably over",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.103
+       },
+       "survives": false
+      },
+      {
+       "term": "operating leases",
+       "price": {
+        "firings": 15,
+        "precision": 0.8,
+        "recall_share": 0.414
+       },
+       "survives": true
+      },
+      {
+       "term": "equity securities",
+       "price": {
+        "firings": 8,
+        "precision": 0.375,
+        "recall_share": 0.103
+       },
+       "survives": false
+      },
+      {
+       "term": "financial market",
+       "price": {
+        "firings": 6,
+        "precision": 0.667,
+        "recall_share": 0.138
+       },
+       "survives": false
+      },
+      {
+       "term": "option to purchase",
+       "price": {
+        "firings": 11,
+        "precision": 0.818,
+        "recall_share": 0.31
+       },
+       "survives": true
+      },
+      {
+       "term": "value value",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.103
+       },
+       "survives": false
+      },
+      {
+       "term": "do not represent",
+       "price": {
+        "firings": 6,
+        "precision": 0.5,
+        "recall_share": 0.103
+       },
+       "survives": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ "combinations": {
+  "A-fx": {
+   "basis": "A-fx",
+   "assoc_rules": [
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.outstanding"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.designated"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 12,
+      "precision": 0.917,
+      "recall_share": 0.786
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "ir.interest_rate"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.currency",
+      "fx.near_currency_forward"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "eq.stock_options",
+      "fx.near_currency_forward"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 13,
+      "precision": 0.923,
+      "recall_share": 0.857
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.fair_value"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.option"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.foreign_currency",
+      "fx.near_currency_forward"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 13,
+      "precision": 1.0,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.futures"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.hedge"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.forward"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.forward",
+      "gen.futures"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.foreign_currency",
+      "fx.near_currency_forward",
+      "ir.interest_rate"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 13,
+      "precision": 1.0,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.hedge",
+      "gen.option"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "fx.near_currency_forward",
+      "gen.designated",
+      "gen.outstanding"
+     ],
+     "derivation_support": 12,
+     "derivation_confidence": 1.0,
+     "lift": 2.43,
+     "price": {
+      "firings": 12,
+      "precision": 0.917,
+      "recall_share": 0.786
+     },
+     "survives": true
+    }
+   ],
+   "tree_paths": [
+    {
+     "conditions": [
+      {
+       "leaf": "fx.near_currency_forward",
+       "fires": true
+      }
+     ],
+     "derivation_support": 12,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 14,
+      "precision": 0.929,
+      "recall_share": 0.929
+     },
+     "survives": true
+    }
+   ]
+  },
+  "A-cp": {
+   "basis": "A-cp",
+   "assoc_rules": [
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.forward"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 14,
+      "precision": 0.714,
+      "recall_share": 0.476
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "ir.interest_rate"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.fair_value"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.option"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.futures"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.entered_into"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.outstanding"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.hedge"
+     ],
+     "derivation_support": 15,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.derivative"
+     ],
+     "derivation_support": 14,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 15,
+      "precision": 0.733,
+      "recall_share": 0.524
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cr.credit_risk",
+      "fx.currency",
+      "gen.hedging"
+     ],
+     "derivation_support": 14,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 15,
+      "precision": 0.733,
+      "recall_share": 0.524
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "fx.currency"
+     ],
+     "derivation_support": 14,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 14,
+      "precision": 0.786,
+      "recall_share": 0.524
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "gen.hedging"
+     ],
+     "derivation_support": 14,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cr.credit_risk",
+      "gen.forward",
+      "gen.hedging"
+     ],
+     "derivation_support": 14,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 15,
+      "precision": 0.667,
+      "recall_share": 0.476
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cr.credit_risk",
+      "eq.stock_options"
+     ],
+     "derivation_support": 13,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 14,
+      "precision": 0.714,
+      "recall_share": 0.476
+     },
+     "survives": false
+    }
+   ],
+   "tree_paths": [
+    {
+     "conditions": [
+      {
+       "leaf": "cp.commodity",
+       "fires": true
+      },
+      {
+       "leaf": "cr.credit_risk",
+       "fires": true
+      }
+     ],
+     "derivation_support": 15,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 16,
+      "precision": 0.75,
+      "recall_share": 0.571
+     },
+     "survives": false
+    }
+   ]
+  },
+  "B-ir": {
+   "basis": "B-ir",
+   "assoc_rules": [
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.futures"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.hedging"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 11,
+      "precision": 0.636,
+      "recall_share": 0.35
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.derivative"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 10,
+      "precision": 0.6,
+      "recall_share": 0.3
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.option"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.designated"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.entered_into"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 11,
+      "precision": 0.636,
+      "recall_share": 0.35
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "ir.interest_rate"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.fair_value"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.outstanding"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.hedge"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "ir.floor"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 8,
+      "precision": 0.625,
+      "recall_share": 0.25
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "eq.stock_options"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.option",
+      "ir.floor"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 8,
+      "precision": 0.625,
+      "recall_share": 0.25
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.fair_value",
+      "gen.outstanding"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 12,
+      "precision": 0.667,
+      "recall_share": 0.4
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "eq.stock_options",
+      "gen.hedging"
+     ],
+     "derivation_support": 4,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 11,
+      "precision": 0.636,
+      "recall_share": 0.35
+     },
+     "survives": false
+    }
+   ],
+   "tree_paths": [
+    {
+     "conditions": [
+      {
+       "leaf": "gen.notional",
+       "fires": false
+      }
+     ],
+     "derivation_support": 20,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 20,
+      "precision": 0.85,
+      "recall_share": 0.85
+     },
+     "survives": true
+    }
+   ]
+  },
+  "B-fx": {
+   "basis": "B-fx",
+   "assoc_rules": [
+    {
+     "leaves": [
+      "cp.near_deriv_comm",
+      "ir.collar"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 4,
+      "precision": 0.25,
+      "recall_share": 0.048
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.hedging",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 4,
+      "precision": 0.25,
+      "recall_share": 0.048
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "ir.floor",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 2,
+      "precision": 0.5,
+      "recall_share": 0.048
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.counterparty",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 2,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.deriv_instruments",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 3,
+      "precision": 0.333,
+      "recall_share": 0.048
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.derivative",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 5,
+      "precision": 0.2,
+      "recall_share": 0.048
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.near_deriv_comm",
+      "eq.option_pricing_model"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 8,
+      "precision": 0.625,
+      "recall_share": 0.238
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.counterparty",
+      "gen.designated",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 2,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.near_deriv_comm",
+      "eq.option_pricing_model",
+      "gen.outstanding"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 8,
+      "precision": 0.625,
+      "recall_share": 0.238
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.counterparty",
+      "gen.derivative",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 2,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.deriv_instruments",
+      "gen.hedging",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 3,
+      "precision": 0.333,
+      "recall_share": 0.048
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.near_deriv_comm",
+      "gen.fair_value",
+      "ir.collar"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.derivative",
+      "gen.entered_into",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 5,
+      "precision": 0.2,
+      "recall_share": 0.048
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "eq.stock_options",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 1.7,
+     "price": {
+      "firings": 4,
+      "precision": 0.25,
+      "recall_share": 0.048
+     },
+     "survives": false
+    }
+   ],
+   "tree_paths": [
+    {
+     "conditions": [
+      {
+       "leaf": "fx.near_currency_forward",
+       "fires": false
+      },
+      {
+       "leaf": "eq.near_equity_contract",
+       "fires": false
+      }
+     ],
+     "derivation_support": 17,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 18,
+      "precision": 0.944,
+      "recall_share": 0.81
+     },
+     "survives": true
+    }
+   ]
+  },
+  "B-cp": {
+   "basis": "B-cp",
+   "assoc_rules": [
+    {
+     "leaves": [
+      "eq.near_equity_contract",
+      "gen.accum_oci",
+      "gen.deriv_instruments"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 2.62,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.near_equity_contract",
+      "gen.deriv_instruments",
+      "gen.oci"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 2.62,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.forward",
+      "ir.cap",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 2.62,
+     "price": {
+      "firings": 3,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "fx.currency",
+      "ir.cap",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 2.62,
+     "price": {
+      "firings": 3,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    }
+   ],
+   "tree_paths": [
+    {
+     "conditions": [
+      {
+       "leaf": "cp.near_deriv_comm",
+       "fires": false
+      },
+      {
+       "leaf": "cp.commodity",
+       "fires": false
+      }
+     ],
+     "derivation_support": 8,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 11,
+      "precision": 0.636,
+      "recall_share": 0.5
+     },
+     "survives": false
+    },
+    {
+     "conditions": [
+      {
+       "leaf": "cp.near_deriv_comm",
+       "fires": false
+      },
+      {
+       "leaf": "cp.commodity",
+       "fires": true
+      },
+      {
+       "leaf": "fx.foreign_exchange",
+       "fires": false
+      },
+      {
+       "leaf": "eq.near_equity_contract",
+       "fires": true
+      }
+     ],
+     "derivation_support": 3,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    }
+   ]
+  },
+  "B-cr": {
+   "basis": "B-cr",
+   "assoc_rules": [
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "ir.interest_rate"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cp.commodity_futures"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "cr.credit_risk"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 3,
+      "precision": 1.0,
+      "recall_share": 0.094
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.entered_into"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 4,
+      "precision": 1.0,
+      "recall_share": 0.125
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.futures"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.fair_value"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.option"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.hedge"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 4,
+      "precision": 1.0,
+      "recall_share": 0.125
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.outstanding"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cp.commodity_futures",
+      "gen.futures"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.fair_value",
+      "gen.hedge"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 4,
+      "precision": 1.0,
+      "recall_share": 0.125
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cp.commodity_futures",
+      "gen.outstanding"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.156
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.hedge",
+      "gen.option"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 4,
+      "precision": 1.0,
+      "recall_share": 0.125
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity",
+      "cp.commodity_futures",
+      "gen.entered_into"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 4,
+      "precision": 1.0,
+      "recall_share": 0.125
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "cp.commodity_futures",
+      "gen.hedge",
+      "ir.interest_rate"
+     ],
+     "derivation_support": 11,
+     "derivation_confidence": 1.0,
+     "lift": 1.06,
+     "price": {
+      "firings": 4,
+      "precision": 1.0,
+      "recall_share": 0.125
+     },
+     "survives": true
+    }
+   ],
+   "tree_paths": [
+    {
+     "conditions": [
+      {
+       "leaf": "fx.fx_contracts",
+       "fires": false
+      }
+     ],
+     "derivation_support": 31,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 29,
+      "precision": 1.0,
+      "recall_share": 0.906
+     },
+     "survives": true
+    }
+   ]
+  },
+  "B-eq": {
+   "basis": "B-eq",
+   "assoc_rules": [
+    {
+     "leaves": [
+      "gen.outstanding",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 4,
+      "precision": 0.75,
+      "recall_share": 0.103
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "ir.near_ir_swap",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 4,
+      "precision": 0.75,
+      "recall_share": 0.103
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "ir.irs",
+      "ir.irs_agreements"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 6,
+      "precision": 1.0,
+      "recall_share": 0.207
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "ir.irs_agreements",
+      "ir.near_ir_swap"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 6,
+      "precision": 1.0,
+      "recall_share": 0.207
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "gen.hedge",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 4,
+      "precision": 0.75,
+      "recall_share": 0.103
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.fair_value",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 4,
+      "precision": 0.75,
+      "recall_share": 0.103
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "eq.near_equity_contract",
+      "gen.hedging"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 6,
+      "precision": 0.833,
+      "recall_share": 0.172
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "eq.option_pricing_model",
+      "gen.hedging"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 10,
+      "precision": 1.0,
+      "recall_share": 0.345
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "eq.near_equity_contract",
+      "gen.derivative"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 6,
+      "precision": 0.833,
+      "recall_share": 0.172
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "ir.irs_agreements",
+      "ir.swap"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 6,
+      "precision": 1.0,
+      "recall_share": 0.207
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "ir.swap",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 4,
+      "precision": 0.75,
+      "recall_share": 0.103
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "gen.designated",
+      "ir.irs_agreements"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 5,
+      "precision": 1.0,
+      "recall_share": 0.172
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "ir.interest_rate",
+      "ir.swap_agreement"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 4,
+      "precision": 0.75,
+      "recall_share": 0.103
+     },
+     "survives": false
+    },
+    {
+     "leaves": [
+      "ir.interest_rate",
+      "ir.irs_agreements"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 6,
+      "precision": 1.0,
+      "recall_share": 0.207
+     },
+     "survives": true
+    },
+    {
+     "leaves": [
+      "eq.stock_options",
+      "ir.irs_agreements"
+     ],
+     "derivation_support": 5,
+     "derivation_confidence": 1.0,
+     "lift": 1.17,
+     "price": {
+      "firings": 6,
+      "precision": 1.0,
+      "recall_share": 0.207
+     },
+     "survives": true
+    }
+   ],
+   "tree_paths": [
+    {
+     "conditions": [
+      {
+       "leaf": "eq.near_equity_forward",
+       "fires": false
+      }
+     ],
+     "derivation_support": 28,
+     "derivation_purity": 1.0,
+     "price": {
+      "firings": 29,
+      "precision": 0.931,
+      "recall_share": 0.931
+     },
+     "survives": true
+    }
+   ]
+  }
+ },
+ "pmi": {
+  "A-fx": {
+   "basis": "A-fx",
+   "candidates": [],
+   "pairs_considered": 134061
+  },
+  "A-cp": {
+   "basis": "A-cp",
+   "candidates": [],
+   "pairs_considered": 135472
+  },
+  "B-ir": {
+   "basis": "B-ir",
+   "candidates": [],
+   "pairs_considered": 130804
+  },
+  "B-fx": {
+   "basis": "B-fx",
+   "candidates": [],
+   "pairs_considered": 133662
+  },
+  "B-cp": {
+   "basis": "B-cp",
+   "candidates": [],
+   "pairs_considered": 137604
+  },
+  "B-cr": {
+   "basis": "B-cr",
+   "candidates": [],
+   "pairs_considered": 138709
+  },
+  "B-eq": {
+   "basis": "B-eq",
+   "candidates": [],
+   "pairs_considered": 136852
+  }
+ },
+ "pass1_candidate_prices": [
+  {
+   "phrase": "rate swaps",
+   "emitted_from": "A-cp",
+   "kind": "evidence",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-cp": {
+     "firings": 15,
+     "precision": 0.733,
+     "recall_share": 0.524
+    },
+    "B-cp": {
+     "firings": 14,
+     "precision": 0.214,
+     "recall_share": 0.214
+    }
+   }
+  },
+  {
+   "phrase": "fair values",
+   "emitted_from": "A-cp",
+   "kind": "evidence",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-cp": {
+     "firings": 15,
+     "precision": 0.8,
+     "recall_share": 0.571
+    },
+    "B-cp": {
+     "firings": 11,
+     "precision": 0.091,
+     "recall_share": 0.071
+    }
+   }
+  },
+  {
+   "phrase": "exchange rates",
+   "emitted_from": "B-eq",
+   "kind": "evidence",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-eq": {
+     "firings": 16,
+     "precision": 0.688,
+     "recall_share": 0.379
+    }
+   }
+  },
+  {
+   "phrase": "forward contracts",
+   "emitted_from": "A-cp",
+   "kind": "confirmation",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-cp": {
+     "firings": 11,
+     "precision": 0.909,
+     "recall_share": 0.476
+    },
+    "B-cp": {
+     "firings": 13,
+     "precision": 0.077,
+     "recall_share": 0.071
+    }
+   }
+  },
+  {
+   "phrase": "stock option",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 28,
+     "precision": 0.429,
+     "recall_share": 0.857
+    },
+    "B-fx": {
+     "firings": 32,
+     "precision": 0.562,
+     "recall_share": 0.857
+    }
+   }
+  },
+  {
+   "phrase": "non-qualified stock option",
+   "emitted_from": "B-cp",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-cp": {
+     "firings": 4,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "B-cp": {
+     "firings": 4,
+     "precision": 0.75,
+     "recall_share": 0.214
+    }
+   }
+  },
+  {
+   "phrase": "preferred stock",
+   "emitted_from": "B-cr",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-cr": {
+     "firings": 19,
+     "precision": 0.895,
+     "recall_share": 0.531
+    }
+   }
+  },
+  {
+   "phrase": "employee stock ownership",
+   "emitted_from": "B-cr",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-cr": {
+     "firings": 6,
+     "precision": 1.0,
+     "recall_share": 0.188
+    }
+   }
+  },
+  {
+   "phrase": "income per common",
+   "emitted_from": "B-cr",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-cr": {
+     "firings": 7,
+     "precision": 1.0,
+     "recall_share": 0.219
+    }
+   }
+  },
+  {
+   "phrase": "cash dividends",
+   "emitted_from": "B-cr",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-cr": {
+     "firings": 14,
+     "precision": 0.786,
+     "recall_share": 0.344
+    }
+   }
+  },
+  {
+   "phrase": "outstanding common shares",
+   "emitted_from": "B-eq",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-eq": {
+     "firings": 2,
+     "precision": 1.0,
+     "recall_share": 0.069
+    }
+   }
+  },
+  {
+   "phrase": "private securities litigation",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 4,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "B-fx": {
+     "firings": 8,
+     "precision": 0.625,
+     "recall_share": 0.238
+    }
+   }
+  },
+  {
+   "phrase": "litigation reform act",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 5,
+     "precision": 0.2,
+     "recall_share": 0.071
+    },
+    "B-fx": {
+     "firings": 8,
+     "precision": 0.625,
+     "recall_share": 0.238
+    }
+   }
+  },
+  {
+   "phrase": "securities litigation reform",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 5,
+     "precision": 0.2,
+     "recall_share": 0.071
+    },
+    "B-fx": {
+     "firings": 8,
+     "precision": 0.625,
+     "recall_share": 0.238
+    }
+   }
+  },
+  {
+   "phrase": "private securities",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 4,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "B-fx": {
+     "firings": 8,
+     "precision": 0.625,
+     "recall_share": 0.238
+    }
+   }
+  },
+  {
+   "phrase": "consolidated results",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 6,
+     "precision": 0.167,
+     "recall_share": 0.071
+    },
+    "B-fx": {
+     "firings": 4,
+     "precision": 0.75,
+     "recall_share": 0.143
+    }
+   }
+  },
+  {
+   "phrase": "future events",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 14,
+     "precision": 0.357,
+     "recall_share": 0.357
+    },
+    "B-fx": {
+     "firings": 15,
+     "precision": 0.467,
+     "recall_share": 0.333
+    }
+   }
+  },
+  {
+   "phrase": "reference to exhibit",
+   "emitted_from": "A-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 5,
+     "precision": 0.8,
+     "recall_share": 0.286
+    },
+    "B-fx": {
+     "firings": 9,
+     "precision": 0.333,
+     "recall_share": 0.143
+    }
+   }
+  },
+  {
+   "phrase": "filed as exhibit",
+   "emitted_from": "B-ir",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-ir": {
+     "firings": 7,
+     "precision": 0.429,
+     "recall_share": 0.15
+    }
+   }
+  },
+  {
+   "phrase": "incorporated herein",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 17,
+     "precision": 0.471,
+     "recall_share": 0.571
+    },
+    "B-fx": {
+     "firings": 18,
+     "precision": 0.556,
+     "recall_share": 0.476
+    }
+   }
+  },
+  {
+   "phrase": "herein by reference",
+   "emitted_from": "B-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 17,
+     "precision": 0.471,
+     "recall_share": 0.571
+    },
+    "B-fx": {
+     "firings": 18,
+     "precision": 0.556,
+     "recall_share": 0.476
+    }
+   }
+  },
+  {
+   "phrase": "fiscal year ended",
+   "emitted_from": "A-fx",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "A-fx": {
+     "firings": 9,
+     "precision": 0.333,
+     "recall_share": 0.214
+    },
+    "B-fx": {
+     "firings": 10,
+     "precision": 0.7,
+     "recall_share": 0.333
+    }
+   }
+  },
+  {
+   "phrase": "projected benefit obligation",
+   "emitted_from": "B-eq",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-eq": {
+     "firings": 3,
+     "precision": 0.667,
+     "recall_share": 0.069
+    }
+   }
+  },
+  {
+   "phrase": "projected benefit",
+   "emitted_from": "B-eq",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-eq": {
+     "firings": 3,
+     "precision": 0.667,
+     "recall_share": 0.069
+    }
+   }
+  },
+  {
+   "phrase": "benefit obligation",
+   "emitted_from": "B-eq",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-eq": {
+     "firings": 13,
+     "precision": 0.846,
+     "recall_share": 0.379
+    }
+   }
+  },
+  {
+   "phrase": "regulatory assets",
+   "emitted_from": "B-cr",
+   "kind": "context",
+   "note": "derived on the full basis in pass 1; priced here on the pass-2 pricing half",
+   "prices": {
+    "B-cr": {
+     "firings": 6,
+     "precision": 1.0,
+     "recall_share": 0.188
+    }
+   }
+  }
+ ],
+ "walls_s": {
+  "necessity_ranking": 94.3,
+  "combination_discovery": 18.9,
+  "pmi_windows": 14.1,
+  "pass1_pricing": 0.7
+ }
+}

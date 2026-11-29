@@ -1,0 +1,379 @@
+"""Lane 03 — the extraction pipeline (owner direction, 2026-11-29).
+
+One entry over the whole extraction programme, built and smoke-tested
+now so a thin cell's arrival is a census re-read, not a design task.
+Plan of record: mining/extraction-bakeoff-plan.md (pipeline phase).
+
+Stages:
+  0. Census activation — the register is read at run start; a basis
+     activates for supervised pricing when its held target side
+     clears the SPEC S4 floor (30), and for discovery at 20 held
+     target units (flagged sub-floor-for-pricing below 30). Skipped
+     bases are named with their counts.
+  1. Ingestion — gold spans (held bodies -> subject windows) and the
+     182 leaves' firing sets per gold unit; the document x leaf
+     firing matrix from the venue-resident EFTS hit shards.
+  2. Instruments behind the common candidate form — KMeans (pass 1),
+     necessity ranking / combination discovery / PMI collocations
+     (pass 2 legs, imported), the window sweep (NEAR widths priced
+     per class on gold: PMI pairs + the measured anchor pairs, each
+     priced at widths 5/10/20/40/80 with the curve attached), and
+     the firing-matrix legs (NMF topics, HDBSCAN families, leaf-graph
+     neighbours, PU draw ordering, isolation-forest tail).
+  3. Pricing — the shared harness (bakeoff_pass2): stratified
+     derivation/pricing split, precision toward the basis target,
+     survival at >= .80 precision with >= 3 pricing-half firings.
+
+Requires: zstandard, numpy, scikit-learn, scipy. Venue only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import bisect
+import csv
+import glob as globmod
+import json
+import math
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+import bakeoff_pass2 as bp
+from kmeans_extract import load_battery_phrases, run_basis
+
+FLOOR = 30
+DISCOVERY_FLOOR = 20
+SWEEP_WIDTHS = [5, 10, 20, 40, 80]
+ANCHOR_PAIRS = [("swap", ("notional",)), ("swap", ("fair", "value")),
+                ("forward", ("notional",)), ("option", ("notional",)),
+                ("swap", ("designated",))]
+
+
+# ---------------------------------------------------------------------------
+# Stage 0 — census activation
+# ---------------------------------------------------------------------------
+
+def census_activation(knowns_path, units):
+    rows = [r for r in csv.DictReader(open(knowns_path))
+            if r["state"] in bp.RESOLVED]
+    held = Counter((u["class"], u["era"], u["state"]) for u in units)
+    reg = Counter((r["risk_class"], bp.era_of(int(r["fiscal_year"])),
+                   r["state"]) for r in rows)
+    table = {}
+    for cls in ("ir", "fx", "cp", "cr", "eq"):
+        for era in ("pre-2001", "fas133", "fas161", "offsetting", "asu2017"):
+            a_reg = reg.get((cls, era, "ACTIVE_YE"), 0)
+            a_held = held.get((cls, era, "ACTIVE_YE"), 0)
+            table[f"A-{cls}:{era}"] = {
+                "register_active": a_reg, "held_active": a_held,
+                "pricing_active": a_held >= FLOOR}
+    for cls in ("ir", "fx", "cp", "cr", "eq"):
+        i_held = sum(v for (c, e, s), v in held.items()
+                     if c == cls and s == "INACTIVE")
+        table[f"B-{cls}"] = {
+            "held_inactive": i_held,
+            "discovery_active": i_held >= DISCOVERY_FLOOR,
+            "pricing_at_floor": i_held >= FLOOR}
+    return table
+
+
+# ---------------------------------------------------------------------------
+# Window sweep — NEAR widths priced per class on gold
+# ---------------------------------------------------------------------------
+
+def pair_distance(windows, a_tok, b_toks):
+    """Min distance from an a-token to a b-phrase start, within windows."""
+    best = None
+    kb = len(b_toks)
+    for win in windows:
+        apos = [i for i, t in enumerate(win) if t == a_tok]
+        if not apos:
+            continue
+        bpos = [i for i in range(len(win) - kb + 1)
+                if tuple(win[i:i + kb]) == b_toks]
+        for x in apos:
+            j = bisect.bisect_left(bpos, x)
+            for jj in (j - 1, j):
+                if 0 <= jj < len(bpos):
+                    d = abs(bpos[jj] - x)
+                    if best is None or d < best:
+                        best = d
+    return best
+
+
+def window_sweep(bases, pmi_result):
+    out = {}
+    pairs_by_basis = defaultdict(set)
+    for bname, res in pmi_result.items():
+        for cand in res["candidates"]:
+            a, b = cand["pair"]
+            pairs_by_basis[bname].add((a, (b,)))
+    for bname in bases:
+        for a, btoks in ANCHOR_PAIRS:
+            pairs_by_basis[bname].add((a, btoks))
+    for bname, basis in bases.items():
+        units, target = basis["units"], basis["target"]
+        _, pri = bp.split_basis(units, target)
+        rows = []
+        for a, btoks in sorted(pairs_by_basis.get(bname, ())):
+            dists = {i: pair_distance(units[i]["windows"], a, btoks)
+                     for i in pri}
+            curve = {}
+            for w in SWEEP_WIDTHS:
+                flags = {i: (dists[i] is not None and dists[i] <= w)
+                         for i in pri}
+                curve[w] = bp.price_firings(flags, units, pri, target)
+            priced = [(w, c) for w, c in curve.items()
+                      if c["precision"] is not None]
+            best_w = None
+            if priced:
+                best_w = max(priced,
+                             key=lambda wc: (wc[1]["precision"],
+                                             wc[1]["firings"]))[0]
+            rows.append({"pair": [a, " ".join(btoks)], "curve": curve,
+                         "priced_argmax_width": best_w})
+        out[bname] = rows
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Firing-matrix legs over the hit shards
+# ---------------------------------------------------------------------------
+
+def build_hit_matrix(hit_globs, cap=60000):
+    pairs = set()
+    files = []
+    for g in hit_globs:
+        files.extend(sorted(globmod.glob(g)))
+    for path in files:
+        with open(path) as fh:
+            for line in fh:
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                pairs.add((rec["adsh"], rec["leaf"]))
+    docs = sorted({d for d, _ in pairs})
+    leaves = sorted({l for _, l in pairs})
+    rng = np.random.default_rng(bp.SEED)
+    capped = False
+    if len(docs) > cap:
+        keep = set(rng.choice(len(docs), cap, replace=False).tolist())
+        docs = [d for i, d in enumerate(docs) if i in keep]
+        capped = True
+    didx = {d: i for i, d in enumerate(docs)}
+    lidx = {l: j for j, l in enumerate(leaves)}
+    from scipy import sparse
+    rows, cols = [], []
+    for d, l in pairs:
+        if d in didx:
+            rows.append(didx[d])
+            cols.append(lidx[l])
+    X = sparse.csr_matrix((np.ones(len(rows)), (rows, cols)),
+                          shape=(len(docs), len(leaves)))
+    return X, docs, leaves, {"files": files, "pairs": len(pairs),
+                              "docs_capped": capped}
+
+
+def hit_legs(hit_globs, knowns_path):
+    from scipy import sparse
+    from sklearn.cluster import HDBSCAN
+    from sklearn.decomposition import NMF, TruncatedSVD
+    from sklearn.ensemble import IsolationForest
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import normalize
+
+    X, docs, leaves, meta = build_hit_matrix(hit_globs)
+    out = {"ingest": {**meta, "docs": len(docs), "leaves": len(leaves)}}
+    lidx = {l: j for j, l in enumerate(leaves)}
+
+    # NMF topics over the firing matrix
+    k = 12
+    nmf = NMF(n_components=k, random_state=bp.SEED, init="nndsvda",
+              max_iter=300)
+    nmf.fit(X)
+    topics = []
+    for t in range(k):
+        top = np.argsort(-nmf.components_[t])[:8]
+        topics.append({"topic": t,
+                       "top_leaves": [leaves[j] for j in top]})
+    out["nmf_topics"] = topics
+
+    # SVD reduction shared by HDBSCAN / isolation forest
+    n_comp = min(50, min(X.shape) - 1)
+    svd = TruncatedSVD(n_components=n_comp, random_state=bp.SEED)
+    Z = svd.fit_transform(X)
+
+    hdb = HDBSCAN(min_cluster_size=30, min_samples=10)
+    labels = hdb.fit_predict(Z)
+    noise = int((labels == -1).sum())
+    clusters = []
+    for lab in sorted(set(labels) - {-1}):
+        members = np.where(labels == lab)[0]
+        rates = np.asarray(X[members].mean(axis=0)).ravel()
+        top = np.argsort(-rates)[:5]
+        clusters.append({"cluster": int(lab), "docs": int(len(members)),
+                         "top_leaves": [leaves[j] for j in top
+                                        if rates[j] > 0]})
+    clusters.sort(key=lambda c: -c["docs"])
+    out["hdbscan"] = {"clusters": clusters[:15], "n_clusters": len(clusters),
+                      "noise_docs": noise,
+                      "noise_share": round(noise / len(docs), 3)}
+
+    # leaf-graph neighbours (PPMI over co-firing)
+    co = (X.T @ X).toarray().astype(float)
+    docfreq = np.asarray(X.sum(axis=0)).ravel().astype(float)
+    n = float(len(docs))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ppmi = np.log((co * n) / np.outer(docfreq, docfreq) + 1e-12)
+    ppmi[~np.isfinite(ppmi)] = 0.0
+    ppmi = np.maximum(ppmi, 0.0)
+    np.fill_diagonal(ppmi, 0.0)
+    V = normalize(ppmi)
+    sims = V @ V.T
+    neighbours = {}
+    for cls in ("ir", "fx", "cp", "cr", "eq", "crypto"):
+        seeds = [l for l in leaves if l.startswith(cls + ".")][:6]
+        found = {}
+        for s in seeds:
+            j = lidx[s]
+            order = np.argsort(-sims[j])[:6]
+            for o in order:
+                if leaves[o] != s and sims[j, o] > 0:
+                    found[leaves[o]] = round(float(sims[j, o]), 3)
+        neighbours[cls] = [{"leaf": l, "cosine": c}
+                           for l, c in sorted(found.items(),
+                                              key=lambda kv: -kv[1])[:10]]
+    out["leaf_neighbours"] = neighbours
+
+    # PU draw ordering (Elkan-Noto over firing features)
+    reg = {}
+    for r in csv.DictReader(open(knowns_path)):
+        reg.setdefault(r["accession"], set()).add(r["state"])
+    pos_docs = [i for i, d in enumerate(docs)
+                if "ACTIVE_YE" in reg.get(d, set())]
+    rng = np.random.default_rng(bp.SEED)
+    pos = np.array(pos_docs)
+    rng.shuffle(pos)
+    half = max(1, len(pos) // 2)
+    train_pos, held_pos = pos[:half], pos[half:]
+    unl = np.array([i for i in range(len(docs)) if i not in set(pos_docs)])
+    train_unl = rng.choice(unl, size=min(len(unl), 3 * len(train_pos)),
+                           replace=False)
+    Xtr = sparse.vstack([X[train_pos], X[train_unl]]).toarray()
+    ytr = np.array([1] * len(train_pos) + [0] * len(train_unl))
+    clf = LogisticRegression(max_iter=1000, C=1.0)
+    clf.fit(Xtr, ytr)
+    c_hat = float(clf.predict_proba(X[held_pos].toarray())[:, 1].mean()) \
+        if len(held_pos) else 1.0
+    p_all = clf.predict_proba(X.toarray())[:, 1]
+    p_y = np.minimum(1.0, p_all / max(c_hat, 1e-6))
+
+    def doc_row(i):
+        fired = [leaves[j] for j in X[i].indices]
+        return {"accession": docs[i], "score": round(float(p_y[i]), 3),
+                "leaves_fired": fired[:12]}
+
+    unl_mask = np.ones(len(docs), dtype=bool)
+    unl_mask[pos_docs] = False
+    ranked = np.argsort(-p_y)
+    draw = [doc_row(i) for i in ranked if unl_mask[i]][:200]
+    uncert = sorted((i for i in range(len(docs)) if unl_mask[i]),
+                    key=lambda i: abs(p_y[i] - 0.5))[:100]
+    out["pu"] = {"positives_in_store": len(pos_docs), "c_hat": round(c_hat, 3),
+                 "draw_order": draw,
+                 "uncertainty_draw": [doc_row(i) for i in uncert]}
+
+    # isolation-forest tail
+    iso = IsolationForest(n_estimators=200, contamination=0.02,
+                          random_state=bp.SEED)
+    scores = -iso.fit(Z).decision_function(Z)
+    tail = np.argsort(-scores)[:100]
+    out["isolation_tail"] = [
+        {"accession": docs[i], "score": round(float(scores[i]), 3),
+         "leaves_fired": [leaves[j] for j in X[i].indices][:12]}
+        for i in tail]
+    return out
+
+
+# ---------------------------------------------------------------------------
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--knowns", required=True)
+    ap.add_argument("--db-pre", required=True)
+    ap.add_argument("--leaves-py", required=True)
+    ap.add_argument("--hits-glob", action="append", default=[])
+    ap.add_argument("--out-json", required=True)
+    args = ap.parse_args()
+
+    walls = {}
+    battery = load_battery_phrases(args.leaves_py)
+    units, _cache = bp.load_units(args.knowns, args.db_pre)
+    bases = bp.make_bases(units)
+
+    t0 = time.time()
+    activation = census_activation(args.knowns, units)
+    walls["census"] = round(time.time() - t0, 1)
+
+    result = {"activation": activation, "bases": {
+        name: {"units": len(b["units"]), "target": b["target"],
+               "target_units": sum(1 for u in b["units"]
+                                   if u["state"] == b["target"])}
+        for name, b in bases.items()}}
+
+    t0 = time.time()
+    km = {}
+    for cls in ("fx", "cp"):
+        km[f"A-{cls}"] = run_basis(f"A-{cls}-pre2001-cell",
+                                   bases[f"A-{cls}"]["units"], min_df=2,
+                                   kmax=8, battery=battery, kind="cell")
+    for cls in ("ir", "fx", "cp", "cr", "eq"):
+        side = [u for u in bases[f"B-{cls}"]["units"]
+                if u["state"] == "INACTIVE"]
+        km[f"B-{cls}"] = run_basis(f"B-{cls}-inactive", side, min_df=3,
+                                   kmax=14, battery=battery, kind="inactive")
+    result["kmeans"] = km
+    walls["kmeans"] = round(time.time() - t0, 1)
+
+    t0 = time.time()
+    result["ranking"] = {n: bp.leg_ranking(n, b, battery)
+                         for n, b in bases.items()}
+    walls["ranking"] = round(time.time() - t0, 1)
+
+    t0 = time.time()
+    firing = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)
+    result["combinations"] = {n: bp.leg_combinations(n, b, firing)
+                              for n, b in bases.items()}
+    walls["combinations"] = round(time.time() - t0, 1)
+
+    t0 = time.time()
+    result["pmi"] = {n: bp.leg_pmi(n, b) for n, b in bases.items()}
+    walls["pmi"] = round(time.time() - t0, 1)
+
+    t0 = time.time()
+    result["window_sweep"] = window_sweep(bases, result["pmi"])
+    walls["window_sweep"] = round(time.time() - t0, 1)
+
+    t0 = time.time()
+    result["pass1_candidate_prices"] = bp.price_pass1(bases)
+    walls["pass1_pricing"] = round(time.time() - t0, 1)
+
+    if args.hits_glob:
+        t0 = time.time()
+        result["hit_legs"] = hit_legs(args.hits_glob, args.knowns)
+        walls["hit_legs"] = round(time.time() - t0, 1)
+
+    result["walls_s"] = walls
+    Path(args.out_json).write_text(json.dumps(result, indent=1))
+    for name, act in activation.items():
+        print("activation", name, act)
+    print("walls", walls)
+    print("DONE")
+
+
+if __name__ == "__main__":
+    main()
