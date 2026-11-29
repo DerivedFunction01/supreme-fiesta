@@ -1,13 +1,24 @@
 """EFTS leaf list for the lane-02 harvest — authored data with provenance.
 
 Leaves are flat EFTS queries (TERM surface forms OR'd at lemma level,
-one PHRASE per leaf, NEAR with exactly two operands). Derivation:
-  battery-core  — acct-cik core BASE x SUFFIX instrument lemmas
-                  (battery/core.json), entering loose per SPEC S6.
-  worked-shape  — QUERY-TREE-PLAN.md worked shapes (IR tree, anchors).
-  structures    — battery/structures.md NEAR probe families.
-  pass1-ir/cp/cr/eq — the lanes' priced build-ready sets (pricing/*-pass1.md).
-  disambiguation — DISAMBIGUATION-PLAN.md anchors / bin reference shape.
+one PHRASE per leaf, NEAR with exactly two operands). Built from
+lane 03's mined query shapes (mining/query-shapes.md, commit 523ec46)
+over the priced pass reports and the battery:
+
+- Hyphenated surface forms are carried as written in the corpus
+  (zero-cost, forward-starting, non-deliverable): unhyphenated phrase
+  forms fire in 0 docs for zero-cost; both forms are harvested where
+  the mining says the hyphenated carries.
+- Verbs are NOT leaves (mined verdict: diffuse at NEAR widths); they
+  enter the cascade as tense gates. Exceptions, marked leaf-shaped
+  by the mining: the phrase `entered into`, and the generator
+  phrases `pay fixed` / `receive fixed`.
+- Anchor TERM/PHRASE leaves (role=anchor) exist for local set
+  algebra (anchor-in-filing attributes over the store), not as
+  evidence. Context phrases (role=context) are class-risk / section
+  signatures. EQ issuer-instrument leaves (role=issuer) feed the
+  eq.issuer payload, never EQ keeps. Contamination leaves
+  (role=contamination) price the exclusion layer.
 
 Run on the venue as the harvest job's first step; emits leaves.json
 beside the harvester. Also runnable anywhere — it is pure data.
@@ -15,110 +26,169 @@ beside the harvester. Also runnable anywhere — it is pure data.
 import json
 from pathlib import Path
 
-# (id, class, kind, query, source)
+# (id, class, kind, query, source, role)
 L = [
-    # ---- general subject + anchor leaves (worked-shape / disambiguation)
-    ("gen.derivative", "gen", "term", "derivative OR derivatives", "worked-shape"),
-    ("gen.hedging", "gen", "term", "hedging", "worked-shape"),
-    ("gen.hedge", "gen", "term", "hedge OR hedges", "worked-shape"),
-    ("gen.forward", "gen", "term", "forward OR forwards", "battery-core"),
-    ("gen.futures", "gen", "term", "future OR futures", "battery-core"),
-    ("gen.option", "gen", "term", "option OR options", "battery-core"),
-    ("gen.deriv_instruments", "gen", "phrase", '"derivative instruments"', "worked-shape"),
-    ("gen.deriv_contracts", "gen", "phrase", '"derivative contracts"', "worked-shape"),
-    ("gen.deriv_fin_instruments", "gen", "phrase", '"derivative financial instruments"', "worked-shape"),
-    ("gen.hedge_accounting", "gen", "phrase", '"hedge accounting"', "disambiguation"),
-    ("gen.derivatives_and_hedging", "gen", "phrase", '"derivatives and hedging"', "disambiguation"),
-    ("gen.risk_management", "gen", "phrase", '"risk management"', "disambiguation"),
-    ("gen.notional", "gen", "term", "notional", "disambiguation"),
-    ("gen.fair_value", "gen", "phrase", '"fair value"', "disambiguation"),
-    ("gen.designated", "gen", "term", "designated", "disambiguation"),
-    ("gen.outstanding", "gen", "term", "outstanding", "disambiguation"),
-    ("gen.counterparty", "gen", "term", "counterparty OR counterparties", "disambiguation"),
-    ("gen.oci", "gen", "phrase", '"other comprehensive income"', "disambiguation"),
-    # ---- IR (worked shape + pass 1 build-ready set)
-    ("ir.swap", "ir", "term", "swap OR swaps", "worked-shape"),
-    ("ir.cap", "ir", "term", "cap OR caps", "worked-shape"),
-    ("ir.floor", "ir", "term", "floor OR floors", "worked-shape"),
-    ("ir.collar", "ir", "term", "collar OR collars", "worked-shape"),
-    ("ir.swaption", "ir", "term", "swaption OR swaptions", "worked-shape"),
-    ("ir.interest_rate", "ir", "phrase", '"interest rate"', "pass1-ir"),
-    ("ir.irs", "ir", "phrase", '"interest rate swap"', "pass1-ir"),
-    ("ir.irs_pl", "ir", "phrase", '"interest rate swaps"', "pass1-ir"),
-    ("ir.ircap", "ir", "phrase", '"interest rate cap"', "battery-core"),
-    ("ir.irfloor", "ir", "phrase", '"interest rate floor"', "battery-core"),
-    ("ir.ircollar", "ir", "phrase", '"interest rate collar"', "pass1-ir"),
-    ("ir.swap_agreement", "ir", "phrase", '"swap agreement"', "pass1-ir"),
-    ("ir.swap_agreements", "ir", "phrase", '"swap agreements"', "pass1-ir"),
-    ("ir.treasury_lock", "ir", "phrase", '"treasury lock"', "pass1-ir"),
-    ("ir.forward_starting", "ir", "phrase", '"forward starting swap"', "pass1-ir"),
-    ("ir.ir_futures", "ir", "phrase", '"interest rate futures"', "pass1-ir"),
-    ("ir.ir_contracts", "ir", "phrase", '"interest rate contracts"', "pass1-ir"),
-    ("ir.basis_swap", "ir", "phrase", '"basis swap"', "battery-core"),
-    ("ir.fra", "ir", "phrase", '"forward rate agreement"', "battery-core"),
-    ("ir.near_ir_swap", "ir", "near", '"interest rate" NEAR(6) swap', "pass1-ir"),
-    ("ir.near_swap_notional", "ir", "near", "swap NEAR(20) notional", "structures"),
-    ("ir.near_swap_designated", "ir", "near", "swap NEAR(20) designated", "structures"),
-    ("ir.near_swap_outstanding", "ir", "near", "swap NEAR(20) outstanding", "structures"),
-    ("ir.near_swap_fv", "ir", "near", 'swap NEAR(20) "fair value"', "structures"),
-    # ---- FX (battery named forms + worked shapes)
-    ("fx.foreign_exchange", "fx", "phrase", '"foreign exchange"', "battery-core"),
-    ("fx.foreign_currency", "fx", "phrase", '"foreign currency"', "battery-core"),
-    ("fx.currency", "fx", "term", "currency OR currencies", "battery-core"),
-    ("fx.currency_swap", "fx", "phrase", '"currency swap"', "battery-core"),
-    ("fx.currency_swaps", "fx", "phrase", '"currency swaps"', "battery-core"),
-    ("fx.cross_currency", "fx", "phrase", '"cross currency swap"', "battery-core"),
-    ("fx.fx_contract", "fx", "phrase", '"foreign exchange contract"', "battery-core"),
-    ("fx.fx_contracts", "fx", "phrase", '"foreign exchange contracts"', "battery-core"),
-    ("fx.fx_forward", "fx", "phrase", '"foreign exchange forward"', "battery-core"),
-    ("fx.fx_forwards", "fx", "phrase", '"foreign exchange forwards"', "battery-core"),
-    ("fx.currency_forward", "fx", "phrase", '"currency forward"', "battery-core"),
-    ("fx.currency_option", "fx", "phrase", '"currency option"', "battery-core"),
-    ("fx.ndf", "fx", "phrase", '"non-deliverable forward"', "battery-core"),
-    ("fx.near_currency_swap", "fx", "near", "currency NEAR(15) swap", "structures"),
-    ("fx.near_currency_forward", "fx", "near", "currency NEAR(15) forward", "structures"),
-    ("fx.near_currency_contract", "fx", "near", "currency NEAR(15) contract", "structures"),
-    ("fx.near_fx_notional", "fx", "near", '"foreign exchange" NEAR(20) notional', "structures"),
-    # ---- CP (pass 1: anchor NEARs carry the class; phrases precise)
-    ("cp.commodity", "cp", "term", "commodity OR commodities", "pass1-cp"),
-    ("cp.commodity_contract", "cp", "phrase", '"commodity contract"', "pass1-cp"),
-    ("cp.commodity_contracts", "cp", "phrase", '"commodity contracts"', "pass1-cp"),
-    ("cp.commodity_derivative", "cp", "phrase", '"commodity derivative"', "pass1-cp"),
-    ("cp.commodity_derivatives", "cp", "phrase", '"commodity derivatives"', "pass1-cp"),
-    ("cp.commodity_futures", "cp", "phrase", '"commodity futures"', "pass1-cp"),
-    ("cp.commodity_swap", "cp", "phrase", '"commodity swap"', "battery-core"),
-    ("cp.commodity_swaps", "cp", "phrase", '"commodity swaps"', "battery-core"),
-    ("cp.commodity_price_risk", "cp", "phrase", '"commodity price risk"', "pass1-cp"),
-    ("cp.natural_gas", "cp", "phrase", '"natural gas"', "battery-core"),
-    ("cp.near_comm_designated", "cp", "near", "commodity NEAR(20) designated", "pass1-cp"),
-    ("cp.near_comm_notional", "cp", "near", "commodity NEAR(20) notional", "pass1-cp"),
-    ("cp.near_comm_fv", "cp", "near", 'commodity NEAR(20) "fair value"', "pass1-cp"),
-    ("cp.near_deriv_comm", "cp", "near", "derivative NEAR(15) commodity", "pass1-cp"),
-    ("cp.near_comm_contract", "cp", "near", "commodity NEAR(10) contract", "pass1-cp"),
-    # ---- CR (pass 1 candidate build-ready set)
-    ("cr.cds", "cr", "phrase", '"credit default swap"', "pass1-cr"),
-    ("cr.cds_pl", "cr", "phrase", '"credit default swaps"', "pass1-cr"),
-    ("cr.credit_default", "cr", "phrase", '"credit default"', "pass1-cr"),
-    ("cr.cds_acronym", "cr", "term", "cds", "pass1-cr"),
-    ("cr.credit_linked", "cr", "phrase", '"credit-linked note"', "pass1-cr"),
-    ("cr.credit_linked_pl", "cr", "phrase", '"credit-linked notes"', "pass1-cr"),
-    ("cr.cds_index", "cr", "phrase", '"credit default swap index"', "battery-core"),
-    ("cr.near_credit_swap", "cr", "near", "credit NEAR(15) swap", "structures"),
-    ("cr.near_cds_notional", "cr", "near", '"credit default swap" NEAR(15) notional', "structures"),
-    # ---- EQ (pass 1: contracts only, per the warrants/convertibles boundary)
-    ("eq.equity_swap", "eq", "phrase", '"equity swap"', "pass1-eq"),
-    ("eq.equity_forward", "eq", "phrase", '"equity forward"', "pass1-eq"),
-    ("eq.equity_derivative", "eq", "phrase", '"equity derivative"', "pass1-eq"),
-    ("eq.equity_derivatives", "eq", "phrase", '"equity derivatives"', "pass1-eq"),
-    ("eq.total_return_swap", "eq", "phrase", '"total return swap"', "pass1-eq"),
-    ("eq.near_equity_swap", "eq", "near", "equity NEAR(15) swap", "structures"),
-    ("eq.near_equity_forward", "eq", "near", "equity NEAR(15) forward", "structures"),
-    ("eq.near_equity_contract", "eq", "near", "equity NEAR(15) contract", "structures"),
+    # ---- general subject leaves (mined)
+    ("gen.derivative", "gen", "term", "derivative OR derivatives", "worked-shape", "evidence"),
+    ("gen.hedging", "gen", "term", "hedging", "worked-shape", "evidence"),
+    ("gen.hedge", "gen", "term", "hedge OR hedges", "worked-shape", "evidence"),
+    ("gen.forward", "gen", "term", "forward OR forwards", "battery-core", "evidence"),
+    ("gen.futures", "gen", "term", "future OR futures", "battery-core", "evidence"),
+    ("gen.option", "gen", "term", "option OR options", "battery-core", "evidence"),
+    ("gen.deriv_instruments", "gen", "phrase", '"derivative instruments"', "mined", "evidence"),
+    ("gen.deriv_contracts", "gen", "phrase", '"derivative contracts"', "mined", "evidence"),
+    ("gen.deriv_fin_instruments", "gen", "phrase", '"derivative financial instruments"', "mined", "evidence"),
+    ("gen.hedging_instruments", "gen", "phrase", '"hedging instruments"', "mined", "evidence"),
+    ("gen.designated_hedging_instr", "gen", "phrase", '"designated as hedging instruments"', "mined", "evidence"),
+    ("gen.not_designated_hedging_instr", "gen", "phrase", '"not designated as hedging instruments"', "mined", "evidence"),
+    ("gen.cash_flow_hedges", "gen", "phrase", '"cash flow hedges"', "mined", "evidence"),
+    ("gen.cash_flow_hedge", "gen", "phrase", '"cash flow hedge"', "mined", "evidence"),
+    ("gen.deriv_liabilities", "gen", "phrase", '"derivative liabilities"', "mined", "evidence"),
+    ("gen.deriv_assets", "gen", "phrase", '"derivative assets"', "mined", "evidence"),
+    ("gen.hedge_accounting", "gen", "phrase", '"hedge accounting"', "disambiguation", "evidence"),
+    ("gen.derivatives_and_hedging", "gen", "phrase", '"derivatives and hedging"', "disambiguation", "evidence"),
+    ("gen.entered_into", "gen", "phrase", '"entered into"', "verb", "evidence"),
+    ("gen.risk_management", "gen", "phrase", '"risk management"', "mined", "context"),
+    # ---- anchors (role=anchor: set-algebra attributes, not evidence)
+    ("gen.notional", "gen", "term", "notional", "disambiguation", "anchor"),
+    ("gen.fair_value", "gen", "phrase", '"fair value"', "disambiguation", "anchor"),
+    ("gen.designated", "gen", "term", "designated", "disambiguation", "anchor"),
+    ("gen.outstanding", "gen", "term", "outstanding", "disambiguation", "anchor"),
+    ("gen.counterparty", "gen", "term", "counterparty OR counterparties", "disambiguation", "anchor"),
+    ("gen.oci", "gen", "phrase", '"other comprehensive income"', "disambiguation", "anchor"),
+    # ---- ZERO probes (tag-template; operand expressibility priced by the count pass)
+    ("gen.zero_fv_none", "gen", "near", 'none NEAR(10) "fair value"', "tag-template", "evidence"),
+    ("gen.zero_fv_nil", "gen", "near", 'nil NEAR(10) "fair value"', "tag-template", "evidence"),
+    ("gen.zero_fv_0", "gen", "near", '0 NEAR(10) "fair value"', "tag-template", "evidence"),
+    ("gen.zero_not_none", "gen", "near", 'none NEAR(10) notional', "tag-template", "evidence"),
+    ("gen.zero_not_nil", "gen", "near", 'nil NEAR(10) notional', "tag-template", "evidence"),
+    ("gen.zero_not_0", "gen", "near", '0 NEAR(10) notional', "tag-template", "evidence"),
+    # ---- IR
+    ("ir.swap", "ir", "term", "swap OR swaps", "worked-shape", "evidence"),
+    ("ir.cap", "ir", "term", "cap OR caps", "worked-shape", "evidence"),
+    ("ir.floor", "ir", "term", "floor OR floors", "worked-shape", "evidence"),
+    ("ir.collar", "ir", "term", "collar OR collars", "worked-shape", "evidence"),
+    ("ir.swaption", "ir", "term", "swaption OR swaptions", "worked-shape", "evidence"),
+    ("ir.interest_rate", "ir", "phrase", '"interest rate"', "glue", "context"),
+    ("ir.irs", "ir", "phrase", '"interest rate swap"', "mined", "evidence"),
+    ("ir.irs_pl", "ir", "phrase", '"interest rate swaps"', "mined", "evidence"),
+    ("ir.ircap", "ir", "phrase", '"interest rate cap"', "mined", "evidence"),
+    ("ir.ircaps", "ir", "phrase", '"interest rate caps"', "mined", "evidence"),
+    ("ir.irfloor", "ir", "phrase", '"interest rate floor"', "mined", "evidence"),
+    ("ir.irfloors", "ir", "phrase", '"interest rate floors"', "mined", "evidence"),
+    ("ir.ircollar", "ir", "phrase", '"interest rate collar"', "mined", "evidence"),
+    ("ir.ircollars", "ir", "phrase", '"interest rate collars"', "mined", "evidence"),
+    ("ir.swap_agreement", "ir", "phrase", '"swap agreement"', "pass1-ir", "evidence"),
+    ("ir.swap_agreements", "ir", "phrase", '"swap agreements"', "mined", "evidence"),
+    ("ir.irs_agreements", "ir", "phrase", '"interest rate swap agreements"', "mined", "evidence"),
+    ("ir.treasury_lock", "ir", "phrase", '"treasury lock"', "mined", "evidence"),
+    ("ir.treasury_locks", "ir", "phrase", '"treasury locks"', "mined", "evidence"),
+    ("ir.forward_starting", "ir", "phrase", '"forward starting swap"', "generator", "evidence"),
+    ("ir.forward_starting_hyph", "ir", "phrase", '"forward-starting swap"', "mined", "evidence"),
+    ("ir.ir_futures", "ir", "phrase", '"interest rate futures"', "pass1-ir", "evidence"),
+    ("ir.ir_contracts", "ir", "phrase", '"interest rate contracts"', "pass1-ir", "evidence"),
+    ("ir.basis_swap", "ir", "phrase", '"basis swap"', "battery-core", "evidence"),
+    ("ir.fra", "ir", "phrase", '"forward rate agreement"', "battery-core", "evidence"),
+    ("ir.pay_fixed", "ir", "phrase", '"pay fixed"', "generator", "evidence"),
+    ("ir.receive_fixed", "ir", "phrase", '"receive fixed"', "generator", "evidence"),
+    ("ir.near_ir_swap", "ir", "near", '"interest rate" NEAR(6) swap', "mined", "evidence"),
+    ("ir.near_swap_notional", "ir", "near", "swap NEAR(20) notional", "mined", "evidence"),
+    ("ir.near_swap_designated", "ir", "near", "swap NEAR(20) designated", "mined", "evidence"),
+    ("ir.near_swap_outstanding", "ir", "near", "swap NEAR(20) outstanding", "mined", "evidence"),
+    ("ir.near_swap_fv", "ir", "near", 'swap NEAR(20) "fair value"', "mined", "evidence"),
+    # ---- FX
+    ("fx.foreign_exchange", "fx", "phrase", '"foreign exchange"', "battery-core", "context"),
+    ("fx.foreign_currency", "fx", "phrase", '"foreign currency"', "glue", "context"),
+    ("fx.currency", "fx", "term", "currency OR currencies", "glue", "context"),
+    ("fx.currency_swap", "fx", "phrase", '"currency swap"', "battery-core", "evidence"),
+    ("fx.currency_swaps", "fx", "phrase", '"currency swaps"', "mined", "evidence"),
+    ("fx.cross_currency", "fx", "phrase", '"cross currency swap"', "battery-core", "evidence"),
+    ("fx.fx_contract", "fx", "phrase", '"foreign exchange contract"', "battery-core", "evidence"),
+    ("fx.fx_contracts", "fx", "phrase", '"foreign exchange contracts"', "mined", "evidence"),
+    ("fx.fx_forward", "fx", "phrase", '"foreign exchange forward"', "battery-core", "evidence"),
+    ("fx.fx_forwards", "fx", "phrase", '"foreign exchange forwards"', "battery-core", "evidence"),
+    ("fx.currency_forward", "fx", "phrase", '"currency forward"', "battery-core", "evidence"),
+    ("fx.currency_option", "fx", "phrase", '"currency option"', "battery-core", "evidence"),
+    ("fx.fcf_contracts", "fx", "phrase", '"foreign currency forward contracts"', "mined", "evidence"),
+    ("fx.fce_contracts", "fx", "phrase", '"foreign currency exchange contracts"', "mined", "evidence"),
+    ("fx.forward_currency_exchange", "fx", "phrase", '"forward currency exchange contracts"', "mined", "evidence"),
+    ("fx.fc_derivatives", "fx", "phrase", '"foreign currency derivatives"', "mined", "evidence"),
+    ("fx.fc_hedge_contracts", "fx", "phrase", '"foreign currency hedge contracts"', "mined", "evidence"),
+    ("fx.ndf", "fx", "phrase", '"non-deliverable forward"', "battery-core", "evidence"),
+    ("fx.fc_risk", "fx", "phrase", '"foreign currency risk"', "generator", "context"),
+    ("fx.exchange_rate_risk", "fx", "phrase", '"exchange rate risk"', "generator", "context"),
+    ("fx.near_currency_swap", "fx", "near", "currency NEAR(15) swap", "structures", "evidence"),
+    ("fx.near_currency_forward", "fx", "near", "currency NEAR(15) forward", "structures", "evidence"),
+    ("fx.near_currency_contract", "fx", "near", "currency NEAR(15) contract", "structures", "evidence"),
+    ("fx.near_fx_notional", "fx", "near", '"foreign exchange" NEAR(20) notional', "structures", "evidence"),
+    # ---- CP
+    ("cp.commodity", "cp", "term", "commodity OR commodities", "glue", "context"),
+    ("cp.commodity_contract", "cp", "phrase", '"commodity contract"', "pass1-cp", "evidence"),
+    ("cp.commodity_contracts", "cp", "phrase", '"commodity contracts"', "mined", "evidence"),
+    ("cp.commodity_derivative", "cp", "phrase", '"commodity derivative"', "pass1-cp", "evidence"),
+    ("cp.commodity_derivatives", "cp", "phrase", '"commodity derivatives"', "mined", "evidence"),
+    ("cp.commodity_futures", "cp", "phrase", '"commodity futures"', "mined", "evidence"),
+    ("cp.commodity_swap", "cp", "phrase", '"commodity swap"', "battery-core", "evidence"),
+    ("cp.commodity_swaps", "cp", "phrase", '"commodity swaps"', "mined", "evidence"),
+    ("cp.commodity_forwards", "cp", "phrase", '"commodity forwards"', "mined", "evidence"),
+    ("cp.zero_cost_collar_hyph", "cp", "phrase", '"zero-cost collar"', "mined", "evidence"),
+    ("cp.zero_cost_collars_hyph", "cp", "phrase", '"zero-cost collars"', "mined", "evidence"),
+    ("cp.zero_cost_collar", "cp", "phrase", '"zero cost collar"', "mined", "evidence"),
+    ("cp.commodity_price_risk", "cp", "phrase", '"commodity price risk"', "generator", "context"),
+    ("cp.near_comm_designated", "cp", "near", "commodity NEAR(20) designated", "mined", "evidence"),
+    ("cp.near_comm_notional", "cp", "near", "commodity NEAR(20) notional", "mined", "evidence"),
+    ("cp.near_comm_fv", "cp", "near", 'commodity NEAR(20) "fair value"', "mined", "evidence"),
+    ("cp.near_deriv_comm", "cp", "near", "derivative NEAR(15) commodity", "mined", "evidence"),
+    ("cp.near_comm_contract", "cp", "near", "commodity NEAR(10) contract", "mined", "evidence"),
+    # ---- other-class specimen families (deposited by CP pass 1 / mining)
+    ("gen.forward_freight", "gen", "phrase", '"forward freight agreements"', "mined", "other"),
+    ("gen.weather_derivatives", "gen", "phrase", '"weather derivatives"', "mined", "other"),
+    # ---- CR
+    ("cr.cds", "cr", "phrase", '"credit default swap"', "mined", "evidence"),
+    ("cr.cds_pl", "cr", "phrase", '"credit default swaps"', "mined", "evidence"),
+    ("cr.credit_default", "cr", "phrase", '"credit default"', "mined", "evidence"),
+    ("cr.credit_derivatives", "cr", "phrase", '"credit derivatives"', "mined", "evidence"),
+    ("cr.cds_acronym", "cr", "term", "cds", "pass1-cr", "evidence"),
+    ("cr.basket_default_swap", "cr", "phrase", '"basket default swap"', "old", "evidence"),
+    ("cr.protection_contract", "cr", "phrase", '"protection contract"', "old", "evidence"),
+    ("cr.credit_linked", "cr", "phrase", '"credit-linked note"', "pass1-cr", "evidence"),
+    ("cr.credit_linked_pl", "cr", "phrase", '"credit-linked notes"', "mined", "evidence"),
+    ("cr.credit_linked_unhyph", "cr", "phrase", '"credit linked notes"', "mined", "evidence"),
+    ("cr.cds_index", "cr", "phrase", '"credit default swap index"', "battery-core", "evidence"),
+    ("cr.credit_risk", "cr", "phrase", '"credit risk"', "generator", "context"),
+    ("cr.near_credit_swap", "cr", "near", "credit NEAR(15) swap", "structures", "evidence"),
+    ("cr.near_cds_notional", "cr", "near", '"credit default swap" NEAR(15) notional', "mined", "evidence"),
+    ("cr.near_cds_prot_sold", "cr", "near", '"credit default swap" NEAR(15) "protection sold"', "mined", "evidence"),
+    ("cr.near_cds_prot_bought", "cr", "near", '"credit default swap" NEAR(15) "protection bought"', "mined", "evidence"),
+    ("cr.near_ref_entity", "cr", "near", '"reference entity" NEAR(15) credit', "mined", "evidence"),
+    ("cr.near_ref_obligation", "cr", "near", '"reference obligation" NEAR(15) credit', "mined", "evidence"),
+    # ---- EQ (contracts only; issuer instruments are role=issuer)
+    ("eq.equity_swap", "eq", "phrase", '"equity swap"', "mined", "evidence"),
+    ("eq.equity_swaps", "eq", "phrase", '"equity swaps"', "mined", "evidence"),
+    ("eq.equity_forward", "eq", "phrase", '"equity forward"', "mined", "evidence"),
+    ("eq.equity_forwards", "eq", "phrase", '"equity forwards"', "mined", "evidence"),
+    ("eq.equity_derivative", "eq", "phrase", '"equity derivative"', "mined", "evidence"),
+    ("eq.equity_derivatives", "eq", "phrase", '"equity derivatives"', "mined", "evidence"),
+    ("eq.total_return_swap", "eq", "phrase", '"total return swap"', "mined", "evidence"),
+    ("eq.total_return_swaps", "eq", "phrase", '"total return swaps"', "mined", "evidence"),
+    ("eq.warrant_liability", "eq", "phrase", '"warrant liability"', "mined", "issuer"),
+    ("eq.warrant_liabilities", "eq", "phrase", '"warrant liabilities"', "mined", "issuer"),
+    ("eq.warrants_outstanding", "eq", "phrase", '"warrants outstanding"', "mined", "issuer"),
+    ("eq.equity_price_risk", "eq", "phrase", '"equity price risk"', "generator", "context"),
+    ("eq.near_equity_swap", "eq", "near", "equity NEAR(15) swap", "structures", "evidence"),
+    ("eq.near_equity_forward", "eq", "near", "equity NEAR(15) forward", "structures", "evidence"),
+    ("eq.near_equity_contract", "eq", "near", "equity NEAR(15) contract", "structures", "evidence"),
+    ("eq.near_warrant_deriv", "eq", "near", "warrant NEAR(20) derivative", "mined", "issuer"),
+    # ---- contamination (never evidence; prices the exclusion layer)
+    ("eq.stock_options", "eq", "phrase", '"stock options"', "mined", "contamination"),
+    ("eq.option_pricing_model", "eq", "phrase", '"option pricing model"', "mined", "contamination"),
+    ("eq.black_scholes", "eq", "phrase", '"black scholes"', "tag-template", "contamination"),
+    ("eq.monte_carlo", "eq", "phrase", '"monte carlo"', "mined", "contamination"),
 ]
 
 LEAVES = [
-    {"id": i, "class": c, "kind": k, "query": q, "source": s}
-    for (i, c, k, q, s) in L
+    {"id": i, "class": c, "kind": k, "query": q, "source": s, "role": r}
+    for (i, c, k, q, s, r) in L
 ]
 
 if __name__ == "__main__":
