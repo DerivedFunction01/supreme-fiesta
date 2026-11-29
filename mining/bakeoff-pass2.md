@@ -104,6 +104,35 @@ Survival is per basis at the stated cut; raw prices for every
 candidate are in the JSON for re-cutting at the §4 bar. KMeans'
 survivors are counted from the pass-1 price table below.
 
+## Cost account (owner cost frame, 2026-11-29)
+
+The ML route is the programme's lower-cost look; its passes
+carry prep and marginal cost beside the price. Prep = gold
+consumed + extraction wall + compute home. Marginal cost is
+per filing × class evaluation at scale. The comparison line
+is the decision-model route's measured $0.000046/decision
+(d1.2, metered).
+
+| pass | gold consumed | extraction wall | compute home | marginal / decision |
+|---|---|---|---|---|
+| pass 1 (KMeans) | 487 held bodies; ~480 register unit-rows over the 7 bases | 17 s | hp-envy (owned, unmetered) | $0 metered; ~0.04 s of owned compute per unit evaluation |
+| pass 2 (gold legs) | same population and bases | 135 s run wall (legs above) | hp-envy (owned, unmetered) | $0 metered; ~0.28 s per unit evaluation |
+| direction-pairing pass 1 | same population and bases | 354 s | MSI local-main (owned, unmetered) | $0 metered; ~0.74 s per unit evaluation |
+
+Read against d1.2: the ML route's marginal metered cost is
+$0 — the fleet is owned capacity — against the model route's
+$0.000046/decision; the ML route's real costs sit in prep,
+not at the margin: gold rows are its scarce input (every pass
+above consumed the full held register population), and its
+per-decision price is owned-compute time, two to four orders
+of magnitude slower per decision than a model call. A form
+that wins on P/R but loses on total cost says so in its row:
+PMI in pass 2 (14.1 s, zero emitted — pure cost, no yield)
+and the ranking leg against the combination leg (1.0 s vs
+0.4 s per survivor at comparable survival) are the standing
+examples. Later passes carry this account in their own
+reports.
+
 ## Pass-1 candidates under the shared price (selected)
 
 | candidate | basis | precision | firings | reading |
