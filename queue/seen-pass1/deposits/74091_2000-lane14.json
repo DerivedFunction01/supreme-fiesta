@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "74091",
+  "fiscal_year": "2000",
+  "accession": "0000899681-01-000111",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (ir/fx residue cells), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read",
+  "classes": {
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "MD&A — Risk Management (VAR passage); Notes — SFAS No. 133 adoption passage",
+    "evidence": "A derivative book measured at the anchor, at an immaterial size — presence in the size statement's own form: 'Tosco uses a value-at-risk (\"VAR\") model to assess the market risk of its derivative instruments... Tosco's measured VAR, using a VAR model with a 95% confidence level and assuming normal market conditions at December 31, 2000 and 1999, was not material', with the calculated exposure expressly sensitive to 'changes in Tosco's holdings of derivative instruments during the year'. The SFAS 133 transition concurs: 'The cumulative effect of this accounting change on January 1, 2001 is not material. The effect of SFAS No. 133 in future results of operations will depend upon the number and type of derivative positions' — a transition effect exists to be measured. The instruments are the refining book: futures and forwards locking crack margins (long crude against short gasoline and heating oil), and swap contracts selling residual fuels production at fixed forward prices against variable market prices. VAR measured at the date over holdings at the date carries the class; 'not material' prices its size.",
+    "note": "Keeper outside this filing's residue classes (ir/fx): the read is whole, so the cp verdict deposits with it."
+   },
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "MD&A — Risk Management (interest rate passage); whole filing swept",
+    "evidence": "No interest rate derivative: 'Tosco manages its interest rate risk by maintaining a mix of fixed rate and floating rate debt' — balance-sheet composition, with the floating leg being revolver borrowings and no swap, cap or contract named anywhere. The residue cell resolves INACTIVE."
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "MD&A — Risk Management; whole filing swept",
+    "evidence": "No foreign currency contract: the only foreign element is 'adverse price movements between the cost of domestic and foreign crude oil', protected through the commodity futures and forwards of the cp book — a crude price differential, not a currency position. The residue cell resolves INACTIVE."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No equity derivative position anywhere in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No credit derivative or protection text anywhere in the filing."
+   }
+  }
+ }
+]
