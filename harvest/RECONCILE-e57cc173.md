@@ -37,3 +37,14 @@ The whole local hits wave (c01l–c15l second tranches + cr1) died in one event 
 | derivative-mining-opt-probe-local-20261129T163703Z | local-main | COMPLETE 16:42:57Z | not lane 02's (caller derivative-user:lane-03) — record state only |
 
 Counts: 24 manifest entries dispositioned of 24, missing: none. Lane 02: 1 collected-complete (c03l), 6 carried (opal), 15 re-driven (13 wave + c15l + cr1 — the wave's fifteen FAILED records), 2 written off (c04l-old, c16-old).
+
+## Supplement — the cause, named from the runs' own output (2026-11-29 ~12:20 EST)
+
+The re-driven wave failed again (cr1 + c01l–c15l except c02l, terminalized FAILED 17:14–17:15Z), and its records name the cause the first pass could not: **every failed record's traceback ends `urllib.error.HTTPError: HTTP Error 403: Forbidden`, raised from harvest_efts.py's efts() after efts_retry's four short retries.** The first wave's records carry the same 403 + rc=1 — the wave was dying on the wall in the restart window (its progress files froze ~16:40Z, before the 16:41:52Z boot); the restart was coincident, not causal, and the shared-cause line above stands corrected to this mechanism.
+
+- Timing: re-drive progress froze 17:08–17:10Z on both locals simultaneously — a step change, not per-job failures.
+- Contrast case: c02l's remainder was one leaf (gen.hedging); it finished at 17:04Z, before the wall. c03l completed at 16:32Z. Nothing about their inputs differs — only their finish times relative to the wall.
+- Mechanism: EFTS fair-access enforcement tripping under aggregate volume. The re-drive put 15 harvesters back on EFTS at once; the hits phase paged at full speed (~1.3 pages/s per client, no pacing — the 0.22s pacing applied only between count cells), so aggregate request rate ran far above the pace the counts phase had sustained for hours. The payload's own UA is not the cause (the same payloads ran clean for hours at lower concurrency).
+- Payload defect compounding it: efts_retry treated 403 as a transient error (4 tries, 5–20s sleeps) and then raised fatally — a wall signal read as a job failure.
+
+Cure landed (commit 3d90df1, restaged into all 78 job dirs): 403/429 now backs off exponentially inside the job (60s doubling to 480s, jittered, 10 wall tries) instead of raising; hits paging gains the 0.22s pacing. Result-preserving — same queries, slower under enforcement. Resumption form: cr1 fires alone as the probe; if it holds, the wave re-fires in bounded waves under a concurrency cap across both locals (4 EFTS clients), not 15 at once. Opal's six jobs were still on the lease at the 17:10:26Z pulse (Colab egress unwalled at that read); their tranche ends read separately.
