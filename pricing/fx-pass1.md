@@ -166,7 +166,7 @@ span-level) combination in the consolidated machine. The
 ≥2-anchor tier's other FAS 161-era behaviour is clean (I 0/29),
 so the tier stands with this specimen named as its priced cost.
 
-## FX hunt draws — composed, execution carried
+## FX hunt draws — composed here, fired against the served form
 
 FX ACTIVE cells below floor (register census of record): FAS 133
 13, FAS 161 9, offsetting 8, ASU 10 — each needs its complement to
@@ -181,15 +181,14 @@ hedging/derivative conjunction as the selected stratum, paired
 feature-negative and unselected specimens from the same pool, era
 and class under the symmetry rule, sized 30 per cell (this lane
 has no other live work, so the idle-upsize clause takes the
-selected stratum toward 100 where lane 02's hit sets carry it).
-**Execution is carried on a named dependency:** the hit sets
-themselves are not in the store — `store/efts/` stands unpopulated
-and lane 02's local hit-set bulk return is its standing owed item
-(blocked on the venue-runner route). The draw composes and sizes
-here; it fires the moment the bulk return lands, and specimens
-enter lane 13's unseen ledger unseen-unverified, deposits through
-lane 13. No ad-hoc EFTS fire substitutes (lane 02's harvest form
-only).
+selected stratum toward 100 where the hit sets carry it).
+**Execution: discharged the same day under the waiting decision
+tree — the draw fired against the served hit sets where they sit,
+before any store copy landed; file locality was never the gate.**
+The firing, its pools, and its two named deviations are the record
+of `pricing/fx-draw1.md`; specimens stand UNSEEN in
+`pricing/fx-draw1.csv` as the deposit for lane 13's unseen ledger.
+No ad-hoc EFTS fire substitutes (lane 02's harvest form only).
 
 ## What this pass could not price
 
