@@ -1,5 +1,7 @@
 # Knowns register — core contract
 
+Classes of record: **ir, fx, cp** (covered by the oracle panel CSV) **plus cr and eq**, whose class core comes from acct-cik's libraries (battery/cr.json, battery/eq.json) — the panel carries only the three, so cr/eq rows record panel_reading as `not in panel` and rest on source adjudication alone. Whole-document capture completes one row per class for **all five** classes per filing; a filing already in the register with only the three panel classes is owed a completion pass for cr/eq, drawn from the register itself.
+
 Every known carries the complete core; a row with an incomplete core is rejected at write time (DISAMBIGUATION-PLAN.md, register schema).
 
 Core fields (all mandatory):
