@@ -31,6 +31,10 @@ The look is periodic and actuated. Lane 02 keeps the acct-cik module-list invent
 - **Vocabulary-triggered inclusion:** any other acct-cik module whose lists gain a term from this lane's priced vocabulary (the credit-default family, CDX/iTraxx/CMBX, the participation family, credit-linked/reference-entity forms) enters the set for that cycle, named in that cycle's line. The other class modules are not standing members.
 - **Named exclusion, flagged:** `defs/exclusion_regex.py`, where acct-cik's strippers live, sits outside the battery extraction, so the scripted diff cannot see it; the stripper side is live for this lane (input 2). A scope gap for lane 02's inventory build to close or confirm out of scope.
 
+## Waiting decision tree (owner ruling, 2026-11-29; standing form entering SPEC via lane 13 — cited there when it lands)
+
+When this lane's primary work waits on a named input (the standing case: the FAS 133 CR draw waits on the CR leaves' fanout collection — cr1's landing), the wait fills with gold work in this order: **(1)** blind reads from lane 13's queues where bodies are held, CR/CP scarcity first — this lane's assigned stock under reader round 1 is the cr-residue filing, then further packets first-come in the queue's listed order; **(2)** draws under lane 13's draw specification where hit sets are draw-ready; **(3)** this lane's pass-3 priced inputs (binding inputs 1–9). A wait that idles while readable stock exists is a defect under the tree.
+
 ## Records of record
 
 - **Pass reports (prices live here)** — `pricing/cr-pass1.md`, `pricing/cr-pass2.md` with `pricing/cr-pass2-results.json` and `pricing/cr_pass2.py`.
