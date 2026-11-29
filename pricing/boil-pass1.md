@@ -303,6 +303,34 @@ the class. They are queued for the pass-2 venue pricing run, where they
 price on this set's surfaces like any other candidate; nothing about
 them is adopted here.
 
+## Reconciliation line — convergence look, pass-1 cycle (SPEC §7 standing form)
+
+Inventory checked: `battery/gen.json` (acct-cik `defs/gen_regex.py`
+extract; lane 02's dated inventory artefact has not landed under its
+own name yet, so the battery extract stands as the checked version —
+the look re-runs against the dated artefact when it lands), read
+against the boil set's vocabulary in `pricing/boil_pass1.py`. Gaps
+found, both directions:
+
+- **Inventory → lane:** four `DERIVATIVE_STDS` cites the set does not
+  carry — **ASC 480**, **SFAS/FAS 150**, and the IFRS family
+  (**IFRS 9 / IAS 39 / IAS 32**, foreign-private-issuer filings) — plus
+  two `VALUATION_MODELS` members (`BSM` acronym, generic
+  option-pricing-model phrase). All enter the pass-2 pricing queue as
+  loose candidates on the admission terms above; none is adopted
+  unpriced. Covered and confirmed: ASC 815 (incl. 815-40), SFAS
+  133/161, ASC 820 / SFAS 157, EITF generic (incl. 00-19), Black-Scholes
+  / Monte Carlo / binomial / lattice.
+- **Lane → inventory:** the battery carries no extract of the modules
+  this set's core families seeded from — `defs/acct_std.py`,
+  `defs/exclusion_regex.py`, `defs/prefiltered_lib.py` (the NoiseReason
+  taxonomy), `defs/regul.py` are present in the scout clone and absent
+  from `battery/` (its modules are the per-class regexes, gen, and
+  core). The set's policy / def / transition / aoci / reg vocabulary
+  therefore reconciles against the scout clone directly until the
+  inventory carries those modules; named here as an inventory gap for
+  lane 02, in both directions as the rule requires.
+
 ## Deposits (gold set, this lane's own hand)
 
 - `register/FEATURES.md`: `boil.forms`, `boil.share`, `boil.residue`
