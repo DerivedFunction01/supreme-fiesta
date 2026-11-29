@@ -387,7 +387,12 @@ def leg_combinations(basis_name, basis, firing_by_accession):
                       "derivation_confidence": round(conf, 3),
                       "lift": round(conf / base_rate, 2) if base_rate else None,
                       "price": price, "survives": survives(price)})
-    rules.sort(key=lambda r: (-r["derivation_confidence"], -r["derivation_support"]))
+    # Determinism cure: the sort carries the itemset as final
+    # tiebreak — tied (confidence, support) rules previously kept
+    # apriori's hash-dependent enumeration order, so the top-15 cut
+    # differed run to run.
+    rules.sort(key=lambda r: (-r["derivation_confidence"],
+                              -r["derivation_support"], r["leaves"]))
     out["assoc_rules"] = rules[:15]
 
     # decision tree over firing features
@@ -427,7 +432,10 @@ def leg_combinations(basis_name, basis, firing_by_accession):
         walk(right, conds + [(feat, True)])
 
     walk(0, [])
-    paths.sort(key=lambda p: (-p["derivation_purity"], -p["derivation_support"]))
+    paths.sort(key=lambda p: (-p["derivation_purity"],
+                              -p["derivation_support"],
+                              [(c["leaf"], c["fires"])
+                               for c in p["conditions"]]))
     out["tree_paths"] = paths[:15]
     return out
 
@@ -486,6 +494,13 @@ def leg_pmi(basis_name, basis, dist_sink=None):
                     der_pairs[pair][band] += 1
                     break
     n_der = len(der)
+    # Round-2 cure (exact): pricing-half pair distances are computed
+    # once per unit over the full vocab instead of once per candidate
+    # pair over a two-word vocab — the per-pair minima are the same
+    # numbers (pair_min_distances aggregates the same per-window
+    # minima for any superset vocab), at one scan per unit.
+    pri_dists = {i: pair_min_distances(units[i]["windows"], vset)
+                 for i in pri}
     cands = []
     max_co, max_pmi = 0, None
     for (a, b), band_counts in der_pairs.items():
@@ -509,7 +524,7 @@ def leg_pmi(basis_name, basis, dist_sink=None):
         max_pmi = best_pmi if max_pmi is None else max(max_pmi, best_pmi)
         flags = {}
         for i in pri:
-            d = pair_min_distances(units[i]["windows"], {a, b}).get((a, b))
+            d = pri_dists[i].get((a, b))
             flags[i] = d is not None and d <= best_band
             if dist_sink is not None:
                 # Hoist R4: raw pricing-half distances, side channel
@@ -526,7 +541,8 @@ def leg_pmi(basis_name, basis, dist_sink=None):
     # co-occurring units and emitted zero on every basis — the gate is
     # kept as a flag, not a filter, and the window sweep prices widths
     # independently of it.
-    cands.sort(key=lambda c: (-c["pmi"], -c["derivation_units"]))
+    cands.sort(key=lambda c: (-c["pmi"], -c["derivation_units"],
+                              c["pair"]))
     out = {"basis": basis_name, "candidates": cands[:15],
            "pairs_considered": len(der_pairs),
            "max_cooccurrence_units": max_co,
