@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "899051",
+  "fiscal_year": "2003",
+  "accession": "0001047469-04-007369",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (eq residue cell), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Notes — Financial Instruments (derivative instruments table at December 31, 2003); derivative hedge effectiveness passage",
+    "evidence": "The filer's own derivative table at December 31, 2003 carries the interest rate book: interest rate swap agreements at $11,529 million notional (fair value $(229) million), financial futures contracts at $968 million, and interest rate cap and floor agreements at $4,705 million (fair value $84 million) — total interest rate contracts $17,202 million notional. The instruments are used 'in the normal course of business... to reduce our exposure to market risk and in conjunction with asset/liability management, primarily in the Allstate Financial segment', with designated fair value, cash flow and foreign currency hedges documented under SFAS 133.",
+    "note": "Keeper outside this filing's residue class (eq): the read is whole, so the ir verdict deposits with it."
+   },
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Notes — Financial Instruments (derivative instruments table at December 31, 2003, Equity and index contracts line)",
+    "evidence": "The same table carries a freestanding equity book at the anchor: 'Equity and index contracts — Options, financial futures and warrants' at $920 million notional, $1 million fair value, at December 31, 2003 — equity and index derivative contracts the firm holds in its own asset/liability management book. The residue cell resolves ACTIVE_YE on this line. (The table's embedded equity-indexed options in the firm's own life and annuity product contracts are the products' own features and are not the ground of this verdict.)"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Notes — Financial Instruments (derivative instruments table at December 31, 2003, Foreign currency contracts lines)",
+    "evidence": "Foreign currency swap agreements at $1,690 million notional with a $454 million fair value at December 31, 2003, plus foreign currency futures contracts at $5 million notional — total foreign currency contracts $1,695 million notional standing at the anchor.",
+    "note": "Keeper outside this filing's residue class (eq): the read is whole, so the fx verdict deposits with it."
+   },
+   "cr": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Notes — Financial Instruments (derivative instruments table; credit risk / maximum exposure passage)",
+    "evidence": "Credit default swap agreements tabled at $48 million notional at December 31, 2003, and the exposure passage states the firm 'has written credit default swaps that obligate the Company to make a payment upon the occurrence of specified credit events', with the combined maximum amount at risk on the referenced fixed income securities and written swaps measured at $132 million at December 31, 2003. Written protection standing at the anchor carries the class.",
+    "note": "Keeper outside this filing's residue class (eq): the read is whole, so the cr verdict deposits with it."
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept (the derivative table carries no commodity line)",
+    "evidence": "No commodity derivative position: 'commodity' occurs once, in the market-risk definition's list of rate types; the December 31, 2003 derivative table has no commodity contracts line and no commodity instrument is named anywhere."
+   }
+  }
+ }
+]
