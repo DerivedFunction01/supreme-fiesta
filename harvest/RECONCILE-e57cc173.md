@@ -48,3 +48,53 @@ The re-driven wave failed again (cr1 + c01l–c15l except c02l, terminalized FAI
 - Payload defect compounding it: efts_retry treated 403 as a transient error (4 tries, 5–20s sleeps) and then raised fatally — a wall signal read as a job failure.
 
 Cure landed (commit 3d90df1, restaged into all 78 job dirs): 403/429 now backs off exponentially inside the job (60s doubling to 480s, jittered, 10 wall tries) instead of raising; hits paging gains the 0.22s pacing. Result-preserving — same queries, slower under enforcement. Resumption form: cr1 fires alone as the probe; if it holds, the wave re-fires in bounded waves under a concurrency cap across both locals (4 EFTS clients), not 15 at once. Opal's six jobs were still on the lease at the 17:10:26Z pulse (Colab egress unwalled at that read); their tranche ends read separately.
+
+## Supplement 2 (2026-11-29 ~13:32 EST) — the opal wave's cause, named
+
+Question put: the hits family has now failed on local-main, local-hp and
+Colab; name the cause from the failure text across the records, the
+exotic-counts run on opal read as shared evidence.
+
+What the records say:
+
+- c21 (opal, derivative-efts-hits-c21-20261129T180034Z): terminal
+  event is the collector's reap — `reaped: {reason: wedged, exit_code:
+  1, cpu_delta_s: 0.0, age_s: 1572.6}` at 18:27:24Z. The payload never
+  raised: pull failures show hits.jsonl still growing at 18:14:44Z
+  (20,179,216 B landed against a 20,098,169 B remote size) and the
+  progress file growing at 18:15:17Z — the job was alive and writing
+  12 minutes before the reap.
+- Exotic counts (opal, derivative-efts-counts-exotic-20261129T175814Z):
+  the identical terminal form — reaped wedged, cpu_delta_s 0.0,
+  exit_code 1, at 18:22:55Z, age 1405 s.
+- Both jobs carried the cured payload (the 403/429 long-backoff code is
+  present in both staged copies, verified by read).
+
+Named cause: **the terminal event on opal was the collector's
+CPU-delta wedge reap of a CPU-silent process, and the CPU silence is
+the cured payload's designed state** — under a 403 wall episode the
+harvester sleeps 60 s doubling to 480 s between retries (and paces
+0.22 s between ordinary calls), consuming ~zero CPU for minutes at a
+time. A wedge detector keyed on CPU delta cannot distinguish
+riding-out-the-wall from wedged, and reaped both jobs as failures.
+The local runs of the same payload are not wedge-reaped on this rule
+(the cr1 probe has run past an hour on local-hp), which is why the
+identical job lives on the locals and dies on Colab: the difference is
+the collector's wedge rule, not the venue's health, the restart, or
+transport. The probable trigger of the silence — a wall episode at
+opal's source during 18:0x–18:2xZ, with six EFTS clients running
+fleet-wide at fire time against the four-client cure's spirit — is
+consistent with the aggregate-volume mechanism named in Supplement 1
+but is not directly evidenced in the pulled outputs (the wrap log was
+not collected; the growing-file pull failures are the last signs of
+life). It is recorded as the probable trigger, not the proven one.
+
+Cure, two-sided: lane 02's payload gains a liveness touch during wall
+sleeps (efts-progress.json mtime + backoff counter updated at least
+every 60 s, so a checkpoint-freshness reader sees life); the wedge
+rule itself is the runner seat's — this naming routes to that seat
+with the request that the verdict read checkpoint freshness alongside
+CPU delta for jobs whose design sleeps. Until the joint cure lands,
+opal placements of EFTS jobs carry the named risk: a wall episode
+longer than the wedge window terminalizes the job as failed-wedged
+with its checkpointed hits standing per run dir.
