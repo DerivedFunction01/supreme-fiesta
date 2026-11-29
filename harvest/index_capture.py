@@ -109,9 +109,11 @@ def main():
         print(json.dumps(manifest, indent=1), flush=True)
         return 1
     want = target["want"]
+    if isinstance(want, str):
+        want = [want]
     jobs = []
     if "primary" in want:
-        sel = select_index_entry(outcome, accession=acc, expected_form=target["form"], optional=False)
+        sel = select_index_entry(outcome, accession=acc, expected_form=target.get("form"), optional=False)
         manifest["primary_selection"] = {"result": sel.result, "error_code": sel.error_code,
                                          "retrieval_mode": sel.retrieval_mode,
                                          "filename": sel.entry.filename if sel.entry else None,
