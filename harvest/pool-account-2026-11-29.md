@@ -37,3 +37,28 @@ side only: whether a countable/harvestable pool exists, and its state.
 - **Draw pools**: the register draw queue stands at its last measure
   with the offsetting:nonuser stratum below the buffer line; it deepens
   only as bodies and hit sets land.
+
+## Decision-tree passes (owner direction 2026-11-29 — additions by tree, not owner approval)
+
+- **Warrants as a pool — PASS recorded, commissioned.** Tree basis:
+  gold on both sides (lane 15's pass 2 prices the held-warrant
+  combination on gold — 12 ACTIVE / 42 INACTIVE / 3 UNRESOLVED — and the
+  collision census carries the battery warrant leaves); the queue forms
+  are loose, so the family stands in both shapes under intake shaping
+  (phrase pairs + NEAR companions, eq.gq_call_warrant / eq.gq_put_warrant
+  / eq.gq_warrant_near_held + the call/put NEAR companions). Commission:
+  counts (running, eqgq jobs) then hits on the warrant leaves after the
+  counts merge — the family's elevation to a pool rides the leaves
+  already in the battery; no new leaves owed.
+- **PnL/AOCI in the signature form — PASS recorded, commissioned.**
+  Tree basis: the coverage-gap account's G2 row (composition matches
+  325/487 fixture bodies; AOCI phrase 188/487) with the apparatus held
+  in no lane's detector set; form readiness = the signature composition
+  (prefilter_evidence BS_LOC_REGEX) translated to EFTS surfaces with
+  tightness per form (NEAR(8) signature leaves loose-by-construction,
+  AOCI phrases tight) and provenance (a) inherited-unprovenanced until
+  priced. Commission: 19 leaves (gen.sig_* + gen.aoci_*), counts fired
+  2026-11-29 (derivative-efts-counts-pnl, local-main), hits after counts.
+- **Treasury locks — routed to its exposure check first**, as this
+  account recommended; no commission at this seat until the check
+  returns.
