@@ -176,7 +176,11 @@ def main():
             der_i, pri_i = bp.split_basis(bu, target)
             pri_idx = [idx[i] for i in pri_i]
             pri_units = [bu[i] for i in pri_i]
-            row = {"target": target, "n_pricing": len(pri_i)}
+            row = {"target": target, "n_pricing": len(pri_i),
+                   "target_share": round(
+                       sum(1 for u in pri_units
+                           if u["state"] == target)
+                       / max(1, len(pri_units)), 3)}
             for form, guarded in (("alone", False), ("guarded", True)):
                 p, n, good = price(pri_units, target,
                                    fires_for(pri_idx, b, guarded))
@@ -217,17 +221,38 @@ def main():
                 separated_on.append(bn)
             if row["alone"]["survives"]:
                 alone_survives_on.append(bn)
-        entry["separated_on"] = separated_on
+        entry["guarded_survives_on"] = separated_on
         entry["alone_survives_on"] = alone_survives_on
-        if separated_on:
+        # Separation is the guards' act, not the base's: the
+        # guarded form must survive on a basis where the alone
+        # form does not, or survive with a material precision
+        # lift (>= .05) over the alone form on the same basis.
+        # A ubiquitous token prices toward INACTIVE on B-cr /
+        # B-eq at the basis base rate in both forms — survival
+        # there in both forms is the base rate, not separation.
+        true_sep = []
+        max_lift = None
+        for bn in BASIS_ORDER:
+            row = entry["by_basis"][bn]
+            lift = round(row["guarded"]["precision"]
+                         - row["alone"]["precision"], 3)
+            if max_lift is None or lift > max_lift[1]:
+                max_lift = (bn, lift)
+            if row["guarded"]["survives"] and (
+                    not row["alone"]["survives"] or lift >= 0.05):
+                true_sep.append(bn)
+        entry["separated_on"] = true_sep
+        entry["max_precision_lift"] = {"basis": max_lift[0],
+                                       "lift": max_lift[1]}
+        if true_sep:
             entry["verdict"] = "separated"
-        elif alone_survives_on:
+        elif alone_survives_on and not separated_on:
             entry["verdict"] = "guards_destroy"
         else:
             entry["verdict"] = "inseparable"
         out["bases"][b] = entry
         print(f"{b}: verdict={entry['verdict']} "
-              f"separated_on={separated_on} "
+              f"separated_on={true_sep} "
               f"alone_on={alone_survives_on}", flush=True)
 
     with open(args.out_json, "w") as fh:
