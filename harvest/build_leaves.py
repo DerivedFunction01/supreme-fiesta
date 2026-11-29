@@ -381,3 +381,51 @@ _EXOTIC = [
 for _id, _kind, _q, _role in _EXOTIC:
     LEAVES.append({"id": _id, "class": "gen", "kind": _kind, "query": _q,
                    "source": "owner-exotic-check", "role": _role})
+
+# Instrument-saturation tail (owner direction 2026-11-29): counts first,
+# appearance account per form x era, true zeros stated. Built from the
+# generator space - the 8 undrawn pool terms first (special / trading /
+# core prefixed forms + the activities suffix expanded), then the named
+# tail specimens. Tight forms as phrases, loose forms with NEAR
+# companions per the intake rule. Treasury locks already stand counted
+# (ir.treasury_lock / ir.treasury_locks) - their exposure check rides
+# this fire by citation, not re-count.
+_TAIL = [
+    ("gen.tail_special_futures", "gen", "phrase", '"special futures"', "generator pool term (undrawn): special futures"),
+    ("gen.tail_special_futures_near", "gen", "near", "special NEAR(10) futures", "special futures NEAR companion (loose)"),
+    ("gen.tail_special_other", "gen", "phrase", '"special other"', "generator pool term (undrawn): special other"),
+    ("gen.tail_special_other_near", "gen", "near", "special NEAR(10) other", "special other NEAR companion (loose)"),
+    ("gen.tail_special_swap", "gen", "phrase", '"special swap"', "generator pool term (undrawn): special swap"),
+    ("gen.tail_special_swap_near", "gen", "near", "special NEAR(10) swap", "special swap NEAR companion (loose)"),
+    ("gen.tail_special_spread", "gen", "phrase", '"special spread"', "generator pool term (undrawn): special spread"),
+    ("gen.tail_special_spread_near", "gen", "near", "special NEAR(10) spread", "special spread NEAR companion (loose)"),
+    ("gen.tail_trading_collar", "gen", "phrase", '"trading collar"', "generator pool term (undrawn): trading collar"),
+    ("gen.tail_trading_collar_near", "gen", "near", "trading NEAR(10) collar", "trading collar NEAR companion (loose)"),
+    ("gen.tail_trading_option", "gen", "phrase", '"trading option"', "generator pool term (undrawn): trading option"),
+    ("gen.tail_trading_option_near", "gen", "near", "trading NEAR(10) option", "trading option NEAR companion (loose)"),
+    ("gen.tail_core_option", "gen", "phrase", '"core option"', "generator pool term (undrawn): core option"),
+    ("gen.tail_core_option_near", "gen", "near", "core NEAR(10) option", "core option NEAR companion (loose)"),
+    ("gen.tail_derivative_activities", "gen", "phrase", '"derivative activities"', "activities suffix, expanded: derivative activities"),
+    ("gen.tail_futures_activities", "gen", "phrase", '"futures activities"', "activities suffix, expanded: futures activities"),
+    ("gen.tail_swap_activities", "gen", "phrase", '"swap activities"', "activities suffix, expanded: swap activities"),
+    ("ir.tail_basis_swap", "ir", "phrase", '"basis swap"', "tail specimen: basis swap"),
+    ("ir.tail_basis_swaps", "ir", "phrase", '"basis swaps"', "tail specimen: basis swap (plural)"),
+    ("fx.tail_participating_forward", "fx", "phrase", '"participating forward"', "tail specimen: participating forward"),
+    ("fx.tail_participating_forwards", "fx", "phrase", '"participating forwards"', "tail specimen: participating forward (plural)"),
+    ("gen.tail_costless_collar", "gen", "phrase", '"costless collar"', "tail specimen: costless collar"),
+    ("gen.tail_costless_collars", "gen", "phrase", '"costless collars"', "tail specimen: costless collar (plural)"),
+    ("gen.tail_contract_for_difference", "gen", "phrase", '"contract for difference"', "tail specimen: CfD"),
+    ("gen.tail_contracts_for_difference", "gen", "phrase", '"contracts for difference"', "tail specimen: CfD (plural)"),
+    ("gen.tail_cfd_term", "gen", "term", "CFD", "tail specimen: CfD acronym (loose - collisions priced by the count)"),
+    ("gen.tail_spot_deferred_forward", "gen", "phrase", '"spot deferred forward"', "tail specimen: spot deferred forward"),
+    ("gen.tail_deferred_near_forward", "gen", "near", "deferred NEAR(10) forward", "spot deferred forward NEAR companion (loose)"),
+    ("ir.tail_swaption", "ir", "term", "swaption", "tail specimen: swaption"),
+    ("ir.tail_swaptions", "ir", "term", "swaptions", "tail specimen: swaption (plural)"),
+    ("ir.tail_forward_starting_swap", "ir", "phrase", '"forward-starting swap"', "tail specimen: forward-starting swap"),
+    ("ir.tail_forward_starting_swap_nh", "ir", "phrase", '"forward starting swap"', "tail specimen: forward-starting swap (unhyphenated)"),
+    ("ir.tail_amortizing_swap", "ir", "phrase", '"amortizing swap"', "tail specimen: amortizing swap"),
+    ("ir.tail_amortizing_swaps", "ir", "phrase", '"amortizing swaps"', "tail specimen: amortizing swap (plural)"),
+]
+for _id, _cls, _kind, _q, _role in _TAIL:
+    LEAVES.append({"id": _id, "class": _cls, "kind": _kind, "query": _q,
+                   "source": "owner-tail-search", "role": _role})
