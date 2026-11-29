@@ -129,11 +129,21 @@ def main():
                                          "retrieval_mode": sel.retrieval_mode,
                                          "filename": sel.entry.filename if sel.entry else None,
                                          "selected_url": sel.selected_url}
-        if sel.result != "selected" or sel.retrieval_mode != "direct_url" or not sel.selected_url:
+        if (target.get("bundle") and sel.result == "selected"
+                and sel.retrieval_mode == "bundle_sequence" and sel.selected_url):
+            # Owner ruling (2026-11-29): for pre-2001 filings the complete
+            # submission text is effectively the primary document; the bundle
+            # stands as the body, provenance recorded.
+            manifest["bundle_sourced"] = True
+            manifest["bundle_url"] = sel.selected_url
+            jobs.append(("primary", target.get("form"), sel.selected_url.rsplit("/", 1)[-1],
+                         sel.selected_url, None))
+        elif sel.result != "selected" or sel.retrieval_mode != "direct_url" or not sel.selected_url:
             (HERE / "index-manifest.json").write_text(json.dumps(manifest, indent=1))
             print(json.dumps(manifest, indent=1), flush=True)
             return 1
-        jobs.append(("primary", sel.entry.document_type, sel.entry.filename, sel.selected_url, sel.entry.sequence))
+        else:
+            jobs.append(("primary", sel.entry.document_type, sel.entry.filename, sel.selected_url, sel.entry.sequence))
     if "ex13" in want:
         res = enumerate_index_targets(outcome, (TargetIntent(role="exhibit", type="EX-13*", optional=False, request_id="ex13"),))
         manifest["ex13_resolutions"] = [{"status": r.status, "reason": r.status_reason, "filename": r.filename,
