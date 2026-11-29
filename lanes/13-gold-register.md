@@ -126,6 +126,59 @@ against this scoped set once it lands, and gaps it finds enter the
 growth queues here and in SELF-REFERENCE.md as workable entries with
 the owning lane named.
 
+## External proposal — deltas priced or declined (2026-11-29)
+
+An external agent's design (Gemini, no programme context), routed by
+the coordinator; most of it converges on or collides with standing
+work. The three additive deltas, dispositioned at this seat:
+
+1. **Longitudinal panel conditioning — ADMITTED as combination inputs,
+   priced against lane 11's bar; declined as a verdict form.**
+   Features from the firm-year panel (t−1/t/t+1 firing patterns,
+   within-firm year-over-year deltas against the firm's persistent
+   baseline) enter under the FEATURES.md principle: inputs to
+   combination pricing, never priced verdict forms. Their targets are
+   real register shapes — comparative-year ghosts (an EXITED_YE filing
+   printing the full table with FY−1 balances) and transition
+   boundaries (1→0 drops). The bar they price against is lane 11's
+   standing result: EXITED separation lives in class-scoped conjunction
+   reads and no count form separated — a longitudinal feature earns its
+   place only inside a conjunction that separates where the count forms
+   did not. Named circularity: the firing patterns are read off the
+   panel's own flags, so a 1→0 drop in the pattern is a panel event
+   until a read makes it a filing event.
+2. **Confident-learning noise matrix — the matrix ADMITTED as a
+   register statistic; the consensus pre-screen DECLINED as a gate,
+   admitted as a pricing-order prior only.** The per era × class error
+   rates P(panel=1|gold=0) and P(panel=0|gold=1) are computable from
+   the register's own deposits (panel_reading is a register column;
+   the 750 conflicting duplicate keys excluded) and price the panel
+   the register already narrates instance by instance. The consensus
+   core (EFTS ∩ anchors ∩ panel agreement) may order which candidate
+   leaves price first; it may not kill one — the panel's errors are
+   vocabulary-correlated (the participation family is panel user=0
+   throughout; Bonanza's cp=1 is manufactured), so a consensus screen
+   systematically excludes the families the programme exists to
+   recover. Gold remains the pricing basis, and any candidate the
+   prior deprioritises is resurrected by a specimen, as the proposal
+   itself states.
+3. **OCC/FFIEC bank anchors — DECLINED as a source for now, pricing
+   path named.** External structured bank derivative data as features,
+   never overrides, is a new source class; admission would price on
+   (a) a specimen pass over the register's bank gold — does the anchor
+   separate anything the reads do not already separate — and (b) a
+   coverage accounting (which register bank filings have OCC/FFIEC
+   counterparts, in which eras). Neither is commissioned. (The
+   proposal's companyfacts leg needs no disposition: the edgar
+   extracts catalog is already the catalog of record for that ground.)
+
+Collisions, recorded not priced: its ¬R → INACTIVE resolution is
+elimination residue and is barred by the standing doctrines (INACTIVE
+is spotted directly per class; zero-hit firms are never the INACTIVE
+source); its EFTS-only EXITED resolution contradicts lane 11's priced
+boundary result — its own routing of transition boundaries to fetch is
+the part consistent with this record.
+
 ## Stopping point
 
 A coverage state, not a count: per era × class floors met (SPEC sampling floors), every disagreement type observed represented by multiple resolved specimens, and new waves yielding diminishing new phenomenon types. The lane reports the coverage state with each wave; reaching the stopping point is the coordinator's call on that record — the lane never stops itself, and never skips a wave because the set looks large.
