@@ -117,9 +117,11 @@ no bare verb anchors a draw.
 ## Standing caveats for the builder
 
 - Existing EFTS leaves cover the plain-swap compositions
-  (ir.near_swap_notional / _designated / _outstanding in the merged
-  counts; ir.near_swap_fv exists as a leaf but its counts are
-  absent from the merged basis) — the new leaves are the
+  (ir.near_swap_notional / _designated / _outstanding /
+  ir.near_swap_fv, all counted in the merged basis — lane 02's
+  correction: the fair-value leaf's counts stand there; their
+  absence in this lane's pass-3 read was on the register-join
+  basis, not the counts basis) — the new leaves are the
   instrument-phrase compositions, which do not exist yet.
 - Designated's era bound is a property of the anchor, not of the
   instrument: it applies to the callable/CMS cells in their
