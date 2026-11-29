@@ -157,3 +157,98 @@ from this pass (unconditional PMI emission with near-miss maxima;
 one whole run on today's bases emitting candidates that price —
 is the next fire; the result lands in this report's addendum and
 the lane file, and lane 13 carries the readiness state.
+
+## Addendum — pipeline smoke test, run of record (2026-11-29)
+
+One whole run of `mining/extraction_pipeline.py` on the optimized
+path: run `derivative-mining-pipeline-smoke-20261129T171442Z` on
+hp-envy, exit 0, output `pipeline-smoke.json` (786,817 B, resident
+in the venue run dir). The run history stands behind it: the
+baseline fire (13:32Z) was killed at 62 minutes with the HDBSCAN
+leg capped in cure; the readiness re-fire (14:35Z) died at its
+3600 s timeout in the PMI leg; the first optimized re-drive
+(17:10Z) died in 11 s on a missing `os` import in `main()` — the
+proof harness drives the legs, never `main` — cured in one line;
+this run is the re-drive after that cure. Total wall across legs
+~594 s of gold legs + 71.9 s of hit legs; peak RSS 3,394 MB.
+
+**Reconciliation line** (opens the output, as designed): checked
+against lane 02's acct-cik module-list inventory, first edition
+2026-11-29; gaps named — the Bank, the Fund (specimen-carried),
+our (partial, DET_OPT; owner lane 13), and the EQ seed growth
+queue (8 acct-cik forms; owner lane 11 / lane 03).
+
+**Activation census**: only the pre-2001 A-fx and A-cp cells
+price on held bodies. Every post-2001 cell shows register
+actives with held actives 0 — the census names the body-route
+gap rather than pricing around it.
+
+**Combination-plus headline** (surviving assoc rules of 15
+emitted, per basis): A-fx 15, A-cp 0 (2 tree paths), B-ir 15,
+B-fx 15, B-cp 0 (2 tree paths), B-cr 15, B-eq 15. The CP bases
+are the null result: on the held pre-2001 CP population the
+extended space (phrases + subject forms + absences + frames +
+longitudinal features) produces no surviving rule — CP's priced
+forms remain the pass-2 price-risk prose, and the combination
+space adds nothing there yet. The longitudinal EXITED readout
+priced its fixed conjunction set and nothing survived (the held
+EXITED population is 2 A-cp rows; specimen form, as designed).
+
+**PMI at full scale: 51.5 s** for all seven bases — the leg the
+re-fire died in, now an ordinary line in the wall table
+(kmeans 1.1, ranking 79.0, combinations 17.5, window sweep 0.3,
+pass-1 pricing 0.5, subject forms 2.9, non-use 3.4,
+combination-plus 365.6).
+
+**Window sweep** (widths 5/10/20/40/80, priced argmax per pair):
+on the ACTIVE bases the anchor pairs price and tight windows
+win — swap × notional on A-fx: 1.0 at w5 (4 firings), .778 at
+w20, argmax w10; forward × notional argmax w40 at 1.0 from w20;
+swap × designated stays near-absent pre-2001 (no firings at
+w5/w20 on A-fx; .75 on 4 firings at w80), reproducing pass 1's
+designated-anchor collapse as a measured curve. On the B
+(INACTIVE) bases the same pairs price at or near 0 — the sweep
+separates by basis, which is the class signal it was built to
+carry. Most non-anchor pairs are width-invariant (both words
+live in the same sentence), so NEAR width is a lever mainly on
+the anchor pairs.
+
+**Subject forms**: presence prices are sub-cut on A-fx (the
+Fund 1.0 on 3 firings is the only at-cut line, at the firing
+floor); filer-voice restriction holds precision and costs
+recall — `currency exchange` .90 unrestricted → 1.0 restricted
+(firings 10 → 5), `exchange contracts` 1.0 → 1.0 (6 → 1). The
+dimension behaves as designed: context that sharpens, never a
+spotter.
+
+**Non-use leg**: `absence_fx` — zero fired leaves over the full
+body — **survives toward INACTIVE at 1.0 precision on 13
+pricing-half firings (recall .619)**, the leg's headline.
+`absence_ir` is excluded by the support floor (every B-ir unit
+fires at least one leaf; 0 INACTIVE support). The 20 frame
+n-grams mostly fail, as lane 11 warned: on B-ir the best
+(`does not use derivative`, 1.0 on 2 firings) is under the
+firing floor, and the high-support grams price at .13–.64 —
+mined exact grams fragment what form families unify.
+
+**Hit legs** (document × leaf matrix over the venue's resident
+shards, metadata only): ingest hit the 60,000-doc cap across
+25 shard files (~1.5 GB). NMF produced its 12 topics; HDBSCAN
+clustered the seeded subsample (largest clusters are the
+equity-compensation and credit/equity mixes the gold legs also
+surface); the leaf-redundancy diagnostic finds exactly one
+Jaccard ≥ 0.8 group — `cr.credit_linked_pl` /
+`cr.credit_linked_unhyph`, hyphenation twins, reported not
+pruned; the PU leg's draw order is emitted for lane 13
+(positives in store 6, ĉ 0.27); the isolation tail holds its
+100.
+
+**Tagging corpus**: the stage ran in its named-gap form —
+"capture absent from this checkout (lane 02 inventory,
+2026-11-29); stage runs whole when a slice is present" — with
+the expected schema carried in the output.
+
+Readiness statement: the pipeline runs whole on the optimized
+path, every leg emitting under the shared harness, on today's
+bases. What it waits on is bodies: post-2001 bases and the
+tagging slice, both lane 02's routes.
