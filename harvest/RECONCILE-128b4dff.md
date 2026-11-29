@@ -50,3 +50,22 @@ the standing manifests 0171108d and e57cc173 are noted per run.
 Disposition count: 8 of 8. COLLECTED 4 (clone-verify, counts-pnl,
 export, cr1), RE-DRIVEN 3 (counts-tail, c22, c23), FAILED → held for
 re-drive under the named cause 1 (c04l, released by item 8's verdict).
+
+## Supplement (2026-11-29 ~14:15 EST) — two hit sets lost venue-side
+
+Assembling the store from the landed export branches surfaced a loss:
+the MSI export's manifest records hits-a and hits-new1 as "NO RUN
+DIR", and a session-side listing confirms it — the run dirs for
+derivative-efts-hits-a-20261129T065330Z and
+derivative-efts-hits-new1-20261129T072341Z no longer exist on
+local-main (spec1's dir, from 16:05Z, survives; 456 run dirs remain).
+Both jobs completed whole in the morning (~379K and ~502K hits); their
+hit sets lived only in those run dirs and were reaped with them
+sometime before the first export at 18:04Z — the trim-exposure class:
+a payload held only venue-side is not held. Disposition: both ranges
+re-drive as hits-only harvests against the merged counts (the counts
+and splits stand in the master table, so the re-drive reproduces the
+sets deterministically), cured payload, and their exports ride the
+next branch once landed. The hp-side sets (hits-b, crypto, new2,
+spec2, c02l) exported whole and are unaffected; spec1 and c03l
+exported whole from MSI.
