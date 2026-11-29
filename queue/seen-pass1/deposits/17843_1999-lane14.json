@@ -1,0 +1,44 @@
+[
+ {
+  "cik": "17843",
+  "fiscal_year": "1999",
+  "accession": "0000017843-99-000050",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (ir residue cell), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read. Read consistently with this lane's FY1998 read of the same filer (17843_1998-lane14.json), on this filing's own text.",
+  "classes": {
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note — Financial Instruments (fair value table and notional passages)",
+    "evidence": "Contracts outstanding at June 30, 1999 on the same form as the prior year: 'Futures contracts and commodity price swaps' carry a fair value of $1.7 million at June 30, 1999 (unrealized gains deferred into cost of sales as the hedged transactions complete), and 'The notional amounts of these instruments were $17.0 million and $15.4 million at June 30, 1999 and 1998, respectively. These financial instruments have various maturity dates ranging from 1999 to 2003' — raw material futures and swaps designated as hedges of anticipated purchases for fixed-price sales arrangements.",
+    "note": "Keeper outside this filing's residue class (ir): the read is whole, so the cp verdict deposits with it."
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note — Financial Instruments (fair value table and notional passages)",
+    "evidence": "Forward contracts outstanding at the same anchor: 'Foreign currency forward contracts' carry $0.8 million at June 30, 1999, and 'The notional amounts of these contracts, principally in the Euro, were $14.0 million and $5.5 million at June 30, 1999 and 1998, respectively. The foreign currency forward contracts have various maturity dates in 1999 and 2000' — forwards against payments with the European subsidiaries, marked to market as non-qualifying hedges.",
+    "note": "Keeper outside this filing's residue class (ir), deposited with the whole read."
+   },
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No interest rate derivative, on the same form as fiscal 1998: the instrument table carries futures/swaps and FX forwards only, and rate exposure is the debt itself, sensitized without a contract. The residue cell resolves INACTIVE."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No equity derivative position anywhere in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note — Financial Instruments (counterparty credit-risk passage); whole filing swept",
+    "evidence": "No credit derivative or protection text; the counterparty passage is exposure context over the commodity and FX books."
+   }
+  }
+ }
+]
