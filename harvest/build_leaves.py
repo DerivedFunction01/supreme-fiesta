@@ -326,3 +326,29 @@ _GQN = [
 for _id, _q, _role in _GQN:
     LEAVES.append({"id": _id, "class": "eq", "kind": "near", "query": _q,
                    "source": "lane15-eq-queue", "role": _role})
+
+# PnL/AOCI statement-location family (G2) - commissioned on its decision-
+# tree pass (owner direction 2026-11-29; pass record in
+# harvest/pool-account-2026-11-29.md). Signature form: acct-cik
+# prefilter_evidence's BS_LOC_REGEX composition - FINANCIAL_OUTCOME_VERBS
+# within 5 words of a BALANCE_SHEET_LOCATION. EFTS surfaces: the five
+# outcome verbs x the three location head tokens (earnings / income /
+# equity) as NEAR(8) leaves (the source window is verb + <=5 words +
+# location), plus the tight AOCI / location phrase forms. The two
+# classification verbs (classified as, component of) are excluded -
+# classification, not outcome; named here.
+_PNL_VERBS = ["recognized", "recorded", "reflected", "reported", "included"]
+_PNL_LOCS = ["earnings", "income", "equity"]
+for _v in _PNL_VERBS:
+    for _l in _PNL_LOCS:
+        LEAVES.append({"id": f"gen.sig_{_v}_{_l}", "class": "gen", "kind": "near",
+                       "query": f"{_v} NEAR(8) {_l}", "source": "tree-pass-pnl-aoci",
+                       "role": f"statement-location signature: {_v} NEAR(8) {_l} (BS_LOC_REGEX composition)"})
+for _id, _q, _role in [
+    ("gen.aoci_accum_income", '"accumulated other comprehensive income"', "AOCI phrase form (tight)"),
+    ("gen.aoci_accum_loss", '"accumulated other comprehensive loss"', "AOCI phrase form (tight)"),
+    ("gen.sig_comprehensive_income", '"comprehensive income"', "statement-location term (PnL/AOCI family)"),
+    ("gen.sig_statement_operations", '"statement of operations"', "statement-location term (PnL/AOCI family)"),
+]:
+    LEAVES.append({"id": _id, "class": "gen", "kind": "phrase", "query": _q,
+                   "source": "tree-pass-pnl-aoci", "role": _role})
