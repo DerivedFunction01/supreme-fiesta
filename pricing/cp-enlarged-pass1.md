@@ -139,7 +139,7 @@ Priced leaf by leaf (raw, gold base):
 | total return NEAR15 instrument | .000 | .000 | 0 | 3 | reject — the NEAR form loses what the phrase holds |
 | transition NEAR20 deriv/commod* | .364 | .065 | 4 | 7 | **reject** — boilerplate |
 | cumulative-effect NEAR20 deriv/commod* | .250 | .016 | 1 | 3 | **reject** — boilerplate |
-| sfas NEAR20 deriv/commod* | .333 | .242 | 15 | 30 | **reject as a keep; candidate NOT-context** — standards-discussion mass |
+| sfas NEAR20 deriv/commod* | .333 | .242 | 15 | 30 | **reject as a keep** — standards-discussion mass; routed as a candidate NOT-context to lane 09, verdict: does not strip (see §SFAS 133 transition adjustments) |
 
 - **VaR-by-category tables (Dean Witter FY1998, CIK 737000).** Panel
   cp=0; gold ACTIVE_YE on commodity VaR by category at Dec 31, 1998.
@@ -165,10 +165,21 @@ Priced leaf by leaf (raw, gold base):
   tree's own forms). A transition mention states that the standard
   changed, not that a position is held; where it does carry a position
   (Newmont), the position is independently kept by anchored forms.
-  Rejected as keeps in every era; `sfas NEAR` is recorded as a
+  Rejected as keeps in every era; `sfas NEAR` was recorded as a
   candidate NOT-context for the boilerplate lane (09), not adopted
   here — subtracting it would also subtract Newmont-class specimens,
   and that price belongs to lane 09's set.
+  **Verdict on the routed candidate (lane 09 pass 1,
+  `pricing/boil-pass1.md`, coordinator 2026-11-29): priced, and it
+  does not strip.** Comstock (CIK 23194) FY2001 verified against
+  the priced body: the adoption language sits inside the note
+  carrying the live swap + gas book; register-wide the transition
+  form fires 22 active vs 2 non-active filings. Transition
+  language rode in on live books — it is not a NOT-context for
+  the CP tree, and the form is named in lane 09's residue
+  (transition/adoption language over live positions) rather than
+  in any strip set. The candidate is closed: rejected as a keep
+  here, rejected as a strip there.
 - **Total-return agreements (SunAmerica, in AIG CIK 5272 FY1999 /
   FY2000).** The commission's claim verifies exactly: the battery's
   `total return swap` n-gram reads **0 occurrences in both filings**;
