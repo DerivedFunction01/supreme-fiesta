@@ -1,0 +1,43 @@
+{
+ "accession": "0000950131-97-001974",
+ "cik": "106640",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "coverage": "whole",
+ "supersede": true,
+ "source": "NU-0 audit wave 2; audit-claim via canonical register store (audit-claim 106640 1996 --lane 14) before any read; packet scratch/stream/audit/wave2/packets/106640_1996/text.txt (5,888 lines), Whirlpool Corp /DE/, anchor December 31, 1996",
+ "classes": {
+  "cp": {
+   "state": "ACTIVE_YE",
+   "evidence": "Commodity swaps held at the anchor: Note 7's fair-value table carries 'Hedges with commodity swaps ($35 million and $25 million in 1996 and 1995)' \u2014 a 1996 notional stands; Note 1 lists commodity swaps among the instruments the company enters into to manage commodity price exposure.",
+   "location": "Note 7 fair-value table (packet lines 3740-3790); Note 1 derivative policy (line 3331)",
+   "dedesignated": false
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "evidence": "No credit derivative, credit default swap, credit protection or participation content anywhere in the filing (vocabulary sweep over the whole packet).",
+   "location": "whole packet (vocabulary sweep)",
+   "dedesignated": false
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "evidence": "No equity-derivative contract is stated: the options named are foreign currency options and option collars, and the convertible notes are the company's own issued debt (issuer side, not an eq position).",
+   "location": "Note 1 / Note 7 derivative passages (packet lines 3331-3365, 3740-3790)",
+   "dedesignated": false
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "evidence": "Cross currency interest rate swaps named expressly and standing at the anchor: Note 7's table carries 'Interest rate and cross currency interest rate swaps ($1,506 million and $1,624 million in 1996 and 1995)' hedging the net investment in Europe including converted debt, plus foreign currency forward contracts ($1 million net-investment hedges; $950 million transaction hedges) at December 31, 1996. The named CCIRS grounds this row (fx.ccirs).",
+   "location": "Note 7 fair-value table (packet lines 3740-3790); Note 1 (lines 3331-3365)",
+   "dedesignated": false,
+   "payload": "fx.ccirs"
+  },
+  "ir": {
+   "state": "ACTIVE_YE",
+   "evidence": "Domestic interest rate swaps standing at the anchor ($240 million notional in 1996, Note 7 table) manage the duration and rate characteristics of outstanding debt; the named cross currency interest rate swaps ($1,506 million) ground this row independently under R-B1 (ir.ccirs).",
+   "location": "Note 7 fair-value table (packet lines 3740-3790); Note 1 (lines 3331-3365)",
+   "dedesignated": false,
+   "payload": "ir.ccirs"
+  }
+ }
+}
