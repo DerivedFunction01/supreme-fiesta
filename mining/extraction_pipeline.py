@@ -229,6 +229,101 @@ def leg_nonuse(bases, firing, frame_ngrams):
 
 
 # ---------------------------------------------------------------------------
+# Subject-form dimension (register/SELF-REFERENCE.md, lane 13's
+# tracked list; coordinator input 2026-11-29). A span's self-reference
+# form is extracted alongside its terms: stance and subject
+# attribution read through it — a denial or position in "we" form is
+# the filer's own; the same words under another subject are not.
+# Seed forms are the register's tracked list; the list's growth
+# extends this dimension without redesign (forms are data here).
+# Lane 02 prices acct-cik's exposure against the list — the exposure
+# claim is a hypothesis until that price lands; this leg smoke-tests
+# the dimension on the gold bases: per-form presence prices per
+# basis, and the bases' top evidence candidates re-priced with
+# firing restricted to filer-voice windows (we-family / the Company
+# — the two forms with priced register specimens).
+# ---------------------------------------------------------------------------
+
+SUBJECT_FORMS = {
+    "we": [("we",), ("us",), ("our",)],
+    "the_company": [("the", "company")],
+    "the_registrant": [("the", "registrant")],
+    "the_partnership": [("the", "partnership")],
+    "the_bank": [("the", "bank")],
+    "the_fund": [("the", "fund")],
+    "the_trust": [("the", "trust")],
+    "the_corporation": [("the", "corporation")],
+}
+FILER_VOICE = ("we", "the_company")
+
+
+def window_forms(window):
+    forms = set()
+    for name, pats in SUBJECT_FORMS.items():
+        for pat in pats:
+            k = len(pat)
+            if any(tuple(window[i:i + k]) == pat
+                   for i in range(len(window) - k + 1)):
+                forms.add(name)
+                break
+    return forms
+
+
+def phrase_fires_in(window, toks):
+    k = len(toks)
+    return any(tuple(window[i:i + k]) == toks
+               for i in range(len(window) - k + 1))
+
+
+def leg_subject_forms(bases, ranking):
+    out = {}
+    for bname, basis in bases.items():
+        units, target = basis["units"], basis["target"]
+        _, pri = bp.split_basis(units, target)
+        unit_forms = []
+        for u in units:
+            fs = set()
+            for w in u["windows"]:
+                fs |= window_forms(w)
+            unit_forms.append(fs)
+        form_prices = {}
+        for name in SUBJECT_FORMS:
+            flags = {i: name in unit_forms[i] for i in pri}
+            form_prices[name] = bp.price_firings(flags, units, pri, target)
+        # top surviving evidence candidates of this basis, re-priced
+        # with firing restricted to filer-voice windows
+        seen, top = set(), []
+        for mres in ranking[bname]["methods"].values():
+            for c in mres["candidates"]:
+                if c["survives"] and c["term"] not in seen:
+                    seen.add(c["term"])
+                    top.append(c["term"])
+        top = top[:5]
+        restricted = []
+        for term in top:
+            toks = tuple(term.split())
+            flags = {}
+            for i in pri:
+                hit = False
+                for w in units[i]["windows"]:
+                    if phrase_fires_in(w, toks) and \
+                            window_forms(w) & set(FILER_VOICE):
+                        hit = True
+                        break
+                flags[i] = hit
+            restricted.append({
+                "term": term,
+                "unrestricted": next(
+                    c["price"] for mres in ranking[bname]["methods"].values()
+                    for c in mres["candidates"] if c["term"] == term),
+                "filer_voice_restricted": bp.price_firings(
+                    flags, units, pri, target)})
+        out[bname] = {"form_presence_prices": form_prices,
+                      "restricted_candidates": restricted}
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Firing-matrix legs over the hit shards
 # ---------------------------------------------------------------------------
 
@@ -452,6 +547,10 @@ def main():
     t0 = time.time()
     result["pass1_candidate_prices"] = bp.price_pass1(bases)
     walls["pass1_pricing"] = round(time.time() - t0, 1)
+
+    t0 = time.time()
+    result["subject_forms"] = leg_subject_forms(bases, result["ranking"])
+    walls["subject_forms"] = round(time.time() - t0, 1)
 
     if args.nonuse_data:
         t0 = time.time()
