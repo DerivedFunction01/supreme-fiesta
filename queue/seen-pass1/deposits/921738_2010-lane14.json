@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "921738",
+  "fiscal_year": "2010",
+  "accession": "0001047469-11-001383",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (eq residue cell), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Item 7A — contractual obligations / market risk table (Interest Rate Swap Agreements); statements of comprehensive income; fair value note",
+    "evidence": "Interest rate swaps outstanding at scale at the anchor: Item 7A's table carries 'Interest rate derivatives: Interest rate swaps — Variable to fixed' with settlement amounts by maturity and the footnote 'Settlement amounts outstanding on interest rate swaps with a notional value of $1.2 billion', the swaps entered under the senior secured credit facility's covenant requiring fixed-rate debt or swap agreements over 50% of consolidated indebtedness. The statements carry 'Change in fair value of interest rate swap contracts' through comprehensive income in each year presented (net of taxes of $13,072 thousand in the latest), interest expense rose on the swaps as variable rates fell, and the fair value note measures the swap contracts off the LIBOR swap curve with a credit adjustment.",
+    "note": "Keeper outside this filing's residue class (eq): the read is whole, so the ir verdict deposits with it."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No equity derivative position anywhere in the filing; the derivative book is the interest rate swaps entire. The residue cell resolves INACTIVE."
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No foreign currency contract or hedged exposure text anywhere in the filing."
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No commodity derivative text anywhere in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No credit derivative or protection text anywhere in the filing; counterparties on the swaps are a credit-risk concentration disclosure, not a credit book."
+   }
+  }
+ }
+]
