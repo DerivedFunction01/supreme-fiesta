@@ -76,3 +76,52 @@ WRITTEN OFF 1 (c04l …T143758Z, standing from e57cc173).
 - Local queue, in fire order as EFTS slots free (cap 4; running:
   tail-l, exotic-l, tlock-l, c04l): c25l, c24l, c27l, c26l, c22l,
   then the c01l/c05l–c15l remainders.
+
+## Supplement 2 (2026-11-29 ~16:35 EST) — successor seat: c25 terminalized, first local fires verified, calm launch-death cause named
+
+- **c25-calm …T204217Z — TERMINALIZED failed launch_lost on its
+  record.** The record's terminal text verifies the footprint absent
+  session-side (uploads only in its run dir, no out dir, no live
+  process; session wedged since ~20:19Z) and names the superseding
+  re-drive on the record itself: derivative-efts-hits-c25l, local
+  tranche form. Item 1 of the succession commission is discharged on
+  venue-side evidence, not on the request.
+- **First serial fires launched and verified at the manifest.**
+  tlock-l completed 20:57:17Z and c04l completed 21:10:43Z, freeing
+  two slots under the cap of 4. derivative-efts-hits-c25l fired
+  21:25:11Z on local-main (msi-hx18) and derivative-efts-hits-c24l
+  fired 21:25:42Z on local-hp (hp-envy), both state running, caller
+  derivative-user:lane-02. Each job's manifest (job.json) carries
+  the heartbeat declaration ("heartbeat": "efts-heartbeat.json"),
+  read directly at this seat; leaf counts match the staged tranches
+  (c25l 8 leaves, c24l 1 leaf). Running set at this account:
+  tail-l, exotic-l, c25l, c24l — cap 4 full. The remaining staged
+  tranches (c27l 4 leaves, c26l 14, c22l 16) each carry the same
+  heartbeat declaration in their manifests and fire in the order
+  c27l, c26l, c22l as slots free, ahead of the c01l/c05l–c15l
+  remainders. tlock-l's 2-leaf counts and c04l's hit set land from
+  their venue run dirs in the export-immediately form.
+- **Cause of the calm launch deaths, named from the records' own
+  failure text.** Five consecutive launch-phase deaths on
+  calm-tower-81 — c22-calm (…T195805Z), c24-calm (…T185556Z),
+  c25-calm (both …T194450Z and …T204217Z), c26-calm (…T195229Z),
+  counts-tlock-calm (…T200431Z) — share one signature in their
+  terminal text: the record froze in the upload/launch phase with
+  last_evidence_at at started_at, the in-session read verifies no
+  footprint (no run dir or uploads only, no out dir, no live
+  process), and the lane's resume/poll attempts timed out against
+  the session's saturated kernel. None reached payload execution;
+  no EFTS error, no payload traceback, and no collected output
+  exists on any of the five. c24-calm is the boundary case: it
+  advanced to launching and failed exit 1 at 20:19:41Z, the moment
+  the session's reads wedge (c27-calm failed in the same minute,
+  20:19:53Z). Verdict: **session-side launch loss on calm-tower-81 —
+  launches queued against a kernel saturated past the launch exec's
+  client bound never landed, and the session has read wedged since
+  ~20:19Z** — the runner seat's machinery observation is consistent
+  with every record's text and is adopted as the mechanism. The
+  payload is excluded as cause: the identical cured payload
+  completes cleanly on both locals (c21l, new1, cr1, c04l, tlock-l).
+  Standing consequence, already in force: no further lane-02 fires
+  ride calm until its state changes; the c-ranges complete in local
+  tranche form.
