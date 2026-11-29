@@ -183,3 +183,7 @@ deferred-compensation language). Genuine specimens:
 - `ph_ffswap` / `ph_fra` — absent from this population, so unpriced rather
   than rejected on evidence.
 - EX-13 document-set effects: the population is primary documents only.
+
+## Restart-reconcile disposition (2026-11-29)
+
+The VM restart at 2026-11-29T02:26:43Z left one orphan under this programme: the lane-04 deriv-ir-pass1 run on local-main, ~9 min old at detection, no owner set planted. Disposition: **COLLECT — no re-drive.** The orphan is the pass's run of record (`deriv-ir-pass1-20261129T021645Z`, started 02:16:45Z, 521 s wall): its venue-side record had not settled when the restart severed the connection, so it read as in-flight. Its product was already collected by the lane before the restart — `pricing/ir-pass1-data.json` fully written and validated on the venue, read back, and committed with this report at `8f9a2a7` (the run's exit 1 was the post-write summary-print bug noted in the venue record above, after the data was complete). Re-driving would duplicate a completed, validated pass; nothing from the orphan remains outstanding.
