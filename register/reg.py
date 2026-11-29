@@ -163,11 +163,21 @@ def load_panel():
     return panel
 
 
+LANE_NAMES = {"03": "03-fixture-mining", "06": "06-cp-cascade", "09": "09-boil",
+              "11": "11-nonuse", "14": "14-cr-cascade", "15": "15-eq-cascade"}
+
+
 def cmd_deposit(args):
     path = args[0]
     data = json.loads(open(path).read())
     entries_in = data if isinstance(data, list) else [data]
     panel = load_panel()
+    import datetime
+    today = datetime.date.today().isoformat()
+    file_lane = ""
+    base = os.path.basename(path)
+    if "-lane" in base:
+        file_lane = base.rsplit("-lane", 1)[1].split(".")[0]
     con = connect()
     for entry in entries_in:
         cik, fy = str(entry["cik"]), int(entry["fiscal_year"])
@@ -202,8 +212,11 @@ def cmd_deposit(args):
                  entry["accession"].replace("-", ""), entry.get("document") or "10-K",
                  entry.get("document") or "10-K", v.get("location", "see features evidence"),
                  panel.get((cik, str(fy)), "not in panel"), "not run",
-                 entry.get("resolving_lane", ""), entry.get("resolver", ""),
-                 entry.get("resolution_date", "2026-11-29"),
+                 entry.get("resolving_lane") or (
+                     f"{LANE_NAMES.get(file_lane, 'lane' + file_lane)} "
+                     "(seen-pass1 round 1a residue read)"),
+                 entry.get("resolver") or f"lane{file_lane}-reader",
+                 entry.get("resolution_date") or today,
                  f"{cik},{fy}" if entry.get("supersede") else "",
                  json.dumps(feats)])
         con.execute("DELETE FROM claims WHERE cik = ? AND fiscal_year = ?", [cik, fy])
