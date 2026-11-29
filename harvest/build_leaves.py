@@ -352,3 +352,32 @@ for _id, _q, _role in [
 ]:
     LEAVES.append({"id": _id, "class": "gen", "kind": "phrase", "query": _q,
                    "source": "tree-pass-pnl-aoci", "role": _role})
+
+# Exotic-options mechanism check (owner, 2026-11-29): do the mechanism
+# forms appear in EFTS at all - counts first, appearance account per form
+# x era, true zeros stated. Intake shaping: tight forms as phrases, loose
+# forms also as NEAR with class context (option). The commodity-option
+# specifics (ag / metals) join on lane 06's list when it lands.
+_EXOTIC = [
+    ("gen.x_strike_price", "phrase", '"strike price"', "strike mechanism (tight)"),
+    ("gen.x_strike_prices", "phrase", '"strike prices"', "strike mechanism (tight, plural)"),
+    ("gen.x_strike_near", "near", "strike NEAR(10) option", "strike mechanism NEAR companion (loose, class context option)"),
+    ("gen.x_barrier_option", "phrase", '"barrier option"', "barrier structure (tight)"),
+    ("gen.x_barrier_options", "phrase", '"barrier options"', "barrier structure (tight, plural)"),
+    ("gen.x_barrier_near", "near", "barrier NEAR(10) option", "barrier structure NEAR companion (loose)"),
+    ("gen.x_knockin_option", "phrase", '"knock-in option"', "barrier structure family: knock-in"),
+    ("gen.x_knockout_option", "phrase", '"knock-out option"', "barrier structure family: knock-out"),
+    ("gen.x_asian_option", "phrase", '"Asian option"', "Asian structure (tight)"),
+    ("gen.x_asian_options", "phrase", '"Asian options"', "Asian structure (tight, plural)"),
+    ("gen.x_asian_near", "near", "asian NEAR(10) option", "Asian structure NEAR companion (loose)"),
+    ("gen.x_lookback_option", "phrase", '"lookback option"', "lookback structure (tight)"),
+    ("gen.x_lookback_options", "phrase", '"lookback options"', "lookback structure (tight, plural)"),
+    ("gen.x_lookback_near", "near", "lookback NEAR(10) option", "lookback structure NEAR companion (loose)"),
+    ("gen.x_binary_option", "phrase", '"binary option"', "digital/binary structure"),
+    ("gen.x_binary_options", "phrase", '"binary options"', "digital/binary structure (plural)"),
+    ("gen.x_digital_option", "phrase", '"digital option"', "digital/binary structure"),
+    ("gen.x_digital_options", "phrase", '"digital options"', "digital/binary structure (plural)"),
+]
+for _id, _kind, _q, _role in _EXOTIC:
+    LEAVES.append({"id": _id, "class": "gen", "kind": _kind, "query": _q,
+                   "source": "owner-exotic-check", "role": _role})
