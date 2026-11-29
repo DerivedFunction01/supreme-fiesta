@@ -2,7 +2,7 @@
 
 Goal: Credit class classification across eras; independent pricing of the phrase-triggered value-split forms for credit on the programme's prose population, to a build-ready phrase set with priced errors (parallel independent work with the Edgar classifier programme, diversification rule applies).
 
-Standing rules: SPEC.md S7 (exploration pre-authorized; nothing closes by assertion; combination pricing for any exhaustion claim) and S8 (own goal, own tasks, 15-minute checkpoints while live; hand-backs carry pass separation reports). Deposits to the gold set follow register/CORE.md — a source look completes the core for every class, not only this lane's. CR's class core comes from acct-cik (battery/cr.json); the oracle panel carries no CR flag, so ground truth is the register alone.
+Standing rules: SPEC.md S7 (exploration pre-authorized; nothing closes by assertion; combination pricing for any exhaustion claim) and S8 (own goal, own tasks, 15-minute checkpoints while live; hand-backs carry pass separation reports). Deposits to the gold set follow register/CORE.md — a source look completes the core for every class, not only this lane's. CR's class core comes from acct-cik (battery/cr.json); the oracle panel carries no CR flag, so ground truth is the register alone. **Claim form of record (lane 13 mechanism, 2026-11-29):** claims run through the register store CLI — `python3 register/reg.py check CIK FY` before any read (a filing the store names registered or claimed is not read), and `python3 register/reg.py claim CIK FY --lane 14` takes the claim atomically in the store. The store, not any checkout's tree, is the record; deposits still land as per-filing files for lane 13's entry.
 
 ## Form of this file (owner, 2026-11-29 — SPEC §8)
 
