@@ -117,6 +117,20 @@ Readings:
   13's named standards-update shape, now counted); `boil_adopt_pending`
   concentrates in the offsetting/ASU eras (96 / 152 docs) as expected.
 
+## Priced input received — ISDA on the table side (coordinator routing, 2026-11-29)
+
+The classifier side has now priced ISDA-mention on its own surface (fire
+`edgar-dtag-riskprice-20261129T080227Z`, exit 0): **0/0/0/0** across its
+content / substance / member / NONE-control universes — no table window in
+that population carries the string, so on the tag side ISDA is a named zero
+and earns no context class. That absence is now measured, not assumed.
+It changes nothing in this set, and it closes the cross-side question the
+pass-1 reading left open: on this programme's side ISDA remains **prose-side
+documentation context only**, priced here as `boil_doc_isda` (37 bodies,
+109 occurrences; register filings 10 active / 0 non-active; windows 31 pure
+/ 10 mixed) — documentation context of users, never a stripper, and now
+known to have no table-side counterpart to price against it.
+
 ## Scored-noise thresholds — the strip rule, priced
 
 Per register filing: stem windows (deriv-/hedg-/swap- stems, first 200),
