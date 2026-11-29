@@ -34,7 +34,13 @@ mechanism is now the register CLI** (`register/reg.py`, landed
 canonical path, and `reg.py claim CIK FY --lane N` takes the claim
 atomically — first claim wins in the store, and a lane's local
 checkout is no longer in the claim path at all. Deposits still land
-as files; lane 13 enters them through the same CLI. Lane 06 takes cp-residue
+as files; lane 13 enters them through the same CLI. **Canonical-path
+form (binding on every seat)**: lanes work from lagging clones of
+the repo, so the CLI is invoked at its canonical path with the
+store named explicitly —
+`REG_DB=/home/hatch/workspace/derivative-user-lifecycle/register/register.duckdb python3 /home/hatch/workspace/derivative-user-lifecycle/register/reg.py check CIK FY`
+— a clone-local `reg.py` or a clone-local store is not the register,
+and a check run against one answers from the wrong state. Lane 06 takes cp-residue
 filings first (its conflict pass prices from them); lane 14 takes
 the cr-residue filing; lane 11 takes filings whose residue touches
 its EXITED/non-use forms where any stand.
