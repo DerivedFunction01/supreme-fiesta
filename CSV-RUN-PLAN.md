@@ -14,12 +14,15 @@
 
 ## 2. Trigger
 
-Execution starts when both readings are on record, and not before:
+The system builds; the run waits. The scaffold and dry-mode work proceed, but the corpus run does **not** fire on the adoption plus a budget alone — budget availability never fires the run. Execution starts when every reading below is on record, and not before:
 
-- **(a) Stage price on record** — met 2026-11-29: form C priced on the fixed panel (MODELS.md).
-- **(b) Out-of-sample price landed** — the enlarged panel (rules frozen at the register version then current, filing-level roll-up) has run; its accepted-error rate at the bar is recorded in MODELS.md without revoking the adoption, and the run's instrument is re-taken there among the adopted Jev and the census co-leaders.
+- **(a) Adoption** — met 2026-11-29: the typed-decision stage is adopted in CORE.md, instrument typesafe/jev-1.14 pinned, form the assembled prompt at the register version then current.
+- **(b) Gold completion**, as the lane record defines it — the gold register's adjudicated state against the SPEC §4 era × state floors, read off `lanes/13-gold-register.md` and `register/knowns.csv`.
+- **(c) Enlarged panel landed, with the falses dispositioned.** Every false class the pricing has named leaves the enlarged panel with a disposition on record — a rule amendment adopted on that panel's price, or a named priced miss with its measured rate that the run carries as a known cost. An undispositioned false class blocks the trigger. The named classes: the AOCI residue span (contained by R-D2 v2, not flipped — its enlarged-panel read decides whether containment is the final form); the era-prose frontier (ADM fx — the R-D4 era-clause candidate, adopted or rejected on that price); the boilerplate/potential boundary (R-D3, the verified-error carrier); the swap-participation CR form (the participation-protection amendment candidate, incl. its risk-participation-agreement specimen); and the trigger-gated form variants (adopted on result preservation, or rejected on their price).
+- **(d) Samples sized to carry the run.** The enlarged panel states its per era × class sample counts for the cells the run's verification leans on; the instrument re-take among the four .981 rows is taken on those samples; and the verification sampling rates are re-derived from the enlarged panel's verified error — not from the 106-span fit. Running the whole corpus to discover an error the samples would have shown is the failure this condition exists to prevent.
+- **(e) A budget tier** (§5) funds the run.
 
-The lane-13 seat reads (a) and (b) off MODELS.md / RULES.md and declares the trigger met in `lanes/13-gold-register.md`; the coordinator countersigns at the programme seat. No new owner go is required past the trigger — this plan is the commission.
+The lane-13 seat reads (a)–(e) off MODELS.md / RULES.md and declares the trigger met in `lanes/13-gold-register.md`; the coordinator countersigns at the programme seat. No new owner go is required past the trigger — this plan is the commission.
 
 ## 3. Fleet shape
 
