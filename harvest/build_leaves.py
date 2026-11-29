@@ -83,6 +83,8 @@ L = [
     ("ir.irs_agreements", "ir", "phrase", '"interest rate swap agreements"', "mined", "evidence"),
     ("ir.treasury_lock", "ir", "phrase", '"treasury lock"', "mined", "evidence"),
     ("ir.treasury_locks", "ir", "phrase", '"treasury locks"', "mined", "evidence"),
+    ("ir.treasury_rate_lock", "ir", "phrase", '"treasury rate lock"', "tree-pass-treasury-locks", "battery"),
+    ("ir.treasury_rate_locks", "ir", "phrase", '"treasury rate locks"', "tree-pass-treasury-locks", "battery"),
     ("ir.forward_starting", "ir", "phrase", '"forward starting swap"', "generator", "evidence"),
     ("ir.forward_starting_hyph", "ir", "phrase", '"forward-starting swap"', "mined", "evidence"),
     ("ir.ir_futures", "ir", "phrase", '"interest rate futures"', "pass1-ir", "evidence"),
