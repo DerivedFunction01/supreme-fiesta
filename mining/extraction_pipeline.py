@@ -721,7 +721,10 @@ CLASS_SUBJECT_TOKENS = {
 def annotate_generic_context(result):
     """Owner rule (2026-11-29): a generic instrument term with no
     class prefix prices only in combination with class context,
-    never as a standalone class signal. Single-phrase candidates
+    never as a standalone class signal. Provenance: this candidate
+    form is inherited from acct-cik's composition form — generic
+    bases composed with context, loose forms admitted only with
+    context — carried as inheritance, not re-derived lane-side. Single-phrase candidates
     whose phrase carries no class-subject token are generic-form:
     their record must carry the combination they were priced in —
     the surviving combinations on the same basis (leaf rules, tree

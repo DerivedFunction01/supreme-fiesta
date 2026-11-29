@@ -198,6 +198,52 @@ per class × era as bases arrive under census activation).
   follows the prices as with every bake-off instrument; the pass
   report recommends, adoption is the register's act.
 
+## Form provenance (owner correction, 2026-11-29)
+
+Before a mechanism is built lane-side, acct-cik's form for it is
+the first reference; inheritance is carried as inheritance, and
+divergence is deliberate and named. The pipeline's mechanisms,
+checked against lane 02's inventory (the reference available in
+this checkout; source-level checks are owed when a capture slice
+lands):
+
+- **Candidate form (generic + context)** — *inheritance*:
+  acct-cik's composition form (generic bases composed with
+  context; loose forms admitted only with context), carried into
+  the pipeline's candidate records by the generic-context
+  annotation.
+- **Tagging corpus stage** — *inheritance by design*: schema and
+  label taxonomy (matched spans, discarded spans with reasons;
+  EvidenceReason / NoiseReason) from acct-cik's capture and
+  `prefiltered_lib`.
+- **Subject-form dimension** — *inheritance / convergence*:
+  acct-cik's `shared_context` is the reference inventory the
+  register's tracked list reconciles against.
+- **Seed vocabulary** — *convergence*: acct-cik's module lists are
+  the reference inventory (standing convergence rule).
+- **Strip / context families** — *partial inheritance, named*:
+  the strip's form (a context family that removes, never
+  evidences) follows acct-cik's exclusion shape
+  (`exclusion_regex`, `hypo`, `regul`); the families themselves
+  are priced from gold programme-side rather than taken from
+  acct-cik's curated lists — deliberate, because promotion here is
+  per (term × class × era) on counts and specimens.
+- **Non-use basis** — *divergence, named and owed a check*: the
+  pipeline prices lane 11's mined phrase forms where acct-cik
+  composes denials from parts (`verb_core` / `verb_regex`:
+  contractions, auxiliaries, denial modifiers). Lane 11's basis
+  was taken as stated; its forms have not been checked against
+  the negation apparatus at source level. The check is owed when
+  module access lands; until then the divergence stands named,
+  not accidental.
+- **NEAR / window machinery** — *deliberate divergence*: the
+  pipeline measures distance from gold (the window sweep) where
+  acct-cik composes proximity in its regex forms; the
+  measured-distance rule governs.
+- **Pricing harness (derivation/pricing split, survival cut)** —
+  the programme's own §4 discipline; no acct-cik counterpart
+  claimed.
+
 ## Standing constraints
 
 Venue execution throughout (SPEC §7); decision models only at the
