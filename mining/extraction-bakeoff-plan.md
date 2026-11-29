@@ -129,6 +129,17 @@ The pipeline is one entry over the programme's parts:
   at run start and states which cells it activated and which it
   skipped as sub-floor. Lane 13 carries the readiness state in the
   extraction accounting.
+- **Tagging corpus (owner direction, 2026-11-29)**: acct-cik's prose
+  capture (`web_data.db`) is a tagging corpus for the pipeline —
+  filing-originated text, tagged with the module lists, becomes
+  extraction material alongside the gold spans: vocabulary discovery
+  and feature derivation at a scale the gold alone does not reach,
+  with gold still pricing everything it emits. Ingestion is designed
+  now against lane 02's inventoried schema (webpage_result ⋈
+  report_data on url; category/attributes as tags;
+  discarded_sentences as the negative-side corpus); the capture is
+  absent from this checkout (lane 02's named gap), so the stage runs
+  in named-gap form and runs whole on the first named slice.
 - **INACTIVE-side basis (lane 11 pass 4, commit ee54599)**: the
   pipeline's ingestion takes lane 11's non-use basis in its stated
   form — NU forms as categorical features, per-class battery counts

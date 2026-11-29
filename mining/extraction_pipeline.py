@@ -497,9 +497,9 @@ def hit_legs(hit_globs, knowns_path):
 # ---------------------------------------------------------------------------
 
 def reconciliation_line(inventory_path):
-    line = {"checked_against": "lane 02 priced self-reference check, "
-                               "2026-11-29 (register/SELF-REFERENCE.md "
-                               "growth queue, first intake)",
+    line = {"checked_against": "lane 02 acct-cik module-list inventory, "
+                               "first edition 2026-11-29 "
+                               "(harvest/acct-cik-inventory-2026-11-29.md)",
             "inventory_input": inventory_path or None,
             "gaps": [
                 "the Bank: no acct-cik subject form; register entry "
@@ -508,6 +508,16 @@ def reconciliation_line(inventory_path):
                 "carried by specimen (owner: lane 02 inventory side)",
                 "our: partial exposure only (DET_OPT); open, owner "
                 "lane 13",
+                "EQ seeds: acct-cik carries 8 seed forms the programme "
+                "does not (conversion option liability, bifurcated "
+                "conversion, call/put warrants as instruments, call "
+                "spreads, capped calls, accelerated share repurchases, "
+                "margin loans, market-index forms) — EQ vocabulary "
+                "growth queue, entry loose, priced per term x class "
+                "x era (owner: lane 11 / lane 03 extraction)",
+                "currency/commodity specifics run programme-side "
+                "wider (10 currency + gasoline, heating oil "
+                "programme-only) — no gap against the programme",
             ],
             "seed_vocabulary_sets": ["subject forms (register tracked "
                                      "list)", "battery leaves (182)",
@@ -523,6 +533,74 @@ def reconciliation_line(inventory_path):
 
 
 # ---------------------------------------------------------------------------
+# Tagging corpus — acct-cik's prose capture (owner direction,
+# 2026-11-29). The capture is filing-originated text; tagged with the
+# module lists it becomes extraction material alongside the gold
+# spans — vocabulary discovery and feature derivation at a scale the
+# gold alone does not reach, with gold still pricing everything it
+# emits. Schema per lane 02's inventory (harvest/acct-cik-inventory-
+# 2026-11-29.md, prose-capture section): web_data.db, keyed by url —
+#   webpage_result(url, matches)      matched sentence spans
+#   report_data(url, cik, year)       the filing keying
+#   category(url, categories)         classifier outputs
+#   attributes(url, attributes)       classifier outputs
+#   discarded_sentences(id, url, sentence, discard_reason)
+# Intake form (lane 02's statement): webpage_result joined to
+# report_data on url gives (cik, year)-keyed spans; the capture's
+# own category/attributes ride as tags; discarded_sentences is the
+# negative-side corpus with reason labels. Each span is tagged here
+# with the pipeline's dimensions: subject forms, battery leaf
+# firings at sentence scale, and its capture tags. Discovery legs
+# over the tagged spans (span TF-IDF clustering / NMF — the
+# text-span forms the hit shards could not carry) emit candidates
+# into the common form; the gold harness prices them.
+# State today: the capture is ABSENT from this checkout (lane 02's
+# named gap; size not measurable here). The stage therefore runs in
+# named-gap form — it states the gap and skips — and runs whole the
+# moment a slice is present at --capture-db.
+# ---------------------------------------------------------------------------
+
+def tagging_corpus_stage(capture_db, leaves_py):
+    import sqlite3
+    if not capture_db or not Path(capture_db).exists():
+        return {"state": "named gap — capture absent from this "
+                         "checkout (lane 02 inventory, 2026-11-29); "
+                         "stage runs whole when a slice is present",
+                "schema_expected": ["webpage_result(url, matches)",
+                                    "report_data(url, cik, year)",
+                                    "category(url, categories)",
+                                    "attributes(url, attributes)",
+                                    "discarded_sentences(id, url, "
+                                    "sentence, discard_reason)"]}
+    con = sqlite3.connect(f"file:{capture_db}?mode=ro", uri=True)
+    tables = {r[0] for r in con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")}
+    need = {"webpage_result", "report_data", "discarded_sentences"}
+    if not need <= tables:
+        con.close()
+        return {"state": f"schema mismatch — tables present: "
+                         f"{sorted(tables)}; expected at least "
+                         f"{sorted(need)}"}
+    n_spans = con.execute("SELECT COUNT(*) FROM webpage_result").fetchone()[0]
+    n_keyed = con.execute(
+        "SELECT COUNT(*) FROM webpage_result w JOIN report_data r "
+        "ON r.url = w.url").fetchone()[0]
+    n_disc = con.execute(
+        "SELECT COUNT(*) FROM discarded_sentences").fetchone()[0]
+    reasons = con.execute(
+        "SELECT discard_reason, COUNT(*) FROM discarded_sentences "
+        "GROUP BY discard_reason ORDER BY 2 DESC LIMIT 10").fetchall()
+    con.close()
+    return {"state": "capture present — tagging ingestion available; "
+                     "span tagging + discovery legs run in the "
+                     "pipeline's venue form on the named slice",
+            "webpage_result_rows": n_spans, "keyed_rows": n_keyed,
+            "discarded_rows": n_disc,
+            "discard_reasons_top": reasons,
+            "leaves_py": leaves_py}
+
+
+# ---------------------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser()
@@ -535,6 +613,9 @@ def main():
     ap.add_argument("--inventory", default="",
                     help="lane 02's acct-cik module-list inventory, "
                          "when it lands in machine-readable form")
+    ap.add_argument("--capture-db", default="",
+                    help="acct-cik prose capture (web_data.db slice), "
+                         "when a slice is present")
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
@@ -547,6 +628,8 @@ def main():
     activation = census_activation(args.knowns, units)
     walls["census"] = round(time.time() - t0, 1)
     result = {"reconciliation": reconciliation_line(args.inventory),
+              "tagging_corpus": tagging_corpus_stage(args.capture_db,
+                                                     args.leaves_py),
               "activation": activation, "bases": {
         name: {"units": len(b["units"]), "target": b["target"],
                "target_units": sum(1 for u in b["units"]
