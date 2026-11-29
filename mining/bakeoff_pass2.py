@@ -111,6 +111,23 @@ def load_units(knowns_path, db_pre, keep_toks=False):
             "cik": r["cik"], "fy": fy, "accession": r["accession"],
             "class": r["risk_class"], "state": r["state"], "era": era_of(fy),
         }
+        # Manner-of-use dimension (register FEATURES.md, owner
+        # ruling 2026-11-29): filing-level categorical values
+        # carried in the row's features JSON under "manner",
+        # taken from lane 13's reads — never detected here.
+        # Absent keys take the family's unstated values.
+        manner = {}
+        try:
+            feats = json.loads(r.get("features") or "{}")
+            if isinstance(feats, dict):
+                manner = feats.get("manner") or {}
+        except (ValueError, TypeError):
+            manner = {}
+        unit["manner"] = {
+            "trading_statement": manner.get("trading_statement")
+            or "silent",
+            "designation": manner.get("designation") or "not_stated",
+        }
         if keep_toks:
             # Optimization hoist R6: tokenize once — the windows and
             # the leaf-firing evaluation share the token list.
