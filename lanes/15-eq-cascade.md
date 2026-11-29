@@ -8,6 +8,10 @@ Standing rules: SPEC.md S7 (exploration pre-authorized; nothing closes by assert
 
 Under the convergence standing form (SPEC §7; lane 13's lane file carries the joint scoping for the equity seed modules), this lane's relevant set of the acct-cik inventory (`harvest/acct-cik-inventory-2026-11-29.md`) is: `defs/eq_regex.py` (the EQ class library — strict/soft/loose builders, the specific-phrase lists, `EQUITY_COMP_KEYWORDS`, the context-term builder), and the modules its builder composes from — `defs/derivatives_core.py` (BASE × suffix composition, multi-base generators), `defs/regex_lib.py` (alternation/restriction builders), `defs/shared_context.py` (valuation models, risk alternation, debt terms). The programme-side extract of record is `battery/eq.json`. The hourly scripted convergence look runs against this set; gaps it finds enter lane 13's growth queues with this lane named.
 
+## Venue placement (owner directive via the coordinator, 2026-11-29, measured 12:55 EST)
+
+This seat's venue placements go to hp-envy and opal-delta-64 first; no new hits/counts waves stack on local-main while a peer sits idle (local-main carries a heavy non-derivative co-tenant). New Colab sessions join the rotation for continuous waves as they appear. Lane 02 holds the same directive directly for the harvest-form waves this seat's draws ride.
+
 ## Waiting decision tree (owner ruling via the coordinator, 2026-11-29)
 
 When this lane's primary work waits on a named input, the wait fills with gold work, in this order — a wait that idles while readable stock exists is a defect under this tree:
