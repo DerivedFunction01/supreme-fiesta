@@ -107,6 +107,25 @@ The programme's conflict queue lives in this lane record. A conflict from any la
 
 R-D2 v2's AOCI-residue specimen of record is **Darling 916540 FY2012 irA1** — as RULES.md's provenance and MODELS.md already carry it. Lane 09's pass prices the naming: the aoci phrase form's first Darling window is the live BBP programme's *estimated reclassification*, so **phrase forms cannot separate residue from live AOCI mechanics**; the separator is R-D2's mechanical signature (the table shape — reclassification nonzero, current-period OCI zero), named as the boilerplate set's residue. **Whirlpool 106640 is not an R-D2 validation specimen and is not cited as one**: its FY2017 ir row is INACTIVE grounded on the express statement ("there were no outstanding swap agreements") and the empty interest-rate row in the outstanding-contracts table, with the $1M AOCI reclassification tail carried in the evidence as corroborating residue colour; the filing is an active user (fx/cp ACTIVE_YE FY2017; ir/fx/cp ACTIVE_YE FY1996–99) whose one AOCI NEAR fire sits beside live positions. (Lane 09's routing described Whirlpool's rows as ACTIVE_YE; the FY2017 ir row itself is INACTIVE as deposited — the correction's substance, that the register holds no Whirlpool AOCI-residue specimen, stands.)
 
+## Convergence scoping — lane 13's acct-cik set (first pass, 2026-11-29)
+
+Under the convergence standing form (register/SELF-REFERENCE.md), this
+lane's scoped set of the acct-cik module inventory — the modules the
+hourly look checks against for this lane's lists — is:
+
+- the modules carrying **filer self-reference / subject vocabulary**
+  (for the self-reference list);
+- the **currency-specific** and **commodity-specific** term modules
+  (for the draw specification's specifics lists, whose draws this lane
+  sizes and spends);
+- the **equity seed** modules (for the EQ seed set the EQ leg draws
+  from, jointly with lane 15's assembly).
+
+The inventory itself is lane 02's to publish; the hourly look runs
+against this scoped set once it lands, and gaps it finds enter the
+growth queues here and in SELF-REFERENCE.md as workable entries with
+the owning lane named.
+
 ## Stopping point
 
 A coverage state, not a count: per era × class floors met (SPEC sampling floors), every disagreement type observed represented by multiple resolved specimens, and new waves yielding diminishing new phenomenon types. The lane reports the coverage state with each wave; reaching the stopping point is the coordinator's call on that record — the lane never stops itself, and never skips a wave because the set looks large.
