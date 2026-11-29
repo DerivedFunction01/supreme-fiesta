@@ -1,0 +1,35 @@
+[
+ {
+  "accession": "0001819493-24-000050",
+  "cik": "1819493",
+  "fiscal_year": 2023,
+  "classes": {
+   "ir": {
+    "evidence": "Explicit non-use: Item 7A states expressly the company does not use derivatives to manage interest rate risk; no position disclosed",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "evidence": "Looked-and-absent: no FX contract disclosed",
+    "state": "INACTIVE"
+   },
+   "cp": {
+    "evidence": "Looked-and-absent: no commodity derivative disclosed; 'commodities like power electronics and harnesses' names physical components, a false friend",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "evidence": "Looked-and-absent: no credit derivative mentioned anywhere",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "evidence": "Looked-and-absent: no equity derivative contract entered by the firm; 'derivatives' in the filing names vehicle model variants of the X-Platform, a false positive CORRECTION (lane 13, 2026-11-29): state corrected INACTIVE -> ACTIVE_YE under R-B2 v2 (owner refinement, 2026-11-29; specimen census pricing/eq-warrant-classification-specimens.md, lane 15 verified against the filing body): the filing states the Warrants are accounted for as derivative liabilities with changes in fair value each period included in earnings, recognized as derivative liabilities in accordance with ASC 815, with a balance-sheet common stock warrant liability at December 31, 2023 \u2014 BOTH warrant classes (Public 18,633,301 + Private Placement 199,997) are liability-classified, so the issuer itself reports a derivative position and the eq row grounds on it. The eq.issuer payload stands as the specimen record; equity-classified issued warrants remain issuer-side under the same rule.",
+    "note": "Panel user=1 explained (not a class disagreement) by issuer-side derivative liabilities recorded under eq.issuer",
+    "issuer": "Outstanding at year end: SPAC Public Warrants 18,633,301 and Private Placement Warrants 199,997 (warrant liability $395k); Aljomaih convertible promissory note $20.0m; Yorkville SEPA in effect ($119.5m available). Terminated before year end: the Yorkville convertible debenture embedded derivative ($405k at YE2022), debentures repaid Dec 4, 2023. Earn-out shares liability $39k noted",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "reader": "lane13-correction",
+  "source": "correction-lane13: eq INACTIVE -> ACTIVE_YE under R-B2 v2 (liability-classified issued warrants ground eq), class objects recovered verbatim from the registered rows (batch 8 read), eq evidence appended with the ruling",
+  "supersede": true
+ }
+]
