@@ -859,7 +859,8 @@ def leg_combination_plus(bases, firing, ranking, frame_ngrams,
                                   if base_rate else None,
                           "price": price, "survives": bp.survives(price)})
         rules.sort(key=lambda r: (-r["derivation_confidence"],
-                                  -r["derivation_support"]))
+                                  -r["derivation_support"],
+                                  r["features"]))
         feats = sorted({f for s in sets for f in s})
         fidx = {f: j for j, f in enumerate(feats)}
         F = np.zeros((len(units), len(feats)), dtype=np.int8)
@@ -896,7 +897,9 @@ def leg_combination_plus(bases, firing, ranking, frame_ngrams,
 
         walk(0, [])
         paths.sort(key=lambda p: (-p["derivation_purity"],
-                                  -p["derivation_support"]))
+                                  -p["derivation_support"],
+                                  [(c["feature"], c["fires"])
+                                   for c in p["conditions"]]))
         out[bname] = {"feature_space": len(feats),
                       "assoc_rules": rules[:15], "tree_paths": paths[:15]}
     return out
