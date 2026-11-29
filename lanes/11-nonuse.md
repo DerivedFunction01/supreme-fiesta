@@ -19,6 +19,16 @@ Pointer-only: commission, standing rules, owner directions as binding inputs, re
 
 Acct-cik `main/database_filter/` paths (battery extract in parentheses where one exists): `defs/verb_core.py`, `defs/verb_regex.py`, `prefilter_tagging.py`, `prefilter_evidence.py`, `defs/prefiltered_lib.py`, `defs/ir_regex.py`, `defs/fx_regex.py`, `defs/cp_regex.py`, `defs/cr_regex.py`, `defs/eq_regex.py` (`battery/{ir,fx,cp,cr,eq}.json`), `defs/derivatives_core.py` (`battery/core.json`), `defs/gen_regex.py` (`battery/gen.json`), `defs/trading_regex.py` (`battery/trading.json`). Excluded: `defs/crypto_regex.py` (outside the programme's five classes) and `defs/misc_regex.py` (no NU form keys on it; the hourly diff surfaces the hour that changes).
 
+## Waiting decision tree (owner ruling, 2026-11-29; standing form in SPEC as entered by lane 13)
+
+When this lane's primary work waits on a named input, the wait fills with gold work, in this order — a wait that idles while readable stock exists is a defect under this tree:
+
+1. **Blind reads from lane 13's queues, where bodies are held.** First fill. This lane's 300-row EXITED ledger (record of record below) converts through lane 13's assignments as captures land; lane 13's residue packets take the same fill when staged.
+2. **Draws under lane 13's draw specification, where hit sets are draw-ready.** Second fill — further waves and strata of the EXITED hunt and any draw whose hit sets have landed, drawn and paired under the specification's form.
+3. **This lane's priced follow-ons.** Third fill — the coverage backfill reads and the gap-chain body price (the owed items below), in that order.
+
+The fills are worked in order, not picked among: a higher fill with readable stock on hand displaces a lower one, and the lane's own pass work, when it lands, displaces all three.
+
 ## Operative rules of the lane
 
 - A hit is not usage; permission is not use (R-B5 / R-B8). INACTIVE specimens come from inside the hit population; INACTIVE requires a whole-document read attestation on the register side.
@@ -31,6 +41,7 @@ Acct-cik `main/database_filter/` paths (battery extract in parentheses where one
 - **Pass reports and data** — `pricing/nonuse-pass1.md`, `pricing/nonuse-pass2.md`, `pricing/nonuse-pass3.md`, `pricing/nonuse-pass4.md`, with their scripts and data files under `pricing/` (the NU form prices, the ZERO verdict, the INACTIVE/EXITED boundary, the extraction basis; pass 3 carries the corrected chain-head basis).
 - **Audit specification** — `pricing/nonuse-audit-spec.md` (the blind re-read audit of the looked-and-absent population; executed at lane 13, its wave reports are the discharging records for the coverage owed item below).
 - **Conflict deposit** — `pricing/nonuse-conflicts.md` (specimens queued to lane 13 with both readings named).
+- **EXITED hunt draw** — `pricing/nonuse-exited-draw.md` + `pricing/nonuse-exited-draw.csv` (the panel-disagreement band draw at the 100 form, with its pool accounting and the leaf asks for the remaining draw forms).
 - **Verb-machinery re-look** — `pricing/nonuse-verb-look.md` + `pricing/nonuse-verb-look-data.json` (the G-NU-1 settlement and the components taken under combination pricing).
 - **Candidate dispositions** — `pricing/nonuse-candidates-lane03.md` (lane 03's context-family sets as priced components on this lane).
 - **Extraction basis in the pipeline** — the nonuse basis of `pricing/nonuse-pass4.md`, taken into lane 03's extraction pipeline as the nonuse_leg (`mining/extraction_pipeline.py`).
