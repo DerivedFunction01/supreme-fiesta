@@ -77,5 +77,70 @@ as a defect in the optimization, with the leg named.
 
 ## Results
 
-_(Filled when the readiness re-fire settles and the proof run
-lands.)_
+Proof basis: A-fx + B-fx (identical populations to bake-off
+passes 1–2), driven by `mining/opt_proof_harness.py`; before =
+the code at the audit commit's parent, after = the optimized
+code. Two proof rounds on MSI (local-main): round 1 run
+`derivative-mining-opt-proof-local-20261129T160351Z`, round 2
+run `derivative-mining-opt-proof-local-20261129T165046Z` (after
+the round-2 cures below); determinism probe run
+`derivative-mining-opt-probe-local-20261129T163703Z`. Outputs of
+record: `mining/proof-result.json`, `proof-before.json`,
+`proof-after.json` (round 2).
+
+Per-leg wall seconds / peak RSS MB, before → after (round 2):
+
+| leg | wall | RSS |
+|---|---|---|
+| load | 3.35 → 3.79 | 228 → 1178 |
+| kmeans | 1.37 → 0.18 | 304 → 1472 |
+| ranking | 11.25 → 9.48 | 408 → 1477 |
+| combinations | 5.73 → 6.27 | 408 → 1480 |
+| pmi | **726.16 → 8.03** | 431 → 1845 |
+| window_sweep | 0.20 → 0.05 | — |
+| pass1_pricing | 0.20 → 0.12 | — |
+| subject_forms | 0.61 → 0.32 | — |
+| nonuse_leg | 2.02 → 1.74 | — |
+| combination_plus | 44.01 → 52.02 | 1210 → 2557 |
+
+Total gold-leg time on the 2-basis proof: ~795 s → ~82 s. The
+RSS rise is the hoists' named trade: bodies' token lists (R6)
+and the shared caches are held for the run; at 2.6 GB peak the
+after path fits hp-envy's 12 GB with room, and the full 7-basis
+smoke should be re-measured on its re-drive.
+
+**PMI was the pipeline's hog by an order of magnitude** — and
+the round-2 cure, not the hoists, is what removes it. The
+original leg computed pricing-half pair distances once per
+candidate pair, each computation a full scan of every pricing
+unit; the cured leg computes each pricing unit's pair distances
+once over the full vocabulary and reads every pair's minimum
+from that single scan (identical per-pair minima by
+construction: the same per-window minima, aggregated over a
+superset vocabulary). 726 s → 8 s on the proof basis. This also
+retro-explains the readiness re-fire's death in the PMI leg at
+full 7-basis scale.
+
+**Equivalence verdict.** Everything outside `combination_plus`
+is field-identical between before and after in both rounds.
+Inside `combination_plus`: tree paths are set-identical on both
+bases; every assoc rule present in both versions prices
+identically; and on each basis **all 15 emitted rules in both
+versions sit on one plateau — derivation confidence 1.0,
+derivation support 12 (A-fx) / 11 (B-fx)**. The apriori pool
+holds more than 15 rules at exactly that plateau, so the
+top-15 cut selects among exact ties. The pre-cure code made
+that selection in hash-enumeration order — the determinism
+probe shows both versions self-stable and cross-equal only
+under a fixed `PYTHONHASHSEED`; the selection was never a
+determined output of the before code. The round-2 cure (total-
+order sorts: rules by (−confidence, −support, itemset), tree
+paths by (−purity, −support, conditions), PMI candidates by
+(−pmi, −derivations, pair)) makes the tie selection
+deterministic and seed-independent. The differ therefore
+reports DIFFERS (61 paths, all `combination_plus` assoc-rule
+list positions) in both rounds, and the difference is exactly
+the tie-selection: no determined quantity moved. On that basis
+the optimized path becomes the pipeline's path; the differ's
+literal list equality is recorded as not met on the tie
+plateau, with the reason, rather than smoothed over.
