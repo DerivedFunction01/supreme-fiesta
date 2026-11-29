@@ -101,7 +101,7 @@ Lane 03 owes a re-run of the pass when lane 02's chain-head captures land; any r
 The programme's conflict queue lives in this lane record. A conflict from any lane and any source — the CSV panel, the decision models, the EFTS sources — is named here when it surfaces, staffed for a whole-filing read under the register's protocol, and deposited with its source named in the row's note; a conflict is never averaged, voted, or silently dropped. Named strata standing:
 
 - **The 750 conflicting-flag keys** of the CSV (duplicated (cik, year) keys whose flag rows disagree, measured in CSV-RUN-PLAN §0) — a named stratum for this queue when the accession join lands; the catalog cannot resolve them, so each resolves by a whole-filing read or stands named as unresolved.
-- Cross-filing comparative evidence (the Cabot FY1997 cp basis question) and the Heinz CCIRS boundary call stand in the rules queue from their batches; they enter this queue if a second source contests them.
+- Cross-filing comparative evidence (the Cabot FY1997 cp basis question) stands open from its batch; it enters this queue if a second source contests it. The Heinz CCIRS boundary call is **closed** — adopted as R-B1 v2 (RULES.md v10) on lane 04's census price; it enters this queue only if a second source contests the specimen.
 
 ## Stopping point
 
