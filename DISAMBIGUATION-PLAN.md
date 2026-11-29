@@ -92,6 +92,15 @@ The gold set must enumerate **not only** the desired final result (the state per
 
 Enumeration is then projection, not schema: the final panel projects core verdicts; a phenomenon study projects core + that lane's namespace; an error-mode study projects provenance + the features of the passes involved. One register serves all of them because the core never mutated and the payload never pretended to be the core.
 
+## Catching floats by bins, not precision (owner question, 2026-11-28)
+
+The classifier never needs a notional or fair value at full precision — it needs to know a number is *there*, roughly how big, and whether it is zero. Prose hands us the bins for free: filers state amounts in unit words, so **the unit word is the bin**. The method:
+
+- **Magnitude bins are unit words**: `thousand` / `million` / `billion` / `trillion` (with `mm`/`bn` table abbreviations as their own surface forms). An instrument or anchor NEAR a unit word places the amount in that bin — three to four bins cover the whole population, and every bin boundary is a word EFTS can probe directly. No digit parsing, no precision, nothing to mis-round.
+- **The zero bin is a lexicon, and today it is exactly {0, none, nil}** — plus the dash forms (`—`, `$—`) the fixtures show. A stated zero in the notional/fair-value slot is affirmative evidence (ZERO in the tag taxonomy: no position, or a terminated one), so the zero bin is a first-class probe family, not an absence. Extending the zero lexicon is fixture work: mine how filings actually write nothing (no, not applicable, n/a, immaterial-with-no-amount) and price each candidate before it joins.
+- **Locally, digit shape bins without value**: over captured text, a number's digit-and-comma shape (e.g. `#,###` vs `##`) bins its magnitude without ever evaluating it — the cheap local analogue when a snippet, not EFTS, is the surface.
+- What bins deliberately throw away: the mantissa. `$387.9 million` and `$387 million` are the same evidence. Any future value-extraction stage can re-read the located slots at precision; the classification stage never pays for it.
+
 ## Feedback: this is where loose becomes backed
 
 The point of the whole exercise: **the loose set is backed by evidence from EFTS, so the knowledge is usable in later work.** The stored harvest — hit counts per term × era, anchor classes per hit, false-friend labels per hit — is the evidence base. Later stages read precision per (term × disambiguation class × era) from adjudicated samples drawn on this store, and a loose form whose class prices at the bar is promoted to backed for that era on that record; a form whose class fails stays loose or is retired as an evidence class, with its counts recorded either way. Nothing here deletes hits: promotion and retirement are statements about what a form's hits *mean*, earned from the EFTS evidence, and they carry into every later stage (state classification, sampling for other families, any reuse of the term battery) instead of being re-derived.
