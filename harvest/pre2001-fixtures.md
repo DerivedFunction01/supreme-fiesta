@@ -38,7 +38,7 @@ The panel's user label required ≥20 derivative hits under a disclosure regime 
 
 ## Capture form: raw .txt only, no normalization (owner, 2026-11-28)
 
-Capture would be compute-bound only if it normalized — so it doesn't. Pre-2001 EDGAR filings are plain-text complete submissions, and the raw .txt is more than abundant for everything downstream: mining reads it as-is, adjudication reads it as-is, and the one file carries the whole submission (primary document and exhibits, EX-13 included, inside the SGML envelope). Therefore:
+Capture would be compute-bound only if it normalized — so it doesn't. In this era EDGAR filings are basically ASCII documents, not HTML: the complete submission is one ASCII .txt file, and the raw .txt is more than abundant for everything downstream: mining reads it as-is, adjudication reads it as-is, and the one file carries the whole submission (primary document and exhibits, EX-13 included, inside the SGML envelope). Therefore:
 
 - **Capture is fetch + store, I/O-bound, not compute-bound** — no HTML stripping, no parsing, no normalization at capture time, and none needed later as a capture-stage concern; any reading transformation happens in the reading lane, at read time, over the raw store.
 - The "when the machine is not loaded" condition relaxes accordingly: an I/O-bound fetch at fair-access pace does not contend with compute work. The binding constraint stays origin, not load — SEC fetches run from the venue route, never from the Muse VM.
