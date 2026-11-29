@@ -1,0 +1,928 @@
+{
+ "artifact_leaves": {
+  "notional": [
+   "cp.near_comm_notional",
+   "fx.near_fx_notional",
+   "gen.notional",
+   "ir.near_swap_notional"
+  ],
+  "fair_value": [
+   "cp.near_comm_fv",
+   "gen.fair_value",
+   "gen.zero_fv_none",
+   "ir.near_swap_fv"
+  ],
+  "aoci": [
+   "gen.near_reclass_aoci"
+  ]
+ },
+ "bases": {
+  "A-fx": {
+   "target": "ACTIVE_YE",
+   "pricing_units": 35,
+   "strip_noise_prior": {
+    "stock option": 0.571,
+    "non-qualified stock option": 1.0,
+    "preferred stock": 0.5,
+    "employee stock ownership": 0.75,
+    "income per common": 0.571,
+    "cash dividends": 0.615,
+    "outstanding common shares": 0.667,
+    "private securities litigation": 1.0,
+    "litigation reform act": 0.8,
+    "securities litigation reform": 0.8,
+    "private securities": 1.0,
+    "consolidated results": 0.833,
+    "future events": 0.643,
+    "reference to exhibit": 0.2,
+    "filed as exhibit": 0.727,
+    "incorporated herein": 0.529,
+    "herein by reference": 0.529,
+    "fiscal year ended": 0.667,
+    "projected benefit obligation": 0.5,
+    "projected benefit": 0.5,
+    "benefit obligation": 0.583,
+    "regulatory assets": 0.857
+   },
+   "seed_profile": [
+    "gen.entered_into",
+    "fx.currency",
+    "ir.swap",
+    "ir.interest_rate",
+    "fx.foreign_currency",
+    "cr.credit_risk",
+    "ir.near_ir_swap",
+    "fx.near_currency_contract",
+    "ir.cap",
+    "fx.near_currency_swap",
+    "fx.near_currency_forward",
+    "gen.futures",
+    "gen.hedge",
+    "gen.forward",
+    "eq.stock_options",
+    "fx.foreign_exchange",
+    "gen.designated",
+    "ir.irs",
+    "ir.irs_pl",
+    "gen.option",
+    "gen.notional",
+    "gen.fair_value",
+    "gen.outstanding",
+    "gen.risk_management",
+    "ir.floor",
+    "gen.counterparty",
+    "cp.commodity",
+    "gen.deriv_fin_instruments",
+    "gen.hedging",
+    "cp.near_comm_fv",
+    "gen.derivative",
+    "gen.oci",
+    "cp.commodity_contracts",
+    "cp.near_deriv_comm",
+    "gen.deriv_instruments",
+    "ir.swap_agreements"
+   ],
+   "order_a_recall_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 14,
+     "false_mass": 21,
+     "precision": 0.4,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "harvest",
+     "pool": 25,
+     "keepers": 14,
+     "false_mass": 11,
+     "precision": 0.56,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade",
+     "pool": 14,
+     "keepers": 13,
+     "false_mass": 1,
+     "precision": 0.929,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips",
+     "pool": 1,
+     "keepers": 1,
+     "false_mass": 0,
+     "precision": 1.0,
+     "wall_s": 0.0
+    }
+   ],
+   "order_b_precision_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 14,
+     "false_mass": 21,
+     "precision": 0.4,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p1_artifacts",
+     "pool": 15,
+     "keepers": 12,
+     "false_mass": 3,
+     "precision": 0.8,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p3_seed_expand",
+     "pool": 15,
+     "keepers": 12,
+     "false_mass": 3,
+     "precision": 0.8,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade_plus",
+     "pool": 12,
+     "keepers": 12,
+     "false_mass": 0,
+     "precision": 1.0,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips_noise_ordered",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ]
+  },
+  "A-cp": {
+   "target": "ACTIVE_YE",
+   "pricing_units": 36,
+   "strip_noise_prior": {
+    "stock option": 0.394,
+    "non-qualified stock option": 1.0,
+    "preferred stock": 0.32,
+    "employee stock ownership": 0.8,
+    "income per common": 0.833,
+    "cash dividends": 0.429,
+    "outstanding common shares": 1.0,
+    "private securities litigation": 0.5,
+    "litigation reform act": 0.571,
+    "securities litigation reform": 0.571,
+    "private securities": 0.5,
+    "consolidated results": 0.833,
+    "future events": 0.615,
+    "reference to exhibit": 0.0,
+    "filed as exhibit": 0.4,
+    "incorporated herein": 0.368,
+    "herein by reference": 0.368,
+    "fiscal year ended": 0.167,
+    "projected benefit obligation": 0.143,
+    "projected benefit": 0.25,
+    "benefit obligation": 0.133,
+    "regulatory assets": 0.167
+   },
+   "seed_profile": [
+    "gen.entered_into",
+    "fx.currency",
+    "ir.swap",
+    "ir.collar",
+    "ir.interest_rate",
+    "ir.floor",
+    "fx.foreign_currency",
+    "gen.counterparty",
+    "cr.credit_risk",
+    "fx.near_currency_forward",
+    "cp.commodity",
+    "gen.futures",
+    "gen.deriv_fin_instruments",
+    "gen.hedge",
+    "gen.forward",
+    "eq.stock_options",
+    "fx.foreign_exchange",
+    "gen.hedging",
+    "gen.option",
+    "cp.near_comm_fv",
+    "gen.notional",
+    "gen.derivative",
+    "gen.fair_value",
+    "gen.outstanding",
+    "gen.risk_management",
+    "ir.near_ir_swap",
+    "ir.irs",
+    "gen.deriv_instruments",
+    "ir.cap",
+    "gen.designated",
+    "cp.commodity_futures",
+    "cp.near_deriv_comm",
+    "cp.commodity_contracts"
+   ],
+   "order_a_recall_first": [
+    {
+     "stage": "pool",
+     "pool": 36,
+     "keepers": 21,
+     "false_mass": 15,
+     "precision": 0.583,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "harvest",
+     "pool": 27,
+     "keepers": 20,
+     "false_mass": 7,
+     "precision": 0.741,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ],
+   "order_b_precision_first": [
+    {
+     "stage": "pool",
+     "pool": 36,
+     "keepers": 21,
+     "false_mass": 15,
+     "precision": 0.583,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p1_artifacts",
+     "pool": 14,
+     "keepers": 10,
+     "false_mass": 4,
+     "precision": 0.714,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p3_seed_expand",
+     "pool": 14,
+     "keepers": 10,
+     "false_mass": 4,
+     "precision": 0.714,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade_plus",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips_noise_ordered",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ]
+  },
+  "B-ir": {
+   "target": "INACTIVE",
+   "pricing_units": 34,
+   "strip_noise_prior": {
+    "stock option": 0.452,
+    "non-qualified stock option": 0.333,
+    "preferred stock": 0.526,
+    "employee stock ownership": 0.333,
+    "income per common": 0.0,
+    "cash dividends": 0.2,
+    "outstanding common shares": 0.333,
+    "private securities litigation": 0.125,
+    "litigation reform act": 0.222,
+    "securities litigation reform": 0.222,
+    "private securities": 0.125,
+    "consolidated results": 0.333,
+    "future events": 0.4,
+    "reference to exhibit": 0.375,
+    "filed as exhibit": 0.571,
+    "incorporated herein": 0.444,
+    "herein by reference": 0.444,
+    "fiscal year ended": 0.3,
+    "projected benefit obligation": 0.286,
+    "projected benefit": 0.286,
+    "benefit obligation": 0.286,
+    "regulatory assets": 0.455
+   },
+   "seed_profile": [
+    "fx.foreign_currency",
+    "gen.option",
+    "fx.currency",
+    "gen.futures",
+    "ir.interest_rate",
+    "gen.forward",
+    "eq.stock_options",
+    "gen.fair_value",
+    "gen.outstanding",
+    "gen.entered_into",
+    "gen.derivative",
+    "gen.designated",
+    "cr.credit_risk",
+    "gen.deriv_instruments",
+    "ir.floor",
+    "gen.hedge",
+    "gen.hedging",
+    "cp.commodity"
+   ],
+   "order_a_recall_first": [
+    {
+     "stage": "pool",
+     "pool": 34,
+     "keepers": 20,
+     "false_mass": 14,
+     "precision": 0.588,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "harvest",
+     "pool": 34,
+     "keepers": 20,
+     "false_mass": 14,
+     "precision": 0.588,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade",
+     "pool": 20,
+     "keepers": 17,
+     "false_mass": 3,
+     "precision": 0.85,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ],
+   "order_b_precision_first": [
+    {
+     "stage": "pool",
+     "pool": 34,
+     "keepers": 20,
+     "false_mass": 14,
+     "precision": 0.588,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p1_artifacts",
+     "pool": 14,
+     "keepers": 3,
+     "false_mass": 11,
+     "precision": 0.214,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p3_seed_expand",
+     "pool": 14,
+     "keepers": 3,
+     "false_mass": 11,
+     "precision": 0.214,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade_plus",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips_noise_ordered",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ]
+  },
+  "B-fx": {
+   "target": "INACTIVE",
+   "pricing_units": 35,
+   "strip_noise_prior": {
+    "stock option": 0.438,
+    "non-qualified stock option": 0.25,
+    "preferred stock": 0.5,
+    "employee stock ownership": 0.5,
+    "income per common": 0.6,
+    "cash dividends": 0.364,
+    "outstanding common shares": 0.5,
+    "private securities litigation": 0.375,
+    "litigation reform act": 0.375,
+    "securities litigation reform": 0.375,
+    "private securities": 0.375,
+    "consolidated results": 0.25,
+    "future events": 0.533,
+    "reference to exhibit": 0.667,
+    "filed as exhibit": 0.429,
+    "incorporated herein": 0.444,
+    "herein by reference": 0.444,
+    "fiscal year ended": 0.3,
+    "projected benefit obligation": 0.167,
+    "projected benefit": 0.143,
+    "benefit obligation": 0.308,
+    "regulatory assets": 0.222
+   },
+   "seed_profile": [
+    "gen.option",
+    "fx.currency",
+    "gen.futures",
+    "ir.interest_rate",
+    "gen.forward",
+    "eq.stock_options",
+    "gen.fair_value",
+    "gen.outstanding",
+    "gen.entered_into",
+    "gen.derivative",
+    "gen.designated",
+    "cr.credit_risk",
+    "gen.deriv_instruments",
+    "ir.floor",
+    "gen.hedge",
+    "gen.hedging",
+    "cp.commodity"
+   ],
+   "order_a_recall_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 21,
+     "false_mass": 14,
+     "precision": 0.6,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "harvest",
+     "pool": 22,
+     "keepers": 8,
+     "false_mass": 14,
+     "precision": 0.364,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade",
+     "pool": 6,
+     "keepers": 5,
+     "false_mass": 1,
+     "precision": 0.833,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ],
+   "order_b_precision_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 21,
+     "false_mass": 14,
+     "precision": 0.6,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p1_artifacts",
+     "pool": 13,
+     "keepers": 1,
+     "false_mass": 12,
+     "precision": 0.077,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p3_seed_expand",
+     "pool": 13,
+     "keepers": 1,
+     "false_mass": 12,
+     "precision": 0.077,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade_plus",
+     "pool": 1,
+     "keepers": 0,
+     "false_mass": 1,
+     "precision": 0.0,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips_noise_ordered",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ]
+  },
+  "B-cp": {
+   "target": "INACTIVE",
+   "pricing_units": 36,
+   "strip_noise_prior": {
+    "stock option": 0.714,
+    "non-qualified stock option": 0.25,
+    "preferred stock": 0.632,
+    "employee stock ownership": 0.286,
+    "income per common": 0.4,
+    "cash dividends": 0.583,
+    "outstanding common shares": 0.333,
+    "private securities litigation": 0.5,
+    "litigation reform act": 0.5,
+    "securities litigation reform": 0.5,
+    "private securities": 0.5,
+    "consolidated results": 0.167,
+    "future events": 0.6,
+    "reference to exhibit": 0.889,
+    "filed as exhibit": 0.75,
+    "incorporated herein": 0.824,
+    "herein by reference": 0.812,
+    "fiscal year ended": 0.615,
+    "projected benefit obligation": 1.0,
+    "projected benefit": 1.0,
+    "benefit obligation": 0.778,
+    "regulatory assets": 0.6
+   },
+   "seed_profile": [
+    "gen.designated",
+    "ir.interest_rate",
+    "gen.option",
+    "gen.entered_into",
+    "ir.floor",
+    "gen.futures",
+    "gen.hedge",
+    "eq.stock_options",
+    "gen.fair_value",
+    "gen.outstanding",
+    "fx.currency",
+    "ir.swap",
+    "fx.foreign_currency",
+    "gen.forward",
+    "gen.deriv_instruments",
+    "gen.derivative",
+    "gen.hedging"
+   ],
+   "order_a_recall_first": [
+    {
+     "stage": "pool",
+     "pool": 36,
+     "keepers": 14,
+     "false_mass": 22,
+     "precision": 0.389,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "harvest",
+     "pool": 25,
+     "keepers": 7,
+     "false_mass": 18,
+     "precision": 0.28,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ],
+   "order_b_precision_first": [
+    {
+     "stage": "pool",
+     "pool": 36,
+     "keepers": 14,
+     "false_mass": 22,
+     "precision": 0.389,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p1_artifacts",
+     "pool": 16,
+     "keepers": 4,
+     "false_mass": 12,
+     "precision": 0.25,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p3_seed_expand",
+     "pool": 16,
+     "keepers": 4,
+     "false_mass": 12,
+     "precision": 0.25,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade_plus",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips_noise_ordered",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ]
+  },
+  "B-cr": {
+   "target": "INACTIVE",
+   "pricing_units": 35,
+   "strip_noise_prior": {
+    "stock option": 0.097,
+    "non-qualified stock option": 0.0,
+    "preferred stock": 0.105,
+    "employee stock ownership": 0.0,
+    "income per common": 0.0,
+    "cash dividends": 0.214,
+    "outstanding common shares": 0.0,
+    "private securities litigation": 0.0,
+    "litigation reform act": 0.0,
+    "securities litigation reform": 0.0,
+    "private securities": 0.0,
+    "consolidated results": 0.0,
+    "future events": 0.0,
+    "reference to exhibit": 0.125,
+    "filed as exhibit": 0.333,
+    "incorporated herein": 0.158,
+    "herein by reference": 0.167,
+    "fiscal year ended": 0.0,
+    "projected benefit obligation": 0.4,
+    "projected benefit": 0.4,
+    "benefit obligation": 0.231,
+    "regulatory assets": 0.0
+   },
+   "seed_profile": [
+    "fx.foreign_currency",
+    "gen.option",
+    "fx.currency",
+    "gen.futures",
+    "ir.interest_rate",
+    "gen.forward",
+    "eq.stock_options",
+    "gen.fair_value",
+    "gen.outstanding",
+    "gen.entered_into",
+    "ir.swap",
+    "ir.floor",
+    "cr.credit_risk",
+    "cp.commodity",
+    "gen.deriv_fin_instruments",
+    "gen.hedge",
+    "gen.hedging",
+    "gen.derivative",
+    "gen.designated",
+    "gen.oci",
+    "gen.deriv_instruments",
+    "gen.risk_management",
+    "ir.near_ir_swap",
+    "cp.near_deriv_comm"
+   ],
+   "order_a_recall_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 32,
+     "false_mass": 3,
+     "precision": 0.914,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "harvest",
+     "pool": 17,
+     "keepers": 14,
+     "false_mass": 3,
+     "precision": 0.824,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade",
+     "pool": 14,
+     "keepers": 14,
+     "false_mass": 0,
+     "precision": 1.0,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ],
+   "order_b_precision_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 32,
+     "false_mass": 3,
+     "precision": 0.914,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p1_artifacts",
+     "pool": 15,
+     "keepers": 12,
+     "false_mass": 3,
+     "precision": 0.8,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p3_seed_expand",
+     "pool": 15,
+     "keepers": 12,
+     "false_mass": 3,
+     "precision": 0.8,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade_plus",
+     "pool": 12,
+     "keepers": 12,
+     "false_mass": 0,
+     "precision": 1.0,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips_noise_ordered",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ]
+  },
+  "B-eq": {
+   "target": "INACTIVE",
+   "pricing_units": 35,
+   "strip_noise_prior": {
+    "stock option": 0.138,
+    "non-qualified stock option": 0.0,
+    "preferred stock": 0.2,
+    "employee stock ownership": 0.25,
+    "income per common": 0.0,
+    "cash dividends": 0.273,
+    "outstanding common shares": 0.0,
+    "private securities litigation": 0.0,
+    "litigation reform act": 0.0,
+    "securities litigation reform": 0.0,
+    "private securities": 0.0,
+    "consolidated results": 0.0,
+    "future events": 0.0,
+    "reference to exhibit": 0.25,
+    "filed as exhibit": 0.286,
+    "incorporated herein": 0.267,
+    "herein by reference": 0.214,
+    "fiscal year ended": 0.1,
+    "projected benefit obligation": 0.333,
+    "projected benefit": 0.333,
+    "benefit obligation": 0.154,
+    "regulatory assets": 0.0
+   },
+   "seed_profile": [
+    "fx.foreign_currency",
+    "gen.option",
+    "fx.currency",
+    "gen.futures",
+    "ir.interest_rate",
+    "gen.forward",
+    "eq.stock_options",
+    "gen.fair_value",
+    "gen.outstanding",
+    "gen.entered_into",
+    "ir.swap",
+    "ir.floor",
+    "cr.credit_risk",
+    "cp.commodity",
+    "gen.deriv_fin_instruments",
+    "gen.hedge",
+    "gen.hedging",
+    "gen.derivative",
+    "gen.designated",
+    "gen.deriv_instruments"
+   ],
+   "order_a_recall_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 29,
+     "false_mass": 6,
+     "precision": 0.829,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "harvest",
+     "pool": 32,
+     "keepers": 26,
+     "false_mass": 6,
+     "precision": 0.812,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade",
+     "pool": 29,
+     "keepers": 26,
+     "false_mass": 3,
+     "precision": 0.897,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips",
+     "pool": 1,
+     "keepers": 1,
+     "false_mass": 0,
+     "precision": 1.0,
+     "wall_s": 0.0
+    }
+   ],
+   "order_b_precision_first": [
+    {
+     "stage": "pool",
+     "pool": 35,
+     "keepers": 29,
+     "false_mass": 6,
+     "precision": 0.829,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p1_artifacts",
+     "pool": 16,
+     "keepers": 11,
+     "false_mass": 5,
+     "precision": 0.688,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "p3_seed_expand",
+     "pool": 16,
+     "keepers": 11,
+     "false_mass": 5,
+     "precision": 0.688,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "cascade_plus",
+     "pool": 14,
+     "keepers": 11,
+     "false_mass": 3,
+     "precision": 0.786,
+     "wall_s": 0.0
+    },
+    {
+     "stage": "strips_noise_ordered",
+     "pool": 0,
+     "keepers": 0,
+     "false_mass": 0,
+     "precision": null,
+     "wall_s": 0.0
+    }
+   ]
+  }
+ }
+}
