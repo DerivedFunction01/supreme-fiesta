@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "6769",
+  "fiscal_year": "1998",
+  "accession": "0000950129-99-001119",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 residue packet (ir/fx residue cells), claimed by name at lane 13 under the round's standing form (HEAD and knowns.csv tip 1db0caf at claim time; 0 rows for the pair, no deposit file)",
+  "classes": {
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "MD&A — Commodity Price Risk (hedging passage and year-end sensitivity)",
+    "evidence": "Commodity derivative contracts in effect at the year-end anchor itself: 'A 10 percent improvement in year-end spot market prices would increase the fair value of derivative contracts in effect at December 31, 1998 by $21.4 million, while a 10 percent drop in spot prices would decrease the fair value of these instruments by $21.4 million.' The programme: 'Apache may use futures contracts, swaps, options and fixed-price physical contracts to hedge its commodity prices' over projected oil and natural gas production; in 1998 Apache 'recognized a net gain of $11.5 million from hedging activities', including '$1.3 million in derivative income', and realized gains from open hedging positions during the year. The financial (derivative) contracts are distinguished from the fixed-price physical contracts throughout, and it is the derivative contracts whose fair value is sensitized at December 31, 1998.",
+    "note": "Keeper outside this filing's residue classes (ir/fx): the read is whole, so the cp verdict deposits with it."
+   },
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "MD&A — Interest Rate Risk; whole filing swept",
+    "evidence": "No interest rate derivative: rate risk is managed in the debt structure itself — 'The Company considers its interest rate risk exposure to be minimal as a result of fixing interest rates on over three-fourths of the Company's debt', with about $337.3 million of floating-rate debt at December 31, 1998 left unhedged by any contract. Every swap in the filing is a commodity swap. The residue cell resolves INACTIVE."
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "MD&A — Foreign Currency Risk",
+    "evidence": "Australian and Canadian dollar exposures are described and sensitized (a 10 percent decrease would produce an approximately $0.4 million loss on December 31, 1998 amounts), and the company 'considers its current risk exposure to exchange rate movements, based on net cash flows, to be' minimal — but no foreign currency contract, forward or hedge is named anywhere in the filing. Exposure without a contract does not carry the class. The residue cell resolves INACTIVE."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No equity derivative position anywhere in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Item 1A — Hedging risk factor (basis/counterparty prose); whole filing swept",
+    "evidence": "Credit-adjacent text is basis risk and counterparty performance inside the commodity hedging programme — context, not a credit derivative position."
+   }
+  }
+ }
+]
