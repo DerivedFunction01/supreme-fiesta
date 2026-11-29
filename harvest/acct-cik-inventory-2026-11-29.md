@@ -208,3 +208,48 @@ generator's output, never from a hand list.
   First pass (2026-11-29): 8 undrawn pool terms (core option;
   special futures / special other / special swap; special spread;
   trading collar; trading option; the activities suffix).
+
+## Stripper apparatus (addendum, 2026-11-29, owner direction) — the false-positive guards
+
+Named as a distinct apparatus so lanes 09/03 draw the guard sets from
+here rather than re-deriving them. Three components:
+
+1. **`defs/exclusion_regex.py` — the exclusion set proper** (432 lines).
+   Entity-name exclusion (`build_entity_exclusion_regex`, over
+   `defs/shared_context.py`'s `TRADING_ENTITIES` — names/acronyms
+   containing Futures/Swaps/Options/Derivatives/Exchange trigger words),
+   forward-looking boilerplate, filing boilerplate, legal/litigation,
+   competitor, non-financial, plan-assets, bankruptcy,
+   `build_non_derivative_instrument_regex`,
+   `build_non_derivative_treatment_regex`, `AOCI_NOISE_REGEX`;
+   `aggregate_discards()` composes them.
+2. **The prefilter guard sets** (`defs/prefiltered_lib.py`, consumed by
+   `prefilter_tagging.py` + `prefilter_evidence.py`): the tag-and-kill
+   apparatus — `NoiseReason`/`EvidenceReason` taggers, the evidence sets
+   (STRONG / FLOW / TIME_KILLED / POLICY_KILLED / FLUFF /
+   IMMATERIAL_KILLED), the killer sets (FLOW_KILLERS ⊆ TIME_KILLERS ⊆
+   POLICY_KILLERS), deadweight marking (`mark_as_deadweight`,
+   `parse_noise_tags`). `prefilter_tagging.py` also consumes component 1
+   (AOCI_NOISE, PLAN_ASSETS, NON_DERIVATIVE_TREATMENT) and the class
+   guards below.
+3. **The regex guards proper** (`defs/regex_lib.py`'s `add_restrictions`
+   + the per-class guard sets): `add_restrictions` wraps a base with
+   negative lookaheads/lookbehinds at assembly. Per-base coverage —
+   every class module carries a DO_NOT_MITIGATE guard (ir, fx, cp, cr,
+   eq, crypto, trading), plus class-specific exclusions: ir's
+   LIBOR-transition exclusion, cp's non-derivative-commercial and
+   product-catalogue exclusions, eq's equity-comp exclusion
+   (`EXCLUDE_REGEX_EQUITY_COMP`), acct_std's accounting-standard
+   exclusion.
+
+**Keying (the guard account's per-base rows cite this)**: the stripper
+does NOT key off the generator's `Groups.AMBIGUOUS_BASES` as a list —
+no reference to it exists in exclusion_regex, prefiltered_lib,
+prefilter_tagging or prefilter_evidence. The keying is per named base
+and per named list: entity exclusions key off `TRADING_ENTITIES`;
+`add_restrictions` guards attach to specific BASE values at generator
+assembly (the strict suffix restrictions and the swap guard in
+`derivatives_core.py`), and the generator's strict path is where the
+ambiguous bases receive those restrictions (strict assembly admits
+AMBIGUOUS_BASES under the restricted suffixes). The stripper modules
+themselves hold hand lists.
