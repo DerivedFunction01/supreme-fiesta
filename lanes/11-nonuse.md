@@ -25,7 +25,7 @@ When this lane's primary work waits on a named input, the wait fills with gold w
 
 1. **Blind reads from lane 13's queues, where bodies are held.** First fill. This lane's 300-row EXITED ledger (record of record below) converts through lane 13's assignments as captures land; lane 13's residue packets take the same fill when staged.
 2. **Draws under lane 13's draw specification, where hit sets are draw-ready.** Second fill — further waves and strata of the EXITED hunt and any draw whose hit sets have landed, drawn and paired under the specification's form.
-3. **This lane's priced follow-ons.** Third fill — the coverage backfill reads and the gap-chain body price (the owed items below), in that order.
+3. **This lane's priced follow-ons.** Third fill — the coverage backfill reads (the owed item below) and any follow-on a pass report names as priced work.
 
 The fills are worked in order, not picked among: a higher fill with readable stock on hand displaces a lower one, and the lane's own pass work, when it lands, displaces all three.
 
@@ -43,6 +43,7 @@ The fills are worked in order, not picked among: a higher fill with readable sto
 - **Conflict deposit** — `pricing/nonuse-conflicts.md` (specimens queued to lane 13 with both readings named).
 - **EXITED hunt draw** — `pricing/nonuse-exited-draw.md` + `pricing/nonuse-exited-draw.csv` (the panel-disagreement band draw at the 100 form, with its pool accounting and the leaf asks for the remaining draw forms).
 - **Verb-machinery re-look** — `pricing/nonuse-verb-look.md` + `pricing/nonuse-verb-look-data.json` (the G-NU-1 settlement and the components taken under combination pricing).
+- **Gap-chain body price** — `pricing/nonuse-gapchain.md` + `pricing/nonuse-gapchain-data.json` (the discharging record for the verb look's owed item: the combination priced at body scope over the held bodies, venue run IDs carried in the report).
 - **Candidate dispositions** — `pricing/nonuse-candidates-lane03.md` (lane 03's context-family sets as priced components on this lane).
 - **Extraction basis in the pipeline** — the nonuse basis of `pricing/nonuse-pass4.md`, taken into lane 03's extraction pipeline as the nonuse_leg (`mining/extraction_pipeline.py`).
 - **Register and rules in force** — `register/knowns.csv`, `register/counts.csv`, `register/RULES.md`, `register/FEATURES.md` (the `<class>.nonuse` feature), `register/CORE.md`.
@@ -51,5 +52,4 @@ The fills are worked in order, not picked among: a higher fill with readable sto
 
 ## Owed items, in checkable form
 
-- **Gap-chain body price.** The modifier gap-chain mechanism (taken as a component in `pricing/nonuse-verb-look.md`) is owed its venue body price in combination — negation + chain + use-verb + class term in one sentence, with no position statement for the class — before it enters any form. Discharging record: a body-pricing report under `pricing/` carrying the combination's per-class prices against the register states over the held bodies, with its venue run IDs.
 - **Coverage backfill.** INACTIVE heads lacking a whole-coverage read attestation, and the blind audit's shallow eras still in rotation, are owed to priced coverage. Discharging records: lane 13's audit wave reports (per era × class false-negative rates with denominators, until every era is priced) and the register rows themselves carrying `read.coverage=whole`.
