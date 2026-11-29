@@ -8,6 +8,16 @@ Standing rules: SPEC.md S7 (exploration pre-authorized; nothing closes by assert
 
 Under the convergence standing form (SPEC §7; lane 13's lane file carries the joint scoping for the equity seed modules), this lane's relevant set of the acct-cik inventory (`harvest/acct-cik-inventory-2026-11-29.md`) is: `defs/eq_regex.py` (the EQ class library — strict/soft/loose builders, the specific-phrase lists, `EQUITY_COMP_KEYWORDS`, the context-term builder), and the modules its builder composes from — `defs/derivatives_core.py` (BASE × suffix composition, multi-base generators), `defs/regex_lib.py` (alternation/restriction builders), `defs/shared_context.py` (valuation models, risk alternation, debt terms). The programme-side extract of record is `battery/eq.json`. The hourly scripted convergence look runs against this set; gaps it finds enter lane 13's growth queues with this lane named.
 
+## Waiting decision tree (owner ruling via the coordinator, 2026-11-29)
+
+When this lane's primary work waits on a named input, the wait fills with gold work, in this order — a wait that idles while readable stock exists is a defect under this tree:
+
+1. **Blind reads from lane 13's queues, where bodies are held** — round 1a residue packets (`queue/seen-pass1/packets/`, scarcity order: cr/cp-residue filings to their named lanes first, then ir/fx/eq), then round 1b conflict packets; deposits in the register's audit form through lane 13. Discharging record per read: the deposit as entered by lane 13, with keepers per stratum accounted in the round's accounting.
+2. **Draws under lane 13's draw specification** — this lane's era draw sizes against the priced set (`pricing/eq-pass2.md`), 30/100 form over lane 02's EFTS hit store; the leg is live at this seat, not a wait. Discharging record: the draw's read deposits, per era × cell.
+3. **This lane's carried items** — the `equity_linked` body adjudication (pass 1 §7; discharges when the main1000 bodies are again held or a priced equivalent basis stands) and the `purchased_options_stock` positive specimen (discharges on a gold ACTIVE specimen firing the form, or a priced exhaustion of the held corpora).
+
+The standing form is lane 13's to enter in SPEC; this tree cites it when it lands.
+
 Owed items (checkable form):
 
 - **EQ growth-queue pricing** — discharged: `pricing/eq-pass2.md` (run `derivative-eq-pass2-20261129-20261129T160632Z`; counts `pricing/eq-pass2-results.json`). EQ draws size against the priced set under lane 13's draw specification.
