@@ -24,7 +24,7 @@ Session disposition: ember-ridge-94 WEDGED (venue-state sampled 2026-11-29T14:09
 
 Note on c12-c15: hits.jsonl carries bytes (0.59-1.38 MB) with zero checkpointed cells — uncheckpointed first-cell output; the re-drive from staged progress is the set of record and the secured bytes stand as evidence only.
 
-## Not collectable (41) — no local results; re-drive on a healthy session
+## Not collectable (42) — no local results; re-drive on a healthy session
 
 - derivative-access-fy1996-20261129T133146Z (job derivative-access-fy1996, manifest leg stuck, record state polling): no collectable output; re-drive on the replacement/healthy session.
 - derivative-audit-1423902-20261129T130544Z (job derivative-audit-1423902, manifest leg stuck, record state polling): no collectable output; re-drive on the replacement/healthy session.
@@ -69,4 +69,4 @@ Note on c12-c15: hits.jsonl carries bytes (0.59-1.38 MB) with zero checkpointed 
 - derivative-verizon-ex13-20261129T125827Z (job derivative-verizon-ex13, manifest leg stuck, record state polling): no collectable output; re-drive on the replacement/healthy session.
 - derivative-wafed-ex13-20261129T125827Z (job derivative-wafed-ex13, manifest leg stuck, record state polling): no collectable output; re-drive on the replacement/healthy session.
 
-Count check: 13 collected + 1 partial + 42 not collectable = 56 of 56 named runs.
+Count check: 13 collected + 1 partial + 42 not collectable = 56 of 56 manifest entries. The manifest as read carries 56 entries (51 distinct jobs; the five fy re-drive pairs doubled), one more than the 55 in the coordinator's classing — the per-run lines above are the full manifest set, so the difference is in the classing count, not in coverage.
