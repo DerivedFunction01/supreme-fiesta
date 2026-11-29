@@ -4,7 +4,7 @@ The lifecycle of a derivative is known; the work is writing the correct rules do
 
 **Resolution rule (binding):** every priced residue form resolves in exactly one of two ways — a new or amended rule in this register, with the specimen that prices it, or a named undecidability specimen recorded below. A residue that is neither is an open defect of the register, not a footnote.
 
-**Versioning:** the register is versioned as a whole (this stand-up is **v1, 2026-11-29**); each rule carries its own version — an amendment bumps the rule's version and the register's, and the stage's form version (cited as resolver provenance on stage-decided rows, CORE.md) names the register version it was assembled from. A rule is "known to work" when its priced error on adjudicated samples sits at the bar; the price is stated per rule where the sample supports it, and the enlarged panel (rules frozen) is the out-of-sample price still owed for every rule fitted on the 106-span panel.
+**Versioning:** the register is versioned as a whole (stand-up **v1, 2026-11-29**; **v2** adds R-S4, the document-set dedupe rule, the same day); each rule carries its own version — an amendment bumps the rule's version and the register's, and the stage's form version (cited as resolver provenance on stage-decided rows, CORE.md) names the register version it was assembled from. R-S4 is not a prompt rule, so the assembled prompt is unchanged from v1 (still byte-identical to the priced enriched form). A rule is "known to work" when its priced error on adjudicated samples sits at the bar; the price is stated per rule where the sample supports it, and the enlarged panel (rules frozen) is the out-of-sample price still owed for every rule fitted on the 106-span panel.
 
 **Citation key:** `[prompt]` = carried into the assembled decision-stage prompt · `[readers]` = binds reader adjudication · `[tree]` = implemented or priced in the feature tree / counts frame.
 
@@ -120,7 +120,11 @@ Candidates are extended to the nearest sentence boundary on both ends, and furni
 
 ### R-S2 · Input contract: raw linearized text — v1
 
-Tag strip and entity decode are the only processing: no case folding, no number normalisation, no hyphen or dash normalisation, no header stripping; tables linearize in reading order with captions kept; EX-13 spans carry a document-role field (primary / ex13); the anchor is always the filing's fiscal year-end, never the exhibit's own dating. Provenance: CORE.md typed-decision stage, form of record (owner adoption, 2026-11-29); linearization per SPEC §2 (no table geometry or reflow — tables are state evidence read in linearized form).
+Tag strip and entity decode are the only processing: no case folding, no number normalisation, no hyphen or dash normalisation, no header stripping; tables linearize in reading order with captions kept; every span's user message carries a document-role field (primary / ex13) alongside the anchor — the reading rule is unchanged by the role (present_use = a position held at the **filing's** fiscal year-end, whichever document in the set states it; the exhibit's own dating never anchors), but the role is context the decision carries, since a delegating primary means the exhibit is the substantive surface. Provenance: CORE.md typed-decision stage, form of record (owner adoption, 2026-11-29); linearization per SPEC §2 (no table geometry or reflow — tables are state evidence read in linearized form).
+
+### R-S4 · Dedupe across the document set before spend — v1
+
+Jev decides spans, not filings, so a delegating filing's document set is deduped at filing level by span identity before any decision spend: where the EX-13 repeats primary text, the same span decided twice is wasted budget. A disagreement between two copies of the same text is an extraction signal — recorded, never averaged away. Provenance: owner form ruling 2026-11-29 (EX-13 form for the decision stage). First exercise: the EX-13 micro-panel (Brinker FY2013, ADM FY2002) — both primaries are shells whose sweeps record zero derivative stems, so no duplicate span identities exist across either document set and the dedupe check passes trivially; the rule binds the general stage, where primaries carry substance.
 
 ### R-S3 · The routing bar and the verification triggers — v1
 
