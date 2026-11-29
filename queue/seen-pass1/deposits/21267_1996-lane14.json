@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "21267",
+  "fiscal_year": "1996",
+  "accession": "0000021267-97-000011",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (fx residue cell), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read. Read alongside this lane's FY1997-FY1999 reads of the same filer, on this filing's own text, which differs from the later years on both fx and cp as named below.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "MD&A — market risk passage (interest rate and foreign currency swaps)",
+    "evidence": "A designated swap book with a stated notional at the anchor: 'The Company has entered into a number of interest rate swap agreements designated as a partial hedge of the Company's portfolio of variable rate debt... At December 31, 1996, the Company had interest rate swaps with a notional amount of $40.0 million, and a portfolio of variable rate debt outstanding in the amount of $1,037.2 million. Under these agreements, Coastal will pay the counterparties interest at a fixed rate and the counterparties will pay Coastal interest at a variable rate equal to LIBOR... Terms expire at various dates through of the year 2000.' The credit-risk passage concurs on live positions: 'At December 31, 1996, the Company had no exposure to credit loss on interest rate swaps.'",
+    "note": "Keeper outside this filing's residue class (fx): the read is whole, so the ir verdict deposits with it."
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "MD&A — market risk passage; whole filing swept",
+    "evidence": "Express absence at the anchor: 'At December 31, 1996, the Company had no outstanding foreign currency swaps.' The passage's programme sentence names foreign currency swaps among the instruments 'used to reduce and manage' exchange risk, but no foreign currency swap is stated entered, settled or carried at any point in 1996 — no instance from which an in-year exit could be read. Programme prose plus an express no-outstanding statement, without an instance, resolves INACTIVE. The residue cell resolves on this basis."
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "MD&A — market risk passage (subsidiary hedging sentence); whole filing swept",
+    "evidence": "Practice prose without an instance in this filing: 'The Company and its subsidiaries also frequently enter into swaps, futures and other contracts to hedge the price risks associated with inventories, commitments and certain anticipated transactions.' Unlike the fiscal 1997-1999 filings — which table derivative commodity instruments outstanding at each year end — this filing carries no commodity table, no outstanding statement, no fair value and no deferred balance for the book. On the register's discipline (mechanics and practice without an instance do not carry a class), the cell resolves INACTIVE for fiscal 1996, named as a distinction from the later years' tabled books."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No equity derivative position anywhere in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept (swaps credit-risk passage)",
+    "evidence": "No credit derivative or protection text; the counterparty default passage is exposure context over the swap book, not a credit position."
+   }
+  }
+ }
+]
