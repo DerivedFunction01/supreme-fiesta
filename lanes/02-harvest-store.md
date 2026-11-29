@@ -5,3 +5,9 @@ Goal: Unfiltered EFTS hit store, cap-partitioned, document-set aware (EX-13 part
 Owns all raw-filing capture end-to-end (thread-bound, owner ruling 2026-11-28): the post-2001 EFTS harvest and the pre-2001 fixture acquisition (harvest/pre2001-fixtures.md, manifest harvest/pre2001-draw.csv) are this lane's tasks, executed via venue routes — never detached venue jobs.
 
 Standing rules: SPEC.md S7 (exploration pre-authorized; nothing closes by assertion; combination pricing for any exhaustion claim) and S8 (own goal, own tasks, 15-minute checkpoints while live; hand-backs carry pass separation reports). Deposits to the gold set follow register/CORE.md — a source look completes the core for every class, not only this lane's.
+
+## Document-set capture owed
+
+Exhibits that a register look routed here because the delegating primary is held but its EX-13 is not (register/CORE.md, document-set rule). Capture targets alongside the pre-2001 draw:
+
+- **CIK 7084 (ADM), FY2002, accession 0000007084-02-000017** — EX-13 exhibit: "Portions of annual report to shareholders incorporated by reference" (annual shareholders' report for the year ended June 30, 2002; Item 15 exhibit (13) of the 10-K, primary adm10k02.htm). The primary names the exhibit descriptively only, no filename; not held in any local fixture store, catalog snapshot, or the bulk submissions archive (hunted 2026-11-28, lane 13 owner-correction look). Owed so the register's three UNRESOLVED rows for ADM FY2002 (ir/fx/cp) can be adjudicated from the exhibit.
