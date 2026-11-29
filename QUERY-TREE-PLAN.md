@@ -100,7 +100,7 @@ Two discipline rules govern the cascade. **Elimination must be earned**: a pass 
 
 ## Worked shape (IR class, Tier 1 → Tier 2)
 
-- Leaves: `swap`, `cap`, `floor`, `collar`, `swaption` (TERM, surface forms OR'd), each ANDed at evaluation with the class context leaf `interest rate` where the instrument is ambiguous (`cap`, `floor`).
+- Leaves: `swap`, `cap`, `floor`, `collar`, `swaption` (TERM, surface forms OR'd). **Caps and floors exist for IR** (owner, 2026-11-28, correcting any pass-1 reading that their low phrase counts retire them): they stay in the tree as leaves on the instrument terms alone — **verbs and other phrases do not enter in at the leaf stage**. What separates a true IR cap from a market cap, or an IR floor from floor space, is the cascade's work (context conjunction and the priced NOT passes below), applied to the leaf's hit set at evaluation — never a condition baked into the leaf, and never a pass-1 verdict that the instrument is absent from the class.
 - STRICT path: `swaption` alone → IR user.
 - Accumulation path: ambiguous instruments feed `COUNT ≥ 5` over distinct probes, gated by `REL ≥ 25%` against the filing's strongest class.
 - Tag probes: `swap NEAR(20) "fair value"`, `swap NEAR(20) "notional"`, `swap NEAR(20) outstanding`, `swap NEAR(20) "mature"`-family — any strong tag promotes the filing's IR evidence from accumulated to tagged.
