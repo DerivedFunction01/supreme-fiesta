@@ -179,6 +179,28 @@ L = [
     ("eq.near_equity_forward", "eq", "near", "equity NEAR(15) forward", "structures", "evidence"),
     ("eq.near_equity_contract", "eq", "near", "equity NEAR(15) contract", "structures", "evidence"),
     ("eq.near_warrant_deriv", "eq", "near", "warrant NEAR(20) derivative", "mined", "issuer"),
+    # ---- lane-13 sampling ask (2026-11-29): hard-form families with no
+    # dedicated leaves in the original 146; counts-first on the same grid.
+    # AOCI / reclassification rows (residue signature surface forms)
+    ("gen.accum_oci", "gen", "phrase", '"accumulated other comprehensive income"', "lane13-ask", "evidence"),
+    ("gen.reclass_out_of_aoci", "gen", "phrase", '"reclassifications out of accumulated other comprehensive income"', "lane13-ask", "evidence"),
+    ("gen.reclassed_out_of_aoci", "gen", "phrase", '"reclassified out of accumulated other comprehensive income"', "lane13-ask", "evidence"),
+    ("gen.amounts_reclassed_aoci", "gen", "phrase", '"amounts reclassified out of accumulated other comprehensive income"', "lane13-ask", "evidence"),
+    ("gen.reclass_adjustment", "gen", "phrase", '"reclassification adjustment"', "lane13-ask", "evidence"),
+    ("gen.reclass_adjustments", "gen", "phrase", '"reclassification adjustments"', "lane13-ask", "evidence"),
+    ("gen.near_reclass_aoci", "gen", "near", 'reclassification NEAR(20) "accumulated other comprehensive income"', "lane13-ask", "evidence"),
+    # participation forms (CR family; two gold specimens)
+    ("cr.risk_participation", "cr", "phrase", '"risk participation"', "lane13-ask", "evidence"),
+    ("cr.risk_participations", "cr", "phrase", '"risk participations"', "lane13-ask", "evidence"),
+    ("cr.swap_participation", "cr", "phrase", '"swap participation"', "lane13-ask", "evidence"),
+    ("cr.swap_participations", "cr", "phrase", '"swap participations"', "lane13-ask", "evidence"),
+    ("cr.near_participation_swap", "cr", "near", "participation NEAR(20) swap", "lane13-ask", "evidence"),
+    # dedesignation language
+    ("gen.dedesignated", "gen", "term", "dedesignated", "lane13-ask", "evidence"),
+    ("gen.dedesignation", "gen", "term", "dedesignation", "lane13-ask", "evidence"),
+    ("gen.discontinued_hedge_acct", "gen", "phrase", '"discontinued hedge accounting"', "lane13-ask", "evidence"),
+    ("gen.no_longer_designated", "gen", "phrase", '"no longer designated"', "lane13-ask", "evidence"),
+    ("gen.near_dedesig_hedge", "gen", "near", "dedesignated NEAR(20) hedge", "lane13-ask", "evidence"),
     # ---- contamination (never evidence; prices the exclusion layer)
     ("eq.stock_options", "eq", "phrase", '"stock options"', "mined", "contamination"),
     ("eq.option_pricing_model", "eq", "phrase", '"option pricing model"', "mined", "contamination"),
