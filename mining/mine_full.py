@@ -179,16 +179,125 @@ ANCHORS = {
 WIDTHS = [5, 10, 15, 20, 25, 35, 50]
 
 
-def anchor_positions(toks: list[str], spec) -> list[int]:
+def token_index(toks: list[str], wanted: set[str]) -> dict[str, list[int]]:
+    """Positions per token, built in ONE pass over toks, for the wanted
+    tokens only (vocabulary-filtered indexing: the whole-vocabulary
+    index is never materialized). Tokens not in `wanted` are skipped;
+    wanted tokens absent from toks get no entry."""
+    index: dict[str, list[int]] = {}
+    for i, t in enumerate(toks):
+        if t in wanted:
+            index.setdefault(t, []).append(i)
+    return index
+
+
+class PhraseMatcher:
+    """Aho-Corasick over token tuples: every phrase form is found in a
+    single pass over the body's tokens, O(tokens + matches), replacing
+    the per-form scan (phrase_positions per phrase is O(forms x body)).
+    Patterns are token tuples of length >= 1; overlapping matches and
+    patterns that are suffixes of other patterns are all reported.
+    find_all returns {phrase: [start positions ascending]} with an
+    entry for every pattern (empty list when absent) — the same lists
+    phrase_positions returns, per phrase."""
+
+    def __init__(self, phrases):
+        self._goto: list[dict[str, int]] = [{}]
+        self._fail: list[int] = [0]
+        self._out: list[list[tuple[str, ...]]] = [[]]
+        self.phrases: list[tuple[str, ...]] = []
+        seen = set()
+        for ph in phrases:
+            ph = tuple(ph)
+            if not ph or ph in seen:
+                continue
+            seen.add(ph)
+            self.phrases.append(ph)
+            node = 0
+            for tok in ph:
+                nxt = self._goto[node].get(tok)
+                if nxt is None:
+                    nxt = len(self._goto)
+                    self._goto[node][tok] = nxt
+                    self._goto.append({})
+                    self._fail.append(0)
+                    self._out.append([])
+                node = nxt
+            self._out[node].append(ph)
+        # failure links, breadth-first
+        from collections import deque
+
+        queue = deque(self._goto[0].values())
+        while queue:
+            node = queue.popleft()
+            for tok, child in self._goto[node].items():
+                queue.append(child)
+                f = self._fail[node]
+                while f and tok not in self._goto[f]:
+                    f = self._fail[f]
+                self._fail[child] = self._goto[f].get(tok, 0)
+                self._out[child] = self._out[child] + self._out[self._fail[child]]
+            # root children fail to root (already 0)
+
+    def find_all(self, toks: list[str]) -> dict[tuple[str, ...], list[int]]:
+        hits: dict[tuple[str, ...], list[int]] = {ph: [] for ph in self.phrases}
+        node = 0
+        goto, fail, out = self._goto, self._fail, self._out
+        for i, tok in enumerate(toks):
+            while node and tok not in goto[node]:
+                node = fail[node]
+            node = goto[node].get(tok, 0)
+            for ph in out[node]:
+                hits[ph].append(i - len(ph) + 1)
+        return hits
+
+
+def crossed_viable(lefts, rights, present: set[str]):
+    """Candidate-space pruning for crossed form spaces (NEAR / suffix
+    crosses): a crossed form (left, right) can fire on a body only if
+    at least one component token of each side occurs in the body. The
+    check runs against the body's present-token set (or its filtered
+    index keys) BEFORE any crossed form is materialized, so the cross
+    product is never built for bodies that cannot carry it. `lefts` and
+    `rights` are iterables of token tuples (the two sides' component
+    forms); yields the viable (left, right) pairs. A side whose form
+    is a multi-token phrase counts present when its FIRST token is
+    present (necessary condition; exactness is the firing check's job,
+    viability is existence only)."""
+    live_lefts = [l for l in lefts if l and l[0] in present]
+    if not live_lefts:
+        return
+    live_rights = [r for r in rights if r and r[0] in present]
+    for l in live_lefts:
+        for r in live_rights:
+            yield (l, r)
+
+
+def anchor_positions(toks: list[str], spec, index=None) -> list[int]:
     kind, val = spec
+    if index is not None:
+        if kind == "tok":
+            merged: list[int] = []
+            for t in val:
+                merged.extend(index.get(t, ()))
+            merged.sort()
+            return merged
+        return phrase_positions(toks, val, index=index)
     if kind == "tok":
         return [i for i, t in enumerate(toks) if t in val]
     k = len(val)
     return [i for i in range(len(toks) - k + 1) if tuple(toks[i:i + k]) == val]
 
 
-def phrase_positions(toks: list[str], phrase: tuple[str, ...]) -> list[int]:
+def phrase_positions(toks: list[str], phrase: tuple[str, ...], index=None) -> list[int]:
     k = len(phrase)
+    if index is not None and k >= 1:
+        # verify continuations from the first token's indexed positions
+        out = []
+        for i in index.get(phrase[0], ()):
+            if tuple(toks[i:i + k]) == phrase:
+                out.append(i)
+        return out
     if k == 1:
         return [i for i, t in enumerate(toks) if t == phrase[0]]
     return [i for i in range(len(toks) - k + 1) if tuple(toks[i:i + k]) == phrase]
