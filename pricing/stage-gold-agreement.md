@@ -12,7 +12,18 @@ spend. Figures are never pooled across populations: A and B differ in
 construction (B's filings are the unregistered remainder, residue-enriched
 by selection).
 
-## Population A — bar pass (shard 0; v6 assembly; 445 cells compared)
+**Provenance is part of every figure (standing form).** Each population
+below names its (assembly, instrument, bar) triple; a stage-vs-gold
+figure published without those three is not reproducible and does not
+count as an account. Every stage-vs-gold figure the register publishes
+carries this provenance from this account forward.
+
+## Population A — bar pass (shard 0; 445 cells compared)
+
+Provenance: assembly = the priced v6 form (6,398 chars; skeleton +
+R-A1 + R-D1..R-D8 incl. R-D2 v2, assembled from register v6);
+instrument = Liquid d1.2 (`liquid/d1.2-20261116`); bar = 0.70 (the
+carrier's carrying bar).
 
 | class × era | compared | agree | residue | disagree |
 |---|---|---|---|---|
@@ -45,7 +56,12 @@ by selection).
 
 Decided-cell agreement 331/344 = 96.2%; residue share 22.7%.
 
-## Population B — seen-pass1 queue (shards 1–3; v6 assembly; 275 cells)
+## Population B — seen-pass1 queue (shards 1–3; 275 cells)
+
+Provenance: assembly = the priced v6 form (6,398 chars, as A);
+instrument = Liquid d1.2; bar = 0.70. The Jev failover was armed under
+the rate-limit ruling; zero of the landed partial's 5,735 decided spans
+were carried by the backup, so every B figure is d1.2's own.
 
 | class × era | compared | agree | residue | disagree |
 |---|---|---|---|---|
@@ -77,6 +93,10 @@ is not the run's rate). Cross-check: B's 83 residue cells are exactly the
 queue's residue set, all now carrying gold.
 
 ## Population C — eq × FAS 161 under the candidate assembly
+
+Provenance: assembly = the candidate form (priced v6, 6,398 chars, +
+the R-B7 bifurcated-form block, 572 chars → 6,970); instrument =
+Liquid d1.2; bar = 0.70.
 
 The 22 held cells re-decided with the bifurcated-form block added to the
 assembly (the R-B7 input iteration): 12 cells carry gold. **8 agree,
