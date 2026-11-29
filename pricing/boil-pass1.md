@@ -131,6 +131,48 @@ documentation context only**, priced here as `boil_doc_isda` (37 bodies,
 / 10 mixed) — documentation context of users, never a stripper, and now
 known to have no table-side counterpart to price against it.
 
+## Candidate NOT-context received — SFAS 133 transition (lane 06 routing, 2026-11-29): declined, priced
+
+Lane 06's enlarged CP pass (`pricing/cp-enlarged-pass1.md`, 411ab19)
+rejected the SFAS 133 transition leaves as CP keeps — `sfas NEAR20
+deriv/commod*` at P .333 (15 tp / 30 fp; FAS133-era fp 18 under U+V vs 4
+under U) — and routed `sfas NEAR` here as a candidate NOT-context. Lane
+09's own pricing of the transition-adjustment form decides it, and the
+decision is **declined**: the fire is not noise to strip and the form is
+not adoptable as a NOT gate. It is a kept context form (era/adoption
+marker), exactly where pass 1 already carries it.
+
+- **The filing-level distribution is inverted for a NOT-context.**
+  `boil_trans_133` fires in 22 ACTIVE_YE vs 2 non-active register
+  filings. A NOT gate subtracts where it fires; this one would subtract
+  users eleven times as often as non-users. Lane 06's own leaf price
+  says the same on its surface: 15 of its 45 fires are true positives.
+- **Its windows are mixed-dominant.** 40 of 62 register windows carry a
+  position anchor in-window, against 22 pure — the opposite profile
+  from this set's genuine strippers (`boil_reg_cftc` 86 pure / 6 mixed).
+  Transition language characteristically rides in on live books.
+- **The standing specimens are users surfacing through the form.**
+  Comstock FY2001: the rejected `sfas` form is its only CP-side fire,
+  and the filing is ir+cp ACTIVE_YE — `boil_trans_133` ×2 inside the
+  note carrying the live $25M swap and gas floors/collars (49 position
+  windows, boil share 0.018). Newmont FY2000 (lane 06's own specimen):
+  the transition mention itself carries the position — a $2.8M adoption
+  liability for the commodity book; there the book is independently
+  kept by anchored forms, but the mention is position-bearing, not
+  boilerplate. Lane 13's rules-queue sibling is the third leg: pre-YE
+  positions surfacing *only* as July 1, 2000 cumulative-effect
+  adjustments are a population for which the transition form is the
+  sole surfacing of a real position — a NOT gate would erase precisely
+  the filings that item exists to recognize.
+- **What handles lane 06's false-positive mass instead:** the mass is
+  real on the CP side, but its cure in this set is the filing-level
+  share rule, not a form gate — an INACTIVE filing whose whole
+  derivative surface is standards-update boilerplate strips at the 0.90
+  threshold because of its share, never because a transition form
+  fired. This is pass-1 residue #2, now priced from both sides: the two
+  lanes' readings converge — rejected as a keep on the CP side,
+  declined as a NOT-context here, kept as context in both.
+
 ## Scored-noise thresholds — the strip rule, priced
 
 Per register filing: stem windows (deriv-/hedg-/swap- stems, first 200),
