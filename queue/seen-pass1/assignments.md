@@ -24,7 +24,11 @@ deposit time**: a lane names its claimed filing to lane 13 when it
 takes the packet, before reading — two lanes read 1004434_2003 in
 round 1a's first hour because claims were only visible at deposit;
 the duplicate converted to a verification read, but the claim line
-is the cheap cure. Lane 06 takes cp-residue
+is the cheap cure. **A claim verifies against HEAD**: pull first,
+and the claim's grep runs against the register tip, not the lane's
+local checkout — a claim made on a stale tree is a queue-integrity
+defect of the same class as no claim (coordinator ruling,
+2026-11-29, on lane 14's stale-checkout crossings). Lane 06 takes cp-residue
 filings first (its conflict pass prices from them); lane 14 takes
 the cr-residue filing; lane 11 takes filings whose residue touches
 its EXITED/non-use forms where any stand.
