@@ -22,6 +22,8 @@ Pointer-only: commission, operative rules, binding inputs, records of record, ow
 
 ## Binding inputs (owner / coordinator directions, in force)
 
+- **Iterate inputs, not models** (owner principle, SPEC §7, 2026-11-29): decision models are fixed scorers and cannot update the inputs they are given; the pipeline's iteration surface is its inputs — span construction, assembly, context, extracted features — and the optimized extraction machinery is what makes that iteration cheap enough to run until the metrics carry it (enough samples; decision-model scoring accurate enough on the measured metrics, per-class spotting at bar, per era). The lane's optimization work is the enabling side of this principle; pipeline design choices answer to it.
+
 - **Pipeline phase sequencing** (2026-11-29): build and smoke-test the full pipeline now, ready when samples arrive; per-cell activation is a census re-read, not a design task. Readiness is the deliverable of the phase.
 - **Subject-form dimension** (2026-11-29): a span's filer self-reference form is a feature dimension, extracted alongside its terms; seed forms are the register's tracked list (`register/SELF-REFERENCE.md`), held as data so the list's growth extends the dimension without redesign.
 - **Non-use basis** (lane 11 pass 4): the INACTIVE side's basis is the NU forms as categorical features + per-class battery counts and the 20 frame n-grams as numeric features + class absence as a first-class feature; support floor — nothing below 3 INACTIVE filings enters the basis; mined grams are candidate vocabulary, reads dispose; window scope is not class scope unless the gram's subject is the class.
