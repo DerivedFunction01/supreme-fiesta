@@ -186,7 +186,7 @@ def main():
         return 0
     deadline = time.time() + SOFT_MIN * 60
     kind_rank = {"near": 0, "phrase": 1, "term": 2}
-    class_rank = {"ir": 0, "fx": 1, "cp": 2, "cr": 3, "eq": 4, "gen": 5}
+    class_rank = {"ir": 0, "fx": 1, "cp": 2, "cr": 3, "eq": 4, "gen": 5, "crypto": 6}
     ordered = sorted(leaves, key=lambda l: (kind_rank[l["kind"]], class_rank[l["class"]], l["id"]))
 
     def cells_for(leaf, form, y):
