@@ -1,31 +1,34 @@
-# Seen-pass 1 — reader queue (partial landing, 2026-11-29)
+# Seen-pass 1 — reader queue (shards 1–3 complete, 2026-11-29)
 
-**What this is.** The producer/reader split's first queue landing. The
-stream's collected filings that the register has not adjudicated were
-buffered as span maps, scored by the decision stage (carrier Liquid
-d1.2 at its carrying bar 0.70, Jev as rate-limit backup at 0.80), and
-rolled up per filing × class. Stage labels are **decision-stage
-provenance, never gold**; gold enters only through the blind reads this
-queue assigns.
+**What this is.** The producer/reader split's queue. The stream's
+collected filings that the register has not adjudicated were buffered
+as span maps, scored by the decision stage (carrier Liquid d1.2 at its
+carrying bar 0.70, Jev as rate-limit backup at 0.80), and rolled up
+per filing × class. Stage labels are **decision-stage provenance,
+never gold**; gold enters only through the blind reads this queue
+assigns. Provenance of every figure below: assembly = the priced v6
+form (6,398 chars); instrument = Liquid d1.2; bar = 0.70.
 
-**This landing is partial, by the owner's direction to land the queue
-now.** The pass is still scoring; this commit covers the filings whose
-spans were all decided at landing time. Extension commits follow as
-the pass completes shards 1–3 and extends to shards 4–7.
+**History.** The queue first landed partial (owner direction: land it
+while the pass was still scoring — 128 filings, 5,735 spans decided,
+$0.2723). The pass has since completed shards 1–3 and this landing is
+its full account; the extension to shards 4–7 follows as its own pass.
 
-## Roll-up at landing
+## Roll-up — the completed pass (shards 1–3)
 
-- Population: 297 unregistered filings (shards 1–3), 13,249 spans.
-- Decided at landing: 5,735 spans, spend $0.2723, **all carried by
-  d1.2** (no span has needed the Jev backup yet).
-- Filings complete: **128 of 297** — 73 fully stage-resolved, 55 with
-  residue.
-- Cells over the 128 filings (640): **112 stage ACTIVE_YE, 445 stage
-  INACTIVE, 83 RESIDUE** (reader-routed).
-- Files: `stage-labels.jsonl` (every cell of the 128, RESIDUE cells
-  included), `residue.jsonl` (the 83 reader-routed cells),
-  `packets/<cik>_<fy>/packet.txt` (blind packets for the 55 residue
-  filings — body + accession + FY + CIK only).
+- Population: 297 unregistered filings, 13,249 spans, **all decided,
+  total spend $0.6293, every span carried by d1.2** — the Jev backup
+  carried zero spans in the whole run.
+- Filings: **158 fully stage-resolved, 139 with residue.**
+- Cells (1,485): **294 stage ACTIVE_YE, 974 stage INACTIVE,
+  217 RESIDUE** (reader-routed).
+- Files: `stage-labels.jsonl` (every cell of the 297, RESIDUE cells
+  included — the pass's record), `residue.jsonl` (**open reader stock
+  only**: of the 217 residue cells, 83 were resolved by round 1a's
+  reads and entered as gold; the 134 standing here, over 84 filings,
+  are round 1c's stock), `packets/<cik>_<fy>/packet.txt` (blind
+  packets for the 84 open residue filings — body + accession + FY +
+  CIK only).
 
 ## The CP conflict stratum
 

@@ -53,6 +53,27 @@ filings first (its conflict pass prices from them); lane 14 takes
 the cr-residue filing; lane 11 takes filings whose residue touches
 its EXITED/non-use forms where any stand.
 
+## Status — rounds 1a and 1b CLOSED (2026-11-29)
+
+All 55 filings read and entered (83/83 residue cells resolved;
+register at 1,609 rows at the close). Round 1b closed as accounting
+in the same movement (`conflict-resolutions.jsonl`: 53 of 54 entries
+already carried their gold cp row; the Heinz entry re-pointed to
+(46640,1997,cp)).
+
+## Round 1c — residue packets, extension (84 filings, staged)
+
+`packets/` in this directory (rebuilt at the extension: the round-1a
+packets are withdrawn, their reads standing as gold). The completed
+shards 1–3 pass leaves **134 open residue cells over 84 filings**
+(fx 36, cp 34, ir 33, eq 31; the pass's one cr residue cell was in
+round 1a's set and is resolved). Same protocol, same claim form
+(store check + atomic claim at the canonical path, claim at claim
+time). Order inside the round follows the scarcity order — cp-residue
+filings first (lane 06's standing take), then eq, ir, fx; lane 14
+takes from the same stock under the claim form. Per-stratum
+accounting is owed with the round as with round 1a.
+
 ## Round 1b — CP conflict packets (29 filings, staged)
 
 `conflict-packets/` + `conflicts.jsonl`. Read whole, cp class in
