@@ -80,15 +80,24 @@ buys on each route, in that route's own terms.
   is money per decision, measured — d1.2 $0.000046/decision — plus
   wall-clock against the provider's rate ceiling. The tiers below are
   this route's account.
-- **ML route**: prep is gold + feature extraction (the extraction
-  pipeline of CORE.md's ML frame — bake-off instruments, NEAR-distance
-  derivation, per-cell activation on the census basis). Its account
-  prices **marginal cost per decision after training** — venue compute
-  time per decided span, expected near-zero money — against that prep,
-  not precision/recall alone. The route's tier pricing lands with
+- **ML route**: its low marginal cost is low **because its sunk cost
+  is already paid** — the gold that fills the decision stage is the
+  same gold that trains or extracts here, so the route prices from a
+  paid basis, and the account says so. Its two forms price
+  separately: **(i) train a model** on gold + extracted features, then
+  decide locally; **(ii) extract features so no model is needed at
+  decision time** — the features compile into control flow and the
+  decision is mechanical. The route's distinguishing line against
+  EFTS is the **whole-corpus fetch**: EFTS fetches only hits, while
+  ML fetches every filing (a time cost, at fair-access rates) and
+  then decides locally at venue compute. The ML tier row therefore
+  carries four lines: sunk basis (paid — gold + the stage's
+  construction), fetch (time, whole corpus), extraction compute
+  (local), marginal per decision (~zero money). The numbers land with
   lane 03's bake-off deliverables, which carry the cost column per
   form (wall time + compute home + money); until that column lands,
-  the ML route's tier is unpriced, named as such rather than asserted.
+  the ML route's tier is unpriced in numbers, named as such rather
+  than asserted — its structure, above, is already the priced form.
 - **EFTS route**: the most prep of the three (battery, counts,
   harvest, the store — largely standing), but the compute loads onto
   the SEC's servers: marginal cost per hit is ~zero money, paid
