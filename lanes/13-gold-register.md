@@ -171,6 +171,11 @@ work. The three additive deltas, dispositioned at this seat:
    counterparts, in which eras). Neither is commissioned. (The
    proposal's companyfacts leg needs no disposition: the edgar
    extracts catalog is already the catalog of record for that ground.)
+   **Addendum (owner's gold-building direction, same day):** the
+   decline covers verdict/feature use in the cascade. As a
+   **specimen source** — the precision-first P2 draw leg, specimens
+   entering gold by blind read — OCC/FFIEC is admitted in the draw
+   specification; the anchor proposes, the read decides.
 
 Collisions, recorded not priced: its ¬R → INACTIVE resolution is
 elimination residue and is barred by the standing doctrines (INACTIVE
