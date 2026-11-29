@@ -1,0 +1,30 @@
+# Filer self-reference forms — tracked list (lane 13 register)
+
+Opened 2026-11-29 (owner direction). **Purpose: subject attribution is
+register infrastructure.** The register's stance tests all turn on who a
+sentence's subject is — the CP futures stance test (the filer as a party
+to the instrument vs the CFTC frame), the non-use forms (who is stating
+the absence), the participation family (who sold the protection) — and a
+filer names itself in many forms. This list tracks those forms, grown by
+specimen like any other register artefact: a form enters with the
+specimen that priced it, and a form no source exposes is a named gap,
+not an assumption.
+
+Lane 02 prices the acct-cik exposure claim against this list; forms it
+does not expose come back as named gaps for the list to grow by.
+
+| Form | Specimen(s) where priced in the register's evidence |
+|---|---|
+| **we / our / us** | Lane 11's mined non-use form — "to date **we** have not [entered into …]" — the first-person absence statement the NU forms price (pricing/nonuse-pass1.md, pass 2). |
+| **the Company** | The generic corporate self-name across the register's reads — e.g. Cabot 16040's notes (the KNE warrants specimen), Heinz 46640 Note 12 (the R-B1 v2 specimen). |
+| **the registrant** | The formal filing voice in pre-2001 era prose (lane 03's mining population, mining/pre2001-pass1.md). |
+| **the partnership** | Partnership filers speaking as the partnership — Indiantown Cogeneration, L.P. 927632 (the R-B9 NPNS specimen). |
+| **the Bank** | Bank-form filers in the participation family — Regions 1193125 FY2010, NBT 1140361 FY2017, BankUnited 1504008 FY2023, WSFS 828944 FY2010, FNB 37808 FY2019: the bank as seller of participations / protection is the stance the family prices. |
+| **the Fund** | Dean Witter Cornerstone Fund III 737000 FY1998 — the fund-form filer whose whole position set is stated in fund voice (the VaR-table specimen). |
+| **the Trust** | Tracked per the owner's list; no register specimen priced yet — first specimen enters when a read names one. |
+| **the Corporation** | Tracked per the owner's list; no register specimen priced yet — first specimen enters when a read names one. |
+
+Growth rule: a new form (or a new specimen for a standing form) is added
+in the commit that deposits the row or prices the pass that surfaced it,
+named with its CIK and year. Forms are never added from intuition —
+only from a specimen in hand.
