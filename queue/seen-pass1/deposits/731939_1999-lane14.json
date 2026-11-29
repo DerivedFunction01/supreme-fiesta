@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "731939",
+  "fiscal_year": "1999",
+  "accession": "0000950134-00-002300",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (fx residue cell), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read. Read consistently with this lane's FY1998 read of the same filer (731939_1998-lane14.json), on this filing's own text.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note K — Interest Rate Risk Management",
+    "evidence": "Two parts of the fiscal 1998 book stand at the new anchor while the 1999-maturity part exits inside the year, all on the note's own account: the interest rate floors and collars ($850 million notional each at year end 1998) 'matured in 1999 and were not renewed', having generated payments as the CMS indices fell below their strikes; but 'Guaranty is also a party to various interest rate corridor agreements... with notional amounts totaling $291 million and $319 million at December 31, 1999 and 1998, respectively' (purchased and sold caps over the EDCOF index, maturing through 2003), and 'is also a party to an interest rate cap agreement... with a notional amount of $29 million' (10% EDCOF strike, maturing 2004). Contracts standing at December 31, 1999 carry the state ACTIVE_YE; the floors' and collars' in-year exit is recorded here rather than in the state, since the book itself did not exit.",
+    "note": "Keeper outside this filing's residue class (fx): the read is whole, so the ir verdict deposits with it."
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No foreign currency contract, hedge or exposure text anywhere in the filing, as in fiscal 1998. The residue cell resolves INACTIVE."
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No commodity derivative text anywhere in the filing."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No equity derivative position anywhere in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note K (credit-risk closing passage); whole filing swept",
+    "evidence": "No credit derivative or protection text; Note K's closing passage is counterparty exposure over the rate contracts, as in fiscal 1998."
+   }
+  }
+ }
+]
