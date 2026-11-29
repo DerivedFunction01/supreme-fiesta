@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "14803",
+  "fiscal_year": "2000",
+  "accession": "0001035704-01-000185",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 round 1c residue packet (ir/eq residue cells), claimed atomically in the register store at the canonical path (reg.py claim, lane 14) before the read. Read consistently with this lane's FY1999 read of the same filer (14803_1999-lane14.json), on this filing's own text.",
+  "classes": {
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Item 7 — Price Fluctuations (December 2000 hedging programme and open-positions table)",
+    "evidence": "A hedging programme entered in December 2000 and open at the anchor: 'the Company entered into several natural gas costless collars (put and call options) and natural gas basis swaps to correlate the NYMEX based costless collars back to the various index delivery points where the Company's gas is produced. These positions were intended to hedge approximately 40% of the Company's expected 2001 domestic gas production.' And the anchor statement with the book tabled: 'As of December 31, 2000, the Company had open natural gas costless price collars and basis swaps on its production as follows' — quarterly 2001 volumes of 70,000 / 63,000 / 60,000 / 40,000 MMBtu per day (58,000 year average) at floors/ceilings averaging $4.89/$7.51 with basis swaps at ($.21); marked on January 1, 2001 at a $7.1 million loss position on the collars and a $3.2 million gain on the basis contracts.",
+    "note": "Keeper outside this filing's residue classes (ir/eq): the read is whole, so the cp verdict deposits with it."
+   },
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Item 7A — Interest Rate Risk; whole filing swept",
+    "evidence": "No interest rate derivative, on the same form as fiscal 1999: rate exposure runs through the credit facility's elected pricing bases, sensitized, with no swap, cap or contract named anywhere in the filing. The residue cell resolves INACTIVE."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "MD&A — Donald L. Evans resignation passage; Notes — stock-based compensation; whole filing swept",
+    "evidence": "No equity derivative position: the year's option event is the acceleration of the departing chairman's outstanding employee stock options on his January 2001 resignation (a $3.8 million non-cash charge to be recognized in the first quarter of 2001) — compensation instruments under the register's EQ boundary, not eq positions. The residue cell resolves INACTIVE."
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No foreign currency text of any kind in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept",
+    "evidence": "No credit derivative or protection text anywhere in the filing."
+   }
+  }
+ }
+]
