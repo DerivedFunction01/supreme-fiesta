@@ -61,6 +61,7 @@ from mine_full import (  # noqa: E402
     GEN_VERBS, INSTR_TOKEN2LEMMA, SECTION_ORDER, SIGNATURES, STOPWORDS,
     SUBJECT_RE, TEMPLATES, TextExtractor, anchor_positions, ff_senses,
     html_to_text, nearest_dist, phrase_positions, segment_spans, within,
+    PhraseMatcher, token_index,
 )
 import mine_full  # noqa: E402
 import zstandard  # noqa: E402
@@ -152,21 +153,29 @@ def parse_operand(s: str):
     return ("terms", {s.lower()})
 
 
-def operand_positions(toks, op):
+def operand_positions(toks, op, index=None):
     kind, val = op
+    if index is not None:
+        if kind == "terms":
+            merged: list[int] = []
+            for t in val:
+                merged.extend(index.get(t, ()))
+            merged.sort()
+            return merged
+        return phrase_positions(toks, val, index=index)
     if kind == "terms":
         return [i for i, t in enumerate(toks) if t in val]
     k = len(val)
     return [i for i in range(len(toks) - k + 1) if tuple(toks[i:i + k]) == val]
 
 
-def leaf_fires(toks, parsed, cache=None) -> bool:
+def leaf_fires(toks, parsed, cache=None, index=None) -> bool:
     def pos(op):
         if cache is None:
-            return operand_positions(toks, op)
+            return operand_positions(toks, op, index=index)
         key = (op[0], op[1] if op[0] == "phrase" else frozenset(op[1]))
         if key not in cache:
-            cache[key] = operand_positions(toks, op)
+            cache[key] = operand_positions(toks, op, index=index)
         return cache[key]
 
     if parsed[0] == "simple":
@@ -202,6 +211,33 @@ def init_worker():
 
 def panel_key(fy: int) -> str:
     return f"fy{fy}"
+
+
+_MATCHER = None
+
+
+def _doc_matcher() -> PhraseMatcher:
+    """One Aho-Corasick matcher over every phrase form doc_work prices:
+    section signatures, candidate phrases, generator risk phrases, the
+    phrase anchors, and the two fixed phrases the template leg consults.
+    Built once per worker process (the candidate map is final by then)."""
+    global _MATCHER
+    if _MATCHER is None:
+        patterns: set[tuple[str, ...]] = set()
+        for _pset in SIG_BY_LEN_MAP.values():
+            patterns |= _pset
+        for _pset in CAND_BY_LEN_MAP.values():
+            patterns |= _pset
+        for _phrases in GEN_CLASS_RISK.values():
+            for _ph in _phrases:
+                patterns.add(tuple(_ph.split()))
+        for _spec in ANCHORS.values():
+            if _spec[0] == "phrase":
+                patterns.add(tuple(_spec[1]))
+        patterns.add(("as", "of"))
+        patterns.add(("comprehensive", "income"))
+        _MATCHER = PhraseMatcher(patterns)
+    return _MATCHER
 
 
 def doc_work(job):
@@ -257,6 +293,49 @@ def doc_work(job):
     full_toks = TOKEN_RE.findall(text.lower())
     full_toks_y = TOKEN_YEAR_RE.findall(text.lower())
     res["tokens"] = len(full_toks)
+
+    # ---- shared-path acceleration (identical output; see mine_full) ----
+    # One vocabulary-filtered index per token stream + one Aho-Corasick
+    # pass replaces every per-form scan below. Wanted sets are assembled
+    # from the exact structures the lookups consult, so no requested
+    # token can be missing from an index.
+    wanted_full: set[str] = set()
+    wanted_year: set[str] = set()
+    for _spec in ANCHORS.values():
+        if _spec[0] == "tok":
+            wanted_full |= set(_spec[1])
+            wanted_year |= set(_spec[1])
+        else:
+            wanted_full.add(_spec[1][0])
+            wanted_year.add(_spec[1][0])
+    for _phrases in GEN_CLASS_RISK.values():
+        for _ph in _phrases:
+            wanted_full.add(tuple(_ph.split())[0])
+    wanted_full |= set(GEN_RISK_TERMS)
+    wanted_year |= (
+        set(mine_full.STRICT_TOKENS) | set(mine_full.WEAK_SUBJ)
+        | set(mine_full.DATE_STATE) | set(mine_full.VERB_TXN)
+        | set(mine_full.VERB_USE) | set(mine_full.OUTCOME_VERBS)
+        | set(mine_full.LOCATION_NOUNS) | set(INSTR_TOKEN2LEMMA)
+        | {"none", "nil", "0"})
+
+    def _collect_op(op, acc):
+        if op[0] == "terms":
+            acc |= set(op[1])
+        else:
+            acc.add(op[1][0])
+
+    for _parsed in LEAF_PARSED.values():
+        if _parsed[0] == "simple":
+            _collect_op(_parsed[1], wanted_year)
+        else:
+            _collect_op(_parsed[1], wanted_year)
+            _collect_op(_parsed[3], wanted_year)
+    idx_full = token_index(full_toks, wanted_full)
+    idx_year = token_index(full_toks_y, wanted_year)
+    matcher = _doc_matcher()
+    hits_full = matcher.find_all(full_toks)
+    hits_year = matcher.find_all(full_toks_y)
     subj_pos_all = [i for i, t in enumerate(full_toks) if SUBJECT_RE.match(t)]
     res["subj_occ"] = len(subj_pos_all)
     res["density"] = len([t for t in full_toks if SUBJECT_RE.match(t)]) + \
@@ -273,7 +352,8 @@ def doc_work(job):
         res["notes_instr"] = sum(1 for t in ntoks if t in INSTR_TOKEN2LEMMA)
 
     # ---- anchor distance histograms (whole document) ----
-    apos = {name: anchor_positions(full_toks, spec) for name, spec in ANCHORS.items()}
+    apos = {name: anchor_positions(full_toks, spec, index=idx_full)
+            for name, spec in ANCHORS.items()}
     for i, lem in instr_pos:
         for aname, plist in apos.items():
             d = nearest_dist(i, plist)
@@ -310,11 +390,11 @@ def doc_work(job):
                             res["instr_grams"][gram] += 1
 
     # ---- section signatures ----
-    for length, pset in SIG_BY_LEN_MAP.items():
-        for i in range(len(full_toks) - length + 1):
-            gram = tuple(full_toks[i:i + length])
-            if gram in pset:
-                res["sig"][" ".join(gram)] += 1
+    for _pset in SIG_BY_LEN_MAP.values():
+        for _gram in _pset:
+            _n = len(hits_full.get(_gram, ()))
+            if _n:
+                res["sig"][" ".join(_gram)] += _n
 
     # ---- false-friend senses ----
     for i, t in enumerate(full_toks):
@@ -334,28 +414,43 @@ def doc_work(job):
                 res["ff"][(base, "other")] += 1
 
     # ---- tag templates ----
+    def _merged(index, tokens):
+        merged: list[int] = []
+        for t in tokens:
+            merged.extend(index.get(t, ()))
+        merged.sort()
+        return merged
+
+    _op_cache: dict = {}
+    _anch_cache: dict = {}
+
     def op_positions(kind):
-        if kind == "strict":
-            return [i for i, t in enumerate(full_toks_y)
-                    if t in mine_full.STRICT_TOKENS]
-        if kind == "weak":
-            return [i for i, t in enumerate(full_toks_y)
-                    if t in mine_full.WEAK_SUBJ]
-        return [i for i, t in enumerate(full_toks_y) if t in INSTR_TOKEN2LEMMA]
+        if kind not in _op_cache:
+            if kind == "strict":
+                _op_cache[kind] = _merged(idx_year, mine_full.STRICT_TOKENS)
+            elif kind == "weak":
+                _op_cache[kind] = _merged(idx_year, mine_full.WEAK_SUBJ)
+            else:
+                _op_cache[kind] = _merged(idx_year, INSTR_TOKEN2LEMMA)
+        return _op_cache[kind]
 
     def anch_positions(kind):
+        if kind in _anch_cache:
+            return _anch_cache[kind]
         if kind in ANCHORS:
-            return anchor_positions(full_toks_y, ANCHORS[kind])
-        if kind == "date_state":
-            pos = [i for i, t in enumerate(full_toks_y)
-                   if t in mine_full.DATE_STATE]
-            pos += phrase_positions(full_toks_y, ("as", "of"))
-            return sorted(pos)
-        if kind == "verb_txn":
-            return [i for i, t in enumerate(full_toks_y) if t in mine_full.VERB_TXN]
-        if kind == "verb_use":
-            return [i for i, t in enumerate(full_toks_y) if t in mine_full.VERB_USE]
-        return []
+            out = anchor_positions(full_toks_y, ANCHORS[kind], index=idx_year)
+        elif kind == "date_state":
+            pos = _merged(idx_year, mine_full.DATE_STATE)
+            pos += hits_year[("as", "of")]
+            out = sorted(pos)
+        elif kind == "verb_txn":
+            out = _merged(idx_year, mine_full.VERB_TXN)
+        elif kind == "verb_use":
+            out = _merged(idx_year, mine_full.VERB_USE)
+        else:
+            out = []
+        _anch_cache[kind] = out
+        return out
 
     year_pos = [i for i, t in enumerate(full_toks_y) if YEAR_RE.match(t)]
     for (tname, tier, tform, subj_kind, anch_kind, year_req) in TEMPLATES:
@@ -374,15 +469,15 @@ def doc_work(job):
             if year_req:
                 res["tmpl_year"][tname] += len(
                     [i for i in hits if within(i, year_pos, 25)])
-    ov = [i for i, t in enumerate(full_toks_y) if t in mine_full.OUTCOME_VERBS]
-    ln = [i for i, t in enumerate(full_toks_y) if t in mine_full.LOCATION_NOUNS]
-    ln += phrase_positions(full_toks_y, ("comprehensive", "income"))
+    ov = _merged(idx_year, mine_full.OUTCOME_VERBS)
+    ln = _merged(idx_year, mine_full.LOCATION_NOUNS)
+    ln += hits_year[("comprehensive", "income")]
     bs = sum(1 for i in ov if within(i, ln, 5))
     if bs:
         res["tmpl"]["BS_LOC"] += bs
-    zero_pos = [i for i, t in enumerate(full_toks_y) if t in ("none", "nil", "0")]
+    zero_pos = _merged(idx_year, {"none", "nil", "0"})
     for an in ("notional", "fair value"):
-        ap2 = anchor_positions(full_toks_y, ANCHORS[an])
+        ap2 = anchor_positions(full_toks_y, ANCHORS[an], index=idx_year)
         z = sum(1 for i in zero_pos if within(i, ap2, 10))
         if z:
             res["zero"][an] += z
@@ -394,28 +489,27 @@ def doc_work(job):
     if verb_pos:
         for cls, phrases in GEN_CLASS_RISK.items():
             for ph in phrases:
-                pp = phrase_positions(full_toks, tuple(ph.split()))
+                pp = hits_full[tuple(ph.split())]
                 n_hit = sum(1 for i in pp if within(i, verb_pos, 8))
                 if n_hit:
                     res["gen"][("class_risk", cls, ph)] += n_hit
         for rt in GEN_RISK_TERMS:
-            rp = [i for i, t in enumerate(full_toks) if t == rt]
+            rp = idx_full.get(rt, [])
             n_hit = sum(1 for i in rp if within(i, verb_pos, 8))
             if n_hit:
                 res["gen"][("risk_term", "gen", rt)] += n_hit
 
     # ---- candidate phrases ----
-    cand_by_len = CAND_BY_LEN_MAP
-    for length, pset in cand_by_len.items():
-        for i in range(len(full_toks) - length + 1):
-            gram = tuple(full_toks[i:i + length])
-            if gram in pset:
-                res["cand"][" ".join(gram)] += 1
+    for _pset in CAND_BY_LEN_MAP.values():
+        for _gram in _pset:
+            _n = len(hits_full.get(_gram, ()))
+            if _n:
+                res["cand"][" ".join(_gram)] += _n
 
     # ---- leaves (token-year stream carries the 0 operand) ----
     _cache: dict = {}
     for leaf in LEAVES:
-        if leaf_fires(full_toks_y, LEAF_PARSED[leaf["id"]], _cache):
+        if leaf_fires(full_toks_y, LEAF_PARSED[leaf["id"]], _cache, index=idx_year):
             res["leaf"][leaf["id"]] += 1
 
     res["subj_grams"] = {k: dict(v) for k, v in res["subj_grams"].items()}
