@@ -17,6 +17,16 @@ Core fields (all mandatory):
 
 Feature payload: namespaced keys (lane.*), tri-state (found / found-absent / not-assessed-by-absence), registered in register/FEATURES.md before use.
 
+## Hit counts — the register carries the oracle rule's raw material (owner, 2026-11-28)
+
+Every adjudicated filing also deposits **hit counts** in `register/counts.csv` (one row per filing): total derivative/hedging word hits, per-class hit counts (battery terms for ir/fx/cp/cr/eq), and an n-gram count map (JSON: candidate phrases and stems → occurrences) — all counted over the filing's text as read, at adjudication time. The counts exist so the register can *test the counting rules it is compared against*, instead of merely disagreeing with them:
+
+- **Threshold validation, by era.** Joined to the adjudicated states, the counts answer whether Campbell's rules actually separate: the count distribution of ACTIVE_YE vs INACTIVE filings per era — does ≥20 total hits validate, does ≥3 per class validate, and where does each threshold's error concentrate? A threshold that separates in one era and not another is an era fact, recorded as such; the pre-2001 era is expected to break the imported thresholds (sparse reporting), and the counts are how that is shown rather than asserted.
+- **N-gram hit-reduction pricing.** For each candidate n-gram (boilerplate phrases, false-friend forms, definition text), the counts price its exclusion: how many hits removing it takes away, split by the adjudicated state of the filings it fires in — hits removed from INACTIVE filings are the reduction's value; hits removed from ACTIVE_YE filings are its cost. This is the empirical basis for the tree's NOT nodes and for any learned model alike.
+- **The ML frame.** Counts × era × class, labelled by the adjudicated states, are a training matrix by construction: features are the per-term and per-n-gram counts, the label is the register's verdict. Any later ML stage trains on this frame — it does not assemble its own labels — and is spec'd when the counted volume justifies it. Until then the counts serve the two validations above, which need no model.
+
+Counting is part of the adjudication deposit (over bodies already read); any corpus-scale recount or re-count under a changed battery is a venue job, not an agent-VM run.
+
 ## Adjudication protocol — the gold set must not be phrase-blind (owner, 2026-11-28)
 
 The register is the ground truth every phrase set is priced against, so its own construction must not be phrase-driven: an adjudicator who *finds* derivatives by searching a rigid phrase list produces a gold set that can only ever confirm that list — the tail forms (novel wordings, era-specific vocabulary, instruments named by description rather than by name) become invisible, and every recall figure priced against the register is silently inflated. The risk concentrates in INACTIVE verdicts and in the pre-2001 era, where reporting is sparse, unanchored (no Item 7A), and phrased in the era's own vocabulary. The protocol:
