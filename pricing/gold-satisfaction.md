@@ -47,8 +47,10 @@ verdicts below are the register seat's, on the register's own record.
   arriving.** Bifurcated conversions (R-B7, settled today), own-share
   forwards (R-B10), a written put over a third party's stock (Visa
   1403161), held warrants (R-D6) — the forms priced this week are
-  distinctions, not series, and the EQ growth queue's eight families
-  still stand unpriced. ACTIVE depth 10 / 5 / 4 / 4 / 8.
+  distinctions, not series; the EQ growth queue's eight families
+  were priced by pass 2 (report of 2026-11-29) and their form-grain
+  account is the instrument-level section below. ACTIVE depth
+  10 / 5 / 4 / 4 / 8.
 
 ## Depth — current-state cells (ACTIVE / INACTIVE / EXITED)
 
