@@ -59,3 +59,17 @@ Lane-operative rules (decisions, binding on this lane's work):
 - **acct-cik prose capture intake**: the web_data.db corpus inventoried in the inventory artefact by shape. Discharged by: the db located and its size/shape verified against the artefact, or its absence from every reachable copy confirmed to the coordinator — lane 03's tagging-corpus intake prices from that verdict.
 - **Draw-queue buffer**: strata below the 20-unconsumed line in `register/draw-queue.csv`. Discharged per stratum by: a refreshed queue at or above the line, or the stratum's population bound named in `register/draw-queue.md` (population-bound strata deepen only as new bodies land).
 - **EQ seed growth queue**: the acct-cik-only EQ seed families named in the inventory artefact's reconciliation. Discharged by: each family entering the vocabulary as leaves with counts (loose, priced per term × class × era) or a priced rejection recorded in the inventory's next refresh.
+
+## Standing form — body-side firing (SPEC §7 entry, commit ff53365)
+
+Lane 02's counts/hits machinery fires no regex over bodies: its firing
+form is EFTS server-side boolean queries (per-client pacing under the
+fair-access cap; parallelism across jobs and venues; per-cell
+checkpointed progress is the pass structure). Where lane 02 fires over
+bodies itself (fixture censuses, hit-set body reads), the form is the
+spec entry's: process pool over bodies, patterns compiled once at
+load, per-body firing consolidated to a single combined pass (one
+alternation, named groups) wherever the firing form allows, with
+result preservation on the priced basis as the proof burden. The
+487-body censuses ran compiled-once but serial and per-pattern; that
+leg is cured by this form on its next recurrence, not re-run.
