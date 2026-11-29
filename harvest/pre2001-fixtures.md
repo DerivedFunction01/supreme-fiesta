@@ -1,6 +1,6 @@
-# Pre-2001 fixture acquisition — venue job brief
+# Pre-2001 fixture acquisition — lane 02 task brief
 
-Status: briefed 2026-11-28; runs on a local venue (MSI first, hp-envy spillover) **when the machine is not loaded with other work**. No SEC fetch runs from the Muse VM under any route; this job exists because EFTS cannot substitute for it.
+Status: briefed 2026-11-28. **Capturing raw filings is a thread-bound task** (owner, 2026-11-28): this acquisition belongs to **lane 02 (harvest & store)** as its own task, owned end-to-end by that thread — its manifest, its checkpoints, its completion report. The venue (MSI first, hp-envy spillover) is only the lane's execution route, used when the machine is not loaded with other work; the task is never a detached venue job floating without its owning thread, and the same holds for the post-2001 harvest capture. No SEC fetch runs from the Muse VM under any route; this task exists because EFTS cannot substitute for it.
 
 ## Why
 
@@ -36,7 +36,7 @@ The panel's user label required ≥20 derivative hits under a disclosure regime 
 - Fixture mining over this set measures whole-document and notes vocabulary; era lanes derive their section expectations from this era's fixtures, never imported from the table/prose eras.
 - Gold-set seeding from these fixtures completes the core from a whole-document read, per the whole-document rule — which is what the rule was designed for.
 
-## Job shape
+## Task shape (lane 02)
 
 1. Target list: the ~500-filing seed sample drawn from panel CIK × fiscal year (1996–1999 core, 2000 only where EFTS cannot reach the filing); resolve each to its 10-K family filing from the filing catalog (accession, primary document).
 2. Acquire the primary documents (10-K, 10-K405; amendments out of scope) from SEC archives on the venue; store in the same fixture shape as the existing store (body blobs + case metadata: cik, accession, form, filing date, fiscal year) so the mining and adjudication tooling reads both stores identically.
