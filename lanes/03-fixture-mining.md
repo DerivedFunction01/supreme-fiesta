@@ -37,9 +37,10 @@ Pointer-only: commission, operative rules, binding inputs, records of record, ow
 
 ## Records of record
 
-- **Mining passes** — `mining/full-1000.md` (+ `mining/full-1000.json`, `mining/verbs-1000.json`, `mining/glue-1000.json`), `mining/query-shapes.md` (deliverable for lane 02), `mining/pre2001-pass1.md` (+ `mining/pre2001-pass1.json`, `mining/verbs-pre2001.json`, `mining/glue-pre2001.json`); scripts `mining/mine_full.py`, `mining/mine_pre2001.py`.
+- **Mining passes** — `mining/full-1000.md` (+ `mining/full-1000.json`, `mining/verbs-1000.json`, `mining/glue-1000.json`), `mining/query-shapes.md` (deliverable for lane 02), `mining/pre2001-pass1.md` (+ `mining/pre2001-pass1.json`, `mining/verbs-pre2001.json`, `mining/glue-pre2001.json`), `mining/pre2001-pass2.md` (chain-head stability re-run over the corrected store); scripts `mining/mine_full.py`, `mining/mine_pre2001.py`.
+- **Direction pairing** — `mining/direction-pairing-pass1.md` (+ `mining/direction-pairing.json`, script `mining/direction_pairing.py`).
 - **Extraction bake-off** — plan of record `mining/extraction-bakeoff-plan.md`; pass 1 `mining/kmeans-pass1.md` (+ `mining/kmeans-pass1.json`, script `mining/kmeans_extract.py`); pass 2 `mining/bakeoff-pass2.md` (+ `mining/bakeoff-pass2.json`, script `mining/bakeoff_pass2.py`); **the bake-off table lives in `mining/bakeoff-pass2.md`**.
-- **The pipeline** — `mining/extraction_pipeline.py` (one entry: census activation, ingestion, all instruments behind the common candidate form, window sweep, firing-matrix legs, tagging-corpus stage, reconciliation line).
+- **The pipeline** — `mining/extraction_pipeline.py` (one entry: census activation, ingestion, all instruments behind the common candidate form, window sweep, firing-matrix legs, tagging-corpus stage, reconciliation line, manner-of-use dimension from the register's features JSON); optimization record `mining/pipeline-optimization.md` (+ `mining/proof-result.json`, `mining/proof-before.json`, `mining/proof-after.json`, harness `mining/opt_proof_harness.py`).
 - **Non-use basis** — `pricing/nonuse-pass4.md`; its data `pricing/nonuse-mlbasis-data.json` (refreshed by lane 11's scripts `pricing/nonuse_mlbasis.py`, `pricing/nonuse_ngram_probe.py`).
 - **Self-reference tracked list** — `register/SELF-REFERENCE.md`. **acct-cik inventory** — `harvest/acct-cik-inventory-2026-11-29.md` (refreshed editions supersede). **Register census** — `register/knowns.csv`, `register/counts.csv`. **Reconciled programme state** — `RECONCILIATION.md`.
 
