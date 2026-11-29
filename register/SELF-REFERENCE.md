@@ -51,3 +51,14 @@ reconciliation line** — the inventory date checked, and the gaps found
 or none — for its own lists and vocabulary. A lane's reconciliation
 line is part of its pass record; a stale line (passes landing without
 one) is visible from this register's seat and is named when seen.
+
+**Form of the look (owner direction, 2026-11-29).** The first pass is
+**scoping**: each lane names which set of acct-cik modules or files will
+become relevant to its work, recorded in its lane file. The look is
+then **due every hour** against that scoped set, and it is **actuated
+upon** — gaps the hourly scripted check finds land in the growth queues
+as entries to be worked (closed by specimen or by the priced exposure
+check, as the rule stands), **with the owning lane named** on each
+entry. The queue's hourly intake is part of this accounting: an entry
+that sits unworked is visible the same way a stale reconciliation line
+is, and is named the same way.
