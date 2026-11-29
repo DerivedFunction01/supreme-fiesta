@@ -700,6 +700,18 @@ def extended_feature_sets(basis_name, basis, firing, ranking,
                 s.add(f"ph:{ph}")
         for f in unit_form_set(u, cache):
             s.add(f"sf:{f}")
+        # Manner-of-use dimension (register FEATURES.md; owner
+        # ruling 2026-11-29): categorical features over the
+        # filing's derivative complex, values from lane 13's
+        # reads (load_units carries them on the unit). Features
+        # in combination only — never a spotter, never priced
+        # alone; the unstated values are the family's third
+        # values, not absences.
+        manner = u.get("manner") or {}
+        s.add("manner:trading="
+              + (manner.get("trading_statement") or "silent"))
+        s.add("manner:designation="
+              + (manner.get("designation") or "not_stated"))
         if counts[i].get(cls, 0) == 0:
             s.add(f"abs:{cls}")
         for gram in frame_ngrams.get(cls, []):
