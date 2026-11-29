@@ -1,0 +1,44 @@
+[
+ {
+  "accession": "0000018540-00-000032",
+  "cik": "18540",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Financial commodity contracts were held at December 31, 1999: 'Based on year-end contractual commitments, CSW's natural gas futures and swap contracts and electricity forward contracts that are sensitive to changes in commodity prices include fair value of assets of $157,260 and fair value of liabilities of $396,440. These swap and future contracts hedge their related commodity price exposure for 2000.' MD&A: 'CSW has purchased natural gas swaps and futures contracts. These arrangements cover estimated natural gas deliveries beginning in January 2000 and continuing for the remainder of 2000.' SEEBOARD also held electricity contracts for differences at year end: 'At December 31, 1999, the gross value of such contracts for differences was approximately 83% of the expected power purchases for 2000.' Note 7's statement that during 1999 and 1998 CSW 'did not utilize any contracts for commodities that would be classified as a financial instrument under generally accepted accounting principles, since physical delivery of natural gas and electricity may, and most frequently does, occur pursuant to these contracts' covers the physical-delivery forward book (NPNS-type); the ACTIVE_YE ground is the futures, swaps and contracts for differences attested outstanding at year end, not the physical forwards.",
+    "location": "Item 7 MD&A - Risk Management; Item 8 Note 7 - Financial Instruments (Commodity Contracts); whole filing swept",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-protection position appears anywhere in the filing. The only credit-risk language is counterparty exposure on the filer's own hedge contracts - Note 1: 'CSW believes its credit risk in these contracts is negligible' - and letters of credit and guarantees provided on behalf of CSW Energy and CSW International projects; neither is a credit-risk derivative position of the filer.",
+    "location": "Item 8 Note 1 - Summary of Significant Accounting Policies (Risk Management); whole filing swept",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "CSW International held a purchased put option over its Vale (Brazilian electric distribution company) shares at December 31, 1999, stated in the present tense with the arrangement operative at year end: 'CSW International has a put option, which, if exercised, requires Vale to purchase CSW International shares at a minimum price equal to the U.S. dollar equivalent of the purchase price for Vale. As a result of the put option arrangement, CSW International's investment carrying amount will not be reduced below the put option value unless there is deemed to be a permanent impairment.' A second equity-linked holding is also attested: 'CSW International also extended $100 million of debt convertible into equity in Vale in 1998. In December 1999, CSW International converted $69 million of that $100 million into equity... CSW International anticipates converting the remaining debt to equity over the next two years.' Instruments CSW issues on its own stock (the stockholders Rights Plan, SARs and LTIP stock options) are excluded as issuer instruments, not the filer's positions.",
+    "location": "Item 7 MD&A - Diversified Electric, CSW International; Item 8 Note 18 - South American Investments; whole filing swept",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "'At December 31, 1999, CSW had positions in two cross currency swap contracts.' The Note 7 table shows the two contracts maturing August 1, 2001 and August 1, 2006, each with $200 million expected cash inflows at maturity; 'CSW's position in these cross currency swaps represented an unrealized loss of $41.8 million at December 31, 1999. This unrealized loss is offset by unrealized gains related to the underlying transactions being hedged. CSW expects to hold these contracts to maturity.' Note 1 frames the tools as currency management: 'CSW has utilized certain risk management tools, including cross currency swaps, foreign currency futures and foreign currency options, to manage adverse changes in exchange rates and to facilitate financing transactions resulting from CSW's acquisition of SEEBOARD.' No dedesignation event is disclosed; the contracts are accounted for as hedges with gains and losses recognized at settlement.",
+    "location": "Item 7 MD&A - Risk Management; Item 8 Note 7 - Financial Instruments (Cross-currency swaps); Item 8 Note 1 (Risk Management); whole filing swept",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate swap, cap, collar or other interest-rate derivative is attested anywhere in the filing; the only swap contracts held at December 31, 1999 are the two cross currency swaps, which the filing presents solely as currency-risk tools for the SEEBOARD acquisition financing (Note 1: tools used 'to manage adverse changes in exchange rates and to facilitate financing transactions resulting from CSW's acquisition of SEEBOARD'). Judgment call, named: a cross currency swap also exchanges interest payment streams in the two currencies, so an ir attribution by decomposition of the same contracts is available to another reader; this deposit follows the filing's own framing and does not count one contract into two classes, so ir rests on whole-filing absence of any interest-rate contract. CORRECTION (lane 13, 2026-11-29): state corrected INACTIVE -> ACTIVE_YE under R-B1. The two contracts are named cross currency swaps, and a named CCIRS grounds both fx and ir by construction \u2014 the classes are risk classes, and one contract carrying two risks is the register's standing form (18540 FY1998's rows carry the same book ir+fx with the ccirs payload on both; 16732 and 2969 likewise). R-B1 v2's carve-out requires an EXPRESS no-interest-rate statement, and the deposit's own search attests none exists; the filing's exchange-rate framing is not that statement. Lane 11's decomposition objection is preserved verbatim above and answered by the rule: not counting one contract into two classes would dissolve the CCIRS form entire. An express no-interest-exchange statement in the document, if one can be named, reprices this correction under the v2 carve-out.",
+    "location": "Item 8 Note 1 - Summary of Significant Accounting Policies (Risk Management); Item 8 Note 7 - Financial Instruments; whole filing swept",
+    "state": "ACTIVE_YE",
+    "ccirs": "two cross currency swaps at December 31, 1999 (USD/GBP, $200M maturing Aug 2001 and $200M maturing Aug 2006, SEEBOARD acquisition financing) \u2014 named CCIRS under R-B1, grounding ir and fx"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1999",
+  "reader": "lane11",
+  "source": "Lane 13 widened seen47 pool (verification wave blind packets), packet at scratch/stream/seen47/packets-partial/18540_1999/packet.txt; claimed via reg.py claim before reading; blind whole read of the packet (combined CSW Form 10-K, accession 0000018540-00-000032) | correction-lane13: ir INACTIVE -> ACTIVE_YE under R-B1 (named CCIRS double-grounding; no express no-rate statement); reader's other classes and evidence preserved verbatim",
+  "supersede": true
+ }
+]
