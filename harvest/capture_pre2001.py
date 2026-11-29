@@ -129,7 +129,7 @@ def all_filings(cik, fy):
             )
 
 
-def resolve(cik, fy):
+def resolve(cik, fy, claimed):
     lo = date(fy, 6, 1)
     hi = date(fy + 1, 5, 31)
     in_window, widened = [], []
@@ -148,6 +148,11 @@ def resolve(cik, fy):
         in_window.sort()
         fdate, acc, form, rdate, pdoc = in_window[0]
         return acc, form, fdate, rdate, pdoc, ""
+    # Widened fallback may not claim an accession an in-window row
+    # already holds (FYE-transition overlap: one filing legitimately
+    # in-window for FY, grabbed widened for FY+1 — the FY+1 row then
+    # records the absence instead of duplicating the body).
+    widened = [w for w in widened if w[1] not in claimed]
     if widened:
         widened.sort()
         fdate, acc, form, rdate, pdoc = widened[0]
@@ -284,6 +289,8 @@ def main():
         con.close()
         log(f"restored {n} bodies from re-uploaded store")
     done = 0
+    claimed = {r["accession"] for r in rows.values()
+               if r.get("status") == "captured" and r.get("accession")}
     for t in targets:
         cik, fy = int(t["cik"]), int(t["fiscal_year"])
         key = (cik, fy)
@@ -292,7 +299,7 @@ def main():
             continue
         row = {f: t.get(f, "") for f in FIELDS}
         try:
-            acc, form, fdate, rdate, pdoc, note = resolve(cik, fy)
+            acc, form, fdate, rdate, pdoc, note = resolve(cik, fy, claimed)
         except Exception as exc:
             row.update(status="failed", reason=f"resolve: {type(exc).__name__}: {exc}")
             rows[key] = row
@@ -323,6 +330,7 @@ def main():
             save_manifest(rows)
             log(f"{cik} FY{fy}: FAILED envelope unverified ({acc})")
             continue
+        claimed.add(acc)
         sha = hashlib.sha256(raw).hexdigest()
         (bodies / f"{sha}.txt").write_bytes(raw)
         prim = primary_of(head) or pdoc or ""
