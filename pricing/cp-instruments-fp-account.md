@@ -1,0 +1,81 @@
+# CP false-positive account — the "instruments" suffix (lane 06)
+
+CP side of the owner's theory test ("instruments" as a suffix
+ties to derivatives except in commodities and equity, where
+false positives live). Lane 03 runs the priced cross-class test;
+this is the CP exception account it reads. Script
+`pricing/cp_instruments.py`; run
+`derivative-cp-instruments-20261129-20261129T171529Z`, MSI,
+exit 0; data `pricing/cp-instruments-results.json`. Basis: the
+213 register CP accessions with packed bodies (36 register rows
+grown since the pack have no body and stand outside this
+account, named in the data file).
+
+## The CP verdict on the theory: confirmed, and stronger than pooled
+
+In CP the suffix does not tie to a position — not even with the
+derivative prefix:
+
+| form | df | precision | recall | tp | fp |
+|---|---|---|---|---|---|
+| financial instruments | 201 | .299 | .968 | 60 | 141 |
+| derivative instruments | 120 | .333 | .645 | 40 | 80 |
+| debt instruments | 72 | .250 | .290 | 18 | 54 |
+| hedging instruments | 46 | .391 | .290 | 18 | 28 |
+| equity instruments | 34 | .147 | .081 | 5 | 29 |
+
+`derivative instruments` fires in **80 INACTIVE filings**
+against 40 ACTIVE ones, spread across every era (pre-2001 16,
+FAS 133 20, FAS 161 15, offsetting 13, ASU 16) — the failure is
+not an era accident. No instruments-suffixed form is CP
+evidence in any combination this lane would carry; the forms
+enter the CP account as exceptions, priced, not as pooled
+error.
+
+## The FP shapes (426 firing contexts over 107 INACTIVE filings)
+
+Named from the contexts, in mass order:
+
+1. **Neighbour-class policy description.** The filer uses IR
+   or FX derivatives and describes them generically —
+   "currency hedges and interest rate swaps to hedge known
+   market exposures; terms of derivative instruments are
+   structured to match the terms of the risk…" — the largest
+   shape. The instruments form is class-blind prose over
+   another class's position.
+2. **Standards title and adoption prose (~17%).** SFAS 133 is
+   literally titled "Accounting for Derivative Instruments
+   and Hedging Activities"; every adoption note and policy
+   summary quotes it, position or none.
+3. **Express non-use statements (~12%).** "The Company does
+   not hold or issue derivative financial instruments for
+   trading purposes" — the form inside a negation, the
+   Bonanza shape in instruments dress.
+4. **Fair-value-of-financial-instruments boilerplate.**
+   The SFAS 107/159 disclosure every filer prints; this is
+   the whole of the `financial instruments` mass (df 201 of
+   213, P .299).
+5. **Neighbour-class instruments proper (~3%).** Mortgage
+   rate-lock commitments and loans held for sale described as
+   derivative financial instruments in CP-inactive filings —
+   type specimen 0000799292-05-000016 (FY2004, 12 occurrences).
+6. **Debt-instrument and embedded-derivative review prose;
+   equity/issuer instruments (~1% each).** Financing
+   instruments and the review of their terms, not positions.
+
+Named heavy FP specimens for lane 03's pass: 0000799292-05-
+000016 FY2004 (12 occurrences, shape 5), 0000897723-11-000023
+FY2011 (8), 0000720005-07-000143 FY2007 (7), 0000042888-03-
+000007 FY2002 (5; shapes 1–3 in one filing).
+
+## What this prices into
+
+The CP tree carries no instruments-suffixed leaf, and this
+account is the priced reason: any future instruments form
+proposed for CP enters against these exceptions explicitly.
+The account prices into this lane's next pass report (the
+repack-and-reprice) as part of the frame/stem FP stages.
+
+**Reconciliation line (standing form):** lane 02's acct-cik
+module-list inventory re-checked, first edition dated
+2026-11-29 (unchanged). Gaps found: none new.
