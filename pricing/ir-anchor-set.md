@@ -62,6 +62,58 @@ composition satisfies the generic-instruments-require-context rule
 by construction: no bare instrument token is drawn without its
 anchor context.
 
+## Extension — the prefixed usage-verb family (SPEC §7 amendment, 0425471)
+
+Joinable form: `pricing/ir-anchor-set-verbs.csv` (16 rows; built
+by `pricing/build_ir_anchor_verbs.py` from the venue scan
+`pricing/ir_verbs.py`, run deriv-ir-verbs-20261129T214009Z;
+ir-verbs-data.json sha256 15dbe342…e0649f). Under the amendment an
+anchor phrase carries a prefix word that blocks negation: the
+anchor side recalls the positive verbs of usage in their
+first-person forms over the self-reference subjects — **we / the
+Company / the registrant / the partnership / the Bank / the Fund**
+— and a phrase enters this set only with its prefix attached, so
+a negated statement cannot match the positive form. The family
+below was generated with subject-verb agreement over those
+subjects (we use / the Company uses / we have entered into / the
+Company has entered into, and kin) and priced on the fixture
+population: a form fires where its contiguous prefixed phrase
+stands within 35 tokens of an IR instrument token. That NEAR-35
+composition is this family's priced width; NEAR 20 enters
+undesignated and gets both widths counted, per the standing
+derivation. The notional and fair-value anchors above stand as
+priced and are untouched by this extension.
+
+Family spotting (fixture basis; panel join 196; register join at
+scan time 170 — 56 ACTIVE / 101 INACTIVE / 4 EXITED / 9
+UNRESOLVED, the register having grown past pass 3's join):
+
+- **Family union: 276 docs, panel P .851 / R .733; register
+  44/56 ACTIVE, 18/101 INACTIVE, 3/4 EXITED fired.** Occurrence
+  anywhere without the NEAR composition fires on 927 docs at
+  panel P .439 and is not an anchor form — the prefix alone does
+  not anchor; the prefix in NEAR composition does.
+- Strongest members: **entered into** (past; 193 docs, P .962 /
+  R .581, register 32 ACTIVE and 3 of the 4 EXITED joins — the
+  family's EXITED carrier), **use** (99, .833/.291), **enter
+  into** (81, .885/.267), **have/has entered into** (67, panel
+  P 1.000, fp 0), **utilize** (45, .750/.105).
+- Priced and weak, named so the draw does not lean on them:
+  **maintain** (.400 near instruments — policy-flavoured),
+  **engage in** (P 0.0 near instruments — generic
+  hedging-activity language), **employ/employed** (attested in
+  register evidence, negligible near instruments).
+- Register-evidence attestation, independent of the scan: 12
+  prefixed forms appear in the IR register's own evidence text
+  (34 mentions), including "the company enters into", "we
+  entered into", "the company has entered into", "the company
+  holds", "the company uses", "we use".
+
+In draw composition these phrases take the anchor side exactly as
+the priced anchors do — instrument phrase NEAR prefixed verb
+phrase — and the prefix requirement binds them in that position:
+no bare verb anchors a draw.
+
 ## Standing caveats for the builder
 
 - Existing EFTS leaves cover the plain-swap compositions
