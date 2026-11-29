@@ -125,3 +125,31 @@ WRITTEN OFF 1 (c04l …T143758Z, standing from e57cc173).
   Standing consequence, already in force: no further lane-02 fires
   ride calm until its state changes; the c-ranges complete in local
   tranche form.
+
+## Supplement 3 (2026-11-29 ~17:25 EST) — exotic and tail counts closed, c26l fired, NEAR supply complete
+
+- **Exotic counts MERGED** (exotic-l complete 21:23:25Z; readback
+  …T214314Z sha-verified): 18 leaves, 1,350 cells, sum 70,418 into
+  the master (commit d28f66b) — 285 leaves, 22,206 cells.
+- **Tail counts VERIFIED, no merge owed.** tail-l completed
+  21:40:56Z; its readback (…T222240Z, sha-verified, 44 leaves) is
+  byte-identical to the counts already standing in the master for
+  every one of the 44 leaves — the tail family was merged by the
+  earlier route, and this readback is its verification, not a
+  second merge. With tlock's identical verification (Supplement 2),
+  the counts phase of the merged table is closed: every leaf in
+  the 285-leaf master carries counts.
+- **c26l FIRED** in the slot tail-l freed:
+  derivative-efts-hits-c26l-20261129T222005Z, local-hp, running,
+  caller derivative-user:lane-02, heartbeat declaration in its
+  manifest. Running set: c25l, c24l, c27l, c26l (cap 4). c22l is
+  the last tranche in the chain and fires on the next free slot.
+- **NEAR supply complete.** Lane 05's FX prefix extension landed
+  (58621b0: 131 CSV rows; fxstmt tier NEAR20 P .875 post-2001,
+  we + enter-into P 1.0; era-bound, pre-2001 FX leaves ride the
+  notional/fair-value anchors) — the substitution note falls away
+  and all five classes build on landed prefixed families. The
+  class lanes have built the NEAR vocabulary into build_leaves.py
+  (battery 433 leaves; the nd/ndv families stand at provenance
+  (a)); lane 02's remaining NEAR act is the counts-first fire over
+  that vocabulary behind c22l, hits after the counts report.
