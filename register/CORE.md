@@ -19,6 +19,8 @@ Core fields (all mandatory):
 
 Feature payload: namespaced keys (lane.*), tri-state (found / found-absent / not-assessed-by-absence), registered in register/FEATURES.md before use.
 
+**Seeding (owner ruling, 2026-11-29).** Campbell seeding is not used. acct-cik's generator holds the full seeding to test for, and is the seeding source of record (named with its form in `harvest/acct-cik-inventory-2026-11-29.md`, "Seeding source of record"). Campbell's Appendix 1 list is a reference artifact — it documents the oracle's construction — and is never a seed source for candidates, leaves, or draws at this register; the panel remains the comparison reading in `panel_reading` and nothing more. Any register or queue entry found citing the Campbell list as a source of forms is re-pointed to the generator's output.
+
 ## Hit counts — the register carries the oracle rule's raw material (owner, 2026-11-28)
 
 Every adjudicated filing also deposits **hit counts** in `register/counts.csv` (one row per filing): total derivative/hedging word hits, per-class hit counts (battery terms for ir/fx/cp/cr/eq), and an n-gram count map (JSON: candidate phrases and stems → occurrences) — all counted over the filing's text as read, at adjudication time. Counting is capture-shaped compute and runs **venue-side only** (lanes/13-gold-register.md, execution venue). Provenance of record: the first ten counts rows (the batch-6 completion backfill, commit `d449130`) were computed in the local form before that cure — the counts are deterministic over held text, so the values stand; every counts row after them is venue-computed. The counts exist so the register can *test the counting rules it is compared against*, instead of merely disagreeing with them:
