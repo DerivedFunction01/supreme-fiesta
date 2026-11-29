@@ -708,6 +708,83 @@ def extended_feature_sets(basis_name, basis, firing, ranking,
     return sets
 
 
+CLASS_SUBJECT_TOKENS = {
+    "ir": {"interest", "rate", "rates"},
+    "fx": {"currency", "currencies", "exchange", "foreign"},
+    "cp": {"commodity", "commodities", "gas", "oil", "petroleum",
+           "agricultural", "energy", "metal", "metals"},
+    "cr": {"credit"},
+    "eq": {"equity", "stock", "share", "shares"},
+}
+
+
+def annotate_generic_context(result):
+    """Owner rule (2026-11-29): a generic instrument term with no
+    class prefix prices only in combination with class context,
+    never as a standalone class signal. Single-phrase candidates
+    whose phrase carries no class-subject token are generic-form:
+    their record must carry the combination they were priced in —
+    the surviving combinations on the same basis (leaf rules, tree
+    paths, combination-plus rules) that contain the phrase itself
+    or a class leaf of the basis's class. A generic candidate with
+    no such combination is marked incomplete, not standalone.
+    Applied to the assembled output; leg internals are untouched.
+    """
+    combos_by_basis = {}
+    for section in ("combinations", "combination_plus"):
+        for bname, res in (result.get(section) or {}).items():
+            if not isinstance(res, dict):
+                continue
+            combos = combos_by_basis.setdefault(bname, [])
+            for rule in res.get("assoc_rules", []):
+                if rule.get("survives"):
+                    price = rule.get("price") or {}
+                    combos.append({
+                        "items": rule.get("leaves") or rule.get("features"),
+                        "precision": price.get("precision"),
+                        "fires": price.get("firings"),
+                        "source": section})
+            for path in res.get("tree_paths", []):
+                if path.get("survives"):
+                    price = path.get("price") or {}
+                    combos.append({
+                        "items": [c.get("leaf") or c.get("feature")
+                                  for c in path["conditions"]],
+                        "precision": price.get("precision"),
+                        "fires": price.get("firings"),
+                        "source": section})
+
+    def annotate(cand, bname, phrase):
+        cls = bname.split("-")[1] if "-" in bname else None
+        subjects = CLASS_SUBJECT_TOKENS.get(cls, set())
+        toks = set(phrase.split())
+        generic = not (toks & subjects)
+        cand["generic_form"] = generic
+        if not generic:
+            cand["context_required"] = False
+            cand["complete"] = True
+            return
+        cand["context_required"] = True
+        ctx = []
+        for combo in combos_by_basis.get(bname, []):
+            items = combo["items"]
+            if f"ph:{phrase}" in items or \
+                    any(str(it).startswith(f"{cls}.") for it in items):
+                ctx.append(combo)
+        cand["priced_in_combination"] = ctx[:5]
+        cand["complete"] = bool(ctx)
+
+    for bname, res in (result.get("ranking") or {}).items():
+        for mres in res["methods"].values():
+            for cand in mres["candidates"]:
+                annotate(cand, bname, cand["term"])
+    for entry in result.get("pass1_candidate_prices") or []:
+        for bname, price in entry.get("prices", {}).items():
+            if isinstance(price, dict):
+                annotate(price, bname, entry["phrase"])
+    return result
+
+
 def longitudinal_exited_readout(all_units, longit):
     """Specimen readout against lane 11's priced EXITED boundary:
     class-scoped conjunctions of longitudinal features, priced toward
@@ -1033,6 +1110,7 @@ def main():
         result["hit_legs"] = hit_legs(args.hits_glob, args.knowns)
         mark("hit_legs", t0)
 
+    result = annotate_generic_context(result)
     result["walls_s"] = walls
     result["walls_mem_mb"] = walls_mem
     Path(args.out_json).write_text(json.dumps(result, indent=1))
