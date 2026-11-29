@@ -62,3 +62,12 @@ side only: whether a countable/harvestable pool exists, and its state.
 - **Treasury locks — routed to its exposure check first**, as this
   account recommended; no commission at this seat until the check
   returns.
+
+**Reading (coordinator, 2026-11-29)**: the 19 PnL/AOCI signature leaves
+stand as **R-D2 v2's counted translation** — the population-side form of
+lane 13's stage-priced rule — not a separate spotting pool; the leaves
+carry the rule's provenance ((c), R-D2 v2 named, in
+harvest/leaf-provenance.json). If their prices show the signature
+spotting beyond the rule's claimed scope, the excess routes back
+through the decision tree as a family candidate with its own pass
+record.
