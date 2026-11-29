@@ -83,3 +83,33 @@ a cpu twin (c22-calm) under the migration; the opal record stands as
 the stranded evidence. Clone-verify on calm completed in the same
 window (…T193952Z, CLONE VERIFY OK) — calm's repo transport is
 verified like the other classes.
+
+## Supplement 3 (2026-11-29 ~15:12 EST) — sweep re-actuation dispositions
+
+Four records dispositioned on direct venue-side reads:
+
+- **c22 (opal, …T180305Z) — STRANDED** (Supplement 2). Its range
+  re-drives as c22-calm on calm-tower-81 (fired; registration in the
+  runner's records). The opal record stands as the stranded evidence.
+- **counts-tail (opal, …T182410Z) — STRANDED.** Evidence frozen at
+  18:24:10Z through two resumes and a direct poll; nothing collected
+  session-side. Its counts re-drive in local tranche form
+  (derivative-efts-counts-tail-l, running on local-main …T201017Z,
+  heartbeat declared) — the counts land from the run dir on
+  completion and merge in the ordinary form.
+- **c24-calm (calm, …T185556Z) — launch-window casualty, re-resumed.**
+  The runner seat's read: its uploads were partial in calm's
+  kernel-saturation window and the resume re-sends; re-resumed in
+  this movement with the kernel free. If its evidence stays frozen,
+  its range follows the local tranche form like c21's.
+- **exotic-calm (calm, …T185129Z) — FAILED after launching.** Its
+  resume did launch (evidence advanced to 19:37:39Z) and the run
+  then failed exit 1 with no collected wrap log — the failure's
+  session-side detail is not reachable from the records, stated as
+  that limit. Its counts (18 leaves) re-drive in local form
+  (derivative-efts-counts-exotic-l, staged) firing when a local EFTS
+  slot frees — the locals stand at five EFTS clients against the
+  named cap of four with tail-l's fire, so no sixth fire rides until
+  one completes.
+- c23 (opal) is NOT stranded: evidence 20:07:22Z, counts.json and
+  progress collected — progressing under its pre-cure resume.
