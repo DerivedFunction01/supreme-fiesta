@@ -126,3 +126,22 @@ on the records. Their ranges re-drive FRESH on calm-tower-81 (the
 session runs c27-calm and c24-calm fine post-saturation; the fresh
 manifests carry the heartbeat declaration). c27-calm runs; tlock-calm
 counts are in flight on calm; tail counts re-drive runs on local-main.
+
+## Supplement 5 (2026-11-29 ~15:45 EST) — the calm launch-lost class
+
+c22-calm (…T195805Z) and counts-tlock-calm (…T200431Z) read the same
+way as c25/c26-calm: evidence frozen at launch, nothing collected.
+Four of the calm wave's launches died in or after the session's
+saturation window while others took (plant, clone-verify, c24's
+second resume, c27) — the class is concurrent-launch loss on the
+session, not payload or venue death: launches fired while other
+launches were in flight queued past their bound. Cure at this seat:
+calm launches fire SERIALLY — one launch in flight, verified
+advancing from its record before the next fires. Dispositions:
+c22-calm and tlock-calm STRANDED at their records, terminalization
+requested with the pair already in flight (c25/c26-calm); their
+ranges re-drive in the serial form — tlock counts (2 leaves) and the
+c22 range behind the c25/c26 fresh fires, one at a time. The tlock
+counts report owed to lane 13 rides whichever of the serial fires
+lands them; the local exotic-l form is the standing fallback if the
+serial form also fails.
