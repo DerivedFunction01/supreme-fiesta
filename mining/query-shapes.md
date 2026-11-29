@@ -1,5 +1,16 @@
 # Derived EFTS query shapes — lane 03 deliverable for lane 02's harvest
 
+**Live-home pointer (duplication-census candidate 4, consolidated
+2026-11-29).** The battery (`harvest/` leaf battery, built by
+`build_leaves.py`) was built from these shapes and is the shapes'
+**live definitional home**: where a shape stands in the battery, the
+battery's leaf is the definition of record and this file is its
+provenance — the mining evidence the leaf was earned from. New or
+changed definitions land in the battery; this file records why a
+shape was proposed and what the corpus priced it at. The 21
+battery↔shapes duplicate clusters the census counted close on this
+pointer: one home, cited from the other side.
+
 Every shape below is traced to a mined distribution in
 `mining/full-1000.json` / `verbs-1000.json` / `glue-1000.json`
 (1,000 held 10-K bodies, venue runs of record in `mining/full-1000.md`)
