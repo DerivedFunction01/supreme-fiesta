@@ -6,6 +6,7 @@ Core fields (all mandatory):
 - cik, fiscal_year, risk_class (one row per class; a source look completes one row per class for the filing)
 - state (ACTIVE_YE / INACTIVE / EXITED_YE / UNRESOLVED+reason) and dedesignated flag
 - accession, document, location_in_filing (section/note + textual locator)
+- evidence_document: which document of the filing's set carried the evidence this row rests on — `primary` or `ex13`. **Per row, default `primary`**; a row whose state was read from the exhibit carries `ex13`, so the register can price how much of the gold set (and later, of the classification) rests on exhibit-carried evidence.
 - panel_reading (user/fx/ir/cp flags or blank), tree_reading (tier + pass that decided, or "not run")
 - resolving_lane, resolver, resolution_date
 - supersedes (register id of the entry this replaces, or null)
