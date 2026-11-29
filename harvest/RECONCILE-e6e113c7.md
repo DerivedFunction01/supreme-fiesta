@@ -70,3 +70,13 @@ Note on c12-c15: hits.jsonl carries bytes (0.59-1.38 MB) with zero checkpointed 
 - derivative-wafed-ex13-20261129T125827Z (job derivative-wafed-ex13, manifest leg stuck, record state polling): no collectable output; re-drive on the replacement/healthy session.
 
 Count check: 13 collected + 1 partial + 42 not collectable = 56 of 56 manifest entries. The manifest as read carries 56 entries (51 distinct jobs; the five fy re-drive pairs doubled), one more than the 55 in the coordinator's classing — the per-run lines above are the full manifest set, so the difference is in the classing count, not in coverage.
+
+## Addendum — late completions found on the run records after the wedge sample (2026-11-29 ~14:41Z)
+
+Three runs classed not-collectable from the wedge sample read terminal-complete/failed on their records with outputs pulled; collected in this movement:
+
+- derivative-wintrust-ex13-20261129T133146Z: COMPLETE. EX-13.1 c93095exv13w1.htm (1,467,826 B, sha256 4072b684…) landed at store/ex13/1015328-fy2004/ with capture note harvest/wintrust-ex13-capture.md. Discharged.
+- derivative-verizon-ex13-20261129T125827Z: COMPLETE. EX-13 dex13.htm (1,523,845 B, sha256 c7d7bf22…) landed at store/ex13/732712-fy2005/ with capture note harvest/verizon-ex13-capture.md. Discharged.
+- derivative-efts-hits-c10-20261129T123906Z: FAILED terminal (efts-result {ok: false, returncode: 1}, 0 checkpointed cells, 0 hits) — joins the collected terminal failures in scratch/efts-hits-collected/; its range re-drives in the local fan-out (c10l).
+
+Revised classes: collected 16 (13 + c10 + wintrust + verizon), partial 1, not-collectable 39.
