@@ -1,6 +1,6 @@
 # Derivative-user front side — strategy spec and plan
 
-Status: draft for adoption. No NLP/extraction task begins before this spec is adopted.
+Status: ADOPTED 2026-11-28 (owner: "Can begin"). No NLP/extraction task begins before the §6 sequence reaches it.
 Home and standing: this programme lives in **its own repo** (`derivative-user-lifecycle`), separate from edgar-sec. It is scratch work in the deliberate sense: edgar-sec is its supplier (catalog, fixtures, document flow), not its home, and nothing here is built inside edgar. What — if anything — eventually belongs in edgar (a family, an evidence shape, a harvest mechanism) is decided later, by what this repo's priced results prove out; promotion into edgar is a separate, evidenced decision, never an assumption the scratch work starts from.
 Companions: DISAMBIGUATION-PLAN.md (loose set, anchors, oracles, the ≥20 approximation); QUERY-TREE-PLAN.md (the boolean AND/OR/NOT/NEAR tree, evaluated in passes, that turns the hit store into users — including the tiered fallback: where year-end anchoring cannot be priced, an era ships the Campbell boolean, active sometime in the year versus not active).
 Scope decision of record: replicate only the front side of Campbell et al. (2023) — *is a firm using derivatives* — as a lifecycle state per firm-year. No values are extracted yet (no notional/fair-value amounts); tables are evidence of state, not a source of numbers at this stage.
