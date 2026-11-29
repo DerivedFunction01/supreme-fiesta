@@ -69,3 +69,17 @@ sets deterministically), cured payload, and their exports ride the
 next branch once landed. The hp-side sets (hits-b, crypto, new2,
 spec2, c02l) exported whole and are unaffected; spec1 and c03l
 exported whole from MSI.
+
+## Supplement 2 (2026-11-29 ~14:57 EST) — c22/c23 venue-side read
+
+Read directly under the gap-closure sweep's A4 escalation (its
+evidence predated the resumes). c23 (…T180747Z): the resume took —
+last_evidence_at advanced to 2026-11-29T19:55:24Z, collected progress
+21 cells / 74,960 hits; genuinely progressing on opal. c22
+(…T180305Z): STRANDED — resumed flag set, but last_evidence_at frozen
+at 2026-11-29T18:03:05Z and no collected progress; the resume never
+took session-side. Disposition: c22's range moves to calm-tower-81 as
+a cpu twin (c22-calm) under the migration; the opal record stands as
+the stranded evidence. Clone-verify on calm completed in the same
+window (…T193952Z, CLONE VERIFY OK) — calm's repo transport is
+verified like the other classes.
