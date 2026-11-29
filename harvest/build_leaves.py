@@ -241,3 +241,26 @@ if __name__ == "__main__":
     out = Path(__file__).resolve().parent / "leaves.json"
     out.write_text(json.dumps(LEAVES, indent=1))
     print(f"{len(LEAVES)} leaves -> {out}")
+
+# SPEC S7 specific families (owner direction 2026-11-29): currency-specific
+# and commodity-specific term lists - row sources in their own right for the
+# thin-cell draws. Phrase leaves per named currency / commodity.
+for _cur, _cid in [("euro", "euro"), ("Japanese yen", "japanese_yen"),
+                   ("pound sterling", "pound_sterling"),
+                   ("Canadian dollar", "canadian_dollar"),
+                   ("Australian dollar", "australian_dollar"),
+                   ("Swiss franc", "swiss_franc"), ("Mexican peso", "mexican_peso"),
+                   ("Chinese yuan", "chinese_yuan"), ("renminbi", "renminbi"),
+                   ("Brazilian real", "brazilian_real"), ("Korean won", "korean_won"),
+                   ("Indian rupee", "indian_rupee")]:
+    LEAVES.append({"id": f"fx.cur_{_cid}", "class": "fx", "kind": "phrase",
+                   "query": f'"{_cur}"', "source": "spec7-specific", "role": "evidence"})
+for _com, _cid in [("crude oil", "crude_oil"), ("natural gas", "natural_gas"),
+                   ("heating oil", "heating_oil"), ("gasoline", "gasoline"),
+                   ("gold", "gold"), ("silver", "silver"), ("copper", "copper"),
+                   ("aluminum", "aluminum"), ("corn", "corn"), ("wheat", "wheat"),
+                   ("soybeans", "soybeans"), ("cattle", "cattle"),
+                   ("coffee", "coffee"), ("electricity", "electricity"),
+                   ("coal", "coal"), ("propane", "propane")]:
+    LEAVES.append({"id": f"cp.com_{_cid}", "class": "cp", "kind": "phrase",
+                   "query": f'"{_com}"', "source": "spec7-specific", "role": "evidence"})
