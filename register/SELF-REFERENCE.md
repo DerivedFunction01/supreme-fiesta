@@ -42,7 +42,36 @@ exposure check, never by inheriting the module list wholesale**:
 convergence sources the list; the promotion discipline (a form enters
 only with the specimen that priced it) is unchanged.
 
-Growth queue: *(empty — lane 02's reconciliation names the first gaps.)*
+Growth queue — first intake (lane 02's priced self-reference check,
+2026-11-29). The check, against acct-cik's subject inventory
+(`defs/shared_context.py` SUBJECTS): **6 of the 8 tracked forms are
+exposed** — we/us, the Company, the registrant, the partnership
+(+ general/limited partner), the Trust, the Corporation. The
+expectation does not hold in full; the named gaps:
+
+- **the Bank — no subject form anywhere in acct-cik** (banks appear
+  only as counterparty name lists and noise tests). The gap is in the
+  lists, not the filings: over the 487 held bodies the Bank occurs in
+  97 bodies / 935 mentions. Disposition per the rule: the register's
+  Bank entry **stands as carried, grown by specimen** (the participation
+  family's five bank filers) and is never inherited from the module
+  list; the acct-cik-side absence is lane 02's inventory fact.
+  *Owner: lane 02 (inventory side); register side closed by specimen.*
+- **the Fund — no subject form anywhere in acct-cik** (funds appear
+  only as exclusion context). In prose over the 487 bodies: 29 bodies /
+  217 mentions. Same disposition: the register's Fund entry stands as
+  carried, grown by specimen (Dean Witter Cornerstone Fund III).
+  *Owner: lane 02 (inventory side); register side closed by specimen.*
+- **our — partial exposure**: present only inside the optional
+  determiner DET_OPT, not a listed pronoun beside we/us. Open until a
+  specimen or the priced exposure check closes it as a subject form in
+  its own right. *Owner: lane 13, at its next pass.*
+
+Scoping fact carried with the intake: the prose capture the inventory
+reports against is web_data.db (sqlite), **not present in this
+checkout** — the inventory reports its schema and expected shape from
+the code, and its absence stands as lane 02's named gap, bounding what
+the exposure check can price until the capture is present.
 
 **Cadence (standing form, 2026-11-29).** The convergence look is
 **periodic**: every lane re-looks against lane 02's acct-cik module-list
