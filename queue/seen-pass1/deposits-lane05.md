@@ -129,3 +129,69 @@ derivative, hedge, swap, notional, futures, or forward contract in
 Accounting: stratum residue (round 1a); reads 3 cumulative; keepers
 0/15 cumulative; this filing's residue cells (ir/fx/cp) read
 INACTIVE; blind — no stage label consulted.
+
+## Seen47 packets-partial batch (2026-11-29) — claimed via reg.py claim
+
+Pool: `scratch/stream/seen47/packets-partial/` (144 packets, lane 13
+read-pool widening). First six in listed order already claimed by
+lanes 15/6; this batch claimed first-come from the remainder (three
+further attempts hit concurrent-claim lock contention by other
+lanes and were not retried). Five filings, 25 cells, keepers 6.
+
+### 103973 FY2000 — accession 0000103973-01-500024
+
+- cp — ACTIVE_YE. Item 7A: commodity swap and option contracts used
+  against natural gas prices; "The fair value of these contracts as
+  of December 31, 2000 and 1999 was not material" — era-prose
+  year-end position form.
+- ir/fx/cr/eq — INACTIVE (debt FV sensitivity only; foreign =
+  segment sales/taxes; eq = EPS antidilutive equivalents).
+
+### 1050797 FY2010 — accession 0001193125-11-063776 (Columbia Sportswear)
+
+- fx — ACTIVE_YE. Designated CF-hedge currency forwards $86,260K +
+  currency options $4,500K notional and undesignated forwards
+  $179,382K outstanding at Dec 31, 2010, with the YE fair-value
+  table both sides.
+- ir — INACTIVE, explicit non-use ("We do not currently mitigate
+  this risk through the use of interest rate derivatives").
+- cp/cr/eq — INACTIVE (raw-material price prose; warranty prose is
+  the warrant false friend).
+
+### 1055726 FY2002 — accession 0001104659-03-005390
+
+- All five INACTIVE. Explicit non-use for ir and fx in Item 7A;
+  the 135 warrant tokens are the registrant's own issued warrants
+  (special warrants; USF Research Foundation / Gilbert warrants) —
+  issuer side under R-B2/R-D6.
+
+### 105860 FY1998 — accession 0000018540-99-000028 (Central and South West)
+
+- cp — ACTIVE_YE. Commitments table at Dec 31, 1998: swaps
+  6,510,000 MMbtu, forwards purchases 440,000 MWH / sales
+  292,800 MWH with fair values; gas swaps cover 1999 deliveries;
+  SEEBOARD contracts for differences on UK pool electricity.
+- fx — ACTIVE_YE and ir — ACTIVE_YE on the same contracts
+  (R-B1 v2 double-ground): two cross currency swaps held at the
+  end of 1998, $200M each, maturities 2001/2006, market values
+  $220.4M/$236.2M.
+- eq — ACTIVE_YE. CSW International holds a put option requiring
+  Vale to purchase its shares at a minimum of the $80M purchase
+  price — a held put on another firm's shares, in force at YE1998.
+- cr — INACTIVE (ratings/facility prose; zero credit default).
+
+### 1067701 FY2010 — accession 0001193125-11-020326
+
+- cp — ACTIVE_YE. Fixed price diesel swaps outstanding at
+  Dec 31, 2010 covering 1.2M gallons for 2011, designated CF
+  hedges.
+- fx — EXITED_YE. Canadian-dollar forward contracts all settled
+  as of December 31, 2010 ($13M gain in 2010 income); never
+  designated.
+- ir/cr/eq — INACTIVE (no rate contract; counterparty prose in
+  the swaps' cash-flow note; LTIP option tables are issuer-side).
+
+Accounting: stratum seen47 packets-partial (verification-wave
+residue); reads 8 cumulative for this lane's fill-1 rounds;
+keepers 6/25 this batch; blind — no stage label consulted;
+claims recorded in the canonical store before reading.
