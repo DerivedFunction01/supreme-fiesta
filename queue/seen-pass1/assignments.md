@@ -28,7 +28,13 @@ is the cheap cure. **A claim verifies against HEAD**: pull first,
 and the claim's grep runs against the register tip, not the lane's
 local checkout — a claim made on a stale tree is a queue-integrity
 defect of the same class as no claim (coordinator ruling,
-2026-11-29, on lane 14's stale-checkout crossings). Lane 06 takes cp-residue
+2026-11-29, on lane 14's stale-checkout crossings). **The claim
+mechanism is now the register CLI** (`register/reg.py`, landed
+2026-11-29): `reg.py check CIK FY` reads the one store at its
+canonical path, and `reg.py claim CIK FY --lane N` takes the claim
+atomically — first claim wins in the store, and a lane's local
+checkout is no longer in the claim path at all. Deposits still land
+as files; lane 13 enters them through the same CLI. Lane 06 takes cp-residue
 filings first (its conflict pass prices from them); lane 14 takes
 the cr-residue filing; lane 11 takes filings whose residue touches
 its EXITED/non-use forms where any stand.
