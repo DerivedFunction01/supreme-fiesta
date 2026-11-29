@@ -331,6 +331,22 @@ found, both directions:
   inventory carries those modules; named here as an inventory gap for
   lane 02, in both directions as the rule requires.
 
+## Principle of record — derivation is by combination (owner, 2026-11-29)
+
+As in the old tagging system, it takes a combination of features to
+derive the correct answer. This set already works in that form, and the
+principle is recorded here so no later pass un-forms it: the strip rule
+is a combination — the scored-noise share (itself an aggregate over the
+form set × window purity) **×** zero position-anchored windows — and
+**no single form in this set strips anything**. The per-form prices in
+pass 1 stand as inputs to combinations, not as strippers: where the
+report above calls `boil_reg_cftc` and `boil_legal_deriv` "near-pure
+window strippers," that phrase is read under this principle as
+near-pure *window markers* — their force exists only inside the share
+computation. Pass 2's combination pricing (share × anchor widenings ×
+era × per-class stem frames) is the principle's own work, already
+queued in that form.
+
 ## Deposits (gold set, this lane's own hand)
 
 - `register/FEATURES.md`: `boil.forms`, `boil.share`, `boil.residue`
