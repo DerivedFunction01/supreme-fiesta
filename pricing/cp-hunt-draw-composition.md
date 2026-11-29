@@ -27,7 +27,13 @@ derivative/hedging language — the register's priced shapes:
 specific NEAR8 instrument (the pass-2 register form) and the
 battery's NEAR leaves over the same combination
 (`cp.near_deriv_comm`, `cp.near_comm_notional`,
-`cp.near_comm_designated`, `cp.near_comm_contract`). ASU-era
+`cp.near_comm_designated`, `cp.near_comm_contract`). The
+selected form includes **options on specific commodities**
+(agriculture and metals specifics NEAR option, with the
+hedging/derivative anchor — priced P 1.000 on the register
+base in `pricing/cp-options-pricing.md`), with mechanism
+vocabulary (strike prices, exotic structures) as context in
+the combination only, never a spotter. ASU-era
 10-K hit populations from the counts grid: near_deriv_comm
 5,435; near_comm_contract 2,758; near_comm_designated 2,108;
 near_comm_notional 1,406 — the population carries the sizing
