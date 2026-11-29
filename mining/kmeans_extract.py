@@ -92,9 +92,12 @@ def body_text(db_path: str, accession: str, cache: dict) -> str | None:
     return text
 
 
-def span_windows(text: str, half: int = 40) -> list[list[str]]:
+def tokenize(text: str) -> list[str]:
+    return TOKEN_RE.findall(text.lower())
+
+
+def windows_from_toks(toks: list[str], half: int = 40) -> list[list[str]]:
     """Token windows around subject/instrument positions, merged."""
-    toks = TOKEN_RE.findall(text.lower())
     pos = [i for i, t in enumerate(toks)
            if SUBJECT_RE.match(t) or t in INSTR_TOKEN2LEMMA]
     if not pos:
@@ -111,6 +114,10 @@ def span_windows(text: str, half: int = 40) -> list[list[str]]:
             lo, hi = nlo, nhi
     spans.append(toks[lo:hi])
     return spans
+
+
+def span_windows(text: str, half: int = 40) -> list[list[str]]:
+    return windows_from_toks(tokenize(text), half)
 
 
 # ---------------------------------------------------------------------------
@@ -145,6 +152,76 @@ def build_matrix(units, min_df, vocab_cap=6000):
             j = vidx.get(g)
             if j is not None:
                 X[r, j] = (1.0 + math.log(c)) * (math.log((1 + n) / (1 + df[g])) + 1.0)
+    norms = np.linalg.norm(X, axis=1, keepdims=True)
+    norms[norms == 0] = 1.0
+    return X / norms, vocab
+
+
+def _count_shard(units):
+    per_unit = []
+    df = Counter()
+    tot = Counter()
+    for u in units:
+        counts = Counter()
+        for win in u["windows"]:
+            for n in (1, 2, 3):
+                for i in range(len(win) - n + 1):
+                    gram = tuple(win[i:i + n])
+                    if all(w in STOPWORDS for w in gram):
+                        continue
+                    counts[gram] += 1
+        per_unit.append(counts)
+        for g in counts:
+            df[g] += 1
+            tot[g] += counts[g]
+    return per_unit, df, tot
+
+
+def count_units_par(units, workers=8):
+    """Per-unit n-gram counts, counted over document shards.
+
+    Counts are integers, so the sharded merge is exact and
+    order-independent. This is the shared artifact the TF-IDF
+    matrices derive from: two legs that need matrices over
+    different row subsets of the same basis (clustering drops
+    windowless units; ranking keeps them) count once and derive
+    each matrix from these counts.
+    """
+    from multiprocessing import Pool
+    if len(units) < 24 or workers <= 1:
+        per_unit, _, _ = _count_shard(units)
+        return per_unit
+    shards = [units[i::workers] for i in range(workers) if units[i::workers]]
+    with Pool(len(shards)) as pool:
+        parts = pool.map(_count_shard, shards)
+    per_unit = [None] * len(units)
+    for si, (pu, _d, _t) in enumerate(parts):
+        for k, counts in enumerate(pu):
+            per_unit[si + k * workers] = counts
+    return per_unit
+
+
+def matrix_from_counts(per_unit, rows, min_df, vocab_cap=6000):
+    """build_matrix's derivation over a selected row subset, from
+    precomputed per-unit counts. Over all rows it reproduces
+    build_matrix exactly (the optimization proof verifies)."""
+    df = Counter()
+    tot = Counter()
+    for r in rows:
+        for g, c in per_unit[r].items():
+            df[g] += 1
+            tot[g] += c
+    vocab = [g for g in df if df[g] >= min_df]
+    vocab.sort(key=lambda g: (-df[g], -tot[g], g))
+    vocab = vocab[:vocab_cap]
+    vidx = {g: i for i, g in enumerate(vocab)}
+    n = len(rows)
+    X = np.zeros((n, len(vocab)), dtype=np.float64)
+    for out_r, r in enumerate(rows):
+        for g, c in per_unit[r].items():
+            j = vidx.get(g)
+            if j is not None:
+                X[out_r, j] = (1.0 + math.log(c)) * (math.log((1 + n) / (1 + df[g])) + 1.0)
     norms = np.linalg.norm(X, axis=1, keepdims=True)
     norms[norms == 0] = 1.0
     return X / norms, vocab
@@ -273,7 +350,7 @@ def load_battery_phrases(leaves_py: str) -> set:
     return phrases
 
 
-def run_basis(name, units, min_df, kmax, battery, kind):
+def run_basis(name, units, min_df, kmax, battery, kind, prebuilt=None):
     clustered = [u for u in units if u["windows"]]
     dropped = [u for u in units if not u["windows"]]
     # k kept small against the basis actually clustered (n/k >= ~8 where
@@ -290,7 +367,10 @@ def run_basis(name, units, min_df, kmax, battery, kind):
     if len(clustered) < 12:
         out["verdict"] = "basis too small after drops; not clustered"
         return out
-    X, vocab = build_matrix(clustered, min_df)
+    if prebuilt is not None:
+        X, vocab = prebuilt
+    else:
+        X, vocab = build_matrix(clustered, min_df)
     labels, Cterms, info = cluster_basis(X, vocab, k_grid)
     out.update(info)
     out["n_over_k"] = round(len(clustered) / info["k"], 1)

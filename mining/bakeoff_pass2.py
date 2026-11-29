@@ -95,7 +95,8 @@ PASS1_CANDIDATES = [
 # Units and bases
 # ---------------------------------------------------------------------------
 
-def load_units(knowns_path, db_pre):
+def load_units(knowns_path, db_pre, keep_toks=False):
+    from kmeans_extract import tokenize, windows_from_toks
     rows = [r for r in csv.DictReader(open(knowns_path)) if r["state"] in RESOLVED]
     cache = {}
     units = []
@@ -106,11 +107,19 @@ def load_units(knowns_path, db_pre):
         text = body_text(db_pre, r["accession"], cache)
         if text is None:
             continue
-        units.append({
+        unit = {
             "cik": r["cik"], "fy": fy, "accession": r["accession"],
             "class": r["risk_class"], "state": r["state"], "era": era_of(fy),
-            "windows": span_windows(text),
-        })
+        }
+        if keep_toks:
+            # Optimization hoist R6: tokenize once — the windows and
+            # the leaf-firing evaluation share the token list.
+            toks = tokenize(text)
+            unit["toks"] = toks
+            unit["windows"] = windows_from_toks(toks)
+        else:
+            unit["windows"] = span_windows(text)
+        units.append(unit)
     return units, cache
 
 
@@ -125,8 +134,19 @@ def make_bases(units):
     return bases
 
 
+_SPLIT_CACHE = {}
+_PHRASE_CACHE = {}
+
+
 def split_basis(units, target):
-    """Stratified 50/50 derivation/pricing split on the binary target."""
+    """Stratified 50/50 derivation/pricing split on the binary target.
+
+    Memoized on the unit-list object (optimization hoist R8: every
+    leg recomputed the identical split; the lists are run-lived).
+    """
+    key = (id(units), target)
+    if key in _SPLIT_CACHE:
+        return _SPLIT_CACHE[key]
     rng = np.random.default_rng(SEED)
     pos = [i for i, u in enumerate(units) if u["state"] == target]
     neg = [i for i, u in enumerate(units) if u["state"] != target]
@@ -134,6 +154,7 @@ def split_basis(units, target):
     rng.shuffle(neg)
     der = sorted(pos[: len(pos) // 2] + neg[: len(neg) // 2])
     pri = sorted(set(range(len(units))) - set(der))
+    _SPLIT_CACHE[key] = (der, pri)
     return der, pri
 
 
@@ -142,12 +163,25 @@ def split_basis(units, target):
 # ---------------------------------------------------------------------------
 
 def phrase_fires(unit, phrase_tokens):
+    """Memoized (optimization hoist R2): the same (unit, phrase)
+    pairs are queried by the ranking legs, pass-1 pricing, the
+    non-use leg, the subject-form restriction and combination-plus.
+    Keyed by (accession, class, phrase); run-bounded."""
+    key = (unit["accession"], unit["class"], phrase_tokens)
+    hit = _PHRASE_CACHE.get(key)
+    if hit is not None:
+        return hit
     k = len(phrase_tokens)
+    res = False
     for win in unit["windows"]:
         for i in range(len(win) - k + 1):
             if tuple(win[i:i + k]) == phrase_tokens:
-                return True
-    return False
+                res = True
+                break
+        if res:
+            break
+    _PHRASE_CACHE[key] = res
+    return res
 
 
 def price_firings(fire_flags, units, idxs, target):
@@ -176,7 +210,7 @@ def content_edged(term):
 # Leg 1 — necessity ranking
 # ---------------------------------------------------------------------------
 
-def leg_ranking(basis_name, basis, battery):
+def leg_ranking(basis_name, basis, battery, prebuilt=None):
     from kmeans_extract import build_matrix
     from sklearn.feature_selection import chi2, mutual_info_classif
     from sklearn.linear_model import LogisticRegression
@@ -184,7 +218,10 @@ def leg_ranking(basis_name, basis, battery):
 
     units, target = basis["units"], basis["target"]
     min_df = 2 if basis["kind"] == "cell" else 3
-    X, vocab = build_matrix(units, min_df)
+    if prebuilt is not None:
+        X, vocab = prebuilt
+    else:
+        X, vocab = build_matrix(units, min_df)
     y = np.array([1 if u["state"] == target else 0 for u in units])
     der, pri = split_basis(units, target)
     out = {"basis": basis_name, "methods": {}}
@@ -239,6 +276,7 @@ def leg_ranking(basis_name, basis, battery):
 _LEAF_PARSED = []
 _LEAF_IDS = []
 _DB_PATH = ""
+_TOKS = {}
 
 
 def _init_leaf_globals(ids, parsed, db_path):
@@ -247,6 +285,14 @@ def _init_leaf_globals(ids, parsed, db_path):
 
 
 def _leaf_worker(accession):
+    if accession in _TOKS:
+        # Hoist R6: tokens supplied by the caller's single
+        # tokenization; no decompress/linearize/tokenize here.
+        toks = _TOKS[accession]
+        cache = {}
+        return accession, [lid for lid, parsed
+                           in zip(_LEAF_IDS, _LEAF_PARSED)
+                           if mine_pre2001.leaf_fires(toks, parsed, cache)]
     import sqlite3
     import zstandard
     con = sqlite3.connect(f"file:{_DB_PATH}?mode=ro", uri=True)
@@ -276,6 +322,8 @@ def leaf_firing_sets(units, db_path, leaves_py, workers=8):
     spec.loader.exec_module(mod)
     ids = [row[0] for row in mod.L]
     parsed = [mine_pre2001.leaf_operands(row[3]) for row in mod.L]
+    global _TOKS
+    _TOKS = {u["accession"]: u["toks"] for u in units if "toks" in u}
     accessions = sorted({u["accession"] for u in units})
     with Pool(workers, initializer=_init_leaf_globals,
               initargs=(ids, parsed, db_path)) as pool:
@@ -414,7 +462,7 @@ def pair_min_distances(windows, vocab_set):
     return out
 
 
-def leg_pmi(basis_name, basis):
+def leg_pmi(basis_name, basis, dist_sink=None):
     units, target = basis["units"], basis["target"]
     der, pri = split_basis(units, target)
     # vocab: top content unigrams by span document frequency (derivation)
@@ -463,6 +511,11 @@ def leg_pmi(basis_name, basis):
         for i in pri:
             d = pair_min_distances(units[i]["windows"], {a, b}).get((a, b))
             flags[i] = d is not None and d <= best_band
+            if dist_sink is not None:
+                # Hoist R4: raw pricing-half distances, side channel
+                # (the return value — and its JSON — is unchanged);
+                # the pipeline's window sweep reuses them.
+                dist_sink.setdefault(f"{a}|{b}", {})[i] = d
         price = price_firings(flags, units, pri, target)
         cands.append({"pair": [a, b], "width": best_band,
                       "pmi": round(best_pmi, 3), "derivation_units": total,

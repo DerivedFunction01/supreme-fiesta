@@ -104,7 +104,7 @@ def pair_distance(windows, a_tok, b_toks):
     return best
 
 
-def window_sweep(bases, pmi_result):
+def window_sweep(bases, pmi_result, pmi_dists=None):
     out = {}
     pairs_by_basis = defaultdict(set)
     for bname, res in pmi_result.items():
@@ -119,8 +119,17 @@ def window_sweep(bases, pmi_result):
         _, pri = bp.split_basis(units, target)
         rows = []
         for a, btoks in sorted(pairs_by_basis.get(bname, ())):
-            dists = {i: pair_distance(units[i]["windows"], a, btoks)
-                     for i in pri}
+            sunk = None
+            if pmi_dists and len(btoks) == 1:
+                # Hoist R4: PMI pairs' pricing-half distances were
+                # already computed by the PMI leg (same quantity:
+                # min within-window token distance).
+                sunk = pmi_dists.get(bname, {}).get(f"{a}|{btoks[0]}")
+            if sunk is not None:
+                dists = {i: sunk.get(i) for i in pri}
+            else:
+                dists = {i: pair_distance(units[i]["windows"], a, btoks)
+                         for i in pri}
             curve = {}
             for w in SWEEP_WIDTHS:
                 flags = {i: (dists[i] is not None and dists[i] <= w)
@@ -174,13 +183,15 @@ def class_battery_counts(units, firing):
     return out
 
 
-def leg_nonuse(bases, firing, frame_ngrams):
+def leg_nonuse(bases, firing, frame_ngrams, bcounts=None):
     out = {}
     for cls in ("ir", "fx", "cp", "cr", "eq"):
         basis = bases[f"B-{cls}"]
         units, target = basis["units"], basis["target"]
         _, pri = bp.split_basis(units, target)
-        counts = class_battery_counts(units, firing)
+        # Hoist R5: battery counts computed once per basis in main.
+        counts = (bcounts or {}).get(f"B-{cls}") or \
+            class_battery_counts(units, firing)
         entries = []
         # absence of the unit's own class battery — first-class feature
         full_inactive = [i for i, u in enumerate(units)
@@ -275,17 +286,26 @@ def phrase_fires_in(window, toks):
                for i in range(len(window) - k + 1))
 
 
-def leg_subject_forms(bases, ranking):
+def unit_form_set(unit, cache):
+    """Subject forms present in a unit's windows (hoist R3: one
+    scan per unit, shared by the subject-form leg and
+    combination-plus feature construction)."""
+    key = (unit["accession"], unit["class"])
+    if key not in cache:
+        fs = set()
+        for w in unit["windows"]:
+            fs |= window_forms(w)
+        cache[key] = fs
+    return cache[key]
+
+
+def leg_subject_forms(bases, ranking, forms_cache=None):
+    cache = forms_cache if forms_cache is not None else {}
     out = {}
     for bname, basis in bases.items():
         units, target = basis["units"], basis["target"]
         _, pri = bp.split_basis(units, target)
-        unit_forms = []
-        for u in units:
-            fs = set()
-            for w in u["windows"]:
-                fs |= window_forms(w)
-            unit_forms.append(fs)
+        unit_forms = [unit_form_set(u, cache) for u in units]
         form_prices = {}
         for name in SUBJECT_FORMS:
             flags = {i: name in unit_forms[i] for i in pri}
@@ -485,7 +505,8 @@ def hit_legs(hit_globs, knowns_path):
     rng.shuffle(pos)
     half = max(1, len(pos) // 2)
     train_pos, held_pos = pos[:half], pos[half:]
-    unl = np.array([i for i in range(len(docs)) if i not in set(pos_docs)])
+    pos_set = set(pos_docs)  # hoist R7: was rebuilt per document
+    unl = np.array([i for i in range(len(docs)) if i not in pos_set])
     train_unl = rng.choice(unl, size=min(len(unl), 3 * len(train_pos)),
                            replace=False)
     Xtr = sparse.vstack([X[train_pos], X[train_unl]]).toarray()
@@ -653,7 +674,8 @@ def longitudinal_features(all_units, firing):
 
 
 def extended_feature_sets(basis_name, basis, firing, ranking,
-                          frame_ngrams, longit=None):
+                          frame_ngrams, longit=None, bcounts=None,
+                          forms_cache=None):
     units = basis["units"]
     phrases = []
     seen = set()
@@ -662,7 +684,10 @@ def extended_feature_sets(basis_name, basis, firing, ranking,
             if c["survives"] and c["term"] not in seen:
                 seen.add(c["term"])
                 phrases.append(c["term"])
-    counts = class_battery_counts(units, firing)
+    # Hoists R5/R3: shared battery counts and form sets when given.
+    counts = (bcounts or {}).get(basis_name) or \
+        class_battery_counts(units, firing)
+    cache = forms_cache if forms_cache is not None else {}
     cls = basis_name[2:]
     sets = []
     for i, u in enumerate(units):
@@ -672,10 +697,7 @@ def extended_feature_sets(basis_name, basis, firing, ranking,
         for ph in phrases:
             if bp.phrase_fires(u, tuple(ph.split())):
                 s.add(f"ph:{ph}")
-        forms = set()
-        for w in u["windows"]:
-            forms |= window_forms(w)
-        for f in forms:
+        for f in unit_form_set(u, cache):
             s.add(f"sf:{f}")
         if counts[i].get(cls, 0) == 0:
             s.add(f"abs:{cls}")
@@ -723,7 +745,7 @@ def longitudinal_exited_readout(all_units, longit):
 
 
 def leg_combination_plus(bases, firing, ranking, frame_ngrams,
-                         all_units):
+                         all_units, bcounts=None, forms_cache=None):
     from sklearn.tree import DecisionTreeClassifier
     longit = longitudinal_features(all_units, firing)
     out = {"longitudinal_exited_readout":
@@ -732,7 +754,8 @@ def leg_combination_plus(bases, firing, ranking, frame_ngrams,
         units, target = basis["units"], basis["target"]
         der, pri = bp.split_basis(units, target)
         sets = extended_feature_sets(bname, basis, firing, ranking,
-                                     frame_ngrams, longit)
+                                     frame_ngrams, longit, bcounts,
+                                     forms_cache)
         y = np.array([1 if u["state"] == target else 0 for u in units])
         der_trans = [sets[i] for i in der]
         min_sup = max(3, int(0.10 * len(der)))
@@ -887,9 +910,43 @@ def main():
     args = ap.parse_args()
 
     walls = {}
+    walls_mem = {}
+
+    def mark(leg, t0):
+        walls[leg] = round(time.time() - t0, 1)
+        import resource
+        walls_mem[leg] = round(
+            resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+        print("leg done:", leg, walls[leg], "peakRSS_MB", walls_mem[leg],
+              flush=True)
+
     battery = load_battery_phrases(args.leaves_py)
-    units, _cache = bp.load_units(args.knowns, args.db_pre)
+    units, _cache = bp.load_units(args.knowns, args.db_pre, keep_toks=True)
     bases = bp.make_bases(units)
+
+    # Optimization hoists R1/R5/R3 shared artifacts: per-basis
+    # n-gram counts counted once (sharded); both TF-IDF matrices
+    # (ranking over all rows, KMeans over its clustered rows) derive
+    # from them. Battery counts and form sets are built once, after
+    # the firing sets exist, and threaded into the legs that use them.
+    from kmeans_extract import count_units_par, matrix_from_counts
+    workers = os.cpu_count() or 8
+    matrices = {}
+    for name, b in bases.items():
+        bu = b["units"]
+        min_df = 2 if b["kind"] == "cell" else 3
+        counts = count_units_par(bu, workers)
+        ranking_mx = matrix_from_counts(counts, list(range(len(bu))),
+                                        min_df)
+        if name.startswith("A-"):
+            km_rows = [i for i, u in enumerate(bu) if u["windows"]]
+        else:
+            km_rows = [i for i, u in enumerate(bu)
+                       if u["state"] == "INACTIVE" and u["windows"]]
+        km_mx = matrix_from_counts(counts, km_rows, min_df) \
+            if len(km_rows) >= 12 else None
+        matrices[name] = {"ranking": ranking_mx, "kmeans": km_mx}
+    forms_cache = {}
 
     t0 = time.time()
     activation = census_activation(args.knowns, units)
@@ -906,50 +963,51 @@ def main():
     t0 = time.time()
     km = {}
     for cls in ("fx", "cp"):
-        km[f"A-{cls}"] = run_basis(f"A-{cls}-pre2001-cell",
-                                   bases[f"A-{cls}"]["units"], min_df=2,
-                                   kmax=8, battery=battery, kind="cell")
+        km[f"A-{cls}"] = run_basis(
+            f"A-{cls}-pre2001-cell", bases[f"A-{cls}"]["units"], min_df=2,
+            kmax=8, battery=battery, kind="cell",
+            prebuilt=matrices[f"A-{cls}"]["kmeans"])
     for cls in ("ir", "fx", "cp", "cr", "eq"):
         side = [u for u in bases[f"B-{cls}"]["units"]
                 if u["state"] == "INACTIVE"]
-        km[f"B-{cls}"] = run_basis(f"B-{cls}-inactive", side, min_df=3,
-                                   kmax=14, battery=battery, kind="inactive")
+        km[f"B-{cls}"] = run_basis(
+            f"B-{cls}-inactive", side, min_df=3, kmax=14, battery=battery,
+            kind="inactive", prebuilt=matrices[f"B-{cls}"]["kmeans"])
     result["kmeans"] = km
-    walls["kmeans"] = round(time.time() - t0, 1)
-    print("leg done: kmeans", walls["kmeans"], flush=True)
+    mark("kmeans", t0)
 
     t0 = time.time()
-    result["ranking"] = {n: bp.leg_ranking(n, b, battery)
+    result["ranking"] = {n: bp.leg_ranking(n, b, battery,
+                                           matrices[n]["ranking"])
                          for n, b in bases.items()}
-    walls["ranking"] = round(time.time() - t0, 1)
-    print("leg done: ranking", walls["ranking"], flush=True)
+    mark("ranking", t0)
 
     t0 = time.time()
     firing = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)
+    bcounts = {n: class_battery_counts(b["units"], firing)
+               for n, b in bases.items()}
     result["combinations"] = {n: bp.leg_combinations(n, b, firing)
                               for n, b in bases.items()}
-    walls["combinations"] = round(time.time() - t0, 1)
-    print("leg done: combinations", walls["combinations"], flush=True)
+    mark("combinations", t0)
 
     t0 = time.time()
-    result["pmi"] = {n: bp.leg_pmi(n, b) for n, b in bases.items()}
-    walls["pmi"] = round(time.time() - t0, 1)
-    print("leg done: pmi", walls["pmi"], flush=True)
+    pmi_sinks = {n: {} for n in bases}
+    result["pmi"] = {n: bp.leg_pmi(n, b, pmi_sinks[n])
+                     for n, b in bases.items()}
+    mark("pmi", t0)
 
     t0 = time.time()
-    result["window_sweep"] = window_sweep(bases, result["pmi"])
-    walls["window_sweep"] = round(time.time() - t0, 1)
-    print("leg done: window_sweep", walls["window_sweep"], flush=True)
+    result["window_sweep"] = window_sweep(bases, result["pmi"], pmi_sinks)
+    mark("window_sweep", t0)
 
     t0 = time.time()
     result["pass1_candidate_prices"] = bp.price_pass1(bases)
-    walls["pass1_pricing"] = round(time.time() - t0, 1)
-    print("leg done: pass1_pricing", walls["pass1_pricing"], flush=True)
+    mark("pass1_pricing", t0)
 
     t0 = time.time()
-    result["subject_forms"] = leg_subject_forms(bases, result["ranking"])
-    walls["subject_forms"] = round(time.time() - t0, 1)
-    print("leg done: subject_forms", walls["subject_forms"], flush=True)
+    result["subject_forms"] = leg_subject_forms(bases, result["ranking"],
+                                                forms_cache)
+    mark("subject_forms", t0)
 
     frame = {}
     if args.nonuse_data:
@@ -961,22 +1019,22 @@ def main():
                 s: nu[cls]["class_hits"][s]["median_class_hits"]
                 for s in nu[cls]["class_hits"]},
                 "frame_ngrams": len(frame[cls])} for cls in nu}
-        result["nonuse_leg"] = leg_nonuse(bases, firing, frame)
-        walls["nonuse_leg"] = round(time.time() - t0, 1)
+        result["nonuse_leg"] = leg_nonuse(bases, firing, frame, bcounts)
+        mark("nonuse_leg", t0)
 
     t0 = time.time()
     result["combination_plus"] = leg_combination_plus(
-        bases, firing, result["ranking"], frame, units)
-    walls["combination_plus"] = round(time.time() - t0, 1)
-    print("leg done: combination_plus", walls["combination_plus"], flush=True)
+        bases, firing, result["ranking"], frame, units, bcounts,
+        forms_cache)
+    mark("combination_plus", t0)
 
     if args.hits_glob:
         t0 = time.time()
         result["hit_legs"] = hit_legs(args.hits_glob, args.knowns)
-        walls["hit_legs"] = round(time.time() - t0, 1)
-    print("leg done: hit_legs", walls["hit_legs"], flush=True)
+        mark("hit_legs", t0)
 
     result["walls_s"] = walls
+    result["walls_mem_mb"] = walls_mem
     Path(args.out_json).write_text(json.dumps(result, indent=1))
     for name, act in activation.items():
         print("activation", name, act)
