@@ -128,6 +128,26 @@ def load_units(knowns_path, db_pre, keep_toks=False):
             or "silent",
             "designation": manner.get("designation") or "not_stated",
         }
+        # Exotic-options mechanism family (register FEATURES.md
+        # row 45, owner direction 2026-11-29): context carried
+        # in the class row's features JSON under "exotic" —
+        # mechanism tokens a read found (strike, barrier,
+        # knock_in, knock_out, averaging, asian, lookback, …),
+        # taken from lane 13's reads, never detected here.
+        # Consumed as combination-plus context only.
+        exotic = []
+        try:
+            feats = json.loads(r.get("features") or "{}")
+            if isinstance(feats, dict):
+                raw = (feats.get("exotic") or {}).get("mechanism") or []
+                if isinstance(raw, str):
+                    raw = [raw]
+                exotic = sorted({str(v).strip().lower()
+                                 .replace(" ", "_").replace("-", "_")
+                                 for v in raw if str(v).strip()})
+        except (ValueError, TypeError):
+            exotic = []
+        unit["exotic"] = exotic
         if keep_toks:
             # Optimization hoist R6: tokenize once — the windows and
             # the leaf-firing evaluation share the token list.

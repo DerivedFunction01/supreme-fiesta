@@ -712,6 +712,14 @@ def extended_feature_sets(basis_name, basis, firing, ranking,
               + (manner.get("trading_statement") or "silent"))
         s.add("manner:designation="
               + (manner.get("designation") or "not_stated"))
+        # Exotic-options mechanism family (register FEATURES.md
+        # row 45; owner direction 2026-11-29): mechanism tokens
+        # a read found on the filing's options complex, carried
+        # on the unit by load_units. Context in combination
+        # only — the mechanisms describe the complex; the class
+        # evidence does the grounding.
+        for mech in u.get("exotic") or []:
+            s.add(f"exotic:{mech}")
         if counts[i].get(cls, 0) == 0:
             s.add(f"abs:{cls}")
         for gram in frame_ngrams.get(cls, []):
