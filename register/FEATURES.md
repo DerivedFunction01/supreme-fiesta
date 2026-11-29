@@ -11,6 +11,16 @@ never as a priced verdict form**; a price attaches to the combination
 that carries the verdict, and the entry names the combinations it feeds
 where they are known.
 
+**Standing instance (RULES.md R-B12, owner rule recalled 2026-11-29):
+generic instrument terms require context.** Bare *swaps / forwards /
+futures / options / contracts* — no class prefix — are the principle's
+limiting case: they spot nothing and count toward no class on their own,
+and price only in combination with class context (class anchors, stance,
+subject attribution, era). Every lane's leaves, counts, and draw forms
+inherit the rule from the register; the priced instances that earned it
+(pooled `forward contracts` in CP, `rate swaps` as a CP candidate,
+`gen.outstanding` at its ceiling) are recorded with the rule.
+
 | key | lane | type | definition | since |
 |---|---|---|---|---|
 | `ir.evidence` / `fx.evidence` / `cp.evidence` | 13-gold-register (seed) | string, carried in the row's `features` JSON under its class key | The evidence shape found in the source for that class, in the resolver's words: the position, absence, or exit shape and its year-end anchor (no long quotations). An INACTIVE row's evidence states the basis of the absence (explicit non-use statement, potential-only language, or looked-and-absent in a filing that would have disclosed a position). | 2026-11-28 seed |
