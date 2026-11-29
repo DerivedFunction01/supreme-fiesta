@@ -10,6 +10,10 @@ question and every append goes through this CLI against the one store.
     reg.py export                 write knowns.csv back from the store
     reg.py check CIK FY           register + claim state for one filing
     reg.py claim CIK FY --lane N  atomic claim; first claim wins
+    reg.py audit-claim CIK FY --lane N
+                                  claim a REGISTERED filing for a blind
+                                  audit read; prints no register states
+    reg.py blind-check CIK FY     claim state only; never prints states
     reg.py release CIK FY         drop a claim without depositing
     reg.py deposit FILE           validate + append one deposit file
     reg.py census                 era x class counts of current states
@@ -63,9 +67,11 @@ CREATE TABLE IF NOT EXISTS entries (
 CREATE SEQUENCE IF NOT EXISTS entry_seq START 1;
 CREATE TABLE IF NOT EXISTS claims (
     cik VARCHAR, fiscal_year INTEGER, lane VARCHAR,
+    kind VARCHAR DEFAULT 'residue',
     claimed_at TIMESTAMP DEFAULT current_timestamp,
     PRIMARY KEY (cik, fiscal_year)
 );
+ALTER TABLE claims ADD COLUMN IF NOT EXISTS kind VARCHAR DEFAULT 'residue';
 CREATE OR REPLACE VIEW current_state AS
 SELECT * EXCLUDE (rn) FROM (
     SELECT *, row_number() OVER (
@@ -145,6 +151,42 @@ def cmd_claim(args):
     con.execute("INSERT INTO claims (cik, fiscal_year, lane) VALUES (?, ?, ?)", [cik, fy, lane])
     con.close()
     print(f"CLAIMED {cik} FY{fy} for lane {lane}")
+
+
+def cmd_audit_claim(args):
+    """Claim a REGISTERED filing for a blind audit read.
+
+    The residue claim verb refuses registered filings by construction,
+    and check discloses register states — both wrong for the audit
+    rotation, whose readers must not see a filing's row before reading
+    it. This verb records the assignment and prints nothing but the
+    claim line: no states, in either direction."""
+    lane = args[args.index("--lane") + 1]
+    cik, fy = args[0], int(args[1])
+    con = connect()
+    reg, claim = filing_state(con, cik, fy)
+    if not reg:
+        print(f"REFUSED: {cik} FY{fy} is not in the register "
+              f"(unregistered filings claim via claim)")
+        sys.exit(1)
+    if claim:
+        print(f"REFUSED: {cik} FY{fy} is already claimed by lane {claim[0]}")
+        sys.exit(1)
+    con.execute(
+        "INSERT INTO claims (cik, fiscal_year, lane, kind) VALUES (?, ?, ?, 'audit')",
+        [cik, fy, lane])
+    con.close()
+    print(f"AUDIT-CLAIMED {cik} FY{fy} for lane {lane}")
+
+
+def cmd_blind_check(args):
+    """Claim state only — never register states. Safe before a blind read."""
+    con = connect(read_only=True)
+    row = con.execute(
+        "SELECT lane FROM claims WHERE cik = ? AND fiscal_year = ?",
+        [args[0], int(args[1])]).fetchone()
+    con.close()
+    print("CLAIMED by lane", row[0]) if row else print("unclaimed")
 
 
 def cmd_release(args):
@@ -275,7 +317,8 @@ def cmd_open_head(_):
 if __name__ == "__main__":
     cmds = {"import": cmd_import, "export": cmd_export, "check": cmd_check,
             "claim": cmd_claim, "release": cmd_release, "deposit": cmd_deposit,
-            "census": cmd_census, "open-head": cmd_open_head}
+            "census": cmd_census, "open-head": cmd_open_head,
+            "audit-claim": cmd_audit_claim, "blind-check": cmd_blind_check}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)
