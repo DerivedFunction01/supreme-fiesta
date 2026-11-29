@@ -28,3 +28,18 @@ Growth rule: a new form (or a new specimen for a standing form) is added
 in the commit that deposits the row or prices the pass that surfaced it,
 named with its CIK and year. Forms are never added from intuition —
 only from a specimen in hand.
+
+## Convergence and the growth queue (owner direction, 2026-11-29)
+
+The programme's tracked lists **converge on what acct-cik lists for its
+modules** — acct-cik's module lists are the reference inventory this
+list reconciles against (the same convergence governs the draw
+specification's specifics lists and EQ seeds). Lane 02 produces the
+reconciliation in both directions — listed-not-carried and
+carried-not-listed, per list — and the named gaps enter this file as
+the list's **growth queue**. A gap closes **by specimen or by the priced
+exposure check, never by inheriting the module list wholesale**:
+convergence sources the list; the promotion discipline (a form enters
+only with the specimen that priced it) is unchanged.
+
+Growth queue: *(empty — lane 02's reconciliation names the first gaps.)*
