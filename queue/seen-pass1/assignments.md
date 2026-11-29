@@ -1,0 +1,54 @@
+# Reader assignments — round 1 (issued 2026-11-29, lane 13)
+
+**Protocol (all rounds).** Blind reads under the register's protocol:
+the packet is the document of record (body + accession + FY + CIK —
+no stage output, no panel reading, no stratum information travels
+with it). Read the filing whole; deposit per filing × class in the
+register's audit form (state, evidence with locator, `read.coverage`)
+**through lane 13**, which enters the rows. A read that disagrees
+with a stage label or a conflict reading is a finding, not an error —
+name it in the deposit. Keepers per read are accounted per stratum
+and reported with each round.
+
+## Round 1a — residue packets (55 filings, staged)
+
+`packets/` in this directory. Order inside the round follows the
+scarcity order — filings carrying cr or cp residue cells first
+(cr residue: 1 cell; cp: 17), then ir/fx/eq. Distribution across the
+standing reader lanes (04 / 06 / 09 / 11 / 14, with 05 / 10 / 15 on
+the same standing work): take packets in listed order from
+`residue.jsonl`'s filing set, first-come by lane, one filing per
+reader at a time; a lane that finishes takes the next unassigned
+filing and says so in its deposit note. Lane 06 takes cp-residue
+filings first (its conflict pass prices from them); lane 14 takes
+the cr-residue filing; lane 11 takes filings whose residue touches
+its EXITED/non-use forms where any stand.
+
+## Round 1b — CP conflict packets (29 filings, staged)
+
+`conflict-packets/` + `conflicts.jsonl`. Read whole, cp class in
+focus but all five classes deposit (a conflict read is a whole read).
+The deposit names the conflict entry it resolves; the resolution
+stands as the register row's superseding entry where it moves gold.
+
+## Round 2 — unseen ledgers (named now, bodies via lane 02)
+
+- The unseen ledger (`scratch/stream/enlarged/unseen-ledger.csv` at
+  lane 13; 166 specimens, all UNSEEN — lane 09's boil draw and the
+  EFTS-side draws): bodies are not in the stream's collected dirs;
+  lane 02 supplies them from its store/capture pipeline, packets
+  stage at lane 13 on landing, reads follow in draw order with the
+  pairing rule's strata intact (feature-selected specimens read
+  alongside their feature-negative and unselected pairs).
+- Lane 11's EXITED draw (`pricing/nonuse-exited-draw.csv`, 300
+  specimens): same body route; the draw's four hunt forms ride as
+  composed. Its return settles the trigger-(b) EXITED floor
+  question, so this round's deposits report EXITED keepers per read
+  separately from the first round on.
+
+## Accounting owed with each round
+
+Per stratum: reads completed, keepers (non-INACTIVE cells) per read,
+stage-label agreement on residue reads, conflict resolutions by
+kind. Lane 13 consolidates and reports to the coordinator; the
+loop's rate is these numbers, not a narrative.
