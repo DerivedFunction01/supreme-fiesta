@@ -1,0 +1,1052 @@
+{
+ "class": "gen",
+ "source_module": "database_filter/defs/gen_regex.py",
+ "backing_default": "loose",
+ "note": "General (class-independent) derivative battery. acct-cik files no strict/soft/loose instrument triple for gen; its generic patterns and term lists are recorded as found.",
+ "enum_patterns": {
+  "GEN_DERIVATIVE_PATTERNS": [
+   {
+    "term": "hedg(?:es?|ing)[- ](?:arrangements?|instruments?|derivatives?|agreements?|contracts?)",
+    "acct_cik_tier": "enum_member",
+    "backing": "loose",
+    "source": "defs.gen_regex.GEN_DERIVATIVE_PATTERNS.HEDGING_INSTRUMENT_ALONE"
+   },
+   {
+    "term": "(?:derivative\\s+financial|risk[- ]managment)\\s+instruments?",
+    "acct_cik_tier": "enum_member",
+    "backing": "loose",
+    "source": "defs.gen_regex.GEN_DERIVATIVE_PATTERNS.OTHER_INSTRUMENTS"
+   },
+   {
+    "term": "(?:(?:over[- ]the[- ]counter|otc)|embedded)[- ]derivatives?",
+    "acct_cik_tier": "enum_member",
+    "backing": "loose",
+    "source": "defs.gen_regex.GEN_DERIVATIVE_PATTERNS.EMBEDDED_INSTRUMENT"
+   },
+   {
+    "term": "(?:(?:net[- ]investment|fair[- ]value|cash[- ]flow)[- ]hedg(?:es?|ing)|(?<!to )hedges?\\s+of\\s+(?:the\\s+)?net\\s+investments?(?!\\s+(?:for|in|at)))",
+    "acct_cik_tier": "enum_member",
+    "backing": "loose",
+    "source": "defs.gen_regex.GEN_DERIVATIVE_PATTERNS.HEDGES"
+   },
+   {
+    "term": "(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|futures|swaps?)[- ](?:arrangements?|transactions?|instruments?|commitments?|agreements?|contracts?)",
+    "acct_cik_tier": "enum_member",
+    "backing": "loose",
+    "source": "defs.gen_regex.GEN_DERIVATIVE_PATTERNS.INSTRUMENT_COMPOUND"
+   },
+   {
+    "term": "(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:over[- ]the[- ]counter|otc)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)[- ]contracts?",
+    "acct_cik_tier": "enum_member",
+    "backing": "loose",
+    "source": "defs.gen_regex.GEN_DERIVATIVE_PATTERNS.DERIVATIVE_CONTRACT"
+   },
+   {
+    "term": "(?:derivatives?|swaps?)[- ](?:liabilit(?:ies|y)|assets?)",
+    "acct_cik_tier": "enum_member",
+    "backing": "loose",
+    "source": "defs.gen_regex.GEN_DERIVATIVE_PATTERNS.ASSET_LIABILITY"
+   }
+  ]
+ },
+ "context_terms": {
+  "soft_gen_terms": [
+   {
+    "term": "(?:in)?effective portions?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "(?:hedg(?:es?|ing)|derivatives?)\\s+(?:document(?:s|ations?)?|(?:in)?effectiveness|liabilit(?:y|ies)|strateg(?:y|ies)|activit(?:y|ies)|relationships?|polic(?:y|ies)|transactions?|designations?|arrangements?|instruments?|derivatives?|objectives?|positions?|exposures?|accounting|programs?|vehicles?|horizons?|expenses?|assets?|items?|terms?)",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "(?:not\\s+)?designat(?:ed?|es|ion)\\s+(?:as\\s+)?(?:a\\s+|the\\s+)?(?:hedg(?:es?|ing))",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "(?:gain|loss) on derivatives?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "value of derivatives?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "notional",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "bifurcat(?:ed|ion|ing)",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "hedges?\\s+of\\s+(?:the\\s+)?net\\s+investments?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   },
+   {
+    "term": "derivative\\s+markets?",
+    "acct_cik_tier": "context_soft",
+    "backing": "loose",
+    "source": "defs.gen_regex.SOFT_GEN_TERMS"
+   }
+  ],
+  "hedging_context_terms": [
+   {
+    "term": "ET_",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:in)?effective portions?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:hedg(?:es?|ing)|derivatives?)\\s+(?:document(?:s|ations?)?|(?:in)?effectiveness|liabilit(?:y|ies)|strateg(?:y|ies)|activit(?:y|ies)|relationships?|polic(?:y|ies)|transactions?|designations?|arrangements?|instruments?|derivatives?|objectives?|positions?|exposures?|accounting|programs?|vehicles?|horizons?|expenses?|assets?|items?|terms?)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:not\\s+)?designat(?:ed?|es|ion)\\s+(?:as\\s+)?(?:a\\s+|the\\s+)?(?:hedg(?:es?|ing))",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:gain|loss) on derivatives?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "value of derivatives?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "notional",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "bifurcat(?:ed|ion|ing)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "hedges?\\s+of\\s+(?:the\\s+)?net\\s+investments?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "derivative\\s+markets?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "to\\s+hedge",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "exposures?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "exposed\\s+to",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "risk\\s+management",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "economic\\s+(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "economic\\s+hedges?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:market|rate|currency|credit|equity|price)[ -](?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "fluctuations?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "volatility",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:(?:(?:lock|capp?)(?:s|ed|ing)?\\s+(?:in|the)|guard(?:s|ed|ing)?\\s+(?:against)?|counter(?:act)?(?:s|ed|ing)?|respond(?:s|ed|ing)?\\s+to|to\\s+(?:deal|cope)\\s+with|neutraliz(?:e|es|ed|ing)|stabiliz(?:e|es|ed|ing)|alleviat(?:e|es|ed|ing)|mitigat(?:e|es|ed|ing)|control(?:s|led|ling)?|minimiz(?:e|es|ed|ing)|safeguard(?:s|ed|ing)?|address(?:es|ed|ing)?|manag(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|protect(?:s|ed|ing)?|prevent(?:s|ed|ing)?|curtail(?:s|ed|ing)?|contain(?:s|ed|ing)?|hedg(?:e|es|ed|ing)|shield(?:s|ed|ing)?|defend(?:s|ed|ing)?|lessen(?:s|ed|ing)?|limit(?:s|ed|ing)?|avoid(?:s|ed|ing)?|offset(?:s|ting)?)\\s+(?:(?:(?:\\S+\\s+){0,3}(?:(?:events?|factors?|developments?|trends?|scenarios?|circumstances?|situations?|conditions?)|(?:ris|aris|declin|increas|decreas)(?:es?|ed|ing)?|(?:un)?(?:favorable|anticipated|expected|foreseen)|(?:associat|relat)(?:ed|ing|es?|ion(?:s|ships?)?)?|(?:significant|substantial|severe|considerable)|(?:consequences?|outcomes?|effects?|impacts?)|(?:in|un)stab(?:ilit(?:y|ies)|le)|(?:in|de)creas(?:e|es|ed|ing)?|susceptib(?:ilit(?:y|ies)|le)|vulnerab(?:ilit(?:y|ies)|le)|sensitiv(?:it(?:y|ies)|e)|disrupt(?:ions?|ive|ing)?|(?<!raw\\s)material(?:s)?|(?:negative|detrimental)|volatil(?:ity|e|ities)?|(?:elevated|heightened)|fluctuat(?:ions?|ing)?|(?:up|down)ward(?:s)?|expos(?:ures?|ed?|es)|uncertaint(?:y|ies)|variabilit(?:y|ies)|chang(?:e|es|ing)?|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|result(?:ed|ing)?|inflation(?:ary)?|stress(?:es|ful)?|econom(?:ic|y)|fluctuations?|transactions?|hypothetical|impact(?:s)?|effect(?:s)?|managements?|drops?\\s+in|conditions?|movements?|management|exposures?|potential|markets?|inherent|pressure|changes?|falling|values?|adverse|turmoil|shocks?|against|prices?|risks?|future|costs?|rising|from))\\s+){0,6}(?:\\S+\\s+){0,3}(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)|(?:(?:lock|capp?)(?:s|ed|ing)?\\s+(?:in|the)|guard(?:s|ed|ing)?\\s+(?:against)?|counter(?:act)?(?:s|ed|ing)?|respond(?:s|ed|ing)?\\s+to|to\\s+(?:deal|cope)\\s+with|neutraliz(?:e|es|ed|ing)|stabiliz(?:e|es|ed|ing)|alleviat(?:e|es|ed|ing)|mitigat(?:e|es|ed|ing)|control(?:s|led|ling)?|minimiz(?:e|es|ed|ing)|safeguard(?:s|ed|ing)?|address(?:es|ed|ing)?|manag(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|protect(?:s|ed|ing)?|prevent(?:s|ed|ing)?|curtail(?:s|ed|ing)?|contain(?:s|ed|ing)?|hedg(?:e|es|ed|ing)|shield(?:s|ed|ing)?|defend(?:s|ed|ing)?|lessen(?:s|ed|ing)?|limit(?:s|ed|ing)?|avoid(?:s|ed|ing)?|offset(?:s|ting)?)\\s+(?:\\S+\\s+){0,3}(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising))",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "Black[- ]Scholes(?:[- ]Merton)?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "\\bBSM\\b",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "Monte[- ]Carlo(?:[- ][sS]imulations?)?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "[Bb]inomial(?:[- ][Ll]attice)?\\s+[mM]odels?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "[Ll]attice\\s+[mM]odels?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "[Oo]ption[- ][Pp]ricing\\s+[Mm]odels?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+133",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+820",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+157",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+480",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+150",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "IFRS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+9",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+39",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+32",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "EITF(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+00[-–—\\s\\.]?19",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815[-–—\\s\\.]?40",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   },
+   {
+    "term": "S_TD",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.HEDGING_CONTEXT_TERMS"
+   }
+  ],
+  "risk_management_terms": [
+   {
+    "term": "to\\s+hedge",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "exposures?",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "exposed\\s+to",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "risk\\s+management",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "economic\\s+(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "economic\\s+hedges?",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "(?:market|rate|currency|credit|equity|price)[ -](?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "fluctuations?",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "volatility",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   },
+   {
+    "term": "(?:(?:(?:lock|capp?)(?:s|ed|ing)?\\s+(?:in|the)|guard(?:s|ed|ing)?\\s+(?:against)?|counter(?:act)?(?:s|ed|ing)?|respond(?:s|ed|ing)?\\s+to|to\\s+(?:deal|cope)\\s+with|neutraliz(?:e|es|ed|ing)|stabiliz(?:e|es|ed|ing)|alleviat(?:e|es|ed|ing)|mitigat(?:e|es|ed|ing)|control(?:s|led|ling)?|minimiz(?:e|es|ed|ing)|safeguard(?:s|ed|ing)?|address(?:es|ed|ing)?|manag(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|protect(?:s|ed|ing)?|prevent(?:s|ed|ing)?|curtail(?:s|ed|ing)?|contain(?:s|ed|ing)?|hedg(?:e|es|ed|ing)|shield(?:s|ed|ing)?|defend(?:s|ed|ing)?|lessen(?:s|ed|ing)?|limit(?:s|ed|ing)?|avoid(?:s|ed|ing)?|offset(?:s|ting)?)\\s+(?:(?:(?:\\S+\\s+){0,3}(?:(?:events?|factors?|developments?|trends?|scenarios?|circumstances?|situations?|conditions?)|(?:ris|aris|declin|increas|decreas)(?:es?|ed|ing)?|(?:un)?(?:favorable|anticipated|expected|foreseen)|(?:associat|relat)(?:ed|ing|es?|ion(?:s|ships?)?)?|(?:significant|substantial|severe|considerable)|(?:consequences?|outcomes?|effects?|impacts?)|(?:in|un)stab(?:ilit(?:y|ies)|le)|(?:in|de)creas(?:e|es|ed|ing)?|susceptib(?:ilit(?:y|ies)|le)|vulnerab(?:ilit(?:y|ies)|le)|sensitiv(?:it(?:y|ies)|e)|disrupt(?:ions?|ive|ing)?|(?<!raw\\s)material(?:s)?|(?:negative|detrimental)|volatil(?:ity|e|ities)?|(?:elevated|heightened)|fluctuat(?:ions?|ing)?|(?:up|down)ward(?:s)?|expos(?:ures?|ed?|es)|uncertaint(?:y|ies)|variabilit(?:y|ies)|chang(?:e|es|ing)?|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|result(?:ed|ing)?|inflation(?:ary)?|stress(?:es|ful)?|econom(?:ic|y)|fluctuations?|transactions?|hypothetical|impact(?:s)?|effect(?:s)?|managements?|drops?\\s+in|conditions?|movements?|management|exposures?|potential|markets?|inherent|pressure|changes?|falling|values?|adverse|turmoil|shocks?|against|prices?|risks?|future|costs?|rising|from))\\s+){0,6}(?:\\S+\\s+){0,3}(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)|(?:(?:lock|capp?)(?:s|ed|ing)?\\s+(?:in|the)|guard(?:s|ed|ing)?\\s+(?:against)?|counter(?:act)?(?:s|ed|ing)?|respond(?:s|ed|ing)?\\s+to|to\\s+(?:deal|cope)\\s+with|neutraliz(?:e|es|ed|ing)|stabiliz(?:e|es|ed|ing)|alleviat(?:e|es|ed|ing)|mitigat(?:e|es|ed|ing)|control(?:s|led|ling)?|minimiz(?:e|es|ed|ing)|safeguard(?:s|ed|ing)?|address(?:es|ed|ing)?|manag(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|protect(?:s|ed|ing)?|prevent(?:s|ed|ing)?|curtail(?:s|ed|ing)?|contain(?:s|ed|ing)?|hedg(?:e|es|ed|ing)|shield(?:s|ed|ing)?|defend(?:s|ed|ing)?|lessen(?:s|ed|ing)?|limit(?:s|ed|ing)?|avoid(?:s|ed|ing)?|offset(?:s|ting)?)\\s+(?:\\S+\\s+){0,3}(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising))",
+    "acct_cik_tier": "context_risk",
+    "backing": "loose",
+    "source": "defs.gen_regex.RISK_MANAGEMENT_TERMS"
+   }
+  ],
+  "hedging_terms": [
+   {
+    "term": "relationships?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "strateg(?:y|ies)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "activit(?:y|ies)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "programs?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "positions?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "assets?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "vehicles?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "liabilit(?:y|ies)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "polic(?:y|ies)",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "transactions?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "designations?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "(?:in)?effectiveness",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "objectives?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "instruments?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "arrangements?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "exposures?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "derivatives?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "items?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "horizons?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "document(?:s|ations?)?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "terms?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "accounting",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   },
+   {
+    "term": "expenses?",
+    "acct_cik_tier": "context",
+    "backing": "loose",
+    "source": "defs.gen_regex.hedging_terms"
+   }
+  ]
+ },
+ "instrument_patterns": {
+  "generic": {
+   "acct_cik_tier": "generic",
+   "backing": "loose",
+   "source": "defs.gen_regex.GENERIC_REGEX (generic_derivative_regex())",
+   "pattern_length_chars": 223,
+   "top_level_branch_count": 3,
+   "expanded_branch_count": 3,
+   "note": "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+   "top_level_branches": [
+    {
+     "term": "hedg(?:es?|ing)[- ](?:arrangements?|instruments?|derivatives?|agreements?|contracts?)",
+     "acct_cik_tier": "generic",
+     "backing": "loose",
+     "source": "defs.gen_regex.GENERIC_REGEX (generic_derivative_regex())"
+    },
+    {
+     "term": "derivatives?[- ](?:arrangements?|instruments?|agreements?|contracts?)",
+     "acct_cik_tier": "generic",
+     "backing": "loose",
+     "source": "defs.gen_regex.GENERIC_REGEX (generic_derivative_regex())"
+    },
+    {
+     "term": "(?:derivative\\s+financial|risk[- ]managment)\\s+instruments?",
+     "acct_cik_tier": "generic",
+     "backing": "loose",
+     "source": "defs.gen_regex.GENERIC_REGEX (generic_derivative_regex())"
+    }
+   ],
+   "expanded_branches": [
+    {
+     "term": "hedg(?:es?|ing)[- ](?:arrangements?|instruments?|derivatives?|agreements?|contracts?)",
+     "acct_cik_tier": "generic",
+     "backing": "loose",
+     "source": "defs.gen_regex.GENERIC_REGEX (generic_derivative_regex())"
+    },
+    {
+     "term": "derivatives?[- ](?:arrangements?|instruments?|agreements?|contracts?)",
+     "acct_cik_tier": "generic",
+     "backing": "loose",
+     "source": "defs.gen_regex.GENERIC_REGEX (generic_derivative_regex())"
+    },
+    {
+     "term": "(?:derivative\\s+financial|risk[- ]managment)\\s+instruments?",
+     "acct_cik_tier": "generic",
+     "backing": "loose",
+     "source": "defs.gen_regex.GENERIC_REGEX (generic_derivative_regex())"
+    }
+   ],
+   "pattern_source": "\\b(?:hedg(?:es?|ing)[- ](?:arrangements?|instruments?|derivatives?|agreements?|contracts?)|derivatives?[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:derivative\\s+financial|risk[- ]managment)\\s+instruments?)\\b"
+  },
+  "table": {
+   "acct_cik_tier": "table",
+   "backing": "loose",
+   "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())",
+   "pattern_length_chars": 635,
+   "top_level_branch_count": 8,
+   "expanded_branch_count": 8,
+   "note": "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+   "top_level_branches": [
+    {
+     "term": "(?<!set[- ])(?<!push[- ])(?<!put[- ])(?<!brought[- ])(?<!looked[- ])(?<!looking[- ])(?<!look[- ])(?<!carried[- ])(?<!carrying[- ])(?<!carry[- ])(?<!shall[- ])(?<!neither[- ])(?<!no(?:t|r)[- ])(?<!(?:w|c)ould[- ])(?<!(?:will|does)[- ])(?<!(?:can|may)[- ])(?<!(?:t|d)o[- ])forwards(?![- ](?:inventor(?:y|ies)|deliver(?:y|ies)|suppl(?:y|ies)|confirmation|shipments?|purchases?|invoices?|receipts?|interest|orders?|stocks?|prices?|forward|sales?|their|rate|the|its|our|an|in|a))",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "(?<!real[- ]estate[- ])(?<!property[- ])(?<!land[- ])(?<!debt[- ]for[- ]equity[- ])(?<!asset[- ])swaps",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "derivatives",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "swaptions?",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "futures",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "collars",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "calls",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "puts",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    }
+   ],
+   "expanded_branches": [
+    {
+     "term": "(?<!set[- ])(?<!push[- ])(?<!put[- ])(?<!brought[- ])(?<!looked[- ])(?<!looking[- ])(?<!look[- ])(?<!carried[- ])(?<!carrying[- ])(?<!carry[- ])(?<!shall[- ])(?<!neither[- ])(?<!no(?:t|r)[- ])(?<!(?:w|c)ould[- ])(?<!(?:will|does)[- ])(?<!(?:can|may)[- ])(?<!(?:t|d)o[- ])forwards(?![- ](?:inventor(?:y|ies)|deliver(?:y|ies)|suppl(?:y|ies)|confirmation|shipments?|purchases?|invoices?|receipts?|interest|orders?|stocks?|prices?|forward|sales?|their|rate|the|its|our|an|in|a))",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "(?<!real[- ]estate[- ])(?<!property[- ])(?<!land[- ])(?<!debt[- ]for[- ]equity[- ])(?<!asset[- ])swaps",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "derivatives",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "swaptions?",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "futures",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "collars",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "calls",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    },
+    {
+     "term": "puts",
+     "acct_cik_tier": "table",
+     "backing": "loose",
+     "source": "defs.gen_regex.TABLE_REGEX (build_table_regex())"
+    }
+   ],
+   "pattern_source": "\\b(?:(?<!set[- ])(?<!push[- ])(?<!put[- ])(?<!brought[- ])(?<!looked[- ])(?<!looking[- ])(?<!look[- ])(?<!carried[- ])(?<!carrying[- ])(?<!carry[- ])(?<!shall[- ])(?<!neither[- ])(?<!no(?:t|r)[- ])(?<!(?:w|c)ould[- ])(?<!(?:will|does)[- ])(?<!(?:can|may)[- ])(?<!(?:t|d)o[- ])forwards(?![- ](?:inventor(?:y|ies)|deliver(?:y|ies)|suppl(?:y|ies)|confirmation|shipments?|purchases?|invoices?|receipts?|interest|orders?|stocks?|prices?|forward|sales?|their|rate|the|its|our|an|in|a))|(?<!real[- ]estate[- ])(?<!property[- ])(?<!land[- ])(?<!debt[- ]for[- ]equity[- ])(?<!asset[- ])swaps|derivatives|swaptions?|futures|collars|calls|puts)\\b"
+  },
+  "strict_context_pair": [
+   {
+    "acct_cik_tier": "strict_context",
+    "backing": "loose",
+    "source": "defs.gen_regex.build_strict_gen_regex()[0]",
+    "pattern_length_chars": 7490,
+    "top_level_branch_count": 1,
+    "expanded_branch_count": 1,
+    "note": "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+    "top_level_branches": [
+     {
+      "term": "(?P<instrument>(?:(?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*)|(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)))+|(?<!shareholder[- ])(?<!real[- ]estate[- ])(?<!property[- ])(?<!land[- ])(?<!debt[- ]for[- ]equity[- ])(?<!asset[- ])(?<!their[- ])(?<!its[- ])(?<!shall[- ])(?<!neither[- ])(?<!no(?:t|r)[- ])(?<!(?:w|c)ould[- ])(?<!(?:will|does)[- ])(?<!(?:can|may)[- ])(?<!(?:t|d)o[- ])(?:derivatives|futures|swaps)(?![- ](?:participants?|lawsuits?|interest|dealers?|markets?|forward|their|rate|the|its|our|an|in|a))|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:over[- ]the[- ]counter|otc)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)[- ]contracts?|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|futures|swaps?)[- ](?:arrangements?|transactions?|instruments?|commitments?|agreements?|contracts?)|(?:(?:net[- ]investment|fair[- ]value|cash[- ]flow)[- ]hedg(?:es?|ing)|(?<!to )hedges?\\s+of\\s+(?:the\\s+)?net\\s+investments?(?!\\s+(?:for|in|at)))|(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:(?:over[- ]the[- ]counter|otc)|embedded)[- ]derivatives?|hedg(?:es?|ing)[- ](?:arrangements?|instruments?|derivatives?|agreements?|contracts?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivative\\s+financial|risk[- ]managment)\\s+instruments?|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:derivatives?|swaps?)[- ](?:liabilit(?:ies|y)|assets?)))",
+      "acct_cik_tier": "strict_context",
+      "backing": "loose",
+      "source": "defs.gen_regex.build_strict_gen_regex()[0]"
+     }
+    ],
+    "expanded_branches": [
+     {
+      "term": "(?P<instrument>(?:(?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*)|(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)))+|(?<!shareholder[- ])(?<!real[- ]estate[- ])(?<!property[- ])(?<!land[- ])(?<!debt[- ]for[- ]equity[- ])(?<!asset[- ])(?<!their[- ])(?<!its[- ])(?<!shall[- ])(?<!neither[- ])(?<!no(?:t|r)[- ])(?<!(?:w|c)ould[- ])(?<!(?:will|does)[- ])(?<!(?:can|may)[- ])(?<!(?:t|d)o[- ])(?:derivatives|futures|swaps)(?![- ](?:participants?|lawsuits?|interest|dealers?|markets?|forward|their|rate|the|its|our|an|in|a))|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:over[- ]the[- ]counter|otc)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)[- ]contracts?|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|futures|swaps?)[- ](?:arrangements?|transactions?|instruments?|commitments?|agreements?|contracts?)|(?:(?:net[- ]investment|fair[- ]value|cash[- ]flow)[- ]hedg(?:es?|ing)|(?<!to )hedges?\\s+of\\s+(?:the\\s+)?net\\s+investments?(?!\\s+(?:for|in|at)))|(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:(?:over[- ]the[- ]counter|otc)|embedded)[- ]derivatives?|hedg(?:es?|ing)[- ](?:arrangements?|instruments?|derivatives?|agreements?|contracts?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivative\\s+financial|risk[- ]managment)\\s+instruments?|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:derivatives?|swaps?)[- ](?:liabilit(?:ies|y)|assets?)))",
+      "acct_cik_tier": "strict_context",
+      "backing": "loose",
+      "source": "defs.gen_regex.build_strict_gen_regex()[0]"
+     }
+    ],
+    "pattern_source": "\\b(?P<instrument>(?:(?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*)|(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)))+|(?<!shareholder[- ])(?<!real[- ]estate[- ])(?<!property[- ])(?<!land[- ])(?<!debt[- ]for[- ]equity[- ])(?<!asset[- ])(?<!their[- ])(?<!its[- ])(?<!shall[- ])(?<!neither[- ])(?<!no(?:t|r)[- ])(?<!(?:w|c)ould[- ])(?<!(?:will|does)[- ])(?<!(?:can|may)[- ])(?<!(?:t|d)o[- ])(?:derivatives|futures|swaps)(?![- ](?:participants?|lawsuits?|interest|dealers?|markets?|forward|their|rate|the|its|our|an|in|a))|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:over[- ]the[- ]counter|otc)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)[- ]contracts?|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|futures|swaps?)[- ](?:arrangements?|transactions?|instruments?|commitments?|agreements?|contracts?)|(?:(?:net[- ]investment|fair[- ]value|cash[- ]flow)[- ]hedg(?:es?|ing)|(?<!to )hedges?\\s+of\\s+(?:the\\s+)?net\\s+investments?(?!\\s+(?:for|in|at)))|(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:(?:over[- ]the[- ]counter|otc)|embedded)[- ]derivatives?|hedg(?:es?|ing)[- ](?:arrangements?|instruments?|derivatives?|agreements?|contracts?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivative\\s+financial|risk[- ]managment)\\s+instruments?|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:derivatives?|swaps?)[- ](?:liabilit(?:ies|y)|assets?)))\\b"
+   },
+   {
+    "acct_cik_tier": "strict_context",
+    "backing": "loose",
+    "source": "defs.gen_regex.build_strict_gen_regex()[1]",
+    "pattern_length_chars": 12,
+    "top_level_branch_count": 1,
+    "expanded_branch_count": 1,
+    "note": "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+    "top_level_branches": [
+     {
+      "term": "notional",
+      "acct_cik_tier": "strict_context",
+      "backing": "loose",
+      "source": "defs.gen_regex.build_strict_gen_regex()[1]"
+     }
+    ],
+    "expanded_branches": [
+     {
+      "term": "notional",
+      "acct_cik_tier": "strict_context",
+      "backing": "loose",
+      "source": "defs.gen_regex.build_strict_gen_regex()[1]"
+     }
+    ],
+    "pattern_source": "\\bnotional\\b"
+   }
+  ]
+ },
+ "named_lists": {
+  "DERIVATIVE_STDS": [
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+133",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+820",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+157",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+480",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+150",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "IFRS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+9",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+39",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+32",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "EITF(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+00[-–—\\s\\.]?19",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815[-–—\\s\\.]?40",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   },
+   {
+    "term": "S_TD",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.DERIVATIVE_STDS"
+   }
+  ],
+  "FWD_LOOKAHEAD": [
+   {
+    "term": "deliver(?:y|ies)",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "orders?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "suppl(?:y|ies)",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "invoices?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "shipments?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "receipts?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "inventor(?:y|ies)",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "purchases?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "sales?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "confirmation",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "stocks?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   },
+   {
+    "term": "prices?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.FWD_LOOKAHEAD"
+   }
+  ],
+  "VALUATION_MODELS": [
+   {
+    "term": "Black[- ]Scholes(?:[- ]Merton)?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VALUATION_MODELS"
+   },
+   {
+    "term": "\\bBSM\\b",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VALUATION_MODELS"
+   },
+   {
+    "term": "Monte[- ]Carlo(?:[- ][sS]imulations?)?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VALUATION_MODELS"
+   },
+   {
+    "term": "[Bb]inomial(?:[- ][Ll]attice)?\\s+[mM]odels?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VALUATION_MODELS"
+   },
+   {
+    "term": "[Ll]attice\\s+[mM]odels?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VALUATION_MODELS"
+   },
+   {
+    "term": "[Oo]ption[- ][Pp]ricing\\s+[Mm]odels?",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VALUATION_MODELS"
+   }
+  ],
+  "VERB_LOOKAHEAD": [
+   {
+    "term": "the",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "an",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "a",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "its",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "rate",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "interest",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "forward",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "their",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "our",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   },
+   {
+    "term": "in",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKAHEAD"
+   }
+  ],
+  "VERB_LOOKBEHIND": [
+   {
+    "term": "(?:t|d)o",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKBEHIND"
+   },
+   {
+    "term": "(?:can|may)",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKBEHIND"
+   },
+   {
+    "term": "(?:will|does)",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKBEHIND"
+   },
+   {
+    "term": "(?:w|c)ould",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKBEHIND"
+   },
+   {
+    "term": "no(?:t|r)",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKBEHIND"
+   },
+   {
+    "term": "neither",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKBEHIND"
+   },
+   {
+    "term": "shall",
+    "acct_cik_tier": "supporting_list",
+    "backing": "loose",
+    "source": "defs.gen_regex.VERB_LOOKBEHIND"
+   }
+  ]
+ }
+}
