@@ -19,6 +19,7 @@ Pointer-only: commission, cited rules, operative rules, records of record, owed 
 7. **Feature extraction is ML's job once gold carries it — CR waits on the hunt** (SPEC §7). A below-floor cell contributes specimens, not features. No CR extraction runs until a CR cell reaches the §4 floor through the hunt; when one does, its extracted candidates enter this lane's tree priced per class, as any candidate does. The decision stage's rules are untouched.
 8. **Derivation is by combination** (SPEC §7). Single features spot and propose; no single feature carries a state verdict. Pass 3 quotes no leaf price as a verdict — leaf numbers stand as inputs, and verdicts ride on priced combinations (unions, class-scoped conjunctions, NEAR gates).
 9. **Named pass-3 forms.** Reversed-order protection-role phrases (the sold/selling/purchasing-protection order the priced forms miss), and the EFTS leaf runs for the participation forms against lane 02's store.
+10. **The generator-space test extends to the credit/basket family** (owner generalization via coordinator, 2026-11-29). Basket default forms, credit-linked and basket index forms, and options-on-credit forms are each shaped phrase-or-NEAR by looseness and priced per era on this lane's side, seeded from the cr1 leaf list and the pass-2/3 prices. The `basket_default_swap` true zero stands as the reminder that generated ≠ firing: a generated form with no priced fire is reported as such, never carried as coverage. The family list is coordinated with lane 03 as its derivation list forms; this lane prices the family against the register and the collected store, per era, in combination form (input 8).
 
 ## Convergence standing form (SPEC §7)
 
@@ -45,7 +46,7 @@ When this lane's primary work waits on a named input (the standing case: the FAS
 
 ## Owed items (checkable; each names its discharging record)
 
-- **Pass 3 report** — reversed-order protection-role pricing, EFTS participation leaf runs, per-era account in the form inputs 1–4 bind, reconciliation line. Discharged by: `pricing/cr-pass3.md` committed.
+- **Pass 3 report** — reversed-order protection-role pricing, EFTS participation leaf runs, the credit/basket generator-space family priced per era (input 10), per-era account in the form inputs 1–4 bind, reconciliation line. Discharged by: `pricing/cr-pass3.md` committed.
 - **Convergence candidates priced** — the first look's inventory → lane gaps (reference obligations, the full credit-linked noun set, recovery rates, credit slope/curve/tranche) priced as pass-3 candidates, entering loose. Discharged by: their prices or named deferrals in `pricing/cr-pass3.md`.
 - **Hourly look intake worked** — each gap from lane 02's scripted diff taken up as a lane item and a lane 13 growth-queue entry. Discharged by: the disposition lines in the next pass report's reconciliation line.
 - **Conflict routing** — any future leaf-only false-fire shape against a register row named to lane 13's conflict queue with both readings. Discharged by: the queue entry in lane 13's records and its resolution priced into the next pass report.
