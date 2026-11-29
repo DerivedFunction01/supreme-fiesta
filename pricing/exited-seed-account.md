@@ -291,3 +291,49 @@ family). Still owed, unchanged: the term v1 body price
 (term-pass-2, venue), the AOCI mechanical price (joint 08/09),
 and the hunt draw's blind-read return, on which trigger (b)'s
 EXITED floor question settles.
+
+## 7. EFTS translation record (lane 02's build, 2026-11-29)
+
+The seven families are built as **24 leaves** in EFTS form, staged
+for counts (job derivative-efts-counts-term). Build grammar: every
+family composes as an OR-group NEAR(20) the class's instrument
+group (the battery's per-class instrument phrases — R-B12 held in
+the build). Translations and their losses, as lane 02 names them —
+the seed forms above are the theory forms; this section is what
+EFTS actually carries of them:
+
+- **Probe gate (the whole set)**: the OR-group-as-NEAR-operand
+  syntax is unproven on EFTS. One probe leaf rides the next local
+  counts fire (nd2l); the term set fires immediately behind its
+  verdict. If the syntax fails, the fallback is per-surface
+  leaves, priced separately before firing.
+- **none_outstanding**: builds as the none-phrase group NEAR the
+  instrument group per class; the outstanding/at-anchor leg rides
+  the family's filing-level conjunction (leaf (1) ∩ leaf (2)) —
+  the split the ask specifies.
+- **Settlement**: enters closure_near only in its safeguarded
+  surfaces — cash / net / final settlement. The bare settl- stem
+  has no EFTS form for its lookbehind safeguards and does not
+  build bare. The safeguard survives as surface selection rather
+  than as lookbehinds.
+- **clos- / exercis- verb stems do not build**: their
+  TERM_LOOKAHEAD safeguard (not before price / rate / balance /
+  value) has no EFTS form. The noun "closure" (TERMINATION_NOUNS)
+  builds as listed. Consequence, stated plainly: filings whose
+  only closure surface is a bare clos-/exercis- verb ("closed the
+  swap") are outside the leaf set's reach and remain read-level
+  and body-pass territory — the combination's body price
+  (term-pass-2) is where that reach is measured, not assumed.
+- **dedesig**: builds per class against the instrument group; the
+  discontinu* NEAR (hedge accounting | designation) leg builds
+  once as a gen leaf, class-generic as specified.
+- **early_term**: builds by enumerating the gapped surfaces
+  (prior to / before × the six event nouns × its/the fillers,
+  plus prematurely) as the anchor group.
+- **causation.ir, rights_settled**: build exactly as specified.
+
+Provenance in lane 02's leaf record: the five acct-cik families
+enter as inherited with this account as basis; dedesig and
+completion.eq are marked programme-grown. The discharging record
+for this lane's leaf-asks owed item is lane 02's leaf-count record
+when the counts land, behind the probe verdict.
