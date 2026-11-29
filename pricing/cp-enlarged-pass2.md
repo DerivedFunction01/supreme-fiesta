@@ -60,6 +60,14 @@ settled: its record sat in `starting`/`running` past its 3600s
 timeout with no terminal event and is treated as a lost fire; its
 content is reproduced entire in pass 5. Pass 5's script wall was
 18s — the pass-4 loss was venue-side, not a script defect.
+**Terminal disposition (restart-reconcile, coordinator
+2026-11-29):** the timeout lapsed at 13:22:30Z with the record
+still in `starting` and zero output; collector-sweep evidence
+was still refreshing at 13:11:07Z, and the re-fire (pass 5,
+13:23:23Z) followed the lapse. At final check (14:12Z) the
+record remains unsettled — a runner-side non-settlement, noted
+as such. The fire stands as this pass's lost first fire; pass 5
+is the pass of record.
 
 ## Fitted thresholds, in full
 
