@@ -4,9 +4,9 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 
 ## Tracked (sources of record)
 
-- **The spec and plans** — SPEC.md, DISAMBIGUATION-PLAN.md, QUERY-TREE-PLAN.md: the adopted design; every lane's work cites them.
+- **The spec and plans** — SPEC.md, DISAMBIGUATION-PLAN.md, QUERY-TREE-PLAN.md, CSV-RUN-PLAN.md, RECONCILIATION.md: the adopted design and the reconciled present state; every lane's work cites them.
 - **Lane goals** — `lanes/`: each lane's commission and standing rules.
-- **The gold register** — `register/`: CORE.md contract, FEATURES.md registry, `knowns.csv`. The knowns are adjudicated by hand against original filings; they are the least regenerable artifact in the programme.
+- **The gold register** — `register/`: CORE.md contract, FEATURES.md registry, RULES.md, SELF-REFERENCE.md, the draw specification (`draw-queue.md` / `draw-queue.csv`), `knowns.csv`, `counts.csv`. The knowns are adjudicated by hand against original filings; they are the least regenerable artifact in the programme.
 - **The oracle panel** — `data/oracle/derivatives_data.csv`: the imported reference panel acct-cik validated against (264,257 rows, 1996–2024). An external import, not derivable from anything else here.
 - **The battery** — `battery/`: the term/context libraries extracted from acct-cik. Regenerable in principle from the scout clone, but the extraction is priced work and the clone is read-only scratch itself; the extracted form is the record.
 - **Mining outputs and scripts** — `mining/`: scripts (the method) and their priced result files (the evidence probe widths and vocabularies rest on).
