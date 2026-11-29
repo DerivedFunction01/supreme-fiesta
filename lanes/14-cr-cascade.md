@@ -47,7 +47,7 @@ When this lane's primary work waits on a named input (the standing case: the FAS
 
 ## Records of record
 
-- **Pass reports (prices live here)** — `pricing/cr-pass1.md`, `pricing/cr-pass2.md` with `pricing/cr-pass2-results.json` and `pricing/cr_pass2.py`.
+- **Pass reports (prices live here)** — `pricing/cr-pass1.md`, `pricing/cr-pass2.md` with `pricing/cr-pass2-results.json` and `pricing/cr_pass2.py`; `pricing/cr-pass3.md` with `pricing/cr-pass3-results.json` and `pricing/cr_pass3.py` (pass 3's EFTS and joint-edition legs stand open in that report, named there).
 - **Convergence look record** — `pricing/cr-convergence-20261129.md` (first look; later looks land as dated records alongside it).
 - **Lane verdict of record** — `RECONCILIATION.md` §1.
 - **Gold** — `register/knowns.csv`; register rules in force — `register/RULES.md`, `register/CORE.md`, `register/MODELS.md`.
@@ -55,7 +55,7 @@ When this lane's primary work waits on a named input (the standing case: the FAS
 
 ## Owed items (checkable; each names its discharging record)
 
-- **Pass 3 report** — reversed-order protection-role pricing, EFTS participation leaf runs, the credit/basket generator-space family priced per era (input 10), per-era account in the form inputs 1–4 bind, reconciliation line. Discharged by: `pricing/cr-pass3.md` committed.
+- **Pass 3 open legs** — the EFTS participation leaf runs (input 9, second half) price against lane 02's counts store when the CR-leaf fanout lands; lane 03's enumerated credit/basket bodies at its pass-2 account edition price at lane 03's seat, divergences named in the next pass report. The register-basis leg is discharged by `pricing/cr-pass3.md` (committed); these two legs are what remains of the pass.
 - **Convergence candidates priced** — the first look's inventory → lane gaps (reference obligations, the full credit-linked noun set, recovery rates, credit slope/curve/tranche) priced as pass-3 candidates, entering loose. Discharged by: their prices or named deferrals in `pricing/cr-pass3.md`.
 - **Hourly look intake worked** — each gap from lane 02's scripted diff taken up as a lane item and a lane 13 growth-queue entry. Discharged by: the disposition lines in the next pass report's reconciliation line.
 - **Conflict routing** — any future leaf-only false-fire shape against a register row named to lane 13's conflict queue with both readings. Discharged by: the queue entry in lane 13's records and its resolution priced into the next pass report.
