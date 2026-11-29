@@ -565,6 +565,10 @@ def main():
     ap.add_argument("--defs-dir", required=True)
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--derivation-out", required=True)
+    ap.add_argument("--bases", default=None,
+                    help="comma-separated subset of the standing "
+                         "bases to price (shard form: a wave "
+                         "spreads by basis across venues)")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -625,7 +629,10 @@ def main():
         sample.append(all_phr[i])
     sample = sample[:150]
     checked = 0
-    for bn in ("A-cp", "B-eq"):
+    gate_bases = [bn for bn in ("A-cp", "B-eq")
+                  if args.bases is None
+                  or bn in {b.strip() for b in args.bases.split(",")}]
+    for bn in gate_bases:
         for u in bases[bn]["units"]:
             for p in sample:
                 a = fast_phrase_fires(u, p)
@@ -646,7 +653,12 @@ def main():
                     "contracts": "suffix_contract",
                     "swap": "base_swap"}
 
+    want = None
+    if args.bases:
+        want = {b.strip() for b in args.bases.split(",") if b.strip()}
     for name in ("A-fx", "A-cp", "B-ir", "B-fx", "B-cp", "B-cr", "B-eq"):
+        if want is not None and name not in want:
+            continue
         basis = bases[name]
         bu = basis["units"]
         target = basis["target"]
