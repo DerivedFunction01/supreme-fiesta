@@ -11,3 +11,7 @@ Core fields (all mandatory):
 - supersedes (register id of the entry this replaces, or null)
 
 Feature payload: namespaced keys (lane.*), tri-state (found / found-absent / not-assessed-by-absence), registered in register/FEATURES.md before use.
+
+## Document-set rule for delegating primaries (owner correction, 2026-11-28)
+
+The candidate unit is the filing's document set, and that binds adjudication, not only harvest: when a primary delegates its substance to an EX-13 (annual report to shareholders incorporated by reference), **the look routes to the exhibit** — the state is read from the EX-13, where the disclosure actually lives. A delegating primary is never UNRESOLVED merely because the primary is a stub. UNRESOLVED is correct only when the exhibit itself cannot be obtained or read, and the row's note must then name the exhibit, the attempt made, and where the look is routed (lane 02's capture list) — an UNRESOLVED that does not name its missing document is an incomplete row.
