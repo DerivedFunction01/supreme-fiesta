@@ -347,6 +347,41 @@ computation. Pass 2's combination pricing (share × anchor widenings ×
 era × per-class stem frames) is the principle's own work, already
 queued in that form.
 
+## Candidates received — lane 03 KMeans pass 1 (2026-11-29): held for pass-2 pricing
+
+Lane 03's KMeans extraction pass (`mining/kmeans-pass1.md`, 320b7d9)
+emitted context-family phrases addressed to this set, received here
+under the admission terms above — **nothing adopted; all price on the
+pass-2 surfaces** (docs/occ, register A/N, window pure/mixed, span
+FF/PU), and lane 03's shared held-out pricing over its 25 candidates
+(its pass-2 harness) is an input to, never a substitute for, this
+set's own pricing:
+
+- **PSLRA safe-harbor family** (a small pure cluster in the ir/fx/cr/eq
+  INACTIVE bases): `private securities litigation`, `litigation reform
+  act`, `securities litigation reform`, `private securities`,
+  `consolidated results`, `future events`. Forward-looking-statements
+  boilerplate — a candidate new context family (safe-harbor), not
+  derivative vocabulary.
+- **Incorporation-by-reference family**: `reference to exhibit`,
+  `filed as exhibit`, `incorporated herein`, `herein by reference`,
+  `fiscal year ended`. Document-structure text, candidate context
+  family; two members (`fiscal year ended`, and `future events` /
+  `consolidated results` above) are generic fragments whose mined
+  purity may not survive this set's surfaces — the pricing decides.
+- **Regulatory-assets set** (utility context, shared with lane 11 —
+  lanes 09/11 to price or drop): `regulatory assets`. Industry
+  vocabulary from the pre-2001 draw's composition; prices here as a
+  context candidate, with lane 11's disposition its own.
+
+**Span-construction note riding with them, accepted for pass 2:**
+lane 03's windows captured exhibit-index text when the subject token
+was an exhibit reference. This set's window construction inherits the
+hazard — a ±350-char window centred on an exhibit reference is
+document-structure text, not prose — so pass 2 prices exhibit-index
+windows as a named window class in the share computation rather than
+letting them read as boilerplate or position context.
+
 ## Deposits (gold set, this lane's own hand)
 
 - `register/FEATURES.md`: `boil.forms`, `boil.share`, `boil.residue`
