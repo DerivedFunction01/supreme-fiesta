@@ -30,6 +30,12 @@ Node types:
 - `COUNT ≥ k` — the filing must appear in at least k distinct child hit sets. This is the accumulation node: distinct-probe count, the quantity the ≥20 approximation is built from.
 - `REL ≥ p% of max sibling` — acct-cik's dynamic threshold as a node: a class whose accumulated count reaches at least p% of the strongest class's count for the same filing is carried; below it, it is residue.
 
+## Where the sentence structures come from (owner note, 2026-11-28)
+
+Acct-cik already shows the sentence structure that needs to be matched to tag: its evidence tags are not keyword lists but **sentence templates** — a subject in a stated relation to an anchor with a year component (instrument outstanding *at* a date, value *as of* a date, use *during* a year). Those templates are the specification of the NEAR/tag layer: each template names the two ends a NEAR probe must join and the relation the width must span. **The fixtures support the rest** — the parameters the templates do not fix (empirical widths per pair, surface variants, section vocabularies, and the residual forms no template covers) are mined from the fixture corpus, not invented.
+
+And although acct-cik's machinery is a *generator* (its regexes are produced combinatorially, BASE × SUFFIX × tier), its transferable content for this programme is not the generated text — it is **how the pieces combine**: tags accumulate into tiers, tiers carry differential immunity to killers, thresholds are relative to the strongest sibling. Read as combination logic, acct-cik *is* a set-operation program over sentence sets; the cascade is that same program re-expressed over EFTS hit sets, with the combinations made explicit as tree nodes (COUNT, REL, NOT, tier gates) instead of remaining implicit in a scoring function. The extraction owed is therefore structural: per tag — its template (subject class, anchor class, year component), its tier, and the killers it dies to — as data the tree is built from.
+
 ## How acct-cik maps onto the tree
 
 Acct-cik's classifier is already this shape, run over sentences; the tree is a translation, not an invention:
