@@ -53,5 +53,5 @@ Capture would be compute-bound only if it normalized — so it doesn't. In this 
 
 ## Bounds
 
-- Venue only, when free; yields to any priced programme work on the machine.
+- Venue only; on the local machines it yields to priced programme work, and capture is also a named load for Colab standard sessions (owner, 2026-11-28) — SQL-shaped queries, fetch/store/light shaping only; anything compute-bound is re-shaped into a query or moved to a strong venue.
 - Rate: ordinary SEC fair-access pace from the venue; the job is resumable from its own manifest and never restarts from zero.
