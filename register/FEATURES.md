@@ -24,6 +24,23 @@ priced instances (pooled `forward contracts` in CP, `rate swaps` as a CP
 candidate, `gen.outstanding` at its ceiling) are recorded with the rule
 as the measurements that surfaced the inheritance.
 
+**Candidates from reads (unpriced inputs to combination pricing).**
+Surfaced by lane 10's whole read of Affiliated Managers 1004434 FY2003
+(seen-pass1 round 1a), recorded per CORE.md protocol item 4:
+(i) **PRIDES mandatory convertible units** — senior note plus a
+freestanding forward purchase contract obligating the holder to buy
+the issuer's stock at a future remarketing date, with an express
+EITF 00-19 not-a-derivative statement; the eq.issuer boundary's named
+hard form (no bifurcation stated → no R-B7 position);
+(ii) **"overlay assets"** — client assets described as managed under
+strategies employing futures/options/derivative securities: derivative
+stems with no firm position behind them, a client-asset context shape
+in the R-B11 frame family; (iii) a **FAS 133 transition adjustment**
+appearing as a reclassification line inside the comprehensive-income
+summary, distinct from the derivative-instruments unrealized line and
+from R-D2 v2's discontinued-hedge reclassification — era-bound
+(2001–02 amounts, nil by 2003 on this specimen).
+
 | key | lane | type | definition | since |
 |---|---|---|---|---|
 | `ir.evidence` / `fx.evidence` / `cp.evidence` | 13-gold-register (seed) | string, carried in the row's `features` JSON under its class key | The evidence shape found in the source for that class, in the resolver's words: the position, absence, or exit shape and its year-end anchor (no long quotations). An INACTIVE row's evidence states the basis of the absence (explicit non-use statement, potential-only language, or looked-and-absent in a filing that would have disclosed a position). | 2026-11-28 seed |

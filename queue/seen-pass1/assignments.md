@@ -19,7 +19,12 @@ standing reader lanes (04 / 06 / 09 / 11 / 14, with 05 / 10 / 15 on
 the same standing work): take packets in listed order from
 `residue.jsonl`'s filing set, first-come by lane, one filing per
 reader at a time; a lane that finishes takes the next unassigned
-filing and says so in its deposit note. Lane 06 takes cp-residue
+filing and says so in its deposit note. **Claim at claim time, not
+deposit time**: a lane names its claimed filing to lane 13 when it
+takes the packet, before reading — two lanes read 1004434_2003 in
+round 1a's first hour because claims were only visible at deposit;
+the duplicate converted to a verification read, but the claim line
+is the cheap cure. Lane 06 takes cp-residue
 filings first (its conflict pass prices from them); lane 14 takes
 the cr-residue filing; lane 11 takes filings whose residue touches
 its EXITED/non-use forms where any stand.
