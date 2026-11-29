@@ -1,0 +1,434 @@
+{
+ "basis": "213 register CP accessions (62 gold positives ACTIVE_YE+EXITED_YE, 151 INACTIVE) unless a row names its own basis",
+ "specifics": [
+  "crude oil",
+  "natural gas",
+  "heating oil",
+  "gasoline",
+  "gold",
+  "silver",
+  "copper",
+  "aluminum",
+  "corn",
+  "wheat",
+  "soybeans",
+  "cattle",
+  "coffee",
+  "electricity",
+  "coal",
+  "propane"
+ ],
+ "related_words": [
+  "commodity",
+  "commodities"
+ ],
+ "near_anchors": [
+  {
+   "anchor": "specific NEAR swaps",
+   "width": 8,
+   "form": "near",
+   "pooled": {
+    "precision": 1.0,
+    "recall": 0.226,
+    "tp": 14,
+    "fp": 0
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 1.0,
+     "recall": 0.178
+    },
+    "fas133": {
+     "precision": 1.0,
+     "recall": 0.25
+    },
+    "fas161": {
+     "precision": 1.0,
+     "recall": 0.8
+    },
+    "offsetting": {
+     "precision": 1.0,
+     "recall": 0.143
+    },
+    "asu": {
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  },
+  {
+   "anchor": "specific NEAR swaps",
+   "width": 20,
+   "form": "near",
+   "pooled": {
+    "precision": 0.9,
+    "recall": 0.29,
+    "tp": 18,
+    "fp": 2
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 0.923,
+     "recall": 0.267
+    },
+    "fas133": {
+     "precision": 1.0,
+     "recall": 0.25
+    },
+    "fas161": {
+     "precision": 0.8,
+     "recall": 0.8
+    },
+    "offsetting": {
+     "precision": 1.0,
+     "recall": 0.143
+    },
+    "asu": {
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  },
+  {
+   "anchor": "specific NEAR contracts",
+   "width": 8,
+   "form": "near",
+   "pooled": {
+    "precision": 0.667,
+    "recall": 0.581,
+    "tp": 36,
+    "fp": 18
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 0.684,
+     "recall": 0.578
+    },
+    "fas133": {
+     "precision": 0.667,
+     "recall": 0.5
+    },
+    "fas161": {
+     "precision": 0.667,
+     "recall": 0.8
+    },
+    "offsetting": {
+     "precision": 1.0,
+     "recall": 0.571
+    },
+    "asu": {
+     "precision": 0.0,
+     "recall": 0.0
+    }
+   }
+  },
+  {
+   "anchor": "specific NEAR contracts",
+   "width": 20,
+   "form": "near",
+   "pooled": {
+    "precision": 0.634,
+    "recall": 0.726,
+    "tp": 45,
+    "fp": 26
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 0.739,
+     "recall": 0.756
+    },
+    "fas133": {
+     "precision": 0.429,
+     "recall": 0.75
+    },
+    "fas161": {
+     "precision": 0.667,
+     "recall": 0.8
+    },
+    "offsetting": {
+     "precision": 0.5,
+     "recall": 0.571
+    },
+    "asu": {
+     "precision": 0.0,
+     "recall": 0.0
+    }
+   }
+  },
+  {
+   "anchor": "specific NEAR instruments",
+   "width": 8,
+   "form": "near",
+   "pooled": {
+    "precision": 0.652,
+    "recall": 0.242,
+    "tp": 15,
+    "fp": 8
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 0.667,
+     "recall": 0.178
+    },
+    "fas133": {
+     "precision": 0.25,
+     "recall": 0.25
+    },
+    "fas161": {
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "offsetting": {
+     "precision": 1.0,
+     "recall": 0.143
+    },
+    "asu": {
+     "precision": 0.0,
+     "recall": 0.0
+    }
+   }
+  },
+  {
+   "anchor": "specific NEAR instruments",
+   "width": 20,
+   "form": "near",
+   "pooled": {
+    "precision": 0.625,
+    "recall": 0.403,
+    "tp": 25,
+    "fp": 15
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 0.625,
+     "recall": 0.333
+    },
+    "fas133": {
+     "precision": 0.4,
+     "recall": 0.5
+    },
+    "fas161": {
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "offsetting": {
+     "precision": 0.75,
+     "recall": 0.429
+    },
+    "asu": {
+     "precision": 0.0,
+     "recall": 0.0
+    }
+   }
+  },
+  {
+   "anchor": "related NEAR swaps",
+   "width": 8,
+   "form": "near",
+   "pooled": {
+    "precision": 0.76,
+    "recall": 0.306,
+    "tp": 19,
+    "fp": 6
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 1.0,
+     "recall": 0.222
+    },
+    "fas133": {
+     "precision": null,
+     "recall": 0.0
+    },
+    "fas161": {
+     "precision": 0.714,
+     "recall": 1.0
+    },
+    "offsetting": {
+     "precision": 0.8,
+     "recall": 0.571
+    },
+    "asu": {
+     "precision": 0.0,
+     "recall": 0.0
+    }
+   }
+  },
+  {
+   "anchor": "related NEAR contracts",
+   "width": 8,
+   "form": "near",
+   "pooled": {
+    "precision": 0.387,
+    "recall": 0.935,
+    "tp": 58,
+    "fp": 92
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 0.683,
+     "recall": 0.956
+    },
+    "fas133": {
+     "precision": 0.15,
+     "recall": 0.75
+    },
+    "fas161": {
+     "precision": 0.294,
+     "recall": 1.0
+    },
+    "offsetting": {
+     "precision": 0.261,
+     "recall": 0.857
+    },
+    "asu": {
+     "precision": 0.037,
+     "recall": 1.0
+    }
+   }
+  },
+  {
+   "anchor": "related NEAR contracts",
+   "width": 20,
+   "form": "near",
+   "pooled": {
+    "precision": 0.355,
+    "recall": 0.984,
+    "tp": 61,
+    "fp": 111
+   },
+   "per_era": {
+    "pre2001": {
+     "precision": 0.682,
+     "recall": 1.0
+    },
+    "fas133": {
+     "precision": 0.13,
+     "recall": 0.75
+    },
+    "fas161": {
+     "precision": 0.217,
+     "recall": 1.0
+    },
+    "offsetting": {
+     "precision": 0.241,
+     "recall": 1.0
+    },
+    "asu": {
+     "precision": 0.032,
+     "recall": 1.0
+    }
+   }
+  }
+ ],
+ "options_anchor": {
+  "form": "specific NEAR8 option/options + hedging/derivative anchor within 20",
+  "ag_metals": {
+   "precision": 1.0,
+   "recall": 0.081,
+   "tp": 5,
+   "fp": 0
+  },
+  "ag": {
+   "precision": 1.0,
+   "tp": 2,
+   "fp": 0
+  },
+  "metals_anchored": {
+   "precision": 1.0,
+   "tp": 3,
+   "fp": 0
+  },
+  "mechanism_vocabulary": "context only, standalone P .411, never a leaf unpaired"
+ },
+ "bare_form_anchors": [
+  {
+   "anchor": "futures stance form (filer position language vs CFTC frame)",
+   "precision": 0.875,
+   "recall": 0.226,
+   "source": "pass 2, adopted leaf"
+  },
+  {
+   "anchor": "union + specific-list",
+   "precision": 0.632,
+   "recall": 0.887,
+   "source": "pass 2"
+  },
+  {
+   "anchor": "union + list + futures contracts + forward contracts (pre-2001 only)",
+   "precision": 0.843,
+   "recall": 0.956,
+   "source": "pass 5 combination"
+  },
+  {
+   "anchor": "total battery hits >= 6 (pre-2001, count form)",
+   "precision": 0.721,
+   "recall": 1.0,
+   "source": "pass 3"
+  },
+  {
+   "anchor": "total battery hits >= 4, FY1996-97 (count form)",
+   "precision": 0.909,
+   "recall": 1.0,
+   "source": "pass 3"
+  },
+  {
+   "anchor": "extraction shortlist union, 38 forms (pre-2001 only)",
+   "precision": 0.842,
+   "recall": 0.941,
+   "basis": "FY1999-2000 holdout",
+   "source": "extraction pass 1, list in cp-extract3-results.json"
+  }
+ ],
+ "form_census": {
+  "futures": {
+   "gold": 36,
+   "inactive_fires": 16
+  },
+  "forwards": {
+   "gold": 38,
+   "inactive_fires": 32
+  },
+  "swaps": {
+   "gold": 20,
+   "inactive_fires": 1
+  },
+  "cfd": {
+   "gold": 0,
+   "inactive_fires": 0
+  },
+  "collars": {
+   "gold": 13,
+   "inactive_fires": 9
+  },
+  "basis_swaps": {
+   "gold": 4,
+   "inactive_fires": 3
+  },
+  "spot_deferred_forwards": {
+   "gold": 2,
+   "inactive_fires": 0
+  },
+  "written_calls": {
+   "gold": 3,
+   "inactive_fires": 1
+  },
+  "total_return": {
+   "gold": 2,
+   "inactive_fires": 3
+  },
+  "participations": {
+   "gold": 9,
+   "inactive_fires": 10
+  },
+  "caps_floors": {
+   "gold": 6,
+   "inactive_fires": 7
+  },
+  "options_on_specifics": {
+   "gold": 4,
+   "inactive_fires": 1
+  }
+ },
+ "negative_anchors": "bare instruments/contracts/swaps suffixes price P .297/.296/.393 pooled and collapse post-2001 (ASU .027/.027/.000); never standalone leaves"
+}
