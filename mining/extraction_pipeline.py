@@ -533,6 +533,125 @@ def reconciliation_line(inventory_path):
 
 
 # ---------------------------------------------------------------------------
+# Derivation by combination (owner principle, 2026-11-29). Single
+# features spot and propose; no single feature carries a verdict.
+# The combination legs are the centre of gravity of the bake-off:
+# single-feature yields (KMeans top terms, ranking survivors,
+# subject forms, absence features, frame n-grams) are INPUTS to
+# combination pricing. This leg builds the extended feature space
+# per basis — leaf firings + the basis's ranking-survivor phrases +
+# subject-form presence + class absence + frame n-grams — and runs
+# the combination instruments (association rules, depth-limited
+# tree) over it, under the shared harness.
+# ---------------------------------------------------------------------------
+
+def extended_feature_sets(basis_name, basis, firing, ranking,
+                          frame_ngrams):
+    units = basis["units"]
+    phrases = []
+    seen = set()
+    for mres in ranking[basis_name]["methods"].values():
+        for c in mres["candidates"]:
+            if c["survives"] and c["term"] not in seen:
+                seen.add(c["term"])
+                phrases.append(c["term"])
+    counts = class_battery_counts(units, firing)
+    cls = basis_name[2:]
+    sets = []
+    for i, u in enumerate(units):
+        s = set(firing.get(u["accession"], []))
+        for ph in phrases:
+            if bp.phrase_fires(u, tuple(ph.split())):
+                s.add(f"ph:{ph}")
+        forms = set()
+        for w in u["windows"]:
+            forms |= window_forms(w)
+        for f in forms:
+            s.add(f"sf:{f}")
+        if counts[i].get(cls, 0) == 0:
+            s.add(f"abs:{cls}")
+        for gram in frame_ngrams.get(cls, []):
+            if bp.phrase_fires(u, tuple(gram.split())):
+                s.add(f"frame:{gram}")
+        sets.append(s)
+    return sets
+
+
+def leg_combination_plus(bases, firing, ranking, frame_ngrams):
+    from sklearn.tree import DecisionTreeClassifier
+    out = {}
+    for bname, basis in bases.items():
+        units, target = basis["units"], basis["target"]
+        der, pri = bp.split_basis(units, target)
+        sets = extended_feature_sets(bname, basis, firing, ranking,
+                                     frame_ngrams)
+        y = np.array([1 if u["state"] == target else 0 for u in units])
+        der_trans = [sets[i] for i in der]
+        min_sup = max(3, int(0.10 * len(der)))
+        freq = bp.apriori(der_trans, min_sup)
+        base_rate = float(y[der].mean()) if len(der) else 0.0
+        rules = []
+        for itemset, sup in freq.items():
+            if len(itemset) < 2:
+                continue
+            hits = sum(1 for t, i in zip(der_trans, der)
+                       if itemset <= t and units[i]["state"] == target)
+            conf = hits / sup if sup else 0.0
+            if conf < 0.80:
+                continue
+            price = bp.price_firings(
+                {i: itemset <= sets[i] for i in pri}, units, pri, target)
+            rules.append({"features": sorted(itemset),
+                          "derivation_support": sup,
+                          "derivation_confidence": round(conf, 3),
+                          "lift": round(conf / base_rate, 2)
+                                  if base_rate else None,
+                          "price": price, "survives": bp.survives(price)})
+        rules.sort(key=lambda r: (-r["derivation_confidence"],
+                                  -r["derivation_support"]))
+        feats = sorted({f for s in sets for f in s})
+        fidx = {f: j for j, f in enumerate(feats)}
+        F = np.zeros((len(units), len(feats)), dtype=np.int8)
+        for i, s in enumerate(sets):
+            for f in s:
+                F[i, fidx[f]] = 1
+        tree = DecisionTreeClassifier(max_depth=4, min_samples_leaf=3,
+                                      random_state=bp.SEED)
+        tree.fit(F[der], y[der])
+        paths = []
+
+        def walk(node, conds):
+            left = tree.tree_.children_left[node]
+            right = tree.tree_.children_right[node]
+            if left == -1:
+                vals = tree.tree_.value[node][0]
+                n_node = int(tree.tree_.n_node_samples[node])
+                purity = float(vals[1] / vals.sum()) if vals.sum() else 0.0
+                if purity >= 0.80 and n_node >= 3 and conds:
+                    flags = {i: all((feats[f] in sets[i]) == want
+                                    for f, want in conds) for i in pri}
+                    price = bp.price_firings(flags, units, pri, target)
+                    paths.append({
+                        "conditions": [{"feature": feats[f],
+                                        "fires": bool(want)}
+                                       for f, want in conds],
+                        "derivation_support": n_node,
+                        "derivation_purity": round(purity, 3),
+                        "price": price, "survives": bp.survives(price)})
+                return
+            feat = tree.tree_.feature[node]
+            walk(left, conds + [(feat, False)])
+            walk(right, conds + [(feat, True)])
+
+        walk(0, [])
+        paths.sort(key=lambda p: (-p["derivation_purity"],
+                                  -p["derivation_support"]))
+        out[bname] = {"feature_space": len(feats),
+                      "assoc_rules": rules[:15], "tree_paths": paths[:15]}
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Tagging corpus — acct-cik's prose capture (owner direction,
 # 2026-11-29). The capture is filing-originated text; tagged with the
 # module lists it becomes extraction material alongside the gold
@@ -677,6 +796,7 @@ def main():
     result["subject_forms"] = leg_subject_forms(bases, result["ranking"])
     walls["subject_forms"] = round(time.time() - t0, 1)
 
+    frame = {}
     if args.nonuse_data:
         t0 = time.time()
         nu = json.loads(Path(args.nonuse_data).read_text())
@@ -688,6 +808,11 @@ def main():
                 "frame_ngrams": len(frame[cls])} for cls in nu}
         result["nonuse_leg"] = leg_nonuse(bases, firing, frame)
         walls["nonuse_leg"] = round(time.time() - t0, 1)
+
+    t0 = time.time()
+    result["combination_plus"] = leg_combination_plus(
+        bases, firing, result["ranking"], frame)
+    walls["combination_plus"] = round(time.time() - t0, 1)
 
     if args.hits_glob:
         t0 = time.time()

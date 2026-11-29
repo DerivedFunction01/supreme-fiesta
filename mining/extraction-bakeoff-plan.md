@@ -129,6 +129,17 @@ The pipeline is one entry over the programme's parts:
   at run start and states which cells it activated and which it
   skipped as sub-floor. Lane 13 carries the readiness state in the
   extraction accounting.
+- **Derivation is by combination (owner principle, 2026-11-29)**:
+  single features spot and propose; no single feature carries a
+  verdict. The combination legs (FP-Growth over firing sets, the
+  leaf-feature tree) are the bake-off's centre of gravity, and
+  single-feature yields (KMeans top terms, ranking survivors) are
+  **inputs to combination pricing**, reported as such. The pipeline
+  makes this mechanical: its combination-plus leg builds an extended
+  feature space per basis — leaf firings + ranking-survivor phrases
+  + subject-form presence + class absence + frame n-grams — and runs
+  the combination instruments over it; that leg's yield is the
+  headline line of the smoke test.
 - **Tagging corpus (owner direction, 2026-11-29)**: acct-cik's prose
   capture (`web_data.db`) is a tagging corpus for the pipeline —
   filing-originated text, tagged with the module lists, becomes
