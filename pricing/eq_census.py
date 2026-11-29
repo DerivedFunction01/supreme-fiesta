@@ -202,21 +202,33 @@ BS_RE = re.compile(r"\bblack[ -]scholes\w*\b", re.I)
 
 
 def hyphen_leg(db_specs):
+    """Store shape follows eq_pass2.py: body_blobs(body_sha256,
+    compressed_body) joined to cases(accession, body_sha256). Errors are
+    recorded in the output, never swallowed."""
     out = Counter()
     specimens = []
+    errors = []
     dctx = zstandard.ZstdDecompressor()
-    seen = set()
+    seen_sha = set()
+    docs = 0
     for spec in db_specs:
         label, path = spec.split("=", 1)
         con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
         try:
-            rows = con.execute("SELECT accession, body FROM body_blobs").fetchall()
-        except sqlite3.Error:
-            rows = []
-        for accession, blob in rows:
-            if accession in seen:
+            sha_to_acc = {}
+            for acc, sha in con.execute("SELECT accession, body_sha256 FROM cases"):
+                sha_to_acc.setdefault(sha, acc)
+            blobs = con.execute("SELECT body_sha256, compressed_body FROM body_blobs").fetchall()
+        except sqlite3.Error as e:
+            errors.append(f"{label}: {e}")
+            con.close()
+            continue
+        for sha, blob in blobs:
+            if sha in seen_sha:
                 continue
-            seen.add(accession)
+            seen_sha.add(sha)
+            docs += 1
+            accession = sha_to_acc.get(sha, label)
             try:
                 raw = dctx.decompress(blob) if blob[:4] == b"\x28\xb5\x2f\xfd" else blob
             except Exception:
@@ -234,7 +246,7 @@ def hyphen_leg(db_specs):
                                       "bucket_B": b, "sentence": sent.strip()[:300]})
         con.close()
     return {"counts": {f"{k[0]}|{k[1]}": v for k, v in sorted(out.items())},
-            "specimens": specimens, "docs_scanned": len(seen)}
+            "specimens": specimens, "docs_scanned": docs, "errors": errors}
 
 
 def main() -> int:
@@ -252,6 +264,7 @@ def main() -> int:
     per_leaf = defaultdict(lambda: {"A": Counter(), "B": Counter(), "n": 0})
     disagreements = Counter()
     neither_comp_under_B = Counter()
+    row_classes = []
     for r in rows:
         leaf, sent = r["leaf"], r["sentence"]
         ba = bucket(sent, A_COMP_RE, A_POS_RE)
@@ -259,6 +272,9 @@ def main() -> int:
         per_leaf[leaf]["A"][ba] += 1
         per_leaf[leaf]["B"][bb] += 1
         per_leaf[leaf]["n"] += 1
+        row_classes.append({"leaf": leaf, "cik": r["cik"], "fy": r["fy"],
+                            "accession": r["accession"], "bucket_A": ba,
+                            "bucket_B": bb, "sentence": sent[:200]})
         if ba != bb:
             disagreements[(leaf, ba, bb)] += 1
         if leaf == "eq.stock_options" and ba == "neither":
@@ -304,6 +320,9 @@ def main() -> int:
     out = f"{args.outdir}/eq-census-results.json"
     with open(out, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=1, sort_keys=True)
+    rows_out = f"{args.outdir}/eq-census-rows.json"
+    with open(rows_out, "w", encoding="utf-8") as f:
+        json.dump(row_classes, f, indent=1)
     print("RESULTS_JSON " + json.dumps(results)[:2000])
     print(f"wrote {out}; rows={len(rows)} leaves={len(reconciliation)} "
           f"reconciled={sum(1 for v in reconciliation.values() if v['reconciles'])}/{len(reconciliation)}")
