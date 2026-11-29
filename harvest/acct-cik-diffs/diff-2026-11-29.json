@@ -1,0 +1,272 @@
+{
+ "stamp": "2026-11-29T13:27:25Z",
+ "relevant_set": [
+  "ir_regex.py",
+  "fx_regex.py",
+  "cp_regex.py",
+  "cr_regex.py",
+  "eq_regex.py",
+  "crypto_regex.py",
+  "gen_regex.py",
+  "derivatives_core.py",
+  "derivative_lib.py",
+  "regex_lib.py",
+  "prefiltered_lib.py",
+  "shared_context.py",
+  "verb_core.py",
+  "verb_regex.py",
+  "exclusion_regex.py",
+  "hypo.py",
+  "regul.py",
+  "trading_regex.py",
+  "misc_regex.py",
+  "acct_std.py",
+  "contract.py",
+  "table_definitions.py",
+  "refer.py"
+ ],
+ "module_lists": {
+  "ir_regex.py": {
+   "BENCHMARK_RATES": 15,
+   "RATE_TYPES": 3,
+   "STRONG_RATE_ADJECTIVES": 1,
+   "CENTRAL_BANKS": 15
+  },
+  "fx_regex.py": {},
+  "cp_regex.py": {
+   "PHYSICAL_COMMERCIAL_TERMS": 8,
+   "CP_UNITS_STRICT": 27,
+   "NPNS_KEYWORDS": 5,
+   "COMMERCIAL_KEYWORDS": 5,
+   "_NON_FINANCIAL_INSTRUMENT_TERMS": 53
+  },
+  "cr_regex.py": {},
+  "eq_regex.py": {
+   "EQ_INDICES": 8,
+   "stock_terms": 15,
+   "EQUITY_COMP_KEYWORDS": 30
+  },
+  "crypto_regex.py": {
+   "CRYPTO_CORE_TERMS": 8
+  },
+  "gen_regex.py": {
+   "RISK_MANAGEMENT_TERMS": 10,
+   "hedging_terms": 23,
+   "SOFT_GEN_TERMS": 9
+  },
+  "derivatives_core.py": {
+   "VERB_LOOKBEHIND": 7,
+   "VERB_LOOKAHEAD": 10,
+   "SUFFIX_LOOKBEHINDS": 28
+  },
+  "derivative_lib.py": {},
+  "regex_lib.py": {},
+  "prefiltered_lib.py": {
+   "HEDGE_DOC_TERMS": 18,
+   "_change_verbs": 4,
+   "_fv_targets": 2,
+   "_aux_verbs": 3,
+   "ACTIVE_STATE_DESCRIPTORS": 5
+  },
+  "shared_context.py": {
+   "RISK_TERMS": 15,
+   "major_currencies": 8,
+   "european_currencies": 10,
+   "asian_currencies": 10,
+   "americas_currencies": 5,
+   "other_currencies": 6,
+   "VALUATION_MODELS": 6,
+   "MITIGATION_STRICT_VERBS": 3,
+   "MONTHS_TERMS": 12,
+   "NUMBERS": 32,
+   "SUBJECTS": 8,
+   "COMPARISON_PHRASES": 20,
+   "SETTLEMENT_MODIFIERS": 11,
+   "TERM_LOOKAHEADS": 4,
+   "TERMINATION_VERBS": 28,
+   "TERMINATION_NOUNS": 30,
+   "EXCHANGE_ACRONYMS": 17,
+   "EXCHANGE_PREFIXES": 11,
+   "BOARD_OF_TRADE_PREFIXES": 3,
+   "OTHER_EXCHANGES": 3,
+   "DERIVATIVE_ENTITIES": 13
+  },
+  "verb_core.py": {
+   "NEGATIVE_CONTRACTIONS": 17,
+   "NEGATIVE_AUXILIARY": 18,
+   "SPECULATIVE_PHRASES": 6,
+   "POTENTIAL_SUFFIX_ADVERBS": 4,
+   "ROUTINE_SUFFIX_ADVERBS": 9,
+   "_DENIAL_MODIFIERS": 46,
+   "ACTIVE_INDICATORS": 3
+  },
+  "verb_regex.py": {},
+  "exclusion_regex.py": {
+   "FORWARD_LOOKING_KEYWORDS": 12,
+   "FILING_KEYWORDS": 12,
+   "LEGAL_LITIGATION_KEYWORDS": 29,
+   "COMPETITOR_KEYWORDS": 5,
+   "NON_FINANCIAL_KEYWORDS": 28,
+   "PLAN_ASSETS_KEYWORDS": 9,
+   "AOCI_STRICT_TERMS": 3
+  },
+  "hypo.py": {
+   "HYPOTHETICAL_STRICT": 5,
+   "HYPOTHETICAL_PHRASES": 20,
+   "HYPOTHETICAL_SINGLES": 11
+  },
+  "regul.py": {
+   "REGULATORY_KEYWORDS_STRICT": 27,
+   "REGULATORY_KEYWORDS_LOOSE": 35
+  },
+  "trading_regex.py": {
+   "TRADING_CORE_TERMS": 7
+  },
+  "misc_regex.py": {
+   "STRONG_MISC_WITH_OPT": 4,
+   "STRONG_MISC": 8,
+   "PROPERTY": 3
+  },
+  "acct_std.py": {
+   "ISSUER_TERMS": 26,
+   "STANDARDS_TERMS": 31,
+   "ADOPTION_TIMING_TYPES": 7,
+   "ISSUANCE_VERBS": 15,
+   "DESCRIPTION_VERBS": 25,
+   "ADOPTION_VERBS_FUTURE": 14,
+   "ADOPTION_VERBS_GENERAL": 10,
+   "EFFECTIVE_DATE_PHRASES": 5,
+   "EFFECT_NOUNS": 13,
+   "ASSESSMENT_VERBS": 19,
+   "IMPACT_PHRASES": 3,
+   "IMPACT_RESULT_PHRASES": 4,
+   "ADOPTION_PERMISSION_PHRASES": 8,
+   "GUIDANCE_OBJECT_TYPES": 18,
+   "STANDALONE_PHRASES": 21,
+   "ACCOUNTING_STANDARDS_STRICT": 20,
+   "ACCOUNTING_STANDARDS_SOFT": 11,
+   "DERIVATIVE_STDS": 12
+  },
+  "contract.py": {
+   "CONTRACTUAL_KEYWORDS_STRICT": 33,
+   "CONTRACTUAL_KEYWORDS_SINGLE": 8,
+   "CONTRACTUAL_KEYWORDS_PHRASE": 35
+  },
+  "table_definitions.py": {},
+  "refer.py": {
+   "EXHIBIT_NOUNS": 18
+  }
+ },
+ "gaps": [
+  [
+   "currency-specific",
+   "programme only",
+   "pound sterling"
+  ],
+  [
+   "currency-specific",
+   "programme only",
+   "swiss franc"
+  ],
+  [
+   "currency-specific",
+   "programme only",
+   "mexican peso"
+  ],
+  [
+   "currency-specific",
+   "programme only",
+   "chinese yuan"
+  ],
+  [
+   "currency-specific",
+   "programme only",
+   "renminbi"
+  ],
+  [
+   "currency-specific",
+   "programme only",
+   "brazilian real"
+  ],
+  [
+   "currency-specific",
+   "programme only",
+   "korean won"
+  ],
+  [
+   "currency-specific",
+   "programme only",
+   "indian rupee"
+  ],
+  [
+   "commodity-specific",
+   "programme only",
+   "crude oil"
+  ],
+  [
+   "commodity-specific",
+   "programme only",
+   "heating oil"
+  ],
+  [
+   "commodity-specific",
+   "programme only",
+   "gasoline"
+  ],
+  [
+   "self-reference",
+   "acct-cik gap (register carries by specimen)",
+   "the bank"
+  ],
+  [
+   "self-reference",
+   "acct-cik gap (register carries by specimen)",
+   "the fund"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "conversion option"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "bifurcated"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "call spread"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "capped call"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "accelerated share repurchase"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "margin loan"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "market index"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "put warrant"
+  ],
+  [
+   "eq-seeds",
+   "acct-cik only (growth queue)",
+   "call warrant"
+  ]
+ ]
+}
