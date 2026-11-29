@@ -184,23 +184,40 @@ def module_prefix_pools(path):
 
 def gen_candidates(battery_dir, defs_dir):
     """Compose the generator's candidate space for the three
-    suffix families. Returns (families, provenance) where
-    families maps family -> sorted list of token tuples."""
+    suffix families, split by shape under the generator's own
+    group structure (owner form direction, 2026-11-29):
+      phrase (tight) — bases whose groups are purely
+        CORE_UNAMBIGUOUS_BASES / UNAMBIGUOUS_BASES;
+      near (loose) — every other base (AMBIGUOUS / TRADING /
+        MISC / NON groups): the composed form enters as a NEAR
+        candidate, term x class context, never a bare phrase.
+    Returns (families, class_prefixes, provenance) where
+    families maps family -> {"phrase": [...], "near": [...]}
+    of token tuples, and class_prefixes maps class -> its
+    prefix token-tuple set (the NEAR class context)."""
     core = json.load(open(os.path.join(battery_dir, "core.json")))
     cross = core["expanded_base_x_suffix"] + \
         core["expanded_spec_base_x_suffix"]
     suffix_family = {"instruments?": "instruments",
                      "contracts?": "contracts"}
-    fam_bases = {"instruments": [], "contracts": []}
+    tight_groups = {"CORE_UNAMBIGUOUS_BASES", "UNAMBIGUOUS_BASES"}
+    base_groups = {}
+    for b in core["bases"] + core["spec_bases"]:
+        base_groups[b["term"]] = set(b.get("groups") or [])
+    # cross entries carry base/suffix as term strings; recover
+    # the base's groups by matching the entry's base term.
+    fam_entries = {"instruments": [], "contracts": []}
     for e in cross:
         fam = suffix_family.get(e["suffix"])
         if fam:
-            fam_bases[fam].append(e["term"])
+            fam_entries[fam].append(e)
     base_terms = {b["name"]: b["term"]
                   for b in core["bases"] + core["spec_bases"]}
     swap_terms = [base_terms["SWAP"], base_terms["SPECIAL_SWAP"]]
+    swap_groups = base_groups[base_terms["SWAP"]]
 
     prefixes = set()
+    class_prefixes = {}
     prov = {"prefix_pools": {}, "unresolved": {}}
     for cls in ("ir", "fx", "cp", "cr", "eq"):
         pool, unres = module_prefix_pools(
@@ -208,9 +225,12 @@ def gen_candidates(battery_dir, defs_dir):
         prov["prefix_pools"][cls] = len(pool)
         if unres:
             prov["unresolved"][cls] = unres
+        toks = set()
         for p in pool:
-            toks, _ = expand_term(p)
-            prefixes |= toks
+            s, _ = expand_term(p)
+            toks |= s
+        class_prefixes[cls] = toks
+        prefixes |= toks
     prov["prefix_surfaces"] = len(prefixes)
 
     def surfaces(terms):
@@ -220,23 +240,118 @@ def gen_candidates(battery_dir, defs_dir):
             out |= s
         return out
 
+    def is_tight(term):
+        return base_groups.get(term, set()) <= tight_groups
+
     families = {}
     for fam in ("instruments", "contracts"):
-        body = surfaces(fam_bases[fam])
-        phrases = set(body)
+        tight_body, loose_body = set(), set()
+        for e in fam_entries[fam]:
+            body = surfaces([e["term"]])
+            (tight_body if is_tight(e["base"]) else loose_body).update(body)
+        phrase = set(tight_body)
+        near = set(loose_body)
         for pre in prefixes:
-            for b in body:
-                phrases.add(pre + b)
-        families[fam] = sorted(phrases)
+            for b in tight_body:
+                phrase.add(pre + b)
+            for b in loose_body:
+                near.add(pre + b)
+        families[fam] = {"phrase": sorted(phrase), "near": sorted(near)}
     swap_body = surfaces(swap_terms)
-    phrases = set(swap_body)
+    swap_set = {"phrase": set(), "near": set()}
+    key = "phrase" if swap_groups <= tight_groups else "near"
+    swap_set[key] |= swap_body
     for pre in prefixes:
         for b in swap_body:
-            phrases.add(pre + b)
-    families["swap"] = sorted(phrases)
-    prov["phrases"] = {fam: len(v) for fam, v in families.items()}
-    prov["cross_entries"] = {fam: len(v) for fam, v in fam_bases.items()}
-    return families, prov
+            swap_set[key].add(pre + b)
+    families["swap"] = {k: sorted(v) for k, v in swap_set.items()}
+    prov["phrases"] = {fam: {shape: len(v[shape]) for shape in v}
+                        for fam, v in families.items()}
+    prov["cross_entries"] = {fam: len(v)
+                             for fam, v in fam_entries.items()}
+    return families, class_prefixes, prov
+
+
+# Lane 04's priced rate-lock forms (pricing/ir-pass1.md: ph_tlock
+# treasury lock, zero-fp niche carrier, tp 5; ir-pass3 lock
+# commitment forms) — the priced relatives seeding the lock
+# family's NEAR shape (owner form direction, 2026-11-29).
+LOCK_TERMS = [
+    ("treasury", "lock"), ("treasury", "locks"),
+    ("rate", "lock"), ("interest", "rate", "lock"),
+    ("interest", "rate", "lock", "commitment"),
+    ("interest", "rate", "lock", "commitments"),
+    ("lock",), ("locks",),
+]
+NEAR_WIDTHS = (5, 10, 20, 40, 80)
+
+
+def near_fires(unit, term, context, width):
+    """True when a term occurrence sits within `width` tokens of
+    a class-context occurrence in the unit's token stream."""
+    toks = unit["toks"]
+    n = len(toks)
+    tpos = []
+    k = len(term)
+    for i in range(n - k + 1):
+        if tuple(toks[i:i + k]) == term:
+            tpos.append((i, i + k))
+    if not tpos:
+        return False
+    cpos = []
+    for ctx in context:
+        c = len(ctx)
+        for i in range(n - c + 1):
+            if tuple(toks[i:i + c]) == ctx:
+                cpos.append((i, i + c))
+    if not cpos:
+        return False
+    for ts, te in tpos:
+        for cs, ce in cpos:
+            if max(0, max(cs - te, ts - ce)) <= width:
+                return True
+    return False
+
+
+def price_near_set(units, der_i, pri_i, target, terms, context):
+    """Price a NEAR candidate set: width argmax on the
+    derivation half (best precision, ties to the smaller width,
+    at least one derivation firing), priced at that width on
+    the pricing half. Returns (entry, pricing fires)."""
+    der = [units[i] for i in der_i]
+    pri = [units[i] for i in pri_i]
+    best = None
+    for w in NEAR_WIDTHS:
+        fires = [any(near_fires(u, t, context, w) for t in terms)
+                 for u in der]
+        pr = price_fires(units, der_i, target, fires)
+        if pr["firings"] == 0:
+            continue
+        key = (pr["precision"] or 0.0, -w)
+        if best is None or key > best[0]:
+            best = (key, w)
+    if best is None:
+        return {"n_terms": len(terms), "width": None,
+                "derivation": None,
+                "pricing": price_fires(units, pri_i, target,
+                                        [False] * len(pri_i)),
+                "terms_pricing_top": []}, [False] * len(pri_i)
+    w = best[1]
+    pri_fires = [any(near_fires(u, t, context, w) for t in terms)
+                 for u in pri]
+    der_fires = [any(near_fires(u, t, context, w) for t in terms)
+                 for u in der]
+    rows = []
+    for t in terms:
+        f = [near_fires(u, t, context, w) for u in pri]
+        if any(f):
+            rows.append({"term": " ".join(t),
+                         **price_fires(units, pri_i, target, f)})
+    rows.sort(key=lambda r: (-r["firings"], r["term"]))
+    return {"n_terms": len(terms), "width": w,
+            "derivation": price_fires(units, der_i, target, der_fires),
+            "pricing": price_fires(units, pri_i, target, pri_fires),
+            "terms_pricing_top": rows[:15]}, pri_fires
 
 
 def derive_phrases(der_units):
@@ -315,11 +430,33 @@ def main():
     ap.add_argument("--battery-dir", required=True)
     ap.add_argument("--defs-dir", required=True)
     ap.add_argument("--out-json", required=True)
+    ap.add_argument("--derivation-out", required=True)
     args = ap.parse_args()
 
     t0 = time.time()
-    gen_fams, gen_prov = gen_candidates(args.battery_dir, args.defs_dir)
+    gen_fams, class_prefixes, gen_prov = gen_candidates(
+        args.battery_dir, args.defs_dir)
     print("GEN provenance:", json.dumps(gen_prov), flush=True)
+    # The derivation list for lane 02: every GEN form with its
+    # shape named explicitly (owner form direction, 2026-11-29).
+    derivation_list = {
+        "provenance": gen_prov,
+        "families": {
+            fam: {
+                "phrase": [" ".join(p) for p in gen_fams[fam]["phrase"]],
+                "near": [" ".join(p) for p in gen_fams[fam]["near"]],
+            } for fam in FAMILIES},
+        "lock_family": {
+            "shape": "near",
+            "context_class": "ir",
+            "terms": [" ".join(t) for t in LOCK_TERMS],
+            "seed": "lane 04 priced rate-lock forms "
+                    "(pricing/ir-pass1.md ph_tlock; ir-pass3 "
+                    "lock commitment forms)",
+        },
+    }
+    with open(args.derivation_out, "w") as fh:
+        json.dump(derivation_list, fh, indent=1)
     units, _ = bp.load_units(args.knowns, args.db_pre, keep_toks=True)
     bases = bp.make_bases(units)
     out = {"bases": {}, "population": {"units": len(units)},
@@ -336,12 +473,24 @@ def main():
         entry = {
             "target": target, "n_units": len(bu),
             "n_derivation": len(der), "n_pricing": len(pri),
-            "gen": {}, "corpus": {}, "bare": {},
+            "gen_phrase": {}, "gen_near": {}, "corpus": {},
+            "bare": {},
         }
-        gen_pri_fires = {}
+        cls = name.split("-")[1]
+        context = class_prefixes[cls]
+        gen_phrase_fires = {}
         for fam in FAMILIES:
-            entry["gen"][fam], gen_pri_fires[fam] = price_family_set(
-                bu, der_i, pri_i, target, gen_fams[fam])
+            entry["gen_phrase"][fam], gen_phrase_fires[fam] = \
+                price_family_set(bu, der_i, pri_i, target,
+                                 gen_fams[fam]["phrase"])
+            entry["gen_near"][fam], _ = price_near_set(
+                bu, der_i, pri_i, target, gen_fams[fam]["near"],
+                context)
+        if name == "B-ir":
+            entry["lock_near"], _ = price_near_set(
+                bu, der_i, pri_i, target, LOCK_TERMS,
+                class_prefixes["ir"])
+        gen_pri_fires = gen_phrase_fires
         corpus_fams = derive_phrases(der)
         for fam in FAMILIES:
             entry["corpus"][fam], _ = price_family_set(
@@ -351,7 +500,7 @@ def main():
             entry["bare"][head] = price_fires(bu, pri_i, target, f)
         if name in SPECIMEN_BASES:
             specimens = []
-            phrases = gen_fams["instruments"]
+            phrases = gen_fams["instruments"]["phrase"]
             for j, i in enumerate(pri_i):
                 u = bu[i]
                 if not gen_pri_fires["instruments"][j]:
@@ -376,11 +525,14 @@ def main():
                 1 for j, i in enumerate(pri_i)
                 if gen_pri_fires["instruments"][j]
                 and bu[i]["state"] != target)
+            entry["instruments_near_fp_units"] = \
+                entry["gen_near"]["instruments"]["pricing"]["fp"]
         out["bases"][name] = entry
         print(f"{name}: units={len(bu)} target={target} "
               + " ".join(
-                  f"GEN-{fam}={entry['gen'][fam]['pricing']['precision']}"
-                  f"/{entry['gen'][fam]['pricing']['firings']}"
+                  f"GENph-{fam}="
+                  f"{entry['gen_phrase'][fam]['pricing']['precision']}"
+                  f"/{entry['gen_phrase'][fam]['pricing']['firings']}"
                   for fam in FAMILIES), flush=True)
 
     out["wall_s"] = round(time.time() - t0, 1)
