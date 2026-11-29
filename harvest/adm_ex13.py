@@ -26,7 +26,10 @@ CIK = 7084
 ACC = "0000007084-02-000017"
 ACC_NODASH = ACC.replace("-", "")
 BASE = f"https://www.sec.gov/Archives/edgar/data/{CIK}/{ACC_NODASH}"
-HERE = Path(__file__).resolve().parent
+# The runner collects declared outputs only from its --out directory;
+# the wrap passes it as argv[1]. Default: beside this file.
+HERE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+HERE.mkdir(parents=True, exist_ok=True)
 LOG = []
 
 
