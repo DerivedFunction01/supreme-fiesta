@@ -7,6 +7,18 @@ database_filter/` (the loose source's own checkout). Nothing here
 promotes: acct-cik material enters the programme loose, and promotion
 stays per (term × class × era) on stored counts and specimens.
 
+## Lanes' named relevant sets (carried as lanes report them)
+
+- **Lane 02 (harvest & store), named 2026-11-29**: ir_regex, fx_regex,
+  cp_regex, cr_regex, eq_regex, crypto_regex, gen_regex,
+  derivatives_core, derivative_lib, regex_lib, prefiltered_lib,
+  shared_context, verb_core, verb_regex, exclusion_regex, hypo, regul,
+  trading_regex, misc_regex, acct_std, contract, table_definitions,
+  refer. The hourly mechanical comparison (`harvest/acct_cik_diff.py`,
+  scripted, zero agent turns) runs against this set; its dated outputs
+  land in `harvest/acct-cik-diffs/` and new gaps append to
+  `harvest/acct-cik-growth-queue.csv` (lane 13's growth queues).
+
 ## Lane 02 scoping (first pass)
 
 Lane 02's relevant set — the modules its harvest/store work reconciles
