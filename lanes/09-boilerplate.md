@@ -20,6 +20,14 @@ Pointer-only: commission, rules, scoping, records of record, and owed items in c
 - **Venue form:** pricing runs on venues only, never on the agent VM. The pass-2 fixture route links lane 04's cured run-dir fixture copy (record: `pricing/ir-pass3.md`), sha-verified venue-side before pricing, with the part-upload route as fallback if the copy is trimmed.
 - **Convergence cadence:** the look against the scoped module set below is hourly and scripted (lane 02's diff); a gap becomes an item for this lane and an entry in lane 13's growth queues — worked, not merely reported. Reconciliation runs against lane 02's dated inventory artefact (`harvest/`), not the scout clone directly; an entry-level deepening request names the module (acct_std.py first in line). Each pass report carries a reconciliation line as the judgment layer over the hourly intake.
 
+## Waiting decision tree (owner, 2026-11-29; standing form in SPEC §7, entered by lane 13)
+
+When this lane's primary work waits on a named input, the wait fills with gold work in this order — a wait that idles while readable stock exists is a defect under the tree:
+
+1. **Blind reads from lane 13's queues where bodies are held** — this lane's own drawn specimens (the 166-row boil draw, `pricing/boil-draw1.md`) convert through lane 13's reads as their captures land; other lanes' queued reads with held bodies likewise.
+2. **Draws under lane 13's draw specification** where hit sets are draw-ready (the capability territory's draw, when lane 02's derived-set intake lands its hit set, is this lane's standing instance).
+3. **Pass-2 priced follow-ons** — the owed items below that do not depend on the waited-on input.
+
 ## Scoping — the acct-cik module set for this lane
 
 From `~/workspace/acct-cik-scout2/main/database_filter/defs/`; every comparison for this set runs against this set, no other.
