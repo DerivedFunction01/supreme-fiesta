@@ -56,19 +56,41 @@ def efts(q, form, start, end, frm=0, size=1):
 
 
 def efts_retry(q, form, start, end, frm=0, size=1, tries=4):
+    # 403/429 from EFTS is fair-access enforcement, not a transient error:
+    # it arrives as a step change when aggregate request volume trips the
+    # wall (measured 2026-11-29: a 15-client wave walled simultaneously on
+    # both locals; the one client whose remainder finished before the wall
+    # completed clean). The cure is a long, jittered backoff that rides the
+    # wall out inside the job instead of four quick retries and a fatal
+    # raise. Other errors keep the short retry form.
     last = None
-    for i in range(tries):
+    wall_tries = 0
+    i = 0
+    while True:
         try:
             return efts(q, form, start, end, frm, size)
         except urllib.error.HTTPError as exc:
             if exc.code == 400:
                 raise
             last = exc
-            time.sleep(5 * (i + 1))
+            if exc.code in (403, 429):
+                wall_tries += 1
+                if wall_tries > 10:
+                    raise
+                delay = min(480, 60 * (2 ** (wall_tries - 1))) + (wall_tries * 7) % 23
+                log(f"EFTS {exc.code} (fair-access wall); backing off {delay}s (wall try {wall_tries})")
+                time.sleep(delay)
+                continue
+            i += 1
+            if i >= tries:
+                raise
+            time.sleep(5 * i)
         except Exception as exc:
             last = exc
-            time.sleep(5 * (i + 1))
-    raise last
+            i += 1
+            if i >= tries:
+                raise
+            time.sleep(5 * i)
 
 
 def total_of(data):
@@ -248,6 +270,7 @@ def main():
                             }) + "\n")
                             nhits += 1
                         frm += len(page)
+                        time.sleep(0.22)
                     hf.flush()
                     harvested.add(ckey)
                     progress["harvested_cells"] = sorted(harvested)
