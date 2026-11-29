@@ -275,6 +275,34 @@ by cr and eq stem families and an ir/fx rate-vs-currency split — so
 each class's share is computed on its own stems and the set spots per
 class inside mixed filings, as the direction requires.
 
+## Extracted candidates — admission terms (SPEC §7 ML direction, 2026-11-29)
+
+Boilerplate is a feature family like any other: when ML / n-gram
+derivation from the gold produces NOT-context candidates, they price
+against this set **on the same terms as every hand-seeded form** — no
+extracted feature enters the set unpriced, and derivation provenance
+confers nothing. The terms, as pass 1 applied them: population docs /
+occurrences over both body stores; register active-vs-non-active filing
+split; window pure/mixed profile against the position-anchor set; span
+false_friend / present_use fires where the panel carries the form. A
+candidate adopted as NOT-context must additionally show the stripper
+profile the SFAS 133 candidate failed (above): non-active skew,
+pure-dominant windows, and no standing ACTIVE specimen surfacing
+through the form. Support below the cell floor is a specimen, not a
+feature (SPEC §7), however clean its mined price looks.
+
+First candidates received under this rule, from lane 11's pass-4 mining
+(`pricing/nonuse-pass4.md` §B, priced there as extraction noise in the
+eq window): **"component of stockholders' equity"** (6 INACTIVE /
+0 ACTIVE filings) and **"cash flow hedges are"** (5 / 0) — AOCI /
+equity-statement language co-occurring with eq-INACTIVE rows. On lane
+09's terms they are **specimens, not features**: support of 6 and 5
+filings is below any floor, and lane 11's own caveat applies with full
+force — window scope is not class scope unless the n-gram's subject is
+the class. They are queued for the pass-2 venue pricing run, where they
+price on this set's surfaces like any other candidate; nothing about
+them is adopted here.
+
 ## Deposits (gold set, this lane's own hand)
 
 - `register/FEATURES.md`: `boil.forms`, `boil.share`, `boil.residue`
