@@ -306,3 +306,23 @@ _GQ = [
 for _id, _kind, _q, _role in _GQ:
     LEAVES.append({"id": _id, "class": "eq", "kind": _kind, "query": _q,
                    "source": "lane15-eq-queue", "role": _role})
+
+# NEAR companions for the loose-designated growth-queue forms (owner form
+# direction 2026-11-29): tight forms fire as phrases; loose forms also
+# fire as NEAR (term NEAR class context, standing width 15) and the
+# counts price both shapes, so the designation is measured, not guessed.
+# Loose designations follow lane 15's pass-2 pricing (bare/issuer-side/
+# context forms). The two window-approximation forms (no_bifurcation,
+# asr_completed) carry no companion - a second approximation would muddy
+# their basis; stated in the census account.
+_GQN = [
+    ("eq.gq_conv_option_any_near", "conversion NEAR(15) option", "conv_option_liability: conv_option_any NEAR companion (loose)"),
+    ("eq.gq_call_warrant_near", "call NEAR(15) warrant", "call_put_warrants: call_warrant NEAR companion (loose)"),
+    ("eq.gq_put_warrant_near", "put NEAR(15) warrant", "call_put_warrants: put_warrant NEAR companion (loose)"),
+    ("eq.gq_margin_loan_near", "margin NEAR(15) loan", "margin_loans: margin_loan NEAR companion (loose)"),
+    ("eq.gq_index_bare_near", "stock NEAR(15) index", "market_index: index_bare NEAR companion (loose)"),
+    ("eq.gq_asr_near", "accelerated NEAR(15) repurchase", "asr: asr NEAR companion (loose)"),
+]
+for _id, _q, _role in _GQN:
+    LEAVES.append({"id": _id, "class": "eq", "kind": "near", "query": _q,
+                   "source": "lane15-eq-queue", "role": _role})
