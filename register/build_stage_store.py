@@ -53,7 +53,7 @@ sys.path.insert(0, str(ROOT / "scratch" / "stream" / "seen47"))
 import seen47_pass as sp
 
 done = {}
-for line in open(ROOT / "scratch" / "stream" / "seen47" / "results-snapshot.jsonl"):
+for line in open(ROOT / "scratch" / "stream" / "seen47" / "results-d12.jsonl"):
     r = json.loads(line)
     if "decision" in r:
         done[r["span_key"]] = r
@@ -125,7 +125,7 @@ for (cik, fy), f in sorted(filings.items()):
         cells[(cik, fy, cls)] = {
             "stage_state": state, "basis": basis, "n_spans": n,
             "assembly": "v6-pinned", "instrument": instrument, "bar": bar,
-            "batch": "batch1-shards4-7-partial",
+            "batch": "batch1-shards4-7",
         }
 
 # --- agreement tiers (owner refinement, 2026-11-29) ---------------------------
