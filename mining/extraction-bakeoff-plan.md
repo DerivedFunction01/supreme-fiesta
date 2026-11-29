@@ -70,26 +70,65 @@ only; a leg's coverage states which bodies/spans it actually read.
 
 ## Pass 3 — venue-resident legs (run where the hit shards sit)
 
-4. **Vocabulary discovery over the unlabeled store** — NMF topics on
-   hit-span TF-IDF (term lists per topic as candidates); HDBSCAN on
-   SVD-reduced span vectors for dense families, with the noise share
-   reported (noise is a result, not a failure); corpus-trained
-   fastText/word2vec nearest neighbours of the per-class seed terms
-   (variant/synonym expansion — where the currency/commodity specifics
-   grow). No gold needed to discover; the shared price decides.
+4. **Vocabulary discovery over the unlabeled store** — the hit
+   shards carry hit metadata only, no text spans (probed 2026-11-29:
+   leaf, accession, doc, ciks, cell, file_date, names), so these legs
+   run on the **document × leaf firing matrix** the shards directly
+   give: NMF topics over the matrix (top leaves per topic as
+   combination candidates); HDBSCAN on SVD-reduced firing vectors
+   for dense families, with the noise share reported (noise is a
+   result, not a failure); leaf-graph neighbours (PPMI vectors over
+   leaf co-firing) of the per-class seed leaves. Text-span forms
+   (hit-span TF-IDF, corpus embeddings) await body coverage and are
+   not claimed until then. No gold needed to discover; the shared
+   price decides.
 5. **Draw prioritization for the hunt** — PU learning (gold positives
-   + unlabeled hits; Elkan–Noto bagging over a logistic base) and
-   uncertainty-ranked active learning, emitting lane 13's draw order
-   so readers see the most informative specimens first.
-6. **Tail finding** — isolation-forest outliers over hit spans: the
-   specimens no vocabulary names (the FTR shape), emitted to lane 13
-   as a named anomaly draw.
+   + unlabeled hits; Elkan–Noto bagging over a logistic base, on
+   firing-matrix features) and uncertainty-ranked active learning,
+   emitting lane 13's draw order so readers see the most informative
+   specimens first.
+6. **Tail finding** — isolation-forest outliers over firing vectors:
+   the specimens no vocabulary names (the FTR shape), emitted to
+   lane 13 as a named anomaly draw.
 
 Named combos the programme expects to price: NMF topics → per-topic
 supervised ranking (leg 4 into leg 1's harness); PU ranking → reader
 verification → gold growth → L1 extraction on the enlarged basis (the
 loop that grows its own basis); leaf-feature tree → compiled cascade
 form (leg 2's paths handed to the class lanes as control flow).
+
+## Pipeline phase — build and smoke-test now (owner direction, 2026-11-29)
+
+The programme is sequenced for readiness: the full pipeline is built
+and smoke-tested **now**, on the bases that clear sufficiency today,
+so that when a thin cell's samples arrive the pipeline runs on it as
+built — per-cell activation is a census re-read, not a design task.
+The pipeline is one entry over the programme's parts:
+
+- **Ingestion**: gold spans (held bodies → subject windows, as pass 1)
+  and leaf-firing sets (the 182 leaves evaluated per gold unit, as
+  pass 2), plus the document × leaf firing matrix for the
+  unsupervised legs, built from the venue-resident hit shards where
+  they sit.
+- **Instruments**: KMeans (pass 1), necessity ranking, combination
+  discovery, PMI collocations (pass 2), and the venue-resident legs
+  (pass 3: NMF, HDBSCAN, embedding neighbours, PU draw ordering,
+  isolation-forest tail) — each behind the same candidate form.
+- **Distance as a measured output**: NEAR widths are not hand-fitted.
+  The PMI leg proposes pairs and peak bands; a **window sweep** then
+  prices each candidate pair at every width in {5, 10, 20, 40, 80}
+  per class on the pricing half, and the emitted width is the priced
+  argmax with its curve attached. As the data supports each class,
+  measured widths replace the battery's hand-fitted ones.
+- **Emission + pricing**: the common candidate form and the shared
+  harness above; the smoke test's success shape is a whole run on
+  today's bases emitting candidates that price, with the per-method
+  table filled for every instrument that ran.
+- **Activation**: a cell enters the supervised legs when lane 13's
+  census puts it at its counted floor; the pipeline reads the census
+  at run start and states which cells it activated and which it
+  skipped as sub-floor. Lane 13 carries the readiness state in the
+  extraction accounting.
 
 ## Standing constraints
 
