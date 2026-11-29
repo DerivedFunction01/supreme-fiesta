@@ -4,13 +4,17 @@ whole-document reads); no filing bodies, no SEC/EFTS. Output: JSON counts.
 """
 import csv, json, re, collections, sys
 rows = list(csv.DictReader(open('register/knowns.csv')))
-superseded = set()
-for r in rows:
-    if r['supersedes']:
-        m = re.match(r'(\d+)/(\d+)/(\w+)', r['supersedes'])
-        if m: superseded.add((m.group(1), m.group(2), m.group(3)))
+# Chain heads: the register is append-only and a superseding entry is
+# appended after the row it replaces, so the head of each
+# (cik, fiscal_year, risk_class) chain is its LAST row in file order.
+# (Pass-1 as first run instead dropped every row whose key was named in
+# any supersedes pointer, which removed heads alongside predecessors —
+# 101 chains lost both members; corrected here, delta in pass-3 report.)
+last = {}
+for i, r in enumerate(rows):
+    last[(r['cik'], r['fiscal_year'], r['risk_class'])] = i
 heads = [r for i, r in enumerate(rows)
-         if (r['cik'], r['fiscal_year'], r['risk_class']) not in superseded]
+         if last[(r['cik'], r['fiscal_year'], r['risk_class'])] == i]
 # duplicate heads with same key but different accession stay distinct filings
 def ev(r):
     try: f = json.loads(r['features'])
