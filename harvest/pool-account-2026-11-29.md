@@ -74,3 +74,19 @@ harvest/leaf-provenance.json). If their prices show the signature
 spotting beyond the rule's claimed scope, the excess routes back
 through the decision tree as a family candidate with its own pass
 record.
+
+## Pass appended (2026-11-29 ~15:02 EST) — Treasury locks, pool family
+
+Lane 13's recorded pass (instrument-level saturation account,
+pricing/gold-satisfaction.md commit 7eda916): leg 1 — no rule/feature
+prices the family (one stranded ACTIVE specimen); leg 2 — exposure
+check off lane 02's merged counts PASSES (9,062 filings on the
+treasury-lock leaves 2001–2025; variant surface "treasury rate
+lock(s)" a further 3,396; register gold 4 mentions, 2 ACTIVE /
+2 INACTIVE); leg 3 — the tight phrases carry the family; the generic
+"rate lock(s)" surface (26,425, mortgage-pipeline mass) is
+context-bound and stays out. Commissioned at this seat on the pass:
+ir.treasury_rate_lock + ir.treasury_rate_locks added (battery now
+319 leaves, commit ea61cff); counts fire first on calm-tower-81
+(derivative-efts-counts-tlock-calm, heartbeat declared); the family's
+hits (all four leaves) follow the counts report in the ordinary form.
