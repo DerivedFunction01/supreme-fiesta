@@ -201,6 +201,30 @@ L = [
     ("gen.discontinued_hedge_acct", "gen", "phrase", '"discontinued hedge accounting"', "lane13-ask", "evidence"),
     ("gen.no_longer_designated", "gen", "phrase", '"no longer designated"', "lane13-ask", "evidence"),
     ("gen.near_dedesig_hedge", "gen", "near", "dedesignated NEAR(20) hedge", "lane13-ask", "evidence"),
+    # ---- crypto family (lane13-ask addition, 2026-11-29): its own class,
+    # never folded into CP (physical-commodity complex) or FX; vocabulary
+    # from the battery's crypto.json (core terms + strict context forms).
+    # Ticker forms (BTC/ETH) are not leaves: EFTS token search on tickers
+    # is unreliable; the named forms carry the draw.
+    ("crypto.bitcoin", "crypto", "term", "bitcoin OR bitcoins", "lane13-ask", "evidence"),
+    ("crypto.ethereum", "crypto", "term", "ethereum", "lane13-ask", "evidence"),
+    ("crypto.crypto_term", "crypto", "term", "crypto", "lane13-ask", "evidence"),
+    ("crypto.cryptocurrency", "crypto", "term", "cryptocurrency OR cryptocurrencies", "lane13-ask", "evidence"),
+    ("crypto.bitcoin_futures", "crypto", "phrase", '"bitcoin futures"', "lane13-ask", "evidence"),
+    ("crypto.bitcoin_future", "crypto", "phrase", '"bitcoin future"', "lane13-ask", "evidence"),
+    ("crypto.crypto_derivatives", "crypto", "phrase", '"crypto derivatives"', "lane13-ask", "evidence"),
+    ("crypto.cryptocurrency_derivatives", "crypto", "phrase", '"cryptocurrency derivatives"', "lane13-ask", "evidence"),
+    ("crypto.digital_assets", "crypto", "phrase", '"digital assets"', "lane13-ask", "evidence"),
+    ("crypto.digital_asset", "crypto", "phrase", '"digital asset"', "lane13-ask", "evidence"),
+    ("crypto.stablecoin", "crypto", "term", "stablecoin OR stablecoins", "lane13-ask", "evidence"),
+    ("crypto.virtual_currency", "crypto", "phrase", '"virtual currency"', "lane13-ask", "evidence"),
+    ("crypto.digital_currency", "crypto", "phrase", '"digital currency"', "lane13-ask", "evidence"),
+    ("crypto.near_crypto_deriv", "crypto", "near", "crypto NEAR(20) derivative", "lane13-ask", "evidence"),
+    ("crypto.near_bitcoin_futures", "crypto", "near", "bitcoin NEAR(10) futures", "lane13-ask", "evidence"),
+    ("crypto.blockchain", "crypto", "term", "blockchain", "lane13-ask", "context"),
+    ("crypto.distributed_ledger", "crypto", "phrase", '"distributed ledger"', "lane13-ask", "context"),
+    ("crypto.smart_contracts", "crypto", "phrase", '"smart contracts"', "lane13-ask", "context"),
+    ("crypto.digital_tokens", "crypto", "phrase", '"digital tokens"', "lane13-ask", "context"),
     # ---- contamination (never evidence; prices the exclusion layer)
     ("eq.stock_options", "eq", "phrase", '"stock options"', "mined", "contamination"),
     ("eq.option_pricing_model", "eq", "phrase", '"option pricing model"', "mined", "contamination"),
