@@ -261,13 +261,16 @@ def module_prefix_pools(path):
     return sorted(set(pool)), sorted(set(unresolved))
 
 
-def gen_space(battery_dir, defs_dir):
+def gen_space(battery_dir, defs_dir, pools_override=None):
     """The generator's candidate space across families.
     Returns (families, class_prefixes, provenance):
     families maps name -> {"phrase": [...], "near": [...],
     "bodies_phrase": [...], "bodies_near": [...]} of token
     tuples (bodies are the unprefixed forms; the priced sets
-    add every pooled prefix crossing)."""
+    add every pooled prefix crossing). pools_override, when
+    given, maps class -> evaluated PREFIX surfaces (from
+    prefix_pools_eval.py); those pools replace the AST pools
+    and the AST pools stand as the subset check beside them."""
     core = json.load(open(os.path.join(battery_dir, "core.json")))
     bases = core["bases"] + core["spec_bases"]
     base_groups = {b["term"]: set(b.get("groups") or []) for b in bases}
@@ -282,6 +285,16 @@ def gen_space(battery_dir, defs_dir):
     for cls in ("ir", "fx", "cp", "cr", "eq"):
         pool, unres = module_prefix_pools(
             os.path.join(defs_dir, f"{cls}_regex.py"))
+        if pools_override and cls in pools_override:
+            eval_pool = sorted(set(pools_override[cls]))
+            prov.setdefault("pool_source", {})[cls] = "evaluated"
+            prov.setdefault("ast_pool", {})[cls] = len(pool)
+            prov.setdefault("ast_missing_from_eval", {})[cls] = \
+                sorted(set(pool) - set(eval_pool))
+            prov.setdefault("eval_only", {})[cls] = \
+                len(set(eval_pool) - set(pool))
+            pool = eval_pool
+            unres = []
         prov["prefix_pools"][cls] = len(pool)
         if unres:
             prov["unresolved"][cls] = unres
@@ -569,11 +582,20 @@ def main():
                     help="comma-separated subset of the standing "
                          "bases to price (shard form: a wave "
                          "spreads by basis across venues)")
+    ap.add_argument("--prefix-pools", default=None,
+                    help="evaluated prefix pools JSON from "
+                         "prefix_pools_eval.py; replaces the "
+                         "AST-resolved pools per class")
     args = ap.parse_args()
+
+    pools_override = None
+    if args.prefix_pools:
+        with open(args.prefix_pools) as fh:
+            pools_override = json.load(fh)["pools"]
 
     t0 = time.time()
     families, class_prefixes, prov = gen_space(
-        args.battery_dir, args.defs_dir)
+        args.battery_dir, args.defs_dir, pools_override)
     print("GEN provenance:", json.dumps(
         {k: v for k, v in prov.items() if k != "families"}),
         flush=True)
