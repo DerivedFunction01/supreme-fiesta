@@ -36,6 +36,14 @@ The panel's user label required ≥20 derivative hits under a disclosure regime 
 - Fixture mining over this set measures whole-document and notes vocabulary; era lanes derive their section expectations from this era's fixtures, never imported from the table/prose eras.
 - Gold-set seeding from these fixtures completes the core from a whole-document read, per the whole-document rule — which is what the rule was designed for.
 
+## Capture form: raw .txt only, no normalization (owner, 2026-11-28)
+
+Capture would be compute-bound only if it normalized — so it doesn't. Pre-2001 EDGAR filings are plain-text complete submissions, and the raw .txt is more than abundant for everything downstream: mining reads it as-is, adjudication reads it as-is, and the one file carries the whole submission (primary document and exhibits, EX-13 included, inside the SGML envelope). Therefore:
+
+- **Capture is fetch + store, I/O-bound, not compute-bound** — no HTML stripping, no parsing, no normalization at capture time, and none needed later as a capture-stage concern; any reading transformation happens in the reading lane, at read time, over the raw store.
+- The "when the machine is not loaded" condition relaxes accordingly: an I/O-bound fetch at fair-access pace does not contend with compute work. The binding constraint stays origin, not load — SEC fetches run from the venue route, never from the Muse VM.
+- A drawn filing that exists only in HTML (rare pre-2001) is recorded as missing-with-reason, not normalized into the set; the .txt-only rule keeps the store one uniform shape.
+
 ## Task shape (lane 02)
 
 1. Target list: the ~500-filing seed sample drawn from panel CIK × fiscal year (1996–1999 core, 2000 only where EFTS cannot reach the filing); resolve each to its 10-K family filing from the filing catalog (accession, primary document).
