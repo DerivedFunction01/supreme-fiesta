@@ -35,3 +35,22 @@ Coordinator note, verified against lane 04's report (`pricing/ir-pass3.md`, run 
 ## Convergence look — standing form accepted, first look performed 2026-11-29
 
 Standing form (owner direction, SPEC §7): the convergence look is periodic — this lane re-looks against lane 02's acct-cik module-list inventory on its pass cycle, and each pass report carries a reconciliation line (inventory version checked, gaps found or none) for the boilerplate set's vocabulary. First look performed in this movement and carried in `pricing/boil-pass1.md`: inventory checked = `battery/gen.json` (acct-cik `defs/gen_regex.py` extract; lane 02's dated artefact not yet landed under its own name, so the battery extract stands as the checked version and the look re-runs when it lands). Gaps, inventory → lane: DERIVATIVE_STDS cites the set does not carry — ASC 480, SFAS/FAS 150, IFRS 9 / IAS 39 / IAS 32 — plus VALUATION_MODELS' BSM acronym and generic option-pricing-model phrase; all queued as loose pass-2 candidates, none adopted unpriced. Gaps, lane → inventory: the battery extracts no acct_std.py / exclusion_regex.py / prefiltered_lib.py (NoiseReason) / regul.py — the modules this set's policy/def/transition/aoci/reg families seeded from — so those families reconcile against the scout clone until the inventory carries them; named to lane 02 via the coordinator hand-back.
+
+## Convergence scoping — the acct-cik module set for this lane (first pass, 2026-11-29)
+
+Named per the coordinator's scoping direction, from the scout clone `~/workspace/acct-cik-scout2/main/database_filter/defs/` (paths relative to it). Every later comparison for the boilerplate set runs against this set, no other.
+
+**Primary set — the comparison runs against these five:**
+- `gen_regex.py` — DERIVATIVE_STDS, VALUATION_MODELS, hedging context terms; the std and fv families' seed inventory. Battery extract: `battery/gen.json` (the only primary module the battery currently carries).
+- `acct_std.py` — ISSUER_TERMS (FASB/IASB/GASB/AICPA/PCAOB/FASAB), STANDARD_ID_REGEX; the std family's standards-and-issuer vocabulary. No battery extract.
+- `exclusion_regex.py` — its Accounting Standards section (FASB issuance & adoption forms), entity-exclusion and NON_DERIVATIVE forms; the transition/adoption and def families' seed inventory. No battery extract.
+- `prefiltered_lib.py` — the NoiseReason taxonomy (DEF / DOC / REG / CONTRACT / AOCI) the set's family structure follows, and its standards masking (imports acct_std / exclusion_regex / gen_regex). No battery extract.
+- `regul.py` — REGULATORY_KEYWORDS (Acts, banking metrics, regulatory-environment lists); the reg family's seed inventory. No battery extract.
+
+**Watch set — compared when the primary diff touches them, not diffed hourly:**
+- `contract.py` — CONTRACTUAL_KEYWORDS (capitalized definitions, structural headers, roles); adjacent to the def and doc families.
+- `shared_context.py` — shared phrase fragments (months, entities, risk phrases) the primary modules import; carried in `battery/core.json`.
+
+**Out of scope, named so the diff never runs against them:** the per-class modules (`ir_regex.py`, `fx_regex.py`, `cp_regex.py`, `cr_regex.py`, `eq_regex.py`, `crypto_regex.py`, `misc_regex.py`, `trading_regex.py`) — the class lanes' sets; `derivatives_core.py` generation enums and `derivative_lib.py` — core / lane 03; `table_definitions.py`, `table_processor.py` — the table side; `verb_core.py` / `verb_regex.py` — the capability family's vocabulary is register-sourced (R-D3/R-D4 specimens), and gen's verb lookahead/lookbehind lists are already in scope via `gen_regex.py`.
+
+**Cadence as scoped:** the look is due every hour against the primary set, scripted (lane 02 builds the diff); a gap it finds becomes an item for this lane and an entry in lane 13's growth queues — worked, not merely reported — and this lane's per-pass reconciliation line stays as the judgment layer over that hourly intake. Standing consequence of the pass-1 look: four of the five primary modules have no battery extract, so until lane 02's inventory carries them the hourly diff runs against the scout-clone files themselves; that extraction gap is already named to lane 02 in both directions.
