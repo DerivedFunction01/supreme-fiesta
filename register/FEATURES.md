@@ -11,15 +11,18 @@ never as a priced verdict form**; a price attaches to the combination
 that carries the verdict, and the entry names the combinations it feeds
 where they are known.
 
-**Standing instance (RULES.md R-B12, owner rule recalled 2026-11-29):
-generic instrument terms require context.** Bare *swaps / forwards /
-futures / options / contracts* — no class prefix — are the principle's
-limiting case: they spot nothing and count toward no class on their own,
-and price only in combination with class context (class anchors, stance,
-subject attribution, era). Every lane's leaves, counts, and draw forms
-inherit the rule from the register; the priced instances that earned it
-(pooled `forward contracts` in CP, `rate swaps` as a CP candidate,
-`gen.outstanding` at its ceiling) are recorded with the rule.
+**Standing instance (RULES.md R-B12): generic instrument terms require
+context.** Bare *swaps / forwards / futures / options / contracts* — no
+class prefix — are the principle's limiting case: they spot nothing and
+count toward no class on their own, and price only in combination with
+class context (class anchors, stance, subject attribution, era). The
+form is **acct-cik's, inherited under the convergence rule** (its generic
+bases compose with context; its loose tier admits a form only with
+context or accumulation around it) — recorded in the register so every
+lane's leaves, counts, and draw forms inherit it explicitly; the day's
+priced instances (pooled `forward contracts` in CP, `rate swaps` as a CP
+candidate, `gen.outstanding` at its ceiling) are recorded with the rule
+as the measurements that surfaced the inheritance.
 
 | key | lane | type | definition | since |
 |---|---|---|---|---|
