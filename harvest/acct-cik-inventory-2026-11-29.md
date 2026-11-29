@@ -178,3 +178,33 @@ programme's own class). acct-cik's root pipeline modules
 (database.py, webpage.py, table_processor.py, classify_users.py and
 kin) are machinery, not vocabulary families — outside this account;
 web_data.db's shape stands in the prose-capture inventory above.
+
+## Seeding source of record (owner ruling, 2026-11-29)
+
+**acct-cik's generator is the seeding source of record.** Campbell's
+keyword list is not a seed source. Lanes draw seeds from the
+generator's output, never from a hand list.
+
+- **The generator**: `DerivativeGenerator` in
+  `defs/derivatives_core.py`, driven by per-class `DERIVATIVES`
+  configs in the class modules (ir/fx/cp/cr/eq/crypto/gen/trading/
+  misc). It composes the variant space from the `Groups` pools —
+  CORE_UNAMBIGUOUS_BASES, AMBIGUOUS_BASES, TRADING_BASES ×
+  UNAMBIGUOUS_SUFFIXES, AMBIGUOUS_SUFFIXES, MISC_SUFFIXES — crossed
+  with each config's prefixes, at strict/soft/loose settings, with
+  `MultiBaseGenerator` producing the double/triple-base forms.
+- **Output form**: generated regex pattern strings per class ×
+  strictness. Programme-side, the materialised output of record is
+  the battery extracts (`battery/<class>.json`, built by
+  `battery/extract_battery.py`); the generated lists are the seed
+  population for lane 03's derivation and for new leaf families —
+  the instruments family intake at lane 02 draws from this output.
+- **Watch scope**: the hourly mechanical diff
+  (`harvest/acct_cik_diff.py`) now carries a generator-pool watch
+  alongside the list diffs: the Groups pools are extracted per run,
+  pool terms the programme has not drawn (absent from the leaf
+  vocabulary and the battery extracts) append to the growth queue as
+  `generator-pools` items — the untested seed population, named.
+  First pass (2026-11-29): 8 undrawn pool terms (core option;
+  special futures / special other / special swap; special spread;
+  trading collar; trading option; the activities suffix).

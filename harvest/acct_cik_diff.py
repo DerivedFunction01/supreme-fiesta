@@ -74,6 +74,56 @@ def module_lists(name):
     return out
 
 
+def generator_pool_gaps(leaf_q):
+    """Groups pools of derivatives_core.py vs the programme's drawn set."""
+    import glob as _glob
+    p = module_path("derivatives_core.py")
+    if not p.exists():
+        return []
+    tree = ast.parse(p.read_text(errors="ignore"))
+    enums = {}
+    pools = {}
+    POOL_NAMES = {"CORE_UNAMBIGUOUS_BASES", "AMBIGUOUS_BASES", "TRADING_BASES",
+                  "UNAMBIGUOUS_SUFFIXES", "AMBIGUOUS_SUFFIXES", "MISC_SUFFIXES"}
+    for node in tree.body:
+        if not isinstance(node, ast.ClassDef):
+            continue
+        for stmt in node.body:
+            if isinstance(stmt, ast.Assign) and isinstance(stmt.value, ast.Constant) and isinstance(stmt.value.value, str):
+                t = stmt.targets[0]
+                if isinstance(t, ast.Name):
+                    enums[t.id] = stmt.value.value
+            if node.name == "Groups" and isinstance(stmt, ast.Assign) and isinstance(stmt.value, (ast.List, ast.Tuple)):
+                t = stmt.targets[0]
+                if isinstance(t, ast.Name) and t.id in POOL_NAMES:
+                    vals = []
+                    for elt in stmt.value.elts:
+                        if isinstance(elt, ast.Constant) and isinstance(elt.value, str):
+                            vals.append(elt.value)
+                        elif isinstance(elt, ast.Attribute):
+                            vals.append(enums.get(elt.attr, elt.attr))
+                    pools[t.id] = vals
+    battery_text = ""
+    for bp in _glob.glob(str(REPO / "battery" / "*.json")):
+        battery_text += Path(bp).read_text(errors="ignore").lower()
+    drawn = leaf_q + " " + battery_text
+    out = []
+    for pool, vals in sorted(pools.items()):
+        for v in sorted(set(vals)):
+            raw = str(v).lower().replace("_", " ")
+            terms = [raw]
+            m = re.match(r"^([a-z0-9 ]*)\(\?:([^()]*)\)$", raw.strip())
+            if m:  # simple alternation fragment: hedge/activit(y|ies) form
+                terms = [m.group(1) + b for b in m.group(2).split("|")]
+            elif re.search(r"[^a-z0-9 ]", raw):
+                continue  # other regex fragments are not seed terms
+            for term in terms:
+                term = re.sub(r"\s+", " ", term).strip()
+                if term and term not in drawn:
+                    out.append(("generator-pools", "acct-cik generator only (seed population)", f"{pool}: {term}"))
+    return out
+
+
 def main():
     from datetime import datetime, timezone
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -112,6 +162,16 @@ def main():
         in_acct = probe in subj_block
         if not in_acct:
             gaps.append(("self-reference", "acct-cik gap (register carries by specimen)", form))
+    # Generator-pool watch (owner seeding rule, 2026-11-29): acct-cik's
+    # DerivativeGenerator (defs/derivatives_core.py) is the seeding source
+    # of record - its Groups pools x per-class configs produce the full
+    # variant space. Pool terms the programme has not drawn (absent from
+    # the leaf vocabulary and from the battery extracts, the generator's
+    # materialised output programme-side) are the untested seed
+    # population and enter the growth queue as items.
+    gen_gaps = generator_pool_gaps(leaf_q)
+    gaps.extend(gen_gaps)
+
     for s in EQ_ACCT_SEEDS:
         in_acct = s in eq_text
         in_prog = s in leaf_q
