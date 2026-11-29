@@ -1,0 +1,221 @@
+# Boilerplate pass 1 — the FASB/FAS/EITF/ASU boilerplate set for derivatives (lane 09)
+
+Findings first. Boilerplate is not a phrase problem, it is a **share problem**:
+no single boil.* form separates noise from use — standard cites, capability
+language, and hedge-mechanics prose all fire heavily inside genuinely active
+filings — but the **scored-noise share does separate at filing level**. Over
+219 adjudicated register filings, a filing whose derivative-stem windows are
+≥90% pure boilerplate (a boil.* form fires, no position anchor in the window)
+and which carries **no position-anchored stem window at all** is a non-user
+in 8 of 8 cases at zero ACTIVE_YE cost; at 0.80 the same rule costs one
+filing — CIK 49648 FY1997, a minimal-prose pre-133 commodity user whose
+position windows carry no anchor token the pass-1 anchor set catches — so
+**0.90 is the adoption-grade strip threshold and 49648 FY1997 is its priced
+boundary specimen**. Three forms are near-pure strippers at window level
+(CFTC/legal-regulatory text, legal-sense "derivative action" text, ISDA-free
+netting prose in non-users), and three named residues **do not separate by
+any phrase form in this set**: AOCI reclassification residue vs live-hedge
+AOCI mechanics (Darling FY2012), SFAS 133 transition language riding on a
+live book (Comstock FY2001), and Bonanza Goldfields' manufactured cp flag,
+whose mass is commodity vocabulary outside the derivative-stem window frame.
+
+## Run of record
+
+- Venue fire on **local-main (MSI)**: run `deriv-boil-pass1-20261129T125127Z`,
+  caller `derivative-user:lane-09`, exit 0, 341 s wall. Script
+  `pricing/boil_pass1.py`; data `pricing/boil-pass1-data.json` (collected by
+  readback job `deriv-boil-readback`, gzip+base64, byte count verified).
+- Populations: the 1,000 fixture bodies (fix-renderer-10k-htm store,
+  sha256 `e0e9bbf0…f532f` verified venue-side after reassembly from 8 MB
+  parts) **and** the 487-body pre-2001 capture store (sha256 `306e5868…aec`
+  verified likewise) — 1,487 bodies, 0 read failures. Register join by
+  accession: 150 filings (main) + 69 (pre-2001) = **219 unique adjudicated
+  filings** (124 with at least one ACTIVE_YE class). Third surface: the
+  typed-decision fixed panel's 106 decoded spans joined to gold decision
+  types (92 false_friend, 12 present_use, 1 potential_only, 1 historical_only
+  among labelled spans).
+- Venue failure history, all one class (the local channel, not the work):
+  two fires died mid-upload on connection resets (`…T121158Z` at a 12 KB
+  labels file, `…T121326Z` at the panel CSV); the third (`…T121557Z`) found
+  the EQ lane's on-venue fixture copy **deleted** — every other lane's
+  `fixture.sqlite` on MSI is now a 77-byte dangling symlink to it — so the
+  job was re-formed to upload the main store in 19 × 8 MB parts; a further
+  fire (`…T123051Z`) wedged mid-upload when its dispatch client was killed
+  (record reads running, nothing launched venue-side; closed by supersession
+  — the run of record is its successor). The resume form misroutes to the
+  Colab manifest for local jobs; a fresh daemonized-form fire under nohup
+  is what carried. Routed as a runner-seat observation with this hand-back.
+
+## The set — 25 forms, 10 families
+
+Seeded from acct-cik's loose material (battery/gen.json `DERIVATIVE_STDS`,
+`defs/acct_std.py`, `defs/exclusion_regex.py`, the `NoiseReason` taxonomy in
+`defs/prefiltered_lib.py` — DEF / DOC / REG / CONTRACT / AOCI reasons) and
+the register's priced specimens; every form enters loose and is priced here
+for the first time. Families: **std** (standard cites + issuer names),
+**policy** (hedge-accounting mechanics, R-D3's ground), **fv** (hierarchy /
+methodology / valuation models), **def** (definitions-section forms),
+**transition** (SFAS 133 transition + ASU adoption + pending-adoption),
+**aoci** (reclassification phrase + NEAR forms), **capability** (may-use /
+from-time-to-time, the R-D3/R-D4 seam), **doc** (ISDA / master netting),
+**reg** (CFTC + legal-sense derivative), **purpose** (not-for-trading
+denials).
+
+## Per-form pricing (1,487 bodies; register = 219 adjudicated filings)
+
+Register columns: filings fired with any class ACTIVE_YE (A) vs none (N);
+windows = ±350-char windows around the form's hits in register filings,
+PURE (no position anchor) / MIXED (anchor present). Span columns: gold
+false_friend (FF) / present_use (PU) spans fired, of 92 / 12.
+
+| form | docs | occ | A / N | win pure / mixed | span FF / PU |
+|---|---|---|---|---|---|
+| boil_cap_may_near | 1403 | 23286 | 135 / 93 | 2930 / 678 | 41 / 7 |
+| boil_std_issuer | 1245 | 12011 | 123 / 71 | 1398 / 647 | 6 / 1 |
+| boil_std_near | 1084 | 12358 | 131 / 59 | 1815 / 418 | 85 / 11 |
+| boil_fv_models | 978 | 3054 | 107 / 66 | 58 / 368 | 20 / 1 |
+| boil_std_cite_other | 831 | 9767 | 72 / 43 | 859 / 484 | 5 / 0 |
+| boil_adopt_asu | 783 | 3406 | 74 / 44 | 350 / 162 | – |
+| boil_fv_hierarchy | 619 | 3885 | 55 / 39 | 289 / 386 | 16 / 2 |
+| boil_std_815 | 469 | 2467 | 53 / 21 | 167 / 246 | – |
+| boil_cap_fromtimetotime | 464 | 821 | 75 / 21 | 123 / 63 | 1 / 3 |
+| boil_adopt_pending | 356 | 802 | 37 / 21 | 70 / 33 | – |
+| boil_aoci_reclass_near | 274 | 1318 | 50 / 12 | 132 / 187 | 3 / 4 |
+| boil_fv_methodology | 199 | 272 | 21 / 13 | 16 / 26 | 1 / 0 |
+| boil_legal_deriv | 191 | 580 | 16 / 12 | 130 / 33 | – |
+| boil_pol_effectiveness | 173 | 398 | 26 / 2 | 32 / 29 | 1 / 1 |
+| boil_aoci_reclass_phrase | 153 | 406 | 29 / 5 | 32 / 67 | 2 / 1 |
+| boil_pol_ineffectiveness | 141 | 298 | 34 / 3 | 14 / 71 | 7 / 2 |
+| boil_trans_133 | 128 | 263 | 22 / 2 | 22 / 40 | – |
+| boil_reg_cftc | 118 | 1175 | 10 / 3 | 86 / 6 | – |
+| boil_doc_netting | 110 | 297 | 24 / 0 | 25 / 75 | – |
+| boil_def_glossary | 61 | 72 | 10 / 2 | 4 / 9 | – |
+| boil_doc_isda | 37 | 109 | 10 / 0 | 31 / 10 | – |
+| boil_purpose_notrading | 37 | 42 | 7 / 0 | 2 / 5 | – |
+| boil_def_scope | 36 | 50 | 3 / 1 | 1 / 5 | – |
+| boil_pol_designation | 33 | 59 | 4 / 0 | 4 / 0 | – |
+| boil_pol_recognition | 9 | 9 | 3 / 0 | 0 / 3 | 3 / 1 |
+
+Readings:
+
+- **The mass forms are context, not noise.** `boil_std_near` fires on 85/92
+  false_friend spans *and* 11/12 present_use spans — a standard cite stands
+  beside nearly every derivative span of either kind. `boil_cap_may_near`
+  (94% of bodies) and `boil_std_issuer` (84%) are filing wallpaper. None of
+  these strips anything alone; their job in the set is to mark windows as
+  boilerplate-*bearing* for the share computation.
+- **Near-pure window strippers.** `boil_reg_cftc` windows in register
+  filings run 86 pure / 6 mixed; `boil_legal_deriv` 130 / 33;
+  `boil_pol_effectiveness` fires in only 2 non-active register filings
+  (effectiveness prose is a real-hedger's dialect — a *positive* context
+  marker priced the other way). `boil_doc_isda` and `boil_doc_netting` fire
+  in **zero** non-active register filings: ISDA/master-netting mentions are
+  documentation context *of users*, exactly as the commission named them —
+  context words for the cascades, never strippers.
+- **Era shape.** `boil_std_815` fires in 219 of 487 pre-2001 bodies — the
+  era's filings discuss the coming SFAS 133 in derivative vocabulary (lane
+  13's named standards-update shape, now counted); `boil_adopt_pending`
+  concentrates in the offsetting/ASU eras (96 / 152 docs) as expected.
+
+## Scored-noise thresholds — the strip rule, priced
+
+Per register filing: stem windows (deriv-/hedg-/swap- stems, first 200),
+each pure (boil form fires, no position anchor), mixed, or position-bearing.
+Strip rule: pure share ≥ t **and** zero position-anchored stem windows.
+Deduplicated by accession (219 filings):
+
+| threshold t | ACTIVE_YE stripped (cost) | non-active stripped (value) |
+|---|---|---|
+| 0.50 | 1 | 9 |
+| 0.80 | 1 | 8 |
+| **0.90** | **0** | **8** |
+| 1.00 | 0 | 7 |
+
+The cost filing at t ≤ 0.80 is **CIK 49648 FY1997 (cp ACTIVE_YE, share
+0.85, 0 anchor windows)** — a minimal-prose pre-133 user; its position is
+stated without any token the pass-1 anchor set (outstanding / notional /
+fair value / aggregate / carrying / balance sheet / $amount) catches. The
+threshold therefore adopts at **0.90**, and any pass-2 anchor widening must
+re-price against this specimen first. The 8 filings stripped at 0.90 are
+all-INACTIVE adjudicated non-users whose entire derivative surface is
+boilerplate — the stripper layer's proven yield on gold.
+
+## Named specimens
+
+- **Bonanza Goldfields 1439264 FY2012** — verified against the priced body:
+  `boil_reg_cftc` ×3; the sample window is the Part III disciplinary
+  enumeration ("Acting as a futures commission merchant, introducing broker,
+  commodity trading advisor, commodity pool operator … regulated by the
+  Commodity Futures Trading Commission") — regulatory boilerplate, no
+  position. The register's verdict stands (all classes INACTIVE, panel cp=1
+  manufactured). **But the strip rule does not strip Bonanza**: its stem
+  share reads 0/4 because the manufactured mass (4,062 cp battery hits) is
+  mining/commodity vocabulary, not derivative stems. The set *flags* the
+  filing (CFTC form + express non-use in the register read); separating its
+  mass needs a cp-stem window frame — pass-2 work, named below.
+- **Darling Ingredients 916540 FY2012 (the R-D2 v2 specimen; the
+  commission's "Whirlpool AOCI residue")** — the register holds no Whirlpool
+  AOCI-residue specimen: Whirlpool's rows (FY1996–1999 pre-133, FY2017) are
+  ACTIVE_YE, and its single `boil_aoci_reclass_near` fire (FY2017 body)
+  sits beside live positions. The residue specimen of record is Darling's
+  irA1. Priced here: the aoci phrase form's first window in Darling is the
+  *live* BBP programme's estimated $0.3M reclassification — the phrase forms
+  fire on live-hedge AOCI mechanics in the very filing that carries the
+  residue, and on the span panel the NEAR form fires 4 present_use /
+  3 false_friend / 1 historical_only (the residue span itself). **Phrase
+  forms cannot separate residue from live AOCI.** The separating signature
+  is R-D2 v2's mechanical one — nonzero reclassification, zero
+  current-period OCI recognition, no current fair-value table row — a
+  table-shape, owned by the R-D2 rule, adjacent to this set exactly as the
+  commission framed it.
+- **SFAS 133 transition-adjustment form — Comstock 23194 FY2001.**
+  `boil_trans_133` ×2; verified window: "On January 1, 2001, Comstock
+  adopted Statement of Financial Accounting Standards No. 133 …" — inside
+  the same note that carries the live $25M swap and the gas
+  floors/collars book (ir + cp ACTIVE_YE, 49 position windows, boil share
+  0.018). Across the register the form fires in 22 active vs 2 non-active
+  filings with mixed-dominant windows (22 pure / 40 mixed): adoption-era
+  transition language **rode in on live books** and does not strip.
+- **R-D3 specimens 737468 FY2009 / 1624794 FY2018** — both ACTIVE_YE
+  filings whose Note 1 boilerplate spans are the stage's priced errors;
+  filing-level shares 0.20 / 0.32 with 144 / 53 position windows. The set
+  confirms the stage's read: their boilerplate is a minority stratum over
+  real positions, separable at span level only by the R-D3 rule, not by
+  filing-level stripping.
+
+## Deposits (gold set, this lane's own hand)
+
+- `register/FEATURES.md`: `boil.forms`, `boil.share`, `boil.residue`
+  registered under lane 09 before use.
+- `register/knowns.csv`: the `boil` payload deposited on **1,202 rows /
+  219 filings** — every register filing the pass priced, all five classes
+  per filing (CORE whole-document form): forms present (with occurrence
+  counts on the 20 specimen filings), the scored-noise share with its run
+  of record, and `boil.residue` on the five named residue rows (Darling ir,
+  Comstock ir + cp, Bonanza cp, 49648 cp). Verified post-deposit: no state,
+  core field, or pre-existing feature altered on any row.
+
+## Residue the set cannot separate (named, priced)
+
+1. **AOCI residue vs live AOCI mechanics** — phrase-inseparable (above);
+   separation lives in R-D2 v2's mechanical signature, a table shape.
+2. **Transition/adoption language over live positions** — `boil_trans_133`
+   and `boil_adopt_asu` fire predominantly inside active filings; they mark
+   era and adoption posture, never non-use.
+3. **Commodity-vocabulary manufactured mass (Bonanza class)** — outside the
+   derivative-stem window frame; needs the cp-stem extension before the
+   strip rule reaches it.
+4. **Capability language inside active filings** — `boil_cap_fromtimetotime`
+   fires in 75 active register filings; it separates only inside the share
+   computation (a filing that is *only* capability language strips; a
+   filing that merely *contains* it does not).
+
+## Pass-2 queue (this lane's next commission, self-named)
+
+- cp-stem window frame (futures/forward/commodity stems) so the strip rule
+  prices the Bonanza class; re-price thresholds on the widened frame.
+- Combination pricing per SPEC §7 before any cascade adoption: boil share ×
+  position-anchor widenings (the 49648 specimen is the test), era-split
+  thresholds (pre-133 share distribution differs from the tabular eras).
+- AOCI mechanical signature as a table-shape form, priced with lanes 08/10
+  against R-D2's specimen set — the one residue here with a known separator.
