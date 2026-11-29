@@ -27,14 +27,29 @@ INACTIVE peers):
   reservoir, not the draw.
 
 **The draw** (`pricing/nonuse-exited-draw.csv`, unseen-ledger columns;
-script `pricing/nonuse_exited_draw.py`): 30 feature-selected specimens
-from Band A, systematic sample, 2 per era × class cell across all 15
-cells — paired in the same pass, per the symmetry rule, with 30
+script `pricing/nonuse_exited_draw.py`): first cut at 30 selected, then
+pushed to the 100 form under the owner direction (30 → 100 where idle;
+this lane was idle) — **100 feature-selected specimens from Band A**,
+systematic sample, allocated per era × class cell proportionally to
+the cell's Band A pool (minimum 2 per cell, all 15 cells carried),
+paired in the same pass, per the symmetry rule, with 100
 feature-negative specimens (panel flag 0 at t−1 and t, same cell) and
-30 unselected specimens (Band B members, same cell): 90 ledger rows,
+100 unselected specimens (Band B members, same cell): 300 ledger rows,
 every specimen unseen-unverified. Readers blind to stratum convert
 them; the stratum's false side is accounted per stratum alongside
 keepers per read, per the spec.
+
+**Pool accounting for the 100 form:** Band A carries the up-size in
+every cell — the smallest cell pool (pre-2001 cp, 130) exceeds its
+allocation by an order of magnitude, and the paired reservoirs are
+larger still (Band B 98,869; feature-negative pools larger than Band A
+in every cell). No cell stands below its allocation for pool reasons.
+The thinness the direction names is real but sits one level down: the
+*register's* EXITED population is 15 keys, so even a fully converting
+100-draw leaves most era × class cells below the §4 floor of 30 — the
+draw's return, not its size, is what will settle trigger-(b), and the
+accounting of record for that is the blind pass's per-stratum account,
+not this ledger.
 
 ## Forms (1)–(3) — sized as far as the counts table reaches; leaf asks
 

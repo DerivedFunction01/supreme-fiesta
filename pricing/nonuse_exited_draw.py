@@ -31,12 +31,29 @@ def pick(pool, n):
     if len(pool) <= n: return pool
     step = len(pool) / n
     return [pool[int(i * step)] for i in range(n)]
+# Owner direction (30 -> 100 where idle): selected stratum pushed to 100,
+# allocated per cell proportionally to Band A pool (min 2 per cell),
+# paired strata scaling 1:1 under the selection-symmetry form.
+total_A = sum(len(d['A']) for d in cells.values())
+TARGET = 100
+alloc = {}
+for k, d in cells.items():
+    alloc[k] = max(2, round(TARGET * len(d['A']) / total_A)) if total_A else 2
+while sum(alloc.values()) > TARGET:
+    k = max(alloc, key=lambda k: alloc[k]); alloc[k] -= 1
+while sum(alloc.values()) < TARGET:
+    k = max(cells, key=lambda k: len(cells[k]['A']) - alloc[k]); alloc[k] += 1
 out = []
 for (e, cls), d in sorted(cells.items()):
-    sel = pick(d['A'], 2)
+    sel = pick(d['A'], alloc[(e, cls)])
+    used_neg, used_uns = set(), set()
     for j, (cik, y) in enumerate(sel):
-        neg = pick([x for x in d['N'] if x[1] == y] or d['N'], 1)
-        uns = pick([x for x in d['B'] if x[1] == y] or d['B'], 1)
+        negpool = [x for x in d['N'] if x not in used_neg]
+        unspool = [x for x in d['B'] if x not in used_uns]
+        neg = pick([x for x in negpool if x[1] == y] or negpool, 1)
+        uns = pick([x for x in unspool if x[1] == y] or unspool, 1)
+        if neg: used_neg.add(neg[0])
+        if uns: used_uns.add(uns[0])
         for cat, (c2, y2) in [('feature_selected', (cik, y))] + \
                              [('feature_negative', neg[0]) if neg else []] + \
                              [('unselected', uns[0]) if uns else []]:
