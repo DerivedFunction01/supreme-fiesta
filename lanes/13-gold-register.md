@@ -96,6 +96,13 @@ Lane 03's pre-2001 mining pass (mining/pre2001-pass1.md §9; 487 bodies, hp-envy
 
 Lane 03 owes a re-run of the pass when lane 02's chain-head captures land; any repricing of the above enters as an amendment to this section, not a restatement elsewhere.
 
+## Conflict queue — homed here (SPEC §7, reconciliation 2026-11-29)
+
+The programme's conflict queue lives in this lane record. A conflict from any lane and any source — the CSV panel, the decision models, the EFTS sources — is named here when it surfaces, staffed for a whole-filing read under the register's protocol, and deposited with its source named in the row's note; a conflict is never averaged, voted, or silently dropped. Named strata standing:
+
+- **The 750 conflicting-flag keys** of the CSV (duplicated (cik, year) keys whose flag rows disagree, measured in CSV-RUN-PLAN §0) — a named stratum for this queue when the accession join lands; the catalog cannot resolve them, so each resolves by a whole-filing read or stands named as unresolved.
+- Cross-filing comparative evidence (the Cabot FY1997 cp basis question) and the Heinz CCIRS boundary call stand in the rules queue from their batches; they enter this queue if a second source contests them.
+
 ## Stopping point
 
 A coverage state, not a count: per era × class floors met (SPEC sampling floors), every disagreement type observed represented by multiple resolved specimens, and new waves yielding diminishing new phenomenon types. The lane reports the coverage state with each wave; reaching the stopping point is the coordinator's call on that record — the lane never stops itself, and never skips a wave because the set looks large.
