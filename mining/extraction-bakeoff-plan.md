@@ -129,6 +129,19 @@ The pipeline is one entry over the programme's parts:
   at run start and states which cells it activated and which it
   skipped as sub-floor. Lane 13 carries the readiness state in the
   extraction accounting.
+- **INACTIVE-side basis (lane 11 pass 4, commit ee54599)**: the
+  pipeline's ingestion takes lane 11's non-use basis in its stated
+  form — NU forms as categorical features, per-class battery counts
+  and the 20 frame n-grams as numeric features, class absence as a
+  first-class feature (cr INACTIVE median battery 0 vs ACTIVE 45) —
+  refreshed by lane 11's own scripts as bodies deposit. Its priced
+  warnings are pipeline rules: mined grams are candidate vocabulary
+  (form families unify what exact grams fragment); window scope is
+  not class scope unless the gram's subject is the class; nothing
+  below 3 INACTIVE filings enters the basis. Lane 11's one proposed
+  family — fx "to date we have not [used]", cumulative-history
+  denial, 4 filings / 0 ACTIVE — rides as a named NU-1 candidate,
+  priced by the harness as a specimen.
 
 ## Standing constraints
 

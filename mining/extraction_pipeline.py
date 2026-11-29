@@ -140,6 +140,95 @@ def window_sweep(bases, pmi_result):
 
 
 # ---------------------------------------------------------------------------
+# Non-use basis (lane 11 pass 4, commit ee54599) — the INACTIVE side's
+# basis statement, taken into ingestion in its stated form:
+#   features = the NU forms as categorical features (lane 11's
+#     families, refreshed by lane 11's own scripts) + per-class
+#     battery counts and the 20 frame n-grams as numeric features +
+#     class absence as a first-class feature (cr INACTIVE median
+#     battery 0 vs ACTIVE 45 — the empty window is the spot).
+#   support floor: nothing below 3 INACTIVE filings enters the basis.
+#   mined grams are candidate vocabulary; reads dispose (the form
+#     families unify what exact grams fragment — strongest pure mined
+#     feature 6 filings vs the families' 35-92 rows).
+#   window scope is not class scope unless the gram's subject is the
+#     class (eq's AOCI boilerplate priced as extraction noise).
+# This leg prices the pipeline-computable parts of the basis on the
+# B bases: per-class absence (fired-leaf count == 0 over the full
+# body) and frame n-gram presence, toward INACTIVE, with the support
+# floor counted on the full basis. Lane 11's NU-1 candidate rides
+# with it: fx "to date we have not [used]" (4 filings / 0 ACTIVE,
+# specimen price at lane 11's count frame).
+# ---------------------------------------------------------------------------
+
+NONUSE_CANDIDATES = [("to date we have not", "fx")]
+
+
+def class_battery_counts(units, firing):
+    """Per unit: fired-leaf counts by class prefix (full-body eval)."""
+    out = []
+    for u in units:
+        counts = Counter(lid.split(".")[0]
+                         for lid in firing.get(u["accession"], []))
+        out.append(counts)
+    return out
+
+
+def leg_nonuse(bases, firing, frame_ngrams):
+    out = {}
+    for cls in ("ir", "fx", "cp", "cr", "eq"):
+        basis = bases[f"B-{cls}"]
+        units, target = basis["units"], basis["target"]
+        _, pri = bp.split_basis(units, target)
+        counts = class_battery_counts(units, firing)
+        entries = []
+        # absence of the unit's own class battery — first-class feature
+        full_inactive = [i for i, u in enumerate(units)
+                         if u["state"] == "INACTIVE"]
+        abs_flags_full = {i: counts[i].get(cls, 0) == 0
+                          for i in range(len(units))}
+        support = sum(1 for i in full_inactive if abs_flags_full[i])
+        if support >= 3:
+            price = bp.price_firings(
+                {i: abs_flags_full[i] for i in pri}, units, pri, target)
+            entries.append({"feature": f"absence_{cls}",
+                            "kind": "absence",
+                            "inactive_support_full_basis": support,
+                            "price": price, "survives": bp.survives(price)})
+        else:
+            entries.append({"feature": f"absence_{cls}", "kind": "absence",
+                            "inactive_support_full_basis": support,
+                            "excluded": "below the 3-INACTIVE-filing floor"})
+        # frame n-grams as numeric/presence features
+        for gram in frame_ngrams.get(cls, []):
+            toks = tuple(gram.split())
+            fires_full = {i: bp.phrase_fires(units[i], toks)
+                          for i in range(len(units))}
+            support = sum(1 for i in full_inactive if fires_full[i])
+            if support < 3:
+                continue
+            price = bp.price_firings({i: fires_full[i] for i in pri},
+                                     units, pri, target)
+            entries.append({"feature": gram, "kind": "frame_ngram",
+                            "inactive_support_full_basis": support,
+                            "price": price, "survives": bp.survives(price)})
+        out[f"B-{cls}"] = entries
+    # lane 11's NU-1 candidate family, priced as a phrase
+    cand = {}
+    for phrase, cls in NONUSE_CANDIDATES:
+        toks = tuple(phrase.split())
+        for bname in (f"A-{cls}", f"B-{cls}"):
+            if bname not in bases:
+                continue
+            units, target = bases[bname]["units"], bases[bname]["target"]
+            _, pri = bp.split_basis(units, target)
+            flags = {i: bp.phrase_fires(units[i], toks) for i in pri}
+            cand[bname] = bp.price_firings(flags, units, pri, target)
+    out["nu1_candidates"] = {p: cand for p, _ in NONUSE_CANDIDATES}
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Firing-matrix legs over the hit shards
 # ---------------------------------------------------------------------------
 
@@ -307,6 +396,8 @@ def main():
     ap.add_argument("--db-pre", required=True)
     ap.add_argument("--leaves-py", required=True)
     ap.add_argument("--hits-glob", action="append", default=[])
+    ap.add_argument("--nonuse-data", default="",
+                    help="lane 11's nonuse-mlbasis-data.json (counts frame)")
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
@@ -361,6 +452,18 @@ def main():
     t0 = time.time()
     result["pass1_candidate_prices"] = bp.price_pass1(bases)
     walls["pass1_pricing"] = round(time.time() - t0, 1)
+
+    if args.nonuse_data:
+        t0 = time.time()
+        nu = json.loads(Path(args.nonuse_data).read_text())
+        frame = {cls: sorted(nu[cls]["ngrams"].keys()) for cls in nu}
+        result["nonuse_basis_statement"] = {
+            cls: {"class_hit_medians": {
+                s: nu[cls]["class_hits"][s]["median_class_hits"]
+                for s in nu[cls]["class_hits"]},
+                "frame_ngrams": len(frame[cls])} for cls in nu}
+        result["nonuse_leg"] = leg_nonuse(bases, firing, frame)
+        walls["nonuse_leg"] = round(time.time() - t0, 1)
 
     if args.hits_glob:
         t0 = time.time()
