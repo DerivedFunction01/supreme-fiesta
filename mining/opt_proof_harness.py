@@ -157,11 +157,16 @@ def main():
     nu = json.loads((WORK / "nonuse-mlbasis-data.json").read_text())
     frame = {cls: sorted(nu[cls]["ngrams"].keys()) for cls in nu}
     t0 = time.time()
+    # leg_nonuse iterates every class's B basis: it gets the full
+    # basis set (its per-class work is phrase scans over firing
+    # sets); the other legs run on the A-fx + B-fx subset.
     if has(pl.leg_nonuse, "bcounts"):
-        result["nonuse_leg"] = pl.leg_nonuse(bases, firing, frame,
-                                              bcounts)
+        all_bcounts = {n: pl.class_battery_counts(b["units"], firing)
+                       for n, b in all_bases.items()}
+        result["nonuse_leg"] = pl.leg_nonuse(all_bases, firing, frame,
+                                              all_bcounts)
     else:
-        result["nonuse_leg"] = pl.leg_nonuse(bases, firing, frame)
+        result["nonuse_leg"] = pl.leg_nonuse(all_bases, firing, frame)
     mark("nonuse_leg", t0)
 
     t0 = time.time()
