@@ -73,6 +73,12 @@ here as the draw's composition rule:
   **term.completion.eq** are programme-grown, specimen-first, in the growth queue —
   neither is back-attributed to acct-cik.
 
+**Build state:** lane 02's leaf build is complete (24 leaves staged for counts); its
+translation record — including the probe gate the set fires behind and the two EFTS
+losses carried to lane 10's term-pass-2 body price — stands as §7 of the seed account
+(commit a77dfa6) and is cited here, not restated; §7 is the current form of the build's
+state for any later reference.
+
 ## Seats and flow
 
 - **Lane 10** — the seed account: occurrence theory, per-class seed forms with
