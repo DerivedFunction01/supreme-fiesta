@@ -1,0 +1,67 @@
+class,form_family,form,form_kind,basis,docs,panel_tp,panel_P,gold_active_fired,gold_exited_fired,inactive_fired,status,note
+fx,forwards,ph_currency_forward,phrase,post2001,123,33,0.868,22,0,2,priced_pass1,
+fx,forwards,ph_fx_forward,phrase,post2001,57,12,0.923,9,0,0,priced_pass1,
+fx,forwards,ph_fc_forward_contracts,phrase,post2001,91,24,0.889,15,0,0,priced_pass1,
+fx,forwards,ph_fwd_curr_exch_contracts,phrase,post2001,9,4,0.8,3,0,0,priced_pass1,
+fx,forwards,ex_forward_foreign,phrase,post2001,40,11,1.0,6,1,0,priced_pass1,
+fx,forwards,n_currency_forward_w15,near,post2001,216,49,0.742,35,2,10,priced_pass1,
+fx,swaps,ph_currency_swap,phrase,post2001,46,12,0.923,11,0,0,priced_pass1,
+fx,swaps,n_currency_swap_w15,near,post2001,147,35,0.729,25,1,8,priced_pass1,
+fx,ccirs,ph_cc_swap,phrase,post2001,29,9,0.9,7,0,0,priced_pass1,
+fx,options,ph_currency_option,phrase,post2001,30,6,0.857,5,0,5,priced_pass1,
+fx,options,ph_fx_option,phrase,post2001,7,0,,0,0,0,priced_pass1,
+fx,contracts,ph_fxe_contract,phrase,post2001,91,21,0.955,18,1,3,priced_pass1,
+fx,contracts,ph_fc_contract,phrase,post2001,57,21,0.875,14,0,0,priced_pass1,
+fx,contracts,ph_fce_contracts,phrase,post2001,49,14,0.933,7,1,1,priced_pass1,
+fx,contracts,n_currency_contract_w15,near,post2001,265,49,0.681,37,2,13,priced_pass1,
+fx,futures,ph_currency_futures,phrase,post2001,11,1,1.0,1,0,0,priced_pass1,
+fx,futures,ph_fx_futures,phrase,post2001,5,0,,0,0,0,priced_pass1,
+fx,ndf,ph_ndf,phrase,post2001,7,0,,0,0,0,priced_pass1,
+fx,fx_deriv_generic,ph_fx_deriv,phrase,post2001,71,19,0.905,12,0,3,priced_pass1,
+fx,fx_deriv_generic,ph_fx_hedge_contracts,phrase,post2001,6,3,0.75,3,0,0,priced_pass1,
+fx,forwards,ph_currency_forward,phrase,pre2001,73,13,0.542,9,0,0,priced_pass1,
+fx,forwards,ph_fx_forward,phrase,pre2001,43,12,0.75,9,0,0,priced_pass1,
+fx,forwards,ph_fc_forward_contracts,phrase,pre2001,54,12,0.571,5,0,0,priced_pass1,
+fx,forwards,ph_fwd_curr_exch_contracts,phrase,pre2001,5,0,,0,0,0,priced_pass1,
+fx,forwards,ex_forward_foreign,phrase,pre2001,38,4,0.8,11,0,0,priced_pass1,
+fx,forwards,n_currency_forward_w15,near,pre2001,167,26,0.531,28,0,3,priced_pass1,
+fx,swaps,ph_currency_swap,phrase,pre2001,92,19,0.655,16,0,1,priced_pass1,
+fx,swaps,n_currency_swap_w15,near,pre2001,146,30,0.6,25,0,3,priced_pass1,
+fx,ccirs,ph_cc_swap,phrase,pre2001,20,7,0.778,3,0,0,priced_pass1,
+fx,options,ph_currency_option,phrase,pre2001,47,8,0.615,13,0,0,priced_pass1,
+fx,options,ph_fx_option,phrase,pre2001,12,0,0.0,4,0,0,priced_pass1,
+fx,contracts,ph_fxe_contract,phrase,pre2001,67,8,0.471,9,0,1,priced_pass1,
+fx,contracts,ph_fc_contract,phrase,pre2001,36,4,0.571,9,0,0,priced_pass1,
+fx,contracts,ph_fce_contracts,phrase,pre2001,31,5,1.0,3,0,0,priced_pass1,
+fx,contracts,n_currency_contract_w15,near,pre2001,193,26,0.481,29,0,4,priced_pass1,
+fx,futures,ph_currency_futures,phrase,pre2001,11,4,0.667,1,0,0,priced_pass1,
+fx,futures,ph_fx_futures,phrase,pre2001,2,0,,2,0,0,priced_pass1,
+fx,ndf,ph_ndf,phrase,pre2001,0,0,,0,0,0,priced_pass1,
+fx,fx_deriv_generic,ph_fx_deriv,phrase,pre2001,19,3,0.75,2,0,0,priced_pass1,
+fx,fx_deriv_generic,ph_fx_hedge_contracts,phrase,pre2001,2,2,1.0,0,0,0,priced_pass1,
+fx,ccirs,fx.cross_currency,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,generator leaf; phrase side priced as ph_cc_swap
+fx,context,fx.currency,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,"context leaf, not an instrument form"
+fx,forwards,fx.currency_forward,leaf,generator_grid,,,,,,,priced_via:ph_currency_forward,
+fx,options,fx.currency_option,leaf,generator_grid,,,,,,,priced_via:ph_currency_option,
+fx,swaps,fx.currency_swap,leaf,generator_grid,,,,,,,priced_via:ph_currency_swap,
+fx,swaps,fx.currency_swaps,leaf,generator_grid,,,,,,,priced_via:ph_currency_swap,plural variant of fx.currency_swap
+fx,context,fx.exchange_rate_risk,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,context leaf
+fx,fx_deriv_generic,fx.fc_derivatives,leaf,generator_grid,,,,,,,priced_via:ph_fx_deriv,
+fx,fx_deriv_generic,fx.fc_hedge_contracts,leaf,generator_grid,,,,,,,priced_via:ph_fx_hedge_contracts,
+fx,context,fx.fc_risk,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,context leaf
+fx,contracts,fx.fce_contracts,leaf,generator_grid,,,,,,,priced_via:ph_fce_contracts,
+fx,contracts,fx.fcf_contracts,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,variant leaf; no phrase-side price in lane 05 passes
+fx,context,fx.foreign_currency,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,context leaf
+fx,context,fx.foreign_exchange,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,context leaf
+fx,forwards,fx.forward_currency_exchange,leaf,generator_grid,,,,,,,priced_via:ph_fwd_curr_exch_contracts,
+fx,contracts,fx.fx_contract,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,phrase side priced via ph_fxe_contract / ph_fc_contract family
+fx,contracts,fx.fx_contracts,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,plural variant
+fx,forwards,fx.fx_forward,leaf,generator_grid,,,,,,,priced_via:ph_fx_forward,
+fx,forwards,fx.fx_forwards,leaf,generator_grid,,,,,,,priced_via:ph_fx_forward,plural variant
+fx,ndf,fx.ndf,leaf,generator_grid,,,,,,,priced_via:ph_ndf,"ZERO GOLD on both priced bases (docs 7 post-2001, 0 gold, 0 panel tp)"
+fx,contracts,fx.near_currency_contract,leaf,generator_grid,,,,,,,priced_via:n_currency_contract_w15,
+fx,forwards,fx.near_currency_forward,leaf,generator_grid,,,,,,,priced_via:n_currency_forward_w15,
+fx,swaps,fx.near_currency_swap,leaf,generator_grid,,,,,,,priced_via:n_currency_swap_w15,
+fx,contracts,fx.near_fx_notional,leaf,generator_grid,,,,,,,priced_via:n_fxe_notional_w20,anchor NEAR leaf; priced on the anchor side in pass 1
+fx,forwards,fx.tail_participating_forward,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,"tail leaf; gold by read only (Lakeland 798081, register seat record) — zero specimens on lane 05 priced bases"
+fx,forwards,fx.tail_participating_forwards,leaf,generator_grid,,,,,,,unpriced_in_lane05_passes,plural variant of the tail leaf
