@@ -46,7 +46,7 @@
      "pattern": "black[-\\s]scholes|option[-\\s]pricing|binomial|monte\\s+carlo|expected volatility"
     }
    ],
-   "lane09_disposition": "SEPARATED \u2014 guards enter the strip leg (span strip precision .947; body mass in guards-pass2.md); standalone option stays out as a positive signal"
+   "lane09_disposition": "SEPARATED post-2001 (lane 09 prices: span strip precision .947; body mass guards-pass2.md). Pre-2001 the separation does NOT reproduce (lane 03 guards-leg pass 1: lift \u2264 .016 on the A bases; the comp mass sits in ACTIVE filings too \u2014 inh_nonderiv_inst strips 505 in-target vs 280 off-target occurrences on A-cp \u2014 and rarely exhausts a filing). Era divergence, not a guard failure; the separated form enters on the post-2001 price."
   },
   "FORWARD": {
    "guards": [
@@ -75,7 +75,7 @@
      "pattern": "normal purchases and normal sales|\\bNPNS\\b|own[-\\s]use|physical(?:ly)?\\s+(?:delivery|settlement)|normal\\s+purchase"
     }
    ],
-   "lane09_disposition": "SEPARATED for the FLS/verb senses (spans 4/4 clean; FLS is the body mass); NPNS held then dropped on its re-form price (boil-pass2.md); standalone forward stays out as a signal"
+   "lane09_disposition": "SEPARATED for the FLS/verb senses (spans 4/4 clean; FLS is the body mass); NPNS held then dropped on its re-form price (boil-pass2.md); standalone forward stays out as a signal Pre-2001 (lane 03 guards-leg pass 1): the separated direction confirms in kind, below the cut (A-fx .417\u2192.600, A-cp .583\u2192.667). inh_npns: zero filing-level effect pre-2001; the drop stands on the post-2001 span cost."
   },
   "DERIVATIVE": {
    "guards": [
@@ -104,7 +104,7 @@
      "pattern": "derivatives?\\s+of\\s+(?:the|a|an)\\b"
     }
    ],
-   "lane09_disposition": "NOT SEPARATED by sense guards \u2014 guards strip ~3-5% of body mass (legal 95 of 4,020 post-2001); the base separates through the boil share stage, not senses; the guards ride as minor strippers"
+   "lane09_disposition": "NOT SEPARATED by sense guards \u2014 guards strip ~3-5% of body mass (legal 95 of 4,020 post-2001); the base separates through the boil share stage, not senses; the guards ride as minor strippers Pre-2001 (lane 03 guards-leg pass 1): guards inert at filing level (guarded \u2261 alone on all seven bases) \u2014 the not-separated verdict extends to the era where the senses are absent outright."
   },
   "HEDGE": {
    "guards": [
@@ -127,7 +127,7 @@
      "pattern": "economic\\s+hedg(?:e|es|ing)\\b(?!\\s+(?:instruments?|contracts?))"
     }
    ],
-   "lane09_disposition": "NOT SEPARATED by sense guards \u2014 entity/economic guards strip 133 of 1,995 post-2001; minority senses, no separation claimed"
+   "lane09_disposition": "NOT SEPARATED by sense guards \u2014 entity/economic guards strip 133 of 1,995 post-2001; minority senses, no separation claimed Pre-2001 (lane 03 guards-leg pass 1): guards inert at filing level (guarded \u2261 alone on all seven bases) \u2014 the not-separated verdict extends to the era where the senses are absent outright."
   },
   "CALL": {
    "guards": [
@@ -197,17 +197,12 @@
     {
      "id": "grw_floor_plan",
      "kind": "occ",
-     "provenance": "grown: dealer floor-plan financing sense",
-     "pattern": "floor\\s*plan"
-    },
-    {
-     "id": "grw_floor_space",
-     "kind": "occ",
-     "provenance": "grown: building/trading floor sense",
-     "pattern": "(?:first|second|third|ground|top|trading)\\s+floors?\\b|floors?\\s+(?:of|in)\\s+the\\s+(?:building|facility)"
+     "provenance": "grown: dealer floor-plan financing sense \u2014 RE-FORMED 2026-11-29 on the joint price (bare floor-plan form named harmful in lane 03 guards-leg pass 1); financing-adjacency now required",
+     "pattern": "floor\\s*plan\\s+(?:financing|facility|agreements?|inventory|loans?)\\b",
+     "status": "re-formed; out of the strips leg until lane 03 re-prices it"
     }
    ],
-   "lane09_disposition": "guards enter the strip leg (floor-plan 32 occ post-2001); base stays out as a signal"
+   "lane09_disposition": "Guards priced jointly with lane 03 (guards-leg pass 1, pre-2001): grw_floor_space DROPPED \u2014 it strips in-target occurrences and lowers A-cp/A-fx precision (.700\u2192.667, .500\u2192.471); grw_floor_plan RE-FORMED to require financing adjacency and held out of the leg until re-priced. Base stays out as a signal."
   },
   "PUT": {
    "guards": [
@@ -361,5 +356,6 @@
    "option": "separates: inh_nonderiv_inst (stock-option compound; 3,006 occ stripped post-2001), inh_eq_comp, grw_opt_pricing, grw_opt_right, inh_warrants_naked",
    "forward": "separates on FLS + verb senses (inh_fls 1,401 occ post-2001; inh_verb_forward 215); inh_npns priced and dropped in both window and occurrence forms (boil-pass2.md)"
   }
- }
+ },
+ "joint_price_record": "mining/guards-leg-pass1.md (lane 03, run derivative-mining-guards-20261129T192945Z)"
 }
