@@ -385,6 +385,23 @@ set's own pricing:
   vocabulary from the pre-2001 draw's composition; prices here as a
   context candidate, with lane 11's disposition its own.
 
+**Harness price received (lane 03 bake-off pass 2, 0831c38) — the
+number pass 2 must meet.** Under the shared harness (survival =
+pricing-half precision ≥ .80 at ≥ 3 support, held-out): the **PSLRA
+set prices .625 on B-fx (support 8) and does not hold held-out** — the
+family stands as **unpriced context only**, downgraded from candidate;
+its pass-1 cluster purity was an artefact of clustering INACTIVE
+bases, and safe-harbor language is filing-universal, not
+class-INACTIVE-specific. Two of this set's candidates **survive** as
+priced INACTIVE-side separation support on the harness:
+`regulatory assets` (1.0, support 6, B-cr) and `reference to exhibit`
+(.80, support 5, A-fx — at the boundary). Survival there is not
+adoption here: both still price on this set's own surfaces in pass 2
+before either enters the share computation, per the diversification
+rule. The remaining incorporation phrases and the PSLRA singles carry
+no held-out survival and stay loose candidates for pass 2 to price
+or drop.
+
 **Span-construction note riding with them, accepted for pass 2:**
 lane 03's windows captured exhibit-index text when the subject token
 was an exhibit reference. This set's window construction inherits the
