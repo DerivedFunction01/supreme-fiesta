@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "30697",
+  "fiscal_year": "2009",
+  "accession": "0000030697-09-000011",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 residue packet (ir/fx residue cells), claimed by name at lane 13 after (CIK, fiscal year) register and deposits checks. Document form: the 10-K whose statements run to the December 28, 2008 balance sheet; verdicts rest on that anchor and the year's expiries as stated.",
+  "classes": {
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note 12 — Derivative Instruments; Equities Account disclosure (Item 7A)",
+    "evidence": "Equity derivatives held at the balance sheet date in the company's own investment portfolio: Note 12 — 'At December 28, 2008, these instruments are as follows: (1) put options on equity securities and (2) total return swaps on equity securities... the Company did not designate these derivatives as hedging instruments, and accordingly, these derivative instruments were recorded at fair value with changes in fair value recorded in the Company's results of operations.' The Equities Account passage concurs: 'As of December 28, 2008, the derivatives held in our Equities Account investment portfolio consisted of a total return swaps on equity securities, and put options on equity securities.' Third-party equity underlyings in an account the company owns and consolidates — equity-derivative contracts the firm enters, not issuer instruments.",
+    "note": "Keeper outside this filing's residue classes (ir/fx): the read is whole, so the eq verdict deposits with it."
+   },
+   "ir": {
+    "state": "EXITED_YE",
+    "dedesignated": false,
+    "location": "Note 12 — Derivative Instruments",
+    "evidence": "Interest rate swaps ran during the year and expired before its end: 'Prior to their expiration through October 2008, we also had three interest rate swap agreements (the \"Swap Agreements\") related to our Term Loan.' No swap stands at the December 28, 2008 balance sheet. Use inside the year with expiry before the anchor is EXITED_YE. (The $4,200.0 million swap-notional reduction narrated elsewhere in the filing is DFR's book — an equity-method investee distributed to stockholders in March 2008 — not this filer's position, and is not counted here.)"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note 12 (Jurlique arrangement); Item 7A — Foreign Currency Risk",
+    "evidence": "No FX derivative in the year: the only FX contract named, a put and call arrangement on the foreign currency exposure of the Jurlique investment, 'matured in July 2007' — a prior year. Item 7A describes Canadian-dollar exposure as monitored, with a 10% rate change stated immaterial, and names no FX contract in force; the total return swap 'with respect to a foreign equity security' is an equity-underlying position counted at eq, not an FX hedge. The fx residue cell resolves INACTIVE."
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Whole filing swept; Item 1A — food cost risk factors",
+    "evidence": "Food and supply costs (beef, chicken, corn) are discussed as unhedged price exposure managed through purchasing practices and menu pricing; no commodity derivative is named anywhere in the filing."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Item 7A — Credit Risk; Item 1A counterparty passage",
+    "evidence": "Credit content is the DFR Notes holding (an investment credit exposure) and counterparty nonperformance risk over the swap book — context, not a credit derivative position."
+   }
+  }
+ }
+]
