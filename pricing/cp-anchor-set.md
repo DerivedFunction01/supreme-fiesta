@@ -8,6 +8,42 @@ EXITED_YE; 151 INACTIVE; priced at pass 1, grown-base caveat in
 own basis. Widths are token windows. Machine form:
 `pricing/cp-anchor-set.json`.
 
+## 0. Amendment — the negation-blocking prefix (owner, SPEC §7 commit 0425471)
+
+Every anchor phrase in §§2–4 carries a prefix, and a phrase
+anchors **only with its prefix attached**. The prefix is a
+positive verb of usage in first-person form over a
+self-reference subject, drawn from this lane's passes and reads:
+
+- subjects: **we** / **the Company** / **the Registrant**
+- verbs: **use, utilize, enter into, hold, purchase, employ,
+  engage in, maintain** — present tense, plus the perfect forms
+  (have/has entered into, have/has used) on the EXITED side
+- attested in this lane's own deposits: "The Company uses"
+  (Energizer, GM), "The Company utilizes certain derivative
+  instruments" (A. O. Smith Note 14), "the Company also enters
+  into futures contracts" (A. O. Smith), "The company holds a
+  contract" (Energizer), "to purchase steel futures contracts"
+  under "we" narration (A. O. Smith).
+
+The mechanism: the prefix is a contiguous subject+verb phrase.
+A negated statement puts its negator between the subject and
+the verb ("we do not use", "the Company does not enter into"),
+which breaks the phrase — so a negated statement cannot match
+a prefixed anchor. Permissive forms are not prefixes: "may
+use", "may enter into", "may utilize" state permission, not
+usage, and are excluded from the inventory on this lane's own
+4127 FY2017 read (may-forms over an empty book).
+
+Binding on construction: each NEAR leaf in §2 and each bare
+anchor in §4 matches only when a prefix form stands within the
+anchor's own window on the anchor side (the same width the row
+names). The same binding holds for destination phrases and
+every other anchor phrase family in this set. The prices in
+§§2–5 are the unprefixed bases from the passes; the prefixed
+leaves reprice against them in the draw, and the delta is the
+prefix's own price, reported when the leaves land.
+
 ## 1. The context side — the 16 specifics
 
 crude oil, natural gas, heating oil, gasoline, gold, silver,
