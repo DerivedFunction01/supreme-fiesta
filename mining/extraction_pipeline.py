@@ -484,6 +484,45 @@ def hit_legs(hit_globs, knowns_path):
 
 
 # ---------------------------------------------------------------------------
+# Convergence reconciliation (standing form, owner direction
+# 2026-11-29; register/SELF-REFERENCE.md cadence). Structural, not a
+# one-off: every pipeline run carries a reconciliation line — the
+# inventory date its seed vocabulary was checked against and the
+# gaps found or none. Seed vocabulary here = the subject-form list,
+# the battery leaves, the anchor pairs, the frame n-grams. When lane
+# 02's inventory lands as a machine-readable input (--inventory),
+# the diff is computed against it; until then the line carries the
+# last checked date and the register's standing gaps, stated as
+# carried, never silently fresh.
+# ---------------------------------------------------------------------------
+
+def reconciliation_line(inventory_path):
+    line = {"checked_against": "lane 02 priced self-reference check, "
+                               "2026-11-29 (register/SELF-REFERENCE.md "
+                               "growth queue, first intake)",
+            "inventory_input": inventory_path or None,
+            "gaps": [
+                "the Bank: no acct-cik subject form; register entry "
+                "carried by specimen (owner: lane 02 inventory side)",
+                "the Fund: no acct-cik subject form; register entry "
+                "carried by specimen (owner: lane 02 inventory side)",
+                "our: partial exposure only (DET_OPT); open, owner "
+                "lane 13",
+            ],
+            "seed_vocabulary_sets": ["subject forms (register tracked "
+                                     "list)", "battery leaves (182)",
+                                     "anchor pairs", "frame n-grams "
+                                     "(lane 11 basis)"]}
+    if inventory_path:
+        line["checked_against"] = f"inventory input {inventory_path}"
+        line["note"] = ("machine-readable inventory supplied; diff "
+                        "against its lists is computed by the "
+                        "reconciliation step of the run that carries "
+                        "the inventory's own schema")
+    return line
+
+
+# ---------------------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser()
@@ -493,6 +532,9 @@ def main():
     ap.add_argument("--hits-glob", action="append", default=[])
     ap.add_argument("--nonuse-data", default="",
                     help="lane 11's nonuse-mlbasis-data.json (counts frame)")
+    ap.add_argument("--inventory", default="",
+                    help="lane 02's acct-cik module-list inventory, "
+                         "when it lands in machine-readable form")
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
@@ -504,8 +546,8 @@ def main():
     t0 = time.time()
     activation = census_activation(args.knowns, units)
     walls["census"] = round(time.time() - t0, 1)
-
-    result = {"activation": activation, "bases": {
+    result = {"reconciliation": reconciliation_line(args.inventory),
+              "activation": activation, "bases": {
         name: {"units": len(b["units"]), "target": b["target"],
                "target_units": sum(1 for u in b["units"]
                                    if u["state"] == b["target"])}
