@@ -49,6 +49,27 @@ overhead the before figures also carry. Successor derivations
 inherit the shape: a new stage costs its census arithmetic, not
 a re-tokenization.
 
+## The small-scale A/B, in the test-first form
+
+The same comparison run as a small-scale side-by-side, on the
+specimen the direction names — one small priced basis, the
+pass-1 derivation years (FY1996–98, 41 docs; holdout FY1999–2000,
+30 docs) — current counting path vs hoisted path in one run
+(`pricing/cp_extract_ab.py`; run
+`derivative-cp-extractab-20261129-20261129T150010Z`, MSI, exit 0;
+data `pricing/cp-extract-ab-results.json`):
+
+- Path A (serial per-stage, as pass 1 ran it): **3.61 s**.
+- Path B (hoisted basis, parallel workers, shared counting):
+  **1.12 s** — ≈3.2× at this scale, before the per-stage
+  re-derivation the full path also removes.
+- **845 candidates priced on the holdout; candidates and prices
+  identical** between the paths (full priced lists compared in
+  the run itself).
+
+The full-scale proof above and this small-scale pair agree; the
+small form is the one successor extraction work tests with first.
+
 ## Named while running it: the register grew past the basis
 
 The optimized run's first fire failed on a register row with no
