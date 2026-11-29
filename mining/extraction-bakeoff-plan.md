@@ -165,6 +165,39 @@ The pipeline is one entry over the programme's parts:
   denial, 4 filings / 0 ACTIVE — rides as a named NU-1 candidate,
   priced by the harness as a specimen.
 
+## Direction-pairing pass (owner direction, 2026-11-29)
+
+The FP problem is not solved all at once from the cascading side;
+the two directions are testable forms, and this pass prices the
+**order itself** on one priced basis per class, per era the bases
+carry (today: pre-2001, the only era with held bodies; the form is
+per class × era as bases arrive under census activation).
+
+- **Order (a) — recall-first, as it stands**: harvest set (unit
+  fires ≥ 1 class battery leaf over the full body) → cascade (the
+  class's surviving combination from the combination leg) → strip
+  stages (the class's priced context families, stripped).
+- **Order (b) — precision-first, from the dispositioned deltas**:
+  P1 obligatory-artifact patterns first (the standards-derived
+  disclosure forms for the era — notional ∧ fair-value forms,
+  AOCI/hedge-accounting artifact leaves: the disclosure a standard
+  obliges a user to print) → P3 seed-and-expand (seeds = the
+  derivation half's verified target specimens; expansion = units
+  matching the seeds' characteristic firing profile, plus
+  same-filer adjacent-year neighbours in the held set) → cascade
+  and strips, with the **noise matrix as ordering prior only**
+  (the class's priced context rates order the strip stages; the
+  prior orders, it never evidences) and **longitudinal features
+  admitted as combination inputs** at the cascade stage
+  (combination-plus form).
+- **Priced comparison is the deliverable**: per stage per order —
+  pool in/out, keepers (target units surviving), false mass
+  (non-target surviving), surviving-pool precision, reads-equivalent
+  cost (pool size at each stage boundary), wall cost per stage —
+  under the shared harness and the shared survival cut. Adoption
+  follows the prices as with every bake-off instrument; the pass
+  report recommends, adoption is the register's act.
+
 ## Standing constraints
 
 Venue execution throughout (SPEC §7); decision models only at the
