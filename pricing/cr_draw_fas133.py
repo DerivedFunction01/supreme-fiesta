@@ -22,7 +22,10 @@ Form (draw-spec.md + SPEC S7):
       ambient leaves (cr.cds_acronym, cr.credit_risk);
   (b) unselected: same-pool filings in the store universe with no CR-leaf
       hit at all.
-- Sizing: 30 feature-selected (the S4 floor first), 15 + 15 paired.
+- Sizing: the S4 floor of 30 first, pushed to 100 feature-selected where
+  the lane idles (owner direction 2026-11-29, 30 -> 100 where idle), the
+  paired strata scaling with it (50 + 50); where a pool cannot carry the
+  size, the draw stands at what it carries and the accounting says so.
 - Exclusions: CIK x filing-year already in register/knowns.csv (any row),
   per the draw-queue contract's skip rule.
 - Outputs: rows appended to scratch/stream/enlarged/unseen-ledger.csv
@@ -112,13 +115,13 @@ def main() -> int:
     rng.shuffle(feat_neg)
     rng.shuffle(unselected)
     draw = (
-        [(a, "feature_selected", "+".join(sorted(leg[a]))) for a in feature[:30]]
-        + [(a, "feature_negative", "+".join(sorted(amb[a]))) for a in feat_neg[:15]]
-        + [(a, "unselected", "") for a in unselected[:15]]
+        [(a, "feature_selected", "+".join(sorted(leg[a]))) for a in feature[:100]]
+        + [(a, "feature_negative", "+".join(sorted(amb[a]))) for a in feat_neg[:50]]
+        + [(a, "unselected", "") for a in unselected[:50]]
     )
-    if len(feature) < 30:
-        print(f"QUEUE DEFECT: feature pool carries {len(feature)} of the 30 "
-              "floor; drawing what the pool carries.")
+    if len(feature) < 100:
+        print(f"SIZING: feature pool carries {len(feature)} of the 100 "
+              "idle-push size; the draw stands at what the pool carries.")
 
     existing = 0
     if LEDGER.exists():
