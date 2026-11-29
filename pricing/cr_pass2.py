@@ -10,6 +10,23 @@ across the fleet, transport by branch-on-origin via the transport
 remote). No local execution — pricing compute on the Muse VM is a
 venue-rule stop.
 
+FIRING FORM (SPEC §7 standing form, cured 2026-11-29): the per-body
+firing runs on a process pool over bodies (the cp family's Pool form:
+module-level worker, pool.map over collected items, serial aggregation
+after), with every pattern compiled once at load. Per body, firing is
+consolidated to a single combined pass where the form allows: the
+boolean-only leaves fire through one alternation with named groups
+(no two of them can match at the same position, and no one's match
+can be consumed inside another's span, so the pass is exact). The
+NEAR-feeding leaves fire per-leaf over a word-start array computed
+once per body — their inside-span token matches (swap_token inside
+"credit default swaps", participation_token inside "swap
+participations") are load-bearing for the NEAR windows, and a
+consuming alternation scan would drop exactly those. Proof burden:
+identical output on the pass-2 basis (678 docs, 222 gold accessions)
+against the serial path's results, demonstrated on the venue before
+this path became the path.
+
 Corpora (each a fixture-store sqlite: cases + body_blobs, zstd bodies):
   main1000  the 1,000 renderer 10-K fixtures (population pricing)
   seg1..3   lane 13's gold-stream segment stores (gold bodies)
@@ -36,6 +53,7 @@ import sqlite3
 import sys
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
+from multiprocessing import Pool
 
 import zstandard
 
@@ -151,18 +169,39 @@ LEAVES["swap_token"] = re.compile(r"\bswaps?\b", CI)
 NEARS["rpa_swap_w30"] = ("rpa_phrase", "swap_token", 30)
 NEARS["partic_swap_w30"] = ("participation_token", "swap_token", 30)
 
+# --- firing partition (SPEC §7 single-pass form) -----------------------------
+# Leaves whose positions feed a NEAR form fire per-leaf: their matches can
+# sit inside another leaf's span (swap_token inside cds_phrase and the
+# swap_participation / swap_guarantee phrases; participation_token inside
+# swap_participation; guarantee_token inside swap_guarantee), and a
+# consuming combined scan would drop those positions and move the NEARs.
+NEAR_LEAVES = {a for a, _, _ in NEARS.values()} | {b for _, b, _ in NEARS.values()}
+# The remaining leaves are boolean-only. No two can match at the same
+# position (their continuations differ) and none's match can be consumed
+# inside another's span, so one alternation pass prices them exactly.
+BOOL_LEAVES = [lid for lid in LEAVES if lid not in NEAR_LEAVES]
+
+
+def _alt_branch(lid: str) -> str:
+    rx = LEAVES[lid]
+    if rx.flags & re.IGNORECASE:
+        return f"(?P<{lid}>(?i:{rx.pattern}))"
+    return f"(?P<{lid}>{rx.pattern})"
+
+
+BOOL_ALT = re.compile("|".join(_alt_branch(lid) for lid in BOOL_LEAVES))
+
 WORD_RE = re.compile(r"\S+")
 
 
-def word_positions(text: str, rx: re.Pattern) -> list[int]:
-    """Word indices of every match of rx in text."""
-    starts = [m.start() for m in WORD_RE.finditer(text)]
+def word_positions(starts: list[int], rx: re.Pattern, text: str) -> list[int]:
+    """Word indices of every match of rx in text, over the body's
+    once-computed word-start array (the serial path recomputed the
+    array per leaf; the values are the same array's)."""
     if not starts:
         return []
-    out = []
-    for m in rx.finditer(text):
-        out.append(bisect.bisect_right(starts, m.start()) - 1)
-    return out
+    return [bisect.bisect_right(starts, m.start()) - 1
+            for m in rx.finditer(text)]
 
 
 def near(pos_a: list[int], pos_b: list[int], width: int) -> bool:
@@ -226,6 +265,47 @@ ALL_FORMS = list(LEAVES) + list(NEARS) + [
     "P_bare_partic_only", "T_tier2", "T_full", "T_full_named",
 ]
 
+
+def work_one(item):
+    """Pool worker (the cp family's form): one body in, its priced
+    record out. Fires the boolean-only leaves in the single combined
+    alternation pass and the NEAR-feeding leaves per-leaf over the
+    once-computed word-start array; the forms dict is built in the
+    serial path's key order so the output is byte-identical."""
+    label, acc, report_date, blob = item
+    raw = zstandard.ZstdDecompressor().decompress(
+        blob, max_output_size=64 * 1024 * 1024)
+    prose, table = split_table_prose(raw)
+    full = prose + " " + table
+    starts = [m.start() for m in WORD_RE.finditer(full)]
+    bool_fired = dict.fromkeys(BOOL_LEAVES, False)
+    for m in BOOL_ALT.finditer(full):
+        bool_fired[m.lastgroup] = True
+    forms: dict[str, bool] = {}
+    pos_cache: dict[str, list[int]] = {}
+    for lid, rx in LEAVES.items():
+        if lid in NEAR_LEAVES:
+            pos_cache[lid] = word_positions(starts, rx, full)
+            forms[lid] = bool(pos_cache[lid])
+        else:
+            forms[lid] = bool_fired[lid]
+    forms["cds_in_table"] = bool(LEAVES["cds_phrase"].search(table))
+    for nid, (a, b, w) in NEARS.items():
+        forms[nid] = near(pos_cache[a], pos_cache[b], w)
+    forms.update(tree_nodes(forms))
+    y = None
+    if report_date:
+        try:
+            y = int(report_date[:4])
+        except ValueError:
+            y = None
+    return acc, {
+        "corpus": label, "era_pop": era_of_year(y),
+        "report_year": y, "forms": forms,
+        "snips_part": snippets(full, LEAVES["participation_token"], cap=1)
+        if forms["participation_token"] else [],
+    }
+
 PARTICIPATION_ACCESSIONS = {
     "0001193125-11-045404": "Regions FY2010 (swap participations sold)",
     "0001140361-18-011238": "NBT FY2017 (risk participation agreements)",
@@ -257,8 +337,10 @@ def main() -> None:
                     "state_bucket": row["state"].split(" - ")[0],
                 }
 
-    dctx = zstandard.ZstdDecompressor()
-    docs: dict[str, dict] = {}  # accession -> record
+    # Collection phase (serial, in corpus order): dedupe by accession,
+    # first corpus wins — the same population the serial path priced.
+    items: list = []
+    seen: set[str] = set()
     corpus_counts: dict[str, int] = {}
     for spec in args.db:
         label, path = spec.split("=", 1)
@@ -278,37 +360,22 @@ def main() -> None:
         n_new = 0
         for case in cases:
             acc = case["accession"]
-            if acc in docs:
+            if acc in seen:
                 continue
-            raw = dctx.decompress(blobs[sha_by_acc[acc]], max_output_size=64 * 1024 * 1024)
-            prose, table = split_table_prose(raw)
-            full = prose + " " + table
-            forms: dict[str, bool] = {}
-            pos_cache: dict[str, list[int]] = {}
-            for lid, rx in LEAVES.items():
-                forms[lid] = bool(rx.search(full))
-                pos_cache[lid] = word_positions(full, rx)
-            forms["cds_in_table"] = bool(LEAVES["cds_phrase"].search(table))
-            for nid, (a, b, w) in NEARS.items():
-                forms[nid] = near(pos_cache[a], pos_cache[b], w)
-            forms.update(tree_nodes(forms))
-            y = None
+            seen.add(acc)
             rd = case["report_date"] if "report_date" in case.keys() else None
-            if rd:
-                try:
-                    y = int(rd[:4])
-                except ValueError:
-                    y = None
-            docs[acc] = {
-                "corpus": label, "era_pop": era_of_year(y),
-                "report_year": y, "forms": forms,
-                "snips_part": snippets(full, LEAVES["participation_token"], cap=1)
-                if forms["participation_token"] else [],
-            }
+            items.append((label, acc, rd, blobs[sha_by_acc[acc]]))
             n_new += 1
         corpus_counts[label] = n_new
         con.close()
-        print(f"corpus {label}: {n_new} new docs (total {len(docs)})", file=sys.stderr)
+        print(f"corpus {label}: {n_new} new docs (total {len(seen)})", file=sys.stderr)
+
+    # Firing phase: process pool over bodies (pool.map preserves the
+    # collection order, so every downstream count is the serial path's).
+    docs: dict[str, dict] = {}  # accession -> record
+    with Pool() as pool:
+        for acc, record in pool.map(work_one, items):
+            docs[acc] = record
 
     # population counts per form
     pop: dict[str, dict] = {}
