@@ -59,3 +59,34 @@ e57cc173).
   for it: the run's disposition is RECONCILE-3112975e Supplement 2
   (terminalized failed launch_lost on its record, superseding
   re-drive c25l — item 5 above, progressing).
+
+## Supplement — idle-venue placements (owner ruling 2026-11-29 ~18:20 EST, gap class 8)
+
+Placed in the same pass, coordinated through the coordinator
+chat so no other seat double-places the wave. The staffable work
+was the NEAR counts remainder: 47 distinct uncounted leaves of
+the 125-leaf nd union (nd3 48 + ndl 30 complete; nd …T215248Z and
+nd2 …T220201Z terminalized launch_lost in the concurrent-launch
+class, so both re-drives fired serially, each verified advancing
+before the next).
+
+- **opal-delta-64 — PLACED.** derivative-efts-counts-nd re-drive
+  (…T232154Z, 46 leaves): launch verified from its record —
+  launch_phase launched, last evidence advanced to 23:26:22Z,
+  state polling on opal-delta-64. Opal is no longer idle.
+- **calm-tower-81 — ATTEMPTED, FAILED, named.**
+  derivative-efts-counts-nd2 (…T232654Z), pinned --session
+  calm-tower-81, failed at the pin: the record's error is
+  pin-unavailable — "named session is shape cpu, not
+  cpu-highram". Every lane-02 Colab job in the current wave is
+  cpu-highram shape (counts-nd/nd2/nd3 and the hits c-jobs alike),
+  so no staffable lane-02 placement can pin to calm as the
+  session stands; the failure is a shape mismatch at the pin,
+  not a launch loss and not the session's wedge. The attempt and
+  its named failure are the class-8 discharge for calm at this
+  seat; a cpu-shape session or a cpu-shape job form is the
+  runner/programme side's to supply.
+- **Fallback fired as pre-declared:** the nd2 range in local
+  form — derivative-efts-counts-nd2l (…T232921Z, 37 leaves,
+  local-main, running) in the free fourth EFTS slot. Running
+  EFTS set: c25l, c26l, c22l, nd2l, plus counts-nd on opal.
