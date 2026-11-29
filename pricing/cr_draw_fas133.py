@@ -13,7 +13,11 @@ Form (draw-spec.md + SPEC S7):
   basis; the blind read fixes fiscal year at deposit, era-misses recorded).
 - Feature-selected stratum: filings where >= 2 CR-leg leaves co-fire
   (combination form — the store-side proxy for the NEAR conjunctions, whose
-  counts read zero in the 210-leaf table at draw time). CR-leg leaves:
+  counts read zero in the 210-leaf table at draw time). This co-fire form
+  is the store-side shape of the register's generic-instruments rule
+  (owner, recalled 2026-11-29): a generic instrument term with no class
+  prefix requires class context to count toward CR — it prices only in
+  combination, never as a bare leaf. CR-leg leaves:
   cr.cds, cr.cds_pl, cr.credit_default, cr.credit_derivatives,
   cr.protection_contract, cr.credit_linked*, cr.basket_default_swap,
   cr.cds_index.
