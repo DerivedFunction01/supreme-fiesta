@@ -32,6 +32,10 @@ This lane runs as one standing thread, continuously, wave after wave — it does
 
 Read each filing entire and in order — every item except the named known-empty items (Part III Items 10–14, the signature block) — verdicts from the read; the broad stem sweep runs after the read as a completeness check only. INACTIVE requires `read.coverage=whole`. One row per class with the complete core; only feature keys registered in FEATURES.md (register a key before using it); `evidence_document` per row; hit counts deposited per filing with `hits.counted` naming the battery version. Pre-2001 filings are read whole-text against the era's own vocabulary, never a post-133 list. Tail forms surfaced are named in every wave report — they are battery expansion candidates.
 
+## Phase 2 (adopted plan, 2026-11-29)
+
+`CSV-RUN-PLAN.md` (repo root) is the adopted Phase-2 plan: the pinned-classifier stage (Jev 1.14, form C) across the oracle panel CSV in band order — disagreement 28,114 → near-threshold 41,106 → remainder 195,037 firm-years — on one consolidated High-RAM session, execution gated on its stated trigger (stage price on record, met 2026-11-29; enlarged-panel out-of-sample price landed without revoking the adoption), with per-tranche spend ceilings ($40 / $60 / $300; $400 overall), sampled verification re-derived from accumulated verified error, the disagreement band verified at 100% where the roll-up changes, and "done" defined as a per-band coverage statement. Phase-2 labels carry decision-stage provenance and are never merged into gold.
+
 ## Stopping point
 
 A coverage state, not a count: per era × class floors met (SPEC sampling floors), every disagreement type observed represented by multiple resolved specimens, and new waves yielding diminishing new phenomenon types. The lane reports the coverage state with each wave; reaching the stopping point is the coordinator's call on that record — the lane never stops itself, and never skips a wave because the set looks large.
