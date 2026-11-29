@@ -15,24 +15,41 @@ intervals, per the spec's own honesty rule. Wave 2 holds the design
 constant so the two waves' rates pool: same quotas, same protocol,
 same instrument check, fresh filings only.
 
-## Population, present basis (register heads, measured 2026-11-29)
+## Population, present basis (register heads, measured 2026-11-29; basis corrected same day)
 
 The register's evidence form has moved since pass 1: the NU-0 shape is
 now carried in the evidence text itself. The audit population is the
-chain-head INACTIVE rows whose evidence is looked-and-absent only:
-**462 rows in 148 filings** (pass-1 basis: 415 rows / 139 filings; the
-growth is register growth, not a definition change).
+standing spec's definition unchanged — chain-head INACTIVE rows with
+`read.coverage=whole` whose evidence is looked-and-absent only —
+applied to the present register: **419 rows in 141 filings** (lane
+13's independent variant count of the same population: 420/141; the
+one-row difference is a boundary row whose attestation form the two
+counters read differently, immaterial to the draw).
 
-| era | filings | ir | fx | cp | cr | eq |
+| era | rows | ir | fx | cp | cr | eq |
 |---|---|---|---|---|---|---|
-| pre-2001 | 67 | 32 | 34 | 16 | 67 | 50 |
-| 2001–08 | 26 | 8 | 9 | 21 | 26 | 19 |
-| 2009–12 | 21 | 9 | 12 | 19 | 18 | 18 |
-| 2013–18 | 15 | 6 | 9 | 10 | 12 | 8 |
-| 2019+ | 19 | 6 | 9 | 17 | 16 | 11 |
+| pre-2001 | 199 | 32 | 34 | 16 | 67 | 50 |
+| 2001–08 | 67 | 7 | 6 | 17 | 22 | 15 |
+| 2009–12 | 69 | 9 | 10 | 16 | 17 | 17 |
+| 2013–18 | 38 | 4 | 7 | 9 | 11 | 7 |
+| 2019+ | 46 | 2 | 7 | 12 | 15 | 10 |
 
-Concentration unchanged in shape: pre-2001 is 45% of filings; cr+eq are
-270 of 462 rows (58%).
+Concentration unchanged in shape: pre-2001 is 47% of rows; cr+eq are
+266 of 419 rows (63%).
+
+Basis note, recorded because the two seats' first counts diverged and
+the divergence is priced here: the evidence-shape superset (NU-0
+evidence text, no coverage condition) is 462 rows / 148 filings; the
+43 rows carrying the shape with no whole-coverage attestation in any
+recorded form are not audit population — they belong to the
+coverage-backfill rotation (the lane file's owed item), exactly as
+the standing spec excludes unattested rows. The pass-1 table
+(415/139) is a frozen basis, not the definition: several cells have
+since *shrunk* under correction (e.g. 2013–18 cr 14 → 11 on this
+basis), which a frozen count cannot represent. Wave comparability is
+a property of the definition, which is identical across waves; the
+draw is taken from the present population under that definition,
+with wave 1's audited filings excluded.
 
 Excluded, as in wave 1: partial-coverage rows (capped UNRESOLVED by
 R-B3); rows whose INACTIVE rests on an express form (NU-1/NU-2 — they
