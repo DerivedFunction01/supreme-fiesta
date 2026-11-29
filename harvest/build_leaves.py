@@ -264,3 +264,45 @@ for _com, _cid in [("crude oil", "crude_oil"), ("natural gas", "natural_gas"),
                    ("coal", "coal"), ("propane", "propane")]:
     LEAVES.append({"id": f"cp.com_{_cid}", "class": "cp", "kind": "phrase",
                    "query": f'"{_com}"', "source": "spec7-specific", "role": "evidence"})
+
+# EQ growth-queue family (coordinator clearance 2026-11-29, on lane 15's
+# pass-2 forms in pricing/eq_pass2.py): the eight acct-cik growth families
+# at hit-set scale for the EQ collision census. One leaf per EFTS surface:
+# plural-optional phrase forms pair singular/plural (the battery's own
+# convention - EFTS phrase search does not fold plurals); window/NEAR
+# forms carry anchor-token approximations, named per leaf in its role.
+_GQ = [
+    ("eq.gq_conv_option_liab", "phrase", '"conversion option liability"', "conv_option_liability: conv_option_liab"),
+    ("eq.gq_conv_option_liabs", "phrase", '"conversion option liabilities"', "conv_option_liability: conv_option_liab (plural)"),
+    ("eq.gq_conv_option_any", "phrase", '"conversion option"', "conv_option_liability: conv_option_any"),
+    ("eq.gq_conv_option_anys", "phrase", '"conversion options"', "conv_option_liability: conv_option_any (plural)"),
+    ("eq.gq_bifurcated_conv_option", "phrase", '"bifurcated conversion option"', "bifurcated_conversion: bifurcated_conv_option"),
+    ("eq.gq_bifurcated_conv_options", "phrase", '"bifurcated conversion options"', "bifurcated_conversion: bifurcated_conv_option (plural)"),
+    ("eq.gq_bifurcated_conv_deriv", "near", "bifurcated NEAR(15) conversion", "bifurcated_conversion: bifurcated_conv_deriv (window form as NEAR(15) approximation)"),
+    ("eq.gq_embedded_conv", "phrase", '"embedded conversion option"', "bifurcated_conversion: embedded_conv"),
+    ("eq.gq_embedded_convs", "phrase", '"embedded conversion options"', "bifurcated_conversion: embedded_conv (plural)"),
+    ("eq.gq_no_bifurcation", "phrase", '"no bifurcation"', "bifurcated_conversion: no_bifurcation (negative window form as phrase approximation)"),
+    ("eq.gq_call_warrant", "phrase", '"call warrant"', "call_put_warrants: call_warrant"),
+    ("eq.gq_call_warrants", "phrase", '"call warrants"', "call_put_warrants: call_warrant (plural)"),
+    ("eq.gq_put_warrant", "phrase", '"put warrant"', "call_put_warrants: put_warrant"),
+    ("eq.gq_put_warrants", "phrase", '"put warrants"', "call_put_warrants: put_warrant (plural)"),
+    ("eq.gq_call_spread", "phrase", '"call spread"', "call_spreads: call_spread"),
+    ("eq.gq_call_spreads", "phrase", '"call spreads"', "call_spreads: call_spread (plural)"),
+    ("eq.gq_capped_call", "phrase", '"capped call"', "capped_calls: capped_call"),
+    ("eq.gq_capped_calls", "phrase", '"capped calls"', "capped_calls: capped_call (plural)"),
+    ("eq.gq_asr", "phrase", '"accelerated share repurchase"', "asr: asr"),
+    ("eq.gq_asrs", "phrase", '"accelerated share repurchases"', "asr: asr (plural)"),
+    ("eq.gq_asr_completed", "phrase", '"completed accelerated share repurchase"', "asr: asr_completed (window form as phrase approximation)"),
+    ("eq.gq_margin_loan", "phrase", '"margin loan"', "margin_loans: margin_loan"),
+    ("eq.gq_margin_loans", "phrase", '"margin loans"', "margin_loans: margin_loan (plural)"),
+    ("eq.gq_index_bare", "phrase", '"stock index"', "market_index: index_bare (generic arm only - the named-index arms are not one EFTS phrase)"),
+    ("eq.gq_index_instrument_opt", "phrase", '"index options"', "market_index: index_instrument (options arm)"),
+    ("eq.gq_index_instrument_fut", "phrase", '"index futures"', "market_index: index_instrument (futures arm)"),
+    ("eq.gq_margin_loan_near_deriv", "near", "margin NEAR(20) derivative", "margin_loans: margin_loan_near_deriv (anchor-token approximation of the pass-2 NEAR pair)"),
+    ("eq.gq_warrant_near_held", "near", "warrant NEAR(20) held", "call_put_warrants: warrant_near_held (anchor-token approximation)"),
+    ("eq.gq_index_near_deriv", "near", "index NEAR(20) derivative", "market_index: index_near_deriv (anchor-token approximation)"),
+    ("eq.gq_asr_near_outstanding", "near", "accelerated NEAR(20) outstanding", "asr: asr_near_outstanding (anchor-token approximation)"),
+]
+for _id, _kind, _q, _role in _GQ:
+    LEAVES.append({"id": _id, "class": "eq", "kind": _kind, "query": _q,
+                   "source": "lane15-eq-queue", "role": _role})
