@@ -88,3 +88,51 @@ Bare participation (13 gold / 171 INACTIVE), guarantee
 (13 / 161), recourse (6 / 69), credit risk phrase, swap
 token: token reach is not form coverage; they enter only as
 the NEAR sides priced above.
+
+## Prefixed usage-verb family (owner amendment, SPEC §7 commit 0425471)
+
+Every anchor phrase in this set anchors only with its
+prefix attached: a first-person usage verb over a
+self-reference subject, in its positive form — *we use*,
+*we enter into*, *we hold* and kin. The prefix is part of
+the phrase, not an optional variant: a negated statement
+(*we do not use*, *does not enter into*) cannot match the
+prefixed form, so a non-use statement never fires the
+anchor. The requirement binds every family in this set —
+the phrase anchors, the participation disjuncts, the
+specimen tail — and the destination phrases (the
+protection-direction forms: purchase/sell protection,
+protection buyer/seller anchor only in their prefixed
+positive forms). The FAS 133 cell's position-amount
+anchors (notional, fair value at width 20) stand as priced
+above; they are amount anchors, not phrases.
+
+CR's attested prefix family, censused from this lane's own
+passes — the clause contexts of the anchor phrases across
+the 13 gold ACTIVE bodies on the pass-2 basis (383 anchor
+hits scanned; prefixes counted where the subject + verb
+introduces the anchor phrase in its clause):
+
+| prefix (subject + verb) | hits | anchors it introduces on gold |
+|---|---|---|
+| the Company enters into | 6 | credit default swaps |
+| the Company purchases | 4 | credit protection |
+| we purchase | 2 | credit protection ("we purchase and sell credit protection") |
+| the Company uses | 2 | credit derivatives |
+| the Company entered into (incl. has entered into) | 2 | credit default swaps |
+| the Company holds | 1 | credit derivative |
+| the Company purchased (incl. has purchased) | 1 | credit protection |
+| the Company sells | 1 | credit protection |
+| the Company sold (incl. has sold) | 1 | credit protection |
+
+So CR's priced prefix family is: subjects **we** and
+**the Company**; verbs **enter into** (enters / entered /
+has entered), **purchase** (purchases / purchased / has
+purchased), **use** (uses), **hold** (holds), **sell**
+(sells / sold / has sold) — each in positive form, the
+prefix attached to the anchor phrase it introduces. The
+tracked list's remaining subjects (the registrant / the
+partnership / the Bank / the Fund / the Trust) are
+unattested on CR gold to date: they are carried as the
+list's kin, not as priced CR prefixes, and enter this
+set on specimens, per the tracked-list rule.
