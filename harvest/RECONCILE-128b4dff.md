@@ -113,3 +113,16 @@ Four records dispositioned on direct venue-side reads:
   one completes.
 - c23 (opal) is NOT stranded: evidence 20:07:22Z, counts.json and
   progress collected — progressing under its pre-cure resume.
+
+## Supplement 4 (2026-11-29 ~15:40 EST) — c25-calm / c26-calm stranded
+
+Both calm hits records (…T194450Z, …T195229Z) read venue-side
+directly: polls collect nothing, resumes stamp but evidence stays
+frozen at launch (19:44:50Z / 19:52:29Z), no progress files — the
+launch-lost signature of the c22/tail pair, from calm's saturation
+window. Disposition: STRANDED at their records; terminalization
+requested from the runner seat with the superseding re-drives named
+on the records. Their ranges re-drive FRESH on calm-tower-81 (the
+session runs c27-calm and c24-calm fine post-saturation; the fresh
+manifests carry the heartbeat declaration). c27-calm runs; tlock-calm
+counts are in flight on calm; tail counts re-drive runs on local-main.
