@@ -27,7 +27,12 @@ from pathlib import Path
 
 UA = {"User-Agent": "Muse research (derivative-user front-side replication) contact: agent@muse.local"}
 BASE = "https://efts.sec.gov/LATEST/search-index"
-HERE = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+# Working/output home: the runner's --out directory (argv[2] from the
+# wrap) — counts, hits and progress live there so checkpoint pulls
+# carry them. Default: beside this file.
+HERE = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else SCRIPT_DIR
+HERE.mkdir(parents=True, exist_ok=True)
 FORMS = ["10-K", "10-Q", "EX-13"]
 YEARS = list(range(2001, 2026))
 MARGIN = 8000
@@ -106,7 +111,10 @@ def split_cells(start, end, level):
 
 
 def main():
-    leaves = json.loads((HERE / "leaves.json").read_text())
+    leaves_path = HERE / "leaves.json"
+    if not leaves_path.exists():
+        leaves_path = SCRIPT_DIR / "leaves.json"
+    leaves = json.loads(leaves_path.read_text())
     counts_path = HERE / "counts.json"
     counts = json.loads(counts_path.read_text()) if counts_path.exists() else {}
     progress_path = HERE / "efts-progress.json"
