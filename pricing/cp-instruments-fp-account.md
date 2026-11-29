@@ -68,6 +68,49 @@ Named heavy FP specimens for lane 03's pass: 0000799292-05-
 FY2011 (8), 0000720005-07-000143 FY2007 (7), 0000042888-03-
 000007 FY2002 (5; shapes 1–3 in one filing).
 
+## The NEAR matrix — context does not save the suffix (owner's follow-up, priced)
+
+Priced on the same basis (`pricing/cp_nearsuffix.py`; run
+`derivative-cp-nearsuffix-20261129-20261129T174853Z`, MSI,
+exit 0): commodity context at NEAR8 / NEAR20 against each
+generic suffix, vs the bare suffix alone. Two context sides —
+the specifics (16-list) and the commodity-related words
+(prices, price, inventory, inventories, supply, supplies,
+production, purchases, demand, consumption, volumes, costs).
+
+| form | bare P / R | + related NEAR8 | + specific NEAR8 | + specific NEAR20 |
+|---|---|---|---|---|
+| instruments | .297 / 1.000 | .402 / .661 | .652 / .242 | .625 / .403 |
+| contracts | .296 / .984 | .387 / .935 | .667 / .581 | .634 / .726 |
+| swaps | .393 / .565 | .760 / .306 | **1.000 / .226** | .900 / .290 |
+
+Readings:
+
+- **Instruments is unsalvageable by context.** The tightest
+  commodity context (specific NEAR8) reaches only P .652 and
+  pays for it with recall .242 — the suffix itself is the
+  defect, exactly as the FP shapes above say: the word lives
+  in standards titles, non-use statements and neighbour-class
+  prose, and proximity to a commodity word does not change
+  which of those it is.
+- **Contracts is middling:** specifics context buys P .667 at
+  R .581 — a combination member at best, never standalone
+  (the generic-instruments rule in priced form).
+- **Swaps is the suffix that behaves:** bare swaps mass is
+  IR/FX bleed (P .393), and a specific within 8 tokens strips
+  it entirely — **P 1.000** (tp 14, fp 0) at R .226; NEAR20
+  P .900 / R .290. This is the pass-2 specific-NEAR form
+  confirming from the suffix side.
+- **Related-words context is uniformly weaker than specifics
+  context** (instruments .402 vs .652; swaps .760 vs 1.000):
+  prices/inventory/supply prose is commodity-adjacent mass,
+  not position language — the draw specification's NEAR
+  combination rides specifics for the same reason.
+
+Per-era cells are in the run's results file (readback pending
+at this writing; the pooled matrix above is from the run's own
+output).
+
 ## What this prices into
 
 The CP tree carries no instruments-suffixed leaf, and this
