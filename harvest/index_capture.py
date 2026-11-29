@@ -30,7 +30,7 @@ from edgar_sec.pipelines.document_acquisition.execution.index_selection import (
     select_index_entry,
 )
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; derivative-user-lane02/1.0)", "Accept-Encoding": "identity"}
+UA = {"User-Agent": "Muse research (derivative-user front-side replication) contact: agent@muse.local", "Accept-Encoding": "identity"}
 
 
 def get(url):
