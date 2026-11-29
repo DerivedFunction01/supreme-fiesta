@@ -27,11 +27,13 @@ from __future__ import annotations
 import argparse
 import csv as csv_mod
 import json
+import os
 import re
 import sqlite3
 import sys
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
+from multiprocessing import Pool
 
 import zstandard
 
@@ -191,6 +193,39 @@ def era_of_year(y: int) -> str:
 ERAS = ["pre-2001", "FAS 133", "FAS 161", "offsetting", "ASU 2017-12", "unknown"]
 
 
+_PATTERNS: dict = {}
+_COMP_RE = None
+
+
+def _init_worker(comp_terms) -> None:
+    """Pool initializer (SPEC S7 standing form, cp family pattern):
+    patterns compiled once per worker at load — the FORMS dict plus the
+    combined comp composite — never per body."""
+    global _PATTERNS, _COMP_RE
+    _PATTERNS = {fid: re.compile(rx, re.IGNORECASE) for fid, _, _, rx in FORMS}
+    _COMP_RE = re.compile("|".join(f"(?:{t})" for t in comp_terms), re.IGNORECASE)
+
+
+def _fire_body(item):
+    """Fire every form over one body; returns (accession, era_pop, fired).
+    Semantics identical to the former serial loop: all FORMS patterns,
+    the comp composite, then the NEAR pairs over the token stream (the
+    serial loop's NEAR guard tested NEAR_PAIRS against itself and was
+    always true, so the token pass ran unconditionally — it still does)."""
+    acc, era_pop, text = item
+    fired = set()
+    for fid, pat in _PATTERNS.items():
+        if pat.search(text):
+            fired.add(fid)
+    if _COMP_RE.search(text):
+        fired.add("comp_composite")
+    tokens = tokens_of(text)
+    for nid, fam, a, b, w in NEAR_PAIRS:
+        if near_hit(tokens, a, b, w):
+            fired.add(nid)
+    return acc, era_pop, fired
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", action="append", required=True,
@@ -198,13 +233,14 @@ def main() -> int:
     ap.add_argument("--knowns", required=True)
     ap.add_argument("--battery", required=True)
     ap.add_argument("--outdir", default=".")
+    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1,
+                    help="process pool size for the firing pass; 1 = serial")
     args = ap.parse_args()
 
     battery = json.loads(open(args.battery).read())
     comp_terms = [e["term"] for e in battery["named_lists"]["EQUITY_COMP_KEYWORDS"]]
-    comp_re = re.compile("|".join(f"(?:{t})" for t in comp_terms), re.IGNORECASE)
 
-    patterns = {fid: re.compile(rx, re.IGNORECASE) for fid, _, _, rx in FORMS}
+    patterns = {fid: rx for fid, _, _, rx in FORMS}
     kinds = {fid: kind for fid, kind, _, _ in FORMS}
     families = {fid: fam for fid, _, fam, _ in FORMS}
     for nid, fam, *_ in NEAR_PAIRS:
@@ -275,21 +311,22 @@ def main() -> int:
         gold_issuer_hits[fid][1] = issuer_total
     gold_fires: dict[str, dict] = {fid: {} for fid in all_ids}
 
-    for i, (acc, d) in enumerate(docs.items()):
-        text = d["text"]
-        fired = set()
-        for fid, pat in patterns.items():
-            if pat.search(text):
-                fired.add(fid)
-        if comp_re.search(text):
-            fired.add("comp_composite")
-        if any(nid in ("margin_loan_near_deriv", "warrant_near_held", "index_near_deriv", "asr_near_outstanding") for nid in [n for n, *_ in NEAR_PAIRS]):
-            tokens = tokens_of(text)
-            for nid, fam, a, b, w in NEAR_PAIRS:
-                if near_hit(tokens, a, b, w):
-                    fired.add(nid)
+    # Firing pass: pooled over bodies (pool.map preserves docs order, so
+    # consolidation below — and therefore the results file — is identical
+    # to the serial form; --workers 1 runs the same worker in-process).
+    items = [(acc, d["era_pop"], d["text"]) for acc, d in docs.items()]
+    if args.workers and args.workers > 1:
+        with Pool(processes=args.workers, initializer=_init_worker,
+                  initargs=(comp_terms,)) as pool:
+            fired_results = pool.map(_fire_body, items)
+    else:
+        _init_worker(comp_terms)
+        fired_results = [_fire_body(it) for it in items]
+    print(f"fired {len(fired_results)} docs (workers={args.workers})", file=sys.stderr)
+
+    for acc, era_pop, fired in fired_results:
         for fid in fired:
-            pop_hits[fid][d["era_pop"]] += 1
+            pop_hits[fid][era_pop] += 1
         g = gold_present.get(acc)
         if g is not None:
             for fid in all_ids:
@@ -298,8 +335,6 @@ def main() -> int:
                 gold_hits[fid][(g["era"], g["state"])] += 1
                 if g["issuer"]:
                     gold_issuer_hits[fid][0] += 1
-        if i % 200 == 0:
-            print(f"  ...{i}/{len(docs)}", file=sys.stderr)
 
     gold_by_era_state = Counter((g["era"], g["state"]) for g in gold_present.values())
 
