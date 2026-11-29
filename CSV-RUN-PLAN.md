@@ -1,49 +1,75 @@
-# Phase-2 run plan — the decision stage across the oracle panel CSV
+# Phase-2 run plan — the decision pipeline across the oracle panel CSV
 
-**Findings first.** The stage that runs is the pinned classifier (Jev 1.14, `/api/alpha/decisions`, form C — rules in state), priced on the decoded fixed panel at agreement .981, zero missed present-use, one false present-use, 91/106 accepted at the bar with zero accepted errors, $0.000109 per decision (MODELS.md, commit 4b58415). The population is 264,257 firm-years in three bands, measured on the CSV itself: a disagreement band of 28,114 (the panel's roll-up and its class flags conflict), a near-threshold band of 41,106 (consistent, exactly one class flag), and a remainder of 195,037. At the measured span rate (~6.4 spans per firm-year, ~1.7M decisions) and the form-C price, the whole run prices at ≈ $186 of model spend — inside the key's remaining $5.97 many times over; the binding constraints are the key's expiry (2026-12-29) and endpoint throughput, not money. Prices in this plan are measured-basis estimates; the Estimates discipline of the spec's supervision rules governs any restatement.
+**Findings first.** Phase 2 converts the reader bottleneck into a pipeline: the stream produces span maps, the decision stage decides them, and readers touch only residue — below-bar spans, conflicting duplicates, residue-heavy filings — plus the verification sample. The reader count stops being the sizing variable; throughput is pipeline-bound by construction. The population is 264,257 firm-years in three bands measured on the CSV itself: disagreement 28,114 (the panel's roll-up and its class flags conflict), near-threshold 41,106 (consistent, exactly one class flag), remainder 195,037. At the measured span rate (~6.4 spans per firm-year, ~1.7M decisions), the full run prices at **$78–$186 of model spend depending on instrument** — money is not the binding constraint at any tier below; the binding constraints are the OpenRouter key's expiry (2026-12-29) and per-model API throughput ceilings, both priced below. The adopted instrument is Jev 1.14 (form C, $0.000110/decision, agreement .981 on the fixed panel, verification-pass-backed); the census priced three co-leaders at the same .981 — Liquid d1.2 ($0.000046), Liquid d1.2-ultra ($0.000096), Microsoft Decision-1.1 ($0.000104) — and the instrument for the run is re-taken on the enlarged panel's out-of-sample price, with the tier table below priced at the two ends of the credible range (Jev and d1.2). Every rate in this plan is a measured one, with its measurement named; estimates follow the Estimates discipline of the spec's supervision rules (cited here, not restated).
 
-## 1. Trigger
+## 1. The pipeline (the headline)
+
+| Stage | Work | Measured rate | Measurement |
+|---|---|---|---|
+| **Stream** | Filing → linearized text → candidate span map (venue-side only, never the Muse VM) | ~3 firm-years/min per session (coarse end-to-end bound) | Seg runs: 60-filing segments processed on standard Colab sessions; the seg3 resume's full venue round-trip was ~19.6 min for 60 filings including launch and collect |
+| **Decision stage** | Span map → typed decision + per-type probabilities, per span, independent calls | ~79 decisions/min per 8-worker client process (Jev and d1.2 alike); ~12 firm-years/min per process at 6.4 spans/firm-year | Derived from the fixed-panel census runs: per-call latency medians 5.7–6.0 s at 8-way parallelism, all models in MODELS.md's census table |
+| **Readers** | Residue + verification sample only | Sized by the residue fraction, not the population: on-panel, 15/106 spans (14%) sit below the bar and route; the verification sample adds the §6 fraction of the accepted band | Fixed-panel calibration (form C) and the CORE.md manual-verification form |
+
+**The slowest stage at the planned concurrency is the stream.** One decision process consumes span maps at ~12 firm-years/min; one stream session produces ~3/min — the pipeline needs roughly four streaming sessions per decision process to keep the stage fed. Streaming sessions are the cheap, parallel resource (standard Colab sessions, shard packages already built: 873 cases, cik mod 8), so the run streams ahead into a span-map buffer and the decision stage never starves; the fine stream rate is measured in the run's first hour and the session count is set from that measurement. The decision stage's own ceiling is per-model and real — the census measured Gemini Decision 1 refusing 63 of 106 calls (HTTP 429) at 8-way concurrency — so the run's first step is a concurrency probe per instrument (8 → 16 → 32 workers, then multi-process), and the fleet's aggregate rate is set from the probe, not assumed. The only serial links in the pipeline are the true dependencies: dedupe before spend (R-S4), a filing's roll-up after its own spans, a tranche's verification after its decisions. Span decisions themselves are fully parallel; the band order in §4 is a priority order against the key expiry, not a gate between bands.
+
+## 2. Trigger
 
 Execution starts when both readings are on record, and not before:
 
-- **(a) Stage price on record** — met 2026-11-29: form C priced on the fixed panel (above).
-- **(b) Out-of-sample price landed** — the enlarged panel (rules frozen at the register version then current, filing-level roll-up) has run and its accepted-error rate at the bar is recorded in MODELS.md without revoking the adoption.
+- **(a) Stage price on record** — met 2026-11-29: form C priced on the fixed panel (MODELS.md).
+- **(b) Out-of-sample price landed** — the enlarged panel (rules frozen at the register version then current, filing-level roll-up) has run; its accepted-error rate at the bar is recorded in MODELS.md without revoking the adoption, and the run's instrument is re-taken there among the adopted Jev and the census co-leaders.
 
 The lane-13 seat reads (a) and (b) off MODELS.md / RULES.md and declares the trigger met in `lanes/13-gold-register.md`; the coordinator countersigns at the programme seat. No new owner go is required past the trigger — this plan is the commission.
 
-## 2. Session move
+## 3. Fleet shape
 
-On the trigger, the run consolidates onto **one High-RAM Colab session**: stream (extraction) and the decision stage co-located and pipelined — spans flow from extraction to decisions session-side, with no VM round-trip and no VM-side extraction at any point. The standard session (teal-delta-62) is taken down as a named step owned by the venue seat, authorised by the trigger. Readers flip role: from adjudicators to **verifiers**, sampling accepted decisions at the rate §5 derives.
+Concurrency is maximised across the available venues, not sized to one session:
 
-## 3. Throughput shape
+- **Stream shards** run across the fleet's sessions — Colab standard sessions (shard packages, cik mod 8) plus the consolidated session below — each producing span maps into the shared buffer.
+- **The consolidated run** (stream tail + decision stage + roll-up) sits on **one High-RAM Colab session**, pipelined session-side with no VM round-trip and no VM-side extraction at any point.
+- **Decision clients** run as parallel processes across **MSI, hp-envy, and the High-RAM session**, each sustaining the per-process rate the concurrency probe measures; per-venue throughput is measured in the run's first hour and the client split is re-stated from that measurement in the first tranche account.
+- The standard session teal-delta-62 is taken down at the trigger as a named step owned by the venue seat, authorised by the trigger.
+- Readers work the residue queue from wherever they run; their throughput sizes only the residue drain, never the run.
 
-Measured basis, stated not assumed: the stream processed 60-filing segments in minutes on standard sessions; the decision stage measured 6.1 s per call at 8-way concurrency on the panel run (≈ 47 decisions/min), with single unloaded calls at 1–2 s — the endpoint's concurrency ceiling, not the classifier, is the unknown. Per filing the two stages are roughly balanced (~6.4 spans × the decision rate vs the stream's per-filing extraction). The pipeline is sized to the slower stage as measured at execution: step 1 of the run is a concurrency probe (8 → 16 → 32) on one shard to find the endpoint's real ceiling, and the run's parallelism is set from that reading. At the panel rate with no probe gain, 1.7M decisions is ~25 days of wall-clock — which is why the band order (§4) puts the decision-relevant mass first and why the probe is a gating step, not an optimisation.
+## 4. Work order
 
-## 4. Work order and tranche accounting
+Bands in priority order (a priority against the key expiry, not a serial gate — tranches overlap as the pipeline allows; each tranche still closes with its own spend + coverage account to the coordinator chat):
 
-Tranches in band order; each tranche closes with a spend + coverage account to the coordinator chat before the next opens:
-
-| Tranche | Band | Firm-years | Est. decisions | Est. spend | Ceiling |
-|---|---|---|---|---|---|
-| 1 | Disagreement (user ≠ any class flag) | 28,114 | ~180K | ~$20 | $40 |
-| 2 | Near-threshold (consistent, single-flag) | 41,106 | ~263K | ~$29 | $60 |
-| 3 | Remainder | 195,037 | ~1.25M | ~$136 | $300 |
+| Band | Firm-years | Decisions (at ~6.4/fy) | Spend at Jev $0.000110 | Spend at d1.2 $0.000046 |
+|---|---|---|---|---|
+| Disagreement (user ≠ any class flag) | 28,114 | ~180K | ~$20 | ~$8 |
+| Near-threshold (consistent, single-flag) | 41,106 | ~263K | ~$29 | ~$12 |
+| Remainder | 195,037 | ~1.25M | ~$137 | ~$57 |
+| **Full run** | **264,257** | **~1.7M** | **~$186** | **~$78** |
 
 Every label the stage produces carries decision-stage provenance (model id, form, register version, probability) and is **never merged into gold** — Phase-2 output is a separate labelled population.
 
-## 5. Verification at production scale
+## 5. Budget tiers
 
-- **Sampled verification:** readers verify a random sample of each tranche's accepted decisions. The first tranche's sample is the larger of 20 spans or 25% of its accepted band (p in [0.80, 1.00)) — the manual-verification form already adopted. After each tranche, the sampling fraction is re-derived from the accumulated verified accepted-error rate: any verified **missed present-use** doubles the next tranche's fraction and pauses the run for a rules pass; the fraction may halve only after three consecutive tranches with zero verified accepted errors, and never below the 20-span floor.
-- **Disagreement band at 100%:** every filing in tranche 1 whose stage roll-up changes its panel reading is reader-verified whole.
+The owner can raise the OpenRouter budget; the run is priced at tiers so the choice is a coverage choice, not a guess. Wall-clock assumes the planned fleet aggregate of ~630 decisions/min (eight client processes at the measured per-process rate), subject to the opening probe; at a single process (~79/min) multiply wall-clock by eight.
+
+| Tier | Budget | At Jev: decisions / coverage | At d1.2: decisions / coverage | Wall-clock (fleet) |
+|---|---|---|---|---|
+| **0 — key remainder** | ≈ $5.77 | ~52K decisions ≈ 8.2K firm-years (29% of the disagreement band) | ~125K decisions ≈ 19.6K firm-years (70% of the disagreement band) | ~3.3 h at d1.2's purchase |
+| **1** | $25 | ~227K — disagreement complete + 18% of near-threshold | ~543K — disagreement + near-threshold complete + 8% of remainder | ~14 h |
+| **2** | $50 | ~455K — both priority bands complete | ~1.09M — priority bands + 51% of remainder | ~29 h |
+| **3** | $100 | ~909K — priority bands + 37% of remainder | **full run** ($78) inside the tier | ~45 h |
+| **Full** | $186 (Jev) / $78 (d1.2) | 264,257 firm-years, all bands | same | ~45 h |
+
+Per-tranche ceilings from the original accounting stand as stop lines inside whichever tier funds the run (disagreement $40, near-threshold $60, remainder $300, overall $400): a ceiling breach stops the run at the tranche boundary and reports — it does not borrow from the next tranche.
+
+## 6. Verification at production scale
+
+- **Sampled verification:** readers verify a random sample of each tranche's accepted decisions. The first tranche's sample is the larger of 20 spans or 25% of its accepted band (p in [0.80, 1.00)) — the manual-verification form already adopted in CORE.md. After each tranche, the sampling fraction is re-derived from the accumulated verified accepted-error rate: any verified **missed present-use** doubles the next tranche's fraction and pauses the run for a rules pass; the fraction may halve only after three consecutive tranches with zero verified accepted errors, and never below the 20-span floor.
+- **Disagreement band at 100%:** every filing in the disagreement band whose stage roll-up changes its panel reading is reader-verified whole.
 - **Priced misses:** verified-wrong accepted decisions are priced misses, recorded against the rule they sit on (RULES.md resolution rule).
 - **Pause rule:** a tranche whose verified accepted-error rate exceeds 2% pauses the run; the affected tranche's residue returns to readers and the run resumes only on a recorded rules amendment or a coordinator ruling.
 
-## 6. Residue routing
+## 7. Residue routing
 
 To readers, in this priority: (i) **below-bar** spans (max outcome probability < 0.80); (ii) **conflicting** spans — duplicate text copies deciding differently across a filing's document set (R-S4: an extraction signal, recorded, never averaged); (iii) **residue-heavy** filings (more than half a filing's spans below bar). Residue is adjudication work in the ordinary lane form, not a model escalation — there is no model escalation in this portion.
 
-## 7. Budget and stop conditions
+## 8. Stop conditions and the meaning of done
 
-- **Ceilings:** per-tranche as tabled; overall model-spend ceiling **$400**. A ceiling breach stops the run at the tranche boundary and reports — it does not borrow from the next tranche.
-- **Key expiry 2026-12-29:** key state (spend, remaining, expiry) is read at every tranche boundary. The band order is the mitigation: the disagreement and near-threshold bands — the mass that changes decisions — complete first, so an expiry mid-run degrades only remainder coverage. A replacement key is an owner action; the plan names it rather than assuming it.
+- **Key expiry 2026-12-29:** key state (spend, remaining, expiry) is read at every tranche boundary. The band priority is the mitigation: the disagreement and near-threshold bands — the mass that changes decisions — complete first, so an expiry mid-run degrades only remainder coverage. A replacement key is an owner action; the plan names it rather than assuming it.
 - **"Done" is a coverage statement, not completeness:** the run closes with, per band — firm-years processed of total, decisions accepted / routed to readers / verified, verified error rate, spend against ceiling. Coverage short of a band's full population is reported as coverage, never as the band being done.
