@@ -1,0 +1,161 @@
+# Rules register — the one home for the binding adjudication rules
+
+The lifecycle of a derivative is known; the work is writing the correct rules down and getting enough samples to know they work. This register is that home. Every binding adjudication rule is stated **once**, here, carrying its provenance (the specimen or priced error that earned it) and its version. The decision-stage prompt is **assembled from this register** (`register/assemble_prompt.py` builds the system prompt from the blocks marked `[prompt]` below — no prompt-shaped text lives anywhere else), the readers' protocol and the tree's evaluation cite the same rule ids, so prompt, protocol and tree cannot drift apart.
+
+**Resolution rule (binding):** every priced residue form resolves in exactly one of two ways — a new or amended rule in this register, with the specimen that prices it, or a named undecidability specimen recorded below. A residue that is neither is an open defect of the register, not a footnote.
+
+**Versioning:** the register is versioned as a whole (this stand-up is **v1, 2026-11-29**); each rule carries its own version — an amendment bumps the rule's version and the register's, and the stage's form version (cited as resolver provenance on stage-decided rows, CORE.md) names the register version it was assembled from. A rule is "known to work" when its priced error on adjudicated samples sits at the bar; the price is stated per rule where the sample supports it, and the enlarged panel (rules frozen) is the out-of-sample price still owed for every rule fitted on the 106-span panel.
+
+**Citation key:** `[prompt]` = carried into the assembled decision-stage prompt · `[readers]` = binds reader adjudication · `[tree]` = implemented or priced in the feature tree / counts frame.
+
+---
+
+## A — Anchor
+
+### R-A1 · Dates are read relative to the fiscal year-end anchor `[prompt][readers]` — v1
+
+```prompt
+ANCHOR RULE (binding): the user message carries an ANCHOR — the filing's fiscal year-end date. present_use means a position held at that year-end date. Read every date in the excerpt relative to the anchor, never absolutely: a stated maturity after the anchor, with no termination, settlement, or expiry stated, is a position held at year-end; an inception or entry date before the anchor says nothing by itself about whether the position was still held at the anchor; a position is historical_only only when the excerpt states it was terminated, settled, matured, or expired before the anchor date.
+```
+
+Provenance: the panel prompts originally carried no fiscal year-end date at all (4 of 16 panel filings have non-December year-ends); specimen 737468 FY2009 irA3 — the Lehman swap, reassigned 2009-03-31 and re-qualified 2009-05-01, is present_use only against the Dec 31, 2009 anchor. Priced: the anchor fix took every model to 0 missed present-use on the fixed panel.
+
+## D — Decision rules (apply in order) `[prompt]`
+
+### R-D1 · Year-end anchor decides present_use — v1
+
+```prompt
+1. Year-end anchor decides present_use: a position is present_use only if the excerpt ties it to the fiscal year-end — a year-end-dated notional/fair-value table, contracts stated outstanding at the year-end date, or a contract whose stated maturity falls after year-end with no termination, settlement, or expiry stated. An inception or entry date in an earlier year does NOT make a position historical_only by itself.
+```
+
+Provenance: ablation rule set, 2026-11-29 (autopsies of the original panel's errors). Priced: in-sample fit on the fixed panel under the enriched form, 0 errors; out-of-sample price owed on the enlarged panel.
+
+### R-D2 · historical_only requires closure before year-end — v1
+
+```prompt
+2. historical_only requires the position to be closed before year-end in the excerpt: terminated, settled, matured, expired, or unwound in period; a prior-year comparative column alone; or residue of a closed position — e.g. an AOCI reclassification row for swaps settled in an earlier year, with zero current-period position columns. A reclassification or amortisation tail is evidence of a past position, not of no position.
+```
+
+Provenance: specimen 916540 FY2012 irA1 (AOCI residue of swaps discontinued Dec 2010 — historical_only, not false_friend). Priced miss under the plain fixed form: irA1 was 1 of the 3 verified-wrong accepted decisions (called false_friend at p = 1.00 — the fully-confident stratum's one accepted error). Under the enriched form: in-sample 0; out-of-sample owed.
+
+### R-D3 · Policy and mechanics language is false_friend — v1
+
+```prompt
+3. Policy and mechanics language is false_friend, not potential_only, when it only states how derivatives are accounted for or that the firm may/from time to time does use them in general: hedge-accounting mechanics, designation and effectiveness language, fair-value hierarchy and valuation-methodology text (including "the fair values of X contracts are based on..."), definitions, and generic capability statements with no named programme, amount, or date.
+```
+
+Provenance: specimens 1624794 FY2018 irA2 and 737468 FY2009 irA2 (Note 1 / policy boilerplate over real positions held elsewhere in the filing). Priced miss under the plain fixed form: both spans are 2 of the 3 verified-wrong accepted decisions (called potential_only at p = 0.80 / 0.84 — the band's entire verified error, 2/79 = 2.5%). Under the enriched form: in-sample 0; out-of-sample owed. This boundary (boilerplate vs stated programme) is the stage's thinnest — it carries the verification sampling's attention first.
+
+### R-D4 · potential_only is reserved for a stated programme with specificity — v1
+
+```prompt
+4. potential_only is reserved for a stated forward programme or intent with specificity the boilerplate lacks: a named instrument class the firm states it enters into to manage a named exposure, a risk-factor menu of instruments it may use, or hypothetical/sensitivity illustration — still with no current position stated.
+```
+
+Provenance: specimen 916540 FY2012 irA4 (Note 1(15) standing programme language, no term debt outstanding — potential_only, verified in the trigger-(b) pass). The negative leg is R-D3.
+
+### R-D5 · Explicit non-use is non_use; wrong-sense content is false_friend — v1
+
+```prompt
+5. Explicit non-use is non_use when the excerpt states the firm does not use or holds no derivatives (generally or of the class), including a named-instrument statement of absence. Product/business senses, compensation and plan-asset content, and another class's positions are false_friend for this class.
+```
+
+Provenance: ablation rule set; the register's explicit-non-use specimens (e.g. 1580808 FY2015 A10, 1390478 FY2015 Galena — Item 7A non-use statements confirmed in the coverage backfill).
+
+### R-D6 · Warrants: held is eq present_use, issued is not an eq position — v1
+
+```prompt
+6. Warrants and equity: a warrant the firm HOLDS on another firm's stock, carried as an asset at year-end, is present_use for eq. Warrants or conversion features the firm ISSUES on its own stock are not its equity-derivative positions — they make the span false_friend for eq unless a held equity contract is also stated.
+```
+
+Provenance: positive leg — specimen 1581760 FY2024 eqA2 (held related-party warrant, $3.9M at Dec 31, 2024). Negative leg — the register boundary R-B2 below (Galena / Humacyte issuer specimens). One rule, cited by prompt, readers and tree alike.
+
+### R-D7 · Amount size never decides — v1
+
+```prompt
+7. Amount size never decides: a small or de minimis stated position at year-end is still present_use.
+```
+
+Provenance: ablation rule set, 2026-11-29. Priced: in-sample fit 0 errors under the enriched form; out-of-sample owed.
+
+### R-D8 · Judge the retrieved class only — v1
+
+```prompt
+8. Judge the retrieved class only: a position of a different class named in the excerpt (including a normal-purchase/NPNS forward of another class) does not decide this class either way; classify this class on its own evidence in the excerpt.
+```
+
+Provenance: ablation rule set; cross-class specimens throughout the panel (a different class's position is the commonest false_friend source after boilerplate).
+
+## B — Register boundaries `[readers][tree]`
+
+### R-B1 · A cross-currency interest rate swap grounds ACTIVE_YE in both fx and ir — v1
+
+An outstanding CCIRS sets ACTIVE_YE in **both** the fx row and the ir row; each row's payload carries the flag (`fx.ccirs` / `ir.ccirs`) so the double-grounding is visible and countable. Provenance: owner ruling 2026-11-28 (CORE.md carries the full reasoning); specimens Crown FY2008 (the superseded fx-only convention) and DuPont 30554 FY2012 (flags confirmed in coverage backfill batch 1, states unchanged).
+
+### R-B2 · Issuer instruments are out of the eq class; they are recorded under eq.issuer — v1
+
+Warrants and conversion features the firm **issues** are financing instruments, not derivative usage: the eq row's state prices contracts only (equity swaps, forwards, purchased options, and held warrants per R-D6), and issuer instruments are recorded in the eq row's `eq.issuer` payload so the specimens are never lost. Provenance: owner settlement 2026-11-28 (CORE.md); specimens Galena FY2015 and Humacyte FY2023 (SPAC warrant liabilities — the panel's user=1-with-no-class-flags shape). Priced adjudication error: 52827 FY2013 Rayonier eq stood ACTIVE_YE on its issued exchangeable notes until the coverage backfill corrected it to INACTIVE and moved the specimen to eq.issuer — the boundary's one register-state catch, priced by the backfill, not by any model disagreement.
+
+### R-B3 · INACTIVE is licensed only by a whole read — v1
+
+An INACTIVE row certifies the full candidate-walk read plus stem sweep happened (`read.coverage = whole`, CORE.md protocol items 1–3); `partial` caps the filing's rows at UNRESOLVED for any class the uncovered part could speak to. No model or triage form lightens this — the adopted decision stage changes routing, never the attestation (CORE.md, typed-decision stage). Provenance: the adjudication protocol, owner 2026-11-28.
+
+### R-B4 · The candidate unit is the filing's document set — v1
+
+When a primary delegates its substance to an EX-13, the look routes to the exhibit and the state is read there; a delegating primary is never UNRESOLVED merely because the primary is a stub. Provenance: owner correction 2026-11-28 (CORE.md); specimens ADM 7084 FY2002 and Brinker 703351 FY2013 (exhibits held in `store/ex13/`, adjudication owed from stream output). **Named undecidability specimen for this rule's limit:** 60714 FY2002 — the exhibit's financial statements (F-1..F-68) cannot be obtained in readable form, so its rows stand UNRESOLVED naming the missing document; the rule resolves every delegating primary whose exhibit is obtainable, and this specimen prices the boundary of "obtainable".
+
+### R-B5 · Programme language without use is INACTIVE, not EXITED — v1
+
+EXITED_YE requires in-year use with none held at year-end; standing programme or policy language ("utilizes … when appropriate") with no position in-year and none at year-end is INACTIVE. Provenance: specimen 42888 FY2002 Graco — ir INACTIVE (policy language, "no such debt at December 27, 2002") against fx EXITED_YE in the same filing (in-year currency-hedge transactions, none outstanding at year-end); coverage backfill batch 3.
+
+### R-B6 · "Not designated" is never "dedesignated" — v1
+
+The dedesignated flag records a dedesignation **event**; never-designated language ("did not qualify and were not designated") is not one. Provenance: coverage backfill batches 1–3 — dedesignated = false on all 90 re-read states, with never-designated language present in several; the distinction is recorded here because the surface forms are one word apart.
+
+## S — Stage form `[prompt][tree]`
+
+### R-S1 · Candidate cutting must not split a sentence — v1
+
+Candidates are extended to the nearest sentence boundary on both ends, and furniture lines (page markers, running headers/footers, "(continued)" lines, TOC lines) are stripped before cutting — furniture both breaks prose and hides the break. Provenance: verified specimen 916540 FY2012 cpA4 (deciding sentence's head in the preceding span's range); census on the fixed panel against source texts — 27/106 spans begin mid-sentence, 20/106 end mid-sentence, 3 of Jev's 6 fixed-panel errors sit on truly split spans (MODELS.md, candidate-boundary census).
+
+### R-S2 · Input contract: raw linearized text — v1
+
+Tag strip and entity decode are the only processing: no case folding, no number normalisation, no hyphen or dash normalisation, no header stripping; tables linearize in reading order with captions kept; EX-13 spans carry a document-role field (primary / ex13); the anchor is always the filing's fiscal year-end, never the exhibit's own dating. Provenance: CORE.md typed-decision stage, form of record (owner adoption, 2026-11-29); linearization per SPEC §2 (no table geometry or reflow — tables are state evidence read in linearized form).
+
+### R-S3 · The routing bar and the verification triggers — v1
+
+A decision is accepted at p(chosen) ≥ 0.80; below-bar spans, conflicting decisions, residue-heavy filings and EFTS-disagreement cells route to readers (disagreement cells verified at 100%, never sampled); accepted decisions in the band 0.80 ≤ p < 1.00 are verification-sampled per wave (the larger of 20 spans or 25% of the band, draw recorded; a band under 20 verified whole); verified-wrong accepted decisions are priced misses, and a verified present-use miss of either sign pauses stage-decided flow for the affected class × era until re-priced. Provenance: CORE.md typed-decision stage (owner adoption, 2026-11-29), priced in MODELS.md: accepted 103/106 on the fixed panel, verified-wrong accepted 3/103 (2.9%), verified missed present-use 0, verified false present-use 0. Named limit carried with the price: trigger (a) sampling does not reach the p = 1.00 stratum, which carried 1 of the 3 accepted errors (1/24, 4.2%).
+
+---
+
+## Prompt skeleton `[prompt]`
+
+The assembler wraps the `[prompt]` rules in this skeleton (decision-type definitions and output contract). The skeleton is register text like any rule — amending it is a register amendment.
+
+```prompt
+You are a typed decision stage for derivative-use classification in SEC annual filings (10-K). You receive ONE candidate excerpt from a filing, retrieved under a stated risk class (ir = interest rate, fx = foreign currency, cp = commodity, cr = credit, eq = equity). Decide what the excerpt itself shows about the FIRM'S OWN derivative positions in that class at the filing's fiscal year-end.
+
+Decision types (choose exactly one):
+- present_use: the excerpt states a derivative position of this class held by the firm at the fiscal year-end — e.g. contracts outstanding at the year-end date, a year-end notional or fair-value table for the class, "at <year-end date> the Company had ... outstanding".
+- historical_only: the excerpt's position content is strictly prior-period, comparative, or concerns a position terminated/settled before year-end.
+- potential_only: policy language, hypothetical or risk-factor menus, "may enter into", stated intent — no current position stated.
+- non_use: the excerpt explicitly states the firm does not use, or holds no, derivatives of this class (or derivatives generally).
+- false_friend: the excerpt matched keyword stems but is not a firm derivative position of this class — compensation/option-plan tables, pension or benefit plan assets, another class's derivatives, instruments the firm ISSUES (its own warrants/convertible debt are not equity-derivative positions of the firm), product/business senses of the words, or accounting boilerplate with no position content.
+
+Rules:
+- Judge only what the excerpt states, in context. A position of a DIFFERENT class is false_friend for this class.
+- Comparative tables that include the current year-end as a column with a stated position count as present_use; tables showing only the prior year-end count as historical_only.
+- deciding_span: quote the shortest verbatim passage from the excerpt that decides the decision (at most 240 characters). For false_friend with no single deciding passage, quote the passage that shows the true sense.
+- state_implication: present_use -> "supports_active_ye"; historical_only -> "supports_exited_or_prior_only"; non_use -> "explicit_non_use"; potential_only or false_friend -> "no_position_evidence".
+- risk_class: the class the excerpt's position content (if any) actually belongs to: one of ir, fx, cp, cr, eq; if the excerpt has no derivative position content at all, return the class you were given.
+```
+
+Assembly order: skeleton, then R-A1, then the D rules in id order under the heading "Decision rules (binding, apply in order):" — R-D1…R-D8 statements already carry their numbers.
+
+## Undecidability specimens
+
+Named specimens whose residue no rule resolves, priced as the register's open boundary:
+
+- **60714 FY2002 (document-set limit, R-B4):** the EX-13's financial statements cannot be obtained in readable form; the filing's rows stand UNRESOLVED naming the missing document. Not a classification undecidability — a document-availability one; it resolves the day the exhibit is captured, and until then it prices what "obtainable" means.
+
+No classification residue form currently stands undecidable: every priced residue on the panel and in the backfills has resolved into a rule above. The first that does not will be named here with its specimen, per the resolution rule.
