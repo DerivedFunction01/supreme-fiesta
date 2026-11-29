@@ -1,0 +1,227 @@
+{
+ "n_docs": 1000,
+ "failures": [],
+ "register_docs": 150,
+ "forms": {
+  "ph_irlock": {
+   "docs": 40,
+   "panel": {
+    "tp": 12,
+    "fp": 2,
+    "fn": 74,
+    "precision": 0.8571,
+    "recall": 0.1395
+   },
+   "register": {
+    "ACTIVE_YE|silent": 40,
+    "ACTIVE_YE|fired": 7,
+    "EXITED_YE|silent": 3,
+    "INACTIVE|silent": 90,
+    "INACTIVE|fired": 1,
+    "UNRESOLVED|silent": 9
+   }
+  },
+  "ph_irlockcommit": {
+   "docs": 26,
+   "panel": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 77,
+    "precision": 1.0,
+    "recall": 0.1047
+   },
+   "register": {
+    "ACTIVE_YE|silent": 42,
+    "ACTIVE_YE|fired": 5,
+    "EXITED_YE|silent": 3,
+    "INACTIVE|silent": 91,
+    "UNRESOLVED|silent": 9
+   }
+  },
+  "ph_lockcommit": {
+   "docs": 30,
+   "panel": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 77,
+    "precision": 0.9,
+    "recall": 0.1047
+   },
+   "register": {
+    "ACTIVE_YE|silent": 41,
+    "ACTIVE_YE|fired": 6,
+    "EXITED_YE|silent": 3,
+    "INACTIVE|silent": 91,
+    "UNRESOLVED|silent": 9
+   }
+  },
+  "ph_ratelock": {
+   "docs": 49,
+   "panel": {
+    "tp": 15,
+    "fp": 2,
+    "fn": 71,
+    "precision": 0.8824,
+    "recall": 0.1744
+   },
+   "register": {
+    "ACTIVE_YE|silent": 39,
+    "ACTIVE_YE|fired": 8,
+    "EXITED_YE|silent": 3,
+    "INACTIVE|silent": 89,
+    "INACTIVE|fired": 2,
+    "UNRESOLVED|silent": 9
+   }
+  },
+  "ph_fwdcommit": {
+   "docs": 25,
+   "panel": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 78,
+    "precision": 0.8889,
+    "recall": 0.093
+   },
+   "register": {
+    "ACTIVE_YE|silent": 41,
+    "ACTIVE_YE|fired": 6,
+    "EXITED_YE|silent": 3,
+    "INACTIVE|silent": 90,
+    "INACTIVE|fired": 1,
+    "UNRESOLVED|silent": 9
+   }
+  },
+  "ph_mandatorycommit": {
+   "docs": 2,
+   "panel": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 86,
+    "precision": null,
+    "recall": 0.0
+   },
+   "register": {
+    "ACTIVE_YE|silent": 47,
+    "EXITED_YE|silent": 3,
+    "INACTIVE|silent": 91,
+    "UNRESOLVED|silent": 9
+   }
+  },
+  "ph_irs": {
+   "docs": 293,
+   "panel": {
+    "tp": 75,
+    "fp": 9,
+    "fn": 11,
+    "precision": 0.8929,
+    "recall": 0.8721
+   },
+   "register": {
+    "ACTIVE_YE|silent": 2,
+    "ACTIVE_YE|fired": 45,
+    "EXITED_YE|fired": 3,
+    "INACTIVE|silent": 77,
+    "INACTIVE|fired": 14,
+    "UNRESOLVED|silent": 9
+   }
+  },
+  "n_ir_lock_w6": {
+   "docs": 58,
+   "panel": {
+    "tp": 18,
+    "fp": 2,
+    "fn": 68,
+    "precision": 0.9,
+    "recall": 0.2093
+   },
+   "register": {
+    "ACTIVE_YE|silent": 37,
+    "ACTIVE_YE|fired": 10,
+    "EXITED_YE|silent": 3,
+    "INACTIVE|silent": 90,
+    "INACTIVE|fired": 1,
+    "UNRESOLVED|silent": 9
+   }
+  }
+ },
+ "carrier_repro": {
+  "docs": 297,
+  "panel": {
+   "tp": 77,
+   "fp": 9,
+   "fn": 9,
+   "precision": 0.8953,
+   "recall": 0.8953
+  },
+  "register": {
+   "ACTIVE_YE|silent": 2,
+   "ACTIVE_YE|fired": 45,
+   "EXITED_YE|fired": 3,
+   "INACTIVE|silent": 77,
+   "INACTIVE|fired": 14,
+   "UNRESOLVED|silent": 9
+  }
+ },
+ "tail_union (irlock forms)": {
+  "docs": 58,
+  "panel": {
+   "tp": 18,
+   "fp": 2,
+   "fn": 68,
+   "precision": 0.9,
+   "recall": 0.2093
+  },
+  "register": {
+   "ACTIVE_YE|silent": 37,
+   "ACTIVE_YE|fired": 10,
+   "EXITED_YE|silent": 3,
+   "INACTIVE|silent": 90,
+   "INACTIVE|fired": 1,
+   "UNRESOLVED|silent": 9
+  }
+ },
+ "tail_marginal_over_C": {
+  "extra_docs": 14,
+  "docs": 14,
+  "panel": {
+   "tp": 1,
+   "fp": 2,
+   "fn": 85,
+   "precision": 0.3333,
+   "recall": 0.0116
+  },
+  "register": {
+   "ACTIVE_YE|silent": 45,
+   "ACTIVE_YE|fired": 2,
+   "EXITED_YE|silent": 3,
+   "INACTIVE|silent": 90,
+   "INACTIVE|fired": 1,
+   "UNRESOLVED|silent": 9
+  },
+  "extra_register_named": {
+   "0000357294-10-000029": "ACTIVE_YE",
+   "0000863110-20-000009": "INACTIVE",
+   "0001098151-18-000009": "ACTIVE_YE"
+  },
+  "extra_panel_tp_named": [
+   "0000357294-10-000029"
+  ]
+ },
+ "C | tail": {
+  "docs": 311,
+  "panel": {
+   "tp": 78,
+   "fp": 11,
+   "fn": 8,
+   "precision": 0.8764,
+   "recall": 0.907
+  },
+  "register": {
+   "ACTIVE_YE|fired": 47,
+   "EXITED_YE|fired": 3,
+   "INACTIVE|silent": 76,
+   "INACTIVE|fired": 15,
+   "UNRESOLVED|silent": 9
+  }
+ }
+}
