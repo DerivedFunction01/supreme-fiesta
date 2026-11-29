@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "14930",
+  "fiscal_year": "1997",
+  "accession": "0001047469-98-012167",
+  "coverage": "whole",
+  "reader": "lane14",
+  "source": "seen-pass1 residue packet (eq residue cell), claimed by name at lane 13 after a knowns.csv check",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note 7 — Financial Instruments (Interest Rate Swaps); Note 1 — Derivatives policy",
+    "evidence": "Interest rate swaps outstanding at year-end: 'At December 31, 1997 and 1996, the Company had three outstanding floating-to-floating interest rate swap agreements each with a notional principal amount of $260.0 million that expire in September 2003. The estimated aggregate market value of these three agreements was a gain of $3.9 million and a loss of $2.5 million at December 31, 1997 and 1996, respectively.' The swaps reduce the impact of rate changes on the company's investments and borrowings, under a board-governed derivatives programme that is not for trading or speculation.",
+    "note": "Keeper outside this filing's residue class (eq): the read is whole, so the ir verdict deposits with it."
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note 7 — Financial Instruments (Forward Exchange Contracts)",
+    "evidence": "Forward exchange contracts and options outstanding at year-end: 'Forward exchange contracts outstanding at December 31, 1997 and 1996, had contract values of $106.4 million and $17.1 million, respectively, with fair values which were not materially different from the contract values. The contracts outstanding at December 31, 1997, mature during 1998.' They manage FX exposure on product costs, revenues, expenses, receivables/payables and intercompany obligations.",
+    "note": "Keeper outside the residue class (eq), deposited with the whole read."
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "location": "Note 7 — Financial Instruments (Commodity Swaps)",
+    "evidence": "Commodity swaps outstanding at year-end: 'The Company uses commodity swap agreements to hedge anticipated purchases of key raw materials. Commodity swap contracts outstanding at December 31, 1997 and 1996, had a notional value of $23.4 million and $24.0 million, respectively... The contracts outstanding at December 31, 1997, mature through 1999.'",
+    "note": "Keeper outside the residue class (eq), deposited with the whole read."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note 2 — Earnings Per Common Share; whole filing swept",
+    "evidence": "No equity derivative position. The only equity-linked content is employee stock options as dilutive potential common stock in the EPS computation (weighted-average potential shares 1.1 million in 1997) — compensation instruments, which are not eq positions under the register's EQ boundary. No warrants, equity forwards or equity options held or issued as derivatives. The residue cell resolves INACTIVE."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note 7 — Financial Instruments (Credit Risk)",
+    "evidence": "The credit passage is counterparty and trade-receivable credit-risk management (monitoring bank/investment-firm counterparties' ratings; customer credit evaluation) — context, not a credit derivative position. No credit default or protection text anywhere in the filing."
+   }
+  }
+ }
+]
