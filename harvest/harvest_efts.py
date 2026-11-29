@@ -79,7 +79,22 @@ def efts_retry(q, form, start, end, frm=0, size=1, tries=4):
                     raise
                 delay = min(480, 60 * (2 ** (wall_tries - 1))) + (wall_tries * 7) % 23
                 log(f"EFTS {exc.code} (fair-access wall); backing off {delay}s (wall try {wall_tries})")
-                time.sleep(delay)
+                # Sleep in <=45 s chunks with a heartbeat write: a
+                # CPU-delta wedge detector reaped two opal jobs on
+                # 2026-11-29 whose only fault was sitting in this
+                # designed sleep (reconcile supplement 2). The
+                # heartbeat file is the liveness signal a
+                # checkpoint-freshness reader can see.
+                left = delay
+                while left > 0:
+                    step = min(45, left)
+                    time.sleep(step); left -= step
+                    try:
+                        (HERE / "efts-heartbeat.json").write_text(
+                            json.dumps({"t": time.time(), "state": "wall-backoff",
+                                        "wall_tries": wall_tries}))
+                    except Exception:
+                        pass
                 continue
             i += 1
             if i >= tries:
