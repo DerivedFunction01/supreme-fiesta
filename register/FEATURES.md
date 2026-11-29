@@ -1,5 +1,16 @@
 # Feature registry
 
+**Register principle (owner, 2026-11-29): derivation is by combination.**
+As in the old tagging system, it takes a combination of features to
+derive the correct answer. Single features **spot and propose**;
+**combinations are the priced unit** wherever a verdict rides on them —
+the standing instances are the class-scoped conjunction, share × anchor,
+and the multi-anchor gates. Recording form: a candidate that arrives as
+a single feature is recorded here as an **input to combination pricing,
+never as a priced verdict form**; a price attaches to the combination
+that carries the verdict, and the entry names the combinations it feeds
+where they are known.
+
 | key | lane | type | definition | since |
 |---|---|---|---|---|
 | `ir.evidence` / `fx.evidence` / `cp.evidence` | 13-gold-register (seed) | string, carried in the row's `features` JSON under its class key | The evidence shape found in the source for that class, in the resolver's words: the position, absence, or exit shape and its year-end anchor (no long quotations). An INACTIVE row's evidence states the basis of the absence (explicit non-use statement, potential-only language, or looked-and-absent in a filing that would have disclosed a position). | 2026-11-28 seed |
