@@ -112,7 +112,18 @@ def main():
     if isinstance(want, str):
         want = [want]
     jobs = []
-    if "primary" in want:
+    if "primary" in want and target.get("primary_filename"):
+        pin = target["primary_filename"]
+        hits = [e for e in outcome.entries if e.filename == pin]
+        manifest["primary_selection"] = {"result": "selected_by_catalog_pin" if len(hits) == 1 else "pin_failed",
+                                         "filename": pin, "index_entries_matched": len(hits)}
+        if len(hits) != 1 or not hits[0].archive_url:
+            (HERE / "index-manifest.json").write_text(json.dumps(manifest, indent=1))
+            print(json.dumps(manifest, indent=1), flush=True)
+            return 1
+        e = hits[0]
+        jobs.append(("primary", e.document_type, e.filename, e.archive_url, e.sequence))
+    elif "primary" in want:
         sel = select_index_entry(outcome, accession=acc, expected_form=target.get("form"), optional=False)
         manifest["primary_selection"] = {"result": sel.result, "error_code": sel.error_code,
                                          "retrieval_mode": sel.retrieval_mode,
