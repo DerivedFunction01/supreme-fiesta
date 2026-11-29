@@ -1,0 +1,52 @@
+# Restart reconcile — boot 128b4dff (VM restart 2026-11-29T18:42:33Z)
+
+Lane 02's eight orphaned runs from the coordinator's manifest,
+dispositioned once each on current session-side state. Overlaps with
+the standing manifests 0171108d and e57cc173 are noted per run.
+
+1. **derivative-clone-verify** (opal, …T181855Z) — COLLECTED.
+   Wedge-reaped once post-plant (Supplement 2's class), resumed, and
+   completed: its collected log reads CLONE VERIFY OK over the planted
+   key. With the local-main verification (…T180614Z), the repo-clone
+   transport stands verified on both venue classes.
+2. **derivative-efts-counts-pnl** (local-main, …T175306Z) — COLLECTED.
+   Completed whole; its 19 leaves' counts were read back, merged into
+   harvest/efts-counts.json (commit 9647f5b) and reported before this
+   manifest arrived. Its stored hits (242,760) stand in its run dir.
+3. **derivative-efts-counts-tail** (opal, …T182410Z) — RE-DRIVEN.
+   Record stood "starting" through repeated polls after the restart
+   (its launch was interrupted by the restart); resumed on opal under
+   the same run id with the heartbeat payload staged in its job dir.
+4. **derivative-efts-export** (locals) — COLLECTED, superseded in
+   flight. The orphaned records are the v1–v3 attempts (torn-seam
+   failure, then the 100 MB push wall, then the part-rollover guard
+   bug — each named in its turn). The v4 pair (…T190115Z MSI,
+   …T190138Z hp) completed with push rc 0 / EXPORT DONE: branches
+   export-msi and export-hp stand on origin; store assembly proceeds
+   from them.
+5. **derivative-efts-hits-c04l** (local-hp) — FAILED → HELD FOR
+   RE-DRIVE under the named-cause item. Latest attempt …T165916Z
+   failed on the 403 wall (Supplement 1's cause) with checkpointed
+   hits standing in its run dir (the …T161800Z attempt's 54,113,585 B
+   likewise; the …T143758Z "starting" record was already written off
+   in e57cc173 as never launched). Re-drive rides the cured form
+   (heartbeat payload, staged) in the bounded c-wave under the
+   4-client EFTS cap, gated on the cr1 probe's verdict — which has
+   now landed (item 8), so the wave is released.
+6. **derivative-efts-hits-c22** (opal, …T180305Z) — RE-DRIVEN under
+   the named-cause item. Record stood "starting" through the restart;
+   resumed on opal under the same run id with the heartbeat payload.
+   Its checkpointed session-side progress stands in its remote out
+   dir and the resume continues from it.
+7. **derivative-efts-hits-c23** (opal, …T180747Z) — RE-DRIVEN, same
+   form and basis as c22.
+8. **derivative-efts-hits-cr1** (local-hp, …T171951Z) — COLLECTED.
+   **The wall-probe completed rc=0: 486,511 hits stored over the
+   12-leaf CR-priority set** (hits.jsonl 159,690,521 B in its run
+   dir). The cured payload holds: the probe rode the wall episodes
+   out in-job and finished — the resumption form for the held c-wave
+   (item 5 and its siblings) is proven on this record.
+
+Disposition count: 8 of 8. COLLECTED 4 (clone-verify, counts-pnl,
+export, cr1), RE-DRIVEN 3 (counts-tail, c22, c23), FAILED → held for
+re-drive under the named cause 1 (c04l, released by item 8's verdict).
