@@ -74,3 +74,20 @@ alternation, named groups) wherever the firing form allows, with
 result preservation on the priced basis as the proof burden. The
 487-body censuses ran compiled-once but serial and per-pattern; that
 leg is cured by this form on its next recurrence, not re-run.
+
+## Standing rule — prefixed anchors in NEAR-draw builds (SPEC §7, commit 0425471)
+
+Anchor phrases carry a prefix word that blocks negation: the anchor
+side's positive-use verbs stand in first-person forms over the
+self-reference subjects ("we use", "we enter into", "we hold" and
+kin), and a phrase enters an anchor set only with its prefix
+attached. The requirement binds destination phrases and every other
+anchor phrase family — no bare verb or bare destination phrase
+anchors a draw. At intake: where a supplied anchor set carries an
+unprefixed phrase, the leaf is built on the prefixed variant and the
+substitution is named in the counts report. Audit of the standing
+NEAR-draw build (2026-11-29): every anchor operand in the nd leaves
+is a noun/term anchor (notional, designated, outstanding,
+"fair value") — no verb or destination phrase anchors a current
+leaf, so no standing leaf changes under the amendment; the rule
+binds the extended sets as the class lanes supply them.
