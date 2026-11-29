@@ -52,6 +52,27 @@ lane 13. This document is the hunt's spec in the draw programme's standing form.
    statement without an in-year activity leg is INACTIVE — the EXCO bound). The hunt
    draws for the combination; it does not relax it.
 
+## Seed account — landed (lane 10, 2026-11-29)
+
+The seed account of record is `pricing/exited-seed-account.md` (lane 10, commit 03d77e9):
+the occurrence theory in exact form (live at some date inside the year × ceased entire by
+the anchor, both legs anchor-year-bound), the closure modes enumerated, and the acct-cik
+seed vocabulary mined from source with provenance per list. It governs the build's
+vocabulary; this spec governs the draw's construction. The account's fed form, recorded
+here as the draw's composition rule:
+
+- The hunt draws on the priced combination's legs — **(S1 ∧ term.closure) ∨ S3 ∨
+  completion ∨ causation** (12/15 EXITED recovered at 0/73 NU-2 false on the account's
+  pricing) — **and on the none_outstanding attestation surface in parallel**; the blind
+  read joins the two surfaces. Bolting the attestation onto the combination as a form
+  leg stays priced-eliminated (collapses to 3/15); eliminated forms stay eliminated.
+- One new leaf family beyond pass 1's six asks: **term.early_term.<class>** (the
+  early-termination composition NEAR a class instrument term) — lane 02 builds it with
+  the leaf delivery.
+- The two vocabulary gaps ride as named in the account: **term.dedesig.<class>** and
+  **term.completion.eq** are programme-grown, specimen-first, in the growth queue —
+  neither is back-attributed to acct-cik.
+
 ## Seats and flow
 
 - **Lane 10** — the seed account: occurrence theory, per-class seed forms with
