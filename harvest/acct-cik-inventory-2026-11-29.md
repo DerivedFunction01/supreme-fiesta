@@ -140,3 +140,41 @@ in the hourly diff's extraction set from this edition.
 - Intake form for lane 03's tagging corpus: join webpage_result to
   report_data on url for (cik, year)-keyed spans; discarded_sentences
   is the negative-side corpus with its reason labels.
+
+## Coverage-gap account (addendum, 2026-11-29, lane 02)
+
+Owner's gap question: acct-cik covers statement/section families no
+lane holds as independent work — usable with EFTS from the recall
+side. Method: every acct-cik module/family in this inventory checked
+against the lanes' recorded scopings (lanes/*.md convergence and
+scope sections, this date); a family is a gap when no lane claims it
+as primary or working set. Fixture coverage is a signature census
+over the pre-2001 store's 487 held bodies (bodies carrying the
+family's signature forms; signature per family named in its row).
+Each gap enters `harvest/acct-cik-growth-queue.csv` as an item for
+the owning-or-new lane; lane 13 prices the precision side from this
+account. Nothing here promotes — EFTS forms enter loose.
+
+| # | Gap family (acct-cik source) | Surface it covers | Fixture coverage (of 487 bodies) | Recall-side EFTS form (loose) | Scoping touches (no primary) |
+|---|---|---|---|---|---|
+| G1 | Trading-purpose / trading statement — `defs/trading_regex.py` (TRADING_CORE_TERMS + TRADING_BASES builders; strict/soft/loose forms; acct-cik's fallback classification category, mostly figured out there) | Derivatives held for trading; trading-purpose clauses; trading-statement presentation | trading-purpose forms in 185 bodies (38.0%) | `trading` leaf family — phrase/NEAR forms over trading-purpose terms × derivative bases; its own family, never folded into a class | boundary-watch lane 06; watch lane 09 (purpose family); lane 11 reads its battery extract for nonuse keys, excluded as work; out of scope lanes 05, 10 |
+| G2 | Statement-location apparatus (PnL/AOCI) — `prefilter_evidence.py` BALANCE_SHEET_LOCATIONS × FINANCIAL_OUTCOME_VERBS (BS_LOC_REGEX composition), FAIR_VALUE_TERMS, TRADING_VALUE_TERMS | Where a derivative outcome lands: earnings/PnL vs comprehensive income/AOCI vs balance sheet — the statement location of record | outcome-verb × location composition in 325 bodies (66.7%); AOCI phrase in 188 bodies (38.6%) | statement-location leaf family — NEAR forms (outcome verb NEAR location noun) + AOCI phrase leaves | AOCI *forms* are worked from gen_regex vocabulary (04 corroboration-only; 10 reclassification leaves + mechanical signature jointly with 08/09; 13 era doctrine; 14 era-bound note); the location-composition apparatus itself is no lane's detector set |
+| G3 | Adoption-impact clauses — `defs/acct_std.py` second half (ADOPTION_VERBS_*, IMPACT_PHRASES, IMPACT_RESULT_PHRASES, EFFECT_*, ASSESSMENT_*, ADOPTION_PERMISSION_PHRASES) | Standards-adoption clauses: adoption statements, no-material-effect and impact assessments (transition-era) | FAS-133 adoption forms in 321 bodies (65.9%) | adoption-impact leaf family — phrase forms | PARTIAL gap: acct_std is lane 09's primary scoped to issuer terms + standard-id forms, lane 10's watch for ASC 815/SFAS 133 context; lane 09's transition seeds come from exclusion_regex — the impact apparatus is unheld |
+| G4 | Contract-form family — `defs/contract.py` (CONTRACTUAL_KEYWORDS_*; built as exclusion regexes) | Contract/documentation clauses (ISDA, master/netting agreements, swap agreements as documents) | ISDA/master/swap-agreement signatures in 229 bodies (47.0%) | contract-form leaf family — phrase forms; downstream it is documentation-context evidence | watch lane 09 (definitions/headers); in lane 06's convergence scope; context lane 03; out lanes 05, 10 |
+| G5 | Hypothetical/illustration family — `defs/hypo.py` (HYPOTHETICAL_*) | Hypothetical sensitivity/illustration clauses ("a hypothetical adverse change…") | 108 bodies (22.2%) | hypothetical leaf family — phrase forms; primarily a context/elimination asset downstream | in lane 06's convergence scope; context/stoppers lane 03; out lane 10 |
+| G6 | Misc family — `defs/misc_regex.py` (volatility/variance with rate/price/currency restrictions, PROPERTY, MISC_* terms) | Volatility/variance and property miscellany around risk prose | volatility forms in 390 bodies (80.1%) | misc leaf family — term/phrase forms | excluded lane 11 (no NU form keys on it); out lanes 09, 10; context lane 03 |
+| G7 | Reference/incorporation family — `defs/refer.py` (EXHIBIT_NOUNS, reference/definition regexes) | Exhibit references and incorporation-by-reference clauses — where a filing points outside its body (the EX-13 sole-carrier finding's mechanism) | incorporation/reference forms in 487 bodies (incorporation alone 486, per the EX-13 overlap census) | reference leaf family — phrase forms; recall use is document-set routing, not usage evidence | watch lane 09; context lane 03 |
+
+Claimed, not gaps (account completeness): the per-class libraries
+(lanes 04/05/06/14/15 primaries); gen_regex, acct_std's standard-id
+half, exclusion_regex, regul (lane 09 primary); the verb/negation
+apparatus and prefilter_tagging (lane 11 primary; lane 03 non-use
+basis); prefiltered_lib taxonomy (lanes 09/03); shared_context
+(lanes 03/06/15); derivatives_core / derivative_lib / regex_lib
+(lane 03 and the class lanes); table_definitions — lane 08's table
+side (the claim rests on lanes 09/10's scopings naming it; lane 03
+watch-only); crypto_regex (lane 06 separation boundary; the
+programme's own class). acct-cik's root pipeline modules
+(database.py, webpage.py, table_processor.py, classify_users.py and
+kin) are machinery, not vocabulary families — outside this account;
+web_data.db's shape stands in the prose-capture inventory above.
