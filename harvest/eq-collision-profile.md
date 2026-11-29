@@ -83,3 +83,25 @@ hits landing in comp/issuer contexts vs position contexts, so lane
   forms. A tightened eq set that separates the guard leaves'
   comp-context hits from position hits prices on ~77% of the class's
   raw volume.
+
+## Erratum + residue account (2026-11-29, lane 15's census reconciliation)
+
+11 of 12 leaves reproduced lane 15's census shares exactly; the
+eq.stock_options residue closes here. The profile's printed marker
+list was a lossy prose rendering of the coded sets. The coded sets of
+record (scratch/eq_profile_bodies.py) are regexes:
+
+- COMP: `compensat|executive|director|officer|employee|grant(?:ed|s|ing)?\b|vesting|vested|incentive|remuneration|issuer|repurchas|treasury|earnings per share|diluted|board of directors|stockholder|shareholder`
+- POS: `hedg|notional|counterpart|fair value|mark(?:ed)?[- ]to[- ]market|settlement|maturit|exposure|risk management|collateral|swap agreement|forward contract`
+
+Run over the dump's 845 stock_options rows, the coded sets reproduce
+the published shares exactly (comp-only 321 = 38.0%, neither 494 =
+58.5%, both 23, position-only 7). Lane 15's classifier A, transcribed
+from the printed list, reads 315 / 500. The differing rows are exactly
+those whose only comp marker is **vested** (6 rows) or the phrase
+**earnings per share** (1 row — it contains no "eps" substring):
+both markers are in the coded regex and absent from the printed list,
+which also rendered "earnings per share" as "eps", "board of
+directors" as "board", and omitted "shareholder" (the last two cut the
+other way and bind no row here). The coded regexes are the record;
+the printed list is superseded by this erratum wherever they differ.
