@@ -44,6 +44,28 @@ every other anchor phrase family in this set. The prices in
 leaves reprice against them in the draw, and the delta is the
 prefix's own price, reported when the leaves land.
 
+**The delta, as delivered (lane 02, `harvest/NEAR-COUNTS-REPORT.md`
+commit 3e27d15):** the delta is a form statement, not a number. A
+NEAR composition with a quoted phrase in either operand returns
+empty on EFTS by construction (exact separation over 181 NEAR
+leaves: 63 bare-operand counted nonzero, 118 quoted-operand
+counted zero, no exceptions), and no prefixed CP subject-verb
+count stands in the counted master — no CP ndv leaf has been
+counted. So any prefixed CP composition built with quoted
+subject phrases (this section's form as an EFTS query) counts
+zero regardless of its population. The countable re-expression
+is bare-operand NEAR plus phrase legs under AND; this set's
+document-side prices stand untouched by the counts. The CP NEAR
+leaves split by the mechanism — bare forms counted: commodity
+NEAR(10) contract 28,752; commodity NEAR(20) designated 25,238;
+commodity NEAR(20) notional 15,165; derivative NEAR(15)
+commodity 73,731 — and the one quoted-operand form, commodity
+NEAR(20) "fair value", is a mechanism zero. The §5 tail pairings
+price against the bare counts until a re-expressed prefixed
+family is adopted; adoption is the register's act, and lane 02's
+report names the re-expression as the priced candidate with CP
+among the family owners.
+
 ## 1. The context side — the 16 specifics
 
 crude oil, natural gas, heating oil, gasoline, gold, silver,
