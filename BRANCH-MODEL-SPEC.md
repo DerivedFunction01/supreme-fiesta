@@ -38,6 +38,8 @@ The tagger's taxonomy is a survival logic — each mention kind carries what it 
 
 Boilerplate is a detectable class with stable per-era signatures, not a residual: the long-phrase pass found each era's phrase-table heads are standards and boilerplate prose (the SFAS 133 family in FAS 133 cells, Black-Scholes prose in FAS 161 cells, ASC citations post-2013). A boilerplate leaf's job is routing — it raises the filing's burden — so it cannot masquerade as precision.
 
+**Tree form and depth.** The branch structure is a tree, and its depth is not fixed in advance: it can be as deep as it needs. Internal nodes are typed tests (mention kind, noise-context detection, slot checks, transition markers); leaves are dispositions (a state, or route-to-read). Depth is per-path, not uniform — a path runs only as deep as the filing in front of it requires. An express nonuse statement disposes at depth one; a boilerplate-carrying filing descends through genre identification into slot demands and slot sub-checks until the evidence disposes or the era's inventory is exhausted. Depth is therefore bounded by inventory, not by design: an era's tree can grow exactly as deep as its requirement and noise inventories (§3, §4) support tests, and no deeper — pre-133 trees are shallow because that era offers few slots to test, FAS 161-and-later trees descend into table structure because that is where the era puts the evidence. Each level must earn its place: a node exists because its parent could not dispose the population that reaches it, and a node whose split does not change dispositions is pruned (§7, node value; §8, R9).
+
 ## 3. Era requirement inventories — the slot sets
 
 Per SPEC.md §3's era boundaries. Each era's slot set is the disclosure its standards require of a holder; X/Y/Z are not invented categories, they are the era's checklist.
@@ -76,6 +78,7 @@ Every branch condition and slot carries one of three dispositions, stated on its
 
 - **Slot coverage, per era × class:** among gold ACTIVE filings, the fraction producing each required element; among mention-carrying gold INACTIVE filings, the fraction producing none. A branch separates if holders reliably produce the checklist and mentioners reliably do not. Combination prices (elements jointly) are the cascade's precision source.
 - **Conditional usage rates, per era:** P(user | mention, noise genre present) against P(user | mention, genre absent) on gold. The size of the split is the burden adjustment. Pre-FAS 133 is the predicted widest split and the first cell to price: if the conditional-burden form does not show there, it does not show anywhere.
+- **Node value, per internal node:** the split a node makes is priced by the change in conditional usage rates and slot coverage across its children, measured on the population that reaches the node. A node that does not change dispositions in its subtree is pruned; depth is retained only where it is measured to matter.
 - **Transition compositions** price as combinations under the precision-pricing rule (held and exited forms, §1), per era × class, CIK-grouped.
 - Detectors spot, reads dispose: branch outputs are routing decisions and candidate verdicts. A register state changes on a branch's word only when that branch has priced to the register's bar; until then the read remains the disposition of record.
 
@@ -89,6 +92,7 @@ Every branch condition and slot carries one of three dispositions, stated on its
 - **R6 — Table slots.** FAS 161-and-later tabular slots are checked over linearized table evidence in captured fixtures; no geometry is preserved or required.
 - **R7 — Sequence.** Noise inventory + conditional-burden pricing first (pre-133 cell), requirement inventories per era second, transition composition third. Nothing in this spec displaces gold production; the branch build staffs alongside it.
 - **R8 — Provenance.** Every acct-cik-derived shape enters loose (SPEC.md §1) and is promoted only on stored counts and adjudicated specimens, as elsewhere in the programme.
+- **R9 — Depth discipline.** Tree depth grows only where a node prices a split (§7, node value); no level is added by symmetry, completeness, or analogy to another era's tree. Each era's tree is built to that era's inventories and measured population, independently.
 
 ## 9. Open questions — extension points
 
