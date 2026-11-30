@@ -244,8 +244,10 @@ Disposition from this side: the boil/AOCI phrase forms stand as
 context on this assembly — they fire on both sides of every
 contrast — neither kept as a separator nor eliminated as noise;
 they are the background the mechanical signature reads against.
-Lane 09 concurs in the carried disposition: the signature is
-priced at extraction iteration 2. The two panel rows added after
+The disposition has since moved: the second fire (below) keeps
+the signature on the scored set, and lane 09's iteration-2
+statement beside it concurs — the separator is the mechanical
+signature, not a phrase threshold. The two panel rows added after
 this fire (Arbor 1253986, Santander 811830) were not held in the
 fire's staging and are named not-held in the phrase data; they
 join the assembly at iteration 2.
@@ -373,8 +375,10 @@ The phrase side re-fired in the second fire's window on the named
 assembly: the same 7 cells scored, their phrase readings identical
 to iteration 1 (the phrase surface is substrate-determined; the
 extraction's iteration does not move it), and three rows not held —
-Arbor and Santander as in lane 10's residue, and Intuit 896878,
-whose body likewise was not in the staged set. The phrase side
+1253986 FY2011 ir (panel_mixed) and 811830 FY2010 ir (panel_mixed),
+the two added panel rows lane 10's record names by key, and Intuit
+896878 FY2009 ir (panel_boundary), whose body likewise was not in
+the staged set. The phrase side
 concurs in the kept verdict, and the concurrence is the point of
 the joint form: the separation the signature now prices — Darling
 ir firing against Darling cp dark inside one filing — is invisible
@@ -383,7 +387,8 @@ is the mechanical table-side signature and nothing in the phrase
 surface competes with it or substitutes for it. Lane 09's AOCI
 owed item discharges on this record for the scored set; the three
 not-held rows carry as named residue at lane 13's assembly seat,
-their phrase readings owed when their bodies stage.
+their phrase readings owed at lane 13's next assembly fire, when
+their bodies stage from lane 02's store.
 
 ## Lane 08's statement on the second fire
 
