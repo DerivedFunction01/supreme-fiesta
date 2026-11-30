@@ -603,3 +603,18 @@ LEAVES += [
     {"id": "gen.nu_deferred_gains", "class": "gen", "kind": "near", "query": "deferred NEAR(10) gains", "source": "lane11-near-t1", "role": "evidence"},
     {"id": "gen.nu_deferred_hedging", "class": "gen", "kind": "near", "query": "deferred NEAR(10) hedging", "source": "lane11-near-t1", "role": "evidence"},
 ]
+
+# ---- NU NEAR tranche 2 (lane 11; source "lane11-near-t2";
+# record pricing/nonuse-near-tranche2.md, c191b6b + 07ccf17) — the
+# zero/nil x outstanding pairings and the immaterial family.
+LEAVES += [
+    {"id": "gen.nu_zero_outstanding", "class": "gen", "kind": "near", "query": "0 NEAR(10) outstanding", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "gen.nu_nil_outstanding", "class": "gen", "kind": "near", "query": "nil NEAR(10) outstanding", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "ir.nu_zero_swaps", "class": "ir", "kind": "near", "query": "0 NEAR(10) swaps", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "ir.nu_nil_swaps", "class": "ir", "kind": "near", "query": "nil NEAR(10) swaps", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "gen.nu_nil_derivatives", "class": "gen", "kind": "near", "query": "nil NEAR(10) derivatives", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "gen.nu_immaterial_derivatives", "class": "gen", "kind": "near", "query": "immaterial NEAR(10) derivatives", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "ir.nu_immaterial_swaps", "class": "ir", "kind": "near", "query": "immaterial NEAR(10) swaps", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "gen.nu_material_outstanding", "class": "gen", "kind": "near", "query": "material NEAR(10) outstanding", "source": "lane11-near-t2", "role": "evidence"},
+    {"id": "gen.nu_not_material", "class": "gen", "kind": "near", "query": "not NEAR(6) material", "source": "lane11-near-t2", "role": "evidence"},
+]
