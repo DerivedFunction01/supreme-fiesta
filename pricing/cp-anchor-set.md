@@ -70,7 +70,17 @@ among the family owners.
 
 crude oil, natural gas, heating oil, gasoline, gold, silver,
 copper, aluminum, corn, wheat, soybeans, cattle, coffee,
-electricity, coal, propane. The NEAR leaves pair a specific (or a
+electricity, coal, propane. A seventeenth specific, **cotton**,
+enters on register specimens (CIK 852952 FY2000's cotton book)
+through the vocabulary intake (`pricing/vocabulary-intake.json`,
+commit d285131): the intake matrix is the 17 names ×
+futures/forwards/swaps/options/contracts at NEAR(15), bare NEAR
+for single-token names, flat cascades for the multi-token names
+(crude oil / natural gas / heating oil) — the re-expression form
+under the §0 mechanism. The priced passes in §§2–5 stand on the
+16-name basis as stated; cotton carries no price yet and enters
+priced through the intake counts and the draws, like any
+candidate. The NEAR leaves pair a specific (or a
 commodity-related word: commodity, commodities) on one side with
 an instrument suffix on the other. Specifics context is uniformly
 stronger than related-words context at the same width.
