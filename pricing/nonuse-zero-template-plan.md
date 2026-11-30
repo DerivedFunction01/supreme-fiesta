@@ -18,6 +18,19 @@ types name the cases outright: `comparative_no_outstanding`
 (current zero, prior value held), `comparative_no_prior_outstanding`
 (current value, prior zero), `comparative` (the general form).
 
+## Provenance of the template basis (owner, 2026-11-30)
+
+The generator is the owner's own knowledge of filings, mirrored
+as templates and augmented with synonyms — it is not a synthetic
+invention, which is why its geometries price real prose. Two
+standing notes ride with it: **currency swaps are fx** (the
+instrument slot's class for the currency-swap phrasings is fx;
+an ir grounding for such a contract is the R-B1 construction
+question, never the phrasing's own class), and the generator
+stands as the programme's EFTS-inspiration source — any lane
+needing an EFTS form's basis can work from it, as this lane's
+tranches did.
+
 ## The slot rule (what each position prices)
 
 - **First value zero, later values nonzero** — the book existed
