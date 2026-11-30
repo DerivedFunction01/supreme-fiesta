@@ -54,3 +54,31 @@ per the standing form; the discovery cycle's first (d)
 tranche consumes this set as seed inventory where its form
 fits (the leaves are pre-built, so they enter the cycle's
 counts pair as a seed block rather than as candidates).
+
+## UNMARKING ADDENDUM (owner anchor rule, 2026-11-30; SPEC §7)
+
+Under the retroactive anchor rule — every EFTS term must
+anchor to a derivative or hedging term — the following
+parts of this pair are **unmarked**: their counts measure
+nothing about usage or non-usage and their completed
+standing is struck at this seat.
+
+- **G5: 54 of 60 leaves are generic** (the hypothetical /
+  sensitivity / value-at-risk forms carry no instrument
+  anchor; only the 6 hypothetical × {derivative,
+  instrument, hedge} forms are anchored). G5's
+  elimination-side pricing claim is struck; the family
+  re-runs in anchored compound form.
+- **G7: 30 of 30 are generic** — reference/incorporation
+  forms. Their standing was document structure, never
+  usage evidence (lane 13's pricing), and the rule
+  confirms exactly that: structure counts only, no
+  evidentiary standing.
+- **GP: 1 leaf generic** — `gp.trading_activities` (the
+  activities compounds for interest rate / foreign
+  exchange / commodity carry underlying terms and stand
+  anchored under the rule's letter).
+- Audited and standing: G1 entire (its straddle/strangle
+  forms are instrument nouns), G6 entire (catastrophe
+  bond is an instrument noun), GP's spread compounds
+  (option-structure nouns), G5's 6 anchored forms.
