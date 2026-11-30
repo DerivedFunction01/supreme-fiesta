@@ -207,7 +207,7 @@ def main():
         "missing_routed_to_lane02_capture": [dashed(a) for a in missing],
         "by_era": dict(Counter(era_of(gold[a]["fy"]) for a in kept)),
         "by_era_x_class_rows": dict(Counter(
-            (era_of(gold[a]["fy"]), c) for a in kept
+            f"{era_of(gold[a]['fy'])}/{c}" for a in kept
             for c in gold[a]["classes"])),
         "by_source_store": dict(Counter(source_of[a] for a in kept)),
         "fixture_store_sha256": hashlib.sha256(

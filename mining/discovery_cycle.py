@@ -313,7 +313,11 @@ def main():
         # counts pair: phrase leaves first, then NEAR variants
         # by support, capped; overflow stays staged-only.
         seq = 0
+        overflow = 0
         for rec in candidates:
+            if len(leaves) >= COUNTS_CAP:
+                overflow += 1
+                continue
             seq += 1
             term = rec["leaf"]["term"]
             cls = rec["scope"]["class"]
@@ -323,7 +327,6 @@ def main():
                 "class": cls, "kind": "phrase", "query": q,
                 "source": rec["provenance"], "role": "evidence"})
         near_variants.sort(key=lambda r: -r["support"])
-        overflow = 0
         for nv in near_variants:
             if len(leaves) >= COUNTS_CAP:
                 overflow += 1
@@ -405,6 +408,8 @@ pass, per leaf. Role is "evidence" throughout.
           "staged:", account["staged_candidates"],
           "leaves:", account["counts_leaves"],
           "wall", account["wall_s"])
+    if not defects:
+        print("CYCLE_OK", flush=True)
 
 
 if __name__ == "__main__":
