@@ -55,7 +55,29 @@ OVERRIDES = {
     "ir.cand_locks_commitment_w20": ("struck", "context/population"),
     "ir.cand_value_risk_w10": ("struck", "context/population"),
     "t08.n1_eq_asr": ("struck", "context/population"),
+    # lane 10 classification (yield account 1effcb9): context/population,
+    # never cascade
+    "term.t1.ir_swap_december": ("standing", "context/population"),
+    "term.t1.gen_discontinued_hedge": ("standing", "context/population"),
+    "term.t1.ir_payoff_swap": ("standing", "context/population"),
+    # lane 10 unmarked six (corrections record f8ffd83): priced standings
+    # struck; anchored re-runs staged as termntR
+    "term.t1.gen_expired_unexercised": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
+    "term.t1.gen_terminated_outstanding": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
+    "term.t1.gen_reclassified_discontinued": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
+    "term.t1.gen_settled_cash": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
+    "term.t1.ir_rights_exercised": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
+    "term.t1.eq_repurchase_completed": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
 }
+
+# lane 10 classification (1effcb9): every anchor x closure-verb NEAR pair
+# in tranches 1/2 and the anchored re-runs is a cascade candidate in the
+# closure-leg role.
+def lane10_cascade(leaf):
+    lid = leaf["id"]
+    if lid.startswith(("term.t1.", "term.t2.", "term.t1r.", "term.t2r.")) and leaf.get("kind") == "near":
+        return "cascade candidate (closure-leg role, lane 10 classification)"
+    return None
 
 def standing(leaf):
     lid = leaf["id"]
@@ -74,6 +96,9 @@ def cascade(leaf, st):
         return OVERRIDES[leaf["id"]][1]
     if st in ("withdrawn", "composition-only", "signal"):
         return st
+    c10 = lane10_cascade(leaf)
+    if c10:
+        return c10
     if leaf.get("role") == "context":
         return "context/population"
     return "cascade-eligible (role of record; owning lane's classification governs composition)"
