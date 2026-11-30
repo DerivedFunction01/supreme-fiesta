@@ -265,3 +265,106 @@ states attained — (a) inherited-unprovenanced, (b) EFTS-translated
 (counts/hits recorded, job named), (c) cascade-priced (P/R on gold,
 pass named), (d) ML-derived (pass named) — rebuilt by
 `scratch/build_provenance.py` after every counts merge.
+
+## Function-level decomposition (2026-11-30, lane 02)
+
+The five modules the mechanical table carries as function-level, decomposed
+to named families at the grain of the list-bearing modules, so the
+checklist's population (SPEC §7) names every family these modules hold.
+Read from the source tree named in the header; section names are the
+modules' own.
+
+### cr_regex — CR class library (build_cr_regex / build_cr_context_terms)
+
+- **CR core prefix compositions**: (credit | basket | first-to-default) ×
+  (default | linked | based | protection) prefixes over the
+  derivatives_core bases (core unambiguous bases less forward/collar;
+  swap/collar ambiguous; double-base multi) — strict and soft identical by
+  construction, plus the loose variant.
+- **CR specific instrument phrases**: credit-linked debt (credit-linked ×
+  shared_context debt terms); credit (default) swap(s)/derivative(s) with
+  the rate-suffix exclusion.
+- **CR context — explicit instruments**: credit default, credit-linked
+  debt, basket default, first-to-default, credit derivatives.
+- **CR context — indices**: CDX, iTraxx, Markit CDX.
+- **CR context — CDS mechanics**: reference entity/obligation; protection
+  buyer/seller/sold/bought.
+- **CR context — broad terms**: credit protection/linked/slope/curve/
+  tranche, total return, credit index/indices, credit events, recovery
+  rates.
+- **CR risk glue**: the index family inside the risk-management phrase.
+- **CR do-not-mitigate subjects**: credit, counterparty, default (× the
+  verb_core strict do-not-mitigate set).
+
+### fx_regex — FX class library (four builders)
+
+- **FX dynamic descriptive patterns** (build_fx_dynamic_pattern):
+  forward/foreign/currency stacks × exchange/currency(-rate) heads,
+  cross/multi-currency compounds (incl. cross-currency interest rate),
+  FX, forex, guarded forward rates.
+- **CURRENCY_TERM restriction**: "currency" with the single/crypto/
+  digital/virtual lookbehind exclusions — a guard family, carried as one.
+- **FX specific phrases**: the net-investment-hedge forms (hedges of net
+  investments with its lookarounds; net investment hedges).
+- **Forward-types family**: the non-deliverable/forward-type prefixes ×
+  forward/option/swap bases.
+- **Currency-name family** (build_currency_patterns): per-currency basic
+  terms, name phrases (U.S. Dollar / Euro / Japanese Yen forms), adjective
+  forms, and ISO code-pair forms (USD/EUR class, both orders) — generated
+  from the currency objects; the module's own static lists name only euro
+  and yen of the specifics (standing inventory note), the generated family
+  is the checklist unit. Plus the currency-name prefix generator (name ×
+  standalone option base).
+- **FX context sets** (build_fx_context_terms_advanced): core, accounting,
+  transaction, risk, and debt term sets, strict/soft partitioned.
+- **FX risk glue**: the FX glue set inside the risk-management phrase.
+- **FX do-not-mitigate subjects**: foreign/cross/multi-currency,
+  CURRENCY_TERM, exchange rates, (foreign|forward|currency|cross-currency)
+  exchange, fx, forex.
+
+### derivative_lib — composition layer
+
+No class vocabulary of its own; its families are compositions and the
+glue sets it alone holds:
+
+- **Cross-class unions**: STRICT / SOFT / SOFT_CATEGORY / ALL regexes —
+  compositions of the class libraries' corresponding tiers; the checklist
+  carries the classes' families, not these unions, as test units.
+- **CATEGORY_MAP routing**: eight classes × (strict, soft, strict-context,
+  context, loose, risk) slots; trading carries strict/soft only.
+- **GLUE_MAP vocabularies** (the module's own terms): ir — rate compounds
+  and interest exchange; fx — forward/foreign compounds, CURRENCY_TERM,
+  fx, forex, exchange/forward rates; cp — the commodity regex by
+  reference; eq — equity/equities, stocks, shares; crypto — crypto
+  (currency), digital assets; cr — credits, defaults; misc — inflation,
+  volatility; trading — trading, speculative.
+- **Hedging-context gatekeeper** (find_hedging_context): the tier
+  composition itself (strict ∨ general strict-context; soft ∧
+  hedging-context; sentence-level double-base / precise-loose-general ∧
+  context) — apparatus over derivatives_core families.
+- **Denial target** (create_target): strict ∪ precise-loose-general ∪
+  absence nouns (all suffixes less liability/asset) — the non-use/absence
+  apparatus family.
+
+### regex_lib — builders only
+
+No term vocabulary; the families are mechanisms, carried as mechanisms:
+
+- **Alternation builder**: longest-first (max-munch) alternation assembly.
+- **Restriction builder** (add_restrictions): lookahead/lookbehind guard
+  attachment — the mechanism every class's exclusion guards ride.
+- **build_regex**: word-boundary compilation wrapper.
+- **Compound builder**: prefix × core × suffix composition with separator
+  control.
+- **Flattening helpers**: to_list / to_build_alternation / plural.
+- **SENTENCE_SPLIT_PATTERN**: the one pattern with lexical content — the
+  sentence-segmentation family and its abbreviation-protection sets
+  (initials; 2-, 3-, 4-letter acronyms; title/corporation abbreviations).
+
+### table_definitions — table apparatus, no vocabulary
+
+Zero term families. Two apparatus components: **GenericTable** (the SEC
+`<TABLE>`/`<CAPTION>`/`<S>`/`<C>` layout builder) and **HTMLTableConverter**
+(grid-to-generic conversion; header-row detection). The checklist carries
+this module as table apparatus — its ground is the table-era work, not an
+EFTS vocabulary test.
