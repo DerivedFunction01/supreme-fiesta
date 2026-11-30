@@ -106,3 +106,21 @@ construction]" in either lock kind; the gap measurement
 covers the present-usage words' distance distribution
 alongside the year's. A template issued with neither
 lock issues as a population leaf.
+
+## Gap-driven mining form (PHRASE-LOCK-PLAN restage, owner 2026-11-30)
+
+The mining leg is gap-driven: the seed inventory at the
+coordinator seat (generator templates + proven
+constructions, each annotated by the attributes it
+supplies — activity / class / designation / polarity /
+lock / quantity — and the slots it lacks) produces a gap
+table, and the gap table names this seat's mining
+targets: constructions supplying missing slots
+(class-suppliers where a strong frame is class-blind,
+designation frames, quantity frames, polarity variants).
+Candidates return in the seed's annotated form —
+construction, family, attributes supplied, lock slot,
+contiguous or interrupted with the interruption named —
+before any counting. The template mining already
+commissioned continues; its output lands in this
+inventory form.
