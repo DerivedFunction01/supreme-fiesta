@@ -25,6 +25,19 @@ The rule: a grammatically zero-distance construction — frame and instrument co
 
 Disposition on return: phrase counts price against their NEAR populations per family — the phrase form becomes the family's draw head where the core carries the population; the NEAR remainder prices as the interruption mass it is.
 
+## Measurements returned and priced (lane 02, 2026-11-30)
+
+Premise correction from lane 02: three of the four phrases already stood counted in the battery under standing ids — they return as measurements, not new fires. Filing hits, 10-K + 10-Q (EX-13 zero):
+
+| Phrase | Standing id | Hits | Against its NEAR population | Pricing |
+|---|---|---|---|---|
+| "warrant liability" | eq.warrant_liability | 32,509 | 67% of warrant NEAR liability (48,260) | **Draw head** — the zero-distance core carries two-thirds of the population |
+| "warrant liabilities" | eq.warrant_liabilities | 20,183 | 38% of warrants NEAR liability (52,612) | **Draw head, jointly with the singular** — the two phrase cores together (52,692) stand at the NEAR pair's full scale; the NEAR forms remain the interruption-inclusive companions |
+| "conversion option" | eq.gq_conv_option_any | 33,045 | the family's phrase core (the 1R NEAR form's count is the interrupted-population measure when it lands) | **Draw head** for the conversion-option family |
+| "option liability" | eq.ph3_option_liability | counting (job derivative-efts-counts-eqph3) | — | prices on return |
+
+Filing-hit counts are not disjoint across forms, so the shares price the cores' carrying weight, not a partition. Net: the warrant-liability and conversion-option families price phrase-first as the rule directs — the phrase forms are the draw heads, the NEAR populations stand as their interruption-inclusive companions, and all four phrases remain population leaves until their locked forms stage on lane 02's lock realization.
+
 ## Present-usage lock (owner rule, 2026-11-30; SPEC §7)
 
 A good contiguous phrase is locked in by a present-usage anchor: the high-precision leaf form is the phrase composed with a marker of present usage — the filing's own year in the assertion's date position, or a present-usage word (now, currently, presently, and their kin). The lock separates the present position assertion from undated mention prose; **a phrase candidate without its lock is a population leaf, not the locked form.** Applied at this seat: this tranche's four phrases ("warrant liability", "warrant liabilities", "conversion option", "option liability") and tranche 2's phrase leaves stage as **population leaves**; their locked forms carry the lock slot — phrase + filing-year-in-date-position, or phrase + present-usage word — and stage as locked forms when lane 02 settles the lock's EFTS realization (lane 02 owns the realization; lane 03's templates carry the lock slot). No locked form is authored at this seat ahead of that realization.
