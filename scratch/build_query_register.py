@@ -78,6 +78,14 @@ OVERRIDES = {
 # lane 10 classification (1effcb9): every anchor x closure-verb NEAR pair
 # in tranches 1/2 and the anchored re-runs is a cascade candidate in the
 # closure-leg role.
+def lane14_cascade(leaf):
+    # lane 14 restaging (2026-11-30): the generation tranche's forms are
+    # mention-finding populations entire - context/population, never
+    # cascade candidates as composed
+    if leaf.get("source") == "gen-tranche1-lane14":
+        return "context/population"
+    return None
+
 def lane10_cascade(leaf):
     lid = leaf["id"]
     if lid.startswith(("term.t1.", "term.t2.", "term.t1r.", "term.t2r.")) and leaf.get("kind") == "near":
@@ -104,6 +112,9 @@ def cascade(leaf, st):
     c10 = lane10_cascade(leaf)
     if c10:
         return c10
+    c14 = lane14_cascade(leaf)
+    if c14:
+        return c14
     if leaf.get("role") == "context":
         return "context/population"
     return "cascade-eligible (role of record; owning lane's classification governs composition)"
