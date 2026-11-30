@@ -650,6 +650,7 @@ LEAVES += [
 # the nonuse scoring population (stage-side composition only, at lane 13).
 # Do not re-fire these as family leaves in later batteries.
 WITHDRAWN_NONUSE = {
+    "gen.zero_fv_none", "gen.zero_fv_nil", "gen.zero_fv_0",
     "fx.nu_date_used", "fx.nu_date_entered", "gen.nu_deferred_gains",
     "gen.nu_zero_outstanding", "gen.nu_nil_outstanding",
     "gen.nu_material_outstanding", "gen.nu_not_material",
