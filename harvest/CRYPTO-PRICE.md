@@ -52,3 +52,34 @@ checkable from the counts master + hit store at any later pass.
 
 Counting/reporting pass only, as commissioned: no harvest
 change, no row made ACTIVE, no lane taken.
+
+## Owner ruling (2026-11-29): the fold is adopted — the flag's spotting basis
+
+Crypto folds under commodities as a flag, on this price's
+evidence. **The flag's spotting basis is the strict leaf set —
+the instrument-grade leaves only, six of the nineteen:**
+
+- `crypto.near_bitcoin_futures` (166 firm-years)
+- `crypto.bitcoin_futures` (109)
+- `crypto.near_crypto_deriv` (56)
+- `crypto.bitcoin_future` (21)
+- `crypto.crypto_derivatives` (11)
+- `crypto.cryptocurrency_derivatives` (10)
+
+Union 206 firm-years, as priced above. The sibling check is
+run against all nineteen counted leaves: no other leaf is of
+the same strictness — the remaining thirteen name the asset,
+a holding, or a mention vocabulary, never a derivative
+instrument or a NEAR composition: bitcoin, ethereum,
+stablecoin, digital_tokens (assets/holdings); blockchain,
+crypto_term, cryptocurrency, digital_asset, digital_assets,
+digital_currency, distributed_ledger, smart_contracts,
+virtual_currency (mention vocabularies).
+
+The strict leaves enter lane 06's cascade as cp leaves with
+the flag. The mention leaves stay counted (harvest is
+unfiltered) but carry no flag weight and get no FP pricing —
+the false positives are ignored by design on this family.
+Holdings ground nothing; no row is made ACTIVE by the mention
+mass. Lane 13 registers the flag in FEATURES.md and amends
+the SPEC §8 / RULES lines.
