@@ -741,3 +741,38 @@ owner item.
   and flagged to lane 13 per tranche.
 - Still running: templates3 re-fire T231706Z,
   mention T232643Z.
+
+## Checkpoint 19 — 2026-11-30 ~18:57 EST
+
+- eqnt LANDED and verified: store/efts/
+  derivative-efts-counts-eqnt-20261130T191211Z/,
+  hits.jsonl exactly 1,035,745 records matching
+  hits_stored. Both batch 3 rebalance sources
+  stand in the store (eqnt for the eq cells,
+  l07era for cr|pre-2001); lane 13 flagged.
+- t08 account corrected: its progress carries no
+  tranche_complete — the harvest is partial (1,253
+  cells; hits file 991 records ahead of the
+  progress checkpoint, uncheckpointed flush). The
+  remainder stands as a nu11t5-pattern re-drive
+  item, priced when lane 13's coverage read calls.
+- Routing-class captures fired in the standing
+  order: 1045702 FY2004 EX-13.1 (job
+  derivative-capture-ex131, T235026Z) and 101271
+  FY2002 EX-13 (derivative-capture-ex13-101271,
+  T235332Z), both local-main, landings flagged per
+  capture.
+- Mention run: first fire failed at the bodies
+  build (this seat's run.sh omitted the payload
+  clone leg build_bodies expects — authored defect,
+  cured in the job's own run.sh and verified by the
+  re-fire reaching the count stage); re-fire
+  T234127Z running under the reinstated commission.
+- templates3 re-fire T231706Z running (14400s on
+  its record). Fire 4's readback: killed at its
+  bound while advancing; calibration completed six
+  variants, best (blank, clean) at 345/480, none
+  exact — trajectory flagged to lane 07, whose
+  ruling governs any re-specification.
+- Batch 2 pass kill-cause + persisted-state reads
+  still owed from the runner seat.
