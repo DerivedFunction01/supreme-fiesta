@@ -39,6 +39,24 @@ each annotated candidate cites the profile as its basis
 (its tokens' offsets relative to the anchor and each
 token's concentration at that offset).
 
+STREAM NORMALIZATION (owner direction, 2026-11-30):
+the counter runs over the stream normalized for years,
+numbers, and dollars — years to yr0000
+(reference-year-relative, the standing form), dollar
+amounts to amt0000 under the settled recognizer, plain
+numbers to num0000 — with zero literal 0 in every kind.
+The number mapping is applied in this instrument only,
+so no settled normalized price elsewhere is re-based.
+Dollar coverage, stated on the account: the recognizer
+claims $-figures in comma/decimal forms, accounting
+parens, scale-digit forms, and $ + number + scale-word
+compounds (million/billion) as one span; the unclaimed
+miss class is word-form amounts ('several million'
+forms — 72 of 80 scale-word contexts unclaimed at the
+recognizer's price). Scope: this is the mining route's
+stream only; the decision stage reads raw text (R-S2)
+and no stage price is re-based on normalized spans.
+
 Output routes to lane 04 (level-1 set authoring) and
 lane 13's intake. Counts only; nothing here decides
 usage.
@@ -72,6 +90,18 @@ QUANTITY = {"notional", "amt0000", "fair"}
 LOCK_WORDS = {"now", "currently", "presently"}
 
 
+NUM_RE = __import__("re").compile(r"^\d+(\.\d+)?$")
+
+
+def num_map(tok):
+    """Plain numbers to num0000; zero stays literal 0
+    (owner direction, 2026-11-30). Applied in this
+    instrument's stream only."""
+    if NUM_RE.match(tok):
+        return "0" if float(tok) == 0.0 else "num0000"
+    return tok
+
+
 def load_ir_units(knowns_path, db_path):
     rows = [r for r in csv.DictReader(open(knowns_path))
             if r["risk_class"] == "ir"
@@ -83,7 +113,7 @@ def load_ir_units(knowns_path, db_path):
         if text is None:
             continue
         fy = int(r["fiscal_year"])
-        toks = [km.inflect_light(t)
+        toks = [num_map(km.inflect_light(t))
                 for t in km.tokenize_normalized(text, fy)]
         units.append({"accession": r["accession"], "fy": fy,
                       "era": km.era_of(fy), "state": r["state"],
@@ -118,6 +148,11 @@ def main():
     for db in (args.db_pre, args.db_post):
         units += load_ir_units(args.knowns, db)
     pops = Counter((u["era"], u["state"]) for u in units)
+    stream_stats = Counter()
+    for u in units:
+        stream_stats.update(
+            t for t in u["toks"]
+            if t in ("yr0000", "amt0000", "num0000", "0"))
 
     # (a) contiguous n-grams containing the anchor
     gram_occ = defaultdict(Counter)    # (era,state) -> gram -> occ
@@ -259,6 +294,22 @@ def main():
            "anchor": ANCHOR, "window": WINDOW,
            "populations": {f"{e}/{s}": n for (e, s), n
                            in sorted(pops.items())},
+           "stream": {
+               "tokens": dict(stream_stats),
+               "dollar_coverage": {
+                   "claimed": "$-figures in comma/decimal "
+                              "forms, accounting parens, "
+                              "scale-digit forms, and "
+                              "$ + number + scale-word "
+                              "compounds as one span "
+                              "(amt0000 tokens)",
+                   "miss_class": "word-form amounts "
+                                 "('several million' forms) "
+                                 "unclaimed by design — 72 "
+                                 "of 80 scale-word contexts "
+                                 "at the recognizer's price"},
+               "numbers": "plain numbers to num0000; zero "
+                          "literal 0 in every kind"},
            "profile": profile_out,
            "candidates": candidates, "pairs": pair_rows,
            "wall_s": round(time.time() - t0, 1)}
