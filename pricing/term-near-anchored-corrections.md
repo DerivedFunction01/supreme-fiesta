@@ -69,7 +69,7 @@ group) with the payoff leg as a third condition at the stage, or
 (anchor) NEAR(20) (payoff token) as the counted pair; the
 unanchored (payoff NEAR closure) composition does not fire.
 
-The re-run leaves (4 in 1R + 24 in 2R = 28 new leaves, plus the
+The re-run leaves (5 in 1R + 24 in 2R = 29 new leaves, plus the
 rides named) go to lane 02 in the standing tranche form (counts +
 scoreable hit sets); the unmarked leaves' standings stay struck
 in the yield account whatever the re-run prices.
