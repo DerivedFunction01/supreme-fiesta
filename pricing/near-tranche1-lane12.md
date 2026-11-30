@@ -176,3 +176,17 @@ translations of a contiguous specimen phrase, and their widths
 The fire set at lane 02 is unchanged. Forward application:
 tranche 2 expresses any contiguous construction as a phrase leaf
 first, NEAR reserved for its interrupted variants.
+
+## Present-usage lock (owner rule, SPEC §7)
+
+The high-precision phrase form is the contiguous phrase composed
+with a present-usage lock — the filing's own year in the
+assertion's date position, or a present-usage word (now,
+currently, presently, and kin) — separating the present position
+assertion from undated mention prose. A phrase candidate without
+its lock is a population leaf, not the locked form. No phrase
+candidates are staged at this seat (the live set is NEAR entire),
+so nothing retrofits; tranche 2 phrase candidates are generated
+with the lock slot carried in the leaf record, the lock's EFTS
+realization as lane 02 settles it, and an unlocked candidate
+stages as population under the classification above.
