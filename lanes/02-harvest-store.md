@@ -556,3 +556,42 @@ owner item.
   + thin-cell targeted, ~700 firm-years, accession-
   first dedupe; pair to scratch/stream/batch3/
   staging/), buildable in parallel with the re-fire.
+
+## Checkpoint 13 — 2026-11-30 ~17:47 EST
+
+- Draw 2 cp tranche settled FAILED WHOLE in
+  substance: run complete exit 0, but its collected
+  capture-log reads 60 of 60 specimens failed, zero
+  captured. Cause: the job's run.sh exported a
+  RELATIVE ./pylibs PYTHONPATH for selectolax; each
+  capture runs in its specimen dir, where the relative
+  path does not resolve, so every capture died at the
+  parser import — on stderr, which the wrapper did
+  not record (last_error stood empty). Cures landed:
+  absolute $PWD/pylibs in run.sh; capture_draw.py now
+  records stderr in last_error. Re-fired:
+  derivative-capture-draw2-cp-20261130T224018Z,
+  running on local-main. The ir tranche's collect
+  stands empty (results dir created, no tar) — the
+  runner seat is asked to complete the pull or name
+  the block; its landing flag issues on the account.
+- Batch 3 draw executed: scratch/stream/batch3-
+  draw.json, 700 keys (seed 20261133, round-robin),
+  disjoint from batch 2's 700, draws 2-4, and the
+  register. Six of ten commissioned cells filled
+  (cp|FAS 161 117, cr|FAS 161 117, cr|Offsetting 117,
+  cr|ASU 117, fx|Offsetting 116, fx|ASU 116; band
+  233 + scarcity 467). Four cells are source-blocked:
+  the band remainder carries no cr_user/eq_user
+  thin-cell keys (its thin depth is fx|Offsetting
+  122, cp|FAS 161 582, fx|ASU 154) and scarcity
+  carries no eq/fx/pre-2001; eq cells await the eqnt
+  hits payload, cr|pre-2001 an era source (l07era) —
+  both in flight. Vehicle per lane 13's correction:
+  staging pair in batch 2's form from captured
+  bodies, batch2_pass driver form; no segment job.
+- Cured batch 2 re-fires (snapshot T223720Z, pass
+  T223743Z) running on local-main; the pass scores
+  the true remainder through the bridge. templates3
+  fire 4 and the EFTS trio (eqnt, t08, l07era) still
+  running with fresh evidence.
