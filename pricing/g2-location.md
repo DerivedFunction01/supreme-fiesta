@@ -51,6 +51,26 @@ operands both sides, widths in the query, flat cascades, no
 grouping parentheses — the two mechanism-zero forms from
 lane 02's NEAR-COUNTS-REPORT excluded by construction.
 
+## Table shapes as phrase families (lane 13's commission, 118be71)
+
+The pass-1 table shapes join the programme as phrase
+families in the same three-leg form (leaves counted at lane
+02 → hit sets at lane 13's intake → stage scoring):
+`pricing/g2-table-leaves.json`, 22 leaves, kind `phrase`,
+source `g2-table-lane08`. The shapes' caption language is
+the leaf text: loc-table as `"location in statement of
+financial position"` (generic, and per class under a quoted
+instrument AND leg); notional-table as `"notional amount"`
+per class; offsetting-table as its caption set (`"gross
+amounts recognized"`, `"gross amounts offset"`, `"net
+amounts presented"`, `"amounts subject to master netting"`,
+plus `"gross amounts offset"` per ir/fx/cr); fv-hierarchy as
+`"fair value hierarchy"` / `"recurring basis"` under a
+derivative leg; effects-table as `"effect of derivative
+instruments"` (and its OCI variant). basis_adj has no phrase
+family — it stands eliminated at weight in pass 1, and its
+route back is the specimen watch alone.
+
 ## Yield accounting
 
 Per tranche on the counts' return: leaves counted, nonzero
