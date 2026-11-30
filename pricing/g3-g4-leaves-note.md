@@ -10,7 +10,8 @@ populations, not evidence: counts at lane 02, hit sets to lane 13's
 intake, stage scoring against gold where a family grounds or kills a
 state, draws issuing from lane 13 in scarcity order.
 
-**Sources.** G3: `acct_std.py` second half — ADOPTION_VERBS_FUTURE (14
+**Sources.** Verbatim extraction of record: `harvest/g3-g4-term-sets.md`
+(lane 02, 2cd38e8) — both seats cite that artifact. G3: `acct_std.py` second half — ADOPTION_VERBS_FUTURE (14
 patterns), ADOPTION_VERBS_GENERAL (multiword forms),
 ADOPTION_PERMISSION_PHRASES (8), EFFECTIVE_DATE_PHRASES (non-year-bearing
 forms), and the composed IMPACT_PHRASES / IMPACT_RESULT_PHRASES over
