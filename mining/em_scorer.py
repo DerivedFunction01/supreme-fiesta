@@ -167,12 +167,12 @@ def main():
                    "clamped, pricing half scored at posterior>=0.5; "
                    "selection instrument only — labels nothing",
            "cells": {}}
-    eras = sorted({km.era_of(u["fiscal_year"]) for u in units})
+    eras = sorted({km.era_of(u["fy"]) for u in units})
     for era in eras:
         for cls in CLASSES:
             rows = [u for u in units
                     if u["class"] == cls
-                    and km.era_of(u["fiscal_year"]) == era]
+                    and km.era_of(u["fy"]) == era]
             if len(rows) < 8:
                 continue
             fires_src = body_fires if era == "pre2001" else shard_fires
