@@ -36,6 +36,34 @@ price as spots, not a defect: the cr leaves feed the scarcest
 stratum (cr EXITED, zero specimens) and small is what a scarce
 stratum's surface looks like before the draws price it.
 
+## Tranche 1 — gold-overlap leg landed (lane 13's pricing)
+
+Lane 13 priced the landed hit sets against register heads
+(record: scratch/stream/termnt-gold-pricing.json). The account,
+entered plainly: **no leaf prices as an EXITED spotter on gold
+overlap** — EXITED counts are small on every leaf (the register's
+EXITED population is ~67 filings; the overlap ceiling is low),
+and the mass closure leaves fire on live books:
+ir_swap_terminated 41 ACTIVE / 0 EXITED / 14 INACTIVE over 58
+gold hits; ir_swap_december the strongest activity profile at
+121 ACTIVE + 11 EXITED against 34 INACTIVE over 171.
+ir_rights_exercised and eq_repurchase_completed price as context
+mass. The cr pair stands **unpriced on this leg, not eliminated**
+(cds_matured: 458 raw hits, zero gold overlap) — the family's
+EXITED leg prices it through the draws, cr EXITED first.
+
+Disposition on this leg: no leaf is kept as an EXITED spotter and
+none is eliminated — the priced leaves stand as what the family's
+standing form always said termination leaves are: **combination
+and context inputs to a combination verdict** (checklist
+termination row: EXITED is a combination verdict, never a single
+detector). ir_swap_december is named the strongest activity
+profile of the tranche on this pricing. The span-scoring half of
+the leg — span text over the gold-overlap filings, via
+capture+spanmap — is commissioned from this seat as the leg's
+completion (ask below the account's record); its readings enter
+here when they land.
+
 Carried to scoring (all 20): term.t1.ir_swap_terminated,
 term.t1.ir_swap_settled, term.t1.ir_swap_matured,
 term.t1.ir_swap_unwound, term.t1.fx_forward_settled,
