@@ -17,7 +17,14 @@ form for lane 13's adoption record and lane 02's counting —
 counts first on the re-expressed set, hits after. The
 machine-readable set is `pricing/cr-near-reexpression.json`
 (57 entries, leaves.json schema, each naming the leaf it
-supersedes for measurement).
+supersedes for measurement). The entries carry kind `near` —
+the harvest ranks three kinds only (near / phrase / term, by
+sort order alone; counting reads the query), and the set rides
+the rank of the NEAR leaves it supersedes; a first firing under
+kind `cascade` failed on that rank (run
+derivative-efts-counts-ndx-20261130T041758Z, KeyError at the
+sort) and the correction is recorded here so the label is never
+mistaken for a counted form.
 
 ## What does not change
 
