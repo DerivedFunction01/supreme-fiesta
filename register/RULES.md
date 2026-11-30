@@ -200,7 +200,7 @@ Every span's user message carries a document-role field (primary / ex13) alongsi
 
 ### R-S4 · Dedupe across the document set before spend — v1
 
-Jev decides spans, not filings, so a delegating filing's document set is deduped at filing level by span identity before any decision spend: where the EX-13 repeats primary text, the same span decided twice is wasted budget. A disagreement between two copies of the same text is an extraction signal — recorded, never averaged away. Provenance: owner form ruling 2026-11-29 (EX-13 form for the decision stage). First exercise: the EX-13 micro-panel (Brinker FY2013, ADM FY2002) — both primaries are shells whose sweeps record zero derivative stems, so no duplicate span identities exist across either document set and the dedupe check passes trivially; the rule binds the general stage, where primaries carry substance.
+Jev decides spans, not filings, so a delegating filing's document set is deduped at filing level by span identity before any decision spend: where the EX-13 repeats primary text, the same span decided twice is wasted budget. A disagreement between two copies of the same text is an extraction signal — recorded, never averaged away. Provenance: owner form ruling 2026-11-29 (the EX-13 exhibit's document-set form for the decision stage; EX-13 is an exhibit document type, not a form). First exercise: the EX-13 micro-panel (Brinker FY2013, ADM FY2002) — both primaries are shells whose sweeps record zero derivative stems, so no duplicate span identities exist across either document set and the dedupe check passes trivially; the rule binds the general stage, where primaries carry substance.
 
 ### R-S3 · The routing bar and the verification triggers — v1
 
