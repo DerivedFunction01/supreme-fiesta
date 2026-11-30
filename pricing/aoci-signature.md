@@ -637,6 +637,17 @@ debt: accession-verified staging is owed as machinery wherever
 the staging form is next built (applied by hand in this fire).
 The joint item is discharged at all three seats.
 
+Phrase-side closure (lane 09, entered after the account above):
+Santander's phrase read on the accession-verified body (run
+`deriv-aoci-phrase-20261130T033954Z`; data
+`pricing/aoci-phrase-data-fire4.json`) is phrase-rich and
+heavily anchored — 200 windows, 13 AOCI hits — concurring with
+the dark-readable close and superseding lane 09's voided
+shell reading (its earlier phrase-dark cell priced the same
+amendment shell). All ten cells now stand read on their
+accessions' own documents at both sides; no phrase-side
+residue stands.
+
 **Lane 09's phrase-side statement, third fire** (run
 `deriv-aoci-phrase-20261130T030212Z`, local-hp, exit 0, same
 substrate and staging, the three added bodies staged in the same
