@@ -135,6 +135,42 @@ weight; the ir×ASU feature reading is the set's finding, and
 the priced fire confirms or overturns it on the full
 population, behind the same capture as pass 1.
 
+## QUERY-TREE-PLAN Tier 1 fallback (drafting pre-check)
+
+Tier 1 is the Campbell boolean: USER_ANY (ACTIVE_YE or
+EXITED_YE in the register) against NOT_ACTIVE_IN_YEAR, no date
+anchoring — the tier an era ships where Tier 2 cannot be
+priced. Detector: pass 1's table-shape union for the class,
+OR a prose form — a sentence naming the class with a
+derivative stem (module `pricing/tier1_score.py`; data
+`pricing/tier1-pass-data.json`).
+
+- **Prose v1 (class name + stem alone) does not price.** Its
+  recall is perfect (82/82 USER_ANY heads) but it false-fires
+  on 65–73% of INACTIVE heads per era — INACTIVE filings
+  discuss derivatives in risk-factor, policy and permission
+  prose, and for cr/eq nearly every non-user carries such a
+  sentence (eq FAS 161: 26/26).
+- **Prose v2 (the register's distinctions in sentence form)
+  prices.** Requiring a use/position verb and excluding
+  modal/permission frames and non-use negations (R-B8/R-B6):
+  recall holds at 80/82 (one ASU eq head and one offsetting
+  ir head lost to the discipline, named here as its price),
+  and INACTIVE false-fires fall to 21/107 (FAS 161), 21/108
+  (offsetting), 28/113 (ASU).
+- **Per-class adoption at drafting weight.** ir: the boolean
+  is clean in the ASU era (12/12 at 0/16) and strong in the
+  other two. fx: strong in all eras (false-fires 1–3 per
+  era). cp: strong (1–6). eq: usable with noise (4–8 per
+  era). cr: the weakest cell in every era (8–12 false-fires)
+  — credit-derivative market prose in non-users is the
+  residue the fire must re-price at full weight before cr's
+  fallback ships on this form.
+- The table form alone is the precision floor: false-fires
+  1/107, 1/108, 4/113 pooled, at partial recall (16/28,
+  10/27, 15/27) — the prose form is what buys the recall,
+  and v2 is the price of buying it honestly.
+
 ## The priced pass (venue fire)
 
 The fire runs `table_vocab_score.py` venue-side over the full
