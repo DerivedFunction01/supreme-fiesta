@@ -21,7 +21,9 @@ Pointer-only: commission, rules, scoping, records of record, and owed items in c
 
 Every stop at this seat — a flag, a block, a wait of any kind — posts in this record in the structured stop-line form (reason from the attention enumeration, since stamp, ref where the row requires one) and is named to the coordinator; a stop carried only in chat prose is a defect of this seat. Flag-based waits reroute-and-continue (flagged content dropped, job authored fresh, work continues in the same movement) and are never carried as owner items.
 
-**Current position (2026-11-30): no stop stands at this seat.** No flag, block, or owner wait is open. The table-vocabulary pass 1 fire is dispatched to the runner successor seat under the coordinator's route naming — a run in flight, not a wait. The remaining owed items below (LIBOR-transition set, QUERY-TREE-PLAN fallback) are agent-clearable work in this seat's hands, in the waiting tree's order.
+**Stop lines (current):**
+
+- STOP WAITING-INPUT — since 2026-11-30 (runner seat's staging census): the table-vocabulary pass 1 fire waits on a capture of 162 accessions (845 of 1,295 era heads) that stand in no body store on this machine — the regbodies store covers 410 heads, the stream stores 40 more accession-verified, and the filings store yields zero accession-verified hits for the missing set (32 of its keys are the amendment/shell form the Santander cure excludes). Ref: runner successor seat's census, chat 4dba6c99-b1b4-4d4a-90f1-a4ae73361da7. Disposition at this seat (the pricing lane's call): the fire holds for the capture — a partial fire over the 450 stageable heads prices a capture-biased subset and is superseded whole on the full population, so it is declined; the capture is lane 02's harvest form (accession-keyed, verified against the register), commissioned through the coordinator; on its landing the runner fires the full population in one movement. The wait fills under the waiting tree below: LIBOR-transition set and QUERY-TREE-PLAN fallback pricing proceed at this seat meanwhile. No flag-based wait stands at this seat.
 
 ## Waiting decision tree (owner, 2026-11-29; SPEC §7)
 
