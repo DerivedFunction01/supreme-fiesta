@@ -158,6 +158,20 @@ that ask, now sourced. The comparison-phrase inventory
 source for the comparative family's verbal forms beside tranche
 4's `zero NEAR(4) previous`.
 
+**Tranche 5 yield — counts condition (lane 02 return,
+2026-11-30).** Counts merged (master 669 leaves / 50,175 cells,
+lane 02 commit db4f527c); the first run's hits phase died in the
+same EFTS HTTP 500 window defect as tranches 2 and 4, counts
+complete on disk, and the job stands re-fired for its hit sets.
+Counts (10-K / 10-Q / EX-13): `gen.nu_not_significant` 177,359 /
+248,618 / 0; `gen.nu_significant_outstanding` 33,028 / 34,834 /
+0 — massive on both forms, as the immaterial family's design
+expected. Under the correction at ea962992 both leaves are
+composition legs only: these counts stand as corpus measures,
+and the R-D7 reading happens where the sets intersect
+derivative-anchored hits at the stage, not on these populations
+standalone.
+
 ## Correction — the unanchored leaves are withdrawn (owner, 2026-11-30)
 
 The owner's question stands as the verdict: a NEAR pair with no
