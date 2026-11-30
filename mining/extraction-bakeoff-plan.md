@@ -129,6 +129,21 @@ The pipeline is one entry over the programme's parts:
   at run start and states which cells it activated and which it
   skipped as sub-floor. Lane 13 carries the readiness state in the
   extraction accounting.
+- **Bare instrument names price recall only (owner rule,
+  2026-11-30)**: a bare instrument-name hit is recall evidence,
+  never precision evidence, however high its in-sample precision
+  reads — a rare instrument phrase's precision is a property of
+  the negative pool, not of corroborated structure, and does not
+  survive a change of pool, era, or population. Bare-instrument
+  leaves are spotting leaves: they generate candidates and
+  harvest, their TP enters recall accounting, and no precision
+  figure rests on them. Precision is priced only on the
+  combination: instrument + at least one non-instrument slot
+  (notional / designated / fair value / maturity / agreement
+  structure), NEAR-bound where the binding is the claim.
+  Equivalence classes admit true surface variants only — a
+  neighbouring instrument's phrase (treasury rate lock is the
+  named specimen) buys no precision for this class.
 - **Derivation is by combination (owner principle, 2026-11-29)**:
   single features spot and propose; no single feature carries a
   verdict. The combination legs (FP-Growth over firing sets, the
