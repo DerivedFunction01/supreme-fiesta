@@ -648,23 +648,23 @@ t08.n1_ir_notional,"""interest rate swap"" AND swap NEAR(20) notional",ir,near,t
 t08.n1_ir_offset_collateral,"""interest rate swap"" AND derivative NEAR(20) collateral",ir,near,table-near-lane08,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
 t08.n1_ir_offset_gross,"""interest rate swap"" AND derivative NEAR(15) gross",ir,near,table-near-lane08,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
 t08.n1_ir_sofr_swap,sofr NEAR(15) swap,ir,near,table-near-lane08,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.cp_commodity_terminated,commodity NEAR(15) terminated,cp,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.cp_futures_settled,futures NEAR(10) settled,cp,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.cr_cds_matured,cds NEAR(10) matured,cr,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.cr_cds_terminated,cds NEAR(10) terminated,cr,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.eq_repurchase_completed,repurchase NEAR(10) completed,eq,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.fx_currency_matured,currency NEAR(15) matured,fx,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.fx_forward_settled,forward NEAR(10) settled,fx,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.gen_discontinued_hedge,discontinued NEAR(10) hedge,gen,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.gen_expired_unexercised,expired NEAR(10) unexercised,gen,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.gen_reclassified_discontinued,reclassified NEAR(15) discontinued,gen,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.gen_settled_cash,settled NEAR(10) cash,gen,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.gen_terminated_outstanding,terminated NEAR(10) outstanding,gen,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_payoff_swap,payoff NEAR(15) swap,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_rights_exercised,rights NEAR(10) exercised,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_swap_december,swap NEAR(20) december,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_swap_dedsg,swap NEAR(15) dedesignated,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_swap_matured,swap NEAR(10) matured,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_swap_settled,swap NEAR(10) settled,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_swap_terminated,swap NEAR(10) terminated,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
-term.t1.ir_swap_unwound,swap NEAR(10) unwound,ir,near,lane10-term-near-tranche1,evidence,standing,cascade-eligible (role of record; owning lane's classification governs composition)
+term.t1.cp_commodity_terminated,commodity NEAR(15) terminated,cp,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.cp_futures_settled,futures NEAR(10) settled,cp,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.cr_cds_matured,cds NEAR(10) matured,cr,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.cr_cds_terminated,cds NEAR(10) terminated,cr,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.eq_repurchase_completed,repurchase NEAR(10) completed,eq,near,lane10-term-near-tranche1,evidence,unmarked,ineligible - unmarked; anchored re-run staged
+term.t1.fx_currency_matured,currency NEAR(15) matured,fx,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.fx_forward_settled,forward NEAR(10) settled,fx,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.gen_discontinued_hedge,discontinued NEAR(10) hedge,gen,near,lane10-term-near-tranche1,evidence,standing,context/population
+term.t1.gen_expired_unexercised,expired NEAR(10) unexercised,gen,near,lane10-term-near-tranche1,evidence,unmarked,ineligible - unmarked; anchored re-run staged
+term.t1.gen_reclassified_discontinued,reclassified NEAR(15) discontinued,gen,near,lane10-term-near-tranche1,evidence,unmarked,ineligible - unmarked; anchored re-run staged
+term.t1.gen_settled_cash,settled NEAR(10) cash,gen,near,lane10-term-near-tranche1,evidence,unmarked,ineligible - unmarked; anchored re-run staged
+term.t1.gen_terminated_outstanding,terminated NEAR(10) outstanding,gen,near,lane10-term-near-tranche1,evidence,unmarked,ineligible - unmarked; anchored re-run staged
+term.t1.ir_payoff_swap,payoff NEAR(15) swap,ir,near,lane10-term-near-tranche1,evidence,standing,context/population
+term.t1.ir_rights_exercised,rights NEAR(10) exercised,ir,near,lane10-term-near-tranche1,evidence,unmarked,ineligible - unmarked; anchored re-run staged
+term.t1.ir_swap_december,swap NEAR(20) december,ir,near,lane10-term-near-tranche1,evidence,standing,context/population
+term.t1.ir_swap_dedsg,swap NEAR(15) dedesignated,ir,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.ir_swap_matured,swap NEAR(10) matured,ir,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.ir_swap_settled,swap NEAR(10) settled,ir,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.ir_swap_terminated,swap NEAR(10) terminated,ir,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
+term.t1.ir_swap_unwound,swap NEAR(10) unwound,ir,near,lane10-term-near-tranche1,evidence,standing,"cascade candidate (closure-leg role, lane 10 classification)"
