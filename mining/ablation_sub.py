@@ -120,23 +120,45 @@ def load_module(path, name):
 
 
 def sentence_fires(sent_toks, operands):
-    """Leaf ids (of one class) firing inside one sentence."""
-    fired = set()
-    joined = " " + " ".join(sent_toks) + " "
-    for lid, (kind, val) in operands:
-        if kind == "phrase":
-            if " " + " ".join(val) + " " in joined:
-                fired.add(lid)
-        elif kind == "terms":
-            if all(t in sent_toks for t in val):
-                fired.add(lid)
-        elif kind == "near":
-            a, b, w = val
-            pa = [i for i, t in enumerate(sent_toks) if t in a]
-            pb = [i for i, t in enumerate(sent_toks) if t in b]
-            if any(abs(i - j) - 1 < w for i in pa for j in pb):
-                fired.add(lid)
-    return fired
+    """Leaf ids (of one class) firing inside one sentence —
+    evaluated by the battery's own leaf_fires over the parsed
+    operand forms, so the sentence grain inherits the counted
+    semantics exactly."""
+    return {lid for lid, parsed in operands
+            if mp.leaf_fires(sent_toks, parsed)}
+
+
+def operand_spans(toks, op):
+    """Token spans (start, end) of an operand's occurrences."""
+    kind, val = op
+    if kind == "terms":
+        return [(i, i + 1) for i, t in enumerate(toks) if t in val]
+    k = len(val)
+    return [(i, i + k) for i in range(len(toks) - k + 1)
+            if tuple(toks[i:i + k]) == val]
+
+
+def firing_windows(toks, operands):
+    """Token-index set covered by firing series ± 2 tokens, for
+    the leaves of one class that fire on this token stream."""
+    keep = set()
+    for lid, parsed in operands:
+        if not mp.leaf_fires(toks, parsed):
+            continue
+        if parsed[0] == "simple":
+            spans = operand_spans(toks, parsed[1])
+            for s, e in spans:
+                keep.update(range(s - 2, e + 2))
+        else:
+            _, a, width, b = parsed
+            sa, sb = operand_spans(toks, a), operand_spans(toks, b)
+            for s1, e1 in sa:
+                for s2, e2 in sb:
+                    d = max(s2 - e1, s1 - e2, 0)
+                    if d <= width:
+                        keep.update(range(min(s1, s2) - 2,
+                                          max(e1, e2) + 2))
+    return keep
 
 
 def main():
@@ -218,27 +240,7 @@ def main():
             if li not in sp["firing_local"]:
                 continue
             ntoks = km.tokenize_normalized(s, fy)
-            keep = set()
-            for lid, (kind, val) in ops:
-                if kind == "phrase":
-                    n = len(val)
-                    for i in range(len(ntoks) - n + 1):
-                        if tuple(ntoks[i:i + n]) == val:
-                            keep.update(range(i - 2, i + n + 2))
-                elif kind == "terms":
-                    if all(t in ntoks for t in val):
-                        for t in val:
-                            i = ntoks.index(t)
-                            keep.update(range(i - 2, i + 3))
-                elif kind == "near":
-                    a, b, w = val
-                    pa = [i for i, t in enumerate(ntoks) if t in a]
-                    pb = [i for i, t in enumerate(ntoks) if t in b]
-                    for i in pa:
-                        for j in pb:
-                            if abs(i - j) - 1 < w:
-                                lo, hi = min(i, j), max(i, j)
-                                keep.update(range(lo - 2, hi + 3))
+            keep = firing_windows(ntoks, ops)
             out.extend(t for i, t in enumerate(ntoks) if i in keep)
         return " ".join(out)
 
