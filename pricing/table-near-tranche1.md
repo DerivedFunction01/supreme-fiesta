@@ -37,6 +37,34 @@ per tranche on the counts' return.
   NEAR(15) swap — the families that fired only in the ASU era
   and only on ir users in the held population.
 
+## Yield — tranche 1 counts (lane 02, run …T094524Z; master at effe84a)
+
+**28 of 28 leaves counted nonzero on 10-K and 10-Q — full
+survival at the counts leg; no leaf retires as a population
+zero.** EX-13 reads zero on all 28, the battery's standing
+pattern for exhibit documents (the master's AOCI anchor leaf
+reads EX-13 0 likewise), not a leaf defect. 10-K counts by
+family:
+
+- statement-location: 4,068–44,490 — cr smallest (recognized
+  5,504 / presented 4,068, matching cr's thin population),
+  eq largest (44,490 / 33,174 on the warrant leg's breadth).
+- table-vocabulary: 2,882–25,158 — cp_notional scarcest of
+  the notionals (3,305, matching cp's table scarcity);
+  offsetting forms 3,068–9,637.
+- census-residual: cp_futures_open 1,615 — the tranche's
+  scarcest leaf, as designed for the CP ACTIVE hunt;
+  eq_warrant_liability 17,013 (broad — stage scoring prices
+  it); eq_asr 4,944; cp_swap_notional 14,300.
+- libor: cessation 1,842 (era-concentrated, as priced),
+  transition 6,991, sofr_swap 2,000.
+
+The run's hits phase died on an EFTS-side HTTP 500 window
+(~12:29Z, three runs identically — not a leaf); the tranche
+re-fired as derivative-efts-counts-t08-20261130T130931Z and
+its hit sets land at lane 13's intake on completion, which
+is where survivor staging happens.
+
 ## What testing means here
 
 Each leaf is counted over the EFTS population by lane 02's
