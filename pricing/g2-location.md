@@ -16,6 +16,27 @@ the CSV. Machine-readable set: `pricing/g2-location-leaves.json`
 (source `g2-location-lane08`). Standing form: leaves → lane
 02 counts → hit sets to lane 13 → stage scoring.
 
+## Anchoring correction (SPEC §7, owner rule 2026-11-30, retroactive)
+
+The set as first issued (3cb6557 / dae3dd5) carried 49
+unanchored leaves: the 42 statement-location cross leaves
+(verb NEAR location, no derivative term), 2 AOCI phrase
+leaves (the bare anchor and the bare reclassification
+phrase), and in the table set the generic loc leaf and the
+4 generic offsetting captions. Under §7 a search with no
+anchored term is a generic search and measures nothing
+about usage — those leaves are **unmarked**: their
+built/verified standing is struck and they are re-issued
+here in anchored form (the cross leaves gain a flat
+`derivative AND` leg; the AOCI anchor is replaced by its
+hedge-bound form; the reclassification phrase and the five
+generic table leaves gain `AND derivative`). The anchored
+leaves that stood — the fair-value form, the three
+trading-value forms, the derivative-bound AOCI leaves, and
+the table set's instrument-legged leaves — are unchanged.
+The re-issued files supersede the queued sets at lane 02
+before firing.
+
 ## Construction
 
 - **statement-location cross (42, kind near).** The source
