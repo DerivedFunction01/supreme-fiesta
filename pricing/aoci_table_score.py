@@ -93,6 +93,14 @@ PANEL = [
     # A1/A2 extraction's hardest case — live recognition and residue
     # reclassification in the same class rows.
     {"cik": "1253986", "fiscal_year": 2011, "accession": "0001047469-12-002036", "class": "ir", "role": "panel_mixed"},
+    # Santander Holdings USA FY2010 (re-issued-shell re-read, lane 13
+    # entry recorded as the mixed form's fourth specimen and the
+    # strongest stated): live designated book ($289.2M OCI recognition
+    # in 2010, $246.7M reclassified) carrying a terminated-hedge tail
+    # ($19.3M deferred net after-tax losses on terminated cash-flow
+    # instruments in AOCI; $34.3M on terminated fair-value instruments
+    # in other liabilities).
+    {"cik": "811830", "fiscal_year": 2010, "accession": "0000950123-11-024133", "class": "ir", "role": "panel_mixed"},
 ]
 
 # Class vocabulary for row labels in AOCI / effects blocks.

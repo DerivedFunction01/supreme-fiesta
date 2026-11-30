@@ -58,6 +58,14 @@ table-side scoring, so no earlier basis is reused:
   the same class balance (deferred losses $(3.7)M, gains $0.8M,
   ~$0.7M/yr runoff) — the A1/A2 extraction's hardest case, live
   recognition and residue reclassification in the same class rows.
+  Santander Holdings USA 811830 FY2010 (accession
+  0000950123-11-024133; lane 08 re-issued-shell re-read, recorded at
+  lane 13's entry as the mixed form's fourth specimen and the
+  strongest stated) — ir: panel mixed, a live designated book
+  ($289.2M recognized in OCI in 2010, $246.7M reclassified) carrying
+  a terminated-hedge tail ($19.3M deferred net after-tax losses on
+  terminated cash-flow instruments in AOCI; $34.3M on terminated
+  fair-value instruments in other liabilities).
   Panel bodies are unregistered (stage
   store) at naming; they join the fire via the module's staged-body
   form until their bodies join the store.
