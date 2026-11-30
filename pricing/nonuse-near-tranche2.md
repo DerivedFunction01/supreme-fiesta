@@ -81,6 +81,36 @@ pass 3 priced on the EXITED boundary (S3), and scores there.
   an INACTIVE-leaning response would re-open the amount-as-absence
   defect the rule closed.
 
+## Yield — counts condition (lane 02 return, 2026-11-30)
+
+Counts merged into the master (617 leaves, lane 02 commit
+effe84a); the hits phase died in the EFTS HTTP 500 window
+(~12:29Z) and is re-fired (…T131032Z) — the hits condition
+stands open on that terminal record. Counts (10-K / 10-Q /
+EX-13):
+
+- `gen.nu_zero_outstanding` 34,666 / 63,138 / 0 — the `0`
+  operand fires massively, ~11× the nil population at the same
+  anchor.
+- `gen.nu_nil_outstanding` 3,184 / 6,397 / 0.
+- `ir.nu_zero_swaps` 963 / 2,144 / 0; `ir.nu_nil_swaps` 89 / 187
+  / 0 — the same ~11× ratio at the swaps anchor: the numeric
+  zero form dominates the word form wherever both are leafed.
+- `gen.nu_nil_derivatives` 134 / 221 / 0 — thin.
+- Immaterial family: `gen.nu_immaterial_derivatives` 1,188 /
+  1,992 / 0; `ir.nu_immaterial_swaps` 437 / 834 / 0 — real,
+  modest populations, scored under the R-D7 expectation when
+  the hit sets land.
+- `gen.nu_material_outstanding` 19,291 / 27,660 / 0 — the
+  material × outstanding population is large (the ACTIVE-side
+  frame, as priced).
+- `gen.nu_not_material` 248,877 / 250,000 / 0 — floods as
+  priced; the 10-Q cell sits at the battery's 250,000 cap and
+  reads as a floor, not a count. Expressible, unseparating at
+  this width: its separation is entirely the read leg's.
+- The EX-13 column is zero on every leaf: these populations are
+  10-K/10-Q phenomena inside the battery's form scope.
+
 ## Yield
 
 Reported per tranche as lane 02's two-condition return lands
