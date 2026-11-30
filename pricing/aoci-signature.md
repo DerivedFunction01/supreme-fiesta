@@ -100,13 +100,14 @@ fires.
   runoff/amortisation end date in the AOCI block or its surrounding
   note text. The extraction writes one leg record per
   (filing, class): `{cik, fiscal_year, class, A1, A2, A3, A4,
-  evidence_locators}` — the interface lane 10's companion module
-  consumes.
+  evidence_locators}` — the interface lane 10's termination-side
+  statement consumes in the sibling fire.
 - **Phrase side (lane 09):** the boil AOCI phrase/NEAR forms' account
   of the same specimens, aligned to the A1–A4 scoring above.
 - **Termination side (lane 10):** the signature's termination-side
-  statement as specified in `pricing/term-pass1.md`, joined when the
-  seat opens.
+  statement as specified in `pricing/term-pass1.md`, consuming the
+  table side's leg records in the sibling fire (form settled, see
+  Status).
 
 Expected separation on the named pair, stated in advance: the
 residue positive fires A1∧A2∧A3(∧A4); the live negative fails A2 and
