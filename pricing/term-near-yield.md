@@ -101,6 +101,47 @@ term.t1.gen_discontinued_hedge,
 term.t1.gen_reclassified_discontinued, term.t1.gen_settled_cash,
 term.t1.eq_repurchase_completed, term.t1.ir_payoff_swap.
 
+## Tranche 1 — span leg landed (lane 02's assembly; this seat's pricing)
+
+Lane 02's fresh span assembly (the flagged stream scripts
+dropped entire, none of their text reused; span_build.py authored
+fresh at that seat) staged 103 of 103 filings —
+scratch/stream/termnt/span-out.jsonl, every body sha-verified
+against the store manifests before entry. This seat's pricing
+(`pricing/term_span_pricing.py`, data
+`pricing/term-span-leg-data.json`) joins each anchored leaf's
+hits accession-exact to the span population and tallies, per
+filing, whether the leaf's class spans carry the leaf's closure
+token, by the gold state of the leaf's class. The six unmarked
+leaves are excluded — span readings do not revive struck
+standings.
+
+Readings: **ir_swap_december localizes perfectly** — token spans
+on 46 of 46 gold-overlap filings (35 ACTIVE / 2 EXITED / 9
+INACTIVE): the strongest activity profile at the line grain is
+confirmed at span grain, an activity/context form, not a spotter.
+ir_swap_terminated localizes 10 of 10 (8 ACTIVE / 2 INACTIVE /
+0 EXITED). **gen_discontinued_hedge prices as the flag family's
+event form**: 12 of 13 filings carry discontinu- spans, all 13
+ACTIVE — dedesignation events sit on live books, exactly as
+term-pass-1 found the flag population (all heads ACTIVE_YE).
+cp_futures_settled's spans sit on INACTIVE books (4 of 4,
+settlement language as futures context mass). fx_forward_settled
+localizes on its ACTIVE filings (3 of 3) and misses its one
+EXITED filing's spans (0 of 1 — specimen-scale, named not
+priced). Five leaves have **zero overlap with the accession-exact
+population** (cp_commodity_terminated, cr_cds_terminated,
+cr_cds_matured, ir_payoff_swap, ir_swap_unwound): unpriced on
+this leg, not eliminated — their price runs through the draws,
+as the cr pair's already did.
+
+Span-leg disposition, completing tranche 1's third leg: no leaf
+is an EXITED spotter at either grain; the tranche stands as
+combination/context inputs with two named forms —
+ir_swap_december (activity profile) and gen_discontinued_hedge
+(dedesignation-event form) — and the unpriced five carried to the
+draws.
+
 ## Tranche 2 (pricing/term-near-tranche2.md) — counts pending
 
 Staged at lane 02 as derivative-efts-counts-termnt2; fires on the
