@@ -1,0 +1,47 @@
+[
+ {
+  "accession": "0001005477-00-004945",
+  "cik": "1043505",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). Steel, aluminum and other raw materials are physical procurement prose (Item 1 'Raw Materials': purchased from a number of suppliers, ~77% of cost of goods manufactured) with no commodity contract, futures position, forward purchase or NPNS election stated anywhere. The only commodity-adjacent text is product sense \u2014 trailers built to haul bulk commodities such as gravel and grain (CPS product lines) \u2014 the firm's products, not positions. No derivative note exists in the financial statements.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-15 + Ajax predecessor statements) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 11 'Credit Risk' \u2014 accounts receivable are primarily unsecured balances and the Company does not require collateral as a condition of sale \u2014 plus cash-concentration prose; that is the firm's own receivables exposure, not a credit-derivative position. No credit-linked instrument is named in any note.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 11 'Major Customers and Concentrations / Credit Risk' (p. F-18)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "eq.issuer": {
+     "evidence": "Issuer instruments only, all equity-side as the filing carries them (amounts recorded in additional paid-in capital; no liability classification and no fair-value-through-earnings derivative liability stated for any of them): (1) 8 1/2% Senior Convertible Redeemable Preferred Stock, convertible into common stock one-for-one after July 21, 1998 (Note 7) \u2014 conversion feature, eq.issuer under R-B2; (2) $5,300,000 of 6% convertible subordinated notes issued to the Ranor sellers in June 1999, convertible into common stock of Critical Components Corporation (Notes 1 and 6) \u2014 issued convertible, eq.issuer; (3) issued warrants: Underwriters' warrants from the IPO (130,000 common stock warrants at $16.50 and 100,000 preferred stock warrants at $19.80, expiring January 21, 2003, plus 2,080 common and 1,601 preferred warrants issued to the underwriter in fiscal 2000), 120,000 warrants granted in 1999 to a non-related third party for services, and the warrants/options carried in the equity statement ('Warrants and Options Issued' $226 / $336 / $200 thousand credited to APIC in fiscal 1998/1999/2000) \u2014 issued warrants, eq.issuer under R-B2 v2 (equity-classified on the filing's own presentation); (4) a put option written over the Company's own shares held by the prior owners of R/S, exercised during fiscal 2000 requiring the Company to purchase $1,000,000 of common stock, retired to Treasury (Note 7; MD&A Liquidity) \u2014 an instrument the firm issued, eq.issuer under R-B10 / R-B2 v3 (no derivative-liability classification stated; the Darden form), and in any event exercised and settled in-year so nothing stood outstanding at the anchor. The 225,000 warrants issued to a former employee (Note 13 variable-plan compensation charge) are compensation awards, as are the options under the 1997 Stock Option Plan (815,815 shares granted) \u2014 not eq positions.",
+     "state": "found"
+    },
+    "evidence": "No entered equity contract and no held warrant appears anywhere in the document set: no equity swap, equity forward, purchased option, or warrant held on another firm's stock (sweep: swap 0 across the whole packet). Every equity-linked instrument in the filing is one the firm issued \u2014 convertible preferred stock, convertible subordinated notes, issued warrants, and a written put over its own shares exercised in-year \u2014 recorded under the eq.issuer payload per R-B2/R-B10; none is liability-classified as a derivative on the filing's own presentation. Employee and director stock options under the 1997 Incentive Stock Option Plan are compensation grants, not positions. No dedesignation event stated.",
+    "location": "Note 7 'Stockholders' Equity' (pp. F-13 to F-15), Note 6 'Long Term Debt and Credit Agreements' (p. F-12), Note 1 (Ranor consideration, p. F-7), Consolidated Statements of Stockholders' Equity (p. F-5)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use at the anchor: Item 7A \u2014 'As of March 31, 2000, we had not established a foreign currency hedging program.' The same passage states the exposure (Sonora, Mexico production commenced April 1999; Mexican Peso fluctuation on currency conversion may affect financial position) and that a hypothetical 10% peso change would not be material \u2014 exposure prose with an express statement that no hedging programme exists. Note 3's 'Foreign Currency' policy is translation/transaction-gain mechanics only ('Foreign currency transaction gains and losses and translation adjustments are included... Such amounts were immaterial'), with no contract named. No forward, swap, option or other FX contract appears anywhere (sweep: swap 0, 'currency' 4 \u2014 all in the passages named here and the April 2000 credit-facility table, whose Canadian-dollar portions are debt tranches, not FX derivatives).",
+    "location": "Item 7A 'Quantitative and Qualitative Discussions Concerning Market Risk' (p. 20) and Note 3 'Foreign Currency' policy (p. F-9)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate position at the March 31, 2000 anchor and none in-year. The only interest rate derivative in the document set was entered after the anchor: Item 7A \u2014 'on April 25, 2000 we entered into an interest rate hedge with a notional amount of $37,500,000 to protect against interest rate increases' \u2014 and Note 15 (Subsequent Events), footnote (3) to the Senior Secured Credit Facilities table: 'The Company partially hedged its interest rate risk exposure by entering into an Interest Rate Cap transaction with a notional amount of $37,500,000.' Both passages date the entry to April 2000, in connection with the new $125,000,000 Senior Secured Credit Facilities that funded the April 2000 Airborne/Arell acquisitions \u2014 a subsequent event after the fiscal year-end anchor, so it is not in-year use and does not ground EXITED_YE (R-A1/R-D2: dates read relative to the anchor). At the anchor the Company carried only floating-rate borrowings (Credit Facility at LIBOR/Base Rate plus spread, 9.14% at March 31, 2000 \u2014 Note 6), which is rate exposure, not a position; no swap, cap, floor or collar held at or before March 31, 2000 is stated anywhere (sweep: swap 0, collar 0; 'notional' occurs only in the two April 2000 passages). Item 7A's 100-basis-point sensitivity ($890,000 on ~$88,953,000 of prime-based debt at June 29, 2000) is hypothetical illustration over debt, not a position. No designation or dedesignation language (SFAS No. 133 not yet effective for the Company).",
+    "location": "Item 7A (p. 20) and Note 15 'Subsequent Events' (p. F-22/F-23); borrowings at Note 6 (pp. F-12/F-13)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
