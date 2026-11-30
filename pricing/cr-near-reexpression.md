@@ -20,11 +20,27 @@ machine-readable set is `pricing/cr-near-reexpression.json`
 supersedes for measurement). The entries carry kind `near` —
 the harvest ranks three kinds only (near / phrase / term, by
 sort order alone; counting reads the query), and the set rides
-the rank of the NEAR leaves it supersedes; a first firing under
-kind `cascade` failed on that rank (run
-derivative-efts-counts-ndx-20261130T041758Z, KeyError at the
-sort) and the correction is recorded here so the label is never
+the rank of the NEAR leaves it supersedes. The first firing
+(run derivative-efts-counts-ndx-20261130T041758Z) completed its
+counts phase in full and then failed in its hits-ordering
+phase on that rank (kind `cascade` absent from the battery's
+table); the correction is recorded here so the label is never
 mistaken for a counted form.
+
+**Cascades are written flat — a parenthesized group is an
+empty term on EFTS.** The first firing's counts were all zero
+for a second mechanism, isolated by lane 02's spot battery: a
+cascade carrying its NEAR legs in grouping parentheses
+(`"credit default swap" AND (swap NEAR(20) notional)`) counts
+0, while the identical cascade written flat
+(`"credit default swap" AND swap NEAR(20) notional`) counts
+1,722 — NEAR binds tighter than AND, so the flat form measures
+the intended conjunction. Every query in the set is therefore
+written with no grouping parentheses (the NEAR(n) syntax
+parentheses are EFTS's own and stand). The as-fired zeros are
+mechanism zeros of the parenthesis kind; the measurement of
+record is the de-parenthesized recount (run
+derivative-efts-counts-ndx2-20261130T075426Z).
 
 ## What does not change
 
