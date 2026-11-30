@@ -1,0 +1,40 @@
+{
+ "accession": "0000950168-01-000538",
+ "cik": 70858,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "The derivative-dealer note's preamble states that dealer assets and liabilities represent trading positions on 'interest rate, foreign exchange, commodity, equity, credit derivative and other derivative contract positions', and its table at December 31, 2000 carries the sections in that order - interest rate, foreign exchange, equity, then 'Other contracts' (swaps of $9,126 million, futures and forwards of $2,098 million, written options of $12,603 million, purchased options of $10,515 million), then credit derivatives on their own line. The Other contracts section is the table's commodity book: commodity is the one family named in the preamble with no section of its own name. MD&A corroborates the activity ('using interest rate and credit derivatives, foreign exchange products, commodity derivatives and mortgage-related products').",
+   "location": "Notes to Consolidated Financial Statements (Derivative-Dealer Positions table and preamble)",
+   "state": "ACTIVE_YE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "The derivative-dealer table carries the class on its own line at December 31, 2000: 'Credit derivatives' at contract/notional amount of $40,638 million with credit risk of $206 million (December 31, 1999: $19,028 million), and the note prices the composition: 'In addition to credit risk management activities, the Corporation uses credit derivatives to generate revenue by taking on exposure to underlying credits. The Corporation also provides credit derivatives to sophisticated customers who wish to hedge existing credit exposures or take on additional credit exposure to generate revenue. The Corporation's credit derivative positions at December 31, 2000 and 1999 consisted of credit default swaps and total return swaps.' The total return swaps inside this line are credit total return swaps - the filing itself classes them as credit derivatives - so the line prices cr on the filing's own classification.",
+   "location": "Notes to Consolidated Financial Statements (Derivative-Dealer Positions table; credit derivatives discussion)",
+   "state": "ACTIVE_YE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "The derivative-dealer table carries an Equity contracts section at December 31, 2000: swaps of $17,482 million, futures and forwards of $61,004 million, written options of $30,976 million and purchased options of $36,304 million notional.",
+   "location": "Notes to Consolidated Financial Statements (Derivative-Dealer Positions table)",
+   "state": "ACTIVE_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "The derivative-dealer table carries a Foreign exchange contracts section at December 31, 2000: swaps of $61,035 million, spot, futures and forwards of $682,665 million, written options of $35,161 million and purchased options of $32,639 million notional; the ALM discussion adds open foreign exchange contracts of $19.0 billion notional at December 31, 2000 with a net unrealized loss of $387 million. The dealer swaps are foreign exchange swaps inside the FX section; no interest-stream description attaches to them, so no ccirs payload carries.",
+   "location": "Notes to Consolidated Financial Statements (Derivative-Dealer Positions table); MD&A (ALM contracts, Table Twenty-Two discussion)",
+   "state": "ACTIVE_YE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Two books price the class at December 31, 2000. The derivative-dealer table's Interest rate contracts section: swaps of $3,256,992 million, futures and forwards of $1,227,537 million, written options of $664,108 million and purchased options of $601,828 million notional. The ALM book (Table Twenty-Two discussion): receive fixed swaps of $62.5 billion and pay fixed swaps of $13.6 billion (net receive fixed $48.8 billion), basis swaps of $14.7 billion, option products of $22.5 billion and futures and forward rate contracts of $24.8 billion, with the ALM swap portfolio at a net unrealized gain of $364 million. The document predates this registrant's SFAS 133 adoption, so no designation or dedesignation language arises and the flag is unset.",
+   "location": "Notes to Consolidated Financial Statements (Derivative-Dealer Positions table); MD&A (ALM contracts, Table Twenty-Two discussion)",
+   "state": "ACTIVE_YE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2000,
+ "reader": "lane14",
+ "source": "FAS 133 CR draw blind read (claim via canonical reg.py claim, lane 14); packet queue/seen-pass1/packets/70858_2001/packet.txt read entire (543,137 bytes, folded locally to 9,248 lines; the derivative-dealer note and the ALM contracts discussion read in full). Document: Bank of America Corporation Form 10-K for the fiscal year ended December 31, 2000, accession 0000950168-01-000538, keyed FY2001 by filing year under the accession-consistent convention; states read on the December 31, 2000 anchor (pre133 era - the draw's filing-date cells reach this anchor, as with the Enron and Arvida reads). Five keepers: all five classes ACTIVE_YE - cr on the dealer table's credit derivatives line of $40,638 million (credit default swaps and credit total return swaps on the filing's own classification); ir on dealer swaps of $3,256,992 million plus the ALM book; fx on dealer contracts of $682,665 million forwards plus the ALM book; eq on the equity contracts section; cp on the table's Other contracts section, the preamble's commodity family."
+}
