@@ -70,7 +70,8 @@ selection form, not a verdict form, exactly as the co-fire
 stratum was. Two further collapses are named: the auxiliary in
 the has-forms ("has entered into") carries no token leg, so
 each has-form shares its cascade with the plain past form —
-the 48 ndv leaves map to 40 distinct cascade queries, counted
+the 48 ndv leaves map to 36 distinct cascade queries (45
+distinct queries across the full 57-leaf set), counted
 once per distinct query with leaf provenance preserved 1:1 in
 the JSON; and R1's fair-value leg reads the destination
 through its head token `value`, the phrase AND leg carrying
