@@ -33,7 +33,7 @@ def find_body(cik, fy):
 tier_rank = {'D': 0, 'S': 1, 'O': 2}
 def worst_tier(rows): return min(tier_rank.get(r['tier'], 3) for r in rows)
 fits = {'lane07': lambda k, rows: int(k[1]) <= 2008,
-        'lane08': lambda k, rows: int(k[1]) >= 2009,
+        'lane08': lambda k, rows: True,  # round 4: adjacent form — era fit drained; prose-era + cr-bearing depth admitted (all remaining stock)
         'lane12': lambda k, rows: any(r['risk_class'] == 'cr' for r in rows)}
 pk = ROOT/'queue/seen-pass1/packets'
 issued, skipped_amend, guard_blocked = {}, [], []
@@ -57,7 +57,7 @@ for lane, fit in fits.items():
         got.append(name); taken.add(k)
     issued[lane] = got
 prev = json.load(open(ROOT/'scratch/stream/stage-store/first-fill-manifest.json')) if (ROOT/'scratch/stream/stage-store/first-fill-manifest.json').exists() else {}
-prev['restock3'] = issued; prev['restock1_skipped_amendments'] = skipped_amend
+prev['restock4'] = issued; prev['restock1_skipped_amendments'] = skipped_amend
 prev['guard_blocked'] = guard_blocked
 json.dump(prev, open(ROOT/'scratch/stream/stage-store/first-fill-manifest.json', 'w'), indent=1)
 for lane, got in issued.items(): print(lane, len(got))

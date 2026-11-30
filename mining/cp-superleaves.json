@@ -1,0 +1,1012 @@
+{
+ "form": "CP super-leaves: support census + extended combination pricing on A-cp / B-cp",
+ "specifics": [
+  "crude oil",
+  "natural gas",
+  "heating oil",
+  "gasoline",
+  "gold",
+  "silver",
+  "copper",
+  "aluminum",
+  "corn",
+  "wheat",
+  "soybeans",
+  "cattle",
+  "coffee",
+  "electricity",
+  "coal",
+  "propane"
+ ],
+ "groups": {
+  "energy": [
+   "crude oil",
+   "natural gas",
+   "heating oil",
+   "gasoline",
+   "electricity",
+   "coal",
+   "propane"
+  ],
+  "metals": [
+   "gold",
+   "silver",
+   "copper",
+   "aluminum"
+  ],
+  "ag": [
+   "corn",
+   "wheat",
+   "soybeans",
+   "cattle",
+   "coffee"
+  ]
+ },
+ "bases": {
+  "A-cp": {
+   "target": "ACTIVE_YE",
+   "units": 77,
+   "combination_floor": 3,
+   "census": {
+    "crude oil": {
+     "derivation": {
+      "firings": 6,
+      "target_firings": 4,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 2,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    },
+    "natural gas": {
+     "derivation": {
+      "firings": 16,
+      "target_firings": 11,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 16,
+      "target_firings": 9,
+      "at_combination_floor": true
+     }
+    },
+    "heating oil": {
+     "derivation": {
+      "firings": 2,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "gasoline": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "gold": {
+     "derivation": {
+      "firings": 2,
+      "target_firings": 2,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    },
+    "silver": {
+     "derivation": {
+      "firings": 2,
+      "target_firings": 2,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    },
+    "copper": {
+     "derivation": {
+      "firings": 6,
+      "target_firings": 5,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 3,
+      "target_firings": 3,
+      "at_combination_floor": true
+     }
+    },
+    "aluminum": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    },
+    "corn": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    },
+    "wheat": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 4,
+      "target_firings": 4,
+      "at_combination_floor": true
+     }
+    },
+    "soybeans": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    },
+    "cattle": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    },
+    "coffee": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "electricity": {
+     "derivation": {
+      "firings": 9,
+      "target_firings": 6,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 11,
+      "target_firings": 8,
+      "at_combination_floor": true
+     }
+    },
+    "coal": {
+     "derivation": {
+      "firings": 3,
+      "target_firings": 1,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 4,
+      "target_firings": 2,
+      "at_combination_floor": true
+     }
+    },
+    "propane": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     }
+    }
+   },
+   "group_census": {
+    "energy": {
+     "derivation": {
+      "firings": 21,
+      "target_firings": 12,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 19,
+      "target_firings": 11,
+      "at_combination_floor": true
+     }
+    },
+    "metals": {
+     "derivation": {
+      "firings": 6,
+      "target_firings": 5,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 3,
+      "target_firings": 3,
+      "at_combination_floor": true
+     }
+    },
+    "ag": {
+     "derivation": {
+      "firings": 2,
+      "target_firings": 2,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 5,
+      "target_firings": 4,
+      "at_combination_floor": true
+     }
+    }
+   },
+   "standalone_prices": {
+    "spec:crude oil": {
+     "firings": 2,
+     "precision": 0.5,
+     "recall_share": 0.045
+    },
+    "spec:natural gas": {
+     "firings": 16,
+     "precision": 0.562,
+     "recall_share": 0.409
+    },
+    "spec:heating oil": {
+     "firings": 0,
+     "precision": null,
+     "recall_share": null
+    },
+    "spec:gasoline": {
+     "firings": 0,
+     "precision": null,
+     "recall_share": null
+    },
+    "spec:gold": {
+     "firings": 1,
+     "precision": 1.0,
+     "recall_share": 0.045
+    },
+    "spec:silver": {
+     "firings": 1,
+     "precision": 1.0,
+     "recall_share": 0.045
+    },
+    "spec:copper": {
+     "firings": 3,
+     "precision": 1.0,
+     "recall_share": 0.136
+    },
+    "spec:aluminum": {
+     "firings": 1,
+     "precision": 1.0,
+     "recall_share": 0.045
+    },
+    "spec:corn": {
+     "firings": 1,
+     "precision": 1.0,
+     "recall_share": 0.045
+    },
+    "spec:wheat": {
+     "firings": 4,
+     "precision": 1.0,
+     "recall_share": 0.182
+    },
+    "spec:soybeans": {
+     "firings": 1,
+     "precision": 1.0,
+     "recall_share": 0.045
+    },
+    "spec:cattle": {
+     "firings": 1,
+     "precision": 1.0,
+     "recall_share": 0.045
+    },
+    "spec:coffee": {
+     "firings": 1,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "spec:electricity": {
+     "firings": 11,
+     "precision": 0.727,
+     "recall_share": 0.364
+    },
+    "spec:coal": {
+     "firings": 4,
+     "precision": 0.5,
+     "recall_share": 0.091
+    },
+    "spec:propane": {
+     "firings": 1,
+     "precision": 1.0,
+     "recall_share": 0.045
+    },
+    "super:energy": {
+     "firings": 19,
+     "precision": 0.579,
+     "recall_share": 0.5
+    },
+    "super:metals": {
+     "firings": 3,
+     "precision": 1.0,
+     "recall_share": 0.136
+    },
+    "super:ag": {
+     "firings": 5,
+     "precision": 0.8,
+     "recall_share": 0.182
+    }
+   },
+   "extended_assoc_rules": [
+    {
+     "features": [
+      "cp.commodity",
+      "cp.near_deriv_comm",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.derivative",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.designated",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 8,
+      "precision": 0.875,
+      "recall_share": 0.318
+     },
+     "survives": true
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.entered_into",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.fair_value",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.futures",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.hedge",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.option",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.outstanding",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "ir.interest_rate",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "super:energy"
+     ],
+     "derivation_support": 10,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 9,
+      "precision": 0.778,
+      "recall_share": 0.318
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "cp.commodity",
+      "cp.near_deriv_comm",
+      "spec:natural gas"
+     ],
+     "derivation_support": 9,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 7,
+      "precision": 0.857,
+      "recall_share": 0.273
+     },
+     "survives": true
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "eq.stock_options",
+      "super:energy"
+     ],
+     "derivation_support": 9,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 7,
+      "precision": 0.857,
+      "recall_share": 0.273
+     },
+     "survives": true
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.derivative",
+      "spec:natural gas"
+     ],
+     "derivation_support": 9,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 7,
+      "precision": 0.857,
+      "recall_share": 0.273
+     },
+     "survives": true
+    },
+    {
+     "features": [
+      "cp.near_deriv_comm",
+      "gen.designated",
+      "spec:natural gas"
+     ],
+     "derivation_support": 9,
+     "derivation_confidence": 1.0,
+     "lift": 1.73,
+     "price": {
+      "firings": 7,
+      "precision": 0.857,
+      "recall_share": 0.273
+     },
+     "survives": true
+    }
+   ],
+   "extended_tree_paths": []
+  },
+  "B-cp": {
+   "target": "INACTIVE",
+   "units": 77,
+   "combination_floor": 3,
+   "census": {
+    "crude oil": {
+     "derivation": {
+      "firings": 3,
+      "target_firings": 2,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 5,
+      "target_firings": 1,
+      "at_combination_floor": true
+     }
+    },
+    "natural gas": {
+     "derivation": {
+      "firings": 21,
+      "target_firings": 7,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 11,
+      "target_firings": 4,
+      "at_combination_floor": true
+     }
+    },
+    "heating oil": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "gasoline": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "gold": {
+     "derivation": {
+      "firings": 2,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "silver": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 2,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "copper": {
+     "derivation": {
+      "firings": 3,
+      "target_firings": 0,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 6,
+      "target_firings": 1,
+      "at_combination_floor": true
+     }
+    },
+    "aluminum": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "corn": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "wheat": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 4,
+      "target_firings": 0,
+      "at_combination_floor": true
+     }
+    },
+    "soybeans": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "cattle": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "coffee": {
+     "derivation": {
+      "firings": 1,
+      "target_firings": 1,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    },
+    "electricity": {
+     "derivation": {
+      "firings": 13,
+      "target_firings": 4,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 7,
+      "target_firings": 2,
+      "at_combination_floor": true
+     }
+    },
+    "coal": {
+     "derivation": {
+      "firings": 4,
+      "target_firings": 1,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 3,
+      "target_firings": 3,
+      "at_combination_floor": true
+     }
+    },
+    "propane": {
+     "derivation": {
+      "firings": 0,
+      "target_firings": 0,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 1,
+      "target_firings": 0,
+      "at_combination_floor": false
+     }
+    }
+   },
+   "group_census": {
+    "energy": {
+     "derivation": {
+      "firings": 23,
+      "target_firings": 8,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 17,
+      "target_firings": 7,
+      "at_combination_floor": true
+     }
+    },
+    "metals": {
+     "derivation": {
+      "firings": 3,
+      "target_firings": 0,
+      "at_combination_floor": true
+     },
+     "pricing": {
+      "firings": 6,
+      "target_firings": 1,
+      "at_combination_floor": true
+     }
+    },
+    "ag": {
+     "derivation": {
+      "firings": 2,
+      "target_firings": 1,
+      "at_combination_floor": false
+     },
+     "pricing": {
+      "firings": 5,
+      "target_firings": 0,
+      "at_combination_floor": true
+     }
+    }
+   },
+   "standalone_prices": {
+    "spec:crude oil": {
+     "firings": 5,
+     "precision": 0.2,
+     "recall_share": 0.062
+    },
+    "spec:natural gas": {
+     "firings": 11,
+     "precision": 0.364,
+     "recall_share": 0.25
+    },
+    "spec:heating oil": {
+     "firings": 1,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "spec:gasoline": {
+     "firings": 0,
+     "precision": null,
+     "recall_share": null
+    },
+    "spec:gold": {
+     "firings": 1,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "spec:silver": {
+     "firings": 2,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "spec:copper": {
+     "firings": 6,
+     "precision": 0.167,
+     "recall_share": 0.062
+    },
+    "spec:aluminum": {
+     "firings": 1,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "spec:corn": {
+     "firings": 0,
+     "precision": null,
+     "recall_share": null
+    },
+    "spec:wheat": {
+     "firings": 4,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "spec:soybeans": {
+     "firings": 0,
+     "precision": null,
+     "recall_share": null
+    },
+    "spec:cattle": {
+     "firings": 1,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "spec:coffee": {
+     "firings": 0,
+     "precision": null,
+     "recall_share": null
+    },
+    "spec:electricity": {
+     "firings": 7,
+     "precision": 0.286,
+     "recall_share": 0.125
+    },
+    "spec:coal": {
+     "firings": 3,
+     "precision": 1.0,
+     "recall_share": 0.188
+    },
+    "spec:propane": {
+     "firings": 1,
+     "precision": 0.0,
+     "recall_share": 0.0
+    },
+    "super:energy": {
+     "firings": 17,
+     "precision": 0.412,
+     "recall_share": 0.438
+    },
+    "super:metals": {
+     "firings": 6,
+     "precision": 0.167,
+     "recall_share": 0.062
+    },
+    "super:ag": {
+     "firings": 5,
+     "precision": 0.0,
+     "recall_share": 0.0
+    }
+   },
+   "extended_assoc_rules": [
+    {
+     "features": [
+      "eq.near_equity_contract",
+      "ir.cap",
+      "super:energy"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 2.53,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "eq.near_equity_contract",
+      "ir.floor",
+      "super:energy"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 2.53,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    },
+    {
+     "features": [
+      "eq.near_equity_contract",
+      "ir.near_ir_swap",
+      "super:energy"
+     ],
+     "derivation_support": 3,
+     "derivation_confidence": 1.0,
+     "lift": 2.53,
+     "price": {
+      "firings": 1,
+      "precision": 0.0,
+      "recall_share": 0.0
+     },
+     "survives": false
+    }
+   ],
+   "extended_tree_paths": []
+  }
+ },
+ "walls_s": {
+  "A-cp": 4.6,
+  "B-cp": 0.5
+ }
+}
