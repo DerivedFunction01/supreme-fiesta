@@ -63,6 +63,29 @@ bodies/<accession>.txt beside the script (the enlarged panel's form
 until its bodies join the store); a row whose body is not held is
 reported not_held, never skipped silently.
 
+Iteration 3 (the third fire's measured mechanism — carrying-block
+location failing on low-activity table forms, four named cells):
+three further location forms, each consulted only where the earlier
+forms left A1 unread, so no readable cell's provenance moves.
+(1) The joined-header effects table: a FAS 161 effects table whose
+header phrases split across linearized lines ("Amount of Gain or /
+(Loss) Recognized / in Other / Comprehensive Loss") and whose
+lead-in carries words between "effect of" and "derivative" — the
+header groups and year cycle read from the joined header window,
+duplicated groups (two reclassification columns) preserved in
+order. (2) Layout R, the AOCI components/rollforward table:
+component columns (a derivatives column among them) crossed with
+movement rows, year sections delimited by Balance-at rows; A1/A2
+read from the class column's reclassification/amortisation and
+recognition rows in the anchor year's section. (3) Layout P, the
+prose-carried legs: sentences in the derivatives note stating the
+anchor period's amount recognized in OCI and the amount
+reclassified into earnings for the class's cash-flow-hedge
+programme, each amount bound to the anchor period in its own
+sentence; consulted only for a single-class programme. A filing
+that states no separated movements in any form (Home Depot FY2013)
+stays unreadable — by disclosure, not by location failure.
+
 Venue form: staged copies beside the script win over repo paths.
 Run venue-side only (caller derivative-user:lane-08).
 """
@@ -245,6 +268,16 @@ def segment_rows(lines: list[str], has_classification: bool = False) -> list[dic
             if (has_classification and cur is not None and cur["raw"]
                     and not cur["texts"]):
                 cur["texts"].append(s)
+            elif (cur is not None and not cur["raw"] and not cur["texts"]
+                    and len(cur["label"]) < 60
+                    and not BALANCE_ROW.search(cur["label"])
+                    and not BALANCE_ROW.search(s)):
+                # A wrapped row label: a label line with no cells yet
+                # continues the current row's label rather than
+                # starting a cell-less row of its own. A Balance-at
+                # line always starts its own row — merged into a
+                # caption stack it would truncate past recognition.
+                cur["label"] = (cur["label"] + " " + s)[:160]
             else:
                 if cur:
                     out.append(cur)
@@ -363,6 +396,268 @@ def find_effects_table(lines: list[str], fy: int) -> dict | None:
     return candidates[0]
 
 
+EFFECTS_LEAD_LOOSE = re.compile(r"effect of\b.{0,60}?derivative", re.I)
+JOIN_RECOG = re.compile(r"recognized in (oci|aoci|other comprehensive)", re.I)
+JOIN_RECLASS = re.compile(
+    r"reclassified from (accumulated other comprehensive|aoci)", re.I)
+JOIN_INCOME = re.compile(
+    r"recognized in (income|interest expense|earnings)", re.I)
+
+
+def find_effects_table_joined(lines: list[str], fy: int) -> dict | None:
+    """Iteration 3, form 1 — the joined-header effects table. The
+    header phrases split across linearized lines and the lead-in may
+    carry words between "effect of" and "derivative", so the
+    per-line header search never anchors. Groups read from the
+    joined header window in completion order, duplicated
+    reclassification groups preserved; the year cycle and the rows
+    read as in the per-line form."""
+    anchors = [i for i, ln in enumerate(lines) if EFFECTS_LEAD_LOOSE.search(ln)]
+    for i in range(max(0, len(lines) - 10)):
+        w = " ".join(s.strip() for s in lines[i:i + 10])
+        if JOIN_RECOG.search(w) and JOIN_RECLASS.search(w):
+            anchors.append(i)
+    for start in anchors:
+        span = lines[start:start + 400]
+        if not is_table_span(span):
+            continue
+        # Header zone: walk lines, accumulating joined text; a group
+        # completes at the line where its phrase first matches.
+        groups: list[str] = []
+        buf = ""
+        h = 0
+        while h < min(90, len(span)):
+            buf += " " + span[h].strip()
+            for name, rx in (("recognized", JOIN_RECOG),
+                             ("reclassified", JOIN_RECLASS),
+                             ("income", JOIN_INCOME)):
+                if rx.search(buf) and (name != "recognized"
+                                       or "recognized" not in groups):
+                    # The buffer clears on any completion, so a
+                    # repeated group (a second reclassification
+                    # column) must re-accumulate its full phrase
+                    # before it records again.
+                    groups.append(name)
+                    buf = ""
+            h += 1
+            if ("recognized" in groups and "reclassified" in groups
+                    and h < len(span)
+                    and BARE_YEAR.match(span[h].strip().replace("$", ""))):
+                break
+        if "recognized" not in groups or "reclassified" not in groups:
+            continue
+        # Year run: bare year lines after the header phrases (blank
+        # lines ride between them in the linearized form and do not
+        # break the run); the cycle length is the first repetition
+        # of the first year.
+        years: list[int] = []
+        y = h
+        while y < len(span):
+            s = span[y].strip()
+            if not s:
+                y += 1
+                continue
+            if BARE_YEAR.match(s.replace("$", "").strip()):
+                years.append(int(YEAR.search(s).group(0)))
+                y += 1
+            elif years:
+                break
+            else:
+                y += 1
+        if not years:
+            continue
+        n = len(years)
+        for k in range(1, len(years)):
+            if years[k] == years[0]:
+                n = k
+                break
+        body = span[y:]
+        for k, ln in enumerate(body):
+            if len(ln) > 220:
+                body = body[:k]
+                break
+        rows = segment_effects_rows(body)
+        if not rows:
+            continue
+        return {"start": start, "groups": groups, "n_years": n,
+                "years": years[:n], "rows": rows,
+                "form": "joined-header effects table"}
+    return None
+
+
+AOCI_CAPTION = re.compile(
+    r"(components|changes) (in|of) accumulated other comprehensive", re.I)
+BALANCE_ROW = re.compile(r"balance (at|as of)\b", re.I)
+UNIT_LINE = re.compile(r"^\(in (thousands|millions|billions)", re.I)
+RECLASS_ROW = re.compile(r"reclassif|amorti[sz]", re.I)
+RECOG_ROW = re.compile(r"unrealized|realized gain|arising during", re.I)
+
+
+def find_rollforward(lines: list[str], cls: str, fy: int) -> dict | None:
+    """Iteration 3, form 2 — Layout R: the AOCI components table.
+    Component columns crossed with movement rows; year sections are
+    delimited by Balance-at rows and the anchor section closes at
+    the Balance row dated in the anchor fiscal year. A1/A2 read from
+    the derivatives column's reclassification/amortisation and
+    recognition rows in that section. The column serves a class
+    when the caption zone or the column's own header names that
+    class's instruments and no other class's."""
+    for i, ln in enumerate(lines):
+        if not AOCI_CAPTION.search(ln):
+            continue
+        span = lines[i:i + 600]
+        if not is_table_span(span):
+            continue
+        rows = segment_rows(span)
+        bal = [k for k, r in enumerate(rows) if BALANCE_ROW.search(r["label"])]
+        if len(bal) < 2:
+            continue
+        # Header zone: every non-cell line before the first balance
+        # row's label. Column names are the last run of short labels
+        # after the last unit line; the derivatives entry names the
+        # column.
+        first_bal_line = next(
+            j for j, ln2 in enumerate(span) if BALANCE_ROW.search(ln2))
+        raw_header = [ln2.strip() for ln2 in span[:first_bal_line]
+                      if ln2.strip() and not is_cell_line(ln2)]
+        runs: list[list[str]] = [[]]
+        for s in raw_header:
+            if UNIT_LINE.match(s) or len(s) > 60:
+                runs.append([])
+            else:
+                runs[-1].append(s)
+        runs = [r for r in runs if len(r) >= 3]
+        if not runs:
+            continue
+        cols = runs[-1]
+        col_idx = next((k for k, c in enumerate(cols)
+                        if re.search(r"derivative|instrument|hedg", c, re.I)),
+                       None)
+        if col_idx is None or len(rows[bal[0]]["cells"]) != len(cols):
+            continue
+        # Class attribution: the caption prose — the header lines
+        # before the column stack begins (a stack line is a short
+        # fragment with no sentence punctuation) — names the
+        # instruments behind the derivatives column. The stack
+        # itself names the other component columns (a Foreign
+        # Currency Translation column is not an fx hedge class).
+        prose_lines = []
+        for s in raw_header:
+            if len(s.split()) <= 3 and "." not in s and s[:1].isupper():
+                break
+            prose_lines.append(s)
+        named = row_classes(" ".join(prose_lines))
+        if named and named != {cls}:
+            continue
+        if not named:
+            continue
+        # Sections: movements between balance rows; the anchor
+        # section closes at the balance row dated fy.
+        section: list[dict] | None = None
+        cur: list[dict] = []
+        for k, r in enumerate(rows):
+            if BALANCE_ROW.search(r["label"]):
+                m = YEAR.search(r["label"])
+                if m and int(m.group(0)) == fy and cur:
+                    section = cur
+                    break
+                cur = []
+            else:
+                cur.append(r)
+        if section is None:
+            continue
+        a1 = a2 = None
+        loc = {}
+        for r in section:
+            cells = [c for c in r["cells"] if not BARE_YEAR.match(c)]
+            if len(cells) <= col_idx:
+                continue
+            cell = cells[col_idx]
+            if RECLASS_ROW.search(r["label"]):
+                if is_nonzero(cell):
+                    a1 = True
+                    loc["A1"] = f"rollforward :: {r['label'][:80]} = {cell}"
+                elif a1 is None:
+                    a1 = False
+                    loc["A1_zero"] = f"rollforward :: {r['label'][:80]} = {cell}"
+            elif RECOG_ROW.search(r["label"]):
+                if is_nonzero(cell):
+                    a2 = False
+                    loc["A2_fail"] = f"rollforward :: {r['label'][:80]} = {cell}"
+                elif a2 is None:
+                    a2 = True
+                    loc["A2"] = f"rollforward :: {r['label'][:80]} = {cell}"
+        if a1 is None:
+            continue
+        if a2 is None:
+            a2 = True
+            loc["A2"] = "no recognition row in the rollforward section"
+        loc["table"] = f"AOCI components table at line {i}; column {cols[col_idx]!r} of {cols}"
+        return {"A1": a1, "A2": a2, "loc": loc}
+    return None
+
+
+PROSE_AMOUNT = re.compile(r"\$\s?([\d,]+(?:\.\d+)?)\s*(million|billion|thousand)?", re.I)
+PROSE_PERIOD = re.compile(
+    r"(for|during) the (twelve[- ]month period|year|fiscal year|period) ended[^.]{0,50}?"
+    r"\b(19|20)\d{2}\b|(for|during) (the )?(year|fiscal year) (19|20)\d{2}\b", re.I)
+
+
+def _prose_leg(sentences: list[str], kind: str, fy: int) -> tuple[bool, str] | None:
+    """One prose leg: a sentence stating the anchor period's amount
+    for the movement — recognition in OCI, or reclassification into
+    earnings — with the period bound in the sentence itself."""
+    for s in sentences:
+        pm = PROSE_PERIOD.search(s)
+        if not pm or str(fy) not in s:
+            continue
+        if kind == "recognized":
+            if not re.search(r"recognized in (other comprehensive|aoci|"
+                             r"accumulated other comprehensive)", s, re.I):
+                continue
+        else:
+            if not re.search(r"reclassif\w* (from|into|to)", s, re.I):
+                continue
+        if not re.search(r"cash flow hedge|derivative", s, re.I):
+            continue
+        am = PROSE_AMOUNT.search(s)
+        if not am:
+            continue
+        val = float(am.group(1).replace(",", ""))
+        return (val != 0.0, f"{s.strip()[:160]} :: ${am.group(1)}{am.group(2) or ''}")
+    return None
+
+
+def find_prose_legs(lines: list[str], cls: str, fy: int) -> dict | None:
+    """Iteration 3, form 3 — Layout P: the prose-carried legs. Both
+    movements stated as sentences in the derivatives note, each
+    bound to the anchor period in its own sentence. Consulted only
+    for a single-class programme: the sentences' surrounding region
+    must name the class's instruments and no other class's hedge
+    programme."""
+    text = "\n".join(lines)
+    sentences = re.split(r"(?<=[.;])\s+", text.replace("\n", " "))
+    recog = _prose_leg(sentences, "recognized", fy)
+    reclass = _prose_leg(sentences, "reclassified", fy)
+    if recog is None or reclass is None:
+        return None
+    # Region guard: the filing's hedge-programme classes (the
+    # HEDGE_CLASS set over the whole body) name no class but this
+    # one, and the text around the two sentences names this class's
+    # instruments.
+    hedge_all = {c for c in CLASSES if HEDGE_CLASS[c].search(text)}
+    if hedge_all and hedge_all != {cls}:
+        return None
+    idx = text.find(reclass[1][:60])
+    region = text[max(0, idx - 3000):idx + 3000] if idx >= 0 else text
+    if cls not in row_classes(region):
+        return None
+    return {"A1": reclass[0], "A2": not recog[0],
+            "loc": {"A1" if reclass[0] else "A1_zero": f"prose :: {reclass[1]}",
+                    "A2" if not recog[0] else "A2_fail": f"prose :: {recog[1]}",
+                    "table": "prose-carried legs (Layout P)"}}
+
+
 def segment_effects_rows(lines: list[str]) -> list[dict]:
     """Segment an effects table: a row begins at a label naming a
     class (or a Total line); any other text line met inside a row is
@@ -425,8 +720,11 @@ def score_class(lines: list[str], cls: str, fy: int) -> dict:
     a4 = None
     text = "\n".join(lines)
 
-    # A1 / A2 — the effects table first (Layout E).
+    # A1 / A2 — the effects table first (Layout E), then its
+    # joined-header form (iteration 3, form 1).
     eff = find_effects_table(lines, fy)
+    if eff is None:
+        eff = find_effects_table_joined(lines, fy)
     if eff is not None:
         loc["table"] = f"effects table at line {eff['start']}; groups {eff['groups']}; years {eff['years']}"
         if eff["years"] and eff["years"][0] != fy:
@@ -487,6 +785,9 @@ def score_class(lines: list[str], cls: str, fy: int) -> dict:
         hedge_classes = {c for c in CLASSES if HEDGE_CLASS[c].search(text)}
         if hedge_classes == {cls}:
             for ln in lines:
+                if len(ln) > 400:
+                    continue  # a row is a short line; a document-length
+                    # line is unlinearized text, never a CI row
                 cells = [c for c in amounts(ln) if not BARE_YEAR.match(c)]
                 if not cells:
                     continue
@@ -499,6 +800,21 @@ def score_class(lines: list[str], cls: str, fy: int) -> dict:
     if a1 and a2 is None:
         a2 = True  # no recognition row stands where A1's row stands
         loc["A2"] = "no recognition row in the carrying block"
+
+    # A1 / A2 — Layout R (the AOCI components table) and Layout P
+    # (the prose-carried legs), iteration 3 forms 2 and 3, only
+    # where no effects table of either form stands and the earlier
+    # fallbacks left the legs unread.
+    if a1 is None and eff is None:
+        rf = find_rollforward(lines, cls, fy)
+        if rf is not None:
+            a1, a2 = rf["A1"], rf["A2"]
+            loc.update(rf["loc"])
+    if a1 is None and eff is None:
+        pl = find_prose_legs(lines, cls, fy)
+        if pl is not None:
+            a1, a2 = pl["A1"], pl["A2"]
+            loc.update(pl["loc"])
 
     # A3 — fair-value / location blocks under the table-form test.
     # Row labels are short; a long label is a prose sentence the
