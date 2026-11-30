@@ -659,6 +659,21 @@ WITHDRAWN_NONUSE = {
     "gen.nu_nil_respectively_first", "gen.nu_zero_respectively_first",
     "gen.nu_zero_previous",
     "gen.nu_not_significant", "gen.nu_significant_outstanding",
+    "gen.tail_special_other", "gen.tail_special_other_near",
 }
 # Composition leg only, not a standalone population (same ruling):
 COMPOSITION_ONLY_NONUSE = {"gen.nu_no_outstanding", "gen.nu_none_outstanding", "gen.nu_none_contracts"}
+
+# Unanchored component legs under the owner's anchor rule (SPEC section 7,
+# retroactive form, 2026-11-30): these leaves carry no derivative or
+# hedging anchor and measure nothing standalone; they live only as
+# component legs of anchored compositions (the disambiguation attribute
+# legs, the prefixed phrases' verb leg, the crypto mention vocabularies
+# under the crypto price's ruling). Their counts stand as corpus
+# measures. Audit of record: lane 02's full-list audit against lane 11's
+# census (pricing/nonuse-near-smoke.md), 478 leaves.
+UNANCHORED_COMPOSITION = {
+    "gen.entered_into", "gen.fair_value", "gen.counterparty",
+    "gen.oci", "gen.outstanding",
+    "crypto.blockchain", "crypto.distributed_ledger", "crypto.digital_tokens",
+}
