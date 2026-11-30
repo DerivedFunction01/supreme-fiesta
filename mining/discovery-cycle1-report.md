@@ -62,3 +62,20 @@ priced to the coordinator with this unmarking.
 phrases anchor):** the pair re-tests at 0 anchored under
 the widened set (its leaves are bare grams; none carries a
 risk class phrase). The unmarking stands entire.
+
+## Anchored re-issue form (owner rules, 2026-11-30)
+
+The struck pair re-issues under two owner rules. Anchor
+rule: a candidate term counts only compounded with its
+class anchor. Phrase-first refinement: the compound's
+shape follows the specimen geometry measured over the
+prose corpus's token positions — where frame and
+instrument are contiguous in the specimens, the leaf is
+an exact PHRASE; a NEAR decomposition is authored only
+where the geometry shows interruption (lists,
+appositions), its width set from the interruption's
+measured size against the counted width set {6, 10, 15,
+20}. The pair is also ordered by held-out price within
+the phrase block (the cycle-2 follow-on). Candidates
+stage as context/population under the cascade-anchor
+rule, not as cascade candidates.
