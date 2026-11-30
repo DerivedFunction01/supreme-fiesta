@@ -103,41 +103,62 @@ def main():
         g["classes"].add(r["risk_class"])
     print(f"gold post-2001 accessions: {len(gold)}", flush=True)
 
-    chosen = {}   # accession_norm -> record
-    source_of = {}
+    chosen = {}   # accession_norm -> [(case, blob, store), ...]
     for store in args.stores:
         name = Path(store).name
         n_new = 0
         for acc, case, blob in read_store(store):
-            if acc in gold and acc not in chosen:
-                chosen[acc] = (case, blob)
-                source_of[acc] = name
-                n_new += 1
-        print(f"store {name}: +{n_new} (total {len(chosen)})", flush=True)
+            if acc in gold:
+                lst = chosen.setdefault(acc, [])
+                if all(c["body_sha256"] != case["body_sha256"]
+                       for c, _, _ in lst):
+                    lst.append((case, blob, name))
+                    n_new += 1
+        print(f"store {name}: +{n_new} docs (total "
+              f"{sum(len(v) for v in chosen.values())})", flush=True)
 
-    # verify + screen
+    # verify + screen — per DOCUMENT, not per accession: an
+    # accession's set may hold exhibits (EX-13) whose heads
+    # carry no filing marker while the primary body passes.
+    # Selection among passing documents: primary-type head
+    # (<TYPE>10-K / 20-F in the SGML header) first, then the
+    # largest body.
     kept, excluded = {}, []
-    for acc, (case, blob) in chosen.items():
-        try:
-            raw = DCTX.decompress(blob, max_output_size=64 * 1024 * 1024)
-        except Exception as e:
-            excluded.append((acc, f"decompress failed: {e}"))
+    source_of = {}
+    for acc, docs in chosen.items():
+        passing, reasons = [], []
+        for case, blob, name in docs:
+            try:
+                raw = DCTX.decompress(blob,
+                                      max_output_size=64 * 1024 * 1024)
+            except Exception as e:
+                reasons.append(f"decompress failed: {e}")
+                continue
+            if hashlib.sha256(raw).hexdigest() != case["body_sha256"]:
+                reasons.append("sha mismatch")
+                continue
+            if len(raw) != int(case["byte_size"]):
+                reasons.append("byte_size mismatch")
+                continue
+            if len(raw) < SHELL_FLOOR:
+                reasons.append(
+                    f"shell screen: {len(raw)} bytes < floor")
+                continue
+            head = raw[:6000].lower()
+            if not (b"united states" in head or b"form 10" in head
+                    or b"form 20-f" in head
+                    or b"securities and exchange" in head):
+                reasons.append("shell screen: no filing marker in head")
+                continue
+            primary = (b"<type>10-k" in head or b"<type>20-f" in head)
+            passing.append((primary, len(raw), case, blob, raw, name))
+        if not passing:
+            excluded.append((acc, reasons[0] if reasons else "no docs"))
             continue
-        if hashlib.sha256(raw).hexdigest() != case["body_sha256"]:
-            excluded.append((acc, "sha mismatch"))
-            continue
-        if len(raw) != int(case["byte_size"]):
-            excluded.append((acc, "byte_size mismatch"))
-            continue
-        if len(raw) < SHELL_FLOOR:
-            excluded.append((acc, f"shell screen: {len(raw)} bytes < floor"))
-            continue
-        head = raw[:6000].lower()
-        if not (b"united states" in head or b"form 10" in head
-                or b"form 20-f" in head or b"securities and exchange" in head):
-            excluded.append((acc, "shell screen: no filing marker in head"))
-            continue
+        passing.sort(key=lambda t: (t[0], t[1]), reverse=True)
+        _, _, case, blob, raw, name = passing[0]
         kept[acc] = (case, blob, raw)
+        source_of[acc] = name
     missing = sorted(set(gold) - set(kept) - {a for a, _ in excluded})
     print(f"kept {len(kept)} | excluded {len(excluded)} | missing "
           f"{len(missing)}", flush=True)
