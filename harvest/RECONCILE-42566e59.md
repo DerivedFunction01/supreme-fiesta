@@ -136,3 +136,30 @@ before the next).
   advancing — or in local form as slots free; they are not
   stacked concurrently on opal after this movement's c01
   evidence.
+
+## Supplement 3 — c04l …T143758Z ground state (gap-closure sweep A4 re-actuation, 2026-11-29 19:07 EST pass)
+
+Named finding, from the run record read direct at this seat:
+**the job tree never existed — nothing ended it.** The record
+(derivative-efts-hits-c04l-20261129T143758Z, target hp-envy)
+carries state "starting", launch_phase null, no root pid, no
+exit — it is the mint artifact of the pre-fix 14:37Z fire,
+written off in RECONCILE-e57cc173 (footprint verified absent
+then: no run dir, no out dir, no process) and carried written
+off in RECONCILE-3112975e item 3 and in this file's item 3. The
+sweep's sampler reads hp-envy idle with no live job tree,
+consistent with that verdict. Its last_evidence_at movement
+(22:32:38Z at this file's first read → 23:54:35Z at the sweep's)
+is the mint/sampler read stamp landing on a never-launched
+record at each reconcile pass — which is why evidence-advancing
+can never be this record's proof of life, and why the prior
+pass's expectation failed: the expectation priced a live run
+where the record holds a write-off. The only terminal path for
+this record is the runner seat's terminalize spine
+(mark_terminal on the record, as executed for the calm
+launch-loss set); it is requested by name in the account to the
+coordinator carrying this supplement. Lane 02 does not
+hand-edit run records: the record is the runner's, and a
+lane-written terminal state would falsify the record of record.
+The c04l range itself stands complete under …T193016Z; no
+harvest work rides this record.
