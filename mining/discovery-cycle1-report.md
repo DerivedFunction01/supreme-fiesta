@@ -96,3 +96,13 @@ templates carry the lock. The lock's literal EFTS
 realization (per-year enumerated variants vs a
 bare-token proximity leg) is settled and priced at lane
 02's seat.
+
+Amendment (owner, 2026-11-30): the lock slot is a
+present-usage anchor in either kind — the year in the
+assertion's date position, OR a present-usage word
+(now, currently, presently, and their kin). The locked
+shape is "[present-usage anchor] ... [contiguous
+construction]" in either lock kind; the gap measurement
+covers the present-usage words' distance distribution
+alongside the year's. A template issued with neither
+lock issues as a population leaf.
