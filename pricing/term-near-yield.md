@@ -195,6 +195,23 @@ The single adjacent-dominant pair (ir unwind, 1 of 1) is
 specimen-scale and founds nothing. **No leaf of this seat's is
 re-expressed; all NEAR forms stand as authored.**
 
+## Present-usage lock rule applied (owner, 2026-11-30)
+
+A good contiguous phrase is locked in by a present-usage anchor
+(the filing's own year in the assertion's date position, or a
+present-usage word — now, currently, presently, and kin); a
+phrase candidate without its lock is a population leaf, not the
+locked form. Applied at this seat: **no phrase candidate is
+staged by this seat in either form** — the termination family's
+candidates are NEAR pairs (its constructions measured
+interruption-dominant under the phrase-first rule) and its one
+phrase leaf was struck under the anchor rule. The lock stands as
+a staging requirement on any future phrase candidate in this
+seat's tranches: it stages only with its lock slot named, in the
+EFTS realization lane 02 settles and the slot form lane 03's
+templates carry; an unlocked phrase candidate stages as
+population, never as the locked form.
+
 ## Tranche 2 (pricing/term-near-tranche2.md) — counts pending
 
 Staged at lane 02 as derivative-efts-counts-termnt2; fires on the
