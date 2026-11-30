@@ -8,7 +8,12 @@ fas133 54/197, fas161 40/161, offsetting 36/57, asu 40/69.
 Missing: 643 accessions, named in
 `mining/prose-coverage.json` (pre2001 329, fas133 143,
 fas161 121, asu 29, offsetting 21) — routed to lane 02's
-capture route. Corpus: 12.3M tokens, vocabulary 50,328,
+capture route. **Correction (lane 13, 2026-11-30): one of
+the 643 is already held** — 1007019 FY2012 stands in the
+missing list under an empty accession; the store carries
+its original 10-K under accession 0001354488-13-000337
+and the key stands read in the register. Coverage counts
+it held from here: **247 of 889**, missing 642. Corpus: 12.3M tokens, vocabulary 50,328,
 sha256 e7b7cf1e…; tokenization is the normalized +
 light-inflection form of record.
 
