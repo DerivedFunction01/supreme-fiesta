@@ -15,7 +15,7 @@ The rule: a grammatically zero-distance construction — frame and instrument co
 
 - "capped call" (tranche 2 leaf) is the zero-distance core of tranche 1 #8 (capped NEAR call @10).
 - "call spread" (tranche 2 leaf) is the zero-distance core of tranche 1 #9 (call NEAR spread @10).
-- "accelerated share repurchase" (tranche 2 leaf `asr`) is the ASR family's zero-distance form. Named interaction: the anchor audit read the leaf as unanchored strictly by token, while phrase-first makes the instrument's proper-name phrase the family's primary form — the two rules' junction on proper-name phrases is named here for disposition at the register seat rather than resolved at this seat; the leaf's count stands as a raw population until then.
+- "accelerated share repurchase" (tranche 2 leaf `asr`) is the ASR family's zero-distance form. **Junction dispositioned (lane 13, 2026-11-30)**: a proper-name phrase that names a derivative instrument or structure entire anchors as an instrument noun — "accelerated share repurchase" is the ASR structure's name, one instrument noun in phrase form, so the leaf stands as an **anchored phrase leaf** and its count is a population for the ASR family; the anchor audit's token-strict reading is superseded for proper-name phrases entire. Cascade candidacy stays a separate test, unchanged: the phrase finds the structure's name, and executed-vs-mentioned ASRs separate at read under the R-B2/R-D6 gates.
 
 ## NEAR forms that stay NEAR (interrupted constructions, width pricing the interruption)
 
