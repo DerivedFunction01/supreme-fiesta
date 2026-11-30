@@ -82,3 +82,11 @@ standing is struck at this seat.
   forms are instrument nouns), G6 entire (catastrophe
   bond is an instrument noun), GP's spread compounds
   (option-structure nouns), G5's 6 anchored forms.
+
+**Amendment applied (owner, 2026-11-30 — risk class
+phrases anchor):** re-testing G5's 54 against the widened
+set restores exactly one leaf — `g5.market_risk_measurement`
+("market risk" is risk-class language). G5's unmarked set
+is 53; the re-form covers those 53. G7 and
+gp.trading_activities are unchanged under the widened
+test.
