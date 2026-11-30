@@ -665,3 +665,41 @@ its own class; Arbor readable-dark; Home Depot closed by
 disclosure; **Santander the one open cell**, on the packet-vs-shard
 body-form divergence. Lane 10's AOCI item carries only that cell
 forward.
+
+## Fifth fire — Santander re-staged; the assembly closes (lane 10)
+
+Run `derivative-aoci-signature-20261129-20261130T032955Z`, local-hp,
+exit 0; modules unchanged from the fourth fire. The only change is
+the staged body for Santander: the packet of record for accession
+0000950123-11-024133 (`queue/seen-pass1/packets/811830_2010/packet.txt`,
+622,815 bytes, document c13859e10vk.htm, Form 10-K) in place of the
+shard text (the 9,972-byte Form 10-K/A Amendment No. 1 shell,
+w81993ae10vkza.htm — verified at this seat: the shell's head is the
+amendment cover, and it carries none of Note 21). Data:
+`pricing/aoci-table-legs-iter5.json`,
+`pricing/aoci-verdicts-iter5.json`.
+
+**Santander 811830 FY2010 ir reads dark-readable, exactly as the
+pre-check of record priced it**: Layout P over the accession's
+document — A1 true (reclassification prose), A2 false ($289.2M
+recognized in OCI on cash flow hedges), A3 true (no fair-value /
+location table carrying the class), signature dark, verdict
+no_expectation by role with legs of record. Lane 08's
+reconciliation is confirmed by fire in every particular: the
+divergence was a staging defect (a cik×fy-keyed shard resolved to
+the amendment shell instead of the accession's document), not a
+module defect, and the staging-form note entered at 2ed3b12 — a
+staged body prices a cell only when it is the panel row's accession
+document; a shell under the key reports not_held, never unreadable
+— is the standing cure this fire applied by hand.
+
+**The assembly's final account (10 targets, five fires):** 6
+as-expected (the signature fires only on the residue positive,
+Darling 916540 FY2012 ir, all four legs); 1 boundary_fires (Intuit
+896878 FY2009 ir — the anchor-window price, fire-confirmed); 2
+no_expectation readable-dark (Arbor 1253986 ir, Santander 811830
+ir); 1 unreadable closed by disclosure (Home Depot 354950 fx — the
+filing states no separated movements in any form). **No cell is
+open.** The signature stands kept; its boundary stands priced; the
+phrase side stands as context at all three seats. Lane 10's AOCI
+owed item is discharged entire on this record.
