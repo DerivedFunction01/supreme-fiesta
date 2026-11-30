@@ -130,9 +130,15 @@ for (cik, fy), f in sorted(filings.items()):
 
 # --- agreement tiers (owner refinement, 2026-11-29) ---------------------------
 # Four readings per cell: panel (oracle derivatives_data.csv; fx/ir/cp flags
-# only, and only where the panel carries the key), tree/ML (no per-cell tree
-# reading exists anywhere yet — the register's own tree_reading column reads
-# 'not run' on every row — so the tier runs on the available instruments and
+# only, and only where the panel carries the key), tree (the QUERY-TREE-PLAN
+# boolean tree — set algebra over the stored hit sets, tier + pass that
+# decided, per CORE.md; no learned model inside it: the classical ML of the
+# owner's specs — TF-IDF n-grams with KMeans / L1 logistic / complement
+# Naive Bayes / depth-<=4 decision trees / PU bagging — feeds its leaves and
+# is a separate thing, and the decision stage is a separate instrument
+# again, not a reading of this tier. No per-cell tree reading exists
+# anywhere yet — the register's own tree_reading column reads 'not run' on
+# every row — so the tier runs on the available instruments and
 # tree concurrence binds only where a reading exists), hits basis (the
 # candidate mass behind the stage: POSITIVE iff n_spans > 0), and the stage.
 # Tier O: every available instrument concurs and at least one second
