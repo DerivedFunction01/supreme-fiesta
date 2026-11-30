@@ -120,6 +120,15 @@ PANEL = [
     # instruments in AOCI; $34.3M on terminated fair-value instruments
     # in other liabilities).
     {"cik": "811830", "fiscal_year": 2010, "accession": "0000950123-11-024133", "class": "ir", "role": "panel_mixed"},
+    # Intuit FY2009 (restock round 3 deposit; recorded at lane 13's
+    # entry as the joint pass's boundary specimen): the pure residue
+    # signature on a case closed two years before the anchor — swaps
+    # settled March 2007, the AOCI derivative column's only FY2009
+    # movement $42K of amortisation, zero recognition, no current
+    # table row; the register read is INACTIVE. The signature fires
+    # here by its letters; the specimen prices the anchor window as
+    # the discriminator the signature itself does not carry.
+    {"cik": "896878", "fiscal_year": 2009, "accession": "0000950123-09-043307", "class": "ir", "role": "panel_boundary"},
 ]
 
 # Class vocabulary for row labels in AOCI / effects blocks.
