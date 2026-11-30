@@ -642,3 +642,22 @@ LEAVES += [
     {"id": "gen.nu_not_significant", "class": "gen", "kind": "near", "query": "not NEAR(4) significant", "source": "lane11-near-t5", "role": "evidence"},
     {"id": "gen.nu_significant_outstanding", "class": "gen", "kind": "near", "query": "significant NEAR(10) outstanding", "source": "lane11-near-t5", "role": "evidence"},
 ]
+
+# Withdrawn as standalone nonuse evidence leaves (owner ruling; record
+# pricing/nonuse-near-smoke.md at ea962992, via lane 11): a NEAR pair with no
+# derivative or hedging operand cannot find derivative usage or non-usage.
+# Their merged counts stand as corpus measures; their hit sets do not enter
+# the nonuse scoring population (stage-side composition only, at lane 13).
+# Do not re-fire these as family leaves in later batteries.
+WITHDRAWN_NONUSE = {
+    "fx.nu_date_used", "fx.nu_date_entered", "gen.nu_deferred_gains",
+    "gen.nu_zero_outstanding", "gen.nu_nil_outstanding",
+    "gen.nu_material_outstanding", "gen.nu_not_material",
+    "gen.nu_nil_nil", "gen.nu_zero_zero",
+    "gen.nu_nil_respectively_last", "gen.nu_zero_respectively_last",
+    "gen.nu_nil_respectively_first", "gen.nu_zero_respectively_first",
+    "gen.nu_zero_previous",
+    "gen.nu_not_significant", "gen.nu_significant_outstanding",
+}
+# Composition leg only, not a standalone population (same ruling):
+COMPOSITION_ONLY_NONUSE = {"gen.nu_no_outstanding"}
