@@ -55,7 +55,7 @@ When this lane's primary work waits on a named input (the standing case: the FAS
 
 ## Owed items (checkable; each names its discharging record)
 
-- **Pass 3 open legs** — the EFTS participation leaf runs (input 9, second half) price against lane 02's counts store when the CR-leaf fanout lands; lane 03's enumerated credit/basket bodies at its pass-2 account edition price at lane 03's seat, divergences named in the next pass report. The register-basis leg is discharged by `pricing/cr-pass3.md` (committed); these two legs are what remains of the pass.
+- **Pass 3 open legs** — the EFTS participation leaf runs (input 9, second half) price against lane 02's counts store when the CR-leaf fanout lands; that leg is what remains of the pass. The register-basis leg is discharged by `pricing/cr-pass3.md` (committed); the pass-2-edition joint leg is discharged in that report's addendum (settled at `mining/suffix-account2.json`; identity verified cell-for-cell at this seat, the one B-fx NEAR divergence named there).
 - **Convergence candidates priced** — the first look's inventory → lane gaps (reference obligations, the full credit-linked noun set, recovery rates, credit slope/curve/tranche) priced as pass-3 candidates, entering loose. Discharged by: their prices or named deferrals in `pricing/cr-pass3.md`.
 - **Hourly look intake worked** — each gap from lane 02's scripted diff taken up as a lane item and a lane 13 growth-queue entry. Discharged by: the disposition lines in the next pass report's reconciliation line.
 - **Conflict routing** — any future leaf-only false-fire shape against a register row named to lane 13's conflict queue with both readings. Discharged by: the queue entry in lane 13's records and its resolution priced into the next pass report.
