@@ -17,6 +17,12 @@ Pointer-only: commission, rules, scoping, records of record, and owed items in c
 - **Conflicts route, never adjust:** a table-era shape that contradicts a register reading is a conflict specimen for lane 13's queue (chat fb799af6-69d8-4d6a-a2cf-2be35d55f7ab), named with both readings; disagreements with the class lanes enter the register the same way.
 - **Convergence cadence:** the look against the scoped module set below is hourly and scripted (lane 02's diff, `harvest/acct_cik_diff.py`); a gap becomes an item for this lane and an entry in lane 13's growth queues — worked, not merely reported. Each pass report carries a reconciliation line.
 
+## Structured stop lines (coordinator standing form, 2026-11-30)
+
+Every stop at this seat — a flag, a block, a wait of any kind — posts in this record in the structured stop-line form (reason from the attention enumeration, since stamp, ref where the row requires one) and is named to the coordinator; a stop carried only in chat prose is a defect of this seat. Flag-based waits reroute-and-continue (flagged content dropped, job authored fresh, work continues in the same movement) and are never carried as owner items.
+
+**Current position (2026-11-30): no stop stands at this seat.** No flag, block, or owner wait is open. The table-vocabulary pass 1 fire is dispatched to the runner successor seat under the coordinator's route naming — a run in flight, not a wait. The remaining owed items below (LIBOR-transition set, QUERY-TREE-PLAN fallback) are agent-clearable work in this seat's hands, in the waiting tree's order.
+
 ## Waiting decision tree (owner, 2026-11-29; SPEC §7)
 
 When this lane's primary work waits on a named input, the wait fills with gold work in this order:
