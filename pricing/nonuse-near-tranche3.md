@@ -137,6 +137,14 @@ run's final progress record). Counts (10-K / 10-Q / EX-13):
   geometry note.
 - EX-13 is zero on all 13 leaves, as in tranches 2 and 4.
 
+*Retroactive anchor rule (SPEC §7, owner 2026-11-30): of this
+tranche's 13 leaves, the six unanchored ones (the adjacent pairs
+and the four zero/nil × respectively pairs) stand unmarked by
+the correction at ea962992 — their counts are corpus measures
+and their hit sets are excluded from the nonuse scoring
+population. The tranche's discharge stands on its seven anchored
+leaves (the notional and swaps pairs, respectively_notional).*
+
 ## Yield
 
 Reported per tranche as lane 02's two-condition return lands
