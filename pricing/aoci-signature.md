@@ -631,13 +631,27 @@ surface, with no phrase form distinguishing its sides. **Santander
 811830 ir (panel_mixed)** is phrase-dark entire — zero stem
 windows, zero AOCI phrase hits on the staged body: the filing's
 ir story does not surface in the pooled stem frame at all.
-**Intuit 896878 ir (panel_boundary)** carries thin phrase mass
+**Correction (fourth fire, lane 08's reconciliation at 2ed3b12):**
+the staged body both sides read for Santander was the shard's
+10-K/A amendment shell (9,972 bytes, document w81993ae10vkza.htm),
+not the accession's 10-K (document c13859e10vk.htm) — so the
+phrase-dark reading above prices the shell, not the filing, and
+is void for the cell. The phrase side fell to the same keying
+defect its own document-grain rule names: a body taken by
+cik×fy key instead of by the accession's named document. The
+cell's phrase reading is owed on the accession-verified body at
+lane 10's single-cell re-fire, under lane 08's staging-form cure
+(the staged text's accession/form verified against the row before
+the fire). **Intuit 896878 ir (panel_boundary)** carries thin phrase mass
 (29 windows, A0 3 pure / 7 anchored, 0 reclass, 3 AOCI hits) —
 consistent with its boundary role, and lane 09 concurs in lane
 10's express note: the boundary price is not fire-confirmed from
 this side either; the phrase mass is too thin to confirm what the
 unreadable legs could not, and the boundary stands at
-register-read level only. The phrase side's residue from the
+register-read level only. *(Superseded on the record by the
+fourth fire: Intuit reads boundary_fires at fire level — the
+register-read-only position was this fire's, as pre-named; the
+thin phrase reading stands as the fire price's context.)* The phrase side's residue from the
 earlier fires is discharged by this fire: all three rows' phrase
 readings stand in the data of record. What remains open on the
 assembly is table-side only — the carrying-block location
