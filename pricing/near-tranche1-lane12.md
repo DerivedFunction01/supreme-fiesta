@@ -156,3 +156,23 @@ leaves (and the VaR legs as legs of the combination), whatever
 their counts. Every leaf record in both JSON files carries its
 literal EFTS query expression in its `query` field, per the
 companion rule.
+
+## Phrase-form test (owner rule, SPEC §7: phrase form first; NEAR is the list fallback)
+
+Applied to every live leaf (7 standing originals + 27 tranche-1r
+successors): a NEAR leaf whose construction is contiguous in its
+specimens re-expresses as an exact phrase leaf; NEAR is spent
+only on interrupted constructions, its width pricing the
+interruption. Result: **no live leaf re-expresses.** Every leaf
+in the fire set measures an interrupted construction — VaR
+statement fields separated by methodology text, apparatus tokens
+separated from their derivative anchors by sentence and list
+material (the instrument-list case the rule names), 7A table
+apparatus separated from "derivatives" by the table's own text.
+None encodes a zero-distance frame+instrument phrase; the
+successors were generated as anchor-pair re-forms, not as
+translations of a contiguous specimen phrase, and their widths
+(incl. NEAR2 on the VaR tight pair) price tight interruptions.
+The fire set at lane 02 is unchanged. Forward application:
+tranche 2 expresses any contiguous construction as a phrase leaf
+first, NEAR reserved for its interrupted variants.
