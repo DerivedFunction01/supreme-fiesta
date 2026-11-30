@@ -63,3 +63,5 @@ The rule: every EFTS term must anchor to a derivative or hedging term (instrumen
 - All other forms carry an anchor token (warrant / put / call / swap / forward — instrument nouns; derivative; equity — class term) and stand as priced.
 
 Body-side passes at this seat (pass 2, the collision census, the anchor set's gold prices, the warrant census, the verification reads) are out of the rule's scope — no EFTS legs — and stand.
+
+**Amendment applied (owner, 2026-11-30)**: the anchor set is widened — a risk class phrase anchors (the class's risk language: "equity risk", "commodity prices", and their kin across the five classes). Re-tested under the widened set, no outcome at this seat changes: neither unmarked form (#7, #12) carries a risk class phrase, the context forms (#15, #16) carry none ("stock appreciation" names appreciation rights, not the class's risk language), and tranche 2's five named leaves carry none. The unmarks and the 1R re-runs stand as recorded.
