@@ -124,3 +124,17 @@ contiguous or interrupted with the interruption named —
 before any counting. The template mining already
 commissioned continues; its output lands in this
 inventory form.
+
+## Levels ranking consequence (owner, 2026-11-30)
+
+The precision sets run as remove-and-recover levels:
+level 1 locks in what it passes, each later level works
+on the residue. A mined construction's value is the
+residue slice it would take — a construction that only
+re-finds what the early levels already lock in adds
+nothing, however frequent it is; a rarer construction
+that fires on the residue is a level candidate.
+Candidates returned in the annotated form state which
+residue they address (post-level-1 residue in the first
+instance). The recall track at this seat (corpus-side
+diversity material) stays marked recall, never a level.
