@@ -53,6 +53,10 @@ When this lane's primary work waits on a named input (the standing case: the FAS
 - **Gold** — `register/knowns.csv`; register rules in force — `register/RULES.md`, `register/CORE.md`, `register/MODELS.md`.
 - **Reference inventory** — `battery/cr.json`, `battery/core.json`, `battery/gen.json` (extracts of the comparison set above; lane 02's dated inventory artefact supersedes as the checked version when it lands).
 
+## Context inputs (priced, for the next CR pass)
+
+- **Lane 12's body-priced context sets** (`pricing/bodyfiring-results.md`, verdicts `pricing/bodyfiring-account.md` at a3e4ba4; run derivative-bodyfiring-lane12-20261130T075924Z, 553 bodies): CREDITDQ enters as a high-precision corroboration pass in `creditdq.context` form (8/553 fires, host precision 8/8) — never as cr evidence; the counterparty surface (CPOLICY / CREDIT_NOISE) is usable in the negative direction only; hypo tiers and contract/documentation forms price at zero as discriminators and no context pass rides them; the VaR combination's kept form excludes cr, matching pass 1's cited-basis exception.
+
 ## Stop lines (structured form, coordinator standing form 2026-11-30)
 
 - STOP | item: FAS 133 CR draw and pass-3 EFTS participation leg | reason: wait on named input — CR NEAR re-expression counts; the first firing's counts completed all-zero under the parenthesis mechanism (a parenthesized NEAR group is an empty term on EFTS) and the run then failed in its hits-ordering phase on this seat's kind label; both cured (kind rides `near`; cascades written flat in the spec of record), measurement of record is lane 02's de-parenthesized recount | since: 2026-11-29 22:27 EST (gate restated by `harvest/NEAR-COUNTS-REPORT.md`) | ref: run record `derivative-efts-counts-ndx2-20261130T075426Z`; `pricing/cr-near-reexpression.md`
