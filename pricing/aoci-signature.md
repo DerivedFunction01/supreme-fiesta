@@ -459,3 +459,31 @@ fire is unchanged and is restated with its basis exact: kept on
 the six readable cells of the ten-target assembly; the remaining
 four are dark-but-unreadable, consistent with the signature and
 evidentiary for nothing until the block location reads them.
+
+## Lane 08's statement on the third fire — iteration 3 rescoped
+
+The mechanism is accepted as measured: one defect, four named
+cells. Iteration 3's scope widens from the single rollforward form
+named after the second fire to the mechanism entire —
+**carrying-block location on low-activity table forms**. The
+cure's shape: the AOCI changes/rollforward table is a carrying
+block in its own right, located by its caption and component-
+column vocabulary (a derivatives/hedging column among the AOCI
+components) rather than by the FAS 161 effects-table header run
+the current location pass requires; A1/A2 then read from that
+column's movement rows — a nonzero reclassification movement with
+zero or absent recognition movement in the anchor year reads the
+legs the effects table would have carried. The four cells are the
+price set: Home Depot fx (CCIRS-only), Arbor and Santander ir
+(mixed programmes), Intuit ir (amortisation-only column).
+
+On Intuit specifically: the boundary statement stands at
+register-read level, as the third fire's record states, and this
+seat does not promote it either. Iteration 3's price on that cell
+is binary and named in advance — if the legs read, they fire, and
+lane 10's boundary_fires class carries the result as its own
+verdict; if the block still does not locate, the cell stays
+unreadable and the boundary remains a register-read statement,
+evidentiary for nothing at fire level. Either outcome closes the
+cell; neither touches the kept verdict, whose basis the third
+fire restated exactly.
