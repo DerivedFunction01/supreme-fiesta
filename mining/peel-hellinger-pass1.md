@@ -41,6 +41,17 @@ evaluator's constants is the register's act; the priced statement is
 that swapping forms at ε ≤ .20 silently raises the bar by roughly
 12 points of implied ε at the median survivor.
 
+Era scope (owner note via the coordinator, 2026-11-29): every price
+in this report is a single-era price — the seven bases are the
+pre-2001 panel, so both items were fit and priced inside one era
+(pre-2001), per class, never pooled across eras. The totals row in
+§1 pools across classes within that one era and is descriptive
+only; the priced form is the per-basis rows. Per-era adoption
+stands as the note states: post-2001 eras earn their own prices
+when their bases exist (the era leg measured post-2001 hit-matrix
+coverage at ~30%, so those re-prices ride the B-basis completion
+route, not this report).
+
 ## §2 — Hellinger split criterion (item 2a)
 
 Instrument: `mining/hellinger_trees.py`; run
