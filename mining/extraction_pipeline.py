@@ -43,6 +43,7 @@ from pathlib import Path
 import numpy as np
 
 import bakeoff_pass2 as bp
+import kmeans_extract as km
 from kmeans_extract import load_battery_phrases, run_basis
 
 FLOOR = 30
@@ -87,6 +88,9 @@ def census_activation(knowns_path, units):
 
 def pair_distance(windows, a_tok, b_toks):
     """Min distance from an a-token to a b-phrase start, within windows."""
+    if bp.INTERNED:
+        a_tok = km.encode_token(a_tok)
+        b_toks = km.encode_tokens(b_toks)
     best = None
     kb = len(b_toks)
     for win in windows:
@@ -269,9 +273,20 @@ SUBJECT_FORMS = {
 FILER_VOICE = ("we", "the_company")
 
 
+_SUBJECT_FORMS_ID = None
+
+
 def window_forms(window):
+    global _SUBJECT_FORMS_ID
+    pats_by_name = SUBJECT_FORMS
+    if bp.INTERNED:
+        if _SUBJECT_FORMS_ID is None:
+            _SUBJECT_FORMS_ID = {
+                name: [km.encode_tokens(p) for p in pats]
+                for name, pats in SUBJECT_FORMS.items()}
+        pats_by_name = _SUBJECT_FORMS_ID
     forms = set()
-    for name, pats in SUBJECT_FORMS.items():
+    for name, pats in pats_by_name.items():
         for pat in pats:
             k = len(pat)
             if any(tuple(window[i:i + k]) == pat
@@ -282,6 +297,8 @@ def window_forms(window):
 
 
 def phrase_fires_in(window, toks):
+    if bp.INTERNED:
+        toks = km.encode_tokens(toks)
     k = len(toks)
     return any(tuple(window[i:i + k]) == toks
                for i in range(len(window) - k + 1))
@@ -1025,7 +1042,7 @@ def main():
               flush=True)
 
     battery = load_battery_phrases(args.leaves_py)
-    units, _cache = bp.load_units(args.knowns, args.db_pre, keep_toks=True)
+    units, _cache = bp.load_units(args.knowns, args.db_pre, keep_toks=True, intern=True)
     bases = bp.make_bases(units)
 
     # Optimization hoists R1/R5/R3 shared artifacts: per-basis

@@ -230,6 +230,37 @@ def _amount_value(span: str) -> float | None:
     return v
 
 
+# Light inflection layer (owner direction, 2026-11-29): a
+# mining-side tokenization variant — plural/singular conflation
+# plus possessives, because noun plurals carry the fragmentation
+# mass. Named false-friend plurals are NOT conflated (futures is
+# a contract class, not the plural of the time word; forwards
+# likewise against forward-looking) — the exceptions are part of
+# the layer's definition and their would-be mass is counted in
+# the variant's price, not hidden. Full stemming (Porter-class)
+# prices as a variant leg against this layer, never as the base.
+# The layer lives in the tokenization only: mined candidates
+# carry their surface-variant sets, EFTS leaf forms enumerate
+# surface variants, firing stays literal.
+INFLECT_EXCEPTIONS = {"futures", "forwards", "series"}
+
+
+def inflect_light(tok: str) -> str:
+    if tok.endswith("'s"):
+        tok = tok[:-2]
+    elif tok.endswith("'"):
+        tok = tok[:-1]
+    if not tok.isalpha() or len(tok) <= 3 or tok in INFLECT_EXCEPTIONS:
+        return tok
+    if tok.endswith("ies"):
+        return tok[:-3] + "y"
+    if tok.endswith(("sses", "xes", "zes", "ches", "shes")):
+        return tok[:-2]
+    if tok.endswith("s") and not tok.endswith(("ss", "us", "is")):
+        return tok[:-1]
+    return tok
+
+
 def tokenize_normalized(text: str, fy: int) -> list[str]:
     """Years + non-zero amounts normalized; zero stays '0'."""
     def _sub(m):
