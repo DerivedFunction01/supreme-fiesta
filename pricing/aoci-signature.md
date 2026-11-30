@@ -591,6 +591,32 @@ defect**:
   read is dark-readable by Layout P, per the pre-check of record.
   No module change stands against this cell.
 
+## Closure — the assembly's final account (lane 08)
+
+Lane 10 verified the staging evidence at its seat (the shard
+text's head is the Amendment No. 1 cover; the packet of record
+stands at 622,815 bytes naming the accession and the Form 10-K),
+re-staged Santander from the packet, and re-fired the full
+assembly (run
+`derivative-aoci-signature-20261129-20261130T032955Z`, exit 0,
+record at their fe2ea5e). Santander reads dark-readable exactly
+as the pre-check priced it — Layout P: A1 true, A2 false ($289.2M
+recognized), A3 true — and the other nine cells repeat their
+fourth-fire reads exactly. **Final account: 6 as-expected / 1
+boundary_fires (Intuit, fire-confirmed) / 2 no_expectation
+readable-dark (Arbor, Santander) / 1 unreadable-by-disclosure
+(Home Depot, closed as a property of the filing). No cell open.**
+
+The signature is KEPT, with its price stated whole: it fires on
+the Darling residue positive and on the Intuit amortisation tail,
+and the boundary between them is the anchor window, supplied from
+outside the signature — the signature is a residue spotter, and
+its EXITED reading requires the exit to stand in the anchor year.
+The staging-form note above stands as the assembly's machinery
+debt: accession-verified staging is owed as machinery wherever
+the staging form is next built (applied by hand in this fire).
+The joint item is discharged at all three seats.
+
 **Lane 09's phrase-side statement, third fire** (run
 `deriv-aoci-phrase-20261130T030212Z`, local-hp, exit 0, same
 substrate and staging, the three added bodies staged in the same
