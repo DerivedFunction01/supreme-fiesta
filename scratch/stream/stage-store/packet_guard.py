@@ -41,9 +41,9 @@ def check(cik, fy, accession, body):
         if not INDEX_CTX.search(body[max(0, m.start()-120):m.start()+120]):
             stmt_content = True; break
     has_items, has_stmts = has_partii, stmt_content
+    alarms, blocks = [], []
     if SOLELY_MARK.search(body[:3000]):
         alarms.append('amendment-purpose signal in the cover zone (solely-to refile language)')
-    alarms, blocks = [], []
     if exhibit_cover and not form_cover:
         alarms.append('cover-zone: exhibit cover markers, no form cover')
         if dtype and not dtype.upper().startswith('EX'):
