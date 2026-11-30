@@ -239,3 +239,18 @@ the two starved hp-envy shards' partial walls, both in the run
 history above. Marginal money cost ~zero after the sunk fetch,
 against the decision-model route's $0.000046/decision forever
 (d1.2).
+
+## Addendum — credit_basket cell granularity (lane 14, 2026-11-29)
+
+Lane 14's cell-by-cell supersession check (cr-pass3 addendum,
+commit 16a1e00) confirms identity on every credit_basket cell
+its pass 3 priced against, and names one delta finding 6's
+"identical counts" phrasing glossed: **B-fx NEAR had no live
+pricing cell in pass 1** (no pricing entry; derivation null)
+and prices **0.0 on 1 firing in pass 2** (the "credit linked"
+term at width 20; derivation cell 0.0/1). The firing is new to
+both halves in pass 2 — the enlarged prefix pool's fringe, on
+the false side of a non-home basis. It touches no price pass 3
+quoted (the basket account rests on the phrase side), and the
+supersession otherwise stands as stated: every phrase cell and
+the B-cr NEAR cell are numerically identical across editions.
