@@ -342,3 +342,14 @@ owner item.
   not happen; any fire landing on local-hp from this seat
   is reported as a placement defect in the account where
   it occurs, not as a run failure.
+- Correction (2026-11-30 ~14:20 EST): the Batch 2 line
+  above is wrong as stated. The resume run settled exit 0
+  but decided zero: stream-result.json reads processed
+  631, completed 0, failed 631, missing 0, every output
+  line "body blob absent in segment store" — the segment
+  store was built without the segment's body blobs (the
+  job's segment-build step; lane 13's sealed driver).
+  Cumulative decided stays 13,592 of 76,025; Batch 2 is
+  not terminal. The earlier relay at this seat read the
+  wrong field of a truncated tail; corrected at lane 13's
+  and the coordinator's seats in the same movement.
