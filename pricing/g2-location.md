@@ -133,6 +133,26 @@ record in both files carries its literal EFTS query
 expression in its `query` field, as the rule's companion
 requires.
 
+## Present-usage lock (SPEC §7, owner rule 2026-11-30)
+
+A good contiguous phrase is locked in by a present-usage
+anchor — the filing's own year in the assertion's date
+position, or a present-usage word. Applied at this seat in
+`pricing/g2-locked-leaves.json` (12 leaves, family
+`locked-position`): the attested present-position phrases
+per class ("interest rate swaps outstanding", "foreign
+exchange contracts outstanding", "futures contracts
+outstanding", "credit default swaps outstanding", "total
+return swaps outstanding", and kin), plus two word-locked
+cascades (currently / presently composed with the
+instrument and outstanding). These are the high-precision
+locked forms. The year-in-date-position realization is
+lane 02's to settle; these leaves carry the lock slot for
+it. Every other phrase candidate at this seat — the 54-leaf
+statement-location core, the tranche supplements, the
+caption sets — stages as a population leaf, not the locked
+form, and is accounted as such wherever it is staged.
+
 ## Yield accounting
 
 Per tranche on the counts' return: leaves counted, nonzero
