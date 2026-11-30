@@ -50,7 +50,15 @@ table-side scoring, so no earlier basis is reused:
   (live cash-flow-hedge AOCI). EXLService 1297989 FY2012 (accession
   0001193125-13-096263) — fx: panel live. The Home Depot 354950
   FY2013 (accession 0000354950-14-000008) — fx: panel live (CCIRS
-  cash-flow-hedge AOCI only). Panel bodies are unregistered (stage
+  cash-flow-hedge AOCI only). Arbor Realty Trust 1253986 FY2011
+  (accession 0001047469-12-002036; lane 08 restock round 1 deposit,
+  accepted at lane 13's entry as a specimen candidate) — ir: panel
+  mixed, a live swap book ($(45.9)M fair value, ~$15.8M expected
+  reclassification) carrying a terminated-swap residue component in
+  the same class balance (deferred losses $(3.7)M, gains $0.8M,
+  ~$0.7M/yr runoff) — the A1/A2 extraction's hardest case, live
+  recognition and residue reclassification in the same class rows.
+  Panel bodies are unregistered (stage
   store) at naming; they join the fire via the module's staged-body
   form until their bodies join the store.
 
