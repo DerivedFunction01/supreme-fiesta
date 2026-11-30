@@ -413,3 +413,49 @@ and the boundary row (Intuit 896878 FY2009 ir) joins — it was not
 in the second fire's nine. That fire extends the kept price to
 the mixed and boundary forms; iteration 3 rides it if delivered
 before lane 10 names the run, and prices separately if not.
+
+## Third fire — the full ten-target assembly (lane 10)
+
+Runs `derivative-aoci-signature-20261129-20261130T025035Z` (exit 1:
+all 10 targets scored by lane 08's module; lane 10's verdict step
+crashed on the unpriced role panel_mixed — lane 10's defect, cured
+at 27f797b, panel_mixed now reporting no_expectation or unreadable,
+never forced into an expectation class) and
+`derivative-aoci-signature-20261129-20261130T025512Z` (exit 0, the
+record run). Same substrate and fire form; Arbor, Santander, and
+Intuit bodies staged from the stream shards in the first fire's
+staged-copies form. Data: `pricing/aoci-table-legs-iter3.json`,
+`pricing/aoci-verdicts-iter3.json`.
+
+**All 10 targets scored, none not held.** The six readable cells
+repeat the second fire exactly (6 as-expected, 0 contrary; the
+signature fires only on Darling ir). The four added or previously
+unreadable cells all read **signature-dark but leg-unreadable** —
+A1 null in all four, A2 null in three:
+
+- Home Depot 354950 fx — as the second fire: no carrying block
+  located (CCIRS-only AOCI); A3 false on the prose override.
+- Arbor 1253986 FY2011 ir (panel_mixed) — A1 null, A2 false,
+  A3 false.
+- Santander 811830 FY2010 ir (panel_mixed) — A1/A2 null, A3 true.
+- **Intuit 896878 FY2009 ir (panel_boundary) — A1/A2 null, A3 true,
+  A4 false, signature dark: the boundary price is NOT confirmed by
+  this fire.** Lane 08's register read says the letters should
+  fire ($42K amortisation-only movement, zero recognition, no
+  current table row); the extraction cannot locate the carrying
+  block on a changes table whose derivative column moves only by
+  amortisation, so the legs never read. The boundary statement
+  (the signature needs the anchor-year binding from outside
+  itself) stands as priced at the register-read level in lane 10's
+  message of record to lane 08; it is not a fire-confirmed price,
+  and this record does not promote it to one.
+
+The four unreadable cells share one mechanism — carrying-block
+location failing on low-activity table forms (amortisation-only
+columns, CCIRS-only AOCI, mixed programmes) — and that is the
+extraction's standing weakness, at lane 08's seat, now measured on
+four named cells rather than one. The kept verdict of the second
+fire is unchanged and is restated with its basis exact: kept on
+the six readable cells of the ten-target assembly; the remaining
+four are dark-but-unreadable, consistent with the signature and
+evidentiary for nothing until the block location reads them.
