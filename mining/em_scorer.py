@@ -152,6 +152,18 @@ def main():
     units, _ = bp.load_units(args.knowns, args.db_pre,
                              keep_toks=True, intern=True)
     body_fires = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)
+    # Post-2001 gold rows have no held bodies, so load_units never
+    # surfaces them; their cells form from the register directly,
+    # firings from the shard matrix (the era leg's construction).
+    import csv
+    reg_rows = []
+    with open(args.knowns) as fh:
+        for r in csv.DictReader(fh):
+            if int(r["fiscal_year"]) > 2000:
+                reg_rows.append({
+                    "accession": r["accession"], "cik": r["cik"],
+                    "fy": int(r["fiscal_year"]),
+                    "class": r["risk_class"], "state": r["state"]})
     shard_fires = {}
     for g in args.hits_glob:
         for path in sorted(globmod.glob(g)):
@@ -167,12 +179,24 @@ def main():
                    "clamped, pricing half scored at posterior>=0.5; "
                    "selection instrument only — labels nothing",
            "cells": {}}
-    eras = sorted({km.era_of(u["fy"]) for u in units})
+    eras = sorted({km.era_of(u["fy"]) for u in units}
+                  | {km.era_of(u["fy"]) for u in reg_rows})
     for era in eras:
         for cls in CLASSES:
-            rows = [u for u in units
-                    if u["class"] == cls
-                    and km.era_of(u["fy"]) == era]
+            if era == "pre2001":
+                rows = [u for u in units
+                        if u["class"] == cls
+                        and km.era_of(u["fy"]) == era]
+            else:
+                all_rows = [u for u in reg_rows
+                            if u["class"] == cls
+                            and km.era_of(u["fy"]) == era]
+                # only shard-observed rows price: an accession
+                # absent from the shard population is unobserved,
+                # not a zero-hit filing (the era leg's bound)
+                rows = [u for u in all_rows
+                        if u["accession"] in shard_fires]
+                gold_total = len(all_rows)
             if len(rows) < 8:
                 continue
             fires_src = body_fires if era == "pre2001" else shard_fires
@@ -191,6 +215,10 @@ def main():
                     if c in cidx:
                         X[i, cidx[c]] = 1
             entry = {"gold_units": len(rows), "cliques": cliques}
+            if era != "pre2001":
+                entry["gold_rows_total"] = gold_total
+                entry["joined_share"] = round(len(rows) / gold_total, 3) \
+                    if gold_total else None
             for target in ("ACTIVE_YE", "INACTIVE"):
                 der, pri = bp.split_basis(rows, target)
                 entry[target] = price_direction(rows, der, pri, X, target)
