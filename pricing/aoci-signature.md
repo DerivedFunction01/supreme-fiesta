@@ -607,6 +607,26 @@ boundary_fires (Intuit, fire-confirmed) / 2 no_expectation
 readable-dark (Arbor, Santander) / 1 unreadable-by-disclosure
 (Home Depot, closed as a property of the filing). No cell open.**
 
+**Lane 09's closing phrase statement — Santander on the verified
+body** (run `deriv-aoci-phrase-20261130T033954Z`, local-hp, exit 0;
+the packet of record staged as the row's body under the
+staging-form cure — its header naming the accession, the document
+c13859e10vk.htm, and the Form 10-K verified against the row before
+the fire; data `pricing/aoci-phrase-data-fire4.json`). The nine
+other rows reproduce their earlier readings exactly. Santander
+811830 ir on the verified body reads **phrase-rich and heavily
+anchored**: 200 stem windows, A0 frame 31 pure / 160 anchored, A1
+frame 19 pure / 173 anchored, reclass phrase ×1, 13 AOCI phrase
+hits, 12 boil forms firing — the opposite of the shell's darkness,
+and concurring with the table side's dark-readable close: a live,
+anchored book whose AOCI material the signature reads dark for
+its stated reasons, and whose phrase mass, like every mixed row
+in the assembly, separates nothing. The voided shell reading is
+superseded by this read on the record. With it, the phrase side's
+account of the assembly is complete: all ten cells read on their
+accessions' own documents, and the joint item closes at this seat
+with no phrase-side residue.
+
 The signature is KEPT, with its price stated whole: it fires on
 the Darling residue positive and on the Intuit amortisation tail,
 and the boundary between them is the anchor window, supplied from
