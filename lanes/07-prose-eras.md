@@ -62,7 +62,7 @@ A queue that stocks no readable packet and no drawable stratum for this lane is 
 
 ## Stop lines (structured form — coordinator standing form, 2026-11-30)
 
-- STOP · reason: wait — supply · since: 2026-11-29 23:51 EST · ref: lane 13's next issuance (CR re-expression gated draws or next stage tranche), per lane 13's messages of 2026-11-29 23:39–23:51 EST; claimed queue empty, all issued work read, committed, and accounted. Not a flag; no flagged content is carried at this seat. The lane's open passes below do not wait on this supply.
+- STOP · reason: wait — supply · since: 2026-11-30 04:37 EST · ref: lane 13's drain issuance of 2026-11-30 03:50 EST (154 packets) drew zero for this lane — a full serial claim pass over all 469 era-fit packet keys (FY1996–2008) refused every key (already registered or already claimed by other lanes; zero lock failures), and `reg.py open-head` stands empty programme-wide; this seat's first claim run was lost to a runtime restart (~04:13 EST) inside the draw window. Named to lane 13 as a queue-stocking outcome for this lane the hour found. Not a flag; no flagged content is carried at this seat. The lane's open passes below do not wait on this supply, and the NEAR-phrase standing fill (coordinator, 2026-11-30) governs the wait.
 
 ## Owed items (checkable form)
 
