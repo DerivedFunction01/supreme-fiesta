@@ -228,14 +228,18 @@ lands):
   are priced from gold programme-side rather than taken from
   acct-cik's curated lists — deliberate, because promotion here is
   per (term × class × era) on counts and specimens.
-- **Non-use basis** — *divergence, named and owed a check*: the
-  pipeline prices lane 11's mined phrase forms where acct-cik
-  composes denials from parts (`verb_core` / `verb_regex`:
-  contractions, auxiliaries, denial modifiers). Lane 11's basis
-  was taken as stated; its forms have not been checked against
-  the negation apparatus at source level. The check is owed when
-  module access lands; until then the divergence stands named,
-  not accidental.
+- **Non-use basis** — *checked at source level 2026-11-29*
+  (`mining/nonuse-source-check.md`): NU-1/NU-2/NU-4 are
+  inheritance — the same constructions as acct-cik's
+  DID_NOT_HOLD / ABSENCE / POTENTIAL regexes (`verb_core` /
+  `verb_regex`) — with two named apparatus gaps (the verb
+  "invest" in no verb family; the activity noun "hedging" as a
+  denial's object); NU-3/NU-5/NU-6 divergence is deliberate and
+  sourced (no apparatus home; ROUTINE_REGEX is the opposite
+  valence from NU-5); the anchor discipline and class scoping
+  are the register's own layer on top of the apparatus. The
+  immaterial regex set is recorded as a non-NU apparatus form
+  that must stay out of any non-use cascade.
 - **NEAR / window machinery** — *deliberate divergence*: the
   pipeline measures distance from gold (the window sweep) where
   acct-cik composes proximity in its regex forms; the
