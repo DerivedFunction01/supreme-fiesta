@@ -151,6 +151,22 @@ reroute-and-continue — flagged content dropped, job authored
 fresh, work continues in the same movement; a flag is never an
 owner item.
 
+- stop: payload_pruned_export_debt | since 2026-11-30T09:29Z
+  | ref the seven completed local hit tranches c04l, c24l,
+  c27l, c25l, c26l, c22l, c01l (runs of 2026-11-29, all
+  complete exit 0, tranche_complete on their records) — the
+  export-immediately debt stood overnight and the venue
+  storage pruning took the run-dir payloads: a probe on
+  local-main (derivative-runs-probe-20261130T093217Z) reads
+  all seven run dirs ABSENT; the job dirs carry only partial
+  seeds (c04l 74,128 of 799,171 hits). The counts stand in
+  the master and the stored-hit totals stand on the records
+  (c04l 799,171; c01l 599,850; c26l 528,666; c22l 363,298).
+  Disposition: reroute-and-continue — the tranches re-fire
+  in their standing job forms and each exports in the same
+  movement it completes; c04l (…T093327Z) and c01l
+  (…T093511Z) fired 2026-11-30, the remaining five queue
+  behind them inside the EFTS client cap.
 - stop: run_failed_cured | since 2026-11-30T04:50Z | ref
   derivative-efts-counts-ndx-20261130T041758Z — the counts
   phase completed in full (counts.json written, all 45
