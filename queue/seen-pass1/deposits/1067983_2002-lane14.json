@@ -1,0 +1,41 @@
+{
+ "accession": "0000950150-03-000377",
+ "cik": "1067983",
+ "fiscal_year": 2002,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "Batch 1 re-fire residue stock (seen47/packets); claim via canonical register store (claim 1067983 2002 --lane 14) before any read; packet scratch/stream/seen47/packets/1067983_2002/packet.txt (12,070 lines), anchor December 31, 2002, Berkshire Hathaway Inc.",
+ "classes": {
+  "cp": {
+   "state": "INACTIVE",
+   "evidence": "No commodity derivative instrument is named anywhere in the filing's derivative enumerations (GRS note; finance affiliates note) or elsewhere in the packet.",
+   "location": "whole packet (vocabulary sweep)",
+   "dedesignated": false
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "evidence": "No credit derivative position is attested: the GRS note's credit content is counterparty credit risk management (collateral, exposure limits, credit insurance purchased to mitigate exposure), and no credit default swap or credit derivative contract is named in the filing's instrument enumerations.",
+   "location": "GRS derivatives note (packet lines 8173-8260); whole packet sweep",
+   "dedesignated": false
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "evidence": "Equity swaps and options stand at the anchor in the consolidated book: the finance affiliates note enumerates the instruments utilized \u2014 'interest rate, currency and equity swaps and options, interest rate caps and floors, futures and forward contracts and foreign exchange contracts' \u2014 carried as trading account assets and liabilities at fair value at December 31, 2002; GRS's dealer book (derivative transactions at $753 million fair value, in long-term run-off since January 2002 but standing) rides in the same rows. The SQUARZ warrants are the company's own issued warrants and ride as the payload, not the state.",
+   "location": "finance and financial products note (e) (packet lines 6699-6715); GRS derivatives note (lines 8173-8260)",
+   "dedesignated": false,
+   "payload": "eq.issuer: SQUARZ securities (May 2002) \u2014 $400 million senior notes due November 2007 issued together with warrants to purchase Berkshire Class A or Class B common stock expiring May 2007, warrant premium payable to Berkshire at 3.75% per annum; own issued warrants, equity side, no derivative-liability classification stated (packet lines 4633-4640)"
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "evidence": "Currency swaps and options and foreign exchange contracts stand at the anchor under the same finance affiliates enumeration, carried in trading account assets and liabilities at December 31, 2002; GRS's currency products ride in the same book.",
+   "location": "finance and financial products note (e) (packet lines 6699-6715)",
+   "dedesignated": false
+  },
+  "ir": {
+   "state": "ACTIVE_YE",
+   "evidence": "Interest rate swaps and options, caps and floors stand at the anchor under the finance affiliates enumeration (trading account assets/liabilities at fair value at December 31, 2002); Berkshire also 'utilizes derivative products to manage interest rate risks to a very limited degree' at the parent, and GRS's rate books stand in run-off.",
+   "location": "finance and financial products note (e) (packet lines 6699-6715); MD&A (line 4688)",
+   "dedesignated": false
+  }
+ }
+}
