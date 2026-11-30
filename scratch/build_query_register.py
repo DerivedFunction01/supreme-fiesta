@@ -3,7 +3,12 @@
 
 Owner direction (2026-11-30): "I want to know what is being queried" —
 every counted leaf published as leaf id -> literal EFTS query expression
--> family/class/role, with its standing. Sources, in precedence order:
+-> family/class/role, with its standing. The form columns carry the
+owner's phrase-first refinement (SPEC s7): a leaf's form states phrase
+(exact phrase leaf - the construction is contiguous) or NEAR(w) (the
+list fallback for the interrupted construction, its width pricing the
+interruption); a NEAR leaf standing where the construction is
+contiguous reads as a defect on the register's face. Sources, in precedence order:
 harvest/build_leaves.py (the leaf list of record), the repo's tranche
 files (the owning lanes' current role/classification marks), then the
 venue job leaf files. Standing is read from build_leaves' marking sets and the leaf's
@@ -145,20 +150,35 @@ def cascade(leaf, st):
         return "context/population"
     return "cascade-eligible (role of record; owning lane's classification governs composition)"
 
+import re
+
+def form_mark(leaf):
+    kind = leaf.get("kind", "")
+    if kind == "phrase":
+        return "phrase", "contiguous construction - exact phrase leaf"
+    if kind == "term":
+        return "term", "bare term leaf"
+    if kind == "near":
+        m = re.search(r"NEAR\((\d+)\)", leaf.get("query", ""))
+        w = m.group(1) if m else "?"
+        return f"NEAR({w})", "interrupted construction - width prices the interruption"
+    return kind, ""
+
 rows, missing = [], []
 for lid in sorted(master):
     if lid not in by_id:
         missing.append(lid)
-        rows.append([lid, "", "", "", "", "", "standing", "query not recovered at register build"])
+        rows.append([lid, "", "", "", "", "", "standing", "query not recovered at register build", "", ""])
         continue
     leaf, origin = by_id[lid]
     st = standing(leaf)
+    fm, fb = form_mark(leaf)
     rows.append([lid, leaf.get("query", ""), leaf.get("class", ""), leaf.get("kind", ""),
-                 leaf.get("source", ""), leaf.get("role", ""), st, cascade(leaf, st)])
+                 leaf.get("source", ""), leaf.get("role", ""), st, cascade(leaf, st), fm, fb])
 
 out = os.path.join(ROOT, "harvest/query-register.csv")
 with open(out, "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["leaf_id", "query", "class", "kind", "family_source", "role", "standing", "cascade"])
+    w.writerow(["leaf_id", "query", "class", "kind", "family_source", "role", "standing", "cascade", "form", "form_basis"])
     w.writerows(rows)
 print(f"register: {len(rows)} counted leaves; queries recovered {len(rows) - len(missing)}; unrecovered {len(missing)}: {missing[:10]}")
