@@ -180,7 +180,11 @@ owner item.
   zeros merge as the tranche of record with this
   reclassification named in the master's sources; the
   recount's cells supersede them as the measurement on its
-  landing.
+  landing. DISCHARGED 2026-11-30: the recount completed
+  (exit 0), both tranches merged at 6cb8e32 — the recount's
+  cells stand as the measurement (61,801 documents over the
+  45 cascades); the FAS 133 draw's re-gate is released to
+  lane 14's seat.
 - stop: probe_void_client_defect | since 2026-11-30T04:2xZ |
   ref derivative-efts-punct-20261130T041343Z and
   derivative-exhibit-resultsets-20261130T040842Z — both probe
