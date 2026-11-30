@@ -27,6 +27,15 @@ gold rows joined) — the map routes to lane 13, whose
 conditional-burden split (§7) is the detectors' price.
 Detectors are routers under construction; nothing here
 is adopted into the battery and nothing decides usage.
+
+MENTION LEG (coordinator ruling, 2026-11-30): the map
+carries both legs from this single run — alongside
+genre presence, per filing x class mention flags in
+the fixture's own basis terms: whether any of the
+class's battery leaves fires in the body (the
+leaf-firing basis of record, bakeoff_pass2.
+leaf_firing_sets). Lane 13's join is then complete on
+landing: mention x genre x state per filing-class.
 """
 from __future__ import annotations
 
@@ -107,6 +116,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--knowns", required=True)
     ap.add_argument("--db-pre", required=True)
+    ap.add_argument("--leaves-py", required=True)
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
     t0 = time.time()
@@ -156,6 +166,36 @@ def main():
             "gold": gold.get(acc, {}),
         }
 
+    # mention leg: per filing x class, any battery leaf
+    # of the class fires in the body (fixture basis)
+    import importlib.util
+    import bakeoff_pass2 as bp
+    spec = importlib.util.spec_from_file_location(
+        "build_leaves", args.leaves_py)
+    bl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bl)
+    leaf_class = {row[0]: row[1] for row in bl.L}
+    units = []
+    cache2 = {}
+    for acc in accessions:
+        text = km.body_text(args.db_pre, acc, cache2)
+        if text is None:
+            continue
+        units.append({"accession": acc,
+                      "toks": km.tokenize(text)})
+    firing = bp.leaf_firing_sets(units, args.db_pre,
+                                  args.leaves_py)
+    mention_counts = Counter()
+    for acc, row in genre_map.items():
+        fired = firing.get(acc, set())
+        mention = {cls: any(leaf_class.get(l) == cls
+                            for l in fired)
+                   for cls in ("ir", "fx", "cp", "cr", "eq")}
+        row["mention"] = mention
+        for cls, m in mention.items():
+            if m:
+                mention_counts[cls] += 1
+
     genre_bodies = Counter()
     for row in genre_map.values():
         for g in row["genres"]:
@@ -202,6 +242,11 @@ def main():
                   for fy, c in sorted(by_fy.items(),
                                       key=lambda kv: str(kv[0]))},
         "basis_splits": basis,
+        "mention": {
+            "basis": "any battery leaf of the class fires "
+                     "in the body (leaf_firing_sets)",
+            "filings_mentioning": dict(mention_counts),
+        },
         "map": genre_map,
         "wall_s": round(time.time() - t0, 1),
     }
