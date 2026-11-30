@@ -76,11 +76,17 @@ derivative financial instruments" — and present-tense use prose:
 "the company uses derivative financial instruments principally
 foreign currency forward purchase and sale contracts with terms
 of less than one year to hedge its exposure to changes in
-foreign currency exchange rates". Against the register's
-INACTIVE reading that is a conflict, and it is routed to the
-register seat as a conflict specimen under the gold-expansion
-rule; this pass does not re-adjudicate it and prices the band
-with it carried as unseparated.
+foreign currency exchange rates". Corrected premise (lane 13,
+from the register's record): the key is **unregistered** — no
+gold row stands for it in any class, so the INACTIVE this
+window contradicts is the panel reading, not a gold verdict.
+The specimen is therefore a gold-expansion specimen in the
+strict form (panel reading vs carrier window on an unread
+key), ordered at the register seat: capture of accession
+0001144204-05-007953 routes to lane 02, and a blind whole-
+filing read (lane 07, all five classes) decides the fx row on
+the whole filing. This pass does not re-adjudicate it and
+prices the band with it carried as unseparated.
 
 ## Pre-2001
 
