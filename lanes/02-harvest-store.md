@@ -128,3 +128,15 @@ is a noun/term anchor (notional, designated, outstanding,
 "fair value") — no verb or destination phrase anchors a current
 leaf, so no standing leaf changes under the amendment; the rule
 binds the extended sets as the class lanes supply them.
+
+## Capture-job form note (2026-11-29)
+
+A per-CIK index-capture job copied from derivative-audit-4127
+inherits 4127's job.json, whose uploads name 4127's target.json —
+the copy's own target.json never reaches the venue and the run
+captures CIK 4127's document under the new job's name (three
+round-5 fires, all void, re-fired cured). The copy form is:
+copy the dir, write target.json, and rewrite job.json's uploads
+to the new dir (sed on the job name) before firing. Verify the
+capture on the manifest's CIK and accession, never on the run's
+completion state alone.
