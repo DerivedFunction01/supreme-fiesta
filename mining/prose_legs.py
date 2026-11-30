@@ -384,8 +384,9 @@ def main():
            "nominations_starved_cells": {
                f"{era or 'all'}/{cls}": (
                    nominations.get(f"{era}/{cls}", []) if era
-                   else [r for (e2, c2), rows in nominations.items()
-                         if c2 == cls for r in rows][:25])
+                   else [r for k2, rows in nominations.items()
+                         if k2.rsplit("/", 1)[1] == cls
+                         for r in rows][:25])
                for cls, era in STARVED},
            "wall_s": round(time.time() - t0, 1)}
     json.dump(out, open(args.out_json, "w"), indent=1)
