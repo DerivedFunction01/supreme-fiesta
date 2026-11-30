@@ -51,3 +51,15 @@ Per-form totals are 10-K + 10-Q filing hits (EX-13 zero throughout; the tranche 
 | 18 | forward NEAR purchase @15 | 63,993 | **Spotter, weak** — the phrase is generic beyond the Vale shape; draw behind class context (R-B12) only |
 
 **Yield**: 18 forms authored, 17 distinct populations (one twin pair collapsed), 12 survivor spotters staged for draws (hit sets at `scratch/efts-hits/eqnt/`), 3 context forms, 1 verdict-excluded, 1 control consistent with its gold price. Tranche 2's leaf forms price with this tranche per family on their return.
+
+## Anchor audit — owner rule, retroactive (SPEC §7, 2026-11-30): two forms UNMARKED
+
+The rule: every EFTS term must anchor to a derivative or hedging term (instrument noun, class/underlying term, "derivative(s)", hedging form, "notional"); a probe with no anchored term is a generic search and measures nothing about usage or non-usage, and a completed item that used one is unmarked and re-run in anchored form. Audited per form at this seat:
+
+- **#7 accelerated NEAR repurchase — UNMARKED.** Neither operand anchors ("repurchase" names a corporate action generically). Its survivor staging is struck; the count stands as a raw population only. Re-run in anchored form in tranche 1R.
+- **#12 conversion NEAR liability — UNMARKED.** Neither operand anchors as written ("conversion" / "liability"); the instrument is the conversion *option*. Its survivor staging is struck; re-run in anchored form in tranche 1R.
+- **#15 black NEAR scholes and #16 stock NEAR appreciation — counts stand as raw context populations only.** Neither anchors; neither ever carried a usage claim or survivor standing (both priced context in the census's own form), and any usage or non-usage reading of their numbers is void under the rule — including a gold-join reading: a generic population's gold overlap measures the phrase's mass, not a state's evidence.
+- **#14 margin NEAR loan** — already excluded by lane 13's verdict (not a derivative); it claimed no usage measurement and stands as context population under the verdict.
+- All other forms carry an anchor token (warrant / put / call / swap / forward — instrument nouns; derivative; equity — class term) and stand as priced.
+
+Body-side passes at this seat (pass 2, the collision census, the anchor set's gold prices, the warrant census, the verification reads) are out of the rule's scope — no EFTS legs — and stand.
