@@ -82,3 +82,55 @@ Working routes: lane 15's eq work and the acct-cik/edgar seed-term draws; the re
 5. **cr/eq panel absence** — no panel reading exists; exhaustiveness for these classes is the register's own standard (floors + shape verdicts + audit waves), and the checklist does not borrow the panel-covered classes' third leg for them.
 
 The checklist is re-measured at each census; a cell's box checks only on the census numbers, never on a lane's account of its own work.
+
+## Section 2 — the full module inventory (lane 02's inventory of record, `harvest/acct-cik-inventory-2026-11-29.md`)
+
+The owner's restatement (2026-11-30; SPEC §7): acct-cik carries nearly the whole derivatives lifecycle and reporting surface, and because the matcher is deterministic — an enumerated cascade, not a semantic reader — **all of it needs an exhaustive test on EFTS**. A family below is **checked** only on its EFTS test of record: its forms expressed in the standing valid EFTS forms (NEAR over bare tokens only, no quoted NEAR operands, no parenthesized NEAR groups), counted over the full population the form addresses, with specimen verdicts where the family grounds or kills a state. acct-cik's own exercise of a family is not a test. Every untested family carries its staffed route.
+
+### Per-class libraries
+
+| family (source) | EFTS test of record | status | route |
+|---|---|---|---|
+| ir library (`ir_regex.py`) | the battery's ir leaves counted (315 of 433 battery leaves validly counted register-wide); cascade passes priced per era; lock family now entering via the vocabulary intake | ☐ partial — counted leaves tested, the library's full form inventory is not | hourly generator-pool diff → growth queue → lane 02 counts; lane 04's cascade pricing |
+| fx library (`fx_regex.py`, function-level) | fx leaves counted; pass-2 separation priced the carrier band; the 12 currency specifics carried as programme leaves (10 programme-only vs acct-cik) | ☐ partial | as ir, lane 05's seat |
+| cp library (`cp_regex.py`) | cp leaves counted; commodity specifics carried (16 leaves, gasoline/heating-oil programme-only); the named-commodity NEAR matrix entering via the intake | ☐ partial | intake counts → draws; lane 06's seat |
+| cr library (`cr_regex.py`, function-level composition) | the CR NEAR family stood mechanism-zero until the re-expression; the de-parenthesized recount is the family's first valid EFTS count | ☐ untested until the recount lands | recount → FAS 133 CR draw; lane 14's seat |
+| eq library (`eq_regex.py`) | 20 programme eq leaves counted; **acct-cik ⊃ programme on seeds** — conversion option liability, bifurcated conversion, call/put warrants as instruments, call spreads, capped calls, ASRs, margin loans, market-index forms are named in acct-cik and not drawn | ☐ partial, with the named seed gap untested | EQ growth queue (inventory's reconciliation): families enter as leaves with counts, priced per term × class × era; lane 15's seat |
+| crypto library (`crypto_regex.py`) | the probe batch: 6 strict leaves counted, 206 firm-years, decided end-to-end (2 stage cells certified) | ☑ the strict-leaf set as drawn — the library's remaining forms untested | gold population builds by blind read from the probe's cells |
+| gen library (`gen_regex.py`) | corroboration forms priced in lane 04/09 passes | ☐ partial | lane 09's seat |
+
+### Lifecycle apparatus entire
+
+| family (source) | EFTS test of record | status | route |
+|---|---|---|---|
+| Position / initiation forms (class libraries + `derivatives_core.py` alternations) | priced through the class batteries and 4,669 decided gold reads | ☐ partial — specimen-deep, not an exhaustive family count | the counts-gated draws per cell (Section 1) |
+| Designation / dedesignation (`verb_regex.py` designation forms; register R-B6 line) | specimen verdicts entire: the dedesignation event forms confirmed incl. stem-less specimens; "not designated" ≠ "dedesignated" priced and enforced at entry | ☐ untested as an EFTS family count | lane 14 specification of the designation-form leaves → lane 02 counts → hunt reads |
+| Termination / expiration (`verb_core.py` + `verb_regex.py` termination apparatus) | term-pass-1/2 priced S1∧closure over held bodies (the 76-cell population; 60 ACTIVE partial closures measured); t+1 collapse eliminated as an input on its joint price | ☐ partial — priced on held bodies, not counted as EFTS leaves over the full population | lane 02 counts on the termination verb forms; the seeded EXITED hunt reads what the counts draw |
+| Negation apparatus (`verb_core.py`: NEGATIVE_CONTRACTIONS 17, NEGATIVE_AUXILIARY 18, _DENIAL_MODIFIERS 46, speculative/potential/routine sets; the negation-prefix builder) | exercised read-side in adjudication and the NU audit waves (lane 11 primary); no EFTS counts test of the apparatus as forms | ☐ untested on EFTS | lane 11's forms → lane 02 counts in the valid constructions |
+| Settlement forms | specimens inside EXITED evidence (settlement residue named in SPEC §5's shape list); no family test | ☐ untested | EXITED hunt specimens price the forms as they surface; lane 13 names each into this row |
+
+### Reporting families entire
+
+| family (source) | EFTS test of record | status | route |
+|---|---|---|---|
+| Statement-location: locations × outcome verbs (`prefilter_evidence.py` BALANCE_SHEET_LOCATIONS × FINANCIAL_OUTCOME_VERBS, FAIR_VALUE_TERMS, TRADING_VALUE_TERMS) — **G2** | AOCI *forms* carry specimen prices (lane 08's panel, lane 10's signature census); the location-composition apparatus itself is no lane's detector set and has no EFTS test | ☐ untested (G2) | statement-location leaf family (outcome verb NEAR location noun) + AOCI phrase leaves → lane 02 counts; growth-queue item G2 |
+| Adoption-impact (`acct_std.py` second half: ADOPTION_VERBS_*, IMPACT_*, EFFECT_*, ASSESSMENT_*) — **G3** | acct_std's standard-id half is lane 09's scoped set; the impact apparatus is unheld; transition boilerplate priced read-side in gold evidence (SFAS 133 insignificance specimens) | ☐ untested (G3) | adoption-impact leaf family → lane 02 counts; lane 09's seat; growth-queue item G3 |
+| Contract / documentation (`contract.py` CONTRACTUAL_KEYWORDS_*) — **G4** | one priced slice: `creditdq.context` (the counterparty/documentation surface over a host book) carries a body price (8/553, host_share 1.00) and its backfill list; the contract-form family as a detector set has no EFTS test | ☐ untested (G4) beyond the priced slice | contract-form leaf family → lane 02 counts; lane 09 watch; growth-queue item G4 |
+| Hypothetical / illustration (`hypo.py` HYPOTHETICAL_*) — **G5** | priced read-side as non-evidence (hypothetical phrasing is candidate non-evidence, SPEC §3); no EFTS family test | ☐ untested (G5) | hypothetical leaf family → lane 02 counts (elimination-side pricing); growth-queue item G5 |
+| Reference / incorporation (`refer.py` EXHIBIT_NOUNS, reference forms) — **G7** | the routing use is priced: the exhibit-targeting seed test measured EFTS result-set composition (the exhibit stands as its own entry 27/27); the leaf family itself uncounted | ☐ untested (G7) as leaves | reference leaf family → lane 02 counts; document-set routing consumes it; growth-queue item G7 |
+| Trading-purpose (`trading_regex.py` TRADING_CORE_TERMS × TRADING_BASES) — **G1** | trading-purpose language priced read-side throughout gold evidence (manner payloads, "not for trading" denials as non-evidence); the family as its own leaf set has no EFTS test and is no lane's detector set | ☐ untested (G1) | trading leaf family (phrase/NEAR over trading terms × derivative bases), never folded into a class → lane 02 counts; growth-queue item G1 |
+| Table definitions (`table_definitions.py`) | lane 08's table-vocabulary pass 1 priced drafting readings (loc_table strongest in every era, notional_table second, offsetting_table era-true) over 410 held cells; basis_adj fired nowhere — the named vocabulary gap | ☐ partial — the venue fire over the full 1,295-head population is the family's test of record when it lands | lane 08's fire (capture-gated); basis/de-designation table shapes enter via the specimen watch at lane 13 |
+| Regulatory (`regul.py`) | lane 09's primary scoped set; boilerplate passes priced regul forms as context | ☐ partial | lane 09's seat |
+| Misc (`misc_regex.py`: volatility/variance with restrictions, PROPERTY, MISC_*) — **G6** | no EFTS test; excluded from lane 11's NU forms by scoping | ☐ untested (G6) | misc leaf family → lane 02 counts; growth-queue item G6 |
+
+### Shared context, taxonomy, and the guard apparatus
+
+| family (source) | EFTS test of record | status | route |
+|---|---|---|---|
+| Subjects / self-reference (`shared_context.py` SUBJECTS + the register's SELF-REFERENCE.md, 8 forms) | specimen-priced from held bodies (the Bank 97/487, the Fund 29/487 — both absent from acct-cik's subject alternation, priced in the register); no exhaustive EFTS count of the subject forms | ☐ partial | lane 02 counts over the 8 forms; lanes 03/06/15 consume |
+| `prefiltered_lib.py` taxonomy (EvidenceReason / NoiseReason; STRONG / FLOW / TIME_KILLED / POLICY_KILLED / FLUFF / IMMATERIAL_KILLED sets) | exercised read-side in every adjudication (the register's rules cite its shapes); the reason families as EFTS leaves are uncounted | ☐ untested as EFTS families | per-reason leaf families → lane 02 counts; lanes 09/03 specimen pricing |
+| Stripper / guard apparatus (`exclusion_regex.py` 98 entries; per-class guards incl. ir's LIBOR-transition exclusion and every class's DO_NOT_MITIGATE set; `regex_lib.py` add_restrictions) | provenance state **(a) inherited-unprovenanced** for every guard (the inventory's own account): exercised inside acct-cik, never reproduced; individual sets priced only where a named pass priced them (lanes 09/03) | ☐ untested except where a named pass priced a named set | lanes 09/03 cascade pricing moves guards off (a) set by set; the leaf-provenance ladder (`harvest/leaf-provenance.json`) tracks (a)→(b) EFTS-translated → (c) cascade-priced per leaf |
+
+### The undrawn seed population
+
+The generator's Groups pools carry 8 terms the programme has not drawn (core option; special futures / special other / special swap; special spread; trading collar; trading option; the activities suffix) — untested by construction, entering through the hourly diff's generator-pool watch into the growth queue. They are the standing reminder that this section's population is the inventory *entire*: a family or form absent from both sections is itself a checklist defect, reported to lane 02's inventory seat.
