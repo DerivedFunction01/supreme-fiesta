@@ -68,6 +68,11 @@ OVERRIDES = {
     "term.t1.gen_settled_cash": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
     "term.t1.ir_rights_exercised": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
     "term.t1.eq_repurchase_completed": ("unmarked", "ineligible - unmarked; anchored re-run staged"),
+    # lane 05 classification (pricing/fx-near-tranche1.md): the bare-token
+    # dollar pairs are mention compositions - context/population as
+    # leaves, cascade only in composition with a usage/activity leg
+    "fx.nt1_dollar_near15_forwards": ("standing", "context/population"),
+    "fx.nt1_dollar_near15_swaps": ("standing", "context/population"),
 }
 
 # lane 10 classification (1effcb9): every anchor x closure-verb NEAR pair
