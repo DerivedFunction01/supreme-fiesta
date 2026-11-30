@@ -595,3 +595,34 @@ owner item.
   the true remainder through the bridge. templates3
   fire 4 and the EFTS trio (eqnt, t08, l07era) still
   running with fresh evidence.
+
+## Checkpoint 14 — 2026-11-30 ~17:51 EST
+
+- Cured snapshot LANDED and accounted:
+  derivative-batch2-snapshot-20261130T223720Z
+  complete exit 0; collects hash-verified (snapshot1
+  .tar.gz 3,515,521 B sha256 cd8ca90b...; queue-
+  packets.tar.gz 45,863,686 B sha256 abbd082d...).
+  Rollup over the full staging population: stage-
+  labels 3,155 cell rows (631 filings x 5 classes);
+  RESIDUE 2,249 cells / INACTIVE 857 / ACTIVE_YE 49;
+  54 filings fully stage-resolved (packets under
+  snapshot1/resolved-packets/); 577 blind packets
+  into the shared queue; guard-held none. Lane 13
+  has the account; the cycle-3 split draws on it.
+- Draw 2 ir tranche collected and accounted: FAILED
+  WHOLE, 60 of 60, but a distinct leg from cp's —
+  the index page fetched per specimen, death in
+  parse/selection pre-manifest; the run was also
+  reaped "wedged" at 22:17Z on a start/end-only
+  heartbeat. Re-fired on coral with diagnostics
+  (derivative-capture-draw2-ir-20261130T224446Z):
+  stderr recorded in the wrapper, selectolax import
+  and python version verified in a subprocess at
+  wrap start, heartbeat thread at 60s.
+- Cured pass derivative-batch2-pass-20261130T223743Z
+  still deciding on local-main (the true ~62,441-job
+  remainder through the bridge, sealed cap 3.65);
+  its terminal closes batch 2 and releases batch 3's
+  fire. Draw 2 cp re-fire T224018Z running.
+  templates3 fire 4 and the EFTS trio still running.
