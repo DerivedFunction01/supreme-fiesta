@@ -53,7 +53,7 @@ The fills are worked in order, not picked among: a higher fill with readable sto
 ## Stop lines (structured form, coordinator standing form 2026-11-30)
 
 - STOP — fill-1 blind reads (waiting-tree fill 1): reason waiting-input, stock exhausted at the holding lane; since 2026-11-29 18:32 EST; ref lane 13's re-fire completion roll-up (round-2 packets issue on its terminal record; pool accounting and the stocked-out report are in this lane's hand-backs to lane 13, 2026-11-29).
-- STOP — EXITED hunt draw forms (1)–(3): reason waiting-input, hit-store bulk return not landed; since 2026-11-29 (draw committed at the 100 form); ref lane 02's `store/efts/` return and the leaf asks named in `pricing/nonuse-exited-draw.md`.
+- STOP — EXITED hunt draw forms (1)–(3): reason waiting-input, hit-store bulk return not landed; since 2026-11-29 (draw committed at the 100 form); ref lane 02's `store/efts/` return and the leaf asks named in `pricing/nonuse-exited-draw.md`. **Dual discharge (owner point via coordinator, 2026-11-30):** the same return is also the nonuse family's EFTS-test input — the NU leaves' counts and hit sets in scoreable form are the stage-scoring leg of the nonuse family's test of record (the decision model's readings over the nonuse hit population, alongside the audit waves' read-side prices). The return therefore discharges the draw forms and supplies the nonuse stage-scoring leg in the same landing; both are named against this stop so neither waits on the other being noticed.
 
 ## Owed items, in checkable form
 
