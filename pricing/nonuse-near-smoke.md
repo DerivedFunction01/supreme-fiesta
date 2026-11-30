@@ -225,3 +225,50 @@ leg's, but its hits are at least "no … outstanding" constructions
 the stage intersects with the class sets — it stands as a
 composition leg only, on the same terms), and tranche 5's pair
 only as composition legs over anchored sets.
+
+## The anchor rule and the leaf-set census (owner, 2026-11-30)
+
+The owner generalized the correction: `not NEAR(4) significant`
+anchors no derivative term either, and asked how many threads
+author NEAR leaves with no derivative anchor. Census over the
+true leaf list (478 leaves, 226 NEAR, built by
+`harvest/build_leaves.py` itself; anchor test = an operand
+carrying an instrument noun, a class/underlying term,
+"derivative(s)", a hedging form, or "notional"):
+
+- **lane 11 (this seat): 19 of 45** — the 16 withdrawn above,
+  `gen.nu_no_outstanding` (composition-only), and two the first
+  correction left standing that the strict test also catches:
+  **`gen.nu_none_outstanding` and `gen.nu_none_contracts` are
+  withdrawn as standalone leaves by this entry** and survive as
+  composition legs only (none × outstanding intersected with the
+  class sets is NU-2's actual use; the class pairs
+  none × swaps/forwards/futures carry the form standalone).
+- **tag-template (the battery's genesis zero probes): 3** —
+  none/nil/0 × "fair value"; "fair value" is every asset's
+  descriptor and does not anchor. Same shape as the withdrawn
+  set; another seat's leaves, reported here, disposition under
+  the rule at the coordinator's homing.
+- **Signal leaves, unanchored by design (not evidence leaves):**
+  tree-pass-pnl-aoci's 15 `sig_*` pairs (recognized/recorded ×
+  earnings/income/equity) and lane13-ask's reclassification ×
+  AOCI pair — composition signals for the stage, never standalone
+  spotters; the rule scopes to evidence leaves so these are not
+  misclassified.
+- **Anchored in substance by class vocabulary:** the spec7 draw
+  families (108 NEAR, 0 unanchored), mined's commodity/credit
+  pairs, structures' currency/equity × contract pairs, and
+  lane15's warrant/bifurcated/ASR pairs — the class's own words
+  are the anchor.
+
+**The rule, as proposed for homing in the SPEC and binding at
+this seat from this entry:** a NEAR leaf enters a family's leaf
+set only if at least one operand is derivative-anchored — an
+instrument noun, a class/underlying term, "derivative(s)", a
+hedging form, or "notional". A pair with no anchored operand is
+not a leaf of the family: it lives only as stage-side composition
+over anchored hit sets, or as a named signal leaf that never
+scores standalone. Enforcement is mechanical at merge — the leaf
+list's standing marks unanchored NEAR leaves
+withdrawn/composition-only with this census as the check, as
+WITHDRAWN_NONUSE did for this family.
