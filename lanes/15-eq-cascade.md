@@ -32,8 +32,8 @@ Owed items (checkable form):
 
 Every stop at this seat is posted here in structured form (reason / since / ref) and named to the coordinator; a stop carried only in chat prose is a defect of this seat. Flag-based waits take the standing disposition reroute-and-continue — flagged content dropped, job authored fresh, work continues in the same movement; a flag is never carried as an owner item. Current lines:
 
-- STOP | `equity_linked` body adjudication (pass 1 §7) | reason: WAITING-INPUT — main1000 bodies not currently held at this seat | since: 2026-11-29 | ref: waiting decision tree leg 3 (above); discharges when the bodies are again held or a priced equivalent basis stands | fill while waiting: verification-wave blind reads (tree leg 1) — the wait does not idle.
-- STOP | `purchased_options_stock` positive specimen | reason: WAITING-INPUT — no gold ACTIVE specimen firing the form in the held corpora | since: 2026-11-29 | ref: waiting decision tree leg 3 (above); discharges on a gold ACTIVE specimen or a priced exhaustion of the held corpora | fill while waiting: verification-wave blind reads (tree leg 1) — the wait does not idle.
+- STOP | `equity_linked` body adjudication (pass 1 §7) | reason: WAITING-INPUT — main1000 bodies not currently held at this seat | since: 2026-11-29 | ref: waiting decision tree leg 3 (above); discharges when the bodies are again held or a priced equivalent basis stands | fill while waiting: verification-wave blind reads (tree leg 1) plus NEAR-phrase generation-and-test (standing fill, owner via coordinator 2026-11-30; tranche 1 at `pricing/eq-near-tranche1.md`, counts riding lane 02's store) — the wait does not idle.
+- STOP | `purchased_options_stock` positive specimen | reason: WAITING-INPUT — no gold ACTIVE specimen firing the form in the held corpora | since: 2026-11-29 | ref: waiting decision tree leg 3 (above); discharges on a gold ACTIVE specimen or a priced exhaustion of the held corpora | fill while waiting: verification-wave blind reads (tree leg 1) plus NEAR-phrase generation-and-test (standing fill, 2026-11-30; as above) — the wait does not idle.
 
 No flag-based wait is open at this seat.
 
