@@ -100,6 +100,41 @@ worth naming: FAS 161 cp is loc_table's best cell (4/5 ACTIVE,
 6/11); eq is thin everywhere in the held population (ACTIVE
 denominators 1–5), so no eq shape is ranked on this pass.
 
+## LIBOR-transition specialist set (drafting pre-check)
+
+The set's question is the owed item's own: is benchmark-reform
+language context, feature, or evidence? Six families, each
+scored raw (anywhere in the body) and gated (within 600
+characters of a derivative stem), per era × class, over the
+same held population (module `pricing/libor_score.py`; data
+`pricing/libor-pass-data.json`). Drafting readings:
+
+- **Era concentration is total.** The reform families —
+  cessation, fallback, asc848, transition — fire only in the
+  ASU 2017-12 era in the held population: zero hits across FAS
+  161 and offsetting. SOFR alone shows a late-offsetting
+  shoulder (1/27 ACTIVE, 4/108 INACTIVE) as a rate named in
+  debt prose before the reform vocabulary arrives.
+- **libor_any is context in every era** — raw ACTIVE 26/27,
+  24/27, 19/25 against INACTIVE 58/107, 61/108, 55/113: a rate
+  mention tracking floating-rate debt, not reform and not use.
+- **The reform families price as ir features in the ASU era.**
+  Gated, for ir: cessation 4/11 ACTIVE at 0/16 INACTIVE,
+  transition 6/11 at 0/16, asc848 3/11 at 0/16, fallback 2/11
+  at 0/16 — in this population they fire only on users. For
+  fx, cp, cr, eq the same families fire on INACTIVE heads as
+  often as on ACTIVE (the language rides the firm's LIBOR
+  debt, not a derivative), so there they are context.
+- **sofr follows the rate, not the reform**: ASU-era raw 16/25
+  ACTIVE against 48/113 INACTIVE pooled, but gated ir 8/11 at
+  0/16 — as a successor rate standing inside derivative prose
+  it joins the ir feature set; elsewhere it is a rate mention.
+
+Nothing in the set prices as standalone evidence at drafting
+weight; the ir×ASU feature reading is the set's finding, and
+the priced fire confirms or overturns it on the full
+population, behind the same capture as pass 1.
+
 ## The priced pass (venue fire)
 
 The fire runs `table_vocab_score.py` venue-side over the full
