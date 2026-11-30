@@ -25,7 +25,8 @@
   "ACTIVE_YE": 9,
   "UNRESOLVED": 1,
   "EXITED_YE": 1,
-  "UNRESOLVED - Amendment No. 1 supplies Part III (Items 10-13) and the exhibit list only; the financial statements and notes (F-1 to F-68) referenced in Item 15 are not present in the captured document, so the evidence-bearing part of the filing is not held": 1
+  "UNRESOLVED - Amendment No. 1 supplies Part III (Items 10-13) and the exhibit list only; the financial statements and notes (F-1 to F-68) referenced in Item 15 are not present in the captured document, so the evidence-bearing part of the filing is not held": 1,
+  "anchor_audit_2026_11_30": "UNMARKED under the retroactive anchor rule (lane 10 audit f8ffd83): no anchor operand - this leaf measured a generic population; its overlap figures are void as usage measures."
  },
  "term.t1.fx_currency_matured": {
   "no-gold": 5183,
@@ -50,7 +51,8 @@
   "ACTIVE_YE": 65,
   "UNRESOLVED": 5,
   "UNRESOLVED - Amendment No. 1 supplies Part III (Items 10-13) and the exhibit list only; the financial statements and notes (F-1 to F-68) referenced in Item 15 are not present in the captured document, so the evidence-bearing part of the filing is not held": 1,
-  "EXITED_YE": 8
+  "EXITED_YE": 8,
+  "anchor_audit_2026_11_30": "UNMARKED under the retroactive anchor rule (lane 10 audit f8ffd83): no anchor operand - this leaf measured a generic population; its overlap figures are void as usage measures."
  },
  "term.t1.ir_swap_december": {
   "no-gold": 81931,
@@ -85,5 +87,16 @@
  "term.t1.ir_swap_unwound": {
   "no-gold": 838,
   "ACTIVE_YE": 1
+ },
+ "anchor_audit_2026_11_30": {
+  "unmarked_leaves": [
+   "gen_expired_unexercised",
+   "gen_terminated_outstanding",
+   "gen_reclassified_discontinued",
+   "gen_settled_cash",
+   "ir_rights_exercised",
+   "eq_repurchase_completed"
+  ],
+  "note": "Six tranche-1 leaves unmarked at lane 10 (record pricing/term-near-anchored-corrections.md f8ffd83 + 56a0698): four carry no anchor operand in this pricing file under their gen names in lane 10 yield account; the two present here as keys (term.t1.eq_repurchase_completed, term.t1.ir_rights_exercised) are annotated in place. The pricing stands for the 14 anchored leaves. The cr pair (cds-anchored) is untouched and its unpriced-through-the-draws standing stands. Tranche 2: 24 unanchored leaves struck pre-fire at lane 10; 29 re-run leaves (5 tranche-1R + 24 tranche-2R) go to lane 02 in anchored form and their re-priced readings supersede on return. The span leg is unaffected (accession-exact body spans, not EFTS queries)."
  }
 }
