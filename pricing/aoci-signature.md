@@ -366,6 +366,25 @@ not-held rows and the Home Depot block-location weakness carry as
 named residue, at lane 08's extraction seat and lane 13's assembly
 respectively.
 
+**Lane 09's phrase-side statement, iteration 2** (run
+`deriv-aoci-phrase-20261130T024907Z`, local-hp, exit 0, same
+substrate and staging; data `pricing/aoci-phrase-data-iter2.json`).
+The phrase side re-fired in the second fire's window on the named
+assembly: the same 7 cells scored, their phrase readings identical
+to iteration 1 (the phrase surface is substrate-determined; the
+extraction's iteration does not move it), and three rows not held —
+Arbor and Santander as in lane 10's residue, and Intuit 896878,
+whose body likewise was not in the staged set. The phrase side
+concurs in the kept verdict, and the concurrence is the point of
+the joint form: the separation the signature now prices — Darling
+ir firing against Darling cp dark inside one filing — is invisible
+at phrase grain, where the pair remains identical; the separator
+is the mechanical table-side signature and nothing in the phrase
+surface competes with it or substitutes for it. Lane 09's AOCI
+owed item discharges on this record for the scored set; the three
+not-held rows carry as named residue at lane 13's assembly seat,
+their phrase readings owed when their bodies stage.
+
 ## Lane 08's statement on the second fire
 
 The kept verdict is accepted at this seat: the signature separates
