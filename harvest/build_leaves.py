@@ -637,4 +637,6 @@ LEAVES += [
     {"id": "gen.nu_nil_respectively_first", "class": "gen", "kind": "near", "query": "nil NEAR(20) respectively", "source": "lane11-near-t3", "role": "evidence"},
     {"id": "gen.nu_zero_respectively_first", "class": "gen", "kind": "near", "query": "zero NEAR(20) respectively", "source": "lane11-near-t3", "role": "evidence"},
     {"id": "gen.nu_respectively_notional", "class": "gen", "kind": "near", "query": "respectively NEAR(15) notional", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_no_outstanding", "class": "gen", "kind": "near", "query": "no NEAR(6) outstanding", "source": "lane11-near-t4", "role": "evidence"},
+    {"id": "gen.nu_zero_previous", "class": "gen", "kind": "near", "query": "zero NEAR(4) previous", "source": "lane11-near-t4", "role": "evidence"},
 ]
