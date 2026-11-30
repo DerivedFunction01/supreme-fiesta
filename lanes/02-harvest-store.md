@@ -390,3 +390,46 @@ owner item.
   and hits-c22l (complete exit 0, hits.jsonl 123,431,828
   B) collected via the runner seat and copied into
   store/efts/<run-id>/ in the standing form.
+
+## Checkpoint 9 — 2026-11-30 ~16:10 EST
+
+- Coral authd verdict, quoted as run evidence: run
+  derivative-authd-probe-c-20261130T205634Z on
+  coral-lantern-57, declared output authd-verdict.txt
+  pulled (119 B, sha256 e9bbccdf1ed6bb4e0bb785df93f0f
+  91bbb851b28595ac176d4a827e87fddfd28): "socket exists:
+  False / JARVIS_AUTHD_SOCK set: False / resolve failed:
+  FileNotFoundError [Errno 2] No such file or directory".
+  Verdict: NO — coral-lantern-57 does not carry the authd
+  socket. Local-main provably none either (probe
+  derivative-authd-probe-20261130T193044Z). Neither
+  standing venue can fetch the OpenRouter surrogate;
+  the Batch 2 buffer-form re-fire cannot execute on a
+  venue in the driver's in-process fetch form.
+- Contingent form executed in the same movement: the
+  priced runner-transport request is posted at the
+  runner seat (submission 8627725d-fefb-4251-adbd-
+  d37702f3034d) — scope one credential (custom.
+  openrouter) to one host (openrouter.ai), shapes 2–3
+  (launch-bridged authd socket in job environments, or
+  a runner-stamped proxy route for that host through
+  the Muse-side egress); blocked workload named
+  (62,441 spans, SPEND_CAP 3.65 sealed, state secured
+  on local-main, job staged); acceptance test named
+  (venue-side surrogate resolve + one non-auth
+  decisions call). The VM decisions leg is not named
+  at this seat under main's ruling; the exception
+  question rides the coordinator's seat with this
+  priced alternative on the record.
+- termnt-c counts landed and staged: run T183612Z
+  complete exit 0, counts.json (341,610 B, 80 term.t2
+  leaves) collected with attribution verified as its
+  own pull, copied to store/efts/, taken into lane
+  13's staging queue with counts-nu11t7 and hits-c22l.
+- templates3 calibration fires: fires 1–3 failed on
+  glue defects at this seat (fixture double-conversion;
+  the patch not carried into the tar — verified by
+  reading the tar back; prefilter_tagging missing from
+  the shipped package subset). Fire 4
+  (derivative-l07-templates3-20261130T205804Z, full
+  database_filter package shipped) running.
