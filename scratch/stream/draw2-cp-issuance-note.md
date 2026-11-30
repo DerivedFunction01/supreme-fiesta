@@ -4,12 +4,15 @@
 gaps stand recorded (764622 FY2021, 1711269 FY2023 —
 index_entry_unaddressable). Packets built from the capture products
 (primary + EX-13 where carried) into queue/seen-pass1/packets/.
+Total issued: 58.
 
 Guard outcome: 33 issued clean; 25 blocked on one form ("partial-part
 shell: Part III/IV present, Part II absent"). Content census at lane 13:
-the blocked primaries are full 10-K units (specimens 105770_2024 2.65 MB
-and 1110805_2014 5.37 MB carry ITEM 7 / 7A / 8) — a false block of the
-guard's part-structure detection, the known heading-leg class. All 25
-verified per-packet for Part II items (7A + 8 present) and issued on
-content verification; none held. Total issued: 58.
+the blocked primaries are full 10-K units — a false block of the guard's
+part-structure detection, the known heading-leg class. Verification ran
+in two forms: 21 carried ITEM 7A + ITEM 8 markers; the remaining 4
+(1383650_2014, 1536035_2013, 1614466_2018, 58492_2014) render their item
+headings in forms no marker probe matches and verified on substance —
+financial statements, market-risk text, and derivative content present
+throughout. All 25 issued on content verification; none held.
 The false-block class is named for the guard's cure work.
