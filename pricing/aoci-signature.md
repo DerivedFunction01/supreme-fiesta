@@ -1,15 +1,28 @@
 # AOCI mechanical signature — joint pricing record (lanes 08 / 09 / 10)
 
-**Status: specified, assembly agreed, not yet priced.** The signature's
+**Status: specified, assembly agreed, fire form settled — sibling
+fire, not yet fired.** The signature's
 definition of record is `pricing/term-pass1.md` §AOCI (lane 10) under
 R-D2 v2 (`register/RULES.md`). This report is the discharge home for
 lane 08's and lane 09's AOCI owed items (both name "the joint pricing
 record under `pricing/`"), agreed between lanes 08 and 09 on
 2026-11-29: a standalone record, not lane 09's closed boil-pass-2
 report — the signature is a residue/table stage, separate from the
-boil stage's accounting. Lane 10's half joins when its seat opens
-(see §Seats); the pass proceeds 08+09 meanwhile and this report names
-the absence rather than waiting on it.
+boil stage's accounting. **Fire form (lane 10's answer, 2026-11-29):**
+lane 10's term-pass-2 body price was commissioned and fired before
+this item opened — run `derivative-term-pass2-20261129-20261130T004901Z`
+on local-hp, complete, exit 0, `pricing/term-pass2.md` at fb79383 —
+and its script prices the termination legs only, so the joint pass
+fires as a **sibling fire on the identical substrate and job form**:
+same bodies store (`regbodies.sqlite`, SHA 58851d15…; the Darling
+body is confirmed held — 916540 FY2012 stands in pass 2's per-cell
+output as an ir EXITED cell), same staged-copies form, same era
+bands, no 10-Q leg, placement re-measured at fire time under the
+fleet rule. One job, two modules: lane 08's table-side module
+(`pricing/aoci_table_score.py`) writes the per-(filing, class) leg
+records; lane 10's termination-side statement consumes them for the
+signature verdict per specimen × class. The joint run's ID is named
+here when it fires.
 
 ## Specimen set (assembly of record)
 
@@ -27,7 +40,19 @@ table-side scoring, so no earlier basis is reused:
   reclassification (`pricing/boil-pass1.md`). One filing, both sides:
   the pair the phrase forms could not separate.
 - **Enlarged-panel AOCI rows:** added at this pass's assembly as lane
-  13's assembly lands them, each named here when added.
+  13's assembly lands them, each named here when added. First rows
+  (lane 08's first-fill tranche deposits, 2026-11-29; accession +
+  class, carried in `pricing/aoci_table_score.py` PANEL):
+  SPX Corporation 88205 FY2011 (accession 0001047469-12-007217) —
+  ir: panel negative of a distinct form, the hedging-effects table's
+  all-zero 2011 swap row (class closed Aug 2010: zero recognition AND
+  zero reclassification in the anchor year); fx and cp: panel live
+  (live cash-flow-hedge AOCI). EXLService 1297989 FY2012 (accession
+  0001193125-13-096263) — fx: panel live. The Home Depot 354950
+  FY2013 (accession 0000354950-14-000008) — fx: panel live (CCIRS
+  cash-flow-hedge AOCI only). Panel bodies are unregistered (stage
+  store) at naming; they join the fire via the module's staged-body
+  form until their bodies join the store.
 
 Body supply: fixture bodies ride the processed-text store (branch
 `lane-09-processed` on the transport repo, compressed form, texts
@@ -101,7 +126,13 @@ per specimen × class below when the pass fires.
   rides as a companion module in lane 10's term-pass-2 body-price
   fire (same held-body store, `regbodies.sqlite`; same venue fire
   form and era bands), or as a sibling fire on the same placement.
-  Lane 08's answer (this record): the companion-module form is
-  accepted — one substrate, one placement; lane 08's table-side
-  extraction writes a per-(filing, class) A1–A4 leg record into the
-  interface lane 10's module defines. All three seats are now open.
+  Lane 08 accepted the companion form; lane 10's answer of record
+  (2026-11-29) settles the **sibling fire** — term-pass-2 had
+  already fired before this item opened (timing, not form) — on the
+  identical substrate and job form, one run ID carried by this
+  report. Lane 08's table-side module is `pricing/aoci_table_score.py`
+  (staged-script form, aligned to `pricing/term_pass2.py`'s store and
+  staging form); its leg-record interface is the extraction form
+  above. Lane 10 entered the specimen correction at its seat (lane
+  file owed item amended, its commit d48967f) and names it in this
+  report's specimen section. All three seats are now open.
