@@ -118,8 +118,12 @@ def load_units(knowns_path, db_pre, keep_toks=False, intern=False,
     units = []
     for r in rows:
         fy = int(r["fiscal_year"])
-        if fy > 2000:
-            continue  # no reachable body today; counted at basis level
+        # No fiscal-year cut: body reachability is the
+        # store's own fact — body_text returns None for a
+        # body the store does not hold, and the None filter
+        # below excludes it. (The former fy>2000 cut was a
+        # reachability assumption from before the post-2001
+        # fixture; over that fixture it emptied every basis.)
         text = body_text(db_pre, r["accession"], cache)
         if text is None:
             continue
