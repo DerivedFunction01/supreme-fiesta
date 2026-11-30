@@ -100,8 +100,18 @@ from candidate on its exact smoke fire.
 **Tranche 4 yield — counts condition (lane 02 return,
 2026-11-30).** Counts merged into the master (617 leaves, lane
 02 commit effe84a); the hits phase died in the EFTS HTTP 500
-window (~12:29Z) and is re-fired (…T131131Z) — the hits
-condition stands open on that terminal record. Counts (10-K /
+window (~12:29Z) and was re-fired (…T131131Z). **Hits condition
+discharged (lane 02 return, 2026-11-30):** the per-leaf hit
+sets stand in `store/efts/derivative-efts-counts-nu11t4/` with
+sha256 manifest — 591,073 hits verified line-exact
+(gen.nu_no_outstanding 590,777, riding gzipped;
+gen.nu_zero_previous 296). Tranche 4 is discharged in both
+conditions, with the correction's labelling entire:
+gen.nu_zero_previous's set is a corpus measure only (withdrawn
+as standalone nonuse evidence), and gen.nu_no_outstanding's set
+is a composition leg only — NU-2's standalone population rides
+the class pairs and tranches 6/7's phrases, never this set.
+Counts (10-K /
 10-Q / EX-13): `gen.nu_zero_previous` 117 / 179 / 0 — thin, as a
 verbal-form population should be; the pair stands graduated
 with a real population behind it. And the expressibility
