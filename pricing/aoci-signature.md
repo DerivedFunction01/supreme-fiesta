@@ -310,3 +310,58 @@ fragment (the leg's value is definitional — no fx row stands in a
 fair-value table — and the signature is settled by its A2), and
 SPX cp's A3 rides a combined balance-sheet row naming commodity
 contracts jointly with the FX contracts.
+
+## Second fire — the signature priced on the specimen set (lane 10)
+
+Run `derivative-aoci-signature-20261129-20261130T024414Z`, local-hp,
+caller derivative-user:lane-10, exit 0; same substrate, store
+SHA-verified; lane 08's iteration-2 module as delivered at 44ab090,
+lane 10's verdict module unchanged. Data:
+`pricing/aoci-table-legs-iter2.json`,
+`pricing/aoci-verdicts-iter2.json` (the first fire's data files
+stand under their original names).
+
+**The signature is kept on this specimen set.** Nine targets: 7
+scored, 2 not held (below). Of the 7 scored: **6 as expected, 0
+contrary, 1 unreadable** — and the signature fires on exactly one
+cell, the residue positive:
+
+- **Darling 916540 FY2012 ir (residue positive): A1 ∧ A2 ∧ A3 ∧ A4
+  all true — fires.** $(260) reclassified, $— recognized, no ir row
+  in the fair-value tables, the runoff string matched ("over the
+  remaining original term … ended April 7, 2012").
+- **Darling cp (live negative, same body): dark** — A2 fails on
+  nonzero recognition, A3 fails on its live rows. The pair
+  separates inside one filing, as the specimen was assembled to
+  test.
+- **SPX 88205 FY2011 ir (panel negative): dark, readable** — A1
+  false (the standing zero row reads false, per the corrected
+  semantics), A2 true, A3 true: a prior-year closure with no
+  residue tail is correctly not a residue signature.
+- **SPX fx, SPX cp, EXLService fx (panel live): dark** — each
+  fails A2 on its real recognition row (EXLService also reads A3
+  true; the conjunction holds it dark on A2 alone).
+- **Home Depot 354950 FY2013 fx (panel live): signature dark, legs
+  unreadable** — A1/A2 null (no carrying block located for its
+  CCIRS-only AOCI), A3 false on the prose-position override (the
+  outstanding $676M CCIRS at the anchor). The outcome agrees with
+  the expectation; the leg read does not, so the cell counts
+  unreadable, not as-expected — carried as the extraction's named
+  remaining weakness, not smoothed into the tally.
+
+**Not held (2):** lane 13's assembly added two panel rows after
+the first fire — 1253986 FY2011 ir and 811830 FY2010 ir, both
+panel_mixed — whose bodies were not in the staged set; the module
+reported them not_held rather than skipping. Their bodies stage
+from lane 02's store at the next assembly and the price extends to
+them on a further fire; the kept verdict above is stated on the 7
+scored cells and does not claim the two.
+
+Disposition: **A1∧A2∧A3(∧A4) is kept as the residue signature** —
+on the assembled specimen set it fires only where a closed class
+still amortises out of AOCI, and every live or cleanly-closed form
+priced here reads dark for its stated reason. Lane 10's AOCI owed
+item discharges on this record for the scored set; the two
+not-held rows and the Home Depot block-location weakness carry as
+named residue, at lane 08's extraction seat and lane 13's assembly
+respectively.
