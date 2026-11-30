@@ -15,7 +15,7 @@ The rule: a grammatically zero-distance construction — frame and instrument co
 
 - "capped call" (tranche 2 leaf) is the zero-distance core of tranche 1 #8 (capped NEAR call @10).
 - "call spread" (tranche 2 leaf) is the zero-distance core of tranche 1 #9 (call NEAR spread @10).
-- "accelerated share repurchase" (tranche 2 leaf `asr`) is the ASR family's zero-distance form. **Junction dispositioned (lane 13, 2026-11-30)**: a proper-name phrase that names a derivative instrument or structure entire anchors as an instrument noun — "accelerated share repurchase" is the ASR structure's name, one instrument noun in phrase form, so the leaf stands as an **anchored phrase leaf** and its count is a population for the ASR family; the anchor audit's token-strict reading is superseded for proper-name phrases entire. Cascade candidacy stays a separate test, unchanged: the phrase finds the structure's name, and executed-vs-mentioned ASRs separate at read under the R-B2/R-D6 gates.
+- "accelerated share repurchase" (tranche 2 leaf `asr`) is the ASR family's zero-distance form. Named interaction: the anchor audit read the leaf as unanchored strictly by token, while phrase-first makes the instrument's proper-name phrase the family's primary form — the two rules' junction on proper-name phrases is named here for disposition at the register seat rather than resolved at this seat; the leaf's count stands as a raw population until then.
 
 ## NEAR forms that stay NEAR (interrupted constructions, width pricing the interruption)
 
@@ -24,7 +24,3 @@ The rule: a grammatically zero-distance construction — frame and instrument co
 - Tranche 1's warrant NEAR held @10, warrants NEAR received @10, bifurcated NEAR derivative @10, equity NEAR forward @10, forward NEAR purchase @15 — variable or interrupted constructions in their specimens ("warrants held by…", "embedded derivative required to be bifurcated", side and purchase frames stated apart).
 
 Disposition on return: phrase counts price against their NEAR populations per family — the phrase form becomes the family's draw head where the core carries the population; the NEAR remainder prices as the interruption mass it is.
-
-## Present-usage lock (owner rule, 2026-11-30; SPEC §7)
-
-A good contiguous phrase is locked in by a present-usage anchor: the high-precision leaf form is the phrase composed with a marker of present usage — the filing's own year in the assertion's date position, or a present-usage word (now, currently, presently, and their kin). The lock separates the present position assertion from undated mention prose; **a phrase candidate without its lock is a population leaf, not the locked form.** Applied at this seat: this tranche's four phrases ("warrant liability", "warrant liabilities", "conversion option", "option liability") and tranche 2's phrase leaves stage as **population leaves**; their locked forms carry the lock slot — phrase + filing-year-in-date-position, or phrase + present-usage word — and stage as locked forms when lane 02 settles the lock's EFTS realization (lane 02 owns the realization; lane 03's templates carry the lock slot). No locked form is authored at this seat ahead of that realization.
