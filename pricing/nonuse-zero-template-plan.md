@@ -33,13 +33,28 @@ types name the cases outright: `comparative_no_outstanding`
   if this population does not come back ~all ACTIVE against gold,
   the slot reading is wrong and the pass says so.
 
-## The search plan
+## The search plan (corrected, owner 2026-11-30)
 
-EFTS cannot run this search: NEAR prices proximity, not a value's
-position inside a list, and slot position is the whole signal.
-The search is a body-side pass in pass 2's venue form, its probe
-script (`pricing/nonuse_zero_probe.py`) extended with a slot
-parser:
+The search is a NEAR search, not a body parse. The first statement
+of this plan — that EFTS cannot express a value's position — was
+wrong: NEAR has the correct proximity, taken from the template
+itself. The template fixes the token distance between the value
+context and each slot (a word-form zero is one token; an amount
+runs ~2 tokens; a separator is one; the descriptor + connector
+run ~3), so a NEAR width chosen at a slot's distance *is* the
+slot test. And the zero's end depends on the order of the years
+in the template instance — current-first in the generator's
+rendering, chronological (current-last) in the prose comparative
+form — so the pairs run in both orientations: a tight width at
+the first slot's distance and the full-list width at the last
+slot's, with zero×zero pairs at the adjacent-slot width for the
+all-slots form. The leaves are tranche 3
+(`pricing/nonuse-near-tranche3.md`), fired to lane 02 in the
+standing two-condition form; the widths are hypotheses the counts
+price, like every width in the programme. The body-side pass
+below survives only as the verification leg — specimens the NEAR
+return surfaces are read and priced against gold in pass 2's
+venue form, its probe script extended with the slot parser:
 
 1. **Population**: the held bodies (regbodies 222 + `store/filings`),
    one venue run on a light venue; no VM compute.
