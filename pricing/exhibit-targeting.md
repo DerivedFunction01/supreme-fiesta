@@ -85,5 +85,60 @@ returned).
   in this same form when its capture text is supplied to this
   seat or captured under the standing index form.
 
+## Supplement — the designation-words family (owner addition, 2026-11-29)
+
+Run of record: `derivative-exhibit-target-20261130T033509Z`
+(round 3; the content battery re-fired identically, catches
+unchanged). The designation family fires per seed, CIK-pinned,
+in order — "EX-13" then "Exhibit 13" for EX-13 exhibits;
+"EX-13.1", "Exhibit 13.1", then "EX-13" for EX-13.1 exhibits —
+until the exhibit is named on a returned page.
+
+**Phrases-to-catch by family: content 1 for every
+derivative-bearing seed (3 for 39092); designation 1 for all
+nine seeds; combination 1 for all nine.** The families tie on
+the count and separate entirely on what the catch is worth:
+
+- **Designation words are a recall family, not a
+  discrimination family.** Their pages run to totals of 1–47
+  across the filer's history and name, beside the target
+  exhibit: the filer's other years' exhibits, unrelated
+  document types (LETTER and SC 13D/A pages head 31462's
+  "Exhibit 13" results), and — the owner's predicted case —
+  **the primary itself**: 39092's, 91419's, 908255's, and
+  49196's designation pages name the parent 10-K document,
+  which carries the designation words in its exhibit index and
+  incorporation references. A designation hit therefore does
+  not identify which document is the exhibit; it identifies
+  the filing family that mentions one. The exhibit is caught
+  as one named document among dozens, discriminated only by
+  reading the hit's file_type — which is the index route's
+  information arriving by another door.
+- **The designation forms are individually unreliable.**
+  The spelled form fails to name the specimen exhibit at all
+  for 91419 and 70858 (their exhibits do not carry the spelled
+  phrase "Exhibit 13" in EFTS's text — full pages returned,
+  specimen absent, so these are misses, not pagination). The
+  bare "EX-13" returns total 0 against 39092's EX-13.1
+  exhibit — the hyphenated token does not prefix-match — while
+  returning two unrelated EX-13 documents for 908255.
+- **Content phrases remain the discriminating family**: they
+  name the exhibit at totals of 1–41 with the exhibit itself
+  as the hit's document, and for the derivative-bearing seeds
+  the catching phrase is the exhibit's own derivative text —
+  the battery's purpose. The combination adds nothing on this
+  seed set beyond the designation family's rescue of the one
+  absence seed (39092: content 3, designation 1), and even
+  there the designation catch names the primary on the same
+  page, so the rescue is a lead, not an identification.
+
+Priced summary for the battery's design: designation words
+belong in the battery as a cheap recall leg whose hits must be
+discriminated by a second signal (the hit's file_type, or a
+content phrase); standing alone they price at phrases-to-catch
+1 with discrimination nil. Content phrases price at
+phrases-to-catch 1 (derivative-bearing) with discrimination
+carried by the hit's own document identity.
+
 Adoption of any EFTS-side exhibit form remains the register's
 act via lane 13; this record prices the seed form only.
