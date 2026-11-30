@@ -763,3 +763,21 @@ filing states no separated movements in any form). **No cell is
 open.** The signature stands kept; its boundary stands priced; the
 phrase side stands as context at all three seats. Lane 10's AOCI
 owed item is discharged entire on this record.
+
+## Census note — SPX accession-true (lane 10)
+
+Lane 10 named SPX 88205 FY2011 into the amendment-keying census
+as a possible second instance: its staged shard text is the Form
+10-K/A document a2210131z10-ka.htm. Lane 08's join against the
+local record resolves it in the staging's favour: the packet of
+record for accession 0001047469-12-007217 — built from lane 02's
+capture of that accession itself — is that same document. The
+panel row's accession names the amendment; the amendment is the
+filing of record at that accession (a full-text restated form; the
+register row's "10-K" form label does not govern over the
+accession). SPX's cells stand priced on the accession's own
+document in all five fires, and no re-price is owed. SPX enters
+the census as the contrasting case: the defect class is only
+where the keyed document differs from the accession's document.
+Santander remains the assembly's one wrong-as-filing instance,
+cured at the fifth fire.
