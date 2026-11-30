@@ -244,18 +244,23 @@ def _doc_matcher() -> PhraseMatcher:
 def doc_work(job):
     (capture_id, accession, form, filing_date, report_date, sha) = job
     if TEXTS_DB_PATH:
-        # Processed-store path (lane 09's texts store): accession -> text
-        # in one step; decompression and cleaning are already done. The
-        # raw-form census below prices over the cleaned text in this
-        # mode — its raw-store form is the store's named exception, and
-        # the proof attributes any movement to that section alone.
+        # Processed-store path (lane 09's texts store, compressed form
+        # of record): accession -> text_zstd, decompressed here; the
+        # cleaning is already done. The raw-form census below prices
+        # over the cleaned text in this mode — its raw-store form is
+        # the store's named exception, and the proof attributes any
+        # movement to that section alone.
         con = sqlite3.connect(f"file:{TEXTS_DB_PATH}?mode=ro", uri=True)
-        row = con.execute("SELECT text FROM texts WHERE accession = ?",
+        row = con.execute("SELECT text_zstd FROM texts WHERE accession = ?",
                           (accession,)).fetchone()
         con.close()
         if row is None:
             return {"accession": accession, "error": "text missing"}
-        text = row[0]
+        try:
+            text = _DCTX.decompress(
+                row[0], max_output_size=256 * 1024 * 1024).decode("utf-8")
+        except Exception as exc:  # noqa: BLE001
+            return {"accession": accession, "error": f"text decompress: {exc}"}
         raw_text = text
     else:
         con = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)

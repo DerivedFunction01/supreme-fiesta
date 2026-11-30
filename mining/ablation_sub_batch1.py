@@ -49,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import kmeans_extract as km  # noqa: E402
 import mine_pre2001 as mp  # noqa: E402
-from ablation_sub import sentence_fires  # noqa: E402
+from ablation_sub import core_matchers, sentence_fires  # noqa: E402
 
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 
@@ -65,17 +65,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spans", required=True)
     ap.add_argument("--leaves-py", required=True)
-    ap.add_argument("--boil-py", required=True)
-    ap.add_argument("--boil2-py", required=True)
+    ap.add_argument("--boil-export", required=True)
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
     t0 = time.time()
-    boil = load_module(args.boil_py, "boil_pass1")
-    boil2 = load_module(args.boil2_py, "boil_pass2")
-    core_pats = [pat for _, (fam, pat) in boil.FORMS.items()
-                 if fam in ("std", "policy")]
-    pslra_pat = boil2.CANDIDATES["cand_pslra"]
+    core_fns, pslra_fn = core_matchers(args.boil_export)
     leaves_mod = load_module(args.leaves_py, "build_leaves")
     operands_by_class = defaultdict(list)
     for row in leaves_mod.L:
@@ -100,10 +95,10 @@ def main():
         if rung == "a":
             return sp["text"]
         if rung in ("b", "b-pslra"):
-            pats = core_pats if rung == "b" else [pslra_pat]
+            fns = core_fns if rung == "b" else [pslra_fn]
             kept = [s for si, s in enumerate(sp["sentences"])
                     if si in sp["firing_local"]
-                    or not any(p.search(s) for p in pats)]
+                    or not any(fn(s) for fn in fns if fn)]
             return " ".join(kept)
         raise ValueError(rung)
 
