@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import seen47_pass as sp
 
-sp.OUT_DIR = HERE / "out"
+sp.OUT_DIR = HERE / "out2"
 PK = HERE / "packets"
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["January", "February", "March", "April", "May", "June", "July",
@@ -28,7 +28,7 @@ def main():
     jobs = []
     for s in spans:
         jobs.append({"span_key": s["span_id"], "cik": s["cik"], "fy": int(s["fy"]),
-                     "cls": "cp", "fye": fye_of(s["cik"], s["fy"]), "excerpt": s["text"],
+                     "cls": "cp", "role": "primary", "fye": fye_of(s["cik"], s["fy"]), "excerpt": s["text"],
                      "leg": s["leg"], "accession": s["accession"]})
     t0 = time.time()
     done = sp.score(jobs)
