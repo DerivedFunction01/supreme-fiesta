@@ -24,7 +24,13 @@ lane 02. Reported to the coordinator 2026-11-30. AMENDMENT APPLIED
 risk", "commodity prices", and kin): none of the 13 unmarked tuples carries
 a risk class phrase in either operand, so no disposition changes — all 13
 stay unmarked, the 3 anchored stand, tranche 1b stands as the
-re-expression. Reported to the coordinator 2026-11-30.**
+re-expression. Reported to the coordinator 2026-11-30. STAGING
+CLASSIFICATION (owner rule, 2026-11-30 — cascade leaves anchor for usage
+and activity): of the 3 anchored tuples, pos-entered-swap and
+pos-entered-swaps are cascade candidates (the filer's own entry activity);
+pos-notional-amount is context/population only — a mention-pricing control,
+never a cascade leaf. Tranche 1b's record carries the same classification
+for its 15 tuples.**
 
 Candidates derived from this lane's own blind-read specimens — the intervening phrases between anchors in the eras' actual sentences, as quoted in the deposits' evidence. Standing valid forms only: bare-token NEAR, width in the query, no quoted operands, no parenthesized groups. Counting is lane 02's (venue form); survivors stage at lane 13. Yield reported per tranche on the counts' return.
 
