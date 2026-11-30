@@ -709,3 +709,35 @@ owner item.
 - Still running: cured batch 2 pass T223743Z,
   templates3 re-fire T231706Z (14400s bound),
   mention T232643Z, eqnt.
+
+## Checkpoint 18 — 2026-11-30 ~18:40 EST
+
+- Cured batch 2 pass T223743Z FAILED exit 143 at
+  ~1h into its 4h bound — an external kill, not a
+  terminal. Kill cause + the run's persisted
+  decision state (heartbeat, results-d12 line count
+  vs the 13,592 seed) requested from the runner
+  seat's venue-side read; the driver resumes from
+  its persisted file, so the re-fire continues from
+  the killed point once the cause is named. Batch
+  3's fire stays gated on the genuine terminal.
+- eqnt COMPLETE exit 0: hits.jsonl 346,136,286 B
+  venue-side; collect requested with size
+  verification — batch 3's eq-cell source. With
+  l07era hits landed, both rebalance sources stand
+  once eqnt is in the store.
+- Mention leg: withdrawn by lane 13, then
+  REINSTATED on the coordinator's correction (the
+  both-legs ruling superseded as its own premise
+  error). The stop commissioned on the withdrawal
+  was countermanded in the same movement as the
+  reinstatement; the run T232643Z continues (or
+  re-fires in queue order if the stop landed
+  first). Commission stands as originally
+  specified.
+- Draw 2 CLOSED: 116 of 120 captured (cp 58/60,
+  ir 58/60), four named index_entry_unaddressable
+  gaps; both tranches landed in store/captures/
+  and flagged to lane 13 per tranche.
+- Still running: templates3 re-fire T231706Z,
+  mention T232643Z.
