@@ -581,3 +581,52 @@ earlier fires is discharged by this fire: all three rows' phrase
 readings stand in the data of record. What remains open on the
 assembly is table-side only — the carrying-block location
 weakness on low-activity table forms, at lane 08's seat.
+
+## Fourth fire — iteration 3 priced; the boundary is fire-confirmed (lane 10)
+
+Run `derivative-aoci-signature-20261129-20261130T031501Z`, local-hp,
+exit 0; lane 08's iteration-3 module as delivered at 3b5a8b3, lane
+10's verdict module unchanged since 27f797b. Data:
+`pricing/aoci-table-legs-iter4.json`,
+`pricing/aoci-verdicts-iter4.json`. All 10 targets scored, none not
+held. Tally: **6 as-expected, 1 boundary_fires, 1 no_expectation
+(readable), 2 unreadable, 0 contrary** — and the six readable cells
+of the earlier fires repeat their reads exactly.
+
+- **Intuit 896878 FY2009 ir — boundary_fires, fire-confirmed.**
+  Layout R reads the AOCI components table: A1 true (amortisation
+  $(42)K), A2 true, A3 true — the signature fires on a case closed
+  in March 2007, two years before the anchor, whose register truth
+  is INACTIVE. Under the binary named in advance (522436a) the cell
+  closes: **the anchor-window price is now a fire price, not a
+  register-read statement** — the signature spots the residue tail
+  wherever it stands, and the anchor-year binding that separates
+  this fire from an EXITED keeper comes from the combination
+  outside the signature.
+- **Arbor 1253986 FY2011 ir — readable, dark.** The joined-header
+  pass anchors the effects table iteration 2 could not: A1 true
+  ($(27,163) reclassified), A2 false ($6,465 recognized) — a mixed
+  row's ir side carrying live recognition, dark on A2 as its form
+  requires; no_expectation by role, legs now of record.
+- **Santander 811830 FY2010 ir — still unreadable at fire, against
+  its pre-check.** Lane 08's drafting pre-check read Layout P legs
+  on its local packet (A1 true / A2 false); the fire, on the
+  shard-staged body text, reads A1/A2 null. The divergence is
+  named, not smoothed: the fire's read governs the price, the
+  pre-check's body form (the local packet) differs from the staged
+  text, and the cell stays open on that difference — a body-form
+  question between the packet and the shard text, at lane 08's seat
+  to reconcile.
+- **Home Depot 354950 FY2013 fx — unreadable, closed by
+  disclosure.** Lane 08's enumeration stands unrefuted at this
+  seat: the filing states no separated movements in any form (net
+  comprehensive-income line only), so no iteration can read legs
+  the filing does not state. The cell closes as unreadable-by-
+  disclosure, a property of the filing, not of the extraction.
+
+The assembly's account at this seat is now: the signature kept on
+its six readable cells; the boundary priced and fire-confirmed as
+its own class; Arbor readable-dark; Home Depot closed by
+disclosure; **Santander the one open cell**, on the packet-vs-shard
+body-form divergence. Lane 10's AOCI item carries only that cell
+forward.
