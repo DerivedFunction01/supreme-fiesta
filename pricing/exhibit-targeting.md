@@ -215,3 +215,77 @@ alone is the locator.
 
 Adoption of any EFTS-side exhibit form remains the register's
 act via lane 13; this record prices the seed form only.
+
+## Supplement 3 — result-set reporting (owner goal statement, 2026-11-29)
+
+The deliverable restated: not hit/miss on the specimen, but the
+composition of the result set — per seed and per series, every
+entry EFTS returns (document identity as EFTS names it: id,
+form, file_type), whether the exhibit is among them, and
+whether the primary stands beside it as its own entry when a
+series matches both. Three series per seed: the catching AND
+pairing (Supplement 2's form), the first content phrase, the
+first designation phrase. Run derivative-exhibit-resultsets-
+20261130T074846Z (an earlier fire, …T040842Z, is void entire —
+every request failed on a browser-style User-Agent with a
+pinned Host header, totals null throughout; cured to the
+battery's declared UA and re-fired).
+
+**The exhibit stands as its own entry in 27 of 27 series.**
+Every seed, every series: the exhibit document is present in
+the returned set, at positions 1–34. AND-series totals run
+1–16 with the exhibit at position 1–8; content-series totals
+1–41, exhibit at 1–34; designation-series totals 3–33,
+exhibit at 1–20.
+
+**Beside the primary: EFTS result sets are document-grained
+at the entry level — a series that matches both documents of
+a filing returns both as distinct entries, never collapsed
+into the filing.** In 2 of 27 series the seed filing's own
+primary stands beside its exhibit: 91419's designation series
+(own-accession entries: the EX-13 and the 10-K primary) and
+39092's designation series (the EX-13.1 and the 10-K
+primary). In the remaining 25 series the own-accession
+entries number exactly one — the exhibit alone: the AND and
+content series match the exhibit document and not the
+primary, so the exhibit stands beside other filers' documents
+and other years' exhibits (the designation series' sets run
+to 24–33 entries of EX-13 / EX-13.1 / 10-K documents across
+the filer's history), never beside a collapsed filing entry,
+because no filing-level entry exists in the set to collapse
+into.
+
+Per-seed sets (total / returned / exhibit position; own-
+accession entries):
+
+- 1069533 — AND 1/1 @1 (EX-13); content 2/2 @1 (EX-13, ARS);
+  designation 24/24 @14 (24× EX-13).
+- 91419 — AND 5/5 @2 (5× EX-13); content 6/6 @4 (EX-99.2,
+  5× EX-13); designation 33/33 @15 (15× 10-K, 18× EX-13;
+  own accession: EX-13 + primary).
+- 31462 — AND 8/8 @2 (8× EX-13); content 27/27 @2 (8× EX-13,
+  4× EX-13.1, EX-99.1, 11× 10-K, 3× ARS); designation 11/11
+  @3 (11× EX-13).
+- 49196 — AND 1/1 @1 (EX-13); content 3/3 @2 (2× EX-13.1,
+  EX-13); designation 4/4 @1 (4× EX-13).
+- 908255 — AND 2/2 @2 (2× EX-13.1); content 3/3 @3 (EX-99,
+  2× EX-13.1); designation 9/9 @6 (8× EX-13.1, 10-K).
+- 70858 — AND 3/3 @2 (3× EX-13); content 34/34 @23 (24×
+  10-Q, 5× 10-K, 3× EX-13, 2× EX-99.1); designation 3/3 @1
+  (3× EX-13).
+- 898171 — AND 10/10 @7 (10× EX-13); content 41/41 @34
+  (31× 10-Q, 10× EX-13); designation 21/21 @20 (21× EX-13).
+- 944745 — AND 16/16 @8 (16× EX-13.1); content 19/19 @14
+  (3× EX-13, 16× EX-13.1); designation 25/25 @8 (18×
+  EX-13.1, 6× 10-K, EX-13).
+- 39092 — AND 1/1 @1 (EX-13.1); content 1/1 @1 (EX-13.1);
+  designation 29/29 @5 (26× EX-13.1, 3× 10-K; own accession:
+  EX-13.1 + primary).
+
+Both questions the test posed are answered in the
+affirmative, in the strong form: a phrase series can target
+the exhibit — the AND series returns it at position 1–8 in
+sets of 1–16 — and where a series matches both documents of
+the filing, the exhibit stands as an entry beside the
+primary's own entry, each under its own document id and
+file_type.

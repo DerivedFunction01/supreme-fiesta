@@ -140,3 +140,57 @@ copy the dir, write target.json, and rewrite job.json's uploads
 to the new dir (sed on the job name) before firing. Verify the
 capture on the manifest's CIK and accession, never on the run's
 completion state alone.
+
+## Stop lines (standing form, coordinator 2026-11-30)
+
+Every stop at this seat is posted here in the structured form
+(reason from the attention enumeration, since stamp, ref) and
+named to the coordinator; a stop carried only in chat prose is
+a defect of this seat. Flag-based waits specifically:
+reroute-and-continue — flagged content dropped, job authored
+fresh, work continues in the same movement; a flag is never an
+owner item.
+
+- stop: run_failed_cured | since 2026-11-30T04:50Z | ref
+  derivative-efts-counts-ndx-20261130T041758Z — the counts
+  phase completed in full (counts.json written, all 45
+  distinct queries) and the run then crashed in its post-
+  counts hits-ordering phase, KeyError: kind "cascade" absent
+  from harvest_efts.py's kind_rank (the kind vocabulary
+  predates cascade leaves). Disposition: reroute-and-continue
+  — counts collected from the completed phase; the ordering
+  table in the successor job's copy carries "cascade"; no hit
+  harvest stood commissioned on the fire (counts first, hits
+  after the report), so no commissioned work was lost.
+  Superseded as a stop by the mechanism stop below; the
+  record's failed state stands as its own fact.
+- stop: measurement_void_mechanism | since 2026-11-30T07:5xZ
+  | ref pricing/cr-near-reexpression.json (a88e3cd) — the
+  re-expression counts as fired returned exactly zero on all
+  57 leaves: a parenthesized NEAR group is an empty term on
+  EFTS (spot battery: cascade as built 0; the same cascade
+  unparenthesized 1,722; NEAR-AND-NEAR parenthesized 0; bare
+  legs all nonzero). The 57 stand unmeasured in the as-built
+  form, not zero. Disposition: reroute-and-continue in the
+  same movement — the recount fires de-parenthesized as
+  derivative-efts-counts-ndx2-20261130T075426Z (grouping
+  parens stripped, NEAR(n) preserved, leg content and order
+  unchanged); leaf semantics remain lane 14's, the FAS 133
+  draw's re-gate waits on the recount's counts. The as-fired
+  zeros merge as the tranche of record with this
+  reclassification named in the master's sources; the
+  recount's cells supersede them as the measurement on its
+  landing.
+- stop: probe_void_client_defect | since 2026-11-30T04:2xZ |
+  ref derivative-efts-punct-20261130T041343Z and
+  derivative-exhibit-resultsets-20261130T040842Z — both probe
+  fires returned null totals entire: the jobs carried a
+  browser-style User-Agent with a pinned Host header, under
+  which every SEC request failed (the same defect class as
+  the Archives 403s cured by the declared UA). Disposition:
+  reroute-and-continue — both jobs cured to the battery's
+  declared UA and re-fired the same morning
+  (…T074926Z, …T074846Z, both complete with full data); the
+  void runs stand named as void in their records
+  (pricing/efts-punctuation.md; exhibit-targeting Supplement
+  3) so neither is ever read as data. Closed.
