@@ -74,6 +74,23 @@ rides named) go to lane 02 in the standing tranche form (counts +
 scoreable hit sets); the unmarked leaves' standings stay struck
 in the yield account whatever the re-run prices.
 
+## Carriage at lane 02 (its return, 2026-11-30)
+
+The corrections stand executed at lane 02: tranche 2's staged
+set is the 84 anchor-paired leaves (the 24 struck leaves removed
+pre-fire; nothing had fired, no counts to unmark). The re-run is
+staged as derivative-efts-counts-termntR with **28** leaves: the
+29th, term.t1r.eq_forward_repurchase, is not re-fired under its
+id — the identical query is already in flight as
+eq.ntr_forward_repurchase in lane 15's anchored tranche
+(derivative-efts-counts-eqnt1r), and its measurement returns from
+that landing in the standing twin form. gen_expired_unexercised
+rides tranche 2's anchored expired pairs as named. The seeded
+causation correction is recorded at lane 02 (the unanchored
+composition may not fire when the probe gate opens). The six
+unmarked leaves' counts stand in the master as corpus measures
+with their priced standings struck at lane 02 in the same form.
+
 ## Amendment applied (owner, 2026-11-30): risk class phrases anchor
 
 The anchor set is widened: a risk class phrase anchors ("equity
