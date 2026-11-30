@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "888228",
+  "fiscal_year": 1999,
+  "accession": "0001014108-00-000062",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "As of December 31, 1999 (the anchor), the Partnership was party to interest rate swap agreements with a notional principal amount of $200 million for the purpose of hedging the interest rate risk associated with its variable-rate debt obligations; a hypothetical 10% change in the average interest rates related to these swaps would not have a material effect on annual pre-tax earnings. Positions stated as held at the anchor date itself.",
+    "location": "Item 7a, Quantitative and Qualitative Disclosures About Market Risk",
+    "features": {
+     "creditdq.context": "Note 12's content is customer credit-risk concentration prose over transportation receivables and the statement that the Partnership generally does not require collateral for its receivables \u2014 counterparty context only, never a cr position."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no foreign currency contract, forward, option or swap anywhere in the filing; the Partnership's pipelines and terminals are domestic U.S. operations and Item 7a's market-risk disclosure addresses interest rates exclusively. No anchor FX position and no in-year FX position stated.",
+    "location": "whole read (Items 1-9, 14, Notes 1-17); Item 7a covers interest-rate risk only"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read: the Partnership transports and handles products for a fee and states it is not engaged in the purchase and resale of commodity products and does not face significant risks relating directly to shifts in commodity prices; the only commodity-shaped content is physical product inventories (NGLs, refined products, natural gas, coal at lower of cost or market) and physical purchase/sale marketing contracts in the bulk terminals business. No commodity future, forward, swap or option position is stated at the anchor or in-year; sweep returned zero futures/collar hits.",
+    "location": "whole read; Items 1-2 business description (fee-based model) and Note 2 inventories"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read: no credit derivative or credit protection contract anywhere (sweep: zero 'credit default' hits). Note 12's content is customer credit-risk concentration prose over transportation receivables and the statement that the Partnership generally does not require collateral for its receivables \u2014 counterparty context only, never a cr position.",
+    "location": "whole read; Note 12, Concentrations of Credit Risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read: no equity swap, forward or purchased option position. eq.issuer: options to acquire the Partnership's own units granted to key personnel and non-employee directors under the Unit Option Plan (211,200 units granted at December 31, 1999, APB 25 compensation) and KMI stock options granted to general partner employees are issuer/compensation instruments, not eq positions; the general partner's deferred participation units converted to common units in 1997 are capital structure, not a contract position. No liability-classified freestanding own-share instrument is stated.",
+    "location": "whole read; Item 11 Unit Option Plan and Note 14 (unit option plan)"
+   }
+  }
+ }
+]

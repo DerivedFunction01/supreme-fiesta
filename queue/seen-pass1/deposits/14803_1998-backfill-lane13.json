@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "14803",
+  "fiscal_year": 1998,
+  "accession": "0000950129-99-001061",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate derivative of any kind anywhere in the filing (stem sweep: 'interest rate swap' 0 hits). The only rate content is the $55M variable-rate bank credit facility at 6.1% and Item 7A's hypothetical sensitivity (a 10% change in the average rate would change 1999 interest expense by ~$336,000) \u2014 hypothetical language over plain floating-rate debt, which grounds nothing. No position held at the Dec 31, 1998 anchor or in-year.",
+    "location": "Item 7A, Interest Rate Risk; Note 4 (Debt)"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign currency contract, exposure, or transaction anywhere in the whole read; all operations are domestic (continental U.S. basins), all sales in USD under market-sensitive contracts. Sweep: 'cross-currency' 0 hits and no FX instrument named. No position at the anchor or in-year.",
+    "location": "Whole filing (Notes 1-14; Item 1 Business)"
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Three gas price swap contracts outstanding at the anchor: Note 9 states 'as of December 31, 1998 ... the Company had three gas price swap contracts outstanding whereby the Company became a fixed price payor for a total of 35,000 Mmbtu per day at a weighted average price of $2.02' with estimated fair value an unrealized loss of $1.2M and no carrying value; Note 6 gives the same terms (entered in connection with the $24.3M advance payments for future gas deliveries, twelve-month period commencing January 1999); Item 7A repeats the open contracts and the $1.2M unrealized loss at Dec 31, 1998. Contracts entered in 1998 and open/held at year-end. Designated as hedges of anticipated transactions under accrual (deferral) accounting per Note 2; no dedesignation event (pre-SFAS 133 filer). Tail form noted: the Company formerly held Presidio Senior Gas Indexed Notes (GINs, ~$51M purchased June 1995), a gas-price-indexed debt instrument held as an asset, but they were converted into equity ownership in the December 1996 Presidio acquisition \u2014 gone before FY1998, so they ground neither ACTIVE nor EXITED for this year. The Note 2 policy list (hedge arrangements, commodity swaps, forward sales, futures, options 'may, from time to time') is permission language and grounds nothing by itself; NYMEX WTI futures are referenced only as the posted-price index for oil sales.",
+    "location": "Note 9 (Fair Value of Financial Instruments); Note 6 (Advances from Gas Purchasers); Item 7A, Price Fluctuations",
+    "features": {
+     "creditdq.context": "No credit derivative or credit protection position anywhere (sweep: 'credit default' 0 hits, ISDA 0, netting 0). Credit content is context only: Note 10's concentration-of-credit-risk prose over uncollateralized receivables from oil and gas industry customers, standby letters of credit (~$2,188,000, Note 4) securing performance obligations, and the Subsidiaries Guarantee confirmation inside the Exhibit 10.7 credit-agreement amendment \u2014 counterparty/guarantee context, never a cr position."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit protection position anywhere (sweep: 'credit default' 0 hits, ISDA 0, netting 0). Credit content is context only: Note 10's concentration-of-credit-risk prose over uncollateralized receivables from oil and gas industry customers, standby letters of credit (~$2,188,000, Note 4) securing performance obligations, and the Subsidiaries Guarantee confirmation inside the Exhibit 10.7 credit-agreement amendment \u2014 counterparty/guarantee context, never a cr position.",
+    "location": "Note 10 (Related Parties and Significant Customers \u2014 Concentration of Credit Risk); Exhibit 10.7"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No entered equity derivative contract (no equity swap, forward, or purchased option on shares). eq.issuer items recorded: (i) $1.75 Convertible Preferred Stock, Series A \u2014 1,000,000 shares issued to KNE in the January 1996 KNPC acquisition, convertible at 1.666 common shares per preferred share, still outstanding at Dec 31, 1998 \u2014 an issued convertible, an issuer instrument under R-B2, not liability-classified freestanding; (ii) the March 1991 Rights Plan preferred share purchase rights (poison pill, expiring March 15, 2001) \u2014 issuer instrument; (iii) employee/director stock options under the 1989 and 1993 plans (3,402,000 outstanding at YE) \u2014 compensation. None sets the eq state.",
+    "location": "Note 7 (Stockholders' Equity); Item 5; Note 8 (Benefit Plans)"
+   }
+  }
+ }
+]

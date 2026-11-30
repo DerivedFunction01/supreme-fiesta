@@ -1,0 +1,48 @@
+[
+ {
+  "cik": "91767",
+  "fiscal_year": 2006,
+  "accession": "0000950144-07-001705",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "EXITED_YE",
+    "dedesignated": false,
+    "evidence": "Two fair-value-hedge interest rate swaps entered 2004 (fixed-to-floating on $100M of the 6.5% notes due 2013 and all $150M of the 5.625% notes due 2016) were outstanding at Dec 31, 2005 (fair values -$1,098K / +$4,483K; Note 9's debt fair-value footnote prices the 2005 debt 'when the impact of interest-rate swaps is included') and BOTH were terminated during 2006 (termination fair values -$3,018K / +$881K, gain/loss amortizing into interest expense over the remaining bond life); no new fair value hedges were entered in 2006, and MD&A states expressly: 'No such instruments were outstanding at December 31, 2006.' Positions held in-year, terminated before the anchor = EXITED_YE. Termination of the instruments is an exit, not a dedesignation event (no dedesignation language anywhere; dedesignat- sweep zero).",
+    "location": "Note 9 (Financial Instruments), F-17/F-18; Item 7 MD&A 'Risk Management,' p.27"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "MD&A: 'At the end of 2006, the Company had contracts outstanding to fix the costs of a portion of commodity, energy and foreign exchange risks for 2007 through June 2010. The swaps qualify as cash flow hedges under FAS 133.' Note 9: the Company 'has entered into certain cash flow hedges to mitigate exposure to commodity, energy and foreign exchange risks' and 'The only significant open hedge positions relate to the Company's forecasted purchase of natural gas'; MD&A adds 'The use of derivatives to hedge other commodities or foreign exchange was not material as of that date.' The immateriality is a size statement over open FX hedge positions presupposed at the anchor (the de minimis-presupposition form), so fx is ACTIVE_YE on insignificant positions; aggregate cash-flow-hedge derivatives stood at a net unfavorable $3.2M fair value at Dec 31, 2006. No cross-currency swap is stated, so no R-B1 ir leg arises from the FX book.",
+    "location": "Item 7 MD&A 'Risk Management,' pp.27-28; Note 9 (Financial Instruments), F-18",
+    "features": {
+     "creditdq.context": "No credit derivative, credit protection, CDS or total-return-swap content anywhere in the filing (sweep: 'credit default' 0, ISDA 0, netting 0). The only credit content is ordinary-course context: the P&G customer concentration (~12% of revenues, ~10% of consolidated trade receivables at Dec 31, 2006) and the allowance for doubtful accounts \u2014 counterparty/customer credit context, never a cr position."
+    }
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Natural gas swaps covering approximately 8.0 million MMBTUs were outstanding at December 31, 2006, qualifying as FAS 133 cash flow hedges of forecasted natural gas purchases (hedged quantities = ~75%/56%/31%/6% of anticipated U.S. and Canadian usage for 2007/2008/2009/2010); Note 9 calls these 'the only significant open hedge positions' at the anchor. Total cash-flow-hedge derivative fair value at Dec 31, 2006 was a net loss of $2,059K on a tax-adjusted basis, matching the AOCI derivative-financial-instruments component of $(2,059)K at year-end (Note 16); MD&A prices the gross net unfavorable derivative position at $3.2M ($2.1M after tax). No dedesignation event stated.",
+    "location": "Note 9 (Financial Instruments), F-18; Item 7 MD&A 'Risk Management,' p.28; Note 16 (AOCI), F-37",
+    "features": {
+     "creditdq.context": "No credit derivative, credit protection, CDS or total-return-swap content anywhere in the filing (sweep: 'credit default' 0, ISDA 0, netting 0). The only credit content is ordinary-course context: the P&G customer concentration (~12% of revenues, ~10% of consolidated trade receivables at Dec 31, 2006) and the allowance for doubtful accounts \u2014 counterparty/customer credit context, never a cr position."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit protection, CDS or total-return-swap content anywhere in the filing (sweep: 'credit default' 0, ISDA 0, netting 0). The only credit content is ordinary-course context: the P&G customer concentration (~12% of revenues, ~10% of consolidated trade receivables at Dec 31, 2006) and the allowance for doubtful accounts \u2014 counterparty/customer credit context, never a cr position.",
+    "location": "Whole read; Note 1 (credit concentration), F-7/F-8; stem sweep"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option or other entered equity contract. eq.issuer/compensation context only: employee and director stock options and stock-settled SARs (7,084,886 outstanding at Dec 31, 2006), performance contingent restricted stock units and restricted stock units, and deferred-compensation stock units (director-plan units 'accounted for as liability-classified awards' \u2014 a compensation-plan classification, not a freestanding own-share derivative position, so the R-B2 exception does not ground eq); serial preferred stock authorized with 0 shares issued and outstanding; outright open-market repurchases (2.5M shares, $82.7M in 2006) are buybacks, not contracts; the $12,800 non-voting preferred membership interest in Hilex Poly is a cost-method equity investment, not an equity derivative.",
+    "location": "Whole read; Note 10 (Stock-Based Plans), F-19-F-23; Note 14, F-34; Item 12 equity compensation table"
+   }
+  }
+ }
+]

@@ -1,0 +1,48 @@
+[
+ {
+  "cik": "26172",
+  "fiscal_year": 1996,
+  "accession": "0000026172-97-000003",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of a filing that discloses its derivative contracts in Note 13: the only contracts named there are forward exchange contracts and commodity swaps. Interest-rate content is the debt itself \u2014 fixed-rate notes and medium-term notes in Note 5, a weighted-average borrowing rate of 7 percent at December 31, 1996, and interest expense \u2014 with no interest rate swap, cap, floor or other rate contract entered, held or outstanding in 1996 or at the anchor.",
+    "location": "Whole filing read and swept ('swap' occurs only in the Note 13 commodity passage; no interest rate contract named anywhere)"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Forward exchange contracts outstanding at the anchor: the Company enters into forward exchange contracts to hedge the effects of fluctuating currency rates on assets and liabilities (receivables and payables) denominated in other than the functional currencies of its entities, and had $214 million of contracts outstanding at December 31, 1996, maturing in 1997 and denominated in a variety of foreign currencies where the Company does business. A stated amount outstanding at year-end with maturities after the anchor is a position held at year-end.",
+    "location": "Note 13 \u2014 Guarantees, Commitments and Other Contingencies (forward exchange contracts passage)",
+    "features": {
+     "creditdq.context": "The only credit content is counterparty/customer context: the Company sells on open account, performs ongoing credit evaluations of its customers and generally does not require collateral to secure customers' receivables (Note 12), plus receivables sold with recourse of $25 million and letters of credit/guarantees in Note 13 \u2014 exposure and guarantee context, never a credit derivative position of the firm."
+    }
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Commodity swap contracts held at the anchor: commodity swap contracts at December 31, 1996 amounted to $35 million and have the effect of fixing the Company's cost of certain future material purchases; the contracts mature through 1998, so they run past the anchor, and gains or losses are reflected in earnings concurrently with the hedged items. The MD&A states the same position in narrative form (the Company 'has entered into commodity swap contracts that have the effect of fixing the cost of certain material purchases').",
+    "location": "Note 13 \u2014 Guarantees, Commitments and Other Contingencies (commodity swap passage); MD&A Gross Profit passage cross-refers to Note 13",
+    "features": {
+     "creditdq.context": "The only credit content is counterparty/customer context: the Company sells on open account, performs ongoing credit evaluations of its customers and generally does not require collateral to secure customers' receivables (Note 12), plus receivables sold with recourse of $25 million and letters of credit/guarantees in Note 13 \u2014 exposure and guarantee context, never a credit derivative position of the firm."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap, credit-linked instrument or protection bought or sold appears anywhere in the filing. The only credit content is counterparty/customer context: the Company sells on open account, performs ongoing credit evaluations of its customers and generally does not require collateral to secure customers' receivables (Note 12), plus receivables sold with recourse of $25 million and letters of credit/guarantees in Note 13 \u2014 exposure and guarantee context, never a credit derivative position of the firm.",
+    "location": "Whole filing read and swept ('credit default' and 'credit deriv' occur zero times); Note 12 \u2014 Segments (credit terms passage)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased equity option, total-return contract or ASR appears anywhere in the filing. The equity-shaped content is all issuer-side or compensation: employee stock option plans (Note 11 \u2014 options exercisable 792,075 at December 31, 1996, compensation not a firm position); the Shareholders' Rights Plan stock purchase rights (Note 10 \u2014 an instrument the firm issues); outright open-market repurchases of the Company's own stock, with the 1994 program of 2.5 million shares completed in 1996 (Note 9 \u2014 purchases, not forward contracts); and the convertible preference stock, an issued instrument fully converted or redeemed in 1994. 'Warrant' in the filing is product-warranty prose only.",
+    "location": "Whole filing read and swept; Note 9 (share repurchases), Note 10 (Shareholders' Rights Plan), Note 11 (employee stock plans)"
+   }
+  }
+ }
+]

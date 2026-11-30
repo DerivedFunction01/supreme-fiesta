@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "278041",
+  "fiscal_year": 1997,
+  "accession": "0000890566-98-000427",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract held at the Dec 31, 1997 anchor or at any point in FY1997. The filing's only rate-derivative item is historical: MD&A attributes part of the 1997 interest-expense decrease to 'the expiration in 1996 of an interest rate swap agreement on which the Company had incurred interest' \u2014 the swap expired during 1996, before this fiscal year began (pre-period termination; it belongs to the FY1996 ladder, not this one). Note L's fair-value table carries no interest rate swap line at either Dec 31, 1997 or Dec 31, 1996. Remaining rate content is plain debt only: fixed-rate senior notes (9.00%), fixed and variable rate notes payable, Title XI government-guaranteed ship financing bonds, and drawn lines of credit (Note B). No cap, collar, or swap is stated as held at any date in the packet. Post-read stem sweep: 'swap' 1 hit (the 1996 expiration sentence), 'notional' 0.",
+    "location": "EX-13 MD&A, Other Income and Expenses (1997 vs 1996 interest expense discussion); EX-13 Note L fair-value table"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Forward exchange contracts outstanding at the Dec 31, 1997 anchor. Note L: 'As of December 31, 1997, the Company had entered into various forward purchase contracts for Singapore Dollars totaling $859,000 U.S. Dollar equivalents to hedge against future payments due for drydocking cost of a Float-On/Float-Off Special Purpose Vessel. As of December 31, 1997 and 1996, the Company was also a party to forward sales contracts in various currencies totaling $2,304,000 and $1,927,000 U.S. Dollar equivalents, respectively.' The fair-value table carries Foreign Currency Contracts at Dec 31, 1997 with fair value ($80) thousand (liability). Terms rarely more than one year; purchase forwards hedge firm foreign-currency commitments with gains/losses deferred into the basis of the hedged assets, sales forwards run through income. No dedesignation event stated anywhere.",
+    "location": "EX-13 Note L - Fair Value of Financial Instruments and Derivatives (Foreign Currency Contracts)",
+    "features": {
+     "creditdq.context": "No credit derivative or credit protection position anywhere in the packet (stem sweep: 'credit default' 0, 'ISDA' 0, 'netting' 0). Credit-shaped items are counterparty/guarantee context only: the parent guarantees certain long-term debt of its subsidiaries ($30,463,000 at Dec 31, 1997, Schedule I Note 3), lines of credit totaling $1,975,000 cover standby letters of credit for membership in shipping conferences (Note F), and vessels/receivables are mortgaged or pledged as collateral under debt ag"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity derivative contract of any kind stated anywhere in the packet: no futures, forwards, swaps, or options over fuel, coal, sulphur, or any other commodity (stem sweep: 'futures' 0). The coal and molten sulphur arrangements are physical transportation contracts of affreightment under which the Company carries cargo for Seminole Electric Cooperative and Freeport-McMoRan Sulphur; voyage fuel cost is largely borne by charterers under the charter terms, and the coal contract's escalation/de-escalation clauses adjust the freight rate for fuel-cost fluctuations \u2014 a price term inside a service contract, not a commodity position, and no NPNS election is stated or needed. Note L's derivative disclosure covers foreign currency contracts only.",
+    "location": "Whole read (10-K body Parts I-II and EX-13 in full); EX-13 Note L"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit protection position anywhere in the packet (stem sweep: 'credit default' 0, 'ISDA' 0, 'netting' 0). Credit-shaped items are counterparty/guarantee context only: the parent guarantees certain long-term debt of its subsidiaries ($30,463,000 at Dec 31, 1997, Schedule I Note 3), lines of credit totaling $1,975,000 cover standby letters of credit for membership in shipping conferences (Note F), and vessels/receivables are mortgaged or pledged as collateral under debt agreements (Note B). None of these is an entered credit derivative position.",
+    "location": "Whole read; Schedule I Note 3; EX-13 Note F"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No entered equity derivative contract and no liability-classified freestanding own-share instrument. The equity record is plain common stock only ($1 par, 6,756,330 shares issued, 73,443 in treasury, unchanged across 1996-1997) plus a 25% stock dividend in 1995. No warrants or convertibles are stated anywhere (stem sweep: 'warrant' 0, 'convertib' 0), so there are no eq.issuer instruments to record. Marketable equity securities on the balance sheet ($582K at YE1997) are investment holdings, not derivative positions; the 7.7% Havtor AS stake was sold in November 1995, pre-period.",
+    "location": "Whole read; EX-13 Consolidated Statements of Changes in Stockholders' Investment; Schedule I"
+   }
+  }
+ }
+]

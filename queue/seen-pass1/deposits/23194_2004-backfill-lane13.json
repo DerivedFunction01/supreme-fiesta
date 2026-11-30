@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "23194",
+  "fiscal_year": 2004,
+  "accession": "0000950134-05-005460",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express absence at the anchor and for the year: 'We had no interest rate derivatives outstanding in 2004 or at December 31, 2004' (Item 7A), confirmed by Note 10 ('As of December 31, 2003 and 2004, Comstock had no interest rate financial instruments outstanding'). The interest rate swaps are historical only \u2014 hedging transactions produced interest-expense losses of $218,000 in 2002 and $108,000 in 2003, with none outstanding at the prior year-end either, so no position was held in 2004 and none was exited in 2004. The floating-rate bank credit facility ($228.0 million at December 31, 2004) is unhedged debt, not a position.",
+    "location": "Item 7A \u2014 Interest Rates; Note 10 \u2014 Derivatives and Hedging Activities; whole filing swept"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign currency contract, exposure or position anywhere in the read or the sweep: a domestic U.S. onshore/offshore oil and gas producer; all production is sold at U.S. spot/index prices (NYMEX/WTI). No FX forward, option or swap is named.",
+    "location": "Whole filing swept ('foreign currency' occurs zero times)"
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Commodity collars outstanding at the anchor: Note 10 tables 'derivative financial instruments, outstanding at December 31, 2004, which are held for natural gas price risk management' \u2014 four natural gas collars entered into during 2004 covering January 1, 2005\u2013December 31, 2006 production (Henry Hub 3,072,000 MMBtu/yr at $4.50 floor / $10.30 and $9.02 ceilings; Houston Ship Channel 2,400,000 MMBtu/yr at $4.50 floor / $10.00 and $8.25 ceilings), with a fair market value liability of $155,000 at December 31, 2004 included in accrued expenses and a matching $155,000 loss on derivatives in 2004. 'We did not hedge any of our 2004 oil and natural gas production' \u2014 the contracts hedge 2005/2006 production and are held at year-end, so the class is ACTIVE_YE. The instruments were never designated as hedges ('Comstock has not designated these instruments as hedges'), which is never-designated, not a dedesignation event, so the flag stands false.",
+    "location": "Item 7A \u2014 Oil and Natural Gas Prices (derivative table); Note 10 \u2014 Derivatives and Hedging Activities",
+    "features": {
+     "creditdq.context": "The only credit content is counterparty/concentration context: cash placed with high-credit-quality institutions and derivative instruments placed with firms management believes have high credit ratings, plus ordinary oil and gas receivables \u2014 counterparty context over the commodity book, not a credit position."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap, credit-linked or protection contract anywhere in the filing. The only credit content is counterparty/concentration context: cash placed with high-credit-quality institutions and derivative instruments placed with firms management believes have high credit ratings, plus ordinary oil and gas receivables \u2014 counterparty context over the commodity book, not a credit position.",
+    "location": "Whole filing swept ('credit default' occurs zero times); Note 1 \u2014 Concentration of Credit Risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option or other equity-derivative contract entered by the firm. The equity-shaped instruments are all issuer instruments: warrants the firm ISSUED to the two Bois d'Arc principals for successful discovery wells under the exploration venture \u2014 2,167,499 warrants outstanding and exercisable at December 31, 2004 ($6.48\u2013$19.46, weighted average remaining life 5.9 years), capitalized as a cost of oil and gas properties and nowhere liability-classified as a derivative \u2014 recorded as issuer instruments, not an eq position. The remaining equity content is employee stock options/restricted stock under the Incentive Plans (compensation) and the Series 1999 convertible preferred stock, converted in full in 2003 with none outstanding at either year-end.",
+    "location": "Note 7 \u2014 Exploration Venture (warrant tables); Note 6 \u2014 Stockholders' Equity; whole filing swept"
+   }
+  }
+ }
+]

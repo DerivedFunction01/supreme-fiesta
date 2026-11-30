@@ -1,0 +1,51 @@
+[
+ {
+  "cik": "16732",
+  "fiscal_year": 1998,
+  "accession": "0000893220-98-001607",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the August 2, 1998 anchor: notional $250M ($100M variable-to-fixed at 8.24% hedging commercial paper borrowings; $150M fixed-to-variable converting the 5.76% notes due 2000), fair value $1M, maturing fiscal 2000 (Note 19; MD&A table). The cross-currency swaps outstanding at the anchor additionally ground ir under R-B1.",
+    "location": "EX-13 Note 19 (Financial Instruments); EX-13 MD&A, Market Risk Sensitivity \u2014 Interest Rate Swaps table",
+    "features": {
+     "creditdq.context": "Note 19's statement that the company is exposed to credit loss on counterparty nonperformance in swap and forward contracts, mitigated by dealing with 'A'-rated institutions, is counterparty context over the ir/fx/eq book, not a cr position."
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Cross-currency swaps outstanding at August 2, 1998 with notional $405M (MD&A table: GBP/DM/FrF pay legs vs US$ receive legs totaling $368M plus $37M additional contracts; expiries 1999\u20132003), and foreign currency forward contracts outstanding of approximately $287M at the anchor (primarily Japanese and European currencies, maturities through 1999), fair value $1M (Note 19). Purchased FX option contracts are named as a hedging tool in MD&A but are not separately quantified outstanding.",
+    "location": "EX-13 Note 19 (Financial Instruments); EX-13 MD&A, Market Risk Sensitivity \u2014 Cross-Currency Swaps and Forward Exchange Contracts tables",
+    "features": {
+     "creditdq.context": "Note 19's statement that the company is exposed to credit loss on counterparty nonperformance in swap and forward contracts, mitigated by dealing with 'A'-rated institutions, is counterparty context over the ir/fx/eq book, not a cr position."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity derivative, futures, or commodity swap contract appears anywhere in the whole read or the stem sweep (futures 0 hits). MD&A names the principal market risks as interest rates, foreign currency exchange rates, and equity price changes on compensation obligations only. Ingredient purchase commitments described in Item 1 are physical procurement commitments with no derivative contract and no NPNS election stated.",
+    "location": "Whole read \u2014 EX-13 MD&A Market Risk Sensitivity; Note 1 and Note 19 (EX-13)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit protection position anywhere in the filing (credit default 0 hits). Note 19's statement that the company is exposed to credit loss on counterparty nonperformance in swap and forward contracts, mitigated by dealing with 'A'-rated institutions, is counterparty context over the ir/fx/eq book, not a cr position.",
+    "location": "EX-13 Note 19 (Financial Instruments), counterparty paragraph"
+   },
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Total return equity swap contracts outstanding at August 2, 1998: notional $143M \u2014 $21M receiving the total return of the S&P 500 Index (expires 1999, avg forward rate 5.83%) and $122M receiving the total return on the company's own capital stock (expires 2003, 6.07%) \u2014 hedging employee compensation liabilities linked to those returns; the company pays variable interest and receives the equity returns, net cost to settle $5M at the anchor (Note 19; MD&A). These are entered swap contracts, not issuer instruments. Issuer-side items recorded as eq.issuer context only: employee stock options and restricted stock under the long-term incentive plans (Note 20; Exhibits 10(a)/10(b)) \u2014 compensation instruments that do not set the eq state.",
+    "location": "EX-13 Note 19 (Financial Instruments); EX-13 MD&A, Market Risk Sensitivity (final swap paragraph)",
+    "features": {
+     "creditdq.context": "Note 19's statement that the company is exposed to credit loss on counterparty nonperformance in swap and forward contracts, mitigated by dealing with 'A'-rated institutions, is counterparty context over the ir/fx/eq book, not a cr position."
+    }
+   }
+  }
+ }
+]

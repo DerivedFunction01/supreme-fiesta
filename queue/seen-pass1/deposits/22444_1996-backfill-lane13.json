@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "22444",
+  "fiscal_year": 1996,
+  "accession": "0000950134-96-006610",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract held at the Aug 31, 1996 anchor or at any date in FY1996. The filing's only rate instrument is historical: Note 4 states the $100M 7.20% notes sold July 26, 1995 carried an interest rate hedge 'closed simultaneously with the pricing of the bonds' (proceeds netted, effective rate 7.04%) \u2014 settled at pricing in July 1995, in FY1995, before both the prior year-end (Aug 31, 1995) and the FY1996 year, so it grounds neither ACTIVE_YE nor EXITED_YE for FY1996. Remaining debt is plain fixed-rate notes (7.20% due 2005, 8.49% due 2001, 8.75% due 1999), commercial paper and a revolver; stem sweep: swap 0, cross-currency 0, dedesignat 0.",
+    "location": "Note 4 (Credit Arrangements); whole read"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 5 states anchor-dated holdings: 'The notional amount of foreign currency exchange contracts outstanding at year end was $50,389,000' (fair value not significant). Note 1 carries the hedge-accounting policy for the book ('Gain or loss on foreign currency exchange contracts designated as hedges is deferred and recognized upon settlement of the related trade receivable or payable'), and Item 1/Note 5 state the practice: FX contracts entered as hedges of trade receivables and payables denominated in foreign currencies, firm commitments only, not anticipated transactions. No dedesignation event stated.",
+    "location": "Note 5 (Financial Instruments, Market and Credit Risk); corroborated by Note 1 (Foreign Currency policy) and Item 1 (Marketing and Trading)",
+    "features": {
+     "creditdq.context": "Note 5's credit content is counterparty context only: corporate/divisional credit departments, customer and country limits, letters of credit obtained to ensure prompt payment, $34,719,000 of bankers acceptances inside accounts receivable, and the conclusion that no credit risk beyond recorded collection allowances is inherent in receivables. Stem sweep: 'credit default' 0, ISDA 0; the sole 'collateral' hit is 'generally, collateral is not required'."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity derivative contract anywhere in the whole read. The Marketing and Trading segment trades physical metals and commodities and expressly 'focuses on the marketing of physical products as contrasted to traders of commodity futures contracts'; price-fluctuation exposure is limited by offsetting purchases with concurrent sales \u2014 physical offsetting, not a derivative position. The filing's sole 'futures' stem hit is that contrast sentence. Physical purchase/sale commitments and inventory are not positions; no NPNS election is stated or needed.",
+    "location": "Item 1 (Marketing and Trading segment); whole read"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or protection position anywhere. Note 5's credit content is counterparty context only: corporate/divisional credit departments, customer and country limits, letters of credit obtained to ensure prompt payment, $34,719,000 of bankers acceptances inside accounts receivable, and the conclusion that no credit risk beyond recorded collection allowances is inherent in receivables. Stem sweep: 'credit default' 0, ISDA 0; the sole 'collateral' hit is 'generally, collateral is not required'.",
+    "location": "Note 5 (credit risk passage); whole read"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No entered equity contract and no liability-classified freestanding own-share instrument. eq.issuer items recorded: the 1986 Stock Incentive Plan (stock options and stock appreciation rights; 1,714,495 shares outstanding at YE, 1,003,670 exercisable \u2014 compensation), the employee stock purchase plan (25% discount), and preferred stock authorized at 2,000,000 shares with none outstanding. No warrants or convertibles exist \u2014 both 'warrant' stem hits are the verb 'warranted' in accrual prose; stem sweep: convertib 0, 'total return' 0.",
+    "location": "Note 7 (Capital Stock); whole read"
+   }
+  }
+ }
+]

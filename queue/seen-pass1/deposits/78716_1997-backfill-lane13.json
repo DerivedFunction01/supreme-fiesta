@@ -1,0 +1,51 @@
+[
+ {
+  "cik": "78716",
+  "fiscal_year": 1997,
+  "accession": "0000078716-97-000024",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "No standalone interest rate swap is stated anywhere in the filing, but cross currency swaps are in place at the anchor: Note 7's table of contracts in place at August 31, 1997 lists 'Swaps $19 million' (1996: $26 million) within the foreign-exchange note whose instrument list is 'forward exchange contracts, purchased options, and cross currency swaps'. An outstanding CCIRS grounds ir as well as fx (R-B1); no express no-interest-rate-swaps statement exists to defeat the ir side. No other rate contract (cap/collar/floor/FRA) appears.",
+    "location": "EX-13, Note 7 (Financial Instruments \u2014 Foreign exchange), notional table at August 31, 1997; Note 1 (Translation of foreign currencies and foreign exchange hedging); MD&A 'Market Risks'",
+    "features": {
+     "creditdq.context": "Note 7's 'Credit risk' passage is counterparty/nonperformance context over receivables, cash and the FX contracts, and the ~$23M guarantee of Village Court Associates' obligations (Note 3) is a guarantee of an affiliate's debt \u2014 counterparty/guarantee context, never cr evidence under the boundary rules."
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Contracts in place at August 31, 1997 (Note 7, USD millions): Forwards $229, Options purchased $15, Swaps (cross currency) $19 \u2014 total $263M notional, generally maturing in less than one year, hedging exports, contractual flows and royalty payments. MD&A confirms at the anchor: 'At August 31, 1997, net unrealized gains from foreign-currency hedge contracts totaled $4 million' with a 10% exchange-rate sensitivity of ~$24M; Note 7 adds deferred unrealized gains/losses of $9M/$5M on hedges of firm purchase and sale commitments at the anchor.",
+    "location": "EX-13, Note 7 (Financial Instruments \u2014 Foreign exchange) notional table; MD&A 'Market Risks'; Note 1 hedging policy",
+    "features": {
+     "creditdq.context": "Note 7's 'Credit risk' passage is counterparty/nonperformance context over receivables, cash and the FX contracts, and the ~$23M guarantee of Village Court Associates' obligations (Note 3) is a guarantee of an affiliate's debt \u2014 counterparty/guarantee context, never cr evidence under the boundary rules."
+    }
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 2: 'At August 31, 1997 and 1996, the Company had futures contracts with brokers on notional quantities amounting to 32 million bushels and 17 million bushels, respectively for corn, and 6 million bushels each year for soybeans. At August 31, 1997, unrealized losses on all open contracts were $4 million.' MD&A 'Market Risks' confirms commodity futures and options are used to hedge grower compensation costs, with the net unrealized loss on these contracts for corn and soybeans totaling $4M at August 31, 1997 and a 10% price sensitivity of ~$4M \u2014 open positions held at the anchor. The underlying grower contracts are physical bushel-equivalent compensation arrangements; the futures/options themselves are exchange contracts, not NPNS-elected physicals.",
+    "location": "EX-13, Note 2 (Inventories); MD&A 'Market Risks'; Note 1 (Inventories)",
+    "features": {
+     "creditdq.context": "Note 7's 'Credit risk' passage is counterparty/nonperformance context over receivables, cash and the FX contracts, and the ~$23M guarantee of Village Court Associates' obligations (Note 3) is a guarantee of an affiliate's debt \u2014 counterparty/guarantee context, never cr evidence under the boundary rules."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep (zero 'credit default', CDS, total-return hits): no credit derivative or credit protection position of any kind. Note 7's 'Credit risk' passage is counterparty/nonperformance context over receivables, cash and the FX contracts, and the ~$23M guarantee of Village Court Associates' obligations (Note 3) is a guarantee of an affiliate's debt \u2014 counterparty/guarantee context, never cr evidence under the boundary rules.",
+    "location": "EX-13, Note 7 (Financial Instruments \u2014 Credit risk); Note 3 (guarantee of affiliate obligations)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option or other entered equity contract appears in the whole read. eq.issuer items recorded, not positions: the Series A Convertible Preferred Stock issued to DuPont in August 1997 under the Investment Agreement (164,445.86 shares, convertible into 16,444,586 common shares on transfer outside the DuPont group \u2014 an issued convertible, issuer side only); the Series A Junior Participating Preferred designation behind the shareholder rights plan (no shares issued as a position); the non-qualified employee stock option plan (997,000 options outstanding, compensation) and restricted stock plans. The available-for-sale equity security held ($20M cost) is an investment holding, not an equity derivative contract.",
+    "location": "EX-13, Note 8 (Capital Stock); Part II Item 5; Exhibit 3 amendments (Series A designations)"
+   }
+  }
+ }
+]

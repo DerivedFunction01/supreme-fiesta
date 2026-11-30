@@ -240,6 +240,12 @@ def cmd_deposit(args):
                 if v.get(key) and not isinstance(v[key], str):
                     print(f"REFUSED: {cls}.{key} payload must be a string")
                     sys.exit(1)
+            feats_in = v.get("features")
+            if feats_in is not None and (
+                    not isinstance(feats_in, dict)
+                    or any(not isinstance(x, str) for x in feats_in.values())):
+                print(f"REFUSED: {cls}.features must be a dict of strings")
+                sys.exit(1)
         for cls in CLASSES:
             v = entry["classes"][cls]
             feats = {cls: {"evidence": v["evidence"], "read.coverage": "whole"}}
@@ -248,6 +254,8 @@ def cmd_deposit(args):
             for key in ("ccirs", "issuer"):
                 if v.get(key):
                     feats[cls][key] = v[key]
+            if isinstance(v.get("features"), dict):
+                feats[cls].update(v["features"])
             con.execute(
                 f"INSERT INTO entries (entry_id, {', '.join(COLUMNS)}) VALUES (nextval('entry_seq'), {', '.join('?' * len(COLUMNS))})",
                 [cik, fy, cls, v["state"], "true" if v.get("dedesignated") else "false",

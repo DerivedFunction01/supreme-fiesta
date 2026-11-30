@@ -1,0 +1,45 @@
+[
+ {
+  "cik": "1383151",
+  "fiscal_year": 2008,
+  "accession": "0001193125-09-041264",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any kind anywhere in the filing (stem sweep: 'interest rate swap' 0, 'swap' 0). Holdings are U.S. Treasury Obligations (investments/collateral, not derivatives) and DX currency futures. Interest rates appear only as pricing inputs to the DX Contracts ('trade at a forward premium or discount based on the interest rate differential') and in Item 7A non-trading risk over the Treasury holdings, stated immaterial \u2014 exposure description, not an ir position.",
+    "location": "Whole read: Item 1 Business, Item 7 MD&A, Item 7A, Item 8 Notes 2/4/6"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Open long DX (U.S. Dollar Index) futures contracts held at the Dec 31, 2008 anchor: 3,625 contracts, settlement date March 16, 2009, net unrealized depreciation $(15,866,250) on the Consolidated Statement of Financial Condition; $9,642,500 of Treasury Obligations restricted as initial margin against the open futures. Item 7A confirms open positions at the anchor (Market Sector 'Dollar Long', Delivery Month March 2009, VaR $5,286,051). DX Contracts are foreign-exchange futures on USD vs the six Index Currencies (EUR/JPY/GBP/CAD/SEK/CHF), held through the consolidated Master Fund subsidiary (positions flow up to the registrant). Futures are held for trading; no hedge designation or dedesignation language.",
+    "location": "Item 8, Consolidated Schedule of Investments as of December 31, 2008; Note 4(h); Item 7A VaR table",
+    "features": {
+     "creditdq.context": "Credit content is clearinghouse/counterparty context over the exchange-traded futures book only ('credit risk is the possibility that a loss may occur due to the failure of an exchange clearinghouse to perform') \u2014 counterparty context, never cr evidence."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity-underlying position anywhere. Note 5 labels the DX futures 'Commodity Futures Contracts (Level 1)' and the sponsor is a commodity pool operator, but the sole contracts held are U.S. Dollar Index currency futures \u2014 classification by underlying risk places them in fx, not cp. No futures or other contracts on any commodity underlying are stated at any date.",
+    "location": "Whole read: Item 1, Item 8 Notes 4(c)/5"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit protection position anywhere (stem sweep: 'credit default' 0). Credit content is clearinghouse/counterparty context over the exchange-traded futures book only ('credit risk is the possibility that a loss may occur due to the failure of an exchange clearinghouse to perform') \u2014 counterparty context, never cr evidence.",
+    "location": "Whole read: Item 7 MD&A Credit Risk; Item 8 Note 6 Financial Instrument Risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity contract entered (no equity swap/forward/purchased option; stem sweep: 'warrant' 0, 'convertib' 0). eq.issuer: the registrant's own Common Units of Beneficial Interest (Shares) issued to Authorized Participants in Baskets and General Shares held by the Managing Owner are the fund's own equity issuance, not an eq position.",
+    "location": "Whole read: Item 5, Item 8 Notes 1/7/8"
+   }
+  }
+ }
+]

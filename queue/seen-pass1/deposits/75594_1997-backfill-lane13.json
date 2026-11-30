@@ -1,0 +1,51 @@
+[
+ {
+  "cik": "75594",
+  "fiscal_year": 1997,
+  "accession": "0001047469-98-012019",
+  "document": "10-K",
+  "supersede": true,
+  "resolving_lane": "lane13 (creditdq.context backfill)",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at December 31, 1997 with notional $707.5 million (1996: $846.4M) and purchased interest rate collars of $42.3M notional at the anchor (cap 8.75% / floor 6.5%-6.8% on Australian bank bill borrowings); Note 7(c) states approximately $494 million of the Australian bank bill borrowings was hedged at December 31, 1997 at an average rate of 7.6% for an average life of 2.6 years under a facility requirement that at least 50% be hedged via financial derivatives. Interest rate futures/forwards line is zero at 1997 ($60.0M at 1996) but swaps and collars are held at the anchor. The three combined interest rate and currency swaps (see fx) also ground ir under R-B1; their interest portions were offset by an overlay swap purchased in 1997 while the combined swaps remained held. Item 7A VAR ($28M one-day loss at YE) is computed over the debt plus all interest rate and foreign exchange derivative contracts.",
+    "location": "EX-13 (Annual Report), Note 10 Financial Instruments and Risk Management, Interest Rate Risk Management table; Note 7 footnote (c); MD&A Risk Management / Interest Rate Exposure (Item 7A)",
+    "features": {
+     "creditdq.context": "Note 10's statements that the Company is exposed to credit-related losses on counterparty nonperformance, does not expect counterparties to fail given high credit rating requirements, and measures credit exposure as the fair value of contracts with positive fair value are counterparty context over the ir/fx/cp book, not a cr position."
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "At December 31, 1997 Holdings held three combined interest rate and currency swaps terminating in 2002 with aggregate notional $268 million hedging AUD exposure on the Powercor net investment (cross-currency form, grounds fx and ir per R-B1), and Hazelwood Australia, Inc. held a foreign currency forward with notional $146 million at the anchor hedging the Hazelwood investment (closed January 1998, after the anchor). Separately, the foreign currency exchange contracts entered on the June 1997 TEG tender offer were unwound in Q3 1997 when the offer was referred to the MMC (after-tax loss ~$65M) \u2014 an in-year exit that does not set the state, because other FX positions stand at year-end.",
+    "location": "EX-13, Note 10, Foreign Exchange Risk Management; Note 11 fair value table (Derivatives relating to Currency $45.3M at Dec 31, 1997); Note 2 (TEG contracts); MD&A Currency Rate Exposure (Item 7A)",
+    "features": {
+     "creditdq.context": "Note 10's statements that the Company is exposed to credit-related losses on counterparty nonperformance, does not expect counterparties to fail given high credit rating requirements, and measures credit exposure as the fair value of contracts with positive fair value are counterparty context over the ir/fx/cp book, not a cr position."
+    }
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "At December 31, 1997 Australian Electric Operations held 211 electricity forward contracts (contracts for differences) with generation companies on notional quantities of approximately 35.6 million mWh through 2007 (average fixed price $19.07/mWh); Powercor's bilateral vesting contracts (two-way and one-way CfD form) hedging franchise energy requirements run July 1, 1995 to December 31, 2000, and Powercor hedging contracts cover contestable loads. Open NYMEX futures at the anchor: electricity purchase 489 / sell 110 contracts and natural gas purchase 303 / sell 1,399 contracts (Domestic Electric Operations and TPC). PPM held open trading positions at YE (purchases ~$866M / 33M mWh; sales ~$848M / 32M mWh) and TPC open gas purchase/sell positions (~$35M / ~$17M). Item 7A sensitivity is run over the commodity derivative position at December 31, 1997 (approx. $39M pre-tax impact per 10% adverse move).",
+    "location": "EX-13, Note 10, Commodity Risk Management and Trading Activities; Item 1 Business, Australian Electric Operations / Supply Business (vesting and hedging contracts); MD&A Commodity Price Exposure (Item 7A)",
+    "features": {
+     "creditdq.context": "Note 10's statements that the Company is exposed to credit-related losses on counterparty nonperformance, does not expect counterparties to fail given high credit rating requirements, and measures credit exposure as the fair value of contracts with positive fair value are counterparty context over the ir/fx/cp book, not a cr position."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap, total return swap or purchased/sold credit protection contract appears anywhere in the whole read or the stem sweep (credit default / total return: zero hits). Note 10's statements that the Company is exposed to credit-related losses on counterparty nonperformance, does not expect counterparties to fail given high credit rating requirements, and measures credit exposure as the fair value of contracts with positive fair value are counterparty context over the ir/fx/cp book, not a cr position.",
+    "location": "Whole read; Note 10 notional/credit-exposure preamble is the only credit-adjacent text"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward or purchased equity option position is stated anywhere in the whole read or sweep (warrant: zero hits; the only 'convert' hits are currency-translation verbs). eq.issuer items recorded, not positions: the subsidiary trusts PacifiCorp Capital I/II issued Cumulative Quarterly Income Preferred Securities (Series A 8.25%, Series B 7.70%) whose sole assets are the Company's junior subordinated debentures \u2014 financing issuance; and employee stock options granted in 1997 under the Stock Incentive Plan (1,322,500 + 193,500 shares, APB 25 compensation), none exercisable at year-end. Neither is a firm equity-derivative position and no liability-classified freestanding own-share instrument is stated.",
+    "location": "Whole read; Note 14 Stock Incentive Plan; Note 8 and cover (trust preferred securities)"
+   }
+  }
+ }
+]
