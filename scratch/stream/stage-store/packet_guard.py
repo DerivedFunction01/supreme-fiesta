@@ -14,6 +14,15 @@ PARTII_MARK = re.compile(r'^\s*ITEM\s+(7A|7|8)\b|^\s*Item\s+(7A|7|8)[\.:]\s+[A-Z
 STMT_MARK = re.compile(r'CONSOLIDATED (BALANCE SHEETS|STATEMENTS)|NOTES TO[^\n]{0,40}FINANCIAL STATEMENTS|STATEMENTS OF (OPERATIONS|INCOME|EARNINGS)', re.I)
 INDEX_CTX = re.compile(r'Exhibit|filed as part|See Note|Original (Filing|Report)|incorporated by reference', re.I)
 SOLELY_MARK = re.compile(r'filed solely|solely to|being filed solely', re.I)
+# Delegating-primary leg MEASURED AND NOT BUILT (2026-11-29, lane 07's three
+# specimens 1000230_2004 / 1004980_2003 / 1061069_2008): every body-text form
+# prices identically on the specimens and on genuine full bodies (97349_1999,
+# 9342_2000 carry the same designation + Part II incorporation signature and
+# full statements surface; 1061069 carries no designation phrase at all).
+# Incorporation language cannot price document-set completeness from body
+# text — the rejected alarm's result, re-measured on the new specimens. The
+# class stays with the reader's UNRESOLVED-at-partial discipline + the
+# capture route, which held in all specimens (no false verdict issued).
 
 def declared_type(cik, fy, accession):
     man = ROOT / 'store' / 'filings' / f'{cik}-fy{fy}' / 'index-manifest.json'
