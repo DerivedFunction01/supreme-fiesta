@@ -503,3 +503,56 @@ owner item.
   10's "running" for the T215432Z/T215450Z pair is
   corrected by this entry; cumulative decided stands
   13,592 until a terminal record lands.
+
+## Checkpoint 12 — 2026-11-30 ~17:26 EST (Batch 2 settlement, corrected)
+
+- derivative-batch2-pass-20261130T221105Z settled
+  COMPLETE exit 0 on its record (decided 13,592,
+  spent $0.6377, cap_stopped false, status terminal)
+  — and the terminal is VACUOUS: the record also
+  carries filings 0, spans 0, wall 0.1s. Cause, from
+  the driver source: batch2_pass.fill_buffer() reads
+  batch2/staging/stream-out-w0.jsonl + stream-out-w1
+  .jsonl (filing texts + spanmaps); it never reads
+  the phase2 buffer. The venue tree shipped
+  batch2/staging empty, so every venue fire built
+  zero jobs; the $0.6377 is the seeded results file's
+  own recorded sum. derivative-batch2-snapshot-
+  20261130T221044Z (complete exit 0, residue 0) rests
+  on the same zero jobs. Batch 2 is NOT terminal.
+- True population, reconciled: the staging pair
+  carries 631 filings / 91,958 spanmap entries, from
+  which the driver's filters derive the ~76,025 jobs
+  of the commission's account; decided stands 13,592,
+  remainder ~62,441. The phase2 buffer hash-secured
+  earlier is a different artifact; the staging pair
+  (96.5 MB, VM-side only until now) is the decision
+  state the owner's security point binds.
+- Cure executing: the staging pair rides branch
+  transport (transport-batch2-staging) to local-main
+  with sha256 verification venue-side; both jobs'
+  run.sh stage it in; pass + snapshot re-fire.
+- Draw 2 captures settled: cp tranche
+  derivative-capture-draw2-cp-20261130T215852Z
+  complete exit 0 (captures.tar.gz 8,834,087 B venue-
+  side; its log tail carries failed specimens — the
+  per-cell account issues on collect); ir tranche
+  derivative-capture-draw2-ir-20261130T215915Z
+  complete on coral. Collects requested for both
+  tranches plus the batch2/snapshot products.
+- Addendum, same checkpoint: the staging pair is
+  hash-secured on local-main (copy run
+  derivative-batch2-staging-copy-20261130T223453Z,
+  complete exit 0, sha256sum -c passing in-run
+  against pins e439eb9a... / f5dd4a99...; transport
+  branch deleted from origin after verification).
+  Both jobs' run.sh now copy the pair in and verify
+  its hashes in-run before the driver starts.
+  Cured re-fires running on local-main: snapshot and
+  pass, fired 2026-11-30 ~22:40Z. Batch 3 (lane 13's
+  commission, corrected basis): fires on the cured
+  pass's genuine terminal, same movement-chain; its
+  staging build stands at this seat (band remainder
+  + thin-cell targeted, ~700 firm-years, accession-
+  first dedupe; pair to scratch/stream/batch3/
+  staging/), buildable in parallel with the re-fire.
