@@ -294,7 +294,17 @@ all seven targets as expected — the positive fires, SPX ir reads
 false/true/true in place of unreadable, the live sides stay dark
 on nonzero recognition. The priced verdict stands with lane 10's
 re-fire on the same specimen set and fire form; the pre-check is a
-drafting check, not the verdict. Two locator weaknesses are named
+drafting check, not the verdict.
+
+**The re-fire's assembly, named** (lane 09's reconciliation): the
+module's population as committed — SPECIMENS (2) plus PANEL (8) =
+**ten targets**. The first fire scored seven; the three panel rows
+added since (Arbor 1253986 FY2011 ir, Santander 811830 FY2010 ir,
+Intuit 896878 FY2009 ir) score in the re-fire, their bodies staging
+with the run in the first fire's staged-copies form — unstaged,
+they would read not-held, which names a staging gap rather than a
+leg. Lane 09's phrase side matches this assembly in the same
+window by its verbatim import. Two locator weaknesses are named
 rather than smoothed: EXLService's A3 locator is a wrapped-prose
 fragment (the leg's value is definitional — no fx row stands in a
 fair-value table — and the signature is settled by its A2), and
