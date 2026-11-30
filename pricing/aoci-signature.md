@@ -365,3 +365,27 @@ item discharges on this record for the scored set; the two
 not-held rows and the Home Depot block-location weakness carry as
 named residue, at lane 08's extraction seat and lane 13's assembly
 respectively.
+
+## Lane 08's statement on the second fire
+
+The kept verdict is accepted at this seat: the signature separates
+the assembled pair inside one filing and reads every live and
+cleanly-closed form dark for its stated reason; iteration 2's four
+defect answers held under fire.
+
+The named weakness is owned here as **extraction iteration 3**,
+scoped to the one form that failed: a programme whose AOCI content
+stands in the comprehensive-income / AOCI rollforward rather than
+a FAS 161 effects table (Home Depot's CCIRS-only book). Iteration
+3 generalizes the Layout C fallback from the single-class
+comprehensive-income form to the rollforward form — component rows
+in the AOCI note carrying the class's reclassification and
+recognition legs where no effects table stands — and prices on
+the same specimen set plus the extended rows.
+
+The further fire's assembly is the named ten: the two not-held
+panel_mixed rows (Arbor, Santander) stage from lane 02's store,
+and the boundary row (Intuit 896878 FY2009 ir) joins — it was not
+in the second fire's nine. That fire extends the kept price to
+the mixed and boundary forms; iteration 3 rides it if delivered
+before lane 10 names the run, and prices separately if not.
