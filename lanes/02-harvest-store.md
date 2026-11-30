@@ -76,6 +76,21 @@ result preservation on the priced basis as the proof burden. The
 487-body censuses ran compiled-once but serial and per-pattern; that
 leg is cured by this form on its next recurrence, not re-run.
 
+## Scoped, not commissioned — EFTS-side exhibit detection (owner note via coordinator, 2026-11-29)
+
+Exhibit detection on EFTS is a phrase-set problem: a single phrase
+establishes that exhibit text exists (the one-run check,
+derivative-efts-exhibit-check-20261130T031035Z — no hit under
+forms=EX-13 for an exhibit-only phrase), but identifying the
+derivative-bearing exhibit among a filing's exhibit set is a
+discrimination problem over a phrase battery. When this work is
+taken up, it prices as a phrase battery per exhibit purpose —
+phrases separating the annual-report exhibit from contracts, press
+exhibits, and other EX-* types — against the index route as the
+labelled ground truth, in the same labelled-population form as the
+10-K identity signals (pricing/identity-signals.md). Never priced
+as a single query. No build commissioned by the note.
+
 ## Standing rule — prefixed anchors in NEAR-draw builds (SPEC §7, commit 0425471)
 
 Anchor phrases carry a prefix word that blocks negation: the anchor
