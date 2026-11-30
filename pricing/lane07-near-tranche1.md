@@ -38,7 +38,14 @@ NEAR is the list fallback): pos-notional-amount's pair is contiguous
 delta; the NEAR count returning from run l07era prices the interrupted
 form only. pos-entered-swap/swaps stand as NEAR: "entered into … swap(s)"
 is the interrupted construction (entered reaches the instrument across
-"into" and the class phrase), width pricing the interruption.**
+"into" and the class phrase), width pricing the interruption. LOCK RULE
+(owner, 2026-11-30): the re-issued pos-notional-amount phrase is unlocked
+— a population leaf, consistent with its context/population mark; the
+family's locked form is the broadcast's own specimen ("[year], the
+notional value of [class instrument] …"), the lock slot being the filing's
+own year in the date position. Tranche 1b's two phrase controls are
+likewise unlocked as staged and stage as population leaves until composed
+with their lock (recorded in tranche 1b's classification).**
 
 Candidates derived from this lane's own blind-read specimens — the intervening phrases between anchors in the eras' actual sentences, as quoted in the deposits' evidence. Standing valid forms only: bare-token NEAR, width in the query, no quoted operands, no parenthesized groups. Counting is lane 02's (venue form); survivors stage at lane 13. Yield reported per tranche on the counts' return.
 
