@@ -618,3 +618,23 @@ LEAVES += [
     {"id": "gen.nu_material_outstanding", "class": "gen", "kind": "near", "query": "material NEAR(10) outstanding", "source": "lane11-near-t2", "role": "evidence"},
     {"id": "gen.nu_not_material", "class": "gen", "kind": "near", "query": "not NEAR(6) material", "source": "lane11-near-t2", "role": "evidence"},
 ]
+
+
+# ---- NU NEAR tranche 3 (lane 11; source "lane11-near-t3";
+# record pricing/nonuse-near-tranche3.md, e91cf0c) — the zero-slot
+# pairs and the respectively forms.
+LEAVES += [
+    {"id": "gen.nu_nil_notional_first", "class": "gen", "kind": "near", "query": "nil NEAR(5) notional", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_zero_notional_first", "class": "gen", "kind": "near", "query": "zero NEAR(5) notional", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_nil_notional_last", "class": "gen", "kind": "near", "query": "nil NEAR(12) notional", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_zero_notional_last", "class": "gen", "kind": "near", "query": "zero NEAR(12) notional", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "ir.nu_nil_swaps_first", "class": "ir", "kind": "near", "query": "nil NEAR(8) swaps", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "ir.nu_nil_swaps_last", "class": "ir", "kind": "near", "query": "nil NEAR(14) swaps", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_nil_nil", "class": "gen", "kind": "near", "query": "nil NEAR(4) nil", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_zero_zero", "class": "gen", "kind": "near", "query": "zero NEAR(4) zero", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_nil_respectively_last", "class": "gen", "kind": "near", "query": "nil NEAR(10) respectively", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_zero_respectively_last", "class": "gen", "kind": "near", "query": "zero NEAR(10) respectively", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_nil_respectively_first", "class": "gen", "kind": "near", "query": "nil NEAR(20) respectively", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_zero_respectively_first", "class": "gen", "kind": "near", "query": "zero NEAR(20) respectively", "source": "lane11-near-t3", "role": "evidence"},
+    {"id": "gen.nu_respectively_notional", "class": "gen", "kind": "near", "query": "respectively NEAR(15) notional", "source": "lane11-near-t3", "role": "evidence"},
+]
