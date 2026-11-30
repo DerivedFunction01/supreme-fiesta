@@ -140,9 +140,16 @@ the NEAR sides).
 
 Phrase candidates stage in locked form: a phrase without its
 lock (year in date position, or now / currently / presently)
-is a population leaf, not the locked form. Lane 02 settles
-the lock's EFTS realization; lane 03's templates carry the
-lock slot.
+is a population leaf, not the locked form. The lock's EFTS
+realization settles by the lockp probe (114 leaves on lane
+13's specimens; the retired lockt form is superseded); lane
+03's templates carry the lock slot. The two designation
+phrases count now as unlocked population leaves at lane 02
+(fx.phr_net_investment_hedge, fx.phr_fc_cash_flow_hedge —
+new measurements, verified uncounted); on the lockp
+settlement the locked forms stage at this seat's hand with
+the cash-flow-hedge NEAR fallback (gaps 2–6) alongside, and
+the pair takes its year/word-locked register mark.
 
 ## Yield and staging
 
