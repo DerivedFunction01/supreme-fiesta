@@ -37,6 +37,29 @@ the table set's instrument-legged leaves — are unchanged.
 The re-issued files supersede the queued sets at lane 02
 before firing.
 
+## Phrase-first rework (SPEC §7, owner rule 2026-11-30)
+
+Phrase form first; NEAR is the list fallback. Applied to
+this set before firing: the statement-location construction
+(frame + location) is contiguous in its specimens
+("recognized in earnings", "recognized in other
+comprehensive income"), so the cross is re-expressed as
+**54 phrase leaves** — six frames (recognized in, recorded
+in, reported in, reflected in, included in, component of)
+× nine location phrases, each under the flat `derivative
+AND` anchor leg. A reduced NEAR set (21: seven verbs ×
+income/earnings/balance) is retained and named
+`statement-location-fallback` — it prices the interrupted
+construction, where grammar inserts material between frame
+and location ("recognized in the consolidated statements
+of operations and comprehensive income"), its width pricing
+the interruption. The fair-value leaf is re-expressed in
+phrase form (`"fair value"` — the NEAR reconstruction of a
+contiguous phrase is not spent). The trading-value NEARs
+stand: their specimens are interrupted (strike/settlement
+terms attach across amounts and contract lists). The set
+now stands at 83 leaves (59 phrase, 24 near).
+
 ## Construction
 
 - **statement-location cross (42, kind near).** The source
