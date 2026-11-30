@@ -660,4 +660,4 @@ WITHDRAWN_NONUSE = {
     "gen.nu_not_significant", "gen.nu_significant_outstanding",
 }
 # Composition leg only, not a standalone population (same ruling):
-COMPOSITION_ONLY_NONUSE = {"gen.nu_no_outstanding"}
+COMPOSITION_ONLY_NONUSE = {"gen.nu_no_outstanding", "gen.nu_none_outstanding", "gen.nu_none_contracts"}
