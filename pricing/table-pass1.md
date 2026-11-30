@@ -187,6 +187,22 @@ the widened staging is named to the runner seat; the prices
 below stand on the 1,235 scored and are not expected to move
 in kind.
 
+Supplement (run derivative-tablevocab-lane08-20261130T102044Z,
+on the widened staging): scored 1,260 of 1,320, not_held 40.
+The 25 gained heads are exactly the widening — the four cure
+keys' 20 and the cured 1007019 accession's 5 (the first
+hand-back's "1007019 block at 40" counted register rows under
+the empty accession, not latest heads; corrected at the
+runner seat). **Every verdict below stands unchanged in
+kind on the widened population**: basis_adj still fires
+nowhere (0 on 1,260); the LIBOR ir features read identically
+(transition 8/16 at 0/40; sofr 12/16 at 1/40); Tier 1 recall
+95/113, 51/55, 44/50 with false-fires 82/607, 32/190, 52/245
+— the same adoption. The standing residue is 40 heads on the
+register's current resolutions whose accessions stand in no
+store; they form a future capture list, named here as the
+movement's closing account.
+
 **Table shapes — kept / eliminated / carried, per era.**
 All six shapes are precision instruments: where they fire
 they are almost never wrong, and their recall is low — they
