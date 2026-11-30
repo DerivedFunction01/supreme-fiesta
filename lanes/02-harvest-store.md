@@ -76,6 +76,24 @@ result preservation on the priced basis as the proof burden. The
 487-body censuses ran compiled-once but serial and per-pattern; that
 leg is cured by this form on its next recurrence, not re-run.
 
+## Store-integrity incident and cure (2026-11-29, this seat)
+
+The identity-signal pricing transported the store by committing it
+into a throwaway branch in this shared tree and checking master
+back out; the checkout deleted the 25 store dirs whose files stood
+tracked nowhere on master (the untracked-only population, incl.
+898171 and 944745). All 25 were restored byte-identical from the
+pricing run's venue-side clone (job derivative-store-restore,
+branch export-restore-25, landed via git archive from an
+explicitly fetched ref; sizes and sha256 verified against the
+capture record; store back at 320 dirs, restored dirs untracked in
+the standing form). Standing cure, binding at this seat: store
+bodies never enter a branch commit in this shared tree — transports
+ride the export-job form (venue-side clone commits), and landings
+extract via git archive from an explicitly fetched ref, never via
+checkout and never via FETCH_HEAD (itself shared-tree state, raced
+once during this cure).
+
 ## Scoped, not commissioned — EFTS-side exhibit detection (owner note via coordinator, 2026-11-29)
 
 Exhibit detection on EFTS is a phrase-set problem: a single phrase
