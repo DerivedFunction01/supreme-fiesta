@@ -4,9 +4,9 @@
 Owner direction (2026-11-30): "I want to know what is being queried" —
 every counted leaf published as leaf id -> literal EFTS query expression
 -> family/class/role, with its standing. Sources, in precedence order:
-harvest/build_leaves.py (the leaf list of record), the counts master's
-merged tranche leaf files (venue job leaf files + tranche files in the
-repo). Standing is read from build_leaves' marking sets and the leaf's
+harvest/build_leaves.py (the leaf list of record), the repo's tranche
+files (the owning lanes' current role/classification marks), then the
+venue job leaf files. Standing is read from build_leaves' marking sets and the leaf's
 role; the cascade column carries the SPEC s7 companion rule (a leaf
 whose form only proves a phrase exists is context/population, never a
 cascade leaf). Rerun after every counts merge.
@@ -27,13 +27,6 @@ def add(leaf, origin):
 
 for leaf in build_leaves.LEAVES:
     add(leaf, "leaf-list")
-for p in sorted(glob.glob(os.path.join(JOBS, "derivative-efts-counts-*/leaves.json"))):
-    try:
-        data = json.load(open(p))
-    except Exception:
-        continue
-    for leaf in (data if isinstance(data, list) else data.get("leaves", [])):
-        add(leaf, "job:" + os.path.basename(os.path.dirname(p)))
 for p in sorted(glob.glob(os.path.join(ROOT, "pricing/*.json"))) + sorted(glob.glob(os.path.join(ROOT, "mining/*.json"))):
     try:
         data = json.load(open(p))
@@ -43,6 +36,13 @@ for p in sorted(glob.glob(os.path.join(ROOT, "pricing/*.json"))) + sorted(glob.g
     for leaf in rows:
         if isinstance(leaf, dict):
             add(leaf, "file:" + os.path.basename(p))
+for p in sorted(glob.glob(os.path.join(JOBS, "derivative-efts-counts-*/leaves.json"))):
+    try:
+        data = json.load(open(p))
+    except Exception:
+        continue
+    for leaf in (data if isinstance(data, list) else data.get("leaves", [])):
+        add(leaf, "job:" + os.path.basename(os.path.dirname(p)))
 
 master = json.load(open(os.path.join(ROOT, "harvest/efts-counts.json")))["counts"]
 W = build_leaves.WITHDRAWN_NONUSE
