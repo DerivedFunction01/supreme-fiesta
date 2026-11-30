@@ -43,14 +43,25 @@ def main():
     sha_of = {a: s for a, s in db.execute("SELECT accession, body_sha256 FROM cases")}
     blobs = {s: c for s, c in db.execute("SELECT body_sha256, compressed_body FROM body_blobs")}
     dctx = zstandard.ZstdDecompressor()
+    bodies_dir = HERE / "bodies"
     texts = {}
     rows = []
+    not_held = []
     for spec in SPECIMENS + PANEL:
         acc = spec["accession"]
         if acc not in texts:
-            raw = dctx.decompress(blobs[sha_of[acc]], max_output_size=256 * 1024 * 1024)
-            texts[acc] = html_to_text(raw)
-        text = texts[acc]
+            if acc in sha_of and sha_of[acc] in blobs:
+                raw = dctx.decompress(blobs[sha_of[acc]], max_output_size=256 * 1024 * 1024)
+                texts[acc] = (html_to_text(raw), "canonical html_to_text over regbodies store body")
+            elif (bodies_dir / f"{acc}.txt").exists():
+                staged = (bodies_dir / f"{acc}.txt").read_text(errors="replace")
+                texts[acc] = (" ".join(staged.split()), "whitespace collapse of lane 08's staged text (bodies/<accession>.txt)")
+            else:
+                texts[acc] = None
+        if texts[acc] is None:
+            not_held.append(spec)
+            continue
+        text, text_form = texts[acc]
         forms = {}
         for name, (_fam, rx) in sorted(FORMS.items()):
             n = len(rx.findall(text))
@@ -59,12 +70,13 @@ def main():
         res, exh, n_hits = frame_stats(text, re.compile(r"\b(?:deriv\w*|hedg\w*|swaps?)\b", re.I))
         frame = {"windows": n_hits, "exhibit_windows": exh[0], "exhibit_pure_A0": exh[1],
                  "per_anchor": {a: {"windows": v[0], "pure": v[1], "anchored": v[2]} for a, v in res.items()}}
-        rows.append({**spec, "boil_forms": forms, "frame": frame,
+        rows.append({**spec, "text_form": text_form, "boil_forms": forms, "frame": frame,
                      "aoci_phrase_hits": len(AOCI_RX.findall(text)),
                      "anchors": {k: len(rx.findall(text)) for k, rx in ANCHORS.items()}})
-    out = {"store": str(DB), "rows": rows}
+    out = {"store": str(DB), "rows": rows, "not_held": not_held}
     (HERE / "aoci-phrase-data.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({"rows": len(rows), "accessions": sorted(texts)}, indent=1))
+    print(json.dumps({"rows": len(rows), "not_held": [s["accession"] for s in not_held],
+                      "accessions": sorted({r["accession"] for r in rows})}, indent=1))
 
 if __name__ == "__main__":
     main()
