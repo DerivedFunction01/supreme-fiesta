@@ -76,6 +76,31 @@ The last leaf is the comparative population's own anchor pair —
 the population the slot widths then split. Tranche total: 13
 leaves.
 
+## The two search geometries (owner, 2026-11-30)
+
+The zero is found in one of two geometries, and the return is
+read against them, not pooled:
+
+- **Tight gap at the verb and instrument.** The single-value zero
+  statement is a tight construction — the zero sits within a few
+  tokens of the verb and the instrument term ("… swaps was nil").
+  The tranche's first-slot leaves price this geometry: their
+  widths were derived as instrument → descriptor → value, a span
+  that already runs through the verb, so the tight-gap population
+  is the first-slot population read at its tight end.
+- **At the end, near "respectively".** The comparative-list zero
+  sits at the list's end near the trailing anchor. Which end is
+  the current year's depends on **date first or date last**: with
+  the dates named after the values ("… $X and $Y at December 31,
+  {year} and {year}, respectively") the current year's value
+  stands nearest the anchor in the current-first order and
+  farthest in the chronological; with the dates named first, the
+  year span precedes the values and the distances invert. The
+  respectively-side leaves therefore price both spans (10 and 20)
+  and the orientation is settled at the read leg from the date
+  position, never assumed from the width — the same rule the
+  leading side carries.
+
 ## Yield
 
 Reported per tranche as lane 02's two-condition return lands
