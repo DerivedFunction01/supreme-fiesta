@@ -101,6 +101,42 @@ read against them, not pooled:
   position, never assumed from the width — the same rule the
   leading side carries.
 
+## Yield — discharged in both conditions (lane 02 return, 2026-11-30)
+
+Counts merged (master 648 leaves, lane 02 commit 62a74ea); hit
+sets landed per leaf in `store/efts/derivative-efts-counts-nu11t3/`
+(13 files + sha256 manifest; 502,586 hits verified against the
+run's final progress record). Counts (10-K / 10-Q / EX-13):
+
+- Slot pairs: `nil_notional_first` 66 / 90 / 0,
+  `zero_notional_first` 258 / 509 / 0, `nil_notional_last` 133 /
+  192 / 0, `zero_notional_last` 534 / 1,045 / 0,
+  `ir.nu_nil_swaps_first` 75 / 159 / 0, `ir.nu_nil_swaps_last`
+  120 / 237 / 0. The last-width population runs ~2× the
+  first-width at every anchor — the widths **nest** (a NEAR(12)
+  set contains its NEAR(5) subset by construction), they do not
+  partition. The EFTS-leg slot signal is therefore the set
+  difference (last minus first), and the slot itself is settled
+  at the read leg from the spans — the smoke record's conclusion,
+  now priced at corpus scale.
+- Adjacent pairs: `gen.nu_nil_nil` 16,876 / 31,632 / 0;
+  `gen.nu_zero_zero` 125,229 / 192,882 / 0 — far larger than the
+  prose comparative population, because the adjacent-zero shape
+  is also the **table** shape (rows of nil / 0 columns). The
+  form-(3) specimen routing works from this landed set; the
+  prose all-slots cell is expected thin inside it (pattern P8),
+  and specimens deposit at lane 13 as reads surface them.
+- The respectively five: `nil_respectively_last` 5,423 / 10,475
+  / 0; `zero_respectively_last` 10,695 / 17,198 / 0;
+  `nil_respectively_first` 6,281 / 12,826 / 0;
+  `zero_respectively_first` 14,867 / 25,061 / 0;
+  `respectively_notional` 10,162 / 19,124 / 0. Real populations
+  at scale; the width-20 sets run 1.2–1.4× the width-10 sets —
+  nested again, the difference set carrying the far-slot
+  population, orientation settled at the read leg per the
+  geometry note.
+- EX-13 is zero on all 13 leaves, as in tranches 2 and 4.
+
 ## Yield
 
 Reported per tranche as lane 02's two-condition return lands
