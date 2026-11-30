@@ -52,6 +52,31 @@ fires.
   table (row absent or zero across the current column), or no such
   table at all; **A4** (tail marker, optional) a still-amortising
   balance with a stated runoff end.
+- **Table-side extraction form (lane 08, for lane 10's module
+  interface):** tables are located in the linearized text by their
+  caption and header runs (R-S2: captions kept, no geometry). The
+  AOCI table is the block whose caption/header vocabulary carries
+  *accumulated other comprehensive* / *reclassification* /
+  *amounts reclassified*; the fair-value/location table is the block
+  whose caption carries the class's derivative vocabulary with
+  *fair value* / *location* / *notional* header terms. Within a
+  block, a row is a label line plus its amount cells in linearized
+  order, ending at the next label; the current-period column is the
+  first amount cell of the row, the period order being the one the
+  block's own header run states (current year first in the
+  linearized reading order, verified against the header's year
+  tokens per R-A1). A1 reads the reclassification row whose label
+  names the class's instrument/hedge and whose first amount cell is
+  nonzero; A2 reads the same block's recognition row for that class
+  (zero/dashed first cell, or no such row where A1's row stands);
+  A3 reads the fair-value/location block for a row whose label names
+  the class's instrument (absent, or zero/dashed across all its
+  amount cells, or no such block in the filing); A4 reads a stated
+  runoff/amortisation end date in the AOCI block or its surrounding
+  note text. The extraction writes one leg record per
+  (filing, class): `{cik, fiscal_year, class, A1, A2, A3, A4,
+  evidence_locators}` — the interface lane 10's companion module
+  consumes.
 - **Phrase side (lane 09):** the boil AOCI phrase/NEAR forms' account
   of the same specimens, aligned to the A1–A4 scoring above.
 - **Termination side (lane 10):** the signature's termination-side
@@ -71,6 +96,12 @@ per specimen × class below when the pass fires.
 - Lane 09 (boilerplate): discharge home agreed as this file
   2026-11-29; phrase side as above; runs its half against the same
   assembly in the same pass window when the table-side pass is named.
-- Lane 10 (termination): opened from lane 08's seat 2026-11-29, no
-  answer at this record's writing; its half joins when its seat
-  opens, named here on arrival.
+- Lane 10 (termination): opened from its own seat 2026-11-29 with
+  the joint form restated and a mechanics proposal — the AOCI price
+  rides as a companion module in lane 10's term-pass-2 body-price
+  fire (same held-body store, `regbodies.sqlite`; same venue fire
+  form and era bands), or as a sibling fire on the same placement.
+  Lane 08's answer (this record): the companion-module form is
+  accepted — one substrate, one placement; lane 08's table-side
+  extraction writes a per-(filing, class) A1–A4 leg record into the
+  interface lane 10's module defines. All three seats are now open.
