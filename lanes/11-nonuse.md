@@ -50,6 +50,11 @@ The fills are worked in order, not picked among: a higher fill with readable sto
 - **Convergence inventory** — lane 02's dated inventory, `harvest/acct-cik-inventory-2026-11-29.md` (and its successors); hourly diffs in `harvest/acct-cik-diffs/`, growth queue in `harvest/acct-cik-growth-queue.csv`.
 - **Programme state** — `RECONCILIATION.md` (this lane's verdict line stands there, restated per reconciliation pass).
 
+## Stop lines (structured form, coordinator standing form 2026-11-30)
+
+- STOP — fill-1 blind reads (waiting-tree fill 1): reason waiting-input, stock exhausted at the holding lane; since 2026-11-29 18:32 EST; ref lane 13's re-fire completion roll-up (round-2 packets issue on its terminal record; pool accounting and the stocked-out report are in this lane's hand-backs to lane 13, 2026-11-29).
+- STOP — EXITED hunt draw forms (1)–(3): reason waiting-input, hit-store bulk return not landed; since 2026-11-29 (draw committed at the 100 form); ref lane 02's `store/efts/` return and the leaf asks named in `pricing/nonuse-exited-draw.md`.
+
 ## Owed items, in checkable form
 
 - **Coverage backfill.** INACTIVE heads lacking a whole-coverage read attestation, and the blind audit's shallow eras still in rotation, are owed to priced coverage. Discharging records: lane 13's audit wave reports (per era × class false-negative rates with denominators, until every era is priced) and the register rows themselves carrying `read.coverage=whole`.
