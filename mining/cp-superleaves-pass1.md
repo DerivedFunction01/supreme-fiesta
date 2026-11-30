@@ -68,6 +68,7 @@ future CP combination work should read support from the census, not
 assume it. The super-leaf cure does not survive its prices and is
 not adopted into the cascade space from this seat; the one
 designated-combination survivor is recorded in the JSON for lane 06
-and lane 13 to weigh. Lane 06's grouping confirmation was sought in
-parallel; the groups above are built from lane 06's own 16
-specifics in their natural families.
+and lane 13 to weigh. The grouping is lane 06's own, confirmed by
+lane 06 after the run: the partition is exact over the 16 (7 energy
++ 4 metals + 5 ag), electricity sits in energy as an energy
+deliverable, and no regrouping is owed.
