@@ -637,6 +637,45 @@ debt: accession-verified staging is owed as machinery wherever
 the staging form is next built (applied by hand in this fire).
 The joint item is discharged at all three seats.
 
+## Amendment-keying class census — closed account (lane 08)
+
+The Santander staging defect priced a class, and the class is
+now censused on all its halves (lanes 02, 10, 13 contributing;
+lane 08 reconciling). The defect form: a cik×fy key resolving to
+an amendment document where the accession of record names the
+original filing — an amendment is identity-true as a document
+and wrong as the filing of record, and only the accession
+separates the two documents a key legitimately names.
+
+- **The cured set (nine keys)**: the tranche-1 shells — 1007019
+  FY2012, 1137789 FY2010, 1309402 FY2010, 1393726 FY2009,
+  811830 FY2010 (Santander, the priced instance), 96869 FY2012,
+  712534 FY2010, 1051627 FY2007, 1327978 FY2007 — each with its
+  amendment accession and original accession of record joined
+  in lane 02's table, all re-issued and read on the originals.
+- **The contrasting case**: SPX 88205 FY2011 — its accession of
+  record (0001047469-12-007217) IS the amendment document
+  (a2210131z10-ka.htm, a full-text restated 10-K/A); the staging
+  was accession-true in all five fires and its cells stand
+  priced on the accession's own document. Where the accession
+  is the amendment, the amendment is the filing of record.
+  (The register row's form label reads "10-K" — the accession
+  governs over the label.)
+- **The store's amendment primaries (five keys)**: 1009829
+  FY2004 and 1128361 FY2003 are registered, and in both the
+  register's accession of record is the store's amendment
+  accession itself — register and store key on the same
+  document, no wrong-document cell. 1084370 FY2019, 1849380
+  FY2024 and 54480 FY2022 are unregistered stock: no
+  register-side exposure exists, and the form could arise only
+  at a future read packeted on the amendment while claiming
+  the original, which the claim form governs at issuance.
+
+No wrong-document cell stands open in the class. The standing
+cure remains the staging-form note above: accession-verified
+staging, owed as machinery wherever the staging form is next
+built.
+
 **Lane 09's phrase-side statement, third fire** (run
 `deriv-aoci-phrase-20261130T030212Z`, local-hp, exit 0, same
 substrate and staging, the three added bodies staged in the same
