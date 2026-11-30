@@ -39,11 +39,12 @@ Leaves: `asr` ("accelerated share repurchase" — bare ASR kept as spotter, anch
 NEAR companion (tranche 1 #7): accelerated NEAR repurchase @10.
 Account: leaves counted — / hit population — / survivors staged —.
 
-## 7. Margin loans
+## 7. Margin loans — HELD AT SPECIFICATION (coordinator note, owner direction 2026-11-30)
 
-Leaves: `margin_loan` ("margin loan"), `margin_loans` ("margin loans") — the leaf was eliminated outright in pass 2 on the dealer specimen (720005); the population count tests whether the elimination holds at scale or was specimen-local.
-NEAR companion (tranche 1 #14): margin NEAR loan @10.
-Account: leaves counted — / hit population — / survivors staged —.
+Leaves: `margin_loan` ("margin loan"), `margin_loans` ("margin loans") — the leaf was eliminated outright in pass 2 on the dealer specimen (720005); the population count was to test whether the elimination holds at scale or was specimen-local.
+NEAR companion (tranche 1 #14): margin NEAR loan @10 — held with the family.
+**Hold**: lane 13 owns a new instrument-classification check (derivative at all / class by underlying risk), and margin loans are its named first check — a loan's derivative status is the open question, so the family does not count, price, or stage as eq signal until lane 13's verdict lands. Counts already fired stand unused at this seat until the verdict.
+Account: leaves counted — held / hit population — held / survivors staged — held.
 
 ## 8. Market-index forms
 
