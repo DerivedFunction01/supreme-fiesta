@@ -142,6 +142,37 @@ ir_swap_december (activity profile) and gen_discontinued_hedge
 (dedesignation-event form) — and the unpriced five carried to the
 draws.
 
+## Role classification under the cascade-anchor rule (owner, 2026-11-30)
+
+Cascade leaves anchor for usage and activity: a leaf composed
+into a class cascade must return the filer's own position /
+activity population; a mention-finding query is a
+context/population leaf, never a cascade leaf. Applied to this
+seat's staged candidates:
+
+- **Cascade candidates (closure-leg role)**: the anchor ×
+  closure-verb NEAR pairs of tranches 1, 2 and the anchored
+  re-runs — they return filings where a class instrument and a
+  closure event co-occur, the filer's own closure activity, and
+  compose into the cascade as its closure leg (a combination
+  input, per the family's standing form — never a verdict alone).
+- **Context/population, not cascade**: ir_swap_december — its
+  strength is a dated-mention profile (a month token finds dated
+  mentions, the rule's specimen shape), however strong its
+  activity correlation; gen_discontinued_hedge — a
+  dedesignation-event form feeding the flag read, priced on live
+  books as context for the flag, not a cascade leaf;
+  ir_payoff_swap — a causation-context pair. These stage as
+  context/population leaves and are not offered for cascade
+  composition.
+- No phrase-existence leaf is staged by this seat for cascade
+  composition (the one phrase leaf authored, "close out", was
+  struck under the anchor rule and replaced by an anchored pair).
+- Companion form: every leaf record in this seat's tranche files
+  carries its literal EFTS query expression in its tuple — the
+  register lane 02 publishes reads the queries from the leaves
+  themselves.
+
 ## Tranche 2 (pricing/term-near-tranche2.md) — counts pending
 
 Staged at lane 02 as derivative-efts-counts-termnt2; fires on the
