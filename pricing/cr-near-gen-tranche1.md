@@ -1,12 +1,24 @@
 # CR NEAR generation — tranche 1 (lane 14, standing fill)
 
 The fill, as commissioned: while the re-expression recount
-runs, new cr NEAR candidates are generated from the incoming
-stream and **tested** — counted at lane 02, survivors staged
-at lane 13 — never merely proposed. This tranche derives from
+runs, new cr NEAR forms are generated from the incoming
+stream and **tested** — counted at lane 02, their populations
+priced at lane 13 — never merely proposed. Staging class
+(owner rule, SPEC §7): every form in this tranche is a
+**context/population leaf** — each is a two-term co-occurrence
+over credit vocabulary and finds mentions, not the filer's
+own positions — so none stages as a cascade candidate as
+composed, whatever term it carries. A cascade composition
+from any of them is a separate act requiring a usage/activity
+form (an instrument phrase in position-bearing composition:
+direction, usage verb, or notional construction). The counts
+price populations, and gold pricing at lane 13 is their
+measure. This tranche derives from
 four named sources, each candidate carrying its provenance in
 the set's `from` field (`pricing/cr-near-gen-tranche1.json`,
-27 leaves):
+26 leaves; `cr.g1_downgrade_collateral` is dropped — the pair
+carries no anchored term, and its population is covered by
+the credit–downgrade and credit–collateral leaves):
 
 - **Contingent-features hunt** (lane 12's priced account) —
   the credit-event and payout vocabulary the hunt priced on
@@ -41,8 +53,8 @@ a counted leaf in any class. Widths ride the priced
 conventions (15 the mined base; 20 for destination and loose
 compositions).
 
-Yield is reported on the counts return: per candidate, its
+Yield is reported on the counts return: per leaf, its
 counted population and its nonzero standing, with the
-survivor set named for lane 13's staging. Tranche 2 derives
+population set named for lane 13's pricing. Tranche 2 derives
 from the same stream on tranche 1's measured yield — the
 families that count, widen; the families that do not, close.
