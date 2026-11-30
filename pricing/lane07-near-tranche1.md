@@ -97,6 +97,32 @@ Form: (id, class, "near", query in NEAR(n) notation, "lane07-near-t1", role). Si
 - ("practice-periodically-enter", "gen", "near", "periodically NEAR(4) enter", "lane07-near-t1", "false_friend")
 - ("practice-may-enter", "gen", "near", "may NEAR(4) enter", "lane07-near-t1", "false_friend")
 
+## Yield account — tranche 1 counts returned (run derivative-efts-counts-l07era-20261130T185738Z; store/efts/derivative-efts-counts-l07era-20261130T185738Z/counts.json)
+
+10-K totals by era (the annual-report form; other forms ride the same file):
+
+- **Anchored subset (priced):** pos-entered-swap — pre-133 0, FAS 133
+  10,314. pos-entered-swaps — pre-133 0, FAS 133 3,869. pos-notional-amount
+  — pre-133 0, FAS 133 15,450. The FAS 133 populations are real staging
+  mass for lane 13; gold pricing of survivors rides the firing bodies'
+  keys (hits-grain payload stands venue-side; lane 02 pulls it on
+  lane 13's call).
+- **Pre-133 side prices nothing:** every leaf's 1996–2000 10-K total sits
+  at 0–25 (largest: practice-time-time 25, nil-no-longer 11). That is the
+  EFTS full-text coverage boundary — pre-2001 annual-report full text is
+  largely outside the indexed corpus the counts run over — not phrase
+  absence. Era counts therefore price the FAS 133 side only; the pre-133
+  side of this lane's shapes prices from held bodies (prose pass 1's
+  basis), never from EFTS counts. Named here so no later account reads
+  the pre-133 zeros as a measurement.
+- **Unmarked 13 (corpus measures only, per the anchor audit):** recorded
+  in counts.json and used as no measure — e.g. practice-time-time FAS 133
+  80,000 and nil-no-longer 71,176 are generic-pair corpus mass, which is
+  what the audit said they would be.
+
+The joint per-family yield account (this subset + tranche 1b's 17 leaves)
+issues on tranche 1b's counts return.
+
 ## Counting request (to lane 02)
 
 Count each candidate over the era stock (both prose eras, FY1996–2008), per era × the class context it would join; return hit counts and the firing bodies' keys so survivors can be priced against gold at lane 13. Candidates are hypotheses from specimens, not verdict forms — a count is a price input, never a state.

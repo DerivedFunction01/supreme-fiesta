@@ -60,17 +60,6 @@ and no stage price is re-based on normalized spans.
 Output routes to lane 04 (level-1 set authoring) and
 lane 13's intake. Counts only; nothing here decides
 usage.
-
-CROSS-CLASS FORM (owner direction, 2026-11-30): the
-instrument is generic — substitute the class's
-instrument/subject anchor set for the ir swap anchor
-and the same construction yields that class's candidate
-structure. The anchor set per class derives from the
-battery at long_phrase_miner.class_anchor_tokens (its
-home), inflected into this stream's token forms. The
-ir pass above is the --class ir instance with the
-swap-only anchor the commission named; the cross-class
-runs carry the class's full anchor set.
 """
 from __future__ import annotations
 
@@ -81,8 +70,8 @@ import time
 from collections import Counter, defaultdict
 
 import kmeans_extract as km
-from long_phrase_miner import class_anchor_tokens
 
+ANCHOR = "swap"
 WINDOW = 20
 LOCK_NEAR = 3
 FRAME_TOKENS = {
@@ -113,9 +102,9 @@ def num_map(tok):
     return tok
 
 
-def load_units(knowns_path, db_path, cls):
+def load_ir_units(knowns_path, db_path):
     rows = [r for r in csv.DictReader(open(knowns_path))
-            if r["risk_class"] == cls
+            if r["risk_class"] == "ir"
             and r["state"] in ("ACTIVE_YE", "INACTIVE")]
     cache = {}
     units = []
@@ -132,10 +121,9 @@ def load_units(knowns_path, db_path, cls):
     return units
 
 
-def attributes(gram, cls, anchor_set):
+def attributes(gram):
     s = set(gram)
-    anchor_tok = next(t for t in gram if t in anchor_set)
-    attrs = [f"class:{cls}", f"anchor:{anchor_tok}"]
+    attrs = ["class:ir", "activity:swap-anchor"]
     if s & ACTIVITY:
         attrs.append("activity:assertion-verb")
     if s & DESIGNATION:
@@ -151,23 +139,14 @@ def main():
     ap.add_argument("--db-pre", required=True)
     ap.add_argument("--db-post", required=True)
     ap.add_argument("--out-json", required=True)
-    ap.add_argument("--class", dest="cls", default="ir")
-    ap.add_argument("--leaves-py")
     ap.add_argument("--min-active-docs", type=int, default=3)
     ap.add_argument("--top-pairs", type=int, default=40)
     args = ap.parse_args()
     t0 = time.time()
 
-    if args.cls == "ir" and not args.leaves_py:
-        anchor_set = {"swap"}  # the ir pass's named anchor
-    else:
-        raw = class_anchor_tokens(args.leaves_py)[args.cls]
-        anchor_set = {km.inflect_light(t) for t in raw}
-    anchor_occ_by_token = Counter()
-
     units = []
     for db in (args.db_pre, args.db_post):
-        units += load_units(args.knowns, db, args.cls)
+        units += load_ir_units(args.knowns, db)
     pops = Counter((u["era"], u["state"]) for u in units)
     stream_stats = Counter()
     for u in units:
@@ -190,10 +169,7 @@ def main():
     for u in units:
         key = (u["era"], u["state"])
         toks = u["toks"]
-        anchors = [i for i, t in enumerate(toks)
-                   if t in anchor_set]
-        for p in anchors:
-            anchor_occ_by_token[toks[p]] += 1
+        anchors = [i for i, t in enumerate(toks) if t == ANCHOR]
         for p in anchors:
             profile_anchor_occ[key] += 1
             for d in range(-WINDOW, WINDOW + 1):
@@ -267,8 +243,7 @@ def main():
             if len(docs) < args.min_active_docs:
                 continue
             occ_a = gram_occ[ak][gram]
-            aidx = next(i for i, t in enumerate(gram)
-                        if t in anchor_set)
+            aidx = gram.index(ANCHOR) if ANCHOR in gram else 0
             basis = []
             for i, tok in enumerate(gram):
                 d = i - aidx
@@ -282,10 +257,9 @@ def main():
                     if tot else 0.0})
             candidates.append({
                 "construction": " ".join(gram),
-                "family": f"{args.cls} instruments",
+                "family": "ir swaps",
                 "era": era,
-                "attributes_supplied": attributes(
-                    gram, args.cls, anchor_set),
+                "attributes_supplied": attributes(gram),
                 "lock_slot": {
                     "kind": "year" if "yr0000" in gram else None,
                     "locked_share_active": round(
@@ -316,11 +290,8 @@ def main():
                                                ].most_common(3)],
             })
     candidates.sort(key=lambda c: (-c["active_docs"], c["construction"]))
-    out = {"instrument": f"sliding-window counter pass 1 ({args.cls})",
-           "anchor_set": sorted(anchor_set),
-           "anchor_occurrences_by_token": dict(
-               anchor_occ_by_token.most_common()),
-           "window": WINDOW,
+    out = {"instrument": "sliding-window counter pass 1 (ir swaps)",
+           "anchor": ANCHOR, "window": WINDOW,
            "populations": {f"{e}/{s}": n for (e, s), n
                            in sorted(pops.items())},
            "stream": {
