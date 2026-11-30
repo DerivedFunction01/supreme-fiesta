@@ -64,7 +64,15 @@ construction is contiguous in their provenance specimens are
 exact phrase leaves — "credit event", "credit events",
 "credit-linked", "credit spread", "credit index",
 "reference credit", and the two reversed compounds
-"event of default" and "first-to-default". The eighteen
+"event of default" and "first-to-default". Lock standing
+(present-usage rule, SPEC §7): all eight are **unlocked**
+phrase forms — none carries the present-usage lock (the
+filing's own year in the assertion's date position, or a
+present-usage word) — so they stage as population leaves,
+as this tranche stages entire; the locked form is composed
+only if a leaf is ever carried toward a cascade, with the
+lock added at composition in lane 02's settled realization.
+The eighteen
 NEAR leaves stand as the fallback for interrupted
 constructions: trigger lists (bankruptcy, restructuring —
 the list is the named interruption), clause-level apparatus
