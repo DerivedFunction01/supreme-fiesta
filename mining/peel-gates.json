@@ -1,0 +1,4485 @@
+{
+ "form": "Beta-Binomial credible-bound peel gates vs the standing support-floor gate, over every priced candidate in the input pipeline output; uniform Beta(1,1) prior; eps grid {.05, .10, .20}",
+ "bases": {
+  "A-fx": {
+   "candidates": 83,
+   "standing_survivors": [
+    "currency exchange",
+    "exchange rate",
+    "exchange contracts",
+    "foreign currency exchange",
+    "forward contracts",
+    "exchange rates",
+    "currency exchange rates",
+    "credit exposure",
+    "currency exchange",
+    "exchange rate",
+    "exchange contracts",
+    "foreign currency exchange",
+    "credit exposure",
+    "forward foreign",
+    "currency exchange rates",
+    "unrealized loss",
+    "currency contracts",
+    "exchange rates",
+    "exchange rate",
+    "exchange rates",
+    "other liabilities",
+    "foreign currencies",
+    "number exercise",
+    "eq.stock_options+fx.currency+fx.near_currency_forward",
+    "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+    "eq.stock_options+fx.near_currency_forward",
+    "eq.stock_options+fx.near_currency_forward+gen.designated",
+    "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+    "eq.stock_options+fx.near_currency_forward+gen.forward",
+    "eq.stock_options+fx.near_currency_forward+gen.futures",
+    "eq.stock_options+fx.near_currency_forward+gen.hedge",
+    "eq.stock_options+fx.near_currency_forward+gen.option",
+    "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+    "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+    "fx.currency+fx.foreign_currency+fx.near_currency_forward",
+    "fx.currency+fx.near_currency_forward",
+    "fx.currency+fx.near_currency_forward+gen.designated",
+    "fx.currency+fx.near_currency_forward+gen.fair_value",
+    "fx.near_currency_forward=1",
+    "eq.stock_options+frame:fair value+fx.near_currency_forward",
+    "eq.stock_options+frame:fair value+peerhot:fx.near_currency_forward",
+    "eq.stock_options+fx.currency+fx.near_currency_forward",
+    "eq.stock_options+fx.currency+peerhot:fx.near_currency_forward",
+    "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+    "eq.stock_options+fx.foreign_currency+peerhot:fx.near_currency_forward",
+    "eq.stock_options+fx.near_currency_forward",
+    "eq.stock_options+fx.near_currency_forward+gen.designated",
+    "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+    "eq.stock_options+fx.near_currency_forward+gen.forward",
+    "eq.stock_options+fx.near_currency_forward+gen.futures",
+    "eq.stock_options+fx.near_currency_forward+gen.hedge",
+    "eq.stock_options+fx.near_currency_forward+gen.option",
+    "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+    "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+    "peerhot:fx.near_currency_forward",
+    "reference to exhibit"
+   ],
+   "peel": {
+    "0.05": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "currency exchange",
+       "leg": "ranking.complement_nb",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "foreign currency exchange",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "forward contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.complement_nb",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "currency exchange rates",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "credit exposure",
+       "leg": "ranking.complement_nb",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "currency exchange",
+       "leg": "ranking.chi2",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange contracts",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "foreign currency exchange",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "credit exposure",
+       "leg": "ranking.chi2",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "forward foreign",
+       "leg": "ranking.chi2",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "currency exchange rates",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "unrealized loss",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "currency contracts",
+       "leg": "ranking.chi2",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.chi2",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.mutual_info",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "other liabilities",
+       "leg": "ranking.mutual_info",
+       "firings": 11,
+       "precision": 0.818
+      },
+      {
+       "label": "foreign currencies",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "number exercise",
+       "leg": "ranking.mutual_info",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "fx.currency+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "fx.near_currency_forward=1",
+       "leg": "combinations.tree",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "eq.stock_options+frame:fair value+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+frame:fair value+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.currency+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.currency+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.designated",
+       "leg": "plus.assoc_rules",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.futures",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.hedge",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.option",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "peerhot:fx.near_currency_forward",
+       "leg": "plus.tree_paths",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "reference to exhibit",
+       "leg": "pass1",
+       "firings": 5,
+       "precision": 0.8
+      }
+     ]
+    },
+    "0.1": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "currency exchange",
+       "leg": "ranking.complement_nb",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "foreign currency exchange",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "forward contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.complement_nb",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "currency exchange rates",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "credit exposure",
+       "leg": "ranking.complement_nb",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "currency exchange",
+       "leg": "ranking.chi2",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange contracts",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "foreign currency exchange",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "credit exposure",
+       "leg": "ranking.chi2",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "forward foreign",
+       "leg": "ranking.chi2",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "currency exchange rates",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "unrealized loss",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "currency contracts",
+       "leg": "ranking.chi2",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.chi2",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.mutual_info",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "other liabilities",
+       "leg": "ranking.mutual_info",
+       "firings": 11,
+       "precision": 0.818
+      },
+      {
+       "label": "foreign currencies",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "number exercise",
+       "leg": "ranking.mutual_info",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "fx.currency+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "fx.near_currency_forward=1",
+       "leg": "combinations.tree",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "eq.stock_options+frame:fair value+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+frame:fair value+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.currency+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.currency+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.designated",
+       "leg": "plus.assoc_rules",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.futures",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.hedge",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.option",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "peerhot:fx.near_currency_forward",
+       "leg": "plus.tree_paths",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "reference to exhibit",
+       "leg": "pass1",
+       "firings": 5,
+       "precision": 0.8
+      }
+     ]
+    },
+    "0.2": {
+     "survivors": [
+      "fx.currency+fx.foreign_currency+fx.near_currency_forward"
+     ],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "currency exchange",
+       "leg": "ranking.complement_nb",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "foreign currency exchange",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "forward contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.complement_nb",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "currency exchange rates",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "credit exposure",
+       "leg": "ranking.complement_nb",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "currency exchange",
+       "leg": "ranking.chi2",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange contracts",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "foreign currency exchange",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "credit exposure",
+       "leg": "ranking.chi2",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "forward foreign",
+       "leg": "ranking.chi2",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "currency exchange rates",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "unrealized loss",
+       "leg": "ranking.chi2",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "currency contracts",
+       "leg": "ranking.chi2",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.chi2",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "exchange rate",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "exchange rates",
+       "leg": "ranking.mutual_info",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "other liabilities",
+       "leg": "ranking.mutual_info",
+       "firings": 11,
+       "precision": 0.818
+      },
+      {
+       "label": "foreign currencies",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "number exercise",
+       "leg": "ranking.mutual_info",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.forward",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward",
+       "leg": "combinations.assoc",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "fx.currency+fx.near_currency_forward+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "fx.near_currency_forward=1",
+       "leg": "combinations.tree",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "eq.stock_options+frame:fair value+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+frame:fair value+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.currency+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.currency+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.foreign_currency+peerhot:fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 12,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.designated",
+       "leg": "plus.assoc_rules",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.fair_value",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.forward",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.futures",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.hedge",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.option",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+gen.outstanding",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "eq.stock_options+fx.near_currency_forward+ir.interest_rate",
+       "leg": "plus.assoc_rules",
+       "firings": 13,
+       "precision": 0.923
+      },
+      {
+       "label": "peerhot:fx.near_currency_forward",
+       "leg": "plus.tree_paths",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "reference to exhibit",
+       "leg": "pass1",
+       "firings": 5,
+       "precision": 0.8
+      }
+     ]
+    }
+   }
+  },
+  "A-cp": {
+   "candidates": 77,
+   "standing_survivors": [
+    "commodity price",
+    "futures contracts",
+    "price risk",
+    "forward contracts",
+    "market prices",
+    "company uses",
+    "reference to exhibit",
+    "estimated fair",
+    "commodity price",
+    "futures contracts",
+    "price risk",
+    "market prices",
+    "recognized in income",
+    "estimated fair",
+    "commodity price",
+    "market risks",
+    "option grant",
+    "share respectively",
+    "ph:price risk",
+    "fair values",
+    "forward contracts"
+   ],
+   "peel": {
+    "0.05": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "commodity price",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "futures contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 18,
+       "precision": 0.833
+      },
+      {
+       "label": "price risk",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "forward contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "market prices",
+       "leg": "ranking.complement_nb",
+       "firings": 20,
+       "precision": 0.8
+      },
+      {
+       "label": "company uses",
+       "leg": "ranking.complement_nb",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "reference to exhibit",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "estimated fair",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "commodity price",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "futures contracts",
+       "leg": "ranking.chi2",
+       "firings": 18,
+       "precision": 0.833
+      },
+      {
+       "label": "price risk",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "market prices",
+       "leg": "ranking.chi2",
+       "firings": 20,
+       "precision": 0.8
+      },
+      {
+       "label": "recognized in income",
+       "leg": "ranking.chi2",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "estimated fair",
+       "leg": "ranking.chi2",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "commodity price",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "market risks",
+       "leg": "ranking.mutual_info",
+       "firings": 15,
+       "precision": 0.867
+      },
+      {
+       "label": "option grant",
+       "leg": "ranking.mutual_info",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "share respectively",
+       "leg": "ranking.mutual_info",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "ph:price risk",
+       "leg": "plus.tree_paths",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "fair values",
+       "leg": "pass1",
+       "firings": 15,
+       "precision": 0.8
+      },
+      {
+       "label": "forward contracts",
+       "leg": "pass1",
+       "firings": 11,
+       "precision": 0.909
+      }
+     ]
+    },
+    "0.1": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "commodity price",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "futures contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 18,
+       "precision": 0.833
+      },
+      {
+       "label": "price risk",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "forward contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "market prices",
+       "leg": "ranking.complement_nb",
+       "firings": 20,
+       "precision": 0.8
+      },
+      {
+       "label": "company uses",
+       "leg": "ranking.complement_nb",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "reference to exhibit",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "estimated fair",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "commodity price",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "futures contracts",
+       "leg": "ranking.chi2",
+       "firings": 18,
+       "precision": 0.833
+      },
+      {
+       "label": "price risk",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "market prices",
+       "leg": "ranking.chi2",
+       "firings": 20,
+       "precision": 0.8
+      },
+      {
+       "label": "recognized in income",
+       "leg": "ranking.chi2",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "estimated fair",
+       "leg": "ranking.chi2",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "commodity price",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "market risks",
+       "leg": "ranking.mutual_info",
+       "firings": 15,
+       "precision": 0.867
+      },
+      {
+       "label": "option grant",
+       "leg": "ranking.mutual_info",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "share respectively",
+       "leg": "ranking.mutual_info",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "ph:price risk",
+       "leg": "plus.tree_paths",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "fair values",
+       "leg": "pass1",
+       "firings": 15,
+       "precision": 0.8
+      },
+      {
+       "label": "forward contracts",
+       "leg": "pass1",
+       "firings": 11,
+       "precision": 0.909
+      }
+     ]
+    },
+    "0.2": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "commodity price",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "futures contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 18,
+       "precision": 0.833
+      },
+      {
+       "label": "price risk",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "forward contracts",
+       "leg": "ranking.complement_nb",
+       "firings": 11,
+       "precision": 0.909
+      },
+      {
+       "label": "market prices",
+       "leg": "ranking.complement_nb",
+       "firings": 20,
+       "precision": 0.8
+      },
+      {
+       "label": "company uses",
+       "leg": "ranking.complement_nb",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "reference to exhibit",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "estimated fair",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "commodity price",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "futures contracts",
+       "leg": "ranking.chi2",
+       "firings": 18,
+       "precision": 0.833
+      },
+      {
+       "label": "price risk",
+       "leg": "ranking.chi2",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "market prices",
+       "leg": "ranking.chi2",
+       "firings": 20,
+       "precision": 0.8
+      },
+      {
+       "label": "recognized in income",
+       "leg": "ranking.chi2",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "estimated fair",
+       "leg": "ranking.chi2",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "commodity price",
+       "leg": "ranking.mutual_info",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "market risks",
+       "leg": "ranking.mutual_info",
+       "firings": 15,
+       "precision": 0.867
+      },
+      {
+       "label": "option grant",
+       "leg": "ranking.mutual_info",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "share respectively",
+       "leg": "ranking.mutual_info",
+       "firings": 10,
+       "precision": 0.9
+      },
+      {
+       "label": "ph:price risk",
+       "leg": "plus.tree_paths",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "fair values",
+       "leg": "pass1",
+       "firings": 15,
+       "precision": 0.8
+      },
+      {
+       "label": "forward contracts",
+       "leg": "pass1",
+       "firings": 11,
+       "precision": 0.909
+      }
+     ]
+    }
+   }
+  },
+  "B-ir": {
+   "candidates": 73,
+   "standing_survivors": [
+    "company's common stock",
+    "company's common",
+    "income loss",
+    "gen.notional=0",
+    "eq.stock_options+ph:company's common+ph:income loss",
+    "fx.currency+ph:company's common+ph:income loss",
+    "gen.fair_value+ph:company's common+ph:income loss",
+    "gen.futures+ph:company's common+ph:income loss",
+    "gen.option+ph:company's common+ph:income loss",
+    "gen.outstanding+ph:company's common+ph:income loss",
+    "ir.interest_rate+ph:company's common+ph:income loss",
+    "peerhot:eq.stock_options+ph:company's common+ph:income loss",
+    "peerhot:fx.currency+ph:company's common+ph:income loss",
+    "peerhot:gen.fair_value+ph:company's common+ph:income loss",
+    "peerhot:gen.futures+ph:company's common+ph:income loss",
+    "peerhot:gen.option+ph:company's common+ph:income loss",
+    "peerhot:gen.outstanding+ph:company's common+ph:income loss",
+    "peerhot:ir.interest_rate+ph:company's common+ph:income loss",
+    "persist:eq.stock_options+ph:company's common+ph:income loss",
+    "peerhot:gen.notional"
+   ],
+   "peel": {
+    "0.05": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "company's common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 15,
+       "precision": 0.867
+      },
+      {
+       "label": "company's common",
+       "leg": "ranking.complement_nb",
+       "firings": 17,
+       "precision": 0.882
+      },
+      {
+       "label": "income loss",
+       "leg": "ranking.complement_nb",
+       "firings": 10,
+       "precision": 0.8
+      },
+      {
+       "label": "gen.notional=0",
+       "leg": "combinations.tree",
+       "firings": 20,
+       "precision": 0.85
+      },
+      {
+       "label": "eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.currency+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.fair_value+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.futures+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.option+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.outstanding+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "ir.interest_rate+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:fx.currency+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.fair_value+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.futures+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.option+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.outstanding+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:ir.interest_rate+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "persist:eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.notional",
+       "leg": "plus.tree_paths",
+       "firings": 20,
+       "precision": 0.85
+      }
+     ]
+    },
+    "0.1": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "company's common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 15,
+       "precision": 0.867
+      },
+      {
+       "label": "company's common",
+       "leg": "ranking.complement_nb",
+       "firings": 17,
+       "precision": 0.882
+      },
+      {
+       "label": "income loss",
+       "leg": "ranking.complement_nb",
+       "firings": 10,
+       "precision": 0.8
+      },
+      {
+       "label": "gen.notional=0",
+       "leg": "combinations.tree",
+       "firings": 20,
+       "precision": 0.85
+      },
+      {
+       "label": "eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.currency+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.fair_value+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.futures+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.option+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.outstanding+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "ir.interest_rate+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:fx.currency+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.fair_value+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.futures+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.option+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.outstanding+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:ir.interest_rate+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "persist:eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.notional",
+       "leg": "plus.tree_paths",
+       "firings": 20,
+       "precision": 0.85
+      }
+     ]
+    },
+    "0.2": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "company's common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 15,
+       "precision": 0.867
+      },
+      {
+       "label": "company's common",
+       "leg": "ranking.complement_nb",
+       "firings": 17,
+       "precision": 0.882
+      },
+      {
+       "label": "income loss",
+       "leg": "ranking.complement_nb",
+       "firings": 10,
+       "precision": 0.8
+      },
+      {
+       "label": "gen.notional=0",
+       "leg": "combinations.tree",
+       "firings": 20,
+       "precision": 0.85
+      },
+      {
+       "label": "eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.currency+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.fair_value+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.futures+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.option+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.outstanding+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "ir.interest_rate+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:fx.currency+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.fair_value+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.futures+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.option+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.outstanding+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:ir.interest_rate+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 1.0
+      },
+      {
+       "label": "persist:eq.stock_options+ph:company's common+ph:income loss",
+       "leg": "plus.assoc_rules",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "peerhot:gen.notional",
+       "leg": "plus.tree_paths",
+       "firings": 20,
+       "precision": 0.85
+      }
+     ]
+    }
+   }
+  },
+  "B-fx": {
+   "candidates": 83,
+   "standing_survivors": [
+    "rental expense",
+    "future compensation",
+    "discount rate",
+    "fixed price",
+    "future compensation",
+    "fx.near_currency_forward=0&eq.near_equity_contract=0",
+    "frame:fair value+gen.fair_value+ph:discount rate",
+    "frame:fair value+gen.futures+ph:discount rate",
+    "frame:fair value+gen.option+ph:discount rate",
+    "frame:fair value+gen.outstanding+ph:discount rate",
+    "frame:fair value+ir.interest_rate+ph:discount rate",
+    "frame:fair value+peerhot:gen.fair_value+ph:discount rate",
+    "frame:fair value+peerhot:gen.futures+ph:discount rate",
+    "frame:fair value+peerhot:gen.option+ph:discount rate",
+    "frame:fair value+peerhot:gen.outstanding+ph:discount rate",
+    "frame:fair value+peerhot:ir.interest_rate+ph:discount rate",
+    "frame:fair value+ph:discount rate",
+    "gen.fair_value+gen.futures+ph:discount rate",
+    "gen.fair_value+gen.option+ph:discount rate",
+    "gen.fair_value+gen.outstanding+ph:discount rate",
+    "gen.fair_value+ir.interest_rate+ph:discount rate",
+    "peerhot:fx.near_currency_forward+peerhot:eq.near_equity_contract"
+   ],
+   "peel": {
+    "0.05": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "rental expense",
+       "leg": "ranking.complement_nb",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "future compensation",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "discount rate",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "fixed price",
+       "leg": "ranking.complement_nb",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "future compensation",
+       "leg": "ranking.mutual_info",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.near_currency_forward=0&eq.near_equity_contract=0",
+       "leg": "combinations.tree",
+       "firings": 18,
+       "precision": 0.944
+      },
+      {
+       "label": "frame:fair value+gen.fair_value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.fair_value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "gen.fair_value+gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "peerhot:fx.near_currency_forward+peerhot:eq.near_equity_contract",
+       "leg": "plus.tree_paths",
+       "firings": 18,
+       "precision": 0.944
+      }
+     ]
+    },
+    "0.1": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "rental expense",
+       "leg": "ranking.complement_nb",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "future compensation",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "discount rate",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "fixed price",
+       "leg": "ranking.complement_nb",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "future compensation",
+       "leg": "ranking.mutual_info",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.near_currency_forward=0&eq.near_equity_contract=0",
+       "leg": "combinations.tree",
+       "firings": 18,
+       "precision": 0.944
+      },
+      {
+       "label": "frame:fair value+gen.fair_value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.fair_value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "gen.fair_value+gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "peerhot:fx.near_currency_forward+peerhot:eq.near_equity_contract",
+       "leg": "plus.tree_paths",
+       "firings": 18,
+       "precision": 0.944
+      }
+     ]
+    },
+    "0.2": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "rental expense",
+       "leg": "ranking.complement_nb",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "future compensation",
+       "leg": "ranking.complement_nb",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "discount rate",
+       "leg": "ranking.complement_nb",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "fixed price",
+       "leg": "ranking.complement_nb",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "future compensation",
+       "leg": "ranking.mutual_info",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.near_currency_forward=0&eq.near_equity_contract=0",
+       "leg": "combinations.tree",
+       "firings": 18,
+       "precision": 0.944
+      },
+      {
+       "label": "frame:fair value+gen.fair_value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.fair_value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+peerhot:ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "frame:fair value+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 5,
+       "precision": 0.8
+      },
+      {
+       "label": "gen.fair_value+gen.futures+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+gen.option+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+gen.outstanding+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+ir.interest_rate+ph:discount rate",
+       "leg": "plus.assoc_rules",
+       "firings": 8,
+       "precision": 0.875
+      },
+      {
+       "label": "peerhot:fx.near_currency_forward+peerhot:eq.near_equity_contract",
+       "leg": "plus.tree_paths",
+       "firings": 18,
+       "precision": 0.944
+      }
+     ]
+    }
+   }
+  },
+  "B-cp": {
+   "candidates": 67,
+   "standing_survivors": [],
+   "peel": {
+    "0.05": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": []
+    },
+    "0.1": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": []
+    },
+    "0.2": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": []
+    }
+   }
+  },
+  "B-cr": {
+   "candidates": 77,
+   "standing_survivors": [
+    "financial statements",
+    "common stock",
+    "per share",
+    "income taxes",
+    "stock option",
+    "earnings per",
+    "income tax",
+    "market value",
+    "date of grant",
+    "earnings per share",
+    "common stock",
+    "per share",
+    "company has",
+    "natural gas",
+    "financial instruments",
+    "financial statements",
+    "stock option",
+    "net income",
+    "preferred stock",
+    "actual results",
+    "future tax",
+    "under the terms",
+    "cp.commodity+cp.commodity_futures",
+    "cp.commodity+cp.commodity_futures+cr.credit_risk",
+    "cp.commodity+cp.commodity_futures+gen.entered_into",
+    "cp.commodity+cp.commodity_futures+gen.fair_value",
+    "cp.commodity+cp.commodity_futures+gen.futures",
+    "cp.commodity+cp.commodity_futures+gen.hedge",
+    "cp.commodity+cp.commodity_futures+gen.option",
+    "cp.commodity+cp.commodity_futures+gen.outstanding",
+    "cp.commodity+cp.commodity_futures+ir.interest_rate",
+    "cp.commodity_futures+cr.credit_risk",
+    "cp.commodity_futures+cr.credit_risk+gen.entered_into",
+    "cp.commodity_futures+cr.credit_risk+gen.fair_value",
+    "cp.commodity_futures+cr.credit_risk+gen.futures",
+    "cp.commodity_futures+cr.credit_risk+gen.hedge",
+    "cp.commodity_futures+cr.credit_risk+gen.option",
+    "fx.fx_contracts=0",
+    "gen.fair_value+gen.futures+ph:company has",
+    "gen.fair_value+gen.option+ph:company has",
+    "gen.fair_value+gen.outstanding+ph:company has",
+    "gen.fair_value+ir.interest_rate+ph:company has",
+    "gen.fair_value+peerhot:gen.fair_value+ph:company has",
+    "gen.fair_value+peerhot:gen.futures+ph:company has",
+    "gen.fair_value+peerhot:gen.option+ph:company has",
+    "gen.fair_value+peerhot:gen.outstanding+ph:company has",
+    "gen.fair_value+peerhot:ir.interest_rate+ph:company has",
+    "gen.fair_value+ph:common stock+ph:company has",
+    "gen.fair_value+ph:company has",
+    "gen.fair_value+ph:company has+ph:financial statements",
+    "gen.fair_value+ph:company has+sf:the_company",
+    "gen.futures+gen.option+ph:company has",
+    "gen.futures+gen.outstanding+ph:company has",
+    "frame:credit derivative",
+    "preferred stock",
+    "employee stock ownership",
+    "income per common",
+    "regulatory assets"
+   ],
+   "peel": {
+    "0.05": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "financial statements",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 33,
+       "precision": 0.909
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.893
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "earnings per",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "income tax",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.9
+      },
+      {
+       "label": "market value",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.897
+      },
+      {
+       "label": "date of grant",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "earnings per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.9
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.complement_nb",
+       "firings": 33,
+       "precision": 0.909
+      },
+      {
+       "label": "company has",
+       "leg": "ranking.complement_nb",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "natural gas",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "financial instruments",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.885
+      },
+      {
+       "label": "financial statements",
+       "leg": "ranking.complement_nb",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.complement_nb",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "net income",
+       "leg": "ranking.complement_nb",
+       "firings": 28,
+       "precision": 0.893
+      },
+      {
+       "label": "preferred stock",
+       "leg": "ranking.complement_nb",
+       "firings": 19,
+       "precision": 0.895
+      },
+      {
+       "label": "actual results",
+       "leg": "ranking.complement_nb",
+       "firings": 16,
+       "precision": 1.0
+      },
+      {
+       "label": "future tax",
+       "leg": "ranking.mutual_info",
+       "firings": 17,
+       "precision": 0.824
+      },
+      {
+       "label": "under the terms",
+       "leg": "ranking.mutual_info",
+       "firings": 16,
+       "precision": 0.812
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+cr.credit_risk",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "fx.fx_contracts=0",
+       "leg": "combinations.tree",
+       "firings": 29,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.fair_value+gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ph:common stock+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ph:company has+ph:financial statements",
+       "leg": "plus.assoc_rules",
+       "firings": 22,
+       "precision": 0.955
+      },
+      {
+       "label": "gen.fair_value+ph:company has+sf:the_company",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.futures+gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.futures+gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "frame:credit derivative",
+       "leg": "plus.tree_paths",
+       "firings": 31,
+       "precision": 1.0
+      },
+      {
+       "label": "preferred stock",
+       "leg": "pass1",
+       "firings": 19,
+       "precision": 0.895
+      },
+      {
+       "label": "employee stock ownership",
+       "leg": "pass1",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "income per common",
+       "leg": "pass1",
+       "firings": 7,
+       "precision": 1.0
+      },
+      {
+       "label": "regulatory assets",
+       "leg": "pass1",
+       "firings": 6,
+       "precision": 1.0
+      }
+     ]
+    },
+    "0.1": {
+     "survivors": [
+      "fx.fx_contracts=0",
+      "frame:credit derivative"
+     ],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "financial statements",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 33,
+       "precision": 0.909
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.893
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "earnings per",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "income tax",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.9
+      },
+      {
+       "label": "market value",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.897
+      },
+      {
+       "label": "date of grant",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "earnings per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.9
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.complement_nb",
+       "firings": 33,
+       "precision": 0.909
+      },
+      {
+       "label": "company has",
+       "leg": "ranking.complement_nb",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "natural gas",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "financial instruments",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.885
+      },
+      {
+       "label": "financial statements",
+       "leg": "ranking.complement_nb",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.complement_nb",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "net income",
+       "leg": "ranking.complement_nb",
+       "firings": 28,
+       "precision": 0.893
+      },
+      {
+       "label": "preferred stock",
+       "leg": "ranking.complement_nb",
+       "firings": 19,
+       "precision": 0.895
+      },
+      {
+       "label": "actual results",
+       "leg": "ranking.complement_nb",
+       "firings": 16,
+       "precision": 1.0
+      },
+      {
+       "label": "future tax",
+       "leg": "ranking.mutual_info",
+       "firings": 17,
+       "precision": 0.824
+      },
+      {
+       "label": "under the terms",
+       "leg": "ranking.mutual_info",
+       "firings": 16,
+       "precision": 0.812
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+cr.credit_risk",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "gen.fair_value+gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+peerhot:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ph:common stock+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.fair_value+ph:company has+ph:financial statements",
+       "leg": "plus.assoc_rules",
+       "firings": 22,
+       "precision": 0.955
+      },
+      {
+       "label": "gen.fair_value+ph:company has+sf:the_company",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.futures+gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "gen.futures+gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 23,
+       "precision": 0.957
+      },
+      {
+       "label": "preferred stock",
+       "leg": "pass1",
+       "firings": 19,
+       "precision": 0.895
+      },
+      {
+       "label": "employee stock ownership",
+       "leg": "pass1",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "income per common",
+       "leg": "pass1",
+       "firings": 7,
+       "precision": 1.0
+      },
+      {
+       "label": "regulatory assets",
+       "leg": "pass1",
+       "firings": 6,
+       "precision": 1.0
+      }
+     ]
+    },
+    "0.2": {
+     "survivors": [
+      "company has",
+      "actual results",
+      "fx.fx_contracts=0",
+      "gen.fair_value+gen.futures+ph:company has",
+      "gen.fair_value+gen.option+ph:company has",
+      "gen.fair_value+gen.outstanding+ph:company has",
+      "gen.fair_value+ir.interest_rate+ph:company has",
+      "gen.fair_value+peerhot:gen.fair_value+ph:company has",
+      "gen.fair_value+peerhot:gen.futures+ph:company has",
+      "gen.fair_value+peerhot:gen.option+ph:company has",
+      "gen.fair_value+peerhot:gen.outstanding+ph:company has",
+      "gen.fair_value+peerhot:ir.interest_rate+ph:company has",
+      "gen.fair_value+ph:common stock+ph:company has",
+      "gen.fair_value+ph:company has",
+      "gen.fair_value+ph:company has+ph:financial statements",
+      "gen.fair_value+ph:company has+sf:the_company",
+      "gen.futures+gen.option+ph:company has",
+      "gen.futures+gen.outstanding+ph:company has",
+      "frame:credit derivative"
+     ],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "financial statements",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 33,
+       "precision": 0.909
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.893
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "earnings per",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "income tax",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.9
+      },
+      {
+       "label": "market value",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.897
+      },
+      {
+       "label": "date of grant",
+       "leg": "ranking.l1_logreg",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "earnings per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.9
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.complement_nb",
+       "firings": 33,
+       "precision": 0.909
+      },
+      {
+       "label": "natural gas",
+       "leg": "ranking.complement_nb",
+       "firings": 12,
+       "precision": 0.917
+      },
+      {
+       "label": "financial instruments",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.885
+      },
+      {
+       "label": "financial statements",
+       "leg": "ranking.complement_nb",
+       "firings": 34,
+       "precision": 0.912
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.complement_nb",
+       "firings": 31,
+       "precision": 0.903
+      },
+      {
+       "label": "net income",
+       "leg": "ranking.complement_nb",
+       "firings": 28,
+       "precision": 0.893
+      },
+      {
+       "label": "preferred stock",
+       "leg": "ranking.complement_nb",
+       "firings": 19,
+       "precision": 0.895
+      },
+      {
+       "label": "future tax",
+       "leg": "ranking.mutual_info",
+       "firings": 17,
+       "precision": 0.824
+      },
+      {
+       "label": "under the terms",
+       "leg": "ranking.mutual_info",
+       "firings": 16,
+       "precision": 0.812
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+cr.credit_risk",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 4,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity+cp.commodity_futures+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 5,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "cp.commodity_futures+cr.credit_risk+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 3,
+       "precision": 1.0
+      },
+      {
+       "label": "preferred stock",
+       "leg": "pass1",
+       "firings": 19,
+       "precision": 0.895
+      },
+      {
+       "label": "employee stock ownership",
+       "leg": "pass1",
+       "firings": 6,
+       "precision": 1.0
+      },
+      {
+       "label": "income per common",
+       "leg": "pass1",
+       "firings": 7,
+       "precision": 1.0
+      },
+      {
+       "label": "regulatory assets",
+       "leg": "pass1",
+       "firings": 6,
+       "precision": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "B-eq": {
+   "candidates": 77,
+   "standing_survivors": [
+    "financial statements",
+    "common stock",
+    "per share",
+    "income taxes",
+    "stock option",
+    "earnings per",
+    "income tax",
+    "market value",
+    "date of grant",
+    "earnings per share",
+    "company has",
+    "common stock",
+    "per share",
+    "stock option",
+    "year ended",
+    "natural gas",
+    "exercise of stock",
+    "forward-looking statements",
+    "net income",
+    "income taxes",
+    "operating leases",
+    "option to purchase",
+    "cp.commodity+eq.option_pricing_model+gen.hedging",
+    "eq.near_equity_contract+eq.stock_options+gen.derivative",
+    "eq.near_equity_contract+eq.stock_options+gen.hedging",
+    "eq.near_equity_contract+gen.derivative",
+    "eq.near_equity_contract+gen.derivative+gen.designated",
+    "eq.near_equity_contract+gen.derivative+gen.entered_into",
+    "eq.near_equity_contract+gen.derivative+gen.fair_value",
+    "eq.near_equity_contract+gen.derivative+gen.forward",
+    "eq.near_equity_contract+gen.derivative+gen.futures",
+    "eq.near_equity_contract+gen.derivative+gen.hedge",
+    "eq.near_equity_contract+gen.derivative+gen.hedging",
+    "eq.near_equity_contract+gen.derivative+gen.option",
+    "eq.near_equity_contract+gen.derivative+gen.outstanding",
+    "eq.near_equity_contract+gen.derivative+ir.interest_rate",
+    "eq.near_equity_contract+gen.designated+gen.hedging",
+    "eq.near_equity_forward=0",
+    "gen.fair_value+persist:gen.fair_value+ph:company has",
+    "gen.fair_value+persist:gen.futures+ph:company has",
+    "gen.fair_value+persist:gen.option+ph:company has",
+    "gen.fair_value+persist:gen.outstanding+ph:company has",
+    "gen.fair_value+persist:ir.interest_rate+ph:company has",
+    "gen.futures+persist:gen.fair_value+ph:company has",
+    "gen.futures+persist:gen.futures+ph:company has",
+    "gen.futures+persist:gen.option+ph:company has",
+    "gen.futures+persist:gen.outstanding+ph:company has",
+    "gen.futures+persist:ir.interest_rate+ph:company has",
+    "gen.option+persist:gen.fair_value+ph:company has",
+    "gen.option+persist:gen.futures+ph:company has",
+    "gen.option+persist:gen.option+ph:company has",
+    "gen.option+persist:gen.outstanding+ph:company has",
+    "gen.option+persist:ir.interest_rate+ph:company has",
+    "peerhot:eq.near_equity_forward",
+    "benefit obligation"
+   ],
+   "peel": {
+    "0.05": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "financial statements",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.824
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.l1_logreg",
+       "firings": 32,
+       "precision": 0.844
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.833
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.l1_logreg",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "earnings per",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "income tax",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.821
+      },
+      {
+       "label": "market value",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.828
+      },
+      {
+       "label": "date of grant",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.857
+      },
+      {
+       "label": "earnings per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "company has",
+       "leg": "ranking.complement_nb",
+       "firings": 22,
+       "precision": 0.909
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 32,
+       "precision": 0.844
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.complement_nb",
+       "firings": 30,
+       "precision": 0.833
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.complement_nb",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "year ended",
+       "leg": "ranking.complement_nb",
+       "firings": 25,
+       "precision": 0.88
+      },
+      {
+       "label": "natural gas",
+       "leg": "ranking.complement_nb",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "exercise of stock",
+       "leg": "ranking.complement_nb",
+       "firings": 7,
+       "precision": 1.0
+      },
+      {
+       "label": "forward-looking statements",
+       "leg": "ranking.complement_nb",
+       "firings": 19,
+       "precision": 0.947
+      },
+      {
+       "label": "net income",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "operating leases",
+       "leg": "ranking.mutual_info",
+       "firings": 15,
+       "precision": 0.8
+      },
+      {
+       "label": "option to purchase",
+       "leg": "ranking.mutual_info",
+       "firings": 11,
+       "precision": 0.818
+      },
+      {
+       "label": "cp.commodity+eq.option_pricing_model+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 9,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.near_equity_contract+eq.stock_options+gen.derivative",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+eq.stock_options+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.forward",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.designated+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_forward=0",
+       "leg": "combinations.tree",
+       "firings": 29,
+       "precision": 0.931
+      },
+      {
+       "label": "gen.fair_value+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "peerhot:eq.near_equity_forward",
+       "leg": "plus.tree_paths",
+       "firings": 29,
+       "precision": 0.931
+      },
+      {
+       "label": "benefit obligation",
+       "leg": "pass1",
+       "firings": 13,
+       "precision": 0.846
+      }
+     ]
+    },
+    "0.1": {
+     "survivors": [],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "financial statements",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.824
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.l1_logreg",
+       "firings": 32,
+       "precision": 0.844
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.833
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.l1_logreg",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "earnings per",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "income tax",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.821
+      },
+      {
+       "label": "market value",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.828
+      },
+      {
+       "label": "date of grant",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.857
+      },
+      {
+       "label": "earnings per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "company has",
+       "leg": "ranking.complement_nb",
+       "firings": 22,
+       "precision": 0.909
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 32,
+       "precision": 0.844
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.complement_nb",
+       "firings": 30,
+       "precision": 0.833
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.complement_nb",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "year ended",
+       "leg": "ranking.complement_nb",
+       "firings": 25,
+       "precision": 0.88
+      },
+      {
+       "label": "natural gas",
+       "leg": "ranking.complement_nb",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "exercise of stock",
+       "leg": "ranking.complement_nb",
+       "firings": 7,
+       "precision": 1.0
+      },
+      {
+       "label": "forward-looking statements",
+       "leg": "ranking.complement_nb",
+       "firings": 19,
+       "precision": 0.947
+      },
+      {
+       "label": "net income",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "operating leases",
+       "leg": "ranking.mutual_info",
+       "firings": 15,
+       "precision": 0.8
+      },
+      {
+       "label": "option to purchase",
+       "leg": "ranking.mutual_info",
+       "firings": 11,
+       "precision": 0.818
+      },
+      {
+       "label": "cp.commodity+eq.option_pricing_model+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 9,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.near_equity_contract+eq.stock_options+gen.derivative",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+eq.stock_options+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.forward",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.designated+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_forward=0",
+       "leg": "combinations.tree",
+       "firings": 29,
+       "precision": 0.931
+      },
+      {
+       "label": "gen.fair_value+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "peerhot:eq.near_equity_forward",
+       "leg": "plus.tree_paths",
+       "firings": 29,
+       "precision": 0.931
+      },
+      {
+       "label": "benefit obligation",
+       "leg": "pass1",
+       "firings": 13,
+       "precision": 0.846
+      }
+     ]
+    },
+    "0.2": {
+     "survivors": [
+      "eq.near_equity_forward=0",
+      "peerhot:eq.near_equity_forward"
+     ],
+     "peel_only": [],
+     "standing_only": [
+      {
+       "label": "financial statements",
+       "leg": "ranking.l1_logreg",
+       "firings": 34,
+       "precision": 0.824
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.l1_logreg",
+       "firings": 32,
+       "precision": 0.844
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 30,
+       "precision": 0.833
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.l1_logreg",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "earnings per",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "income tax",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.821
+      },
+      {
+       "label": "market value",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.828
+      },
+      {
+       "label": "date of grant",
+       "leg": "ranking.l1_logreg",
+       "firings": 28,
+       "precision": 0.857
+      },
+      {
+       "label": "earnings per share",
+       "leg": "ranking.l1_logreg",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "company has",
+       "leg": "ranking.complement_nb",
+       "firings": 22,
+       "precision": 0.909
+      },
+      {
+       "label": "common stock",
+       "leg": "ranking.complement_nb",
+       "firings": 32,
+       "precision": 0.844
+      },
+      {
+       "label": "per share",
+       "leg": "ranking.complement_nb",
+       "firings": 30,
+       "precision": 0.833
+      },
+      {
+       "label": "stock option",
+       "leg": "ranking.complement_nb",
+       "firings": 29,
+       "precision": 0.862
+      },
+      {
+       "label": "year ended",
+       "leg": "ranking.complement_nb",
+       "firings": 25,
+       "precision": 0.88
+      },
+      {
+       "label": "natural gas",
+       "leg": "ranking.complement_nb",
+       "firings": 14,
+       "precision": 0.929
+      },
+      {
+       "label": "exercise of stock",
+       "leg": "ranking.complement_nb",
+       "firings": 7,
+       "precision": 1.0
+      },
+      {
+       "label": "forward-looking statements",
+       "leg": "ranking.complement_nb",
+       "firings": 19,
+       "precision": 0.947
+      },
+      {
+       "label": "net income",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "income taxes",
+       "leg": "ranking.complement_nb",
+       "firings": 26,
+       "precision": 0.808
+      },
+      {
+       "label": "operating leases",
+       "leg": "ranking.mutual_info",
+       "firings": 15,
+       "precision": 0.8
+      },
+      {
+       "label": "option to purchase",
+       "leg": "ranking.mutual_info",
+       "firings": 11,
+       "precision": 0.818
+      },
+      {
+       "label": "cp.commodity+eq.option_pricing_model+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 9,
+       "precision": 1.0
+      },
+      {
+       "label": "eq.near_equity_contract+eq.stock_options+gen.derivative",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+eq.stock_options+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.designated",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.entered_into",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.fair_value",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.forward",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.futures",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.hedge",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.option",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+gen.outstanding",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.derivative+ir.interest_rate",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "eq.near_equity_contract+gen.designated+gen.hedging",
+       "leg": "combinations.assoc",
+       "firings": 6,
+       "precision": 0.833
+      },
+      {
+       "label": "gen.fair_value+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.fair_value+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.futures+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.fair_value+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.futures+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.option+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:gen.outstanding+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "gen.option+persist:ir.interest_rate+ph:company has",
+       "leg": "plus.assoc_rules",
+       "firings": 16,
+       "precision": 0.875
+      },
+      {
+       "label": "benefit obligation",
+       "leg": "pass1",
+       "firings": 13,
+       "precision": 0.846
+      }
+     ]
+    }
+   }
+  }
+ },
+ "totals": {
+  "0.05": {
+   "peel_only": 0,
+   "standing_only": 232,
+   "both": 0
+  },
+  "0.1": {
+   "peel_only": 0,
+   "standing_only": 230,
+   "both": 2
+  },
+  "0.2": {
+   "peel_only": 0,
+   "standing_only": 210,
+   "both": 22
+  }
+ }
+}
