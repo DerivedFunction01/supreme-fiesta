@@ -70,8 +70,8 @@ def main():
     processed = len(gold_filings | store_filings)
 
     unmet = []
-    if processed < CAP_FLOOR:
-        unmet.append("cap")
+    # Volume binds nothing since the 2026-11-30 owner ruling (the key's
+    # exhaustion is the bound, unreadable here); the count is reported.
     if below:
         unmet.append("floors")
 
