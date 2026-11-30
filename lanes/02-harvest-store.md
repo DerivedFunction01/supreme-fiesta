@@ -433,3 +433,47 @@ owner item.
   the shipped package subset). Fire 4
   (derivative-l07-templates3-20261130T205804Z, full
   database_filter package shipped) running.
+
+## Checkpoint 10 — 2026-11-30 ~17:08 EST
+
+- Surrogate bridge landed at the runner seat (supreme
+  main 735e6ef3; manifest field "surrogate":
+  {"credential": "custom.openrouter"}, allowlist-locked;
+  Colab excluded by name). Acceptance probe
+  derivative-authd-probe-20261130T212532Z complete:
+  surrogate resolves venue-side on local-main.
+- Batch 2 attempts of record: T212614Z died in its
+  first minute — staging defects at this seat (the
+  buffer copy nested one level down under a pre-created
+  dir, so fill_buffer read an empty buffer; packet_guard
+  unshipped was the first hard failure downstream).
+  T213459Z refused at dispatch (the dead run's bridge
+  session had orphaned its container listener across a
+  transport drop; runner seat killed the zombie and
+  landed the allocator cure, supreme main 54609215).
+  Cured staging (contents-form copy + top-level buffer
+  assertion + packet_guard shipped) re-fired as
+  T215450Z, running; the snapshot staging
+  (batch2_snapshot_stage.py, 46d5d6b1) fired in parallel
+  as T215432Z, running. Cumulative decided stands
+  13,592 until a terminal record lands.
+- Store landings since checkpoint 9: termnt-c counts
+  (80 leaves, staged by lane 13); hits-c26l (175,790,175 B,
+  verified); counts-nu11t5 (counts leg home; its hits
+  remainder — 172 cells, 542,878 hits venue-side before
+  an EFTS 500 — stands as a re-drive item); hits-c25l
+  (collect first cut at 47,001,600 B by a runner-side
+  restart; verified re-pull 220,638,578 B, 680,987
+  records, zero unparseable; store copy replaced).
+- Draws 3–4 authored (lane 13 commission):
+  scratch/stream/vocab-draw3.json + vocab-draw4.json,
+  17 keys × 12 cells × 2 draws = 408, seeded, known-
+  excluded, disjoint from the drawn 700, draw 2's 120
+  and each other; pool depths per cell 3,124–38,965
+  from c26l hits + scarcity queue + band remainder
+  (phase2/manifests/disagreement.jsonl minus draw.csv).
+- Draw 2 captures fired in the index form, split as
+  commissioned: derivative-capture-draw2-cp (60) on
+  local-main T215852Z; derivative-capture-draw2-ir (60)
+  on coral-lantern-57 T215915Z; per-tranche landing
+  flags to lane 13 on settlement.
