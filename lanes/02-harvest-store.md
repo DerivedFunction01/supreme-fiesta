@@ -679,3 +679,33 @@ owner item.
   (tmp-lane02-own).
 - Still running: cured batch 2 pass T223743Z,
   draw 2 ir T225947Z (coral), eqnt, t08.
+
+## Checkpoint 17 — 2026-11-30 ~18:33 EST
+
+- Mention leg (lane 13 commission, branch-model
+  conditional-burden pricing): job
+  derivative-mention-pre2001 fired on local-main
+  (T232643Z). Population = the register's pre-2001
+  accessions as held (515 keys at authoring);
+  battery = all term regexes in the unsealed class
+  leaf sets (ir 300 / fx 439 / cp 1,141 / cr 35 /
+  eq 207), case-insensitive, over the templates
+  body basis; output per (accession, class):
+  mention flag, hit count, per-section subtotals —
+  mention-flags.jsonl + summary to the store on
+  landing, flagged to lane 13.
+- t08 LANDED entire: exit 143 at its timeout bound
+  was a wrap-up kill — counts + progress (1,253
+  cells, hits_stored 934,010) + hits.jsonl
+  317,179,479 B / 935,001 parseable records, zero
+  unparseable, in store/efts/derivative-efts-
+  counts-t08-20261130T185508Z/. No remainder
+  re-drive unless lane 13's coverage read names
+  missing cells.
+- Draw 2 ir tranche complete exit 0 (T225947Z,
+  coral); collect in flight. Draw 2 cp tranche
+  already landed and flagged (58/60; two
+  index_entry_unaddressable gaps recorded).
+- Still running: cured batch 2 pass T223743Z,
+  templates3 re-fire T231706Z (14400s bound),
+  mention T232643Z, eqnt.
