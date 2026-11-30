@@ -1,1 +1,43 @@
-[{"accession":"0000950123-10-042004","cik":"1393726","classes":{"cp":{"dedesignated":false,"evidence":"Coverage is partial for the same reason as ir: the packet contains only the Part III amendment (Items 10-14), the exhibit index, signatures and Appendix A - no financial statements or notes where a commodity position would be disclosed. No commodity contract, future or hedge appears anywhere in the document provided; stem sweep found zero deriv-/hedg-/swap-/notional hits in the packet.","location":"Whole packet read; stem sweep of the full packet text","state":"UNRESOLVED"},"cr":{"dedesignated":false,"evidence":"Coverage is partial for the same reason as ir: the packet contains only the Part III amendment (Items 10-14), the exhibit index, signatures and Appendix A - no financial statements or notes where a credit derivative position would be disclosed. No credit derivative or protection contract appears in the document provided. The one contract right disclosed, the Mortgage Purchase Agreement with the Manager (a right to cause the Manager to purchase the Company's senior mortgage assets at fair market value, expired September 30, 2009), is a liquidity/sale right over the Company's own mortgage assets, not a credit derivative position, and it sits in Item 13 related-party disclosure rather than a derivatives note.","location":"Whole packet read; Item 13 - Mortgage Purchase Agreement; stem sweep of the full packet text","state":"UNRESOLVED"},"eq":{"dedesignated":false,"evidence":"Coverage is partial for the same reason as ir: the packet contains only the Part III amendment, so the financial statements that would show whether the firm entered any equity derivative contract are not in the packet. The only equity-linked instrument disclosed is issuer-side: under the September 30, 2008 amendment to the Management Agreement the Company granted its Manager warrants to purchase 435,000 shares of the Company's common stock at $17.00 per share under the 2007 Manager Equity Plan, immediately exercisable, expiring September 30, 2018 (eq.issuer; a warrant the firm issues is not an eq position it entered, R-B2; no liability classification or derivative-liability carrying is stated for it in this packet). All other equity mentions are compensation awards (RSUs and performance shares under the 2007 Equity Plan). Recorded as issuer context only; the eq state itself cannot be attested from this packet.","location":"Item 13 - Management Agreement / Warrant; Item 12 - Equity Compensation Plan Information; whole packet read","state":"UNRESOLVED"},"fx":{"dedesignated":false,"evidence":"Coverage is partial for the same reason as ir: the packet contains only the Part III amendment (Items 10-14), the exhibit index, signatures and Appendix A - no financial statements, MD&A or Item 7A where a foreign currency position would be disclosed. Stem sweep over the whole packet: zero hits for deriv-, hedg-, swap- or notional, and no currency-contract mention anywhere in the document provided.","location":"Whole packet read; stem sweep of the full packet text","state":"UNRESOLVED"},"ir":{"dedesignated":false,"evidence":"Coverage is partial: the packet is a Form 10-K/A (Amendment No. 1) that amends and restates Part III (Items 10-14) only, plus the Part IV exhibit index, signatures and Appendix A. It contains no Part I/II, no Item 7A and no financial statements or notes where an interest rate position would be disclosed. Stem sweep over the whole packet: zero hits for deriv-, hedg-, swap- or notional. No interest rate derivative evidence of any kind appears in the document provided, but the parts of the filing that could carry it are not in the packet, so no state can be attested.","location":"Whole packet read (Explanatory Note: amendment restates Part III, Items 10 through 14 only); stem sweep of the full packet text","state":"UNRESOLVED"}},"coverage":"partial","fiscal_year":2009,"reader":"lane08","source":"First-fill tranche (lane 13 stage-store issuance), pool claim via reg.py claim for lane 08, read blind from queue/seen-pass1/packets/1393726_2009/packet.txt; no register state seen before reading."}]
+[
+ {
+  "accession": "",
+  "cik": "1393726",
+  "classes": {
+   "ir": {
+    "state": "EXITED_YE",
+    "dedesignated": false,
+    "evidence": "Three interest rate caps entered Feb 1, 2008 on loans pledged under the warehouse line were terminated on April 20, 2009 (Note 17); Note 13 states 'The company has no interest rate caps as of December 31, 2009' and its FAS 161 table recognizes a $2k unrealized loss on interest rate caps in 2009 ($7k derivative asset in Other assets at Dec 31, 2008); caps were never designated as hedging instruments",
+    "location": "Note 17 — Financial Instruments: Derivatives and Hedging; Note 13 — Fair Value of Financial Instruments"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign-currency exposure or FX contracts anywhere in the filing; all operations and instruments are U.S. dollar domestic (cross-currency sweep hits 0)",
+    "location": "Whole filing (absence; stem sweep)"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity derivative positions; no futures/notional hits in the sweep and no commodity disclosure in the notes",
+    "location": "Whole filing (absence; stem sweep)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Credit content is concentrations-of-credit-risk and counterparty-policy prose only; no credit derivatives held (credit default sweep hits 0)",
+    "location": "Note 2 — Concentrations of Credit Risk; Note 13"
+   },
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Obligation to issue 700,000 operating partnership units to Cambridge (each redeemable into one share of Care common stock) is expressly 'accounted for as a derivative instrument' under ASC 820 and carried as a liability at fair value $2,890k at Dec 31, 2009 ($3,045k at Dec 31, 2008), remeasured through earnings ($155k unrealized gain in 2009) — liability-classified own-share instrument grounds eq under the R-B2 split; the Manager warrant (435,000 shares at $17.00) is equity-classified in APIC and is eq.issuer only",
+    "location": "Note 6 — Investment in Partially-Owned Entities; Note 13 — Fair Value of Financial Instruments (FAS 161 table)"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2009,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
+]

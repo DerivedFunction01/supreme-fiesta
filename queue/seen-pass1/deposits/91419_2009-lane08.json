@@ -1,1 +1,43 @@
-[{"accession":"0000950123-09-017972","cik":"91419","classes":{"cp":{"dedesignated":false,"evidence":"In-packet prose shows in-year practice only: the Company 'utilizes forward contracts and commodity futures and option contracts to manage commodity prices in some instances' and 'uses derivative instruments, including commodity futures and options, to reduce the price volatility associated with anticipated commodity purchases' with cash margin requirements at the commodities exchanges. But the year-end position itself is stated only in Item 7A ('Derivative Financial Instruments and Market Risk') and the financial statement notes, both incorporated by reference to the 2009 Annual Report to Shareholders (Exhibit 13), which is not in the packet. Stated practice does not license a year-end state; UNRESOLVED per the R-B4 document-set rule, deciding document named and unobtained.","location":"Part I Business and Part II risk-factor prose (in-packet practice statements); Item 7A caption by reference to Exhibit 13 p. 26, not in packet","state":"UNRESOLVED"},"cr":{"dedesignated":false,"evidence":"Packet read whole, but the financial statements, MD&A and Item 7A are incorporated by reference to the 2009 Annual Report to Shareholders (Exhibit 13), which is not in the packet; the year-end position evidence for this class sits in that unobtained document. No credit derivative is mentioned anywhere in the packet text itself. UNRESOLVED per the R-B4 document-set rule: the deciding document (Exhibit 13 / 2009 Annual Report to Shareholders) is named and unobtained.","location":"Whole packet; financial statements and Item 7A incorporated by reference to Exhibit 13 (2009 Annual Report to Shareholders), not in packet","state":"UNRESOLVED"},"eq":{"dedesignated":false,"evidence":"Packet read whole, but the financial statements, MD&A and Item 7A are incorporated by reference to the 2009 Annual Report to Shareholders (Exhibit 13), which is not in the packet; the year-end position evidence for this class sits in that unobtained document. No warrant, convertible, or equity derivative is mentioned anywhere in the packet text itself. UNRESOLVED per the R-B4 document-set rule: the deciding document (Exhibit 13 / 2009 Annual Report to Shareholders) is named and unobtained.","location":"Whole packet; financial statements and Item 7A incorporated by reference to Exhibit 13 (2009 Annual Report to Shareholders), not in packet","state":"UNRESOLVED"},"fx":{"dedesignated":false,"evidence":"Packet read whole, but the financial statements, MD&A and Item 7A are incorporated by reference to the 2009 Annual Report to Shareholders (Exhibit 13), which is not in the packet; the year-end position evidence for this class sits in that unobtained document. No currency derivative is mentioned anywhere in the packet text itself. UNRESOLVED per the R-B4 document-set rule: the deciding document (Exhibit 13 / 2009 Annual Report to Shareholders) is named and unobtained.","location":"Whole packet; financial statements and Item 7A incorporated by reference to Exhibit 13 (2009 Annual Report to Shareholders), not in packet","state":"UNRESOLVED"},"ir":{"dedesignated":false,"evidence":"Packet read whole, but the financial statements, MD&A and Item 7A are incorporated by reference to the 2009 Annual Report to Shareholders (Exhibit 13), which is not in the packet; the year-end position evidence for this class sits in that unobtained document. No interest rate derivative is mentioned anywhere in the packet text itself. UNRESOLVED per the R-B4 document-set rule: the deciding document (Exhibit 13 / 2009 Annual Report to Shareholders) is named and unobtained.","location":"Whole packet; financial statements and Item 7A incorporated by reference to Exhibit 13 (2009 Annual Report to Shareholders), not in packet","state":"UNRESOLVED"}},"coverage":"whole","fiscal_year":2009,"reader":"lane08","source":"First-fill tranche (lane 13 stage-store issuance), pool claim via reg.py claim for lane 08, read blind from queue/seen-pass1/packets/91419_2009/packet.txt; no register state seen before reading."}]
+[
+ {
+  "accession": "",
+  "cik": "91419",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate derivatives outstanding at Apr 30, 2009 and none used in FY2009: Note M's outstanding-contracts table and fair-value table list only commodity and foreign currency contracts. The single 'swap' hit in the entire document set is 'amortization of deferred interest rate swap gains' in the debt note's interest-paid reconciliation (EX-13) - residue of swaps closed in an earlier period, with no in-year swap entry, use or termination stated; the MD&A states interest rate risk on long-term debt is mitigated because the debt is fixed-rate until maturity.",
+    "location": "EX-13 (2009 Annual Report to Shareholders) Note M, Derivative Financial Instruments (absence); debt note (Note K); MD&A, Derivative Financial Instruments and Market Risk"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Foreign currency exchange contracts outstanding at Apr 30, 2009 with gross contract notional amount $41,999 thousand: the Company utilizes foreign currency forwards and options contracts to manage FX fluctuations on future cash payments for raw materials, finished goods and fixed assets (maturities under one year). In the FAS 161 fair-value table at Apr 30, 2009 the FX contracts appear only as derivatives not designated as hedging instruments under SFAS 133 (liability $332 in other current liabilities; Q4 FY2009 mark-to-market loss of $701 recognized in cost of products sold) - never designated, not dedesignated (R-B6).",
+    "location": "EX-13 (2009 Annual Report to Shareholders) Note M, Derivative Financial Instruments"
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Commodity contracts outstanding at Apr 30, 2009 with gross contract notional amount $276,644 thousand: commodity futures and options entered into as a party (R-B11 stance) on green coffee, edible oils, flour and milk, plus natural gas and diesel fuel energy inputs, maturities under one year. FAS 161 fair-value table at Apr 30, 2009: designated cash flow hedges assets $3,782 / liabilities $1,562 and non-designated assets $414 / liabilities $2,278 (in other current assets/liabilities); net derivative assets $24 at Level 1; cash margin accounts of $16,619 at Apr 30, 2009 (FIN 39-1 note). AOCI 'Unrealized Gain on Cash Flow Hedging Derivatives' balance is a $1,570 gain at Apr 30, 2009 with current-period recognition in FY2009 and the deferred gain expected to be recognized in earnings during 2010 as the hedged commodity is utilized - live-hedge AOCI corroborating present use (R-D2 v2).",
+    "location": "EX-13 (2009 Annual Report to Shareholders) Note M, Derivative Financial Instruments; Note P, Accumulated Other Comprehensive (Loss) Income; Note A (FSP FIN 39-1 / cash margin accounts)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no credit derivatives of any form; zero credit-default and cross-currency hits. Note N's credit-risk content is concentration prose over cash investments, marketable securities and trade receivables - false friend for this class.",
+    "location": "Whole document set (primary 10-K and EX-13 Annual Report notes); EX-13 Note N, Other Financial Instruments and Fair Value Measurements"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contracts: zero warrant hits in the sweep, no own-share forwards or accelerated share repurchases, no held warrants or equity swaps. Equity content is issuer/compensation material only (eq.issuer under R-B2): employee stock option plans, the ESOP, and the shareholder Rights Agreement (rights to purchase preferred shares registered on the NYSE). Share repurchases are open-market/treasury purchases.",
+    "location": "Whole document set (primary 10-K cover and Part II/III; EX-13 Note Q, Common Shares, and share-based compensation notes)"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2009,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
+]
