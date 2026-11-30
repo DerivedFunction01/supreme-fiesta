@@ -46,6 +46,26 @@ standing set (`gen.zero_fv_0`); its expressibility at the new
 pairings is priced by the count pass like every operand in the
 programme.
 
+## The zero statement's three forms (owner, 2026-11-30 — all respectively included)
+
+A filer-stated zero surfaces in exactly three forms, and the
+family's scope covers each: **(1) one value** — a single stated
+zero figure (pass 2's Z-A amount-slot form); **(2) a list** — zeros
+carried across a table's line items (pass 2's Z-B form); **(3) a
+year comparison** — the class's row zeroed across the period
+columns a table presents. Pass 2 rejected forms (1) and (2) at
+sentence/line scope (R-B3 v2) and named form (3) as the one shape
+it did not reject: a zero/dash for the class across **all** period
+columns would be genuine zero evidence, and no specimen in the
+held bodies carried it cleanly, so it stood untested. The stage
+scoring of this tranche's zero/nil hit sets therefore splits by
+form — one value / list / year comparison — rather than pricing
+the population pooled: forms (1)–(2) carry the R-B3 v2 expectation
+below, and form (3) is scored as its own cell, the unrejected shape
+finally priced. A current-column zero beside a nonzero prior-year
+column is not form (3) — it is the comparative-disappearance shape
+pass 3 priced on the EXITED boundary (S3), and scores there.
+
 ## Named expectations (the read-side verdicts the stage response is measured against)
 
 - **Zero/nil pairs (R-B3 v2):** the population is expected to price
