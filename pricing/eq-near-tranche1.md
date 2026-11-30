@@ -24,3 +24,30 @@ Candidates derived at lane 15's seat from banked specimens, the anchor set (`pri
 | 18 | forward NEAR purchase @15 | banked specimen form — the Vale put / forward purchase shape (105860) | held-side forward purchase spotting |
 
 Disposition on return: per-candidate hit counts and gold-overlap (where the store carries it) price each form keep / spotter / context / drop, in the anchor set's form; survivors stage at lane 13 for wave-2 cell composition.
+
+## Counts returned and priced (lane 02 successor, 2026-11-30; run closed tranche_complete, 1,031,043 hits; hit sets landed at `scratch/efts-hits/eqnt/`)
+
+Per-form totals are 10-K + 10-Q filing hits (EX-13 zero throughout; the tranche total covers all form types). Pricing is population-shape pricing — narrow named constructions are draw-ready spotters, mass forms are context — with gold overlap to follow at lane 13's stage-scoring leg.
+
+| # | Form | 10-K + 10-Q hits | Disposition |
+|---|---|---|---|
+| 1 | warrant NEAR liability @10 | 48,260 | **Spotter — survivor.** The R-B2 v3 draw population; readers class the classification, the form spots it |
+| 2 | warrants NEAR liability @10 | 52,612 | **Spotter — survivor, merged with #1.** The plural carries the same population plus ~4.4K; one draw population, not two |
+| 3 | put NEAR written @10 | 6,314 | **Spotter — survivor** (single form; see #4) |
+| 4 | written NEAR put @10 | 6,314 | **Collapsed into #3 — the pair does not separate.** NEAR is unordered proximity, so the word-order twins are one query; the duplication is this tranche's own design error, priced here so the form is not authored twice again |
+| 5 | warrant NEAR held @10 | 18,416 | **Spotter — survivor.** The R-D6 held-leg draw population |
+| 6 | warrants NEAR received @10 | 63,814 | **Spotter, weak** — "received" is a common verb; draws ride it only behind the warrant token's own narrowing, priced accordingly |
+| 7 | accelerated NEAR repurchase @10 | 14,640 | **Spotter — survivor.** The ASR/EXITED-hunt population at NEAR width |
+| 8 | capped NEAR call @10 | 6,175 | **Spotter — survivor** |
+| 9 | call NEAR spread @10 | 2,148 | **Spotter — survivor.** The tranche's narrowest contract form; precision-side as designed |
+| 10 | equity NEAR swap @10 | 16,340 | **Control — consistent.** Mid-size population for the cleanest priced leaf's NEAR form |
+| 11 | index NEAR derivative @20 | 23,244 | **Context-grade, as gold-priced** (11/8/0) — population size confirms the gold reading; not a draw head |
+| 12 | conversion NEAR liability @10 | 48,433 | **Spotter — survivor for the R-B7 complex** (readers apply the bifurcation gate) |
+| 13 | bifurcated NEAR derivative @10 | 16,060 | **Spotter — survivor for the R-B7 complex** |
+| 14 | margin NEAR loan @10 | 70,456 | **Context only — excluded by verdict** (lane 13: not a derivative; grounds no eq cell). Count stands as context population |
+| 15 | black NEAR scholes @5 | 323,955 | **Context** — the census's hyphen-split mass at population scale; sizes the comp/valuation context, never a draw head |
+| 16 | stock NEAR appreciation @10 | 208,666 | **Context** — SAR + appreciation prose mass, as priced in the census |
+| 17 | equity NEAR forward @10 | 35,539 | **Spotter, side-gated** — R-B10 classing by side happens at read; the population mixes sides by construction |
+| 18 | forward NEAR purchase @15 | 63,993 | **Spotter, weak** — the phrase is generic beyond the Vale shape; draw behind class context (R-B12) only |
+
+**Yield**: 18 forms authored, 17 distinct populations (one twin pair collapsed), 12 survivor spotters staged for draws (hit sets at `scratch/efts-hits/eqnt/`), 3 context forms, 1 verdict-excluded, 1 control consistent with its gold price. Tranche 2's leaf forms price with this tranche per family on their return.
