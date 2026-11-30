@@ -124,6 +124,8 @@ EXITED_YE requires in-year use with none held at year-end; standing programme or
 
 The dedesignated flag records a dedesignation **event**; never-designated language ("did not qualify and were not designated") is not one. Provenance: coverage backfill batches 1–3 — dedesignated = false on all 90 re-read states, with never-designated language present in several; the distinction is recorded here because the surface forms are one word apart.
 
+**Documentation-failure specimen (entered 2026-11-30, lane 14's held-keys tranche 2):** U.S. Bancorp 36104 FY2006 — the filing's hedge accounting review found swaps and forward commitments that either lacked adequate documentation at inception or misapplied the short-cut method, with market value changes since inception re-recorded as trading income. Priced flag-unset at entry, sustained: non-qualification from inception is the never-designated form — a hedge that never qualified was never designated, so there is no dedesignation event. The boundary runs against the FSA 913357 FY2004 specimen, whose filing defined its failed hedges as discontinued: the same failure, framed by the filer as a discontinuation of designated relationships, sets the flag; framed as non-qualification from inception, it does not. The filer's own framing of the failure is the discriminator.
+
 ### R-B7 · Embedded derivatives: bifurcation is the gate — v1
 
 An embedded feature is classed by ASC's own line (owner ruling, adopted 2026-11-29, in the amended form: no bifurcation is non-usage):
