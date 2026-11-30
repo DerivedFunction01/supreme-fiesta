@@ -1,0 +1,110 @@
+# Lane 11 — NEAR smoke test: candidate sets vs the filled templates and the known negatives
+
+Findings first. The smoke ran all 45 candidate leaves (tranches
+1–3 + the P5/P7 candidates from the filled-template patterns) over
+the filled-template grid and the known should-not-match cases
+(script `pricing/nonuse_near_smoke.py`, matrix
+`pricing/nonuse-near-smoke-data.json`; NEAR(n) = at most n
+intervening tokens; a first harness run's trailing-period
+tokenization artifact was found, fixed, and re-run — the matrix
+of record is the corrected run). **The headline is a negative
+result the optimization needed: at the widths as fired, the slot
+widths do not separate short lists.** In 2-year lists the
+zero-first and zero-last fills fire identical leaf sets on every
+anchor — every zero in a two-value list is within every width of
+every anchor. In 3-year lists separation is partial (zero-last
+drops the first-width leaves; zero-first drops the
+respectively-last width). The slot is therefore read at the stage
+/ read leg from the hit spans; the leaves' EFTS function is
+population-gathering, which they do correctly. The tight widths'
+real separation is between populations — the single-value tight
+statements (A1/A2 fire the tight leaves) vs the list forms — not
+within a list.
+
+## What the matrix establishes
+
+- **Gathering is correct.** Every positive fill fires its
+  population's leaves; the all-slots fills (B3/D4) additionally
+  fire `gen.nu_nil_nil`; the verbal-zero fill (G1) fires the P7
+  candidate `zero NEAR(4) previous` exactly; the structural fill
+  (F) fires nothing — see the gap below. The nonzero comparative
+  control fires only `gen.nu_respectively_notional`, which is
+  that leaf's job (the comparative population anchor), not a
+  failure.
+- **Hard negatives: one contamination, named.** `zero-cost`
+  fires the zero-word slot leaves (hyphen split puts "zero"
+  within 4 tokens of "notional") — a genuine should-not-match
+  that bare NEAR cannot exclude; it is priced as the zero-word
+  leaves' known contamination (an ACTIVE-side population; pass
+  2's probe excluded compound-modifier zeros explicitly, and the
+  read leg does the same). The **nil leaves are clean on every
+  negative** — no "nil-cost" form exists. Zero-coupon, non-zero,
+  rate-level zero, hypothetical/future zeros, and the
+  zero-dividend form all fire nothing.
+- **The P5 middle candidate is withdrawn.** `nil/zero NEAR(9)
+  respectively` neither isolates the 3-year middle slot (the
+  middle zero's respectively-distance measures ~11, inside the
+  first-slot width-20 leaf and outside 9) nor adds reach over
+  the width-10 leaf — it fires indiscriminately on 2-year fills.
+  Middle-slot separation is a read-leg function, like the rest
+  of the short-list geometry.
+- **The $0 amount form is blind to the slot leaves.** The
+  amount-format fill fires only the population anchor: "$0"
+  matches no `0` / `zero` / `nil` operand under exact-token
+  semantics. Whether EFTS indexes "$0" as "0" is a tokenization
+  question lane 02's counts price; until then the amount form's
+  slot coverage stands as a named limit (its tight form rides
+  tranche 2's `0`-operand leaves if the indexing resolves so).
+- **The instrument phrasing slot does not shift the widths**
+  (the owner's consideration, priced). Fills with "interest rate
+  swaps" (3 tokens), bare "swaps" (1), "foreign exchange
+  forwards", and "commodity futures contracts" fire the
+  descriptor- and respectively-anchored leaves identically —
+  every anchor stands after the instrument phrase or after the
+  years, and instrument-anchored distances measure from the
+  phrase's final token, so phrase length cancels. What the
+  phrasing changes is which class leaves fire: "credit default
+  swaps" fires the ir leaves on the shared final token "swaps" —
+  R-B12 at leaf level (generic instrument terms need class
+  context); class attribution is the stage's, as the rule
+  already holds.
+- **Population negatives behave as priced.** Margin-settled zero
+  fires no slot leaf (a fair-value zero, gathered by the standing
+  `gen.zero_*` forms instead); the sub-position zero fires
+  `zero_notional_last` (correct gathering; priced out at read,
+  as pass 2 did); the net-investment denial fires the invest and
+  denial leaves (the gap populations, scoped at read as priced);
+  the purpose-scoped denial fires nothing (its object is the
+  singular "derivative" against the plural operand — an
+  operand-coverage note for the counts, not a defect).
+
+## The one gathering gap, and tranche 4
+
+Fill F — the structural zero, "held **no** outstanding interest
+rate swaps" — is gathered by no fired leaf: tranche 1's NU-2
+leaves take the `none` operand, and the structural form's token
+is `no`. Two leaves close the smoke's findings, fired as
+**tranche 4** on the standing two-condition form:
+
+```python
+# ---- NU NEAR tranche 4 (lane 11; source "lane11-near-t4")
+("gen.nu_no_outstanding", "gen", "near", "no NEAR(6) outstanding", "lane11-near-t4", "evidence"),
+("gen.nu_zero_previous", "gen", "near", "zero NEAR(4) previous", "lane11-near-t4", "evidence"),
+```
+
+The `no` operand's expressibility is priced by the count pass
+(the standing open question for stopword-class operands, now
+with a specimen behind it). The P7 verbal-zero pair graduates
+from candidate on its exact smoke fire. **Tranche 4 yield stands
+open** with the ask fired alongside this record.
+
+## The EFTS form, as smoke-tested
+
+This is the form the leaves go to EFTS in: bare-token NEAR pairs
+at template-derived widths, gathering slot populations whose
+internal geometry (slot × year order × date position) is settled
+at the stage/read leg from the spans — never from the width
+alone. Contaminations and blind spots are named in the leaf
+set's record (zero-cost for the zero-word leaves; the $0 form's
+tokenization limit; the `swaps` cross-class bleed under R-B12),
+so the stage prices the populations with their defects attached.
