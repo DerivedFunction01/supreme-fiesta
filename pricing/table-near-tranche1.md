@@ -82,25 +82,6 @@ re-fired as derivative-efts-counts-t08-20261130T130931Z and
 its hit sets land at lane 13's intake on completion, which
 is where survivor staging happens.
 
-## Phrase-first supplement (SPEC §7, owner rule 2026-11-30)
-
-Three of this tranche's NEAR constructions are contiguous
-in their specimens and are re-expressed in phrase form in
-`pricing/table-near-supplement-phrase.json` (13 leaves):
-`warrant NEAR(15) liability` → `"warrant liability"` (the
-balance-sheet caption itself); `libor NEAR(15)
-transition/cessation` → `"libor transition"` /
-`"libor cessation"` under a swap leg; and the
-statement-location family's attested core phrases
-(`"recognized in earnings"`, `"recognized in other
-comprehensive income"`) per class under the instrument
-legs. The NEAR originals' counts stand as measurements;
-the phrase forms are the staged forms. The remaining NEAR
-leaves stand on their specimen basis — interrupted
-constructions: notional and offsetting forms span table
-rows, amounts, and instrument lists, and the width prices
-that interruption.
-
 ## Cascade-role classification (SPEC §7, owner rule 2026-11-30)
 
 The statement-location, table-vocabulary, and
