@@ -90,3 +90,18 @@ set restores exactly one leaf — `g5.market_risk_measurement`
 is 53; the re-form covers those 53. G7 and
 gp.trading_activities are unchanged under the widened
 test.
+
+## Cascade-composition classification (owner rule, 2026-11-30)
+
+Staging classification for cascade composition at this
+seat: G1 stands context (as authored); G5 stands
+refuser/context (see the anchored pair's note); G7 stands
+structure. **GP (133) and G6 (84) are phrase-existence
+instrument forms: they stage as context/population, not
+as cascade candidates** — the leaves file's schema role
+("evidence") is the counting form, and composition follows
+this classification: a cascade candidate from this
+material needs a usage/activity construction priced in
+its own right. The discovery cycle's staged candidates
+carry the same classification (context/population
+nominations; see the cycle report).
