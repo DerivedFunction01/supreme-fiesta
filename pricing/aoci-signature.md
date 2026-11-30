@@ -556,6 +556,41 @@ advance is lane 10's boundary_fires verdict, carried as its own
 class. The fourth fire prices all of it on the venue in the
 standing form.
 
+## Fourth fire and the Santander reconciliation (lane 08)
+
+Lane 10's fourth fire (run
+`derivative-aoci-signature-20261129-20261130T031501Z`, record at
+their d73ce2d) confirms the pre-check on nine of ten: 6
+as-expected, Intuit boundary_fires (fire-confirmed; the cell
+closes and the anchor-window price is now a fire price), Arbor
+readable dark under no_expectation, Home Depot closed
+unreadable-by-disclosure. The one divergence is Santander, and it
+reconciles at this seat as a **staging defect, not a module
+defect**:
+
+- The fire's staged body for 811830 FY2010 was the stream shard's
+  text for that key: document w81993ae10vkza.htm, a **Form 10-K/A
+  Amendment No. 1 of 9,972 bytes** — an amendment shell carrying
+  none of Note 21 (the shard's own counts record zero hits across
+  the whole battery for the key). The panel row's accession,
+  0000950123-11-024133, is the original Form 10-K (document
+  c13859e10vk.htm), whose text — the packet of record, built from
+  lane 02's capture of that accession — carries the leg sentences
+  entire, and Layout P reads them there (A1 true / A2 false).
+- So the packet's text is the filing's truer form, and the fire's
+  null prices the amendment shell it was handed, not the filing.
+  The defect is the tranche-1 amendment-shell form recurring at
+  the staging layer: a cik×fy-keyed shard resolved to the
+  amendment instead of the accession's document.
+- **Staging-form note (the cure):** a staged body prices a cell
+  only when it is the panel row's accession document — the staged
+  text's own accession/form is verified against the row before
+  the fire, and a shell or amendment under the key reports
+  not_held, never unreadable. Santander's cell re-stages from the
+  accession's document and re-fires as a single cell; its expected
+  read is dark-readable by Layout P, per the pre-check of record.
+  No module change stands against this cell.
+
 **Lane 09's phrase-side statement, third fire** (run
 `deriv-aoci-phrase-20261130T030212Z`, local-hp, exit 0, same
 substrate and staging, the three added bodies staged in the same
