@@ -178,8 +178,13 @@ def main():
         for leg in {k[0] for k in accounting
                     if k[1] == era and k[2] == cls
                     and k[3] == target}:
+            # per-kind staging legs (prose-gap, prose-suffix)
+            # record survived under their own names; emission
+            # is recorded under the parent leg (prose) from the
+            # legs file's candidates_priced — judge the family.
+            fam = "prose" if leg.startswith("prose-") else leg
             emitted = accounting.get(
-                (leg, era, cls, target, "emitted"), 0)
+                (fam, era, cls, target, "emitted"), 0)
             if emitted == 0 and not degenerate:
                 defects.append(
                     f"{leg} emitted zero on non-degenerate basis "
