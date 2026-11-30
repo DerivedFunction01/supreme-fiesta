@@ -30,7 +30,15 @@ and activity): of the 3 anchored tuples, pos-entered-swap and
 pos-entered-swaps are cascade candidates (the filer's own entry activity);
 pos-notional-amount is context/population only — a mention-pricing control,
 never a cascade leaf. Tranche 1b's record carries the same classification
-for its 15 tuples.**
+for its tuples. FORM RULE APPLIED (owner, 2026-11-30 — phrase form first;
+NEAR is the list fallback): pos-notional-amount's pair is contiguous
+("notional amount", zero-distance) and re-issues as a phrase leaf —
+("pos-notional-amount", "gen", "phrase", "notional amount",
+"lane07-near-t1", "control") — counted in phrase form with tranche 1b's
+delta; the NEAR count returning from run l07era prices the interrupted
+form only. pos-entered-swap/swaps stand as NEAR: "entered into … swap(s)"
+is the interrupted construction (entered reaches the instrument across
+"into" and the class phrase), width pricing the interruption.**
 
 Candidates derived from this lane's own blind-read specimens — the intervening phrases between anchors in the eras' actual sentences, as quoted in the deposits' evidence. Standing valid forms only: bare-token NEAR, width in the query, no quoted operands, no parenthesized groups. Counting is lane 02's (venue form); survivors stage at lane 13. Yield reported per tranche on the counts' return.
 
