@@ -353,3 +353,40 @@ owner item.
   not terminal. The earlier relay at this seat read the
   wrong field of a truncated tail; corrected at lane 13's
   and the coordinator's seats in the same movement.
+
+## Checkpoint 8 — 2026-11-30 ~14:43 EST
+
+- Calm stop, basis corrected in place: calm-tower-81 was
+  ALIVE at the stop (samples answering, 554, no errors,
+  last 19:26Z; its Nov 29 lease never left the lease
+  store; the sampler's idle read was true; this
+  morning's termination order never reached its lease).
+  The stop stands on the owner's termination order and
+  the placement form, never on a frozen file. Lease
+  since released via bin/venue-lease, state terminalized,
+  calm reads gone (19:30:21Z); coral-lantern-57 is the
+  only Colab lease standing. No dispatch toward calm was
+  ever made from this seat. Batch 2 re-fire placement:
+  local-main (staged job derivative-batch2-pass).
+- Batch 2 credential form: probe
+  derivative-authd-probe-20261130T193044Z establishes the
+  local-main job environment carries no authd socket and
+  no JARVIS_AUTHD_SOCK; no unsealed job script names
+  either. The proven form rides derivative-gold-stream-
+  local's sealed wrap; a runner-seat read of that wrap's
+  env form (mechanism only, no values) is requested and
+  the fire follows in the movement it lands.
+- templates2r cross-check (lane 07, pricing/
+  lane07-prose-pass1.md at 096ae2a4): gold states agree
+  480/480 on shared keys; firing counts diverge 475/480 —
+  the re-derivation's NVY/NVNY year split is absent and
+  38 keys doubled. Cure commissioned at lane 07: run 1's
+  instrument (the repo's published source checkers,
+  prefilter_evidence.tag_paragraph over paragraph-split
+  bodies; fixture bodies MinimalTextCleaner-cleaned,
+  processed as-is) over the 130-body tier-1 set, fresh
+  glue at this seat, return in run 1's form.
+- Store returns landed: counts-nu11t7 (complete exit 0)
+  and hits-c22l (complete exit 0, hits.jsonl 123,431,828
+  B) collected via the runner seat and copied into
+  store/efts/<run-id>/ in the standing form.
