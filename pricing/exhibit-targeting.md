@@ -72,12 +72,15 @@ returned).
   form carries what the exhibit-label form cannot.
 - **The standing one-run existence check rides this set** as
   commissioned: its specimen is 1069533 and its phrase family
-  is this table's first row's — under forms=EX-13 that phrase
-  returns no hit at all (run
-  derivative-efts-exhibit-check-20261130T031035Z), while the
-  unfiltered form names the exhibit document at once. The
-  existence result and the targeting result are the same fact
-  read from the two sides of the forms filter.
+  is this table's first row's — that phrase returns no hit at
+  all when the form dimension is queried with the exhibit type
+  (forms=EX-13, a null by construction: EX-13 is a document
+  type, not a form; run
+  derivative-efts-exhibit-check-20261130T031035Z), while under
+  the filing's form the hit names the exhibit document at
+  once, tagged file_type EX-13. The existence result and the
+  targeting result are the same fact read from the two sides
+  of the forms filter.
 - **The tenth seed is open, named**: the commission's Brinker
   capture is not among the store's nine exhibits and no Brinker
   text is held at this seat (CIK 703351 has no store capture),

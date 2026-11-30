@@ -37,7 +37,10 @@ hits' own `_source` — the decisive instrument.
   `0001193125-09-253667:dex13.htm`, **form "10-K", file_type
   "EX-13"**.
 - **(b) The same phrases under forms=EX-13: total 0 on 6 of 6.**
-  The EX-13 form partition does not contain these exhibits.
+  That query puts an exhibit type in the form dimension — a null
+  by construction. EX-13 is a document type (the file_type
+  dimension), not a form; no exhibit of a 10-K filing can answer
+  to it.
 - **(u) Unfiltered: hits**, with the same tagging — `form`
   carries the filing's form, `file_type` the document's own
   type.
@@ -56,13 +59,15 @@ type. Consequences, in the commission's terms:
    wherever the exhibit is the sole carrier — the contamination
    is real, in exactly the overlap census's population form
    (sole-carrier sentences returning under the primary's form).
-2. **The harvest's EX-13 partition does not retrieve exhibits
-   of 10-K filings.** `forms=EX-13` returns only documents
-   whose *filing* form is EX-13; the counts' EX-13 cells measure
-   that thin standalone population, while the exhibit text of
-   ordinary filings already sits inside the 10-K / 10-Q cells.
-   The three-set partition double-counts nothing, but its
-   EX-13 label does not mean exhibit text.
+2. **No forms= query retrieves exhibits of 10-K filings as
+   exhibits.** `forms=EX-13` puts a document type in the form
+   dimension and returns only the thin population of documents
+   whose *filing* form the index records under that string; the
+   counts' EX-13 cells measure that standalone population,
+   while the exhibit text of ordinary filings already sits
+   inside the 10-K / 10-Q cells, tagged file_type EX-13. The
+   three-set partition double-counts nothing, but its EX-13
+   label does not mean exhibit text.
 3. **The hit store can separate the grains after the fact:**
    hits carry document ids naming the exhibit file, so an
    exhibit-borne subset is derivable per hit — the register
