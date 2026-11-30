@@ -578,3 +578,28 @@ LEAVES += [
     {"id": "cr.ndv_cds_pl_company_has_sold_20", "class": "cr", "kind": "near", "query": "\"credit default swaps\" NEAR(20) \"the Company has sold\"", "source": "spec7-near-draw-cr-verbs", "role": "evidence"},
     {"id": "cr.ndv_cds_pl_company_has_sold_30", "class": "cr", "kind": "near", "query": "\"credit default swaps\" NEAR(30) \"the Company has sold\"", "source": "spec7-near-draw-cr-verbs", "role": "evidence"},
 ]
+
+# ---- NU NEAR tranche 1 (lane 11; source "lane11-near-t1";
+# record pricing/nonuse-near-tranche1.md, 3ab8a2a) — absence-side
+# NEAR pairs: a denial/absence token NEAR an instrument token.
+LEAVES += [
+    {"id": "gen.nu_none_outstanding", "class": "gen", "kind": "near", "query": "none NEAR(10) outstanding", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "ir.nu_none_swaps", "class": "ir", "kind": "near", "query": "none NEAR(10) swaps", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "fx.nu_none_forwards", "class": "fx", "kind": "near", "query": "none NEAR(10) forwards", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "cp.nu_none_futures", "class": "cp", "kind": "near", "query": "none NEAR(10) futures", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_none_contracts", "class": "gen", "kind": "near", "query": "none NEAR(10) contracts", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_not_derivatives", "class": "gen", "kind": "near", "query": "not NEAR(10) derivatives", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "ir.nu_not_swaps", "class": "ir", "kind": "near", "query": "not NEAR(10) swaps", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "fx.nu_not_forwards", "class": "fx", "kind": "near", "query": "not NEAR(10) forwards", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_never_derivatives", "class": "gen", "kind": "near", "query": "never NEAR(10) derivatives", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_invest_derivatives", "class": "gen", "kind": "near", "query": "invest NEAR(8) derivatives", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_invest_hedging", "class": "gen", "kind": "near", "query": "invest NEAR(8) hedging", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_hedging_activities", "class": "gen", "kind": "near", "query": "hedging NEAR(6) activities", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "fx.nu_date_used", "class": "fx", "kind": "near", "query": "date NEAR(6) used", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "fx.nu_date_entered", "class": "fx", "kind": "near", "query": "date NEAR(8) entered", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "cr.nu_participations_swaps", "class": "cr", "kind": "near", "query": "participations NEAR(10) swaps", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "cr.nu_cdx_index", "class": "cr", "kind": "near", "query": "cdx NEAR(10) index", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "cr.nu_cmbx_index", "class": "cr", "kind": "near", "query": "cmbx NEAR(10) index", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_deferred_gains", "class": "gen", "kind": "near", "query": "deferred NEAR(10) gains", "source": "lane11-near-t1", "role": "evidence"},
+    {"id": "gen.nu_deferred_hedging", "class": "gen", "kind": "near", "query": "deferred NEAR(10) hedging", "source": "lane11-near-t1", "role": "evidence"},
+]
