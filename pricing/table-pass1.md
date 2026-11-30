@@ -171,6 +171,78 @@ derivative stem (module `pricing/tier1_score.py`; data
   10/27, 15/27) — the prose form is what buys the recall,
   and v2 is the price of buying it honestly.
 
+## Fire results (run derivative-tablevocab-lane08-20261130T090519Z)
+
+The three modules fired in one movement on local-main (MSI),
+exit 0, on the capture's landing (data at `be2fb1e`).
+Population of record: 1,320 era heads (the register grew from
+the census's 1,295 between census and fire; 20 UNRESOLVED
+excluded by the modules' own rule), 1,235 scored, 65 not_held
+— 40 the 1007019 block (register accessions cured at lane 13,
+but no body staged for those keys in this staging), 20 the
+four capture keys awaiting lane 02's cure supplement
+(1067701-fy2010, 1136869-fy2011, 1193125-fy2013,
+1628280-fy2018), 5 on the register's movement. A re-fire on
+the widened staging is named to the runner seat; the prices
+below stand on the 1,235 scored and are not expected to move
+in kind.
+
+**Table shapes — kept / eliminated / carried, per era.**
+All six shapes are precision instruments: where they fire
+they are almost never wrong, and their recall is low — they
+confirm use; silence prices nothing.
+
+- **loc_table — KEPT, all eras.** FAS 161 12/99 ACTIVE at
+  0/597 INACTIVE; offsetting 4/46 at 1/186; ASU 9/44 at
+  2/245. Best cells: ASU ir 5/16 at 0, FAS 161 cp 4/13 at 0.
+  One named anomaly: ASU cp fires 2 on INACTIVE against 0/2
+  ACTIVE scored — a specimen to read, not a price (n=2).
+- **notional_table — KEPT, all eras.** 6/99 at 0; 5/46 at 0
+  (the offsetting era's best shape); 9/44 at 1/245. ASU ir
+  6/16 at 0 is its strongest cell.
+- **fv_hierarchy — KEPT as a supporting shape.** Clean on
+  INACTIVE in every era (6/99, 4/46, 2/44 ACTIVE fires, zero
+  INACTIVE fires); one ASU EXITED fire (1/6) states its
+  ACTIVE/EXITED separation limit, as with effects_table.
+- **offsetting_table — KEPT, era-scoped.** Zero in FAS 161
+  (the vocabulary postdates the era); 3/46 at 1/186 in its
+  own era; 3/44 at 3/245 in ASU, its noisiest cell.
+- **effects_table — CARRIED as a component, not a detector**
+  (3/99 at 1/597 with 1/9 EXITED, 0/46, 1/44): its locators
+  price the carrying table for the AOCI signature, which is
+  where its value stands.
+- **basis_adj — ELIMINATED at full weight.** Zero fires on
+  1,235 scored heads, confirming the drafting elimination;
+  the cumulative-basis-adjustment sentence form does not
+  occur in the population as written. The growth queue's
+  specimen watch stands as the only route back.
+
+**LIBOR set — the drafting finding stands at weight.** Era
+concentration is total (reform families fire only in ASU;
+sofr alone keeps its late-offsetting shoulder). Per class,
+gated, ASU era: for **ir** the families price as features —
+transition 8/16 ACTIVE at 0/40 INACTIVE (clean at weight),
+fallback 3/16 at 0/40, sofr 12/16 at 1/40 (the highest-recall
+ir feature), cessation 6/16 at 2/40, asc848 6/16 at 4/40.
+For fx/cp/cr/eq the same families fire on INACTIVE heads at
+rates matching or exceeding their ACTIVE rates (the language
+rides LIBOR debt, not derivatives) — context there, as
+drafted. libor_any is context in every era at weight.
+
+**Tier 1 fallback — adoption per era × class at weight.**
+Recall on USER_ANY: 92/108 (FAS 161), 46/49 (offsetting),
+44/50 (ASU); NOT_ACTIVE false-fires 79/597, 31/186, 52/245.
+**Ships for ir, fx, cp in all three eras** (ASU ir 19/19 at
+4/40; offsetting cp 7/7 at 1/40; FAS 161 fx 30/32 at 6/109).
+**eq carried with its noise stated** (recall 8/15, 5/6,
+6/10; false-fires 23/126, 9/41, 17/49 — the boolean is
+usable, not clean). **cr does not ship on this form**
+(false-fires 27/133, 12/44, 19/56 — a third of non-users
+fire on credit-market prose); cr's fallback waits on the
+credit-specific sentence discipline. The table-form union
+remains the precision floor (false-fires 1/597, 1/186,
+4/245 at recall 16/108, 10/49, 13/50).
+
 ## The priced pass (venue fire)
 
 The fire runs `table_vocab_score.py` venue-side over the full
