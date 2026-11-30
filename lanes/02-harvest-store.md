@@ -477,3 +477,29 @@ owner item.
   local-main T215852Z; derivative-capture-draw2-ir (60)
   on coral-lantern-57 T215915Z; per-tranche landing
   flags to lane 13 on settlement.
+
+## Checkpoint 11 — 2026-11-30 ~17:13 EST (corrects checkpoint 10's running state)
+
+- derivative-batch2-snapshot-20261130T215432Z: FAILED
+  exit 3 (finished 21:54:47Z). Cause, from its run
+  output: "buffer top-level files: 1 / BUFFER STAGED
+  WRONG" — the staging assertion at this seat counted
+  top-level files, but the buffer's layout is
+  buffer/{inbox, claimed, done, dedupe-log.jsonl}:
+  exactly one top-level file by design, the 699
+  spanmaps under inbox/. The contents-form copy had
+  staged the buffer correctly (700 files); the
+  assertion was the defect.
+- derivative-batch2-pass-20261130T215450Z: FAILED
+  exit 3 (finished 21:55:12Z), same cause, same run
+  output lines ("staged buffer files: 700 / buffer
+  top-level files: 1").
+- Cure and re-fire, executed before this checkpoint:
+  the assertion now counts inbox spanmaps (>= 600) in
+  both jobs' run.sh. Re-fired: snapshot
+  derivative-batch2-snapshot-20261130T221044Z and pass
+  derivative-batch2-pass-20261130T221105Z, both running
+  on local-main past the staging assertion. Checkpoint
+  10's "running" for the T215432Z/T215450Z pair is
+  corrected by this entry; cumulative decided stands
+  13,592 until a terminal record lands.
