@@ -1,0 +1,40 @@
+{
+ "accession": "0001171520-03-000070",
+ "cik": 917406,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position is attested anywhere in the filing; Item 7A's derivative positions table is interest rate instruments entire, and the notes' derivative content is the rate book, the currency swaps and the credit default swaps priced on their own rows.",
+   "location": "Form 10-K Item 7A (Quantitative and Qualitative Disclosures About Market Risk)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "The fixed maturity securities note prices the class at the anchor (amounts in millions): the portfolio's composition 'Includes the effect of $55.0 million invested in our credit-linked note program, $10.0 million in credit default swaps on fixed maturity securities in the AAA/AA/A category and $45.0 million of credit default swaps on fixed maturity securities in the BBB category. There were no credit default swaps in 2001.' Credit default swaps of $55.0 million in aggregate standing inside the investment portfolio at December 31, 2002, new against none in 2001, with the credit-linked note programme beside them.",
+   "location": "Notes to Consolidated Financial Statements (Investments - Fixed Maturity Securities)",
+   "state": "ACTIVE_YE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position is attested anywhere in the filing: MD&A names exposures to changes in equity prices among the Company's capital market risks, but no equity contract, future or option position is stated at the anchor in Item 7A's table or the notes.",
+   "location": "Form 10-K Item 7A (Quantitative and Qualitative Disclosures About Market Risk)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A prices the class at the anchor: 'We apply currency swap agreements to hedge the exchange risk inherent in our investments and funding agreements denominated in foreign currencies... We use derivatives to hedge the foreign currency risk of these securities (both interest and principal payments). At December 31, 2002, the fair value of our foreign currency denominated fixed maturity securities was approximately $775.2 million. The fair value of our currency swap agreements at December 31, 2002 supporting foreign denominated bonds was $(21.9) million.' No ccirs payload is attached, and the wording is named here as a data point for lane 13 on the R-B1 description line: the passage is position-level (a stated fair value for these swaps at the anchor) and the swaps stand over interest-bearing foreign-currency bonds covering interest and principal, but it does not state an exchange of interest streams or periodic exchanges between the currencies - the element the attested payload forms carry (ING/XL interim-exchange; Hartford glossary) - so the payload is not attached at this seat and the form is recorded for the line's account.",
+   "location": "Form 10-K Item 7A (Quantitative and Qualitative Disclosures About Market Risk - Foreign Currency Risk)",
+   "state": "ACTIVE_YE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A's table 'reflects the Company's derivative positions hedging interest rate risk as of December 31, 2002' (notional amounts in millions): 'Interest rate swaps........ $ 20,853.3; CMT swaps.................. 155.7; Futures contracts (1)...... 292.4; Interest rate caps......... 709.3; Interest rate floors....... 4,593.0; Swaptions.................. 30.0; Totals................ $ 26,633.7,' with the swaps carried at a fair value of $(842.1) million at the anchor. MD&A states the programme: 'As an integral component of its ALM program, derivative instruments are used in accordance with risk reduction techniques established through Company policy.' No dedesignation event is attested in the document, so the flag is unset.",
+   "location": "Form 10-K Item 7A (Quantitative and Qualitative Disclosures About Market Risk)",
+   "state": "ACTIVE_YE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2002,
+ "reader": "lane14",
+ "source": "FAS 133 CR draw blind read (claim via canonical reg.py claim, lane 14); packet queue/seen-pass1/packets/917406_2003/packet.txt read entire (813,349 bytes, folded locally to 13,141 lines; Item 7A and the investments note read in full). Document: John Hancock Life Insurance Company Form 10-K for the fiscal year ended December 31, 2002, accession 0001171520-03-000070, keyed FY2003 by filing year under the accession-consistent convention; states read on the December 31, 2002 anchor (fas133 era); amounts in millions as the filing states them. Three keepers: cr ACTIVE_YE on credit default swaps of $55.0 million standing in the fixed maturity portfolio (new against none in 2001, with a $55.0 million credit-linked note programme beside them); ir ACTIVE_YE on a $26,633.7 million notional rate book; fx ACTIVE_YE on currency swaps carried at $(21.9) million, with the R-B1 description wording named in the fx evidence for lane 13 and no ccirs payload attached."
+}
