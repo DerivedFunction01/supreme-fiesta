@@ -111,6 +111,16 @@ EX-13):
 - The EX-13 column is zero on every leaf: these populations are
   10-K/10-Q phenomena inside the battery's form scope.
 
+*Retroactive anchor rule (SPEC §7, owner 2026-11-30): of this
+tranche's 9 leaves, the four unanchored ones
+(`gen.nu_zero_outstanding`, `gen.nu_nil_outstanding`,
+`gen.nu_material_outstanding`, `gen.nu_not_material`) stand
+unmarked by the correction at ea962992 — their counts above are
+corpus measures and their hit sets are excluded from the nonuse
+scoring population. The tranche's anchored leaves (the
+instrument pairs, the immaterial × instrument pairs,
+`gen.nu_nil_derivatives`) stand as counted.*
+
 ## Yield
 
 Reported per tranche as lane 02's two-condition return lands
