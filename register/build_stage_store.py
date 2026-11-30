@@ -128,6 +128,16 @@ for (cik, fy), f in sorted(filings.items()):
             "batch": "batch1-shards4-7",
         }
 
+# --- crypto probe certified cells (R-B14 stage readings, 2026-11-29) --------
+for keytag in json.loads((ROOT / "scratch" / "stream" / "crypto-probe" / "certified.json").read_text()):
+    cik, fy = keytag.rsplit("_", 1)
+    cells[(cik, int(fy), "cp")] = {
+        "stage_state": "ACTIVE_YE",
+        "basis": "crypto probe: at least one present_use span at bar over strict-leaf firings (cp.crypto stage provenance; stage reading only, not gold)",
+        "n_spans": "1+", "assembly": "v6-pinned", "instrument": "liquid/d1.2",
+        "bar": "0.70", "batch": "crypto-probe-20261129",
+    }
+
 # --- agreement tiers (owner refinement, 2026-11-29) ---------------------------
 # Four readings per cell: panel (oracle derivatives_data.csv; fx/ir/cp flags
 # only, and only where the panel carries the key), tree (the QUERY-TREE-PLAN
@@ -185,10 +195,26 @@ for (cik, fy, cls), row in sorted(cells.items()):
     if (cik, fy, cls) in reg:
         graduated += 1
         continue
-    tier, readings = tier_of(row, cik, fy, cls)
+    if row["batch"].startswith("crypto"):
+        tier, readings = "S", {"panel": "n/a", "tree": "not run",
+                               "hits": "strict-leaf firings (located)"}
+    else:
+        tier, readings = tier_of(row, cik, fy, cls)
+    # Horvitz-Thompson formalization (third-disposition admission, 2026-11-29):
+    # stratum = tier x era x class; weight = the inverse sampling probability
+    # of the row's tier under verification cycle 1's realized design (stored
+    # cells / issued cells on cycle 1's build: O 1515/84, S 440/46, D read
+    # entire). Hunt-sourced rows carry no design weight: stratum 'hunt',
+    # weight blank, named unweighted in every accounting that uses them.
+    if row["batch"].startswith("hunt"):
+        stratum, weight = "hunt", ""
+    else:
+        stratum = f"{tier}/{era_of(fy)}/{cls}"
+        weight = {"O": "18.04", "S": "9.57", "D": "1.0"}[tier]
     stored.append({"cik": cik, "fiscal_year": fy, "risk_class": cls, **row,
                    "panel_reading": readings["panel"], "tree_reading": readings["tree"],
-                   "hits_reading": readings["hits"], "tier": tier})
+                   "hits_reading": readings["hits"], "tier": tier,
+                   "stratum": stratum, "weight": weight})
     join[row["batch"]][(row["stage_state"], row["basis"])] += 1
     join_filings[row["batch"]].add((cik, fy))
     tier_census[(tier, cls, era_of(fy))] += 1
@@ -197,7 +223,8 @@ if "--check" not in sys.argv:
     with open(OUT, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["cik", "fiscal_year", "risk_class", "stage_state",
                                            "basis", "n_spans", "assembly", "instrument", "bar", "batch",
-                                           "panel_reading", "tree_reading", "hits_reading", "tier"])
+                                           "panel_reading", "tree_reading", "hits_reading", "tier",
+                                           "stratum", "weight"])
         w.writeheader()
         w.writerows(stored)
 
