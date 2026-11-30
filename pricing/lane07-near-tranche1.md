@@ -1,5 +1,26 @@
 # Lane 07 — NEAR tranche 1 (standing fill, coordinator 2026-11-30)
 
+**ANCHOR AUDIT (owner rule, retroactive, 2026-11-30; SPEC §7): 13 of the 16
+tuples below are UNMARKED — neither operand is an anchored term (instrument
+noun, class/underlying term, "derivative(s)", hedging form, "notional"), so
+as EFTS probes they are generic searches and measure nothing about usage or
+non-usage. The tuples were derived by extracting the intervening span
+between anchors in the specimen sentences and dropping the anchor itself —
+the derivation inverted the rule. Unmarked tuples: nil-no-contracts,
+nil-agreements-place, nil-instruments-outstanding ("instruments" bare names
+no instrument; the specimen's anchor was "derivative financial instruments"),
+nil-no-longer, pos-contracts-outstanding, pos-contracts-purchase,
+pos-remains-effect, exit-terminated-during, exit-settled-during,
+exit-matured-year, practice-time-time, practice-periodically-enter,
+practice-may-enter. Standing: pos-entered-swap, pos-entered-swaps ("swap(s)",
+instrument noun) and pos-notional-amount ("notional"). The tranche claimed
+no completion (counts in flight at lane 02, run l07era), so no completed
+standing is struck; the unmarked tuples' counts will not be used as measures
+on return, and the tranche completes only on its anchored subset. The 13
+shapes are owed re-expression in anchored form as tranche 1b — the specimens
+carry the anchors the tuples dropped — authored at this seat, counted at
+lane 02. Reported to the coordinator 2026-11-30.**
+
 Candidates derived from this lane's own blind-read specimens — the intervening phrases between anchors in the eras' actual sentences, as quoted in the deposits' evidence. Standing valid forms only: bare-token NEAR, width in the query, no quoted operands, no parenthesized groups. Counting is lane 02's (venue form); survivors stage at lane 13. Yield reported per tranche on the counts' return.
 
 ## Nil-at-anchor family (INACTIVE / anti-EXITED discrimination)
