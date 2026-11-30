@@ -96,6 +96,76 @@ Heading form = a line beginning `ITEM n` in the cleaned text.
   body absent — is the class the Item leg exists to refuse,
   and it prices on lane 13's specimens when named.
 
+## Supplement — the shell leg, priced on the guard's specimens
+
+Lane 13 supplied the guard's exact legs and the nine shell
+specimens (accessions + filenames); the shells were captured
+under the standing index form (runs derivative-audit-<cik>,
+2026-11-30T0332–0350Z; bodies stand in those run dirs,
+re-capturable from the accessions of record) and priced with
+the guard's own predicates, in the pricing's tag-strip text
+form (run derivative-shell-price-20261130T034031Z; per-document
+rows in its `shell-rows.json`). The guard's calibration over
+its packet texts blocks exactly these 9 with zero false
+blocks; where my text form and its packet form diverge, the
+difference is named, not averaged.
+
+- **Cover leg against shells: fires on 9 of 9.** Every shell
+  carries a full form cover in the guard's cover zone (first
+  1,500 chars; FORM 10-K / Commission / fiscal-year /
+  file-number patterns). **Lane 13's calibrated disposition is
+  confirmed exactly: the cover leg prices at zero as a
+  positive identity signal against the shell class** — cover
+  NEAR "10-K" cannot separate shells from genuine primaries.
+  In the same form the cover zone fires on only 110 of 274
+  genuine primaries, so in this population the cover leg is
+  weak on both sides: it certifies nothing about shells and
+  misses most genuine bodies. Its priced use remains the
+  mismatch alarm lane 13 named, nothing more.
+- **The guard's heading leg (G_a) is a perfect discriminator
+  on this population**: genuine 274/274 in every era, shells
+  0/9, 10-Q 0/29, exhibits 0/9. Three patterns over Items
+  7/7A/8 match my I2's verdicts everywhere and are the sharper
+  form. (The guard's FY2001+ boundary stands as its own
+  calibration: the pre-2001 exception it priced, 97854 FY1996,
+  is a packet-stock body not in this population; my nine
+  pre-2001 genuine bodies all fire G_a.)
+- **The statements-surface leg (G_b) is a content leg, not an
+  identity leg**: it fires on 10-Q 29/29, exhibits 9/9, the
+  8-K, and **3 of the 9 shells** (1309402, 811830, 96869 —
+  shells carrying statements-surface text outside
+  reference-language contexts in my text form). In the guard's
+  OR combination, G_item therefore fires on 3 shells in my
+  form against 0 in its packet form; the difference localizes
+  to the ±120-char context test under different text forms and
+  is recorded as a text-form sensitivity — both measurements
+  stand in their forms. For identity pricing, G_b carries no
+  weight; for the guard's office (packet content sufficiency)
+  it is the leg that sees statement content wherever it
+  stands, which is a different question.
+- **The partial-part form catches most of what G_b lets
+  through**: Part III/IV headings with Part II absent fires on
+  7 of 9 shells, including two of the three G_b shells. The
+  full three-form system in my text form flags **8 of 9**
+  shells (¬G_item ∨ partial); the named escape is **96869
+  FY2012** (trc-2012123110ka.htm), whose amendment carries
+  statements-surface text clean of reference contexts and no
+  partial-part pattern.
+- **Stubs under the guard's forms**: the heading leg fires on
+  3 of 3 delegating stubs (their exhibit indexes list Item
+  7/8 headings in line-initial form) — consistent with the I2
+  finding in the main record: heading presence does not
+  refuse stubs, and under the ruling it need not, since a stub
+  is identity-true.
+
+The shell row of the identity table is therefore filled:
+**cover 9/9 fire (no discrimination), heading leg 0/9 fire
+(full discrimination), statements leg 3/9 fire (content
+only), partial-part 7/9 fire.** The priced recommendation
+below stands with the cover leg demoted in the shell direction
+exactly as lane 13's calibration held: identity rests on the
+Item leg; the cover leg is an alarm, not a signal.
+
 ## Priced recommendation
 
 Identity = **cover ∨ I2** (recall 274/274 on this population,
