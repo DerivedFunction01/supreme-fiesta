@@ -1,0 +1,34 @@
+# Lane 07 — NEAR tranche 1 (standing fill, coordinator 2026-11-30)
+
+Candidates derived from this lane's own blind-read specimens — the intervening phrases between anchors in the eras' actual sentences, as quoted in the deposits' evidence. Standing valid forms only: bare-token NEAR, width in the query, no quoted operands, no parenthesized groups. Counting is lane 02's (venue form); survivors stage at lane 13. Yield reported per tranche on the counts' return.
+
+## Nil-at-anchor family (INACTIVE / anti-EXITED discrimination)
+
+- `no NEAR/5 contracts` — Middleby 1144204 FY2005, Note 8(a) + Item 7A: "the company had no forward and option purchase contracts outstanding" at the anchor; the intervening material between *no* and *contracts* is the instrument list itself.
+- `agreements NEAR/3 place` — Transmation 99302 FY2001, Item 7A: "no interest rate swap agreements in place" at the anchor.
+- `instruments NEAR/4 outstanding` — Optical Cable 1000230 FY2004 non-use form family ("derivative financial instruments … outstanding" under negation in the same sentence span).
+- `no NEAR/4 longer` — the closed-book form ("no longer outstanding / no longer holds") that separates EXITED residue from standing non-use.
+
+## Position-at-anchor family (ACTIVE_YE)
+
+- `contracts NEAR/2 outstanding` — the bare anchor pair; the control every nil-family candidate is priced against.
+- `contracts NEAR/4 purchase` — Seaboard 88121 FY1996, EX-13 Note 1: "net contracts to purchase 5.1M bushels grain" at Dec 31, 1996.
+- `entered NEAR/5 swap` / `entered NEAR/5 swaps` — Gold Kist 215994 FY1997 (two $25M swaps entered in the anchor month, carried only in the debt note); Portland General 79636 FY1996 ($50M swap entered Aug 1996).
+- `remains NEAR/3 effect` — Middleby 1144204 FY2005: the Feb 2003 swap "remains in effect through December 2005" — the future-maturity sentence's verb end.
+- `notional NEAR/2 amount` — the standard pair, control for the dated-position family.
+
+## In-year closure family (EXITED_YE)
+
+- `terminated NEAR/4 during` — Albertson's 3333 FY1999 form family (ASC swap terminated in-year, Item 7A paragraph only).
+- `settled NEAR/4 during` — the settlement-verb variant of the same family.
+- `matured NEAR/4 year` — Transmation 99302 FY2001: the $5M tranche's in-year maturity is what makes the row EXITED; the maturity verb against the year token is the discriminating span.
+
+## Practice / permission family (R-B8 — must NOT fire as use)
+
+- `time NEAR/2 time` — "from time to time": Seaboard 88121 FY1996 ir programme sentence (with express no-outstanding at anchor); the family's highest-volume false friend.
+- `periodically NEAR/4 enter` — Tetra Tech 831641 FY2003 Risk Factors: "We periodically enter into forward exchange contracts…" — stated practice with no anchor position.
+- `may NEAR/4 enter` — the permissive form's verb span (R-B8 permissive family).
+
+## Counting request (to lane 02)
+
+Count each candidate over the era stock (both prose eras, FY1996–2008), per era × the class context it would join; return hit counts and the firing bodies' keys so survivors can be priced against gold at lane 13. Candidates are hypotheses from specimens, not verdict forms — a count is a price input, never a state.
