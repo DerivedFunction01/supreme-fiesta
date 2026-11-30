@@ -48,6 +48,12 @@ Pointer-only: commission, operative rules, binding inputs, records of record, ow
 - **Non-use basis** — `pricing/nonuse-pass4.md`; its data `pricing/nonuse-mlbasis-data.json` (refreshed by lane 11's scripts `pricing/nonuse_mlbasis.py`, `pricing/nonuse_ngram_probe.py`).
 - **Self-reference tracked list** — `register/SELF-REFERENCE.md`. **acct-cik inventory** — `harvest/acct-cik-inventory-2026-11-29.md` (refreshed editions supersede). **Register census** — `register/knowns.csv`, `register/counts.csv`. **Reconciled programme state** — `RECONCILIATION.md`.
 
+## Stop lines (structured form — coordinator standing form, 2026-11-30)
+
+- STOP: flag-based wait, optproof staged inputs | reason: execution-risk flag on a lane-authored staged read | since: 2026-11-29 | ref: coordinator hand-back 89eb8b45; owner strike at the coordinator seat 2026-11-30 ("Nothing is waiting for me. Get it done yourself.") | disposition: reroute-and-continue — flagged content dropped, never reused; job authored fresh (`derivative-mining-optproof2`) and fired; stop CLOSED at this seat 2026-11-30, proof running.
+- STOP: round-2 drain, next tranche | reason: wait on pool issuance (lane 13's seat) | since: 2026-11-29 (restock tranche closed entire) | ref: register open-head form, `register/CORE.md` | disposition: open wait, not a hard stop — fill work proceeds under the waiting decision tree (SPEC §7).
+- STOP: tree readings / consolidated evaluator build waves | reason: wait on coordinator scheduling | since: 2026-11-29 | ref: evaluator spec, `mining/extraction-bakeoff-plan.md` commits b1384b4 + f1038bb; lane 13 accession map 0657e9d landed and held | disposition: open wait; nothing owed from this seat until a wave is scheduled.
+
 ## Owed items (checkable form — each names its discharging record)
 
 - **Smoke-test addendum**: discharged by an addendum section in `mining/bakeoff-pass2.md` recording the readiness re-fire's run identifier and results, with the run's JSON deposited under `mining/`.
