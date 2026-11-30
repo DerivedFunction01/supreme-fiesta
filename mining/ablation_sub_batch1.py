@@ -49,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import kmeans_extract as km  # noqa: E402
 import mine_pre2001 as mp  # noqa: E402
-from ablation_sub import core_matchers, sentence_fires  # noqa: E402
+from ablation_sub import core_matchers, firing_windows, sentence_fires  # noqa: E402
 
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 
@@ -109,27 +109,7 @@ def main():
             if si not in sp["firing_local"]:
                 continue
             ntoks = km.tokenize_normalized(s, sp["fy"])
-            keep = set()
-            for lid, (kind, val) in ops:
-                if kind == "phrase":
-                    n = len(val)
-                    for i in range(len(ntoks) - n + 1):
-                        if tuple(ntoks[i:i + n]) == val:
-                            keep.update(range(i - 2, i + n + 2))
-                elif kind == "terms":
-                    if all(t in ntoks for t in val):
-                        for t in val:
-                            i = ntoks.index(t)
-                            keep.update(range(i - 2, i + 3))
-                elif kind == "near":
-                    a, b, w = val
-                    pa = [i for i, t in enumerate(ntoks) if t in a]
-                    pb = [i for i, t in enumerate(ntoks) if t in b]
-                    for i in pa:
-                        for j in pb:
-                            if abs(i - j) - 1 < w:
-                                keep.update(range(min(i, j) - 2,
-                                                  max(i, j) + 3))
+            keep = firing_windows(ntoks, ops)
             out.extend(t for i, t in enumerate(ntoks) if i in keep)
         return " ".join(out)
 

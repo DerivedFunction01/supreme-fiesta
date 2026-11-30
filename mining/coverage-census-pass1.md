@@ -98,3 +98,53 @@ standing split; the CIK-grouped split (commission item 4) would
 move individual grams' prices, not the orders of magnitude
 above. Nothing here enters the cascade, the register, or the
 stage; the residual lists are discovery-cycle input.
+
+## Addendum — normalized forms, recognizer price, NEAR equivalence
+
+Three tokenization forms of the same census (data:
+`coverage-census.json` literal, `coverage-census-norm.json`
+years-only, `coverage-census-full.json` years+amounts; the
+normalized stream binds NEAR/n-gram mining only, per the
+scoping of record):
+
+1. **The coverage verdict is invariant to normalization.**
+   Battery share of held-out mass, literal / years / years+
+   amounts: A-fx .0104 / .0105 / .0105; A-cp .0063 / .0062 /
+   .0057; B-ir .0005 in all three; B-fx 0.0 in all three; B-cp
+   .0003 in all three; B-cr .0022 in all three; B-eq .0022 /
+   .0021 / .0022. Normalization shrinks the outside survivor
+   mass slightly on the ACTIVE side (A-fx 1,479 → 1,443 →
+   1,354) and moves nothing's order. The battery's
+   non-exhaustiveness is not a tokenization artifact: year and
+   amount fragmentation was not hiding battery mass.
+2. **The amount recognizer, priced** (`amount-price.json`,
+   over the instrument's loaded gold-panel bodies, 76 bodies /
+   3,984,458 tokens): 82,540 non-zero amount spans claimed
+   (currency 58,025; accounting parens 23,399; scale-digit 953;
+   scale-word 163) → 314,921 amt0000 tokens; 2,694 zero-amount
+   spans → 3,647 literal zero tokens (zero stays zero, the
+   bound holding in the build). Residual numeric tokens after
+   normalization: 6,355 tokens / 832 distinct, dominated by
+   out-of-window years and statute years (1934 ×724 — the
+   Exchange Act year, literal by design outside the reference
+   window) and accession/CIK digit fragments in filing headers
+   (1217, 5667, 3517 — header furniture, not amounts). The
+   word-form miss estimate: of 80 scale-word contexts, 72 carry
+   no claimed amount ('several million', 'hundreds of
+   millions') — the recognizer's named miss class, unclaimed
+   by design until a priced form claims it.
+3. **NEAR equivalence headline** (`near-equivalence.json`, the
+   owner's two-number form, pre-2001 panel, unranked per the J
+   staging): the counted NEAR leaves (35 programme-wide; ir 5,
+   fx 4, cp 5, cr 7, eq 4 by class) price at **zero delta in
+   both directions on every basis** — removing them from the
+   any-class-leaf detector loses no recall (ΔR = 0.0) and
+   gains no precision (ΔP = 0.0); equivalently, admitting them
+   to the simple-leaf set admits 0 false positives per 0 true
+   gains. The NEAR leaves do fire (pass-2 panel leaf_docs:
+   ir 5/5, fx 4/4, cp 5/5, cr 2/7, eq 3/4 with ≥1 doc) — they
+   are fully shadowed at detector grain: every filing a class
+   NEAR leaf fires in also fires a simple leaf of that class.
+   Their value, if any, sits at finer grains (specific-leaf and
+   cascade legs), not at the class-detector grain this form
+   prices. No candidate stages from this leg.
