@@ -57,3 +57,8 @@ counts leg only. Re-formation: the pair re-issues in
 anchored form — a candidate term counts only compounded
 with its class anchor — as a driver change at this seat,
 priced to the coordinator with this unmarking.
+
+**Amendment applied (owner, 2026-11-30 — risk class
+phrases anchor):** the pair re-tests at 0 anchored under
+the widened set (its leaves are bare grams; none carries a
+risk class phrase). The unmarking stands entire.
