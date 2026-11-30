@@ -58,3 +58,16 @@ counted population and its nonzero standing, with the
 population set named for lane 13's pricing. Tranche 2 derives
 from the same stream on tranche 1's measured yield — the
 families that count, widen; the families that do not, close.
+
+Form (phrase-first rule, SPEC §7): eight leaves whose
+construction is contiguous in their provenance specimens are
+exact phrase leaves — "credit event", "credit events",
+"credit-linked", "credit spread", "credit index",
+"reference credit", and the two reversed compounds
+"event of default" and "first-to-default". The eighteen
+NEAR leaves stand as the fallback for interrupted
+constructions: trigger lists (bankruptcy, restructuring —
+the list is the named interruption), clause-level apparatus
+objects (collateral, netting, counterparty, threshold), and
+the destination pairs, where the notional frame and the
+credit anchor sit across the instrument's own description.

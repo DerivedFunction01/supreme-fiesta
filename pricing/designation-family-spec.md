@@ -9,11 +9,20 @@ with no EFTS family count: the counted core is four leaves
 (`gen.dedesignated`, `gen.dedesignation`, `gen.near_dedesig_hedge`,
 `gen.no_longer_designated`) and the event-form variety the
 specimens actually use stands uncounted. This specification
-covers that variety: **23 leaves** (`pricing/designation-family.json`,
+covers that variety: **22 leaves** (`pricing/designation-family.json`,
 class `gen`), each form attested in the flagged specimens'
 own evidence, in the standing valid constructions — phrase
 leaves as phrases, bare tokens on both sides of every NEAR,
-no quoted NEAR operands, no parenthesized groups.
+no quoted NEAR operands, no parenthesized groups. The bare
+`designation` term leaf is dropped (unanchored as a standalone
+term — it prices every designation in a filing, not the hedge
+form); the family's NEAR leaves stand under the phrase-first
+rule as the interrupted-construction fallback (the designation
+stem and its notional or accounting object sit across the
+clause in the specimens), and the one contiguous construction,
+"discontinued hedge accounting", is already counted as a
+phrase-form leaf in the battery, so its NEAR variant here
+prices only the interrupted residue.
 
 ## The attested forms, by sub-family
 
