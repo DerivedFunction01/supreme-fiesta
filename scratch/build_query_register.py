@@ -15,6 +15,15 @@ venue job leaf files. Standing is read from build_leaves' marking sets and the l
 role; the cascade column carries the SPEC s7 companion rule (a leaf
 whose form only proves a phrase exists is context/population, never a
 cascade leaf). Rerun after every counts merge.
+
+Levels marks (PHRASE-LOCK-PLAN levels form, owner 2026-11-30): every
+leaf carries a track — precision (the phrase-lock sets and the cascade
+material) or recall (variety-draw and stage-supply populations, which
+lock nothing in and are never priced as cascade material). A precision
+composition carries its level once lane 13 admits it on its residue
+price; the level enters through LEVELS below, keyed by leaf id, and
+renders as a prefix on the cascade column. No level is admitted until
+lane 13's classification lands — the dict stands empty by design.
 """
 import csv, glob, json, os, sys
 
@@ -121,6 +130,25 @@ def lane10_cascade(leaf):
         return "cascade candidate (closure-leg role, lane 10 classification)"
     return None
 
+# Track derivation (levels form): recall = variety-draw / stage-supply
+# sources — mining supply, the vocabulary-intake draw, the owner's tail
+# and exotic probes, and the growth/discovery families as they count.
+# Everything else is precision track. Owning seats correct their own
+# sources' marks here.
+RECALL_SOURCES = {"mined", "vocab-intake-1130", "owner-tail-search", "owner-exotic-check"}
+RECALL_PREFIXES = ("growth", "disc", "grw", "g5")
+
+def track(leaf):
+    src = leaf.get("source", "")
+    if src in RECALL_SOURCES or src.startswith(RECALL_PREFIXES):
+        return "recall"
+    return "precision"
+
+# Level admissions (lane 13, on residue price): leaf id -> level number.
+# Entered as classifications land; the level renders on the cascade
+# column. Empty until the first admission.
+LEVELS = {}
+
 def standing(leaf):
     lid = leaf["id"]
     if lid in OVERRIDES:
@@ -168,17 +196,20 @@ rows, missing = [], []
 for lid in sorted(master):
     if lid not in by_id:
         missing.append(lid)
-        rows.append([lid, "", "", "", "", "", "standing", "query not recovered at register build", "", ""])
+        rows.append([lid, "", "", "", "", "", "standing", "query not recovered at register build", "", "", "precision"])
         continue
     leaf, origin = by_id[lid]
     st = standing(leaf)
     fm, fb = form_mark(leaf)
+    casc = cascade(leaf, st)
+    if lid in LEVELS:
+        casc = f"level {LEVELS[lid]} · {casc}"
     rows.append([lid, leaf.get("query", ""), leaf.get("class", ""), leaf.get("kind", ""),
-                 leaf.get("source", ""), leaf.get("role", ""), st, cascade(leaf, st), fm, fb])
+                 leaf.get("source", ""), leaf.get("role", ""), st, casc, fm, fb, track(leaf)])
 
 out = os.path.join(ROOT, "harvest/query-register.csv")
 with open(out, "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["leaf_id", "query", "class", "kind", "family_source", "role", "standing", "cascade", "form", "form_basis"])
+    w.writerow(["leaf_id", "query", "class", "kind", "family_source", "role", "standing", "cascade", "form", "form_basis", "track"])
     w.writerows(rows)
 print(f"register: {len(rows)} counted leaves; queries recovered {len(rows) - len(missing)}; unrecovered {len(missing)}: {missing[:10]}")
