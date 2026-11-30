@@ -53,6 +53,11 @@ When this lane's primary work waits on a named input (the standing case: the FAS
 - **Gold** — `register/knowns.csv`; register rules in force — `register/RULES.md`, `register/CORE.md`, `register/MODELS.md`.
 - **Reference inventory** — `battery/cr.json`, `battery/core.json`, `battery/gen.json` (extracts of the comparison set above; lane 02's dated inventory artefact supersedes as the checked version when it lands).
 
+## Stop lines (structured form, coordinator standing form 2026-11-30)
+
+- STOP | item: FAS 133 CR draw and pass-3 EFTS participation leg | reason: wait on named input — CR NEAR re-expression counts (lane 02's fire on `pricing/cr-near-reexpression.json`); first firing failed on this seat's kind label (run derivative-efts-counts-ndx-20261130T041758Z, exit 1, KeyError 'cascade' at the harvest sort), corrected set committed at this seat, re-fire at lane 02 | since: 2026-11-29 22:27 EST (gate restated by `harvest/NEAR-COUNTS-REPORT.md`) | ref: run record `derivative-efts-counts-ndx-20261130T041758Z`; `pricing/cr-near-reexpression.md`
+- STOP | item: CNG 23738 FY1999 superseding read (five UNRESOLVED rows stand) | reason: wait on named input — lane 02's capture of Exhibit I to CNG's Form 8-K filed January 27, 2000; the landed 10-K405 bundle (`store/filings/23738-fy1999/`) verified at this seat not to contain the exhibit (its text places Exhibit I in that 8-K) | since: 2026-11-29 19:34 EST | ref: deposit `queue/seen-pass1/deposits/23738_1999-lane14.json`; corrected target routed by lane 13 to lane 02's capture list
+
 ## Owed items (checkable; each names its discharging record)
 
 - **Pass 3 open legs** — the EFTS participation leaf runs (input 9, second half) price against the CR NEAR re-expression counts when they land; that leg is what remains of the pass. The register-basis leg is discharged by `pricing/cr-pass3.md` (committed); the pass-2-edition joint leg is discharged in that report's addendum (settled at `mining/suffix-account2.json`; identity verified cell-for-cell at this seat, the one B-fx NEAR divergence named there).
