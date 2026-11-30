@@ -25,6 +25,20 @@ of its span) rides each construction alongside its raw
 counts. Present-usage words are counted as the second
 lock kind in the pair leg.
 
+PRIMARY OBJECT (owner amendment, 2026-11-30): the
+positional profile — for each anchor occurrence, the
+word distribution BY OFFSET (-w..-1, +1..+w), split
+ACTIVE vs INACTIVE. A word concentrated at one offset
+is construction material; a word smeared across offsets
+is ambient prose. The n-gram candidates and the gap
+distributions derive from the profile — contiguous
+phrases read off adjacent-offset concentration,
+interruptions off the wider-offset mass, the lock off
+yr0000's and the present-usage words' offsets — and
+each annotated candidate cites the profile as its basis
+(its tokens' offsets relative to the anchor and each
+token's concentration at that offset).
+
 Output routes to lane 04 (level-1 set authoring) and
 lane 13's intake. Counts only; nothing here decides
 usage.
@@ -113,10 +127,22 @@ def main():
     pair_occ = defaultdict(Counter)    # (era,state) -> (frame,d) -> occ
     pair_docs = defaultdict(lambda: defaultdict(set))
     interruptions = defaultdict(Counter)  # (frame,d) -> between-seq -> occ
+    # PRIMARY: the positional profile — word counts by
+    # offset around each anchor occurrence, per population
+    profile_occ = defaultdict(lambda: defaultdict(Counter))
+    profile_anchor_occ = Counter()     # (era,state) -> anchor occ
     for u in units:
         key = (u["era"], u["state"])
         toks = u["toks"]
         anchors = [i for i, t in enumerate(toks) if t == ANCHOR]
+        for p in anchors:
+            profile_anchor_occ[key] += 1
+            for d in range(-WINDOW, WINDOW + 1):
+                if d == 0:
+                    continue
+                j = p + d
+                if 0 <= j < len(toks):
+                    profile_occ[key][d][toks[j]] += 1
         for p in anchors:
             for n in range(2, 7):
                 for s in range(max(0, p - n + 1),
@@ -142,6 +168,36 @@ def main():
                         if 0 < len(between) <= 6:
                             interruptions[(frame, d)][between] += 1
 
+    # profile emission: per population, per offset the top
+    # words; per word its dominant offset + concentration
+    profile_out = {}
+    token_totals = {}
+    for key in sorted(profile_occ):
+        ek = f"{key[0]}/{key[1]}"
+        totals = Counter()
+        for d, ctr in profile_occ[key].items():
+            totals.update(ctr)
+        token_totals[key] = totals
+        conc = []
+        for tok, tot in totals.most_common(60):
+            best_d, best_c = max(
+                ((d, profile_occ[key][d].get(tok, 0))
+                 for d in profile_occ[key]),
+                key=lambda x: x[1])
+            conc.append({"token": tok, "occ": tot,
+                         "dominant_offset": best_d,
+                         "concentration": round(best_c / tot, 4)
+                         if tot else 0.0})
+        profile_out[ek] = {
+            "anchor_occurrences": profile_anchor_occ[key],
+            "by_offset": {
+                str(d): [{"token": t, "occ": c}
+                         for t, c in profile_occ[key][d]
+                         .most_common(25)]
+                for d in sorted(profile_occ[key])},
+            "word_concentration": conc,
+        }
+
     eras = sorted({e for e, _ in pops})
     candidates = []
     pair_rows = []
@@ -152,6 +208,18 @@ def main():
             if len(docs) < args.min_active_docs:
                 continue
             occ_a = gram_occ[ak][gram]
+            aidx = gram.index(ANCHOR) if ANCHOR in gram else 0
+            basis = []
+            for i, tok in enumerate(gram):
+                d = i - aidx
+                if d == 0:
+                    continue
+                tot = token_totals.get(ak, {}).get(tok, 0)
+                at = profile_occ[ak][d].get(tok, 0) if ak in profile_occ else 0
+                basis.append({
+                    "token": tok, "offset": d,
+                    "concentration_at_offset": round(at / tot, 4)
+                    if tot else 0.0})
             candidates.append({
                 "construction": " ".join(gram),
                 "family": "ir swaps",
@@ -163,6 +231,7 @@ def main():
                         gram_lock[ak][gram] / occ_a, 4) if occ_a else 0.0,
                 },
                 "geometry": "contiguous",
+                "profile_basis": basis,
                 "active_occ": occ_a, "active_docs": len(docs),
                 "inactive_occ": gram_occ[ik].get(gram, 0),
                 "inactive_docs": len(gram_docs[ik].get(gram, ())),
@@ -190,6 +259,7 @@ def main():
            "anchor": ANCHOR, "window": WINDOW,
            "populations": {f"{e}/{s}": n for (e, s), n
                            in sorted(pops.items())},
+           "profile": profile_out,
            "candidates": candidates, "pairs": pair_rows,
            "wall_s": round(time.time() - t0, 1)}
     json.dump(out, open(args.out_json, "w"), indent=1)
