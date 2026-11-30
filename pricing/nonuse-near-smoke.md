@@ -157,3 +157,57 @@ that ask, now sourced. The comparison-phrase inventory
 ("compared to / whereas / relative to") stands as the anchor
 source for the comparative family's verbal forms beside tranche
 4's `zero NEAR(4) previous`.
+
+## Correction — the unanchored leaves are withdrawn (owner, 2026-11-30)
+
+The owner's question stands as the verdict: a NEAR pair with no
+derivative or hedging operand cannot find derivative usage or
+non-usage. `zero NEAR(4) zero` fires on adjacent zeros anywhere
+in a filing — any table, any context — and `not NEAR(6) material`
+on every negation-material construction in the corpus. Their
+counts measure the corpus's zero and material language, not the
+nonuse family; calling them population-gathering for this family
+was the defect, and it was an authoring defect (geometry derived
+from the template's value list without a derivative anchor), not
+a merge or firing defect — the leaves fired exactly as written,
+which is what the seat verified when the owner asked whether
+they were being used properly. The right check was whether the
+phrases were the right phrases.
+
+**Withdrawn as standalone evidence leaves** (no derivative or
+hedging operand; "outstanding" alone does not anchor — shares
+and debt outstanding swamp it):
+
+- t2: `gen.nu_zero_outstanding`, `gen.nu_nil_outstanding`,
+  `gen.nu_material_outstanding`, `gen.nu_not_material`
+- t3: `gen.nu_nil_nil`, `gen.nu_zero_zero`,
+  `gen.nu_nil_respectively_last`, `gen.nu_zero_respectively_last`,
+  `gen.nu_nil_respectively_first`, `gen.nu_zero_respectively_first`
+- t4: `gen.nu_zero_previous`
+- t5: `gen.nu_not_significant`, `gen.nu_significant_outstanding`
+- t1 (the PRIOR skeleton and the unscoped deferred pair):
+  `fx.nu_date_used`, `fx.nu_date_entered`, `gen.nu_deferred_gains`
+
+Their geometry is not discarded: slot position, the respectively
+binding, and the verbal-zero form survive as **stage-side
+composition over derivative-anchored hit sets** — within a hit
+already scoped by an instrument or derivative operand, the
+span's internal geometry is read as the templates price it. What
+they cannot be is EFTS leaves of this family on their own.
+Counts already merged stand as corpus measures, re-labelled by
+this correction wherever the yields above cite them; hit sets
+already landed for withdrawn leaves do not enter the nonuse
+scoring population.
+
+**Standing, as correctly anchored**: every pair carrying an
+instrument or derivative operand — swaps, forwards, futures,
+contracts, derivatives, hedging, notional (the descriptor is a
+derivative term of art; `gen.nu_respectively_notional` and the
+notional slot pairs stand), including tranche 1 entire less the
+three named above, tranche 2's instrument pairs and immaterial ×
+instrument pairs, tranche 3's notional and swaps pairs, tranche
+4's `gen.nu_no_outstanding` (its separation problem is the read
+leg's, but its hits are at least "no … outstanding" constructions
+the stage intersects with the class sets — it stands as a
+composition leg only, on the same terms), and tranche 5's pair
+only as composition legs over anchored sets.
