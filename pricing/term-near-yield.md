@@ -7,6 +7,20 @@ valid form), eliminated on the stage's scoring (its scored spans
 read off-form), or kept into the family's test input; a leaf whose
 scoring has not run is carried, named as such.
 
+## UNMARKED under the owner's anchored-term rule (2026-11-30)
+
+Six tranche-1 leaves carried no derivative anchor operand and
+are unmarked — their counts and gold-overlap prices below
+measured generic populations and their priced standings are
+struck (the figures stand in the record as the audit's evidence,
+not as prices): term.t1.gen_expired_unexercised,
+term.t1.gen_terminated_outstanding,
+term.t1.gen_reclassified_discontinued, term.t1.gen_settled_cash,
+term.t1.ir_rights_exercised, term.t1.eq_repurchase_completed.
+Anchored re-expressions and the re-run stand in
+`pricing/term-near-anchored-corrections.md`. The remaining 14
+tranche-1 leaves are anchored and their standings stand.
+
 ## Tranche 1 (pricing/term-near-tranche1.md) — counts leg landed
 
 Counts of record: lane 02's run
