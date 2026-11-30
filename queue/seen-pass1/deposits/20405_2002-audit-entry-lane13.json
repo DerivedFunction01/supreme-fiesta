@@ -1,0 +1,42 @@
+[
+ {
+  "accession": "0001047469-03-009186",
+  "cik": 20405,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Note 1's accounting policy prices the trading book across the classes at the anchor: 'Derivatives used for trading purposes include interest rate, currency, equity, credit, and commodity swap agreements, options, caps and floors, warrants, and financial and commodity futures and forward contracts.' The MD&A's market-risk VaR tables carry the commodity category beside the others ('All other (primarily commodity)'), and the derivatives note's contract definitions run over the same inventory. A dealer book stated in the policy and carried in the risk tables at December 31, 2002.",
+    "location": "Note 1 (Summary of Significant Accounting Policies - Derivatives); MD&A (Market Risk - VaR tables)",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Note 1's trading inventory names credit swap agreements among the derivatives used for trading purposes (passage quoted on the cp row). Two class-specific attestations run beside it: the segment and concentration notes record amounts 'under credit default swaps purchased from third parties,' and the guarantees note lists the derivative instruments the Company stands behind - 'Derivative instruments include credit default swaps, total return swaps, written foreign exchange options, written put options, and written equity warrants' - inside a guarantee book whose maximum potential amount of future payments is approximately $142.9 billion at December 31, 2002.",
+    "location": "Note 1 (Derivatives policy); Notes (guarantees - derivative instruments passage)",
+    "state": "ACTIVE_YE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Note 1's trading inventory names equity swap agreements, options and warrants among the derivatives used for trading purposes (passage quoted on the cp row), and the guarantees note names written equity warrants and written put options among the derivative instruments outstanding (passage quoted on the cr row). The warrants named are the dealer book's traded/written instruments, not the registrant's own issued financing warrants, so no eq.issuer payload attaches.",
+    "location": "Note 1 (Derivatives policy); Notes (guarantees)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Note 1's trading inventory names currency swap agreements, options and forwards among the derivatives used for trading purposes (passage quoted on the cp row); the hedging summary prices net investment hedges at a $(1,327) million translation adjustment for 2002, and the guarantees note names written foreign exchange options among the outstanding derivative instruments. No cross-currency swap is named anywhere in the document, so no ccirs payload attaches. No dedesignation event is attested, so the flag is unset.",
+    "location": "Note 1 (Derivatives policy); Notes (Derivatives and Hedge Accounting - hedging activities table)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Note 1's trading inventory names interest rate swap agreements, options, caps and floors among the derivatives used for trading purposes (passage quoted on the cp row), and the derivatives note's hedging table prices the designated book for 2002 (fair value hedge ineffectiveness of $217 million recognized in earnings; cash flow hedge ineffectiveness of $(72) million), with the end-user derivatives' fair values carried on the balance sheet under SFAS 133 as the note describes. No dedesignation event is attested in the document, so the flag is unset.",
+    "location": "Note 1 (Derivatives policy); Notes (Derivatives and Hedge Accounting)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2002,
+  "reader": "lane14",
+  "source": "FAS 133 draw guard-held issuance, blind read (claim via canonical reg.py claim, lane 14, on lane 13's content-verified issuance of 2026-11-30, issuance record scratch/stream/set-packet-issuance.json); packet queue/seen-pass1/packets/20405_2003/packet.txt read entire (637,975 bytes as folded locally to 10,142 lines at narrow width; Note 1's policies, the derivatives and hedge accounting note, the guarantees note and the MD&A market-risk tables read in full; the packet set appends Exhibits 99.01 and 99.02 per the issuance record). Document: Citicorp Form 10-K for the fiscal year ended December 31, 2002, accession 0001047469-03-009186, keyed FY2003 by filing year under the accession-consistent convention; states read on the December 31, 2002 anchor (fas133 era); amounts in millions as the filing states them. Five keepers: all five classes ACTIVE_YE on the dealer's stated trading inventory, with the class-specific attestations named per row."
+ }
+]
