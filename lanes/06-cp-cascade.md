@@ -30,4 +30,5 @@ Owed items, checkable, each with its discharging record:
 - [x] CP hunt-draw leaf composition (specifics × era × instrument forms) — discharged by the draw-input file `pricing/cp-hunt-draw-composition.md`, deposited when the draw specification named the CP hunt waves.
 - [ ] Era-stratified anchor sets priced as their own sets (designated binds FAS 133 onward) — discharged by a pass report carrying those prices.
 - [ ] Post-2001 extraction derivation — proceeds per batch as each tranche's hunt-draw reads land (batch feed; not held for a consolidated floor event); discharged by extraction reports per tranche as its post-2001 CP cells reach the floor.
+- [ ] Locked forms of tranche 1's six phrase leaves (written call(s), basis swap(s), costless collar(s)) — composed with the present-usage lock (filing-year date position or present-usage word) on lane 02's lockt settlement; discharged by the locked leaves staged at lane 02 as cascade-form leaves, against the unlocked population counts from cpgen1.
 - [ ] A reconciliation line in every pass report (inventory date checked; gaps found or none) — discharged per pass report, standing.
