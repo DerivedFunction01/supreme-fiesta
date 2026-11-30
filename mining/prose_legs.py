@@ -321,8 +321,19 @@ def main():
         cache = {}
         raw = sqlite3.connect(f"file:{args.db_raw}?mode=ro",
                               uri=True)
-        cases = {r[0]: (r[1], r[2]) for r in raw.execute(
-            "SELECT accession, cik, filing_date FROM cases")}
+        # the raw fixture store's cases carry no cik column; cik
+        # rides target_url (/data/<cik>/...) — the build_shards
+        # derivation — with target_id as fallback
+        cases = {}
+        for acc, turl, tid, fdate in raw.execute(
+                "SELECT accession, target_url, target_id, "
+                "filing_date FROM cases"):
+            cik = None
+            if turl and "/data/" in turl:
+                cik = str(int(turl.split("/data/")[1].split("/")[0]))
+            elif tid and ":" in tid:
+                cik = tid.split(":")[-2]
+            cases[acc] = (cik, fdate)
         raw.close()
         zcon = sqlite3.connect(f"file:{args.db_zstd}?mode=ro",
                                uri=True)
