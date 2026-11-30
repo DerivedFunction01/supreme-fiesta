@@ -173,6 +173,11 @@ source for the comparative family's verbal forms beside tranche
 lane 02 commit db4f527c); the first run's hits phase died in the
 same EFTS HTTP 500 window defect as tranches 2 and 4, counts
 complete on disk, and the job stands re-fired for its hit sets.
+*Hits state (lane 02, 2026-11-30): the second re-fire is LOST —
+the pruning class took the live run mid-flight (evidence fresh
+to 17:18Z, run dir absent at 17:38Z); a third re-fire queues
+behind nu11t7 in the lost-payload order, and the hits condition
+completes on its landing with this section's labelling.*
 Counts (10-K / 10-Q / EX-13): `gen.nu_not_significant` 177,359 /
 248,618 / 0; `gen.nu_significant_outstanding` 33,028 / 34,834 /
 0 — massive on both forms, as the immaterial family's design
