@@ -77,6 +77,51 @@ beside the standing set as the family's stage-scoring input.
 specimen derived an eq pair this tranche; the eq absence population
 rides the gen leaves until a specimen names an eq-side pair).
 
+## Yield — discharged in both conditions (lane 02 return, 2026-11-30)
+
+Counts merged into the master (667 leaves / 50,025 cells, lane
+02 merge commit f890f377); hit sets landed per leaf in
+`store/efts/derivative-efts-counts-nu11t1/` (19 files + sha256
+manifest; 998,567 hits verified line-exact against the run's
+progress record). Counts (10-K / 10-Q; EX-13 zero throughout,
+as in every tranche):
+
+- **NU-2 none family.** `gen.nu_none_outstanding` 62,596 /
+  94,574 and `gen.nu_none_contracts` 6,716 / 8,005 carry the
+  broad-object mass; the class pairs are thin and real —
+  `ir.nu_none_swaps` 455 / 876, `fx.nu_none_forwards` 107 / 132,
+  `cp.nu_none_futures` 294 / 372 — the instrument-scoped end of
+  the form, as pass 1 priced NU-2.
+- **Denial family.** `gen.nu_not_derivatives` 53,575 / 103,905 —
+  massive, and its mass is named: the width-10 pair gathers the
+  designation-language population ("not designated … derivatives"
+  is boilerplate in every derivative note) beside the true
+  denials; the separation is the read leg's, with the FAS 133
+  designation shape already priced as a specimen (1011509).
+  `ir.nu_not_swaps` 20,674 / 37,214 and `fx.nu_not_forwards`
+  11,395 / 10,715 carry the same mixture at class scope.
+  `gen.nu_never_derivatives` 71 / 42 — expressible and
+  near-empty: the construction is rare in filings, a yield
+  result in its own name.
+- **Priced-gap pairs.** `gen.nu_invest_derivatives` 1,518 /
+  1,798 and `gen.nu_invest_hedging` 771 / 734 — real populations
+  for gap (a), scored against gold with the net-investment
+  carve-out. `gen.nu_hedging_activities` 73,993 / 130,456 —
+  the activity-noun object population is dominated by use-side
+  boilerplate ("hedging activities" is the standard caption),
+  which is why gap (b) priced the denial as the combination
+  (denial + activity noun) and never the noun pair alone; the
+  denial leg composes from the not/never sets at the stage.
+- **Wave-2 FN pairs.** `cr.nu_participations_swaps` 169 / 266,
+  `cr.nu_cdx_index` 94 / 232, `cr.nu_cmbx_index` 108 / 268 —
+  thin, real populations behind the FN specimens' families.
+- **Withdrawn leaves in this tranche** (`fx.nu_date_used`
+  50,857 / 64,144; `fx.nu_date_entered` 61,234 / 83,950;
+  `gen.nu_deferred_gains` 37,187 / 52,538): counts stand as
+  corpus measures under the correction at ea962992; their hit
+  sets do not enter the scoring population.
+  `gen.nu_deferred_hedging` 5,566 / 9,418 stands (hedging-anchored).
+
 ## Yield
 
 Per tranche, reported as the returns land: counts per leaf
