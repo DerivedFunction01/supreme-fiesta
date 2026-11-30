@@ -42,3 +42,18 @@ variants (3,251 leaves) and the driver printed no CYCLE_OK
 marker — cured 05743d8. Fire 3 (121303Z, hp, exit 0, wall
 297 s) is this account. Watermark landed:
 `mining/discovery-watermark.json` (cycle 1, 1,230 cells).
+
+## UNMARKING ADDENDUM (owner anchor rule, 2026-11-30)
+
+The cycle's counts pair (`discovery-leaves.json`, 100
+phrase leaves) is **unmarked entire**: every leaf is a
+bare n-gram with no derivative/hedging anchor, so its
+counts would measure nothing about usage or non-usage.
+The pair's staged standing at lane 02 (disc03) is struck
+at this seat; it must not be counted as evidence. The
+candidates' body-side derivation stands (body-side passes
+are out of the rule's scope); the struck leg is the EFTS
+counts leg only. Re-formation: the pair re-issues in
+anchored form — a candidate term counts only compounded
+with its class anchor — as a driver change at this seat,
+priced to the coordinator with this unmarking.
