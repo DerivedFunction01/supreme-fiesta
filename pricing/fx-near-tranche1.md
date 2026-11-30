@@ -104,46 +104,6 @@ cascade re-expression build can carry as its AND leg. Their
 prices stand as measured; the classification governs what
 they may compose into.
 
-## Phrase-form re-expression (owner rules, 2026-11-30)
-
-Phrase form first — NEAR is the list fallback — and a good
-contiguous phrase is locked in by a present-usage anchor.
-Specimens of record: `pricing/fx-near-specimens.txt` (run
-deriv-fx-nearspec-20261130T163500Z; firing occurrences in
-register-ACTIVE filings on both bases, gap = tokens between
-the NEAR sides).
-
-- **net investment NEAR(15) hedging** — 64% of specimens at
-  gap ≤ 1; the construction is the designation phrase itself.
-  Re-expressed as the phrase leaf **"net investment hedge"**
-  (hedges / hedging forms) with the lock slot (the filing's
-  own year in the assertion's date position, or a
-  present-usage word); specimens carry the lock in form
-  ("contractual amount … as of december [31]").
-- **foreign currency NEAR(15) cash flow** — the gap-0
-  construction is the contiguous designation phrase
-  **"foreign currency cash flow hedge"** (hedges form),
-  re-expressed as a phrase leaf with the lock slot; the NEAR
-  stands as fallback for the interrupted specimens (gaps
-  2–6, short insertions between the sides).
-- **currency exchange NEAR(15) contracts** — its gap-0 third
-  is the phrase "foreign currency exchange contracts",
-  already a priced phrase leaf in the battery (pass 1:
-  P .933 post-2001 / 1.0 pre-2001); NEAR is not spent on that
-  construction. The NEAR candidate survives only as the
-  fallback for its interrupted remainder (gaps 6–15).
-- **The exchange-rates and dollar conjunctions** (contracts /
-  forwards / swaps sides) — specimens are interrupted
-  throughout (gaps 2–15, ~0% contiguous; the list
-  construction the rule names). NEAR stands as their form,
-  its width pricing the interruption.
-
-Phrase candidates stage in locked form: a phrase without its
-lock (year in date position, or now / currently / presently)
-is a population leaf, not the locked form. Lane 02 settles
-the lock's EFTS realization; lane 03's templates carry the
-lock slot.
-
 ## Yield and staging
 
 13 candidates counted and run; 8 survive with priced signal

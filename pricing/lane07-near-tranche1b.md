@@ -96,6 +96,27 @@ its literal EFTS query expression in the record, per the companion rule:
   practice-time-forwards, practice-periodically-forward, practice-may-swaps)
   — false-friend populations, priced so the cascade does not fire on them.
 
+## Staging classification (owner rule, 2026-11-30; SPEC §7 — cascade leaves anchor for usage and activity)
+
+A leaf composed into a class cascade must return the filer's own
+position/activity population; a mention-finding query is a context/
+population leaf, never a cascade leaf. Applied per tuple — survivors stage
+at lane 13 under this classification, and every tuple above already carries
+its literal EFTS query expression in the record, per the companion rule:
+
+- **Cascade candidates** (the filer's own position/activity population):
+  pos-swaps-outstanding, pos-forwards-outstanding (position held at the
+  anchor), pos-purchase-grain (own purchase position), pos-swap-effect
+  (position continuing in effect), exit-swaps-terminated, exit-swaps-settled,
+  exit-swap-matured (own in-year closure activity).
+- **Context/population only** (never cascade leaves): the nil family entire
+  (nil-no-swaps, nil-no-forwards, nil-no-options, nil-derivative-outstanding)
+  — these return the filer's stated non-use population for INACTIVE-side
+  discrimination, not a usage population; and the practice family entire
+  (practice-time-swaps, practice-time-forwards, practice-periodically-forward,
+  practice-may-swaps) — false-friend populations, priced so the cascade does
+  not fire on them.
+
 ## Counting request (to lane 02)
 
 Count each tuple over the era stock (FY1996–2008) in the era-grid form of
