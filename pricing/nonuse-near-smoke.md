@@ -95,8 +95,23 @@ is `no`. Two leaves close the smoke's findings, fired as
 The `no` operand's expressibility is priced by the count pass
 (the standing open question for stopword-class operands, now
 with a specimen behind it). The P7 verbal-zero pair graduates
-from candidate on its exact smoke fire. **Tranche 4 yield stands
-open** with the ask fired alongside this record.
+from candidate on its exact smoke fire.
+
+**Tranche 4 yield — counts condition (lane 02 return,
+2026-11-30).** Counts merged into the master (617 leaves, lane
+02 commit effe84a); the hits phase died in the EFTS HTTP 500
+window (~12:29Z) and is re-fired (…T131131Z) — the hits
+condition stands open on that terminal record. Counts (10-K /
+10-Q / EX-13): `gen.nu_zero_previous` 117 / 179 / 0 — thin, as a
+verbal-form population should be; the pair stands graduated
+with a real population behind it. And the expressibility
+reading the tranche was fired to take: `gen.nu_no_outstanding`
+169,451 / 250,000 / 0 — **the `no` operand is expressible as an
+EFTS NEAR operand**, decisively (the 10-Q cell at the battery's
+cap reads as a floor). The population is massive — every
+"no … outstanding" construction at width 6, the separation work
+entirely the read leg's, exactly as framed at acceptance; the
+structural-zero form is gathered, which was the gap.
 
 ## The EFTS form, as smoke-tested
 
