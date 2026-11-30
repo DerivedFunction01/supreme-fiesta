@@ -198,6 +198,68 @@ per class × era as bases arrive under census activation).
   follows the prices as with every bake-off instrument; the pass
   report recommends, adoption is the register's act.
 
+## Cost account (owner cost frame, 2026-11-29; CSV-RUN-PLAN §5)
+
+The ML route's tier prices from this column. Two forms, costed
+separately: **(a) train a model** on the filled decisions (keep
+side); **(b) extract features so no model is needed at decision
+time** (compile side). Every pass on this lane's record to date
+is form (b); form (a)'s first measured run is the tree-readings
+run specced below. The route's sunk basis is the filled register
+itself — already paid at the decision stage (the decision-model
+route's measured $0.000046/decision, d1.2, is what filled it) —
+and its distinguishing cost line is the whole-corpus fetch:
+EFTS returns hits only, ML fetches every filing once (the held
+pre-2001 store: 487 bodies / 50,327,552 B, ~103 KB per body,
+linear at scale; priced in lane 02's harvest record), after
+which decisions compute locally at $0 marginal money cost.
+
+| pass (form b unless named) | prep | extraction wall | compute home | marginal / decision |
+|---|---|---|---|---|
+| pass 1 — KMeans extraction | register staging (knowns.csv snapshot) | 17 s | hp-envy (owned, unmetered) | $0 money; ~0.04 s owned compute per unit evaluation |
+| pass 2 — gold legs | register staging | 135 s | hp-envy | $0 money; ~0.28 s per unit evaluation |
+| pipeline smoke (all legs, one run) | register staging + hit-shard ingest (60,000-doc cap) | per-leg walls in `mining/bakeoff-pass2.md` addendum | hp-envy | $0 money; per-leg |
+| direction-pairing pass 1 | pipeline outputs as staged | 354 s | MSI local-main (owned, unmetered) | $0 money; ~0.74 s per unit evaluation |
+| guards leg pass 1 | lane 09's guard export as data | 61 s | MSI | $0 money; per-base pricing over 381 units |
+| suffix account pass 1 | GEN re-derivation from acct-cik's generator (~3–4 min, inside the wall) | 1,240.3 s over 381 units (3.3 s/unit) | MSI | $0 money; the crossed space prices per unit, not per decision |
+| suffix account pass 2 | GEN re-derivation + evaluated prefix pools (inside the wall) | 5,219.1 s settled shard wall over 381 units (13.7 s/unit); named waste: one dead full run (~3,600 s, timeout) + two starved hp-envy shards | MSI | $0 money; per unit as pass 1 |
+| optimization proof (PMI leg, before → after) | stored basis, identical-output burden | 726.16 s → 8.03 s | MSI | the optimized path is the pipeline's path; the delta is the form-(b) prep dividend |
+
+Read against the decision-model route's $0.000046/decision
+forever: form (b)'s marginal money cost is $0 after the
+one-time fetch, paid instead in owned-compute seconds per
+evaluation (two to four orders of magnitude slower than a
+model call) and in prep that rides entirely on the sunk gold.
+A form that wins on P/R but loses on total cost says so in its
+row — the standing examples are in `mining/bakeoff-pass2.md`
+(PMI in pass 2: 14.1 s, zero emitted; the ranking leg against
+the combination leg).
+
+## Tree readings run (commissioned 2026-11-29, coordinator)
+
+The register's `tree_reading` column reads 'not run' on every
+row (lane 13's tier census): the tree instrument has emitted
+priced *paths* as candidates (bake-off pass 2, pipeline
+combination-plus) but no per-cell reading. The defined run:
+per class, the programme's tree form (depth ≤ 4,
+min_samples_leaf 3, fixed seed) over the document × leaf
+firing matrix (`extraction_pipeline.build_hit_matrix` over the
+venue-resident EFTS hit shards — the pipeline's own builder,
+not a re-derivation), trained on the register's gold rows of
+that class whose accessions the matrix covers, priced on a
+stratified held-out half under the shared harness, then read
+over the stage-store population (`register/stage-readings.csv`,
+2,099 cells over 437 filings, tier O first). Output per
+(cik × fiscal year × class): the tree's state reading and its
+basis (tree form, training n, held-out price, the traversed
+path's leaf conditions), in a join file lane 13 merges into
+`stage-readings.csv`. Cells the matrix does not cover keep
+'not run' with the reason named in the run's coverage account.
+This run is also form (a)'s first measured entry in the cost
+account above: its training + reading wall lands in the column
+on settle. Venue execution, result preservation: the run adds
+a reading column; it moves no existing number.
+
 ## Form provenance (owner correction, 2026-11-29)
 
 Before a mechanism is built lane-side, acct-cik's form for it is
