@@ -413,8 +413,18 @@ def find_effects_table_joined(lines: list[str], fy: int) -> dict | None:
     reclassification groups preserved; the year cycle and the rows
     read as in the per-line form."""
     anchors = [i for i, ln in enumerate(lines) if EFFECTS_LEAD_LOOSE.search(ln)]
-    for i in range(max(0, len(lines) - 10)):
-        w = " ".join(s.strip() for s in lines[i:i + 10])
+    # Joined-window anchors, stem-prefiltered: a window can carry
+    # both header phrases only if some line in it carries the
+    # recogn- stem and some line the reclassif- stem (the phrases
+    # split at spaces in the linearized form, never mid-word).
+    low = [ln.lower() for ln in lines]
+    for i in range(max(0, len(lines) - 14)):
+        window = low[i:i + 14]
+        if not any("recogn" in s for s in window):
+            continue
+        if not any("reclassif" in s for s in window):
+            continue
+        w = " ".join(s.strip() for s in lines[i:i + 14])
         if JOIN_RECOG.search(w) and JOIN_RECLASS.search(w):
             anchors.append(i)
     for start in anchors:
