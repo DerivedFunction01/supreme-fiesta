@@ -78,6 +78,30 @@ OVERRIDES = {
 # lane 10 classification (1effcb9): every anchor x closure-verb NEAR pair
 # in tranches 1/2 and the anchored re-runs is a cascade candidate in the
 # closure-leg role.
+# lane 07 classification (tranche 1 record's classification section;
+# tranche 1b record's Staging classification section): per-tuple marks.
+LANE07_CASCADE = {
+    "pos-entered-swap": "cascade candidate (lane 07 classification)",
+    "pos-entered-swaps": "cascade candidate (lane 07 classification)",
+    "pos-notional-amount": "context/population",
+    "pos-purchase-grain": "cascade candidate (lane 07 classification)",
+    "pos-swap-effect": "cascade candidate (lane 07 classification)",
+    "exit-swaps-terminated": "cascade candidate (lane 07 classification)",
+    "exit-swaps-settled": "cascade candidate (lane 07 classification)",
+    "exit-swap-matured": "cascade candidate (lane 07 classification)",
+    "pos-swaps-outstanding": "context/population",
+    "pos-forwards-outstanding": "context/population",
+    "nil-no-irs-agreements": "context/population",
+    "nil-no-swaps-closedbook": "context/population",
+    "nil-list-contracts-outstanding": "context/population",
+    "nil-no-options": "context/population",
+    "nil-derivative-outstanding": "context/population",
+    "practice-time-swaps": "context/population",
+    "practice-time-forwards": "context/population",
+    "practice-periodically-forward": "context/population",
+    "practice-may-swaps": "context/population",
+}
+
 def lane14_cascade(leaf):
     # lane 14 restaging (2026-11-30): the generation tranche's forms are
     # mention-finding populations entire - context/population, never
@@ -115,6 +139,8 @@ def cascade(leaf, st):
     c14 = lane14_cascade(leaf)
     if c14:
         return c14
+    if leaf["id"] in LANE07_CASCADE:
+        return LANE07_CASCADE[leaf["id"]]
     if leaf.get("role") == "context":
         return "context/population"
     return "cascade-eligible (role of record; owning lane's classification governs composition)"
