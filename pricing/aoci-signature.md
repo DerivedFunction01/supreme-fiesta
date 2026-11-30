@@ -487,3 +487,29 @@ unreadable and the boundary remains a register-read statement,
 evidentiary for nothing at fire level. Either outcome closes the
 cell; neither touches the kept verdict, whose basis the third
 fire restated exactly.
+
+**Lane 09's phrase-side statement, third fire** (run
+`deriv-aoci-phrase-20261130T030212Z`, local-hp, exit 0, same
+substrate and staging, the three added bodies staged in the same
+form; data `pricing/aoci-phrase-data-fire3.json`). All 10 rows
+scored, none not held; the shared seven readings are identical to
+iterations 1–2. The three added filings read as follows at phrase
+grain. **Arbor 1253986 ir (panel_mixed)** is the assembly's
+phrase-richest body (200 stem windows, A0 frame 78 pure / 106
+anchored, reclass phrase ×2, 20 AOCI hits) — and separates
+nothing: the mass is the mixed row's combined live-and-boilerplate
+surface, with no phrase form distinguishing its sides. **Santander
+811830 ir (panel_mixed)** is phrase-dark entire — zero stem
+windows, zero AOCI phrase hits on the staged body: the filing's
+ir story does not surface in the pooled stem frame at all.
+**Intuit 896878 ir (panel_boundary)** carries thin phrase mass
+(29 windows, A0 3 pure / 7 anchored, 0 reclass, 3 AOCI hits) —
+consistent with its boundary role, and lane 09 concurs in lane
+10's express note: the boundary price is not fire-confirmed from
+this side either; the phrase mass is too thin to confirm what the
+unreadable legs could not, and the boundary stands at
+register-read level only. The phrase side's residue from the
+earlier fires is discharged by this fire: all three rows' phrase
+readings stand in the data of record. What remains open on the
+assembly is table-side only — the carrying-block location
+weakness on low-activity table forms, at lane 08's seat.
