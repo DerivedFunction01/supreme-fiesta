@@ -121,3 +121,12 @@ original intent. The queued fire's leaf set is therefore 33 as
 before: the 6 standing originals not already counted, plus the 27
 successors. Lane 02 was notified to amend job
 derivative-efts-counts-l12t1 to that set before firing.
+
+Amendment applied (owner, 2026-11-30): the anchor set widens to
+include a risk class phrase ("equity risk", "commodity prices",
+and kin across the five classes). The 27 unmarked leaves were
+re-tested under the widened set: none is reinstated — no struck
+pair's two tokens constitute a risk class phrase (the nearest,
+credit NEAR8 support, is the credit-support annex, not "credit
+risk"). The unmarked set and the tranche-1r re-issue stand
+unchanged; the widened set governs tranche 2 generation.
