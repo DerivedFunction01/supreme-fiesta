@@ -35,3 +35,14 @@ listed in the builder's output and in
 `mining/growth-counts-note.md`'s unmarking addendum
 context. The elimination content they aimed at is carried
 by the cascaded phrase set.
+
+## Cascade-composition classification (owner rule, 2026-11-30)
+
+This pair's cascade-kind leaves are cascades in QUERY
+SHAPE only. Their role is refuser/context (the elimination
+side): they stage as context/population leaves and are
+never composed into a class cascade as evidence. A leaf
+composed into a class cascade anchors for usage/activity;
+these forms find hypothetical/measurement context around a
+derivative mention, which is the context function, priced
+as such.
