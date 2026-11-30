@@ -83,3 +83,41 @@ in valid form is a true zero and closes its pair; a leaf counting
 mass stages at lane 13 as a survivor for specimen pricing against the
 body-firing prices above (the combination legs price jointly, never
 singly, per the combination-pricing rule).
+
+## Anchor audit (owner rule, SPEC §7, retroactive — audited 2026-11-30)
+
+Rule: an EFTS search term must anchor to a derivative or hedging
+term (instrument noun, class/underlying term, "derivative(s)",
+hedging form, "notional"); a query with no anchored term is a
+generic search and measures nothing about usage or non-usage.
+Audited leaf by leaf against that list:
+
+- **Standing (7):** every leaf carrying "notional" or "derivatives"
+  — var NEAR8/20 notional, value NEAR20 notional, risk NEAR8/20
+  notional, collateral NEAR20 notional, hypothetical NEAR5
+  derivatives. The already-counted collision leaf (risk NEAR20
+  notional, counted under lane 04's ir.cand_risk_notional_w20) is in
+  this set; its count stands.
+- **Unmarked (27):** the remaining leaves carry no anchored term —
+  the VaR phrase/portfolio/positions/december legs (value/risk,
+  risk/portfolio, risk/positions, risk/december), the CREDITDQ
+  apparatus pairs entire (collateral/margin/netting/ISDA/downgrade/
+  ratings pairs — counterparty-apparatus vocabulary, not derivative
+  terms; the credit NEAR8 support pair is unmarked in substance, its
+  "credit" token functioning as credit-support-annex vocabulary,
+  not as the cr underlying), and the hypo-mass pairs without
+  "derivatives" (positions/increase/decrease, sensitivity/analysis,
+  stress/testing, simulation/model, statistical/measure,
+  basis/points). Their standing as candidates is struck; no counts
+  had returned on any of them (the fire had not started), so no
+  measurement is voided — the candidacy is what is unmarked.
+
+Re-issued in anchored form at pricing/near-tranche1r-lane12.json
+(27 leaves, source lane12-bodyfiring-t1r): each successor pairs its
+struck leaf's apparatus token with a "derivatives" or "notional"
+anchor at the struck leaf's width, measuring apparatus-in-
+derivative-context — the rule-compliant quantity nearest the
+original intent. The queued fire's leaf set is therefore 33 as
+before: the 6 standing originals not already counted, plus the 27
+successors. Lane 02 was notified to amend job
+derivative-efts-counts-l12t1 to that set before firing.
