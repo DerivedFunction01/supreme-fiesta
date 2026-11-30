@@ -28,6 +28,15 @@ Owed items (checkable form):
 - **EQ tree pass 2** — discharged: the same report's tree section. Carried items stand in its §6 (a positive specimen for `purchased_options_stock`; pass 1's `equity_linked` body adjudication).
 - **EQ collision census (owner EQ direction via the coordinator, 2026-11-29)** — discharged as this lane's leg of the joint account: `pricing/eq-census.md` (run `derivative-eq-census-20261129-20261129T174140Z`; counts `pricing/eq-census-results.json`; per-row classifications `pricing/eq-census-rows.json`). The tightened draw set stands in the report; the era draw re-points at it. No residue rides forward from the census: basis (d) rows are re-based on lane 02's merged eq.gq counts (commit 3698ceb) in the report's findings. The eq.stock_options reconciliation residue is closed (lane 02 erratum, commit 736cb81: the profile's printed marker list was lossy against its coded sets — vested / earnings per share / board of directors / shareholder; the coded sets govern and reconcile 12/12). The instruments-suffix FP account (owner theory test, EQ side) is the report's FP section; its shares-naming family's specimen-level naming is carried to the era draw's reads.
 
+## Stops on record (structured stop-line form — coordinator standing form, 2026-11-30)
+
+Every stop at this seat is posted here in structured form (reason / since / ref) and named to the coordinator; a stop carried only in chat prose is a defect of this seat. Flag-based waits take the standing disposition reroute-and-continue — flagged content dropped, job authored fresh, work continues in the same movement; a flag is never carried as an owner item. Current lines:
+
+- STOP | `equity_linked` body adjudication (pass 1 §7) | reason: WAITING-INPUT — main1000 bodies not currently held at this seat | since: 2026-11-29 | ref: waiting decision tree leg 3 (above); discharges when the bodies are again held or a priced equivalent basis stands | fill while waiting: verification-wave blind reads (tree leg 1) — the wait does not idle.
+- STOP | `purchased_options_stock` positive specimen | reason: WAITING-INPUT — no gold ACTIVE specimen firing the form in the held corpora | since: 2026-11-29 | ref: waiting decision tree leg 3 (above); discharges on a gold ACTIVE specimen or a priced exhaustion of the held corpora | fill while waiting: verification-wave blind reads (tree leg 1) — the wait does not idle.
+
+No flag-based wait is open at this seat.
+
 ## Specifics source (owner, 2026-11-29)
 
 EQ's seed terms are already housed: almost all of them live in acct-cik or the edgar repo, so this lane's vocabulary is assembled from those two sources rather than coined. The EQ cells are thin in every era (10/4/1/6/9 ACTIVE by era; FAS 161 at 1), so this lane's draws when staffed ride those seed terms over lane 02's EFTS hit store, sized on the classifier's 30/100 form (§4 floor of 30 per cell, composed toward 100 where the hit population carries it), manual and EFTS until the decision pipeline arrives (SPEC §7, thin-cell rule).
