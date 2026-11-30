@@ -1,40 +1,45 @@
-{
- "accession": "0001047469-08-001731",
- "cik": 51143,
- "classes": {
-  "cp": {
-   "dedesignated": false,
-   "evidence": "UNRESOLVED on coverage. Item 8 of the primary states: 'Financial Statements and Supplementary Data: Refer to pages 58 through 119 of IBM's 2007 Annual Report to Stockholders which are incorporated herein by reference', and Item 15(a)(1) lists the Consolidated Financial Statements and Notes (pages 64 through 119 of the Annual Report) as filed by that incorporation; the Annual Report is not in the packet. The notes are the part that could speak to a commodity position, so under CORE item 3 the row caps at UNRESOLVED until the exhibit is read. Routing: the 2007 Annual Report to Stockholders exhibit (Exhibit 13) to accession 0001047469-08-001731 for lane 02's capture list.",
-   "location": "Form 10-K Item 8; Item 15(a)(1)",
-   "state": "UNRESOLVED"
+[
+ {
+  "accession": "0001047469-08-001731",
+  "cik": 51143,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity derivative position is attested anywhere in the completed document set: Note K's hedging programmes run over forward contracts, futures contracts, interest-rate swaps and currency swaps, and the set's commodity occurrences are procurement prose (requirements contracts for products and services) and a 'commoditizing segments' strategy phrase - no commodity contract is named.",
+    "location": "Completed set read entire; Exhibit 13, Note K (Derivatives and Hedging Transactions)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit derivative position is attested anywhere in the completed document set: Note K's credit passages concern counterparty credit risk on the company's own contracts (ratings, limits, master netting), and no credit contract is named in the primary or the exhibit.",
+    "location": "Completed set read entire; Exhibit 13, Note K",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Note M prices the class on a contract standing at the anchor: the company's $12.5 billion accelerated share repurchase agreements of 2007, of which two settlements occurred inside the year (September 6, 2007, $151.8 million paid; December 5, 2007, $253.1 million paid) and 'the remaining settlement is expected to occur in March 2008,' with the estimated fair value of the remaining settlement alternatives stated at December 31, 2007 (approximately $33 million or 0.3 million shares payable by IIG, and a cap of 119 million shares on the share-settlement election). An ASR outstanding at the year-end anchor is an equity derivative contract the firm has entered, and it prices the row ACTIVE_YE. The MD&A's ASR references ('higher debt associated with the financing of the ASR agreements'; 'higher losses on derivative instruments') run beside it.",
+    "location": "Exhibit 13, Note M (Stockholders' Equity Activity - ASR agreements passage)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "ccirs": "Exhibit 13, Note K (Debt Risk Management): 'The company is exposed to exchange rate volatility on foreign currency denominated debt. To manage this risk, the company employs cross-currency swaps to convert fixed-rate foreign currency denominated debt to fixed-rate debt denominated in the functional currency of the borrowing entity. These swaps are accounted for as cash flow hedges' - cross-currency swaps in use at December 31, 2007 whose described function exchanges fixed interest in the debt's currency for fixed interest in the functional currency: both legs' rate character is stated by the conversion the filing describes (the Hartford fixed/fixed description form).",
+    "dedesignated": false,
+    "evidence": "Note K prices the class across three programmes at December 31, 2007: net investment hedges carried as liabilities of $937 million at fair value ('derivative instruments in qualifying net investment hedge relationships,' $495 million of the amount maturing in fiscal 2008, weighted-average remaining maturity approximately 1.5 years); the debt risk management programme's cross-currency swaps converting fixed-rate foreign currency debt to fixed-rate functional-currency debt (the passage carried as this row's ccirs payload); and the Global Treasury Centers' currency swaps converting subsidiary cash flows. Note J's post-swap borrowing table and the MD&A's currency passages run beside them. The payload rides this row and the ir row.",
+    "location": "Exhibit 13, Note K (Derivatives and Hedging Transactions - Debt Risk Management; net investment hedges); Note J (Borrowings)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "ccirs": "Exhibit 13, Note K (Debt Risk Management): the cross-currency swaps employed at December 31, 2007 convert fixed-rate foreign currency denominated debt to fixed-rate debt in the functional currency of the borrowing entity - a cross-currency swap whose described function exchanges fixed interest streams in two currencies, grounding both rows under R-B1.",
+    "dedesignated": false,
+    "evidence": "Note J's post-swap borrowing table prices the class at December 31, 2007 (in millions): the fixed-rate debt figure 'Includes $2,600 million in 2007... of notional interest rate swaps that effectively convert floating-rate long-term debt into fixed-rate debt,' and the floating-rate figure 'Includes $9,606 million in 2007... of notional interest rate swaps that effectively convert the fixed-rate long-term debt into floating-rate debt' - swap notionals of $12,206 million standing against the debt book at the anchor. Note K's debt risk management passage states the programme (interest-rate swaps as fair value and cash flow hedges; forward starting swaps on forecasted issuances), and the balance sheet carries an SFAS No. 133 fair value adjustment of $432 million on the hedged debt. The cross-currency swaps priced on the fx row ground this row as well under R-B1 in the description form stated there. No dedesignation event is attested in the completed set, so the flag is unset.",
+    "location": "Exhibit 13, Note J (Borrowings - Post-Swap Borrowing table); Note K (Debt Risk Management)",
+    "state": "ACTIVE_YE"
+   }
   },
-  "cr": {
-   "dedesignated": false,
-   "evidence": "UNRESOLVED on coverage, on the same basis as the cp row: the financial statements and notes ride in the incorporated Annual Report (pages 58-119), not in the packet; the notes are where any credit derivative disclosure would sit. The primary's one derivative sentence - the risk factor stating the company 'employs a number of strategies to manage these risks, including the use of derivative financial instruments' for currency and customer financing risks - attests derivative use without pricing any class. The re-read on the exhibit's landing is this seat's.",
-   "location": "Form 10-K Item 8; Item 15(a)(1); Item 1A risk factor (Currency and Customer Financing Risks)",
-   "state": "UNRESOLVED"
-  },
-  "eq": {
-   "dedesignated": false,
-   "evidence": "UNRESOLVED on coverage, on the same basis as the cp row: the financial statements and notes ride in the incorporated Annual Report, not in the packet; the uncovered notes could speak to the class.",
-   "location": "Form 10-K Item 8; Item 15(a)(1)",
-   "state": "UNRESOLVED"
-  },
-  "fx": {
-   "dedesignated": false,
-   "evidence": "UNRESOLVED on coverage, on the same basis as the cp row: the financial statements and notes ride in the incorporated Annual Report, not in the packet. The primary's risk factor attests that the company derives significant revenue in local currency environments and manages currency and customer financing risks 'including the use of derivative financial instruments' - derivative use attested, positions carried in the uncovered notes.",
-   "location": "Form 10-K Item 8; Item 15(a)(1); Item 1A risk factor (Currency and Customer Financing Risks)",
-   "state": "UNRESOLVED"
-  },
-  "ir": {
-   "dedesignated": false,
-   "evidence": "UNRESOLVED on coverage, on the same basis as the cp row: the financial statements and notes ride in the incorporated Annual Report, not in the packet; a registrant with a large customer financing business carries its interest rate derivative disclosure in exactly those notes.",
-   "location": "Form 10-K Item 8; Item 15(a)(1)",
-   "state": "UNRESOLVED"
-  }
- },
- "coverage": "partial",
- "fiscal_year": 2007,
- "reader": "lane14",
- "source": "FAS 133 CR draw blind read (claim via canonical reg.py claim, lane 14); packet queue/seen-pass1/packets/51143_2008/packet.txt read entire (94,267 bytes, folded locally to 495 lines). Document: International Business Machines Corporation Form 10-K for the fiscal year ended December 31, 2007, accession 0001047469-08-001731, keyed FY2008 by filing year under the accession-consistent convention; the packet is the submission's primary document only. Item 8 incorporates the financial statements and notes by reference from pages 58 through 119 of IBM's 2007 Annual Report to Stockholders, which is not in the packet. All five rows UNRESOLVED at partial coverage under CORE item 3 and the delegating-primary rule (CORE.md line 62): completion routes to lane 02's capture list for the Annual Report exhibit (Exhibit 13) to accession 0001047469-08-001731, and the re-read on landing is this seat's. 0 priced keepers."
-}
+  "coverage": "whole",
+  "fiscal_year": 2007,
+  "reader": "lane14",
+  "source": "EX-13 completion re-read (audit-claim via canonical reg.py audit-claim under the register key FY2007, lane 14, on lane 13's re-issue of 2026-11-30, commit 588627b; the exhibit's content verified present in the packet body at issuance); packet queue/seen-pass1/packets/51143_2008/packet.txt read entire as completed (586,970 bytes, folded locally; the appended Exhibit 13 - a2181836zex-13.htm, the 2007 Annual Report to Stockholders financials - read in full, Notes J, K and M carrying the derivative substance). SUPERSEDES this lane's tranche 11 UNRESOLVED deposit for this key, whose coverage was partial for exactly this delegation. Document: International Business Machines Corporation Form 10-K for the fiscal year ended December 31, 2007, accession 0001047469-08-001731, keyed FY2008 by filing year under the accession-consistent convention (register key FY2007, the report year); states read on the December 31, 2007 anchor (fas133 era); amounts in millions as the filing states them. Three keepers: ir and fx ACTIVE_YE with the ccirs pair (cross-currency swaps described by their fixed-to-fixed conversion function), and eq ACTIVE_YE on the ASR agreements outstanding at the anchor with the remaining settlement due March 2008. cr and cp INACTIVE entire.",
+  "supersede": true
+ }
+]
