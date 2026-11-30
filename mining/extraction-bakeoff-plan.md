@@ -223,6 +223,7 @@ which decisions compute locally at $0 marginal money cost.
 | suffix account pass 1 | GEN re-derivation from acct-cik's generator (~3–4 min, inside the wall) | 1,240.3 s over 381 units (3.3 s/unit) | MSI | $0 money; the crossed space prices per unit, not per decision |
 | suffix account pass 2 | GEN re-derivation + evaluated prefix pools (inside the wall) | 5,219.1 s settled shard wall over 381 units (13.7 s/unit); named waste: one dead full run (~3,600 s, timeout) + two starved hp-envy shards | MSI | $0 money; per unit as pass 1 |
 | optimization proof (PMI leg, before → after) | stored basis, identical-output burden | 726.16 s → 8.03 s | MSI | the optimized path is the pipeline's path; the delta is the form-(b) prep dividend |
+| **form (a) — benchmark pass 1** (train a model; report `mining/forma-benchmark-pass1.md`) | register staging (the filled register is the sunk basis) | 198.1 s for the full grid (105 fits over 534 basis units, assembly included); per fit ≤0.87 s (forest), ≤0.07 s (logits / NB / tree) | hp-envy | $0 money; per decision 1–2×10⁻⁵ s (linear / NB / tree), ~2.5×10⁻³ s (forest) |
 
 Read against the decision-model route's $0.000046/decision
 forever: form (b)'s marginal money cost is $0 after the
@@ -315,8 +316,10 @@ the priced candidate leaves it consumes) plus one
 transcription wave per class, each wave priced by its owning
 lane at scheduling from its adjudicated sample's size — no
 wave's price is asserted here in advance of its sample.
-Form (a) of the cost account (train a model) remains unrun;
-nothing in this build is form (a).
+Form (a) of the cost account (train a model) is priced
+separately, by its own benchmark (pass 1 landed,
+`mining/forma-benchmark-pass1.md`); nothing in this build is
+form (a).
 
 ## Form provenance (owner correction, 2026-11-29)
 
