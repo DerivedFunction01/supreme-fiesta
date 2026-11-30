@@ -13,10 +13,12 @@ Counts of record: lane 02's run
 derivative-efts-counts-termnt-20261130T090906Z (local-hp), merged
 into the counts master (560 leaves / 42,831 cells; the 20 leaves
 zero-overlap, source termination_near). Per-form totals are lane
-02's return (10-K / 10-Q / EX-13); the hit sets (374,616 stored)
-land at scratch/efts-hits/termnt/ in the same movement — the
-two-condition return completes on their landing, and the stage's
-scoring over them is the yield's second leg.
+02's return (10-K / 10-Q / EX-13). **The two-condition return is
+complete**: the hit sets landed at scratch/efts-hits/termnt/ —
+455,121 hit lines, exactly the run's final stored total,
+tranche_complete on its progress record (lane 02's return,
+2026-11-30). The stage's scoring over the landed hit sets is the
+yield's remaining leg for this tranche.
 
 **No leaf is eliminated on its count — all 20 counted nonzero.**
 The count spread itself is the first price: the residue and
