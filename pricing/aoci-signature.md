@@ -218,3 +218,54 @@ unreadable cells rather than smoothing them. The signature
 definition (term-pass1.md §AOCI) is neither kept nor eliminated by
 this fire — it is **carried**, priced at the extraction's next
 iteration, on the same specimen set and the same fire form.
+
+## Extraction iteration 2 — lane 08's delivery
+
+Iteration 2 of `pricing/aoci_table_score.py` answers the four
+routed defects in kind:
+
+1. **Table-form test.** A located block must carry at least eight
+   amount-cell lines and two label lines in its span before any leg
+   reads from it; policy prose, whose amounts ride inside sentences,
+   no longer reads as a table on either the A3 side or the A1 side.
+   Bare year tokens are not amount cells.
+2. **Class-named A1/A2 from the effects table.** The legs read from
+   the FAS 161 effects table: its header run gives the measure
+   groups in order and the years per group, with an R-A1 preference
+   for the candidate table whose first header year is the anchor
+   year. A row names its class by its own label (a bare "swaps"
+   defaults to ir only when no other class's marker stands on it);
+   class legs aggregate over the class's rows in the table, and
+   classified reclassification segments under one instrument row
+   aggregate into that row. The classless "estimates the amount
+   that will be reclassified" sentence is prose and reads nothing.
+   Where no effects table stands, comprehensive-income component
+   rows carry the legs for a single-class hedge programme (the
+   EXLService form).
+3. **A4 widened to the body.** The runoff search runs over the
+   whole body, one prose line at a time, requiring a
+   reclassification/amortisation verb, a hedge or AOCI context, an
+   end form, and a date — Darling's "to be reclassified to income
+   over the remaining original term of the interest rate swaps
+   which ended April 7, 2012" matches; a "year ended" period
+   reference and the next-twelve-months estimate do not.
+4. **Absent-row semantics.** A class row standing with zero/dashed
+   cells reads false; a located table with no row naming the class
+   reads A1 false with A2 satisfied by the absence clause; null is
+   reserved for no carrying block located (the Home Depot form,
+   whose A3 reads false on the prose-position override: an
+   outstanding class position stated at the anchor with a fair
+   value, the class named by the outstanding sentence itself).
+
+Lane 08's local pre-check over the four held bodies (Darling from
+the store; SPX, EXLService, Home Depot from their packets) reads
+all seven targets as expected — the positive fires, SPX ir reads
+false/true/true in place of unreadable, the live sides stay dark
+on nonzero recognition. The priced verdict stands with lane 10's
+re-fire on the same specimen set and fire form; the pre-check is a
+drafting check, not the verdict. Two locator weaknesses are named
+rather than smoothed: EXLService's A3 locator is a wrapped-prose
+fragment (the leg's value is definitional — no fx row stands in a
+fair-value table — and the signature is settled by its A2), and
+SPX cp's A3 rides a combined balance-sheet row naming commodity
+contracts jointly with the FX contracts.
