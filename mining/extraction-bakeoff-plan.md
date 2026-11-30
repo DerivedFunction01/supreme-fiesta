@@ -292,9 +292,16 @@ rolling as shared shapes emerge.
   over the register population itself. Per cell: tree state,
   tier, deciding pass. The (cik, fiscal year) → accession
   keying of the stage population into the hit store is the
-  build's store join (lane 13 holds the map from its stage
-  machinery). Cells whose filings the store does not hold keep
-  'not run', counted in the run's coverage account.
+  build's store join (lane 13's accession map, landed complete
+  at 437 of 437 filings,
+  `scratch/stream/stage-store/accession-map.csv`). Cells whose
+  filings the store does not hold keep 'not run', counted in
+  the run's coverage account. **Delivery form** (lane 13, the
+  register seat): one file keyed (cik, fiscal_year, risk_class)
+  carrying (tree state, tier, deciding pass) from the pass
+  trace; the stage store builder's refresh joins it in place of
+  its 'not run' constant, and the tier then runs on four
+  readings where they exist.
 
 **Price.** The evaluator's run cost is set algebra over the
 hit store: the matrix ingest is the measured floor (the
