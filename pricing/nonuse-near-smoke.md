@@ -108,3 +108,31 @@ alone. Contaminations and blind spots are named in the leaf
 set's record (zero-cost for the zero-word leaves; the $0 form's
 tokenization limit; the `swaps` cross-class bleed under R-B12),
 so the stage prices the populations with their defects attached.
+
+## Addendum — the generator-inventory check and tranche 5 (2026-11-30)
+
+The generator's phrase inventories (`defs/common_data.py`) checked
+against the leaf set's text: termination verbs/nouns 29 of 30
+absent, comparison phrases 12 of 12 absent, non-use verbs 6 of 9
+absent, immaterial synonyms 17 of 18 absent. One absence is a
+priced register specimen in this lane's own family: **"not
+significant"** — the R-D7 form the DLJ FY1997 cp reading turned
+on — which tranche 2's immaterial family missed while leafing
+"immaterial" and "not material". Corrected as tranche 5, fired
+on the standing form:
+
+```python
+# ---- NU NEAR tranche 5 (lane 11; source "lane11-near-t5")
+("gen.nu_not_significant", "gen", "near", "not NEAR(4) significant", "lane11-near-t5", "evidence"),
+("gen.nu_significant_outstanding", "gen", "near", "significant NEAR(10) outstanding", "lane11-near-t5", "evidence"),
+```
+
+Both carry the tranche-2 immaterial expectations (R-D7: expect
+ACTIVE-leaning or null; the guard is untouched). The termination
+inventory is named to lane 02 as the phrase source for the
+already-outstanding closure-verb leaf asks in
+`pricing/nonuse-exited-draw.md` — the EXITED side's phrase gap is
+that ask, now sourced. The comparison-phrase inventory
+("compared to / whereas / relative to") stands as the anchor
+source for the comparative family's verbal forms beside tranche
+4's `zero NEAR(4) previous`.
