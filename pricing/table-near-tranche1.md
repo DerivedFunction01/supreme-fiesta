@@ -55,7 +55,24 @@ family:
 - census-residual: cp_futures_open 1,615 — the tranche's
   scarcest leaf, as designed for the CP ACTIVE hunt;
   eq_warrant_liability 17,013 (broad — stage scoring prices
-  it); eq_asr 4,944; cp_swap_notional 14,300.
+  it); eq_asr 4,944 — **struck under SPEC §7 (below)**;
+  cp_swap_notional 14,300.
+
+**Anchoring strike (SPEC §7, owner rule 2026-11-30,
+retroactive).** One leaf of the 28 is unanchored:
+`eq_asr` (`accelerated NEAR(10) repurchase`) — neither term
+is an instrument noun, a class/underlying term, a hedging
+form, or "notional", so its counts are a generic search and
+its survival standing above is struck. It re-runs in
+anchored form as supplement leaf `t08.n1_eq_asr_anchored`
+(`"accelerated share repurchase" AND forward`;
+`pricing/table-near-supplement-asr.json`). The other 27
+leaves each carry an anchored term (an instrument phrase
+leg, "derivative", "notional", a class/underlying term —
+the libor leaves anchor on LIBOR/SOFR as the ir class's
+underlying reference rates) and their yield stands. The
+tranche's survival account therefore reads 27 standing +
+1 struck-and-re-issued.
 - libor: cessation 1,842 (era-concentrated, as priced),
   transition 6,991, sofr_swap 2,000.
 
