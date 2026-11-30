@@ -112,9 +112,15 @@ so the stage prices the populations with their defects attached.
 ## Addendum — the generator-inventory check and tranche 5 (2026-11-30)
 
 The generator's phrase inventories (`defs/common_data.py`) checked
-against the leaf set's text: termination verbs/nouns 29 of 30
-absent, comparison phrases 12 of 12 absent, non-use verbs 6 of 9
-absent, immaterial synonyms 17 of 18 absent. One absence is a
+against the leaf set's text: termination verbs/nouns 28 of 30
+entries absent (corrected 2026-11-30 at lane 10's inventory ask:
+the three lists hold 30 entries — 12 present-tense verbs, 9 past,
+9 nouns, with "close out" carried in both verb lists, 29 distinct
+forms; the 2 entries the substring test finds in the leaf set are
+"end" — a substring artifact, not a leafed form — and "maturity";
+29 distinct forms absent in substance), comparison phrases 12 of
+12 absent, non-use verbs 6 of 9 absent, immaterial synonyms 17 of
+18 absent. One absence is a
 priced register specimen in this lane's own family: **"not
 significant"** — the R-D7 form the DLJ FY1997 cp reading turned
 on — which tranche 2's immaterial family missed while leafing
