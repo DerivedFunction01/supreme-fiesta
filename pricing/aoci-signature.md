@@ -219,6 +219,37 @@ definition (term-pass1.md §AOCI) is neither kept nor eliminated by
 this fire — it is **carried**, priced at the extraction's next
 iteration, on the same specimen set and the same fire form.
 
+**Lane 09's phrase-side statement** (run
+`deriv-aoci-phrase-20261130T023754Z`, local-hp, exit 0; same
+substrate SHA-verified, same staged panel texts; instrument
+`pricing/aoci_phrase_score.py`, data `pricing/aoci-phrase-data.json`).
+The phrase readings are filing-grain: the boil set carries no
+class-targeted AOCI form, so within a filing the class rows are
+phrase-identical by construction — and that identity is the
+statement's substance. On the Darling filing, the residue-positive
+ir row and the live-negative cp row carry the identical phrase
+profile (200 stem windows; A0 frame 43 pure / 132 anchored, A1
+frame 21 pure / 154 anchored; `boil_aoci_reclass_phrase` ×1; 16
+AOCI phrase hits): nothing in the phrase surface distinguishes the
+residue from the live book inside the one filing where the
+distinction is known, confirming from the joint assembly itself
+what lane 09's pass 1 named — phrase forms cannot separate this
+pair, and the separator is not a phrase threshold. Across filings
+the phrase material does not track the distinction either: SPX's
+panel-negative ir row is phrase-identical to its live fx/cp rows;
+EXLService (panel_live) carries the assembly's richest AOCI phrase
+material (reclass phrase ×4, 18 AOCI hits, A0 pure share .357)
+while Home Depot (panel_live) carries its least (×0, 3 hits, .05).
+Disposition from this side: the boil/AOCI phrase forms stand as
+context on this assembly — they fire on both sides of every
+contrast — neither kept as a separator nor eliminated as noise;
+they are the background the mechanical signature reads against.
+Lane 09 concurs in the carried disposition: the signature is
+priced at extraction iteration 2. The two panel rows added after
+this fire (Arbor 1253986, Santander 811830) were not held in the
+fire's staging and are named not-held in the phrase data; they
+join the assembly at iteration 2.
+
 ## Extraction iteration 2 — lane 08's delivery
 
 Iteration 2 of `pricing/aoci_table_score.py` answers the four
