@@ -183,7 +183,7 @@ def main():
              "bundle_sequence", url, None, case.get("selected_filename"),
              sha, len(raw), case.get("filing_date"),
              case.get("report_date")))
-        text = html_to_text(raw.decode("utf-8", errors="replace"))
+        text = html_to_text(raw)
         pc.execute("INSERT INTO texts VALUES (?,?,?)",
                    (acc_d, sha, cctx.compress(text.encode("utf-8"))))
         manifest.append({
