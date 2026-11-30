@@ -85,6 +85,14 @@ PANEL = [
     {"cik": "1297989", "fiscal_year": 2012, "accession": "0001193125-13-096263", "class": "fx", "role": "panel_live"},
     # Home Depot FY2013: live CCIRS cash-flow-hedge AOCI only
     {"cik": "354950", "fiscal_year": 2013, "accession": "0000354950-14-000008", "class": "fx", "role": "panel_live"},
+    # Arbor Realty FY2011 (restock round 1 deposit, lane 13 entry
+    # accepted as a joint-pass specimen candidate): MIXED AOCI in one
+    # class balance — live swap book ($(45.9)M FV, ~$15.8M expected
+    # reclassification) carrying a terminated-swap residue component
+    # (deferred losses $(3.7)M, gains $0.8M, ~$0.7M/yr runoff); the
+    # A1/A2 extraction's hardest case — live recognition and residue
+    # reclassification in the same class rows.
+    {"cik": "1253986", "fiscal_year": 2011, "accession": "0001047469-12-002036", "class": "ir", "role": "panel_mixed"},
 ]
 
 # Class vocabulary for row labels in AOCI / effects blocks.
