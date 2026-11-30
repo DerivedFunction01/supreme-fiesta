@@ -60,6 +60,10 @@ When this lane's primary work waits on a named input, the wait fills in this ord
 
 A queue that stocks no readable packet and no drawable stratum for this lane is a queue-stocking defect at lane 13, named the hour it is found.
 
+## Stop lines (structured form — coordinator standing form, 2026-11-30)
+
+- STOP · reason: wait — supply · since: 2026-11-29 23:51 EST · ref: lane 13's next issuance (CR re-expression gated draws or next stage tranche), per lane 13's messages of 2026-11-29 23:39–23:51 EST; claimed queue empty, all issued work read, committed, and accounted. Not a flag; no flagged content is carried at this seat. The lane's open passes below do not wait on this supply.
+
 ## Owed items (checkable form)
 
 - **Scoping pass** — DISCHARGED: the relevant acct-cik set above.
