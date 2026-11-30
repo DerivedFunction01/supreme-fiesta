@@ -81,6 +81,29 @@ staged at lane 13. The prices above are body-basis
 measurements and stand as such; the form distinction governs
 the counting route, not the prices.
 
+## Cascade-anchor classification (owner rule, 2026-11-30)
+
+Cascade leaves anchor for usage and activity: a leaf composed
+into a class cascade returns the filer's own position/activity
+population; a mention-finding form is a context/population
+leaf, never a cascade leaf. Applied to the eight survivors:
+**net investment NEAR(15) hedging** carries an activity side
+(hedging form) and **foreign currency NEAR(15) cash flow**
+carries the designation side (cash-flow-hedge prose) — those
+two stage as cascade candidates. The remaining six —
+currency exchange NEAR(15) contracts, dollar NEAR(15)
+forwards, dollar NEAR(15) swaps, exchange rates NEAR(15)
+contracts, exchange rates NEAR(15) forwards, exchange rates
+NEAR(10) swaps — are mention compositions (class/underlying
+term × instrument noun, no usage/activity side): they stage
+as **context/population candidates**, and enter a cascade
+only in composition with a usage/activity anchor leg (a
+position anchor — notional, outstanding, fair value — a
+designation form, or the prefixed usage family), which the
+cascade re-expression build can carry as its AND leg. Their
+prices stand as measured; the classification governs what
+they may compose into.
+
 ## Yield and staging
 
 13 candidates counted and run; 8 survive with priced signal

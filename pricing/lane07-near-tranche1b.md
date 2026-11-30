@@ -44,6 +44,27 @@ these fire on the programme sentences themselves, anchor included.
 - ("practice-periodically-forward", "fx", "near", "periodically NEAR(5) forward", "lane07-near-t1b", "false_friend") — Tetra Tech 831641 FY2003: "We periodically enter into forward exchange contracts…" (periodically→forward 3).
 - ("practice-may-swaps", "gen", "near", "may NEAR(5) swaps", "lane07-near-t1b", "false_friend") — the permissive form's span, anchored ("may enter into … swaps").
 
+## Staging classification (owner rule, 2026-11-30; SPEC §7 — cascade leaves anchor for usage and activity)
+
+A leaf composed into a class cascade must return the filer's own
+position/activity population; a mention-finding query is a context/
+population leaf, never a cascade leaf. Applied per tuple — survivors stage
+at lane 13 under this classification, and every tuple above already carries
+its literal EFTS query expression in the record, per the companion rule:
+
+- **Cascade candidates** (the filer's own position/activity population):
+  pos-swaps-outstanding, pos-forwards-outstanding (position held at the
+  anchor), pos-purchase-grain (own purchase position), pos-swap-effect
+  (position continuing in effect), exit-swaps-terminated, exit-swaps-settled,
+  exit-swap-matured (own in-year closure activity).
+- **Context/population only** (never cascade leaves): the nil family entire
+  (nil-no-swaps, nil-no-forwards, nil-no-options, nil-derivative-outstanding)
+  — these return the filer's stated non-use population for INACTIVE-side
+  discrimination, not a usage population; and the practice family entire
+  (practice-time-swaps, practice-time-forwards, practice-periodically-forward,
+  practice-may-swaps) — false-friend populations, priced so the cascade does
+  not fire on them.
+
 ## Counting request (to lane 02)
 
 Count each tuple over the era stock (FY1996–2008) in the era-grid form of
