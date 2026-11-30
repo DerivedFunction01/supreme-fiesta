@@ -98,3 +98,14 @@ CPU delta for jobs whose design sleeps. Until the joint cure lands,
 opal placements of EFTS jobs carry the named risk: a wall episode
 longer than the wedge window terminalizes the job as failed-wedged
 with its checkpointed hits standing per run dir.
+
+## Correction (2026-11-29 ~19:30 EST) — c04l …T143758Z footprint
+
+The table row's "never launched" is corrected on the runner seat's
+verification read: the run dir on local-hp stands with a partial
+harvest (hits.jsonl 11,075,584 B, counts.json 28,287 B, leaves.json,
+run.sh, tmp/), no exit file, no live process; the record never took a
+launch stamp — the tree died unstamped after producing ~11 MB.
+Disposition unchanged (written off; range complete under the later
+c04l fires). Terminalized failed by the runner seat 2026-11-29 with
+the partial harvest named on the record.
