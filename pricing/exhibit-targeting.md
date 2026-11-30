@@ -143,5 +143,75 @@ content phrase); standing alone they price at phrases-to-catch
 phrases-to-catch 1 (derivative-bearing) with discrimination
 carried by the hit's own document identity.
 
+## Supplement 2 — the AND form (owner specification, 2026-11-29)
+
+Run of record: `derivative-exhibit-target-20261130T040359Z`
+(an earlier fire, …T035945Z, crashed on a mis-inserted helper
+and produced nothing; its record shows the failure and it is
+not evidence). The primary construction is now the conjunction:
+per seed, pairings fire content-phrase-major — each content
+phrase from the seed's battery, in order, ANDed with each of
+the seed's designation phrases in order — CIK-pinned, under the
+filing's form (forms=10-K), capped at 12 pairings, stopping at
+the catch. The single-family results above stand as the
+contrast.
+
+**Pairings-to-catch on the AND: 1 for eight of nine seeds; 7
+for 39092; no failures.** The conjunction does the work the
+specification states — catch totals collapse against both
+single families (49196: AND total 1, against content 3 and
+designation-page 4; 1069533: AND total 1, against designation
+pages of 24–36; 908255: AND total 2):
+
+| seed | content alone | designation alone | AND pairing | AND catch total |
+|---|---|---|---|---|
+| 1069533 | 1 | 1 (page 24–36) | 1 | 1 |
+| 91419 | 1 | 1 (page 33) | 1 | 5 |
+| 31462 | 1 | 1 (page 11) | 1 | 8 |
+| 49196 | 1 | 1 (page 4) | 1 | 1 |
+| 908255 | 1 | 1 (page 9) | 1 | 2 |
+| 70858 | 1 | 1 (page 3) | 1 | 3 |
+| 898171 | 1 | 1 (page 21) | 1 | 10 |
+| 944745 | 1 | 1 (page 25) | 1 | 16 |
+| 39092 | 3 | 1 (page 29) | 7 | (name-form pairing) |
+
+- **Why the AND discriminates where the families do not:**
+  designation-alone names the exhibit inside a crowd that
+  includes the primary (its exhibit index carries the words);
+  content-alone names any document carrying the phrase. The
+  conjunction requires one document carrying both — the
+  primary's index carries the designation but not the exhibit's
+  derivative sentences, and other documents carrying the
+  content phrase do not carry the designation in the same
+  document. The surviving hit is the exhibit, at totals of
+  1–16 across the filer's whole history.
+- **39092's AND catch is the absence seed locating itself:**
+  pairings 1–6 conjoin the designations with the exhibit-label
+  phrases and return 0 (the tokenization failure of the label
+  forms, unchanged); pairing 7 conjoins the first designation
+  with the registrant-name phrase and catches. Even an exhibit
+  with no derivative content is AND-locatable when a
+  non-derivative content phrase from its own text is in the
+  battery — the battery's content family is not restricted to
+  derivative phrases for the locating office.
+- **The expected failure shape does not occur in this seed
+  set.** An exhibit whose own text carries no designation
+  words would fail every pairing; all nine seed exhibits carry
+  their hyphenated designation token in their own text (that
+  is also why designation-alone named each exhibit somewhere
+  on its crowded page). The failure shape prices as a property
+  of the exhibit population when it occurs, not as a battery
+  defect, exactly as the specification holds — and the hit's
+  file_type remains the after-the-fact discriminator the grain
+  record establishes, for any hit the AND returns beside the
+  target.
+
+Priced summary, amended: **the locator is the AND** —
+designation × content, under the filing's form — at
+pairings-to-catch 1 for derivative-bearing exhibits carrying
+their designation, with the single families retained as
+contrast and as the battery's phrase sources. Neither family
+alone is the locator.
+
 Adoption of any EFTS-side exhibit form remains the register's
 act via lane 13; this record prices the seed form only.
