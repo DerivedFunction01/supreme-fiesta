@@ -61,8 +61,19 @@ detector). ir_swap_december is named the strongest activity
 profile of the tranche on this pricing. The span-scoring half of
 the leg — span text over the gold-overlap filings, via
 capture+spanmap — is commissioned from this seat as the leg's
-completion (ask below the account's record); its readings enter
-here when they land.
+completion; its readings enter here when they land.
+
+Grain reconciliation for that half (lane 13's word, 2026-11-30):
+the pricing record's figures are **hit-line grain** (hits joined
+to register heads on (cik, report year), no accession or form
+restriction — ir_swap_december's 171 is gold-matched hit lines,
+not filings); the span leg's population is lane 02's derivation,
+**103 distinct gold filings, accession-exact** (46 on
+ir_swap_december) — the documents gold was read on, which is
+what the scored spans live in. The 103 are the population of
+record for the span leg entire; no delta capture is owed, and
+the pricing record's figures stand for the leaf-ranking use they
+were built for.
 
 Carried to scoring (all 20): term.t1.ir_swap_terminated,
 term.t1.ir_swap_settled, term.t1.ir_swap_matured,
