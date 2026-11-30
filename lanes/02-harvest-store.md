@@ -166,7 +166,23 @@ owner item.
   in their standing job forms and each exports in the same
   movement it completes; c04l (…T093327Z) and c01l
   (…T093511Z) fired 2026-11-30, the remaining five queue
-  behind them inside the EFTS client cap.
+  behind them inside the EFTS client cap. State: c01l,
+  c04l, c24l, c27l landed and verified; c22l re-fired on
+  local-main 2026-11-30 (…T174501Z); c26l complete on
+  hp-envy, its collect stuck behind that host's outage.
+  The class also takes live runs, verified by diag on
+  local-main 2026-11-30T17:38Z: l07era's first era run
+  lost its run dir mid-run (re-drive fired, verified alive
+  at 455,375 hits); nu11t5's second hits re-fire
+  (…T152136Z) evidencing to 17:18Z with its run dir absent
+  at 17:38Z; the t08 (…T130931Z) and c25l (…T135834Z) hits
+  re-fires' run dirs likewise absent, their records
+  orphaned reading running (terminalization reported to
+  the runner seat). The three lost re-fire payloads queue
+  in age order behind nu11t7 — t08 hits third fire, nu11t5
+  hits third fire, c25l hits second fire — each exporting
+  in its completion movement. The stop discharges when all
+  seven tranches stand landed.
 - stop: run_failed_cured | since 2026-11-30T04:50Z | ref
   derivative-efts-counts-ndx-20261130T041758Z — the counts
   phase completed in full (counts.json written, all 45
