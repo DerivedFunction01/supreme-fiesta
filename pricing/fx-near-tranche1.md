@@ -62,6 +62,25 @@ the cell cannot be priced here either way; the EXITED × fx
 draw cell remains the instrument for that stratum, and these
 forms are reported as zero-yield on this basis, not rejected.
 
+## Mechanism note (lane 02, on receipt)
+
+Five of the eight survivors carry a bigram side (currency
+exchange, foreign currency, exchange rates, cash flow, net
+investment as consecutive-token operands). In EFTS a two-token
+NEAR operand can only be written as a quoted phrase, and
+quoted-operand NEAR counts zero by construction (lane 02's
+NEAR counts report: 118 battery leaves stand unmeasured on
+exactly this). The survivors therefore split by form: the two
+bare-token survivors — dollar NEAR(15) forwards and dollar
+NEAR(15) swaps — are countable at lane 02's seat as written,
+on the next counts slot; the six bigram-sided survivors
+(exchange rates NEAR(10) swaps included) fire at population
+scale only on the leaf build's cascade re-expression (the
+phrase as an AND leg, the NEAR over bare tokens), the build
+staged at lane 13. The prices above are body-basis
+measurements and stand as such; the form distinction governs
+the counting route, not the prices.
+
 ## Yield and staging
 
 13 candidates counted and run; 8 survive with priced signal
