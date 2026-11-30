@@ -273,3 +273,41 @@ owner item.
   runner seat measuring under the owner's direction) is a
   pacing constraint named in checkpoints as a fact, not a
   wait.
+
+## Checkpoint 6 — 2026-11-30 ~13:55 EST
+
+- Batch 2 state security (owner order via coordinator):
+  results-d12.jsonl copied to local-main, run
+  derivative-batch2-state-copy-20261130T184047Z, 13,592
+  lines, sha256 01a74b4b7ddda0a6db5bfa66e40edb8252528d365637de11fa1d17688f6ac6bc
+  matching the VM-side source. Phase-2 buffer
+  (scratch/stream/phase2/buffer/, lane 13's buffer of
+  record) copied, run
+  derivative-batch2-buffer-copy-20261130T184936Z, 700
+  files, manifest sha256
+  5cf7aaa1ecb1e7bf7f2a1cfc63939c56b064166a21fc179f9b9356e54d12d3a0
+  matching. Direct uploads dropped twice mid-part; the
+  buffer rode branch-on-origin (transport branch deleted
+  after verification).
+- Batch 2 resume: derivative-stream-batch2 fired in the
+  ordinary form, run derivative-stream-batch2-20261130T185441Z
+  running on local-main. Its first dispatch refused on a
+  runner defect: sealed jobs' manifest uploads were staged
+  from plaintext paths, never from their sealed blobs.
+  Runner seat cured the class (supreme-octo-robot main
+  c9809ea4) and proved staging against the batch2, t08 and
+  nu11t5 manifests.
+- EFTS re-fire queue moving on local-main: nu11t7
+  (T185230Z), t08 third fire (T185508Z), nu11t5 third fire
+  launching in age order behind it. Counts re-drives on
+  coral-lantern-57: eqnt-c (T183155Z), termnt-c (T183612Z,
+  termnt2's 84-leaf set); shared output names on the
+  session flagged by the runner at launch — attribution
+  verified at finalize, serial re-drive if contended.
+- templates2r: fire 5 assembled the processed store with
+  sha matching the branch manifest pin (081e6b04…, 1,000
+  cases) and failed on the fixture leg's form; the
+  pre-2001 parts assemble directly into the fixture
+  sqlite (branch MANIFEST.md). Fire 6
+  (derivative-l07-templates2r-20261130T185129Z) running
+  with the corrected assembly.
