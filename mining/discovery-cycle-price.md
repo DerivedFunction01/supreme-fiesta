@@ -74,22 +74,70 @@ leaves: they stage only where a rule reduces to a single new term
 against the counted battery; the rest are reported as rule
 candidates in the cycle report, not forced into leaf shape.
 
-(4) **Counts handoff to lane 02** in their standing form
-_(form and per-leaf cost: lane 02's reply, incorporated on
-receipt)_. Expected staged volume per cycle at current supply:
-first cycle ≈ 89 leaf-shaped survivors (69 ranking terms + 20 PMI
-pairs) plus their mechanical NEAR variants (≈ ×3 widths on the
-subset carrying class anchors); steady-state cycles ≈ the
-increment the gold growth supports — small (register growth
-between passes 1 and 2 moved no headline price).
+(4) **Counts handoff to lane 02 — the form as received (lane 02,
+2026-11-29).** A counts request is a committed pair: a leaves
+file in the battery's leaves.json schema — a JSON list of
+{id, class, kind, query, source, role}, the id namespaced to
+this family, kind cascade/phrase/near, **query the EFTS query
+string itself**, source the (d) provenance string naming the
+deriving pass, role "evidence" — plus a short spec note (a .md
+stating the construction rules, any relaxation from the leaves'
+intent, and the counting order; the job counts in the file's
+leaf order). Naming the committed pair to lane 02 is the whole
+request. One hard constraint from the counts mechanism rides
+the construction: **NEAR only over bare tokens** — a quoted
+phrase as a NEAR operand returns empty by construction, so
+staged NEAR variants are built over bare tokens with widths
+stated in the query (NEAR(n)), quoted phrases ride as
+standalone legs or under AND, and cascades parenthesize as
+("phrase" AND (tok NEAR(n) tok)). Lane 02 stages the counts job
+on local-main over the standing grid (10-K / 10-Q / EX-13 ×
+2001–2025, recursive splitting on overflow), collects to
+scratch/efts-counts/counts-<tag>.json and merges into the
+master harvest/efts-counts.json under this family's ids and
+source string. **Cost is batch-shaped, not per-leaf:** one
+tranche per cycle's survivor set, ~30–60 minutes of local-main
+wall per 40–50-leaf batch, scaling with the survivors'
+populations (phrase/AND legs on rare terms at the ~0.6 min/leaf
+end; broad bare-token NEAR legs at ~1.6 min/leaf), the
+collect-and-merge movement at lane 02's seat. Expected staged
+volume per cycle at current supply: first cycle ≈ 89
+leaf-shaped survivors (69 ranking terms + 20 PMI pairs) plus
+their mechanical NEAR variants (≈ ×3 widths on the subset
+carrying class anchors — bare-token forms only, per the
+constraint above); steady-state cycles ≈ the increment the
+gold growth supports — small (register growth between passes 1
+and 2 moved no headline price). A first cycle's NEAR-variant
+set plausibly runs to two count batches; steady-state cycles
+to one short batch.
 
-(5) **Adoption handoff to lane 13.** Counted survivors are priced
-against gold per (term × class × era) under the standing promotion
-rule and handed over as adoption candidates in lane 13's form
-_(interface: lane 13's reply, incorporated on receipt)_. The cycle
+(5) **Adoption handoff to lane 13 — the interface as received
+(lane 13, 2026-11-29).** It is the promotion packet extended by
+the equivalence objective's fields, not a new shape. A staged
+candidate carries: (1) the term/leaf identity and the set it
+would join; (2) class and era scope — adoption grain era ×
+class, never pooled; (3) its direction (recall-side or
+precision-side) and both numbers for that direction per era ×
+class; (4) the gold basis the numbers were measured on — the
+counts reference plus the gold population named (census state /
+keys), so the price is reproducible from the register; (5)
+specimen pointers — the adjudicated gold keys the price rests
+on, including the FP specimens on the precision side; (6) the
+provenance marker for the producing run/instrument, in (d)
+form. **Queue shape:** candidates land as a file in this repo —
+the cycle's candidate file, `mining/discovery-candidates.jsonl`,
+one JSON object per candidate carrying the six fields — and
+accumulate at lane 13's seat by citation; chat prose is not a
+queue. **No specimen floor binds staging:** a candidate stages
+with its two numbers computable on a named gold population,
+however small, the basis named so the thinness is visible in
+the price; the §4 floor binds adoption ranking only — on lane
+13's per-cell floor declaration the accumulated candidates for
+that cell rank by J and price for adoption; below floor they
+accumulate unranked, exactly as §1(3) carries them. The cycle
 ends at the handoff: adoption stays the register's act, gold
-adjudication stays reads, nothing in the cycle writes the battery
-or the register.
+adjudication stays reads, nothing in the cycle writes the
+battery or the register.
 
 ## §2 — Build cost
 
@@ -113,7 +161,11 @@ for the gold legs. Post-2001 era cells price off the shard matrix
 (hit legs 71.9 s at the current shard population; era-leg leaf
 pricing measured 59 s for two eras × five classes). **Per-cycle
 total ≈ 12–15 minutes of one local venue**, plus lane 02's counts
-cost for the staged set _(on receipt)_. No Colab, no EFTS fetch at
+cost for the staged set: one tranche batch per cycle on
+local-main at ~30–60 minutes wall per 40–50 leaves (first cycle
+plausibly two batches with the NEAR variants; steady state one
+short batch), running concurrently with this seat's next cycle
+rather than serially after it. No Colab, no EFTS fetch at
 this seat: generation reads held bodies and the resident shards.
 
 ## §4 — Yield per era at current supply, stated honestly
