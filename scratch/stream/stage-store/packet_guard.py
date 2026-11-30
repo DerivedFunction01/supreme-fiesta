@@ -13,6 +13,12 @@ FORM_MARK = re.compile(r'FORM\s+10-K|SECURITIES AND EXCHANGE COMMISSION|For the 
 PARTII_MARK = re.compile(r'^\s*ITEM\s+(7A|7|8)\b|^\s*Item\s+(7A|7|8)[\.:]\s+[A-Z]|ITEM\s+(7A|7|8)\.\s+(MANAGEMENT|QUANTITATIVE|FINANCIAL STATEMENTS)', re.I | re.M)
 STMT_MARK = re.compile(r'CONSOLIDATED (BALANCE SHEETS|STATEMENTS)|NOTES TO[^\n]{0,40}FINANCIAL STATEMENTS|STATEMENTS OF (OPERATIONS|INCOME|EARNINGS)', re.I)
 INDEX_CTX = re.compile(r'Exhibit|filed as part|See Note|Original (Filing|Report)|incorporated by reference', re.I)
+# Contents-listing exclusion (priced at lane 02, identity-signals supplement 2,
+# 2026-11-29): a statements-surface match on a contents-listing line — the
+# filing's own statements index ("Consolidated Balance Sheets as of ... F-3",
+# numbered contents entries) — is index text, not statements surface. Lane
+# 02's form let 3 of 9 shells pass on exactly these lines.
+CONTENTS_LINE = re.compile(r'(F-\d+|\bpage\s+\d+|\.{3,}\s*\d+)\s*$|^\s*\d+\.\d+\s+[A-Z]', re.I)
 SOLELY_MARK = re.compile(r'filed solely|solely to|being filed solely', re.I)
 # Delegating-primary leg MEASURED AND NOT BUILT (2026-11-29, lane 07's three
 # specimens 1000230_2004 / 1004980_2003 / 1061069_2008): every body-text form
@@ -47,6 +53,9 @@ def check(cik, fy, accession, body):
     has_partii = bool(PARTII_MARK.search(body))
     stmt_content = False
     for m in STMT_MARK.finditer(body):
+        line = body[body.rfind('\n', 0, m.start())+1:body.find('\n', m.end())]
+        if CONTENTS_LINE.search(line):
+            continue
         if not INDEX_CTX.search(body[max(0, m.start()-120):m.start()+120]):
             stmt_content = True; break
     has_items, has_stmts = has_partii, stmt_content
