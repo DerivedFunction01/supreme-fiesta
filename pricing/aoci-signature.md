@@ -488,6 +488,74 @@ evidentiary for nothing at fire level. Either outcome closes the
 cell; neither touches the kept verdict, whose basis the third
 fire restated exactly.
 
+## Extraction iteration 3 — lane 08's delivery
+
+Delivered in `pricing/aoci_table_score.py`; three location forms,
+each consulted only where the earlier forms left A1 unread, so no
+readable cell's provenance moves. The forms were designed against
+the four cells' actual disclosures, which split three ways:
+
+1. **Joined-header effects table** (Arbor's form). Arbor's filing
+   carries a complete FAS 161 effects table iteration 2 could not
+   anchor: its lead-in reads "presents the effect of the Company's
+   derivative financial instruments" (words between "effect of"
+   and "derivative") and its header phrases split across lines
+   ("Amount of Gain or / (Loss) Recognized / in Other /
+   Comprehensive Loss"). The pass reads the header groups from the
+   joined header window in completion order — duplicated groups
+   preserved (Arbor carries two reclassification columns) — and
+   the year cycle past the blank lines the linearized form leaves
+   between year tokens. Two supporting fixes ride with it: the
+   buffer clears on any group completion (a repeated group must
+   re-accumulate its full phrase), and row segmentation merges a
+   wrapped label fragment into its row (a fragment with no cells
+   yet continues the label; a Balance-at line always starts its
+   own row; no merge into a caption-length label).
+2. **Layout R — the AOCI components table** (Intuit's form).
+   Component columns crossed with movement rows; year sections
+   delimited by Balance-at rows, the anchor section closing at the
+   Balance row dated in the anchor year. The derivatives column is
+   named by the header stack's final run; the class attribution
+   reads the caption prose only (the stack names the other
+   component columns — a Foreign Currency Translation column is
+   not an fx hedge class). A1/A2 read from the column's
+   reclassification/amortisation and recognition rows.
+3. **Layout P — the prose-carried legs** (Santander's form). Both
+   movements stated as sentences in the derivatives note, each
+   bound to the anchor period in its own sentence ("…was $289.2
+   million for the twelve-month period ended December 31, 2010";
+   "…reclassified into earnings resulted in increases of $246.7
+   million to interest expense for the twelve-month period ended
+   December 31, 2010"). Consulted only where the filing's
+   hedge-programme classes name no class but the target's. A
+   line-length guard rides with it: Layout C's row scan now skips
+   document-length lines, which are unlinearized text, never CI
+   rows.
+
+**Home Depot fx is the fourth cell, and it closes differently:**
+the filing states no separated movements in any form — its
+comprehensive-income statement carries only the net cash-flow-
+hedges line, and no recognized/reclassified amounts stand anywhere
+in the body (verified by enumeration at this seat: zero
+recognized-in-OCI lines, reclassification only in the
+conform-presentation boilerplate). The cell stays unreadable —
+by disclosure, not by location failure — and no extraction
+iteration can read legs the filing does not state.
+
+Lane 08's local pre-check (drafting check only, over the packets
+and the store body; the fire is the price): the six readable cells
+repeat their fire reads exactly (Darling ir fires with A4; Darling
+cp, SPX ir/fx/cp, EXLService fx dark for their stated reasons);
+Arbor ir reads from its effects table — A1 true ($(27,163)
+reclassified), A2 false ($6,465 recognized) — dark, readable;
+Santander ir reads by Layout P — A1 true, A2 false — dark,
+readable; **Intuit ir reads by Layout R — A1 true (amortisation
+$(42)K), A2 true (the unrealized row's derivative cell dashed),
+A3 true — the signature fires**, which under the price named in
+advance is lane 10's boundary_fires verdict, carried as its own
+class. The fourth fire prices all of it on the venue in the
+standing form.
+
 **Lane 09's phrase-side statement, third fire** (run
 `deriv-aoci-phrase-20261130T030212Z`, local-hp, exit 0, same
 substrate and staging, the three added bodies staged in the same
