@@ -57,7 +57,7 @@ for lane, fit in fits.items():
         got.append(name); taken.add(k)
     issued[lane] = got
 prev = json.load(open(ROOT/'scratch/stream/stage-store/first-fill-manifest.json')) if (ROOT/'scratch/stream/stage-store/first-fill-manifest.json').exists() else {}
-prev['restock5'] = issued; prev['restock1_skipped_amendments'] = skipped_amend
+prev['restock6'] = issued; prev['restock1_skipped_amendments'] = skipped_amend
 prev['guard_blocked'] = guard_blocked
 json.dump(prev, open(ROOT/'scratch/stream/stage-store/first-fill-manifest.json', 'w'), indent=1)
 for lane, got in issued.items(): print(lane, len(got))
