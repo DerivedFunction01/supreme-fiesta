@@ -52,6 +52,30 @@ population is form (3)'s specimen set, deposited at lane 13 as
 the plan routes it; the last-only population remains the slot
 rule's ACTIVE-side control.
 
+## Addendum — "respectively" is an anchor as well (owner, 2026-11-30)
+
+The comparative template carries a second, trailing anchor:
+`respectively`, standing immediately after the year list, is the
+token that binds the value list to the years in order. The list is
+therefore bracketed — the value context before it, `respectively`
+after the years — and the slot reads from the trailing side too:
+the last value sits a year-list span (~8–10 tokens: "at December
+31, {year} and {year}, respectively") from the anchor, and the
+first value sits that span plus the value-list span (~20) away.
+Five leaves join the tranche on the same terms:
+
+```python
+("gen.nu_nil_respectively_last", "gen", "near", "nil NEAR(10) respectively", "lane11-near-t3", "evidence"),
+("gen.nu_zero_respectively_last", "gen", "near", "zero NEAR(10) respectively", "lane11-near-t3", "evidence"),
+("gen.nu_nil_respectively_first", "gen", "near", "nil NEAR(20) respectively", "lane11-near-t3", "evidence"),
+("gen.nu_zero_respectively_first", "gen", "near", "zero NEAR(20) respectively", "lane11-near-t3", "evidence"),
+("gen.nu_respectively_notional", "gen", "near", "respectively NEAR(15) notional", "lane11-near-t3", "evidence"),
+```
+
+The last leaf is the comparative population's own anchor pair —
+the population the slot widths then split. Tranche total: 13
+leaves.
+
 ## Yield
 
 Reported per tranche as lane 02's two-condition return lands
