@@ -134,17 +134,34 @@ def main():
     ap.add_argument("--db-pre", required=True)
     ap.add_argument("--leaves-py", required=True)
     ap.add_argument("--out-json", required=True)
+    ap.add_argument("--normalize-years", action="store_true",
+                    help="price the phrase space over year-normalized "
+                         "token streams (owner rule 2026-11-29); the "
+                         "default run is the literal form, and a leg "
+                         "re-priced on normalized tokens reports both")
+    ap.add_argument("--normalize-amounts", action="store_true",
+                    help="additionally normalize non-zero amounts "
+                         "(implies year normalization; zero stays 0)")
     args = ap.parse_args()
 
     t0 = time.time()
     units, _ = bp.load_units(args.knowns, args.db_pre,
-                             keep_toks=True, intern=True)
+                             keep_toks=True, intern=True,
+                             normalize_years=args.normalize_years,
+                             normalize_amounts=args.normalize_amounts)
     battery = km.load_battery_phrases(args.leaves_py)
     bases = bp.make_bases(units)
     out = {"form": "coverage census: held-out excess-precision "
                    "mass over the ranking leg's window n-gram "
                    "space, split by the leg's own battery test; "
                    "residual = outside survivors at the standing bar",
+           "tokenization": ("year+amount-normalized (years in "
+                            "[fy-15, fy+20] -> yr0000; non-zero "
+                            "amounts -> amt0000; zero stays 0)"
+                            if args.normalize_amounts else
+                            "year-normalized (reference window "
+                            "[fy-15, fy+20] -> yr0000)"
+                            if args.normalize_years else "literal"),
            "battery_phrases": len(battery), "bases": {}}
     for name, basis in bases.items():
         out["bases"][name] = basis_census(name, basis, battery)

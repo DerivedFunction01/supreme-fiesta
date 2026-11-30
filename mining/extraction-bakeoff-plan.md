@@ -371,6 +371,70 @@ lands):
   the programme's own §4 discipline; no acct-cik counterpart
   claimed.
 
+## Optimization form for n-gram / NEAR mining (owner, 2026-11-29) — the build checked against it
+
+The object of the mining is the gap: phrases between anchor words
+inside fired NEAR windows. The form, and this build's standing
+against each point, with departures named and priced:
+
+1. **Bounded space.** Candidates enumerate only inside fired
+   spans/windows between battery anchor pairs, gap length bounded
+   by the window in force; corpus-wide n-gram enumeration never
+   runs. *Departure, priced:* the legs enumerate over anchor
+   windows (±40 tokens around subject/instrument positions,
+   merged), not over fired-NEAR-span interiors only. The space is
+   bounded and anchor-tied, never corpus-wide, but it is wider
+   than the gap: window text outside any NEAR span enters the
+   candidate space, which is part of where the coverage census's
+   prose mass comes from. Risk side: weakness (dilution) and
+   cost. Narrowing the enumeration to NEAR-span interiors is a
+   mining-leg change priced as its own pass when the cascade
+   portion begins; the census's window form stands as the
+   coverage measurement of record.
+2. **One tokenization over normalized tokens, indexed once.**
+   The token-to-positions index and token interning are built
+   (proof-carrying, point 6); the year/amount normalization is
+   built in the same tokenization path and its phrase-space
+   pricing is in flight (coverage census, three forms). Until
+   the normalized forms land, the legs run on the literal stream
+   — *departure in transition, priced by the census delta*:
+   without normalization, date/amount variants fragment support
+   below floors. Risk side: weakness.
+3. **Suffix-structure counting; support-threshold emission,
+   longest-first, subsumed phrases pruned.** *Departure, priced:*
+   the legs materialize n-grams (build_matrix counts 1–3-grams
+   into a 6,000 vocab cap ordered by document frequency; PMI
+   counts token pairs). No suffix-automaton counting, and no
+   subsumption pruning — nested phrases ('foreign currency',
+   'foreign currency exchange') are counted and can co-survive,
+   inflating the emitted set; the vocab cap can in principle cut
+   a discriminating long phrase below the cap line. Risk side:
+   cost (materialization) and weakness (cap truncation). The
+   suffix account priced battery-phrase suffix extensions; a
+   suffix-structure counter is a named build, not a claim.
+4. **Crossed-viable pruning before materializing; one
+   Aho-Corasick pass back over spans.** Conformant: built in the
+   shared mine path (crossed_viable + PhraseMatcher), with
+   randomized equivalence shown locally; its four-variant venue
+   proof is the standing blocked item (execution-risk stop,
+   owner's go-ahead outstanding).
+5. **Score cheap, price dear.** Conformant in the legs: cheap
+   scores over the full candidate set (four ranking methods,
+   PMI/support), held-out survival pricing only on the ranked
+   head, emission gates between stages. *Named exception:* the
+   coverage census prices the full vocabulary — a measurement
+   instrument, priced as such (106 s wall for the full price),
+   not a standing leg form.
+6. **Every speed change result-preserving and proof-carrying.**
+   Conformant: the optimization proof settled (the 61 diffs
+   adjudicated as hash-order tie instability, equal under
+   PYTHONHASHSEED=0); the interning proof is IDENTICAL after two
+   diagnosed tie-order cures, the PMI tie-order divergence being
+   the standing example of the failure this point guards.
+7. **Per era × class, never pooled.** Conformant: bases are
+   era × class by construction in every leg; pooled figures
+   appear only as descriptive corpus context, named as such.
+
 ## Standing constraints
 
 Venue execution throughout (SPEC §7); decision models only at the
