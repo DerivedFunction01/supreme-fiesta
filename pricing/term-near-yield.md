@@ -173,6 +173,28 @@ seat's staged candidates:
   register lane 02 publishes reads the queries from the leaves
   themselves.
 
+## Phrase-first rule applied (owner, 2026-11-30): no re-expression
+
+Phrase form first; NEAR is the list fallback — a NEAR leaf whose
+construction is contiguous in its specimens re-expresses as an
+exact phrase leaf. Measured at this seat over the span assembly
+(`pricing/term_contiguity.py`, data
+`pricing/term-contiguity-data.json`): for each anchor ×
+closure-form pair, over the anchor class's span texts in the 103
+gold filings, adjacent occurrences (anchor immediately beside
+the form token, either order) against all spans carrying both
+tokens. **Every pair with a real population is
+interruption-dominant**: adjacent share ≤ 0.083 (fx expire 4/48
+the highest; ir terminat 6/119, ir matur 2/207, ir settl 4/116,
+cp pairs 0 across 24–46 spans each). The termination
+construction in specimens is grammatically interrupted —
+auxiliaries, articles, objects and instrument lists intervene
+between instrument and closure event — which is the rule's named
+fallback case: NEAR stands, its width pricing the interruption.
+The single adjacent-dominant pair (ir unwind, 1 of 1) is
+specimen-scale and founds nothing. **No leaf of this seat's is
+re-expressed; all NEAR forms stand as authored.**
+
 ## Tranche 2 (pricing/term-near-tranche2.md) — counts pending
 
 Staged at lane 02 as derivative-efts-counts-termnt2; fires on the
