@@ -132,17 +132,35 @@ difference is named, not averaged.
   pre-2001 genuine bodies all fire G_a.)
 - **The statements-surface leg (G_b) is a content leg, not an
   identity leg**: it fires on 10-Q 29/29, exhibits 9/9, the
-  8-K, and **3 of the 9 shells** (1309402, 811830, 96869 —
-  shells carrying statements-surface text outside
-  reference-language contexts in my text form). In the guard's
-  OR combination, G_item therefore fires on 3 shells in my
-  form against 0 in its packet form; the difference localizes
-  to the ±120-char context test under different text forms and
-  is recorded as a text-form sensitivity — both measurements
-  stand in their forms. For identity pricing, G_b carries no
-  weight; for the guard's office (packet content sufficiency)
-  it is the leg that sees statement content wherever it
-  stands, which is a different question.
+  8-K, and **3 of the 9 shells** (1309402, 811830, 96869).
+  Priced as the shell leg's first variant in the guard's exact
+  combination form — heading leg ∨ statements leg, with the
+  context list in its full form (Exhibit / filed as part /
+  See Note / Original Filing / Original Report / incorporated
+  by reference; run derivative-shell-price-20261130T035807Z) —
+  the combination fires on **274/274 genuine** bodies and
+  refuses **6 of 9 shells** in my text form, against 9 of 9 in
+  the guard's packet form. The added context words change
+  nothing (identical fires), and the leakage's mechanism is
+  localized, not a generic text-form sensitivity: the three
+  shells' clean-context statements matches are
+  **financial-statements contents-listing lines** — "Consolidated
+  Balance Sheets as of December 31, 2010 and 2009 F-3",
+  numbered contents entries ("1.2 Consolidated Balance
+  Sheets – December 31, 2012 and 2011"), bulleted contents
+  lists (diagnostic run derivative-ix-probe-20261130T0359Z;
+  4–5 clean matches per shell). These lines are the filing's
+  own statements index, standing outside every context the
+  exclusion list names — the list covers exhibit-index and
+  reference language, not contents-listing language — so in
+  my text form they pass the context test, while in the
+  guard's packet form the same lines evidently sit within
+  reach of excluded context or a different contents zone.
+  Both measurements stand in their forms, with the delta
+  carried by this named class. For identity pricing, G_b
+  carries no weight; for the guard's office (packet content
+  sufficiency) it is the leg that sees statement content
+  wherever it stands, which is a different question.
 - **The partial-part form catches most of what G_b lets
   through**: Part III/IV headings with Part II absent fires on
   7 of 9 shells, including two of the three G_b shells. The
