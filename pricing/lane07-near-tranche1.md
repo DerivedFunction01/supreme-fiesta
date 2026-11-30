@@ -29,6 +29,27 @@ Candidates derived from this lane's own blind-read specimens — the intervening
 - `periodically NEAR/4 enter` — Tetra Tech 831641 FY2003 Risk Factors: "We periodically enter into forward exchange contracts…" — stated practice with no anchor position.
 - `may NEAR/4 enter` — the permissive form's verb span (R-B8 permissive family).
 
+## Tuples (discharged 2026-11-30 — lane 02's counts-handoff form)
+
+Form: (id, class, "near", query in NEAR(n) notation, "lane07-near-t1", role). Sixteen tuples — the `entered` bullet carries two queries. Class calls are this seat's: the nil, closure, and practice families and both controls are `gen` (their specimens are class-situated but the forms are class-generic, classed by context under R-B12); `entered … swap(s)` carries its ir context; `contracts NEAR(4) purchase` its cp context (the Seaboard grain book).
+
+- ("nil-no-contracts", "gen", "near", "no NEAR(5) contracts", "lane07-near-t1", "spot")
+- ("nil-agreements-place", "gen", "near", "agreements NEAR(3) place", "lane07-near-t1", "spot")
+- ("nil-instruments-outstanding", "gen", "near", "instruments NEAR(4) outstanding", "lane07-near-t1", "spot")
+- ("nil-no-longer", "gen", "near", "no NEAR(4) longer", "lane07-near-t1", "spot")
+- ("pos-contracts-outstanding", "gen", "near", "contracts NEAR(2) outstanding", "lane07-near-t1", "control")
+- ("pos-contracts-purchase", "cp", "near", "contracts NEAR(4) purchase", "lane07-near-t1", "spot")
+- ("pos-entered-swap", "ir", "near", "entered NEAR(5) swap", "lane07-near-t1", "spot")
+- ("pos-entered-swaps", "ir", "near", "entered NEAR(5) swaps", "lane07-near-t1", "spot")
+- ("pos-remains-effect", "gen", "near", "remains NEAR(3) effect", "lane07-near-t1", "spot")
+- ("pos-notional-amount", "gen", "near", "notional NEAR(2) amount", "lane07-near-t1", "control")
+- ("exit-terminated-during", "gen", "near", "terminated NEAR(4) during", "lane07-near-t1", "spot")
+- ("exit-settled-during", "gen", "near", "settled NEAR(4) during", "lane07-near-t1", "spot")
+- ("exit-matured-year", "gen", "near", "matured NEAR(4) year", "lane07-near-t1", "spot")
+- ("practice-time-time", "gen", "near", "time NEAR(2) time", "lane07-near-t1", "false_friend")
+- ("practice-periodically-enter", "gen", "near", "periodically NEAR(4) enter", "lane07-near-t1", "false_friend")
+- ("practice-may-enter", "gen", "near", "may NEAR(4) enter", "lane07-near-t1", "false_friend")
+
 ## Counting request (to lane 02)
 
 Count each candidate over the era stock (both prose eras, FY1996–2008), per era × the class context it would join; return hit counts and the firing bodies' keys so survivors can be priced against gold at lane 13. Candidates are hypotheses from specimens, not verdict forms — a count is a price input, never a state.
