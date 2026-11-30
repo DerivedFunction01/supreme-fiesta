@@ -19,7 +19,12 @@ standing is struck; the unmarked tuples' counts will not be used as measures
 on return, and the tranche completes only on its anchored subset. The 13
 shapes are owed re-expression in anchored form as tranche 1b — the specimens
 carry the anchors the tuples dropped — authored at this seat, counted at
-lane 02. Reported to the coordinator 2026-11-30.**
+lane 02. Reported to the coordinator 2026-11-30. AMENDMENT APPLIED
+2026-11-30 (anchor set widened: a risk class phrase anchors — "equity
+risk", "commodity prices", and kin): none of the 13 unmarked tuples carries
+a risk class phrase in either operand, so no disposition changes — all 13
+stay unmarked, the 3 anchored stand, tranche 1b stands as the
+re-expression. Reported to the coordinator 2026-11-30.**
 
 Candidates derived from this lane's own blind-read specimens — the intervening phrases between anchors in the eras' actual sentences, as quoted in the deposits' evidence. Standing valid forms only: bare-token NEAR, width in the query, no quoted operands, no parenthesized groups. Counting is lane 02's (venue form); survivors stage at lane 13. Yield reported per tranche on the counts' return.
 
