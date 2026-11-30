@@ -13,7 +13,26 @@ the 643 is already held** — 1007019 FY2012 stands in the
 missing list under an empty accession; the store carries
 its original 10-K under accession 0001354488-13-000337
 and the key stands read in the register. Coverage counts
-it held from here: **247 of 889**, missing 642. Corpus: 12.3M tokens, vocabulary 50,328,
+it held from here: **247 of 889**, missing 642.
+
+**Re-price on the corpus-completion tranche's landing
+(lane 13 → lane 02, closed 2026-11-30): coverage 884 of
+889.** The 642 fired rows carried 637 distinct (cik, fy)
+keys — 5 rows were repeat keys — and all 637 stand held,
+sha-verified at lane 02. The 5 keys still missing are the
+duplicate-row keys' other side: each such key carries two
+accessions in the register, a read side (held) and an
+UNRESOLVED side (the same-year amendment/other filing),
+and the UNRESOLVED side's body is the one not held:
+712534 FY2010 acc 000071253412000056 (read side
+-11-000012); 940944 FY2001 acc 0000940944-01-500072 (the
+dashed written form of the read accession
+000094094401500072 — one accession in two forms, standing
+missing as an accession-keyed row); 49196 FY2005 acc
+000095015206001400 (read side -35-06-001652); 1051627
+FY2007 acc 000110465908034786 (read side -47-08-002766);
+1327978 FY2007 acc 000110465908057994 (read side
+-47-08-003564). Corpus: 12.3M tokens, vocabulary 50,328,
 sha256 e7b7cf1e…; tokenization is the normalized +
 light-inflection form of record.
 
