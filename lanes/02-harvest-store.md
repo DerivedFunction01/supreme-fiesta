@@ -1,6 +1,6 @@
 # Lane 02-harvest-store — Harvest and store
 
-Goal: Unfiltered EFTS hit store, cap-partitioned, document-set aware (EX-13 partition).
+Goal: Unfiltered EFTS hit store, cap-partitioned, document-set aware (exhibit partition — EX-13 is an exhibit/document type, never a form; the form dimension carries the filing's form).
 
 Owns all raw-filing capture end-to-end (thread-bound, owner ruling 2026-11-28): the post-2001 EFTS harvest and the pre-2001 fixture acquisition are this lane's tasks, executed via venue routes — never detached venue jobs, and never any SEC fetch or compute from the agent VM under any route.
 
@@ -98,8 +98,11 @@ once during this cure).
 
 Exhibit detection on EFTS is a phrase-set problem: a single phrase
 establishes that exhibit text exists (the one-run check,
-derivative-efts-exhibit-check-20261130T031035Z — no hit under
-forms=EX-13 for an exhibit-only phrase), but identifying the
+derivative-efts-exhibit-check-20261130T031035Z — the run queried
+the form dimension with an exhibit type, forms=EX-13, which is a
+null by construction: EX-13 is a document type, EFTS's file_type
+dimension, not a form; the exhibit document itself is returned
+under its filing's form, 10-K, tagged file_type EX-13), but identifying the
 derivative-bearing exhibit among a filing's exhibit set is a
 discrimination problem over a phrase battery. When this work is
 taken up, it prices as a phrase battery per exhibit purpose —
