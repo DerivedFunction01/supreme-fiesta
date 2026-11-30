@@ -238,3 +238,20 @@ not instrument families and take no class.
   the underlying's class) are battery-side acts with no stage divergence named in the
   sources: the crypto probe's certified cells already stand under cp, and index spans
   carry their underlying in the retrieved context.
+
+## Addendum — slot-class divergences in the generator's configs (lane 03, 304d780)
+
+Named from `mining/slot-class-divergences.md` against the census's verdicted classes:
+(1) **Cross-currency interest-rate swaps** are generated in BOTH the ir slot (ir_regex
+line 80, core term) and the fx slot (fx_regex line 30); by underlying risk they are fx,
+and the counted battery already classes currency forms fx throughout (20 leaves) — the
+owner's instance, confirmed in the generator's own configs. The ir slot's copy is a
+divergence of record, not a class. (2) **Basis swaps** sit in the ir slot, but
+cross-currency basis is fx — the unqualified form over-claims; the single-currency form
+stands ir. (3) **Total return swaps** sit in the eq slot (eq.total_return_swap),
+underlying-open: credit TRS is cr, commodity TRS is cp — the census's leaf-level reclass
+applies. Aligned cases checked and named as NOT divergences: single-currency forms in ir
+stand; eq's commodity/energy/gold literals are lookbehind restrictions excluding cp
+indices from EQ_INDICES, not claims. Lane 03's growth sets assert no slot classes (gen
+throughout, the generator-pool open-underlying compounds included); the discovery cycle's
+seed inventory takes this census's verdicted classes.
