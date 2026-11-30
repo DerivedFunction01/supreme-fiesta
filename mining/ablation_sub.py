@@ -65,6 +65,51 @@ import kmeans_extract as km  # noqa: E402
 import mine_pre2001 as mp  # noqa: E402
 
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+WORD_RE = re.compile(r"[a-z0-9]+")
+
+
+def core_matchers(export_path):
+    """The ablation's definitions of record: lane 09's
+    boil-families-export.json (derived from the priced modules,
+    not transcribed). Core = forms marked core_rung_b (std +
+    policy families, 8 forms — seven regex plus boil_std_near,
+    a token_near form the FORMS registry does not carry);
+    PSLRA from separate_rungs with its declined-candidate
+    status. Returns (match_fns, pslra_fn): each takes a sentence
+    string and returns bool."""
+    d = json.load(open(export_path))
+
+    def regex_fn(pat, flags):
+        rx = re.compile(pat, re.I if "i" in flags else 0)
+        return lambda s: bool(rx.search(s))
+
+    def near_fn(oa, ob, width, flags):
+        ra = re.compile(oa, re.I if "i" in flags else 0)
+        rb = re.compile(ob, re.I if "i" in flags else 0)
+
+        def fn(s):
+            toks = WORD_RE.findall(s.lower())
+            pa = [i for i, t in enumerate(toks) if ra.search(t)]
+            pb = [i for i, t in enumerate(toks) if rb.search(t)]
+            return any(abs(i - j) - 1 < width
+                       for i in pa for j in pb)
+        return fn
+
+    core = []
+    for f in d["forms"]:
+        if f.get("ablation") != "core_rung_b":
+            continue
+        if f["kind"] == "regex":
+            core.append(regex_fn(f["pattern"], f.get("flags", "")))
+        elif f["kind"] == "token_near":
+            core.append(near_fn(f["operand_a"], f["operand_b"],
+                                int(f["width_tokens"]),
+                                f.get("flags", "")))
+    pslra = None
+    for f in d["separate_rungs"]:
+        if f["form"] == "cand_pslra":
+            pslra = regex_fn(f["pattern"], f.get("flags", ""))
+    return core, pslra
 
 
 def load_module(path, name):
@@ -99,17 +144,12 @@ def main():
     ap.add_argument("--knowns", required=True)
     ap.add_argument("--db-pre", required=True)
     ap.add_argument("--leaves-py", required=True)
-    ap.add_argument("--boil-py", required=True)
-    ap.add_argument("--boil2-py", required=True)
+    ap.add_argument("--boil-export", required=True)
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
     t0 = time.time()
-    boil = load_module(args.boil_py, "boil_pass1")
-    boil2 = load_module(args.boil2_py, "boil_pass2")
-    core_pats = [pat for name, (fam, pat) in boil.FORMS.items()
-                 if fam in ("std", "policy")]
-    pslra_pat = boil2.CANDIDATES["cand_pslra"]
+    core_fns, pslra_fn = core_matchers(args.boil_export)
     leaves_mod = load_module(args.leaves_py, "build_leaves")
     operands_by_class = defaultdict(list)
     for row in leaves_mod.L:
@@ -158,10 +198,10 @@ def main():
         if rung == "a":
             return " ".join(sents)
         if rung in ("b", "b-pslra"):
-            pats = core_pats if rung == "b" else [pslra_pat]
+            fns = core_fns if rung == "b" else [pslra_fn]
             kept = [s for li, s in enumerate(sents)
                     if li in sp["firing_local"]
-                    or not any(p.search(s) for p in pats if p)]
+                    or not any(fn(s) for fn in fns if fn)]
             return " ".join(kept)
         raise ValueError(rung)
 
