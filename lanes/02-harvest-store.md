@@ -251,3 +251,25 @@ owner item.
   were never under this flag's output and stand landed,
   sha-verified, on the origin export branches' archive
   extracts.
+- stop: venue_down_dead_with_venue | since 2026-11-30T18:20Z
+  | ref hp-envy outage, owner order via coordinator
+  (f1ce7fbd, 2026-11-30 ~13:20 EST): the host is down until
+  the owner is back at the machine, horizon up to two weeks
+  (~mid-December). Disposition of the two stale-evidence hp
+  records: derivative-efts-counts-eqnt1r-20261130T160840Z
+  (evidence frozen 16:23:08Z) and
+  derivative-efts-counts-termnt2-20261130T160902Z (evidence
+  frozen 16:25:40Z) are DEAD WITH THE VENUE — not carried
+  as running or UNKNOWN-pending-check in any further
+  account; the hp venue-side check is no longer owed, there
+  is no venue to check. This amends eqnt1r's checkpoint-2
+  disposition in boot 78558532's set (acked on the UNKNOWN
+  form; the amendment carries the new disposition). The
+  eqnt and termnt counts work re-drives on local-main or
+  the incoming Colab cpu-highram session in the tranche
+  queue. Placement rule for the horizon: NO new placements
+  to local-hp; MSI is the sole local venue and its disk
+  headroom (~85 GB of settled run output awaiting cleanup,
+  runner seat measuring under the owner's direction) is a
+  pacing constraint named in checkpoints as a fact, not a
+  wait.
