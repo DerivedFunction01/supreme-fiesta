@@ -1,0 +1,85 @@
+# Lane 12 — NEAR tranche 1: generation record (from body-firing results)
+
+Generated under the standing fill (owner via coordinator, 2026-11-30)
+from lane 12's own body-firing measurements (pricing/bodyfiring-
+account.md, run derivative-bodyfiring-lane12-20261130T075924Z). Every
+leaf is NEAR over bare tokens only — no quoted operands, no
+parenthesized groups (the mechanism of harvest/NEAR-COUNTS-REPORT.md:
+quoted-operand NEAR counts zero by construction, so those forms are
+unmeasured, not zero; this tranche carries none). Widths: NEAR20 is
+the priced width for notional/fair-value anchors pre-133, NEAR8 where
+the CP accounts priced it; a width not yet priced for a form is
+undesignated and both widths are counted, per the standing derivation.
+Counts requested in lane 02's standing form (leaf × form × year);
+survivors stage at lane 13 on the counts' return. Yield is reported
+per tranche at this seat.
+
+## Source A — the VaR combination's legs (account finding 2)
+
+The kept spotting form is a sentence-level conjunction (VaR statement
+∧ anchor-dated ∧ book reference); its NEAR translations over bare
+tokens have never been counted.
+
+| leaf | width basis |
+|---|---|
+| value NEAR2 risk | tight pair (the phrase's own tokens) |
+| value NEAR5 risk | tight pair, wider |
+| var NEAR8 notional | undesignated — both widths |
+| var NEAR20 notional | undesignated — both widths |
+| value NEAR20 notional | NEAR20 anchor width |
+| risk NEAR8 notional | undesignated — both widths |
+| risk NEAR20 notional | undesignated — both widths |
+| risk NEAR8 portfolio | undesignated — both widths |
+| risk NEAR20 portfolio | undesignated — both widths |
+| risk NEAR20 positions | NEAR20 anchor width |
+| risk NEAR20 december | anchor leg (year-end month token), NEAR20 |
+
+## Source B — the CREDITDQ object split (account findings 3–4)
+
+The composed reason's surface is counterparty apparatus ∧ quant; the
+apparatus pairs below are its token-level decomposition. The context
+mass is priced (fires on 81–100% of bodies); what the counts measure
+is whether the pairs recover a discriminating sub-mass on the
+population side.
+
+| leaf | width basis |
+|---|---|
+| collateral NEAR8 posted | NEAR8 |
+| collateral NEAR20 posted | undesignated — both widths |
+| collateral NEAR8 pledged | NEAR8 |
+| collateral NEAR8 received | NEAR8 |
+| margin NEAR8 posted | NEAR8 |
+| margin NEAR8 collateral | NEAR8 |
+| netting NEAR8 agreement | NEAR8 |
+| master NEAR8 netting | NEAR8 |
+| isda NEAR8 master | NEAR8 |
+| credit NEAR8 support | NEAR8 (credit support annex pair) |
+| collateral NEAR20 notional | quant leg, NEAR20 anchor width |
+| downgrade NEAR8 collateral | contingent apparatus, NEAR8 |
+| downgrade NEAR8 trigger | contingent apparatus, NEAR8 |
+| ratings NEAR8 trigger | contingent apparatus, NEAR8 |
+
+## Source C — the hypo apparatus's context mass (account finding 1)
+
+The tiers price at zero as discriminators over bodies; their phrase
+forms exist in the battery's world as phrases. These NEAR
+translations test whether the bare-token forms recover the same mass
+or scatter it — the uncounted side of a priced elimination.
+
+| leaf | width basis |
+|---|---|
+| hypothetical NEAR5 derivatives | tier-1 pair, tight |
+| hypothetical NEAR5 positions | tier-1 pair, tight |
+| hypothetical NEAR5 increase | tier-2 pair, tight |
+| hypothetical NEAR5 decrease | tier-2 pair, tight |
+| sensitivity NEAR5 analysis | tier-2 pair, tight |
+| stress NEAR5 testing | tier-2 pair, tight |
+| simulation NEAR8 model | tier-2 pair |
+| statistical NEAR5 measure | tier-2 pair, tight |
+| basis NEAR5 points | tier-2 basis-point pair, tight |
+
+Tranche size: 34 leaves. Disposition on counts: a leaf counting zero
+in valid form is a true zero and closes its pair; a leaf counting
+mass stages at lane 13 as a survivor for specimen pricing against the
+body-firing prices above (the combination legs price jointly, never
+singly, per the combination-pricing rule).
