@@ -7,7 +7,7 @@ same records in, same verdict out. Prints one JSON object:
 stall  = register/knowns.csv unchanged for >= 900 seconds (its mtime age).
 unmet  = the spec's conditions that do not hold, evaluated from records:
   cap          stage-processed firm-years (gold filings union stage-store
-               filings, from the two CSVs) below the 28,000 floor
+               filings, from the two CSVs) below the 4,000 funded target
   floors       era x class cells with ACTIVE positives below 30, counted
                from knowns.csv head states
   verification no verification-cycle marker for the current stage-store
@@ -24,7 +24,7 @@ import csv, hashlib, json, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STALL_SECS = 900
-CAP_FLOOR = 28000
+CAP_FLOOR = 4000
 CELL_FLOOR = 30
 CLASSES = ["ir", "fx", "cp", "cr", "eq"]
 
