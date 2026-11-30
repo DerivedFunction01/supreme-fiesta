@@ -92,6 +92,24 @@ instruments"` (and its OCI variant). basis_adj has no phrase
 family — it stands eliminated at weight in pass 1, and its
 route back is the specimen watch alone.
 
+## Cascade-role classification (SPEC §7, owner rule 2026-11-30)
+
+Cascade leaves anchor for usage and activity; a
+phrase-existence form is a context/population leaf, never a
+cascade leaf. Applied at this seat: the statement-location
+cross (anchored form), the fair-value form, and the
+trading-value forms are usage/activity forms — they require
+an outcome verb in location proximity or an instrument in
+price proximity — and keep role `evidence`. The AOCI phrase
+leaves are phrase-existence forms and carry role `context`;
+in the table set (`pricing/g2-table-leaves.json`) every
+leaf is a caption-existence form and the whole set carries
+role `context` — those leaves stage at lane 13 as
+context/population, not as cascade candidates. Every leaf
+record in both files carries its literal EFTS query
+expression in its `query` field, as the rule's companion
+requires.
+
 ## Yield accounting
 
 Per tranche on the counts' return: leaves counted, nonzero

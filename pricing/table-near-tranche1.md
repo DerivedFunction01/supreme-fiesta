@@ -82,6 +82,18 @@ re-fired as derivative-efts-counts-t08-20261130T130931Z and
 its hit sets land at lane 13's intake on completion, which
 is where survivor staging happens.
 
+## Cascade-role classification (SPEC §7, owner rule 2026-11-30)
+
+The statement-location, table-vocabulary, and
+census-residual families are usage/activity forms (outcome
+verbs in location proximity, notionals, position states)
+and keep role `evidence`. The libor family is a mention
+form — it finds LIBOR-transition language, which rides debt
+as readily as derivatives — and carries role `context`, as
+does the anchored ASR supplement leaf (an arrangement's
+existence, not a position state). Context leaves stage as
+population, never as cascade candidates.
+
 ## What testing means here
 
 Each leaf is counted over the EFTS population by lane 02's
