@@ -144,7 +144,11 @@ def main():
                 reasons.append(
                     f"shell screen: {len(raw)} bytes < floor")
                 continue
-            head = raw[:6000].lower()
+            # markers searched over the first 1MB, not a 6KB
+            # head: full-submission bodies carry the primary
+            # document deep in the file (specimen 37808-20:
+            # markers at offset 813,051 in an 8.8MB submission)
+            head = raw[:1000000].lower()
             if not (b"united states" in head or b"form 10" in head
                     or b"form 20-f" in head
                     or b"securities and exchange" in head):
