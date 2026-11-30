@@ -153,3 +153,16 @@ WRITTEN OFF 1 (c04l …T143758Z, standing from e57cc173).
   (battery 433 leaves; the nd/ndv families stand at provenance
   (a)); lane 02's remaining NEAR act is the counts-first fire over
   that vocabulary behind c22l, hits after the counts report.
+
+## Correction (2026-11-29 ~19:30 EST) — c04l …T143758Z footprint
+
+Item 3's "never launched" is corrected on the runner seat's
+verification read: the run dir on local-hp is NOT absent — it stands
+with a partial harvest (hits.jsonl 11,075,584 B, counts.json 28,287 B,
+leaves.json, run.sh, tmp/), no exit file, and no live process (a /proc
+cwd/fd scan). The record never took a launch stamp (no remote_out, no
+root_pid): the tree died unstamped after producing ~11 MB. The
+disposition is unaffected — written off, the range complete under
+…T193016Z — and the record's terminal text names the partial harvest
+as it stands. The same correction applies to the "never launched"
+line in RECONCILE-e57cc173's c04l row.
