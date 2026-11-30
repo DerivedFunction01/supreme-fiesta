@@ -130,3 +130,29 @@ pair's two tokens constitute a risk class phrase (the nearest,
 credit NEAR8 support, is the credit-support annex, not "credit
 risk"). The unmarked set and the tranche-1r re-issue stand
 unchanged; the widened set governs tranche 2 generation.
+
+## Staging classification (owner rule, SPEC §7: cascade leaves anchor for usage and activity)
+
+A cascade leaf returns the filer's own position/activity
+population; a mention-finding query is a context/population leaf,
+never a cascade leaf, whatever term it carries. Applied to this
+tranche's full leaf set (standing originals + tranche-1r
+successors) ahead of the counts, so staging inherits it:
+
+- **CREDITDQ group (14, incl. collateral NEAR20 notional):**
+  context leaves by construction — they measure the
+  creditdq.context apparatus in derivative context and feed the
+  context feature; never cr cascade leaves, at any count.
+- **Hypo-mass group (9):** phrase-existence leaves measuring 7A
+  apparatus mass; context/population only.
+- **VaR group (11):** population legs of the priced spotting
+  combination. The combination itself (VaR statement ∧
+  anchor-dated ∧ book reference, priced jointly on bodies) is the
+  usage-anchored unit; no single leg stages as a cascade leaf.
+
+Net: no leaf in this tranche stages singly as a cascade
+candidate; survivors stage at lane 13 as context/population
+leaves (and the VaR legs as legs of the combination), whatever
+their counts. Every leaf record in both JSON files carries its
+literal EFTS query expression in its `query` field, per the
+companion rule.
