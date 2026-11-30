@@ -35,6 +35,7 @@ import math
 import re
 import sqlite3
 import sys
+from array import array
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -46,6 +47,56 @@ from mine_full import INSTR_TOKEN2LEMMA, STOPWORDS, SUBJECT_RE, TOKEN_RE, html_t
 
 RESOLVED = ("ACTIVE_YE", "INACTIVE", "EXITED_YE")
 ABSENCE_MARKERS = {"not", "no", "none", "never", "without", "neither", "nor", "absence"}
+
+# ---------------------------------------------------------------------------
+# Token interning (external candidate item 6, lane 03): units loaded
+# with intern=True carry uint32 token IDs in toks/windows instead of
+# string objects. IDs are assigned in sorted-token order, so tuple
+# comparison over ID n-grams reproduces string-tuple order exactly
+# and every downstream price is unchanged; consumers translate
+# phrase/operand inputs at their boundary and decode terms at
+# emission. OOV tokens encode to -1, which no window contains, so an
+# out-of-corpus phrase never fires — the string path's behaviour.
+# ---------------------------------------------------------------------------
+INTERNED = False
+TOKEN_IDS: dict = {}
+ID_TOKENS: list = []
+STOPWORD_IDS: set = set()
+
+
+def intern_units(units):
+    global INTERNED, TOKEN_IDS, ID_TOKENS, STOPWORD_IDS
+    vocab = set()
+    for u in units:
+        vocab.update(u.get("toks") or [])
+        for w in u["windows"]:
+            vocab.update(w)
+    ID_TOKENS = sorted(vocab)
+    TOKEN_IDS = {t: i for i, t in enumerate(ID_TOKENS)}
+    STOPWORD_IDS = {TOKEN_IDS[w] for w in STOPWORDS if w in TOKEN_IDS}
+    INTERNED = True
+    for u in units:
+        if "toks" in u:
+            u["toks"] = array("I", (TOKEN_IDS[t] for t in u["toks"]))
+        u["windows"] = [array("I", (TOKEN_IDS[t] for t in w))
+                        for w in u["windows"]]
+    return units
+
+
+def encode_tokens(tokens):
+    return tuple(TOKEN_IDS.get(t, -1) for t in tokens)
+
+
+def encode_token(tok):
+    return TOKEN_IDS.get(tok, -1)
+
+
+def decode_gram(gram):
+    return " ".join(ID_TOKENS[i] for i in gram)
+
+
+def decode_token(i):
+    return ID_TOKENS[i]
 
 
 def era_of(fy: int) -> str:
@@ -96,6 +147,116 @@ def tokenize(text: str) -> list[str]:
     return TOKEN_RE.findall(text.lower())
 
 
+# Year normalization (owner rule, 2026-11-29): in the mining/ML
+# tokenization path only, a 4-digit token inside the document's
+# own reference window [filing year - 15, filing year + 20]
+# normalizes to the special token YEAR_TOKEN; outside the window
+# it stays literal (a notional, a section number, a quantity).
+# Recognition is a plain 4-digit capture tested by value against
+# the window — no century-pattern shape. Spans of record, stored
+# text, and every dating/anchoring instrument keep literal years;
+# only token streams built through tokenize_years carry the
+# normalized form, and settled legs keep the default path.
+YEAR_TOKEN = "yr0000"
+TOKEN_YEAR_CAPTURE_RE = re.compile(r"[a-z][a-z'\-]*|\d{4}")
+
+
+def tokenize_years(text: str, fy: int) -> list[str]:
+    lo, hi = fy - 15, fy + 20
+    out = []
+    for t in TOKEN_YEAR_CAPTURE_RE.findall(text.lower()):
+        if len(t) == 4 and t.isdigit() and lo <= int(t) <= hi:
+            out.append(YEAR_TOKEN)
+        else:
+            out.append(t)
+    return out
+
+
+# Amount normalization (owner rule extension, 2026-11-29), same
+# layer and discipline as years: any NON-ZERO amount normalizes
+# to the single special token AMOUNT_TOKEN, so all amounts look
+# the same in the vocabulary. Zero stays zero — the zero/non-zero
+# boundary is itself evidence in this programme and is never
+# erased. Amounts are multi-token surface forms, so the
+# recognizer works at text level before token capture:
+#   currency forms      $1,000,000   $1.5 million   $ 260
+#   accounting parens   $(260)  (260)  ($1,000)
+#   scale-word forms    1.5 million  2,500 thousand  five million
+#   bare quantities     any remaining non-zero numeric token not
+#                       claimed by the year rule (decimals,
+#                       comma-grouped, 1-3 or 5+ digit integers)
+# Precedence, stated: a bare 4-digit token is the year rule's
+# jurisdiction (in-window -> yr0000, outside -> literal); the
+# amount forms above claim their spans first, so $1,998 is an
+# amount and a bare 2035 maturity year stays literal. Numeric
+# identity survives in the vocabulary only as zero vs non-zero
+# vs year-window. Stored text and every amount- or date-reading
+# instrument keep literals; only token streams built through
+# tokenize_normalized carry the normalized form.
+AMOUNT_TOKEN = "amt0000"
+_SCALE = r"(?:thousand|million|billion|trillion)"
+_WORD_NUM = (r"(?:one|two|three|four|five|six|seven|eight|nine|ten|"
+             r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|"
+             r"seventeen|eighteen|nineteen|twenty|thirty|forty|"
+             r"fifty|sixty|seventy|eighty|ninety|hundred)")
+AMOUNT_RE = re.compile(
+    r"\$\s*\(?\d[\d,]*(?:\.\d+)?\)?(?:\s*" + _SCALE + r")?"
+    r"|\(\s*\$?\s*\d[\d,]*(?:\.\d+)?\s*\)"
+    r"|\d[\d,]*(?:\.\d+)?\s+" + _SCALE + r"\b"
+    r"|\b" + _WORD_NUM + r"\s+" + _SCALE + r"\b",
+    re.IGNORECASE)
+ZERO_AMOUNT_RE = re.compile(
+    r"\$\s*\(?0(?:\.0+)?\)?|\(\s*\$?\s*0(?:\.0+)?\s*\)"
+    r"|\b0(?:\.0+)?\s+" + _SCALE + r"\b", re.IGNORECASE)
+_TOKEN_CAPTURE_FULL_RE = re.compile(
+    r"amt0000|yr0000|[a-z][a-z'\-]*|\d(?:[\d,]*\d)?(?:\.\d+)?|\d")
+
+
+def _amount_value(span: str) -> float | None:
+    """Numeric value of a digit-bearing amount span (scale words
+    applied); None for word-number forms, whose value is not
+    needed — they are non-zero by construction (no 'zero million'
+    amount form is recognized)."""
+    s = span.lower()
+    m = re.search(r"\d[\d,]*(?:\.\d+)?", s)
+    if not m:
+        return None
+    v = float(m.group(0).replace(",", ""))
+    for word, mult in (("trillion", 1e12), ("billion", 1e9),
+                       ("million", 1e6), ("thousand", 1e3)):
+        if word in s:
+            v *= mult
+            break
+    return v
+
+
+def tokenize_normalized(text: str, fy: int) -> list[str]:
+    """Years + non-zero amounts normalized; zero stays '0'."""
+    def _sub(m):
+        v = _amount_value(m.group(0))
+        if v is not None and v == 0:
+            return " 0 "
+        return " " + AMOUNT_TOKEN + " "
+    text = AMOUNT_RE.sub(_sub, text)
+    text = ZERO_AMOUNT_RE.sub(" 0 ", text)
+    lo, hi = fy - 15, fy + 20
+    out = []
+    for t in _TOKEN_CAPTURE_FULL_RE.findall(text.lower()):
+        if t == AMOUNT_TOKEN or t == YEAR_TOKEN:
+            out.append(t)
+        elif t[0].isdigit():
+            if len(t) == 4 and "," not in t and "." not in t:
+                # bare 4-digit token: the year rule's jurisdiction
+                out.append(YEAR_TOKEN if lo <= int(t) <= hi else t)
+            else:
+                # bare quantity: non-zero -> amount; zero -> '0'
+                v = float(t.replace(",", ""))
+                out.append("0" if v == 0 else AMOUNT_TOKEN)
+        else:
+            out.append(t)
+    return out
+
+
 def windows_from_toks(toks: list[str], half: int = 40) -> list[list[str]]:
     """Token windows around subject/instrument positions, merged."""
     pos = [i for i, t in enumerate(toks)
@@ -125,6 +286,7 @@ def span_windows(text: str, half: int = 40) -> list[list[str]]:
 # ---------------------------------------------------------------------------
 
 def build_matrix(units, min_df, vocab_cap=6000):
+    STOP = STOPWORD_IDS if INTERNED else STOPWORDS
     per_unit = []
     df = Counter()
     tot = Counter()
@@ -134,7 +296,7 @@ def build_matrix(units, min_df, vocab_cap=6000):
             for n in (1, 2, 3):
                 for i in range(len(win) - n + 1):
                     gram = tuple(win[i:i + n])
-                    if all(w in STOPWORDS for w in gram):
+                    if all(w in STOP for w in gram):
                         continue
                     counts[gram] += 1
         per_unit.append(counts)
@@ -158,6 +320,7 @@ def build_matrix(units, min_df, vocab_cap=6000):
 
 
 def _count_shard(units):
+    STOP = STOPWORD_IDS if INTERNED else STOPWORDS
     per_unit = []
     df = Counter()
     tot = Counter()
@@ -167,7 +330,7 @@ def _count_shard(units):
             for n in (1, 2, 3):
                 for i in range(len(win) - n + 1):
                     gram = tuple(win[i:i + n])
-                    if all(w in STOPWORDS for w in gram):
+                    if all(w in STOP for w in gram):
                         continue
                     counts[gram] += 1
         per_unit.append(counts)
@@ -383,7 +546,7 @@ def run_basis(name, units, min_df, kmax, battery, kind, prebuilt=None):
         by_era = Counter(u["era"] for u in members)
         purity = max(by_state.values()) / len(members)
         top_idx = np.argsort(Cterms[j])[::-1][:18]
-        top_terms = [{"term": " ".join(vocab[i]), "w": round(float(Cterms[j][i]), 4),
+        top_terms = [{"term": decode_gram(vocab[i]) if INTERNED else " ".join(vocab[i]), "w": round(float(Cterms[j][i]), 4),
                       "ngram": len(vocab[i])} for i in top_idx]
         if kind == "cell":
             mixed = purity < 0.70

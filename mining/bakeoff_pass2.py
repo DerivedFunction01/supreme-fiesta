@@ -50,11 +50,18 @@ from pathlib import Path
 
 import numpy as np
 
+import kmeans_extract as km
 import mine_pre2001
 from kmeans_extract import body_text, era_of, load_battery_phrases, span_windows
 from mine_full import STOPWORDS, TOKEN_RE, html_to_text
 
 RESOLVED = ("ACTIVE_YE", "INACTIVE", "EXITED_YE")
+
+# Token interning (item 6): set by load_units(intern=True); the
+# kmeans_extract module holds the vocabulary. Consumers in this
+# module translate at their boundary and decode at emission, so
+# every emitted value is the string form either way.
+INTERNED = False
 SEED = 20261129
 SURVIVE_PREC = 0.80
 SURVIVE_SUP = 3
@@ -95,8 +102,17 @@ PASS1_CANDIDATES = [
 # Units and bases
 # ---------------------------------------------------------------------------
 
-def load_units(knowns_path, db_pre, keep_toks=False):
-    from kmeans_extract import tokenize, windows_from_toks
+def load_units(knowns_path, db_pre, keep_toks=False, intern=False,
+               normalize_years=False, normalize_amounts=False):
+    # Normalization scope (owner, 2026-11-29, narrowed): the
+    # normalized stream is the NEAR / n-gram phrase-space path's
+    # input (ranking, PMI, suffix legs, the coverage census, the
+    # ablation's phrase-series rung). Form-(a) feature spaces —
+    # the leaf-firing matrix, tfidf — load literal unless a leg
+    # prices the normalized variant explicitly and reports both
+    # forms; leaf-firing consumers load without these flags.
+    from kmeans_extract import (tokenize, tokenize_normalized,
+                                tokenize_years, windows_from_toks)
     rows = [r for r in csv.DictReader(open(knowns_path)) if r["state"] in RESOLVED]
     cache = {}
     units = []
@@ -148,15 +164,29 @@ def load_units(knowns_path, db_pre, keep_toks=False):
         except (ValueError, TypeError):
             exotic = []
         unit["exotic"] = exotic
-        if keep_toks:
+        if keep_toks or normalize_years or normalize_amounts:
             # Optimization hoist R6: tokenize once — the windows and
             # the leaf-firing evaluation share the token list.
-            toks = tokenize(text)
+            if normalize_amounts:
+                toks = tokenize_normalized(text, fy)
+            elif normalize_years:
+                toks = tokenize_years(text, fy)
+            else:
+                toks = tokenize(text)
             unit["toks"] = toks
             unit["windows"] = windows_from_toks(toks)
         else:
             unit["windows"] = span_windows(text)
         units.append(unit)
+    if intern:
+        global INTERNED
+        from kmeans_extract import tokenize
+        for u in units:
+            if "toks" not in u:
+                text = body_text(db_pre, u["accession"], cache)
+                u["toks"] = tokenize(text) if text is not None else []
+        km.intern_units(units)
+        INTERNED = True
     return units, cache
 
 
@@ -208,11 +238,12 @@ def phrase_fires(unit, phrase_tokens):
     hit = _PHRASE_CACHE.get(key)
     if hit is not None:
         return hit
-    k = len(phrase_tokens)
+    toks = km.encode_tokens(phrase_tokens) if INTERNED else phrase_tokens
+    k = len(toks)
     res = False
     for win in unit["windows"]:
         for i in range(len(win) - k + 1):
-            if tuple(win[i:i + k]) == phrase_tokens:
+            if tuple(win[i:i + k]) == toks:
                 res = True
                 break
         if res:
@@ -288,15 +319,21 @@ def leg_ranking(basis_name, basis, battery, prebuilt=None):
     rankings["mutual_info"] = sorted(range(len(vocab)), key=lambda j: -mi[j])
 
     for method, order in rankings.items():
-        top_terms = [{"term": " ".join(vocab[j]),
+        top_terms = [{"term": km.decode_gram(vocab[j]) if INTERNED else " ".join(vocab[j]),
                       "rank": r + 1, "ngram": len(vocab[j])}
                      for r, j in enumerate(order[:25])]
         cands = []
         for j in order:
-            term = " ".join(vocab[j])
+            term = km.decode_gram(vocab[j]) if INTERNED else " ".join(vocab[j])
             if len(vocab[j]) < 2 or term in battery or not content_edged(term):
                 continue
-            flags = {i: phrase_fires(units[i], vocab[j]) for i in pri}
+            # phrase_fires takes string tokens; vocab[j] is passed
+            # via the decoded term so the interned path encodes
+            # exactly what the string path compares (passing the
+            # vocab entry itself would double-encode under
+            # interning — ids are not tokens).
+            flags = {i: phrase_fires(units[i], tuple(term.split()))
+                     for i in pri}
             price = price_firings(flags, units, pri, target)
             cands.append({"term": term, "price": price,
                           "survives": survives(price)})
@@ -359,6 +396,20 @@ def leaf_firing_sets(units, db_path, leaves_py, workers=8):
     spec.loader.exec_module(mod)
     ids = [row[0] for row in mod.L]
     parsed = [mine_pre2001.leaf_operands(row[3]) for row in mod.L]
+    if INTERNED:
+        def _tr_op(op):
+            kind, val = op
+            if kind == "phrase":
+                return ("phrase", km.encode_tokens(val))
+            return ("terms", {km.encode_token(t) for t in val})
+
+        def _tr(parsed_op):
+            if parsed_op[0] == "simple":
+                return ("simple", _tr_op(parsed_op[1]))
+            return ("near", _tr_op(parsed_op[1]), parsed_op[2],
+                    _tr_op(parsed_op[3]))
+
+        parsed = [_tr(p) for p in parsed]
     global _TOKS
     _TOKS = {u["accession"]: u["toks"] for u in units if "toks" in u}
     accessions = sorted({u["accession"] for u in units})
@@ -511,15 +562,34 @@ def leg_pmi(basis_name, basis, dist_sink=None):
     units, target = basis["units"], basis["target"]
     der, pri = split_basis(units, target)
     # vocab: top content unigrams by span document frequency (derivation)
+    if INTERNED:
+        keep = {j for j, tok in enumerate(km.ID_TOKENS)
+                if tok not in STOPWORDS and len(tok) > 2}
+        keep_tok = keep.__contains__
+    else:
+        def keep_tok(t):
+            return t not in STOPWORDS and len(t) > 2
     df = Counter()
     for i in der:
         seen = set()
         for win in units[i]["windows"]:
-            seen.update(t for t in win if t not in STOPWORDS and len(t) > 2)
+            if INTERNED:
+                # The vocab cut (most_common ties at rank 600) breaks
+                # by df insertion order, which follows the per-unit
+                # seen-set's iteration order — string-set order in
+                # the string path, value order for int sets. Building
+                # the seen set over decoded strings, in window order,
+                # reproduces the string path's insertion sequence
+                # exactly, so the cut selects the same vocab; the
+                # pair stages below run on ids via vset.
+                seen.update(km.ID_TOKENS[t] for t in win if keep_tok(t))
+            else:
+                seen.update(t for t in win if keep_tok(t))
         for t in seen:
             df[t] += 1
     vocab = [t for t, _ in df.most_common(600)]
-    vset = set(vocab)
+    vset = ({km.encode_token(t) for t in vocab} if INTERNED
+            else set(vocab))
     der_pairs = defaultdict(Counter)   # pair -> band -> unit count
     der_presence = Counter()
     for i in der:
@@ -567,9 +637,13 @@ def leg_pmi(basis_name, basis, dist_sink=None):
                 # Hoist R4: raw pricing-half distances, side channel
                 # (the return value — and its JSON — is unchanged);
                 # the pipeline's window sweep reuses them.
-                dist_sink.setdefault(f"{a}|{b}", {})[i] = d
+                skey = (f"{km.decode_token(a)}|{km.decode_token(b)}"
+                        if INTERNED else f"{a}|{b}")
+                dist_sink.setdefault(skey, {})[i] = d
         price = price_firings(flags, units, pri, target)
-        cands.append({"pair": [a, b], "width": best_band,
+        pair_out = ([km.decode_token(a), km.decode_token(b)]
+                    if INTERNED else [a, b])
+        cands.append({"pair": pair_out, "width": best_band,
                       "pmi": round(best_pmi, 3), "derivation_units": total,
                       "gate_pass": bool(best_pmi >= 1.0 and total >= 5),
                       "price": price, "survives": survives(price)})
