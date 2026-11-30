@@ -52,8 +52,13 @@ def main() -> int:
     for r in data["records"]:
         legs = (r["A1"], r["A2"], r["A3"])
         unreadable = any(x is None for x in legs)
-        expected = EXPECT_FIRE[r["role"]]
-        if unreadable:
+        expected = EXPECT_FIRE.get(r["role"])
+        if expected is None:
+            # panel_mixed: the assembly fixes no per-cell expectation;
+            # the legs are reported, the cell is priced by neither
+            # tally — named, never forced into an expectation class
+            verdict = "unreadable" if unreadable else "no_expectation"
+        elif unreadable:
             verdict = "unreadable"
         elif r["role"] == "panel_boundary" and r["signature"] == expected:
             verdict = "boundary_fires"
@@ -67,6 +72,7 @@ def main() -> int:
             "role": r["role"], "A1": r["A1"], "A2": r["A2"],
             "A3": r["A3"], "A4_present": bool(r["A4"]),
             "signature": r["signature"], "expected_fire": expected,
+            # expected is None for no-expectation roles (panel_mixed)
             "verdict": verdict,
             "evidence_locators": r.get("evidence_locators", {})})
     summary = {
@@ -75,6 +81,7 @@ def main() -> int:
         "not_held": data["not_held"],
         "as_expected": sum(v["verdict"] == "as_expected" for v in verdicts),
         "boundary_fires": [v for v in verdicts if v["verdict"] == "boundary_fires"],
+        "no_expectation": [v for v in verdicts if v["verdict"] == "no_expectation"],
         "contrary": [v for v in verdicts if v["verdict"] == "contrary"],
         "unreadable": [v for v in verdicts if v["verdict"] == "unreadable"],
         "signature_fires": [v for v in verdicts if v["signature"]],
