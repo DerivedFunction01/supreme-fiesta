@@ -230,3 +230,24 @@ owner item.
   void runs stand named as void in their records
   (pricing/efts-punctuation.md; exhibit-targeting Supplement
   3) so neither is ever read as data. Closed.
+- stop: execution_risk_flag | since 2026-11-30T17:59Z
+  | ref derivative-l07-templates2 job directory (manifest +
+  run script reads at the successor seat) and run
+  derivative-l07-templates2-20261130T170821Z — the run's
+  record reads complete exit 0 while its output tail shows
+  the runner dying at import (ModuleNotFoundError: tqdm,
+  via prefilter_evidence) with the trailing-echo form
+  stamping rc=0: a masked failure, cause named job-side as
+  an undeclared venue dependency. Disposition:
+  reroute-and-continue, verdict struck-by-coordinator
+  (f1ce7fbd, 2026-11-30) — the flagged directory's contents
+  are dropped entire (never copied, reused, or executed);
+  the owner-wait posed at this seat on the flag is void and
+  withdrawn; the re-fire is authored fresh from repo/store
+  inputs (register knowns, era bodies, a minimal tqdm shim
+  in the new job's uploads, honest rc propagation), items:
+  templates2 re-fire only. The exhibit landings named in
+  the same original hold (1017793 EX-13, 1044082 EX-99.1)
+  were never under this flag's output and stand landed,
+  sha-verified, on the origin export branches' archive
+  extracts.
