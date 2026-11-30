@@ -1,0 +1,36 @@
+# Supply spec — the combined goal, stated once
+
+**The goal: the supply of processed filings into gold is continuous until the conditions below are met, and nothing idles while any of them is unmet.** Two filling forms feed the one register: the CSV strategy (the stage processing the panel population toward its cap) and pool filling (the drain pool the reader threads empty). This spec is their combined statement; CSV-RUN-PLAN.md carries the run's mechanics, SPEC §7 the strata's rules, and `pricing/acct-cik-checklist.md` the coverage account they jointly serve.
+
+## Leg A — the CSV strategy (cap form)
+
+Population: the panel CSV, 264,257 firm-years. The stage does not run all of it; the strategy derived from the CSV's own bands (owner discussion, 2026-11-29):
+
+- **Disagreement band — 28,114 firm-years, run whole.** Panel roll-up vs class flags conflict; no alignment carries it. This is the hard floor.
+- **Near-threshold band — 41,106 firm-years, run selectively.** Exactly one class flag; the stage decides where calibrated EFTS disagrees or hit mass is thin — expected ~20K of the band, the fraction measured by the §0 join.
+- **Consistent remainder — 195,037 firm-years, not run.** Carried on panel × EFTS × gold alignment with its error priced on gold, plus a stratified verification sample (thousands of firm-years, stratified on hit mass) keeping that error measured.
+
+**Cap: ~50K firm-years stage-processed; floor 28K.** Draw form: picked up from the CSV **at random, stratified** (era × class × band × instrument), continuously — the feed never waits for a wave, a batch boundary, or a reader. Vehicle: the batch feed now (per-batch driver cap $1.50; the +$10 stage budget drawn at d1.2's measured rate, balance stated per batch account); the corpus run takes the volume when its gate declares (its priced tier stands entered in CSV-RUN-PLAN §5; trigger (b) is the one outstanding condition).
+
+## Leg B — pool filling (the drain pool)
+
+Packets issue **unmarked** into the drain queue; reader threads drain the pool; the pool is stocked from five sources, in the waiting order:
+
+1. **Counts-gated hunt draws** — the scarcity order (CP and CR positives first, then the tail forms, EXITED_YE as its own stratum), sized on the 30/100 form per cell.
+2. **Stage residue** — every batch's below-bar and residue spans issue as reader packets in the movement the batch completes; a batch's residue never gates the next batch.
+3. **Verification-stratum samples** — per census cycle: Tier O at the greater of 24 filings or 5% of stored cells (~76 at the last tier census), Tier S at the greater of 12 or 10% (~44), Tier D read entire; drawn at random, seed at the register seat only, indistinguishable at claim.
+4. **Disagreement orders** — gold × finalized-EFTS contradictions: gold ACTIVE against a silent finalized family in full; gold INACTIVE against position-bearing hit evidence sampled at the cycle rate; gold EXITED and dedesignated flags in full.
+5. **Capture completions and audit re-reads** — completed document sets re-issued as packets on landing.
+
+Pool discipline: hunt draws fill above drain fill; an idle reader thread while the pool can be stocked is a supply gap at the register seat, cured the same hour it is named; a stratum that cannot run for want of stock is a queue-stocking defect at the register seat under the same rule.
+
+## Conditions — the goal is met only when all four hold
+
+1. **Cap**: stage-processed firm-years from the CSV reach the cap form (50K planning figure; 28K floor), band coverage stated per band.
+2. **Floors**: every era × class cell stands at its §4 floor on the register census, or carries a staffed draw in flight against it (the checklist's Section 1 account).
+3. **Verification**: the current store census's verification cycle is fully issued and its per-tier error rates reported.
+4. **No idle supply**: no reader lane stands idle for want of packets while conditions 1–3 are unmet.
+
+## The watchdog
+
+Every 15 minutes the register's sync surface is checked: `register/knowns.csv` is the file every gold entry lands in, so its change is the supply's proof of movement. **If the CSV has not changed in 15 minutes while any condition above is unmet, an alert fires** naming the unmet conditions and the supply state (last entry, pool state, the gated leg's blocker). If the CSV changed inside the window, or all conditions stand met, no alert. The watchdog reports stalls; it does not itself stock the pool — stocking is the register seat's standing work under Leg B.
