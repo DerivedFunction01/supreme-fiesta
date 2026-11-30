@@ -204,8 +204,7 @@ The ML route's tier prices from this column. Two forms, costed
 separately: **(a) train a model** on the filled decisions (keep
 side); **(b) extract features so no model is needed at decision
 time** (compile side). Every pass on this lane's record to date
-is form (b); form (a)'s first measured run is the tree-readings
-run specced below. The route's sunk basis is the filled register
+is form (b); form (a) is unrun on this lane. The route's sunk basis is the filled register
 itself — already paid at the decision stage (the decision-model
 route's measured $0.000046/decision, d1.2, is what filled it) —
 and its distinguishing cost line is the whole-corpus fetch:
@@ -235,30 +234,82 @@ row — the standing examples are in `mining/bakeoff-pass2.md`
 (PMI in pass 2: 14.1 s, zero emitted; the ranking leg against
 the combination leg).
 
-## Tree readings run (commissioned 2026-11-29, coordinator)
+## Tree readings — the consolidated evaluator (commissioned 2026-11-29, coordinator; instrument corrected same day on the owner's correction)
 
 The register's `tree_reading` column reads 'not run' on every
-row (lane 13's tier census): the tree instrument has emitted
-priced *paths* as candidates (bake-off pass 2, pipeline
-combination-plus) but no per-cell reading. The defined run:
-per class, the programme's tree form (depth ≤ 4,
-min_samples_leaf 3, fixed seed) over the document × leaf
-firing matrix (`extraction_pipeline.build_hit_matrix` over the
-venue-resident EFTS hit shards — the pipeline's own builder,
-not a re-derivation), trained on the register's gold rows of
-that class whose accessions the matrix covers, priced on a
-stratified held-out half under the shared harness, then read
-over the stage-store population (`register/stage-readings.csv`,
-2,099 cells over 437 filings, tier O first). Output per
-(cik × fiscal year × class): the tree's state reading and its
-basis (tree form, training n, held-out price, the traversed
-path's leaf conditions), in a join file lane 13 merges into
-`stage-readings.csv`. Cells the matrix does not cover keep
-'not run' with the reason named in the run's coverage account.
-This run is also form (a)'s first measured entry in the cost
-account above: its training + reading wall lands in the column
-on settle. Venue execution, result preservation: the run adds
-a reading column; it moves no existing number.
+row (lane 13's tier census). The tree is the QUERY-TREE-PLAN
+boolean tree — YAML data, set algebra over the stored hit sets
+(TERM/PHRASE/NEAR leaves; AND/OR/NOT/COUNT≥k/REL nodes;
+passes) — and `register/CORE.md` defines the reading as
+**"tier + pass that decided"**. It is not an ML classifier's
+verdict; this lane's ML line feeds the tree only in its
+chartered place (SPEC §7): vocabulary, features and candidate
+leaves that price into the cascade, or compile into control
+flow. An earlier draft of this section specced a bake-off
+classifier run as the reading instrument; that run was never
+fired and is withdrawn — the readings are the boolean tree's
+evaluations, and producing them requires the consolidated
+evaluator of SPEC §9, specced and priced here.
+
+**State of the art.** No consolidated evaluator exists: the
+repo carries no YAML tree data and no shared cascade engine.
+The class lanes' cascades live as priced pass scripts — the
+pre-consolidation state §9 describes, with consolidation
+rolling as shared shapes emerge.
+
+**The build.**
+
+- *Representation* — one YAML tree schema, per QUERY-TREE-PLAN's
+  node types: leaves TERM / PHRASE / NEAR(n) carrying their
+  stored-hit-set identity; internal nodes AND / OR / NOT /
+  COUNT ≥ k / REL ≥ p%; passes as ordered stages with
+  survival-matrix licences (a killer class acts only on the
+  tiers the matrix licenses); tier gates at the cascade's end.
+  Per (era × class × tier) cascade instances are data against
+  the schema, never code.
+- *Evaluator* — one engine over the stored hit sets
+  (accession × leaf — the same store the pipeline's
+  `build_hit_matrix` ingests), with document-set union at
+  filing level (EX-13 promotion per QUERY-TREE-PLAN), set
+  algebra per node, and the cascade's passes in the plan's
+  order (leaf → accumulation → tag families → year-anchor →
+  exclusions → tier gates). Each pass records, per cell, the
+  tier reached and the pass that decided it — `tree_reading`
+  is read off the pass trace directly. Elimination only where
+  the pass's adjudicated price licenses it (earned
+  elimination); unlicensed passes rank and carry.
+- *Tree data* — per class, the owning lane's priced cascade
+  forms transcribed to YAML: leaves and probes, NOT classes,
+  COUNT/REL constants, pass licences. Each transcription is a
+  §9 consolidation wave under result preservation — the lane's
+  pass outputs on its adjudicated sample and stored sets are
+  identical before and after the swap, or every difference is
+  enumerated, priced and accepted. IR's worked shape in
+  QUERY-TREE-PLAN is the first transcription.
+- *Reading run* — the evaluator over the stage-store
+  population (`register/stage-readings.csv`, 2,099 cells over
+  437 filings, tier O first) and, as tree data lands per class,
+  over the register population itself. Per cell: tree state,
+  tier, deciding pass. The (cik, fiscal year) → accession
+  keying of the stage population into the hit store is the
+  build's store join (lane 13 holds the map from its stage
+  machinery). Cells whose filings the store does not hold keep
+  'not run', counted in the run's coverage account.
+
+**Price.** The evaluator's run cost is set algebra over the
+hit store: the matrix ingest is the measured floor (the
+pipeline smoke paid it over the capped 60,000-doc ingest);
+evaluation per cell is set operations over ≤ a few hundred
+leaf sets — minutes-scale venue wall per full-population run,
+priced exactly at the first fire and carried in the cost
+account thereafter. The build cost is the representation +
+evaluator core (one build, this lane's mining side supplying
+the priced candidate leaves it consumes) plus one
+transcription wave per class, each wave priced by its owning
+lane at scheduling from its adjudicated sample's size — no
+wave's price is asserted here in advance of its sample.
+Form (a) of the cost account (train a model) remains unrun;
+nothing in this build is form (a).
 
 ## Form provenance (owner correction, 2026-11-29)
 
