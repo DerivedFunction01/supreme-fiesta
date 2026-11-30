@@ -79,3 +79,20 @@ measured size against the counted width set {6, 10, 15,
 the phrase block (the cycle-2 follow-on). Candidates
 stage as context/population under the cascade-anchor
 rule, not as cascade candidates.
+
+## Year-anchor lock (owner rule, 2026-11-30)
+
+A good contiguous phrase is locked in by a year anchor:
+the locked template shape is "[year] ... [contiguous
+construction]", the year in the assertion's date
+position. The re-issue driver's gap measurement extends
+to the year leg — the distribution of the year token's
+distance from the construction across the specimens,
+measured over the corpus's normalized stream (the year
+is the yr0000 token there). A template issued without
+the year slot issues as a population leaf, not the
+locked form; the cycle report names which issued
+templates carry the lock. The lock's literal EFTS
+realization (per-year enumerated variants vs a
+bare-token proximity leg) is settled and priced at lane
+02's seat.
