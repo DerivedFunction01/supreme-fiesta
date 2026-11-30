@@ -24,28 +24,7 @@ lane 02. Reported to the coordinator 2026-11-30. AMENDMENT APPLIED
 risk", "commodity prices", and kin): none of the 13 unmarked tuples carries
 a risk class phrase in either operand, so no disposition changes — all 13
 stay unmarked, the 3 anchored stand, tranche 1b stands as the
-re-expression. Reported to the coordinator 2026-11-30. STAGING
-CLASSIFICATION (owner rule, 2026-11-30 — cascade leaves anchor for usage
-and activity): of the 3 anchored tuples, pos-entered-swap and
-pos-entered-swaps are cascade candidates (the filer's own entry activity);
-pos-notional-amount is context/population only — a mention-pricing control,
-never a cascade leaf. Tranche 1b's record carries the same classification
-for its tuples. FORM RULE APPLIED (owner, 2026-11-30 — phrase form first;
-NEAR is the list fallback): pos-notional-amount's pair is contiguous
-("notional amount", zero-distance) and re-issues as a phrase leaf —
-("pos-notional-amount", "gen", "phrase", "notional amount",
-"lane07-near-t1", "control") — counted in phrase form with tranche 1b's
-delta; the NEAR count returning from run l07era prices the interrupted
-form only. pos-entered-swap/swaps stand as NEAR: "entered into … swap(s)"
-is the interrupted construction (entered reaches the instrument across
-"into" and the class phrase), width pricing the interruption. LOCK RULE
-(owner, 2026-11-30): the re-issued pos-notional-amount phrase is unlocked
-— a population leaf, consistent with its context/population mark; the
-family's locked form is the broadcast's own specimen ("[year], the
-notional value of [class instrument] …"), the lock slot being the filing's
-own year in the date position. Tranche 1b's two phrase controls are
-likewise unlocked as staged and stage as population leaves until composed
-with their lock (recorded in tranche 1b's classification).**
+re-expression. Reported to the coordinator 2026-11-30.**
 
 Candidates derived from this lane's own blind-read specimens — the intervening phrases between anchors in the eras' actual sentences, as quoted in the deposits' evidence. Standing valid forms only: bare-token NEAR, width in the query, no quoted operands, no parenthesized groups. Counting is lane 02's (venue form); survivors stage at lane 13. Yield reported per tranche on the counts' return.
 
