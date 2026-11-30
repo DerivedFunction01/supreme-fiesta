@@ -35,6 +35,14 @@ Proposed replacement for rule 6's issuer sentence (the held-warrant sentence sta
 
 Adoption carries the programme's own proof burden, and the panel gap prices it: the fixed and enlarged panels contain **zero** spans stating liability-classified issued warrants, so the amendment cannot be priced by ablation on the existing basis — it needs a span set built from the verified specimens (1819493 both classes liability; 1818382 split inside one filing — private liability / public equity; 1390478 liability under the put form) plus the two marker candidates above once verified, run as an input iteration with the before/after decisions reported per span. Until that price lands, every stage run should carry the amended text only as the candidate assembly, and cells spotting warrant-liability text route to readers — the same disposition the eq × FAS 161 hold used for the bifurcated form.
 
+## The reassembly's inputs (the standing item at this seat)
+
+The candidate text above is one of three inputs the next reassembly iteration composes; none enters the pinned assembly mid-batch, and all three price together on the reassembly's specimen span set when that item is priced:
+
+1. **R-D6 v2** — holding, not balance-sheet carrying, grounds the held-warrant positive leg (register v14 divergence).
+2. **R-B2 v3** — the freestanding-vs-embedded classification split for own-share instruments (register v16; the candidate text above, widened from warrants to freestanding instruments).
+3. **The EXITED typed outcome** (added 2026-11-29, coordinator-validated external review, dispositioned in lane 13's record) — the stage's outcome set gains a distinct `exited_in_current_fy` (active during the fiscal year, settled or matured before its end) split from `historical_prior_year`. Premise: lane 13's agreement account (3 of 10 gold EXITED certified INACTIVE wrong, 7 to residue — R-D2 folds exits into historical_only) and term-pass-2's transfer measurement (S1 ∧ closure spans spotting 6/13 EXITED at 10/668 INACTIVE).
+
 ## Calibration queue (named, in order)
 
 1. **Rule 6 amendment + specimen span set** (above) — the lock-in itself; without it the stage and the register diverge on every liability-classified warrant span from here on.
