@@ -6,7 +6,7 @@ Candidates derived at lane 06's seat from the form census's untested tail famili
 |---|---|---|---|
 | 1 | written NEAR call @10 | form census tail — written calls (3 gold specimens / 1 INACTIVE fire, document-side) | thin precision-side family; the NEAR form is its first EFTS test |
 | 2 | call NEAR written @10 | word-order twin of #1 | as #1 |
-| 3 | spot NEAR deferred @10 | form census tail — spot deferred forwards (2 gold / 0 INACTIVE: the thinnest live family) | precision-side; a zero count kills the form, not the family |
+| 3 | spot NEAR forward @10 | form census tail — spot deferred forwards (2 gold / 0 INACTIVE: the thinnest live family). **Substituted 2026-11-30 under the owner's anchoring rule (SPEC §7):** the original form, `spot NEAR deferred`, carries no anchored term — neither token is an instrument noun, a class/underlying term, a derivative/hedging form, or "notional" — so as a generic search it would measure nothing; it is struck from this tranche uncounted and this anchored leg (forward = instrument noun) stands in its place | precision-side; a zero count kills the form, not the family |
 | 4 | deferred NEAR forwards @10 | second leg of the spot-deferred form | as #3 |
 | 5 | basis NEAR swap @10 | form census tail — basis swaps (4 gold / 3 INACTIVE), paired in the anchor set with specific NEAR swaps | basis swaps price cross-class (IR basis is the bleed); the count sizes the CP share |
 | 6 | basis NEAR swaps @10 | plural twin of #5 | as #5 |
