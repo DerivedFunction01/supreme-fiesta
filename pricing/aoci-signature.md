@@ -137,3 +137,68 @@ per specimen × class below when the pass fires.
   above. Lane 10 entered the specimen correction at its seat (lane
   file owed item amended, its commit d48967f) and names it in this
   report's specimen section. All three seats are now open.
+
+## First fire — run of record and lane 10's verdict statement
+
+Run `derivative-aoci-signature-20261129-20261130T010348Z`, local-hp,
+caller derivative-user:lane-10, exit 0; store SHA-verified in run.sh;
+panel bodies staged from the stream shards (88205_2011,
+1297989_2012, 354950_2013 text). All 7 targets scored, none
+not_held. Data: `pricing/aoci-table-legs.json` (lane 08's module),
+`pricing/aoci-verdicts.json` (lane 10's module,
+`pricing/aoci_verdict.py`).
+
+**The signature is not priced by this fire: the extraction's first
+iteration fails its own positive specimen, and the failure is
+located in the extraction, not in the signature.** Per specimen ×
+class (expected → read): Darling ir residue_positive → A1 true,
+A2 true, **A3 false**, A4 null — contrary; Darling cp live_negative
+→ no fire, as expected in outcome (but its A2 read "no recognition
+row in the carrying block," a block artifact — see below); SPX ir
+panel_negative → A1 **null** (unreadable), signature dark; SPX fx
+panel_live → A1 null, unreadable; SPX cp panel_live → A2 fails on a
+nonzero recognition row, as expected; EXLService fx panel_live →
+A2 fails on a nonzero recognition row, as expected; Home Depot fx
+panel_live → A1/A2 null, unreadable (A3 fails on a real outstanding
+CCIRS row, the one sound leg read of the three). Tally: 3
+as-expected, 1 contrary, 3 unreadable — no kept/eliminated verdict
+on the signature itself is admitted from this fire.
+
+The defects, named for lane 08's iteration (the module's owner):
+
+1. **A3 block location catches policy prose.** On Darling, the
+   block that failed A3 is the accounting-policy passage ("Entities
+   are required to report all derivative instruments in the
+   statement of financial position at fair value…"), and the "row"
+   read inside it is narrative text — while the filing's actual
+   fair-value table ("The following table presents the fair value
+   of the Company's derivative instruments as of December…") was
+   captured as the A1-carrying block. Caption vocabulary alone does
+   not separate table blocks from policy prose; the iteration needs
+   a table-form test (amount-cell density / header-run shape) on
+   candidate blocks. On the specimen of record the register read
+   stands: no ir row in Darling's current fair-value tables — the
+   signature's A3 truth for the positive is true, and the module
+   read a prose block instead.
+2. **A1's class naming does not discriminate on Darling.** Both ir
+   and cp read A1 true off the same sentence (the "estimates the
+   amount that will be reclassified" prose) — a sentence naming no
+   class. A1 as specified is a *row* whose label names the class;
+   the estimate sentence is A4-territory prose, not the row.
+3. **A4 matched nothing anywhere**, including the positive, whose
+   runoff statement stands in the filing ("will be reclassified …
+   over the original term" form). The runoff pattern's window or
+   its block set is too narrow as built.
+4. **Absent-row semantics.** SPX ir's truth is a row standing with
+   zero amounts (the all-zero 2011 swap row in the hedging-effects
+   table) — A1 should read false there, not null; the
+   hedging-effects table was not located as a carrying block, so
+   the row was never read. Null is reserved for a genuinely absent
+   block; a located block with a zero row is a false.
+
+Lane 10's half of the iteration is unchanged: the verdict module
+consumes the leg records as specified and named the contrary and
+unreadable cells rather than smoothing them. The signature
+definition (term-pass1.md §AOCI) is neither kept nor eliminated by
+this fire — it is **carried**, priced at the extraction's next
+iteration, on the same specimen set and the same fire form.
