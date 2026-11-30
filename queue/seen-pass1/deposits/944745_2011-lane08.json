@@ -1,42 +1,43 @@
 [
-  {
-    "accession": "0001193125-12-116392",
-    "cik": "944745",
-    "classes": {
-      "ir": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "evidence": "Packet contains only the Form 10-K primary document. Item 7A market-risk disclosures and the consolidated financial statements/notes (Item 8) are incorporated by reference from the 2011 Annual Report to Shareholders (Exhibit 13.1), which is not in the packet; any interest-rate derivative positions would be stated there (R-B4). The primary itself has zero swap/deriv/hedg/notional hits and only asset-liability-management prose (Item 1A: adjustable-rate mortgages carry rate caps as loan features), but a partial read cannot certify the class (R-B3).",
-        "location": "Item 7A / Item 8 (incorporated by reference from Exhibit 13.1, not in packet)"
-      },
-      "fx": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "evidence": "No foreign-currency derivative content anywhere in the primary document (zero fx-instrument stems; Item 1 states the loan portfolio includes no foreign-based loans), but the financial statements and Item 7A that could speak to FX positions are incorporated by reference from Exhibit 13.1, absent from the packet (R-B4/R-B3).",
-        "location": "Item 7A / Item 8 (incorporated by reference from Exhibit 13.1, not in packet)"
-      },
-      "cp": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "evidence": "No commodity-derivative content in the primary document (zero futures/collar hits), but the consolidated financial statements/notes that could speak to the class stand in Exhibit 13.1, not included in the packet (R-B4/R-B3).",
-        "location": "Item 8 (incorporated by reference from Exhibit 13.1, not in packet)"
-      },
-      "cr": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "evidence": "The primary shows only ordinary lending commitments (Guide 3 statistical section: standby letters of credit $624 thousand contingently liable at Dec 31, 2011; commitments to extend credit ~$137,771 thousand) and zero credit-default/CDS content, but any credit-derivative disclosure would stand in the financial statements in Exhibit 13.1, absent from the packet (R-B4/R-B3).",
-        "location": "Item 8 (incorporated by reference from Exhibit 13.1, not in packet); Guide 3 statistical disclosures (letters of credit)"
-      },
-      "eq": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "evidence": "The primary names one own-share instrument: the TARP CPP warrant issued to the U.S. Treasury on Jan 23, 2009 to purchase 469,312 common shares at $7.41 with a ten-year term (Item 1, TARP Capital Purchase Program) - an issued instrument recorded under eq.issuer per R-B2, grounding no eq position. Held warrants or equity contracts, if any, would be disclosed in the financial statements in Exhibit 13.1, absent from the packet, so the row cannot be certified on a partial read (R-B3).",
-        "location": "Item 1 (TARP Capital Purchase Program); Item 8 (incorporated by reference from Exhibit 13.1, not in packet)"
-      }
-    },
-    "coverage": "partial",
-    "fiscal_year": 2011,
-    "reader": "lane08",
-    "source": "packet"
-  }
+ {
+  "accession": "0001193125-12-116392",
+  "cik": "944745",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use in the exhibit carrying Item 7A: 'The Corporation had no derivative financial instruments or trading portfolio as of December 31, 2011 or 2010' and 'The Corporation has not purchased derivative financial instruments in the past and does not intend to purchase such instruments in the near future.' Zero swap/hedg/notional hits in the whole document set.",
+    "location": "EX-13.1 (2011 Annual Report) \u2014 MD&A, Quantitative and Qualitative Disclosures About Market Risk; MD&A interest-rate risk discussion"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Blanket express non-use of derivative financial instruments (no positions at Dec 31, 2011 or 2010; none purchased in the past) covers FX; zero currency/forward-contract hits \u2014 every 'forward' hit is forward-looking-statements boilerplate; loan portfolio states no foreign-based loans.",
+    "location": "EX-13.1 \u2014 MD&A, Quantitative and Qualitative Disclosures About Market Risk; primary 10-K Item 1 (loan portfolio)"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Blanket express non-use of derivative financial instruments covers commodity contracts; zero futures/collar/commodity-derivative hits \u2014 'cap' hits are equity-fund size categories (large/mid/small cap) and ARM rate-cap prose, both false friends.",
+    "location": "EX-13.1 \u2014 MD&A, Quantitative and Qualitative Disclosures About Market Risk"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Zero 'credit default' hits and no credit derivatives anywhere; Note 15 off-balance-sheet items are loan commitments, lines of credit, letters of credit and overdraft protection (credit facilities, not credit derivatives); blanket express non-use of derivative financial instruments covers the class.",
+    "location": "EX-13.1 \u2014 Note 15 (Commitments, Contingencies and Off-Balance-Sheet Risk); MD&A market risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held equity contracts, equity swaps/forwards or purchased options. Issuer-side only (eq.issuer under R-B2): TARP CPP warrant issued to U.S. Treasury Jan 23, 2009 for 469,312 common shares at $7.41, ten-year term, outstanding at the anchor and equity-classified (proceeds in equity, discount accretion through preferred dividends, Tier 1 capital, no warrant liability carried); plus employee/director stock options (29,500 outstanding at $25.42, plan expired 2010) \u2014 compensation content, not eq positions.",
+    "location": "Primary 10-K Item 1 (Supervision and Regulation \u2014 TARP Capital Purchase Program) and Item 12 equity compensation table; EX-13.1 Note 21 (CPP Participation) and Note 13 (Stock Options)"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2011,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
 ]
