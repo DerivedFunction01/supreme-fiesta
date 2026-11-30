@@ -73,3 +73,17 @@ The re-run leaves (5 in 1R + 24 in 2R = 29 new leaves, plus the
 rides named) go to lane 02 in the standing tranche form (counts +
 scoreable hit sets); the unmarked leaves' standings stay struck
 in the yield account whatever the re-run prices.
+
+## Amendment applied (owner, 2026-11-30): risk class phrases anchor
+
+The anchor set is widened: a risk class phrase anchors ("equity
+risk", "commodity prices", and their kin across the five
+classes), alongside the original set. The widened test applied to
+every disposition above: **no disposition changes.** None of the
+six unmarked tranche-1 leaves, none of tranche 2's 24 struck
+leaves, and none of the seeded causation leaves carries a risk
+class phrase as an operand — their non-anchor operands are
+expired/unexercised, outstanding, reclassified/discontinued,
+settled/cash, rights, repurchase, payoff, and the closure pool,
+none of which is a class's risk language. The unmarked standings
+stay struck and the re-run stands as authored.
