@@ -72,6 +72,48 @@ per class. On the return, this pass closes shapes 1–2 in kept/eliminated/
 carried form; until then they are carried unpriced, named here, not
 silently treated as priced.
 
+## Shapes 1–2 — two instruments priced; the commissioned measurement still owed
+
+**Run 1 — the instrument of record** (lane 02, 2026-11-30): acct-cik's own
+sentence checkers verbatim (`prefilter_evidence.tag_paragraph` over
+paragraph-split bodies; fixture bodies MinimalTextCleaner-cleaned, processed
+texts as-is) over 96 held bodies (58 pre-133 + 38 fas133), 480 records.
+Price (data: `pricing/lane07-prose-pass1-templates-data.json`, basis
+"96-body"; pricer `pricing/lane07_prose_pass1_templates.py`): the DATED
+union recalls every gold ACTIVE record in both eras (R 1.000) at precision
+.314 pre-133 / .205 fas133 — a recall instrument, not a spotter. Single
+templates: NVY P .405/.219 at R .846/.921; NVNY pre-133 P .328 R .956 and
+**zero firings in fas133** (the era's dated sentences carry their years, so
+the year-split routes them to NVY — the split is era-real); ACT_NV_YEAR
+P .357/.206; ACT_FV_YEAR is run 1's pre-133 precision leg (P .760, R .418),
+dropping to .333 in fas133. MATURITY union: P .467/R .231 pre-133,
+P .364/R .526 fas133 — thin in the pre-133 prose.
+
+**Run 2 (templates2r) — a divergent instrument, not the re-run.** The
+commissioned re-run (run 1's verbatim build over the tier-1 store's 130
+bodies) failed on a missing venv module and its job directory was then
+dropped as flagged content; the re-fire substituted a fresh re-derivation
+from the repo's published TEMPLATES table with per-section firing. The
+overlap cross-check commissioned with the re-run measures the substitution:
+on the 480 shared (cik, fy, class) keys, gold states agree 480/480 (the
+register join is sound) but **firing counts diverge on 475 of 480 keys**;
+run 2's NVY and NVNY outputs are identical in both eras (the year split
+that defines the two templates is absent from the re-derivation); run 2
+emits 688 accession-rows over the 130 bodies, with 38 keys doubled and 9
+sibling pairs disagreeing on firings or state. Run 2's price is recorded
+in the data file (basis "130-body-rederived", unique-key form) as a second
+instrument's reading; shapes 1–2 do not close on it, and its qualitative
+agreement (DATED high-recall/low-precision in both eras) is the only use
+made of it.
+
+**Cure commissioned** (to lane 02): run 1's instrument — the repo's
+published source checkers verbatim, run 1's body handling, glue authored
+fresh — over the 130-body tier-1 store set. On its return the pass closes
+shapes 1–2 on one instrument at the full held basis. Until then the shapes
+stand priced on run 1's 96-body basis, with the basis named wherever the
+price is cited: fas133 rests on 38 of 54 held bodies there, and the
+missing 16 are processed-corpus bodies, not a random slice.
+
 ## Bases and limits
 
 - Pre-133 panel basis covers ir/fx/cp only; cr/eq have no panel join in the
