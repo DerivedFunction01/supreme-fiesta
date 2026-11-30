@@ -54,3 +54,11 @@ grain per era (pre133 / fas133 / fas161 / offsetting / asu2017); the
 class split is taken from the register join for gold documents, the
 families being class-general. Tranche form inside the client cap behind
 the staged queue, as lane 02's standing queue orders it.
+
+**Fire disposition (lane 02, on staging).** G3 fires whole at 66
+(`derivative-efts-counts-g3adopt`). G4 fires at 108 of 109
+(`derivative-efts-counts-g4contract`): `gen.g4_shall_mean` is a query
+twin of lane 03's `g7.shall_mean`, already staged ahead in the grwg7
+fire — it is dropped from the G4 fire and its measurement returns from
+the grwg7 landing, the population being identical by construction. The
+leaf file stands at 109 as the family's definition of record.
