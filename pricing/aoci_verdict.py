@@ -38,7 +38,12 @@ LEGS = HERE / "aoci-table-legs.json"
 OUT = HERE / "aoci-verdicts.json"
 
 EXPECT_FIRE = {"residue_positive": True, "live_negative": False,
-               "panel_negative": False, "panel_live": False}
+               "panel_negative": False, "panel_live": False,
+               # the boundary form: the signature fires by its letters
+               # on a case closed before the anchor year (register
+               # truth INACTIVE); the cell prices the anchor window,
+               # so a fire is the expected, boundary-proving read
+               "panel_boundary": True}
 
 
 def main() -> int:
@@ -50,6 +55,8 @@ def main() -> int:
         expected = EXPECT_FIRE[r["role"]]
         if unreadable:
             verdict = "unreadable"
+        elif r["role"] == "panel_boundary" and r["signature"] == expected:
+            verdict = "boundary_fires"
         elif r["signature"] == expected:
             verdict = "as_expected"
         else:
@@ -67,6 +74,7 @@ def main() -> int:
         "scored": data["population"]["scored"],
         "not_held": data["not_held"],
         "as_expected": sum(v["verdict"] == "as_expected" for v in verdicts),
+        "boundary_fires": [v for v in verdicts if v["verdict"] == "boundary_fires"],
         "contrary": [v for v in verdicts if v["verdict"] == "contrary"],
         "unreadable": [v for v in verdicts if v["verdict"] == "unreadable"],
         "signature_fires": [v for v in verdicts if v["signature"]],
