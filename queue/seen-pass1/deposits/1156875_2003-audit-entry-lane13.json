@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000902561-03-000307",
+  "cik": "1156875",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Trusts' only business is collecting and distributing payments on residential mortgage loans; no commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read (10-K primary, Items 1-15 and exhibit index) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). Item 8's generic reference to 'credit enhancement facilities' states no contract, counterparty, or position; the redraw facility provided by Macquarie Bank Limited (Item 13) is a liquidity facility, not a credit-derivative position of the registrant. All other 'credit' content is the noteholders' pass-through structure prose.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 8 expense enumeration and Item 13 related transactions",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: option 0, warrant 0). The Manager's income and capital units in the G-1/G-3 Trusts (Item 13) are ownership interests in the trusts it manages, not equity derivative contracts; the US$ Notes are mortgage-backed debt of the Trusts with no warrant or conversion feature stated, so nothing records under eq.issuer either.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 13 (Manager/MBL unitholdings)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Currency Swaps outstanding at the March 31, 2003 anchor for each of the three PUMA Global Trusts: Item 7A states in the present tense that, pursuant to swap agreements for each Trust, the Issuer Trustee pays a portion of the Australian-dollar collections to the Currency Swap Provider, who in turn pays U.S. dollars to the Issuer Trustee to fund payments on the US$ Notes (G-1 Notes issued Sep 2001, G-2 Jun 2002, G-3 Jan 2003, all outstanding at the anchor). Termination is stated only hypothetically (the Provider may terminate after a Trustee payment failure and grace period); no termination, settlement, or expiry is stated, so the swaps are held at year-end under R-D1. The swaps are the Trusts' own contracts, attributable to this filing's registrant complex (the Manager filing in its capacity as manager of the three Trusts). No dedesignation event stated (sweep: hedg- 0).",
+    "location": "10-K primary, Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' \u2014 Currency Exchange Control Risk and Currency Exchange Rate Risk (pp. 3-4)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read for any interest-rate position: the filing's only swaps are the Item 7A Currency Swaps, named only 'Currency Swap' \u2014 the filing nowhere names a cross-currency interest rate swap, describes an exchange of interest streams in two currencies, or states a rate for either swapped leg, so no R-B1 double-grounding arises (the Heinz FY1997 line in R-B1 v2: merely currency-named swaps ground fx alone, ir resting on looked-and-absent; the Allstate/Travelers line: no rate stated for the swapped leg is a currency conversion). The one near text \u2014 the Trustee's payment obligation measured by the 'A$ Class A Interest Amount' \u2014 references an interest amount as the payment measure but frames no interest-rate exchange. No interest rate swap, cap, floor, or collar is stated anywhere (sweep: 'interest rate swap' 0, collar 0).",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A Currency Swap passages (pp. 3-4)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2003",
+  "reader": "lane07",
+  "source": "seen-pass1 surge round 2 (lane 13 cycle-3 issuance), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

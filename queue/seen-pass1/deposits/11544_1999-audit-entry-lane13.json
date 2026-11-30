@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000914039-00-000142",
+  "cik": "11544",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or commodity-linked position is stated anywhere (sweep counts: futures 0, convertib 0). The only commodity text is inside EX-10.1's generic defined term 'Swap Contract' ('commodity swap, commodity option'), a definition listing instrument types with no position of the Company stated \u2014 generic instrument terms without a stated position do not ground a class (R-B12). The Company's businesses are insurance/reinsurance and a merger-arbitrage trading account in equity securities; no physical commodity activity appears.",
+    "location": "Whole document read (10-K body + EX-10.1 + EX-10.12 + EX-13 financial statements and Notes 1-19) plus stem sweep; nearest text is the 'Swap Contract' definition in EX-10.1",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit protection contract appears anywhere (sweep: 'credit default' 0; all 'credit' hits are the EX-10.1 credit agreement, lines of credit, and credit-rating senses). The Company's risk transfer is reinsurance and retrocession contracts (EX-13 MD&A 'Reinsurance' and Note 8), which are insurance arrangements, not credit-derivative positions. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Option contracts over other companies' shares held in the merger-arbitrage trading account and outstanding at the December 31, 1999 anchor: Note 12, footnote (a) \u2014 'The arbitrage positions are generally hedged against market declines by purchasing put options, selling call options or entering into swap contracts... As of December 31, 1999, the notional amount of long option contracts outstanding is $36,331,000 and short option contracts outstanding is $50,797,000.' The underlying shares are those of publicly held merger/tender-offer target companies, not the Company's own stock, so these are entered third-party equity positions, not eq.issuer instruments. Corroborated by Note 1(D): 'The short sales and short call options used in trading account activities are presented as trading securities sold but not yet purchased' (balance sheet liability of $155,826 thousand at December 31, 1999), and by MD&A 'Market Risk' describing the same hedge programme. The swap contracts named in the same strategy sentence carry no stated outstanding position or notional at the anchor (the notional sentence enumerates option contracts only), so they are not separately grounded. Issuer-side instruments \u2014 employee stock options outstanding (Note 10) and the May 11, 1999 Rights distribution (Note 13) \u2014 are eq.issuer payload, not the ground for this row. No dedesignation event stated.",
+    "location": "EX-13 (1999 Annual Report to Stockholders, incorporated by reference), Note 12 'Investments' footnote (a) (Annual Report p. 37); corroborated at Note 1(D) (p. 30) and MD&A 'Market Risk' (pp. 22-23)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: foreign currency exposure exists but no currency derivative or hedge position is stated. MD&A 'Market Risk' quantifies unhedged translation exposure only \u2014 net assets in Argentina $28 million and the Philippines $7 million at December 31, 1999, with a stated sensitivity of approximately $73,000 of unrealized foreign currency gain/(loss) per one percent change in the peso exchange rate, and no forward, swap, option, or hedge contract mentioned. Note 1(L) is translation policy and records translation losses of $3,352,000 at the anchor in stockholders' equity; exposure and translation accounting are not an fx position. 'Currency swap agreement' appears only inside EX-10.1's generic 'Swap Contract' definition (R-B12). No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is EX-13 MD&A 'Market Risk' foreign currency passage (Annual Report pp. 22-23) and Note 1(L) (p. 30)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap or other interest-rate derivative position is stated anywhere. Interest rate risk on the fixed maturity portfolio is managed by duration matching of assets to liabilities, monitored with models and stress-test scenarios (MD&A 'Market Risk', with a parallel-shift fair value sensitivity table) \u2014 portfolio management mechanics, not a derivative position. Sweep confirms the only 'swap' occurrences outside the merger-arbitrage hedge sentence are EX-10.1's definitional/covenant uses of 'Swap Contract' (definition, Debt Ratio carve-out, Indebtedness clause (g)), which state no position (R-B12). Corroborating absence: Note 1(P) states FAS 133 'will not have a material impact on the Company's results of operations or financial condition.' The floating-rate note payable (LIBOR plus 50 basis points, Note 6) is plain debt, not a derivative. No dedesignation event stated (pre-FAS 133 filing, no designation language).",
+    "location": "Whole document read (10-K body + EX-10.1 + EX-10.12 + EX-13 financial statements and Notes 1-19) plus stem sweep; nearest text is EX-13 MD&A 'Market Risk' (Annual Report pp. 22-23) and Note 1(P) (pp. 31-32)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1999",
+  "reader": "lane07",
+  "source": "seen-pass1 cycle-3 surge round 2 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

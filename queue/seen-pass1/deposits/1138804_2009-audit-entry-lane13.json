@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950123-09-069889",
+  "cik": "1138804",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The registrant is an enterprise marketing management software company; no commodity contract, futures position, or NPNS election is stated anywhere in the document set.",
+    "location": "Whole document read (single-document 10-K, Items 1-9B and Item 15) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All credit text is concentration-of-credit-risk prose (Note 2: cash, investments and trade accounts receivable), the allowance for doubtful accounts (Note 16), and customer creditworthiness evaluation in the revenue-recognition policy \u2014 none of it a credit-derivative position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk and Significant Customers'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere. Every 'warrant' sweep hit is a software-warranty sense (product warranty, warranty claims/expenses) or 'may warrant revision'; the single 'convertib' hit is a hypothetical risk-factor sentence about possibly financing future acquisitions by issuing convertible debt \u2014 no convertible or warrant was issued, so no eq.issuer specimen arises. Equity-linked content is compensation only (2005 Stock Incentive Plan options, restricted stock units, ESPP \u2014 Note 12) plus an open-market treasury share repurchase programme authorization (Note 11), which states no forward or ASR contract. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 12 'Equity Compensation Plans' and Note 11 'Stockholders' Equity'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Stated-practice form with no position at the anchor and no in-year use stated (R-B8 stated-practice form; R-B5): Item 7A \u2014 'We periodically enter into derivative transactions, specifically foreign currency forward contracts, to manage our exposure to fluctuations in foreign exchange rates that arise primarily from our foreign currency-denominated receivables... At September 30, 2009, we have no outstanding foreign currency forward contracts.' No specific forward contract, entry, settlement, notional, or gain/loss is stated for fiscal 2009 anywhere in the document set; the foreign currency amounts in other income (expense) are translation/remeasurement gains and losses on receivables and intercompany balances (Note 2, Foreign Currency Translation), not forward-contract settlements, so EXITED_YE's in-year-use requirement is not met and the row is INACTIVE. No designation or dedesignation language stated.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk \u2014 Foreign Currency Exchange Risk' (p. 50)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet (sweep counts: swap 0, notional 0, hedg- 0). Item 7A's Interest Rate Risk section addresses only investment-income sensitivity of the $50.3M cash balance (a 100-basis-point change \u2248 $503,000 of annual investment income); the Company had no outstanding debt and no short-term investments at September 30, 2009, and no interest rate contract of any kind is stated. Rate text elsewhere is the risk-free rate input to Black-Scholes option valuation (Note 2) \u2014 compensation-plan mechanics, not a position.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Interest Rate Risk' (p. 51)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2009",
+  "reader": "lane07",
+  "source": "seen-pass1 surge round 2 tranche (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

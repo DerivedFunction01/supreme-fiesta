@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001193125-05-077777",
+  "cik": "1076641",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The registrant is an enterprise software company (Clarity IT management software); no commodity contract, futures position, or NPNS election is stated anywhere in the document set.",
+    "location": "Whole document read (10-K body, Items 1-9B and Item 15, financial statements and Notes 1-15) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent protection contract appears anywhere (sweep: 'credit default' 0). All credit text is Note 1's 'Financial Instruments and Concentration of Credit Risk' paragraph (cash and accounts receivable with high-quality institutions, customer credit evaluations) and allowance-for-doubtful-accounts prose \u2014 counterparty/collection risk of ordinary receivables, not a credit-derivative position.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Financial Instruments and Concentration of Credit Risk' (p. 45)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract: no equity swap, own-share forward, purchased option, or held warrant appears anywhere in the document set; the equity-linked content is compensation-plan option grants (Notes 1, 2 and 11) and instruments the firm ISSUES, recorded under eq.issuer: warrants issued in the Feb/Apr 2003 private placement (193,720 + 192,314 shares at $3.40, Note 11 'Warrants') and restructuring warrants issued in lease settlements (1,445,000 shares at $0.001 for the Redwood City lease termination, $5.6M fair value carried in additional paid-in capital, Notes 3 and 11; 15,000 shares at $0.10, Danville), with 3,677 warrants outstanding at January 31, 2005. All issued warrants are equity-classified on the filing's own presentation (APIC-carried, no warrant or derivative liability on the balance sheet), so under R-B2 v2 they stay under eq.issuer and ground no eq state. No dedesignation event stated.",
+    "location": "Note 11 'Stockholders' Equity (Deficit)' \u2014 Warrants paragraph (p. 61) and Note 3 'Restructuring' (pp. 53-54); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Stated-practice form with an express anchor-dated absence, INACTIVE under R-B5/R-B8: Note 1 'Derivative Financial Instruments' \u2014 'The Company uses derivative instruments, mainly foreign exchange contracts, to reduce its exposure to foreign currency rate changes on receivables, payables and intercompany balances denominated in a non-functional currency... There were no foreign exchange contracts outstanding as of January 31, 2005 and 2004.' Item 7A repeats the practice in the same form ('We do however hedge our inter-company and accounts receivable balances denominated in foreign currency from time to time'). No contract, notional, entry, or settlement in fiscal 2005 is stated anywhere, so no in-year use is stated and EXITED_YE does not arise; the only FX amounts in the statements are foreign currency transaction (remeasurement) gains/losses of $(40,000) for fiscal 2005 (Note 1 'Foreign Currency Translation'), not forward-contract settlements. The forwards are expressly never designated ('The Company does not designate its foreign exchange forward contracts as accounting hedges as defined by SFAS No. 133'), so no dedesignation event (R-B6).",
+    "location": "Note 1 'Derivative Financial Instruments' (pp. 44-45) and Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 36)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet (sweep counts: swap 0, notional 0). Item 7A's interest-rate discussion covers only cash and cash equivalents (demand deposits, CDs, money market accounts) and the bank line of credit, with no interest rate derivative of any kind; the debt itself is a plain prime-plus-0.50% line of credit with no borrowings outstanding at January 31, 2005 and a fixed-rate 7.50% term loan repaid in July 2003 (Note 8) \u2014 borrowings, not derivative positions.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A interest-rate paragraph (p. 36) and Note 8 'Debt' (p. 56)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2005",
+  "reader": "lane07",
+  "source": "seen-pass1 surge round 2 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

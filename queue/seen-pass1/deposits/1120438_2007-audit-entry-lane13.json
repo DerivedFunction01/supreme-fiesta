@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950137-08-003425",
+  "cik": "1120438",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0, collar 0). The registrant is a molecular diagnostics company; raw-materials content is reagent/component procurement prose only, with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read (10-K primary, Items 1-15 and Notes 1-19) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is customer credit-evaluation prose (Note 1), the Deerfield credit facility, and letters of credit collateralizing the facility lease \u2014 none of it a credit-derivative position of the firm.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "ACTIVE_YE on the filing's own liability classification of a freestanding own-share instrument, under R-B2 v2/v3: in December 2007 the Company issued the Deerfield lenders five-year warrants to purchase 1,815,000 shares of its common stock at $8.36 per share as consideration for the $25 million credit facility; Note 4 states the warrants 'were recognized as a liability under EITF 00-19, Accounting for Derivative Financial Instruments Indexed to, and Potentially Settled in, a Company's Own Stock' and are reported within Other Liabilities, and Note 14 carries the line 'Stock warrants (see note 4) $9,238,350' in other long-term liabilities at December 31, 2007. The warrants were unexercised at the anchor. A liability-classified issued warrant is a derivative position the issuer itself reports, so it grounds the eq row; it is not carried under eq.issuer. Recorded on the eq.issuer side (no state effect): the December 2006 convertible senior subordinated zero-coupon note's conversion feature (2,480,313 shares; embedded in the Company's own issued debt, not bifurcated \u2014 R-B7 carve-out) and its holder change-of-control put; the licensor put option granted under the 1994 license agreement (Note 9 \u2014 a written put over the Company's own shares, $200,000 of additional paid-in capital classified outside shareholders' equity in other liabilities); the shareholder rights plan (preferred stock purchase rights); warrants issued by subsidiary TWT Japan to its minority investors (Note 5); and employee stock options/RSUs under the compensation plans. No equity swap, forward, or purchased option, and no warrant held on another firm's stock, appears anywhere. No dedesignation event stated.",
+    "location": "Notes to Consolidated Financial Statements, Note 4 'Long-Term Debt' (warrant liability under EITF 00-19) and Note 14 'Long-Term Liabilities' (stock warrants $9,238,350 at December 31, 2007); issuer specimens at Note 4 (convertible note) and Note 9 (licensor put)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Stated-practice/permissive language with an express anchor-dated absence and no in-year use stated: Note 2 (Derivative Instruments and Hedging Activities) \u2014 'The Company may from time to time purchase foreign currency forward contracts to manage the risk associated with collections of receivables denominated in foreign currencies... There were no contracts outstanding at December 31, 2007, 2006 and 2005.' Item 7A concurs: 'From time to time we may purchase forward foreign exchange contracts to hedge against the effects of such fluctuations. At December 31, 2007, we did not hold any forward foreign exchange contracts.' No forward contract entry, settlement, or gain/loss on a contract in 2007 is stated anywhere in the document set; the approximately $127,000 of 2007 foreign currency amounts in other income (expense) are transaction gains/losses on the Yen-denominated receivables themselves, not contract settlements. Practice language without a position in-year or at the anchor is INACTIVE under R-B5/R-B8, not EXITED_YE. No cross-currency swap (sweep: swap 0).",
+    "location": "Note 2 'Derivative Instruments and Hedging Activities' (Notes to Consolidated Financial Statements) and Item 7A 'Quantitative and Qualitative Disclosures about Market Risk'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express non-use of interest-rate hedging on a whole read: Item 7A \u2014 'Our exposure to market risk is currently confined to changes in foreign exchange and interest rates... We currently do not hedge interest rate exposure.' No interest rate swap, cap, collar, or other rate contract appears anywhere (sweep counts: swap 0, notional 0, 'interest rate cap' 0, collar 0); the Company's debt is the fixed-rate 7.75% Deerfield facility (undrawn at December 31, 2007) and the 6.00% OID convertible note, and its investment portfolio is short-term certificates of deposit. The Note 2 derivative policy paragraph speaks only to foreign currency forwards.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures about Market Risk'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2007",
+  "reader": "lane07",
+  "source": "seen-pass1 surge round 2 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
