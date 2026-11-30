@@ -1,6 +1,5811 @@
 {
  "form": "Dawid-Skene latent-class EM over family cliques, per era x class, gold derivation half clamped, pricing half scored at posterior>=0.5; selection instrument only \u2014 labels nothing",
  "cells": {
+  "asu/ir": {
+   "gold_units": 43,
+   "cliques": [
+    "gen.dedesignation",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "ir.ir",
+    "ir.ircap",
+    "ir.ircaps",
+    "ir.ircollar",
+    "ir.ircollars",
+    "ir.irfloors",
+    "ir.irs",
+    "ir.pay",
+    "ir.receive",
+    "ir.swap"
+   ],
+   "gold_rows_total": 78,
+   "joined_share": 0.551,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.4016,
+    "em_iters": 16,
+    "pricing_units": 22,
+    "precision": 0.7,
+    "recall": 1.0,
+    "tp": 7,
+    "fp": 3,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000355811-20-000007",
+      "posterior": 0.4701,
+      "true": 0
+     },
+     {
+      "accession": "0001138118-22-000010",
+      "posterior": 0.9847,
+      "true": 0
+     },
+     {
+      "accession": "0001423902-24-000022",
+      "posterior": 0.0008,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.9733,
+      "true": 0
+     },
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 0.0015,
+      "true": 0
+     },
+     {
+      "accession": "0000863894-24-000006",
+      "posterior": 0.01,
+      "true": 0
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.0653,
+      "true": 0
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 0.01,
+      "true": 0
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.9847,
+      "true": 0
+     },
+     {
+      "accession": "0001819493-24-000050",
+      "posterior": 0.0188,
+      "true": 0
+     },
+     {
+      "accession": "0000099780-21-000012",
+      "posterior": 0.9991,
+      "true": 1
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001757898-20-000012",
+      "posterior": 0.0188,
+      "true": 0
+     },
+     {
+      "accession": "0000050863-22-000007",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001576942-21-000121",
+      "posterior": 0.0008,
+      "true": 0
+     },
+     {
+      "accession": "0001481792-23-000012",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001527541-20-000025",
+      "posterior": 0.0015,
+      "true": 0
+     },
+     {
+      "accession": "0001601548-21-000014",
+      "posterior": 0.7271,
+      "true": 1
+     },
+     {
+      "accession": "0001504008-24-000006",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000037808-20-000004",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001379041-21-000019",
+      "posterior": 0.0015,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.558,
+    "em_iters": 11,
+    "pricing_units": 22,
+    "precision": 1.0,
+    "recall": 0.786,
+    "tp": 11,
+    "fp": 0,
+    "fn": 3,
+    "scored": [
+     {
+      "accession": "0000046080-20-000028",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001138118-22-000010",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001423902-24-000022",
+      "posterior": 0.9994,
+      "true": 1
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 0.9949,
+      "true": 1
+     },
+     {
+      "accession": "0001751783-22-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001136893-25-000014",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001434621-24-000006",
+      "posterior": 0.9994,
+      "true": 1
+     },
+     {
+      "accession": "0000099780-21-000012",
+      "posterior": 0.0008,
+      "true": 0
+     },
+     {
+      "accession": "0001712543-22-000115",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001771515-24-000016",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000863110-20-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001576942-21-000121",
+      "posterior": 0.9994,
+      "true": 1
+     },
+     {
+      "accession": "0001481792-23-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001102238-25-000004",
+      "posterior": 0.9994,
+      "true": 1
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001345016-20-000009",
+      "posterior": 0.9994,
+      "true": 1
+     },
+     {
+      "accession": "0000037808-20-000004",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001556593-22-000008",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   }
+  },
+  "asu/fx": {
+   "gold_units": 43,
+   "cliques": [
+    "fx.currency",
+    "fx.exchange",
+    "fx.fc",
+    "fx.fce",
+    "fx.fcf",
+    "fx.foreign",
+    "gen.dedesignation",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging"
+   ],
+   "gold_rows_total": 78,
+   "joined_share": 0.551,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.3464,
+    "em_iters": 31,
+    "pricing_units": 22,
+    "precision": 0.5,
+    "recall": 1.0,
+    "tp": 5,
+    "fp": 5,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000355811-20-000007",
+      "posterior": 0.9986,
+      "true": 0
+     },
+     {
+      "accession": "0001138118-22-000010",
+      "posterior": 0.8263,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000863894-24-000006",
+      "posterior": 0.819,
+      "true": 0
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.6127,
+      "true": 0
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001751783-22-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.9913,
+      "true": 1
+     },
+     {
+      "accession": "0001136893-25-000014",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001434621-24-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001712543-22-000115",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000050863-22-000007",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001560327-20-000046",
+      "posterior": 0.0276,
+      "true": 0
+     },
+     {
+      "accession": "0000060667-25-000049",
+      "posterior": 0.1591,
+      "true": 0
+     },
+     {
+      "accession": "0001576942-21-000121",
+      "posterior": 0.4041,
+      "true": 0
+     },
+     {
+      "accession": "0001481792-23-000012",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001102238-25-000004",
+      "posterior": 0.0276,
+      "true": 0
+     },
+     {
+      "accession": "0001345016-20-000009",
+      "posterior": 0.0276,
+      "true": 0
+     },
+     {
+      "accession": "0000102729-23-000019",
+      "posterior": 1.0,
+      "true": 1
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.7272,
+    "em_iters": 50,
+    "pricing_units": 22,
+    "precision": 1.0,
+    "recall": 0.941,
+    "tp": 16,
+    "fp": 0,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000046080-20-000028",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000355811-20-000007",
+      "posterior": 0.56,
+      "true": 1
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.7119,
+      "true": 1
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 0.0002,
+      "true": 1
+     },
+     {
+      "accession": "0001751783-22-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.0421,
+      "true": 0
+     },
+     {
+      "accession": "0001136893-25-000014",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001434621-24-000006",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001712543-22-000115",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001757898-20-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000863110-20-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000060667-25-000049",
+      "posterior": 0.9666,
+      "true": 1
+     },
+     {
+      "accession": "0001481792-23-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001527541-20-000025",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001102238-25-000004",
+      "posterior": 0.9944,
+      "true": 1
+     },
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001345016-20-000009",
+      "posterior": 0.9944,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "asu/cp": {
+   "gold_units": 43,
+   "cliques": [
+    "cp.com",
+    "cp.commodity",
+    "gen.dedesignation",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging"
+   ],
+   "gold_rows_total": 78,
+   "joined_share": 0.551,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.0537,
+    "em_iters": 41,
+    "pricing_units": 22,
+    "precision": null,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000355811-20-000007",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000863894-24-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.4523,
+      "true": 0
+     },
+     {
+      "accession": "0001819493-24-000050",
+      "posterior": 0.4523,
+      "true": 0
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001771515-24-000016",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001705110-24-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000863110-20-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001258602-21-000027",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001504008-24-000006",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001628280-21-002510",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001345016-20-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000102729-23-000019",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001379041-21-000019",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001556593-22-000008",
+      "posterior": 0.4047,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.9535,
+    "em_iters": 39,
+    "pricing_units": 22,
+    "precision": 0.952,
+    "recall": 0.952,
+    "tp": 20,
+    "fp": 1,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000355811-20-000007",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000863894-24-000006",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0001819493-24-000050",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 0.0002,
+      "true": 1
+     },
+     {
+      "accession": "0001771515-24-000016",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001705110-24-000012",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001757898-20-000012",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0000863110-20-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001560327-20-000046",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001102238-25-000004",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001258602-21-000027",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001504008-24-000006",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001628280-21-002510",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001345016-20-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000037808-20-000004",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001379041-21-000019",
+      "posterior": 1.0,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "asu/cr": {
+   "gold_units": 43,
+   "cliques": [
+    "cr.cds",
+    "cr.credit",
+    "cr.participation",
+    "gen.dedesignation",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging"
+   ],
+   "gold_rows_total": 78,
+   "joined_share": 0.551,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.0695,
+    "em_iters": 102,
+    "pricing_units": 22,
+    "precision": 1.0,
+    "recall": 0.5,
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000863894-24-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000091142-21-000025",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001138118-22-000010",
+      "posterior": 0.2476,
+      "true": 0
+     },
+     {
+      "accession": "0001423902-24-000022",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.2476,
+      "true": 0
+     },
+     {
+      "accession": "0001819493-24-000050",
+      "posterior": 0.2476,
+      "true": 0
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001771515-24-000016",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001705110-24-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001757898-20-000012",
+      "posterior": 0.0002,
+      "true": 0
+     },
+     {
+      "accession": "0001102238-25-000004",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 0.0002,
+      "true": 0
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001628280-21-002510",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001345016-20-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000037808-20-000004",
+      "posterior": 0.9994,
+      "true": 1
+     },
+     {
+      "accession": "0000102729-23-000019",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001556593-22-000008",
+      "posterior": 0.2476,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.8782,
+    "em_iters": 33,
+    "pricing_units": 22,
+    "precision": 1.0,
+    "recall": 0.95,
+    "tp": 19,
+    "fp": 0,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000863894-24-000006",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001138118-22-000010",
+      "posterior": 0.6961,
+      "true": 1
+     },
+     {
+      "accession": "0001423902-24-000022",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.6777,
+      "true": 1
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.6777,
+      "true": 1
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.6961,
+      "true": 1
+     },
+     {
+      "accession": "0001819493-24-000050",
+      "posterior": 0.6961,
+      "true": 1
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001771515-24-000016",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001705110-24-000012",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001757898-20-000012",
+      "posterior": 0.9998,
+      "true": 1
+     },
+     {
+      "accession": "0000050863-22-000007",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001527541-20-000025",
+      "posterior": 0.6777,
+      "true": 1
+     },
+     {
+      "accession": "0001102238-25-000004",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 0.3106,
+      "true": 1
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001504008-24-000006",
+      "posterior": 0.3292,
+      "true": 0
+     },
+     {
+      "accession": "0001345016-20-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000037808-20-000004",
+      "posterior": 0.001,
+      "true": 0
+     },
+     {
+      "accession": "0000102729-23-000019",
+      "posterior": 1.0,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "asu/eq": {
+   "gold_units": 43,
+   "cliques": [
+    "eq.black",
+    "eq.equity",
+    "eq.monte",
+    "eq.option",
+    "eq.stock",
+    "eq.total",
+    "eq.warrant",
+    "eq.warrants",
+    "gen.dedesignation",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging"
+   ],
+   "gold_rows_total": 78,
+   "joined_share": 0.551,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.1917,
+    "em_iters": 12,
+    "pricing_units": 22,
+    "precision": 0.25,
+    "recall": 0.2,
+    "tp": 1,
+    "fp": 3,
+    "fn": 4,
+    "scored": [
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000091142-21-000025",
+      "posterior": 0.035,
+      "true": 0
+     },
+     {
+      "accession": "0001138118-22-000010",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.9997,
+      "true": 0
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.9998,
+      "true": 1
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001751783-22-000008",
+      "posterior": 0.062,
+      "true": 0
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.9997,
+      "true": 0
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001819493-24-000050",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0000099780-21-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001712543-22-000115",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001581760-25-000008",
+      "posterior": 0.0094,
+      "true": 1
+     },
+     {
+      "accession": "0000050863-22-000007",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001560327-20-000046",
+      "posterior": 0.035,
+      "true": 1
+     },
+     {
+      "accession": "0000060667-25-000049",
+      "posterior": 0.066,
+      "true": 0
+     },
+     {
+      "accession": "0001576942-21-000121",
+      "posterior": 0.035,
+      "true": 0
+     },
+     {
+      "accession": "0001481792-23-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001601548-21-000014",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000037808-20-000004",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001379041-21-000019",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.77,
+    "em_iters": 35,
+    "pricing_units": 22,
+    "precision": 0.833,
+    "recall": 0.882,
+    "tp": 15,
+    "fp": 3,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0001818382-24-000040",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000863894-24-000006",
+      "posterior": 0.9965,
+      "true": 1
+     },
+     {
+      "accession": "0000091142-21-000025",
+      "posterior": 0.9702,
+      "true": 1
+     },
+     {
+      "accession": "0001138118-22-000010",
+      "posterior": 0.9058,
+      "true": 0
+     },
+     {
+      "accession": "0001423902-24-000022",
+      "posterior": 0.8888,
+      "true": 1
+     },
+     {
+      "accession": "0001493152-23-007850",
+      "posterior": 0.0004,
+      "true": 0
+     },
+     {
+      "accession": "0001116463-24-000012",
+      "posterior": 0.9701,
+      "true": 1
+     },
+     {
+      "accession": "0001751783-22-000008",
+      "posterior": 0.9438,
+      "true": 1
+     },
+     {
+      "accession": "0001474903-23-000031",
+      "posterior": 0.679,
+      "true": 1
+     },
+     {
+      "accession": "0000103730-22-000010",
+      "posterior": 0.9975,
+      "true": 1
+     },
+     {
+      "accession": "0001819493-24-000050",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000099780-21-000012",
+      "posterior": 0.9334,
+      "true": 1
+     },
+     {
+      "accession": "0001712543-22-000115",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000916365-23-000045",
+      "posterior": 0.0022,
+      "true": 1
+     },
+     {
+      "accession": "0001581760-25-000008",
+      "posterior": 0.9647,
+      "true": 0
+     },
+     {
+      "accession": "0000863110-20-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001560327-20-000046",
+      "posterior": 0.9702,
+      "true": 0
+     },
+     {
+      "accession": "0001481792-23-000012",
+      "posterior": 0.9867,
+      "true": 1
+     },
+     {
+      "accession": "0001601548-21-000014",
+      "posterior": 0.9987,
+      "true": 1
+     },
+     {
+      "accession": "0001102238-25-000004",
+      "posterior": 0.9952,
+      "true": 1
+     },
+     {
+      "accession": "0000320335-23-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000037808-20-000004",
+      "posterior": 0.9058,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas133/ir": {
+   "gold_units": 63,
+   "cliques": [
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option",
+    "gen.risk",
+    "ir.basis",
+    "ir.ir",
+    "ir.ircap",
+    "ir.ircaps",
+    "ir.irfloor",
+    "ir.irfloors",
+    "ir.irs",
+    "ir.pay",
+    "ir.receive",
+    "ir.swap",
+    "ir.treasury"
+   ],
+   "gold_rows_total": 195,
+   "joined_share": 0.323,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.4144,
+    "em_iters": 14,
+    "pricing_units": 32,
+    "precision": 0.688,
+    "recall": 1.0,
+    "tp": 11,
+    "fp": 5,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.9934,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.9991,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000874716-06-000041",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000720005-07-000143",
+      "posterior": 0.9991,
+      "true": 1
+     },
+     {
+      "accession": "0000763563-03-000047",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-011017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.9901,
+      "true": 1
+     },
+     {
+      "accession": "0000891014-08-000026",
+      "posterior": 0.9901,
+      "true": 0
+     },
+     {
+      "accession": "0000030697-09-000011",
+      "posterior": 0.8704,
+      "true": 0
+     },
+     {
+      "accession": "0001062231-07-000009",
+      "posterior": 0.9901,
+      "true": 0
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.9934,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.4749,
+      "true": 0
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0000939057-02-000050",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-08-071270",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950153-02-001553",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.9901,
+      "true": 1
+     },
+     {
+      "accession": "0000950116-04-001952",
+      "posterior": 0.9996,
+      "true": 1
+     },
+     {
+      "accession": "0000891020-03-002804",
+      "posterior": 0.842,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-06-017408",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950144-05-008828",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001144204-05-007953",
+      "posterior": 0.9994,
+      "true": 1
+     },
+     {
+      "accession": "0000950129-05-002396",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000912057-02-010766",
+      "posterior": 0.9822,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-09-068206",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-05-242624",
+      "posterior": 0.9934,
+      "true": 1
+     },
+     {
+      "accession": "0000950124-03-000626",
+      "posterior": 0.9996,
+      "true": 1
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.5068,
+    "em_iters": 15,
+    "pricing_units": 32,
+    "precision": 0.875,
+    "recall": 0.824,
+    "tp": 14,
+    "fp": 2,
+    "fn": 3,
+    "scored": [
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.2589,
+      "true": 1
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.0011,
+      "true": 0
+     },
+     {
+      "accession": "0000874716-06-000041",
+      "posterior": 0.9935,
+      "true": 1
+     },
+     {
+      "accession": "0000720005-07-000143",
+      "posterior": 0.006,
+      "true": 0
+     },
+     {
+      "accession": "0000763563-03-000047",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.9935,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-03-011017",
+      "posterior": 0.9915,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.0169,
+      "true": 0
+     },
+     {
+      "accession": "0000891014-08-000026",
+      "posterior": 0.0169,
+      "true": 1
+     },
+     {
+      "accession": "0000095953-03-000003",
+      "posterior": 0.9989,
+      "true": 1
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.006,
+      "true": 0
+     },
+     {
+      "accession": "0001020710-04-000006",
+      "posterior": 0.9935,
+      "true": 1
+     },
+     {
+      "accession": "0000030697-09-000011",
+      "posterior": 0.0578,
+      "true": 0
+     },
+     {
+      "accession": "0000700565-07-000007",
+      "posterior": 0.9989,
+      "true": 1
+     },
+     {
+      "accession": "0001062231-07-000009",
+      "posterior": 0.0169,
+      "true": 1
+     },
+     {
+      "accession": "0001410708-08-000008",
+      "posterior": 0.9989,
+      "true": 1
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.0101,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.9891,
+      "true": 1
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000939057-02-000050",
+      "posterior": 0.9769,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-08-071270",
+      "posterior": 0.9965,
+      "true": 0
+     },
+     {
+      "accession": "0000950153-02-001553",
+      "posterior": 0.9523,
+      "true": 1
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.0169,
+      "true": 0
+     },
+     {
+      "accession": "0001206774-07-002222",
+      "posterior": 0.589,
+      "true": 1
+     },
+     {
+      "accession": "0000950116-04-001952",
+      "posterior": 0.0009,
+      "true": 0
+     },
+     {
+      "accession": "0000950123-08-001295",
+      "posterior": 0.0169,
+      "true": 0
+     },
+     {
+      "accession": "0000891020-03-002804",
+      "posterior": 0.0913,
+      "true": 0
+     },
+     {
+      "accession": "0000950144-05-008828",
+      "posterior": 0.9523,
+      "true": 1
+     },
+     {
+      "accession": "0001144204-05-007953",
+      "posterior": 0.0016,
+      "true": 0
+     },
+     {
+      "accession": "0000950124-04-005945",
+      "posterior": 0.9891,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-010569",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-09-068206",
+      "posterior": 0.9989,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas133/fx": {
+   "gold_units": 62,
+   "cliques": [
+    "fx.currency",
+    "fx.exchange",
+    "fx.fc",
+    "fx.fce",
+    "fx.fcf",
+    "fx.foreign",
+    "fx.forward",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option",
+    "gen.risk"
+   ],
+   "gold_rows_total": 194,
+   "joined_share": 0.32,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.2388,
+    "em_iters": 38,
+    "pricing_units": 31,
+    "precision": 0.75,
+    "recall": 0.75,
+    "tp": 6,
+    "fp": 2,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0000799292-05-000016",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000874716-06-000041",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000720005-07-000143",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-011017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.8024,
+      "true": 1
+     },
+     {
+      "accession": "0000095953-03-000003",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000030697-09-000011",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000899751-05-000011",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.9949,
+      "true": 1
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.7086,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-008241",
+      "posterior": 0.0002,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-08-071270",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001206774-07-002222",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950116-04-001952",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000891020-03-002804",
+      "posterior": 0.7862,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-06-017408",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-06-053710",
+      "posterior": 0.001,
+      "true": 0
+     },
+     {
+      "accession": "0001144204-05-007953",
+      "posterior": 0.8024,
+      "true": 0
+     },
+     {
+      "accession": "0000950129-05-002396",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-010569",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-05-242624",
+      "posterior": 0.7086,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-04-008009",
+      "posterior": 0.0001,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.569,
+    "em_iters": 17,
+    "pricing_units": 32,
+    "precision": 0.789,
+    "recall": 0.833,
+    "tp": 15,
+    "fp": 4,
+    "fn": 3,
+    "scored": [
+     {
+      "accession": "0000799292-05-000016",
+      "posterior": 0.8731,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.1089,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.9987,
+      "true": 0
+     },
+     {
+      "accession": "0000874716-06-000041",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000763563-03-000047",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.9964,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-03-011017",
+      "posterior": 0.9507,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.0479,
+      "true": 0
+     },
+     {
+      "accession": "0000095953-03-000003",
+      "posterior": 0.9964,
+      "true": 1
+     },
+     {
+      "accession": "0001020710-04-000006",
+      "posterior": 0.9441,
+      "true": 1
+     },
+     {
+      "accession": "0000030697-09-000011",
+      "posterior": 0.8372,
+      "true": 1
+     },
+     {
+      "accession": "0000899751-05-000011",
+      "posterior": 0.9914,
+      "true": 1
+     },
+     {
+      "accession": "0001062231-07-000009",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001410708-08-000008",
+      "posterior": 0.9884,
+      "true": 1
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.9662,
+      "true": 1
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.0474,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.9436,
+      "true": 0
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 0.872,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-08-001257",
+      "posterior": 0.9987,
+      "true": 0
+     },
+     {
+      "accession": "0001206774-08-001935",
+      "posterior": 0.0837,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001206774-07-002222",
+      "posterior": 0.6724,
+      "true": 1
+     },
+     {
+      "accession": "0000950123-08-001295",
+      "posterior": 0.0414,
+      "true": 0
+     },
+     {
+      "accession": "0000891020-03-002804",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-06-017408",
+      "posterior": 0.9914,
+      "true": 1
+     },
+     {
+      "accession": "0001144204-05-007953",
+      "posterior": 0.0479,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-07-055628",
+      "posterior": 0.9762,
+      "true": 1
+     },
+     {
+      "accession": "0000950129-05-002396",
+      "posterior": 0.9614,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-03-010569",
+      "posterior": 0.7369,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-05-242624",
+      "posterior": 0.0474,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-08-043301",
+      "posterior": 0.1089,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-02-001048",
+      "posterior": 0.0474,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas133/cp": {
+   "gold_units": 62,
+   "cliques": [
+    "cp.com",
+    "cp.commodity",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option",
+    "gen.risk"
+   ],
+   "gold_rows_total": 194,
+   "joined_share": 0.32,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.1651,
+    "em_iters": 24,
+    "pricing_units": 31,
+    "precision": 0.5,
+    "recall": 0.5,
+    "tp": 2,
+    "fp": 2,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.2372,
+      "true": 0
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.145,
+      "true": 0
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.0805,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000720005-07-000143",
+      "posterior": 0.9992,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.0455,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-011017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000891014-08-000026",
+      "posterior": 0.1382,
+      "true": 0
+     },
+     {
+      "accession": "0000095953-03-000003",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001020710-04-000006",
+      "posterior": 0.0223,
+      "true": 0
+     },
+     {
+      "accession": "0001062231-07-000009",
+      "posterior": 0.0748,
+      "true": 0
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.9996,
+      "true": 1
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.2372,
+      "true": 0
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.145,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-01-500072",
+      "posterior": 0.0805,
+      "true": 0
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 0.2473,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-08-001257",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001206774-08-001935",
+      "posterior": 0.0432,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.0788,
+      "true": 0
+     },
+     {
+      "accession": "0001206774-07-002222",
+      "posterior": 0.1277,
+      "true": 0
+     },
+     {
+      "accession": "0000950116-04-001952",
+      "posterior": 0.1355,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-06-017408",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950144-05-008828",
+      "posterior": 0.0748,
+      "true": 0
+     },
+     {
+      "accession": "0000950116-05-001016",
+      "posterior": 0.2473,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-07-028590",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950129-05-002396",
+      "posterior": 0.9992,
+      "true": 0
+     },
+     {
+      "accession": "0000912057-02-010766",
+      "posterior": 0.0805,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-09-068206",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.7313,
+    "em_iters": 97,
+    "pricing_units": 31,
+    "precision": 0.84,
+    "recall": 0.913,
+    "tp": 21,
+    "fp": 4,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.8948,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.9157,
+      "true": 1
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.4832,
+      "true": 0
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.0193,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.7448,
+      "true": 0
+     },
+     {
+      "accession": "0000874716-06-000041",
+      "posterior": 0.7886,
+      "true": 1
+     },
+     {
+      "accession": "0000720005-07-000143",
+      "posterior": 0.3915,
+      "true": 1
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.7886,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.9468,
+      "true": 1
+     },
+     {
+      "accession": "0000891014-08-000026",
+      "posterior": 0.9468,
+      "true": 1
+     },
+     {
+      "accession": "0001020710-04-000006",
+      "posterior": 0.8732,
+      "true": 1
+     },
+     {
+      "accession": "0000030697-09-000011",
+      "posterior": 0.8593,
+      "true": 1
+     },
+     {
+      "accession": "0000899751-05-000011",
+      "posterior": 0.7775,
+      "true": 1
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.0193,
+      "true": 0
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.8385,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-01-500072",
+      "posterior": 0.7448,
+      "true": 1
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 0.8385,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-008241",
+      "posterior": 0.8732,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-08-001257",
+      "posterior": 0.1203,
+      "true": 0
+     },
+     {
+      "accession": "0000950153-02-001553",
+      "posterior": 0.9245,
+      "true": 1
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.9245,
+      "true": 1
+     },
+     {
+      "accession": "0001144204-05-007953",
+      "posterior": 0.9468,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-07-028590",
+      "posterior": 0.7775,
+      "true": 1
+     },
+     {
+      "accession": "0000950124-04-005945",
+      "posterior": 0.6676,
+      "true": 0
+     },
+     {
+      "accession": "0000950129-05-002396",
+      "posterior": 0.0856,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-09-068206",
+      "posterior": 0.6809,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-05-242624",
+      "posterior": 0.9055,
+      "true": 1
+     },
+     {
+      "accession": "0000950124-03-000626",
+      "posterior": 0.854,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-08-043301",
+      "posterior": 0.9468,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-02-001048",
+      "posterior": 0.854,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-04-008009",
+      "posterior": 0.9055,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas133/cr": {
+   "gold_units": 62,
+   "cliques": [
+    "cr.cds",
+    "cr.credit",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option",
+    "gen.risk"
+   ],
+   "gold_rows_total": 194,
+   "joined_share": 0.32,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.0159,
+    "em_iters": 11,
+    "pricing_units": 31,
+    "precision": 0.0,
+    "recall": null,
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000799292-05-000016",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000720005-07-000143",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-011017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000700565-07-000007",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001062231-07-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.9856,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000940944-01-500072",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000939057-02-000050",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-008241",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-08-001257",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950153-02-001553",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950116-04-001952",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-06-053710",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950124-04-005945",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000912057-02-010766",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-010569",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950144-04-002429",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-09-068206",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-08-043301",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-04-008009",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.8407,
+    "em_iters": 45,
+    "pricing_units": 31,
+    "precision": 0.926,
+    "recall": 0.926,
+    "tp": 25,
+    "fp": 2,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.9763,
+      "true": 1
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.9763,
+      "true": 1
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.0296,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.9249,
+      "true": 0
+     },
+     {
+      "accession": "0000799292-05-000016",
+      "posterior": 0.9819,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.8964,
+      "true": 1
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.9843,
+      "true": 1
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.9419,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.8964,
+      "true": 1
+     },
+     {
+      "accession": "0000891014-08-000026",
+      "posterior": 0.9819,
+      "true": 1
+     },
+     {
+      "accession": "0000095953-03-000003",
+      "posterior": 0.8707,
+      "true": 1
+     },
+     {
+      "accession": "0001410708-08-000008",
+      "posterior": 0.5182,
+      "true": 1
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 0.9843,
+      "true": 1
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.1773,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.8964,
+      "true": 1
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.9763,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-01-500072",
+      "posterior": 0.6628,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-08-071270",
+      "posterior": 0.0296,
+      "true": 0
+     },
+     {
+      "accession": "0000950153-02-001553",
+      "posterior": 0.9819,
+      "true": 1
+     },
+     {
+      "accession": "0001206774-08-001935",
+      "posterior": 0.9419,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.9819,
+      "true": 1
+     },
+     {
+      "accession": "0001206774-07-002222",
+      "posterior": 0.0684,
+      "true": 1
+     },
+     {
+      "accession": "0000950123-08-001295",
+      "posterior": 0.8964,
+      "true": 1
+     },
+     {
+      "accession": "0000891020-03-002804",
+      "posterior": 0.7822,
+      "true": 1
+     },
+     {
+      "accession": "0000950144-05-008828",
+      "posterior": 0.9819,
+      "true": 1
+     },
+     {
+      "accession": "0000912057-02-010766",
+      "posterior": 0.9992,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-09-068206",
+      "posterior": 0.8707,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-05-242624",
+      "posterior": 0.9763,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-08-043301",
+      "posterior": 0.9819,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-02-001048",
+      "posterior": 0.9763,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-04-008009",
+      "posterior": 0.9763,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas133/eq": {
+   "gold_units": 62,
+   "cliques": [
+    "eq.black",
+    "eq.equity",
+    "eq.monte",
+    "eq.option",
+    "eq.stock",
+    "eq.total",
+    "eq.warrants",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option",
+    "gen.risk"
+   ],
+   "gold_rows_total": 194,
+   "joined_share": 0.32,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.0908,
+    "em_iters": 21,
+    "pricing_units": 32,
+    "precision": 0.25,
+    "recall": 0.333,
+    "tp": 1,
+    "fp": 3,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000799292-05-000016",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000720005-07-000143",
+      "posterior": 0.0004,
+      "true": 0
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-011017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000899751-05-000011",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001062231-07-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001410708-08-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000023194-02-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0000939057-02-000050",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-008241",
+      "posterior": 0.1946,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-08-071270",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950153-02-001553",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001206774-08-001935",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-07-005916",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001206774-07-002222",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000891020-03-002804",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-06-053710",
+      "posterior": 0.8049,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-07-055628",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950124-04-005945",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-03-010569",
+      "posterior": 0.7517,
+      "true": 1
+     },
+     {
+      "accession": "0000950124-03-000626",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-08-043301",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001104659-02-001048",
+      "posterior": 0.8809,
+      "true": 0
+     },
+     {
+      "accession": "0001683168-25-001574",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.7833,
+    "em_iters": 32,
+    "pricing_units": 32,
+    "precision": 0.88,
+    "recall": 0.88,
+    "tp": 22,
+    "fp": 3,
+    "fn": 3,
+    "scored": [
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.8766,
+      "true": 1
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.9806,
+      "true": 1
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.9806,
+      "true": 1
+     },
+     {
+      "accession": "0000060714-03-000012",
+      "posterior": 0.1374,
+      "true": 0
+     },
+     {
+      "accession": "0000007084-02-000017",
+      "posterior": 0.9751,
+      "true": 0
+     },
+     {
+      "accession": "0000799292-05-000016",
+      "posterior": 0.9478,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.9908,
+      "true": 1
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000950135-08-007630",
+      "posterior": 0.9882,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-05-010191",
+      "posterior": 0.7399,
+      "true": 1
+     },
+     {
+      "accession": "0000891014-08-000026",
+      "posterior": 0.9908,
+      "true": 1
+     },
+     {
+      "accession": "0000095953-03-000003",
+      "posterior": 0.989,
+      "true": 1
+     },
+     {
+      "accession": "0001062231-07-000009",
+      "posterior": 0.9908,
+      "true": 1
+     },
+     {
+      "accession": "0001219601-09-000010",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000018230-03-000130",
+      "posterior": 0.9806,
+      "true": 1
+     },
+     {
+      "accession": "0000310764-07-000062",
+      "posterior": 0.9908,
+      "true": 1
+     },
+     {
+      "accession": "0000042888-03-000007",
+      "posterior": 0.9806,
+      "true": 1
+     },
+     {
+      "accession": "0000060714-05-000014",
+      "posterior": 0.8766,
+      "true": 1
+     },
+     {
+      "accession": "0000950137-05-003119",
+      "posterior": 0.0003,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-08-001257",
+      "posterior": 0.0261,
+      "true": 0
+     },
+     {
+      "accession": "0000950153-02-001553",
+      "posterior": 0.9908,
+      "true": 0
+     },
+     {
+      "accession": "0000950116-04-001952",
+      "posterior": 0.0019,
+      "true": 0
+     },
+     {
+      "accession": "0000950123-08-001295",
+      "posterior": 0.9908,
+      "true": 1
+     },
+     {
+      "accession": "0000891020-03-002804",
+      "posterior": 0.9914,
+      "true": 1
+     },
+     {
+      "accession": "0001144204-05-007953",
+      "posterior": 0.9478,
+      "true": 1
+     },
+     {
+      "accession": "0000950116-05-001016",
+      "posterior": 0.1146,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-07-028590",
+      "posterior": 0.989,
+      "true": 1
+     },
+     {
+      "accession": "0000950124-04-005945",
+      "posterior": 0.9751,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-05-242624",
+      "posterior": 0.9806,
+      "true": 1
+     },
+     {
+      "accession": "0000950124-03-000626",
+      "posterior": 0.0085,
+      "true": 1
+     },
+     {
+      "accession": "0001104659-02-001048",
+      "posterior": 0.3604,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-04-008009",
+      "posterior": 0.7697,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas161/ir": {
+   "gold_units": 46,
+   "cliques": [
+    "gen.dedesignated",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.discontinued",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option",
+    "ir.basis",
+    "ir.ir",
+    "ir.ircap",
+    "ir.ircaps",
+    "ir.irfloor",
+    "ir.irfloors",
+    "ir.irs",
+    "ir.pay",
+    "ir.receive",
+    "ir.swap",
+    "ir.treasury"
+   ],
+   "gold_rows_total": 207,
+   "joined_share": 0.222,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.3585,
+    "em_iters": 16,
+    "pricing_units": 24,
+    "precision": 0.636,
+    "recall": 1.0,
+    "tp": 7,
+    "fp": 4,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000788965-10-000009",
+      "posterior": 0.8416,
+      "true": 1
+     },
+     {
+      "accession": "0000899751-12-000018",
+      "posterior": 0.9499,
+      "true": 1
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.9499,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.0019,
+      "true": 0
+     },
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.9314,
+      "true": 0
+     },
+     {
+      "accession": "0000074260-10-000018",
+      "posterior": 0.0066,
+      "true": 0
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 0.0047,
+      "true": 0
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 0.0047,
+      "true": 0
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 0.9049,
+      "true": 1
+     },
+     {
+      "accession": "0000916540-13-000006",
+      "posterior": 0.9314,
+      "true": 0
+     },
+     {
+      "accession": "0001367644-12-000012",
+      "posterior": 0.0094,
+      "true": 0
+     },
+     {
+      "accession": "0001210708-13-000009",
+      "posterior": 0.0019,
+      "true": 0
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.9499,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.0019,
+      "true": 0
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.9833,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-11-001286",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001354488-09-001658",
+      "posterior": 0.0019,
+      "true": 0
+     },
+     {
+      "accession": "0001144204-10-008656",
+      "posterior": 0.0019,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-10-002352",
+      "posterior": 0.0066,
+      "true": 0
+     },
+     {
+      "accession": "0001009448-11-000009",
+      "posterior": 0.0019,
+      "true": 0
+     },
+     {
+      "accession": "0001213900-12-003693",
+      "posterior": 0.0009,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-12-106588",
+      "posterior": 0.0066,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.6578,
+    "em_iters": 23,
+    "pricing_units": 24,
+    "precision": 0.867,
+    "recall": 0.867,
+    "tp": 13,
+    "fp": 2,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.9898,
+      "true": 1
+     },
+     {
+      "accession": "0000899751-12-000018",
+      "posterior": 0.4394,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.9977,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.2035,
+      "true": 1
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 0.9977,
+      "true": 0
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 0.99,
+      "true": 1
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 0.99,
+      "true": 1
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 0.4755,
+      "true": 0
+     },
+     {
+      "accession": "0000916540-13-000006",
+      "posterior": 0.2035,
+      "true": 0
+     },
+     {
+      "accession": "0001210708-13-000009",
+      "posterior": 0.9977,
+      "true": 1
+     },
+     {
+      "accession": "0000020639-12-000020",
+      "posterior": 0.9977,
+      "true": 1
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.9977,
+      "true": 1
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.9898,
+      "true": 1
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-11-001286",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-10-002352",
+      "posterior": 0.9967,
+      "true": 1
+     },
+     {
+      "accession": "0001009448-11-000009",
+      "posterior": 0.9977,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-11-067361",
+      "posterior": 0.9977,
+      "true": 1
+     },
+     {
+      "accession": "0000950123-10-024194",
+      "posterior": 0.9967,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001437904-11-000044",
+      "posterior": 0.9977,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-13-003686",
+      "posterior": 0.0,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas161/fx": {
+   "gold_units": 46,
+   "cliques": [
+    "fx.currency",
+    "fx.exchange",
+    "fx.fc",
+    "fx.fce",
+    "fx.fcf",
+    "fx.foreign",
+    "gen.dedesignated",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.discontinued",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 207,
+   "joined_share": 0.222,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.2813,
+    "em_iters": 17,
+    "pricing_units": 23,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.0547,
+      "true": 0
+     },
+     {
+      "accession": "0000899751-12-000018",
+      "posterior": 0.9671,
+      "true": 1
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.0517,
+      "true": 0
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 0.2248,
+      "true": 0
+     },
+     {
+      "accession": "0000074260-10-000018",
+      "posterior": 0.0547,
+      "true": 0
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 0.0047,
+      "true": 0
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 0.0047,
+      "true": 0
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000916540-13-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001210708-13-000009",
+      "posterior": 0.2248,
+      "true": 0
+     },
+     {
+      "accession": "0000020639-12-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.8846,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-11-001286",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001354488-09-001658",
+      "posterior": 0.0066,
+      "true": 0
+     },
+     {
+      "accession": "0001144204-10-008656",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-10-002352",
+      "posterior": 0.4014,
+      "true": 0
+     },
+     {
+      "accession": "0001214659-09-002598",
+      "posterior": 0.0066,
+      "true": 0
+     },
+     {
+      "accession": "0001437904-11-000044",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-10-043146",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-12-106588",
+      "posterior": 0.0547,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.7353,
+    "em_iters": 13,
+    "pricing_units": 23,
+    "precision": 0.833,
+    "recall": 0.938,
+    "tp": 15,
+    "fp": 3,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000788965-10-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.9741,
+      "true": 1
+     },
+     {
+      "accession": "0000074260-10-000018",
+      "posterior": 0.9861,
+      "true": 1
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 0.9988,
+      "true": 1
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 0.9988,
+      "true": 1
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000916540-13-000006",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001210708-13-000009",
+      "posterior": 0.7889,
+      "true": 1
+     },
+     {
+      "accession": "0000020639-12-000020",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.9666,
+      "true": 1
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.1098,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 0.9861,
+      "true": 0
+     },
+     {
+      "accession": "0001130464-12-000027",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001144204-11-025157",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001144204-10-008656",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-12-099124",
+      "posterior": 0.019,
+      "true": 1
+     },
+     {
+      "accession": "0001009448-11-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001213900-12-003693",
+      "posterior": 0.9946,
+      "true": 1
+     },
+     {
+      "accession": "0001354488-13-003986",
+      "posterior": 1.0,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas161/cp": {
+   "gold_units": 46,
+   "cliques": [
+    "cp.com",
+    "cp.commodity",
+    "gen.dedesignated",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.discontinued",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 207,
+   "joined_share": 0.222,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.2234,
+    "em_iters": 126,
+    "pricing_units": 24,
+    "precision": 0.556,
+    "recall": 1.0,
+    "tp": 5,
+    "fp": 4,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000788965-10-000009",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.7073,
+      "true": 1
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.6891,
+      "true": 1
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 0.0005,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.7616,
+      "true": 0
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000074260-10-000018",
+      "posterior": 0.7073,
+      "true": 0
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 0.0002,
+      "true": 0
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001210708-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000020639-12-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.7073,
+      "true": 1
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.7073,
+      "true": 1
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.7616,
+      "true": 1
+     },
+     {
+      "accession": "0001144204-11-025157",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001354488-09-001658",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001144204-10-008656",
+      "posterior": 0.5256,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-12-099124",
+      "posterior": 0.7073,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 0.0002,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-10-043146",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-13-003686",
+      "posterior": 0.0004,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.829,
+    "em_iters": 20,
+    "pricing_units": 24,
+    "precision": 0.739,
+    "recall": 0.944,
+    "tp": 17,
+    "fp": 6,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000897723-11-000023",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.7588,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.9585,
+      "true": 1
+     },
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 0.9585,
+      "true": 1
+     },
+     {
+      "accession": "0000074260-10-000018",
+      "posterior": 0.7588,
+      "true": 1
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 0.6594,
+      "true": 1
+     },
+     {
+      "accession": "0000916540-13-000006",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001210708-13-000009",
+      "posterior": 0.9893,
+      "true": 1
+     },
+     {
+      "accession": "0000020639-12-000020",
+      "posterior": 0.9893,
+      "true": 1
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.7588,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.9585,
+      "true": 1
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.7588,
+      "true": 0
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-10-002352",
+      "posterior": 0.9265,
+      "true": 1
+     },
+     {
+      "accession": "0001214659-09-002598",
+      "posterior": 0.9893,
+      "true": 1
+     },
+     {
+      "accession": "0001009448-11-000009",
+      "posterior": 0.9893,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-11-067361",
+      "posterior": 0.9893,
+      "true": 1
+     },
+     {
+      "accession": "0000946275-11-000115",
+      "posterior": 0.9343,
+      "true": 1
+     },
+     {
+      "accession": "0000950123-11-023069",
+      "posterior": 0.9585,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-10-043146",
+      "posterior": 0.798,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas161/cr": {
+   "gold_units": 46,
+   "cliques": [
+    "cr.cds",
+    "cr.credit",
+    "cr.swap",
+    "gen.dedesignated",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.discontinued",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 207,
+   "joined_share": 0.222,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.0828,
+    "em_iters": 13,
+    "pricing_units": 23,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-11-001286",
+      "posterior": 0.8065,
+      "true": 1
+     },
+     {
+      "accession": "0001130464-12-000027",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001009448-11-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001213900-12-003693",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001354488-13-003986",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950123-10-024194",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001437904-11-000044",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-10-043146",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-13-003686",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.8847,
+    "em_iters": 14,
+    "pricing_units": 23,
+    "precision": 0.952,
+    "recall": 1.0,
+    "tp": 20,
+    "fp": 1,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.9703,
+      "true": 1
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 0.9835,
+      "true": 1
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.9703,
+      "true": 1
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.9835,
+      "true": 1
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.9703,
+      "true": 1
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 0.0002,
+      "true": 0
+     },
+     {
+      "accession": "0001354488-09-001658",
+      "posterior": 0.9486,
+      "true": 1
+     },
+     {
+      "accession": "0001009448-11-000009",
+      "posterior": 0.9835,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-11-067361",
+      "posterior": 0.9835,
+      "true": 1
+     },
+     {
+      "accession": "0000946275-11-000115",
+      "posterior": 0.9998,
+      "true": 0
+     },
+     {
+      "accession": "0000950123-10-024194",
+      "posterior": 0.9703,
+      "true": 1
+     },
+     {
+      "accession": "0000950123-11-023069",
+      "posterior": 0.9835,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 0.0002,
+      "true": 0
+     },
+     {
+      "accession": "0001437904-11-000044",
+      "posterior": 0.9486,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-10-043146",
+      "posterior": 1.0,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "fas161/eq": {
+   "gold_units": 46,
+   "cliques": [
+    "eq.black",
+    "eq.equity",
+    "eq.monte",
+    "eq.option",
+    "eq.stock",
+    "eq.warrants",
+    "gen.dedesignated",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.discontinued",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 208,
+   "joined_share": 0.221,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.0858,
+    "em_iters": 28,
+    "pricing_units": 23,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 4,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000897723-11-000023",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 0.8744,
+      "true": 0
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.5229,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001214659-09-002598",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001213900-12-003693",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-11-067361",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001354488-13-003986",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000950123-11-023069",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-11-045404",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-10-043146",
+      "posterior": 0.5168,
+      "true": 0
+     },
+     {
+      "accession": "0001193125-12-106588",
+      "posterior": 0.0347,
+      "true": 0
+     },
+     {
+      "accession": "0001047469-13-003686",
+      "posterior": 0.0,
+      "true": 1
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.7549,
+    "em_iters": 23,
+    "pricing_units": 23,
+    "precision": 1.0,
+    "recall": 0.619,
+    "tp": 13,
+    "fp": 0,
+    "fn": 8,
+    "scored": [
+     {
+      "accession": "0000910606-13-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000030554-13-000006",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.0558,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-13-112263",
+      "posterior": 0.1855,
+      "true": 1
+     },
+     {
+      "accession": "0000357294-10-000029",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001289419-13-000059",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001057352-13-000013",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000737468-10-000010",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001064728-12-000020",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001072725-11-000018",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0001383650-12-000012",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000356309-12-000060",
+      "posterior": 0.0558,
+      "true": 1
+     },
+     {
+      "accession": "0000931731-09-000262",
+      "posterior": 0.1434,
+      "true": 1
+     },
+     {
+      "accession": "0001144204-11-025157",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001213900-12-003693",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001354488-13-003986",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000946275-11-000115",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000950123-10-024194",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000950123-11-023069",
+      "posterior": 0.1434,
+      "true": 1
+     },
+     {
+      "accession": "0001437904-11-000044",
+      "posterior": 0.1434,
+      "true": 1
+     },
+     {
+      "accession": "0001193125-10-043146",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001047469-13-003686",
+      "posterior": 0.0003,
+      "true": 0
+     }
+    ]
+   }
+  },
+  "offsetting/ir": {
+   "gold_units": 42,
+   "cliques": [
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option",
+    "ir.basis",
+    "ir.forward",
+    "ir.ir",
+    "ir.ircap",
+    "ir.ircaps",
+    "ir.irfloor",
+    "ir.irs",
+    "ir.pay",
+    "ir.receive",
+    "ir.swap",
+    "ir.treasury"
+   ],
+   "gold_rows_total": 71,
+   "joined_share": 0.592,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.3384,
+    "em_iters": 65,
+    "pricing_units": 21,
+    "precision": 0.857,
+    "recall": 0.857,
+    "tp": 6,
+    "fp": 1,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000004127-17-000033",
+      "posterior": 0.0217,
+      "true": 0
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.0425,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.9976,
+      "true": 0
+     },
+     {
+      "accession": "0000076605-18-000045",
+      "posterior": 0.0008,
+      "true": 0
+     },
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 0.0029,
+      "true": 0
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.0065,
+      "true": 0
+     },
+     {
+      "accession": "0001558891-16-000237",
+      "posterior": 0.0008,
+      "true": 0
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.8324,
+      "true": 1
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 0.0008,
+      "true": 0
+     },
+     {
+      "accession": "0000059527-19-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001624794-19-000021",
+      "posterior": 0.9809,
+      "true": 1
+     },
+     {
+      "accession": "0001704720-18-000022",
+      "posterior": 0.0425,
+      "true": 0
+     },
+     {
+      "accession": "0000048287-18-000059",
+      "posterior": 0.7784,
+      "true": 1
+     },
+     {
+      "accession": "0001042893-17-000004",
+      "posterior": 0.0029,
+      "true": 0
+     },
+     {
+      "accession": "0000874766-14-000007",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000104894-15-000038",
+      "posterior": 0.2536,
+      "true": 0
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 0.2449,
+      "true": 0
+     },
+     {
+      "accession": "0000052827-14-000060",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001016281-15-000008",
+      "posterior": 0.0029,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.5945,
+    "em_iters": 39,
+    "pricing_units": 22,
+    "precision": 0.833,
+    "recall": 0.714,
+    "tp": 10,
+    "fp": 2,
+    "fn": 4,
+    "scored": [
+     {
+      "accession": "0001070524-13-000027",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000052827-14-000060",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.946,
+      "true": 0
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.0007,
+      "true": 1
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 0.2627,
+      "true": 1
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.9883,
+      "true": 1
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.0279,
+      "true": 0
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 0.9991,
+      "true": 1
+     },
+     {
+      "accession": "0000059527-19-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001565146-19-000010",
+      "posterior": 0.9954,
+      "true": 1
+     },
+     {
+      "accession": "0001624794-19-000021",
+      "posterior": 0.0015,
+      "true": 0
+     },
+     {
+      "accession": "0000048287-18-000059",
+      "posterior": 0.0655,
+      "true": 0
+     },
+     {
+      "accession": "0001042893-17-000004",
+      "posterior": 0.9954,
+      "true": 1
+     },
+     {
+      "accession": "0000851205-18-000004",
+      "posterior": 0.8204,
+      "true": 1
+     },
+     {
+      "accession": "0000078749-14-000013",
+      "posterior": 0.9991,
+      "true": 1
+     },
+     {
+      "accession": "0000104894-15-000038",
+      "posterior": 0.5773,
+      "true": 1
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 0.2627,
+      "true": 1
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001140361-18-011238",
+      "posterior": 0.0279,
+      "true": 0
+     },
+     {
+      "accession": "0000763744-17-000049",
+      "posterior": 0.9991,
+      "true": 1
+     },
+     {
+      "accession": "0000106640-18-000019",
+      "posterior": 0.0015,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "offsetting/fx": {
+   "gold_units": 42,
+   "cliques": [
+    "fx.currency",
+    "fx.exchange",
+    "fx.fc",
+    "fx.fce",
+    "fx.fcf",
+    "fx.foreign",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 71,
+   "joined_share": 0.592,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.2654,
+    "em_iters": 23,
+    "pricing_units": 22,
+    "precision": 0.714,
+    "recall": 1.0,
+    "tp": 5,
+    "fp": 2,
+    "fn": 0,
+    "scored": [
+     {
+      "accession": "0001070524-13-000027",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000004127-17-000033",
+      "posterior": 0.9215,
+      "true": 0
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.88,
+      "true": 0
+     },
+     {
+      "accession": "0000076605-18-000045",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001558891-16-000237",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000059527-19-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001565146-19-000010",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001098151-18-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001624794-19-000021",
+      "posterior": 0.0007,
+      "true": 0
+     },
+     {
+      "accession": "0001552797-16-000106",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000068622-17-000003",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000874766-14-000007",
+      "posterior": 0.9667,
+      "true": 1
+     },
+     {
+      "accession": "0000230557-16-000025",
+      "posterior": 0.4384,
+      "true": 0
+     },
+     {
+      "accession": "0000104894-15-000038",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000720005-17-000089",
+      "posterior": 0.9406,
+      "true": 1
+     },
+     {
+      "accession": "0000052827-14-000060",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001628280-19-000598",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.767,
+    "em_iters": 16,
+    "pricing_units": 21,
+    "precision": 0.938,
+    "recall": 0.938,
+    "tp": 15,
+    "fp": 1,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000823277-16-000065",
+      "posterior": 0.0222,
+      "true": 0
+     },
+     {
+      "accession": "0001070524-13-000027",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.2371,
+      "true": 1
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001558891-16-000237",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001098151-18-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001624794-19-000021",
+      "posterior": 0.9997,
+      "true": 1
+     },
+     {
+      "accession": "0001704720-18-000022",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000851205-18-000004",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001552797-16-000106",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000230557-16-000025",
+      "posterior": 0.8133,
+      "true": 1
+     },
+     {
+      "accession": "0000104894-15-000038",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001070524-13-000027",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000720005-17-000089",
+      "posterior": 0.1417,
+      "true": 0
+     },
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 1.0,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "offsetting/cp": {
+   "gold_units": 42,
+   "cliques": [
+    "cp.com",
+    "cp.commodity",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 71,
+   "joined_share": 0.592,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.2183,
+    "em_iters": 26,
+    "pricing_units": 21,
+    "precision": 0.6,
+    "recall": 0.75,
+    "tp": 3,
+    "fp": 2,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000004127-17-000033",
+      "posterior": 0.0362,
+      "true": 0
+     },
+     {
+      "accession": "0000052827-14-000060",
+      "posterior": 0.9243,
+      "true": 1
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.0691,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.6554,
+      "true": 1
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.121,
+      "true": 0
+     },
+     {
+      "accession": "0001558891-16-000237",
+      "posterior": 0.0017,
+      "true": 0
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.9243,
+      "true": 0
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001565146-19-000010",
+      "posterior": 0.0691,
+      "true": 0
+     },
+     {
+      "accession": "0001098151-18-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001624794-19-000021",
+      "posterior": 0.9243,
+      "true": 0
+     },
+     {
+      "accession": "0000078749-14-000013",
+      "posterior": 0.021,
+      "true": 0
+     },
+     {
+      "accession": "0000068622-17-000003",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000874766-14-000007",
+      "posterior": 0.0058,
+      "true": 0
+     },
+     {
+      "accession": "0000814676-14-000022",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000052827-14-000060",
+      "posterior": 0.9243,
+      "true": 1
+     },
+     {
+      "accession": "0001140361-18-011238",
+      "posterior": 0.4905,
+      "true": 0
+     },
+     {
+      "accession": "0001022408-17-000009",
+      "posterior": 0.0017,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.7254,
+    "em_iters": 13,
+    "pricing_units": 22,
+    "precision": 0.857,
+    "recall": 0.706,
+    "tp": 12,
+    "fp": 2,
+    "fn": 5,
+    "scored": [
+     {
+      "accession": "0000823277-16-000065",
+      "posterior": 0.0332,
+      "true": 0
+     },
+     {
+      "accession": "0001070524-13-000027",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.9553,
+      "true": 0
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.2563,
+      "true": 0
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 0.9993,
+      "true": 1
+     },
+     {
+      "accession": "0000076605-18-000045",
+      "posterior": 0.9911,
+      "true": 1
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.9174,
+      "true": 1
+     },
+     {
+      "accession": "0001558891-16-000237",
+      "posterior": 0.9979,
+      "true": 1
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.0332,
+      "true": 1
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000059527-19-000008",
+      "posterior": 0.0332,
+      "true": 1
+     },
+     {
+      "accession": "0001098151-18-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001624794-19-000021",
+      "posterior": 0.0332,
+      "true": 1
+     },
+     {
+      "accession": "0001704720-18-000022",
+      "posterior": 0.9553,
+      "true": 1
+     },
+     {
+      "accession": "0000078749-14-000013",
+      "posterior": 0.9911,
+      "true": 1
+     },
+     {
+      "accession": "0000874766-14-000007",
+      "posterior": 0.9892,
+      "true": 1
+     },
+     {
+      "accession": "0000814676-14-000022",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000104894-15-000038",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000720005-17-000089",
+      "posterior": 0.1279,
+      "true": 1
+     },
+     {
+      "accession": "0000052827-14-000060",
+      "posterior": 0.0332,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-18-011238",
+      "posterior": 0.1279,
+      "true": 1
+     },
+     {
+      "accession": "0000763744-17-000049",
+      "posterior": 0.9911,
+      "true": 0
+     }
+    ]
+   }
+  },
+  "offsetting/cr": {
+   "gold_units": 42,
+   "cliques": [
+    "cr.cds",
+    "cr.credit",
+    "cr.participation",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 71,
+   "joined_share": 0.592,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.0437,
+    "em_iters": 20,
+    "pricing_units": 21,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0000076605-18-000045",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.8361,
+      "true": 0
+     },
+     {
+      "accession": "0000823277-16-000065",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000004127-17-000033",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001704720-18-000022",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000048287-18-000059",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001042893-17-000004",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000078749-14-000013",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-18-011238",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0001628280-19-000598",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001022408-17-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000763744-17-000049",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000106640-18-000019",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001016281-15-000008",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.9563,
+    "em_iters": 11,
+    "pricing_units": 22,
+    "precision": 0.905,
+    "recall": 0.95,
+    "tp": 19,
+    "fp": 2,
+    "fn": 1,
+    "scored": [
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000076605-18-000045",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.1639,
+      "true": 1
+     },
+     {
+      "accession": "0000823277-16-000065",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000004127-17-000033",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000059527-19-000008",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000048287-18-000059",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001042893-17-000004",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000851205-18-000004",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001552797-16-000106",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000230557-16-000025",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000720005-17-000089",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001140361-18-011238",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001628280-19-000598",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0001022408-17-000009",
+      "posterior": 1.0,
+      "true": 1
+     },
+     {
+      "accession": "0000763744-17-000049",
+      "posterior": 1.0,
+      "true": 1
+     }
+    ]
+   }
+  },
+  "offsetting/eq": {
+   "gold_units": 42,
+   "cliques": [
+    "eq.black",
+    "eq.equity",
+    "eq.monte",
+    "eq.option",
+    "eq.stock",
+    "eq.warrant",
+    "eq.warrants",
+    "gen.deriv",
+    "gen.derivatives",
+    "gen.forward",
+    "gen.hedging",
+    "gen.option"
+   ],
+   "gold_rows_total": 71,
+   "joined_share": 0.592,
+   "ACTIVE_YE": {
+    "target": "ACTIVE_YE",
+    "pi": 0.1829,
+    "em_iters": 14,
+    "pricing_units": 21,
+    "precision": 0.2,
+    "recall": 0.333,
+    "tp": 1,
+    "fp": 4,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000052827-14-000060",
+      "posterior": 0.8001,
+      "true": 1
+     },
+     {
+      "accession": "0000823277-16-000065",
+      "posterior": 0.9664,
+      "true": 0
+     },
+     {
+      "accession": "0000004127-17-000033",
+      "posterior": 0.0001,
+      "true": 0
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.0001,
+      "true": 1
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001558891-16-000237",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000059527-19-000008",
+      "posterior": 0.9719,
+      "true": 0
+     },
+     {
+      "accession": "0001565146-19-000010",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001098151-18-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000851205-18-000004",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000078749-14-000013",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001552797-16-000106",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000874766-14-000007",
+      "posterior": 0.0,
+      "true": 1
+     },
+     {
+      "accession": "0000230557-16-000025",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0001140361-18-011238",
+      "posterior": 0.9719,
+      "true": 0
+     },
+     {
+      "accession": "0001022408-17-000009",
+      "posterior": 0.0,
+      "true": 0
+     },
+     {
+      "accession": "0000106640-18-000019",
+      "posterior": 0.9719,
+      "true": 0
+     },
+     {
+      "accession": "0001016281-15-000008",
+      "posterior": 0.0,
+      "true": 0
+     }
+    ]
+   },
+   "INACTIVE": {
+    "target": "INACTIVE",
+    "pi": 0.8237,
+    "em_iters": 33,
+    "pricing_units": 21,
+    "precision": 0.833,
+    "recall": 0.882,
+    "tp": 15,
+    "fp": 3,
+    "fn": 2,
+    "scored": [
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0000076605-18-000045",
+      "posterior": 0.9642,
+      "true": 1
+     },
+     {
+      "accession": "0000104894-15-000038",
+      "posterior": 0.9947,
+      "true": 1
+     },
+     {
+      "accession": "0000026172-17-000007",
+      "posterior": 0.6835,
+      "true": 0
+     },
+     {
+      "accession": "0000823277-16-000065",
+      "posterior": 0.989,
+      "true": 1
+     },
+     {
+      "accession": "0000940944-18-000050",
+      "posterior": 0.1306,
+      "true": 0
+     },
+     {
+      "accession": "0001477932-17-001746",
+      "posterior": 0.8134,
+      "true": 1
+     },
+     {
+      "accession": "0001558891-16-000237",
+      "posterior": 0.9976,
+      "true": 1
+     },
+     {
+      "accession": "0001286043-18-000020",
+      "posterior": 0.9956,
+      "true": 1
+     },
+     {
+      "accession": "0000829323-18-000008",
+      "posterior": 0.9642,
+      "true": 1
+     },
+     {
+      "accession": "0000059527-19-000008",
+      "posterior": 0.9817,
+      "true": 1
+     },
+     {
+      "accession": "0001098151-18-000009",
+      "posterior": 0.9642,
+      "true": 1
+     },
+     {
+      "accession": "0001624794-19-000021",
+      "posterior": 0.9695,
+      "true": 1
+     },
+     {
+      "accession": "0001704720-18-000022",
+      "posterior": 0.1732,
+      "true": 1
+     },
+     {
+      "accession": "0000078749-14-000013",
+      "posterior": 0.9642,
+      "true": 1
+     },
+     {
+      "accession": "0000068622-17-000003",
+      "posterior": 0.9995,
+      "true": 1
+     },
+     {
+      "accession": "0000814676-14-000022",
+      "posterior": 0.9845,
+      "true": 1
+     },
+     {
+      "accession": "0000104894-15-000038",
+      "posterior": 0.9947,
+      "true": 1
+     },
+     {
+      "accession": "0001390478-16-000088",
+      "posterior": 1.0,
+      "true": 0
+     },
+     {
+      "accession": "0001580808-16-000073",
+      "posterior": 0.9999,
+      "true": 1
+     },
+     {
+      "accession": "0000703351-13-000009",
+      "posterior": 0.0298,
+      "true": 1
+     }
+    ]
+   }
+  },
   "pre2001/ir": {
    "gold_units": 76,
    "cliques": [
@@ -2220,5 +8025,5 @@
    }
   }
  },
- "wall_s": 96.0
+ "wall_s": 146.9
 }

@@ -43,7 +43,9 @@ def main():
     battery = load_battery_phrases(leaves)
 
     t0 = time.time()
-    if has(bp.load_units, "keep_toks"):
+    if has(bp.load_units, "intern"):
+        units, _ = bp.load_units(knowns, db, keep_toks=True, intern=True)
+    elif has(bp.load_units, "keep_toks"):
         units, _ = bp.load_units(knowns, db, keep_toks=True)
     else:
         units, _ = bp.load_units(knowns, db)
