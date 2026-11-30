@@ -311,3 +311,34 @@ owner item.
   sqlite (branch MANIFEST.md). Fire 6
   (derivative-l07-templates2r-20261130T185129Z) running
   with the corrected assembly.
+
+## Checkpoint 7 — 2026-11-30 ~14:13 EST
+
+- Orphan dispositions (ping aacf5aea0d0e, acked): eqnt-c
+  T183155Z written off as wedged at launch (upload phase,
+  0 bytes moved, evidence frozen at start) and re-driven
+  on local-main (derivative-efts-counts-eqnt T191211Z
+  running); termnt-c T183612Z executing on coral-lantern-57
+  (launched, root pid 6573, evidence fresh, counts
+  growing) — carried running, collects at settlement.
+- templates2r fire 6 complete exit 0: 130 era bodies, 688
+  rows, 0 failures; firings handed to lane 07. Batch 2
+  resume complete exit 0 (19:02:28Z), missing [].
+- Placement defect, named and closed: two fires from this
+  seat landed on local-hp after the fleet re-form barred
+  hp placements — derivative-efts-hits-c26l T185726Z and
+  derivative-efts-counts-eqnt T191129Z, both failed at key
+  exchange on the hp port. Placement path: the job
+  manifests' own stale "shape": "local-hp" pins, authored
+  before the re-form for those jobs' original hp
+  placements, fired by this seat without a shape read.
+  NOT runner silent adoption: no fire named hp at the
+  command line, and the runner honoured the manifest pin
+  and refused loudly. Closure: both manifests re-pointed
+  to "local" and re-fired onto local-main (c26l T185812Z,
+  eqnt T191211Z, both running); standing pre-fire shape
+  check at this seat for the horizon — a manifest reading
+  local-hp is re-pointed before firing or the fire does
+  not happen; any fire landing on local-hp from this seat
+  is reported as a placement defect in the account where
+  it occurs, not as a run failure.
