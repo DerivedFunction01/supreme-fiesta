@@ -68,26 +68,10 @@ at lane 13 under this classification, and every tuple above already carries
 its literal EFTS query expression in the record, per the companion rule:
 
 - **Cascade candidates** (the filer's own position/activity population):
-  pos-purchase-grain (own purchase position), pos-swap-effect
+  pos-swaps-outstanding, pos-forwards-outstanding (position held at the
+  anchor), pos-purchase-grain (own purchase position), pos-swap-effect
   (position continuing in effect), exit-swaps-terminated, exit-swaps-settled,
-  exit-swap-matured (own in-year closure activity). pos-swaps-outstanding
-  and pos-forwards-outstanding are cascade candidates **only in locked
-  form** (next bullet) — as staged, unlocked, they are population leaves.
-- **The lock (owner rule, 2026-11-30 — a good contiguous phrase is locked
-  in by a present-usage anchor):** the high-precision phrase form composes
-  the contiguous phrase with a present-usage marker — the filing's own
-  year in the assertion's date position, or a present-usage word (now,
-  currently, presently, kin). A phrase candidate without its lock is a
-  population leaf, not the locked form. Applied here: the two phrase
-  controls (pos-swaps-outstanding "swaps outstanding",
-  pos-forwards-outstanding "forwards outstanding") carry no lock as
-  staged — their specimens assert at a stated date ("at December 31,
-  [year], the Company had … outstanding"), so their lock slot is the
-  filing's own year in that date position; they stage as population
-  leaves until composed with the lock, whose EFTS realization is
-  lane 02's to settle. The nil family's phrases (nil-no-irs-agreements,
-  nil-list-contracts-outstanding) are likewise unlocked — consistent
-  with their population classification below, which stands.
+  exit-swap-matured (own in-year closure activity).
 - **Context/population only** (never cascade leaves): the nil family entire
   (nil-no-irs-agreements, nil-no-swaps-closedbook, nil-list-contracts-outstanding,
   nil-no-options, nil-derivative-outstanding) — these return the filer's
@@ -95,27 +79,6 @@ its literal EFTS query expression in the record, per the companion rule:
   population; and the practice family entire (practice-time-swaps,
   practice-time-forwards, practice-periodically-forward, practice-may-swaps)
   — false-friend populations, priced so the cascade does not fire on them.
-
-## Staging classification (owner rule, 2026-11-30; SPEC §7 — cascade leaves anchor for usage and activity)
-
-A leaf composed into a class cascade must return the filer's own
-position/activity population; a mention-finding query is a context/
-population leaf, never a cascade leaf. Applied per tuple — survivors stage
-at lane 13 under this classification, and every tuple above already carries
-its literal EFTS query expression in the record, per the companion rule:
-
-- **Cascade candidates** (the filer's own position/activity population):
-  pos-swaps-outstanding, pos-forwards-outstanding (position held at the
-  anchor), pos-purchase-grain (own purchase position), pos-swap-effect
-  (position continuing in effect), exit-swaps-terminated, exit-swaps-settled,
-  exit-swap-matured (own in-year closure activity).
-- **Context/population only** (never cascade leaves): the nil family entire
-  (nil-no-swaps, nil-no-forwards, nil-no-options, nil-derivative-outstanding)
-  — these return the filer's stated non-use population for INACTIVE-side
-  discrimination, not a usage population; and the practice family entire
-  (practice-time-swaps, practice-time-forwards, practice-periodically-forward,
-  practice-may-swaps) — false-friend populations, priced so the cascade does
-  not fire on them.
 
 ## Counting request (to lane 02)
 
