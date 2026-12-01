@@ -3,41 +3,41 @@
   "accession": "0001056404-08-000893",
   "cik": "1398425",
   "classes": {
-   "ir": {
-    "state": "ACTIVE_YE",
-    "dedesignated": false,
-    "evidence": "Item 1115(b) discloses that The Bank of New York provides an interest rate swap agreement and an interest rate cap agreement for the benefit of certain classes of the trust's certificates; Exhibit (10.3) is the Interest Rate Swap Agreement dated May 31, 2007 between Wells Fargo Bank, N.A., as supplemental interest trust trustee of the Banc of America Funding 2007-D Supplemental Interest Trust, and The Bank of New York, and Exhibit (10.4) is an Interest Rate Corridor Agreement of the same date and parties. The contracts were entered in the read year (May 31, 2007) for the issuing entity's transaction, are described in the present tense in the FY2007 report, and no termination, settlement, maturity or expiry before the December 31, 2007 anchor is stated anywhere in the document set. The stated aggregate significance percentage of less than 10% does not defeat present use (R-D7). No hedge designation or discontinuance language appears, so the flag is false.",
-    "location": "Additional Disclosure Items, Item 1115(b) of Regulation AB; Part IV Item 15 exhibit list, Exhibits (10.3) and (10.4)"
-   },
-   "fx": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "Looked and absent on the whole read and stem sweep: the only derivative instruments disclosed are interest rate contracts (swap, cap, corridor); no currency swap, cross-currency contract, FX forward or foreign-currency position is named anywhere in the document set.",
-    "location": "Whole document (Item 1115(b) and exhibit list carry the filing's only derivative content)"
-   },
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Looked and absent: no futures, commodity contract or commodity-linked position; the registrant is a mortgage securitization trust whose only derivatives are the interest rate contracts at Item 1115(b). The filer is never stated as a party to a commodity contract (R-B11 not engaged).",
-    "location": "Whole document"
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). The issuing entity's assets are residential mortgage loans; the only derivative instruments named anywhere in the filing are the interest rate swap and interest rate cap/corridor agreements carried on the ir row. No commodity contract, NPNS election, or physical-delivery programme appears.",
+    "location": "Whole document read (Reg AB Form 10-K primary, the packet's sole document) plus stem sweep",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout: Item 1114(b)(2) states no entity provides any external credit enhancement or other support for the certificates, and no credit default swap or credit-linked instrument is named anywhere in the document set (R-B15 not engaged).",
-    "location": "Additional Disclosure Items, Item 1114(b)(2); whole document"
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0). Item 1114(b)(2) states expressly that no entity or group of affiliated entities provides any external credit enhancement or other support for the certificates. The only credit-adjacent text is Item 1117's report of the August 6, 2007 Chapter 11 filing of American Home Mortgage Corp., an originator of loans in the pool \u2014 a legal proceeding involving a transaction party, not a credit position of the issuing entity.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1114(b)(2) (no credit enhancement) and Item 1117 (originator bankruptcy)",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No equity contract: no held warrants, equity swaps, forwards, options or ASR. The only 'warrant' stem hits are the Second Amended and Restated Master Seller's Warranties and Servicing Agreement (Exhibit 10.2(A)) \u2014 seller's warranties, not warrants on any firm's stock; no eq.issuer instruments are stated either.",
-    "location": "Part IV Item 15 exhibit list, Exhibit (10.2)(A); whole document"
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere. The only 'warrant' hits in the packet are the words 'Seller's Warranties' in the title of Exhibit 10.2(A) (Second Amended and Restated Master Seller's Warranties and Servicing Agreement) \u2014 a word-sense false friend, not an instrument. The certificates are debt securities of the trust; no own-share or other-firm equity contract is stated.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currenc' in the entire packet (sweep count: currenc 0). The only derivative instruments named are the single-currency interest rate swap agreement and interest rate cap/corridor agreement carried on the ir row; no currency swap, cross-currency swap, forward, or option is stated, so no CCIRS double-grounding under R-B1 arises. The trust's collections and certificates are U.S. dollar denominated throughout the filing's text.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Item 1115(b) of Regulation AB (Certain Derivative Instruments) states in the present tense: 'The Bank of New York provides an interest rate swap agreement and an interest rate cap agreement for the benefit of certain classes of certificates.' The Item 15 exhibit index names the two agreements: Exhibit 10.3, Interest Rate Swap Agreement, and Exhibit 10.4, Interest Rate Corridor Agreement, each dated as of May 31, 2007, between Wells Fargo Bank, N.A., as supplemental interest trust trustee of the Banc of America Funding 2007-D Supplemental Interest Trust, and The Bank of New York (incorporated by reference from the June 15, 2007 Form 8-K). The contracts are held through the issuing entity's own supplemental interest trust for the benefit of its certificate classes and are disclosed in the issuing entity's own Item 1115(b). Entered May 31, 2007; no termination, settlement, maturity, or expiry is stated anywhere in the filing, so the agreements stand outstanding at the December 31, 2007 anchor (R-D1). Item 1115(b)'s statement that no additional disclosure is necessary because the aggregate significance percentage is less than 10% is a Regulation AB disclosure threshold; amount size never decides (R-D7).",
+    "location": "Additional Disclosure Items for Regulation AB, Item 1115(b); Part IV, Item 15 exhibit index (Exhibits 10.3 and 10.4)",
+    "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": 2007,
-  "reader": "lane08",
-  "source": "packet",
+  "fiscal_year": "2007",
+  "reader": "lane07",
+  "source": "cycle-3 verification second read (lane 13 resolved pool), audit-claimed via reg.py audit-claim for lane 07 before the read",
   "supersede": true
  }
 ]

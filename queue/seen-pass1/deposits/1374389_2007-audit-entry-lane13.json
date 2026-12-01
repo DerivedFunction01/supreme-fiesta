@@ -3,41 +3,41 @@
   "accession": "0000902561-07-000200",
   "cik": "1374389",
   "classes": {
-   "ir": {
-    "state": "ACTIVE_YE",
-    "dedesignated": false,
-    "evidence": "Trust is party to two interest-rate swaps dated September 19, 2006, structural to the notes and with no termination, settlement or expiry stated anywhere in the filing: a Basis Swap (Ex. 10.3, Crusade Management Limited as basis swap provider, St.George Bank as standby) and a Fixed Floating Rate Swap (Ex. 10.4, Crusade Management Limited as interest rate swap provider, St.George Bank as standby). The Trust and its notes remain outstanding at the September 30, 2007 anchor and the swap complex is carried as a live arrangement in the current report (companion currency swap novated September 28, 2007).",
-    "location": "Part IV Item 15, Exhibit 10.3 and Exhibit 10.4 descriptions (repeated in Exhibit Index)"
-   },
-   "fx": {
-    "state": "ACTIVE_YE",
-    "dedesignated": false,
-    "evidence": "USD Currency Swap dated September 19, 2006 with Credit Suisse (USA), Inc. under an ISDA Master Agreement (Ex. 10.5); Item 1119 names Credit Suisse, London Branch as currency swap provider pursuant to a novation agreement dated September 28, 2007 \u2014 two days before the September 30, 2007 anchor \u2014 so the swap was live at year-end, and Item 1115(B) carries the swap provider's financial information as a current derivatives counterparty. The filing names the contract a currency swap only and describes no interest exchange or rate on a swapped leg, so under R-B1 v3 it grounds fx alone and no ccirs field is recorded.",
-    "location": "Item 1119 of Regulation AB; Item 1115(B); Part IV Item 15, Exhibit 10.5 and Exhibit 10.5.2 descriptions"
-   },
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Whole read and stem sweep: no commodity instrument, futures, collar or commodity contract of any kind; the pool is residential mortgage loans and the only contracts are the interest-rate and currency swaps. Filer never a party to a commodity contract (R-B11 not engaged).",
-    "location": "Whole packet (packet.txt)"
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0, forward 0). The Trust's pool assets are residential mortgage loans only (Item 1112(B): no single obligor over 10% of pool assets); no commodity contract, futures position, or NPNS election is stated anywhere in the document set.",
+    "location": "Whole document read (Reg AB 10-K primary entire) plus stem sweep",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout contract. The PMI lenders mortgage insurance policy (Ex. 10.8) is credit enhancement by insurance, reported under Item 1114(B)(2), not a derivative position of the Trust; no credit default or credit-contingent instrument is named anywhere (R-B15 not engaged).",
-    "location": "Item 1114(B)(2); Part IV Item 15, Exhibit 10.8 description; whole packet"
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit-linked instrument, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit support in the filing is the Lenders Mortgage Insurance Policy issued by PMI Mortgage Insurance Limited in favor of the Issuer Trustee (Exhibit 10.8), disclosed under Item 1114(B)(2) as credit enhancement \u2014 the form itself separates credit enhancement (Item 1114, 'EXCEPT FOR CERTAIN DERIVATIVES INSTRUMENTS') from derivative instruments (Item 1115), and an insurance policy is not a credit-derivative position of the Trust. Item 1115(B)'s derivative-instrument disclosure concerns the currency swap provider's financial information only.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1114(B)(2) and Exhibit 10.8 (Lenders Mortgage Insurance Policy) in the Item 15 exhibit index",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No equity derivative, held warrant, own-share forward or ASR. The Trust issues mortgage-backed notes only; warrant and forward stems are absent file-wide and there is no own-share instrument complex (R-B2 v4 / R-B10 not engaged).",
-    "location": "Whole packet (packet.txt)"
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, held warrant, or any equity contract appears anywhere (sweep: warrant 0, option 0, convertib 0). The Trust issues mortgage-backed floating rate notes (debt) and holds residential mortgage loans; it has no share capital outstanding to non-affiliates (cover: aggregate market value of common equity held by non-affiliates NONE) and no issuer warrant or conversion instrument is stated, so no eq.issuer payload arises either.",
+    "location": "Whole document read (Reg AB 10-K primary entire) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "USD currency swap outstanding at the September 30, 2007 anchor: Item 15 exhibit index, Exhibit 10.5 \u2014 'USD Currency Swap Schedule and the Confirmation each dated September 19, 2006, between the Issuer Trustee, Crusade Management Limited as Manager and Credit Suisse (USA), Inc. to an ISDA Master Agreement' \u2014 and Exhibit 10.5.2, the Novation Agreement dated September 28, 2007 (two days before the anchor) transferring the swap to Credit Suisse, London Branch. Item 1119 states in the present tense: 'Credit Suisse, London Branch, as currency swap provider, pursuant to a novation agreement dated September 28, 2007' \u2014 an anchor-dated affirmation that the swap is live at year-end with the London branch as provider; a novation presupposes a subsisting contract. Item 1115(B) carries the swap provider's financial information as the Trust's derivative counterparty disclosure. The swap is named only a 'USD Currency Swap'; no interest-stream exchange is described and no leg rate is stated, so under R-B1 v2/v3 it grounds fx alone (no fx.ccirs double-grounding \u2014 the Trust's rate exposure is carried by its separately named interest rate swaps, Exhibits 10.3/10.4). No termination, settlement, or dedesignation event stated.",
+    "location": "Item 15 exhibit index (Exhibits 10.5 and 10.5.2) and Part III substitute Item 1119 of Regulation AB; Item 1115(B) counterparty disclosure",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Two interest rate swaps entered by the Issuer Trustee for the Trust, both dated September 19, 2006 and carried in the FY2007 report's exhibit index with no termination, settlement, maturity, or expiry stated anywhere in the filing: Exhibit 10.4 \u2014 'Fixed Floating Rate Swap Schedule and the Confirmation... between Perpetual Trustees Consolidated Limited as Issuer Trustee, Crusade Management Limited as interest rate swap provider and St.George Bank Limited as standby interest rate swap provider'; and Exhibit 10.3 \u2014 'Basis Swap Schedule and the Confirmation... Crusade Management Limited as basis swap provider and St.George Bank Limited as standby basis swap provider' (a basis swap is an exchange of floating-rate streams \u2014 an interest rate contract). The Trust and its Class A-1 Mortgage Backed Floating Rate Notes remain outstanding at the September 30, 2007 anchor (the report is the live trust's annual report; Item 1117 addresses the Notes' holders), and Item 1115(B) carries the filing's 'CERTAIN DERIVATIVES INSTRUMENTS' disclosure in the present form \u2014 the structural swaps entered at the Trust's inception run with the notes and are held at year-end under R-A1/R-D1 (entry before the anchor, no closure stated). No hedge designation or dedesignation language appears in the filing. Limit named: the swap confirmations themselves are incorporated by reference to the September 2006 Form 8-K and are not in the packet; the primary states no notional, rate, or maturity for either swap \u2014 the state rests on the primary's own naming of the contracts, their parties, and their dates.",
+    "location": "Item 15 exhibit index (Exhibits 10.4 and 10.3), repeated in the Exhibit Index; Item 1115(B) of Regulation AB",
+    "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": 2007,
-  "reader": "lane08",
-  "source": "packet",
+  "fiscal_year": "2007",
+  "reader": "lane07",
+  "source": "seen-pass1 cycle-3 verification second read (lane 13), audit-claimed via reg.py audit-claim for lane 07 before the read",
   "supersede": true
  }
 ]
