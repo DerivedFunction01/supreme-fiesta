@@ -40,3 +40,16 @@ Third Inventory Intermediation Agreement, designated fair
 value hedges, carried at $19.7M). 1506932 FY2012 and
 1521168 FY2013 cp ACTIVE on tabled open books; 1553079
 FY2022 ir ACTIVE ($574.8M notional swaps and caps).
+
+Corrections (catch-up 213): this catch-up's face omits
+round 33's one dedesignated flag and overstates the
+liability-host line's basis, and two of its keys are
+re-keyed. (1) 1391390 FY2010 ir carries dedesignated TRUE,
+sustained at 213 on the filing's express designation-
+removed statement. (2) The line's discriminator is the
+underlying: own-equity bifurcated features price
+eq.issuer; other bifurcated features class by underlying
+(1166036 is the standing counter-form). (3) 1485003 is
+entered under FY2023 and 1581908 under FY2016, their
+documents' designations; the FY2024/FY2017 keys here
+stand superseded to UNRESOLVED at 213 as miskeys.
