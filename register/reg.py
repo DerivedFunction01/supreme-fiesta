@@ -336,6 +336,29 @@ def cmd_deposit(args):
         con.execute("DELETE FROM claims WHERE cik = ? AND fiscal_year = ?", [cik, fy])
         print(f"DEPOSITED {cik} FY{fy}: " +
               ", ".join(f"{c}={entry['classes'][c]['state']}" for c in CLASSES))
+    # Claims reconciliation sweep: a claim standing on a key whose
+    # five heads are all decided is meaningless — the key can never
+    # be read again — yet it presents to any claims-measured stock
+    # count as open work and recycles decided filings into fresh
+    # commissions (the actuator's 13:34 EST pass named sixteen such
+    # keys). Entry under a designation year leaves the draw-year
+    # claim standing, so the sweep runs here, at the one place every
+    # entry passes: after a deposit, drop this CIK's claims on any
+    # of its keys that now stand fully decided. Claims on undecided,
+    # partial, or unregistered keys are untouched.
+    decided = {"ACTIVE_YE", "INACTIVE", "EXITED_YE"}
+    for entry in entries_in:
+        cik = str(entry["cik"])
+        heads = {}
+        for fy2, rc, st in con.execute(
+                "SELECT fiscal_year, risk_class, state FROM current_state "
+                "WHERE cik = ?", [cik]).fetchall():
+            heads.setdefault(fy2, {})[rc] = st
+        for fy2, h in heads.items():
+            if len(h) == len(CLASSES) and all(s in decided for s in h.values()):
+                con.execute(
+                    "DELETE FROM claims WHERE cik = ? AND fiscal_year = ?",
+                    [cik, fy2])
     con.close()
 
 
