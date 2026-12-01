@@ -3,41 +3,41 @@
   "accession": "0000932440-97-000109",
   "cik": "946734",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "No commodity derivative contract, position, or hedging language appears anywhere in the filing; the registrant is an office-machines/voice-management manufacturer with no disclosed commodity exposure or commodity-linked instrument at or before December 31, 1996.",
-    "location": "Whole filing (stem sweep: no commodity instrument disclosure)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument (no credit default swap, credit-linked note, or default-triggered contract) is disclosed. The only credit language near a derivative is counterparty non-performance context around the interest rate swap in Note 7, which is counterparty context and never cr evidence.",
-    "location": "Whole filing (stem sweep: 'credit default' 0 hits); Note 7 counterparty language",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "The only own-share instruments are issuer forms: a warrant to purchase 350,000 shares of Common Stock at $10 issued together with the 14% PIK Preferred Stock (equity-classified, expires August 11, 2005) and employee options under the Management Stock Option Plan. The warrant is not liability-classified, and no freestanding own-share derivative position is held at December 31, 1996.",
-    "location": "Note 8 (Equity and Stock Options) to the Successor consolidated financial statements",
-    "state": "INACTIVE"
+    "evidence": "Interest rate swap agreements entered November 1995, effective February 16, 1996, aggregate notional $75 million, maturing February 16, 1999 \u2014 stated term runs past the December 31, 1996 anchor with no stated closure (stated-term limb / R-D1), converting 50% of the initial Term Loans to a fixed rate component of 5.8% (total effective 8.8%). 'The fair value of the interest rate swaps as of December 31, 1996 was favorable $244' (thousand), based on dealer quotes. Amounts due to/from counterparties reflected in interest expense as they accrue.",
+    "location": "MD&A \u2014 Liquidity and Capital Resources (Credit Agreement); Notes \u2014 debt / fair value of financial instruments passage"
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The Successor Company's FY1996 statements disclose no foreign exchange contracts or currency positions, only translation adjustments in equity. The only FX contract disclosure is predecessor-era: a policy description and approximately $2.4 million of contracts outstanding at December 31, 1994 maturing through 1995, which had run off before fiscal 1996 and are not anchored to the FY1996 year-end.",
-    "location": "Successor financial statements (no FX disclosure); Predecessor combined financial statements, Note 1 (Foreign Currency Translation) and Note 9 (Fair Value of Financial Instruments)",
-    "state": "INACTIVE"
+    "evidence": "Stated-practice language only (R-B5/R-B8): Note 1 states the Company 'enters into foreign exchange contracts' to minimize risk on settlement of intercompany receivables/payables and loans, with hedge gains/losses deferred \u2014 but the only dated position in the document set is 'At December 31, 1994, the Company had approximately $2.4 million of foreign exchange contracts outstanding, maturing through 1995,' a predecessor-period anchor two years before the read year, and Note 9's fair-value sentence for such contracts is likewise dated December 31, 1994. No FX position at the December 31, 1996 anchor and no FY1996 use is attested, so practice language without a position prices INACTIVE, not EXITED. Foreign currency transaction gains/losses are transaction lines, not derivative transactions (127 form not engaged).",
+    "location": "Note 1 \u2014 Foreign Currency Translation; Note 9 \u2014 Fair Value of Financial Instruments"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The Company entered into an interest rate swap contract on November 7, 1995, effective February 16, 1996, with an aggregate notional principal amount of $75 million maturing February 16, 1999, converting that portion of the Term Loans to a fixed rate component of 5.8%. The swap was outstanding at December 31, 1996 with a favorable fair value of $244 thousand based on dealer quotes, so an interest rate position stood at fiscal year-end.",
-    "location": "Item 7 MD&A, Liquidity and Capital Resources; Note 7 (Debt) to the Successor consolidated financial statements",
-    "state": "ACTIVE_YE"
+    "evidence": "No commodity instrument anywhere; 'futures' and 'commodit-' stems zero file-wide; the filer is never a party to a commodity contract (R-B11 not engaged). Looked and absent.",
+    "location": "Whole read / stem sweep"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem zero. Credit content is counterparty non-performance exposure prose on the interest rate swaps and FX contracts (counterparties are investment-grade commercial banks / major international financial institutions) (R-B15 not engaged).",
+    "location": "Notes \u2014 swap and foreign exchange passages"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "eq.issuer only (R-B2 v4): in connection with the acquisition the Company issued, together with 1.5M shares of 14% Pay-In-Kind Preferred Stock, a warrant to purchase 350,000 shares of its own Common Stock at $10 per share, expiring August 11, 2005 and currently exercisable, carried in the equity issuance complex with no liability classification stated; Management Stock Option Plan options over own shares (713,000 granted); Stockholders Agreement puts and calls over the Company's own shares among the Company and its stockholders are own-share arrangements in the same issuer complex. Remaining 'warrant' hits are product warranties and representations-and-warranties prose. No held warrants (R-D6 v2 not engaged), no entered own-share forward/ASR (R-B10 not engaged).",
+    "location": "Note 8 \u2014 Equity and Stock Options (Preferred Stock and Warrant; Management Stock Option Plan); Part III \u2014 Stockholders Agreement"
    }
   },
   "coverage": "whole",
   "fiscal_year": 1996,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

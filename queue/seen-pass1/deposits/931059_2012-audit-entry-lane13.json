@@ -3,41 +3,41 @@
   "accession": "0001140361-12-030029",
   "cik": "931059",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity derivative contracts, futures or options are disclosed anywhere in the filing. Item 7A expressly states: 'We do not hold or issue derivatives, commodity instruments or other financial instruments for trading purposes.'",
-    "location": "Item 7A, Quantitative and Qualitative Disclosure about Market Risk (Interest Rate Risk)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument (credit default swap, credit-linked note or similar) appears in the filing (stem sweep: 'credit default' 0). Credit content is limited to concentration-of-credit-risk prose over cash and receivables, which is counterparty context only; the held Nano Vibronix convertible promissory note is a plain 10% debt investment, not a credit derivative.",
-    "location": "Note 1, Concentration of Credit Risk",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "The balance sheet carries a common stock warrant liability of $19 thousand at March 31, 2012, a Level 3 fair-value liability rolled forward through earnings ($26 thousand at March 31, 2011 less a $7 thousand fair-value change in fiscal 2012), and Note 9 confirms warrants were outstanding at March 31, 2012. These liability-classified freestanding warrants on the registrant's own shares are outstanding at the fiscal year-end and ground eq under the liability-classified own-share exception, notwithstanding that issued warrants are otherwise issuer forms.",
-    "location": "Consolidated Balance Sheets (Common stock warrant liability); MD&A Critical Accounting Policies, Fair Value Measurements; Note 9",
-    "state": "ACTIVE_YE"
+    "evidence": "Express non-use: Item 7A states the Company is only marginally exposed to interest rate risk through money market accounts and 'We do not hold or issue derivatives, commodity instruments or other financial instruments for trading purposes'; swap/notional stems zero file-wide (R-D5).",
+    "location": "Item 7A; whole-read stem sweep"
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Item 7A and Note 1 state the Company had no open/outstanding foreign exchange contracts at March 31, 2012 (or 2011). The only contract language is the undated historical-practice sentence that the Company 'periodically would enter into foreign exchange contracts to sell Euros' to hedge Euro-denominated sales of the European operations sold in February 2011; no FX contract activity is anchored to fiscal 2012, so the practice language is INACTIVE rather than an in-year exit.",
-    "location": "Item 7A (Foreign Currency Exchange Risk); Note 1, Financial Instruments",
-    "state": "INACTIVE"
+    "evidence": "Practice language only: the Company 'periodically would enter into foreign exchange contracts to sell Euros' to hedge Euro-denominated sales, but states no open foreign exchange contracts at March 31, 2012 or March 31, 2011, and no in-year (FY2012) transaction is attested \u2014 programme/practice language without in-year position or use prices INACTIVE, not EXITED (R-B5/R-B8); foreign operations were sold Feb 9, 2011 and exposure 'mostly eliminated'.",
+    "location": "Item 7A; Notes, financial instruments note"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No interest rate swaps, caps, floors or collars appear anywhere in the filing (stem sweep: swap 0, floor 0, collar 0, notional 0). Item 7A states the Company is only marginally exposed to interest rate risk through interest earned on money market accounts and does not hold or issue derivatives or other financial instruments for trading purposes.",
-    "location": "Item 7A, Quantitative and Qualitative Disclosure about Market Risk (Interest Rate Risk)",
-    "state": "INACTIVE"
+    "evidence": "Express non-use: Item 7A states the Company does not hold or issue derivatives or commodity instruments for trading purposes; futures/collar stems zero and the filer is never a party to a commodity contract (R-D5; R-B11 not engaged).",
+    "location": "Item 7A; whole-read stem sweep"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout anywhere; 'credit default' stem zero; credit content is concentration-of-credit-risk prose over cash investments and receivables only (R-B15 not engaged).",
+    "location": "Notes, concentrations of credit risk; whole-read stem sweep"
+   },
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Liability-classified freestanding own-share warrants outstanding at the anchor: the balance sheet carries a 'Common stock warrant liability' of $19K at March 31, 2012 ($26K at March 31, 2011), valued using Level 3 inputs and remeasured through earnings (fair value adjustment $(7)K in FY2012, in other income). Under R-B2 v4 a liability-classified issued warrant is a derivative position the issuer itself reports and grounds eq ACTIVE_YE; 8,825 warrants outstanding at March 31, 2012 (Note 9) and the Jan 2011 Sequel warrants (185,777 at $3.15, four-year term, 48,310 cancelled March 31, 2012) sit in the same issuer complex. Employee stock options are eq.issuer and are not the basis.",
+    "location": "Consolidated balance sheet; fair value note (Level 3 warrant liabilities); Note 9 Sale of Common Stock and Warrants; Note 11"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2012,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

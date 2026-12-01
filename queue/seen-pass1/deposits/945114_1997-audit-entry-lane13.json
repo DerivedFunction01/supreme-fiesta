@@ -3,41 +3,41 @@
   "accession": "0000899681-98-000158",
   "cik": "945114",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' anywhere in the packet (post-read stem sweep). Catalog-paper and supply price fluctuation is physical procurement prose only (Item 1 'Suppliers', MD&A) with no commodity contract, futures position, or NPNS election stated anywhere. The filing's only derivative disclosure (Item 7A; Note 9) is confined to foreign currency forwards.",
-    "location": "Whole document read (10-K body, financial statements and Notes 1-11, EX-10.6, EX-10.14, EX-21, EX-23, EX-27) plus stem sweep",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The credit text is Note 9's concentration-of-credit-risk disclosure over trade receivables, a $2.3M guarantee of an affiliate's mortgage, and a $4M standby letter of credit guaranteeing a supplier's obligations (Item 3 litigation; paid March 2, 1998, post-anchor) \u2014 the firm's own obligations and counterparty exposure, not credit-derivative positions; R-B15 not engaged.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Commitments and Contingencies' and Item 3",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no warrants, convertible instruments, held warrants, or own-share forwards anywhere (sweep: 'warrant' 0, 'convertib' 0). The only equity-linked instruments are compensation stock option plans \u2014 Note 7: 1995 Long-Term Stock Incentive Plan with 1,290,948 options outstanding at December 31, 1997 and the 1995 Non-Employee Directors plan with 14,000 options \u2014 plus the 75,000-share executive option grant in EX-10.14, all compensation-plan grants, not eq positions. Preferred stock is authorized but none issued. No eq.issuer instrument outstanding.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 7 'Stock Option Plans' and EX-10.14 Section 2(e)",
-    "state": "INACTIVE"
+    "evidence": "No interest rate derivative anywhere in the whole read. Item 7A names interest-rate changes only as a market-risk exposure; the only instruments the filing states it uses are forward exchange and foreign currency option contracts. Remaining 'interest rate' hits are the Black-Scholes risk-free rate, fair-value estimation by comparison to available rates, and lease interest prose. Looked and absent.",
+    "location": "Item 7A; Notes to Consolidated Financial Statements"
    },
    "fx": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "Forward exchange contracts outstanding at the December 31, 1997 anchor, stated identically in two carriers: Item 7A and Note 9 'Foreign Exchange Risk Management' \u2014 'As of December 31, 1997, the Company had outstanding forward exchange contracts in the amount of 1.0 million Pounds Sterling, 30.0 million French Francs and 700.0 million Italian Lire.' The surrounding sentence \u2014 'The Company enters into foreign currency options or forward exchange contracts to hedge certain foreign currency transactions' \u2014 names options only as programme language; no option position is stated outstanding anywhere, so fx grounds on the forwards. Item 7A adds: 'The Company has limited involvement with derivative financial instruments and does not use them for trading purposes.' Pre-FAS 133 filing; no hedge-designation or dedesignation language anywhere.",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' and Note 9 'Foreign Exchange Risk Management' (primary document)",
-    "state": "ACTIVE_YE"
+    "evidence": "Forward exchange contracts outstanding at the anchor: 'As of December 31, 1997, the Company had outstanding forward exchange contracts in the amount of 1.0 million Pounds Sterling, 30.0 million French Francs and 700.0 million Italian Lire' (stated identically in Item 7A and in the Foreign Exchange Risk Management note). The Company also enters into foreign currency options or forward exchange contracts to hedge certain foreign currency transactions; contracts are for hedging existing or anticipated currency exposure, not trading. Position held at year-end (R-D1).",
+    "location": "Item 7A. Quantitative and Qualitative Disclosure About Market Risk; Notes \u2014 Foreign Exchange Risk Management"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' anywhere in the packet (post-read stem sweep). Item 7A names interest-rate exposure only in its general opening sentence ('utilizing certain derivative financial instruments'); the only contracts it states outstanding are the foreign currency forwards. Debt is plain: a GBP 1.2M secured mortgage at fixed 9.6% due June 1999 (Note 6), $95M of credit lines at prime or LIBOR + 63bp with no amounts outstanding at December 31, 1997, and a GBP 2.0M secured line undrawn \u2014 no swap, cap, floor, or other rate contract entered or outstanding.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A and Note 6 'Debt'",
-    "state": "INACTIVE"
+    "evidence": "No commodity instrument anywhere; 'commodit-' stem zero file-wide and the filer is never a party to a commodity contract (R-B11 not engaged). Looked and absent.",
+    "location": "Whole read / stem sweep"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem zero. Credit content is customer credit checks/approval, lines of credit and letters of credit, the concentration-of-credit-risk note on trade receivables, and counterparty credit-worthiness prose around the FX hedging programme (R-B15 not engaged).",
+    "location": "Whole read; Notes \u2014 Concentration of Credit Risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "eq.issuer only (R-B2 v4): two fixed stock option plans (1995 Long-Term Stock Incentive Plan; 1995 Stock Option Plan for Non-Employee Directors) over the Company's own shares \u2014 1,290,948 options under the main plan, options exercisable at year-end stated \u2014 plus employee option grants in exhibit employment agreements. Both 'warrant' hits are warranty prose (breach-of-warranty litigation; lease representation and warranty). No held warrants (R-D6 v2 not engaged), no own-share forward/ASR (R-B10 not engaged).",
+    "location": "Notes \u2014 Stock Option Plans; exhibits"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "1997",
-  "reader": "lane07",
-  "source": "seen-pass1 first-fill tranche (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 1997,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

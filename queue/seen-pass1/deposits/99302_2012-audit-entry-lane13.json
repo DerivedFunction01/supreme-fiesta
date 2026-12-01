@@ -3,41 +3,41 @@
   "accession": "0001193125-12-276871",
   "cik": "99302",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity derivative contract, position, or hedging program is disclosed anywhere in the filing; Item 7A's market risk disclosure covers only interest rates and foreign currency, and the stem sweep returns no commodity-instrument hits.",
-    "location": "Whole filing (Item 7A addresses only interest rate and foreign currency risk)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument exists in the filing (stem sweep: 'credit default' 0 hits). The pledge of assets as collateral security for the revolving credit facility is counterparty/credit-facility context only, and the acquisition holdback/earn-out contingent consideration in Note 9 pays on post-closing financial targets and continued employment, not on any credit event, so neither grounds a cr position.",
-    "location": "Whole filing; Note 3 \u2014 Debt (collateral pledge); Note 9 \u2014 Acquisitions (contingent consideration)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "All own-share instruments are issuer forms: employee/director stock options (597 thousand outstanding) and restricted stock under the 2003 Incentive Plan, plus Directors' Warrant Plan warrants whose last 17 thousand were exercised during fiscal 2012 leaving zero outstanding at March 31, 2012. No liability-classified freestanding own-share instrument, convertible debt, equity forward or equity swap appears; the only debt is the bank revolver.",
-    "location": "Note 6 \u2014 Stock-Based Compensation (options, restricted stock, warrants tables)",
-    "state": "INACTIVE"
+    "evidence": "Express non-use (R-D5): Item 7A states 'On March 31, 2012 and March 26, 2011, we had no hedging arrangements in place to limit our exposure to upward movements in interest rates'; swap stem zero file-wide; rate exposure is mitigated only by electing the lower of base rate / LIBOR plus margin under the credit facility \u2014 a host-loan election, not a contract.",
+    "location": "Item 7A \u2014 Interest Rates"
    },
    "fx": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "The Company utilizes foreign exchange forward contracts to hedge Canadian-dollar receivables; on March 31, 2012 (fiscal year-end) a foreign exchange contract maturing in April 2012 was outstanding in the notional amount of $1.3 million. The contracts are not hedge-accounted (fair value changes, less than $0.1M in each of fiscal 2012 and 2011, run through other expense), but a position stood at the year-end anchor.",
-    "location": "Item 7A, Foreign Currency; Note 1 \u2014 Foreign Currency Translation and Transactions",
-    "state": "ACTIVE_YE"
+    "evidence": "Foreign exchange forward contract outstanding at the March 31, 2012 anchor in the notional amount of $1.3 million, maturing April 2012, hedging Canadian-dollar receivables; change in fair value of the contracts totaled less than $0.1 million in each of fiscal 2012 and 2011, recognized in other expense. The Company expressly does not apply hedge accounting \u2014 never-designated language, not a dedesignation event (R-B6), flag false.",
+    "location": "Item 7A \u2014 Foreign Currency; Note 1 \u2014 Foreign Currency Translation and Transactions"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The only debt is a $15.0M revolving credit facility ($3.4M outstanding at March 31, 2012) priced at base rate or LIBOR plus a margin at the Company's election; Item 7A states that on March 31, 2012 and March 26, 2011 the Company had no hedging arrangements in place to limit exposure to upward movements in interest rates. No interest rate swap, cap, floor or other rate derivative appears anywhere in the filing (stem sweep: 'swap' 0 hits).",
-    "location": "Item 7A, Interest Rates; Note 3 \u2014 Debt",
-    "state": "INACTIVE"
+    "evidence": "No commodity instrument anywhere in the whole read; futures/collar stems zero; all 'cap' hits are capital/capability/capacity prose; filer never a party to a commodity contract (R-B11 not engaged).",
+    "location": "Whole read"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem zero; credit content is the revolving credit facility and customer/credit prose only (R-B15 not engaged).",
+    "location": "Whole read"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "eq.issuer only (R-B2 v4): Directors' Warrant Plan warrants on the Company's own common stock \u2014 the Note 6 warrant table shows 17 thousand outstanding at March 26, 2011, all exercised in fiscal 2012, and none outstanding at March 31, 2012; 2003 Incentive Plan stock options and restricted stock are issuer awards. No held warrants (R-D6 v2 not engaged), no own-share forward/ASR (R-B10 not engaged).",
+    "location": "Note 6 \u2014 Stock-Based Compensation (Directors' Warrant Plan; Warrants table)"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2012,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity price exposure, physical commodity contract, or commodity derivative is mentioned anywhere in the filing; the Company's operations are mortgage lending, loan servicing, and broker-dealer/advisory services only.",
-    "location": "Whole filing (Items 1-15 and Notes 1-18)",
+    "evidence": "No commodity instrument anywhere; futures/collar stems zero file-wide and the filer is never a party to a commodity contract (R-B11 not engaged).",
+    "location": "Whole read",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument (no credit default swaps, credit-linked notes, or similar) appears anywhere; the stem sweep returns zero hits for 'credit default' and 'netting'. The only credit-protection-form item, standby letters of credit, is a customer-performance guarantee within ordinary lending commitments and its outstanding balance at December 31, 2018 is $0 (Note 11); loan credit risk is carried through the allowance for loan losses, not through credit derivatives.",
-    "location": "Note 11 Commitments and Contingencies; whole filing",
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem zero. Note 11's un-advanced lines of credit and standby letters of credit are ordinary credit support (R-B15 not engaged).",
+    "location": "Note 11, Commitments and Contingencies",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity-linked derivative position exists: Item 5 states 'Equity Compensation Plans: None', Item 11 states no options, warrants, or other rights to purchase the Company's equity securities have been issued to officers, and there are no convertible instruments or liability-classified own-share instruments. The Series A Preferred Units and Class A Common Units are the Company's own issued equity (issuer forms), and the preferred dividend's LIBOR-plus-25bp rate is a term of that issued equity, not an equity derivative position.",
-    "location": "Part II, Item 5 (Equity Compensation Plans); Part III, Item 11; Note 13",
+    "evidence": "eq.issuer side only: the Company's own Class A common units and Series A preferred units are membership equity; the filing states no options, warrants or other rights to purchase its equity securities were issued to officers, and the remaining warrant hits are 'warranted' in the loan-classification policy and representations-and-warranties prose. No held warrants (R-D6 v2 not engaged), no own-share forward/ASR (R-B10 not engaged).",
+    "location": "Part III, Item 12; Note 13, Preferred and Common Units",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No foreign currency exposure, foreign operations, or currency instrument of any kind is disclosed anywhere in the filing; the loan portfolio is entirely U.S. church/ministry mortgages and funding is USD NCUA facilities and USD investor notes (the small legacy 'International notes' category is investor-note funding, not an FX position).",
-    "location": "Whole filing (Items 1-15 and Notes 1-18)",
+    "evidence": "No foreign currency instrument or exposure anywhere; foreign/currency stems return no contract content on the whole read and there is no cross-currency instrument (R-B1 v3 not engaged).",
+    "location": "Whole read",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "The only interest-rate-derivative mention is an undated risk-factor sentence: the Company 'had entered into, and may enter into in the future, interest rate hedging transactions that include, but are not limited to, interest rate caps and interest rate swaps' \u2014 historical-use plus future-permission language with no instrument, amount, counterparty, or date anchored to FY2018 or to December 31, 2018, and no paired in-year-activity/none-outstanding statements. Note 1 contains no derivatives or hedging accounting policy, the balance sheet and Note 15 fair value tables carry no derivative assets or liabilities, and Note 10's swap reference is only the Federal Reserve swap-rate index used to price the Company's own issued subordinated notes.",
-    "location": "Part I, Item 1A Risk Factors (interest rate risk factor); Note 10 (Subordinated Notes pricing index)",
+    "evidence": "Practice/permission language without position or in-year use (R-B5/R-B8): the Risk Factors passage states the Company 'had entered into, and may enter into in the future, interest rate hedging transactions that include, but are not limited to, interest rate caps and interest rate swaps' \u2014 undated, unquantified, naming no transaction in 2018 or any other year. No notional, no anchor position, and no derivative row appears in the balance sheet, the Note 15 fair-value tables, or any note; Item 7A is not provided (smaller reporting company); the only other swap hit is the seven-day average swap rate used as a pricing index for the Subordinated Notes, which is not a contract. No in-year use is attested, so the cell is INACTIVE, not EXITED.",
+    "location": "Part I, Item 1A, Risk Factors (interest rate risk)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2018,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

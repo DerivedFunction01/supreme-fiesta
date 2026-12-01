@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read plus stem sweep: zero occurrences of 'commodity' or 'futures' in the entire packet. Copper/gold references are ECD product-application prose (customers' wafer electroplating), not positions; no commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body, Item 8 financial statements and notes, Schedule II, exhibits) plus stem sweep",
+    "evidence": "No commodity instrument anywhere: futures/collar stems zero and the filer is never a party to a commodity contract (R-B11 not engaged). Looked and absent.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read plus stem sweep: no credit derivative, credit default contract, or credit-contingent payout anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 12's concentration prose over trade receivables (customer credit exposure, $20.3M foreign receivables at the anchor), which is not a credit-derivative position; MD&A states the firm has no unconsolidated SPE/off-balance-sheet relationships and no standby letters of credit or guarantees beyond what is disclosed.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 12 'Financial Instruments and Certain Concentrations'",
+    "evidence": "No credit derivative or credit-contingent payout anywhere: 'credit default' stem zero; credit content is concentration-of-credit-risk prose over receivables/investments and the off-balance-sheet entities statement (R-B15 not engaged). Looked and absent.",
+    "location": "Whole filing; Note 1, credit risk concentration",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read plus stem sweep: the only equity-linked instruments are compensation-plan stock options under the 1994 Stock Option Plan (Note 7; 1,396,235 options outstanding at September 30, 2002), which are compensation grants, not eq positions. Sweep: zero 'convertib' occurrences; every 'warrant' hit is product-warranty prose. Preferred stock is authorized but none issued; no warrants, held warrants, convertibles, or own-share forwards anywhere.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 7 (1994 Stock Option Plan) and Note 11 (Shareholders' Equity)",
+    "evidence": "eq.issuer only (R-B2 v4): employee/director stock options under the 1994 Stock Option Plan (3,300,000 shares reserved at September 30, 2002) and authorized-but-unissued preferred stock as a financing vehicle; warrant hits are product warranties and aircraft-lease warranty assignments. No held warrants (R-D6 v2 not engaged) and no own-share forward/ASR (R-B10 not engaged).",
+    "location": "Note 7, Employee Benefit and Stock Option Plans; Part II, Item 5 / capital stock notes",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": true,
-    "evidence": "Forward contract outstanding at the September 30, 2002 anchor: Item 7A \u2014 'At September 30, 2002, we held a forward contract to sell Japanese Yen with a face value of $387,000, a market value of $377,000 and an unrealized gain of approximately $10,000.' Note 1 'Derivatives': forward contracts hedge forecasted international sales on credit for up to eighteen months, designated as cash flow hedges under SFAS 133; the only currency hedged is the Japanese yen; approximately $4,600 of net derivative gains in OCI expected to reclassify into earnings within 12 months; hedge ineffectiveness of ($3,275) recognized in FY2002 earnings; statements of comprehensive income carry 'Net income (loss) on cash flow hedge instruments, net of tax' of 53 (FY2002) and (47) (FY2001). Dedesignation event in-year: Note 1 \u2014 'Two cash flow hedges were discontinued during the fiscal year ended September 30, 2002'; the filer's 'discontinued' framing of designated cash flow hedge relationships sets the flag under the R-B6 boundary.",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' and Note 1 'Derivatives' (Notes to Consolidated Financial Statements, Item 8)",
+    "evidence": "At September 30, 2002 the Company held a forward contract to sell Japanese Yen, face value $387,000, market value $377,000, unrealized gain ~$10,000 (Item 7A). The Derivatives note states forward contracts hedging forecasted international sales are designated as cash flow hedging instruments, the only currency hedged is the Japanese yen, and $4,600 of net derivative gains in OCI are estimated to reclassify within twelve months; comprehensive income carries a FY2002 cash flow hedge line. Flag: the same note states expressly 'Two cash flow hedges were discontinued during the fiscal year ended September 30, 2002' \u2014 an express hedge-discontinuance statement (R-B6 form), while a further forward remains held at the anchor.",
+    "location": "Item 7A, Market Risks; Note 1, Derivatives; Consolidated Statements of Comprehensive Income",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read plus stem sweep: zero occurrences of 'swap' in the entire packet, and no cap, floor, or collar contract anywhere. Item 7A's interest-rate section is exposure prose over the firm's fixed-rate long-term debt (carrying $3,079K at the anchor), stating a 10% change in the long-term interest rate would not have a material effect; Note 6 debt is plain mortgage term notes and capital leases (the yen-denominated leases are borrowings, not rate contracts). No interest-rate derivative position of the firm.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A interest-rate paragraph and Note 6 (long-term debt and capital leases)",
+    "evidence": "No interest rate derivative anywhere in the whole read: Item 7A market risk is the fair value of the Company's fixed-rate long-term debt (~$3.3M) only, long-term debt bears a fixed rate, and the swap/notional stems are zero outside the FX derivative note; no swap, cap, collar or rate contract is named. Looked and absent.",
+    "location": "Item 7A, Market Risks; Notes to Consolidated Financial Statements",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2002",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 9 (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2002,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
