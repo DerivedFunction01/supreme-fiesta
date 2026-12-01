@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950005-99-000253",
+  "cik": "105006",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: zero occurrences of 'commodity' or 'futures' in either document (stem sweep counts: commodity 0, futures 0 in primary.bin and amendment.bin). No commodity contract, futures position, or NPNS election is stated anywhere; the firm's exposures as presented are product-market (semiconductor-equipment and wireless) only.",
+    "location": "Whole read of both packet documents (10-K405 primary + 10-K405/A amendment) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: zero occurrences of 'credit default' (stem sweep); no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere. The credit text is counterparty-nonperformance exposure prose over the FX forward contracts (Note 2 / Item 7A \u2014 the counterparty risk OF the fx contracts, not a cr position), concentration-of-credit-risk prose over cash, investments and receivables, bank letters of credit ($2.1M facility, $0.9M outstanding at the anchor \u2014 bank-issued support, not a credit derivative), and Japan loan guaranty agreements listed in the exhibit index (guarantees of the subsidiary's own borrowings, not R-B15 credit-contingent payouts).",
+    "location": "Whole read of both packet documents plus stem sweep; nearest text is Note 2 and Item 7A counterparty-risk prose",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: no equity swap, equity forward, purchased option, or held warrant appears anywhere; the 'warrant' stem (31 hits primary, 24 amendment) resolves entire to product-warranty reserve text and representations-and-warranties text in the EX-10.18 land agreement \u2014 zero warrant instruments. Issuer-side content only (eq.issuer payload, not an eq position): the Common Share Purchase Rights Plan (one Right attached to each common share, exercisable only on a 10% acquisition trigger, $160 exercise price, expiring October 20, 2006 \u2014 Note 4 in both documents); employee/director stock option plans (1,452,062 options outstanding at the anchor \u2014 compensation content, excluded from eq positions); ESOP holdings of company stock (plan-asset content); and the open-market stock repurchase program (3,500,000 shares repurchased by the anchor, 1,795,800 of them in 1998 \u2014 issuer repurchases; no ASR or forward purchase contract is stated, so nothing grounds eq on R-B10's entered side).",
+    "location": "Whole read of both packet documents plus stem sweep; eq.issuer payload at Note 4 (Rights Plan) and the capital-stock note (option plans, ESOP, repurchase program)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward exchange contracts outstanding at the December 31, 1998 anchor, stated in three places. Item 7A's anchor tables: contracts to purchase Japanese Yen $5,908K at contract rate / $5,972K at market, and contracts to sell Japanese Yen $13,813K / $14,055K, all contracted in Q4 1998 and maturing in Q1 1999 (after the anchor; no termination stated). Note 2: at December 31, 1998 the company had forward exchange contracts to sell Japanese Yen with market value approximately $14.1M for a contract amount of $13.8M, and to purchase Japanese Yen with market value approximately $6.0M for a contract amount of $5.9M; the contracts mature within one year and were entered into with major financial institutions. Note 1 policy: 'Forward Exchange Contracts \u2014 The company enters into forward exchange contracts to hedge sales transactions and firm commitments denominated in foreign currencies.' The 10-K405/A carries the identical anchor contract tables in its Note 8, attributed there to the Semiconductor Equipment segment's normal course of business, with the added sentence that the company expects to close its position on these contracts in conjunction with any foreign currency exposure outstanding after that segment's July 1999 sale \u2014 a post-anchor expectation that does not disturb the anchor holding. Pre-FAS 133 filing (SFAS 133 noted as not yet effective); no designation or dedesignation language anywhere, flag false.",
+    "location": "Primary 10-K405: Item 7A anchor tables, Note 2 (financial instruments), Note 1 'Forward Exchange Contracts' policy; amendment 10-K405/A: Note 8 (discontinued operations) anchor tables",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: zero occurrences of 'swap' in either document (stem sweep counts: swap 0 in primary.bin and amendment.bin); no interest rate swap, cap, collar, floor, or other rate contract is stated anywhere. Item 7A states the long-term debt is fixed-rate (the approximately $20.8M Yen-denominated loans at 2.50%-2.87%) and that 'The company has not hedged any interest rate or foreign currency rate exposures on this loan.' The only interest-rate exposure discussed is the available-for-sale short-term investment portfolio's price sensitivity \u2014 holdings, not derivative positions. Item 1(d)'s forward-contract sentence is FX-scoped.",
+    "location": "Whole read of both packet documents plus stem sweep; nearest text is Item 7A long-term-debt paragraph",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1998",
+  "reader": "lane07",
+  "source": "seen-pass1 actuator round 7 (tranche-2 cure packet, draws 3-4 supply, t2cure-bundle re-drive run derivative-capture-t2cure-bundle-20261201T133319Z), claimed via reg.py claim for lane07 before the read; both-forms packet read together \u2014 primary 10-K405 (accession 0000950005-99-000253, filed 1999-03-12) and its 10-K405/A restatement (accession 0000950005-99-001073, filed 1999-12-10) for the same FY1998 period, the amendment restating the report entire to reflect the July 6, 1999 sale of the Semiconductor Equipment Group as a discontinued operation",
+  "supersede": true
+ }
+]

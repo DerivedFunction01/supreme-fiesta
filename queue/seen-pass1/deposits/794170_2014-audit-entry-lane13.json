@@ -1,43 +1,43 @@
 [
  {
-  "accession": "0000794170-15-000059",
+  "accession": "0000794170-14-000044",
   "cik": "794170",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'commodities' in the entire packet (sweep counts: commodity 0, commodities 0, collar 0). No commodity contract, futures position, or NPNS election is stated anywhere; the filing is a home builder / mortgage banking 10-K whose only derivative population is the mortgage IRLC and forward loan commitment complex in Notes 12 and 15.",
-    "location": "Whole document read (10-K body, financial statements and Notes 1-20) plus stem sweep",
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire document (sweep counts: commodit 0, futures 0, NPNS 0). Lumber and building-materials purchasing (Item 1, Item 2 manufacturing/distribution) is physical procurement prose only; no commodity contract, futures position, or NPNS election is stated anywhere in the filing.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-20) plus stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'credit default' (sweep count 0); no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere. The firm's guarantees of a portion of the indebtedness and loan commitments of its unconsolidated entities (Notes 4 and 15) are FIN 45 guarantee disclosures, not credit-derivative positions. The Note 12 sentence on periodically assessing the creditworthiness of the investors behind the Forward Commitments is counterparty-risk management prose for the ir complex, not a cr position; all other 'credit' hits are the Credit Facility / letters of credit / credit-rating senses.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 12 investor-creditworthiness sentence and Note 15 'Investments in Unconsolidated Entities' guarantees passage",
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'credit deriv' 0). The filer's guarantees of unconsolidated-entity debt (Note 4: loan commitments $599.2M, $219.0M borrowed at October 31, 2014, estimated guarantee fair value $2.9M) are contingent credit support of joint-venture obligations, not credit-contingent payout derivative positions; Gibraltar's distressed loans (Note 5, ASC 310-30 loan assets) are held loans, not credit derivatives. All other 'credit' hits are credit-facility / creditworthiness senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 4 'Guarantees' (F-21) and Note 5 (F-25)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No held warrants or options on other issuers' shares, no entered own-share forward or repurchase contract, and no written own-share instrument carried as a position: treasury purchases are open-market. Issuer-side only (eq.issuer payload): the 0.50% Exchangeable Senior Notes due September 15, 2032, $287.5 million principal, exchangeable into common stock at 20.3749 shares per $1,000 principal (initial exchange price approximately $49.08; 5,858 thousand shares attributable in diluted EPS; approximately 5.9 million shares reserved) \u2014 an issued convertible whose exchange feature stays eq.issuer under R-B2 v4 / R-B7 and grounds neither ACTIVE_YE nor EXITED_YE. Employee stock options, Performance-Based and Nonperformance-Based RSUs and the employee stock purchase plan (Note 10) are compensation-plan content, not eq positions; the 'stock swap method' of option exercise is the filing's only 'swap' usage outside the mortgage complex.",
-    "location": "Note 9 (0.5% Exchangeable Senior Notes due 2032), Note 11 (shares attributable to the Exchangeable Notes), Note 19 (guarantor note list), Note 10 (stock-based plans)",
-    "state": "INACTIVE"
+    "evidence": "Own-share instruments are issuer-side only. The 0.5% Exchangeable Senior Notes due September 15, 2032 ($287.5M principal outstanding at October 31, 2014, Note 6) are the filer's own issued notes, exchangeable into its common stock at 20.3749 shares per $1,000 principal (initial exchange price ~$49.08; ~5.9M shares reserved, Note 9; if-converted shares in diluted EPS, Note 11) \u2014 an issued instrument whose conversion feature stays issuer-side under R-B2 v4/R-B7; no bifurcation or liability classification of a freestanding own-share instrument is stated. Employee/director stock options, RSUs and the ESPP (Note 10) are issuer grants. No entered own-share forwards, no purchased calls, and no held warrants: all 38 'warrant' sweep hits are home-product warranties, and both 'swap' hits are the option-plan 'stock swap method'. No dedesignation event stated.",
+    "location": "Note 6 '0.5% Exchangeable Senior Notes due 2032' (F-29), Note 9 (F-34), Note 10 (F-35 to F-39); whole document read plus stem sweep",
+    "state": "eq.issuer"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'foreign currency' in the entire packet (sweep count: foreign currenc 0). No foreign currency contract, foreign operation, or currency exposure is stated anywhere; Item 7A frames the firm's market risk as interest rates only (fixed/variable debt table and a plus/minus 1% sensitivity), and the Note 12 recurring fair-value population is confined to marketable securities, mortgage loans held for sale, and the IRLC / forward loan commitment complex.",
-    "location": "Whole document read plus stem sweep; Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'",
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currency' and zero cross-currency text (sweep: currency 0, cross-currency 0); the sole 'foreign' hit is terrorism risk-factor boilerplate ('the United States or any foreign country', Item 1A). All operations, sales and borrowings are U.S. dollar domestic; no foreign-currency contract, translation exposure, or FX hedge is stated anywhere in the filing.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-20) plus stem sweep",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Interest rate lock commitments (IRLCs) and best-efforts forward loan commitments outstanding at the October 31, 2015 anchor (the filing's fiscal year-end; register key FY2014). Note 12 recurring fair-value table at October 31, 2015 (Level 2): Forward Loan Commitments - Residential Mortgage Loans Held for Sale $186; Interest Rate Lock Commitments (IRLCs) $(297); Forward Loan Commitments - IRLCs $297 (amounts in thousands). Note 15 mortgage commitments table at October 31, 2015: IRLCs $316,184; investor commitments to purchase IRLCs $316,184 plus mortgage loans receivable $115,859 (total $432,043). Note 12: 'The IRLCs and Forward Commitments are considered derivative financial instruments under ASC 815, Derivatives and Hedging... We utilize best-efforts forward loan commitments (Forward Commitments) to hedge the interest rate risk of the IRLCs and residential mortgage loans held for sale.' In-year flow attested: mortgage loans originated $1,029,112 and sold $1,007,671 in fiscal 2015 (statements of cash flows); Item 1 states the mortgage subsidiary was committed to fund $1.26 billion of mortgage loans at October 31, 2015, of which $316.2 million plus $115.9 million of mortgage loans receivable had locked-in interest rates. The complex is undesignated (fair value through earnings in Other income - net); no hedge designation and no dedesignation event is stated. The AOCI 'Derivative instruments' component (Note 14) is an equity investee's derivative, not the firm's own position - Note 18's noncash line 'Unrealized gain on derivatives held by equity investees' ($26 in 2015, $364 in 2014) matches that column's movements - and grounds nothing for this registrant.",
-    "location": "Note 12 'Fair Value Disclosures' (F-38) and Note 15 'Commitments and Contingencies - Mortgage Commitments' (F-44); Note 1 mortgage loans held for sale policy; Item 1 mortgage subsidiary passage",
+    "evidence": "Mortgage-subsidiary (TBI Mortgage) interest-rate derivative book outstanding at the October 31, 2014 anchor. Note 12 fair-value table (Level 2, October 31, 2014): Interest Rate Lock Commitments ('IRLCs') $(108) thousand, Forward Loan Commitments - IRLCs $108 thousand, Forward Loan Commitments - Residential Mortgage Loans Held for Sale $(341) thousand. Note 12 text: 'IRLCs represent individual borrower agreements that commit us to lend at a specified price for a specified period... We utilize best-efforts forward loan commitments (\"Forward Commitments\") to hedge the interest rate risk of the IRLCs and residential mortgage loans held for sale... The IRLCs and Forward Commitments are considered derivative financial instruments under ASC 815, \"Derivatives and Hedging\".' Note 15 (Mortgage Commitments): IRLCs of $191,604 thousand outstanding at October 31, 2014 within $901,005 thousand aggregate mortgage loan commitments, with investor commitments to purchase all $191,604 thousand of IRLCs plus $93,261 thousand of mortgage loans receivable; Item 1 states the same locked-in amounts. The Consolidated Statements of Cash Flows carry a fiscal 2014 line 'Change in fair value of mortgage loans receivable and derivative instruments'. No interest rate swaps are held (both 'swap' sweep hits are the option-plan 'stock swap method'); the position is the IRLC / forward-sale-commitment genus, carried at fair value through earnings with no hedge-accounting designation, so no dedesignation event is attested for this row.",
+    "location": "Note 12 'Fair Value Disclosures' (F-40), Note 15 'Mortgage Commitments' (F-46), Note 1 'Mortgage Loans Held for Sale' (F-10), Item 1 'Customer Mortgage Financing'",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": 2015,
+  "fiscal_year": "2014",
   "reader": "lane07",
-  "source": "seen-pass1 actuator round 4 (idle-lane actuator), claimed via reg.py claim for lane 7 before the read",
+  "source": "seen-pass1 completion read (lane 13 corrected packet for the FY2014 slot; the slot previously held the FY2015 document), audit-claim standing to lane 07 before the read",
   "supersede": true
  }
 ]

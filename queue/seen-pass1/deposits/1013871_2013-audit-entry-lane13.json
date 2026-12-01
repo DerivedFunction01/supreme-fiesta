@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001013871-14-000003",
+  "cik": "1013871",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Commodity derivatives outstanding at the December 31, 2013 anchor: Note 4 recurring fair value table carries commodity contracts assets $1,619M / liabilities $1,181M at December 31, 2013; Note 5 volumetric table shows open notionals at December 31, 2013 \u2014 coal long 51M short tons, natural gas (166)M MMBtu, power (27)M MWh, oil long 1M barrels \u2014 across forwards, futures, swaps, options, extendable swaps and weather/hurricane derivatives, with forward/financial contracts for the purchase/sale of electricity through 2019 and fuel purchase contracts through 2017; designated cash-flow-hedge commodity contracts also stand at the anchor ($1M current + $1M long-term liabilities). The NPNS-excepted book (load-following forwards through 2026, tolling through 2038, coal purchase through 2020, transmission through 2015, gas transportation/storage through 2028, coal transportation through 2020) is non-usage under R-B9 beside the fair-valued book. No FY2013 dedesignation: the ERCOT cash flow hedge de-designation was April 30, 2012, a prior-year event, so the flag stays unset.",
+    "location": "Item 15, Note 5 'Accounting for Derivative Instruments and Hedging Activities' and Note 4 'Fair Value of Financial Instruments'; Item 1 hedge tables",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both packet documents: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (stem sweep: 'credit default' 0). All credit text is counterparty credit-risk management (Note 4/Note 5 net exposure $808M at December 31, 2013, margin and collateral), the Note 4 credit reserve computed from published default swap rates \u2014 a valuation input, not a position \u2014 retail customer credit risk, and the credit-rating / adequate-assurance contingent collateral features of the firm's own hedging agreements ($15M / $85M at December 31, 2013), which are contingent features priced not-a-position under R-B15.",
+    "location": "Whole document read (primary 10-K + 10-K/A Amendment No. 2) plus stem sweep; nearest text is Note 4 credit-reserve paragraph and Note 5 'Credit Risk Related Contingent Features'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for entered equity contracts on a whole read: no equity swap, equity forward, purchased equity option, or held warrant appears anywhere (stem sweep: 'equity swap' 0, 'equity forward' 0; every 'warrant' hit is vendor-warranty prose, the Item 12 equity-compensation table column headings, or guarantee text). The sole equity-linked derivative content is issuer-side: the conversion feature of the firm's own 3.625% Convertible Perpetual Preferred Stock \u2014 'The conversion feature is considered an embedded derivative per ASC 815 that is exempt from derivative accounting as it is excluded from the scope pursuant to ASC 815' (Note 15), out-of-the-money with no redemption value at December 31, 2013 \u2014 an embedded feature in an own-issued instrument, non-bifurcated, carried as eq.issuer payload under R-B2/R-B7 and grounding nothing. Note 4 footnote (a)'s total return swap sits inside the deferred-compensation Rabbi Trust and is stated by the filing itself to not meet the definition of a derivative; NQSO/RSU/DSU/MSU/PU/ESPP content is compensation, not positions.",
+    "location": "Item 15, Note 15 'Capital Structure' (3.625% Redeemable Preferred Stock) and Note 4 footnote (a); MD&A 'Off-Balance Sheet Arrangements'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent at the anchor on a whole read of both packet documents. Item 7A 'Currency Exchange Risk': 'NRG's foreign earnings and investments may be subject to foreign currency exchange risk, which NRG generally does not hedge... the Company's foreign currency exposure is limited.' No foreign currency contract appears in Note 4's or Note 5's December 31, 2013 derivative tables (commodity and interest rate contracts only) or in the volumetric notional table. The filing's only FX contract is the foreign currency swap entered on the July 17, 2012 Schkopau sale to hedge the EUR 141M proceeds, settled in Q3 2012 for a $4M gain (Note 3) \u2014 entered and closed inside FY2012, a prior-year closure reading INACTIVE, not EXITED, under R-B5. Note 5's ASC 815 scope sentence naming 'foreign exchange contracts' is generic; foreign currency transaction gains/losses are stated immaterial for 2013, 2012 and 2011.",
+    "location": "Item 7A 'Currency Exchange Risk'; Item 15, Note 3 '2012 Dispositions' (Saale Energie GmbH) and Note 5",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": true,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2013 anchor: Note 5 \u2014 'As of December 31, 2013, NRG had interest rate derivative instruments on non-recourse debt extending through 2030, the majority of which are designated as cash flow hedges'; the volumetric table carries interest notional $1,444M at December 31, 2013; Note 4 carries interest rate contracts assets $20M / liabilities $69M at December 31, 2013, and Note 5's fair value table splits designated contracts (assets $14M long-term; liabilities $35M current + $29M long-term) from not-designated contracts, with the AOCI interest rate component at $(22)M at the anchor corroborating a live designated book. Flag set on an in-year discontinuation attested inside the priced book: Note 5 \u2014 'As of June 30, 2013, NRG had interest rate swaps designated as cash flow hedges on the CVSR solar project. The notional amount on the swaps exceeded the actual debt draws on the project. As such, NRG discontinued cash flow hedge accounting for these contracts and $5 million of loss previously deferred in OCI was recognized in earnings for the year ended December 31, 2013.' A previously designated relationship discontinued in-year sets the flag under per-row attestation. Not flag events: the parent $900M swaps matured February 1, 2013 (maturity/runoff) and the Alpine discontinuation completed June 30, 2012 (prior year).",
+    "location": "Item 15, Note 5 'Interest Rate Swaps' and 'Credit Risk Related Contingent Features' sections, Note 4 recurring fair value tables; Item 7A 'Interest Rate Risk'",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 actuator round 7 (lane 13 issuance), claimed via reg.py claim for lane07 before the read; packet read whole as the cure pair \u2014 primary.bin (10-K, accession 0001013871-14-000003) plus amendment.bin (10-K/A Amendment No. 2, accession 0001013871-14-000019, re-presenting Item 15 with the financial statements unchanged) read together; guard part-shell block on the primary overridden at issuance on content verification (Item 7A/Item 8 substance present), no delegated document absent \u2014 the statements sit in Item 8/Item 15 of the primary itself",
+  "supersede": true
+ }
+]
