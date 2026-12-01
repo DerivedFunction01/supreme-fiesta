@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001596993-16-000015",
+  "cik": "1596993",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity or freight derivative position at the anchor or in-year on a whole read. Item 7A 'Forward Freight Agreements' states: 'During the year ended March 31, 2016, we had no open FFA positions,' and the surrounding text is permission language only ('From time to time, we may take hedging or speculative positions in derivative instruments, including FFAs'), which grounds nothing under R-B8/R-D4. Bunkers appear only as physical voyage expenses; no commodity swap, future, option, or NPNS election appears anywhere (stem sweep: 'futures' 0 as an instrument, 'forward contract' 0, 'normal purchase' 0).",
+    "location": "Primary 10-K, Item 7A 'Forward Freight Agreements'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap position, or credit-contingent payout contract appears anywhere. The only credit-risk text is concentration-of-credit-risk prose over charterer receivables and cash (Note 20(a); Predecessor Note 14(b)), which is counterparty exposure, not a contract of the firm under R-B15. The single 'credit default' sweep hit is a valuation-input reference \u2014 the fair value of the interest rate swaps reflects counterparty credit risk based on the counterparty's publicly available credit default swap spread \u2014 not a position held.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 20(a) concentration of credit risk",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity derivative position held on a whole read: no equity swap, own-share forward, purchased option, or warrant held on another firm's stock (stem sweep: 'equity swap' 0, 'convertib' 0, 'purchased option' 0; the single 'warrant' hit is 'representation and warranty' covenant prose in the loan facilities). Issuer-side items only, which are eq.issuer payload and not eq positions under R-D6/R-B10: the Shareholder Rights Plan adopted December 21, 2015 (Note 22 \u2014 one preferred share purchase right per common share, Series A Junior Participating Preferred Stock), common share issuances, a $100 million open-market share repurchase program (1,932,465 treasury shares at March 31, 2016; no ASR or own-share forward stated), and restricted stock awards under the Equity Incentive Plan (compensation).",
+    "location": "Whole document read plus stem sweep; issuer-side items at Note 22 'Shareholder Rights Plan' and the share repurchase disclosures",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement covering all periods presented: Note 2(d) \u2014 'For the periods presented, the Company had no foreign currency derivative instruments.' Item 7A 'Foreign Currency Exchange Rate Risk' corroborates: revenues are denominated in U.S. dollars and 'We do not have foreign exchange exposure in respect of our credit facility and interest rate swap agreements, as these are denominated in U.S. dollars.' The foreign currency gain/loss in earnings arises from NOK-denominated cash balances and NOK-priced share placements, not from contracts. No dedesignation event stated.",
+    "location": "Primary 10-K, Note 2(d) significant accounting policies and Item 7A 'Foreign Currency Exchange Rate Risk'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Seven interest rate swaps outstanding at the March 31, 2016 anchor with aggregate notional $564,902,000 (Note 20(b) table): five RBS floating-to-fixed swaps assumed in July 2013 (notional $108,527,000, fixed rates 2.960%-5.395%, maturities November 2018-July 2020) and four swaps entered September/October 2015 under the 2015 Debt Facility (notional $456,375,000, fixed rates 1.380%-2.000%, maturity March 2022). Balance sheet carries a derivative liability of $21,647,965 at March 31, 2016 (Note 20(c)); Item 7A states $250 million of non-amortizing and $206.4 million of amortizing principal of the 2015 Debt Facility hedged as of March 31, 2016, and FY2016 loss on derivatives of $15.8 million is attributed entirely to these swaps. Note 2(t): 'For the periods presented, no derivatives were accounted for as accounting hedges' \u2014 never designated, so no dedesignation event and the flag is false under R-B6.",
+    "location": "Primary 10-K, Note 20(b) interest rate swap table and Note 20(c) fair value disclosures (F-28/F-29); Item 7A 'Interest Rate Risk'; consolidated balance sheet (F-2)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2015",
+  "reader": "lane07",
+  "source": "seen-pass1 first-fill tranche (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
