@@ -20,6 +20,12 @@ question and every append goes through this CLI against the one store.
     reg.py deposit FILE           validate + append one deposit file
     reg.py census                 era x class counts of current states
     reg.py open-head              residue filings neither registered nor claimed
+    reg.py commission-list [--limit N]
+                                  emit commissionable packet keys: no
+                                  register rows, unclaimed, and
+                                  accession-clean (the packet face's
+                                  accession not decided under any
+                                  key), in claim order
 
 Entries are append-only events; the current state is the latest event
 per (cik, fiscal_year, risk_class) — the supersession-chain semantics
@@ -36,6 +42,7 @@ import csv
 import fcntl
 import json
 import os
+import re
 import sys
 
 try:
@@ -167,6 +174,57 @@ def cmd_export(_):
     print(f"exported {len(rows)} entry events to {CSV_PATH}")
 
 
+PACKETS_DIR = os.path.join(REPO, "queue", "seen-pass1", "packets")
+
+
+def packet_accession(cik, fy):
+    """The accession a packet's face names for its document — the
+    first accession-form token on PACKET.md, else packet.txt. None
+    when the face carries no parseable accession (a measured
+    residue class; such a packet's key is never certified clean)."""
+    d = os.path.join(PACKETS_DIR, f"{cik}_{fy}")
+    for name in ("PACKET.md", "packet.txt"):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            text = open(p, errors="replace").read()
+            m = re.search(r"(\d{10})-(\d{2})-(\d{6})", text)
+            if m:
+                return "".join(m.groups())
+            m = re.search(r"\b(\d{20})\b", text)
+            if m:
+                return m.group(1)
+    return None
+
+
+def accession_keys(con, accession):
+    """Register keys whose entries carry this accession, in either
+    stored form (deposit entries store it dashless; CSV-era rows
+    may carry dashes)."""
+    dashed = f"{accession[:10]}-{accession[10:12]}-{accession[12:]}"
+    return con.execute(
+        "SELECT DISTINCT cik, fiscal_year FROM entries "
+        "WHERE accession = ? OR accession = ?",
+        [accession, dashed]).fetchall()
+
+
+def assert_accession_clean(con, cik, fy):
+    """The intake accession assertion, in the claim path: a packet
+    whose face accession already stands decided under a DIFFERENT
+    key is a duplicate read whoever commissions it — the packet key
+    carries no rows because its document is keyed by designation
+    year (the catch-up 265 form). Refuse by name. A face with no
+    parseable accession cannot convict and does not block."""
+    acc = packet_accession(cik, fy)
+    if not acc:
+        return
+    for cik2, fy2 in accession_keys(con, acc):
+        if not (cik2 == str(cik) and fy2 == int(fy)):
+            print(f"REFUSED: {cik} FY{fy} — packet accession {acc} "
+                  f"already decided under ({cik2}, {fy2}); duplicate "
+                  f"reads are closed (owner order 2026-12-01)")
+            sys.exit(1)
+
+
 def filing_state(con, cik, fy):
     reg = con.execute(
         "SELECT risk_class, state FROM current_state WHERE cik = ? AND fiscal_year = ?",
@@ -199,6 +257,7 @@ def cmd_claim(args):
     if claim:
         print(f"REFUSED: {cik} FY{fy} is already claimed by lane {claim[0]}")
         sys.exit(1)
+    assert_accession_clean(con, cik, fy)
     con.execute("INSERT INTO claims (cik, fiscal_year, lane) VALUES (?, ?, ?)", [cik, fy, lane])
     con.close()
     print(f"CLAIMED {cik} FY{fy} for lane {lane}")
@@ -236,6 +295,7 @@ def cmd_audit_claim(args):
               f"are closed (owner order 2026-12-01); audit-claims serve "
               f"completions of UNRESOLVED keys only")
         sys.exit(1)
+    assert_accession_clean(con, cik, fy)
     con.execute(
         "INSERT INTO claims (cik, fiscal_year, lane, kind) VALUES (?, ?, ?, 'audit')",
         [cik, fy, lane])
@@ -409,11 +469,54 @@ def cmd_open_head(_):
         print(f"{cik}_{fy} ({','.join(cells)}) — {tag}")
 
 
+def cmd_commission_list(args):
+    """Emit the commissionable packet keys, in claim order: a key
+    with no register rows (a registered key is a completion or a
+    decided filing, never a fresh commission), not claimed, and
+    accession-clean — its packet face's accession decided under no
+    key. The same assertion intake runs, executed here so a
+    commission drawn from this list cannot name a duplicate read;
+    a face with no parseable accession is not certified clean and
+    its key is not emitted."""
+    limit = None
+    if "--limit" in args:
+        limit = int(args[args.index("--limit") + 1])
+    con = connect(read_only=True)
+    registered = {(r[0], r[1]) for r in con.execute(
+        "SELECT DISTINCT cik, fiscal_year FROM current_state").fetchall()}
+    claimed = {(r[0], r[1]) for r in con.execute(
+        "SELECT cik, fiscal_year FROM claims").fetchall()}
+    decided_acc = {a.replace("-", "") for a in (r[0] for r in con.execute(
+        "SELECT DISTINCT accession FROM entries").fetchall()) if a}
+    con.close()
+    out = []
+    if os.path.isdir(PACKETS_DIR):
+        for name in os.listdir(PACKETS_DIR):
+            m = re.fullmatch(r"(\d+)_(\d+)", name)
+            if not m:
+                continue
+            cik, fy = m.group(1), int(m.group(2))
+            if (cik, fy) in registered or (cik, fy) in claimed:
+                continue
+            acc = packet_accession(cik, fy)
+            if not acc or acc in decided_acc:
+                continue
+            out.append((fy, int(cik), f"{cik}_{fy}"))
+    out.sort()
+    keys = [k for _, _, k in out]
+    if limit is not None:
+        keys = keys[:limit]
+    for k in keys:
+        print(k)
+    print(f"# {len(keys)} commissionable keys", file=sys.stderr)
+
+
 if __name__ == "__main__":
     cmds = {"import": cmd_import, "export": cmd_export, "check": cmd_check,
             "claim": cmd_claim, "release": cmd_release, "deposit": cmd_deposit,
             "census": cmd_census, "open-head": cmd_open_head,
-            "audit-claim": cmd_audit_claim, "blind-check": cmd_blind_check}
+            "audit-claim": cmd_audit_claim, "blind-check": cmd_blind_check,
+            "commission-list": cmd_commission_list}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)
