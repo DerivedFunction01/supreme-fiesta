@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001090727-21-000013",
+  "cik": "1090727",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Express anchor-dated non-use stated twice: Item 7A \u2014 'As of December 31, 2020 and 2019, we had no commodity contracts outstanding'; Note 17 \u2014 'As of December 31, 2020 and 2019, we had no outstanding commodity hedge positions.' Fuel price exposure (jet-A, diesel, gasoline, natural gas) is managed by indexed fuel surcharges and index-based physical fuel purchase contracts (price formula plus fixed differential \u2014 physical procurement prose, no NPNS election stated and no contract carried as a derivative). Risk-factor language that the firm may 'utilize hedging transactions from time to time' is permission language under R-B8 and is defeated by the anchor-dated statements. Stem sweep: commodity 12 (all in the passages above), futures 0.",
+    "location": "Primary 10-K, Item 7A 'Commodity Price Risk', Note 17 'Commodity Risk Management' and 'Outstanding Positions'; whole read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap position, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 2, both the same sense). The only credit-default text is Note 9's credit-facility pricing: the applicable margin for LIBOR advances is set from quotations for 'our one-year credit default swap spread' \u2014 a market quotation used as a pricing input on the firm's own revolving facilities, not a CDS the firm holds or writes, so R-B15 is not engaged. Note 17's 'Credit Risk Management' section is counterparty credit risk on the fx/ir contracts (collateral agreements, $146M cash collateral held at the anchor), not a credit-derivative position; all other 'credit' hits are credit losses on receivables, credit ratings, and lines of credit.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Sources of Credit' (CDS-spread margin) and Note 17 'Credit Risk Management' (counterparty risk)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, or purchased option over another firm's shares, and no held warrant (sweep: warrant 0). Two named forms priced and neither grounds an anchor position: (1) Note 17 states the firm maintains 'investment market price forward contracts' not designated as hedges to offset fair value fluctuations of certain marketable securities, but the contract appears in neither the Outstanding Positions notional table, nor the balance-sheet derivative fair-value tables, nor the not-designated income table (which lists only interest rate and foreign currency contracts for 2020/2019) \u2014 programme language with no position stated at the anchor. (2) eq.issuer specimen: purchased capped call options over UPS's own class B shares under structured share-repurchase agreements (Note 12) \u2014 equity-classified, premiums recorded in additional paid-in capital ($21M received in 2019, $34M in 2018) \u2014 and Note 12 states 'As of December 31, 2020, we had no capped call options outstanding, nor did we enter into any of these structured repurchase agreements during the year': no in-year use and none at the anchor, so INACTIVE (not EXITED_YE) with the specimen recorded issuer-side under R-B2 v4. Employee stock options, restricted units and the ESPP (Note 13) are compensation, and pension plan assets (Note 6) are plan assets \u2014 false friends for eq.",
+    "location": "Primary 10-K, Note 12 'Shareowners' Equity' (capped call passage and APIC rollforward), Note 17 (not-designated contracts passage and derivative tables); whole read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency derivatives outstanding at the December 31, 2020 anchor: Note 17 'Outstanding Positions' currency-hedge notionals \u2014 Euro EUR 4,197M, British Pound Sterling GBP 1,400M, Canadian Dollar CAD 1,576M, Hong Kong Dollar HKD 3,717M at December 31, 2020 \u2014 forwards and purchased/written options hedging forecasted foreign currency cash flows (Item 7A: instruments generally cover forecasted exposures for 12 to 48 months), plus forwards hedging intercompany settlements and interest payments; FX derivative assets of $95M and liabilities of $178M gross at the anchor, and a live cash flow hedge AOCI balance ($(223)M at December 31, 2020, with $196M of FX contract gains reclassified to revenue in 2020). No cross-currency swap position: Note 1 lists cross currency swaps in the net-investment-hedge policy menu, but Note 17's net investment hedges at the anchor are foreign currency denominated debt only (non-derivative) and the outstanding-notional table carries no CCIRS line, so no fx.ccirs grounding arises. Dedesignation flag unset on the same named basis as the ir row (no FY2020-dated dedesignation event stated).",
+    "location": "Primary 10-K, Note 17 'Derivative Instruments and Risk Management' (Foreign Currency Risk Management; Outstanding Positions; Balance Sheet Recognition), Item 7A 'Foreign Currency Exchange Rate Risk', Note 12 AOCI tables",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2020 anchor: Note 17 'Outstanding Positions' notionals \u2014 Fixed to Floating Interest Rate Swaps USD $3,250M and Floating to Fixed Interest Rate Swaps USD $778M at December 31, 2020 (2019: $3,674M / $778M), with interest rate contract assets of $31M and liabilities of $14M gross on the balance sheet at the anchor. Note 9 names the swapped notes live in 2020 (3.125% senior notes due 2021 and 2.450% senior notes due 2022, fixed converted to variable LIBOR-based, with 2020 average effective rates stated), and Item 7A's shock test carries Interest Rate Derivatives ($33M change in annual interest expense at 2020). Forward-starting swaps/locks for anticipated issuances are programme language settled at issuance and are not the grounding; the outstanding book is. Dedesignation call named: Note 17 states the firm periodically terminates swaps/forwards via offsetting positions and de-designates the originals, and a $7M discontinued fair-value-hedge balance remains at the anchor, but no dedesignation event is dated to FY2020 and no FY2020 discontinuation is stated, so the flag is unset under R-B6.",
+    "location": "Primary 10-K, Note 17 'Derivative Instruments and Risk Management' (Outstanding Positions table; Balance Sheet Recognition), Note 9 'Fixed-Rate Senior Notes', Item 7A Sensitivity Analysis",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "seen-pass1 draw2-ir packet, claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
