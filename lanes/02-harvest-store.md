@@ -1285,3 +1285,49 @@ owner item.
   re-drive; t08 remainder re-drive —
   priced when lane 13's coverage read
   calls.
+- Checkpoint 29 (2026-12-01 ~13:47 EST):
+  gap-key cure COMPLETE at this seat —
+  23 named-gap keys dispositioned: 20
+  keyed on landed captures with cover
+  designation verified (registrant
+  identity verified where the accession
+  prefix was foreign: 1093897 Coastal
+  Banking, 1109808 Avocent), 3 proven
+  gaps on widened-scan evidence
+  (1075058 FY2015, 1062449 FY2017,
+  1016169 FY2022 — its FY2021 pair
+  landed and held under its own year).
+  Landings: store/captures/gapkeys1..5/.
+  1121716 accession closed from the
+  record: manifest names
+  0000947986-07-000070, decided under
+  (1121716, 2006); no cure owed.
+- Batch 2 stall DIAGNOSED (owner's
+  settling read, 2026-12-01): the stall
+  unit is the driver's 250-span chunk —
+  score() writes nothing until a whole
+  chunk returns and the watchdog sees
+  only chunk completions. Slices 0/1 are
+  wedged on single-filing chunks whose
+  calls run ~68-130 s against a 0.9 s
+  norm: slice 0 head filing 1511735
+  FY2017 (acc 0001213900-17-007971;
+  286,499 text bytes, 158 spans),
+  slice 1 head filing 1610092 FY2014
+  (acc 0001047469-15-001589; 379,652
+  bytes, 220 spans). Excerpts ordinary
+  (2.4-4.7 KB; decided population
+  median 2,514, p95 3,965 chars) — the
+  large-filing hypothesis is discharged
+  in full. Class cure: bank completions
+  as they land (driver change, driver
+  owner's); head-skip forfeits ~250
+  decidable spans per slice and recurs.
+  Slice 2 TERMINAL (55,964 decided
+  lines, $2.6287) — collect requested
+  for lane 13's merge. Slice-0/1
+  re-fires held pending the cure.
+- Pending, uncommissioned: nu11t5 hits
+  re-drive; t08 remainder re-drive —
+  priced when lane 13's coverage read
+  calls.
