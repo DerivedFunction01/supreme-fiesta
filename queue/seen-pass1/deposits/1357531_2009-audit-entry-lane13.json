@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001019687-10-001441",
+  "cik": "1357531",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0, collar 0). The business is telecommunications engineering/deployment services and Perusat telephone services; equipment and inventory text is physical procurement prose only, with no commodity contract, futures position, or NPNS election stated anywhere (sweep: 'normal purchase'/NPNS 0).",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-21) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 1's 'Concentrations of Credit Risk' paragraph (cash, cash equivalents and trade receivables placed with high credit quality institutions) and ASC 825-10 fair-value prose naming credit risk as a disclosure consideration \u2014 counterparty/customer credit prose, not an R-B15 payout position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentrations of Credit Risk' (F-15)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract: no equity swap, own-share forward, purchased option, or held warrant anywhere in the set (Item 5 states expressly: 'There are no outstanding options or warrants to purchase our securities'; the Board stock option plan was adopted but no options were ever issued under it, and Note 1 confirms no outstanding employee stock options at December 31, 2009). The filing's only derivative is issuer-side: the bifurcated embedded conversion features of the firm's own 10% amended and restated convertible notes (issued November 17, 2008), carried as a derivative liability at fair value \u2014 $2,409,016 at December 31, 2009 ($26,165,886 at December 31, 2008), with a $23,756,870 fair-value gain in 2009 (Note 12; Note 9; MD&A). Under R-B7's carve-out and R-B2 v3's freestanding-vs-embedded line, an embedded feature in the firm's own issued instrument stays eq.issuer \u2014 it is not freestanding, so the liability-classification split does not engage; the original notes' beneficial conversion feature ($27,060,987 allocated to APIC under ASC 470-20) is likewise issuer-side. Considered and excluded as a holding, not a contract: the 49% interest in Chinacomm Cayman is carried as a cost-method investment at $5,000,000 (balance sheet 'Investments, at cost'; Note 6) \u2014 the shares were acquired from TCP on March 9, 2009 and pledged back as collateral for the $191,000,000 non-recourse note; the filer's 'option to acquire up to 49%' wording is its accounting characterization of that non-recourse purchase-money structure, not an entered option contract, and no derivative asset is carried for it. No dedesignation event stated (the filing contains no hedge-designation language at all).",
+    "features": {
+     "eq.issuer": "Embedded conversion features of the firm's own 10% amended and restated convertible notes (issued November 17, 2008), bifurcated and carried as a derivative liability at fair value: $2,409,016 at December 31, 2009 (Note 12); original convertible notes' beneficial conversion feature of $27,060,987 allocated to additional paid-in capital under ASC 470-20 (Note 9). No warrants outstanding and no options issued under the Board stock option plan (Item 5; Note 1)."
+    },
+    "location": "Note 12 'Derivative Financial Instruments' (F-23), Note 9 'Convertible Notes' (F-21/F-22), MD&A 'Convertible Instruments' (p. 32); Item 5 (p. 26); Note 6 'Deposits and Investments' (F-20)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, swap, or option contract appears anywhere (sweep: swap 0, hedg 0, notional 0). Item 7A states 'As of December 31, 2009, we did not hold any market risk sensitive instruments' and discusses RMB and Peruvian Nuevo Sol exposure only prospectively \u2014 revenues that will be denominated in RMB if the Chinacomm Network generates revenue \u2014 which is future-exposure language under R-B8, not a position. The remaining currency content is transaction/translation accounting: a $59,135 gain on foreign currency transactions in 2009, a $14,389 foreign currency translation gain in AOCI (non-derivative under R-D2 v2), and Note 1's functional-currency remeasurement policy.",
+    "location": "Whole document read plus stem sweep; Item 7A (p. 37), Item 1A RMB risk factor, Note 1 'Functional Currency' (F-15)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or other rate contract appears anywhere (sweep: swap 0, hedg 0, collar 0, cap 0, floor 0, notional 0). Item 7A states 'As of December 31, 2009, we did not hold any market risk sensitive instruments.' The firm's debt is plain fixed-rate borrowing \u2014 the 10% convertible notes (Note 9), the 8% non-recourse TCP promissory note (Note 6), related-party and equipment notes at stated fixed rates (Notes 10, 16) \u2014 debt, not a position; every 'interest rate' sweep hit is a borrowing term or a Black-Scholes input for the eq.issuer conversion feature. No designation language exists in the filing, so no dedesignation event arises.",
+    "location": "Whole document read plus stem sweep; Item 7A (p. 37); Notes 6, 9, 10, 16 debt schedules",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2009",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1357531_2009 (draws 3-4 supply, draw5-t02), primary 10-K for the fiscal year ended December 31, 2009; claimed via reg.py claim for lane 07 before the read. Packet guard's part-shell block was overridden at issuance on content verification; the read confirms Item 7A and Item 8 / financial-statement substance present and read entire, so coverage stands whole on the document as packeted.",
+  "supersede": true
+ }
+]
