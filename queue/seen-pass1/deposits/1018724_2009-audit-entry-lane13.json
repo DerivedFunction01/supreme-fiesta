@@ -3,41 +3,41 @@
   "accession": "0001193125-10-016098",
   "cik": "1018724",
   "classes": {
-   "ir": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No interest rate derivative anywhere in the whole read; Item 7A interest-rate risk relates solely to the available-for-sale investment portfolio, and the only swap in the filing is the terminated Euro currency swap (fx class). No notional, cap/floor contract, or derivative FV-table row.",
-    "location": "Item 7A (Interest Rate Risk); Note 9"
-   },
-   "fx": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "R-D2 v2 residue signature decides: Note 9 carries 'Net unrealized losses on terminated Euro Currency Swap' in AOCI at $(1)M at December 31, 2008, amortizing $1M during 2009 to $-- at December 31, 2009, with zero current-period OCI recognition on any live hedge and no derivative row in any anchor table. The swap was terminated before the comparative period (the same amortization runs in 2007), so the exit prices in the termination year, not FY2009. Item 7A foreign-exchange exposure is unhedged foreign-denominated funds and intercompany balances; the 6.875% PEACS redeemed in 2009 are own-issued host debt whose remeasurement is a transaction exposure, not a derivative position.",
-    "location": "Note 9 (Other Comprehensive Income); Item 7A (Foreign Exchange Risk)"
-   },
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity instrument anywhere; futures and collar stems are zero file-wide and the filer is never a party to a commodity contract (R-B11 not engaged).",
-    "location": "Whole read / stem sweep"
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). No commodity contract, futures position, or NPNS election is stated anywhere; the firm's exposures as disclosed are its investment portfolio, foreign-currency funds and balances, and issued debt.",
+    "location": "Whole document read (10-K Parts I-IV, Notes 1-12) plus stem sweep",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout anywhere; credit content is collateral pledging under credit agreements and counterparty prose only (R-B15 not engaged).",
-    "location": "Whole read / stem sweep"
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'counterpart' 0). The only credit-shaped text is credit support the firm itself issues or posts: standby and trade letters of credit and guarantees in Note 7's pledged-securities table ($142 million category balance at December 31, 2009), bank guarantees provided to suspend enforcement of the Japanese tax assessment (Note 10), and the operational A2Z seller guarantee (Item 1). Issued letters of credit and guarantees are not credit-derivative positions of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text Note 7 'Pledged Securities' table and Note 10",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "eq.issuer only (R-B2 v4): employee stock-based compensation plans and open-market share repurchases under the board authorization, with no ASR or own-share forward (R-B10 not engaged); warrant stem zero and no held warrants (R-D6 v2 not engaged). The $91M equity-method investments are holdings, not derivative contracts.",
-    "location": "Item 7A (Investment Risk); statements of stockholders' equity"
+    "evidence": "INACTIVE with eq.issuer payload: the equity-linked instrument in the filing is the firm's own issued convertible debt. Note 5: the 6.875% Premium Adjustable Convertible Securities ('PEACS') stood at $335 million at December 31, 2008, and the remaining 240 million Euro principal ($319 million at the redemption-date rate) was redeemed for cash in 2009, leaving a zero balance at December 31, 2009. An embedded conversion feature in the firm's OWN issued instrument stays eq.issuer under R-B2 v4 / the R-B7 carve-out - the firm is the option's writer, as financing - and grounds no eq usage state; the 4.75% Convertible Subordinated Notes were already fully redeemed in 2008, before the read year. The firm entered no equity swap, own-share forward, written put/call, or other equity-linked contract as a party (sweep: 'warrant' 0). The restricted stock units and 401(k) matching shares in Note 8 are compensation-plan grants and issuances, not eq positions. No dedesignation event stated.",
+    "location": "Note 5-Long-Term Debt; Note 8-Stockholders' Equity",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "The filing's only foreign-exchange derivative trace is a swap terminated before every period presented. Note 9: 'Amortization of net unrealized losses on terminated Euro Currency Swap' of $1 million in 2009 and $1 million in 2007 (nil in 2008), and the AOCI balance for that swap stands at $0 at December 31, 2009 against $(1) million at December 31, 2008 - the frozen residue of the terminated hedge completed its scheduled amortization during 2009. Under R-D2 v2 an AOCI amortization tail on a terminated hedge cannot ground present use, and under R-B5/R-B8 EXITED requires in-year use or closure in the read year: the termination itself predates 2007 (amortization already runs in the 2007 rollforward), so the closure is a pre-year closure (the Darden form) and the in-year event is only the residue reaching zero, not a position held, entered, or closed in 2009. No fx position stands at the anchor and none is disclosed as entered during 2009: Item 7A 'Foreign Exchange Risk' is exposure-and-sensitivity prose over approximately $2.8 billion of foreign-denominated funds and $260 million of intercompany balances with no contracts, notionals, or derivative fair values stated (sweep: 'forward contract' 0, 'notional' 0, 'hedg' 0). Foreign-currency gains on remeasurement of intercompany balances ($5 million in 2009) and of the 6.875% PEACS (+$16 million in 2009, within Other income (expense), net) are translation and debt-host remeasurement, not derivative positions. The filer's framing is 'terminated' only; no dedesignation or discontinuation event is stated, so the dedesignated flag is not set.",
+    "location": "Note 9-Other Comprehensive Income (Loss); Consolidated Statements of Stockholders' Equity (AOCI rollforward); Item 7A 'Foreign Exchange Risk'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar, swaption, or other interest-rate contract appears anywhere (sweep counts: 'interest rate swap' 0, 'hedg' 0, 'notional' 0; every 'swap' occurrence in the packet is the terminated Euro Currency Swap AOCI line classed under fx). Item 7A 'Interest Rate Risk' is exposure prose over the available-for-sale investment portfolio - maturity-bucket fair values at December 31, 2009 and 2008 - with no contracts stated. The nearest rate-shaped text, Note 7's Seattle lease agreements ('if interest rates exceed a certain threshold, we have the option to provide financing for some of the buildings'), is a financing election inside a lease agreement, never carried as a position and not an interest-rate derivative contract. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text Item 7A 'Interest Rate Risk' and Note 7 lease financing option",
+    "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": 2009,
-  "reader": "lane08",
-  "source": "packet",
+  "fiscal_year": "2009",
+  "reader": "lane07",
+  "source": "seen-pass1 cycle-3 verification issuance (lane 13), audit-claimed via reg.py audit-claim for lane 07 before the read",
   "supersede": true
  }
 ]
