@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "",
+  "cik": "723254",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity futures, forwards or other commodity derivative contracts anywhere in the filing; futures/collar stems return no contract content (energy-cost prose only).",
+    "location": "Whole-document stem sweep (futures, collar: no contract hits)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swaps or other credit-contingent derivative payouts; 'credit default' stem returns nothing. Credit-loss/CECL content is allowance accounting on receivables, not a derivative position (R-B15 not engaged).",
+    "location": "Whole-document stem sweep (credit default: zero hits)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "eq.issuer only: share-based compensation options under the equity incentive plans are equity-classified own-share instruments; no freestanding liability-classified own-share instrument, no bifurcated feature carried as a derivative liability, no held warrants, no ASR or own-share forward. The sole 'warrant' hit is risk-factor prose ('whether warranted or not').",
+    "location": "Share-based compensation note; whole-document warrant stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Only FX content is MD&A practice language: Cintas 'periodically uses foreign currency hedges such as average rate options and forward contracts' against foreign-currency revenue \u2014 no FX position, notional, fair value or in-year transaction attested anywhere; the recurring fair-value population contains interest rate lock agreements only. Programme/practice language without in-year position or use (R-B5/R-B8). AOCI foreign currency component is translation adjustment, not a hedge position.",
+    "location": "Item 7 MD&A foreign currency discussion; fair value hierarchy note (derivative population is interest rate locks only)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate lock agreements (treasury locks) outstanding at the May 31, 2020 anchor: FY2020 locks of $950.0M notional carried at an asset of $1.5M and a liability of $53.8M, and FY2019 locks of $500.0M notional carried at a liability of $111.9M at May 31, 2020, recorded in other assets / long-term accrued liabilities and other comprehensive loss; designated cash flow hedges of forecasted debt issuances with a live AOCI interest-rate-hedge component. Treasury-lock genus; no designation-removed statement, so no dedesignation flag.",
+    "location": "Note 7. Debt and Derivatives; fair value hierarchy table (interest rate lock agreements $165,686K long-term accrued liabilities at May 31, 2020)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2020,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
+]
