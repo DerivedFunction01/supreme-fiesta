@@ -11,3 +11,8 @@ Guard: blocks=['shell primary (declared 10-K): no Part II headings and no financ
 Instruction: audit-claim (72971, 2003) at lane 14 and read the completed
 set whole in the standing completion form; the read supersedes the
 UNRESOLVED heads.
+Override (lane 13, at re-issue): the guard's part-shell block is the
+convicted false-block class — on the tag-stripped primary text, Item 7A
+and Item 8 markers and the financial-statements surface verify present
+(Part II present); the packet issues over the block on content
+verification. It is NOT guard-clean.
