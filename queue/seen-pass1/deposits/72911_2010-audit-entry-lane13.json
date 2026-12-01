@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity derivative position, contract, or NPNS election appears anywhere in the filing; Note 15's complete list of derivative types ever used (FX forwards, FX swaps, FX options, interest rate swaps, equity forwards) contains no commodity instrument, and the post-read stem sweep returned no commodity hits.",
-    "location": "Whole filing; Note 15 instrument list",
+    "evidence": "No commodity instrument, commodity exposure programme, or commodity content of any kind appears anywhere in the whole read (commodity stem sweep is zero); Nortel is a telecommunications equipment business in creditor-protection wind-down.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit-contingent payout position (no CDS, credit-linked notes, or protection bought/sold) appears anywhere. The Note 16 guarantees (U.K. pension guarantee $667M, U.S. debt guarantee $150M, residual value guarantee, EDC Support Facility indemnity) and the cash-collateralized bonding facilities are issuer-side guarantee/counterparty context, never cr evidence; Note 15's counterparty credit-risk discussion is context only.",
-    "location": "Note 16 (Guarantees); Note 15 (Concentrations of risk)",
+    "evidence": "No credit derivative or credit-contingent payout instrument is stated; Note 16's guarantees are bid, performance and warranty bonds and business-sale/combination guarantees, and the remaining credit content is counterparty and customer credit-risk prose in Note 15. No credit default content appears anywhere.",
+    "location": "Note 16, Guarantees; Note 15, Concentrations of risk",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Note 15 lists equity forward contracts among the prior-year instruments terminated by counterparties as a result of the Creditor Protection Proceedings, none outstanding at YE2010. The 1.75% Convertible Senior Notes due 2012 ($575M) and 2.125% Convertible Senior Notes due 2014 ($575M) in Note 14 are issued convertibles, eq.issuer under R-B2, not eq positions. Note 23: all share-based instruments (options, SARs, RSUs, PSUs) were forfeited/cancelled as at December 31, 2009 and no share-based compensation expense was recognized in 2010; no liability-classified freestanding own-share instruments exist at YE2010. The Ciena convertible notes were divestiture consideration replaced with cash at closing, never a held year-end position.",
-    "location": "Note 15; Note 14; Note 23 (Share-based compensation plans)",
+    "evidence": "Equity forward contracts are named in Note 15 only among the prior-year instruments terminated by counterparties in the Creditor Protection Proceedings (Q1 2009), with none outstanding and no FY2010 carriage. All warrant-stem hits are product-warranty prose and the EPS policy reference to 'warrants, options and similar instruments'; no warrant is held (R-D6 not engaged) and no own-share contract is outstanding at the anchor.",
+    "location": "Note 15, Financial instruments and hedging activities; Note 2 EPS policy; Note 16 warranty provisions",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Note 15 states all foreign exchange contract derivatives (FX forwards, FX swaps, FX options, entered into in prior years) were terminated during the quarter ended March 31, 2009 and none are outstanding; Item 1A confirms the firm is now fully exposed to currency risk. The 2010 currency exchange gain of $20M is unhedged remeasurement. Termination predates the FY2010 anchor year, so INACTIVE rather than EXITED_YE.",
-    "location": "Note 15 (Financial instruments and hedging activities); Item 1A Risk Factors",
+    "evidence": "Note 15 names foreign currency forwards, foreign currency swaps and foreign currency option contracts only as prior-year instruments terminated by counterparties in the Creditor Protection Proceedings ('During the quarter ended March 31, 2009 all interest rate swap and foreign exchange contract derivatives were terminated'; 'Nortel no longer has any such financial instruments outstanding'), and MD&A repeats that the instruments 'have terminated' and Nortel is 'now fully exposed'. No FX balance, notional, fair-value row, or FY2010 activity is carried in the read year's document; the exit prices in FY2009.",
+    "location": "Note 15, Financial instruments and hedging activities; Item 1A market-risk risk factor",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Note 15 states all interest rate swap derivatives were terminated during the quarter ended March 31, 2009 after counterparties terminated the instruments as a result of the January 14, 2009 Creditor Protection Proceedings, and that Nortel no longer has any such financial instruments outstanding; the termination is prior to FY2010, so no ACTIVE_YE position and no in-year EXITED_YE. Note 14's $37M 'fair value adjustment attributable to hedged debt obligations' is the frozen amortizing basis adjustment of those terminated fair value hedges, not a live position.",
-    "location": "Note 15 (Financial instruments and hedging activities); Note 14 (Long-term debt)",
+    "evidence": "Note 15 states interest rate swaps were entered into 'in prior years' and were terminated by counterparties in the Creditor Protection Proceedings: 'During the quarter ended March 31, 2009 all interest rate swap and foreign exchange contract derivatives were terminated' and 'Nortel no longer has any such financial instruments outstanding'. The FY2010 document carries no swap balance, notional, fair-value-table row, or FY2010 activity; the $37 million 'fair value adjustment attributable to hedged debt obligations' in the debt table is a carrying adjustment on the debt itself, not a derivative position. The exit prices in FY2009, not the read year, so INACTIVE rather than EXITED_YE.",
+    "location": "Note 15, Financial instruments and hedging activities (Risk management; Concentrations of risk); Note 14 debt table",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2010,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

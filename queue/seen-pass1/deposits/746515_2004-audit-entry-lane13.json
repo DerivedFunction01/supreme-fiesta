@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures' in the entire packet (sweep counts: futures 0, swap 0, notional 0). The only 'commodit-' hits are customs-brokerage business senses (commodities being cleared for customers through customs in Item 1; FMC tariffs for the movement of specified commodities). The unconditional purchase obligations ($195,496K, Note 7B) are short-term guaranteed-space agreements with asset-based carriers \u2014 physical service procurement fulfilled in the ordinary course, with no NPNS election stated and no commodity contract, position, or fair-value carrying anywhere. No commodity derivative content exists in the document set.",
-    "location": "Whole document read (10-K primary incl. financial statements and Notes 1-10) plus stem sweep",
+    "evidence": "No commodity instrument named or held anywhere in the whole read; futures and collar stems are zero file-wide; 'forward' hits are the freight-forwarding business and forward-looking statements prose.",
+    "location": "Whole document (looked and absent)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0). The only credit-adjacent instruments are the Company's own obligations: standby letters of credit and parent guarantees supporting foreign subsidiaries' ordinary-course obligations to direct carriers and customs/VAT authorities ($82,644K contingent, Note 3) \u2014 guarantees of the firm's own subsidiaries' recorded obligations, not purchased credit protection or a credit position under R-B15. All other 'credit' hits are lines-of-credit / credit-arrangement senses (Note 3) and customer credit-approval prose.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 3 'Credit Arrangements' (p. F-11)",
+    "evidence": "No credit derivative or credit-contingent payout instrument anywhere in the whole read; credit-default stem zero file-wide (R-B15 not engaged).",
+    "location": "Whole document (looked and absent)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere. The only 'warrant' hits in the packet are the standard column caption 'Options, Warrants and Rights' in the Item 12 equity-compensation-plan table; the 11,697,744 securities in that table are all employee and director stock options under the 1985, 1997 and Directors' plans (Note 5C) \u2014 compensation-plan grants, not eq positions. The 2002 Employee Stock Purchase Plan purchase rights (Note 5E) are likewise compensation. Share repurchases (612,533 shares in 2004, Item 5 / Note 5B) are open-market purchases under Board repurchase plans, not a bilateral own-share forward contract entered with a counterparty under R-B10. No eq.issuer specimen either: preferred stock is authorized but none issued, and no warrants or convertible instruments are issued anywhere in the filing (sweep: convertib 0).",
-    "location": "Whole document read plus stem sweep; nearest text is Item 12 equity compensation plan table (p. 27) and Note 5 'Shareholders' Equity' (pp. F-13 to F-15)",
+    "evidence": "Issuer instruments only, under eq.issuer (R-B2): the Item 12 equity compensation plan table's 'Options, Warrants and Rights' columns cover the Company's own employee stock options (11,697,744 shares at a $24.64 weighted-average exercise price at December 31, 2004); no warrants are outstanding as separate instruments, no warrants are held on another firm's stock (R-D6 not engaged), and there are no equity swaps, forwards, or purchased options.",
+    "location": "Item 12, Securities Authorized for Issuance under Equity Compensation Plans; Note 1, stock compensation policy",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "In-year foreign currency hedging use with none held at the anchor, stated in three places. Note 1J: 'the Company enters into foreign currency hedging transactions only in limited locations where there are regulatory or commercial limitations on the Company's ability to move money freely around the world. Such hedging activity during 2004, 2003, and 2002 was insignificant... The Company had no foreign currency derivatives outstanding at December 31, 2004 and 2003.' Item 7A repeats it: 'The Company currently does not use derivative financial instruments to manage foreign currency risk and only enters into foreign currency hedging transactions in limited locations... Any such hedging activity throughout the year ended December 31, 2004, was insignificant. The Company had no foreign currency derivatives outstanding at December 31, 2004 and 2003.' MD&A (Currency and Other Risk Factors) is to the same effect. The filing thus asserts hedging transactions occurred during 2004 (at insignificant scale \u2014 amount size never decides, R-D7) and that none were outstanding at December 31, 2004: in-year use with none held at year-end, the R-B5 EXITED form (Graco specimen), not programme-language INACTIVE. The Item 7A present-tense non-use sentence is scoped to the general intercompany-exposure policy (managed by accelerating settlements) and carries the limited-location carve-out in the same paragraph. No designation or dedesignation event is stated anywhere, so the flag is unset (R-B6). AOCI at the anchor is foreign currency translation adjustments and unrealized gains on securities only (Note 1K) \u2014 no derivative AOCI (R-D2).",
-    "location": "10-K primary, Note 1J 'Foreign Currency' (p. F-10); Item 7A 'Foreign Exchange Risk' (p. 25); MD&A 'Currency and Other Risk Factors' (pp. 20-21)",
+    "evidence": "The filing states in three places (Business, Item 7A, Note 1(J)) that the Company 'enters into foreign currency hedging transactions only in limited locations where there are regulatory or commercial limitations' on moving money freely, and that 'Any such hedging activity during 2004, 2003 and 2002 was insignificant' \u2014 in-year foreign currency hedging transactions attested for 2004, the size qualifier not defeating use (R-D7) \u2014 while 'The Company had no foreign currency derivatives outstanding at December 31, 2004 and 2003.' In-year use with none held at the anchor (R-B5 combination form). Item 7A's 'currently does not use derivative financial instruments to manage foreign currency risk' is qualified on its face by the limited-location hedging practice. No designation or discontinuation language appears, so the flag stays false. AOCI is foreign currency translation and securities only (Note 1(K)), not derivative AOCI.",
+    "location": "Item 7A (Foreign Currency Risk); Note 1(J), Foreign Currency; Part I Business, currency-risk discussion",
     "state": "EXITED_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet. Item 7A's Interest Rate Risk section covers only cash and cash equivalents and short-term investments ($409M) and short-term borrowings ($2.3M), all at variable short-term rates, with a hypothetical 10% rate-change sensitivity stated to be insignificant \u2014 exposure prose over plain borrowings, no rate contract of any kind. The Company had no long-term debt at December 31, 2004 (MD&A, Liquidity), and Note 6's fair-value-of-financial-instruments inventory (cash equivalents, short-term investments, receivables, short-term debt, payables, accrued expenses) lists no derivative instrument. No interest rate swap, cap, floor, or other rate position is stated anywhere in the document set.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Interest Rate Risk' (p. 25) and Note 6 'Fair Value of Financial Instruments' (p. F-16)",
+    "evidence": "Item 7A's Interest Rate Risk section states the exposure is cash and short-term investments ($409 million) and short-term borrowings ($2.3 million), all at variable short-term rates, with only a hypothetical 10% rate-change sensitivity; no interest rate contract is named or held anywhere in the whole read and the swap stem is zero file-wide. The LIBOR mention is the pricing term of the credit line (Note on debt, LIBOR + .75%).",
+    "location": "Item 7A, Quantitative and Qualitative Disclosures about Market Risk (Interest Rate Risk)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2004",
-  "reader": "lane07",
-  "source": "seen-pass1 issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2004,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

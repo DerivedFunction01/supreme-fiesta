@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity derivative contract of any form appears in the read or the sweep. Oil and petroleum prices appear only as an external risk factor on trade volumes. The $180,202 thousand of unconditional purchase obligations are short-term guaranteed-space reservations with asset-based carriers \u2014 ordinary-course physical service commitments the Company expects to fulfill in 2011, with no NPNS election statement and no derivative characterization; they are not cp positions.",
-    "location": "Item 1A \u2014 Risk Factors (oil price exposure); Note 7.B. Unconditional Purchase Obligations",
+    "evidence": "No commodity derivative instrument anywhere in the filing (futures/collar stems zero); oil and petroleum content is Item 1A risk-factor prose about trade volumes, not a position held by the Company as a party.",
+    "location": "Whole filing; Item 1A risk factors (oil/petroleum prose only)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position held (sweep: 'credit default' 0, ISDA 0, netting 0, collateral 0). The credit apparatus is approximately $91,495 thousand of standby letters of credit and guarantees supporting foreign subsidiaries' ordinary-course obligations to direct carriers and customs/VAT authorities \u2014 counterparty/credit-support context, never cr evidence.",
-    "location": "Note 6. Credit Arrangements; MD&A \u2014 Liquidity and Capital Resources (standby letter of credit table)",
+    "evidence": "No credit derivative anywhere in the filing (credit default stem zero); Note 6 standby letters of credit and guarantees (contingent liability approximately $91,495) support the Company's own foreign subsidiaries' ordinary-course obligations (carrier credit, duty and VAT deferrals) \u2014 own-obligation guarantees, not credit-contingent payout derivatives.",
+    "location": "Note 6, Credit Arrangements; whole filing",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward or purchased option position. The only own-share instruments are issuer/compensation forms under R-B2: employee and director stock options (16,293,671 outstanding at December 31, 2010), employee stock purchase rights, and director restricted stock awards, all equity-classified share-based compensation; open-market repurchases under the Non-Discretionary and Discretionary plans are issuer purchases, not derivative positions. No warrants or convertible instruments are outstanding (the sweep's three 'warrant' hits are the Item 12 table's 'Options, Warrants and Rights' column captions), and no liability-classified freestanding own-share instrument exists.",
-    "location": "Note 2.B\u2013F. Stock Option Plans / Stock Purchase Plan / Director Restricted Stock Plan; Item 5 \u2014 Issuer Purchases of Equity Securities",
+    "evidence": "Issuer-side equity only: stock option plans (1985 and 2010 Plans), employee stock purchase rights and director restricted stock (Note 2); Item 5 / Note 2.A repurchases are open-market spot purchases under the Non-Discretionary and Discretionary Stock Repurchase Plans with no accelerated share repurchase or forward stated; no warrants held and no liability-classified freestanding own-share instrument (the Item 12 'Options, Warrants and Rights' text is the equity-compensation table header only).",
+    "location": "Note 2, Shareholders' Equity; Item 5; Item 12",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-use at the anchor: 'The Company currently does not use derivative financial instruments to manage foreign currency risk' and 'The Company had no foreign currency derivatives outstanding at December 31, 2010 and 2009' (stated identically in Item 7A and Note 1.J). FX risk is managed by accelerating intercompany settlements. The filing adds that hedging activity during 2010 'was insignificant', but identifies no instrument, notional, date or position, so no dated, class-attributed in-year position exists to meet the EXITED_YE bar; policy/practice language without an anchor position is INACTIVE under R-B5/R-B8. Seam: the cell flips to EXITED_YE only if the register prices the unquantified 'insignificant' 2010 hedging-activity admission as in-year use on its own.",
-    "location": "Item 7A \u2014 Foreign Exchange Risk; Note 1.J. Foreign Currency; MD&A \u2014 Currency and Other Risk Factors",
-    "state": "INACTIVE"
+    "evidence": "In-year foreign currency hedging activity is attested for 2010 in three places \u2014 MD&A: 'Any such hedging activity during 2010, 2009 and 2008 was insignificant'; Item 7A: 'Any such hedging activity throughout the year ended December 31, 2010, was insignificant'; Note 1.J: 'Such hedging activity during 2010, 2009, and 2008 was insignificant' \u2014 and each passage closes 'The Company had no foreign currency derivatives outstanding at December 31, 2010 and 2009.' In-year use attested (insignificance does not defeat use) with no position at the anchor. The hedges are never described as designated, and no designation removal or discontinuation is stated, so the flag is false.",
+    "location": "MD&A, Currency and Other Risk Factors; Item 7A, Foreign Exchange Risk; Note 1.J, Foreign Currency",
+    "state": "EXITED_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate swap, cap, collar or other rate contract anywhere in the filing (stem sweep: swap 0, notional 0, collar 0). The Company had no long-term debt and no short-term borrowings at December 31, 2010; Item 7A's interest rate section addresses only the $1,085 million of cash, cash equivalents and short-term investments, and the only credit facilities are foreign subsidiaries' bank lines ($21,857 thousand available, none outstanding) supported by standby letters of credit \u2014 no rate position is stated or held.",
-    "location": "Item 7A \u2014 Interest Rate Risk; Note 6. Credit Arrangements; MD&A \u2014 Liquidity and Capital Resources",
+    "evidence": "Whole read plus stem sweep: no interest rate swap, cap, collar, or notional anywhere in the filing (swap/notional stems zero); Item 7A Interest Rate Risk addresses only cash and short-term investments ($1,085 million), there were no short-term borrowings at December 31, 2010 and the Company had no long-term debt; Note 5 fair-value table carries cash equivalents, commercial paper and time deposits only, with no derivative row.",
+    "location": "Item 7A (Interest Rate Risk); Note 5, Fair Value of Financial Instruments; MD&A Liquidity and Capital Resources",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2010,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

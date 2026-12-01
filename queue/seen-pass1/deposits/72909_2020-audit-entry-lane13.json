@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Natural gas commodity derivatives outstanding at the anchor date: the recurring fair-value table (Note 8) carries current derivative assets \u2014 natural gas commodity of $1 million (Level 2) at Dec. 31, 2020 (and Dec. 31, 2019), tagged nondesignated in the filing's XBRL; changes in fair value of natural gas commodity derivatives produced $1 million net losses in 2020 (recognized as regulatory assets/liabilities under commission-approved recovery) and $1 million of settlement losses were recognized in 2020. Item 1 states NSP-Wisconsin 'conducts natural gas price hedging activities approved by its states' commissions' and Item 7A states commodity price risk is 'also managed through the use of financial derivative instruments' per commission-approved hedge plans. NPNS seam: Note 1 records at fair value only contracts not qualifying for the normal purchases and normal sales exception, so the fair-value-carried contracts are the filing's own non-NPNS financial population; the physical gas supply/storage/transportation commitments (Note 10) are the physical population and ground nothing separately. The contracts are nondesignated \u2014 no dedesignation event exists.",
-    "location": "Notes \u2014 Note 8. Fair Value: Commodity Derivatives; Recurring Fair Value Measurements; Item 1 \u2014 Natural Gas Operations; Item 7A \u2014 Commodity Price Risk",
+    "evidence": "Note 8 recurring fair-value table at Dec. 31, 2020 carries current derivative assets - natural gas commodity $1M (Level 2), nondesignated, carried at fair value in prepayments and other current assets; FY2020 fair-value changes produced $1M net losses deferred as regulatory assets/liabilities and $1M of settlement losses were recognized in 2020. The filer is a party: natural gas price hedging activities approved by its states' commissions (Item 1). Carried at fair value, so not NPNS-elected.",
+    "location": "Note 8, Recurring Fair Value Measurements (Dec. 31, 2020) and Impact of Derivative Activities on Income; Item 1 (Natural Gas Supply and Costs)",
     "state": "ACTIVE_YE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position held (sweep: 'credit default' 0, ISDA 0). All credit content is counterparty context: credit policies and counterparty monitoring, master netting agreements, parental guarantees and collateral requests (Item 7A; Note 8 credit-risk passage), and the issued guarantee of customer loans under the farm rewiring program ($1 million maximum, $0 current exposure, Note 10) \u2014 an issued guarantee, context only under the standing boundary, never a cr position.",
-    "location": "Item 7A \u2014 Credit Risk; Notes \u2014 Note 8 (Consideration of Credit Risk and Concentrations); Note 10 \u2014 Guarantees",
+    "evidence": "No credit-contingent payout instrument ('credit default' stem: 0 hits); credit content is counterparty credit-risk prose (Note 8, Item 7A) and the Note 10 farm-rewiring customer-loan guarantee ($1M maximum exposure, no current exposure, no claims outstanding) - a guarantee commitment, not a derivative position.",
+    "location": "Note 8; Item 7A; Note 10 (Commitments and Contingencies)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward or purchased option held; the registrant is a wholly owned Xcel Energy subsidiary with no public equity market (Item 5). Sweep: warrant 0, convertib- 0 \u2014 no warrants, no convertible debt, no liability-classified freestanding own-share instrument, no ASR. The only swap-named equity-adjacent content is the pension plan asset allocation category 'long-duration fixed income and interest rate swap securities' (Note 9) \u2014 plan assets, not registrant positions, excluded on scope.",
-    "location": "Cover page; Item 5; Notes \u2014 Note 9. Benefit Plans (plan assets); whole filing",
+    "evidence": "No own-share contracts, forwards, warrants or ASR ('warrant' stem: 0 hits file-wide); the only equity is Xcel Energy's 933,000-share common stock holding in the registrant. Looked and absent.",
+    "location": "Whole filing (looked and absent)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No foreign-currency contract, exposure or translation item anywhere in the filing (sweep: 'foreign currency' 0, 'cross-currency' 0); operations are wholly domestic (Wisconsin/Michigan electric and natural gas utility). No FX position at the anchor date and no in-year FX activity is stated.",
-    "location": "Whole filing \u2014 Item 1; Item 7A; Notes (no foreign-currency disclosure)",
+    "evidence": "No foreign-currency contract, exposure, or translation-derivative content anywhere in the filing ('foreign' stem: 0 hits file-wide); no FX row in any fair-value or derivative disclosure. Looked and absent.",
+    "location": "Whole filing (looked and absent)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Note 8 states expressly: 'As of Dec. 31, 2020 and 2019 there were no interest rate derivatives designated as cash flow hedges,' and the recurring fair-value table carries only natural gas commodity derivative assets \u2014 no interest rate derivative asset or liability at either year-end. The AOCI cash-flow-hedge rollforward's 'Interest rate derivatives' reclassification line carries $\u2014 for both 2020 and 2019 with zero opening and closing balances, so no dated, class-attributed in-year position that exited is evidenced (EXITED bar not met). Item 7A's 'risk management policy allows interest rate risk to be managed through ... swaps, caps, collars and put or call options' is permission language without an anchor position (R-B5/R-B8). XBRL InterestRateSwapMember contexts attach to the zero AOCI line and to pension plan asset categories \u2014 plan assets, not registrant positions. No dedesignation event in any year presented.",
-    "location": "Notes \u2014 Note 8. Fair Value: Interest Rate Derivatives; Item 7A \u2014 Interest Rate Risk; AOCI cash-flow-hedge rollforward (packet head)",
+    "evidence": "Note 8 states as of Dec. 31, 2020 and 2019 there were no interest rate derivatives designated as cash flow hedges; the Dec. 31, 2020 recurring fair-value table carries no interest rate derivative row; the AOCI cash-flow-hedge (interest rate derivatives) table is all dashes for 2020 and 2019 (zero opening balance, zero reclassification, zero current-period OCI) - no position, no in-year use, no residue signature. Item 7A's swaps/caps/collars list is risk-management-policy permission language only.",
+    "location": "Note 8 (Fair Value of Financial Assets and Liabilities); AOCI table in the statements of comprehensive income; Item 7A",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2020,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
