@@ -24,6 +24,10 @@ TRANCHES = [
     ('draw34-t2b', 'draw 3 tranche 2b, run derivative-capture-draw34-t2b-20261201T105058Z'),
     ('draw34-t2c', 'draw 3 tranche 2c, run derivative-capture-draw34-t2c-20261201T110444Z'),
     ('draw34-t2d', 'draw 4 tranche 2d, run derivative-capture-draw34-t2d-20261201T110503Z'),
+    ('draw34-t2e', 'draw 4 tranche 2e, run derivative-capture-draw34-t2e-20261201T113204Z'),
+    ('draw34-t2f', 'draw 4 tranche 2f, run derivative-capture-draw34-t2f-20261201T113231Z'),
+    ('draw34-t2g', 'draw 4 tranche 2g, run derivative-capture-draw34-t2g-20261201T114712Z'),
+    ('t2cure', 'tranche-2 cure, run derivative-capture-t2cure-20261201T132045Z'),
 ]
 summary = {}
 for tr, landing in TRANCHES:
@@ -33,8 +37,9 @@ for tr, landing in TRANCHES:
         src = f'{caps}/{key}'
         if not os.path.exists(f'{src}/doc-1.bin'):
             continue
-        cik, fy = key.split('_')
-        pdir = f'queue/seen-pass1/packets/{key}'
+        _parts = key.split('_')
+        cik, fy = _parts[0], _parts[1]
+        pdir = f'queue/seen-pass1/packets/{cik}_{fy}'
         if os.path.isdir(pdir):
             skipped.append((key, 'packet exists'))
             continue
