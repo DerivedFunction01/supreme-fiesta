@@ -72,7 +72,7 @@ per class. On the return, this pass closes shapes 1–2 in kept/eliminated/
 carried form; until then they are carried unpriced, named here, not
 silently treated as priced.
 
-## Shapes 1–2 — two instruments priced; the commissioned measurement still owed
+## Shapes 1–2 — CLOSED on run 1's instrument, reproduced exactly (templates3v)
 
 **Run 1 — the instrument of record** (lane 02, 2026-11-30): acct-cik's own
 sentence checkers verbatim (`prefilter_evidence.tag_paragraph` over
@@ -106,13 +106,25 @@ instrument's reading; shapes 1–2 do not close on it, and its qualitative
 agreement (DATED high-recall/low-precision in both eras) is the only use
 made of it.
 
-**Cure commissioned** (to lane 02): run 1's instrument — the repo's
-published source checkers verbatim, run 1's body handling, glue authored
-fresh — over the 130-body tier-1 store set. On its return the pass closes
-shapes 1–2 on one instrument at the full held basis. Until then the shapes
-stand priced on run 1's 96-body basis, with the basis named wherever the
-price is cited: fas133 rests on 38 of 54 held bodies there, and the
-missing 16 are processed-corpus bodies, not a random slice.
+**Cure — templates3v, landed: run 1's instrument reproduced exactly.**
+The calibration grid over the published checkers reproduced no variant
+exactly (best 345/480); run 1's sealed job record then named its true
+basis on all four dimensions, one outside the grid: body preparation
+ASYMMETRIC BY SOURCE (processed texts fed as-is, fixture bodies through
+MinimalTextCleaner first, keyed on store; where an accession exists in
+both stores the processed text wins and the fixture body is skipped),
+blank-line splitting with pieces under 40 characters dropped before
+tagging, counting as evidence-tag occurrences in the tagged output summed
+per paragraph, and the era/year taken from the gold row's fiscal_year.
+The one targeted variant implementing that basis exactly (lane 02,
+derivative-l07-templates3v) reproduces run 1's firings on all 480 records
+(agreement 480/480) and emits the 688 tier-1 records on run 1's basis
+over the 130-body store set. **Shapes 1–2 CLOSE on run 1's price as the
+price of record** — DATED union R 1.000 both eras at P .314/.205 (a recall
+instrument, not a spotter), the single-template and MATURITY prices as
+stated above — now the price of a reproduced instrument, not of an
+unreproducible run. Run 2's divergent reading stands in the data file as
+a second instrument's reading, unused for the close.
 
 ## Bases and limits
 
