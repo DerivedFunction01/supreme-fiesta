@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000866829-16-000061",
+  "cik": 866829,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "The only commodity derivative population in the document is the former ERT oil and gas book: de-designated in December 2012 on the announcement of the ERT sale and cash settled in full in February 2013, producing the $14.1M loss recognized in the first quarter of 2013. At both the December 31, 2014 and December 31, 2015 anchors no commodity contract is attested on any surface, and no commodity position was entered, held or settled in the read year 2015 - the book has no read-year carriage (genus 1 / past-tense limb), so neither ACTIVE nor EXITED prices. The December 2012 de-designation is not a read-year event and sets no flag. Flip rejected: EXITED_YE would require a population held entering 2015 and closed within it; the population closed in 2013, two years before the read year.",
+    "location": "Note 18 (historical ERT oil and gas commodity contracts); Consolidated Statements of Operations (2013 'Loss on commodity derivative contracts' line)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap, risk participation agreement, or credit-contingent payout contract attested anywhere in the read; the post-read sweep returns zero hits for 'credit default', ISDA and netting. Counterparty and customer creditworthiness language (Item 1A, Note 2 concentration of credit risk) is creditdq.context, never cr evidence. Guarantees in the document run to the group's own obligations (Credit Agreement subsidiary guarantors; 50% parent guarantee of the MARAD Title XI financing of its own subsidiary's vessel) - own-group support apparatus, not credit protection positions. Flip rejected: no third-party reference-obligor payout contract exists on any surface.",
+    "location": "Whole-document read; Note 2 (Major Customers and Concentration of Credit Risk) and Item 1A counterparty passages are context only",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Issuer scope only (eq.issuer): the $200M Convertible Senior Notes due 2032 issued March 2012 are the firm's own issued convertible financing - conversion feature accounted for as an equity component ($22.5M recorded in equity; unamortized debt discount $15.0M at the anchor), no bifurcated derivative liability carried, and Helix holds the right and intention to settle conversions in cash; under R-B2's main limb and CORE an issued conversion feature is not an eq position. No freestanding own-share forward, ASR, equity swap or purchased own-share option is attested (warrant stem zero-hit), and no warrants are outstanding. Liability-carried PSUs ($0.7M at the anchor) and the stock-indexed LTI Cash Plans are share-based payment awards inside the compensation apparatus (phantom-SAR form) and are not reached by the R-B2 exception; the ESPP's call/put components are the plan's valuation description, not contracts. The stock repurchase program is an issuer financing event. Flip rejected: the R-B2 exception requires a liability-classified FREESTANDING own-share instrument outside the compensation apparatus; none exists.",
+    "location": "Note 7 (Convertible Senior Notes due 2032); Note 12 (Employee Benefit Plans - PSUs, LTI Cash Plans, ESPP)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": true,
+    "evidence": "Foreign currency exchange contracts outstanding at the anchor hedging NOK-denominated Grand Canyon ($104.6M / NOK 591.3M, through September 2017), Grand Canyon II ($100.4M / NOK 594.7M, through July 2019) and Grand Canyon III ($98.8M / NOK 595.0M, through February 2020) charter payments; aggregate fair value a net liability of $61.4M at December 31, 2015 (Note 18: designated $14,955K current + $28,458K non-current; not designated $6,763K current + $11,251K non-current). Dedesignated flag TRUE under the dedesignation-at-recognition form: in December 2015 the Grand Canyon II and Grand Canyon III hedges were de-designated in the read year, unrealized losses of $18.0M on the contracts tied to forecasted payments that would no longer be made were recognized in earnings in-year (Other income (expense), net; comprehensive income statement line 'Reclassification adjustments for loss from derivatives de-designated as cash flow hedges included in net income $18,014K'), and those de-designated contracts survive into an outstanding undesignated population at the anchor (the $18,014K not-designated liability). Flip rejected: the partial re-designation of NOK 434.1M / NOK 185.2M of forecasted payments does not negate the event - the surviving not-designated book is exactly the de-designated portion. No CCIRS attested (cross-currency stem zero-hit), so R-B1 does not separately engage.",
+    "location": "Note 18 (Derivative Instruments and Hedging Activities); Item 7A, Foreign Currency Exchange Rate Risk; Consolidated Statements of Comprehensive Income",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2015 anchor and carried at fair value (Note 18 designated table: asset $413K in Other assets, liability $1,473K in Accrued liabilities; Note 17 Level 2). Two live books: September 2013 swaps fixing one-month LIBOR at 74-75 bps on $148.1M of Term Loan borrowings, running October 2013 through October 2016; June 2015 swaps fixing one-month LIBOR at 149-152 bps on $187.5M of Nordea Q5000 Loan borrowings, running June 2015 through April 2020. Both extend past the anchor (R-D1). No read-year dedesignation of these swaps: the only interest rate swap de-designation was December 2012 (ERT-era swaps, cash settled February 2013), a prior-year event on a different, since-settled book, so under the flag-attachment rule it sets no flag on the read-year row. Flip rejected: EXITED - the population stands outstanding at the anchor.",
+    "location": "Note 18 (Derivative Instruments and Hedging Activities); Item 7A, Interest Rate Risk; Note 17 fair value table",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2015,
+  "reader": "lane12",
+  "source": "wave-37 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
