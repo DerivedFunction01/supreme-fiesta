@@ -29,6 +29,7 @@ TRANCHES = [
     ('draw34-t2g', 'draw 4 tranche 2g, run derivative-capture-draw34-t2g-20261201T114712Z'),
     ('t2cure', 'tranche-2 cure, run derivative-capture-t2cure-20261201T132045Z'),
     ('t2cure-bundle', 'tranche-2 cure bundle re-drive, run derivative-capture-t2cure-bundle-20261201T133319Z'),
+    ('t2cure-pins', 'tranche-2 cure pin re-drive, run derivative-capture-t2cure-pins-20261201T133439Z'),
 ]
 summary = {}
 for tr, landing in TRANCHES:
