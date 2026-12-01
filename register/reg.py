@@ -196,6 +196,40 @@ def packet_accession(cik, fy):
     return None
 
 
+def packet_cover_year(cik, fy):
+    """The fiscal year the packet's own cover designates, read
+    from the face or the body head — the designation check the
+    stale-packet census ran. packet.txt-era packets carry the
+    filing body itself, whose cover names its year; issued faces
+    state the designation in their accession lines. None when no
+    designation is readable in the head (the named residue)."""
+    d = os.path.join(PACKETS_DIR, f"{cik}_{fy}")
+    for name in ("PACKET.md", "packet.txt"):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            text = open(p, errors="replace").read(6000)
+            for pat in (r"fiscal year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
+                        r"year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
+                        r"period ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})"):
+                m = re.search(pat, text)
+                if m:
+                    return int(m.group(1))
+    return None
+
+
+def assert_cover_matches(cik, fy):
+    """A packet whose cover designates a different year than its
+    key does not carry the key year's report — the filing-year
+    index class the census convicted (packets keyed by filing
+    year holding the prior year's document, whose accession may
+    itself be undecided and so invisible to the accession
+    assertion). Returns the mismatched year or None."""
+    y = packet_cover_year(cik, fy)
+    if y is not None and y != int(fy):
+        return y
+    return None
+
+
 def accession_keys(con, accession):
     """Register keys whose entries carry this accession, in either
     stored form (deposit entries store it dashless; CSV-era rows
@@ -214,6 +248,12 @@ def assert_accession_clean(con, cik, fy):
     carries no rows because its document is keyed by designation
     year (the catch-up 265 form). Refuse by name. A face with no
     parseable accession cannot convict and does not block."""
+    bad_year = assert_cover_matches(cik, fy)
+    if bad_year is not None:
+        print(f"REFUSED: {cik} FY{fy} — packet cover designates "
+              f"FY{bad_year}, not FY{fy}; the packet does not carry "
+              f"the key year's report (filing-year index class)")
+        sys.exit(1)
     acc = packet_accession(cik, fy)
     if not acc:
         return
@@ -492,6 +532,9 @@ def cmd_purge_claims(args):
             reason = "key fully decided"
         elif not os.path.isdir(os.path.join(PACKETS_DIR, f"{cik}_{fy}")):
             reason = "packet directory gone"
+        elif assert_cover_matches(cik, fy) is not None:
+            reason = (f"packet cover designates "
+                      f"FY{assert_cover_matches(cik, fy)}, not FY{fy}")
         else:
             acc = packet_accession(cik, fy)
             if acc:
@@ -562,6 +605,8 @@ def cmd_commission_list(args):
             acc = packet_accession(cik, fy)
             if not acc:
                 continue
+            if assert_cover_matches(cik, fy) is not None:
+                continue
             if acc_owner.get(acc, set()) - {(cik, fy)}:
                 continue
             out.append((at is not None, at, fy, int(cik), f"{cik}_{fy}"))
@@ -592,6 +637,8 @@ def cmd_commission_list(args):
                 continue
             acc = packet_accession(cik, fy)
             if not acc or acc in decided_acc:
+                continue
+            if assert_cover_matches(cik, fy) is not None:
                 continue
             out.append((fy, int(cik), f"{cik}_{fy}"))
     out.sort()
