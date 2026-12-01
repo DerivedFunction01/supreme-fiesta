@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001445305-13-000541",
   "cik": "1476246",
-  "fiscal_year": 2012,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1476246 2012 --lane 14 before any read; packet queue/seen-pass1/packets/1476246_2012/packet.txt (9,056 lines), anchor December 31, 2012, Tropicana Entertainment Inc..",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no commodity derivative content anywhere in the filing (futures/collar stems zero); energy price increases are discussed as an operating risk only, with no commodity contract held or used in FY2012.",
+    "location": "Whole packet (Items 1-15, financial statements and Notes 1-24)",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no credit derivative content anywhere in the filing (credit default stem zero); no credit-contingent payout contracts held or used in FY2012.",
+    "location": "Whole packet (Items 1-15, financial statements and Notes 1-24)",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No equity-derivative contract the firm enters stands as an eq position. The warrants issued under the reorganization Plan are carried as the eq.issuer payload.",
-    "location": "Notes \u2014 Ordinary Warrants",
-    "features": {
-     "eq.issuer": "Ordinary Warrants issued under the Plan to holders of the Predecessors' Notes and general unsecured claims: warrants to purchase 3,750,000 shares of Common Stock, exercise price $52.44 per share, term four years and nine months from issuance at emergence, valued at $11.5 million (Black-Scholes) and 'properly classified as equity' on the filing's own evaluation \u2014 outstanding at December 31, 2012. Issued warrants are issuer instruments under R-B7, carried as specimen, never setting the eq state."
-    }
+    "evidence": "Issuer own-share instruments only, all equity-classified, resting under eq.issuer per R-B2: Note 17 states the Company 'evaluated the Ordinary Warrants under current accounting pronouncements and determined they were properly classified as equity on the accompanying balance sheet' (3,750,000 Ordinary Warrants, $52.44 exercise, issued on the Effective Date under the Plan, outstanding at Dec 31, 2012, carried in additional paid-in capital). The 1,312,500 Penny Warrants ($0.01 strike, issued to Exit Facility lenders) were likewise recorded in equity as a debt discount and were all exercised during the 2010 Successor Period, so none are outstanding at the anchor. The Dec 31, 2012 balance sheet carries no derivative liability and no liability-classified freestanding own-share instrument exists.",
+    "location": "Note 17 (Stockholders' Equity - Warrants); Note 3 (fresh-start adjustments, Penny Warrants); Statements of Changes in Shareholders' Equity; Balance Sheets at Dec 31, 2012 and 2011",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no foreign currency derivative content anywhere in the filing (cross-currency stem zero); the Aruba operation raises currency-fluctuation risk language only, with no FX contract held or used in FY2012.",
+    "location": "Whole packet (Items 1-15, financial statements and Notes 1-24)",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The interest rate swaps in this filing are the predecessor TEH's \u2014 $1.0 billion and $440.0 million notional converting floating-rate debt to 5.0% fixed \u2014 carried under 'Derivative Instruments\u2014subject to compromise': the May 5, 2008 bankruptcy filing 'caused an early termination of these interest swap agreements,' four fiscal years before this row's year and across the emergence. No swap of the registrant stands at December 31, 2012, and no EXITED form reaches across the reorganization.",
-    "location": "Notes \u2014 Derivative Instruments subject to compromise"
+    "evidence": "Express non-use decides INACTIVE (R-D5): Item 7A and the indebtedness risk factor both state 'We currently have no hedging arrangements in place to mitigate the impact of higher interest rates,' against ~$173.8M of floating-rate New Term Loan debt at Dec 31, 2012. The only swaps in the filing are the PREDECESSOR TEH's three interest rate swaps ($1.0B x2 at 5.0% fixed, $440M at 5.1%, on 3M LIBOR), which terminated early on the May 5, 2008 bankruptcy filing and whose ~$55.9M fair value sat in liabilities subject to compromise at Dec 31, 2009 and was discharged on the March 8, 2010 Effective Date; they are not the Successor registrant's instruments and not FY2012 in-year use, so EXITED is not engaged. The term loan's 1.50% LIBOR floor / 7.50% all-in floor are debt terms, not derivative positions. No hedge designation by the registrant, so no dedesignation.",
+    "location": "Item 7A (market risk); Item 1A risk factors (floating-rate indebtedness); Note 14, 'Derivative Instruments - subject to compromise'; Note 3 (liabilities subject to compromise table, interest rate swaps $53,158)",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2012,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
