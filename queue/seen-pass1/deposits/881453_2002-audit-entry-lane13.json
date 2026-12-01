@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000881453-03-000044",
+  "cik": "881453",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0, collar 0). The registrant is a variable annuity/life insurer; no commodity contract, futures position, or NPNS election is stated anywhere. Note 2D's derivative inventory is confined to equity put option contracts.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-20) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 13's reinsurance prose \u2014 failure of reinsurers to honor their obligations 'could result in losses to the Company. The Company reduces this risk by evaluating the financial condition and credit worthiness of reinsurers' \u2014 counterparty/reinsurer credit exposure, not a credit-derivative position of the firm (R-B15 not engaged); all other 'credit' hits are credit-rating, credit-facility, and return-credited senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 13 'Financial Reinsurance'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Purchased equity put option contracts held at the December 31, 2002 anchor: Note 2D \u2014 'The Company uses derivative instruments, which consist of equity put option contracts, for risk management purposes, and not for trading or speculation. The Company hedges the economic GMDB exposure associated with equity market fluctuations... The claims exposure is reduced by the market value effect of the option contracts purchased.' The balance sheet carries 'Derivative instruments \u2014 at fair value $10,370' at December 31, 2002 (vs $5,525 at December 31, 2001), and Note 2D states the accumulated cost-to-market difference on the derivatives was an unrealized gain of $1,434 at December 31, 2002, with realized and unrealized gains on derivatives of $31,803 recorded during 2002; the cash flow statement shows purchases of derivatives of $61,998 and proceeds from exercise or sale of $88,956 during 2002. These are purchased options over equity market exposure entered by the firm as a party \u2014 held eq contracts, not instruments the firm issued (no warrants or convertibles issued anywhere; sweep: convertib 0, warrant 1 = the verb sense in Note 19). Ded designation: Note 2D states the hedges 'do not qualify as \"effective\" hedges and, therefore, hedge accounting may not be applied' \u2014 never-designated language, not a dedesignation event (R-B6), so dedesignated is false.",
+    "location": "Note 2B/2D 'Derivative Instruments' (Notes to Consolidated Financial Statements), Consolidated Statements of Financial Condition (Derivative instruments line), Note 4 fair-value table, Item 7 MD&A GMDB passage and Item 7A 'Equity Market Exposure'",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or currency swap appears anywhere (sweep: swap 0, cross-currency 0; every 'currenc' hit is translation accounting). The only currency content is Note 2K's translation policy for the Mexican subsidiary Skandia Vida (functional currency local, translation adjustments in OCI) and the foreign currency translation columns/lines in the equity and cash flow statements \u2014 translation accounting, not an FX position (non-derivative under R-D2). Item 7A addresses interest rate and equity price risk only.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2K 'Translation of Foreign Currency'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet (sweep counts: swap 0, notional 0). Item 7A's Interest Rate Risk section describes an asset/liability matching program over plain fixed maturity investments and interest-guaranteed annuity options \u2014 no interest rate contract of any kind is stated. The interest-bearing instruments in the filing are plain borrowings: surplus notes issued to ASI at fixed rates (Note 14) and a LIBOR + 0.35% credit facility with ASI under which 'no amount was outstanding' at December 31, 2002 (Note 15) \u2014 the debt's own pricing terms, not rate contracts. Note 2D's derivative inventory is confined to equity put options.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Interest Rate Risk' and Notes 14-15",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2002",
+  "reader": "lane07",
+  "source": "seen-pass1 surge round 8 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

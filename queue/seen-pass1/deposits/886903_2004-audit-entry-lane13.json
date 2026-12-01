@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000886903-04-000205",
+  "cik": "886903",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures' or 'NPNS' in the entire packet (sweep counts: commodit 0, futures 0, NPNS 0, 'normal purchase' 0). Kronos is a workforce-management software and data-collection hardware company; its inventory is finished hardware product (Note E), with no commodity contract, futures position, or physical-delivery programme stated anywhere.",
+    "location": "Whole document read (10-K body, financial statements and Notes A-P) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0, 'credit swap' 0). The only credit text is Note B 'Concentration of Credit Risk' \u2014 customer/reseller creditworthiness and allowance prose \u2014 and the acquisition agreements' guaranteed/contingent payments in Note H, which are purchase-price obligations of the Company, not credit protection positions (R-B15 not engaged).",
+    "location": "Whole document read plus stem sweep; nearest text is Note B (Concentration of Credit Risk) and Note H (Acquisitions)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No eq position at the anchor; the filing's equity-derivative complex is issuer-side under R-B2 v4 and is recorded here as the eq.issuer specimen: Note A 'Derivatives' \u2014 'the Company has periodically entered into a limited number of call option arrangements. A call option arrangement provides the Company an opportunity to lock in a repurchase price for shares under the Company's stock repurchase program... The Company has classified the call option arrangements as an equity instrument in accordance with the provisions of EITF 00-19.' These are purchased capped calls over the Company's OWN stock that the filing equity-classifies \u2014 the issuer complex, not a held eq position, exactly the R-B2 v4 purchased-side line. The statements corroborate the equity carriage: fiscal 2002 'Net investment in call options' $(2,810)K charged to additional paid-in capital, fiscal 2003 'Proceeds from call options' $2,597K credited to additional paid-in capital (a call matured in the first quarter of fiscal 2003; the Company's stock price exceeded the $16.67 strike and it received its cash investment plus a premium of approximately $2.6 million, credited to APIC). 'As of September 30, 2004, there were no call option arrangements outstanding' (Note A; MD&A: none outstanding since the first quarter of fiscal 2003) \u2014 the maturity predates the fiscal 2004 read year in any case, so no EXITED question arises. Also eq.issuer: the Stock Rights Agreement purchase rights (Note O \u2014 rights to purchase Series A Junior Preferred / common at a discount on a 20% acquisition trigger, expiring November 17, 2005), an instrument the firm issues. The employee stock options (Note P; 3,528,992 outstanding) and the ESPP are compensation grants; the open-market repurchases under the Board programme (526,541 shares in fiscal 2004) are market purchases, not R-B10 entered forwards. Note A's EPS policy sentence mentions 'put options (see Notes L and O)', but Notes L and O describe no put position \u2014 Note L is the EPS computation over employee options only and Note O covers capital stock, the repurchase program and the rights agreement \u2014 so the phrase is boilerplate carrying no instrument, amount, or anchor statement and grounds nothing. No warrants or convertibles issued or held are stated anywhere (sweep: warrant 3, all 'warranty' senses and one future-issuance risk-factor sentence; convertib 0). No dedesignation event stated.",
+    "location": "Note A 'Derivatives' (call option arrangements); Consolidated Statements of Shareholders' Equity and Cash Flows (call option APIC lines); MD&A 'Liquidity and Capital Resources'; Note O (Stock Rights Agreement); Note P (option plans)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "In-year use with none held at the September 30, 2004 anchor: Note A 'Derivatives' \u2014 'The Company from time to time holds foreign currency forward exchange contracts having durations of no more than 12 months. These forward exchange contracts offset the impact of exchange rate fluctuations on intercompany payables due from the Company's foreign subsidiaries. Changes in fair value of the contracts and the amounts being hedged are included in \"Other income, net\" in the accompanying consolidated statements of income. These amounts were not material in fiscal 2002, 2003 or 2004. The Company did not hold any foreign currency forward exchange contracts as of September 30, 2004.' The year-tied amounts sentence attests fiscal-2004 contracts whose fair-value changes were recognized in income during the read year \u2014 an amount existed to be recognized \u2014 beside the express none-held at the anchor: the EXITED_YE form. The counter-reading (stated-practice INACTIVE under R-B8 on 'from time to time holds') is named and not taken: unlike a pure programme statement, the paragraph ties recognized fair-value amounts to fiscal 2004 specifically, and no competing dated narrative confines the forwards to a prior year. The forwards are undesignated (fair-value changes run straight through Other income, net); no designation or dedesignation language exists, so dedesignated is false. Item 7A corroborates the exposure (amounts due from subsidiaries) and refers to Note A; MD&A's 'lower levels of foreign exchange gains realized during fiscal 2004' is transaction-gain prose and is not the carrier. The balance sheet's AOCI is foreign currency translation ($653K) and AFS marks only \u2014 non-derivative under R-D2.",
+    "location": "Note A 'Derivatives' (foreign currency forward exchange contracts); Item 7A (market risk cross-reference to Note A)",
+    "state": "EXITED_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' in the entire packet (sweep counts: swap 0, 'interest rate swap' 0, notional 0) and no rate contract of any kind is stated. The Company carries no borrowings \u2014 the September 30, 2004 balance sheet's liabilities are payables, accruals, deferred revenues, deferred taxes and other liabilities only. Item 7A's interest-rate content is sensitivity prose over the fixed-rate available-for-sale portfolio ('all of these securities have fixed rates of interest'; a 100bp rise 'would not adversely impact the fair value of these securities by a material amount'), and Note A's Financial Instruments paragraph inventories cash, marketable securities, receivables and payables. The auction rate securities in Note A are AFS investment holdings, not rate positions of the firm. No in-year rate use is stated, so EXITED does not arise.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A (interest rate sensitivity) and Note A 'Financial Instruments' / Note C (Marketable Securities)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2004",
+  "reader": "lane07",
+  "source": "seen-pass1 surge issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
