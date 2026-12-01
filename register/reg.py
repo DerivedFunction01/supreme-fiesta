@@ -423,6 +423,21 @@ def cmd_deposit(args):
                     or any(not isinstance(x, str) for x in feats_in.values())):
                 print(f"REFUSED: {cls}.features must be a dict of strings")
                 sys.exit(1)
+        # Supersession guard: a deposit must draw entry_ids above
+        # every standing id, or its set sorts BEFORE the set it
+        # supersedes and never governs (the entry_seq drift
+        # specimen, catch-up 331: the sequence stood at 1,766
+        # against a max id of 17,419 after a recovery reset the
+        # wrong sequence name). Re-seat the sequence whenever its
+        # next value would not exceed the standing maximum.
+        max_id = con.execute(
+            "SELECT coalesce(max(entry_id), 0) FROM entries").fetchone()[0]
+        nxt = con.execute(
+            "SELECT last_value + 1 FROM duckdb_sequences() "
+            "WHERE sequence_name = 'entry_seq'").fetchone()
+        if nxt is None or nxt[0] <= max_id:
+            con.execute(
+                f"CREATE OR REPLACE SEQUENCE entry_seq START {max_id + 1}")
         for cls in CLASSES:
             v = entry["classes"][cls]
             feats = {cls: {"evidence": v["evidence"], "read.coverage": "whole"}}
