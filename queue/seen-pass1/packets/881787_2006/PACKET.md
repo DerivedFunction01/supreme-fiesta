@@ -11,3 +11,10 @@ Content probes on the tag-stripped primary: {'item 7a': 0, 'item 8\\b': 0, 'fina
 Instruction: audit-claim (881787, 2006) at lane 07 and read the
 completed set whole in the standing completion form; the read supersedes
 the UNRESOLVED heads.
+Set character (lane 13, at re-issue): the guard's part-shell block fired
+and the era primary carries no Item 7A/8 headings on its tag-stripped
+text; the financial-statements surface verifies on both documents
+(primary x18, EX-13 x21). The packet issues as the completed set the
+accession's index offers on [primary, ex13] — NOT guard-clean. Any
+residual document-set debt the read finds is recorded on the deposit's
+face in the standing form.
