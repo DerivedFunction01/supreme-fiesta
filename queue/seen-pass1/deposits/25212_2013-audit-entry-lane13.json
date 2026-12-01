@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001104659-13-087409",
+  "cik": "25212",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with an express non-use statement: Item 7A \u2014 'The Company does not hold any derivative financial instruments, derivative commodity instruments or other financial instruments.' That sentence is the document's only 'commodit' hit (sweep: futures 0, 'commodit' 1). Paper and raw materials are physical procurement prose only (Item 1 'Materials and Supplies'; Item 1A paper cost/availability risk factors) with no commodity contract, futures position, or NPNS election stated anywhere; the filer is never read as a party to a commodity instrument (R-B11).",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-protection contract appears anywhere (sweep: 'credit default' 0, 'credit deriv' 0). All credit text is customer-credit prose \u2014 ongoing credit evaluations of customers, allowance for uncollectible accounts (Schedule II), customers granted credit on an unsecured basis (Note M) \u2014 which is trade counterparty risk, not a credit-derivative position of the firm; no credit-contingent payout instrument is stated (R-B15 not engaged).",
+    "location": "Whole document read plus stem sweep; nearest text is MD&A 'Critical Accounting Policies \u2014 Accounts Receivable' and Note M",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract the firm entered is stated anywhere on the whole read: no equity swap, own-share forward, purchased option, or held warrant (sweep: swap 0; 'warrant' hits are only the Item 12 equity-compensation table header 'options, warrants and rights'). All own-share content is issuer/compensation scope, recorded under eq.issuer: the 2011 Stock Option and Incentive Plan and predecessor 1993 Plan, the directors' 2010/2005 Stock Equity Plans, the 1999 ESPP, and the 2009 stockholders' rights plan (poison-pill rights) \u2014 plan grants and issued rights, not entered contracts. Share repurchases ($1.6M in fiscal 2013, $10M in fiscal 2012) were open-market purchases under board authorizations, not R-B10 entered forwards. Two non-class items priced and excluded: (1) the $500,000 convertible promissory note of Nomadic Learning Limited invested in Q3 fiscal 2013 (Note H) is a held debt investment carried whole at fair value (Level 3, DCF) \u2014 the filing states no bifurcation, so its embedded conversion feature is non-usage under R-B7 and the note is not an eq contract; (2) the put and call rights in the Digital Page stockholders agreement arise under an October 2013 subsequent-event agreement (Note P) not closed and not in existence at the September 28, 2013 anchor. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Stock options and stock grants under the Courier Corporation 2011 Stock Option and Incentive Plan (343,794 options outstanding at September 28, 2013) and the directors' 2010 Stock Equity Plan (289,418 options outstanding), shares issued under the 1999 Employee Stock Purchase Plan, and preferred stock purchase rights under the 2009 stockholders' rights plan \u2014 all issuer/compensation instruments, no liability-classified freestanding own-share instrument and no entered own-share contract."
+    },
+    "location": "Note F 'Stock Arrangements' (F-11 to F-13) and Item 12 equity compensation plan table; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward exchange contract outstanding at the September 28, 2013 anchor: Note A \u2014 'At September 28, 2013, the Company had a forward exchange contract to sell approximately 11 million South African Rands (ZAR) designated as a cash flow hedge against a foreign currency customer order to be settled for $1.2 million by December 2013. The fair value of the foreign exchange forward contract was valued using market exchange rates (Level 2). The unrealized loss on this foreign currency cash flow hedge of $48,000, net of tax, was included in accumulated other comprehensive loss at September 28, 2013.' Item 7A states the same contract and designation; Note H's recurring fair-value table carries 'Forward foreign exchange contract $112' (Level 2) at September 28, 2013 with no such line at September 29, 2012, and the Consolidated Statements of Comprehensive Income show the 'Unrealized loss on foreign currency cash flow hedge' of $(48) in fiscal 2013 only \u2014 the position was entered in-year and held at the anchor, its AOCI balance the live hedge's deferral (R-D2 v2). Item 7A's opening sentence ('The Company does not hold any derivative financial instruments...') is immediately qualified by the contract it then states; the anchor-dated position statement governs. The hedge was designated at inception and no dedesignation, discontinuation, or termination event is stated anywhere (sweep: dedesignat 0; the sole 'discontinu' hit is Home Depot discontinuing book sales) \u2014 flag false under R-B6.",
+    "location": "Note A 'Summary of Significant Accounting Policies \u2014 Financial Instruments' (F-7); Item 7A; Note H fair value table (F-15); Consolidated Statements of Comprehensive Income (F-2)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or other rate contract appears anywhere (sweep: swap 0, notional 0). Item 7A states the Company holds no derivative financial instruments and names only exposure \u2014 'The Company is exposed to market risk for changes in interest rates on invested funds as well as borrowed funds' \u2014 with no position. The debt itself is plain borrowing, not a position: a $100M revolving credit facility at LIBOR plus 2.25% ($24.6M outstanding at the anchor, Note D) and fixed-rate term loans at 3.9%/3.6% ($1.1M). No designation or dedesignation language exists for any rate instrument.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; Note D 'Long-Term Debt' (F-11); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 packet, draws 3-4 supply (draw5-t06), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

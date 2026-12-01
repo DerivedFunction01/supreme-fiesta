@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000095953-14-000014",
+  "cik": "95953",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative contract, futures position, or NPNS election appears anywhere (sweep counts: futures 0, NPNS 0, 'normal purchase' 0). All 20 'commodit' hits are product/business senses \u2014 'commodity pipe', 'commodity stainless steel industry', 'specialty and commodity chemicals' \u2014 and the nickel discussion (Item 1A; MD&A) is physical raw-material price exposure worked through inventory gains/losses ($3,103,000 inventory loss in 2013) and customer surcharges, with no contract entered by the firm as a party (R-B11 stance test fails; R-B12 generic terms carry no class).",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1A nickel-price risk factor and MD&A Metals Segment discussion",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The Palmer earn-out contingent consideration (Level 3 liability, $5,862,031 at December 28, 2013) pays on the acquired business's EBITDA, not on any credit event, so it is not a credit-contingent payout under R-B15. Remaining 'credit' hits are the bank Credit Agreement, lines of credit, and Note 1's concentrations-of-credit-risk prose (cash deposits, trade receivables, cash surrender value of life insurance) \u2014 counterparty/credit-standing text, not credit-derivative positions.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentrations of Credit Risk' and Note 16 contingent consideration",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for eq contracts on a whole read: no equity swap, own-share forward, purchased option, or held warrant appears anywhere (sweep: convertib 0; 'warrant' hits are product-warranty litigation prose and the Item 12 equity-compensation table's column header). The firm entered no bilateral equity contract as a party (R-B10 entered side not met), holds no warrants on another firm's stock (R-D6 v2 not engaged), and issued no warrants or convertible instruments. Issuer-side own-share content is compensation only and is recorded in the features payload with state INACTIVE.",
+    "features": {
+     "eq.issuer": "The firm's own equity compensation instruments only: employee/director stock options under the 2011 Long-Term Incentive Stock Option Plan, the 1998 Plan and the 1994 Non-Employee Directors' Plan (162,736 options outstanding at December 28, 2013, weighted average exercise price $11.95, Note 7) and restricted stock grants under the 2005 Stock Awards Plan (19,252 shares outstanding at December 28, 2013, Note 7), plus the September 30, 2013 public offering of 2,300,000 common shares. Compensation/issuance content, not eq derivative positions."
+    },
+    "location": "Whole document read plus stem sweep; issuer content at Note 7 'Stock Options, Stock Grants and New Stock Issues' and Item 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract of any kind \u2014 no forward, option, or cross-currency swap \u2014 appears anywhere (sweep: 'foreign' 5 and 'currenc' 3 hits, all reconciled: geographic sales disclosure (Note 13: $7,934,000 of 2013 sales 'Elsewhere'), 'currency fluctuations' as a customer-demand factor in Item 1A, and import/competition prose). Item 7A states the Company's market-risk exposure is interest rates and, except for the interest rate swaps described there, it 'does not engage in speculative or leveraged transactions, nor does it hold or issue financial instruments for trading purposes.' No CCIRS exists, so no R-B1 double-grounding question arises.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A opening paragraph and Note 13 geographic sales",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Two interest rate swap contracts entered by the firm and outstanding at the December 28, 2013 anchor. Palmer swap: entered August 21, 2012 with the Company's bank in conjunction with the $22,500,000 term loan, initial notional $22,500,000, fixed rate 3.74 percent, expiring August 21, 2022; notional $19,500,000 at December 28, 2013 with fair value an asset of $301,000 (Item 7A; Note 3; Note 15; Note 1 fair value disclosures). CRI swap: entered September 3, 2013 in conjunction with the $4,033,250 term loan, initial notional $4,033,250, fixed rate 4.83 percent, expiring August 19, 2023; notional $3,939,000 at December 28, 2013 with fair value a liability of $80,000 (accrued expenses carry an interest rate swap liability of $80,498). Both swaps amortize with the term-loan principal and remain open well past the anchor. The filing states hedge accounting will not be utilized for either swap \u2014 they were never designated, so there is no dedesignation event and the flag is false under R-B6 ('not designated' never counts); fair value changes run through other income (expense), with a 2013 gain of $740,832 on the statements of operations and cash flows.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures about Market Risks'; Note 3 'Long-term Debt'; Note 15 'Interest Rate Swaps'; MD&A 'Liquidity and Capital Resources'",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 95953_2013 (draw 6 cure, accession-direct capture), claimed for lane 07 before the read; packet guard part-shell block overridden at issuance on content verification \u2014 the primary as read carries Items 7, 7A and 8 entire, so coverage is priced whole on the document as read; document designates FY2013, matching the packet key year, no gap",
+  "supersede": true
+ }
+]
