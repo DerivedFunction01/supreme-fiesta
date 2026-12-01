@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0000866729-23-000019",
   "cik": "866729",
-  "fiscal_year": 2023,
-  "source": "Cycle-3 verification pool (manifest scratch/stream/cycle3/issuance-manifest.json, resolved list); audit-claim 866729 2023 --lane 14 under lane 13's standing word before any read; blind whole read against the stage labels; packet queue/seen-pass1/packets/866729_2023/packet.txt (3,018 lines), anchor May 31, 2023, the registrant (CIK 866729).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity contract anywhere; futures and collar stems zero file-wide; the Company is never a party to a commodity instrument (R-B11 not engaged).",
+    "location": "Whole read / stem sweep",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem zero file-wide (R-B15 not engaged).",
+    "location": "Whole read / stem sweep",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "eq.issuer only (R-B2 v4): own-share stock compensation (options/RSUs under the Company's equity plans) and Class A/Common stock. No warrant instrument in the body text, no held warrants (R-D6 v2 not engaged), no own-share forward or ASR (R-B10 not engaged), no liability-classified freestanding own-share instrument.",
+    "location": "Note 12 Stockholders' equity / stock-based compensation; Item 5",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "Foreign currency forward contracts stand at the fiscal year end: the Company 'enters into foreign currency derivative contracts to economically hedge the exposure to foreign currency fluctuations associated with the forecasted purchase of inventor[y],' foreign receivables and future foreign expenditures, undesignated and marked to market through earnings, with unrealized gains or losses recognized in other current assets or other current liabilities; 'The notional values of the contracts as of May 31, 2023 and 2022 were $22.8 [million] and $24.3 [million], respectively. Net unrealized gains of $0.5 [million] and $0.1 [million] were recognized at May 31, 2023 and May 31, 2022.'",
-    "location": "Note 19 \u2014 Derivatives and Hedging"
+    "evidence": "Note 19: the Company enters into foreign currency derivative contracts to economically hedge forecasted inventory purchases, foreign-currency receivables and future foreign expenditure commitments; contracts are marked to market through SG&A with unrealized gain/loss in other current assets/liabilities. Notional values of the contracts as of May 31, 2023 were $22.8 million, with a net unrealized gain of $0.5 recognized at May 31, 2023 \u2014 an anchor-dated outstanding position. Item 7A identifies the instruments as short-term forward exchange contracts; the fair value note lists foreign currency forward contracts among financial assets/liabilities measured at fair value. Contracts are expressly 'not designated as cash flow hedges' \u2014 never-designated language, so the flag is false (R-B6); Item 7A's 'not significant' characterisation does not defeat present use (R-D7).",
+    "location": "Note 19 Derivatives and Hedging; Item 7A Quantitative and Qualitative Disclosures about Market Risk; Note 20 Fair value measurements",
+    "state": "ACTIVE_YE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest rate derivative of the Company anywhere in the whole read. The only swap mention in the body is in the pension plan-asset fair value table: pooled funds which 'invest in UK government bonds and bond index-linked investments and interest rate and inflation swaps' \u2014 plan assets, not a registrant position. Variable-rate debt under the U.S. credit agreement is unhedged (no borrowings outstanding at the anchor); Item 7A names no rate contract.",
+    "location": "Note 15 (Retirement plans) plan-asset table footnote (3); Item 7A; Note 5 Debt",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2023,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
