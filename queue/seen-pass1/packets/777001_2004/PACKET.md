@@ -12,3 +12,8 @@ Content probes on the tag-stripped primary: {'item 7a': 3, 'item 8\\b': 3, 'fina
 Instruction: audit-claim (777001, 2004) at lane 14 and read the completed
 set whole in the standing completion form; the read supersedes the
 UNRESOLVED heads.
+Override (lane 13, at re-issue): the guard's part-shell block is the
+convicted false-block class — on the tag-stripped primary text, Item 7A
+(x3) and Item 8 (x3) markers, the financial-statements surface (x24) and
+Part II (x9) verify present; the packet issues over the block on content
+verification. It is NOT guard-clean.
