@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001628280-16-011718",
+  "cik": "1037760",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire filing (sweep counts: commodit 0, futures 0). No commodity contract, futures position, or NPNS/normal-purchase election is stated anywhere; Note 4 confines the derivative population to foreign exchange forward contracts. The conflict-minerals passage (Item 1A) is supply-chain sourcing disclosure for tantalum/tin/gold/tungsten, not a commodity position.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-15) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 1 hit only). The single hit is Note 2's fair-value methodology sentence naming 'credit default spot rates' as a Level 2 valuation input for the FX forwards \u2014 an input, not a position (R-B15: no credit-contingent payout). Remaining credit text is counterparty/concentration prose (Note 1), the $4.8 million of bank guarantees held as security for a foreign customer contract (Note 9 \u2014 bank-issued guarantees secured by restricted cash, not a credit-derivative position of the firm), and indemnifications.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Fair Value' valuation-inputs paragraph (p. 66) and Note 9 'Bank Guarantees' (p. 76)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased option over another firm's shares, or held warrant appears anywhere (sweep: 'swap' 0 occurrences in the entire filing; 'warrant' hits are product-warranty prose and the Item 5 equity-plan table captions only). eq.issuer payload, two members: (1) the 1.25% convertible senior notes due February 1, 2021 ($345 million issued February 2014; conversion feature carried as a $73.0 million equity component in additional paid-in capital) \u2014 an embedded feature in the firm's own issued instrument, issuer-side under R-B2 / the R-B7 carve-out; (2) the capped call transactions purchased in connection with the Notes (Note 8): freestanding purchased call options over the Company's own shares underlying the Notes, strike approximately $65.10, cap approximately $78.61, whose $25.1 million cost 'was recorded to shareholders' equity and will not be re-measured' \u2014 the filing equity-classifies them, so under R-B2 v4 they sit in the issuer complex under eq.issuer and do not ground the eq row (the 1560327 FY2019 form). Employee/director options, RSUs and the ESPP (Note 10) are compensation-plan grants, not eq positions. No dedesignation event is possible on this row.",
+    "location": "Note 8 'Convertible Senior Notes and Notes Payable' (pp. 74-76) and Consolidated Statements of Shareholders' Equity (p. 56); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign exchange forward contracts outstanding at the December 31, 2015 anchor: Note 4 \u2014 notional principal of outstanding derivatives designated as cash flow hedges $117.6 million and not designated $25.9 million at December 31, 2015; gross fair values at the anchor are derivative assets $1,431 thousand and liabilities $1,298 thousand (Note 4 table; Note 2 fair-value hierarchy carries the same foreign currency derivative lines), with hedged transactions expected to occur within twelve months and a net deferred loss of $0.4 million on cash flow hedges in AOCI at the anchor corroborating a live designated book. In-year use is attested throughout 2015 (a $5.2 million gain on non-designated contracts recognized in foreign currency exchange loss and other, net; $7.4 million of net hedge gains recorded in revenue per MD&A; Item 7A's sensitivity analysis is run net of the foreign exchange derivative instruments outstanding at December 31, 2015). Dedesignation: Note 4 states the de-designation mechanics as policy and that the Company 'did not recognize any significant net gains or losses related to the loss of hedge designation on discontinued cash flow hedges' in 2015, 2014 or 2013 \u2014 no dedesignation of any relationship priced on this row is attested in-year, so the flag is unset under the per-row attestation rule (sweep: 'dedesignat' 0).",
+    "location": "Note 4 'Derivative Financial Instruments' (pp. 68-69), Note 2 'Fair Value' (p. 65), Item 7A 'Foreign currency risk' (p. 48) and MD&A 'Foreign Currency Hedging' (p. 41)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express non-use attested in Item 7A: 'Under our current policies, we do not use interest rate derivative instruments to manage exposure to interest rate changes.' Corroborated on the whole read: zero occurrences of 'swap' in the entire filing (no interest rate swap, no cross-currency swap \u2014 R-B1 has nothing to ground), and Note 4 / Note 2 confine the Company's derivative instruments to foreign exchange forward contracts; the only debt is the 1.25% convertible senior notes due 2021 (Note 8, an eq.issuer instrument) and a $1.0 million 4% landlord note payable. Item 7A's interest-rate sensitivity discussion addresses the available-for-sale investment portfolio's price exposure only \u2014 holdings, not positions.",
+    "location": "Item 7A 'Interest Rate Sensitivity' (p. 48); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2015",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 tranche 11 supply (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
