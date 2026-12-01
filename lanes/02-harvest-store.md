@@ -776,3 +776,36 @@ owner item.
   ruling governs any re-specification.
 - Batch 2 pass kill-cause + persisted-state reads
   still owed from the runner seat.
+
+## Checkpoint 20 — 2026-11-30 ~19:09 EST
+
+- Batch 2 pass kill accounted (runner seat's
+  settlement read): collector-sweep WEDGE reap —
+  the driver stalled in scoring (silent 23 min,
+  zero CPU), not its timeout, not disk, no
+  saturation entry; bridge-wait is the consistent
+  shape, unproven in the record. Persisted state
+  collected sha-verified: 2,250 decisions this run;
+  results-d12 at 15,842 lines; spent $0.744 of the
+  sealed 3.65 cap; todo 62,433. Resume seeding: a
+  state-refresh job overwrites the venue-side seed
+  copy with the collected 15,842-line file, then
+  the pass re-fires unedited (its run.sh seeds from
+  that copy). Lane 13 has the account.
+- Routing captures landed: 1045702 FY2004 EX-13.1
+  (store/filings/1045702-fy2004/, exhibit 38,571 B
+  sha-verified) and 101271 FY2002 EX-13
+  (store/filings/101271-fy2002/, 218,185 B
+  sha-verified); both flagged to lane 13, the
+  first also to lane 07. 92487 and 1125259 EX-13
+  captures still running.
+- Mention stop-crossing closed at the runner seat:
+  the named first fire had self-terminated on its
+  input defect before any stop; the re-fire
+  T234127Z stands as the successor under the
+  reinstated commission, confirmed not-to-stop.
+- /tmp disposition reported to the coordinator in
+  form (a): both extracts all collected or
+  superseded, references named; /tmp at 505M free.
+- Still running: templates3 T231706Z, mention
+  T234127Z, state-refresh, two routing captures.
