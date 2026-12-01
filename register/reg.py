@@ -567,7 +567,7 @@ if __name__ == "__main__":
     # Read-only queries (check, blind-check, census, open-head) keep
     # DuckDB's own read path, unlocked.
     locked = {"import", "deposit", "claim", "audit-claim", "release",
-              "export"}
+              "export", "purge-claims"}
     if sys.argv[1] in locked:
         try:
             with StoreLock():
