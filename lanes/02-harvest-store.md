@@ -849,3 +849,39 @@ owner item.
   to the cure's); the glue-basis read stands
   commissioned at the runner seat under the
   sealed register.
+
+## Checkpoint 22 — 2026-11-30 ~19:52 EST
+
+- Batch 2 pass RE-FIRED (T005000Z, local-main,
+  bridge) resuming from the collected 15,842
+  decisions. Staging cures against the prune
+  class: the seed rides the job's own uploads
+  (venue seed copy pruned with its run dir);
+  the phase2 buffer, also pruned, rides the
+  job's tree (manifest 5cf7aaa1 verified as
+  built); the staging pair stands venue-side
+  intact (runner recheck, both sha OK). No
+  staging leg now depends on a prunable run
+  dir except the staging pair, re-verified
+  in-run. Genuine terminal releases Batch 3.
+- Batch 3 rebalance draw COMPLETE:
+  scratch/stream/batch3-draw.json, 700 keys,
+  70/cell x 10 cells, seed 20261134; sources
+  band 210 / scarcity 210 / eqnt 210 /
+  l07era 70; 280 accession-bearing. Basis
+  stated to lane 13: l07era leaves are all
+  eq-relation genre evidence; cr|pre-2001
+  draws the payload as the era population,
+  the draws 3-4 band construction.
+- Templates3: the runner seat's sealed read of
+  run 1's job names the outside-grid dimension
+  — source-keyed asymmetric prep (fixture
+  cleaned, processed as-is, processed wins),
+  plus the 40-char paragraph floor. One
+  targeted variant on run 1's exact basis is
+  priced to lane 07 for its ruling; the grid
+  re-fire runs to terminal meanwhile.
+- Routing: 1160497 FY2003 EX-13 landed
+  (store/filings/1160497-fy2003/, 506,755 B
+  sha-verified), flagged. Mention re-fire
+  T001658Z and templates3 T231706Z running.
