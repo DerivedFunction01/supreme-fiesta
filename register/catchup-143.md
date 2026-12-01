@@ -29,3 +29,14 @@ INACTIVE); 100790 FY2021 ir ACTIVE_YE on the dated-VaR basis;
 mortgage pipeline; 1027282 FY1998 ir ACTIVE_YE with fx INACTIVE on
 the express R-D5 statement (a CAD-denominated rate swap is an ir
 position).
+
+Correction to the head figures: all 20 keys were already registered
+(audit-claim re-reads), so the round adds no distinct filings; 19
+entered on the first pass and the register stood at 10,089 before
+the last. 1026743 FY1996 was REFUSED on its first entry copy — its
+deposit marks the pair with a boolean ccirs flag where the register
+form carries the pair as a descriptive string — and entered on the
+cured copy, the pair string drawn entire from the deposit's own
+evidence (both legs' rates, notionals, anchor-date entry, maturity,
+anchor fair value). Register at 10,094 events on the completed
+entry.
