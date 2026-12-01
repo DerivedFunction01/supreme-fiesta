@@ -72,3 +72,20 @@ portfolio forwards governing fx); 1181749 FY2017 cp
 ACTIVE on the clean R-B9 split (NPNS-elected physical
 forwards non-usage; the fair-valued futures/options book
 on the same commodities grounds the ACTIVE).
+
+Correction (same day): the register stands at 14,129
+entry events, not 14,104 as stated above. In the entry
+window the actuator's 06:19 collect pass entered the same
+lane 07 deposits concurrently from its own copies; five
+keys (1083689, 1090727 FY2020 and FY2022, 1100270,
+1110805) carry 10 events each — the same read entered
+twice as superseding events — and the remaining five
+carry 5. Heads on the five were verified cell-by-cell
+against lane 07's deposits after the fact: identical, no
+state affected, and the decided-filing count (1,961) is
+unaffected. The event log carries 25 redundant
+superseding events from the race; the standing cure is
+the one already in the actuator's form — a deposit
+committed but not yet catch-upped is collected by the
+pass or entered at this seat, and concurrent entry of the
+same deposits by both is the failure this note records.
