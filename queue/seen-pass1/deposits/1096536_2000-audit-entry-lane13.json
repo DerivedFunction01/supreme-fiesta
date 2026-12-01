@@ -1,0 +1,61 @@
+[
+ {
+  "accession": "0000950144-01-004653",
+  "cik": "1096536",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire filing (sweep counts: commodity 0, futures 0, collar 0). Item 1 'Raw Materials' is physical procurement prose only \u2014 castings bought in bulk 'on negotiated and fixed prices for six month intervals' from foundry suppliers (Gerity-Schultz zinc castings, Note 17 key supplier) \u2014 with no commodity contract, futures position, forward purchase contract, or NPNS election stated anywhere. No in-year commodity use or closure is stated, so INACTIVE rather than EXITED (R-B5).",
+    "features": {
+     "cp.nonuse": "found-absent \u2014 no commodity instrument of any kind named in the filing",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (Items 1-14, financial statements and Notes 1-17, Schedule II) plus stem sweep; nearest text is Item 1 'Raw Materials' and Note 17",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is the bank credit facility, letters/credit in the ordinary course, and customer credit-risk prose (Note 12 major customers: 'Management believes the credit risk associated with this customer is minimal') \u2014 counterparty/customer credit exposure, not a credit-derivative position of the firm (R-B15 not engaged).",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 12 'Major Customers' and the Credit Arrangement discussion in Note 8",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, own-share forward, purchased option, or held warrant appears anywhere in the filing (sweep: warrant hits are 'warranty' product prose and one 'may warrant revision' in Note 2; convertib 0; 'total return' 0). The Company issued no warrants or convertibles: its only capital securities are 1,000 shares of common stock (all held by parent KHPP Holdings) and the straight 12-1/4% Senior Notes due 2007 with no conversion feature. Issuer-side scope recorded in features: parent Holdings issued compensation options on Holdings common stock to Company management (Note 14; 2,991,637 outstanding at December 31, 2000) \u2014 compensation instruments on the parent's stock, not contracts the Company entered; Note 2 states 'As of December 31, 2000, no options to purchase common stock of the Company have been granted.' No freestanding liability-classified own-share instrument exists, so nothing grounds eq ACTIVE_YE under R-B2 v3/R-B10.",
+    "features": {
+     "eq.issuer": "found \u2014 compensation options on parent Holdings common stock issued to Company management (Note 14, 2,991,637 outstanding at Dec 31, 2000); no options on the Company's own stock granted (Note 2); no warrants or convertibles issued by the Company",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; scope text at Note 14 'Related-Party Transactions' and Note 2 'Stock-Based Compensation'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, swap, option, or hedge contract is stated anywhere, despite Mexican manufacturing operations (Hooker, Tijuana/Ciudad Industrial) and UK/Australia properties. The only 'currency' hit of substance is the SFAS 130 policy sentence in Note 2 listing 'foreign currency translation adjustments' as a comprehensive-income category, with comprehensive income stated equal to net income for all periods \u2014 a non-derivative AOCI category carrying no amount, never derivative evidence (R-D2 v2). Item 7A addresses interest rate risk only and states no FX position, programme, or in-year transaction; no position at the December 31, 2000 anchor and no in-year use or closure, so INACTIVE rather than EXITED (R-B5/R-B8).",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Comprehensive Income' and Item 7A (interest-rate risk only)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate swap, cap, collar, or other rate contract appears anywhere in the filing (sweep: the single 'swap' occurrence is the generic SFAS 133 standard description in Note 2 \u2014 'derivative financial instruments, such as interest rate swap agreements' \u2014 new-pronouncements boilerplate, not a firm position; notional 0). Item 7A discloses only unhedged exposure: variable-rate borrowings under the Fleet Capital facility ($34.7M revolver outstanding at year-end) with a 100-basis-point sensitivity illustration ($30,000 monthly payment effect) and no hedge stated. Note 8's debt is the variable-rate revolver plus fixed-rate 12.25% Senior Notes. The filing states no rate position at the December 31, 2000 anchor and no in-year use or closure, so INACTIVE rather than EXITED (R-B5). SFAS 133 was adopted only effective January 1, 2001 (after the anchor), with adoption stated to have no material effect.",
+    "features": {
+     "ir.nonuse": "found \u2014 Item 7A states variable-rate exposure with sensitivity analysis only; no rate contract, designation, or dedesignation anywhere in the filing",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; Note 8 'Long-Term Debt'; Note 2 'New Accounting Pronouncements' (SFAS 133 boilerplate)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 cure-2 packet (d5cure2), accession 0000950144-01-004653, claimed via reg.py claim for lane 07 before the read; document designation year FY2000 (fiscal year ended December 31, 2000) matches the packet key \u2014 no gap",
+  "supersede": true
+ }
+]

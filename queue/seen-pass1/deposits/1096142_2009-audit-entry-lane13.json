@@ -1,0 +1,65 @@
+[
+ {
+  "accession": "0001193125-10-059031",
+  "cik": "1096142",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with an express negative on the face: MD&A's off-balance sheet arrangements paragraph states the Company 'has no other off-balance sheet arrangements and has not entered into any transactions involving unconsolidated, limited purpose entities or commodity contracts.' Stem sweep confirms: the only 'commodit' occurrence in the filing is that sentence; collar 0, futures 0. No commodity contract, futures position, or NPNS election anywhere.",
+    "features": {
+     "express_negative": "MD&A off-balance sheet arrangements paragraph: no commodity contracts entered into",
+     "sweep": "commodity stem occurs only in the express negative; no futures, collars, or NPNS language"
+    },
+    "location": "Whole document read plus stem sweep; express negative at MD&A 'Off-Balance Sheet Arrangements'",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'hedg' 0). Every 'credit' occurrence is the credit agreement/facility, letters of credit, or credit-rating sense; counterparty and guarantee prose (CareCentrix indemnities, surety bonds) is not a credit-derivative position of the firm.",
+    "features": {
+     "sweep": "no credit derivative, credit default swap, or protection contract anywhere in the filing"
+    },
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered own-share or equity contract on a whole read: no equity swap (the sole 'total return' occurrence is the shareholder-return performance table header), no held warrants (every 'warrant' occurrence is representations-and-warranties indemnity prose), no own-share forwards or purchased options. Own-share content is issuer-side only (eq.issuer scope, recorded here, state INACTIVE): 2004 Equity Incentive Plan options (3,269,540 outstanding at January 3, 2010), the employee stock purchase plan, director stock units, and open-market share repurchases. The $25 million CareCentrix convertible subordinated promissory note held by the Company (Note 7) is a note receivable from an affiliate carried at cost with 10% interest income recognized; the filing states no conversion terms and no bifurcation or separate carrying of any conversion feature, so it is non-usage under R-B7, and it is not an instrument on the Company's own shares.",
+    "features": {
+     "eq_issuer_scope": "2004 Equity Incentive Plan options, ESPP, director stock units, open-market repurchases - issuer/compensation content only",
+     "held_convertible_note": "$25M CareCentrix convertible subordinated note receivable (Note 7); conversion feature not bifurcated or separately carried - non-usage under R-B7"
+    },
+    "location": "Whole document read plus stem sweep; Note 14 (equity-based compensation plans), Note 11 (shareholders' equity), Note 7 (note receivable from affiliate)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, option, or cross-currency position appears anywhere (stem sweep: 'foreign currenc' 0, 'exchange rate' 0 in any contract sense, 'hedg' 0). The Company is a domestic US home health and hospice operator; MD&A and the notes carry no FX exposure or FX instrument language.",
+    "features": {
+     "operations": "domestic US home health and hospice operations only",
+     "sweep": "no foreign-currency or exchange-rate contract language anywhere in the filing"
+    },
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "The only derivative position in the filing is one interest rate swap: entered July 3, 2006 under the credit agreement, $170 million notional, two-year term, the Company paying fixed 5.665 percent per annum plus an applicable margin (aggregate 7.915 percent) on its floating-rate term loan, and it 'terminated effective June 29, 2008' (MD&A Credit Arrangements; Note 10 in identical terms). Fiscal 2009 began December 29, 2008, so the closure is pre-year: INACTIVE under R-B5, not EXITED_YE. Termination was at the swap's stated two-year term - maturity, not a dedesignation; no dedesignation event is stated anywhere, so the flag is false. At the January 3, 2010 anchor the balance sheet carries no derivative line, Note 5's fair value hierarchy holds only money market funds, Rabbi Trust assets and (2008) auction-rate securities, and Item 7A is interest-rate exposure prose over the $237.0 million floating-rate term loan with a hypothetical 100 basis point sensitivity only. The equity statement's fiscal 2008 'Reversal of unrealized gain on interest rate swap, net of tax' ($737K) is the AOCI trail of the closed position - residue that cannot ground present use under R-D2 v2.",
+    "features": {
+     "anchor_state": "no derivative carried at January 3, 2010; AOCI zero; Item 7A sensitivity prose only",
+     "entered": "July 3, 2006",
+     "instrument": "interest rate swap, pay-fixed 5.665% plus margin on the floating-rate term loan",
+     "notional": "$170 million",
+     "terminated": "effective June 29, 2008, at its stated two-year term - pre-read-year closure"
+    },
+    "location": "MD&A 'Credit Arrangements' and Note 10 (Long-Term Debt); Item 7A; Note 5 (fair value); consolidated statements of changes in shareholders' equity (AOCI trail)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2009",
+  "reader": "lane07",
+  "source": "seen-pass1 actuator round 16 (lane 13), claimed via reg.py claim for lane 07 before the read; packet designation fiscal 2009 = draw key 2009, no re-key",
+  "supersede": true
+ }
+]
