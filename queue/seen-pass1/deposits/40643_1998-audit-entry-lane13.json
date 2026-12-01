@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). Item 1 'Source of Supply' names the principal raw materials (steel, plastic compounds, hardwood products) as physical procurement from numerous suppliers only, with no commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (single-document 10-K, Items 1-15 and Notes 1-14) plus stem sweep",
+    "evidence": "No commodity instrument, position or programme anywhere in the whole read; futures, collar and cap stems are zero file-wide. Raw materials (steel, plastic compounds, hardwood) are physical purchase inputs only.",
+    "location": "Whole read; stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is the bank Credit Agreement / lines-of-credit senses; Note 14's counterparty passage ('The Company is exposed to loss in the event of non-performance by counter parties on foreign exchange contracts') is counterparty risk of the fx contracts, not a credit-derivative position of the firm.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 14 'Financial Instruments' counterparty paragraph",
+    "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read; credit-default stem is zero file-wide. Credit content is uncollateralized trade receivables and allowances only.",
+    "location": "Whole read; stem sweep; Note 2, Accounts Receivable",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, equity forward, purchased option, or held warrant anywhere on a whole read (sweep: swap 0, convertib 0; the single 'warrant' hit is the verb 'warranted' in Y2K prose). Issuer-side items recorded under eq.issuer: the November 1998 shareholder Rights Plan (Item 5 and Note 6) \u2014 one Right per common share, each exercisable for 1/100th of a share of Series A Junior Participating Preferred Stock at $40, expiring February 27, 2009 \u2014 an instrument the firm issued, not an eq position. The 226,093 employee stock options outstanding at December 31, 1998 (Note 7) and the Employee Stock Purchase Plan are compensation-plan grants, not eq positions. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; issuer specimens at Item 5 'Shareholder Rights Plan', Note 6 'Common Stock and Rights' and Note 7 'Stock Plans' (primary 10-K)",
+    "evidence": "The only equity-linked instruments are the Company's own issued stock options under its stock plans (226,093 outstanding at December 31, 1998) and the November 1998 shareholder Rights (preferred share purchase rights) \u2014 issuer instruments resting under eq.issuer (R-B2). No warrants held on other firms, no equity swaps, forwards, purchased options or ASR; the single 'warrant' stem hit is 'warranted' in the Year 2000 discussion.",
+    "location": "Note 6, Common Stock and Rights; Note 7, Stock Plans; Item 5, Shareholder Rights Plan",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Forward currency exchange contracts outstanding at the December 31, 1998 anchor: Item 7A states the Japanese-yen inventory purchase exposure 'is managed by using derivative financial instruments (forward currency contracts)' and tabulates 'Forward contracts held' \u2014 Japanese yen, weighted average strike price 120.90, contract amount 386,000 (thousands of yen), spot rate at 12/31/98 113.45, maturity 1999. Note 14 corroborates: 'During 1998, the Company entered into forward currency exchange contracts to manage its exposure against the Japanese currency. As of December 31, 1998, the contracts, which are held for purposes other than trading, mature over the next six months and cover inventory receipts of approximately $3.2 million.' Maturities fall after the anchor with no termination, settlement, or expiry stated (R-D1). Note 2 records that contracts without firm purchase commitments 'do not qualify as hedges for accounting purposes' while firm-commitment contracts 'are accounted for as hedges' \u2014 never-designated language for part of the book, not a dedesignation event, so the flag stays false (R-B6). The Canadian-dollar exposure is expressly unmanaged by derivatives (Item 7A) and grounds nothing further.",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' forward-contracts table and Note 14 'Financial Instruments' (primary 10-K)",
+    "evidence": "Forward currency contracts held at the December 31, 1998 anchor: Item 7A's 'Forward contracts held' table lists Japanese yen forwards (contract amount 386,000 thousand yen, weighted average strike 120.90, spot 113.45 at 12/31/98, maturity 1999), and Note 14 states that as of December 31, 1998 the contracts, held for purposes other than trading, mature over the next six months and cover inventory receipts of approximately $3.2 million. Note 2 records in-year use: gains/losses on contracts without firm purchase commitments are recognized currently as they do not qualify as hedges (never designated \u2014 not a dedesignation, R-B6); contracts against firm purchase commitments are accounted for as hedges, with no discontinuation stated.",
+    "location": "Item 7A forward-contracts-held table; Note 14, Financial Instruments; Note 2, Financial Instruments policy",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Express non-use stated in Item 7A: 'The Company does not use derivative financial instruments to manage exposure related to Canadian dollar currency-related fluctuations impacting operational results or financial position of the Canadian operations of the Precision Cutting Tools Segment or to manage exposure related to interest rate fluctuations.' Whole read confirms: zero occurrences of 'swap' in the packet; the debt (bank Credit Agreement priced at Prime/LIBOR plus spreads, 8.41% senior notes, Note 5) is plain debt whose rate terms are not positions. Explicit class non-use on a whole read (R-D5 form).",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (primary 10-K), confirmed by whole read plus stem sweep",
+    "evidence": "Item 7A states expressly: 'The Company does not use derivative financial instruments to manage exposure related to Canadian dollar currency-related fluctuations ... or to manage exposure related to interest rate fluctuations' (R-D5). No interest rate contract appears anywhere in the whole read; swap and notional stems are zero file-wide. Debt is a prime/LIBOR-priced bank credit agreement and fixed-rate senior notes \u2014 borrowings, not derivatives.",
+    "location": "Item 7A, Quantitative and Qualitative Disclosures About Market Risk",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "1998",
-  "reader": "lane07",
-  "source": "seen-pass1 surge issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 1998,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

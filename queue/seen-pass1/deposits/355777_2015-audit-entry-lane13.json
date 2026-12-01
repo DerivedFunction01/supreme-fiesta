@@ -1,43 +1,43 @@
 [
  {
   "accession": "0000355777-16-000067",
-  "cik": 355777,
+  "cik": "355777",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, futures position, or NPNS statement anywhere in the filing. The $4,645K of purchase commitments are ordinary-course inventory material, system components, tooling and services procurement, never denominated forwards or derivatives and carrying no fair-value or notional disclosure.",
-    "location": "Note 10 (Purchase Commitments); Item 7A",
+    "evidence": "No commodity instrument, futures contract, or commodity programme appears anywhere in the whole read; the futures, collar, cap and floor stems return zero hits and no crypto-instrument position is stated (R-B14 not engaged).",
+    "location": "Whole read / stem sweep (futures, collar, cap, floor stems: zero hits)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit-contingent payout position (no CDS; ISDA/netting zero). The auto-loan unit-value guarantee ($88K accrued, $4,449K maximum), the two irrevocable letters of credit ($453K), and the SVB facility's asset collateralization are counterparty/financing context only (creditdq.context family), never cr evidence.",
-    "location": "Note 10 (Loan Guarantees); Note 7 (letters of credit); Item 7A",
+    "evidence": "No credit derivative or credit-contingent payout instrument appears in the whole read; the 'credit default' stem returns zero hits. Credit content is receivable/counterparty credit risk and letters of credit under the loan facilities \u2014 none classes cr under R-B15.",
+    "location": "Whole read / stem sweep (credit default stem: zero hits)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "The filing's one historical held derivative \u2014 1,000,000 warrants on Absolute Software common stock received under the June 2005 trademark license, accounted for as a derivative at fair value after vesting \u2014 was fully vested by 2011, exercised, and the acquired shares (366,500) sold in 2013. Note 5: at December 31, 2015 and 2014 'there were no unvested Absolute warrants outstanding and we no longer held any shares of the Absolute common stock'; Note 6's recurring fair-value table carries no warrant asset; Item 7A confirms no derivative contracts outstanding. FY2015's only warrant event is completion of revenue recognition in June 2015 ($274K non-cash revenue) \u2014 amortization of previously fixed consideration, not a position held or exited in the anchor year (R-D1). Remaining own-share forms are issuer-side under R-B2: employee/director options and restricted stock, the preferred share purchase rights plan, the open-market repurchase authorization, and consolidated subsidiary SCI's issued 11% convertible notes (R-B7; LoJack's portion eliminated in consolidation).",
-    "location": "Note 5 (Other Assets \u2014 Absolute Warrants); Note 6 (Fair Value Measurements); Item 7A; Note 8 (Equity and Stock Compensation)",
+    "evidence": "Item 7A states no derivative contracts outstanding at the anchor. The Absolute warrants (1,000,000 granted June 2005 under the trademark license) were fully vested by May 2010; the filing states at December 31, 2015 and 2014 'there were no unvested Absolute warrants outstanding and we no longer held any shares of the Absolute common stock' \u2014 the 366,500 shares acquired on the 2009/2010 exercises were sold in 2013, and FY2015 warrant-related amounts are license revenue recognition only ($274,000, completed June 2015 at the license's end), with no warrant asset carried and no derivative mark in FY2015 (R-D6 v2 not engaged: no unexercised warrants held). The insider-trading policy's prohibition on officers buying or selling puts, calls or other derivative securities is policy text, not a position (R-D3). The company's own incentive-plan options are issuer instruments resting under eq.issuer (R-B2).",
+    "location": "Note 5 \u2014 Other Assets (Absolute Warrants); Item 7A; Part III \u2014 insider trading policy",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Item 7A: 'We manage future foreign exchange risk exposures ... by utilizing a hedging strategy if the exposure is material and the hedge is cost effective. As of December 31, 2015, we had no derivative contracts outstanding.' The strategy language is conditional permission/practice form (R-B5/R-B8) with no anchor position; the $372K of FY2015 foreign currency losses (Note 1) are unhedged transaction losses. No dated in-year FX position exists, so the EXITED_YE bar is not met.",
-    "location": "Item 7A; Item 7 MD&A (Liquidity); Note 1 (Foreign Currency)",
+    "evidence": "Item 7A states no derivative contracts were outstanding at December 31, 2015 and that the company manages FX exposure 'by utilizing a hedging strategy if the exposure is material and the hedge is cost effective' and 'will implement a hedging strategy if we feel that we are materially at risk' \u2014 conditional future strategy, not in-year use (R-B8, R-D5). FX content is translation adjustments in AOCI and transaction gains/losses only; no FX contract is named or held.",
+    "location": "Item 7A; MD&A \u2014 Liquidity and Capital Resources",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate contract of any form anywhere in the filing (sweep: swap appears only as a fair-value-hierarchy example, notional/collar zero). Item 7A states 'As of December 31, 2015, we had no derivative contracts outstanding' and quantifies rate exposure solely on the unhedged variable-rate Silicon Valley Bank revolver ($7,000K at prime + 0.25%, 3.5% in effect; 1% rise = $70K added interest expense) \u2014 floating-rate debt itself is not a position, and no in-year ir entry or exit is evidenced.",
-    "location": "Item 7A; Note 7 (Debt)",
+    "evidence": "Item 7A states expressly: 'As of December 31, 2015, we had no derivative contracts outstanding.' Interest-rate exposure is only the variable-rate Loan Agreement borrowings ($7,000,000 outstanding; a borrowing, not a derivative); the filing's single 'swap' occurrence is fair-value-hierarchy boilerplate naming interest rate and currency swaps as Level 2 input examples (R-D3). No rate contract is named, held, or used in FY2015 on the whole read.",
+    "location": "Item 7A \u2014 Quantitative and Qualitative Disclosures About Market Risk; Note 6 (fair value hierarchy)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2015,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

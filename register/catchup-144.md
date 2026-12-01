@@ -69,3 +69,12 @@ row, activity or termination statement. A prior-year-attested,
 unterminated contract with no read-year carriage on any surface
 prices no read-year use; the entry year prices on its own
 document.
+
+CORRECTION (catch-up 177): the 31978 FY2018 cp INACTIVE entry
+above is REVERSED — the head stands cp ACTIVE_YE on lane 08's
+round-16 whole read and lane 13's adjudication there: Note P's
+sentence is predicated of commodity contracts outstanding at
+December 31, 2018, and its exception attests the excepted
+natural gas contracts as outstanding non-NPNS derivative
+contracts at the anchor. Quantification is not the
+discriminator; outstandingness attested at the anchor is.
