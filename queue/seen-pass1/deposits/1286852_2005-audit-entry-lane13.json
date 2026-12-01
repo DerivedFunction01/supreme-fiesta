@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity instrument anywhere on the whole read; futures/collar stems zero; filer never a party to a commodity contract (R-B11 not engaged).",
-    "location": "whole packet (stem sweep)",
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or commodity exposure of any kind appears anywhere in the filing (stem sweep: 'commodit' 0, 'futures' 0 \u2014 the two 'future' hits are temporal prose about possible future Australian exchange controls). The Trust's property consists solely of residential mortgage loans (Item 2).",
+    "location": "Whole document read (primary 10-K, Items 1-15) plus stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout; Item 7A's Currency Swap Provider failure-to-perform discussion is counterparty-risk prose on the fx swap itself, not a credit-contingent contract (R-B15 not engaged); 'credit default' stem zero.",
-    "location": "Item 7A; whole packet (stem sweep)",
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0). The only credit-adjacent text is Item 8's 'potentially certain payments relating to any credit enhancement facilities' \u2014 potential expense language naming no facility, instrument, or position, which is not use (R-B8) \u2014 and Item 7A's counterparty-performance risk prose over the Currency Swap Provider, which is counterparty risk of the fx contract, not a credit-derivative position of the Trust (R-B15 not engaged).",
+    "location": "Whole document read plus stem sweep; nearest text is Item 8 (p. 6) and Item 7A (p. 5)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No own-share instrument of any kind; warrant stem zero file-wide; the Trust issues mortgage-backed Notes only, no equity contracts, no held warrants, no ASR/forward (R-B2 v4 / R-B10 not engaged).",
-    "location": "whole packet (stem sweep)",
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: 'warrant' 0, 'option' 0, 'convertib' 0). The Trust issues only the Class A Mortgage Backed Floating Rate Notes (debt securities); Item 5 confirms the Notes are untraded and the Trust pays no dividends, and no issuer warrant or conversion feature is stated. No equity-derivative position of any kind.",
+    "location": "Whole document read plus stem sweep; Item 1 and Item 5 (p. 4)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Item 7A states in the present tense, under a swap agreement ('Currency Swap'), that the Issuer Trustee is required to pay a portion of the AUD Collections to the Currency Swap Provider, who in turn pays U.S. dollars to the holders of the Notes \u2014 the operative currency-exchange arrangement funding the Notes' USD payments throughout the read year (quarterly payment dates Aug 2004\u2013May 2005), with no termination, settlement or expiry stated: held at the June 30, 2005 anchor (R-D1). The contract is named only a 'Currency Swap' and the filing describes a currency exchange of Collections amounts \u2014 no interest exchange, and no rate or benchmark stated for either leg \u2014 so under R-B1 v3 it grounds fx only and carries no ccirs field.",
-    "location": "Item 7A (Currency Exchange Control Risk; Currency Exchange Risk)",
+    "evidence": "Currency Swap outstanding at the June 30, 2005 anchor: Item 7A \u2014 'Pursuant to a swap agreement (\"Currency Swap\") the Issuer Trustee is required to pay a portion of the Collections to the swap provider (the \"Currency Swap Provider\") who in turn pays (\"Swap Currency Exchange\"), at the direction of the Issuer Trustee, U.S. dollars to the holders of the Notes.' The Collections are Australian-dollar mortgage-loan receipts; interest and principal on the Notes are payable in U.S. dollars, and the swap is the Trust's standing payment mechanism under the Note Trust Deed dated April 5, 2004. Quarterly note distributions were made under this structure in August 2004, November 2004, February 2005 and May 2005, and no termination, settlement, or maturity of the swap is stated anywhere \u2014 the Item 7A risk discussion (exchange controls, provider failure) is written over the swap as a continuing arrangement, so the position is held at year-end (R-D1/R-A1). No hedge designation or dedesignation language appears.",
+    "location": "Primary, Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' \u2014 Currency Exchange Control Risk and Currency Exchange Risk (p. 5)",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate derivative anywhere; the only swap is the Item 7A Currency Swap, named as a currency swap alone with no interest exchange described and no rate stated on a swapped leg, so R-B1 v3 double-grounding does not arise; the Notes and mortgage loans are floating-rate host instruments, not contracts.",
-    "location": "Item 7A; whole packet (stem sweep)",
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar, or other rate contract appears anywhere (sweep: 'interest rate' 0; all 12 'swap' hits are the Item 7A Currency Swap). That swap states no rate character for either leg \u2014 it exchanges Australian-dollar Collections for U.S.-dollar note payments \u2014 so under the R-B1 v3 line (silence on the swapped leg's rate is a currency conversion, not a described exchange of interest streams) it grounds fx alone and carries no ir grounding and no ccirs payload. The Class A Floating Rate Notes are debt the Trust issues, not a derivative position.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A's Currency Swap (p. 5)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": 2005,
-  "reader": "lane08",
-  "source": "packet",
+  "fiscal_year": "2005",
+  "reader": "lane07",
+  "source": "seen-pass1 cycle-3 verification second read, audit-claimed via reg.py audit-claim for lane 07 before the read",
   "supersede": true
  }
 ]
