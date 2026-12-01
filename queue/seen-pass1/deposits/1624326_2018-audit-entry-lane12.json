@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001493152-19-004603",
+  "cik": 1624326,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position, or NPNS statement anywhere (futures/NPNS stems zero). The only 'commodit-' hits are 'commoditized / less commoditized' describing the catheter securement device market \u2014 product-market prose, not a commodity underlying or position (R-B5/R-B8).",
+    "location": "Item 1, Business (market description); stem sweep whole packet",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout position: 'credit default', ISDA, netting, and collateral stems all zero. The guaranty/security agreements securing the Senior Secured Note and Senior Convertible Note, and the notes' default/change-of-control redemption rights, are financing and counterparty context only (creditdq.context family), never a cr position. The Senior Convertible Note fair value adjustment expressly had no portion attributed to instrument-specific credit risk, and own-credit on own issued debt is issuer-side in any case.",
+    "location": "Note 12, Debt (Guaranty Agreement passages); stem sweep whole packet",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "The Series A Warrants were freestanding own-share warrants determined to be a derivative liability under ASC 815 (exercise price subject to adjustment from future financings; potential cash settlement), carried at $761,123 at Dec 31, 2017 and remeasured through earnings in FY2018 (FY2018 net fair value expense of $96,480 on the warrants line). All 268,001 Series A Warrants were fully extinguished-upon-exchange on March 15, 2018 in the Series A and Series A-1 Exchange Offer, exchanged for equity-classified Series Z Warrants; the Note 11 fair value table and balance sheet show $0 at Dec 31, 2018. Liability-classified freestanding own-share instruments ground eq under the R-B2 exception; the position was held into FY2018 and terminated within it with nothing outstanding at the anchor, so EXITED_YE under R-D1. All other own-share forms outstanding at Dec 31, 2018 are equity-classified and eq.issuer under R-B2 (Series Z Warrants 16,815,039; Series W Warrants 381,818; Series S Warrants 1,199,383; UPO-Z; Series B Convertible Preferred Stock; stock options). No hedge designations exist, so no dedesignation event (R-B6).",
+    "location": "Consolidated Balance Sheets (F-3); Note 11, Financial Instruments Fair Value Measurements; Consolidated Statements of Operations (F-4)",
+    "state": "EXITED_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No FX contract, exposure, or foreign operation anywhere: 'foreign currency' stem returns zero hits in the entire packet; the registrant is a wholly domestic U.S. medical device company with no revenue and no non-USD instrument.",
+    "location": "Stem sweep whole packet; Item 7A",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any form: swap/notional/collar stems all zero. The only rate-bearing instruments are debt hosts \u2014 the 15.0% Senior Secured Note (repaid in full Dec 27, 2018) and the 7.875% Senior Secured Convertible Note issued Dec 27, 2018 \u2014 carried as borrowings / at fair value under the FVO election, with interest expense only; no swap, cap, or lock hedges any rate exposure. Item 7A market risk disclosure is 'Not applicable'.",
+    "location": "Note 12, Debt; Item 7A (Not applicable); stem sweep whole packet",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2018,
+  "reader": "lane12",
+  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]

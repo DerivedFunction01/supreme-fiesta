@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001558370-20-014403",
+  "cik": 1633932,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Clinical-stage pharmaceutical registrant with no commodity contract, futures position, or physical purchase programme; no NPNS statement anywhere in the filing (R-B9 not engaged). No commodity underlying exists to ground cp.",
+    "location": "Whole read; stem sweep (futures zero, no NPNS/normal purchase language)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout position: 'credit default', ISDA and netting stems all return zero hits. Note 16's credit risk passage covers cash placed with major financial institutions and the CPRIT grant receivable \u2014 counterparty context only (creditdq.context), never cr evidence. The single 'collateral' hit is incremental-borrowing-rate prose in the lease policy.",
+    "location": "Note 16 Financial Instruments and Risk \u2014 Credit risk; stem sweep (credit default/ISDA/netting all zero)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "The 2016 7-Year Warrants (227,273 warrants, exercise price US$66.00, expiry January 14, 2023) are liability-classified freestanding own-share instruments: the holder-option cash redemption on a Major Transaction is a cash settlement outside the Company's control, so under U.S. GAAP they are treated as derivative financial liabilities measured at fair value through profit or loss. Derivative liability balance $127,376 at September 30, 2020 (continuity schedule, Note 10), all with expected life greater than one year, Level 3 recurring measurement \u2014 outstanding at the fiscal year-end anchor. Liability-classified freestanding own-share instruments ground eq under the R-B2 exception.",
+    "location": "Note 10 Derivative Liabilities; Note 11 Shareholders' Equity \u2014 Warrants table",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No FX contract of any form. Note 16 states the Company 'does not currently engage in hedging activities' and Item 1A states 'To date, ESSA has not hedged against risks associated with foreign exchange rate exposure.' The CAD net monetary asset exposure is carried unhedged, with only a 10% sensitivity disclosed ($4,676) \u2014 exposure prose without a position (R-B5/R-B8).",
+    "location": "Note 16 Financial Instruments and Risk \u2014 Foreign currency risk; Item 1A risk factors",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate derivative anywhere in the filing: swap, notional and collar stems all return zero hits. The SVB Term Loan (floating, WSJ prime) was paid off in full in October 2019 and carried no rate hedge; Note 16's interest rate risk disclosure covers only interest-bearing cash and GIC balances, with interest income stated not significant. No anchor position at September 30, 2020 (R-D1, R-B5/R-B8).",
+    "location": "Note 16 Financial Instruments and Risk \u2014 Interest rate risk; stem sweep (swap/notional/collar all zero)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2020,
+  "reader": "lane12",
+  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
