@@ -1,43 +1,63 @@
 [
  {
-  "accession": "0001193125-12-078769",
+  "accession": "0001193125-13-081240",
   "cik": "1042893",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'swap', 'notional', NPNS or 'normal purchase' in the entire filing (sweep counts: futures 0, swap 0, NPNS 0). The single 'commodit' hit is Item 1A raw-material price prose ('Any increases in commodity prices for items such as nickel, molybdenum and heavy metal scrap that are used to make the steel alloys') \u2014 physical procurement exposure, no commodity contract or futures position stated, and the filer is never a party to any commodity instrument (R-B11 stance absent). MD&A states the general position: 'The Company has no derivative instruments and no off-balance sheet hedging or financing arrangements, contracts or operations.' No dedesignation event stated.",
-    "location": "Whole document read (10-K body + financial statements and Notes 1-16) plus stem sweep; nearest text is Item 1A raw-materials risk factor and MD&A 'Off-Balance Sheet Arrangements'",
+    "evidence": "Looked-and-absent on a whole read, under the filing's own general non-use statement (Off-Balance Sheet Arrangements: 'The Company has no derivative instruments and no off-balance sheet hedging or financing arrangements, contracts or operations'). No commodity contract, futures position, or NPNS election appears anywhere (sweep: futures 0, collar 0); the commodity text is price-environment prose only \u2014 WTI and Henry Hub price discussion in MD&A and raw-material cost exposure (nickel, molybdenum, steel) in Item 1A \u2014 and procurement is physical, on a purchase-order basis with no long-term supply contracts stated (Item 1, Manufacturing).",
+    "features": {
+     "cp.nonuse": "found \u2014 general explicit non-use statement (Off-Balance Sheet Arrangements: no derivative instruments) covers the class; no commodity-specific position or election text anywhere",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Item 7 'Off-Balance Sheet Arrangements' (p. 40) and Item 1A raw-materials risk factor",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, swap 0). The only credit text is Note 2 'Concentration of Credit Risk' \u2014 trade-receivable credit evaluations of customers in the oil and gas industry and excess-cash investment in Treasury-backed funds \u2014 counterparty/customer credit exposure prose, not a credit-derivative position of the firm under R-B15. MD&A: 'The Company has no derivative instruments.' No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk'",
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, credit-linked or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit text is customer-credit prose \u2014 Note 2 'Concentration of Credit Risk' (trade receivables from oil and gas customers, periodic credit evaluations, reserves for potential losses), Item 1A's customer-creditworthiness risk factor, and Note 10's ATP bankruptcy receivable ($1.4 million at December 31, 2012) \u2014 counterparty/customer credit exposure, not a credit-derivative position of the firm under R-B15.",
+    "features": {
+     "cr.nonuse": "found \u2014 general explicit non-use statement (Off-Balance Sheet Arrangements: no derivative instruments) covers the class",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk' (p. 55) and Note 10 'ATP Bankruptcy'",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, capped call, or held warrant appears anywhere (sweep: warrant 0, swap 0, 'put option' 0, 'call option' 0). Own-share content is issuer-side only, recorded under eq.issuer: employee stock options granted under the 1997/2004 Incentive Plans (1,085,906 outstanding at December 31, 2011, Note 13 \u2014 compensation grants, not eq positions), restricted stock awards, and the Stockholder Rights Plan of November 24, 2008 (Note 11 \u2014 rights to purchase Series A Junior Participating Preferred Stock). No freestanding liability-classified own-share instrument (R-B2 v4), no entered own-share forward (R-B10), and no warrant held on another firm's stock (R-D6 v2). No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; issuer-side content at Note 13 'Stock Options and Awards' and Note 11 'Stockholders' Equity'",
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: warrant 0, convertib 0). Equity-linked content is issuer/compensation side only, recorded under eq.issuer: employee stock options under the 1997 and 2004 Incentive Plans (751,687 outstanding at December 31, 2012, Note 13 \u2014 compensation-plan grants, not eq positions), restricted stock awards and TSR performance units under the 2004 Plan, the Stockholder Rights Plan rights attached to each common share (Note 11), and the June 18, 2012 Board-approved $100 million share repurchase plan under which no shares had been repurchased at the anchor and no forward purchase contract or ASR is stated (Note 16; R-B10 entered-contract test \u2014 an authorized programme with nothing entered is not a position). No freestanding own-share instrument is liability-classified anywhere, so neither R-B2 v2/v3 limb arises. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found \u2014 compensation-plan stock options outstanding under the 1997/2004 Incentive Plans (751,687 at December 31, 2012), restricted stock awards and TSR performance units (Note 13), Stockholder Rights Plan rights (Note 11), and a Board-approved $100M repurchase plan with no shares repurchased and no forward or ASR entered (Note 16); all issuer-side scope, no eq position",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; issuer-side content at Note 13 'Stock Options and Awards', Note 11 'Stockholders' Equity' and Note 16 'Stock Repurchase Plan'",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-use attested twice on a whole read. Item 7A: 'The Company is currently exposed to certain market risks related to interest rate changes on its short-term investments and fluctuations in foreign exchange rates. The Company does not engage in any hedging transactions, forward contracts or currency trading which could mitigate the market risks inherent in such transactions.' MD&A 'Off-Balance Sheet Arrangements': 'The Company has no derivative instruments and no off-balance sheet hedging or financing arrangements, contracts or operations.' FX exposure itself is real (69% of 2011 revenues from foreign sales; GBP/BRL functional currencies; transaction losses of $2.5M in 2011 recorded in SG&A) but is managed by contract-currency matching, not by any FX contract \u2014 no forward, swap, or option position is stated anywhere (sweep: 'currency contract' 0, swap 0, notional 0). Non-use under R-D5; no in-year use is stated, so INACTIVE, not EXITED (R-B5). No dedesignation event stated.",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' and MD&A 'Off-Balance Sheet Arrangements' (Item 7); exposure prose at MD&A 'Currency Risk'",
+    "evidence": "Explicit non-use on a whole read: Item 7A \u2014 'The Company does not engage in any material hedging transactions, forward contracts or currency trading which could mitigate the market risks inherent in such transactions' \u2014 and the general statement in Off-Balance Sheet Arrangements ('The Company has no derivative instruments...'). Currency exposure (GBP, BRL) is managed by natural matching, seeking local-currency contracts in amounts equal to estimated local-currency operating costs (MD&A 'Currency Risk'); the foreign currency transaction losses in SG&A ($3.8M in 2012, $2.5M in 2011, $1.0M gain in 2010) are settlement amounts on trade flows, not contracts, and the accumulated other comprehensive loss is foreign currency translation adjustment only \u2014 non-derivative AOCI under R-D2 v2. Sweep: every 'forward' hit is a forward-looking-statements sense except the Item 7A non-use sentence; swap 0, notional 0. No dedesignation event (never designated).",
+    "features": {
+     "fx.nonuse": "found \u2014 Item 7A express non-engagement in hedging transactions, forward contracts or currency trading, plus the general no-derivative-instruments statement",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (pp. 41-42) and Item 7 'Off-Balance Sheet Arrangements' (p. 40); corroborated by MD&A 'Currency Risk' (p. 38) and Note 2 'Foreign Currency'",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read under the filing's own express non-use statements: Item 7A \u2014 'The Company does not engage in any hedging transactions, forward contracts or currency trading'; MD&A 'Off-Balance Sheet Arrangements' \u2014 'The Company has no derivative instruments and no off-balance sheet hedging or financing arrangements, contracts or operations.' Zero occurrences of 'swap' or 'notional' in the entire filing (sweep counts: swap 0, notional 0). The firm's only debt is a discharged Bank of Scotland term loan (final payment April 2011, Note 6) and $57K of equipment financing \u2014 no interest rate swap, cap, or CCIRS is named or described anywhere, so no R-B1 question arises. AOCI is foreign-currency translation only (statements of equity), carrying no derivative residue (R-D2 v2 not engaged). Non-use under R-D5; no in-year use stated, so INACTIVE, not EXITED (R-B5). No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; express statements at Item 7A and MD&A 'Off-Balance Sheet Arrangements' (Item 7)",
+    "evidence": "Explicit non-use on a whole read: Off-Balance Sheet Arrangements \u2014 'The Company has no derivative instruments and no off-balance sheet hedging or financing arrangements, contracts or operations.' Item 7A's only interest-rate exposure is on short-term investments (funds investing in U.S. Treasury obligations), with no rate contract of any kind stated; the balance sheet carries no debt at December 31, 2012 (Note 6: the Dril-Quip (Europe) Bank of Scotland term facility was paid in full and discharged in April 2011 \u2014 a pre-year loan payoff, not a derivative exit, so no EXITED form arises). Sweep: swap 0, notional 0, collar 0, cross-currency 0; the only 'deriv' hits beyond the non-use statement are 'derived from' revenue senses and ASU 2011-11/2013-01 offsetting boilerplate in Note 3. No dedesignation event stated (no designation language anywhere).",
+    "features": {
+     "ir.nonuse": "found \u2014 general explicit non-use statement (Off-Balance Sheet Arrangements: no derivative instruments and no off-balance sheet hedging arrangements)",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7 'Off-Balance Sheet Arrangements' (p. 40) and Item 7A (p. 41); debt state at Note 6 'Long-Term Debt'",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": 2011,
+  "fiscal_year": "2012",
   "reader": "lane07",
-  "source": "seen-pass1 draw5-t11 packet (lane 13 issuance), claimed via reg.py claim for lane07 before the read; packet primary is Dril-Quip's 10-K for the fiscal year ended December 31, 2011 (accession 0001193125-12-078769), anchor December 31, 2011; primary is the whole document set (no EX-13 in the packet)",
+  "source": "seen-pass1 gap-key cure capture (lane 13 issuance, gapkeys3), packet 1042893_2012 carrying the key year's true report (Form 10-K for the fiscal year ended December 31, 2012, accession 0001193125-13-081240, guard-clean); claimed for lane 07 before the read; document designation year 2012 equals the packet key year, no gap",
   "supersede": true
  }
 ]
