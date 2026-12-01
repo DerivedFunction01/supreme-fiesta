@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001445866-19-000341",
   "cik": "1404804",
-  "fiscal_year": 2018,
-  "source": "Cycle-3 verification pool (manifest scratch/stream/cycle3/issuance-manifest.json, resolved list); audit-claim 1404804 2018 --lane 14 under lane 13's standing word before any read; blind whole read against the stage labels; packet queue/seen-pass1/packets/1404804_2018/packet.txt (4,247 lines), anchor December 31, 2018, the registrant (CIK 1404804).",
   "classes": {
-   "cp": {
+   "ir": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "cr": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "eq": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "Nothing stands at the anchor: the filing's derivative liability was 'a one-time charge reflected on the Form 10-K for the year ended December 31, 2013,' and the November 2017 related-party convertible note's conversion feature carried no recognized derivative liability ('no derivative liability was recognized as of December 31, 2017,' the note not being convertible until maturity) with the note itself at nil at December 31, 2018 after its July 7, 2018 maturity.",
-    "location": "MD&A \u2014 accumulated deficit passage; Notes \u2014 Convertible Notes, Related Party"
+    "evidence": "No interest rate derivative position at the anchor and no in-year rate-contract use. The only derivative analysis in the filing concerns embedded conversion options in the company's own convertible notes: Note 7 (related-party note, issued Nov 7, 2017, converted into shares July 6, 2018) states no derivative liability was recognized as of December 31, 2017 because the note was not convertible until maturity, and Note 8 (June 15, 2018 $100,000 secured convertible note) states the conversion-price floor prevents the embedded conversion option from qualifying for derivative accounting under ASC 815-15 \u2014 non-bifurcated features are non-usage (R-B7), and own-issued embedded features are in any event the eq.issuer carve-out. The balance sheets at December 31, 2018 and 2017 carry no derivative liability, and the only derivative expense / fair-value-of-derivative-liability amount in the filing is a one-time charge stated to have been reflected on the Form 10-K for the year ended December 31, 2013 \u2014 a prior-year event with no read-year carriage on any surface (no-read-year-carriage genus). No swap, cap, floor contract, treasury lock or forward rate commitment is named.",
+    "location": "Notes 7 and 8 to Financial Statements; Balance Sheets (Dec 31, 2018 and 2017); MD&A, Liquidity and Capital Resources"
    },
    "fx": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Looked and absent: no foreign exchange contract, currency swap or FX forward is named anywhere. Foreign content is international sales and a risk factor noting exposure to currency fluctuations on foreign sales \u2014 exposure prose with no instrument or position (R-B5/R-B8).",
+    "location": "Whole document; Item 1A risk factor on foreign-market sales"
    },
-   "ir": {
+   "cp": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity derivative position: the filer is never stated as a party to any futures or commodity contract. The only CFTC/derivatives mentions are regulatory frame \u2014 a risk factor that CFTC regulation of OTC derivatives markets under Dodd-Frank could raise natural gas prices, and Item 10 legal-proceedings boilerplate listing CFTC-regulated roles \u2014 which ground nothing under R-B11. Natural gas is the company's product fuel, not a hedged position.",
+    "location": "Item 1A risk factors; Item 10, Involvement in Certain Legal Proceedings; whole document"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked and absent: no credit default swap, credit-linked instrument or credit-contingent payout anywhere in the document set (R-B15 not engaged). Credit content is distributor creditworthiness and allowance-for-doubtful-accounts prose only.",
+    "location": "Whole document"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "eq.issuer only (R-B2 v4): the company issues options and warrants on its own stock under its 2006/2011/2015/2017 long-term incentive plans \u2014 2,965,556 options and warrants outstanding at December 31, 2018, equity-classified stock compensation under ASC 718 with value credited to additional paid-in capital; the filing states it issued no warrants during 2018 or 2017. No liability-classified freestanding own-share instrument is carried at the anchor (no warrant or derivative liability on the December 31, 2018 balance sheet), and the embedded conversion features in its own convertible notes stay eq.issuer under the R-B7 carve-out. No held warrants (R-D6 v2), no purchased own-share calls, no ASR and no own-share forward contracts.",
+    "location": "Note 11, Stockholders' Equity (Options and Warrants); Note 2(m) EPS; Item 5, Securities Authorized for Issuance Under Equity Compensation Plans; Balance Sheets"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2018,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

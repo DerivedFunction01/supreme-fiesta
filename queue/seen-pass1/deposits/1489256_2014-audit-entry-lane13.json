@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001185185-14-003368",
   "cik": "1489256",
-  "fiscal_year": 2014,
-  "source": "Cycle-3 verification pool (manifest scratch/stream/cycle3/issuance-manifest.json, resolved list); audit-claim 1489256 2014 --lane 14 under lane 13's standing word before any read; blind whole read against the stage labels; packet queue/seen-pass1/packets/1489256_2014/packet.txt (4,096 lines), anchor August 31, 2014, the registrant (CIK 1489256).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity contract of any kind; futures and collar stems return only the Commodity Futures Trading Commission officer/director eligibility boilerplate in Part III, which grounds nothing (R-B11 not engaged \u2014 the filer is never a party to a commodity contract).",
+    "location": "Whole read; Part III Item 10 boilerplate",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem is zero file-wide. Credit content is limited to ordinary receivables/payables and going-concern prose (R-B15 not engaged).",
+    "location": "Whole read; consolidated financial statements and notes",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The filing's own ASC 815-40 evaluation is the specimen, and it lands equity-side: the conversion features are indexed to the Company's common stock and 'did not meet the definition of a liability,' so the features were not bifurcated as derivative liabilities and were recorded as beneficial conversion features in additional paid-in capital (a series from September 2012 through April 2014). An equity-classified conversion feature carries no payload in this register's form \u2014 it is the contrast form to a bifurcated liability.",
-    "location": "Notes \u2014 Convertible Note Payable (ASC 815-40 evaluation)"
+    "evidence": "eq.issuer only (R-B2 v4 / R-B7): the conversion features of the Company's own convertible notes were evaluated under ASC 815-40 and the Company determined the underlying common stock is indexed to its own stock, that the conversion feature 'did not meet the definition of a liability and therefore did not bifurcate the conversion feature and account for it as a separate derivative liability' \u2014 a non-bifurcated own-issued embedded feature is non-usage and stays eq.issuer (beneficial conversion features were recorded in APIC instead). Remaining own-share content is the 2011 Equity Incentive Plan (options/warrants issuable under the plan) and EPS dilution prose; no freestanding liability-classified own-share instrument, no held warrants, no ASR or own-share forward.",
+    "location": "Note 10 Convertible Notes Payable (ASC 815-40 evaluation); Item 5 Securities Authorized for Issuance Under Equity Compensation Plans; Note 2 Loss Per Share",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No foreign currency instrument, exposure, or contract is stated anywhere in the filing; cross-currency stem is zero and no forward exchange contract is named. The filer is a domestic online/mobile games company with no FX hedging programme or position in any presented year.",
+    "location": "Whole read; Item 7A 'Not applicable'",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest rate derivative anywhere in the filing: swap and notional stems are zero file-wide and Item 7A (Quantitative and Qualitative Disclosures About Market Risk) is 'Not applicable.' The Company's debt is fixed-rate convertible notes payable (7%-15%) and non-interest-bearing advances; the notes' conversion features are own-equity features, not rate contracts. No forward rate commitment, treasury lock, or forward-starting advance is named.",
+    "location": "Item 7A; Note 10 Convertible Notes Payable; whole-read stem sweep",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2014,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

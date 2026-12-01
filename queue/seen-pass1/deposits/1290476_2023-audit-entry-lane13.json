@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001544784-24-000003",
   "cik": "1290476",
-  "fiscal_year": 2023,
-  "source": "Cycle-3 verification pool (manifest scratch/stream/cycle3/issuance-manifest.json, resolved list); audit-claim 1290476 2023 --lane 14 under lane 13's standing word before any read; blind whole read against the stage labels; packet queue/seen-pass1/packets/1290476_2023/packet.txt (23,123 lines), anchor December 31, 2023, the registrant (CIK 1290476, bank holding company).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity contract; futures stem's single hit is a market-risk factor enumeration ('fluctuations in interest rates, equity and futures prices') in risk-factor prose \u2014 the filer is not stated as a party to any futures or commodity contract (R-B11). Collar stem zero; crypto/bitcoin stems zero.",
+    "location": "Whole read; market-risk risk factor passage",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem zero. Standby letters of credit (approximately $1,202,000 at December 31, 2023) are ordinary credit support issued for customers, not a credit-contingent derivative position (R-B15 not engaged); remaining credit content is allowance-for-credit-losses and lending prose.",
+    "location": "Whole read; Note 1 standby letters of credit passage",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "eq.issuer only (R-B2 v4): the EPS note states outstanding options and warrants to purchase common stock were none at December 31, 2023 and 2022; remaining equity content is the Company's own stock compensation / performance share plans and directors' deferred-fee (rabbi trust) arrangements over its own shares. No held warrants (R-D6 v2 not engaged), no ASR or own-share forward (R-B10 not engaged).",
+    "location": "Whole read; EPS note (outstanding options and warrants passage); Note 10 stock compensation references",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No currency instrument or exposure anywhere in the whole read; every 'foreign' hit is AML-law or income-tax-disaggregation prose. Domestic bank holding company only.",
+    "location": "Whole read; stem sweep",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "Interest rate lock commitments and forward sales commitments stand at the anchor in the Mortgage Company's book: IRLCs on loans to be sold in the secondary market 'are considered to be derivatives,' their fair value 'reported in \"Other Assets\" in the Consolidated Balance Sheet at December 31, 2023, and totaled $271,000, with a notional amount of $7.5 million and total positions of 27' ($142,000 / $9.9 million / 31 at December 31, 2022); the forward sales commitments' fair value is reported in Other Liabilities at $506,000 with a notional amount of $12.3 million and 47 positions. A live, quantified IRLC book at the year end.",
-    "location": "Notes \u2014 Mortgage Banking and Derivatives (Interest Rate Lock Commitments and Forward Sales Commitments)"
+    "evidence": "Anchor-dated derivative positions at December 31, 2023 in the Mortgage Banking and Derivatives note: (1) interest rate lock commitments (IRLCs), expressly 'considered to be derivatives', carried as a derivative asset in Other Assets at fair value $271,000, notional $7.5 million, 27 positions; (2) forward sales commitments related to IRLCs and loans held for sale, carried in Other Liabilities at fair value $506,000, notional $12.3 million, 47 positions, with each IRLC and all LHFS subject to a forward sales commitment at the anchor. The forward sales commitments ground ir under the forward-sale-commitment genus (anchor-dated outstanding forward loan-sale commitments; the filing's fair-value carriage confirms the position), and the IRLCs ground it independently as stated derivative positions at the anchor (R-D1). No hedge designation or discontinuance language \u2014 the instruments are freestanding derivatives at fair value through mortgage banking income, so the flag is false (R-B6). AOCI is AFS-securities unrealized losses and SERP only, not derivative AOCI (R-D2 v2). FHLB advances are plain borrowings; no forward-starting advance, so the treasury-lock genus does not arise.",
+    "location": "Note 1, 'Mortgage Banking and Derivatives \u2014 Interest Rate Lock Commitments and Forward Sales Commitments'; fair value note (Derivative asset \u2013 IRLCs, Level 2)",
+    "state": "ACTIVE_YE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2023,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

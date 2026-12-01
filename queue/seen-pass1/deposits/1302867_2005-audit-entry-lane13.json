@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000902561-05-000406",
+  "cik": "1302867",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity instrument anywhere; futures and collar stems zero file-wide; the Trust's property is residential mortgage loans only (R-B11 not engaged).",
+    "location": "Item 2 Properties; whole-read stem sweep (futures = 0, collar = 0)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem zero file-wide; mortgage-loan delinquency and loss experience is the Trust's asset credit risk, not a credit-contingent derivative position (R-B15 not engaged).",
+    "location": "Whole-read stem sweep (credit default = 0 hits); Item 7A",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity derivative and no own-share instrument: warrant stem zero file-wide; the registrant is a securitisation trust manager reporting for the Trust, whose only securities are the Class A1 Mortgage Backed Floating Rate Notes; no held warrants, no own-share forward or ASR (R-B2/R-B10 not engaged).",
+    "location": "Whole-read stem sweep (warrant = 0 hits); Item 1 Business; Item 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "A Currency Swap is in place for the Trust at the anchor: under a swap agreement the Issuer Trustee is required to pay a portion of the Collections (Australian dollars received on the mortgage loans) to the Currency Swap Provider, which in turn pays U.S. dollars to the holders of the Notes. The arrangement is the Trust's standing structural hedge, operative on the quarterly payment dates through the fiscal year ended September 30, 2005 (November 2004, February 2005, May 2005, August 2005) with the Notes still outstanding at year-end and no termination stated. The filing names it only a 'Currency Swap' and describes no interest exchange (no rate or benchmark stated for the swapped leg), so under R-B1 v3 it grounds fx only and carries no ccirs field. No designation or discontinuance language appears, so the flag is false.",
+    "location": "Item 7A, Currency Exchange Control Risk and Currency Exchange Risk",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate derivative: swap stem's 12 hits are all the Currency Swap; the Notes are floating rate host debt of the Trust. The Currency Swap is named only a currency swap and the filing describes no interest exchange and states no rate or benchmark for a swapped leg, so it does not double-ground ir under R-B1 v3.",
+    "location": "Item 7A; whole-read stem sweep (swap = 12 hits, all Currency Swap)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2005,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
+]
