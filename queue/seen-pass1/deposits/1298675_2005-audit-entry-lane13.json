@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (stem sweep: commodity 0, futures 0, forward-contract 0). The market-risk disclosure (Item 7A) and Note 11's risk taxonomy cover interest rate risk, tenant credit risk and property market risk only; the hurricane insurance recovery (Note 16) is an insurance receivable, not a commodity contract or NPNS election. No commodity instrument is stated anywhere.",
-    "location": "Whole document read (10-K body + financial statements and Notes 1-18 + Schedule III) plus stem sweep",
+    "evidence": "Silent; no commodity position of any kind (futures and collar stems zero hits).",
+    "location": "whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'total return' 0). The only credit-risk text is Note 11's business-risk taxonomy \u2014 'Credit risk is the risk of inability or unwillingness of tenants to make required rent and other payments' \u2014 which is tenant rent risk, not a credit-derivative position; all other 'credit' hits are credit-facility / line-of-credit senses.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 11 'Risk Management and Use of Financial Instruments' (p. F-28)",
+    "evidence": "No credit derivative or credit-contingent payout; Note 11's 'credit risk' discussion concerns tenant rent-payment risk only (credit default stem zero hits).",
+    "location": "Note 11; whole filing",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No entered equity contract of any kind on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere. The equity surface is issuer-side only and is recorded here as the eq.issuer payload: share options granted by the firm under its 2004 Equity Incentive Plan \u2014 899,000 options outstanding at December 31, 2005 at a $16.00 weighted-average exercise price (950,000 granted at the October 2004 IPO, none granted in 2005, 39,500 canceled in 2005) \u2014 plus restricted/deferred share units and operating partnership units redeemable at the Company's option for common shares on a one-for-one basis. The Item 12 table's 'warrants and rights' column is the standard caption; no warrants are outstanding. The Rising Tide Development options are purchase options over self-storage facilities (real estate), not equity-underlying contracts. Issuer instruments do not price the eq row's state, which prices contracts only.",
-    "location": "Note 12 'Share-Based Compensation Plans' (pp. F-28 to F-31); Item 12 equity compensation plan table; Note 6 'Minority Interests' (p. F-21); Item 2 'Option Facilities'",
+    "evidence": "Issuer-side only: options under the 2004 Equity Incentive Plan (899,000 outstanding at December 31, 2005, Note 12) and restricted/deferred share units rest under eq.issuer (R-B2). The Item 12 'options, warrants and rights' table header carries no warrants issued, and no warrants/options on other firms' shares are held (R-D6 not engaged). The Rising Tide facility purchase options are real-estate purchase options, not equity derivatives.",
+    "location": "Note 12; Note 13; Item 12 equity-compensation table header",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currency' or 'foreign' in the entire packet (stem sweep: currency 0, foreign 0, forward-contract 0). All operations are domestic \u2014 'All our operations are within the United States' (Item 7) \u2014 and no FX forward, swap, option, or foreign-currency exposure is stated anywhere; Note 2's derivative policy confines the firm's derivative use to interest rate risks and Note 11 names no currency instrument.",
-    "location": "Whole document read plus stem sweep",
+    "evidence": "Silent; no currency contract, foreign-currency exposure or cross-currency instrument anywhere in the filing (cross-currency stem zero hits).",
+    "location": "whole filing",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate derivative was held at the anchor or entered during FY2005, and none closed during FY2005. Note 11: 'Interest rate swaps are used to reduce the portion of total debt that is subject to variable interest rates... As of December 31, 2005, the Company had not entered into any contracts of this nature. The Predecessor had an interest rate swap that was undesignated during 2004 and 2003 and did not qualify for hedge accounting treatment; therefore, the swap was recorded at fair value... The swap matured on August 16, 2004.' Note 2: 'Our use of derivative instruments has been limited to cash flow hedges, of certain interest rate risks. At December 31, 2005 and 2004, the Company had no outstanding derivative contracts.' Item 7A: 'As of December 31, 2005, the Company had no variable rate debt outstanding. The Company does not currently use derivative financial instruments to reduce its exposure to changes in interest rates.' The sole historical swap matured in FY2004, before the fiscal year under review, so no in-year closure grounds EXITED. The Predecessor swap was undesignated from inception and never qualified for hedge accounting \u2014 never-designated, not a dedesignation event, so the dedesignated flag is false.",
-    "location": "Note 11 'Risk Management and Use of Financial Instruments' (p. F-28); Note 2 'Derivative Financial Instruments' policy (p. F-13); Item 7A (p. 58)",
+    "evidence": "Express non-use at the anchor (R-D5): Item 7A states 'As of December 31, 2005, the Company had no variable rate debt outstanding. The Company does not currently use derivative financial instruments to reduce its exposure to changes in interest rates'; Note 1 states 'At December 31, 2005 and 2004, the Company had no outstanding derivative contracts'; Note 11 states 'As of December 31, 2005, the Company had not entered into any contracts of this nature.' The only swap in the document set is the Predecessor's, which was undesignated during 2004 and 2003 and matured on August 16, 2004 \u2014 before FY2005 began and before the Company commenced operations (October 21, 2004 IPO) \u2014 so it is prior-period use only: INACTIVE, not EXITED (R-B5). It was never designated, so it is not dedesignated (R-B6); flag false. The consolidated balance sheet carries no derivative line and no accumulated-OCI component, so no AOCI residue question arises.",
+    "location": "Item 7A; Note 1 (Derivative Financial Instruments policy); Note 11 (Risk Management and Use of Financial Instruments)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2005",
-  "reader": "lane07",
-  "source": "seen-pass1 staffing-surge round 3 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2005,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

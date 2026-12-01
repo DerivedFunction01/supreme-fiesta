@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001193125-13-156787",
   "cik": "1324759",
-  "fiscal_year": 2012,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1324759 2012 --lane 14 before any read; packet queue/seen-pass1/packets/1324759_2012/packet.txt (5,922 lines), anchor December 31, 2012, the registrant (CIK 1324759).",
   "classes": {
-   "cp": {
+   "ir": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "cr": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "eq": {
-    "state": "ACTIVE_YE",
-    "dedesignated": false,
-    "evidence": "Derivative instruments stand at the anchor at approximately $3.2 million in aggregate ('The recorded value of all derivatives at December 31, 2012 totaled approximately $3.2 million. We did not carry any derivative financial instruments at December 31, 2011'), comprising embedded features and freestanding derivatives related primarily to the convertible notes, with 'the derivatives and related warrants' recorded at fair value at inception and at each subsequent balance sheet date through earnings. The freestanding warrants carried at fair value as liabilities ground the eq row under R-B2 v3; the embedded conversion features and registration-rights liquidated damages clauses ride as the eq.issuer payload under R-B7.",
-    "location": "Derivative Financial Instruments note (Results of Operations preamble and notes)",
-    "features": {
-     "eq.issuer": "Embedded derivatives in the Company's convertible notes \u2014 their conversion features and the liquidated damages clauses in the registration rights agreement \u2014 bifurcated and carried within the approximately $3.2 million aggregate derivative value at December 31, 2012 (Black-Scholes). Embedded features in own-issued instruments: issuer payload under R-B7, priced alongside the freestanding warrant liabilities that ground the eq state."
-    }
+    "evidence": "No interest rate derivative anywhere in the filing. The sole 'swap' occurrence is the Municipal Swap Index used as a benchmark to estimate interest payments on variable-rate IRB debt in the contractual-obligations footnote, and the Horizon venture loan's LIBOR-plus pricing formula is a debt term, not a contract. Item 7A is 'Not applicable' and no hedge accounting is mentioned (zero hedg- hits).",
+    "location": "Item 7A; MD&A Contractual Obligations footnote (1)"
    },
    "fx": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No foreign currency contract of any kind is stated. The company has foreign subsidiaries (Italy, Germany, Luxembourg) but the only currency effect is translation: accumulated other comprehensive income of $88K at December 31, 2012 is solely foreign currency translation gain, which is not derivative evidence. No FX position at the anchor and none in-year.",
+    "location": "Consolidated Balance Sheets; Note 2 (Comprehensive Income)"
    },
-   "ir": {
+   "cp": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity derivative position is stated anywhere. The only 'futures' occurrence is the name of the Commodity Futures Trading Commission in Part III boilerplate disclosure text (the regulatory frame, not the filer as a party). Feedstock procurement is physical purchasing with no futures, forwards, or swaps stated.",
+    "location": "Part III disclosure text; whole read and stem sweep"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout instrument appears anywhere in the filing (zero credit-default hits). References to European sovereign default in Risk Factors are macroeconomic prose about operating conditions, not a position.",
+    "location": "Item 1A Risk Factors; whole read and stem sweep"
+   },
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Boundary applied - R-B2 classification split for freestanding own-share instruments: the freestanding JMJ warrants are liability-classified derivatives, carried in the balance-sheet Derivative Liability of $3,189K at December 31, 2012 (the JMJ warrants at $615,300 fair value at the anchor) and remeasured at each reporting date through earnings (FY2012 loss on derivative liability $1,800K); their down-round reset provision triggered in Q4 2012, leaving 30,769,231 warrants at a $0.013 exercise price outstanding at December 31, 2012. A liability-classified freestanding issued warrant grounds eq ACTIVE_YE. The embedded conversion features in the JMJ, Magna and Hanover notes and the Series A Preferred embedded derivative liability are embedded features in own-issued instruments and stay eq.issuer under the R-B7 carve-out; all other issued warrants (2011 offerings, Horizon loan warrants) carry no liability classification and likewise rest under eq.issuer. Nothing was ever designated as a hedge, so no dedesignation event exists.",
+    "location": "Note 4 (Short-Term Convertible Notes - JMJ); Note 9 Common Stock Warrants; Consolidated Balance Sheets"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2012,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

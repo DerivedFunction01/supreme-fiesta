@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). The registrant is a residential mortgage loan trust; its assets are mortgage loans and its only derivative instruments named anywhere in the document set are the interest rate caps in the Item 15 exhibit index. No commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body + EX-31/33/34/35 exhibits) plus stem sweep",
+    "evidence": "Whole read and stem sweep found no commodity instrument of any kind: futures and collar stems return zero hits, and the pool assets are residential mortgage loans only.",
+    "location": "Whole document (stem sweep)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'credit swap' 0). The primary answers Item 1114(b)(2) and 1115(b) of Regulation AB (Significant Enhancement Provider Financial Information) 'None'. The packet's only two 'deriv' hits are the phrase 'Item 1115 of Regulation AB (derivative transactions)' inside Countrywide's EX-33(c) assessment and KPMG's EX-34(c) attestation, where criterion 1122(d)(4)(xv) is excluded at platform level \u2014 servicer-criteria text, not a position of this trust. Structural credit enhancement of the certificates is not a credit-derivative contract.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 1114(b)(2)/1115(b) 'None' in the primary's Regulation AB items and the (d)(4)(xv) exclusions in EX-33(c)/EX-34(c)",
+    "evidence": "Whole read and stem sweep found no credit derivative or credit-contingent payout instrument: the credit default stem returns zero hits. Credit enhancement content in the filing is structural (subordination and the Item 1114(b)(2)/1115(b) significant enhancement provider financial information item, answered 'None'), not a credit derivative position of the trust.",
+    "location": "Whole document; Additional Disclosure Items, Item 1114(b)(2) and 1115(b) (answered None)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: option 0, convertib 0; the 6 'warrant' hits are all 'Seller's Warranties and Servicing Agreement' titles in the exhibit index \u2014 seller's warranties, not warrant instruments). The registrant is a mortgage loan trust with no common equity (Item 5 'Not applicable'). The Trust Agreement for Exchangeable Certificates in the exhibit index concerns the trust's own issued certificate classes, exchangeable among themselves \u2014 the trust's own issued debt securities, not an entered equity contract, and no issued warrant or conversion feature is stated, so nothing records under eq.issuer either.",
-    "location": "Whole document read (10-K body + EX-31/33/34/35 exhibits) plus stem sweep",
+    "evidence": "Whole read and stem sweep found no equity derivative: the only warrant stem hits are the 'Seller's Warranties and Servicing Agreement' transaction documents (representations and warranties, not warrants on shares), and the trust's certificates are its issued securities, not equity derivative positions.",
+    "location": "Whole document (stem sweep: warrant hits are Seller's Warranties agreements in the Item 15 exhibit index)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currenc' in the entire packet (sweep count 0). The trust's assets are U.S. residential mortgage loans and its certificates are U.S. dollar instruments; the only derivative instruments named in the document set are single-currency interest rate caps (Item 15 exhibit index), so no cross-currency form and no R-B1 double-grounding arises. No FX contract of any kind stated.",
-    "location": "Whole document read (10-K body + EX-31/33/34/35 exhibits) plus stem sweep",
+    "evidence": "Whole read and stem sweep found no foreign-currency instrument of any kind: swap, cross-currency, and forward stems return zero hits in the document set, and the trust's only derivative instruments are its interest rate cap agreements.",
+    "location": "Whole document (stem sweep)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Interest rate cap held for the trust at the anchor, stated in the primary's own Item 15 exhibit index (repeated in the Exhibit Index): 'Interest Rate Cap Agreement, dated as of August 25, 2006, by and between Bear Stearns Financial Products, Inc., and Goldman Sachs Capital Markets, L.P.' and, of the same date, a 'Novation Agreement, dated as of August 25, 2006, among Bear Stearns Financial Products Inc., Goldman Sachs Capital Markets, L.P. and Wells Fargo Bank, N.A., not in its individual capacity but solely as securities administrator' \u2014 the cap was entered at this transaction's closing (the deal closed August 25, 2006, per the EX-33(b) platform appendix) and novated the same day to the securities administrator acting for the trust, so the trust holds the cap from closing. FY2006 is the trust's first fiscal period and no termination, settlement, expiry, or maturity of the cap is stated anywhere in the document set; the transaction remained live through the December 31, 2006 anchor (the 10-K's compliance exhibits cover the period through that date). The second listed cap \u2014 'Interest Rate Cap Agreement, dated as of August 14, 2006, by and between Goldman Sachs Capital Markets, L.P., and Goldman Sachs Mortgage Company, L.P.' \u2014 runs between two sponsor affiliates and is not novated to the trust on this record, so under R-B13 it does not ground this registrant's row; the row rests on the novated cap alone. Named limit: both agreements are incorporated by reference from the September 8, 2006 Form 8-K (Exhibits 99.23-99.25) and their text (notional, stated term) is not carried in the packet; the grounding rests on the filing's own index entries and the novation, with no closure stated. No designation or dedesignation language exists in the filing.",
-    "location": "Primary 10-K, Item 15(a) exhibit list and Exhibit Index (Interest Rate Cap Agreements and Novation Agreement entries)",
+    "evidence": "The issuing entity's transaction agreements include two Interest Rate Cap Agreements dated August 14, 2006 (Goldman Sachs Capital Markets, L.P. / Goldman Sachs Mortgage Company, L.P.) and August 25, 2006 (Bear Stearns Financial Products, Inc. / Goldman Sachs Capital Markets, L.P.), filed as Exhibits 99.25 and 99.23 to the trust's closing Form 8-K and incorporated by reference in this Form 10-K's exhibit index. The August 25, 2006 Novation Agreement (Exhibit 99.24) among Bear Stearns Financial Products, Goldman Sachs Capital Markets, L.P. and Wells Fargo Bank, N.A., not in its individual capacity but solely as securities administrator under the Master Servicing and Trust Agreement, transfers the Bear Stearns cap into the trust structure, so the caps are derivative positions of the registrant trust itself. The caps were entered at the August 2006 closing and no termination, expiry, or settlement before the December 31, 2006 anchor is stated anywhere in the document set, so they are held at year-end (R-A1/R-D1); the Item 1122(d)(4)(xv) servicing-criteria scope language, carved out 'only as it relates to Item 1115 of Regulation AB (derivative transactions)', corroborates that the transaction agreements carry derivative transactions. No designation or dedesignation language appears, so the flag is false. Grounding form: exhibit-index cap agreements plus the Reg AB derivative frame (the WMALT specimen shape), not a body fair-value table, of which this shell filing has none.",
+    "location": "Part IV, Item 15 Exhibits (exhibit index: Ex. 99.23, 99.24, 99.25 to Form 8-K filed September 8, 2006); Exhibit 33 servicer assessment scope (Item 1122(d)(4)(xv) / Item 1115)",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2006",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 4 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2006,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

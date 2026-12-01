@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001096906-12-001759",
   "cik": "1374845",
-  "fiscal_year": 2012,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1374845 2012 --lane 14 before any read; packet queue/seen-pass1/packets/1374845_2012/packet.txt (4,709 lines), anchor March 31, 2012, the registrant (CIK 1374845).",
   "classes": {
-   "cp": {
+   "ir": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The MD&A off-balance-sheet section states 'Derivative liability \u2013 Not applicable' and the registrant has not entered into any arrangement carrying an obligation under a contract that would be accounted for as a derivative instrument; no derivative contract of any class is named anywhere in the filing (whole-filing census).",
-    "location": "MD&A \u2014 off-balance sheet arrangements, items (a)(4) and (a)(6)"
-   },
-   "cr": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "eq": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Item 7A repeats the express statement that the Company does not presently or otherwise engage in market risk sensitive instruments; MD&A carries '(a)(4) Derivative liability - Not applicable'; no swap, cap, floor or other rate contract appears anywhere in the whole read (swap/notional/collar/cross-currency stems zero); remaining debt is related-party demand advances at 5% (Note 10), plain debt.",
+    "location": "Item 7A; MD&A (a)(4); Note 10"
    },
    "fx": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Item 7A express non-use statement; functional currency is CAD and AOCI carries only foreign currency translation ($674,021), not derivative AOCI (R-D2 v2); no currency forward, swap or option stated anywhere in the filing.",
+    "location": "Item 7A; Note 1 (Foreign Currency Translation / Functional Currency); Consolidated Balance Sheets"
    },
-   "ir": {
+   "cp": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No production, no revenue, and no commodity contract, hedge or NPNS election stated anywhere; the only 'futures'/'floor' hits are CFTC-frame boilerplate in Item 10 (futures commission merchant, floor broker), not the filer as a party (R-B11); Item 7A express non-use statement. The put/call escrow arrangement in the May 31, 2012 CEC North Star letter of intent (Notes 5 and 12) postdates the March 31, 2012 anchor and concerns escrowed lease titles in a share transaction, not a commodity position at the anchor.",
+    "location": "Item 7A; Item 10; Notes 5 and 12 (subsequent event)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout content anywhere in the whole read (credit default stem zero); off-balance-sheet section states no guarantee, credit-support or derivative-accounted arrangement has been entered into.",
+    "location": "MD&A (a)(6) Off-balance sheet arrangements; whole read"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer instruments only, resting under eq.issuer (R-B2): 7,033,643 of the Company's own warrants outstanding at the March 31, 2012 anchor (Note 8) - the 5,833,643 at $0.30 issued in the March 2011 debt settlement plus 1,200,000 at $0.25 granted in FY2012 alongside a common stock sale - all recorded in equity (the FY2011 grant's $1,486,931 fair value sits in additional paid-in capital), with no warrant or derivative liability on the balance sheet and MD&A '(a)(4) Derivative liability - Not applicable', so the R-B2 v2 classification split does not ground an eq position. The 10.46% cost-method stake in 1132559 Alberta Ltd (Notes 3, 4 and 10) carries no investee derivative content and no investee derivative value changes in these statements (investee boundary not engaged). No options outstanding; no warrants or options held on other firms' shares (R-D6 not engaged).",
+    "location": "Note 8 - Options and Warrants; Notes 3, 4, 10; Consolidated Balance Sheets"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2012,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001062993-10-001698",
   "cik": "1320338",
-  "fiscal_year": 2010,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1320338 2010 --lane 14 before any read; packet queue/seen-pass1/packets/1320338_2010/packet.txt (6,029 lines), anchor December 31, 2010, the registrant (CIK 1320338).",
   "classes": {
-   "cp": {
+   "ir": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "cr": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "eq": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No equity-derivative contract the firm enters stands as an eq position, and no freestanding warrant liability is stated. The balance sheet's derivative liability ($233,008 at December 31, 2010; $177,374 at December 31, 2009) arises from the variable-price conversion features embedded in the Company's own convertible promissory notes and debentures (conversion at 30%-75% of recent market prices) \u2014 embedded features in own-issued instruments under R-B7, carried as the eq.issuer payload.",
-    "location": "Consolidated balance sheet (derivative liability line); business / subsequent events passages describing the convertible instruments",
-    "features": {
-     "eq.issuer": "Embedded variable-price conversion features in the Company's convertible promissory note and 8% convertible debentures (conversion prices set at discounts of 25%-70% to the lowest closing bid / VWAP over the five trading days preceding conversion, with a 110% cash redemption right on dishonored conversions), bifurcated and carried as a derivative liability of $233,008 at December 31, 2010. Embedded features in own-issued convertible debt: issuer payload under R-B7, eq state unset."
-    }
+    "evidence": "No interest rate instrument anywhere in the filing; the convertible notes and debentures bear stated fixed rates (10%, 8%) as plain debt terms, and no swap, cap, floor or rate contract appears on the whole read or sweep.",
+    "location": "Whole read and stem sweep; Note 5 - Notes Payable"
    },
    "fx": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Express non-use decides under R-D5: Note 2 (Concentration of Credit Risk) states 'The Company has no significant off-balance-sheet concentrations of credit risk such as foreign exchange contracts, options contracts or other foreign hedging arrangements.' Colombian-peso property obligations are translated only; accumulated other comprehensive loss is foreign currency translation, with no hedge content.",
+    "location": "Note 2 - Significant Accounting Policies (Concentration of Credit Risk); Balance Sheet"
    },
-   "ir": {
+   "cp": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity derivative of any kind; the Golondrina and El Colmillo arrangements are option/purchase agreements over mineral concessions, capitalized as mineral properties - real-asset acquisition contracts, not commodity positions. The 'futures'/'floor' sweep hits are Commodity Futures Trading Commission boilerplate in a director disclosure and 'drill floor', not filer positions (R-B11 frame).",
+    "location": "Whole read and stem sweep; Note 3 - Acquisition of Mineral Rights"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout of any kind; zero credit-default content, and the concentration-of-credit-risk policy affirmatively negates off-balance-sheet contract concentrations.",
+    "location": "Whole read and stem sweep; Note 2"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "The balance sheet carries a derivative liability of $233,008 at January 31, 2010 ($177,374 at January 31, 2009) with FY2010 derivative expense of $133,008. Its only source in the filing is the embedded conversion features of the Company's own convertible instruments, every one convertible into its own common shares at variable discount-to-market prices: the Outboard note at 30% of the lowest closing bid over five trading days, the April 2008 $125,000 note at 50% of average VWAP, the Tuxedo/Galleon debentures at 50%/75% of the lowest closing bids, and the December 2009 Lama note at the lesser of $0.06 or 60% of closing bid (Item 1; Note 5). Boundary applied - R-B7 own-issued carve-out: embedded features in own-issued instruments stay eq.issuer and are not classed by underlying, and R-B2's liability-classified freestanding split does not attach because the features are embedded, not freestanding; eq therefore rests INACTIVE on the eq.issuer basis stated here. The 2006 private-placement note's non-detachable warrant was retired by share issuance before January 31, 2009 and is not at the anchor; no warrants or options on other firms' shares are held (R-D6 not engaged).",
+    "location": "Balance Sheet (Derivative liability); Statements of Operations (Derivative expense); Note 5 - Notes Payable; Item 1"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2010,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
