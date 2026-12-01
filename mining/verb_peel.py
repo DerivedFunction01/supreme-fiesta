@@ -135,9 +135,13 @@ def main():
             stock[cls].setdefault(
                 tuple(p["phrase"].split()), "long-phrase")
     for ph in GEMINI_IR:
+        # literal surface forms (cure, 2026-11-30): no
+        # inflection on verb phrases — tense is content
+        # (past tense = fact; infinitive = policy), and
+        # collapsing it manufactures negated/hypothetical
+        # matches the audit then finds.
         stock["ir"].setdefault(
-            tuple(km.inflect_light(t) for t in km.tokenize(ph)),
-            "gemini-ladder")
+            tuple(km.tokenize(ph)), "gemini-ladder")
 
     out = {"instrument": "verb-peel pass 1",
            "classes": {}}

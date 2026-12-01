@@ -50,9 +50,12 @@ SETS = {
             "option", "options", "contract", "contracts",
             "future", "futures", "derivative",
             "derivatives"}),
-    # derived in the package's shape (see header)
+    # derived in the package's shape (see header);
+    # bare "power" excluded per the package's own token
+    # hygiene (voting/buying power bleed) — cure
+    # 2026-11-30
     "cp": ({"commodity", "commodities", "energy", "oil",
-            "gas", "power"},
+            "gas"},
            {"swap", "swaps", "forward", "forwards",
             "option", "options", "contract", "contracts",
             "future", "futures", "derivative",
@@ -87,14 +90,15 @@ def has_near(toks, a_set, b_set, w):
 
 
 def has_triple_near(toks, pfx, inst, slot, w1, w2, w3):
-    pp = [i for i, t in enumerate(toks) if t in pfx]
-    pi = [i for i, t in enumerate(toks) if t in inst]
-    ps = [i for i, t in enumerate(toks) if t in slot]
-    for i in pi:
-        if any(abs(p - i) <= w1 for p in pp) and \
-                any(abs(s - i) <= w2 for s in ps):
-            return True
-    return False
+    # the package's form (audit_anchor_bleed.py): the
+    # 3-way pairwise conjunction — (pfx NEAR w1 inst)
+    # AND (inst NEAR w2 slot) AND (pfx NEAR w3 slot).
+    # The same-inst span form is the package's separate
+    # has_span_coloc and is not this function (cure
+    # 2026-11-30).
+    return (has_near(toks, pfx, inst, w1)
+            and has_near(toks, inst, slot, w2)
+            and has_near(toks, pfx, slot, w3))
 
 
 def anchors(tl, tk, PFX, INST):
