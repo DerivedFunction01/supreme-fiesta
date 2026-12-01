@@ -154,13 +154,19 @@ def cmd_claim(args):
 
 
 def cmd_audit_claim(args):
-    """Claim a REGISTERED filing for a blind audit read.
+    """Claim a REGISTERED filing for a blind completion read.
 
     The residue claim verb refuses registered filings by construction,
-    and check discloses register states — both wrong for the audit
+    and check discloses register states — both wrong for the completion
     rotation, whose readers must not see a filing's row before reading
     it. This verb records the assignment and prints nothing but the
-    claim line: no states, in either direction."""
+    claim line: no states, in either direction.
+
+    Scope (owner order 2026-12-01 — no multiple readers read the same
+    filing): an audit-claim issues only a COMPLETION — a key whose
+    standing heads are not all decided, i.e. at least one class stands
+    UNRESOLVED or unentered because its document set was incomplete.
+    A fully decided key refuses here, mechanically, whoever asks."""
     lane = args[args.index("--lane") + 1]
     cik, fy = args[0], int(args[1])
     con = connect()
@@ -171,6 +177,13 @@ def cmd_audit_claim(args):
         sys.exit(1)
     if claim:
         print(f"REFUSED: {cik} FY{fy} is already claimed by lane {claim[0]}")
+        sys.exit(1)
+    decided = {"ACTIVE_YE", "INACTIVE", "EXITED_YE"}
+    states = dict(reg)
+    if len(states) == len(CLASSES) and all(s in decided for s in states.values()):
+        print(f"REFUSED: {cik} FY{fy} is fully decided — duplicate reads "
+              f"are closed (owner order 2026-12-01); audit-claims serve "
+              f"completions of UNRESOLVED keys only")
         sys.exit(1)
     con.execute(
         "INSERT INTO claims (cik, fiscal_year, lane, kind) VALUES (?, ?, ?, 'audit')",
