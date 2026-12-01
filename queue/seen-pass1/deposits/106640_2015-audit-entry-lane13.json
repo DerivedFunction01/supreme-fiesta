@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000106640-16-000068",
+  "cik": "106640",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Permission language only: 'We may enter into interest rate swap agreements...' and 'We may enter into treasury rate lock agreements...'; the filing states 'At December 31, 2015 and 2014 there were no outstanding swap agreements' and the Dec 31, 2015 outstanding-contracts table has no interest-rate row. The only IR trace is AOCI residue: interest rate derivatives $0 recognized in OCI in 2015 with $(1)M reclassified into income in each of 2015 and 2014 \u2014 the R-D2 v2 residue signature (nonzero reclassification, zero current-period OCI recognition, no anchor FV row) = INACTIVE, not an exit; no in-year IR position, termination, or treasury lock stated (treasury-lock genus not engaged).",
+    "location": "Notes to Consolidated Financial Statements, derivative instruments note (pp. 55-56); Item 7A market risk"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Year-end-dated table of outstanding derivative contracts at December 31, 2015: foreign exchange forwards/options notional $886M designated as cash flow hedges (hedge assets $31M, liabilities $8M) plus $2,886M not designated (assets $22M, liabilities $21M) \u2014 positions held at the anchor (R-D1). Currency swaps appear only in programme prose and the filing states no swap agreements were outstanding at the anchor, so no CCIRS is outstanding and no ccirs field arises (R-B1 v3 not engaged). Undesignated contracts are never-designated, not dedesignated (R-B6).",
+    "location": "Notes to Consolidated Financial Statements, derivative instruments note (pp. 55-56)"
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Commodity swaps/options outstanding at December 31, 2015 in the same year-end table: $322M notional designated as cash flow hedges (assets $1M, liabilities $66M) plus $7M notional not designated (liability $1M); the filer enters commodity derivative contracts as a party to hedge forecasted purchases of materials (R-B11 stance).",
+    "location": "Notes to Consolidated Financial Statements, derivative instruments note (pp. 55-56); Item 7A Commodity Price Risk"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout instrument anywhere in the whole read; 'credit default' stem zero; the only credit content is monitoring of derivative counterparty banks' credit ratings \u2014 counterparty risk prose, not a credit derivative (R-B15 not engaged).",
+    "location": "Whole read / stem sweep (deriv-, credit default)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity derivative contracts; every warrant-stem hit is 'warranted' / 'as conditions warrant' prose. Own-share content is issuer-side only: employee stock compensation and an open-market share repurchase programme with no forward or ASR contract \u2014 eq.issuer only (R-B2 v4), grounding no eq position.",
+    "location": "Whole read / stem sweep (warrant, equity swap/forward)"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2015,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001040593-19-000009",
+  "cik": "1040593",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked and absent over the whole read and stem sweep: no interest rate swap, cap, floor or other rate contract anywhere in the filing (zero hits for 'interest rate swap'/'interest rate derivative'). Item 7A's Interest Rate Risk section discusses only unhedged exposure on the floating-rate revolving credit facility (~$0.7B at 4.17%) and the fixed-rate 6.25%/8.25% Senior Notes; the only derivative note (Note 12) is commodity-only.",
+    "location": "Item 7A, 'Interest Rate Risk'; Note 12. Derivative Instruments"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked and absent: no foreign currency contract of any kind (zero hits for 'foreign currency' as an instrument, 'currency swap', 'cross-currency'). All 'foreign' hits are environmental/regulatory and oil-market prose; the company is a U.S. (Texas) E&P with no FX hedging programme stated.",
+    "location": "Whole-filing stem sweep (deriv-/swap/cross-currency); Item 7A"
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 12 year-end table: 'As of December 31, 2018, the Company had the following outstanding commodity derivative instruments' \u2014 crude oil three-way collars (27,000 Bbls/day each quarter of 2019, sub-floor $41.67/floor $50.96/ceiling $74.23, NYMEX WTI), basis swaps (LLS-WTI and WTI Midland-WTI Cushing), 2020 price swaps ($55.06) and sold call options, plus natural gas sold call options (NYMEX Henry Hub). Derivative assets/liabilities fair-value table at December 31, 2018 carries commodity derivative instruments (net current asset $29,904K; current liability $5,205K; long-term liability $10,233K). Additional grounding: bifurcated contingent consideration arrangements (ExL payable; Niobrara/Marcellus/Utica receivable) keyed to WTI/Henry Hub price thresholds, carried as derivative assets/liabilities at the anchor (embedded, cp underlying, R-B7). Contracts expressly not designated: 'We have elected not to meet the criteria to qualify our commodity derivative instruments for hedge accounting treatment' \u2014 never-designated, so dedesignated=false (R-B6). Futures hits are the CFTC regulatory frame and 'futures curve' price references only (R-B11).",
+    "location": "Note 12. Derivative Instruments (outstanding-contracts table and Derivative Assets and Liabilities table, F-32 to F-35); Significant Accounting Policies, 'Derivative Instruments'"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout instrument (zero hits for 'credit default'/CDS). Credit content is counterparty credit exposure on the commodity derivative book (17 counterparties, ISDA netting, parent guaranties) and oil-and-gas purchaser concentration \u2014 exposure prose, not a credit derivative position (R-B15 not engaged).",
+    "location": "Note, 'Concentration of Credit Risk and Major Customers' (F-9); Note 12 counterparty discussion (F-34)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract position: no equity swap, own-share forward/ASR, or held warrant (zero hits for 'equity swap'/'share repurchase'; warrant sweep exhausted). eq.issuer (R-B2 v4): common stock warrants issued August 20, 2017 with the 8.875% Preferred Stock (warrants for 2,750,000 shares, $16.08 exercise, 10-year term, net-share settlement) were evaluated as a freestanding instrument and 'determined that they qualify for equity classification and, therefore, are presented in additional paid-in capital' \u2014 equity-classified issued warrants stay eq.issuer and do not ground the eq row.",
+    "location": "Note 9. Preferred Stock and Common Stock Warrants; Significant Accounting Policies, 'Preferred Stock and Common Stock Warrants'"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2018,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
+]
