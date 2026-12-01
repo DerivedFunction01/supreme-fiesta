@@ -1,1 +1,42 @@
-[{"accession":"","cik":"791963","classes":{"cp":{"dedesignated":false,"evidence":"No commodity positions on the whole read; the futures held are Treasury/Fed funds/Eurodollar contracts on interest-rate underlyings, and FCM/NFA/CFTC mentions are the regulatory frame only","location":"Whole filing; Note 5 derivative tables","state":"INACTIVE"},"cr":{"dedesignated":false,"evidence":"No credit derivatives held; the sole 'credit default' hit is an auction rate security issued by a credit default obligation structure (a held security, not a credit derivative); remaining credit hits are counterparty/allowance discussion","location":"Whole filing; ARS footnote","state":"INACTIVE"},"eq":{"dedesignated":false,"evidence":"No equity derivative positions held; the warrants are the issuer's own (issued to CIBC in 2008, expired worthless April 13, 2013, eq.issuer), and remaining hits are employee equity compensation and client offerings","location":"Whole filing; share capital / compensation notes","state":"INACTIVE"},"fx":{"dedesignated":false,"evidence":"Express statement: at December 31, 2013 there were no forward or option contracts outstanding on the New Israeli Shekel compensation hedges; the only dated FX activity is a $28,000 gain in 2012, with no FX use stated for 2013","location":"Note 5, Derivative Instruments and Hedging Activities (foreign currency forward/options passage)","state":"INACTIVE"},"ir":{"dedesignated":false,"evidence":"At Dec 31, 2013: 400 open short 10-year U.S. Treasury note contracts, 1,231 open Federal Funds futures and Eurodollar futures; interest rate lock commitments outstanding ($115,569K notional assets / $76,604K liabilities); TBA sale contracts outstanding","location":"Note 5, Derivative Instruments and Hedging Activities; Dec 31, 2013 notional/fair-value derivative table","state":"ACTIVE_YE"}},"coverage":"whole","fiscal_year":2013,"reader":"lane08","source":"packet"}]
+[
+ {
+  "accession": "",
+  "cik": "791963",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "The futures the Company holds as principal are all interest-rate underlyings (U.S. Treasury, Federal Funds, Eurodollar); the 'Commodity contracts' caption in the anchor table is the filing's label over those rate futures. No commodity-underlying contract is named, held, or carried (R-B11 \u2014 the filer's party stance attaches to rate futures, classed in ir).",
+    "location": "Note 5, notional/fair value tables and futures narrative",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "The sole 'credit default' hit describes ARS 'issued by credit default obligation structure' that the Company purchased under a legal settlement \u2014 a purchased security's structure description, not a credit-contingent payout position (R-B15 not engaged); no credit default swap or credit derivative position is named or carried.",
+    "location": "Note 5, ARS purchase commitments footnote (7)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "eq.issuer only (R-B2 v4; liability-host EXITED limb): the CIBC warrant to purchase 1,000,000 Class A shares, issued in the 2008 acquisition, was equity-classified at every point of its life (grant date fair value recorded in contributed capital) and expired worthless on April 13, 2013 \u2014 an in-year expiry of an equity-classified own-share instrument is an equity event and cannot price EXITED. No liability-classified instrument is carried, no bifurcated feature, no held warrants, no ASR/forward.",
+    "location": "Notes 13/14 (contributed capital; EPS warrant footnote) and Item 5 warrant disclosure",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign exchange forwards/options on NIS compensation obligations are used 'from time to time' (programme language, R-B5/R-B8); the only attested activity is FY2012 (a $28,000 gain; options in the FY2012 effects table), and the filing states 'At December 31, 2013, there were no forward or option contracts outstanding.' No FY2013 use and no opening-instant position attested, so no EXITED leg.",
+    "location": "Note 5, 'Foreign exchange hedges' paragraph",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Anchor derivatives table at December 31, 2013 carries interest-rate futures outstanding: U.S. Treasury futures $60,000K notional / $186K FV, Federal funds futures $6,155,000K / $18K, Eurodollar futures $347,000K / $44K (liabilities), and interest rate lock commitments ($115,569K notional / $2,375K assets; $76,604K / $3,653K liabilities) and TBA sale contracts ($266,415K / $2,021K assets) outstanding at the anchor; narrative confirms 400 open short 10-year Treasury contracts and 1,231 open Federal Funds contracts at December 31, 2013. Designated interest rate swaps/caps appear as policy language only \u2014 no designated rows at either anchor and no FY2013 swap/cap activity (the $(12)K cap amount is in the FY2012 effects table). Keying note: the packet document is the FY2013 10-K (year ended December 31, 2013); the register key FY2014 is the filing year (catch-up 213 miskey form) \u2014 the deposit prices the document's FY2013 anchor entire.",
+    "location": "Note 5, Derivative and Hedging Activities \u2014 notional/fair value tables at December 31, 2013 and 'Derivatives used for trading and investment purposes' / 'commercial mortgage banking' text",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2013,
+  "reader": "lane08",
+  "source": "packet"
+ }
+]
