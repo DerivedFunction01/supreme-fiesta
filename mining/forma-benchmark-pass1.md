@@ -120,3 +120,22 @@ already stood: the extraction route (form b) and the model
 route (form a) share one bottleneck, the held signal per
 class × era — which is a body-coverage and vocabulary fact,
 not an instrument choice.
+
+## Addendum — post-2001 leg (the fixture's second consumer)
+
+The post-2001 fixture (450 bodies, sha 9709ae24…) prices
+non-empty on every base it supports: A-cp, A-fx, B-ir, B-fx,
+B-cp, B-cr, B-eq (180–181 units per base, derivation/pricing
+halves 89–91). Pooled over pricing halves (descriptive):
+leaf-space complement NB P .909 / R .896, forest P .918 /
+R .948, target support 403 — the post-2001 gold's signal is
+substantially more recoverable than the pre-2001 panel's,
+the era gap the census leg already priced from the coverage
+side. Per-base leaf readings: A-fx cnb P .786 / R .917;
+B-ir P .936 / R .759; A-cp P .625 / R .714 (CP still the
+weakest signal, both eras). Full output:
+`mining/forma-post2001.json`. Provenance note: the settled
+run's output file was trimmed from its venue run dir before
+collection; the output of record is the identical re-run
+(same instrument, same fixture hash, in-job gitback,
+2026-11-30).
