@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Energy Management Segment sells energy engineering/management services and products; no commodity contract, futures position, or NPNS election is stated anywhere. Note 2(m) states the blanket position: 'At April 30, 2002, and 2001, the Company had no derivative instruments,' and Item 7A: 'There were no derivative contracts in effect at April 30, 2001, or 2002.'",
-    "location": "Whole document read (10-K body + financial statements and Notes 1-20) plus stem sweep; blanket statements at Note 2(m) and Item 7A",
+    "evidence": "No commodity contract or position anywhere in the whole read; futures and collar stems zero on the sweep.",
+    "location": "Whole read / stem sweep (looked-and-absent)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). Every 'credit' occurrence is a line-of-credit / letter-of-credit sense (Note 9 bank lines of credit and the $500,000 standby letter of credit securing a mortgage leasing requirement) \u2014 credit facilities, not credit-derivative positions. Note 2(m)'s blanket statement ('At April 30, 2002, and 2001, the Company had no derivative instruments') covers the class.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 9 credit facilities and Note 2(m)",
+    "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read; credit default stem zero on the sweep (R-B15 not engaged).",
+    "location": "Whole read / stem sweep (looked-and-absent)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward, purchased option, or held warrant anywhere on a whole read (sweep: warrant 0, convertib 0; all 36 'option' hits are lease renewal options or Stock Award Plan compensation options). The only equity-linked items are issuer/compensation-side: the 2000 Stock Award Plan (Note 12) \u2014 150,616 incentive stock options granted May 2001 at $4.00, restricted stock awards, and authorized SARs \u2014 compensation grants, not eq positions, and no warrants or convertible instruments are issued, so nothing records under eq.issuer either. The Board-authorized share repurchases (44,524 shares in fiscal 2002) are open-market purchases, not an entered own-share forward or ASR contract. Note 2(m)'s blanket statement ('the Company had no derivative instruments' at April 30, 2002 and 2001) covers the class. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; Note 12 'Shareholders' Equity' (2000 Stock Award Plan) and Note 2(m)",
+    "evidence": "No equity-derivative position. The only equity-linked content is issuer-side: employee stock options under the Award Plan (150,616 incentive options issued May 2001, outstanding at April 30, 2002) \u2014 issuer compensation instruments under eq.issuer (R-B2), not an eq position; remaining 'option' hits are Kmart lease renewal options. No warrants held or outstanding (warrant stem zero).",
+    "location": "Note 12 Stock Option and Award Plans (eq.issuer); Item 2 Properties (lease options)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currenc' or 'foreign' in the entire packet (sweep counts: currenc 0, foreign 0). Operations are domestic (construction, real estate, energy management in the continental U.S.); Item 7A names interest rates as the Company's only market risk exposure. Note 2(m) states the blanket position: 'At April 30, 2002, and 2001, the Company had no derivative instruments,' and Item 7A: 'There were no derivative contracts in effect at April 30, 2001, or 2002.'",
-    "location": "Whole document read (10-K body + financial statements and Notes 1-20) plus stem sweep; blanket statements at Note 2(m) and Item 7A",
+    "evidence": "No foreign currency contract, programme, or position anywhere in the whole read; cross-currency stem zero on the sweep. Item 7A names interest rate risk as the Company's market risk exposure only.",
+    "location": "Whole read / stem sweep (looked-and-absent)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate position at the April 30, 2002 anchor and no in-year use. Item 7A carries permission language only \u2014 the Company 'may enter into derivative financial instruments, such as interest rate swaps and caps, in order to limit its exposure to interest rate fluctuations' \u2014 followed by the express statement: 'There were no derivative contracts in effect at April 30, 2001, or 2002.' Note 2(m) (SFAS 133 adopted May 1, 2001) confirms: 'At April 30, 2002, and 2001, the Company had no derivative instruments.' The filing's only actual swaps are historical: Note 9 \u2014 'In fiscal 1998, the Company entered into two interest rate swap agreements related to industrial development revenue bonds issued to finance the manufacturing facility in Lithia Springs, Georgia. The two interest rate swap agreements were terminated in April 2000 in connection with the sale of the manufacturing facility' (gain of $157,000). The closure fell in fiscal 2000, two years before the read year, with no fiscal-2002 entry or use stated, so the row is INACTIVE under R-B5/R-B8, not EXITED_YE. Termination of the 1998 swaps is not a dedesignation event; no designation or dedesignation language exists in the filing.",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; Note 2(m) 'Derivative instruments and hedging activities'; Note 9 'Other Long-Term Debt and Credit Facilities' (fiscal 1998 swaps)",
+    "evidence": "Express non-use at the anchor (R-D5): Item 7A states 'There were no derivative contracts in effect at April 30, 2001, or 2002' and Note 1(m) states 'At April 30, 2002, and 2001, the Company had no derivative instruments.' Item 7A's 'may enter into derivative financial instruments, such as interest rate swaps and caps' is permission language (R-B8). Note 9: two interest rate swaps entered in fiscal 1998 on industrial development revenue bonds were terminated in April 2000 (fiscal 2000, before the read year), gain $157,000 \u2014 no in-year use in FY2002.",
+    "location": "Item 7A; Note 1(m) Derivative instruments and hedging activities; Note 9 Other Long-Term Debt and Credit Facilities",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2002",
-  "reader": "lane07",
-  "source": "cycle-3 surge round 4 (lane 13 issuance), claimed via reg.py claim for lane07 before the read",
+  "fiscal_year": 2002,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

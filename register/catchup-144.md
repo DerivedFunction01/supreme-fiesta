@@ -59,3 +59,13 @@ Standing as deposited:
 - 57183 FY2012 cp ACTIVE_YE: a stated open position table grounds
   the position; a balance-sheet line netted to zero by netting and
   cash margin is presentation, not absence.
+
+CORRECTION (catch-up 175): the 1818502 FY2023 cr ACTIVE_YE
+entry above is REVERSED — the head stands cr INACTIVE on lane
+08's round-15 whole read and lane 13's adjudication there: the
+filing's Note 2 attests only the swap's April 2022 entry, and
+the FY2023 statements carry no TRS balance, notional, FV-table
+row, activity or termination statement. A prior-year-attested,
+unterminated contract with no read-year carriage on any surface
+prices no read-year use; the entry year prices on its own
+document.

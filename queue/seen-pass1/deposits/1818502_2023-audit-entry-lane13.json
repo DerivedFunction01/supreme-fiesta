@@ -1,43 +1,43 @@
 [
  {
   "accession": "0001818502-24-000005",
-  "cik": 1818502,
+  "cik": "1818502",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, commodity underlying or NPNS statement anywhere in the filing; the business is consumer credit only. No cp position at the anchor and none in-year.",
-    "location": "Whole filing (post-read stem sweep)",
+    "evidence": "No commodity position, futures contract or commodity swap is held or used; the registrant is a consumer installment lender whose assets are finance receivables. Stem sweep: futures 0 hits.",
+    "location": "Whole filing (Notes 1-18, MD&A); stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "On April 15, 2022, OppFi-LLC (consolidated subsidiary; positions flow up under R-B13) entered into a total return swap transaction with Midtown Madison Management LLC 'providing credit protection related to a reference pool of consumer receivables financed by Midtown Madison Management LLC' - written credit protection whose payout turns on the credit performance of the reference pool, so the underlying risk is credit under R-B15 (the filing's own stated purpose is credit protection, the Lincoln/JPM form, not counterparty context). The arrangement stands at the anchor: Gray Rock SPV LLC is a consolidated VIE, its related revolving line of credit was drawn $48,442 thousand at Dec 31, 2023 and matures April 2025, the swap confirmation is carried as Exhibit 10.57, and no termination or expiry of the swap is disclosed anywhere in the filing. The swap is not designated as a hedge, so no dedesignation event (R-B6).",
-    "location": "Note 2 (Significant Accounting Policies - Gray Rock SPV LLC arrangements); Exhibit 10.57 (Form of Total Return Swap Confirmation)",
-    "state": "ACTIVE_YE"
+    "evidence": "Named contestable cell: Note 2 states that on April 15, 2022 OppFi-LLC entered into a total return swap with Midtown Madison Management LLC 'providing credit protection related to a reference pool of consumer receivables financed by Midtown Madison Management LLC' \u2014 credit protection sold on a consumer-receivables reference pool, credit-contingent in substance under R-B15. But the sentence attests only the FY2022 entry: the FY2023 statements carry no TRS balance, notional, fair-value-table row, income-statement activity or termination statement for it (Note 13's recurring fair value table lists only finance receivables and warrant liabilities), so no FY2023 use and no position at the December 31, 2023 anchor is attested in the read year's document; priced INACTIVE on that absence, with the 2022 entry named here on the face.",
+    "location": "Note 2 (SPE II / Gray Rock sequence); Note 13 Fair Value Measurements; Exhibit 10.57 index entry",
+    "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Liability-classified freestanding own-share warrants outstanding at Dec 31, 2023: 11,887,500 Public Warrants ($11.50 strike, NYSE-listed) and 3,451,937 Private Placement Warrants ($11.50 and $15.00 tranches, including Underwriter Warrants). Note 2 states the warrants 'do not meet the criteria for equity treatment' due to the Warrant Agreement tender/exchange-offer provisions and 'must be recorded as a liability'; warrant liabilities of $6,864 thousand are carried on the year-end balance sheet and remeasured at fair value through earnings ($4,976 thousand loss in FY2023). Liability classification fires the R-B2 exception, so the warrants ground eq as positions rather than resting as eq.issuer forms. The 25,500,000 Earnout Units are equity-classified (noncontrolling interest) and remain eq.issuer only.",
-    "location": "Note 9 (Warrants); Note 2 (Warrants policy); Note 13 (Fair Value Measurements); Consolidated Balance Sheets (Warrant liabilities)",
+    "evidence": "Freestanding issued own-share warrants are liability-classified and outstanding at the anchor: Note 2's warrants policy states the Public Warrants, $11.50 Exercise Price Warrants, $15 Exercise Price Warrants, Private Placement Warrants and Underwriter Warrants 'do not meet the criteria for equity treatment' (tender/exchange offer provision) and 'each warrant must be recorded as a liability at its fair value,' remeasured each balance sheet date. Warrant liabilities are $6,864K at December 31, 2023 (Note 13: Public Warrants $4,636K Level 1 + Private Placement Warrants $2,228K Level 3), with a FY2023 fair-value change running through earnings; Note 9 counts 11,887,500 Public Warrants and 3,451,937 Private Placement Warrants outstanding at December 31, 2023 \u2014 the R-B2 liability-classification split grounds eq ACTIVE_YE. Stock options, RSUs, PSUs, the ESPP and the 25,500,000 Earnout Units (member equity interests classified as equity transactions) rest under eq.issuer/equity and are not the basis.",
+    "location": "Note 2 Warrants policy; Note 9 Warrants; Note 13 Fair Value Measurements; consolidated balance sheet (warrant liabilities)",
     "state": "ACTIVE_YE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No foreign currency contract, exposure or non-USD operation disclosed; the registrant is a U.S. consumer installment lender operating solely in USD. No FX position at the anchor and none in-year.",
-    "location": "Whole filing (post-read stem sweep)",
+    "evidence": "No foreign currency contract, forward, option or swap appears anywhere in the filing; operations and borrowings are U.S. dollar only. Stem sweep: cross-currency 0, collar 0; forward hits are forward-looking-statement boilerplate and credit carryforwards only.",
+    "location": "Whole filing (Notes 1-18, MD&A); stem sweep",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate swap, cap, collar or other rate contract anywhere in the filing (swap hits are only the credit-underlying total return swap and its exhibit title; notional/collar/hedg- all zero). Borrowings are unhedged floating-rate facilities (SOFR/LIBOR plus spread revolvers and a LIBOR plus 10.00% term loan) with no hedging programme disclosed; no position at the Dec 31, 2023 anchor and none entered or exited in FY2023.",
-    "location": "Note 8 (Borrowings); Item 7A not provided (smaller reporting company); whole-filing stem sweep",
+    "evidence": "No interest rate swap, cap or other rate derivative is held or used in FY2023; the filing's only rate content is benchmark mechanics of the company's own borrowings (SOFR/LIBOR spreads and the 2% / 0.40% LIBOR floors written into its credit agreements as debt terms, never bifurcated or carried as derivatives), LIBOR-cessation narrative, and ASC 848 pronouncement prose. Stem sweep: hedg- 0, notional 0; swap hits are the total return swap only.",
+    "location": "Note 8 Borrowings; Note 2 significant accounting policies; Item 7A not required (smaller reporting company)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2023,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

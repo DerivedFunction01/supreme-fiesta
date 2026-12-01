@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001592016-20-000028",
   "cik": "1592016",
-  "fiscal_year": 2019,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1592016 2019 --lane 14 before any read; packet queue/seen-pass1/packets/1592016_2019/packet.txt (3,024 lines), anchor December 31, 2019, the registrant (CIK 1592016).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity derivative contract or position stated anywhere; futures and collar stems are zero file-wide, and the only commodity mentions are risk-factor prose about agricultural input and crop prices affecting customers \u2014 the filer is never a party to a commodity instrument (R-B11). Looked-and-absent over the whole read.",
+    "location": "Item 1A risk factors; whole read",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Credit default stem zero file-wide; no credit derivative, credit-contingent payout, or credit protection instrument stated anywhere in the whole read (R-B15 not engaged). Looked-and-absent.",
+    "location": "Whole read",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No equity contract position: the only own-share instruments are the filer's issued warrants (15,983,072 at $11.50 at December 31, 2019 \u2014 public warrants classified in Stockholders' Equity and private placement warrants reclassified into Stockholders' Equity as of December 31, 2015), which are equity-classified issuer instruments resting under eq.issuer (R-B2 v4); SARs and phantom shares are compensation content. No warrants held on other firms (R-D6), no equity swaps, forwards, or purchased options.",
+    "location": "Warrants note (Public/Private Placement Warrants); Note 15 Stockholders' Equity",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read plus stem sweep: no foreign-exchange contract, forward, or currency swap anywhere in the filing; the only currency content is exposure and translation prose (Euro and other operating currencies, foreign currency exchange gains/losses on operations, translation adjustments in AOCI, which are not derivative evidence under R-D2 v2). Looked-and-absent over the whole read.",
+    "location": "Item 1A risk factors; MD&A foreign currency sections; whole read",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "An interest rate swap stands at the anchor: 'The Company entered into an interest rate swap contract in August 2019 to hedge interest rate risk associated with the Term Loan. During the year ended December 31, 2019, an unrealized [gain] of $0.1 million was recognized in connection with this swap. The interest rate swap contract matures on December 31, 2020.' The fair value note carries the position at the anchor: 'The derivative assets and liabilities relate to an interest rate derivative that is measured at fair value using observable market inputs such as interest rates...' (Level 2, December 31, 2019). A live swap with a fair value balance at the year end and a maturity a year past it.",
-    "location": "Notes \u2014 Credit Facility (swap passage); fair value measurements note, footnote 3"
+    "evidence": "Interest rate swap entered August 2019 to hedge interest rate risk on the Term Loan, maturing December 31, 2020 (after the anchor); carried in the December 31, 2019 recurring fair-value table as an interest rate swap liability of $95K, and AOCI carries an unrealized gain on hedging activity of $1,876K at December 31, 2019 with current-period OCI recognition in 2019 \u2014 a live designated hedge at the anchor (R-D1, R-D2 v2). No termination, dedesignation, or discontinuance stated for this swap (an earlier swap was terminated in 2018, a prior-year event).",
+    "location": "Note 11 (Credit Facility \u2014 swap paragraph); Note 21 fair-value table at December 31, 2019; Note 15 AOCI table",
+    "state": "ACTIVE_YE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2019,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
