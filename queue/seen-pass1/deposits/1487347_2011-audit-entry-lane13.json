@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001387131-12-000931",
+  "cik": "1487347",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: every 'commodit'/'futures' hit in the document is the Item 10 legal-proceedings boilerplate listing CFTC-regulated roles (futures commission merchant, commodity trading advisor, commodity pool operator) \u2014 the CFTC frame with zero filer-as-party stance under R-B11. No commodity contract, futures position, or NPNS election is stated anywhere; the registrant is a development-stage online-games developer with no revenue and no physical commodity procurement. Sweep counts: commodit 10 (all frame), futures 4 (all frame), npns 0, 'normal purchase' 0.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 10 'Involvement in Certain Legal Proceedings' boilerplate list",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'credit deriv' 0). The only credit-risk text is Note 3's concentration prose over uninsured PRC bank deposits ('Non-performance by these institutions could expose the Company to losses for amounts in excess of insured balances') \u2014 deposit counterparty exposure prose, not an R-B15 credit-contingent payout. All other 'credit' hits are tax-credit / credit-facility senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 3 'Cash and Cash Equivalents' concentration paragraph (F-12)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract: no equity swap, no own-share forward, no purchased option, and no held warrant appears anywhere in the whole read (sweep: swap 0; Item 5 states 'We have no equity compensation plans'; Item 11 states there are no stock option, retirement, pension, or profit sharing plans). Issuer-side scope recorded as eq.issuer: the firm issued warrants with its June 27, 2011 and August 29, 2011 stock sales \u2014 500,000 + 687,500 = 1,187,500 warrants outstanding at the December 31, 2011 anchor, strike $5.00, three-year maturity (Note 14; Item 5) \u2014 and Note 14 states expressly: 'All warrants were evaluated for liability treatment and were determined to be equity instruments.' Equity-classified issued warrants stay under eq.issuer under R-B2 v4; no liability-classified freestanding own-share instrument exists, so the classification split never engages and no eq position is grounded. The warrants were excluded from diluted EPS only because the average market price did not exceed the exercise price (Note 4) \u2014 an EPS computation fact, not a classification. No dedesignation event stated (no hedge-designation language anywhere in the filing).",
+    "location": "Note 14 'Sale of Common Stock and Warrants' (F-18); Item 5 'Market for Registrant's Common Equity' (warrants outstanding at anchor); Note 4 'Earnings Per Share' (F-14)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the registrant has real foreign-currency exposure (RMB functional currency; operations in the PRC; foreign currency translation adjustment of $(247,528) in 2011 and accumulated other comprehensive loss of $360,736 at the anchor) but no FX contract of any kind is named or carried anywhere \u2014 no forward, option, or currency swap (sweep: swap 0, hedg 0, notional 0). The AOCI balance is translation adjustment only, which under R-D2 v2 is non-derivative AOCI and never derivative evidence in any direction. The remaining FX text is regulatory prose (Note 2's summary of PRC foreign-exchange administration rules and the MD&A's currency-conversion risk discussion) and the cash-flow statement's 'Effect of foreign currency exchange rate changes on cash' line \u2014 exposure and translation, not a position. Item 7A is not provided (smaller reporting company); the row rests on the whole read, not on the empty slot.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 3 'Foreign Currency Translation and transaction' (F-11) and Note 2 VIE foreign-exchange regulation summary (F-10)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or any rate contract is named or carried anywhere (sweep: swap 0, 'interest rate' 0, notional 0, hedg 0). The registrant's only borrowings are unsecured, interest-free, payable-on-demand loans: $1,732,359 due to related parties CixiYide Auto Company and Mr. Zhilian Chen and $13,410 due to the CEO (Note 12), plus a $235,675 interest-free third-party loan inside other payables (Note 9) \u2014 plain interest-free related-party funding with no rate exposure to hedge and no derivative attached. No programme, permission, or practice language about rate derivatives appears either; Item 7A is not provided (smaller reporting company) and the row rests on the whole read, not on the empty slot. Interest paid is stated as $nil in all periods (cash-flow supplemental disclosure).",
+    "location": "Whole document read plus stem sweep; nearest text is Note 12 'Related Party Transactions and Balances' (F-17) and Note 9 'Other Payables and Accrued Expenses' (F-15)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw5-t03), packet 1487347_2011; claimed via reg.py claim for lane 07 before the read. Guard-clean packet: primary only (stie_10k-123111.htm, Form 10-K for the fiscal year ended December 31, 2011); the Item 15 exhibit index designates no EX-13 (exhibits are charter documents and certifications only). Document designation FY2011 matches the packet key year \u2014 no re-key, no gap.",
+  "supersede": true
+ }
+]

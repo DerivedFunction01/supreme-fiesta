@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001108078-12-000095",
+  "cik": "1500123",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: every 'commodit' (10) and 'futures' (4) hit is Item 10's legal-proceedings boilerplate listing CFTC-regulated roles (futures commission merchant, commodity trading advisor, commodity pool operator) \u2014 the pure CFTC-frame form under R-B11, zero filer-as-party stance, no contract, no NPNS election (sweep: npns 0, 'normal purchase' 0). The firm is a development-stage toothbrush-patent / home-medical-technology licensor with no production, sales, or commodity procurement.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 10 'Involvement in Certain Legal Proceedings' boilerplate (pp. 25-26)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract anywhere (sweep: 'credit default' 0). The balance sheet at December 31, 2011 carries a single liability \u2014 accounts payable and accrued liabilities of $5,000 \u2014 and Item 7 states 'We do not have any off-balance sheet arrangements'; no guarantee, letter of credit, or R-B15 payout form appears in the read or the sweep.",
+    "location": "Whole document read plus stem sweep; balance sheet (F-2) and Item 7 'Off Balance Sheet Arrangements'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Express issuer-side absence, not merely looked-and-absent: Item 5 states 'We do not have any equity compensation plans'; Item 11 states 'The Company has no option or stock award plan or long-term incentive plan' and 'None of our Directors or executive officers holds unexercised options, stock that has not vested, or equity incentive plan awards'; Note 1 (Loss per Common Share) states 'There were no dilutive financial instruments issued or outstanding for the period ended December 31, 2011.' Sweep: warrant 0, convertib 0 \u2014 no issued warrant, convertible, or conversion feature exists, so no eq.issuer instrument arises; no held warrant (R-D6 not engaged), no entered own-share forward (R-B10 not engaged \u2014 Item 5 confirms no share repurchases in FY2011; the January 2012 stock purchase agreement in Note 7/Item 12 is a shareholder-to-shareholder sale, post-anchor, not a company contract), no equity swap ('equity swap' 0, 'total return' 0). All FY2011 share activity is plain common-stock issuance for cash (S-1 offering, Note 4).",
+    "location": "Whole document read plus stem sweep; Item 5, Item 11, Note 1 'Loss per Common Share', Note 4 'Common Stock'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a true zero-hit read: 'foreign' 0 and 'currenc' 0 across the entire document \u2014 no FX contract, programme, or translation exposure of any kind; the firm is a domestic development-stage licensor with no revenues and no foreign operations. Item 7A is the smaller-reporting-company empty slot; the row rests on the whole read against the empty balance sheet, not on the slot.",
+    "location": "Whole document read plus stem sweep (foreign 0, currenc 0)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap', 'hedg', or 'notional' in the entire document. The firm's only borrowing is related-party advances from Directors/stockholders \u2014 $14,922 at December 31, 2010, expressly 'unsecured, non-interest bearing, and due on demand' (Note 6) \u2014 repaid in 2011 as a plain loan repayment, not a derivative exit, so INACTIVE not EXITED. Item 7A is the smaller-reporting-company empty slot ('not required to provide the information under this item'); the row rests on the whole read against a balance sheet carrying $0 total assets and $5,000 of accounts payable at the anchor, not on the slot. The filing contains no hedge-designation language at all (the only 'designat' hits are 'designated people' in the product description), so the flag is false on the merits.",
+    "location": "Whole document read plus stem sweep (swap 0, hedg 0, notional 0); Note 6 'Related Party Transactions', balance sheet (F-2)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1500123_2011 (draw5-t04), primary.bin only (10-K for fiscal year ended December 31, 2011, Crown Dynamics Corp.); document designates FY2011, matching the packet key year \u2014 no re-key, no gap. PACKET.md guard part-shell block was overridden at issuance on content verification; the read confirms the complete 10-K (Items 1-9B, Item 8 financial statements and Notes 1-7; Part III is the protocol's known-empty set; Item 15 exhibit index designates no EX-13 \u2014 only articles, bylaws, stock certificate, patent sale agreement and certifications), read entire plus the over-broad stem sweep. Claimed via reg.py claim for lane 07 before the read.",
+  "supersede": true
+ }
+]
