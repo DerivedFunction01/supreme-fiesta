@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950134-98-002264",
+  "cik": "701650",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0, NPNS/'normal purchase' 0). The business is physical aviation-parts distribution (Items 1-2, Note 2 INVENTORIES policy): parts are purchased for the Company's own account and resold as inventory, with no commodity contract, futures position, or NPNS election stated anywhere. Note 9's financial-instruments inventory is confined to interest rate and foreign exchange instruments.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-17 + Schedule II + filed exhibits) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent protection contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is counterparty exposure prose in Note 2's FINANCIAL INSTRUMENTS policy \u2014 'the Company is exposed to certain losses in the event of nonperformance by the financial institutions which are counterparties to interest and foreign exchange rate agreements' \u2014 which is counterparty risk of the ir/fx agreements, not a credit-derivative position of the firm; all other 'credit' hits are the Credit Facilities / letters of credit / credit-agreement senses (Notes 5, 8; Exhibit 10.13).",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 FINANCIAL INSTRUMENTS policy paragraph (p. F-8)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased option, or held warrant appears anywhere on the whole read (sweep: every 'warrant' hit is 'warranties / warrants that' in Exhibit 10.13; every 'option' hit is compensation-plan, EPS, or Black-Scholes text). Issuer-side specimen recorded: Note 12's Preferred Share Purchase Rights Plan \u2014 each share of common stock carries one Right to purchase 1/100th of a share of Series A Junior Participating Preferred Stock at $52.50, Rights expiring December 7, 2003 \u2014 an instrument the firm issues on its own stock, recorded under eq.issuer per R-B2, not an eq position. The Incentive Plan options/SARs, restricted stock, ESPP, and Directors Stock Plan (Notes 12-13) are compensation grants. The $30 million share repurchase program (Note 12; Item 7 OUTLOOK) was authorized in January 1998, after the anchor, for open market transactions \u2014 not an entered own-share forward contract at the anchor under R-B10. No dedesignation event stated.",
+    "location": "Note 12 'Common Stock, Preferred Stock and Incentive Plans' (pp. F-17 to F-19) and whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency forward exchange contract outstanding at the December 31, 1997 anchor: Note 9 \u2014 'The Company had a foreign currency forward exchange contract outstanding at December 31, 1997 to purchase Canadian dollars in a notional amount of $2.6 million at a rate of $0.69/C$1. There were no foreign currency forward exchange contracts outstanding at December 31, 1996.' A plain single-currency forward purchase, not a cross-currency swap, so no R-B1 question arises. Note 2's policy sentence ('Gains and losses on foreign currency forward contracts are recognized concurrently with the related transaction gains and losses') is mechanics language; the position rests on Note 9's anchor-dated outstanding statement. The foreign operations use the U.S. dollar as functional currency (Note 2; Item 7 FOREIGN OPERATIONS) \u2014 translation exposure prose, not a position. No dedesignation event stated (pre-FAS 133 filing, no designation language).",
+    "location": "Note 9 'Financial Instruments' (p. F-12)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap held in-year and closed before the anchor: Note 9 \u2014 'The Company was a party to an interest rate swap agreement at December 31, 1996 on a notional principal amount of $50.0 million to effectively convert its floating-rate debt to fixed-rate debt. The agreement expired December 5, 1997. Under terms of the agreement, the Company paid a fixed interest rate of 5.96% and received a floating rate based on LIBOR. The estimated fair value of this agreement at December 31, 1996 was a liability of $0.2 million... There were no interest rate swap agreements outstanding at December 31, 1997.' The swap was therefore a live position through most of fiscal 1997 (in-year use) and stood expired, with none outstanding, at the December 31, 1997 anchor \u2014 EXITED_YE under R-B5, not programme-language INACTIVE. Note 2's policy paragraph also names purchased interest rate cap agreements in accounting-mechanics form only; no cap position is stated anywhere in the document set (Note 9's inventory names none), so no cap grounds any state. No dedesignation event stated (pre-FAS 133 filing, no designation language; expiry is not a dedesignation).",
+    "location": "Note 9 'Financial Instruments' (p. F-12); policy text at Note 2 'Financial Instruments' (p. F-8)",
+    "state": "EXITED_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1997",
+  "reader": "lane07",
+  "source": "seen-pass1 cycle-3 surge issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
