@@ -71,6 +71,7 @@ def main():
     ap.add_argument("--db-pre", required=True)
     ap.add_argument("--db-post", required=True)
     ap.add_argument("--payload-dir", required=True)
+    ap.add_argument("--packets-dir", required=True)
     ap.add_argument("--leaves-py", required=True)
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
@@ -117,19 +118,41 @@ def main():
 
     matchers = {cls: PhraseMatcher(sorted(phs))
                 for cls, phs in operands.items()}
-    body_cache = {}
-    text_cache = {}
+    # Body sources, in order: (1) the filing's packet —
+    # the body the spans were cut from; (2) the fixture
+    # stores, each with its OWN cache (body_text caches
+    # misses per accession, so a cache shared across
+    # stores poisons the second store's lookups — the
+    # pass-1 defect, cured here).
+    from mine_full import html_to_text
+    packet_cache = {}
+    store_caches = {args.db_pre: {}, args.db_post: {}}
+    body_source = {"packet": 0, "fixture": 0, "none": 0}
 
-    def body_toks(acc):
-        if acc in body_cache:
-            return body_cache[acc]
-        text = None
-        for db in (args.db_pre, args.db_post):
-            text = km.body_text(db, acc, text_cache)
+    def body_toks(cik, fy, acc):
+        key = (cik, fy)
+        if key in packet_cache:
+            return packet_cache[key]
+        toks = None
+        p = os.path.join(args.packets_dir,
+                         f"{cik}_{fy}", "packet.txt")
+        if os.path.exists(p):
+            raw = open(p, "rb").read()
+            toks = km.tokenize(html_to_text(raw))
+            body_source["packet"] += 1
+        else:
+            text = None
+            for db in (args.db_pre, args.db_post):
+                text = km.body_text(db, acc,
+                                    store_caches[db])
+                if text is not None:
+                    break
             if text is not None:
-                break
-        toks = km.tokenize(text) if text is not None else None
-        body_cache[acc] = toks
+                toks = km.tokenize(text)
+                body_source["fixture"] += 1
+            else:
+                body_source["none"] += 1
+        packet_cache[key] = toks
         return toks
 
     # stats[(era, cls, bucket)] = [active, other]
@@ -143,7 +166,7 @@ def main():
         state = heads[key]
         if state == "EXITED_YE":
             continue
-        toks = body_toks(acc_of[key])
+        toks = body_toks(cik, fy, acc_of[key])
         if toks is None:
             no_body += 1
             continue
@@ -193,6 +216,7 @@ def main():
             if row:
                 cells[f"{era}/{cls}"] = row
     out = {"instrument": "span containment pass 1",
+           "body_source": body_source,
            "span_keys": len(spans),
            "excerpts_unlocated": unlocated[0],
            "excerpts_total": unlocated[1],
