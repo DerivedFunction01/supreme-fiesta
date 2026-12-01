@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001501697-26-000018",
+  "cik": "1501697",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, physical-delivery programme or commodity exposure is attested anywhere in the filing; the firm is a biopharmaceutical company whose only product is mavorixafor. No contract population is presented as derivatives, so no NPNS question engages (REC discriminator).",
+    "location": "Whole read; Item 7A (not provided, SRC); notes contain no commodity surface",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap, risk participation agreement or default-contingent payout contract is attested ('credit default' stem zero filing-wide). Credit surfaces are apparatus only: letters of credit securing the Boston and Vienna leases ($803K restricted cash), Hercules' lien on substantially all personal property, and ordinary-course indemnifications \u2014 counterparty/own-credit context, never cr evidence. The Hercules redemption feature keys to the firm's own events of default under its own borrowing, which is own-credit apparatus, not a credit protection position over a reference obligor. ADJUDICATION (lane 13, catch-up 261): the bifurcated Hercules redemption feature recorded unclassed in this deposit prices cr ACTIVE_YE \u2014 its payout is contingent on the filer's own default (the premium's size is rate-set; the contingency is own credit), and under the narrowed liability-host line a bifurcated feature classes by its underlying (1166036 own-credit puts; catch-up 233 payout-varies-with discriminator). Bifurcated and carried at the anchor distinguishes the FHLB form. The reader's ir hypothesis is not sustained: the payout does not vary with interest rates.",
+    "location": "Note 2 (restricted cash / letters of credit); Note 11 (Hercules collateral); Note 13 (indemnification agreements)",
+    "state": "ACTIVE_YE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "The December 9, 2022 Class C Warrants (1,071,248 shares issuable at $45.00, expiring Dec 9, 2027, per the Note 15 outstanding table) are freestanding issued warrants over the firm's own shares that are liability-classified and carried at fair value: warrant liability $977K at Dec 31, 2025 ($13,755K at Dec 31, 2024), Level 3, remeasured through earnings (change in fair value of warrant liability +$12,778K in FY2025) and outstanding at the anchor \u2014 liability-classified freestanding own-share instruments ground eq ACTIVE_YE under the R-B2 exception. Issuer scope (eq.issuer) recorded here, state resting on the Class C population alone: the 2025 pre-funded warrants (48.9M shares in the Q3 2025 PIPE and 0.7M in the Q4 offering) and all other outstanding warrants (July 2022 and legacy tranches) are equity-classified / permanent equity; employee options, RSUs and PRSUs are comp awards (all SARs were forfeited, none outstanding at the anchor); the ATM sales agreement and the Lincoln Park purchase agreement (terminated Aug 21, 2025) are issuer-elected issuance facilities whose draws are issuances, not positions.",
+    "location": "Note 15 (Warrants); Note 6, 'Class C Warrant Liability'; consolidated balance sheet (warrant liability $977K at Dec 31, 2025)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No currency contract, forward, option or cross-currency swap is attested on any surface. The firm's foreign exposure is unhedged operating exposure only: the Austrian subsidiary's functional currency is the U.S. dollar with remeasurement gains/losses in other income (expense), net, and the Norgine upfront and milestone receipts of EUR 28.5M and EUR 0.5M were received unhedged; the $213K effect of exchange rate changes on cash is translation, not a position. No CCIRS, so R-B1 is not engaged.",
+    "location": "Note 2, 'Foreign Currency and Currency Translation'; Note 4/Note 5 (Norgine Agreement); consolidated statements of cash flows",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate swap, cap, floor or other rate contract is attested on any surface (swap stem zero filing-wide; Item 7A not provided, SRC). The only debt is the firm's own Hercules term loan, $75.0M principal outstanding at Dec 31, 2025 at a variable rate (greater of 10.15% or WSJ prime + 3.15%) \u2014 own borrowing, issuer-side under R-B7, unhedged. One bifurcated item is carried: the Hercules redemption feature (lender's option, on an event of default, to accelerate and demand repayment including a prepayment premium, or charge contingent interest on overdue amounts), bifurcated as an embedded derivative liability and carried at $10K fair value (Level 3) within other non-current liabilities at the anchor. It is recorded here as an unclassed carried derivative grounding no class row under the narrowed liability-host line: it is embedded, not freestanding, so the ACTIVE limb does not engage; its underlying is not the issuer's own equity, so it is not eq.issuer; and the filing classes it by no single underlying \u2014 its payoff keys to non-credit events of default under the firm's own loan agreement, not to rate movements.",
+    "location": "Note 11 (Hercules Loan Agreement); Note 2, 'Derivative Liabilities: Hercules Loan Redemption Feature'; Note 6 fair-value tables",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2025,
+  "reader": "lane12",
+  "source": "wave-18 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
