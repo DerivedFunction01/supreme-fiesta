@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001564590-21-009500",
+  "cik": "1068851",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. Item 7 (Interest Rate Sensitivity and Market Risk) states: 'with the exception of how commodity prices may impact the Company's borrowers' ability to repay loans, the Company is not subject to foreign exchange or commodity price risk.' Every 'commodit' hit in the filing is a macro or borrower-exposure sense (risk-factor prose on oil, natural gas and other commodity prices affecting customers' ability to repay; energy lending described as loans, not positions); sweep counts: futures 0, collar 0. The agriculture book is lending only. No commodity contract, future, forward or option held as party anywhere; Note 17's derivative inventory is confined to interest rate instruments.",
+    "location": "Item 7, 'Interest Rate Sensitivity and Market Risk' (p. 60); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit protection contract, or credit-contingent payout position anywhere (sweep: 'credit default' 0). Standby letters of credit ($104,126K) and commitments to extend credit are lending commitments, not credit derivatives. Note 17's swap credit-exposure text ('The Company's credit exposure on interest rate swaps is limited to the net favorable value of all swaps by each counterparty, which was approximately $11.9 million at December 31, 2020', collateral/CSA discussion) is counterparty-exposure methodology on the ir contracts (R-D3 sense), not a cr position under R-B15. The allowance for credit losses on off-balance sheet credit exposures is a reserve, not a position.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 17 credit-exposure paragraph (p. 119) and Note 15 (p. 116)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Issuer-side content only. Note 12: the 2012 and 2020 Stock Incentive Plans carry restricted stock only at the anchor \u2014 'There were no options issued for the years ended December 31, 2020, 2019 and 2018 and the Company had no options outstanding at December 31, 2020' (Note 1 EPS note: 'all stock options have been exercised'). Share repurchases are open-market programmes (Jan 2020 authorization up to 5%; 2.2M shares repurchased in 2020 at $52.47 average; Jan 2021 successor programme) with no accelerated share repurchase or entered forward purchase contract stated. No held warrants (sweep 'warrant' hits are the ordinary verb), no convertibles (sweep 0), no freestanding liability-classified own-share instrument, no purchased own-share contracts. All own-share content is instruments the firm issued or its own repurchases, so the row carries the eq.issuer payload.",
+    "location": "Note 12 'Stock Incentive Programs' (p. 114); Item 7 'Share Repurchases' (p. 62); Note 1 EPS paragraph (p. 87)",
+    "state": "INACTIVE",
+    "features": {
+     "eq.scope": "eq.issuer (converted at intake on the 933136 form; issuer-side content in the row evidence)"
+    }
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. Item 7 (Interest Rate Sensitivity and Market Risk) states the Company 'is not subject to foreign exchange or commodity price risk' except through commodity prices' impact on borrowers. No currency forward, swap, option or any FX contract appears anywhere; sweep 'currenc' hits are 'concurrence' officers and 'occurrence' only. Note 17's derivative inventory (IRLCs, forward MBS trades, interest rate swaps and caps) contains no foreign currency instrument; operations are Texas/Oklahoma banking only.",
+    "location": "Item 7, 'Interest Rate Sensitivity and Market Risk' (p. 60); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Commercial loan interest rate swaps and caps outstanding at the December 31, 2020 anchor: Note 17's table gives, at December 31, 2020, loan customer counterparty notional $224,684K with asset derivative fair value $11,912K and financial institution counterparty notional $224,684K with liability derivative fair value $11,912K (Note 7's recurring fair value table carries the same two legs at Level 2). Note 1 and Note 17 describe the mechanics in the filing's own text: the Company enters a swap or cap with a commercial customer (agrees to pay interest to the customer on a notional amount at a variable rate and receive interest at a fixed rate; sells caps that pay if the index exceeds the strike) and simultaneously enters the offsetting swap or cap with another financial institution \u2014 a back-to-back intermediary book, carried at fair value in other assets/other liabilities. The instruments are expressly 'not designated as hedging instruments', so no dedesignation is attested and the flag is unset (never designated). The mortgage-banking limbs stand at nil at this anchor \u2014 IRLC notional $\u2014 and forward mortgage-backed securities trades $\u2014 at December 31, 2020 (December 31, 2019: $9,438K / $40,750K) \u2014 with in-year 2020 amounts recorded in Note 17's income table (IRLCs $(305)K; forward MBS trades $(2,398)K); the row's ACTIVE rests on the swap/cap book at the anchor. Item 7's statement that the Company 'does not employ material amounts of instruments such as leveraged derivatives, interest rate swaps... for the purpose of reducing interest rate risk' is purpose-qualified to the risk-reduction book and does not defeat the anchor-dated customer book (amount size never decides, R-D7).",
+    "location": "Note 17 'Derivative Financial Instruments' (pp. 118-119); Note 1 'Derivative Financial Instruments' policy (p. 86); Note 7 fair value table (p. 108)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2020,
+  "reader": "lane07",
+  "source": "seen-pass1 actuator round 9 (lane 13), claimed via reg.py claim for lane 07 before the read. Packet 1068851_2021 holds one document only: the Prosperity Bancshares, Inc. Form 10-K for the fiscal year ended December 31, 2020 (accession 0001564590-21-009500, filed February 2021) \u2014 the deposit carries the claim key's fiscal_year 2021 with the document's own anchor December 31, 2020 named here for accession-consistent re-key at intake. The packet was issued over a part-shell guard block on content verification; the whole read confirms Item 7A and Item 8 (statements and Notes 1-19) substance present entire in the primary; no delegated exhibit is in the set and none is needed, the statements being carried in the primary itself. Part III is incorporated by reference to the proxy statement per form.",
+  "supersede": true
+ }
+]
