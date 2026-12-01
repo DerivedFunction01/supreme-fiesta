@@ -1,9 +1,12 @@
-# Packet 1068237 FY2015 — draws 3-4 supply (draw5-t04)
-
-Accession 0001193125-15-111405 (report date None). Captured by draw 5 tranche 4; store at store/captures/draw5-t04/caps/1068237_2015/.
-
-- primary.bin — 10-K d841802d10k.htm, 627274 B, sha256 7282793e1d6f127bd9aceab06a968058581b874580db39ad8523e41cf7f04a8c
-Shas verified against the capture’s index-manifest.json at issuance.
-Guard: the primary passes clean (declared , role , no alarms, no blocks) — this packet is guard-clean.
-
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.
+PACKET — CIK 1068237 FY2015 (gap-key cure capture)
+Accession: 0001193125-16-519559 (Form 10-K, fiscal year ended
+December 31, 2015 — cover designation read at capture,
+lane 02 gap-cure scan; registrant verified on the cover).
+Source: store/captures/gapkeys1/1068237_2015_519559 (doc-1.bin, 602,138 B).
+Guard: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
+Issued at lane 13 on content verification: 217,533
+converted chars; probes {'ITEM 7': 6, 'ITEM 8': 8, 'FINANCIAL STATEMENTS': 53, 'ITEM 7A': 3}.
+This packet carries the key year's TRUE report — the
+earlier packet under this stem carried a prior-year
+document decided under its designation year, and the
+key stood as the named gap until this capture.

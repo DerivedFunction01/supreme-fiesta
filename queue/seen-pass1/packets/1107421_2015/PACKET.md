@@ -1,9 +1,12 @@
-# Packet 1107421 FY2015 — draws 3-4 supply (draw6-t06)
-
-Accession 0001193125-15-065956 (report date None). Captured by draw 6 tranche 6; store at store/captures/draw6-t06/caps/1107421_2015/.
-
-- primary.bin — 10-K d867138d10k.htm, 1024998 B, sha256 ab09e90c95257b0521ec482d2f459a00dd933d8e2d54af0d14dd36b85bd4f7dc
-Shas verified against the capture’s index-manifest.json at issuance.
-Guard: the part-shell block fired on the primary and is overridden on content verification (ITEM 7A and ITEM 8 markers and statements substance present on the tag-stripped text) — issued over the block, NOT guard-clean; the override is recorded here on the packet’s face.
-
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.
+PACKET — CIK 1107421 FY2015 (gap-key cure capture)
+Accession: 0001193125-16-475875 (Form 10-K, fiscal year ended
+December 31, 2015 — cover designation read at capture,
+lane 02 gap-cure scan; registrant verified on the cover).
+Source: store/captures/gapkeys1/1107421_2015_475875 (doc-1.bin, 987,139 B).
+Guard: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
+Issued at lane 13 on content verification: 409,245
+converted chars; probes {'ITEM 7': 4, 'ITEM 8': 5, 'FINANCIAL STATEMENTS': 88, 'ITEM 7A': 2}.
+This packet carries the key year's TRUE report — the
+earlier packet under this stem carried a prior-year
+document decided under its designation year, and the
+key stood as the named gap until this capture.
