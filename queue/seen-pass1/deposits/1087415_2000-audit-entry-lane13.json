@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0, collar 0). The complex's commercial contracts are physical: long-term power purchase agreements (SO4 and negotiated) for the sale of generated electricity, EPME physical power-marketing agreements for Salton Sea V / CE Turbo output, and Minerals LLC's September 1999 agreement to sell all high-grade zinc from the Zinc Recovery Project to Cominco, Ltd. (initial term to December 2005) \u2014 physical-delivery sale contracts with no commodity derivative, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body incl. Item 1 project/PPA descriptions and all four financial statement sets in Item 8) plus stem sweep",
+    "evidence": "Power output is sold under physical delivery agreements only \u2014 PPAs/SO4 contracts to Edison, the EPME power-marketing agreements for Salton Sea V / CE Turbo output at market prices, and the Zinc Recovery Project's output under a physical sales agreement to Cominco Ltd (initial term to Dec 2005). No derivative carrying, no futures or commodity swap position, and no NPNS election appears anywhere; futures and notional stems are zero hits. Physical sales contracts are not a financial commodity position at the anchor.",
+    "location": "Business / power sales agreement disclosures; whole packet (stem sweep: futures 0, notional 0)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All credit text is the Credit Agreements/Indenture financing structure, the Debt Service Reserve Letter of Credit ($67.6 million, Credit Suisse First Boston), credit ratings of the Securities, and counterparty/payment-risk prose about Edison's failure to pay under the Power Purchase Agreements \u2014 none of it a credit-derivative position of the registrant or any Guarantor.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Terms of the Securities' and the Edison contingency notes (Note 4 / Note 6 / Note 8A / Note 5 of the respective statement sets)",
+    "evidence": "No credit derivative, credit default swap, guarantee with a credit-contingent payout, or other credit-risk transfer instrument anywhere in the packet; 'credit default' stem zero hits. Credit content is limited to the debt structure and guarantor arrangements of the combined filing, which are the registrants' own obligations, not derivative positions.",
+    "location": "Whole packet (stem sweep: credit default 0 hits)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant anywhere (sweep: warrant 0). No issued warrants or conversion features either \u2014 the Securities are straight fixed-rate senior secured notes and bonds (Series A-F, 6.69%-8.30%), so nothing records under eq.issuer. Every 'option' hit is a non-instrument sense: optional redemption of the Securities, the 'Salton Sea PPA option' / 'Fish Lake PPA option' capacity-attribution labels in the Salton Sea IV contract description, and 'at the option of' election language in the EPME physical power-sale agreements.",
-    "location": "Whole document read plus stem sweep",
+    "evidence": "No equity-linked derivative position of any kind: warrant stem zero hits, no options or forwards held on any firm's shares, and no liability-classified freestanding own-share instrument. Equity content is the issuer's own capital structure (senior secured notes and the guarantor structure of the combined filing), which rests under eq.issuer and is not a class state.",
+    "location": "Whole packet (stem sweep: warrant 0 hits)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or currency swap appears anywhere. The only currency text is the Zinc Price and Sales Uncertainty risk factor listing 'currency exchange rates' among the many factors affecting zinc prices (Item 1) \u2014 risk-factor prose naming an exposure driver, not a position or programme. All operations, power sales, and debt are U.S. dollar denominated; Item 7A carries an Interest Rate Risk section only, with no foreign currency risk disclosure.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Zinc Price and Sales Uncertainty'",
+    "evidence": "No currency instrument or position anywhere in the packet: cross-currency stem zero hits, and no forward, option or swap over any currency in any co-registrant's statements. Revenues are USD-denominated power sales under physical PPAs/SO4 agreements to Edison; no FX hedging statement or position is made.",
+    "location": "Whole packet (stem sweep: cross-currency 0 hits)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "The filing's only interest-rate-derivative text is permission language: the Indenture's Permitted Debt clause (h) allows 'Debt incurred in connection with certain permitted interest rate swap arrangements' (Item 1, 'Incurrence of Additional Debt') \u2014 an indenture power, with no swap entered, held, or terminated stated anywhere in the document set (sweep: swap 1 \u2014 that clause alone; notional 0). Item 7A states the Funding Corporation's debt at December 31, 2000 is entirely fixed-rate ($543.9 million principal) and discusses only the fair-value sensitivity of that fixed-rate debt. Permission without a position or stated in-year use is INACTIVE under R-B8, not EXITED. Corroborating: each statement set's accounting-pronouncements note states SFAS 133/138 was implemented January 1, 2001 (after the anchor) and 'did not have a material impact' on financial position, results, or cash flows. No designation or dedesignation language anywhere.",
-    "location": "Item 1 'Incurrence of Additional Debt' clause (h); Item 7A 'Interest Rate Risk'; Notes 2 to the Funding Corporation financial statements (Accounting Pronouncements)",
+    "evidence": "Item 7A (Interest Rate Risk): at December 31, 2000 the Funding Corporation had fixed-rate long-term debt of $543.9M, 'fixed-rate and therefore do not expose the Company to the risk of earnings loss due to changes in market interest rates.' The packet's only swap hit is a Permitted Debt covenant clause permitting debt 'incurred in connection with certain permitted interest rate swap arrangements' \u2014 a covenant permission with no arrangement stated to exist (R-B8). Deriv- hits are only the repeated SFAS 133/138 adoption boilerplate in each statement set ('implemented the new standards on January 1, 2001; initial adoption did not have a material impact'). No swap, cap, floor or collar position in any of the four co-registrant statement sets of this combined filing (R-B13: each registrant's set read; none carries a position).",
+    "location": "Item 7A; Permitted Debt covenant clause in the notes; Accounting Pronouncements note in each statement set",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2000",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 2 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2000,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

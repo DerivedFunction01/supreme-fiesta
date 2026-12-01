@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001051470-21-000031",
   "cik": "1051470",
-  "fiscal_year": 2020,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1051470 2020 --lane 14 before any read; packet queue/seen-pass1/packets/1051470_2020/packet.txt (2,595 lines), anchor December 31, 2020, Crown Castle International Corp..",
   "classes": {
-   "ir": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "Item 7A states the anchor fact expressly: 'As of December 31, 2020 and December 31, 2019, we had no interest rate swaps hedging any refinancings,' and 'We typically do not hedge our exposure to interest rates on potential future borrowings of incremental debt.' The 'net gain (loss) on interest rate swaps' phrase elsewhere in the filing is a category caption inside the AFFO non-GAAP adjustment definition, carrying no position or amount for 2020.",
-    "location": "Item 7A, Potential Refinancing of Existing Debt; AFFO definition passages"
-   },
-   "fx": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No foreign currency contract or position is named anywhere in the filing; the 'gains (losses) on foreign currency swaps' phrase is a category caption inside the AFFO non-GAAP adjustment definition, carrying no position or amount for 2020. The filing's remaining 'derivative' content is shareholder derivative litigation, which is not a financial instrument.",
-    "location": "AFFO definition passages; contingencies note (derivative litigation); whole filing (census)"
-   },
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read plus stem sweep: no commodity derivative content anywhere in the filing - no futures, forwards, swaps, or options on commodities; the registrant is a communications-infrastructure REIT whose exposures are tenant rents and debt. 'CP Program' throughout is the commercial paper programme, a funding instrument, not a commodity position.",
+    "location": "Whole filing (looked and absent)",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivatives, credit default swaps, or credit-contingent payout instruments are named anywhere in the filing; the only credit-risk content is concentration of credit risk in tenant receivables, which is not a credit derivative position (R-D5 false-friend sense).",
+    "location": "Whole filing (looked and absent); Note 14 concentration discussion",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No equity derivative contracts and no warrants or options held on other firms' shares. Equity-linked content is issuer-side only: the 6.875% mandatory convertible preferred stock (converted in 2020) and common stock rest under eq.issuer per R-B2; stock compensation (RSUs/options) is compensation content; the purchase options under the AT&T/T-Mobile master leases are options over towers (real property), a business sense, not equity derivatives.",
+    "location": "Whole filing (looked and absent); Notes 10/11 equity and stock compensation",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency swaps are named only in the Adjusted EBITDA definition's legacy line-item label and in the fair-value note's valuation-methodology sentence ('Foreign currency swaps are valued at settlement amounts using observable exchange rates'), which is mechanics text under R-D3. No FX swap position, notional, fair value, or gain/loss is stated for any period; the only OCI component is foreign currency translation adjustment ($1M in 2020), which is not a derivative. No position at the anchor and no in-year use attested.",
+    "location": "Note 2 / fair value discussion (valuation techniques) and MD&A Adjusted EBITDA definition",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Item 7A states expressly: 'As of December 31, 2020 and December 31, 2019, we had no interest rate swaps hedging any refinancings,' and 'We typically do not hedge our exposure to interest rates on potential future borrowings'; interest-rate risk is managed by controlling the fixed/floating debt mix. No swap gain/loss line appears in the 2018-2020 statements of operations and no in-year swap use is attested, so the read is INACTIVE, not EXITED (R-D5/R-B5). The only other swap mentions are the legacy '(gain) loss on interest rate swaps' label inside the Adjusted EBITDA definition and the segment-note boilerplate, which state no position.",
+    "location": "Item 7A, Quantitative and Qualitative Disclosures About Market Risk",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2020,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
