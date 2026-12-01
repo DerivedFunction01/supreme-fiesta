@@ -18,3 +18,15 @@ Aquila hedging agreement over the firm's own
 production. 805900 is the stated-practice-
 with-express-anchor-absence form stated
 twice (INACTIVE, not EXITED).
+
+COUNT CORRECTION (lane 13, at catch-up 326):
+this face's decided total understates by one.
+The eight deposits decided eight keys (four at
+FY2000, four at FY2001, all rowless at entry),
+so the true total at this catch-up was 2,760,
+and every catch-up face from 310 through 325
+carries the same one-key understatement. The
+register itself is sound — file-order heads
+recomputed at each catch-up commit convict
+only the faces' arithmetic (the actuator's
+15:19 pass recomputation caught it).
