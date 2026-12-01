@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001144204-11-017807",
+  "cik": "1098151",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire filing (sweep counts: commodity 0, futures 0). No futures, forward, or option position, no filer-as-party commodity stance, and no NPNS election stated anywhere. The pooled trust preferred CDO holdings in Note 3 are investment securities, not commodity derivatives.",
+    "location": "Whole document read (Items 1-15, Notes 1-19) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The off-balance-sheet instruments in Note 12 are commitments to extend credit ($78,765K) and standby letters of credit ($8,743K) \u2014 lending and guarantee instruments, not credit-derivative positions under R-B15. The pooled trust preferred securities are held investment securities carrying credit risk as assets, not protection contracts the firm entered. All other 'credit' text is loan credit quality, allowance, and credit-risk grading prose.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 12 'Financial Instruments with Off-Balance Sheet Risk'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant anywhere in the filing (sweep: 'warrant' hits are only the word 'warranted' in credit-grading prose). No issued warrants and no convertible instruments exist \u2014 preferred stock is authorized but none issued, and the debt is FHLB advances, deposits, and repurchase agreements. Own-share content is compensation and issuance only: Note 9's two stock option plans (26,980 options outstanding at December 31, 2010, all director/employee compensation grants), the 2002 Employee Stock Purchase Plan, and the Dividend Reinvestment Plan \u2014 none is an entered equity contract or an eq position, and there is no eq.issuer warrant or conversion-feature specimen.",
+    "features": {
+     "eq.issuer": "found-absent"
+    },
+    "location": "Whole document read plus stem sweep; own-share content at Note 9 'Stock Plans' and Item 5 (DRP)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward exchange contract, or currency programme appears anywhere; the sweep's 'currenc' hits are only the word 'occurrence(s)' in Item 1A risk-factor prose. The Bank operates solely in Lackawanna and Luzerne Counties, Pennsylvania; Item 7A market risk disclosure is interest-rate risk only (gap, earnings-at-risk and economic-value simulations). No FX position at the anchor and none in-year.",
+    "location": "Whole document read (Items 1-15, Notes 1-19) plus stem sweep; Item 7A incorporated from Item 7 'Management of interest rate risk and market risk analysis'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "The filing's only derivative was a single designated cash flow hedge (interest rate), and it closed before the read year. Note 1's OCI components table carries 'Cash flow hedge intrinsic value' of $606,493 at December 31, 2008, a $(606,493) change during 2009, and $0 at December 31, 2009 and December 31, 2010; MD&A states 'the reduction in carrying value and subsequent expiration of the Company's derivative contract during 2009' and attributes part of the 2009 equity decline to 'the reduction in intrinsic value from the expiration of the cash flow hedge.' The contract therefore expired in 2009 \u2014 a prior-year closure with no position at the December 31, 2010 anchor and no use or closure in FY2010 \u2014 so the row is INACTIVE under R-B5, not EXITED_YE. The residual AOCI balance is zero at both year-ends presented, so no R-D2 residue question arises. Sweep confirms no other rate instrument: 'swap' 0 occurrences; the balance sheet and Note 12 fair-value tables carry no derivative line at either year-end; Item 7A addresses interest rate risk by gap/simulation analysis only. No dedesignation event is stated \u2014 the hedge expired, and expiry is never a dedesignation.",
+    "location": "Note 1 'Other Comprehensive Income (Loss)' components and AOCI composition tables; Consolidated Statements of Changes in Shareholders' Equity; MD&A 'Other assets' (2009 comparison) and 2009 'Financial Condition \u2014 Overview'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2010",
+  "reader": "lane07",
+  "source": "seen-pass1 draw6 tranche 12 packet (lane 13 issuance), claimed via reg.py claim for lane 07 before the read; packet document set is the primary 10-K only, read entire plus stem sweep",
+  "supersede": true
+ }
+]

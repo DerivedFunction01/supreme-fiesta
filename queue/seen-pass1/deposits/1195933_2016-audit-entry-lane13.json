@@ -1,0 +1,43 @@
+[
+ {
+  "fiscal_year": "2016",
+  "accession": "0001195933-17-000012",
+  "cik": "1195933",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 draw6 tranche 12 packet, claimed via reg.py claim for lane 07 before the read",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the filing's only 'swap' occurrence in the entire document is Note 2's fair-value methodology text ('observations of equity and credit default swap curves (for high-yield corporates)') \u2014 a pricing input for held corporate bonds, not a position. Sweep counts: swap 1 (methodology only), hedg- 0, notional 0, collar 0. The balance sheet carries no derivative asset or liability line at December 31, 2016 or 2015, and Note 2's recurring fair-value tables list only cash, fixed maturities, equity securities and short-term investments. Debt is $275M of fixed-rate 5.0% senior notes due September 2022 (Note 4) plus an undrawn $50M revolving credit facility; MD&A's Interest Rate Risk section addresses only the bond portfolio's fair-value sensitivity (laddered maturities, average duration 3.3 years) with no swap, cap or hedge programme stated and no in-year use or closure attested \u2014 INACTIVE, not EXITED. No designation language exists, so no dedesignation event can attach.",
+    "location": "Whole document read (10-K primary, Items 1-15 and Notes 1-17) plus stem sweep; nearest text is Note 2 - Fair Value, valuation-techniques paragraph, and MD&A 'Exposure to Market Risk - Interest Rate Risk'"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign-currency contract, exposure or operation appears anywhere (sweep: every 'currenc' hit is a 'currently' false friend; cross-currency 0; forward hits are all forward-looking-statements boilerplate). Operations are U.S. personal auto, commercial vehicle and classic collector insurance; MD&A's Exposure to Market Risk names only interest rate risk, credit risk and equity price risk. No currency forward, swap or option is stated in any period, and no programme or permission language names one.",
+    "location": "Whole document read plus stem sweep; MD&A 'Exposure to Market Risk' (Item 7A incorporated by reference to that caption)"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire filing. No commodity contract, futures position, physical-delivery forward programme or NPNS election is stated anywhere; the firm's exposures are insurance underwriting and its fixed-maturity/equity investment portfolio, and no filer-as-party commodity stance exists (R-B11 not engaged).",
+    "location": "Whole document read plus stem sweep (commodity 0, futures 0)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap position, credit protection contract or credit-contingent payout instrument appears anywhere. The single 'credit default' occurrence is Note 2's valuation-methodology sentence \u2014 CDS curves are an observable input used to price held high-yield corporate bonds \u2014 methodology text under R-D3, not an instrument whose payout is credit-contingent, so R-B15 is not engaged. MD&A's Credit Risk section addresses only portfolio diversification and issuer credit ratings; Note 11's excess-of-loss/catastrophe reinsurance is insurance risk transfer, not a credit derivative.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 - Fair Value, 'Corporate' valuation-techniques paragraph"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, equity forward, purchased option or held warrant appears anywhere (sweep: 'total return' hits are the Item 5 shareholder-return graph only). Equity exposure is long-only holdings \u2014 a Vanguard FTSE Global All Cap ETF and rabbi-trust equities funding the SERP (Note 8) \u2014 investment and plan assets, not derivative contracts. Issuer side (eq.issuer scope: found-absent): no warrants or convertible instruments are issued or outstanding; the only warrant mention is the February 29, 2016 shelf registration listing warrants among securities the company may sell in future offerings \u2014 permission language under R-B8, and issuer-side in any case. Share repurchases are open-market treasury purchases under a Board programme (Item 5; $34.9M authority remaining at the anchor), with no ASR or entered forward purchase contract stated, so R-B10's entered-contract side is not engaged. Share-based compensation (Note 7) is compensation-plan content, not an eq position.",
+    "location": "Whole document read plus stem sweep; Item 5 issuer-purchases table, MD&A 'Uses of Funds' (shelf registration), Notes 7-8"
+   }
+  },
+  "supersede": true
+ }
+]
