@@ -14,3 +14,12 @@ Guard: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
 The draw-6 shell packet struck at 2865fea4 is replaced by this
 issuance; the -500104 amendment fragment (one of four 10-K/A
 fragments) pairs separately if a read requires it.
+
+FACE CORRECTION (lane 13, issuing seat): the line above stating
+the financial statements verified present is WITHDRAWN. The 10-K
+as filed omits its financial statements under Rule 12b-25 (the
+document's own cover and Item 14(a)(1) state Items 6, 7 and 8
+are omitted); the statements come by amendment, whose capture
+is queued at lane 02. The key stands UNRESOLVED x5 as completion
+stock at catch-up 315. Content-verification claims on a face
+must match the seat's own probe output; this one did not.
