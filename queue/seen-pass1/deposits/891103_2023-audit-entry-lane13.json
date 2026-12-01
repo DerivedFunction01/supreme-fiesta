@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, future, forward or NPNS language anywhere in the filing; the only purchase commitments are web hosting services ($202.4M through 2026), and the sole 'collateral' hit is receivables text ('do not require collateral from these entities' \u2014 the app stores).",
-    "location": "Whole read; Note 14\u2014Commitments and Contingencies",
+    "evidence": "No commodity derivative instruments, positions, or policies anywhere in the filing; all commodity stems (futures, collar, notional in a commodity context) are absent.",
+    "location": "Whole filing (stem sweep)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout anywhere ('credit default' 0 hits; no CDS, CLN, or protection bought/sold); credit content is counterparty/receivables context only \u2014 allowance for credit losses ($603K), app-store creditworthiness monitoring, and credit-card fraud risk factors \u2014 never a cr position.",
-    "location": "Whole read; Note 2 (accounts receivable / allowance for credit losses)",
+    "evidence": "No credit derivatives or credit-contingent instruments anywhere in the filing; 'credit default' stem absent; Note 6 fair-value table carries no derivative rows.",
+    "location": "Whole filing (stem sweep); Note 6",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "eq.issuer complex only, no eq position: in connection with the 2026 and 2030 Exchangeable Notes the Company purchased call options on its own shares (Exchangeable Notes Hedges: 6.6M shares at $87.52; 6.8M at $84.22) and sold warrants on its own shares (6.6M at $134.76; 6.8M at $134.82), all outstanding at Dec 31, 2023 and accounted for in equity \u2014 settlements run through additional paid-in capital (2021 +$246.8M; 2022 \u2212$7.1M), with no balance-sheet carrying and no earnings remeasurement \u2014 so under R-B2 the purchased calls (v4) and issued warrants (v1/v2) sit in eq.issuer, and the notes' exchange features are embedded own-issued features under the R-B7 carve-out; no equity swap, forward, or purchased option on another firm's shares, and no held warrants.",
-    "location": "Note 7\u2014Long-term Debt, net ('Exchangeable Notes Hedges and Warrants'); Note 8\u2014Shareholders' Equity; Statement of Shareholders' Equity",
+    "evidence": "eq.issuer (R-B2 v4): in connection with the Exchangeable Notes offerings the Company purchased call options over its own shares (Exchangeable Notes Hedges: 2026 notes 6.6M shares @ $87.52; 2030 notes 6.8M shares @ $84.22) and sold warrants over its own shares (2026: 6.6M @ $134.76; 2030: 6.8M @ $134.82), all outstanding at December 31, 2023 \u2014 the equity-classified convertible-note hedge pair (settlements run through additional paid-in capital per the equity statement; no liability or fair-value-table carriage), so the pair stays eq.issuer. Fair value put/call arrangements over retained noncontrolling interests in acquired subsidiaries expressly 'do not meet the definition of a derivative instrument as the put agreements do not provide for net settlement' \u2014 non-usage. The FY2021 $14.6M loss on an embedded derivative arising from repurchase of the 2022 Exchangeable Notes is an embedded feature in an own-issued instrument (R-B7 eq.issuer carve-out) and a pre-read-year event. Subsidiary-denominated stock appreciation rights are employee stock compensation, not positions.",
+    "location": "Note 7 (Exchangeable Notes Hedges and Warrants); Note 2 (Redeemable Noncontrolling Interests); Note 11",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-use: 'Foreign currency exchange gains or losses historically have not been material to the Company. As a result, we have not historically hedged any foreign currency exposures, although we may hedge foreign currencies in the future' \u2014 non-use statement plus future permission form (R-B8); the $7.9M net foreign currency losses in earnings are unhedged transaction/translation losses, and AOCI carries translation adjustments only.",
-    "location": "Item 7A (Foreign Currency Exchange Risk); whole read",
+    "evidence": "Express non-use (R-D5): Item 7A states foreign currency exchange gains/losses have not been material and 'we have not historically hedged any foreign currency exposures, although we may hedge foreign currencies in the future' (future permission language, R-B8). FY2023 $7.9M foreign currency losses are transaction losses, not derivative transactions, so the 127 form is not engaged. Note 9 AOCI relates entirely to foreign currency translation adjustments, with no derivative component (R-D2 v2).",
+    "location": "Item 7A; Note 9",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate swap, cap, collar or other rate contract anywhere in the filing (stem sweep: 'swap' 0 hits); Item 7A discusses only the variable-rate Term Loan ($425M at Adjusted Term SOFR + 1.75%, 7.27% at Dec 31, 2023) with a 100bp sensitivity, and fixed-rate notes \u2014 rate exposure with no derivative position at the anchor.",
-    "location": "Item 7A (Interest Rate Risk); Note 7\u2014Long-term Debt, net; whole read",
+    "evidence": "No interest rate swaps or other interest-rate derivatives anywhere in the filing (swap/notional stems zero); Item 7A presents interest-rate risk as debt exposure only ($3.5B fixed-rate notes, $425M Term Loan at Adjusted Term SOFR + 1.75%) with sensitivity analysis and no hedge positions; Note 6 fair-value table at December 31, 2023 and 2022 carries no derivative assets or liabilities.",
+    "location": "Item 7A; Note 6",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2023,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
