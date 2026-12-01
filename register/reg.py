@@ -204,16 +204,29 @@ def packet_cover_year(cik, fy):
     state the designation in their accession lines. None when no
     designation is readable in the head (the named residue)."""
     d = os.path.join(PACKETS_DIR, f"{cik}_{fy}")
+    texts = []
     for name in ("PACKET.md", "packet.txt"):
         p = os.path.join(d, name)
         if os.path.exists(p):
-            text = open(p, errors="replace").read(6000)
-            for pat in (r"fiscal year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
-                        r"year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
-                        r"period ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})"):
-                m = re.search(pat, text)
-                if m:
-                    return int(m.group(1))
+            texts.append(open(p, errors="replace").read())
+    # The cover's own designation form first, over the whole text:
+    # converted-text packets scramble the body, so the cover can sit
+    # deep in the file while comparative-year prose ("the pretax gain
+    # for the year ended December 31, 2017...") sits at the head —
+    # a first-match read of the loose patterns convicts the
+    # comparative mention (the 773141_2019 specimen, cured here).
+    for text in texts:
+        m = re.search(r"For the fiscal year ended\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})", text)
+        if m:
+            return int(m.group(1))
+    for text in texts:
+        head = text[:6000]
+        for pat in (r"fiscal year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
+                    r"year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
+                    r"period ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})"):
+            m = re.search(pat, head)
+            if m:
+                return int(m.group(1))
     return None
 
 
