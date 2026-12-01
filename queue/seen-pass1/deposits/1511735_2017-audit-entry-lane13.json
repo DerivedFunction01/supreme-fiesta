@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001213900-17-007971",
   "cik": "1511735",
-  "fiscal_year": 2017,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1511735 2017 --lane 14 before any read; packet queue/seen-pass1/packets/1511735_2017/packet.txt (7,165 lines), anchor May 31, 2017, Yappn Corp..",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity position. The only futures hits are the Commodity Futures Trading Commission frame in the Item 10(d) legal-proceedings eligibility boilerplate ('futures commission merchant... Commodity Futures Trading Commission') \u2014 the filer is never a party to a futures or commodity contract (R-B11 stance test not met). No commodity instrument, margin, or position is stated.",
+    "location": "Part III Item 10(d) boilerplate; whole read",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout (credit default stem zero hits). Note 3's concentration of credit risk is customer/revenue concentration (three customers 83% of FY2017 revenue) and the impaired DWF note receivable \u2014 counterparty exposure on the Company's own receivable, not a credit-contingent payout instrument (R-B15 not engaged).",
+    "location": "Note 3 Concentration of Credit Risk and Note Receivable; whole read",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No equity-derivative contract the firm enters stands as an eq position, and no warrant or derivative liability stands on the balance sheet (the Level 2 financial liabilities are the notes and debentures themselves). The Company's issued warrants are carried as the eq.issuer payload.",
-    "location": "Notes \u2014 Fair Value of Derivative Instruments, and Warrants; EPS note",
-    "features": {
-     "eq.issuer": "Issued five-year common stock purchase warrants (issued with convertible promissory notes, debentures and a line of credit under subscription agreements): warrants to purchase 47,846,633 shares outstanding at May 31, 2017 at exercise prices from $0.01 to $2.20. Some tranches carried price protection that expired after twelve months, on which 'the instruments were treated as equity instruments'; the filing's earliest-issuance-date sequencing passage is the standing classification machinery for an authorized-share breach, and no liability classification is recorded at the anchor. Issued warrants are issuer instruments \u2014 specimen payload only, never the eq state."
-    }
+    "evidence": "R-D6 v2 held leg: the Company received stock options to purchase shares of common stock of the Client (another firm's stock) from DWF in Q4 FY2016 alongside the DWF promissory note; the options were held into FY2017 and expired November 30, 2016, unexercised, with none held at May 31, 2017 \u2014 in-year holding closed in-year, EXITED_YE. Issued instruments do not ground ACTIVE: the 47,846,633 shares issuable under issued common stock purchase warrants at the anchor are equity-classified in the filing \u2014 Note 10 tabulates them at 'Equity Value' ($9,457,954) in additional paid-in capital, the May 31, 2017 balance sheet carries no warrant or derivative liability, and the policy's liability treatment (12-month price-protection window on warrants issued with notes/debentures/line of credit; authorized-share-breach sequencing under ASC 815-40) does not apply at the anchor (all price-protection windows expired by May 1, 2017; 400,000,000 authorized vs ~119M diluted issuable) \u2014 so the issued warrants rest under eq.issuer per the R-B2 v2/v3 classification split. Embedded conversion features and beneficial conversion features in the Company's own convertible debentures, and the debenture holders' conversion-price floors ($0.20, expired as at May 31, 2017), stay eq.issuer under the R-B7 carve-out and are not the basis. Warrant repricings in the February 28, 2017 DWF settlement are modifications, not dedesignations; no hedge designation exists anywhere, flag false.",
+    "location": "Note 3 (Client stock options); Note 10 Preferred Stock and Warrants; Note 1 policy 'Fair Value of Derivative Instruments, and Warrants'; Consolidated Balance Sheets F-2",
+    "state": "EXITED_YE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "R-D5 express non-use: 'We have not entered into derivative instruments to offset the impact of foreign exchange fluctuations' (Item 1A foreign exchange risk factor). The Company holds some cash reserves and operating expenses in Canadian dollars and records translation gains/losses and FX expense on foreign denominated liabilities, but no FX contract, forward or option position is stated anywhere; exposure is unhedged by the filing's own statement.",
+    "location": "Item 1A Risk Factors; MD&A Miscellaneous expense",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest rate contract anywhere in the whole read (swap stem zero hits). The Company's interest-bearing instruments are its own issued debt \u2014 12% secured debentures ($4,550,388 at May 31, 2017), convertible secured debentures and convertible promissory notes carried at fair value as Level 2 liabilities, and 1%-per-month term loans \u2014 own-issued host debt, not interest rate derivative positions; no swap, cap, floor contract or rate hedge is stated. Looked and absent over the whole read.",
+    "location": "Notes 5-8; Consolidated Balance Sheets F-2",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2017,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

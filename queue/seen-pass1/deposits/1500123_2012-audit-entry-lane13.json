@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001554795-13-000029",
   "cik": "1500123",
-  "fiscal_year": 2012,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1500123 2012 --lane 14 before any read; packet queue/seen-pass1/packets/1500123_2012/packet.txt (5,116 lines), anchor September 30, 2012, the registrant (CIK 1500123).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity position in the whole read. All four 'futures' hits are the Item 401(f) legal-proceedings boilerplate (futures commission merchant / Commodity Futures Trading Commission) and the 'floor' hit is 'floor broker' in the same list - the CFTC frame only, the filer never a party (R-B11). Collar stem zero.",
+    "location": "Item 10, Involvement in Certain Legal Proceedings (Item 401(f) list); whole read",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout in the whole read; 'credit default' stem zero. Note 3's concentration of credit risk is a single-customer accounts-receivable concentration, not a credit-derivative position (R-B15 not engaged). Indemnification provisions in Note 17 carry no recorded liability and are not credit-contingent payout contracts.",
+    "location": "Note 3, Concentrations of Credit Risk; Note 17, Commitments and Contingencies",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No equity-derivative contract the firm enters stands as an eq position, and no derivative liability attaches anywhere in the filing. The Company's own outstanding warrants are carried as the eq.issuer payload.",
-    "location": "Notes \u2014 warrants summary",
-    "features": {
-     "eq.issuer": "The Company's warrants outstanding and exercisable at September 30, 2012: 1,120,000 warrants at a weighted average exercise price of $1.21 (weighted average remaining life 1.24 years) \u2014 1,100,000 carried through the March 20, 2012 Airware share exchange (post-merger adjusted) plus 20,000 granted at $0.25 under a promissory note agreement. Issued warrants are issuer instruments \u2014 specimen payload only, never the eq state."
-    }
+    "evidence": "Issuer instruments only, equity-classified, resting under eq.issuer (R-B2 v4): 1,120,000 issued warrants outstanding at September 30, 2012 (Footnote 18 warrant summary) and 1,527,844 issued stock options, all the Company's own. The filing equity-classifies them - fair value of warrants issued for loan modification is credited to additional paid-in capital ($64,166 in FY2011; $47,833 in FY2012), the balance sheet carries no derivative or warrant liability, and there is no ASC 815-40 liability classification or fair-value remeasurement through earnings anywhere, so the classification split does not lift them into the eq row. Stockbridge's 6,500,000 warrants were exercised in full between December 12, 2011 and March 20, 2012 (exercise of issuer instruments, not a dedesignation). Embedded conversion features in the Company's own convertible notes (fixed conversion prices; debt discounts and conversion inducement expense recorded in APIC) are never bifurcated as derivative liabilities and stay eq.issuer under the R-B7 carve-out. No warrants or options held on other firms' shares (R-D6 not engaged); no own-share forwards or ASR (R-B10 not engaged). The 5,000,000-share warrant in Note 23 is a December 20, 2012 subsequent event, post-anchor and issuer-side regardless.",
+    "location": "Footnote 18, Stockholders' Deficit (Warrants; Stock Options); Statements of Stockholders' Equity; Notes 10 and 13; Footnote 23, Subsequent Events",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No foreign-exchange contract in the whole read; cross-currency stem zero. Foreign content is business prose only (targeting customers in the United Kingdom; products manufactured in China) with no FX instrument, position, or programme stated (R-B8 not engaged - no permission or practice language either).",
+    "location": "Item 1, Business; whole read",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no interest-rate contract; swap/hedg/notional stems zero document-wide. Debt is plain notes payable and convertible notes at fixed conversion prices (Notes 9-13); the balance sheet carries no derivative asset or liability and there is no AOCI. MD&A states 'We have no significant off-balance sheet arrangements.' INACTIVE licensed by the whole read (R-B3).",
+    "location": "Notes 9-13; Balance Sheet (Item 8); Item 7, Off-Balance Sheet Arrangements",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2012,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
