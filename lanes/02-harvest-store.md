@@ -1020,3 +1020,63 @@ owner item.
   settle the 12 draw34 accession-first
   resolutions; the resolved set returns to
   lane 13 ahead of tranche 2's authoring.
+
+## Checkpoint 25 — 2026-11-30 ~23:05 EST
+
+- Wedge cure LANDED and VERIFIED (supreme
+  main d0f163a4): local reap holds on a
+  declared heartbeat's freshness + carried
+  progress; the local record birth stamps
+  the declaration from the manifest. Live
+  proof both phases (hold across a WEDGED
+  verdict; ordinary reap once stale).
+- Batch 2 pass, fourth attempt T015743Z:
+  TERMINAL SHORT in its named pre-revision
+  form — watchdog_exit at the uncorrected
+  600s (run-record watchdog_s 600), ended
+  03:40:00Z; the cure HELD it in production
+  at 03:36:40Z (heartbeat_progress 6750)
+  before its own watchdog convicted the
+  stall. Collected: results 23,092 lines
+  (sha adb75ec2), decided 23,088, spent
+  $1.0855 of 3.65, call_timeouts 0. No loss.
+- Fifth attempt T035756Z RUNNING on
+  local-main under the revised conditions
+  entire: seed = the collected 23,092-line
+  file; per-call bound 120s; timer heartbeat
+  120s carrying the count; watchdog 900s;
+  window 1200; record stamped from birth.
+  Its genuine terminal opens Batch 3.
+- Templates3v: EXACT reproduction of run 1
+  (480/480) — prose pass 1 shapes 1-2 close
+  at lane 07. Mention leg LANDED entire
+  (store/mention-pre2001/); the join is
+  executed at lane 13 (cr prices on the
+  mention leg entire; ir/fx/cp/eq do not).
+- Cure chain CLOSED: cure12r 7 captured;
+  bundle5 — the bundle_sequence refusals
+  were the form working as designed against
+  a wrapper that never set target
+  "bundle": true; the one-line cure
+  delivered all five primaries
+  bundle_sourced (47395, 53669 x2, 744778,
+  882259); 1045543 captured on the
+  index-directory override (data/101462).
+  All packeted at lane 13. Residue: the two
+  proven named gaps — 746776 FY1999 (zero
+  candidates) and 1637913 FY2019 (widened
+  scan returns the 2018 candidate alone).
+- 821189 CLOSED: the named 8-K carries no
+  EX-99.1 (index: primary, 3x EX-23, PFD,
+  complete submission); the packet
+  completed on the 8-K body at lane 13.
+  1377630 settled as the FY2025 10-K on the
+  filer's own designation; second capture
+  stood down.
+- 1818502 (OppFi) FY2022: scan returned 6
+  candidates; the commission's September
+  FYE premise is corrected on the filer's
+  record (December FYE throughout) — FY2022
+  = 0001818502-23-000005 (report
+  2022-12-31); accession-direct capture
+  T040009Z running on local-main.
