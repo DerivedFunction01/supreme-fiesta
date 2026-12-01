@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001019056-14-001203",
   "cik": "1332572",
-  "fiscal_year": 2014,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1332572 2014 --lane 14 before any read; packet queue/seen-pass1/packets/1332572_2014/packet.txt (4,398 lines), anchor June 30, 2014, the registrant (CIK 1332572).",
   "classes": {
-   "cp": {
+   "ir": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "cr": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "eq": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No equity-derivative contract the firm enters stands as an eq position. The derivative liabilities of $26,011 at June 30, 2014 are, on the filing's own accounting policy, embedded derivatives: 'the fair value of the embedded derivative is marked-to-market each balance sheet date and recorded as a liability' for the convertible debt and warrant contracts it evaluates under ASC 815-40 \u2014 the booked derivative is the embedded component, carried as the eq.issuer payload under R-B7; no freestanding warrant liability is separately stated.",
-    "location": "Notes \u2014 Derivative Instruments (accounting policy); consolidated balance sheet at June 30, 2014",
-    "features": {
-     "eq.issuer": "Embedded derivative components of the Company's convertible debt and warrant contracts, marked to market as a liability under ASC 815-40 and standing at $26,011 at June 30, 2014 ($0 at June 30, 2013). Embedded features in own-issued instruments: issuer payload under R-B7, eq state unset."
-    }
+    "evidence": "Whole read plus stem sweep: zero swap hits and no interest-rate contract of any kind; borrowings are plain fixed-rate third-party notes at 10% and convertible notes at 8%, and Item 7A (Quantitative and Qualitative Disclosures About Market Risk) is stated 'Not Applicable'. No position at the June 30, 2014 anchor and no in-year use attested.",
+    "location": "Item 7A; Note 7 - Notes Payable and Derivative Liabilities"
    },
    "fx": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no foreign-currency contract, exposure, or transaction anywhere in the filing; the forward stem returns only forward-looking-statement boilerplate and net-operating-loss carry-forwards. Looked and absent.",
+    "location": "whole read"
    },
-   "ir": {
+   "cp": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no commodity contract or exposure anywhere; futures and collar stems return zero hits and the business is an online recruiting/advertising platform with no commodity programme. Looked and absent.",
+    "location": "whole read"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read: no credit derivative or credit-contingent payout instrument; 'credit default' stem zero hits and the only credit-risk text is the Concentration of Credit Risk policy on cash held at one FDIC-insured bank, which is not a position. Looked and absent.",
+    "location": "Notes - Concentration of Credit Risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "The only derivative carried is the bifurcated embedded conversion feature in the Company's OWN convertible promissory notes (Asher notes of Dec 17, 2013 / Jan 28, 2014), carried as a derivative liability of $26,011 at June 30, 2014 under ASC 815-40-15; under the R-B7 carve-out an embedded feature in the firm's own issued instruments stays eq.issuer and is not classed by underlying. Issued warrants (5,061,976 ECHI and 10,000 ECI outstanding at June 30, 2014) are equity-classified - the filing states there are no embedded features in the warrants that would require treatment as a derivative liability - so they rest under eq.issuer per R-B2 v2/v3; no liability-classified freestanding own-share instrument, no held warrants on other firms' shares (R-D6 not engaged), no own-share forward or ASR.",
+    "location": "Note 7 - Derivative analysis; Note 9 - Warrants; Note 13(A)"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2014,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

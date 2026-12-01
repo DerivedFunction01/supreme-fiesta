@@ -5,39 +5,41 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Trust's only business is the collection and distribution of payments on residential mortgage loans and the acquisition of housing loans (Item 1); no commodity contract, futures position, or NPNS election is stated anywhere.",
-    "location": "Whole document read (10-K body, Items 1-15) plus stem sweep",
+    "evidence": "No commodity instrument anywhere in the filing: zero futures, collar, floor, and notional hits on the whole read and stem sweep; the Trust's only business is collecting and distributing payments on residential mortgage loans.",
+    "location": "Whole read; stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). Item 8's generic reference to 'potentially certain payments relating to any other credit enhancement facilities with respect to the Trust' states no instrument or position, and Macquarie Bank Limited's redraw facility is a liquidity facility, not a credit-derivative position of the Trust.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 8 'Financial Statements and Supplementary Data' (p. 4)",
+    "evidence": "No credit derivative and no credit-contingent payout: Item 8's generic reference to 'credit enhancement facilities' states no instrument, and no credit default content appears anywhere (zero 'credit default' hits). The Currency Swap Provider's possible failure to perform is counterparty-risk prose about the fx/ir swap, not a credit position.",
+    "location": "Whole read; Item 8, p. 4; stem sweep",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: warrant 0, option 0). The G-2 Notes are straight floating-rate mortgage-backed notes with no conversion feature or warrant, so nothing records under eq.issuer either; Macquarie Bank Limited's income and capital units in the Trust are ownership interests, not contracts.",
-    "location": "Whole document read (10-K body, Items 1-15) plus stem sweep",
+    "evidence": "No equity derivative of any kind: zero warrant hits; the Trust's only issued instruments are the G-2 Notes (debt), and Macquarie Bank Limited's income and capital units in the Trust are that holder's interest, not a derivative position of the registrant.",
+    "location": "Whole read; Item 13, p. 5; stem sweep",
     "state": "INACTIVE"
    },
    "fx": {
+    "ccirs": "Currency Swap under the swap agreements with the Trust: the Issuer Trustee pays a portion of the Australian dollar Collections (including the A$ Class A Interest Amount) to the Currency Swap Provider, who in turn pays U.S. dollars to the Issuer Trustee funding interest and principal on the US$1,000,000,000 Class A Mortgage Backed Floating Rate Notes",
     "dedesignated": false,
-    "evidence": "Currency Swaps outstanding at the September 30, 2004 anchor: Item 7A states in the present tense that, pursuant to swap agreement(s) with the Trust, the Issuer Trustee pays a portion of the Australian-dollar housing-loan collections to the Currency Swap Provider, who in turn pays U.S. dollars to the Issuer Trustee to fund interest and principal on the US$1,000,000,000 Class A Mortgage Backed Floating Rate Notes (the G-2 Notes, issued June 2002 and outstanding at the anchor). Termination is stated only hypothetically (the provider may terminate if the Issuer Trustee fails to pay the A$ Class A Interest Amount on a Quarterly Payment Date and the grace period runs) \u2014 no termination, settlement, or expiry is stated, so the swaps are held at year-end under R-D1. No designation or dedesignation language exists in the filing.",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' \u2014 Currency Exchange Control Risk and Currency Exchange Rate Risk (pp. 3-4)",
+    "evidence": "Item 7A states that interest and principal on the G-2 Notes are paid in U.S. dollars while the housing-loan Collections are received in Australian dollars, and that under the swap agreements the Issuer Trustee pays a portion of the Collections to the Currency Swap Provider, who in turn pays U.S. dollars to the Issuer Trustee. The swaps are in place at the Sep 30, 2004 anchor - they are the mechanism by which the Trust meets its U.S. dollar note obligations, the termination passage is a hypothetical failure contingency, and no termination is stated to have occurred.",
+    "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk), pp. 3-4",
     "state": "ACTIVE_YE"
    },
    "ir": {
+    "ccirs": "Currency Swap under the swap agreements with the Trust: the Issuer Trustee pays a portion of the Australian dollar Collections (including the A$ Class A Interest Amount) to the Currency Swap Provider, who in turn pays U.S. dollars to the Issuer Trustee funding interest and principal on the US$1,000,000,000 Class A Mortgage Backed Floating Rate Notes",
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: the filing's only swaps are named 'Currency Swap(s)' only \u2014 the filing never names a cross-currency interest rate swap, never describes an exchange of interest streams in two currencies, and states no rate for either swapped leg, so no R-B1 double-grounding arises (the Allstate/Travelers side of the R-B1 v3 boundary pair: silence on the swapped leg's rate is a currency conversion, and no ccirs payload is carried). The nearest text \u2014 the Issuer Trustee's swap payment measured by the 'A$ Class A Interest Amount' \u2014 is a payment measure that frames no interest-rate exchange. No other rate instrument appears anywhere (sweep: 'interest rate' 0, notional 0); the G-2 Notes are floating-rate debt the Trust issues, not a rate position of the Trust.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A (p. 3)",
-    "state": "INACTIVE"
+    "evidence": "R-B1 CCIRS text rule: the filing describes an exchange of interest streams in two currencies, not a bare principal conversion at a forward rate - the A$ leg is the mortgage Collections including the 'A$ Class A Interest Amount,' and the U.S. dollar leg funds interest and principal on the outstanding Class A Mortgage Backed Floating Rate Notes. The Currency Swaps are the Trust's standing payment mechanism, operative through the Sep 30, 2004 anchor (quarterly payment dates Dec 2003, Mar 2004, Jun 2004, Sep 2004), with no termination stated; no express no-interest-rate-swaps statement appears. The swap therefore double-grounds fx and ir (the PUMA/Medallion description form).",
+    "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk), pp. 3-4",
+    "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2004",
-  "reader": "lane07",
-  "source": "cycle-3 surge issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2004,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

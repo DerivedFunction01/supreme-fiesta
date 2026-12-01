@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001193125-14-098417",
   "cik": "1274032",
-  "fiscal_year": 2013,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1274032 2013 --lane 14 before any read; packet queue/seen-pass1/packets/1274032_2013/packet.txt (4,020 lines), anchor December 31, 2013, the registrant (CIK 1274032).",
   "classes": {
-   "cp": {
+   "ir": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "cr": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
-   },
-   "eq": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest rate contract of any kind appears in the whole read: the only 'swap' hit is generic risk-factor prose (Item 1A), the Company had no bank debt and no outstanding debt obligations at December 31, 2013, and Item 7A states it had no rate-sensitive investments. No position at the anchor and no in-year use attested.",
+    "location": "Item 7A (Interest Rates); Item 1A risk factors; whole read"
    },
    "fx": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The hedging programme is past and the anchor facts are express: 'The Company terminated the hedging facility in the first quarter of 2013 and there were no outstanding forward exchange contracts as of December 31, 2013 or 2012.' The forwards hedged foreign-currency trade receivables (the practice began with foreign-currency pricing in Q4 2011, limited to Mexico). Neither EXITED half is attested: the prior year-end comparative is expressly empty, and no contract is stated to have been held, entered or settled inside fiscal 2013 \u2014 a facility termination with no position stated on either side of it does not carry the in-year half.",
-    "location": "Notes \u2014 Derivative Instruments and Hedging Activities"
+    "evidence": "The Company previously hedged Mexican-peso receivables with forward contracts under an HSBC FX hedging facility (entered Dec 9, 2011; $48,000 hedging loss in FY2012), but Note 6 and the accounting policy state the facility was terminated in the first quarter of 2013 and there were no outstanding forward exchange contracts as of December 31, 2013 or 2012; no FY2013 hedging transaction is attested anywhere (FY2013 other income carries no hedging component), so under R-B5 there is no in-year FY2013 use to support EXITED_YE and the row is INACTIVE. The contracts are never stated to have been designated, and no dedesignation is stated, so the flag is false.",
+    "location": "Note 6 - Foreign Exchange Hedging Facility; Note 1 Derivative Instruments and Hedging Activities; Item 7A (Foreign Exchange and Other Risks)"
    },
-   "ir": {
+   "cp": {
     "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity position of any kind: the only 'futures' hit is the Item 1A risk-factor sentence listing exchange swaps, futures and options contracts the Company does not engage in significantly; the Trust-free operating business buys and sells handsets and no commodity contract, NPNS election, or commodity exposure programme is stated anywhere in the document set.",
+    "location": "Item 1A risk factors; whole read"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout instrument appears anywhere in the whole read: zero 'credit default' hits, no CDS, total return swap, or purchased protection; credit content is limited to customer credit qualification, allowance for doubtful accounts, and vendor credit insurance arrangements, none of which is a derivative position of the Company.",
+    "location": "Whole read"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "All equity-linked instruments are issuer-side under eq.issuer (R-B2): employee and director stock options under the 2006/2003 plans, and a warrant over 38% of the Hong Kong subsidiary granted to a management company for the China development team, accounted for as an equity-based payment under ASC 505-50 (equity classification; cancelled unexercised on April 24, 2013). No liability-classified freestanding own-share instrument is carried anywhere, the balance sheet carries no derivative or warrant liability, and the Company holds no warrants or options on another firm's shares (R-D6 not engaged).",
+    "location": "Note 9 - Stockholders' Equity (Stock Options and Warrants); consolidated balance sheets"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2013,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

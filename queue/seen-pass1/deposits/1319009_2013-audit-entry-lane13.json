@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001319009-14-000004",
   "cik": "1319009",
-  "fiscal_year": 2013,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1319009 2013 --lane 14 before any read; packet queue/seen-pass1/packets/1319009_2013/packet.txt (15,231 lines), anchor December 31, 2013, the registrant (CIK 1319009, Canadian-dollar functional currency miner).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "The company is a gold explorer whose only commodity content is price-risk prose: Item 7A's Metal Price section and the gold-price risk factor describe the market, including other producers' hedging activities, and state no forward sale, futures, option or hedging contract of the company. The futures stem returns zero hits; the collar hits are drilling pre-collars and the floor hit is a street address.",
+    "location": "Whole read; Item 7A Metal Price; Item 1A gold price risk factor",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout anywhere in the filing: the 'credit default' stem returns zero hits, and credit content is confined to deposit-counterparty prose (cash placed with financial institutions of high credit standing) and the credit spread used as an input to the preferred-derivative valuation.",
+    "location": "Whole read; stem sweep",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "Freestanding share purchase warrants stand at the anchor as a derivative liability: the warrants issued in the July 2012 unit offering (US$1.85 exercise) are liability-classified because their exercise price is denominated in U.S. dollars against the Company's Canadian-dollar functional currency, remeasured through earnings each period; they remained outstanding at December 31, 2013 (they expired unexercised on January 6, 2014) with their fair value adjusted to $0 at the anchor on the filing's Black-Scholes inputs \u2014 the position is stated as outstanding at the anchor, its $0 valuation a size measure over it. Under R-B2 v3 the filing's liability classification of a freestanding own-share instrument grounds the eq row. The Series A Preferred conversion feature is embedded and rides as the eq.issuer payload under R-B7.",
-    "location": "Notes \u2014 warrant liability passage (share purchase warrants); Series A Preferred Shares passage",
-    "features": {
-     "eq.issuer": "Embedded derivative liability for the mandatory and voluntary conversion features of the Company's Series A Preferred Shares (issued December 13, 2012 at an initial derivative fair value of $24,695,846), remeasured each period under ASC 815 and standing at a fair value of $8,189,720 at December 31, 2013. Embedded conversion feature in an own-issued preferred instrument: issuer payload under R-B7, priced alongside the freestanding warrant liability that grounds the eq state."
-    }
+    "evidence": "R-B2 classification split applied, with R-B3 v2 on the carrying zero: the 6,130,781 freestanding share purchase warrants issued July 6, 2012 (US$1.85 strike, expiring January 6, 2014) are liability-classified under US GAAP because the strike is denominated in US dollars against the company's Canadian-dollar functional currency, and are remeasured at fair value through earnings ($2,616,006 at issuance; $1,166,381 at December 31, 2012; $1,166,381 gain in FY2013). The warrant activity table states all 6,130,781 outstanding at December 31, 2013 with 0.02 years of contractual life remaining, and they expired unexercised only on January 6, 2014, after the anchor; their fair value was adjusted to zero on moneyness (share price $0.81 against the $1.85 strike) and the six days remaining - a measurement zero on a live, outstanding liability-classified position, not an absence, so the row is ACTIVE_YE rather than INACTIVE or EXITED_YE. The bifurcated embedded conversion derivative in the company's own Series A Preferred Shares ($8,189,720 at the anchor, Note 10) is not the basis of this state: under the R-B7 carve-out an embedded feature in an own-issued instrument stays under eq.issuer. The equity-classified 2010 warrants and the stock option plans likewise rest under eq.issuer. No hedge designation exists anywhere in the filing, so no dedesignation event arises.",
+    "location": "Consolidated Balance Sheets (Warrant Liability; Derivative Liabilities); Note 9(d) Share Purchase Warrants; MD&A Other Income (Expenses)",
+    "state": "ACTIVE_YE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Express non-use decides under R-D5: the risk factors state 'There are no plans at this time to hedge against any exchange rate fluctuations in currencies,' Item 7A's Foreign Currency section states exposure only, and no FX forward, option or currency swap is named anywhere (the swap stem returns zero hits). The foreign exchange gains in earnings are transaction/translation amounts, and the US-dollar denomination of the warrant strike is the eq instrument's classification fact, not an fx position.",
+    "location": "Whole read; Item 1A currency risk factor; Item 7A Foreign Currency",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest-rate derivative anywhere in the document set: the swap and notional stems return zero hits, Item 7A names no rate instrument, and rate content is confined to interest income on cash balances and the risk-free rates used as valuation inputs for the warrant and preferred derivative liabilities.",
+    "location": "Whole read; Item 7A; Notes 9 and 10 valuation inputs",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2013,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

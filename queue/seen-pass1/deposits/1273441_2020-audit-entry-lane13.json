@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001273441-21-000007",
   "cik": "1273441",
-  "fiscal_year": 2020,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1273441 2020 --lane 14 before any read; packet queue/seen-pass1/packets/1273441_2020/packet.txt (3,248 lines), anchor December 31, 2020, Gran Tierra Energy Inc..",
   "classes": {
    "cp": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "'At December 31, 2020, we had outstanding commodity price derivative positions as follows:' three-way collars over 14,000 bopd of ICE Brent for January-June 2021 (sold put $36.43 / purchased put $45.14 / sold call $51.45), collars over 1,000 bopd ($45.00/$50.40), and swaptions over 3,000 bopd for July-December 2021 (sold call $56.75); the balance sheet carries a derivative liability of $12,050 thousand at December 31, 2020.",
-    "location": "MD&A \u2014 Derivative Positions; Notes \u2014 fair value measurement (derivative liability table)"
+    "evidence": "As at December 31, 2020 the Company had outstanding commodity price derivative positions on its own oil production (Note 15 and MD&A 'Derivative Positions'): ICE Brent three-way collars of 14,000 bopd and collars of 1,000 bopd for January 1 to June 30, 2021, and swaptions of 3,000 bopd for July 1 to December 31, 2021, carried in a derivative liability of $12,050 thousand at December 31, 2020. The filer is a party to the instruments on its own production (R-B11 stance). The instruments are expressly not designated as accounting hedges (Note 2 policy), so no dedesignation; flag false.",
+    "location": "Note 15 \u2014 Commodity Price Risk; MD&A \u2014 Derivative Positions",
+    "state": "ACTIVE_YE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read; the credit-default stem returns zero hits. Credit content is counterparty credit risk on cash and receivables (Note 15 \u2014 Credit Risk) and the ASU 2016-13 credit-losses accounting standard \u2014 neither is a credit position of the Company.",
+    "location": "Note 15 \u2014 Credit Risk; whole-read stem sweep",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No equity-derivative position: the Company's investment is a common-share holding in PetroTal carried at fair value (an equity holding, not a derivative; 44% was disposed of on January 21, 2021, after the anchor), and the PSU/DSU liabilities are the Company's own equity compensation, issuer-side. No warrants or options held on other firms' shares are stated \u2014 the warrant stem hits are prose verb forms in risk-factor and property text.",
+    "location": "Note 14 \u2014 fair value measurements (investment in PetroTal); whole-read stem sweep",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "EXITED_YE",
     "dedesignated": false,
-    "evidence": "EXITED on the in-year form: the financial instruments table records a foreign currency derivative loss of $3,155 thousand for the year ended December 31, 2020 (and $27 thousand for 2019) \u2014 in-year activity in the class's own passage \u2014 while the Derivative Positions inventory at December 31, 2020 lists commodity positions only, and the filing's one foreign currency collar (COP 10,000 million, March-December 2021) is stated to have been entered 'Subsequent to December 31, 2020.' No FX position at the anchor; in-year activity attested.",
-    "location": "Notes \u2014 fair value measurement (gains/losses on financial instruments table); MD&A \u2014 Derivative Positions"
+    "evidence": "In-year use with none held at the anchor: the financial instruments gains/losses table records a foreign currency derivative loss of $3,155 thousand for the year ended December 31, 2020, attesting foreign currency derivative positions held during FY2020, while Note 15 (Foreign Exchange Risk) states 'As at December 31, 2020 the Company had no outstanding foreign currency derivative positions.' The COP collars (10,000 million COP, March 1 to December 31, 2021) were entered subsequent to year end and are not anchor positions. In-year use, none at year-end is EXITED_YE. The Company elected not to designate its derivatives as accounting hedges (Note 2 policy), so there is no dedesignation event; flag false.",
+    "location": "Note 15 \u2014 Foreign Exchange Risk; MD&A \u2014 Financial Instruments Gains or Losses table",
+    "state": "EXITED_YE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest rate derivative anywhere in the whole read: Note 15 names only commodity price and foreign currency derivatives. Every 'interest rate' hit is non-position content \u2014 the revolving credit facility's LIBOR-plus-spread pricing (debt terms), lease and asset-retirement discounting, and a Black-Scholes risk-free-rate input. No position and no programme statement for this class.",
+    "location": "Note 15; whole-read stem sweep",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2020,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

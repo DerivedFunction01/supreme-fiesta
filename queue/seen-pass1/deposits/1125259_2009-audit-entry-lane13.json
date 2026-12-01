@@ -3,38 +3,39 @@
   "accession": "0001193125-10-016470",
   "cik": "1125259",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "The primary Form 10-K incorporates Items 5, 6, 7, 7A, 8 and the financial statements by reference to Exhibit 13 (Portions of 2009 Annual Report to shareholders), which is absent from the packet; the packet ends at the exhibit index. No commodity content appears in the primary itself, but the derivative and market-risk disclosure that would decide the cell sits in the missing Exhibit 13. Absent-exhibit form under R-B4: UNRESOLVED, coverage partial; no state guessed.",
-    "location": "Primary document, Items 5-8 incorporated by reference to Exhibit 13 (absent from packet)",
-    "state": "UNRESOLVED"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "The primary Form 10-K incorporates Items 5, 6, 7, 7A, 8 and the financial statements by reference to Exhibit 13 (Portions of 2009 Annual Report to shareholders), which is absent from the packet; the packet ends at the exhibit index. No credit-derivative content appears in the primary itself, but the derivative disclosure that would decide the cell sits in the missing Exhibit 13. Absent-exhibit form under R-B4: UNRESOLVED, coverage partial; no state guessed.",
-    "location": "Primary document, Items 5-8 incorporated by reference to Exhibit 13 (absent from packet)",
-    "state": "UNRESOLVED"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "The primary Form 10-K incorporates Items 5, 6, 7, 7A, 8 and the financial statements by reference to Exhibit 13 (Portions of 2009 Annual Report to shareholders), which is absent from the packet; the packet ends at the exhibit index. The primary's own 'Stock Swap' hits are issuer share issuance/repurchase programmes and its warrant hits are equity-compensation plan table headers (eq.issuer matter), but any held or liability-classified own-share instruments would be disclosed in the missing Exhibit 13 financial statements. Absent-exhibit form under R-B4: UNRESOLVED, coverage partial; no state guessed.",
-    "location": "Primary document, Items 5-8 incorporated by reference to Exhibit 13 (absent from packet)",
-    "state": "UNRESOLVED"
+    "evidence": "Note 10 recurring fair-value table carries interest rate swaps at a $3M asset at November 30, 2009; footnote (f): U.S. dollar and sterling interest rate swaps designated as fair value hedges, receive fixed / pay floating, effectively changing $625M of fixed-rate debt to U.S. dollar LIBOR or GBP LIBOR-based floating rate debt at November 30, 2009, maturing through 2012. Item 7A interest-rate-risk section confirms the swaps outstanding at the anchor. No termination or dedesignation stated.",
+    "location": "Exhibit 13, Note 10 (Fair Value Measurements, Derivative Instruments and Hedging Activities) and Item 7A Interest Rate Risks"
    },
    "fx": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "The primary's Risk Factors state: 'As of November 30, 2009, we had entered into foreign currency forwards and/or options to fix a portion of the cost in U.S. dollars or sterling of two of our euro-denominated shipbuilding contracts' - an anchor-dated FX forward/option position attested in the primary itself. Its terms, amounts, designation and accounting, and the Item 7A/Note disclosure, rest in Exhibit 13 (Portions of 2009 Annual Report), which is absent from the packet. Absent-exhibit form under R-B4: UNRESOLVED, coverage partial; the attested position is recorded on the face of this string but no state is guessed.",
-    "location": "Risk Factors (Item 1A) of the primary; substance in Exhibit 13 (absent from packet)",
-    "state": "UNRESOLVED"
+    "evidence": "Note 10 fair-value table at November 30, 2009: ship foreign currency forwards and options +$41M (Level 2) and net investment hedges -$33M. Footnote (c): foreign currency forwards and options totaling $887M designated as cash flow hedges for two euro-denominated shipbuilding contracts, maturing 2010 (Item 7A adds the Azura forwards entered in 2009 and the 2008 zero-cost collar on Nieuw Amsterdam's final payment, settling 2010). Footnote (d): foreign currency swaps and forwards totaling $526M designated as hedges of net investments in euro-functional foreign operations, swaps maturing 2010 and forwards through 2017. Fiscal 2009 OCI recognition on the live cash flow hedges was a $101M gain and the AOCI derivative component stands at +$12M, so the hedges are live, not residue. The currency swaps are described only as converting U.S. dollar-denominated debt into euro debt, with no leg rates or interest-stream exchange described, so under R-B1 they ground fx only. Footnote (e): the $398M of debt-related currency swaps held at November 30, 2008 were settled in December 2008, inside fiscal 2009; settlement is termination, not dedesignation, flag false, and fx is independently ACTIVE on the anchor positions. Primary Item 1A states the anchor-dated position directly: as of November 30, 2009 the company had entered into foreign currency forwards and/or options on two euro-denominated shipbuilding contracts.",
+    "location": "Exhibit 13, Note 10 footnotes (c), (d), (e) and Item 7A Foreign Currency Exchange Rate Risks; primary Item 1A",
+    "ccirs": "Foreign currency swaps and forwards designated as hedges of net investments in foreign operations with a euro-denominated functional currency, entered into to effectively convert U.S. dollar-denominated debt into euro debt ($526M at November 30, 2009); no leg rates, benchmarks or interest-stream exchange described in the filing."
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The primary Form 10-K (Carnival Corporation & Carnival plc dual-listed combined filing, keyed to CIK 1125259) incorporates Items 5, 6, 7, 7A, 8 and the financial statements by reference to Exhibit 13 (Portions of 2009 Annual Report to shareholders), which is absent from the packet; the packet ends at the exhibit index. The primary's only derivative-adjacent content is a Note 10 title cross-reference ('Fair Value Measurements, Derivatives Instruments and Hedging Activities') whose substance sits in the missing Exhibit 13. Absent-exhibit form under R-B4: UNRESOLVED, coverage partial; no state guessed.",
-    "location": "Primary document, Items 5-8 incorporated by reference to Exhibit 13 (absent from packet)",
-    "state": "UNRESOLVED"
+    "evidence": "Express non-use stated twice: Note 10's Fuel Price Risks section and Item 7A both state 'We do not use financial instruments to hedge our exposure to fuel price risks' (R-D5). Stem sweep finds zero 'futures' hits in either document and no commodity instrument of any kind; fuel exposure is carried unhedged at market prices.",
+    "location": "Exhibit 13, Note 10 Fuel Price Risks and Item 7A Fuel Price Risks"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative position anywhere in the completed set: zero 'credit default', CDS or credit-derivative hits in either document. Credit content is counterparty credit-risk management prose in Note 10 and the AIG payment-undertaker role inside the Note 7 LILO lease obligations, a contingent lease obligation of the company, not a credit derivative position held by the registrant. The off-balance-sheet statement names no derivative arrangements beyond Note 10.",
+    "location": "Whole completed set; Exhibit 13 Note 10 (credit-risk prose) and Note 7 (LILO obligations)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Equity content is issuer-side only: the Carnival Corporation and Carnival plc stock plans (options, RSAs, RSUs) in Note 12 and the company's own convertible notes (Note 16's FSP APB 14-1 debt/equity separation is issuer accounting) rest under eq.issuer per R-B2/R-B7. The 'Stock Swap' programs are spot sales of shares at market prices with proceeds used for open-market repurchases, executed spot transactions rather than own-share forward contracts, so R-B10 is not engaged. No warrants or options held on other firms' shares (the primary's 'warrant' hits are the Item 12 equity-plan table caption), and no ASR. The 40% GBSL equity-method investee is carried as an investment with notes receivable and no derivative content appears for it anywhere in the filing, so no investee derivative value change is carried in the registrant's statements and the investee boundary grounds nothing.",
+    "location": "Exhibit 13, Notes 12 and 16; primary Items 5 and 12 (Stock Swap programs, equity compensation plan table)"
    }
   },
-  "coverage": "partial",
+  "coverage": "whole",
   "fiscal_year": 2009,
   "reader": "lane08",
   "source": "packet",
