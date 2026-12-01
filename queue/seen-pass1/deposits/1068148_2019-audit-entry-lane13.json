@@ -1,0 +1,52 @@
+[
+ {
+  "accession": "0001068148-19-000002",
+  "cik": "1068148",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Item 7A: 'Our largest exposures to commodity prices relate to steel and natural gas prices, which have fluctuated widely in recent years. We do not have any commodity swap agreements, forward purchase or hedge contracts.' No commodity contract, futures position, or NPNS election appears anywhere else in the whole read (sweep: futures 0, collar 0); the remaining commodity text is raw-material price exposure prose in Item 1/1A and MD&A. No position in-year and none at the December 31, 2018 anchor.",
+    "features": {
+     "cp.nonuse": "found \u2014 Item 7A express statement: no commodity swap agreements, forward purchase or hedge contracts"
+    },
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 29); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). All credit text is counterparty/receivable senses \u2014 Note 1 concentration of credit risk on trade receivables, Item 1A credit-market access risk factors \u2014 not a credit-derivative position of the firm (R-B15 not engaged).",
+    "features": {},
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentration of Credit Risk' and Item 1A credit-market risk factors",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, own-share forward, purchased option, or held warrant appears anywhere in the whole read (sweep: 'warrant' hits are all product-warranty senses in Note 1/Note 10; 'convertib' 0). The registrant is a wholly-owned subsidiary of Park-Ohio Holdings Corp. with no traded equity (Item 5). The only own-share content is compensation content under the parent Holdings 2018 Equity and Incentive Compensation Plan (options, SARs, restricted share units and performance shares over Holdings common stock, Note 9) \u2014 issuer-side scope recorded in the features payload, state INACTIVE; no freestanding liability-classified own-share instrument exists.",
+    "features": {
+     "eq.issuer": "found \u2014 compensation awards under the Holdings 2018 Equity and Incentive Compensation Plan (stock options, SARs, restricted share units, performance shares over Holdings common stock), Note 9; compensation/issuer scope only, no liability-classified freestanding own-share instrument"
+    },
+    "location": "Note 9 'Stock-Based Compensation'; Item 5; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, swap, option, or any FX contract is stated anywhere (sweep: 'currency contract' 0, 'cross-currency' 0, notional 0). Item 7A describes translation risk only \u2014 foreign subsidiaries conduct business in local currencies and translation adjustments are recorded in Accumulated other comprehensive loss; Note 1's foreign currency translation policy and Note 13 confirm AOCI carries translation and pension components only, which is not derivative evidence (R-D2 v2). Foreign currency transaction gains/losses are operating results, not contracts. No position in-year and none at the anchor.",
+    "features": {},
+    "location": "Item 7A (p. 29); Note 1 'Foreign Currency Translation'; Note 13 'Accumulated Other Comprehensive Income (Loss)'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or any rate contract is stated anywhere (sweep: 'swap' 1 hit \u2014 the Item 7A commodity non-use sentence; notional 0). Item 7A states interest rate exposure on the floating-rate revolving credit facility ($165.1 million outstanding at December 31, 2018) with a 100bp sensitivity figure only \u2014 exposure prose over unhedged floating-rate debt, no exchange-of-interest-streams mechanics (R-B1) and no position. MD&A states: 'We do not have off-balance sheet arrangements, financing or other relationships with unconsolidated entities or other persons or derivative instruments.' Note 7's debt is fixed-rate senior notes, the floating revolver, European facilities, capital leases and other borrowings, with no hedging instrument attached. No position in-year, none at the anchor, and no in-year closure, so INACTIVE not EXITED (R-B5).",
+    "features": {},
+    "location": "Item 7A (p. 29); MD&A 'Off-Balance Sheet Arrangements'; Note 7 'Financing Arrangements'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw6-t05 packet), claimed via reg.py claim for lane 07 before the read; packet keyed FY2019 \u2014 the document designates the fiscal year ended December 31, 2018, so this deposit stands under the designation year FY2018 and the packet key year 2019 is named as the gap",
+  "supersede": true
+ }
+]

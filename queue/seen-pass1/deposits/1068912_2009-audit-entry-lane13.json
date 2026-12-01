@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0001144204-09-048363",
+  "cik": "1068912",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). No commodity contract, futures position, or NPNS election is stated anywhere; the registrant's business is residential/commercial lending and deposit-taking (Item 1).",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (10-K body, Items 1-9B and Notes 1-25) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-protection contract appears anywhere (sweep: 'credit default' 0). Credit text is loan-portfolio credit quality and allowance-for-loan-losses prose. The standby letters of credit ($4,345 at the anchor, Note 15) are customer-performance guarantees underwritten under the same policies as commercial loans, and the limited-recourse exposure on sold loans (Note 15) is a guarantee contingency \u2014 neither is a credit-contingent payout instrument held as a position, so R-B15 is not engaged.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 15 standby letters of credit and recourse paragraphs",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, entered own-share forward, purchased option, or held warrant appears on the whole read (sweep: 'equity swap' 0); the eq state prices contracts only and none is stated. Issuer-side own-share content is recorded under eq.issuer in the features payload: the warrant issued to the U.S. Department of the Treasury under the Capital Purchase Program on March 13, 2009 (right to purchase 3,670,822 shares at $2.98) is equity-classified and carried in shareholders' equity ('Common stock warrant' $3,868), so under R-B2 v2/v4 it stays eq.issuer and does not ground the row; the compensation stock options (827,495 outstanding, Note 14) and Recognition and Retention Plan grants are likewise issuer/compensation instruments, not eq positions.",
+    "features": {
+     "eq.issuer": "found \u2014 CPP warrant issued to the U.S. Treasury (3,670,822 shares at $2.98, issued March 13, 2009), equity-classified and carried in shareholders' equity at $3,868; compensation stock options (827,495 outstanding) and Recognition and Retention Plan stock grants under the 1999/2004 Incentive Plans",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; issuer instruments at Note 18 (TARP/CPP warrant) and Note 14 (stock compensation plans)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'foreign currenc' in the entire packet (sweep counts: foreign currenc 0, cross-currency 0, cross currency 0). The registrant is a domestic thrift operating in Ohio, Michigan, Indiana and Maryland with no foreign operations, no foreign-currency contract, and no FX hedging stated anywhere; Item 7A names interest rate risk as the Company's primary market risk and no other market-risk class.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (10-K body, Items 1-9B and Notes 1-25) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Mortgage banking derivatives outstanding at the June 30, 2009 anchor: Note 15 \u2014 the Company enters into commitments to sell loans or mortgage-backed securities, 'considered to be derivatives,' to limit the exposure to potential movements in market interest rates on its rate-lock pipeline, monitored daily at 40% to 100% coverage of loan commitments; at June 30, 2009 mortgage loan sales commitments were $245,975 fixed-rate plus $228 variable-rate and mortgage-backed securities sales commitments were $211,000. Note 19 carries the derivatives at fair value at the anchor (derivative asset $2,544 on MBS sales commitments; commitments to make loans $427, carried as a derivative liability per Note 20), records $4,198 of FY2009 losses on derivative fair value adjustments, and states 'At June 30, 2009, no derivatives were designated as cash flow hedges or fair value hedges.' Separately, the interest rate swaps entered in 2001 and designated as cash flow hedges of FHLB advances were redeemed and the hedge relationship dedesignated on August 9, 2002 (Note 16); only the AOCI reclassification tail remains ($917 pretax reclassified into interest expense in FY2009; $595 net remaining at the anchor, running through fiscal 2010) \u2014 residue of a position closed in 2002, which under R-D2 v2 cannot ground present use and is not an in-year exit, so it neither grounds nor exits this row. Dedesignated is false: the only dedesignation event is the August 2002 one, outside the read year, and the outstanding mortgage banking derivatives were never designated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Note 15 \u2014 Commitments, Contingencies and Guarantees; Note 19 \u2014 Fair Value of Financial Assets and Liabilities ('Mortgage banking derivatives'); Note 16 \u2014 Interest Rate Swaps (2002 termination residue)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2009",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw5-t04), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

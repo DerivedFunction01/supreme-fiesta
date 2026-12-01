@@ -1,0 +1,64 @@
+[
+ {
+  "accession": "0001068874-15-000050",
+  "cik": "1068874",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire filing (sweep counts: commodity 0, futures 0). The firm's business is explosives/narcotics trace-detection equipment; raw-material content is inventory/procurement prose only, with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "features": {
+     "cp.evidence": "looked-and-absent on whole read; commodity 0, futures 0 filing-wide",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (10-K body + financial statements and Notes 1-18) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is concentration-of-credit-risk prose over trade receivables (Note 2), lines of credit with the firm's lenders, and an irrevocable standby letter of credit ($297K) issued by a bank as warranty performance security for the India Ministry of Defence contract \u2014 none of it a credit-derivative position of the firm (R-B15 not engaged).",
+    "features": {
+     "cr.evidence": "looked-and-absent on whole read; credit default 0; credit text is receivables concentration, credit facilities and a bank-issued standby letter of credit",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk and Major Customers'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract the firm enters: no equity swap, own-share forward, purchased option, ASR, or held warrant anywhere in the filing (sweep: swap 0, notional 0). The own-share complex is entirely issuer-side and equity-carried, recorded under eq.issuer: warrants to purchase 3,155,000 shares outstanding at June 30, 2015 (exercise $0.54-$1.22, expiries May 2016-April 2021; issued to the DMRJ lender under the December 2008 note and warrant purchase agreement and to consultants/advisors), carried in equity through APIC/deferred compensation and expensed as services vest, with no liability classification, no derivative-liability line on the balance sheet, and no fair-value remeasurement through earnings \u2014 so under R-B2 v2/v3 no freestanding liability-classified issued warrant grounds the row; and the conversion features of the senior secured convertible promissory notes (DMRJ/Montsant, convertible into Series H/I/J preferred and then common), which are embedded features in the firm's own issued instruments and stay eq.issuer under R-B2/R-B7. Employee stock options (21,513,485 outstanding under the 2000/2004/2014 plans) are compensation, not issuer financing instruments. No dedesignation event stated.",
+    "features": {
+     "eq.evidence": "no entered equity contract on whole read; own-share content is issuer-side only",
+     "eq.issuer": "found: issued warrants to purchase 3,155,000 shares outstanding at June 30, 2015 (lender warrant under the Dec 2008 DMRJ note and warrant purchase agreement; consultant/advisor warrants), equity-classified and carried in APIC/deferred compensation, not liability-classified; conversion features of the DMRJ/Montsant senior secured convertible promissory notes (into Series H/I/J preferred, then common) outstanding at year end",
+     "read.coverage": "whole"
+    },
+    "location": "Note 14 'Stock Options and Warrants' (warrant tables, F-40 to F-42) and Note 13 'Long-Term Debt and Credit Arrangements' (conversion terms, F-26 to F-31)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Note 2: 'We have no other significant off-balance sheet risk such as foreign-exchange contracts, option contracts or other foreign hedging arrangements.' The remaining foreign-currency content is translation of the Shanghai representative office (other comprehensive income is foreign currency translation adjustments of $1K-$3K \u2014 non-derivative AOCI under R-D2 v2) and short-term inter-company receivables remeasured through operations, with realized foreign currency transaction gains/losses stated not material for any period; no FX contract is entered, held, or outstanding at the June 30, 2015 anchor, and Item 7A is 'Not Applicable'.",
+    "features": {
+     "fx.evidence": "explicit non-use statement (Note 2: no foreign-exchange contracts, option contracts or other foreign hedging arrangements); residual content is Shanghai-office translation and intercompany remeasurement only",
+     "read.coverage": "whole"
+    },
+    "location": "Note 2 'Summary of Significant Accounting Policies' \u2014 Concentration of Credit Risk paragraph (F-13) and Foreign Currency Translation paragraph (F-10)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire filing, no interest rate contract of any kind, and no derivative note or derivative balance-sheet line. The firm's debt (DMRJ/Montsant convertible notes, BAM senior secured notes at 15-16%, DMRJ line of credit) is plain fixed-coupon borrowing; 'interest rate' hits are coupon and default-rate terms of that debt only. Item 7A (market risk) is 'Not Applicable'. No position in-year and none at the June 30, 2015 anchor, so INACTIVE rather than EXITED (R-B5).",
+    "features": {
+     "ir.evidence": "looked-and-absent on whole read; swap 0, notional 0 filing-wide; interest-rate text is debt coupon terms only",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (10-K body + financial statements and Notes 1-18) plus stem sweep; Item 7A 'Not Applicable'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2015",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1068874_2015 (draws 3-4 supply, draw6-t05), primary 10-K imsc150630_10k.htm read whole blind for lane 07; packet key year 2015 matches the document's designation (fiscal year ended June 30, 2015), no gap",
+  "supersede": true
+ }
+]
