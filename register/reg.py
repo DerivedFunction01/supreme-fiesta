@@ -7,6 +7,8 @@ REG_DB). Lanes never grep a checkout for register state again: every
 question and every append goes through this CLI against the one store.
 
     reg.py import                 build/rebuild the store from knowns.csv
+                                  (bulk load in one transaction, under
+                                  the store lock)
     reg.py export                 write knowns.csv back from the store
     reg.py check CIK FY           register + claim state for one filing
     reg.py claim CIK FY --lane N  atomic claim; first claim wins
@@ -31,6 +33,7 @@ payload form are checked before append, and a filing already in the
 register is refused unless the deposit is an explicit supersession.
 """
 import csv
+import fcntl
 import json
 import os
 import sys
@@ -87,18 +90,66 @@ def connect(read_only=False):
     return con
 
 
+class StoreLockedError(RuntimeError):
+    pass
+
+
+class StoreLock:
+    """The store's publication lock, in edgar's PublicationLock form:
+    a dedicated lock file beside the store (register.lock beside
+    register.duckdb), opened O_CREAT|O_RDWR mode 0600, flock
+    LOCK_EX held across the whole mutation, released LOCK_UN +
+    close on exit. The non-blocking attempt raises StoreLockedError
+    ("publication lock is held") instead of queueing, so a caller
+    never runs against a store another writer is mutating — the
+    strike-3 mechanism (an export reading a mid-import store and
+    overwriting knowns.csv with a partial count) is impossible for
+    any caller, not only the actuator."""
+
+    def __init__(self):
+        self.path = os.path.join(
+            os.path.dirname(os.path.abspath(DB_PATH)), "register.lock")
+        self.fd = None
+
+    def __enter__(self):
+        self.fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            fcntl.flock(self.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            os.close(self.fd)
+            self.fd = None
+            raise StoreLockedError(f"publication lock is held: {self.path}")
+        return self
+
+    def __exit__(self, *exc):
+        if self.fd is not None:
+            fcntl.flock(self.fd, fcntl.LOCK_UN)
+            os.close(self.fd)
+            self.fd = None
+        return False
+
+
 def cmd_import(_):
-    rows = list(csv.DictReader(open(CSV_PATH)))
+    """Rebuild the store from knowns.csv by native bulk load inside
+    one transaction: a kill mid-import rolls back to the pre-import
+    store whole, never a partial prefix. entry_id is the CSV's file
+    order (row_number over a single-threaded read), the register's
+    supersession semantics; every column loads as VARCHAR text so
+    the store carries the CSV's values byte-for-byte."""
     con = connect()
+    cols = ", ".join(COLUMNS)
+    colspec = ", ".join(f"'{c}': 'VARCHAR'" for c in COLUMNS)
+    path = CSV_PATH.replace("'", "''")
+    con.execute("BEGIN TRANSACTION")
     con.execute("DELETE FROM entries")
-    con.execute("CREATE OR REPLACE SEQUENCE entry_seq START 1")
-    with con.cursor() as cur:
-        for i, r in enumerate(rows, 1):
-            cur.execute(
-                f"INSERT INTO entries (entry_id, {', '.join(COLUMNS)}) VALUES (?, {', '.join('?' * len(COLUMNS))})",
-                [i] + [r[c] for c in COLUMNS])
+    con.execute(
+        f"INSERT INTO entries (entry_id, {cols}) "
+        f"SELECT row_number() OVER () AS entry_id, {cols} "
+        f"FROM read_csv('{path}', header = true, parallel = false, "
+        f"columns = {{{colspec}}})")
     n = con.execute("SELECT count(*) FROM entries").fetchone()[0]
     con.execute(f"CREATE OR REPLACE SEQUENCE entry_seq START {n + 1}")
+    con.execute("COMMIT")
     keys = con.execute("SELECT count(*) FROM current_state").fetchone()[0]
     print(f"imported {n} entry events; current state holds {keys} keys")
     con.close()
@@ -343,4 +394,20 @@ if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)
-    cmds[sys.argv[1]](sys.argv[2:])
+    # Every mutating command — and export, which publishes the store
+    # to knowns.csv — runs under the store lock in its non-blocking
+    # form: a held lock refuses the command by name rather than
+    # letting it queue against or read through a live mutation.
+    # Read-only queries (check, blind-check, census, open-head) keep
+    # DuckDB's own read path, unlocked.
+    locked = {"import", "deposit", "claim", "audit-claim", "release",
+              "export"}
+    if sys.argv[1] in locked:
+        try:
+            with StoreLock():
+                cmds[sys.argv[1]](sys.argv[2:])
+        except StoreLockedError as e:
+            print(f"REFUSED: {e}")
+            sys.exit(1)
+    else:
+        cmds[sys.argv[1]](sys.argv[2:])
