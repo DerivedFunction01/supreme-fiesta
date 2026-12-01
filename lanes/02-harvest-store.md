@@ -1198,3 +1198,90 @@ owner item.
   dispatch-blocked; substance identical to
   the landed re-fire's; no mention work
   outstanding.
+- Checkpoint 28 (2026-12-01 ~13:08 EST):
+  draws 5 and 6 COMPLETE on the capture
+  side — draw 5: 464/700 captured, cure
+  (58) and cure2 (177 CIKs) ladders closed,
+  window designations issued entire with
+  zero gaps; draw 6: 385/700 captured,
+  cure over 312 CIKs resolved 237 clean +
+  27 paired + 50 window + 1 gap, 246/264
+  landed + 22/22 on the pin rung, window-50
+  designations issued (41 packets). Proven
+  gaps of record: 742248 FY2000, 1135263
+  FY2011, 1122991 FY2017, 1083449 FY2000,
+  1409269 FY2018, 849636 FY2000.
+- Shells: nine draw-6 bundle-leg captures
+  landed + 65984 as the tenth; originals
+  landed for the three restatement holds
+  (1068717, 1071840, 107263) and pairs
+  issued at lane 13. Amendment-only
+  originals landed 3/3 (357097, 867840,
+  931148) + 931148 FY2015 on commission.
+  Catch-up originals landed: 1044167
+  FY2001, 1046327 FY2008, 1165231 FY2014,
+  1297937 FY2011 10-KT (its named gap
+  closes as a capture).
+- Complete-submission cure class (new):
+  where the index form selects a stub or a
+  binary stand-in, the accession's
+  complete-submission text is the source of
+  truth. 1016546: landed primary was a
+  515 B binary stub (0001.txt); the
+  complete submission (133,235 B) carries
+  the filing entire — issued at lane 13
+  (41f0b89d). 65984/44570: accession
+  0000065984-01-000070's Archives
+  per-document primary is a 13,240 B
+  binary FDS-class object; its complete
+  submission (1,633,259 B, store/captures/
+  65984full/) carries the 10-K body at
+  sequence 1 (1,023,858 readable chars) —
+  both (65984, 2000) and (44570, 2000)
+  complete on it under the combined-filing
+  form; the 10-K/A -01-500045 set landed
+  alongside. Accession 0000056984-02-000006
+  closes UNADDRESSABLE on combined
+  evidence (bundle 404, Archives 404 under
+  both folders, legacy full-index empty
+  across 2001/QTR4 + 2002/QTR1/QTR2).
+- 890547 collision + cure: two accessions
+  under one (cik, fy) in one job overwrite
+  under the standard wrapper's caps/<cik>_
+  <fy> keying; the accession-suffix
+  specimen-dir form is the standing cure —
+  the pair stands complete in
+  accession-distinct dirs, issued
+  guard-clean at lane 13 (4dea5b5a).
+- Record-face lag verdict (runner seat,
+  verified): run records can stand
+  "running" long after venue-side
+  completion (settle-path lag); verdicts
+  stand on landed outputs/collects, never
+  on record faces.
+- Batch 2 sharded finish: slices settled
+  losslessly through shard2b (48,592-line
+  union basis). Stall signature: advance,
+  then a >=900 s no-decision gap, watchdog
+  exit 3, call_timeouts 0. The d/e re-fires
+  (upload-seed form; seeds as sha-verified
+  direct uploads, branch read-only)
+  stalled at decision #1 in all slices —
+  mechanism read by the runner seat as the
+  16:47Z forwarder turnover severing the
+  bridges' forwards (c-runs' advance
+  collapsed in the same window). Call-path
+  probes green on both legs (venue egress
+  0.06-0.50 s; runner authd probe resolves
+  the surrogate). Bridge ledger: turnover
+  window (passed), one bind-miss launch
+  failure (shard1e T175956Z) cured in the
+  runner's tree with a bind-liveness
+  window (suite 8/8). Current fires
+  shard0e/1e/2f running on verified
+  bridges; settlements collect per slice,
+  files govern over run counters.
+- Pending, uncommissioned: nu11t5 hits
+  re-drive; t08 remainder re-drive —
+  priced when lane 13's coverage read
+  calls.
