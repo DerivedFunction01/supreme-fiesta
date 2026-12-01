@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity derivative contracts of any form; procurement is physical only (Maxeon Supply Agreement purchase commitments, Hemlock polysilicon obligations transferred under the Back-to-Back Agreement), and SRECs are sold with revenue recognized upon delivery \u2014 no price-risk contract positions.",
-    "location": "Whole document (full read + stem sweep)",
+    "evidence": "No commodity derivative contract, position, or programme anywhere in the filing; futures and collar stems return zero hits on a whole read. No in-year use and no anchor position.",
+    "location": "Whole filing (stem sweep)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivatives and no credit-contingent payout contracts; the Total Credit Support Agreement is a guarantee received from the parent (guarantee fees paid) and the ITC/customer indemnities are ASC 460 guarantee context \u2014 counterparty context only, never a cr position.",
-    "location": "Whole document (full read + stem sweep)",
+    "evidence": "No credit derivative or credit-contingent payout contract. Credit content is counterparty concentration-of-credit-risk disclosure over the company's financial instruments (Note 1 / Item 7A), which is exposure disclosure, not a credit position (R-B15 not engaged).",
+    "location": "Note 1 Concentration of Credit Risk; Item 7A Credit Risk",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swaps, forwards, or purchased options held as positions. Issuer instruments only (eq.issuer): 0.875% debentures due 2021 ($62.6 million) and 4.00% debentures due 2023 ($425.0 million) outstanding at year-end; upfront warrants held by Total already nil in fiscal 2019 and 2020 (9,532 thousand shares in fiscal 2018 only). 'Bond hedge and warrant transactions' are named only in standing credit-risk instrument lists with no balance, terms, or year-end status disclosed \u2014 no position evidence (R-B2/R-B5).",
-    "location": "Note 12 / Note 3 (convertible debentures); Note 16 anti-dilutive securities table; Item 7A and Note 1 standing lists",
+    "evidence": "Equity-linked content is issuer-side only (eq.issuer): the 'bond hedge and warrant transactions' / 'convertible debenture hedge transactions' named in the credit-risk lists are the purchased-call/sold-warrant pair over the company's own shares attached to its convertible debentures; they are not carried at fair value in the recurring fair-value table and no liability classification is stated, so under R-B2 v4 the equity-classified convertible-note hedge pair stays eq.issuer. Upfront warrants held by Total are warrants issued by the company (eq.issuer). Stock options/RSUs are share-based compensation. The Enphase common stock holding is an equity investment security, not a derivative.",
+    "location": "Note 1 Concentration of Credit Risk; Item 7A Credit Risk; Note 8 Fair Value Measurements; Note 15 Equity (diluted shares table)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Foreign currency option contracts and foreign currency forward contracts are named only in standing credit-risk instrument lists and practice language ('We enter into foreign currency derivative contracts... limited to a time period of less than nine months'); no FX contract appears in the January 3, 2021 fair value table (interest rate swaps only), and no FX notional, position, or result is stated anywhere \u2014 no anchor-date position (R-B5/R-B8).",
-    "location": "Item 7A Credit Risk; Note 1 Concentration of Credit Risk (standing instrument lists)",
-    "state": "INACTIVE"
+    "evidence": "Foreign currency forward and option contracts were the registrant's designated cash flow hedges: the statements of comprehensive income report a nonzero current-period OCI recognition, 'Net change in derivatives' $(741)K, for fiscal 2020, and the AOCI table carries a 'Net unrealized loss on derivative financial instruments' component of $(1,238)K at December 29, 2019 clearing to nil at January 3, 2021 (nonzero current-period recognition defeats the R-D2 v2 residue signature). Note 1 states in the present tense that the company enters into foreign currency derivative contracts limited to under nine months. No FX derivative is carried in the January 3, 2021 fair-value table (interest rate swaps only) and no FX position stands at the anchor; the hedging operations left with the Maxeon Solar spin-off completed August 26, 2020. In-year use, none at year-end.",
+    "location": "Consolidated Statements of Comprehensive Income; Note 6 (Accumulated Other Comprehensive Loss table); Note 1 Concentration of Credit Risk; Item 7A Credit Risk",
+    "state": "EXITED_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Interest rate swap contracts carried as a $600 thousand Level 2 liability at January 3, 2021 ($373 thousand at December 29, 2019); filing states it has entered into fixed-for-floating interest rate forward swap agreements to manage LIBOR exposure, aggregate notional $5.5 million, pay fixed / receive LIBOR-based floating \u2014 position outstanding at the fiscal year-end anchor (January 3, 2021).",
-    "location": "Note 8. Fair Value Measurements, recurring fair value table (Other long-term liabilities: Interest rate swap contracts); Item 1A Risk Factors, LIBOR passage",
+    "evidence": "Interest rate swap contracts carried as a Level 2 liability of $600K in the recurring fair-value table at January 3, 2021 ($373K at December 29, 2019) (Note 8). Risk Factors describe fixed-for-floating interest rate forward swap agreements, aggregate notional $5.5 million, pay fixed / receive LIBOR, entered into to manage LIBOR exposure on credit facilities. Outstanding at the anchor; no designation or dedesignation statement.",
+    "location": "Note 8. Fair Value Measurements (recurring fair value table); Item 1A Risk Factors (LIBOR)",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2021,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
