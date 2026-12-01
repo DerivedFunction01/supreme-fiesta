@@ -1,1 +1,43 @@
-[{"accession":"0001132072-03-000090","cik":"101271","classes":{"cp":{"dedesignated":false,"evidence":"Same document-set defect: financial statements, MD&A and Item 7A are incorporated by reference to the absent Exhibit 13 annual report; no commodity derivative evidence appears in the in-packet material (the energy segment's fuel/combustion business is described without any contract disclosure) (R-B4).","location":"Item 7 / Item 7A / Item 8 incorporation-by-reference statements; Exhibit 13 absent from packet","state":"UNRESOLVED"},"cr":{"dedesignated":false,"evidence":"Same document-set defect: financial statements, MD&A and Item 7A are incorporated by reference to the absent Exhibit 13 annual report; zero 'credit default' hits in the packet but non-use cannot be established without the statements and notes (R-B4).","location":"Item 7 / Item 7A / Item 8 incorporation-by-reference statements; Exhibit 13 absent from packet","state":"UNRESOLVED"},"eq":{"dedesignated":false,"evidence":"Same document-set defect: financial statements and notes are incorporated by reference to the absent Exhibit 13 annual report. In-packet equity content is issuer-side only (1994/1996 stock option plans, executive option grants, shares reserved for issuance including warrants in the EPS table), which prices nothing about derivative usage without the statements (R-B4).","location":"Item 8 incorporation-by-reference statement; Item 11/12 option plan disclosures; Exhibit 13 absent from packet","state":"UNRESOLVED"},"fx":{"dedesignated":false,"evidence":"Same document-set defect: financial statements, MD&A and Item 7A are incorporated by reference to the absent Exhibit 13 annual report; no FX derivative evidence appears in the in-packet Parts I/III/IV or Schedule II (R-B4).","location":"Item 7 / Item 7A / Item 8 incorporation-by-reference statements; Exhibit 13 absent from packet","state":"UNRESOLVED"},"ir":{"dedesignated":false,"evidence":"The 10-K incorporates its consolidated financial statements, MD&A and Item 7A market-risk disclosures by reference to the 2002 Annual Report to Shareholders (Exhibit 13), which is absent from the packet; the in-packet material (Parts I, III, IV and Schedule II) contains no interest-rate derivative evidence in either direction, so use and non-use are both unestablished (R-B4: delegating primary, exhibit absent).","location":"Item 7 / Item 7A / Item 8 incorporation-by-reference statements; Exhibit 13 listed in Item 15 but not included in packet","state":"UNRESOLVED"}},"coverage":"partial","fiscal_year":2002,"reader":"lane08","source":"packet"}]
+[
+  {
+    "accession": "0001132072-03-000090",
+    "cik": "101271",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest-rate instrument anywhere in the completed set: the stem sweep returns zero 'swap' hits across both the 10-K primary and the EX-13, Item 7A addresses only foreign currency risk, and the debt described (Fleet Capital revolver / letters of credit) carries no swap or rate contract.",
+        "location": "Whole completed set (10-K primary + EX-13 annual report), stem sweep"
+      },
+      "fx": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "At December 31, 2002 the Company held a foreign exchange forward contract with a large financial institution for delivery of Australian dollars between 2003 and 2005, notional $1,500,000, with an aggregate gain of $167,000 based on fair market value recorded in earnings, entered to hedge contract payments scheduled within three years \u2014 a position open at the fiscal-year-end anchor with deliveries after it.",
+        "location": "EX-13: Item 7A market-risk disclosure and Note 2, 'Foreign Currency Contracts'"
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity position or contract disclosed anywhere in the completed set; the stem sweep returns zero 'futures' and zero 'collar' hits across both documents, and no commodity hedging programme is described in Item 7A or the notes.",
+        "location": "Whole completed set (10-K primary + EX-13 annual report), stem sweep"
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative position: the stem sweep returns zero 'credit default' hits across both documents; the only credit language is counterparty credit-loss exposure on the FX forward and performance guarantees/bonds in the contingencies note, neither of which is a credit-contingent payout position of the registrant.",
+        "location": "Whole completed set (10-K primary + EX-13 annual report), stem sweep; EX-13 Note 15"
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No held equity derivative and no own-share forward/ASR: the only equity-linked instruments are issuer-side employee and director stock options and the equity compensation plan table (securities authorized under equity compensation plans, including warrants/rights columns), which sit under eq.issuer; all 'warrant' stem hits are product-warranty accruals or that plan table.",
+        "location": "10-K primary: Part II equity compensation plan table and executive/director compensation options; EX-13 stem sweep"
+      }
+    },
+    "coverage": "whole",
+    "fiscal_year": 2002,
+    "reader": "lane08",
+    "source": "packet",
+    "supersede": true
+  }
+]
