@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000892569-02-000689",
+  "cik": "906829",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0, collar 0). Manufacturing/supplier discussion is physical procurement prose only (components and sub-assemblies purchased from third-party suppliers, Item 1 and Note 6) with no commodity contract, futures position, or NPNS election stated anywhere. The MD&A states the general policy: 'It is the Company's policy not to enter into derivative financial instruments.'",
+    "location": "Whole document read (10-K405 body, financial statements and Notes 1-14) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 6's concentration-of-credit-risk prose over trade accounts receivable and marketable securities (customer/counterparty credit exposure, dispersion over customers) \u2014 not a credit-derivative position of the firm under R-B15; all other 'credit' hits are tax-credit carryforward and creditworthiness senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 6 'Financial Instruments and Off-Balance Sheet Risk'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract: no equity swap, own-share forward, purchased option, or held warrant appears anywhere in the whole read; the MD&A states 'It is the Company's policy not to enter into derivative financial instruments.' Issuer-side scope recorded under eq.issuer: 1,568,921 warrants issued by the firm outstanding at December 31, 2001 (Note 3), including 557,932 five-year warrants issued with the Series B Convertible Preferred Stock (fair value $1,536,000 recognized as a dividend to Series B shareholders) and 361,533 warrants issued in 2000 as an exercise incentive to existing warrant holders ($1,362,000 dividend) \u2014 all equity-side, none liability-classified as a derivative at fair value through earnings, and the balance sheet carries no warrant liability, so none grounds the row under R-B2 v2-v4. The Series B Convertible Preferred Stock's conversion feature, with its price-reset and beneficial-conversion features ($1,092,000 and $1,066,000 recorded in equity), is an embedded feature in the firm's own issued instrument and stays eq.issuer under the R-B7 carve-out (the preferred itself was reclassified to shareholders' equity in October 2001 after its redemption rights were removed; balance sheet carries it in equity at $8,674,000). The June 1999 shareholder rights plan (Note 12) is an issued instrument. Employee/director stock options (Note 2; Part III) are compensation-plan grants, not eq positions. No dedesignation event stated.",
+    "location": "Note 3 'Common Stock Warrants', Note 4 'Mandatorily Redeemable Series B Convertible Preferred Stock', Note 12 'Shareholder Rights Plan', Note 2 stock plans; MD&A policy statement",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use plus express absence of exposure at the anchor: MD&A (Financial Condition) \u2014 'It is the Company's policy not to enter into derivative financial instruments. The Company does not currently have material foreign currency exposure as the majority of its international transactions are denominated in U.S. currency. Accordingly, the Company does not have significant overall currency exposure at December 31, 2001.' Note 11 corroborates: 'The relative impact of foreign currency fluctuations on export sales is not significant as product and settlement are generally based on the U.S. dollar.' No FX forward, swap, or option appears anywhere (sweep: swap 0, hedg 0). The remaining currency content is translation accounting for the French subsidiary Computer Motion, S.A. (Note 1) and the foreign currency translation adjustment in other comprehensive loss \u2014 non-derivative AOCI under R-D2 v2 \u2014 plus a $25,000 foreign currency translation gain in the 2001 statement of operations, a transaction/translation result, not a position.",
+    "location": "MD&A 'Financial Condition' (Item 7); Note 11 'Segments of Business'; Note 1 'Foreign currency translation'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express general non-use on a whole read: MD&A (Financial Condition) \u2014 'It is the Company's policy not to enter into derivative financial instruments.' No interest rate swap, cap, collar, or other rate contract appears anywhere (sweep counts: swap 0, hedg 0, notional 0, collar 0; the single 'interest rate' occurrence is the Black-Scholes assumption table in Note 2). The firm's only debt is the $900,000 demand note payable to shareholder at 9.5% (Note 7, balance sheet) \u2014 a borrowing, not a rate position. No designation or dedesignation language exists in the filing (no SFAS 133 text at all).",
+    "location": "MD&A 'Financial Condition' (Item 7); Note 7 'Note Payable to Shareholder'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2001",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 cure-2 window supply, issued at lane 13 keyed on the captured document's own designation (FY2001); draw key (906829, 2000) \u2014 the draw year 2000 stands as the named gap on this deposit; claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
