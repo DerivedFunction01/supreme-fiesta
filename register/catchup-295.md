@@ -32,3 +32,16 @@ prices cp INACTIVE under the carriage
 discriminator), but entry waits on the true
 accession from the capture manifest, asked of
 lane 02 in the same movement.
+
+Resolution of the held item (same day): the true
+accession is 0000947986-07-000070, from the
+capture manifest at store/filings/1121716-fy2007/
+index-manifest.json — and that accession already
+stands decided under (1121716, 2006), entered at
+catch-up 97. Lane 12's deposit concords exact
+(INACTIVE entire), so the held deposit is
+REFUSED as a concordant duplicate, not entered
+on an accession cure; (1121716, 2007) stands as
+the named gap, its packet is struck as stale,
+and lane 12's claims on (1121716, 2007) and
+(1118148, 2002) are released in the same commit.
