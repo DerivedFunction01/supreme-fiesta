@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000893220-97-001690",
+  "cik": "16732",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). Ingredient/raw-material discussion is physical procurement prose only (Item 1 'Ingredients': purchases from others, seasonal buying, price fluctuation) with no commodity contract, futures position, or NPNS election stated anywhere. Note 17's derivative inventory is confined to interest rate, foreign currency and equity-linked exposures.",
+    "location": "Whole document read (10-K body + EX-13 financial statements and Notes 1-21) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is counterparty exposure prose in Note 17 \u2014 'The company is exposed to credit loss in the event of nonperformance by the counterparties in swap and forward contracts' \u2014 which is counterparty risk of the ir/fx contracts, not a credit-derivative position of the firm; all other 'credit' hits are lines-of-credit / credit-rating senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 17 counterparty-risk paragraph (p. 44)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Equity (total return) swap contracts entered by the firm and outstanding at the anchor: Note 17 \u2014 'Swap contracts are entered into to hedge exposures relating to certain employee compensation expenses linked to the total return of the Standard & Poor's 500 Index or to the total return of the company's Capital stock. The equity swap contracts mature in 1998. At August 3, 1997, the notional principal amount of the contracts was $74, and the net gain to settle the contracts was $9.' MD&A splits the notional: $16M on the S&P 500 total return and $58M on the company's own Capital stock total return, contracts expiring 1998. These are bilateral contracts the firm entered as a party (the own-stock leg is an entered contract, not an instrument the firm issued), so they ground eq present use under R-B10's entered-contract side; they are not eq.issuer instruments. The employee stock options in Note 18 are compensation-plan grants, not eq positions. No dedesignation event stated.",
+    "location": "EX-13, Note 17 'Financial Instruments' (p. 44) and MD&A 'Market Risk Sensitivity' (p. 33)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward currency contracts outstanding at the anchor: Note 17 \u2014 'At August 3, 1997, the company also had contracts to purchase or sell approximately $263 in foreign currency versus $133 at July 28, 1996... maturities through 1998.' MD&A tabulates the contracts outstanding as of August 3, 1997 by currency pair (BEF/DM $50M, BEF/US$ $40M, DM/US$ $37M, US$/CAD $26M, GBP/US$ $21M, US$/A$ $15M, US$/JPY $15M, plus $59M smaller contracts), aggregate cost to settle $5M, all expiring 1998. The $210M swaps covering both foreign currency and interest rates (Note 17) are outstanding FX positions in their own right. No dedesignation event stated.",
+    "location": "EX-13, Note 17 'Financial Instruments' (p. 44) and MD&A 'Forward Exchange Contracts' table (p. 33)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the August 3, 1997 anchor: Note 17 \u2014 'The notional amounts of interest rate swaps were $250 at August 3, 1997 and $100 at July 28, 1996. The cost to settle the swaps was $4 at August 3, 1997.' MD&A table splits the $250M as variable-to-fixed $100M (avg pay 8.24%, hedges commercial paper borrowings) and fixed-to-variable $150M (hedges 5.76% notes due 2000). In addition, swap agreements covering both interest rate and foreign currency exposures, notional $210M at August 3, 1997 expiring 1998 (Note 17; MD&A p. 32), ground ir as well under R-B1 v2 (dual rate/currency swaps); no express no-interest-rate-swaps statement exists in the filing. No dedesignation event stated (pre-FAS 133 filing, no designation language).",
+    "location": "EX-13 (1997 Annual Report pp. 29-49, incorporated by reference), Note 17 'Financial Instruments' (p. 44) and MD&A 'Market Risk Sensitivity' table (p. 32)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1997",
+  "reader": "lane07",
+  "source": "seen-pass1 first-fill tranche (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

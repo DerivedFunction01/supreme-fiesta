@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000812074-99-000004",
+  "cik": "812074",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0, collar 0, notional 0). Raw-materials discussion is physical procurement prose only (Item 1 'Sources and Availability of Raw Materials'), with no commodity contract, futures position, or NPNS election stated anywhere. The filing's general non-use statement also covers this class: Item 7(a) and the Statement of Significant Accounting Policies both state 'The Company is not a party to any material derivative financial instruments.' No in-year commodity use is stated either, so the row is INACTIVE, not EXITED_YE.",
+    "location": "Whole document read (10-K405 body including Item 8 financial statements and Financial Review notes, pp. 39-79, plus exhibits filed herewith) plus stem sweep; non-use statements at Item 7(a) (p. 36) and Statement of Significant Accounting Policies (p. 47)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit-adjacent content is the Contingencies note's guarantees of loans and lease obligations of divested businesses, equity associates and third parties ($14.8 million principal at December 31, 1998) \u2014 guarantee liabilities, not credit-derivative positions \u2014 and ordinary lines-of-credit / credit-facility senses throughout. The general non-use statement ('The Company is not a party to any material derivative financial instruments,' Item 7(a) and accounting policies) covers this class. No in-year credit-derivative use stated; INACTIVE, not EXITED_YE.",
+    "location": "Whole document read plus stem sweep; nearest text is Contingencies note (p. 69) guarantees paragraph",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held equity contract of any kind: no equity swap, forward, purchased option, or held warrant appears anywhere in the whole read (sweep: 'warrant' occurs once, as the verb in 'occurred in 1998 to warrant revised estimates' \u2014 a false friend). The equity-adjacent mass is issuer-side only and is recorded here as the eq.issuer payload: (1) the Company's own convertible preferred stock issued May 20, 1998 (9,050,000 shares, $50 liquidation preference, convertible into common at 0.9491 shares per share) and exchangeable preferred stock (Series A/B/C) \u2014 conversion/exchange features in instruments the firm issues, financing under R-B2, not eq positions; (2) employee and director stock option plans (1991, 1994, 1997 plans; 4,783,757 options outstanding at December 31, 1998) \u2014 compensation-plan grants, not positions. The general non-use statement (Item 7(a); accounting policies) covers the class. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; issuer instruments at Convertible Preferred Stock and Exchangeable Preferred Stock notes (pp. 61-62) and Stock Options note (pp. 62-64)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, swap, option, or any FX contract is stated anywhere, despite extensive foreign operations. All 48 'currenc' sweep hits are translation/functional-currency senses (Foreign Currency Translation note, AOCI translation adjustments), foreign-currency-denominated borrowings under the Bank Credit Agreement offshore facility (A$1.39 billion, GBP 333.0 million, ITL 129.0 billion outstanding at December 31, 1998 \u2014 debt, not derivatives), and the euro-introduction discussion. Item 7(a)'s Foreign Currency Exchange Rate Risk section describes mitigation by investing excess funds in U.S. dollars and financing locally \u2014 balance-sheet strategy, no derivative instrument \u2014 and states 'The Company believes it does not have material foreign currency exchange rate risk related to the financial instruments of its foreign affiliates.' The general non-use statement covers the class. No in-year FX use stated; INACTIVE, not EXITED_YE.",
+    "location": "Whole document read plus stem sweep; Item 7(a) Foreign Currency Exchange Rate Risk (pp. 36-37) and Foreign Currency Translation note (p. 57)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Explicit non-use on a whole read: Item 7(a) opens 'The Company is not a party to any material derivative financial instruments,' and the Statement of Significant Accounting Policies repeats the same sentence under 'Fair Values of Financial Instruments.' The only swap text in the packet is capability language in Item 7(a)'s Interest Rate Risk section \u2014 'the Company could, at its option, convert to fixed interest rates by either refinancing variable rate debt with fixed rate debt or entering into interest rate swaps' \u2014 permission language with no position, programme position, amount, or date, which under R-B8/R-B5 is not use and grounds neither ACTIVE_YE nor EXITED_YE. The Item 7(a) interest-rate-risk table lists only variable- and fixed-rate debt outstanding at December 31, 1998; no swap, cap, collar, or notional appears anywhere (sweep: swap 1 \u2014 the capability sentence; notional 0; hedg- 0). No dedesignation event stated (pre-FAS 133 filing, no designation language).",
+    "location": "Item 7(a) Qualitative and Quantitative Disclosures About Market Risk (pp. 36-38) and Statement of Significant Accounting Policies (p. 47); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1998",
+  "reader": "lane07",
+  "source": "seen-pass1 first-fill tranche (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

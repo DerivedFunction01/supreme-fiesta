@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950132-96-000442",
+  "cik": "46640",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Commodity contracts held at the anchor: EX-13 Note 11 \u2014 'Commodity Contracts: As of May 1, 1996 and May 3, 1995, the notional values and unrealized gains or losses related to commodity contracts held by the company were not material.' The statement asserts contracts held at the anchor date; only their size is qualified, and amount size never decides (R-D7). Note 1 confirms the forms and the filer's stance as a party (R-B11): 'In connection with purchasing certain commodities for future manufacturing requirements, the company enters into commodities futures and option contracts, as deemed appropriate, to reduce the effect of price fluctuations. Such contracts are accounted for as hedges, with gains and losses recognized as part of cost of products sold, and generally have a term of less than one year.' No NPNS / normal-purchases election is stated anywhere in the document set (sweep: 'normal purchase' 0, 'npns' 0), so R-B9 does not remove the position. No dedesignation event stated (pre-FAS 133 filing, no designation language).",
+    "location": "EX-13, Note 11 'Financial Instruments' (p. 59) and Note 1 'Financial Instruments \u2014 Commodity Contracts' (p. 47)",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0), so there is nothing for R-B15 to class. Note 11's 'Concentrations of Credit Risk' paragraph is counterparty exposure prose for the currency exchange and interest rate contracts ('Counterparties to currency exchange and interest rate derivatives consist of large major international financial institutions'), not a credit-derivative position of the firm; all other 'credit' hits are lines-of-credit, credit-rating or tax-credit senses.",
+    "location": "Whole document read (10-K body + EX-13 financial statements and Notes 1-14) plus stem sweep; nearest text is EX-13 Note 11 'Concentrations of Credit Risk' (p. 59)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased option, or held warrant appears anywhere in the document set (sweep: 'warrant' 2, both verb senses in the EX-10(c)(i) deferred compensation plan; no equity contract is stated in any note). Issuer-side content is recorded, not classed: the Third Cumulative Preferred Stock, $1.70 First Series, is convertible at one share into 13.5 shares of common stock (EX-13 Note 6) \u2014 an embedded conversion feature in an own-issued instrument, carried under eq.issuer per R-B2 and the R-B7 carve-out. The employee stock options of Note 8 (32,495,878 shares under option at May 1, 1996) are compensation-plan grants, not eq positions. The 1996 treasury repurchases (4.8 million shares under the Board's 15.0 million share programme) are spot purchases; no forward purchase contract or ASR is stated, so R-B10's entered-contract side is not engaged. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; issuer instrument at EX-13 Note 6 'Shareholders' Equity' (p. 53) and EX-11 fully diluted computation",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency contracts held at the anchor: EX-13 Note 11 \u2014 'As of May 1, 1996 and May 3, 1995, the company held currency swap contracts with an aggregate notional amount of approximately $400 million and $102 million, respectively. These contracts have maturity dates extending from 1997 through 2002. The company also had separate contracts to purchase certain foreign currencies as of May 1, 1996 and May 3, 1995 totaling $444.8 million and $258.9 million, respectively, and to sell certain foreign currencies totaling $66.5 million and $69.6 million, respectively, most of which mature within one year of the respective fiscal year-end.' Note 1 confirms the programme (forward, option and swap contracts hedging foreign-currency transactions). The swaps are named only 'currency swap contracts' inside the Foreign Currency Contracts paragraph \u2014 not named cross-currency interest rate swaps and not described as exchanging interest streams in two currencies \u2014 so no R-B1 double-grounding is claimed from them and no fx.ccirs flag is carried; the ir row is grounded independently on Note 11's own interest-rate-swap sentence. No dedesignation event stated.",
+    "location": "EX-13, Note 11 'Financial Instruments \u2014 Foreign Currency Contracts' (p. 59) and Note 1 (p. 47)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap agreements held at the anchor: EX-13 Note 11 \u2014 'Interest Rate Swap Agreements: As of May 1, 1996 and May 3, 1995, the notional values and unrealized gains or losses related to such agreements held by the company were not material.' The sentence is anchor-dated and asserts agreements held by the company at May 1, 1996; the only qualifier is size, and amount size never decides (R-D7) \u2014 nor is this a filer-stated zero of the kind R-B3 v2 addresses. Note 1's 'may utilize interest rate swap agreements' is permission language (R-B8) and is not the ground; Note 11's held-at-anchor statement is. Weighed and not controlling: Note 5 records one interest rate swap entered January 5, 1995 on the $300.0 million 8.0% notes (fixed converted to LIBOR-variable) that the company terminated at a date the filing does not state, the gain amortizing over the notes' remaining life \u2014 that history neither supplies nor defeats Note 11's anchor-dated holding statement. No dedesignation event stated (pre-FAS 133 filing, no designation language; R-B6).",
+    "location": "EX-13, Note 11 'Financial Instruments \u2014 Interest Rate Swap Agreements' (p. 59); history at Note 5 'Debt' (p. 53)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1996",
+  "reader": "lane07",
+  "source": "seen-pass1 supplement completed-set read (lane 13), claimed via reg.py claim for lane 07 before the read; supersedes the earlier deposit under this key, which read a different document (the FY1997 report). Anchor: fiscal year-end May 1, 1996. Accession 0000950132-96-000442 (cover verified against the packet header before reading). Packet read whole: 10-K primary Items 1-9A, 14, 15 and Schedule II (Part III proxy-incorporated, known-empty), EX-13 annual report entire (MD&A pp. 34-41, financial statements and Notes 1-14, pp. 42-62), EX-10(c)(i), EX-11, EX-21, EX-24, EX-27, plus post-read stem sweep with every hit reconciled.",
+  "supersede": true
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000003333-00-000024",
+  "cik": "3333",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or NPNS election anywhere (sweep counts: futures 0, notional 0). The only commodity text in the packet is the definitional enumeration 'commodity swap, commodity option' inside the 'Swap Contract' definition in each of the two March 22, 2000 credit agreements (EX-10.28/EX-10.29) \u2014 contract-definition text, not a position (R-B12/R-D3). The grocery business prose is physical procurement only.",
+    "location": "Whole document read (10-K body + EX-13 pp. 1-36 + all exhibits) plus stem sweep; nearest text is the Swap Contract definitions in EX-10.28 and EX-10.29",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is credit facilities/lines of credit, credit ratings in the pricing grid, and the Financial Instruments note's concentration-of-credit-risk prose for cash equivalents and receivables \u2014 none of it a credit-derivative position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is EX-13 Note 'Financial Instruments' (p. 29)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read for any held equity derivative: no equity swap, held warrant, purchased option, or own-share forward (sweep: 'warrant' hits are all 'represents and warrants' / 'warrant of attachment'; 'convertible' 0). The equity-adjacent mass is issuer-side only and recorded as eq.issuer payload, not a position: employee stock options and limited stock appreciation rights under the Company's and ASC's compensation plans (18,015 thousand options outstanding at February 3, 2000 \u2014 grants by the firm, R-D5/R-B2); holder put options embedded in the firm's own issued medium-term notes ($30 due 2027, $50 due 2028) and 7.5% debentures due 2037 \u2014 non-bifurcated embedded features of own debt, non-usage under R-B7; and the stockholder rights plan (one right per share, Series A Junior Participating Preferred) \u2014 issuer-side capital structure. 'Equity or equity index swap or option' appears only inside the credit agreements' Swap Contract definition.",
+    "location": "Whole document read plus stem sweep; issuer-side text at EX-13 'Capital Stock' (p. 20), 'Indebtedness' note (p. 19), and 'Stock Options and Stock Awards' note (pp. 22-23)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or currency swap position is stated anywhere. The ASC LIBOR basket swap (Item 7A) pays on an average of foreign LIBOR indices, but those indices are interest-rate indices resetting quarterly against ASC's variable-rate debt with an 8.0% maximum rate \u2014 the underlying risk is interest rate, not currency; no currency is exchanged and no FX notional exists (R-D8/R-B12). The only other fx text is definitional: 'forward foreign exchange transaction' and 'currency swap' inside the Swap Contract definitions of the two March 22, 2000 credit agreements, which state no position.",
+    "location": "Whole document read plus stem sweep; nearest text is EX-13 Item 7A (p. 7) and the Swap Contract definitions in EX-10.28/EX-10.29",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Position held and closed inside the anchor year: Item 7A \u2014 'During 1997 ASC entered into a $300 five-year LIBOR basket swap. The LIBOR basket swap agreement diversified the indices used to determine the interest rate on a portion of ASC's variable rate debt by providing for payments based on an average of foreign LIBOR indices which are reset every three months and also provided for a maximum interest rate of 8.0%. The Company recognized no income or expense in 1998 or 1997 related to this swap. During 1999 ASC terminated the LIBOR basket swap and recognized a loss of $1.' ASC is the wholly owned subsidiary merged into the registrant on June 23, 1999 under pooling of interests, so the swap is the consolidated filer's own position, carried in the combined statements. Termination occurred during fiscal 1999, before the February 3, 2000 anchor, and nothing in the filing states any swap outstanding at the anchor (no notional or fair-value table; sweep: notional 0) \u2014 so the row is EXITED_YE, not ACTIVE_YE. Termination is not a dedesignation event and no designation/dedesignation language exists in this pre-FAS 133 filing, so dedesignated is false (R-B6). Item 7A's 'From time to time, the Company enters into derivative transactions' is programme language that grounds nothing by itself (R-D4/R-B5); the exited position is the sole ir content.",
+    "location": "EX-13 (1999 Annual Report to Stockholders pp. 21-55 and 60, incorporated by reference), Item 7A 'Quantitative and Qualitative Disclosures about Market Risk' (EX-13 p. 7)",
+    "state": "EXITED_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1999",
+  "reader": "lane07",
+  "source": "seen-pass1 restock tranche (lane 13), claimed via reg.py claim for lane 07 before the read; fiscal year ended February 3, 2000 (53-week year), anchor February 3, 2000",
+  "supersede": true
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001019687-04-002933",
+  "cik": "924383",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). Inventories (Note 1) are physical raw materials, work in process and finished sound products; the manufacturing discussion is physical procurement and contract-manufacturer prose only, with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-16) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0). The only credit text is concentration-of-credit-risk prose over cash and trade accounts receivable in the Summary of Accounting Policies ('Financial Instruments and Concentration of Credit Risk'), and the FIN 45 guarantees/indemnifications summary (officer/director and ordinary-course indemnities, no liabilities recorded) \u2014 neither is a credit-derivative position of the firm, and nothing in the filing pays on a credit-contingent trigger for R-B15 to class.",
+    "location": "Whole document read plus stem sweep; nearest text is Summary of Accounting Policies, 'Financial Instruments and Concentration of Credit Risk' and 'Guarantees and Indemnifications' (pp. F-7 to F-9)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract held or entered by the firm: no equity swap, forward, purchased option, or warrant held on another firm's stock anywhere in the whole read (sweep: swap 0; all 211 'warrant' and 146 'option' hits are issuer or compensation senses covered in the read). eq.issuer payload: at September 30, 2004 the firm had 2,352,802 issued stock purchase warrants outstanding (Note 5 table: 495,880 Series D warrants at $3.01 expiring March 31, 2007; 364,875 Series E warrants at $3.25 expiring December 31, 2007; 454,547 July 2003 offering warrants at $6.75; 812,500 at $2.00; and smaller series), all issued with its preferred/common financings or for services and carried in equity \u2014 proceeds were allocated between the stock and the warrants at relative fair value into additional paid-in capital and the warrant value accreted as deemed dividends within equity; no warrant liability is carried and no fair-value remeasurement runs through earnings, so under R-B2 v2-v4 the filing's own equity classification keeps them issuer-side and they do not ground the row. The Series D warrants' antidilution repricing ($4.50 to $3.01 on the Series E financing, $158,519 incremental value) was likewise recorded as an additional deemed dividend in equity, not as a derivative liability. Also eq.issuer: Series D (50,000 shares) and Series E (233,250 shares) convertible preferred outstanding at the anchor (floating conversion prices with $2.00 floors \u2014 embedded conversion features in the firm's own issued instruments, R-B7 carve-out); employee/consultant stock options under the 1997 and 2002 plans are compensation content. Post-anchor December 2004 issuances (Kingsbridge CEFF warrant for 275,000 shares at $8.60; 150,000 note warrants) are subsequent events (Note 14), also issuer-side. No dedesignation event stated.",
+    "location": "Note 5 'Capital Stock' (pp. F-17 to F-21) and Note 6 'Benefit Plans' (pp. F-21 to F-24); Item 5 equity compensation plan table (p. 16); Note 14 'Subsequent Events' (pp. F-29 to F-30)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with the filer's own exposure statement: MD&A Overview \u2014 'To date, our sales have been made in U.S. dollars and we do not expect currency fluctuations to have a material impact on our operations.' All four 'currenc' sweep hits are reconciled: that statement, two generic risk-factor lists naming foreign currency exchange rate fluctuations among international-trade risks, and 'occurrences' in the indemnification policy. No forward, option, swap or any other currency contract is stated in any period (sweep: swap 0, forward hits all 'forward-looking'/'carryforward' senses); foreign sales were $77,461 of $5,752,549 in fiscal 2004 (Note 13 geographic table). No in-year use, so INACTIVE not EXITED under R-B5. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; MD&A 'Overview' (p. 17) and Note 13 'Business Segment Data' geographic revenue table (p. F-28)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Explicit non-use in Item 7A: 'We do not use derivative financial instruments in our investment portfolio. We are currently exposed to some market risk through interest rates, related to our investment of current cash and cash equivalents. Based on our balance of cash and cash equivalents of $4.2 million at September 30, 2004, a change of one percent in interest rate would cause a change in interest income of $42,000.' The whole read confirms no rate contract in any period: sweep counts swap 0, hedg- 0, notional 0, collar 0; the single 'floor' hit is the $2.00 conversion-price floor in the Series D/E preferred terms (an issuer-instrument term, Note 5), not a floor contract. The balance sheet at the anchor carries no debt but capital leases ($23,098 total; Note 9, 10.1% lease rate); the senior secured notes were repaid/converted in fiscal 2003 and the 12% convertible subordinated notes converted to common stock in fiscal 2003, and fiscal 2004 interest expense was $2,889. No position in-year and none at year-end, so INACTIVE not EXITED under R-B5. No dedesignation event stated.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 35); Balance Sheets (p. F-3); Note 9 'Equipment Under Capital Lease' (pp. F-26 to F-27)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2004",
+  "reader": "lane07",
+  "source": "seen-pass1 drain supplement (lane 13 supplement-15 issuance), claimed via reg.py claim for lane 07 before the read; packet is the complete primary 10-K (Items 1-15, financial statements F-1 to F-32, Schedule II) with no EX-13 delegation \u2014 Item 8 carries the statements in the primary and Part III is proxy-incorporated (known-empty), so all rows rest on the primary",
+  "supersede": true
+ }
+]

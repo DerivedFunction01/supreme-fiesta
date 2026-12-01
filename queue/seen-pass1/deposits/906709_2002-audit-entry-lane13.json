@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001047469-03-010902",
+  "cik": "906709",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0, NPNS/'normal purchase' 0). The filer is a drug-delivery company (PEGylation, particle engineering, pulmonary delivery); all purchasing/supply text is bulk active pharmaceutical ingredients, PEG polymer chains and contract manufacturing \u2014 physical procurement and supply agreements with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read (primary 10-K, Items 1-9 and 15, financial statements and Notes 1-14) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0), so R-B15 has nothing to class. The credit-adjacent text is (i) Note 1 concentration-of-credit-risk prose over cash, investments and receivables, and (ii) Note 10's FIN 45 guarantee/indemnification inventory (director and officer indemnifications, lease-restoration guarantee, collaboration and license indemnities, contract-manufacturer reimbursement) \u2014 guarantees and indemnities of the firm's own obligations, not credit-derivative positions; Note 1's FIN 45 discussion carries only the standard carve-out clause 'guarantees accounted for as derivatives' with no derivative position stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 (FIN 45 pronouncement discussion) and Note 10 'Commitments and Contingencies' (pp. 81-84)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No eq position: no equity swap, forward, purchased option, or held warrant appears anywhere in the read. Issuer-side content recorded under eq.issuer (R-B2): Note 11 'Warrants' \u2014 at December 31, 2002 the firm had 56,000 warrants outstanding, all issued by the firm on its own Common Stock (six warrants to purchase 16,000 shares issued in 2000, exercise price $45.88, ten-year expiry; two warrants to purchase 40,000 shares issued in 1996, exercise price $6.56, ten-year expiry; no warrants issued in 2002 or 2001). No liability classification, derivative-liability carrying, or fair-value remeasurement of these warrants is stated anywhere \u2014 they sit on the equity side (reserved shares; EPS dilution table), so under R-B2 v2-v4 they remain eq.issuer and do not ground the eq row. Also eq.issuer: the conversion features of the firm's own convertible subordinated notes and debentures (Note 8: 3.5% notes due October 2007, $230.0M outstanding; 5.0% notes due February 2007, $61.4M remaining; 6.75% debentures due October 2006, $7.8M remaining), the Enzon Series B Convertible Preferred Stock ($40.0M, Note 11), and the Series A share purchase rights plan (poison pill) \u2014 embedded features in own-issued instruments under the R-B7 carve-out / issuer instruments under R-B2. Employee and director stock options (14,742 thousand outstanding at the anchor) are compensation-plan content. No dedesignation event stated.",
+    "location": "Note 11 'Stockholders' Equity' \u2014 Warrants paragraph (p. 89) and Series B Preferred Stock; Note 8 'Convertible Subordinated Notes & Debentures' (pp. 78-79); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, option, or hedge appears anywhere; the packet's single 'foreign currency' occurrence is the SFAS 52 translation sentence in Note 1. The firm has foreign subsidiaries (Nektar UK, Inhale Germany, Inhale UK) whose results are translated into U.S. dollars (income statement at average rates, balance sheet at period-end rates), with the cumulative translation adjustment carried in accumulated other comprehensive income ($395 thousand at December 31, 2002) \u2014 translation accounting and AOCI of the translation kind, which under R-D2 is never derivative evidence. No FX position at the anchor and none stated terminated in-year.",
+    "location": "Note 1 'Organization and Summary of Significant Accounting Policies' \u2014 Principles of Consolidation (p. 65); Consolidated Statement of Stockholders' Equity (AOCI components); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or hedge position appears anywhere (sweep counts: swap 0, hedg- 0, notional 0, collar 0). Item 7A's market-risk disclosure covers only the available-for-sale debt securities portfolio (hypothetical 50 basis point sensitivity, approx. $0.7M fair-value decrease at December 31, 2002) and the fair value of the fixed-rate convertible notes \u2014 exposure prose over securities and issued debt, not derivative positions. The firm's debt is fixed-rate convertible subordinated notes and debentures (Note 8), a fixed-rate tenant improvement loan (9.46%, renegotiated to 7.96% in October 2002, Note 9) and capital lease obligations \u2014 borrowings, not rate contracts. No rate contract is stated entered, held, or terminated in any year presented, so no in-year use supports EXITED (R-B5).",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures of Market Risk' (p. 58); Note 8 (convertible notes) and Note 9 (tenant improvement loan, leases); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2002",
+  "reader": "lane07",
+  "source": "seen-pass1 supplement-15 drain issuance (lane 13), claimed via reg.py claim for lane 07 before the read; packet is the single primary 10-K (a2106664z10-k.htm) with financial statements in Item 8 of the primary \u2014 no EX-13 in the document set and no delegation to an absent exhibit; Part III is incorporated by reference to the proxy statement (known-empty under the protocol)",
+  "supersede": true
+ }
+]

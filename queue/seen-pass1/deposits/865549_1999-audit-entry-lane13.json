@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000865549-00-000001",
+  "cik": "865549",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "The filer is a commodity pool whose business is speculative trading of commodity futures, and it held open positions at the December 31, 1999 anchor: Balance Sheet \u2014 'Equity in Commodity Futures Trading Accounts \u2014 Cash $790,465; Net unrealized gain on open commodity futures contracts (Note 8) $3,580'; Note 8 (Off Balance Sheet Risk) \u2014 'Open commodity contracts had a gross contract value of $1,770,800 on short positions at December 31, 1999. The unrealized gain on open commodity futures contracts at December 31, 1999 was $3,580.' Statement of Operations: realized gain from trading in futures $37,130 and change in unrealized gains on open contracts $3,580 for the year (trading commenced November 18, 1999). The filer is itself the party to the contracts \u2014 its own margin (Note 6: Treasury obligations and trading-account cash pledged as collateral for commodities trading on margin) and its own gains/losses \u2014 so the position grounds cp under R-B11's party stance. No NPNS election stated. No dedesignation event stated.",
+    "location": "Primary (financial statements appended in-packet), Balance Sheet (p. F-2), Statement of Operations (p. F-3), Note 1 and Note 8 (pp. F-6, F-10)",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, swap 0). The only credit text is counterparty/institution prose: Note 7 (cash balances at a high-credit-quality institution, may exceed insured limits) and Note 8 (credit risk on the commodity contracts 'is limited to the current cost of replacing those contracts in a gain position') \u2014 counterparty exposure of the cp book, not a credit-derivative position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Notes 7 and 8 (pp. F-9, F-10)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: warrant 0, convertib- 0, swap 0). No eq.issuer payload arises: the filing states no issued warrants or conversion features \u2014 the only equity instruments are the Partnership's own Units of limited partnership interest (capital contributions, Item 5 / Statement of Partners' Equity), which are the firm's capital, not derivative instruments. The single 'option' sweep hit is Item 1 risk prose ('futures and options on futures and forward currency and foreign commodity contracts'), naming no equity contract and no position.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign-currency derivative position is stated at the anchor \u2014 no forward currency contract held, no FX notional or carrying value anywhere (sweep: notional 0, swap 0; currenc- 3, all reconciled). The FX-adjacent text is (i) Item 1 risk prose naming 'forward currency and foreign commodity contracts' among the instrument categories whose trading is risky \u2014 programme/risk language with no position, amount, or date (R-B8/R-D3 form); and (ii) Note 5: certain commodity trades are denominated in foreign currencies, with gains/losses recorded as futures trading gains/losses, and a realized gain on exchange rate fluctuation of $8 (Statement of Operations) arising when residual foreign-currency balances are reconverted to U.S. dollars \u2014 transaction/reconversion accounting on the cp book, not an FX derivative position of the firm (R-D8: the positions are commodity futures). No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1 (Business) and Note 5 (p. F-9)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or other rate derivative appears anywhere (sweep: swap 0, 'interest rate' 0, collar 0, hedg- 0, deriv- 0). The rate-adjacent holdings are investments, not derivatives: United States Treasury Obligations $691,109 held and pledged as margin collateral (Note 6) and interest income of $8,709 \u2014 holdings and income, no rate contract entered by the firm. No dedesignation event stated (pre-FAS 133 filing, no designation language).",
+    "location": "Whole document read plus stem sweep; nearest text is the Balance Sheet and Note 6 (pp. F-2, F-9)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1999",
+  "reader": "lane07",
+  "source": "seen-pass1 restock 5 (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

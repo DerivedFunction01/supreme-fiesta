@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000899797-01-000044",
+  "cik": "8063",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'commodity', 'swap' or 'notional' in the entire packet. The only commodity exposure text is physical procurement prose in the EX-13 Market Risk section (p. 22): the Company purchases paperboard (~20% of sales) at quoted current cost with about one month's inventory on hand \u2014 no commodity contract, futures position, forward purchase contract, or NPNS election stated anywhere. MD&A 'Commitments' (p. 21) states only normal purchase orders for raw materials and supplies, with no commitments in excess of market values or normal-use quantities.",
+    "location": "Whole document read (10-K body + EX-13 financial statements, Notes 1-10, MD&A and Market Risk) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'swap' 0). The only credit text is ordinary-course prose: Note 1's periodic credit evaluations of customers (no collateral required) and the allowance for doubtful accounts (Schedule II) \u2014 trade-credit facts, not a credit-derivative position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 revenue-recognition paragraph and Schedule II (EX-13 p. 10 / primary)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: 'warrant' 0, 'convertib' 0, 'swap' 0). The entire equity-linked mass is issuer/compensation-side: Note 5 employee and director stock option plans (618,907 options outstanding at December 31, 2000, APB 25 accounting with SFAS 123 pro forma disclosure) and the Employee Stock Purchase Plan (options to purchase 30,991 shares at $8.25) \u2014 compensation-plan grants, not eq positions; the firm issues no warrants or convertible instruments, so no eq.issuer payload arises. Class B stock conversion is a charter term of the firm's own shares, not a contract position. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; equity-linked mass is EX-13 Note 5 'Stock Option and Purchase Plans' (pp. 12-13)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with an express anchor-dated non-use statement covering all classes: EX-13 Note 2 \u2014 'At December 31, 2000, the Company did not have any material transactions that would require reporting under \"Accounting for Derivative Instruments and Hedging Activities\"' (SFAS 133). No FX forward, swap, or option appears anywhere (sweep: 'swap' 0, 'notional' 0). The EX-13 Market Risk section (p. 22) states 'Foreign currency risk is not material because nearly all the Company's sales and purchases are denominated in US dollars'; the Canadian subsidiary (CRL Technologies, acquired May 15, 2000) produces only a $7K currency translation adjustment in accumulated other comprehensive income \u2014 translation accounting, not an FX derivative (R-D2: non-derivative AOCI is never derivative evidence). Geographic sales include Europe/South America but no currency contract of any kind is stated. No dedesignation event stated.",
+    "location": "EX-13, Note 2 'Effect of New Accounting Pronouncement' (p. 11) and Market Risk section (p. 22); equity statement currency translation line (p. 9)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with the same express anchor-dated non-use statement: EX-13 Note 2 \u2014 'At December 31, 2000, the Company did not have any material transactions that would require reporting under \"Accounting for Derivative Instruments and Hedging Activities\"' (SFAS 133). No interest rate swap, cap, collar, or forward rate agreement appears anywhere (sweep: 'swap' 0, 'collar' 0, 'notional' 0). The debt itself is plain borrowing (EX-13 Note 3): a revolving line at LIBOR plus 60bp ($4,133K outstanding at the anchor) and two industrial revenue bond issues with weekly-reset variable rates ($7,000K at 4%, $7,250K at 5% at December 31, 2000) \u2014 variable-rate debt is an exposure, not a position. The Market Risk section (p. 22) describes managing rate exposure only through 'a mix of debt maturities along with both fixed-rate and variable-rate debt' and quantifies a 1% rate change at ~$125K of interest expense \u2014 no derivative instrument is named. No in-year derivative use is stated either, so the row is INACTIVE, not EXITED. No dedesignation event stated (SFAS 133 adoption is prospective for 2001).",
+    "location": "EX-13, Note 2 (p. 11), Note 3 'Long-term Debt' (pp. 11-12), and Market Risk section (p. 22)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 restock 5 (lane 13), claimed via reg.py claim for lane 07 before the read; delegating primary \u2014 Items 6/7/7A/8 and the financial statements are incorporated by reference from EX-13 (2000 Annual Report to Shareholders), which is present in the packet and was read in full",
+  "supersede": true
+ }
+]
