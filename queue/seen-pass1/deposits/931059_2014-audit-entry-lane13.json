@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001140361-14-024821",
+  "cik": "931059",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'NPNS' or 'crypto' in the entire packet (sweep counts: futures 0, NPNS 0, crypto 0) and the single 'commodit' hit is Item 7A's own disclaimer \u2014 'We do not hold or issue derivatives, commodity instruments or other financial instruments for trading purposes.' The registrant is a genomics information-services company; its legacy semiconductor-etch operations are discontinued and were physical product sales, and the Sequel Power solar venture was an equity-method investment plus a management-services contract (terminated March 31, 2013), with no commodity contract, futures position (no filer-as-party stance, R-B11) or NPNS election stated anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Quantitative and Qualitative Disclosure about Market Risk'",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 1's 'Concentration of Credit Risk' policy prose over cash investments and accounts receivable, and the legacy sales-contract IP-indemnity provisions in MD&A's contractual-obligations discussion (no amounts accrued, no claims made) \u2014 neither is a credit-derivative position of the firm under R-B15.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentration of Credit Risk'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "EXITED on the liability-classified freestanding issued warrants: Note 9 \u2014 'As of March 31, 2013, there were 8,348 warrants outstanding, with an average exercise price of $30. The last of these warrants expired in September 2013. As of March 31, 2014, there were no warrants outstanding.' These warrants were carried on the balance sheet as a 'Common stock warrant liability' ($10 at March 31, 2013; $nil at March 31, 2014), valued by Black-Scholes with Level 3 inputs and remeasured at fair value through earnings each balance sheet date (Note 1, Fair Value Measurements; MD&A Critical Accounting Policies) \u2014 liability-classified freestanding own-share instruments, which ground the eq row under the R-B2 v2/v3 classification split rather than standing under eq.issuer. The position was live into fiscal 2014 (opening liability $10) and closed in-year by expiry: 'As of September 30, 2013, the Company's warrant liability has been extinguished', and the rollforward's $(10) change is stated 'including expirations'. In-year closure with none held at the March 31, 2014 anchor is the R-B5 EXITED form. No dedesignation event (the warrants were never designated; sweep: dedesignat 0 \u2014 the filing's 'discontinu-' mass is discontinued operations only). Issuer-side scope stands in the features payload; the held NanoVibronix convertible promissory note ($378 at the anchor, Note 1/Note 14) was considered and does not ground the row: the filing never bifurcates its conversion feature (the note is carried at cost plus accrued interest), so it is non-usage under R-B7's non-bifurcated leg. Employee/director stock options and RSUs (Notes 10-11) are compensation grants, not eq positions; no equity swap, forward, or purchased option was entered, and no warrant on another firm's stock is held.",
+    "features": {
+     "eq.issuer": "found \u2014 equity-classified issued warrants of the Sequel/se2quel grant: 185,777 warrants issued January 14, 2011 at $3.15 (Note 13), recorded in additional paid-in capital; 48,310 cancelled March 31, 2012 and 44,578 cancelled March 21, 2013 (both before fiscal 2014). Note 9's undated sentence leaves '92,888 warrants outstanding from the original grant', unreconciled against Note 9's own dated sentences and the Item 5 table stating no warrants outstanding at March 31, 2014 \u2014 the discrepancy is the filing's own; equity-classified on either reading, so it carries no state effect. Shareholder rights plan (poison pill) also issuer-side."
+    },
+    "location": "Note 9 'Sale of Common Stock and Warrants'; Note 1 'Fair Value Measurements' (warrant liability rollforward); Consolidated Balance Sheets (Common stock warrant liability); Item 5 warrants table",
+    "state": "EXITED_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Stated-practice language with no position at the anchor and no in-year use: Item 7A \u2014 'Periodically, the Company would enter into foreign exchange contracts to sell Euros, which are used to hedge a sales transaction in which costs were denominated in U.S. dollars and the related revenue was generated in Euros. As of March 31, 2014, there were no outstanding foreign exchange contracts.' Note 1 (Financial Instruments) frames the same practice as past ('Previously, the Company would periodically enter into...') and states expressly: 'On March 31, 2014 and 2013, the Company had no open foreign exchange contracts to sell Euros or any other foreign currencies.' The practice belongs to the legacy Tegal era (the French subsidiary is closed); nothing in the filing states an FX contract entered, held, or settled during fiscal 2014, so the row is INACTIVE under R-B5/R-B8, not EXITED. The fiscal 2014 foreign-exchange items in discontinued operations are cumulative translation differences released on the final closure of the former German subsidiary ($142 reclassified out of AOCI in the June 2013 quarter) \u2014 translation AOCI, not a contract position (R-D2 v2). No cross-currency swap is named or described (sweep: 'cross-currenc' 0), so R-B1 never engages.",
+    "location": "Item 7A 'Foreign Currency Exchange Risk'; Note 1 'Financial Instruments'; Note 5 'Discontinued Operations' (CTA release)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or any rate contract appears anywhere (sweep: swap contracts 0 \u2014 the only 'swap' hits are the verb in the Sequel warrant exchange; notional 0). Item 7A's Interest Rate Risk section limits the exposure to interest earned on money market accounts and states: 'We do not hold or issue derivatives, commodity instruments or other financial instruments for trading purposes.' Note 1 adds: 'The Company does not hold derivative financial instruments for speculative purposes.' The only debt is a plain promissory note assumed in the CollabRx acquisition ($509 at the anchor) and the NanoVibronix convertible note is an asset; no CCIRS is named or described, so no R-B1 double-grounding arises.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Interest Rate Risk' and Note 1 'Financial Instruments'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2014",
+  "reader": "lane07",
+  "source": "seen-pass1 draw5-t05 packet (lane 13), claimed via reg.py claim for lane 07 before the read. Guard discrepancy recorded on this face: PACKET.md states the part-shell guard block fired on the primary and was overridden at issuance on content verification (Item 7A and Item 8 markers and statements substance present) \u2014 issued over the block, NOT guard-clean. This read confirms the primary as read carries Items 1-9B, Item 15 and the full financial statements with Notes 1-14 entire; Part III is incorporated by reference to the proxy statement (the protocol's known-empty set) and Item 15 designates no EX-13, so coverage is priced whole on the document as read. Document designation year (fiscal year ended March 31, 2014) matches the packet key; no re-key.",
+  "supersede": true
+ }
+]
