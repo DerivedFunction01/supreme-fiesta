@@ -3,41 +3,41 @@
   "accession": "0000917491-18-000007",
   "cik": "917491",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity derivative contract, position, or NPNS election appears anywhere in the filing. The only purchase arrangements are ordinary-course purchase commitments for production requirements (60 to 120 days) and materials for service/warranty needs; raw-material price fluctuation is mentioned only as a general business risk factor.",
-    "location": "Whole filing; Note 12, Commitments and Contingencies (Purchase Commitments)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument (no credit default swaps or credit-linked positions; stem sweep: 'credit default' 0, 'netting' 0) exists in the filing. Credit content is counterparty context only: deposit/investment credit-risk policy and the receivables allowance; the Level 3 contingent consideration liability ($412 thousand) is an acquisition earn-out owed to former owners, not a credit derivative.",
-    "location": "Whole filing; Note 1 (Concentration of Credit Risk) and Note 9 (Fair Value Measurements)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "The only own-share instruments are issuer forms: equity-classified employee/director stock options, restricted stock and RSUs under the 2009 and 2014 Equity Incentive Plans, and treasury shares from the issuer repurchase program. There are no warrants (all 'warrant' hits are product warranties), no convertible instruments, and no liability-classified freestanding own-share instruments on the balance sheet or in the fair value note.",
-    "location": "Whole filing; Note 13 (Stock Compensation Plans) and Item 5 (issuer share repurchase program)",
-    "state": "INACTIVE"
+    "evidence": "No interest rate derivative anywhere in the whole read: the only swap hits sit inside the Item 7A / MD&A non-use sentence (cross-currency swaps named as available-but-unused FX hedging instruments, bare naming in a non-use statement, no position); 'interest rate' hits are Black-Scholes risk-free rate and Treasury-bill investments only; no notional, no cap/floor contract, no derivative FV-table row.",
+    "location": "Item 7A; whole-read stem sweep"
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The filing expressly states it is aware of off-balance sheet instruments to hedge foreign currency exposure, 'including cross-currency swaps, forward contracts and foreign currency options,' but 'we have not used such instruments in the past, and none were utilized in 2017, 2016 or 2015.' The foreign exchange gains/losses in Note 10 are transaction gains/losses on intercompany balances, not derivative positions.",
-    "location": "Item 7, MD&A Overview, and Item 7A, Foreign Exchange Exposure (identical statement in both)",
-    "state": "INACTIVE"
+    "evidence": "Express non-use (R-D5): Item 7A and the MD&A Overview state the Company is aware of off-balance sheet instruments to hedge foreign currency exposure, including cross-currency swaps, forward contracts and foreign currency options, but 'have not used such instruments in the past, and none were utilized in 2017, 2016 or 2015.' AOCI/comprehensive income is currency translation only (R-D2 v2). No 127-form attestation: the filing states no transactions occurred.",
+    "location": "Item 7A; MD&A Overview"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No interest rate derivative is disclosed anywhere: the filing contains no derivatives note, no swap/cap/floor positions, and the balance sheet carries no borrowings other than $475 thousand of capital leases (2017 interest expense of $4 thousand). Every 'interest rate' occurrence is a valuation or tax context (Black-Scholes risk-free rate, Tax Cuts Act rates), not a position.",
-    "location": "Whole filing; Item 7A (Quantitative and Qualitative Disclosures About Market Risk) and Consolidated Balance Sheets",
-    "state": "INACTIVE"
+    "evidence": "No commodity instrument anywhere: futures and collar stems zero file-wide; 'floor' hit is a factory-floor phrase; the filer is never a party to a commodity contract (R-B11 not engaged).",
+    "location": "whole-read stem sweep"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout anywhere: 'credit default' stem zero; credit content is concentration-of-credit-risk prose over investments and deposit accounts (R-B15 not engaged).",
+    "location": "whole-read stem sweep; Note 1 concentration of credit risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer instruments only (eq.issuer, R-B2 v4): employee/director stock options and restricted stock under the equity incentive plans; all 'warrant' hits are product warranties; no held warrants (R-D6 v2 not engaged), no own-share forward or ASR (R-B10 not engaged). Acquisition contingent consideration is an earnout liability to former owners, not a classed derivative position.",
+    "location": "share-based compensation note; whole-read stem sweep"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2017,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

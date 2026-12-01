@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (stem sweep: commodity 0, futures 0). The filing's derivative inventory is confined to interest rate and currency swaps (Note 1 policy; Note 8; Note 11 SFAS 107 table); no commodity contract, futures position, or NPNS election is stated anywhere.",
-    "location": "Whole document read (10-K405 body + EX-13 financial statements and Notes 1-17) plus stem sweep",
+    "evidence": "No commodity instrument anywhere in the whole read; futures and collar stems zero, filer never a party to a commodity contract (R-B11 not engaged).",
+    "location": "whole read / stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is counterparty prose in MD&A Market Risk \u2014 the swap contracts 'are entered into with major financial institutions thereby minimizing the risk of credit loss' \u2014 which is counterparty exposure of the ir/fx swaps, not a credit-derivative position; all other 'credit' hits are lines-of-credit, credit-agreement, and loss/credit-carryforward senses. Note 4's receivables sales and Medis inventory-repurchase/lease guarantees are guarantees and exposure prose, not credit-derivative positions.",
-    "location": "Whole document read plus stem sweep; nearest text is MD&A 'Market Risk' (EX-13 p. 17)",
+    "evidence": "No credit derivative or credit-contingent payout; Note 4 off-balance-sheet/credit-risk content is trade-receivable concentration only (R-B15 not engaged).",
+    "location": "Note 4 Off-Balance Sheet Risk and Concentrations of Credit Risk",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent for any held or entered equity-derivative position on a whole read (sweep: warrant 0; all 'option' hits are employee stock option plan grants under the 1994 Stock Option and Restricted Stock Plan in Note 12, EPS 'options to purchase common stock' dilution rows, and lease renewal options). The equity-linked instruments present are issuer-side only: Note 9's subsidiary-trust convertible preferred securities (4 million shares issued February 1997, convertible at the holder's option into McKesson common stock; trust holds $206,186,000 of the Company's 5% debentures) and the 4.50% exchangeable subordinated debentures due 2004 ($113.3M at the anchor) \u2014 eq.issuer under R-B2, not eq positions. The Preferred Stock Purchase Rights plan is likewise issuer-side. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; issuer-side specimens at EX-13 Note 9 (p. 38) and Note 12",
+    "evidence": "Issuer instruments only (eq.issuer, R-B2 v4 / R-B7 carve-out): employee stock options under the 1994 Stock Option and Restricted Stock Plan, own convertible preferred securities of a subsidiary trust and exchangeable debentures with own-issued conversion features. Warrant stem zero; no held warrants (R-D6 v2 not engaged); no ASR or own-share forward (R-B10 not engaged).",
+    "location": "Note 12 Stockholders' Equity; Note 9 Convertible Preferred Securities",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Currency swap outstanding at the March 31, 1998 anchor: Note 8 \u2014 'Also in fiscal 1998, a subsidiary of the Company entered into a currency swap agreement to convert the $125 million proceeds from the issuance of senior notes to $173 million Canadian currency, which was used to pay down short-term borrowings of the Company's Canadian subsidiary, Medis. This swap matures on November 1, 2002.' Entered in-year, maturity four years past the anchor, no termination stated (R-D1). Note 11's SFAS 107 table at March 31, 1998 carries 'Foreign currency rate swap \u2014 carrying amount \u2014, estimated fair value 4.0' ($M), corroborating the position at the anchor. Note 1 policy confirms the genus: 'The Company has entered into interest rate and currency swap agreements to hedge certain interest and currency rate risks.' R-B1 limit named: the filing names this instrument only a 'currency swap' and describes only the conversion of the note proceeds \u2014 no leg rates and no exchange-of-interest mechanics are stated for it \u2014 so it grounds fx only; ir is independently ACTIVE_YE on the two plain interest rate swaps. No dedesignation event stated (pre-FAS 133 filing, settlement-basis accounting, no designation language).",
-    "location": "EX-13, Note 8 'Long-Term Debt' (p. 38), Note 11 'Fair Value of Financial Instruments' (p. 39), Note 1 policy (p. 30)",
+    "evidence": "Currency swap entered in fiscal 1998 by a subsidiary converting the $125 million proceeds of the senior notes issuance to $173 million Canadian to pay down the Canadian subsidiary Medis's short-term borrowings; matures November 1, 2002, past the March 31, 1998 anchor, and carried in the anchor-dated fair-value table (Foreign currency rate swap, fair value $4.0M). Named only a currency swap with no interest exchange described for the swapped leg, so it grounds fx alone with no ccirs payload (R-B1 v3 line).",
+    "location": "Note 8 Long-Term Debt (currency swap); Note 11 fair-value table",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Two interest rate swap agreements entered in fiscal 1998 and outstanding at the March 31, 1998 anchor: Note 8 \u2014 'In fiscal 1998, the Company entered into two interest rate swap agreements, each with a notional principal amount of $150 million. The swaps mature in 2005 and 2008 and swap fixed interest payments of 6.30% and 6.40%, respectively, for floating interest payments based on a LIBOR index; the floating rates at March 31, 1998 were 4.92% and 4.82%, respectively. These swaps have an imbedded interest rate cap of 7%.' The swaps hedge the $300M of 6.3%/6.4% notes issued in fiscal 1998 maturing on the same dates; maturities run seven and ten years past the anchor with no termination stated (R-D1). Note 11's SFAS 107 table at March 31, 1998 carries 'Interest rate swaps \u2014 carrying amount \u2014, estimated fair value (5.1)' ($M). Note 1 policy: the swaps 'are accounted for using the settlement basis of accounting.' The fiscal-1994 swap termination loss in the Six-Year Highlights footnotes is a pre-year closure outside the FY1998 read year and does not affect the anchor position. The embedded 7% cap is a feature of these swaps, not a separate position. No dedesignation event stated (pre-FAS 133 filing, no designation language at all).",
-    "location": "EX-13, Note 8 'Long-Term Debt' (p. 38), Note 11 'Fair Value of Financial Instruments' (p. 39), Note 1 policy (p. 30)",
+    "evidence": "Two interest rate swap agreements entered in fiscal 1998, each $150 million notional, maturing 2005 and 2008, swapping fixed payments of 6.30% and 6.40% for LIBOR floating (4.92% / 4.82% at March 31, 1998), with an embedded 7% cap; carried in the anchor-dated fair-value table (interest rate swaps, fair value $(5.1)M). Stated maturities run past the anchor with no closure stated (R-D1 / stated-term limb). The $13.4M loss on termination of interest rate swap arrangements in the selected-data footnotes concerns earlier arrangements and does not close these fiscal-1998 swaps; termination is not dedesignation in any case (R-B6).",
+    "location": "Note 8 Long-Term Debt (interest rate swaps); Note 11 fair-value table",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "1998",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 9 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 1998,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

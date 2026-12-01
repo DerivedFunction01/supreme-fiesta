@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (stem sweep counts 0 and 0). The registrant is a hotel REIT (67 US hotels); no commodity contract, futures position, or NPNS election is stated anywhere in the document set.",
-    "location": "Whole document read (10-K body, financial statements and notes, Schedule 3) plus stem sweep",
+    "evidence": "No commodity instrument anywhere in the whole read: futures and collar stems zero, no commodity position or party stance (R-B11 not engaged).",
+    "location": "whole read / stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere. The only credit-shaped instruments are the firm's own credit support for its own obligations \u2014 letters of credit collateralizing its industrial development bonds (1.25% fee) and a $5,533,484 irrevocable letter of credit collateralizing the Summerfield Lessee's lease obligations \u2014 which are the firm's own obligations, not credit-derivative positions (R-B15 not engaged). Remaining 'credit' hits are lines-of-credit senses.",
-    "location": "Whole document read plus stem sweep; nearest text in the debt and lease notes",
+    "evidence": "No credit derivative or credit-contingent payout anywhere; 'credit default' stem zero (R-B15 not engaged).",
+    "location": "whole read / stem sweep",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No held warrant, entered equity swap/forward/option, or own-share forward (R-B10) appears anywhere; MD&A Financing corroborates with 'no interest rate hedging instrument exposure or forward equity commitments.' The equity-linked mass is issuer-side only (eq.issuer record, not an eq position): 4,630,000 Series A 8.625% cumulative convertible preferred shares issued May 1998, convertible into 1.4811 common shares each (own-issued conversion feature, R-B2 / R-B7 carve-out); Partnership Common Units (1,563,022) and Class B Preferred Units (4,063,329) carrying redemption/conversion rights; a $250M shelf registration for 'common shares, preferred shares or warrants to purchase shares of the Company' (approx. $106M remaining) \u2014 the firm's own future issuance, not a position; 1994 Plan share options (2,037,500 granted) and Non-Employee Trustees' Plan options (38,000) are compensation grants. The IH Lessee's share appreciation rights are the lessee's compensation instruments, not the registrant's.",
-    "location": "Whole document read plus stem sweep; issuer-side items in the shareholders' equity / partnership notes and share incentive plan note, shelf in MD&A 'Financing Activities'",
+    "evidence": "Issuer instruments only (eq.issuer, R-B2 v4): employee/trustee stock option plans, own cumulative convertible Series A Preferred Shares, and a shelf registration covering warrants to purchase the Company's shares with no warrant stated issued or outstanding. No held warrants (R-D6 v2 not engaged); Item 7A/MD&A state no forward equity commitments, so R-B10 not engaged.",
+    "location": "Note 7 share option plans; MD&A shelf registration; Note 5 Series A Preferred",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, option, or currency position appears anywhere in the document set (stem sweep: every 'currenc' hit is the word 'occurrence'; 'forward' hits are forward-looking-statement boilerplate and 'carried forward'). All 67 hotels are located in the United States and no foreign operations or foreign-currency exposure are stated.",
-    "location": "Whole document read plus stem sweep",
+    "evidence": "No foreign currency contract or exposure anywhere; all 'forward' hits are forward-looking-statement boilerplate, obligations carried forward, and the statement of no forward equity commitments.",
+    "location": "whole read / stem sweep",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Interest rate cap entered in-year and outstanding at the December 31, 1999 anchor: Note 3 \u2014 'In March 1999, the Company entered into an interest rate cap agreement with a notional amount of $100,000,000 and a term of one year. The agreement effectively caps the interest rate on $100,000,000 of borrowings on the Line of Credit at 7.625%.' A one-year term from March 1999 runs to approximately March 2000, past the anchor; no termination, settlement, or expiry is stated, so the cap is held at year-end (R-D1 stated-maturity form). The identical disclosure is repeated in MD&A 'Financing Activities' (which prints the notional once as '$100,000,00' \u2014 a dropped zero; Note 3's figure governs). Tension named on the face: the same MD&A section states 'The Company has no interest rate hedging instrument exposure or forward equity commitments' \u2014 a general sentence that does not defeat the specific, dated, entered-contract disclosure in Note 3. Item 7A carries programme language only ('The Company may enter into derivative financial instruments such as interest rate swaps, caps and treasury locks... does not enter into derivative or interest rate transactions for speculative purposes') with no derivative row in its maturity table, and Item 1's leverage passage is permission language ('may obtain one or more forms of interest rate protection'); neither is the position. Pre-FAS 133 filing: no designation or dedesignation language anywhere, dedesignated false.",
-    "location": "Note 3 'Debt' to the Consolidated Financial Statements; repeated in MD&A 'Financing Activities'",
+    "evidence": "Interest rate cap agreement entered March 1999, notional $100,000,000, term of one year, capping the rate on $100,000,000 of Line of Credit borrowings at 7.625% \u2014 stated term runs past the December 31, 1999 anchor with no stated closure, so held at the anchor (stated-term limb / R-D1). Item 7A's 'may enter into' swaps/caps/treasury locks language is permission language (R-B8) and is not the basis; the swap hits are that same may-enter sentence and risk-factor prose.",
+    "location": "MD&A Liquidity and Capital Resources; Note on Line of Credit / debt (interest rate cap agreement)",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "1999",
-  "reader": "lane07",
-  "source": "seen-pass1 staffing surge round 9 (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 1999,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

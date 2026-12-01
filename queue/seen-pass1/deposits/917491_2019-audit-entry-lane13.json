@@ -3,41 +3,41 @@
   "accession": "0000917491-20-000012",
   "cik": "917491",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity derivative contract, position or NPNS election appears anywhere. Steel, steel byproduct and aluminum price exposure is discussed only as procurement cost/tariff risk in Item 1A, managed through pricing and sourcing, with no futures, swaps, options or physical hedge contracts disclosed.",
-    "location": "Whole filing (Item 1 Business; Item 1A Risk Factors; Notes)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument exists: 'credit default' and 'netting' stems are zero, and credit content is counterparty/receivables context only (allowance for doubtful accounts, concentration of credit risk). The sole recurring fair-value liability, contingent consideration of $733 thousand (Note 10), pays on product-release milestones from acquisitions, not on any credit event.",
-    "location": "Whole filing (Note 1 Concentration of Credit Risk; Note 4 Allowance for Doubtful Accounts; Note 10 Fair Value Measurements)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "Only issuer forms exist: employee/director stock options (486,682 outstanding at December 31, 2019), restricted stock/RSUs and deferred stock units, all equity-classified share-based compensation. There is no convertible debt, no outstanding warrants (all 'warrant' hits are product warranties), and no liability-classified freestanding own-share instrument on the balance sheet.",
-    "location": "Note 14 Stock Compensation Plans; Note 15 (Loss) Earnings Per Share; Consolidated Balance Sheets",
-    "state": "INACTIVE"
+    "evidence": "No interest rate derivative anywhere in the whole read; the only swap hits sit inside the express non-use sentence naming cross-currency swaps among unused instruments; no notional, no cap/floor instrument (cap hits are capital/capabilities, floor hits are ScanPlan floor plans), no FV-table derivative row.",
+    "location": "Item 7A and MD&A / significant accounting policies (foreign subsidiaries) - looked and absent elsewhere"
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Express non-use statement in both Item 7A and MD&A: the company is aware of cross-currency swaps, forward contracts and foreign currency options to hedge FX exposure, 'However, we have not used such instruments in the past, and none were utilized in 2019, 2018 or 2017.' FX exposure runs unhedged through translation adjustments in OCI and transaction losses in other expense, which are not positions.",
-    "location": "Item 7A, Foreign Exchange Exposure; Item 7 MD&A overview",
-    "state": "INACTIVE"
+    "evidence": "Express non-use (R-D5): the filing states it is aware of off-balance sheet instruments to hedge FX exposure, including cross-currency swaps, forward contracts and foreign currency options, but 'we have not used such instruments in the past, and none were utilized in 2019, 2018 or 2017.' AOCI is foreign currency translation only (R-D2 v2). No 127-form attestation - the filing states no transactions occurred, not that their effect was immaterial.",
+    "location": "Item 7A; MD&A significant accounting policies - foreign subsidiaries passage"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No interest rate derivative is disclosed anywhere: the balance sheet carries no borrowings (only operating/finance lease liabilities), Item 7A has no interest-rate-risk section, and the company states it has not used off-balance sheet hedging instruments. The only interest-rate content is lease discount rates and option-pricing risk-free rates, which are not positions.",
-    "location": "Item 7A (market risk, foreign exchange only); Consolidated Balance Sheets; Note 19 Leases",
-    "state": "INACTIVE"
+    "evidence": "No commodity instrument anywhere; futures and collar stems zero file-wide; the filer is never a party to a commodity contract (R-B11 not engaged).",
+    "location": "Whole read - looked and absent"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout anywhere; 'credit default' stem zero file-wide (R-B15 not engaged).",
+    "location": "Whole read - looked and absent"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer instruments only (eq.issuer, R-B2 v4): employee/director stock options and restricted awards under the equity incentive plans; no stock warrants issued or outstanding are stated (all 'warrant' hits are product warranties); no held warrants on others' shares (R-D6 v2 not engaged); no ASR or own-share forward (R-B10 not engaged).",
+    "location": "Share-based compensation note; equity note"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2019,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

@@ -2,42 +2,42 @@
  {
   "accession": "0001628280-21-002375",
   "cik": "917491",
-  "classes": {
-   "cp": {
-    "dedesignated": false,
-    "evidence": "No commodity futures, swaps, options or other commodity derivatives are disclosed anywhere in the filing. The only purchase commitments are ordinary-course procurement for production requirements covering 60 to 120 days ($44.2 million due within 12 months) with no derivative or NPNS-election language, and no commodity price hedging is described.",
-    "location": "Whole filing; Item 7 Contractual Obligations and Note 13 (Commitments and Contingencies \u2014 Purchase Commitments)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument (credit default swap, credit-linked note or similar) appears anywhere in the filing (stem sweep: 'credit default' 0, netting 0). Credit content is limited to counterparty/context matter \u2014 trade receivable credit evaluation and allowance, deposits with high-credit-quality banks, and the present4D note collateralized by a software license \u2014 none of which is a cr position.",
-    "location": "Whole filing; Note 1 (Concentration of Credit Risk; Accounts Receivable and Related Allowance for Credit Losses) and Note 17 (Variable Interest Entity)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "The only own-share instruments are issuer compensation forms under the 2009/2014 equity incentive plans \u2014 employee/director stock options (155,048 outstanding), restricted stock/RSUs and deferred stock units \u2014 with no warrants (all 'warrant' stem hits are product warranties), no convertible debt, and no liability-classified freestanding own-share instrument. The acquisition contingent-consideration liability ($1,056 thousand, Level 3) is an earn-out payable, not an own-share derivative, and the present4D note's conversion right was over a third party's equity and was written off in 2019 with no remaining asset or exposure at December 31, 2020.",
-    "location": "Whole filing; Note 14 (Stock Compensation Plans), Note 10 (Fair Value Measurements) and Note 17 (Variable Interest Entity)",
-    "state": "INACTIVE"
-   },
-   "fx": {
-    "dedesignated": false,
-    "evidence": "The filing states verbatim, in both Item 7 and Item 7A: 'We are aware of the availability of off-balance sheet financial instruments to hedge exposure to foreign currency exchange rates, including cross-currency swaps, forward contracts and foreign currency options. However, we have not used such instruments in the past, and none were utilized in 2020, 2019 or 2018.' This express non-use statement, plus 'We have no off-balance sheet arrangements,' grounds INACTIVE for cross-currency swaps, forwards and FX options at December 31, 2020.",
-    "location": "Item 7 MD&A Overview and Item 7A (Quantitative and Qualitative Disclosures About Market Risk \u2014 Foreign Exchange Exposure)",
-    "state": "INACTIVE"
-   },
-   "ir": {
-    "dedesignated": false,
-    "evidence": "No interest rate swap, cap, floor or collar is mentioned anywhere in the filing (stem sweep: swap hits are only the FX non-use sentence; cap 0, collar 0, notional 0). The company reports no debt at December 31, 2020 and zero interest expense for 2020; its only financing obligations are operating/finance leases ($424 thousand finance leases), so no interest-rate derivative position existed at or during FY2020.",
-    "location": "Whole filing; Item 6 balance sheet data, Item 8 consolidated balance sheets and Note 19 (Leases)",
-    "state": "INACTIVE"
-   }
-  },
   "coverage": "whole",
   "fiscal_year": 2020,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate derivative anywhere in the whole read; the only swap hits sit inside the express non-use sentence naming cross-currency swaps, forward contracts and FX options as available-but-unused instruments, and no notional, cap/floor contract, or FV-table derivative row exists (floor hits are ScanPlan floor plans). Item 7A's sole market-risk section is foreign exchange.",
+    "location": "Item 7A; Notes to Consolidated Financial Statements"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use (R-D5): 'We are aware of the availability of off-balance sheet financial instruments to hedge exposure to foreign currency exchange rates, including cross-currency swaps, forward contracts and foreign currency options. However, we have not used such instruments in the past, and none were utilized in 2020, 2019 or 2018.' AOCI is foreign-currency translation only (R-D2 v2). No 127-form attestation - the filing states no transactions occurred, not that their effect was immaterial.",
+    "location": "Item 7A, Foreign Exchange Exposure; Item 7 MD&A, foreign currency policy note"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity instrument anywhere; futures and collar stems zero file-wide and the filer is never a party to a commodity contract (R-B11 not engaged).",
+    "location": "Whole filing"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout anywhere; 'credit default' stem zero; credit content is CECL/ASU 2016-13 measurement prose on the Company's own receivables (R-B15 not engaged).",
+    "location": "Whole filing; Notes, ASU 2016-13 adoption"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer instruments only (eq.issuer, R-B2 v4): employee/director stock options, restricted stock and RSUs under the equity incentive plans; the open-market share repurchase programme made no repurchases in 2020, 2019 or 2018 and carries no ASR or forward (R-B10 not engaged). All 'warrant' hits are product warranties; no held warrants (R-D6 v2 not engaged).",
+    "location": "Item 5; share-based compensation notes"
+   }
+  },
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

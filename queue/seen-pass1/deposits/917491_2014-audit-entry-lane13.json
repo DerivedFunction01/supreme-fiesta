@@ -3,41 +3,41 @@
   "accession": "0001193125-15-062752",
   "cik": "917491",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity derivative contract, forward purchase/sale contract priced off a commodity underlying, or NPNS election anywhere in the filing. Raw-material price fluctuation and Dodd-Frank conflict-minerals passages are risk/regulatory prose only; the $14.8M purchase obligations are ordinary-course production purchase commitments (60-90 days), not derivative contracts.",
-    "location": "Whole filing read; Part I, Item 1A risk factors (raw material prices, conflict minerals); Part II, Item 7 Contractual Obligations (purchase obligations)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit default swap, credit-linked instrument, or credit-contingent payout anywhere in the filing. The only credit material is counterparty/credit context: concentration of credit risk in demand deposits and U.S. Treasury Bill investments (Note 1) and the trade-receivables allowance for doubtful accounts (Note 3) - context only, never cr evidence.",
-    "location": "Whole filing read; Note 1 (Concentration of Credit Risk); Note 3 (Allowance for Doubtful Accounts)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "No equity swap, forward, or purchased option on own or any shares. Equity-linked items are issuer/compensation forms only (eq.issuer per R-B2): employee and director stock options and restricted stock under the 1997/2004/2009/2014 plans (Note 13; 898,429 options outstanding, equity-classified share-based compensation), and the December 2012 Form S-3 shelf registering, among other securities, warrants to purchase common/preferred stock (none issued or outstanding). No convertible debt and no liability-classified freestanding own-share instruments.",
-    "location": "Whole filing read; Note 13, Stock Compensation Plans; Part II, Item 7 MD&A Liquidity (Form S-3 shelf)",
-    "state": "INACTIVE"
+    "evidence": "No interest rate derivative anywhere in the whole read; the only swap hits are the cross-currency swaps named inside the express non-use sentence (no CCIRS position, R-B1 v3 not engaged), and there is no notional, rate cap/floor contract, or derivative row in the fair-value note.",
+    "location": "Whole filing; Note 1 fair value of financial instruments; Item 7A"
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Express non-use statement in both Item 7A and MD&A: the Company 'is aware of the availability of off-balance sheet financial instruments to hedge exposure to foreign currency exchange rates, including cross-currency swaps, forward contracts and foreign currency options. However, it does not use such instruments, and none were utilized in 2014, 2013 or 2012.' MD&A Liquidity adds: 'The Company has no off balance sheet arrangements.' FX transaction gains/losses (Note 10) arise on intercompany balances, not derivative positions.",
-    "location": "Part II, Item 7A (Foreign Exchange Exposure); Part II, Item 7 MD&A Overview and Liquidity",
-    "state": "INACTIVE"
+    "evidence": "Express non-use (R-D5): the Company states it is aware of off-balance sheet instruments to hedge FX exposure, including cross-currency swaps, forward contracts and FX options, but 'does not use such instruments, and none were utilized in 2014, 2013 or 2012' (Item 7A: 'does not regularly use'). AOCI is currency translation only (R-D2 v2). No 127-form attestation: the filing states no transactions occurred, not that their effect was immaterial.",
+    "location": "MD&A Overview (Item 7) and Item 7A, Foreign Exchange Exposure"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Express non-use statement names cross-currency swaps among the hedging instruments the Company does not use: 'none were utilized in 2014, 2013 or 2012' (Item 7A; repeated in MD&A Overview). No interest rate swap, cap, collar or other rate contract anywhere in the notes; the only rate exposure is the undrawn $30M LIBOR + 1.50%-2.00% revolver (Note 9) and de-minimis capital leases ($8K).",
-    "location": "Part II, Item 7A (Foreign Exchange Exposure); Part II, Item 7 MD&A Overview; Note 9, Line of Credit",
-    "state": "INACTIVE"
+    "evidence": "No commodity instrument anywhere; futures and collar stems are zero and the filer is never a party to a commodity contract (R-B11 not engaged); the sole floor hit is 'factory floor'.",
+    "location": "Whole filing (stem sweep)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout; 'credit default' stem is zero and the only credit content is the concentration-of-credit-risk note on operating demand deposit accounts (R-B15 not engaged).",
+    "location": "Whole filing; Note 1, Concentration of Credit Risk"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer instruments only (eq.issuer, R-B2 v4): employee/director stock options under the 1997/2004/2009/2014 plans; the December 2012 Form S-3 shelf registers warrants to purchase common and preferred stock as a possible security form only, with none stated issued or outstanding; all other warrant hits are product warranties. No held warrants (R-D6 v2 not engaged).",
+    "location": "Note on stock-based compensation / equity incentive plans; MD&A liquidity (shelf registration)"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2014,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
