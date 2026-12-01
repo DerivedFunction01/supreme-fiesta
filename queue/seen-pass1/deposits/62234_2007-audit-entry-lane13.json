@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0, NPNS 0). Concession and food-and-beverage purchasing is physical procurement prose only; no commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body incl. financial statements and Notes 1-12) plus stem sweep",
+    "evidence": "No commodity derivative of any form is named or held; futures and collar stems return zero hits in the whole read, and no NPNS or physical-delivery derivative election is stated.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is the revolving credit agreement, commercial paper facility and credit-line availability (Note 5), and the guarantees in Note 9 / MD&A Contractual Obligations are guarantees of joint-venture debt and of a substitute tenant's lease \u2014 the firm's own obligations, collateralized by the ventures' real estate \u2014 not credit-derivative positions of the firm under R-B15.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Commitments, License Rights and Contingencies' and Note 5 credit facilities",
+    "evidence": "No credit derivative or credit-contingent payout instrument appears; the credit-default stem returns zero hits. The Note 9 guarantees of joint venture debt ($4,835,000) and of a successor tenant's lease are guarantee commitments, not credit derivatives (R-B15 not engaged).",
+    "location": "Whole filing; Note 9 (Commitments, License Rights and Contingencies)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: warrant 0). The only equity-linked items are compensation-plan grants \u2014 employee stock options (1,137,000 outstanding at May 31, 2007) and non-vested stock under the equity incentive plans (Note 6) \u2014 which are not eq positions, and open-market share repurchases held in treasury, which are not entered own-share contracts. The packet's sole 'convertib' hit is the Class B Common Stock's standing conversion right into Common Stock in the EPS computation (Note 1 / Note 6) \u2014 a share-class term of the firm's own equity, not an issued convertible instrument or conversion feature of the R-B2 kind; no warrants or convertible debt are issued, so no eq.issuer specimen records. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 6 'Shareholders' Equity and Stock-Based Compensation'",
+    "evidence": "Own-share content is issuer-side only: employee and director stock options and non-vested stock under the equity incentive plans (Note 6), recorded under eq.issuer per R-B2; the warrant stem returns zero hits, no warrants are held on other firms' stock (R-D6 not engaged), and the open-market treasury repurchases under the board authorization are spot purchases, not an entered forward or ASR contract (R-B10).",
+    "location": "Note 6 (Shareholders' Equity and Stock-Based Compensation); Item 5(c) (Stock Repurchases)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currenc' in the entire packet (sweep count: currenc 0). Operations are wholly domestic (theatres and hotels/resorts in the continental United States); no foreign exchange contract, cross-currency swap, or foreign-currency exposure is stated anywhere. Item 7's market-risk disclosure names interest rates as the only market risk managed.",
-    "location": "Whole document read (10-K body incl. financial statements and Notes 1-12) plus stem sweep",
+    "evidence": "No foreign currency contract, forward, option, or currency programme appears anywhere in the whole read; Item 7A addresses interest rate risk only, operations are domestic, and the cross-currency and currency-contract stems return no position content.",
+    "location": "Whole filing; Item 7A (interest-rate risk only)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Express non-use at the anchor plus programme language only: Item 7 (Quantitative and Qualitative Disclosures About Market Risk) \u2014 'We periodically enter into interest rate swap agreements to manage our exposure to interest rate changes... We had no outstanding interest rate swap agreements at May 31, 2007.' Note 5 states the firm's only swap ran June 1, 2001 to May 3, 2002 and was terminated on May 3, 2002 (fair value a $2,791,000 liability at termination; cash flow hedge accounting ceased on termination). The terminated hedge's AOCI loss was reclassified into interest expense in fiscal 2005 ($432,000) and fiscal 2006 ($184,000) only \u2014 the cash flow statement shows zero swap-loss amortization in fiscal 2007 and Note 1's May 31, 2007 AOCI composition carries no swap component \u2014 so the AOCI tail is residue of a position closed five years before the anchor (R-D2), and with no position held at year-end and no use in fiscal 2007 the row is INACTIVE under R-B5/R-B8, not EXITED_YE. Termination of the swap in 2002 is a position closure, not a dedesignation event (R-B6).",
-    "location": "Item 7, 'Quantitative and Qualitative Disclosures About Market Risk' (in MD&A) and Note 5 'Long-Term Debt' to the consolidated financial statements",
+    "evidence": "MD&A market-risk section and Note 5 state 'We had no outstanding interest rate swap agreements at May 31, 2007.' The only swap the Company ever held \u2014 a cash flow hedge converting $25 million of revolver borrowings from floating to fixed \u2014 ran from June 1, 2001 and was terminated on May 3, 2002; its remaining AOCI loss ($184,000) was fully reclassified into earnings during fiscal 2006 at the end of the hedge's original life, and the fiscal 2007 cash flow statement shows zero amortization of loss on swap agreement. No swap was entered, held, or settled in fiscal 2007 and none was outstanding at the anchor; the standing 'periodically enter into interest rate swap agreements' language is programme language with no in-year use (R-B5; R-D2 residue completed pre-year). Termination in 2002 is not a dedesignation event, so the flag is false.",
+    "location": "Item 7, Quantitative and Qualitative Disclosures About Market Risk; Note 5 (Long-Term Debt), derivatives paragraph; Consolidated Statements of Cash Flows",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2007",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 5 (lane 13 issuance), claimed for lane 07 before the read",
+  "fiscal_year": 2007,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

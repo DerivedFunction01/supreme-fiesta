@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: the packet's only 'commodit' occurrence is MD&A prose on resin and packaging prices ('lower resin and other commodity prices', EX-13 p. 32); the Item 1 'Raw Materials' section is physical procurement prose (plastics and zinc in adequate supply) with no commodity contract, futures position (sweep: futures 0), or NPNS election stated anywhere. Note 6's derivative inventory is confined to foreign currency contracts.",
-    "location": "Whole document read (10-K body + EX-13 financial statements and Notes 1-10) plus stem sweep",
+    "evidence": "No commodity derivative instrument, position, or programme anywhere in the whole read; futures and collar stems return zero hits. The only commodity content is MD&A cost prose about lower resin and other commodity prices affecting gross margin \u2014 a business exposure, not a position, and the filer is never a party to a commodity instrument (R-B11).",
+    "location": "Whole filing (MD&A results-of-operations cost discussion)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 6's counterparty passage \u2014 the Company executes its foreign currency contracts with credit-worthy financial institutions 'in order to minimize the risk of counterparty non-performance' \u2014 which is counterparty risk of the fx contracts, not a credit-derivative position of the firm; all other 'credit' hits are credit lines/facilities and customer-credit senses.",
-    "location": "Whole document read plus stem sweep; nearest text is EX-13, Note 6 'Foreign Currency Contracts' counterparty paragraph (p. 49)",
+    "evidence": "No credit derivative or credit-contingent payout instrument anywhere; 'credit default' stem returns zero hits. Credit content is counterparty creditworthiness prose for the FX contracts (Note 6) and customer/credit-line prose only \u2014 nothing classes cr under R-B15.",
+    "location": "Whole filing (Note 6, Foreign Currency Contracts)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity contract entered or held: no equity swap, forward, or purchased option, and no warrant held on another firm's stock appears anywhere in the whole read. Issuer instruments recorded under eq.issuer: (1) stock subscription warrants outstanding at the anchor, exercisable into 751.4 thousand shares at approximately $4.77 per share, expiring June 30, 2000 (Note 5); (2) the June 1996 Disney warrant to purchase 3.0 million shares at $27.375, exercisable from April 2, 1999 and expiring by April 2, 2004, fair value $26.4 million charged as royalty cost (Note 5/Note 6) \u2014 an instrument the firm issued, with no liability classification stated in the filing; (3) the Series C Mandatorily Convertible Redeemable Preferred Stock conversion feature (771.9 thousand shares outstanding at the anchor); (4) the Preference Share Purchase Rights (rights plan, expiring February 17, 2002). The 7% Convertible Subordinated Notes were converted into common stock on September 10, 1997 and the Series B Preferred on December 2, 1997, so neither stands outstanding at the anchor. Employee stock options, SARs and the Premium Price Option Plan grants are compensation-plan instruments, not eq positions. No dedesignation event stated.",
-    "location": "EX-13, Note 5 'Shareholders' Equity' (Stock Subscription Warrants; Disney Warrant; Series C Preferred) and Note 4 (7% Notes conversion); whole document read plus stem sweep",
+    "evidence": "No equity-derivative position held by the firm: no warrants held on another firm's stock (R-D6 not engaged), no equity swaps, forwards, or purchased options; common stock repurchases are spot buybacks to fund option plans and warrant exercises. Issuer instruments only, recorded under eq.issuer per R-B2: stock subscription warrants outstanding at the anchor (exercisable into 751.4 thousand shares at approximately $4.77, expiring June 30, 2000) and the Disney warrant issued in June 1996 under the licensing agreement (3.0 million shares at $27.375, fair value $26.4 million charged to income as royalty/license consideration as the related properties are introduced) \u2014 neither is liability-classified or carried as a derivative liability, so neither grounds the eq row under the R-B2 classification split. Employee stock options, restricted stock, the Premium Price Option Plan with tandem SARs, the 7% convertible notes (converted September 1997) and the Preference Share Purchase Rights are likewise issuer-side/compensation content.",
+    "location": "Note 5 (Shareholders' Equity: Stock Subscription Warrants; Disney Warrant; Preference Share Purchase Rights); Note 6 (Disney licensing agreement); Consolidated Statements of Cash Flows",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Foreign currency forward exchange and option contracts outstanding at the December 31, 1997 anchor. Note 6: 'As of December 31, 1997 and 1996, the Company held the following contracts to sell foreign currencies' \u2014 forwards $353,085 thousand notional and options $93,547 thousand notional at December 31, 1997 \u2014 and 'the Company held $362.1 million ... notional amount ... of foreign currency forward exchange contracts to purchase foreign currencies' at December 31, 1997 (fair value $346.5 million). MD&A's Foreign Currency Risk tables (EX-13 pp. 34-35) tabulate the same book by currency pair as of December 31, 1997 (buy notionals totalling $362,083 thousand, sell notionals $353,085 thousand, option notionals $93,547 thousand), with maturities within 13 months of December 31, 1997, so the contracts stand held at the anchor under R-D1. No dedesignation event stated: Note 1's sentence on a designated hedge 'terminated prior to the transaction date' is generic policy mechanics, not an event in this filing (R-B6).",
-    "location": "EX-13, Note 6 'Foreign Currency Contracts' (pp. 49-50) and MD&A 'Foreign Currency Risk' tables (pp. 34-35); policy at Note 1 'Foreign Currency Contracts' (p. 42)",
+    "evidence": "Foreign currency forward exchange and option contracts held at December 31, 1997: MD&A tables of 'the Company's derivative financial instruments as of December 31, 1997' list forwards to buy $362,083 thousand and to sell $353,085 thousand notional and option contracts of $93,547 thousand notional with fair values; Note 6 (Foreign Currency Contracts) states 'As of December 31, 1997 and 1996, the Company held the following contracts to sell foreign currencies' (forwards $353,085 thousand; options $93,547 thousand) and 'As of December 31, 1997 and 1996, the Company held $362.1 million and $165.9 million notional amount, respectively, of foreign currency forward exchange contracts to purchase foreign currencies.' The note's conditional sentence on a designated hedge terminated before the related commitment's transaction date is mechanics language, not a stated dedesignation event, so the flag stays false (R-B6).",
+    "location": "MD&A, Foreign Currency Risk (derivative tables as of December 31, 1997); Note 6, Foreign Currency Contracts; Part I, Financial Instruments",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' in the entire packet, and no interest rate contract of any kind is stated. The debt complex is plain fixed-rate instruments \u2014 6-3/4% Senior Notes due 2000, Medium-Term Notes at fixed rates of 5.93%-8.55%, a 10.15% mortgage note, and floating-rate seasonal credit lines (Note 4) \u2014 with no rate hedge, cap, or swap attached; Note 6's derivative disclosure is confined to foreign currency contracts, and Item 7A delegates solely to the Foreign Currency Risk discussion. No dedesignation event stated (pre-FAS 133 filing, no designation language).",
-    "location": "Whole document read (10-K body + EX-13 financial statements and Notes 1-10) plus stem sweep; debt terms at EX-13, Note 4 (pp. 45-46)",
+    "evidence": "No interest rate derivative anywhere in the whole read: the swap stem returns zero hits file-wide, and the debt complex is plain fixed-rate instruments (6-3/4% and 6-7/8% Senior Notes, Medium-Term Notes at fixed rates, 7% Convertible Subordinated Notes, mortgage note) and floating-rate working-capital credit lines whose rates are debt pricing terms, not contracts (Note 4). 'Interest rate' hits are credit-line rates, a discounted-cash-flow valuation rate, and Black-Scholes risk-free-rate assumptions only.",
+    "location": "Whole filing (Note 4, Long-Term Liabilities and credit lines)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "1997",
-  "reader": "lane07",
-  "source": "seen-pass1 cycle-3 surge issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 1997,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

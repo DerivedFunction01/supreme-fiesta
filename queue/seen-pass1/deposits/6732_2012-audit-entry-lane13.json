@@ -1,43 +1,43 @@
 [
  {
   "accession": "0001010412-13-000057",
-  "cik": 6732,
+  "cik": "6732",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, purchase commitment, or NPNS election anywhere; the company has no operations, no products, no raw materials, and no suppliers (Item 1: 'None; not applicable').",
-    "location": "Item 1 (Business) and Item 8; sweep: no commodity contract or NPNS statement",
+    "evidence": "No commodity instrument named or held anywhere in the filing. The only futures/floor hits are CFTC-regulation boilerplate in the Part III eligibility questionnaire (futures commission merchant / floor broker list) \u2014 the CFTC frame, the registrant never a party to any futures contract (R-B11). Looked and absent over the whole read.",
+    "location": "Whole filing (stem sweep); Part III Item 10 questionnaire text",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position; no ISDA, netting, or collateral language anywhere in the filing. The only credit-adjacent content is the Note 3 indemnification history on legacy accounts payable \u2014 counterparty context, not a position.",
-    "location": "Whole filing; sweep: ISDA 0, netting 0, collateral 0",
+    "evidence": "No credit derivative or credit-contingent payout instrument anywhere in the filing (credit default stem zero file-wide); no credit-risk content beyond ordinary accounts payable and related-party loans (R-B15 not engaged). Looked and absent over the whole read.",
+    "location": "Whole filing (stem sweep); Balance Sheets (December 31, 2012)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "The company's Class A and Class B warrants (issued 2003 in units and granted 2006 for services, equity-classified in APIC) are issuer-side instruments under R-B2, and Note 4 states expressly: 'All of the Company's warrants expired unexercised on June 30, 2008' \u2014 over four years before the FY2012 anchor, so no position exists at the anchor and no in-year exit occurred. Item 5 shows zero options, warrants and rights outstanding under any plan; Note 6 confirms no common equivalent shares; no convertibles, no ASR, and no liability-classified freestanding own-share instrument (the 2005 share-repurchase note and the 2006 obligation-to-repurchase were settled/terminated by 2007 and are issuer transactions in any case).",
-    "location": "Item 5 (Securities Authorized for Issuance Under Equity Compensation Plans: all zeros) and Item 8, Note 4 (Common Stock, Options, and Warrants \u2014 'Warrant Expiration')",
+    "evidence": "The only equity-linked instruments are the Company's own issued Class A and Class B warrants granted for services (May 2003 units and 2006 consultant grants, Note 4) \u2014 issuer-side instruments resting under eq.issuer (R-B2), equity-carried with no derivative/warrant liability on the December 31, 2012 balance sheet; Note 4 states 'All of the Company's warrants expired unexercised on June 30, 2008,' before the read year in any case. No warrants held on another firm's stock and no equity contract of any kind.",
+    "location": "Note 4. Common Stock, Options, and Warrants",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No FX contract, exposure, or foreign operation of any kind; the registrant is a non-operating Nevada shell company with no revenue, no assets, and U.S.-only administrative activity funded by related-party loans.",
-    "location": "Whole filing; sweep: no currency contract, exposure, or translation item anywhere",
+    "evidence": "No foreign currency contract or exposure named anywhere in the filing (cross-currency stem zero file-wide); the Company has no operations and no revenues. Looked and absent over the whole read.",
+    "location": "Whole filing (stem sweep); Item 7A (not required for smaller reporting companies)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate contract of any form anywhere in the filing. The only interest-bearing item is related-party loans of $173,981 accruing at a fixed 8% per annum, due on demand (Note 3) \u2014 plain fixed-rate debt, not a derivative position; Item 7A is not required for smaller reporting companies and no rate-risk disclosure appears.",
-    "location": "Item 8, Balance Sheets and Note 3 (Related Party Loans); sweep: swap 0, notional 0, collar 0",
+    "evidence": "No interest rate derivative named or held anywhere in the filing (deriv/swap/hedg/notional stems zero file-wide). The Company is a development-stage shell with zero total assets at December 31, 2012; its only liabilities are accounts payable and related-party loans, and Note 1 states 'No financial instruments are held for trading purposes.' Looked and absent over the whole read.",
+    "location": "Note 1. Fair Value of Financial Instruments; Balance Sheets (December 31, 2012)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2012,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

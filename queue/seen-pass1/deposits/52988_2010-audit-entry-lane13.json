@@ -1,43 +1,43 @@
 [
  {
   "accession": "0001193125-10-267422",
-  "cik": 52988,
+  "cik": "52988",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, commodity underlying, futures position, or NPNS statement appears anywhere in the filing; the registrant is an engineering and construction services firm whose contracts are service contracts, not physical commodity contracts. The sole 'commodities' reference is inside the Note 7 description of pension plan real-estate trust assets (underlying investments in real estate, commodities and foreign exchange forward contracts) \u2014 pension plan assets, not registrant positions. Post-read stem sweep: futures 0, collar 0, no commodity instrument of any form.",
-    "location": "Whole filing; Item 7A names only interest rate and foreign currency market risks",
+    "evidence": "Whole read with stem sweep: no commodity contract, position, or programme anywhere in the filing; futures and collar stems return zero hits. The Company's oil, gas and chemicals content is client-industry description only.",
+    "location": "Whole document (Item 1 Business; Item 7A; Notes to Consolidated Financial Statements)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit-contingent payout position (no credit default swap or credit-linked instrument; sweep: 'credit default' 0, ISDA 0, netting 0). Credit content is counterparty/guarantee context only: residual value guarantees of $35.3 million and $38.8 million under the two synthetic lease agreements, project schedule and plant performance guarantees, letters of credit outstanding of $139.6 million, and the Note 2 concentrations-of-credit-risk discussion of granting credit to clients without collateral \u2014 none of which is a cr position.",
-    "location": "Note 10 \u2014 Guarantees and Letters of Credit, F-26/F-27; Note 11 \u2014 Contractual Guarantees, Litigation, Investigations, and Insurance",
+    "evidence": "Whole read with stem sweep: no credit derivative or credit-contingent payout instrument anywhere; 'credit default' stem returns zero hits. The guarantees described (project schedule/performance guarantees, synthetic-lease residual value guarantees) are not credit-contingent payout derivatives under R-B15.",
+    "location": "Whole document (Note 10 - Guarantees; Note 11 - Contractual Guarantees, Litigation, Investigations, and Insurance)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No held equity derivative position. All own-share forms are issuer/comp forms under R-B2: employee and director stock options (7,410,580 outstanding), restricted stock and units, the 1989 ESPP and Global ESPP, and the December 2000 shareholder Rights Agreement (Series A Junior Participating Preferred purchase rights) \u2014 all eq.issuer. No warrants outstanding as positions, no convertible instruments, no ASR or own-share forward, and no liability-classified freestanding own-share instrument to fire the R-B2 exception. The end-of-term purchase options under the synthetic leases are options on real property, not own-share instruments.",
-    "location": "Note 3 \u2014 Stock Purchase and Stock Option Plans, F-14\u2013F-17; Note 12 \u2014 Common and Preferred Stock (Rights Agreement), F-29",
+    "evidence": "Whole read with stem sweep: no held warrants, equity swaps, forwards, or purchased options. Warrant hits are EPS share-count boilerplate ('to be issued upon exercise of outstanding options, warrants, and rights') and warranty prose; employee stock options are compensation instruments and the Amended and Restated Rights Agreement rights are an issuer instrument, both recorded under eq.issuer per R-B2, grounding no eq position.",
+    "location": "Whole document (Note 12 - Common and Preferred Stock; share-based payment disclosures in Note 1)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "The filing states only practice language \u2014 'we sometimes enter into foreign exchange contracts in order to limit our exposure to fluctuating foreign currencies' \u2014 and affirmatively states 'The Company does not currently have exchange rate sensitive instruments that would have a material effect on our consolidated financial statements or results of operations.' No FX contract is identified with a notional, fair value, or any anchor position at October 1, 2010, and no dated, class-attributed in-year FX position is disclosed, so neither ACTIVE_YE nor EXITED_YE can ground (R-D1, R-B5/R-B8). Seam: Note 2 (F-10) refers in the present tense to 'forward contracts and an interest rate swap agreement we purchased as cash-flow hedges' carried at fair value, and the statements of comprehensive income report aggregate 'Losses on cash flow hedges' of $1,444K in fiscal 2010; the filing attributes no portion of that aggregate to FX forwards, and the only hedge identified as outstanding at year-end is the interest rate swap. Flip condition: fx moves to ACTIVE_YE if the register prices the Note 2 policy reference plus the aggregate hedge OCI as evidencing FX forwards outstanding at the anchor date.",
-    "location": "Note 10 \u2014 Derivative Financial Instruments subsection, F-27; Item 7A \u2014 Foreign Currency Risk",
+    "evidence": "Item 7A (Foreign Currency Risk) and Note 10 (Derivative Financial Instruments) state only practice language - 'we sometimes enter into foreign exchange contracts in order to limit our exposure to fluctuating foreign currencies' (R-B8 stated-practice form) - and state 'The Company does not currently have exchange rate sensitive instruments that would have a material effect on our consolidated financial statements or results of operations.' No FX contract, notional, or fair-value table row appears anywhere in the whole read; the fair-value note's mention of 'forward contracts ... we purchased as cash-flow hedges' is valuation-methodology text carrying no amounts or positions (R-D3).",
+    "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk (Foreign Currency Risk); Note 10 - Derivative Financial Instruments, F-27",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "In connection with synthetic Lease 2 (Houston), the Company entered into a floating-to-fixed interest rate swap agreement with a U.S. bank fixing its lease payments; at October 1, 2010 (fiscal year-end) the notional amount of this hedge was $52.2 million; the Company receives floating payments tied to 1-month LIBOR in exchange for fixed-rate payments and determined the swap to be 'highly effective' as a cash flow hedge under U.S. GAAP. Note 2 confirms the interest rate swap agreement purchased as a cash flow hedge is carried at fair value. Swap outstanding at the anchor date grounds ir ACTIVE_YE; designated and effective with no dedesignation event disclosed, so the dedesignated flag is false (R-B6).",
-    "location": "Note 10 \u2014 Commitments and Contingencies, and Derivative Financial Instruments (Guarantees / synthetic lease passage), F-27; corroborated by Note 2 \u2014 Fair Value Measurements, F-10",
+    "evidence": "Note 10 (Guarantees): in connection with Lease 2 the Company entered into a floating-to-fixed interest rate swap agreement with a U.S. bank fixing its lease payments; 'At October 1, 2010 the notional amount of this hedge was $52.2 million'; the instrument pays fixed and receives floating tied to 1-month LIBOR and was determined 'highly effective' under U.S. GAAP; the swap is carried at fair value and the FY2010 statement of comprehensive income carries 'Losses on cash flow hedges' of $(1,444) thousand, corroborating a live hedge at the anchor (R-D2 v2). No termination, settlement or discontinuation stated.",
+    "location": "Note 10 - Commitments and Contingencies, and Derivative Financial Instruments (Guarantees), Notes to Consolidated Financial Statements, F-27; corroborated at Item 7A and the Consolidated Statements of Comprehensive Income",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2010,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

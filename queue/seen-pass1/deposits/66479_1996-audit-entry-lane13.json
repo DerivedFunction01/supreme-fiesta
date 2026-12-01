@@ -1,43 +1,45 @@
 [
  {
   "accession": "0000066479-97-000006",
-  "cik": 66479,
+  "cik": "66479",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, commodity underlying, or NPNS statement appears anywhere in the filing; the post-read stem sweep returns no commodity position language. The registrant is a membrane filtration manufacturer whose raw materials are described only as generally available from alternate sources.",
-    "location": "Whole filing (Notes A-Q and Items 1-2 read whole; post-read stem sweep)",
+    "evidence": "No commodity instrument is named or held anywhere in the whole read; futures and collar stems are zero file-wide and every forward hit resolves to the Note K foreign exchange contracts or carryforwards. Looked and absent.",
+    "location": "Whole filing (Notes A-Q and exhibits)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit-contingent payout position (no credit default swap, credit-linked note, or credit derivative) appears. Note F's discussion of counterparty nonperformance exposure on hedging instruments and the credit agreement's collateral provisions are counterparty/financing context only, never cr evidence.",
+    "evidence": "No credit derivative or credit-contingent payout appears anywhere (credit default stem zero). Note F is concentration-of-credit-risk prose covering cash, receivables and the hedging instruments' counterparties, which classes nothing under R-B15.",
     "location": "Note F - Concentration of Credit Risk; whole filing",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Only issuer/compensation forms: employee and director stock option plans, employees' stock purchase plan, and senior-management restricted stock awards (eq.issuer under R-B2), plus the 1988 shareholder Rights Plan (issuer-side). Available-for-sale equity securities (PerSeptive Biosystems shares) are outright investments. No warrants or convertible instruments are outstanding (stem sweep: 'warrant' hits are warranty boilerplate only; 'convertib-' zero), and no liability-classified freestanding own-share instrument exists.",
-    "location": "Note O - Stock Plans; Item 1 - Business (shareholder Rights Plan); Note E (PerSeptive shares)",
+    "evidence": "Issuer-side instruments only, recorded under eq.issuer: employee and director stock option plans, the employees' stock purchase plan, the senior management incentive plan, and the 1988 shareholder rights plan (Note O; Item 1). No equity swap, forward, purchased option or held warrant appears; all 41 warrant-stem hits in the packet are 'warranties' / 'representations and warranties' in the exhibit agreements, and no warrant instrument exists in the filing.",
+    "location": "Note O - Stock Plans; Item 1 (Rights Plan); exhibits (warranty prose)",
     "state": "INACTIVE"
    },
    "fx": {
+    "ccirs": "Currency swap entered January 1994 exchanging $80,000 (thousands) of U.S. dollar debt service obligations for a yen-denominated obligation of 8,760,000 yen (thousands) bearing interest at 4.49 percent, maturing 2004, open at December 31, 1996 (Note J).",
     "dedesignated": false,
-    "evidence": "At December 31, 1996 the Company has open forward exchange contracts to sell yen aggregating $13,422 and open forward option contracts to sell yen aggregating $27,025, with an unrealized gain of $1,700 at December 31, 1996, all maturing within 15 months (Note K). The Note J cross-currency swap (yen obligation outstanding to 2004) additionally grounds fx under R-B1.",
-    "location": "Note K - Foreign Exchange; Note J - Long-term Debt (currency swap)",
+    "evidence": "At December 31, 1996 the Company has open forward exchange contracts to sell yen aggregating $13,422 and open forward option contracts to sell yen aggregating $27,025, with an unrealized gain of $1,700, all maturing within 15 months (Note K); a realized gain of $2,687 on these contracts in 1996 is included in cost of sales, confirming in-year use. The currency swap open at the anchor (Note J) independently grounds the row. No designation or dedesignation language appears in the filing.",
+    "location": "Note K - Foreign Exchange; Note J - Long-term Debt",
     "state": "ACTIVE_YE"
    },
    "ir": {
+    "ccirs": "Currency swap entered January 1994 exchanging $80,000 (thousands) of U.S. dollar debt service obligations for a yen-denominated obligation of 8,760,000 yen (thousands) bearing interest at 4.49 percent, maturing 2004, open at December 31, 1996 (Note J).",
     "dedesignated": false,
-    "evidence": "Cross-currency interest rate swap entered January 1994 and open at December 31, 1996: the Company exchanged $80,000 of dollar debt service obligations for a yen-denominated obligation of 8,760,000 yen bearing interest at 4.49 percent; the swap matures in 2004. Note J states the effect of exchange rate fluctuations from 'the yen swap agreement open at December 31, 1996' is included in translation adjustments, and the long-term debt table carries an unrealized (gain)/loss on revaluation of yen-denominated debt of (3,727) at December 31, 1996. CCIRS outstanding grounds ACTIVE_YE in ir under R-B1; no express no-IR-swaps statement appears.",
-    "location": "Note J - Long-term Debt (currency swap passage); long-term debt table revaluation line",
+    "evidence": "The currency swap open at December 31, 1996 exchanges interest-bearing debt service obligations: in January 1994 the Company closed out the yen leg of its original swap and simultaneously exchanged $80,000 of dollar debt service obligations for a yen-denominated obligation of 8,760,000 yen (thousands) bearing interest at a rate of 4.49 percent, maturing in 2004, and the filing states the effect of the yen swap agreement open at December 31, 1996 is included in translation adjustments (the swapped yen debt is carried in long-term debt with an unrealized gain on revaluation of $3,727 at the anchor). A stated rate on the swapped leg is the filing describing an interest exchange, so the swap double-grounds ir with fx under R-B1 v3 (Genworth side of the boundary pair). No other interest rate contract appears; the DM leg of the original swap was closed out in March 1995, before the read year, and is not the grounding.",
+    "location": "Note J - Long-term Debt",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 1996,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

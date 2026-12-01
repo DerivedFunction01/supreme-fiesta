@@ -1,43 +1,43 @@
 [
  {
   "accession": "0000062709-24-000016",
-  "cik": 62709,
+  "cik": "62709",
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, commodity exposure programme or NPNS statement appears anywhere in the filing; the Company's businesses are insurance/reinsurance broking and consulting, and no commodity underlying is named in Item 7A or the notes.",
-    "location": "Whole filing (post-read stem sweep)",
+    "evidence": "No commodity derivative position is stated anywhere in the whole read. The only futures content is the regulatory frame: MMC Securities LLC's membership in the National Futures Association and futures licensing authorities for its broker-dealer activities \u2014 the registrant is never stated as a party to a futures or commodity contract (R-B11).",
+    "location": "Whole filing; Item 1 (Business), MMC Securities LLC description",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position (sweep: 'credit default' and ISDA absent). Credit content is counterparty context only: counterparty credit risk management over cash and fiduciary investments under a Board-approved policy, $139M of outstanding guarantees and letters of credit, and the legacy Sedgwick/River Thames and English & American guarantee arrangements in Note 16 \u2014 none is a cr position.",
-    "location": "Item 7A, Interest Rate Risk and Credit Risk; Note 16, Claims, Lawsuits and Other Contingencies (guarantees); Note 13, Debt (letters of credit)",
+    "evidence": "No credit derivative or credit-contingent payout instrument appears; the credit-default stem returns zero hits, and the filing's credit content is counterparty and investment-policy prose in Item 7A plus errors-and-omissions claim liabilities, neither of which classes cr (R-B15 not engaged).",
+    "location": "Whole filing; Item 7A (Interest Rate Risk and Credit Risk)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity derivative position held by the registrant: equity exposure is outright holdings (equity method investments of $266M, investments with readily determinable fair values of $16M) carried as investments, not contracts. Own-share forms are issuer/compensation only under R-B2 \u2014 employee stock options, RSUs and PSUs under the 2020 Plan and the employee stock purchase plans; the Board share repurchase authorization ($3.2B remaining) is an open-market programme with no ASR forward; no warrants or convertible instruments are outstanding (debt is plain senior notes and a mortgage; preferred stock authorized, none issued). Equity derivatives named in Note 8 belong to the pension plans' assets, not the registrant.",
-    "location": "Note 9, Stock Benefit Plans; Note 15, Common Stock; Item 7A, Equity Price Risk; Note 10, Long-Term Investments",
+    "evidence": "Own-share content is issuer-side only: stock options, RSUs and PSUs granted under the 2020 Incentive and Stock Award Plan (Note 9), recorded under eq.issuer per R-B2. The warrant stem's hits are 'developments warrant' prose in the contingencies note and 'rights/warrants' inside the pension plans' asset valuation methodology \u2014 plan assets, not registrant positions; no warrants are held on other firms' stock (R-D6 not engaged), no equity swap, forward, or ASR is stated, and the equity based derivatives in the filing belong to the U.K. pension plans' asset tables.",
+    "location": "Note 9 (Stock Benefit Plans); Note 8, Defined Benefit Plans Fair Value Disclosures; Note 16 (Claims, Lawsuits and Other Contingencies)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "The Company designated its EUR 1.1 billion senior note debt instruments (Euro notes) as a net investment hedge of its Euro denominated subsidiaries; the notes are outstanding at December 31, 2023, hedge effectiveness is re-assessed quarterly, the hedge was concluded highly effective for 2023, and the U.S. dollar value of the Euro notes increased by $54 million in 2023 from exchange rate changes, recorded in accumulated other comprehensive loss. The designated FX hedge position is in place at the fiscal year-end anchor (R-D1) and is classified by its underlying EUR/USD risk (R-B15). Item 7A's statement that the Company 'periodically use[s] forward contracts and options to limit foreign currency exchange rate exposure' is practice language with no position outstanding at year-end disclosed (no derivative balance in the Note 10 fair value table) and grounds nothing further (R-B5/R-B8).",
-    "location": "Note 11, Derivatives \u2014 Net Investment Hedge; MD&A, Derivatives - Net Investment Hedge",
+    "evidence": "Note 11 (Derivatives) and MD&A: the Company designated its \u20ac1.1 billion senior note debt instruments as a net investment hedge of its Euro denominated subsidiaries; the hedge was live through the anchor \u2014 effectiveness re-assessed quarterly, concluded highly effective, and the U.S. dollar value of the Euro notes increased by $54 million in 2023 on foreign exchange movements, recorded in accumulated other comprehensive loss for the year ended December 31, 2023. The hedging instrument is non-derivative debt, named here on the face of the evidence; the filing sites the arrangement in its Derivatives note and the designated position was held at year-end with a current-year AOCI effect (R-D1, R-D2 live-hedge limb). Separately, Item 7A's 'periodically use forward contracts and options' and the policy note's 'forward contracts periodically used by the Company' are stated-practice language with no position at the anchor stated anywhere (R-B8) and are not the grounding. No dedesignation or discontinuation is stated; the flag is false.",
+    "location": "Note 11 (Derivatives \u2014 Net Investment Hedge); Item 7 MD&A, Derivatives - Net Investment Hedge; Note 1, Derivative Instruments policy",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate contract at the registrant anywhere in the filing: Item 7A interest rate risk is confined to variable-rate investment income sensitivity on cash and fiduciary cash, and no swap, cap or collar is named for the Company (sweep: notional 0, collar 0). The only interest rate swaps in the filing sit inside the defined benefit plans' assets (Note 8: plan 'Net derivative liabilities' of $804M at Dec 31, 2023 include interest rate swaps, inflation swaps, total return swaps and equity derivatives of primarily the U.K. plans) \u2014 pension plan-asset derivatives, not registrant positions.",
-    "location": "Item 7A, Interest Rate Risk and Credit Risk; Note 8, Retirement Benefits (plan-asset fair value tables)",
+    "evidence": "The Company holds no interest rate derivative of its own: the fair value note's own recurring table (Note 10) carries no derivative asset or liability, and Note 11 (Derivatives) names only the net investment hedge. The interest rate swaps, inflation swaps and total return swaps in the filing sit inside the defined benefit pension plans' investment tables as net derivative liabilities of the plans ($(804) million at December 31, 2023), primarily U.K. plan assets \u2014 plan-asset content, not a registrant position (R-D5). Item 7A interest rate risk is investment-income sensitivity only.",
+    "location": "Note 10 (Fair Value Measurements); Note 11 (Derivatives); Note 8, Defined Benefit Plans Fair Value Disclosures; Item 7A",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2023,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
