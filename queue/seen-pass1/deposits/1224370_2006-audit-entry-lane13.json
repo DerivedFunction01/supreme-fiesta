@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (stem sweep counts: commodity 0, futures 0, collar 0). Fabless communications-semiconductor registrant; no commodity contract, futures position, or NPNS election stated anywhere in the business, MD&A, Item 7A, or Notes 1-15.",
-    "location": "Whole document read (primary 10-K, Items 1-15, financial statements and Notes 1-15, Schedule II) plus stem sweep",
+    "evidence": "No commodity position, futures contract or commodity swap appears anywhere in the filing; futures stem sweep returns zero hits and cap hits are capital/capacity senses only.",
+    "location": "Whole-document sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (stem sweep: 'credit default' 0). The only credit text is concentration-of-credit-risk prose over cash, marketable securities and trade receivables (Note 2) and the firm's own guarantees/indemnities to customers, directors and officers (Note 8; no liability recorded) \u2014 own-obligation indemnities, not credit-derivative positions of the firm.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk' and Note 8 'Guarantees'",
+    "evidence": "No credit derivative or credit-contingent payout appears in the filing; credit default stem sweep returns zero hits. The Note 2 concentrations passage is credit-risk exposure disclosure on cash, securities and receivables, not a credit position.",
+    "location": "Whole-document sweep; Note 2, Concentrations",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No entered equity contract and no held warrant or purchased own-share instrument appears anywhere on a whole read; every equity-linked item is an instrument the firm issued, so eq.issuer only and no class state. (1) Warrant issued to Conexant in the Distribution: 30,000,000 shares at $3.408, exercisable through June 27, 2013; Note 9 \u2014 'As of September 30, 2006, the entire warrant remains outstanding'; its $89 million fair value was recorded as a return of capital to Conexant (equity treatment; no liability classification stated anywhere), so it stays eq.issuer under R-B2. (2) Warrant issued to Jazz Semiconductor (1,036,806 shares at $2.5746) was exercised in full during fiscal 2005 \u2014 issuer-side and pre-year. (3) The $46.0 million 3.75% convertible senior notes due 2009: the conversion feature and the contingent fundamental-change additional-shares obligation \u2014 expressly named an 'embedded derivative' in Note 5, estimated fair value at September 30, 2006 'not significant' \u2014 are embedded features in the firm's own issued instrument and stay eq.issuer under the R-B7 carve-out; they ground no class state. (4) The preferred share purchase rights plan (Note 9) is issuer-side. Employee stock options, restricted stock and the ESPP (Note 10) are compensation grants; cash-flow proceeds from 'exercise of stock options and warrants' are exercises of issued instruments, not held positions. No dedesignation event stated.",
-    "location": "Note 9 'Capital Stock \u2014 Warrants'; Note 5 (convertible senior notes and embedded derivative); MD&A 'Conexant Warrant'; Note 10 'Stock-Based Compensation'",
+    "evidence": "The Conexant warrant (30,000,000 shares at $3.408, issued in the June 27, 2003 distribution, exercisable through June 27, 2013) had its $89M fair value recorded as a return of capital to Conexant, i.e. equity-classified, and Note 9 states the entire warrant remains outstanding at September 30, 2006 \u2014 an issuer instrument resting under eq.issuer (R-B2), with no liability-classified freestanding own-share instrument on the balance sheet. The Jazz warrant was exercised in fiscal 2005 (prior year, issuer-side). The convertible notes' fundamental-change conversion adjustment is an embedded feature in the company's own issued notes (Note 5; fair value not significant at the anchor) and stays eq.issuer under the R-B7 carve-out. No warrants or options on other firms' shares are held (R-D6).",
+    "location": "Note 9, Warrants; Note 5, Convertible Senior Notes; Consolidated Balance Sheets",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Stated-practice form with an express anchor-dated zero-outstanding and no in-year use stated: Item 7A \u2014 'from time to time, we may utilize foreign currency forward exchange contracts to hedge a portion of our exposure to fluctuations in foreign currency exchange rates... We do not enter into forward contracts for speculative or trading purposes. At September 30, 2006, we held no foreign currency forward exchange contracts.' Item 1A states the same practice ('From time to time we may enter into foreign currency forward exchange contracts to mitigate the risk of loss from currency exchange rate fluctuations... We have not entered into foreign currency forward exchange contracts for other purposes'). No contract entry, settlement, termination, or forward gain/loss is stated for fiscal 2006 anywhere in the filing (the 'foreign exchange gains and losses' in other income are transaction/remeasurement amounts, not contracts), so under R-B5/R-B8 this is INACTIVE, not EXITED. The AOCI balance at the anchor is foreign currency translation adjustments only (Note 2), never derivative evidence. No dedesignation event stated.",
-    "location": "Item 7A 'Foreign Exchange Risk'; Item 1A risk factor on foreign currency forward exchange contracts",
+    "evidence": "Item 7A states the majority of foreign exchange risks are not hedged and that 'from time to time, we may utilize foreign currency forward exchange contracts,' and that at September 30, 2006 the company held no foreign currency forward exchange contracts; the risk factors carry the same may-enter form. This is permission/practice language with no position at the anchor and no in-year contract use attested anywhere in the filing (R-B8), so INACTIVE rather than EXITED_YE.",
+    "location": "Item 7A, Foreign Exchange Risk; Item 1A risk factors",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar, treasury lock, or other rate contract appears anywhere (stem sweep counts: swap 0, notional 0, collar 0). Item 7A states the firm does not use derivative instruments for speculative or investment purposes and that its cash and marketable securities are not subject to significant interest rate risk; the only debt is the $46.0 million fixed-rate 3.75% convertible senior notes due 2009 (Note 5), which carry no rate contract. No dedesignation event stated.",
-    "location": "Item 7A 'Interest Rate Risk'; Note 5 (convertible senior notes); whole document read plus stem sweep",
+    "evidence": "No interest-rate swap, cap, floor or other rate contract appears anywhere in the filing (swap/notional/collar stem sweeps return zero hits). The only debt is the $46.0M 3.75% fixed-rate convertible senior notes, and Item 7A states results and cash flows are not subject to any significant interest rate risk relating to that debt. Accumulated other comprehensive loss consists solely of foreign currency translation adjustments, so no hedge AOCI or residue exists.",
+    "location": "Item 7A, Interest Rate Risk; Note 5; Consolidated Statements of Stockholders' Equity",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2006",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 3 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2006,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

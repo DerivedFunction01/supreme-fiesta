@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). Verint is an analytic-software registrant (communications interception, digital video, contact-center intelligence); its cost-of-sales and procurement text is materials/subcontractor prose for its own products, with no commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body + financial statements and Notes 1-17 carried in Item 15) plus stem sweep",
+    "evidence": "No commodity content of any kind in the whole read; futures and collar stems return zero hits.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit text is Note 2's concentration-of-credit-risk paragraph (cash investments and accounts receivable) and Note 16's bank guaranties aggregating $5,942,000 at January 31, 2003, obtained to secure the Company's own performance under customer contracts \u2014 own-obligation performance guaranties, not credit protection on a reference credit.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk' (p. F-8) and Note 16 'Guaranties' (p. F-25)",
+    "evidence": "No credit derivative or credit-contingent payout instrument anywhere. Note 2's Concentration of Credit Risk passage concerns cash investments and accounts receivable; the bank guaranties in Note 16 ($5,942,000 at January 31, 2003) are performance guaranties the Company obtained under customer contracts, not credit derivative positions (R-B15 not triggered).",
+    "location": "Note 2; Note 16 (Guaranties)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity contract entered by the firm and no warrant held: the packet's eight 'warrant' hits are wiretapping warrants (USA Patriot Act discussion, Item 1) and product warranties \u2014 no warrant instrument exists. Issuer specimen recorded under eq.issuer per R-B2/R-B7: the $2,200,000 non-interest-bearing convertible note issued by the Company to Lanex, LLC on February 1, 2002 as acquisition consideration (Note 7), convertible at the holder's election into the Company's common stock at $16.06 per share, maturing February 1, 2004 and outstanding at the anchor (balance sheet, 'Convertible note $2,200') \u2014 an embedded conversion feature in an own-issued instrument, not an eq position. The employee stock options in Note 11 are compensation-plan grants. No designation or dedesignation language anywhere.",
-    "location": "Whole document read plus stem sweep; issuer specimen at Note 7 'Business Combinations' (p. F-14) and Consolidated Balance Sheets (p. F-3)",
+    "evidence": "Issuer instruments only, resting under eq.issuer: employee stock options under the Stock Option Plan (Note 11 \u2014 compensation content) and the $2,200,000 convertible note the Company issued to Lanex, LLC (Note 7), whose conversion feature is embedded in an own-issued instrument and is not stated to be bifurcated (R-B2; R-B7 carve-out). No warrants or options held on other firms' shares (warrant stem hits are wiretap warrants and product warranties only); the 50% equity-method investee Verint Singapore names no derivative, so the investee boundary is not triggered.",
+    "location": "Note 7; Note 11; Note 13 (Transactions with an Affiliate)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-use at the anchor, stated twice. Item 7A: 'To date, the Company has not used any material foreign currency exchange contracts or other derivative instruments to reduce its exposure to the foreign currency exchange risks. In the future, the Company may use foreign currency exchange contracts and other derivative instruments to reduce its exposure to this risk.' Note 2 states the permission/practice form ('The Company may occasionally enter into foreign exchange forward contracts and options on foreign currencies... may also write offsetting options') and closes: 'As of January 31, 2001, 2002 and 2003, the Company had no outstanding foreign exchange contracts.' No contract entered, settled, or held in fiscal 2003 is stated anywhere; the $2,505,000 fiscal-2003 amount in Note 2 is net foreign currency transaction gains, not contract gains. Permission/practice language with no stated in-year use is INACTIVE under R-B5/R-B8, not EXITED_YE. Never designated, so no dedesignation event (R-B6).",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 41) and Note 2 'Functional Currency and Foreign Currency Transaction Gains and Losses' (p. F-9)",
+    "evidence": "Note 2 states the policy ('The Company may occasionally enter into foreign exchange forward contracts and options on foreign currencies') and closes it expressly: 'As of January 31, 2001, 2002 and 2003, the Company had no outstanding foreign exchange contracts.' Item 7A concurs: 'To date, the Company has not used any material foreign currency exchange contracts or other derivative instruments to reduce its exposure to the foreign currency exchange risks. In the future, the Company may use foreign currency exchange contracts and other derivative instruments' \u2014 permission/practice language with no position at the anchor and no in-year use attested anywhere, so INACTIVE under R-B8/R-B5, not EXITED. The $2,505,000 FY2003 foreign currency transaction gain is remeasurement/transaction gain, not a contract position.",
+    "location": "Item 7A; Note 2 (Functional Currency and Foreign Currency Transaction Gains and Losses)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet (sweep counts: swap 0, notional 0). The Company's debt is a plain $42 million bank loan at LIBOR plus 0.55% (Note 9, repaid February 28, 2003) and small secured bank debt \u2014 floating-rate borrowings, not rate contracts. Item 7A's express non-use sentence covers 'other derivative instruments' generally, and its interest-rate text is only a 100-basis-point sensitivity statement over short-term interest-bearing deposits. No rate contract entered, held, or terminated is stated anywhere.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A (p. 41) and Note 9 'Long-term bank loans' (p. F-17)",
+    "evidence": "No interest-rate derivative anywhere in the whole read (swap/notional stems zero). LIBOR appears only as the interest basis of the $42M bank loan at LIBOR plus 0.55% (Note 9), of OCS royalty interest (12-month LIBOR), and of the former Comverse Technology intercompany loan (three-month LIBOR, Note 13) \u2014 debt and royalty terms, not derivative positions. Stockholders' equity carries only a cumulative translation adjustment ($249K); no derivative AOCI or residue.",
+    "location": "Notes 9 and 13; Consolidated Balance Sheets",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2003",
-  "reader": "lane07",
-  "source": "seen-pass1 (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2003,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

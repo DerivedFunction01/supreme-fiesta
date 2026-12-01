@@ -5,39 +5,41 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Trust's only assets are Australian residential mortgage loans and its only contracts are the Currency Swaps (fx/ir); no commodity contract, futures position, or NPNS election is stated anywhere.",
-    "location": "Whole document read (primary 10-K, Items 1-14) plus stem sweep",
+    "evidence": "Whole read: no commodity instrument of any kind appears; the Trust's only business is collection and distribution of payments on residential mortgage loans, and the stem sweep returns no futures/collar/commodity content.",
+    "location": "Whole filing (Items 1, 7A, 8)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent protection contract appears anywhere (sweep: 'credit default' 0). Item 8's generic reference to amounts 'relating to any other credit enhancement facilities' among the Trust's possible expense items states no instrument, counterparty, or position; the mortgage loans' credit quality is asset prose, not a credit-derivative position of the Trust.",
-    "location": "Whole document read (primary 10-K, Items 1-14) plus stem sweep; nearest text is Item 8's expense enumeration",
+    "evidence": "No credit derivative or credit-contingent payout instrument is stated anywhere in the whole read; Item 8's generic reference to 'potentially certain payments relating to any other credit enhancement facilities' names no instrument and states no position, and mortgage-loan credit exposure is the collateral's own risk, not a derivative position.",
+    "location": "Whole filing (Item 8)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: warrant 0, option 0). The Class A Notes are floating rate mortgage-backed debt issued by the Trust with no conversion feature or warrant stated, so nothing records under eq.issuer either; the Trust has no equity interests and Item 5 confirms the Notes are its only securities.",
-    "location": "Whole document read (primary 10-K, Items 1-14) plus stem sweep",
+    "evidence": "The Trust's only issued instruments are the Class A Notes (debt); no warrants, options, forwards or other equity-linked contracts held or entered by the Trust appear anywhere in the whole read - all warrant/option stems are zero.",
+    "location": "Whole filing (Items 1, 5)",
     "state": "INACTIVE"
    },
    "fx": {
+    "ccirs": "A$ mortgage collections (interest and principal) exchanged for US$ interest and principal payments on the Class A floating rate notes",
     "dedesignated": false,
-    "evidence": "Currency Swaps outstanding at the June 30, 2003 anchor: Item 7A \u2014 interest and principal on the U.S. dollar Class A Notes are funded from Australian dollar housing-loan collections converted under the Swap Agreements: 'the Issuer Trustee is required to pay a portion of the collections to a certain swap counterparty (the \"Currency Swap Provider\"), who in turn pays (\"Swap Currency Exchange\"), at the direction of the Issuer Trustee, U.S. dollars to the Noteholders.' The swaps were entered at the notes' issuance (US Dollar Note Trust Deed dated March 13, 2003, inside FY2003) and operate on each Distribution Date through the anchor \u2014 the June 2003 distribution is reported in this filing (Item 6 / Exhibit 99.1) \u2014 with no termination, settlement, or expiry stated; the termination language is contingency risk text (provider failure or Trust default), not an event. The exchange is periodic over the notes' life and carries both payment streams in the two currencies (A$ interest and principal collections against the USD interest \u2014 the 'A$ Class A Interest Amount' and its 'corresponding US$ payment' \u2014 and principal due on the Notes), a cross-currency swap exchanging interest streams in two currencies, grounding ir as well under R-B1 v2; this row carries the fx.ccirs flag. No dedesignation event stated (no designation language in the filing).",
-    "location": "Primary 10-K, Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' \u2014 Currency Exchange Control Risk and Currency Exchange Rate Risk (pp. 2-3)",
+    "evidence": "Item 7A: pursuant to the Swap Agreements the Issuer Trustee pays a portion of the A$ collections to the Currency Swap Provider, who pays U.S. dollars to the Class A Noteholders (Swap Currency Exchange); the Currency Swap is in place at the June 30, 2003 anchor as the Trust's payment mechanism under the US Dollar Note Trust Deed dated March 13, 2003, with no termination stated - the Trust bears exchange-rate risk only on the provider-failure contingency.",
+    "location": "Item 7A (Currency Exchange Control Risk / Currency Exchange Rate Risk)",
     "state": "ACTIVE_YE"
    },
    "ir": {
+    "ccirs": "A$ mortgage collections (interest and principal) exchanged for US$ interest and principal payments on the Class A floating rate notes",
     "dedesignated": false,
-    "evidence": "The same Currency Swaps ground ir under R-B1 v2: what the Issuer Trustee pays over on each Distribution Date is the housing loans' interest and principal collections in Australian dollars, and what the Currency Swap Provider pays is the interest and principal due on the floating rate Class A Notes in U.S. dollars \u2014 the filing describes a periodic exchange of interest-bearing cash flows in two currencies over the life of the notes, not a one-off principal conversion at a forward rate. That is the description form R-B1 double-grounds (the FSA/ING side of the register's boundary line: an exchange of the two currencies' cash flows at regular interim periods), not the principal-only form of the Allstate/Travelers specimens. Named limit of the call: the filing states no rate for either leg and names the contracts 'Currency Swaps' only, so the ir grounding rests on the described periodic interest-stream exchange alone; this row carries the ir.ccirs flag. The swaps are outstanding at the June 30, 2003 anchor with no termination stated. No dedesignation event stated.",
-    "location": "Primary 10-K, Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' \u2014 Currency Exchange Control Risk and Currency Exchange Rate Risk (pp. 2-3)",
+    "evidence": "R-B1 CCIRS text rule applied: Item 7A describes the Currency Swap as an ongoing exchange of interest streams in two currencies, not a bare principal conversion - the Issuer Trustee pays a portion of the A$ mortgage collections (interest and principal) to the Currency Swap Provider, who in turn pays U.S. dollars funding interest and principal on the outstanding Class A Mortgage Backed Floating Rate Notes; the swap is the Trust's standing payment mechanism at the June 30, 2003 anchor with no termination stated, and no express no-interest-rate-swaps statement appears, so the swap double-grounds fx + ir.",
+    "location": "Item 7A (Currency Exchange Control Risk / Currency Exchange Rate Risk)",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2003",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 2 (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2003,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
