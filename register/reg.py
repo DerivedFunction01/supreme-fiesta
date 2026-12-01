@@ -508,6 +508,10 @@ def cmd_purge_claims(args):
     print(f"purged {removed} claims")
 
 
+def _lane_digits(s):
+    return "".join(ch for ch in str(s) if ch.isdigit()).lstrip("0") or "0"
+
+
 def cmd_commission_list(args):
     """Emit the commissionable packet keys, in claim order: a key
     with no register rows (a registered key is a completion or a
@@ -516,11 +520,60 @@ def cmd_commission_list(args):
     key. The same assertion intake runs, executed here so a
     commission drawn from this list cannot name a duplicate read;
     a face with no parseable accession is not certified clean and
-    its key is not emitted."""
+    its key is not emitted.
+
+    With --claimed --lane L: the claimed-stock form — keys claimed
+    by lane L (lane strings compare by their digits), not fully
+    decided, whose packet face accession is decided under no
+    OTHER key, in claim order (oldest claim first). A lane may be
+    commissioned from its claimed stock only out of this list."""
     limit = None
     if "--limit" in args:
         limit = int(args[args.index("--limit") + 1])
     con = connect(read_only=True)
+    if "--claimed" in args:
+        lane = args[args.index("--lane") + 1]
+        want = _lane_digits(lane)
+        rows = [(c, f, at) for c, f, ln, at in con.execute(
+            "SELECT cik, fiscal_year, lane, claimed_at FROM claims").fetchall()
+            if _lane_digits(ln) == want]
+        decided_keys = set()
+        for cik, fy in {(c, f) for c, f, _ in rows}:
+            states = dict(con.execute(
+                "SELECT risk_class, state FROM current_state "
+                "WHERE cik = ? AND fiscal_year = ?", [cik, fy]).fetchall())
+            if len(states) == len(CLASSES) and all(
+                    s in DECIDED for s in states.values()):
+                decided_keys.add((cik, fy))
+        decided_acc = {a.replace("-", "") for a in (r[0] for r in con.execute(
+            "SELECT DISTINCT accession FROM entries").fetchall()) if a}
+        acc_owner = {}
+        for a, c, f in con.execute(
+                "SELECT accession, cik, fiscal_year FROM entries "
+                "WHERE accession IS NOT NULL AND accession != ''").fetchall():
+            acc_owner.setdefault(a.replace("-", ""), set()).add((c, f))
+        con.close()
+        out = []
+        for cik, fy, at in rows:
+            if (cik, fy) in decided_keys:
+                continue
+            if not os.path.isdir(os.path.join(PACKETS_DIR, f"{cik}_{fy}")):
+                continue
+            acc = packet_accession(cik, fy)
+            if not acc:
+                continue
+            if acc_owner.get(acc, set()) - {(cik, fy)}:
+                continue
+            out.append((at is not None, at, fy, int(cik), f"{cik}_{fy}"))
+        out.sort()
+        keys = [k for *_, k in out]
+        if limit is not None:
+            keys = keys[:limit]
+        for k in keys:
+            print(k)
+        print(f"# {len(keys)} commissionable claimed keys for lane {lane}",
+              file=sys.stderr)
+        return
     registered = {(r[0], r[1]) for r in con.execute(
         "SELECT DISTINCT cik, fiscal_year FROM current_state").fetchall()}
     claimed = {(r[0], r[1]) for r in con.execute(
