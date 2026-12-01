@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001193125-12-125930",
+  "cik": "1161364",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). Programming, fuel and electricity costs are physical procurement / operating-expense prose only, with no commodity contract, futures position, or NPNS election stated anywhere. Note 4's fair-value inventory is confined to interest rate exchange agreements.",
+    "location": "Whole document read (10-K body + Notes 1-12) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is counterparty exposure prose in Item 7A \u2014 'Under the terms of the interest rate swaps, we are exposed to credit risk in the event of nonperformance by our counterparties' \u2014 which is counterparty risk of the ir contracts, not a credit-derivative position of the firm; all other 'credit' hits are credit facility / credit rating / letters of credit senses (Note 12 letters of credit secure the firm's own insurance and franchise performance, not an R-B15 payout).",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A counterparty-risk sentence and Note 12 'Letters of Credit'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read for any eq contract: no equity swap, own-share forward, purchased option, or held warrant appears anywhere (sweep: 'warrant' occurs once, in the phrase 'if warranted'; 'convertib' 0). Issuer-side scope recorded here with state INACTIVE: the registrant is a limited liability company whose equity is wholly held by MCC (Item 5: no public trading market); the share-based compensation in Note 11 (employee stock options, restricted stock units and the employee stock purchase plan) consists of awards over MCC's Class A common stock under MCC's 2003 Incentive Plan \u2014 parent-plan compensation content, not an equity-derivative position of the registrant \u2014 and the $150 million 12% preferred members' interest issued to Mediacom LLC (Note 7) is an issued preferred equity investment. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; issuer-side content at Note 7 'Preferred Members' Interest' and Note 11 'Share-Based Compensation'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'foreign currency' in the entire packet; all six 'currenc' sweep hits are the false friends 'occurrence' and 'incurrence'. The registrant is a domestic U.S. cable operator with U.S.-dollar operations throughout; no FX contract, currency swap, or translation adjustment appears, and the filing carries no accumulated other comprehensive income at all (sweep: 'other comprehensive' 0, 'accumulated other' 0). Note 4's fair-value inventory is confined to interest rate exchange agreements.",
+    "location": "Whole document read (10-K body + Notes 1-12) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2011 anchor: aggregate notional $1.7 billion (MD&A), comprising current swaps fixing the variable portion of $700 million of credit facility borrowings at a weighted average fixed rate of 3.3% (expiring $600 million in 2012 and $100 million in 2014) and $1.0 billion of forward-starting swaps at a weighted average fixed rate of about 3.1% (commencing $700 million in 2012 and $300 million in 2014) (Item 7A; Note 6). Carried at fair value at the anchor: net liability $63,273 thousand (Level 2, Note 4), split as a $20,036 thousand current liability (Note 5) and a $43.2 million long-term liability (Note 6); a net mark-to-market loss on derivatives of $17.9 million ran through 2011 earnings. The swaps were never designated as hedges \u2014 Note 2: 'We have no derivative financial instruments designated as hedges' \u2014 so there is no designated relationship and no dedesignation event; 'not designated' never counts under R-B6. The filing is the combined report of Mediacom Broadband LLC and its wholly-owned co-issuer Mediacom Broadband Corporation (no operations of its own, Note 1); 'we' throughout is the LLC and its subsidiaries, so the swap book is the registrant group's own (R-B13).",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; MD&A 'Loss on Derivatives, Net' and 'Interest Rate Exchange Agreements'; Note 2 'Accounting for Derivative Instruments', Note 4 'Fair Value', Note 6 'Debt \u2014 Interest Rate Exchange Agreements'",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply packet (draw5-t12), claimed via reg.py claim for lane 07 before the read; document designates FY2011, matching the packet key year \u2014 no gap",
+  "supersede": true
+ }
+]
