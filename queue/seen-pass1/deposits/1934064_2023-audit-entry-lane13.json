@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001558370-24-004017",
+  "cik": 1934064,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures/swaps programme, or NPNS statement anywhere; raw-material cost exposure appears only as inflation prose in Item 7A. No position and no election \u2014 INACTIVE.",
+    "location": "Item 7A (Effects of Inflation); whole filing",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout position: 'credit default' 0, ISDA 0, netting 0 hits. Credit content is counterparty/financing context only \u2014 a $0.7M letter of credit collateralizing an office lease (restricted cash), an investor lease guarantee replaced by that LC, and customer credit-loss allowances \u2014 none is cr evidence.",
+    "location": "Note 2; Note 5 leases; whole filing (stem sweep)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Two liability-classified freestanding own-share instruments outstanding at the Dec 31, 2023 anchor: (1) the Convertible Notes Warrants \u2014 1,914,907 warrants issued Dec 2022 with the Senior/Subordinated Convertible Notes, expressly 'classified as a derivative liability' because settlement adjustments fail the fixed-for-fixed test, fair value $96K at YE2023 ($9K senior + $87K subordinated), remeasured through earnings; (2) the Earn-Out Shares arrangement \u2014 up to 3,000,000 shares in three VWAP tranches ($12.50/$15.00/$17.50), liability classification required under ASC 815-40 because the settlement provision violates the indexation guidance, fair value $620K at YE2023, remeasured through earnings. Both ground eq under the R-B2 exception for liability-classified freestanding own-share instruments. Contrast (eq.issuer, not positions): the SPAC Public/Private/Additional Private Warrants and the 2023 Transaction Warrants are equity-classified under the ASC 815-10-15-74(a) scope exception (Note 9); the Convertible Notes themselves and the Series A Preferred Stock are the firm's own issued instruments whose embedded conversion/redemption features are issuer-side under R-B7 (notes carried whole at fair value under the ASC 815-15-25 election). The 2020/2021 Series B preferred warrants were liability-classified but were all exercised immediately prior to the December 2022 Merger Transaction \u2014 none outstanding at YE2022 and no FY2023 exit, so no EXITED_YE leg under the R-D1 anchor.",
+    "location": "Note 9 \u2014 Common Stock Warrants (Warrants Classified as Liabilities); Note 12 \u2014 Earn-Out Shares; Consolidated Balance Sheets ('Earnout and warrant liability' $716K at Dec 31, 2023)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No FX contract, forward, or currency hedge disclosed; 'foreign currency' stem returns zero hits. European direct sales run unhedged; Item 7A names interest rate risk as the only market risk. No anchor position exists (R-B5/R-B8 not engaged \u2014 there is not even permission language for FX).",
+    "location": "Item 7A; whole filing (stem sweep)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate derivative contract anywhere in the filing: stem sweep swap hits are all device-splint 'swapping', notional 0, collar 0, no cap. Item 7A rate risk is exposure on the firm's own variable-rate Subordinated Convertible Notes (8.5% plus 9% PIK) \u2014 own debt, not a position. The 'additional interest rate upon certain events' feature is an embedded feature of the firm's own issued Convertible Notes, carried inside the fair-value-option hybrid \u2014 issuer-side under R-B7, not a held ir position.",
+    "location": "Item 7A; Note 8 \u2014 Debt (Convertible Notes embedded features)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2023,
+  "reader": "lane12",
+  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]

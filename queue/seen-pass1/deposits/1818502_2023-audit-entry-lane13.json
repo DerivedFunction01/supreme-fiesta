@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001818502-24-000005",
+  "cik": 1818502,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, commodity underlying or NPNS statement anywhere in the filing; the business is consumer credit only. No cp position at the anchor and none in-year.",
+    "location": "Whole filing (post-read stem sweep)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "On April 15, 2022, OppFi-LLC (consolidated subsidiary; positions flow up under R-B13) entered into a total return swap transaction with Midtown Madison Management LLC 'providing credit protection related to a reference pool of consumer receivables financed by Midtown Madison Management LLC' - written credit protection whose payout turns on the credit performance of the reference pool, so the underlying risk is credit under R-B15 (the filing's own stated purpose is credit protection, the Lincoln/JPM form, not counterparty context). The arrangement stands at the anchor: Gray Rock SPV LLC is a consolidated VIE, its related revolving line of credit was drawn $48,442 thousand at Dec 31, 2023 and matures April 2025, the swap confirmation is carried as Exhibit 10.57, and no termination or expiry of the swap is disclosed anywhere in the filing. The swap is not designated as a hedge, so no dedesignation event (R-B6).",
+    "location": "Note 2 (Significant Accounting Policies - Gray Rock SPV LLC arrangements); Exhibit 10.57 (Form of Total Return Swap Confirmation)",
+    "state": "ACTIVE_YE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Liability-classified freestanding own-share warrants outstanding at Dec 31, 2023: 11,887,500 Public Warrants ($11.50 strike, NYSE-listed) and 3,451,937 Private Placement Warrants ($11.50 and $15.00 tranches, including Underwriter Warrants). Note 2 states the warrants 'do not meet the criteria for equity treatment' due to the Warrant Agreement tender/exchange-offer provisions and 'must be recorded as a liability'; warrant liabilities of $6,864 thousand are carried on the year-end balance sheet and remeasured at fair value through earnings ($4,976 thousand loss in FY2023). Liability classification fires the R-B2 exception, so the warrants ground eq as positions rather than resting as eq.issuer forms. The 25,500,000 Earnout Units are equity-classified (noncontrolling interest) and remain eq.issuer only.",
+    "location": "Note 9 (Warrants); Note 2 (Warrants policy); Note 13 (Fair Value Measurements); Consolidated Balance Sheets (Warrant liabilities)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign currency contract, exposure or non-USD operation disclosed; the registrant is a U.S. consumer installment lender operating solely in USD. No FX position at the anchor and none in-year.",
+    "location": "Whole filing (post-read stem sweep)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate swap, cap, collar or other rate contract anywhere in the filing (swap hits are only the credit-underlying total return swap and its exhibit title; notional/collar/hedg- all zero). Borrowings are unhedged floating-rate facilities (SOFR/LIBOR plus spread revolvers and a LIBOR plus 10.00% term loan) with no hedging programme disclosed; no position at the Dec 31, 2023 anchor and none entered or exited in FY2023.",
+    "location": "Note 8 (Borrowings); Item 7A not provided (smaller reporting company); whole-filing stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2023,
+  "reader": "lane12",
+  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000357019-97-000012",
+  "cik": 357019,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, commodity underlying, forward purchase/sale of a commodity, or NPNS statement anywhere in the filing. The cogeneration facility interest is an asset investment carried in other investments, not a commodity derivative. Sweep: no commodity stem hits beyond equipment/asset prose.",
+    "location": "Whole read of EX-13 financial statements and notes; post-read stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout position (no credit default swaps; 'credit default' and ISDA stems zero). The $148.2 million of residual-value and performance guarantees are issued guarantee commitments in the normal course of the leasing business, and the credit-policy/collateral language is counterparty context only - neither is a held cr position.",
+    "location": "EX-13 Notes, Commitments, Contingencies and Concentrations of Credit Risk (Annual Report pp.42-43)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "The Company receives stock warrants of investee companies as consideration for certain investments and holds them as available-for-sale securities carried at fair value (fair value estimated from the market price of the underlying security); the SFAS 115 effect as of December 31, 1996 increased stockholder's equity by $5.6 million for the unrealized holding gain on these securities, and the YE1996 balance sheet carries 'Unrealized gain on equity securities' of $5,574K with equity securities of $9,171K in other investments; 1996 other income includes $3.0 million of realized gains on stock acquired with warrants. Held third-party warrants are an equity derivative position - not own-share or issuer forms (the Company's own convertible preferred stock, held entirely by the parent, is eq.issuer under R-B2 and is not the grounding). Flip condition: the filing does not split the warrant leg from exercised stock inside the year-end AFS balance; if the register requires instrument-level quantification of the warrants alone at the anchor date, eq falls to INACTIVE.",
+    "location": "EX-13 Notes, Significant Accounting Policies - Equity Securities (Annual Report p.35); Consolidated Balance Sheets (p.32); MD&A Results of Operations (p.28)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "The Company has entered into currency swap agreements exchanging U.S. borrowings of $31.2 million for liabilities of $42.3 million Canadian dollars, termination dates 2001-2003, hedging the dollar cash inflow from foreign denominated investments. The swaps exchange interest-bearing borrowings in two currencies - cross-currency swap form outstanding at YE1996 - grounding fx under R-B1 (the same instruments also carry an ir leg under R-B1; ir is independently grounded by the plain interest rate swaps). No express no-IR-swaps statement exists. Flip condition: if the register prices these as non-CCIRS principal-only FX hedges of net investments, fx falls to INACTIVE - no other FX contract exists in the filing (foreign currency translation adjustment is not a position).",
+    "location": "EX-13 Notes, Foreign Operations (Annual Report p.42); Fair Value of Financial Instruments note (p.44)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap agreements are used to modify the interest characteristics of outstanding debt (fixed-to-floating or floating-to-fixed, LIBOR-based, no principal exchange); total notional principal of all interest rate swaps at December 31, 1996 was $251.8 million with termination dates 1997-2006; swap differentials raised 1996 interest expense by $0.8 million; the fair-value table carries interest rate and currency swaps at YE1996 (carrying amount (240), fair value 5,420). Outstanding at the anchor date grounds ACTIVE_YE.",
+    "location": "EX-13 Notes, Debt and Capital Lease Financing - Senior Term Notes (Annual Report p.39); MD&A Liquidity and Capital Resources (p.29); Fair Value of Financial Instruments note (p.44)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 1996,
+  "reader": "lane12",
+  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
