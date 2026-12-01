@@ -885,3 +885,50 @@ owner item.
   (store/filings/1160497-fy2003/, 506,755 B
   sha-verified), flagged. Mention re-fire
   T001658Z and templates3 T231706Z running.
+
+## Checkpoint 23 — 2026-11-30 ~20:45 EST
+
+- Batch 2 pass: third fire T012120Z (cured
+  staging, in-run verified) wedge-reaped at
+  01:37:06Z while advancing — heartbeat
+  01:30:37Z, 500/60,187 scored, decided
+  total 16,342, spent $0.7679; verdict rests
+  on cpu_delta 0.0, the T223743Z signature.
+  Second scoring-stage wedge: adjudication
+  owed at lane 13 + coordinator (per-call
+  bound in the client leg; the detector's
+  CPU test against a bridge-bound driver).
+  No fourth fire until it lands. Seed
+  refreshed to the collected 16,342-line
+  results (sha256 7efa4740). Batch 3's fire
+  still gates on the genuine terminal.
+- Draws 3-4 tranche 1 (coral placement):
+  derivative-capture-draw34-c1 complete
+  exit 0; 46/60 captured, landed
+  store/captures/draw34-c1/. Failures:
+  match-no-filing x7 (accession-first cure
+  from landed hits owed at this seat; gates
+  tranche 2's cr|pre-2001 leg),
+  required_missing x5 (pins owed at lane
+  13), bundle-fetch x1, exhibit-leg x1.
+- Routing landings: 879933 FY2005 EX-99.1
+  (store/filings/879933-fy2005/, 2,579,910 B
+  sha-verified); 895921 FY2001 10-K/A
+  resolved by match (accession
+  0000895921-02-000017, filed 2002-06-05)
+  primary landed store/filings/895921-fy2001/.
+- Carnival pair + 1393359 closed at both
+  seats (packets re-issued lane 13 ad96bf1b).
+- Pin re-drives in flight: 354707p on
+  d10k.htm (EX-99.4 enumeration rides);
+  65350p on form10k_2008.htm (data/20947
+  lead-filer directory named as the
+  unaddressability's cause; ex13_1/ex13_2
+  ride). 821189: match took the Feb 4 8-K,
+  not the Feb 24 delegation target —
+  submissions scan in flight to enumerate
+  the Feb 2004 candidates for lane 13's
+  naming, then accession-direct capture.
+- Mention T001658Z and templates3v
+  T010630Z (targeted variant on run 1's
+  true basis) still running at this stamp.
