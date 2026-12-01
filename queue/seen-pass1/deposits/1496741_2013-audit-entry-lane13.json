@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001161697-13-000555",
+  "cik": "1496741",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (sweep counts: commodity 0, futures 0, deriv 0). Big Clix Corp. is a development-stage shell with no operations, no revenues and $774 of total assets at the June 30, 2012 anchor; there is no commodity contract, futures position, or NPNS election stated anywhere. Item 7A is 'Not applicable to a smaller reporting Company.'",
+    "location": "Whole document read (10-K/A body Items 1-9B, Item 15, and financial statements with Notes 1-10) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent protection contract appears anywhere (sweep: 'credit default' 0, deriv 0). The only credit-adjacent text is Note 8's FDIC deposit-insurance concentration note on the firm's own cash balances \u2014 the firm's own deposit exposure, not a credit-derivative position; all other 'credit' hits are tax loss/credit carryforward senses in the accounting-policy boilerplate.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 8 'Concentrations of Risks' (p. F-10)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, closed by the filing's own express statement: Item 5 \u2014 'There are no outstanding options or warrants to purchase, or securities convertible into, shares of our common stock,' and 'We do not have any equity compensation plans'; the Item 12 equity-compensation table is zero in every cell. No held warrants (R-D6), no entered own-share forward (R-B10), no equity swap or purchased option anywhere (sweep: swap 0, deriv 0). The January 10, 2012 13:1 forward stock split is a stock split, not a forward contract. The only 'convertib' hits are the title of ASU 2009-15 in the recent-pronouncements boilerplate (MD&A and Note 7) \u2014 no convertible instrument of the firm exists, so no eq.issuer scope arises. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; deciding text at Item 5 'Market for Registrant's Common Equity' (p. 9) and Item 12 equity compensation plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or exposure appears anywhere (sweep: deriv 0, hedg 0, swap 0, notional 0). The firm is a pre-revenue US development-stage shell; every 'forward' hit is forward-looking-statements boilerplate, the 13:1 forward stock split, or tax loss carryforwards. Item 7A is 'Not applicable to a smaller reporting Company.'",
+    "location": "Whole document read (10-K/A body Items 1-9B, Item 15, and financial statements with Notes 1-10) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or rate contract appears anywhere (sweep: swap 0, deriv 0, hedg 0, notional 0). The firm's only borrowing is a plain $2,500 promissory note from an individual investor bearing 5% interest, payable on request (Note 9; balance sheet at June 30, 2012), with interest expense of none reported in any period \u2014 a plain borrowing, not a derivative position. Item 7A is 'Not applicable to a smaller reporting Company.' No designation or dedesignation language exists in the filing.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Note Payables' (p. F-11) and the June 30, 2012 balance sheet (p. F-2)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2012",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw5-t01), claimed via reg.py claim for lane 07 before the read. RE-KEY: the packet key is FY2013, but the packet's document is Big Clix Corp.'s Form 10-K/A Amendment No. 1 for the fiscal year ended June 30, 2012 (cover designation FY2012; accession 0001161697-13-000555); deposited under the document's designation year 2012 per the designation-year instruction, with FY2013 named here as the gap. Guard: PACKET.md's part-shell guard block fired on the primary and was overridden at issuance on content verification (Item 7A and Item 8 markers and statements substance present); the read confirms Item 7A and the full financial statements (pp. F-1 to F-11, Notes 1-10) are present and were read entire \u2014 coverage priced whole on the document as read, the over-block discrepancy recorded here on the source face.",
+  "supersede": true
+ }
+]

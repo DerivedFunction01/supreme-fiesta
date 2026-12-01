@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001144204-14-019425",
+  "cik": "1487522",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'crypto' or 'bitcoin' in the entire packet (sweep counts: commodity 0, futures 0, crypto 0). The registrant is a development-stage neuroscience software company (GlassesOff app) with no physical procurement, no energy or agricultural exposure, and no commodity contract, futures position, or NPNS election stated anywhere; the Consolidated Balance Sheets carry no derivative asset or liability of any class.",
+    "location": "Whole document read (10-K body + Item 8 financial statements and Notes 1-11) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit text is deposit counterparty-risk prose \u2014 Note 2(p): financial instruments subjecting the company to concentrations of credit risk 'consist principally of cash and cash equivalents' held at major banks \u2014 which is deposit risk, not a credit-derivative position of the firm; all other 'credit' hits are restricted-cash credit-card and credit-risk-concentration senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2(p) 'Concentrations of credit risk' (F-15)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract held or entered: no equity swap, forward, or purchased option appears anywhere on a whole read (sweep: 'total return' 0, 'forward contract' 0), and the Consolidated Balance Sheets and the Note 2(q) fair-value table carry no derivative asset or liability. Issuer-side content only, recorded under eq.issuer: warrants issued by the firm and outstanding at the anchor \u2014 10,013,504 warrants at December 31, 2013 (Note 8(h): 7,603,795 assumed Ucansi warrants outstanding at January 1, 2013, plus 2,490,000 five-year warrants at a $1.25 exercise price issued with the July 30, 2013 private-placement units (Note 8(b)), less 80,291 cashless-exercised in-year). The filing carries no warrant or derivative liability on the balance sheet at either anchor and the proceeds were recorded in equity (additional paid-in capital), so the issued warrants are equity-classified on the filing's own face and stay under eq.issuer per R-B2 v2/v3 \u2014 they do not ground the eq row. The Series A preferred conversion feature is likewise issuer-side under the R-B7 carve-out; all preferred converted to common on July 30, 2013 and none was outstanding at the anchor. Employee and nonemployee stock options (Notes 8(d)-(g)) are compensation-plan grants, not eq positions. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Issued warrants outstanding at Dec 31, 2013: 10,013,504 (weighted-average exercise price $1.00, weighted-average life 4.04 years) \u2014 7,603,795 assumed Ucansi warrants plus 2,490,000 five-year $1.25 warrants issued in the July 30, 2013 private placement; equity-classified on the filing's face (no warrant liability carried; proceeds in APIC). Series A preferred conversion feature: all 11,794,568 preferred shares converted to common July 30, 2013; none outstanding at the anchor."
+    },
+    "location": "Note 8(b) private placement (F-21) and Note 8(h) 'Warrants' (F-26); Consolidated Balance Sheets (F-4) and Note 2(q) fair-value table (F-15/F-16)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use stated twice on a whole read: MD&A 'Effects of Inflation and Currency Fluctuations' \u2014 'We do not purchase forward currency contracts for either hedging or speculative purposes'; and Note 2(p) / MD&A Critical Accounting Policies \u2014 'The Company has no off-balance-sheet concentration of credit risk such as foreign exchange contracts or any other hedging arrangements.' The firm has real NIS exposure (Israeli subsidiary expenses; Note 10 exchange-rate differences of $(33) in 2013) but holds no FX contract of any kind: sweep counts swap 0, 'forward contract' 0, notional 0, and no cross-currency swap is named or described, so R-B1 never engages. No designation or dedesignation language anywhere.",
+    "location": "MD&A 'Effects of Inflation and Currency Fluctuations' (p. 28) and Note 2(p) 'Concentrations of credit risk' (F-15)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, reinforced by an express general non-use statement (Note 2(p): no 'foreign exchange contracts or any other hedging arrangements'). The firm carries no debt at either anchor \u2014 the Consolidated Balance Sheets show only trade payables, related-party payables and accrued expenses, and cash paid for interest was $0 in every period \u2014 and no interest rate swap, cap, floor or other rate contract is named or described anywhere (sweep: swap 0, notional 0). The only 'interest rate' text is the risk-free interest rate input to the Black-Scholes option-pricing assumptions (Note 2(l)), a compensation-valuation input, not a position. No designation or dedesignation language anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2(l) stock-compensation assumptions (F-14) and Note 2(p) (F-15)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1487522_2013 (draw5-t07, draws 3-4 supply), claimed via reg.py claim for lane 07 before the read; packet is primary-only (no EX-13 designated in Item 15; financial statements carried inside the primary at F-1 to F-28) and guard-clean per PACKET.md, confirmed on the read with no discrepancy; cover designation 'For the fiscal year ended December 31, 2013' matches the packet key \u2014 no re-key, no gap",
+  "supersede": true
+ }
+]

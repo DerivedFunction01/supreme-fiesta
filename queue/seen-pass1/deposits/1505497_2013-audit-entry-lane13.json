@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001144204-14-022141",
+  "cik": "1505497",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'normal purchase' or 'NPNS' in the entire document (stem sweep counts: commodity 0, futures 0). The only product content is physical finished-goods skincare inventory (Stem Pearls) sold for $1,680 of FY2013 revenue; no commodity contract, futures position, or NPNS election is stated anywhere. Item 7A is 'Not applicable.'",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-11) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' hits are non-derivative senses: credit card payable ($6,000, Note 6), the Note 3 funding-concentration disclosure (70% of notes payable face value sourced from the single Bermuda Lender), and credit-risk language in the fair-value policy. No credit-contingent payout instrument is held or written.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 3 'Concentrations and Credit Risk' and Note 6",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract of any kind: no equity swap, forward, or purchased option, and no warrant or option held on another firm's shares (sweep: 'swap' 0, 'forward contract' 0). Every own-share instrument in the filing is one the firm ISSUED and equity-classifies (all carried in additional paid-in capital within stockholders' deficiency; no derivative or warrant liability appears anywhere on the balance sheet), so the whole complex stands under eq.issuer per R-B2: 4,795,890 issued warrants outstanding at December 31, 2013 (4,095,890 exercisable), including lender warrants issued as debt discount, consultant warrants, unit-offering warrants, and the SCTC warrant issued to Regenerative Sciences for the disc/spine license (Note 5); the November 2013 Warrant Exercise and Reload Program repriced outstanding issued warrants to $0.30 (1,686,029 exercised in-year; $214,912 modification charge recorded in equity; reload warrants at $0.75 issued) \u2014 a modification of issuer instruments, not an entered position. The $281,000 of convertible notes issued August-December 2013 (Note 7) carry embedded conversion options the Company evaluated and determined were NOT bifurcated under ASC 815 \u2014 non-usage under R-B7, and an own-issued convertible's conversion feature stays eq.issuer under the R-B7 carve-out in any case. Employee/director options under the 2010 Equity Participation Plan (5,043,000 outstanding) are compensation grants, not eq positions. Non-class completeness note: two Other Note holders hold royalty rights of 0.5%-4.0% of Cosmetic Revenues (Note 7) \u2014 a revenue-underlying embedded feature, non-class under R-B7, not bifurcated, and no Cosmetic Revenues have been earned. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Issued warrants 4,795,890 outstanding at Dec 31, 2013 (exercise prices $0.50-$4.00 plus 700,000 variable-price SCTC performance tranches), all equity-classified in APIC; convertible notes $281,000 issued Aug-Dec 2013, conversion options not bifurcated per ASC 815 (Note 7); Warrant Exercise and Reload Program Nov-Dec 2013 repriced issued warrants to $0.30 with $214,912 equity modification charge"
+    },
+    "location": "Note 10 'Stockholders' Deficiency' (Stock Warrants / Stock Options), Note 7 'Notes Payable' (Convertible Notes), Note 5 (SCTC Warrant), Item 5 warrant table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, swap, option, or any currency contract appears anywhere (sweep: 'currency contract' 0, 'cross-currenc' 0, 'swap' 0). The only foreign elements are organisational \u2014 the Cayman Islands subsidiary (Stem Cell Cayman Ltd.) and the Bermuda Lender \u2014 and all borrowings are U.S. dollar denominated; no FX exposure is hedged or stated as a position. Item 7A (market risk) is 'Not applicable.'",
+    "location": "Whole document read plus stem sweep; organisational foreign text at Note 1 and Note 7 (Bermuda Lender)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or any rate derivative appears anywhere (sweep: 'swap' 0, 'notional' 0). The firm's debt is plain fixed-rate paper: notes payable bearing 8%-20% fixed rates, the $4,000,000 zero-coupon Bermuda Lender note due July 31, 2014, and $281,000 of convertible notes (Note 7); interest-rate content is confined to interest expense and debt-discount amortisation. Item 7A (market risk) is 'Not applicable.' No designation or dedesignation language exists.",
+    "location": "Whole document read plus stem sweep; debt terms at Note 7 'Notes Payable'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 draw6-t06 packet (primary only, 10-K v372899_10k.htm), claimed via reg.py claim for lane 07 before the read. Guard discrepancy on the packet face: the PACKET.md part-shell guard block fired on the primary and was overridden at issuance on content verification (Item 7A and Item 8 markers and statements substance present on the tag-stripped text) \u2014 issued over the block, NOT guard-clean; coverage priced whole on the document as read, which carries Items 1-15, the full financial statements and Notes 1-11 entire. Document designation year FY ended December 31, 2013 matches the packet key; no re-key.",
+  "supersede": true
+ }
+]

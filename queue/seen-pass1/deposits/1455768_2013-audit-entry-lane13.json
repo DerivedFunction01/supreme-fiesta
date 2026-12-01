@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001477932-14-000498",
+  "cik": "1455768",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. The only commodity-hedging text in the filing is Item 1A's forward-looking risk-factor passage: 'We may purchase feedstocks in the cash market and hedge the price risk through futures contracts and options to reduce short-term exposure to price fluctuations... We have no agreements in place or plans to acquire or hedge raw material feedstocks.' That is permission/future-intent language with no position at the anchor (R-B5/R-B8) \u2014 the company is a development-stage filer that had not commenced operations or purchased feedstock at all. Sweep: 'futures' occurs only in that passage and in a Part III CFTC boilerplate line; no commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1A Risk Factors (feedstock price-risk passage)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'swap' 0). The only credit text is counterparty/deposit-risk prose (Note 1 'Financial Instruments and Credit Risk' \u2014 cash and accounts receivable) and the directors' guarantees of PBC's bank facilities, which are guarantees received supporting the firm's own debt, not credit-derivative positions of the firm (R-B15: no credit-contingent payout instrument exists to class).",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1, Financial Instruments and Credit Risk",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "ACTIVE on the filing's own classification under R-B2 v2/v3: a freestanding warrant to purchase 600,000 shares of common stock at $1.00, issued February 20, 2009 to an individual for equity-capital-raising services (Note 7, 'Common Stock Warrants'), is liability-classified \u2014 the company determined the warrant is not indexed to its own stock (anti-dilution / down-round protection), reclassified it from additional paid-in capital to a derivative liability on October 1, 2009, and carries it at fair value through earnings: 'Derivative liability - fair value of warrants' $206,345 at September 30, 2013 ($232,302 at September 30, 2012), with a FY2013 fair-value gain of ~$26,000 in other income. The warrant was outstanding at the anchor (Item 5(d) table; expiration extended July 20, 2012 for three additional years). It is a standalone warrant agreement, not a feature embedded in a host contract, so the R-B7 carve-out does not apply; the filing's loose phrase 'represented an embedded derivative' states its ASC 815-40 conclusion, not an embedded form. A liability-classified freestanding own-share instrument grounds the eq row. No dedesignation event (no hedge accounting anywhere in the filing).",
+    "features": {
+     "eq.issuer": "Series A Convertible Preferred Stock conversion feature \u2014 issuer instrument; all Series A shares (POGL 1,017,878 and Oilcorp/Well Crown 2,211,166, 8% cumulative) converted into common stock effective March 1 / March 31, 2012, so none outstanding at the FY2013 anchor. Compensation options (14,824,816 outstanding at September 30, 2013: CEO options 11,624,816 and employee options 3,200,000) are equity-classified share-based payment grants, recorded in APIC \u2014 issuer-side scope, not eq positions."
+    },
+    "location": "Note 7 'Common Stock Warrants' (F-28) and Note 1 'Warrants' policy (F-12); balance sheet 'Derivative liability - fair value of warrants' (F-2); Item 5(d) equity compensation plan table",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, option, or swap appears anywhere (sweep: 'swap' 0, 'foreign currency contract' 0, 'forward contract' 0). The foreign-currency content is translation of the Malaysian/Indonesian subsidiaries' functional-currency statements \u2014 the accumulated other comprehensive loss is a currency translation adjustment only, which is not derivative AOCI and is never derivative evidence (R-D2 v2) \u2014 plus generic 'foreign currency risks' in the Item 1A international-operations risk factor, with no position stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1, Foreign Currency Translation and Other Comprehensive Income",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or hedging contract appears anywhere (sweep: 'swap' 0, 'notional' 0). Every 'interest rate' occurrence is the pricing of the plain floating-rate bank debt (Bank Pembangunan Malaysia term loans at the bank's effective cost of funds +1.25%/+2%, 8.3% at the anchor; Note 6), risk-free-rate inputs to the Black-Scholes option/warrant valuations, or debt-modification policy text. The debt itself is an unhedged borrowing, not an ir position; no designation or dedesignation language exists in the filing.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 6, Term Loans in Default",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1455768_2013 (draw 5 tranche 10, draws 3-4 supply), claimed via reg.py claim for lane 07 before the read; packet guard-clean, primary only \u2014 Item 15 designates no EX-13 and nothing is incorporated by reference, so the document set is the primary alone; cover designation is the fiscal year ended September 30, 2013, matching the packet key (no re-key)",
+  "supersede": true
+ }
+]
