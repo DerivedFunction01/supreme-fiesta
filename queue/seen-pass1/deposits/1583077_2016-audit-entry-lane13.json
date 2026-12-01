@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001583077-17-000007",
+  "cik": "1583077",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' in the entire packet (sweep count: commodity 0). The filer is a domestic lodging REIT (141 U.S. hotels); no commodity contract, futures position, or NPNS election appears anywhere. Hotel operating-cost and PIP prose is physical-operations text only.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-17 + Schedule III) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total-return or protection contract appears anywhere. The only contingent-payout instrument is the Barcelo Portfolio acquisition contingent consideration (Note 10), an earnout payable on hotel operating results remeasured to fair value ($4.6M at December 31, 2016) -- an acquisition price obligation, not a credit-risk contract. All other 'credit' hits are credit-facility / lender senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 10 - Commitments and Contingencies (contingent consideration)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held equity contract, entered own-share forward, or outstanding warrant at the December 31, 2016 anchor. Warrants appear only in future-financing permission language ('we may need to seek additional debt or equity financing consisting of common stock, preferred stock or warrants'), nothing issued or outstanding. Equity instruments present are issuer-side only: Class B Units issued to the Advisor for asset management services (524,956 outstanding at the anchor) and the Grace Preferred Equity Interests (subsidiary-issued, GAAP debt); the Brookfield Class C Units and Redeemable Preferred Share are January-March 2017 subsequent events (Note 17), post-anchor and issuer-side in any case. The Restricted Share Plan is compensation (R-D5 false friend). eq.issuer payload: none at the anchor.",
+    "location": "Whole document read plus stem sweep; financing language in Item 1/1A, Class B Units in Note 11, Class C Units in Note 17 - Subsequent Events",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign-currency position, forward, or exposure appears anywhere. All operations are domestic U.S. hotels with USD debt (the floating-rate loans reference LIBOR as a USD benchmark rate, Note 5). The single 'currency fluctuations' occurrence is the generic REIT gross-income tax discussion of hedging transactions in Item 1A, not a company position.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1A REIT hedging-tax risk factor",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate cap agreements held at the December 31, 2016 anchor: Note 2 'Derivative Transactions' -- 'The Company's derivatives as of December 31, 2016, consist of interest rate cap agreements which it believes will help to mitigate its exposure to increasing borrowing costs under floating rate indebtedness. The Company has elected not to designate its interest rate cap agreements as cash flow hedges. The impact of the interest rate caps for the year ended December 31, 2016, was immaterial.' Item 7A: 'we have entered into interest rate cap agreements with respect to approximately $1.13 billion of our variable-rate debt' as of December 31, 2016 (the LIBOR-based Assumed Grace and SN Term Loans, Note 5). Immateriality of impact does not decide (R-D7). The caps were never designated, so no dedesignation event exists and the flag is false (R-B6). Item 7A's swaps/collars/treasury-locks sentence is may-enter permission language only (R-B8) and grounds nothing.",
+    "location": "Note 2 - Summary of Significant Accounting Policies, 'Derivative Transactions'; Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Item 1A risk factor",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2016",
+  "reader": "lane07",
+  "source": "seen-pass1 actuator round 5 (lane 13 drain), claimed via reg.py claim for lane 07 before the read; packet holds the single primary 10-K document only, no delegated exhibits in the set and none designated in the exhibit index (no EX-13); document fiscal year ended December 31, 2016 matches the register key year 2016",
+  "supersede": true
+ }
+]
