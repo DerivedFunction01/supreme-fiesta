@@ -40,3 +40,12 @@ anchor — the opening-instant form with maturity run-off.
 1396633 FY2019 all INACTIVE as read (NPNS-elected
 physical power book — the election prices non-usage under
 R-B9, no fair-valued book standing beside it).
+
+Correction (catch-up 214): 1385508 was entered here under
+the draw key FY2015; its document is the 10-K for the
+fiscal year ended July 31, 2016, and the read stands
+re-keyed to (1385508, 2016) at 214 under the 1301075
+disposition, the FY2015 key superseded to UNRESOLVED as
+a named miskey. All other entries in this catch-up stand
+as entered; wave 8's tail adjudications are sustained at
+214.
