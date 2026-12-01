@@ -1,1 +1,42 @@
-[{"accession":"","cik":"1304280","classes":{"cp":{"dedesignated":false,"evidence":"Metal and energy contracts open at March 31, 2020: LME aluminum forward contracts with net notional (351) kt (cash flow purchases 63 kt, cash flow sales (395) kt, not designated (19) kt), LME copper and LMP forwards, an electricity swap with 1 million MWh outstanding maturing January 5, 2022 (liability $6M, designated cash flow hedge), natural gas forward purchase contracts of 15 million MMBTU designated as cash flow hedges plus under 1 million MMBTU undesignated, and diesel fuel forwards of 7 million gallons designated.","location":"Note 16 - Financial Instruments and Commodity Contracts (Metal; Energy)","state":"ACTIVE_YE"},"cr":{"dedesignated":false,"evidence":"No credit derivative position, credit default swap, or credit-contingent payout contract appears anywhere in the filing; the stem sweep returns zero 'credit default' hits and Note 16's instrument set is metal, currency and energy contracts only.","location":"Note 16 - Financial Instruments and Commodity Contracts; whole-document stem sweep","state":"INACTIVE"},"eq":{"dedesignated":false,"evidence":"No own-share or equity derivative contracts are held; the only equity-linked items are cash-settled Hindalco/Novelis stock appreciation rights and restricted stock units under the long-term incentive plans, which are compensation liabilities, not derivative positions, and the stem sweep's only 'warrant' hit is 'representation and warranty' in the credit agreements.","location":"Note 13 - Share-Based Compensation; whole-document stem sweep","state":"INACTIVE"},"fx":{"dedesignated":false,"evidence":"Foreign currency exchange contracts outstanding at March 31, 2020: $680 million notional in forwards designated as cash flow hedges and $620 million notional not designated, primarily hedging balance sheet remeasurement risk; Note 16 fair value table carries currency exchange contracts at the anchor (assets $15M, liabilities $106M). Cross-currency swaps appear only as practice/instrument-list language; no cross-currency swap position is quantified as outstanding at the anchor.","location":"Note 16 - Financial Instruments and Commodity Contracts (Foreign Currency)","state":"ACTIVE_YE"},"ir":{"dedesignated":false,"evidence":"Note 16 states as of March 31, 2020 and March 31, 2019 the company had no outstanding interest rate swaps, as all swaps expired concurrent with the maturity of the related loans; Item 7A states expressly there were no USD LIBOR based and no 3M-CD based interest rate swaps outstanding at March 31, 2020, with only past-tense practice language otherwise. No interest rate swap activity is disclosed for fiscal 2020 and none stood at the opening anchor, so no use in the fiscal year.","location":"Note 16 - Financial Instruments and Commodity Contracts (Interest Rate); Item 7A Interest Rate Risks","state":"INACTIVE"}},"coverage":"whole","fiscal_year":2020,"reader":"lane08","source":"packet"}]
+[
+ {
+  "accession": "",
+  "cik": "1304280",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate swaps outstanding at March 31, 2020 or March 31, 2019 \u2014 all swaps expired concurrent with the maturity of the related loans; MD&A confirms no USD LIBOR or 3M-CD swaps outstanding at the anchor. Cross-currency swaps are named in policy prose only, with no interest exchange described and no separate anchor carriage, so no ir grounding under R-B1 v3. No read-year carriage on any surface (no-read-year-carriage genus).",
+    "location": "Note 16, Financial Instruments and Commodity Contracts (Interest Rate); Item 7A, Interest Rate Risks"
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Foreign currency forwards outstanding at March 31, 2020: $680M notional designated as cash flow hedges and $620M notional not designated (balance-sheet remeasurement hedges); currency exchange contracts carried in the anchor FV table (designated net $(73)M, not designated net $(18)M) with nonzero FY2020 OCI recognition of $(105)M on the discrete currency line (live hedge, R-D2 v2). Cross-currency swaps named in policy prose only \u2014 no interest exchange with a stated rate/benchmark on a swapped leg is described, so under R-B1 v3 they ground fx only and no ccirs field is carried. Flag false: the ASU 2017-12 adoption de-designate/re-designate election is an adoption mechanic with hedge accounting continuing under re-designation, not a discontinuation attested for the priced book (attestation-vs-mechanic boundary).",
+    "location": "Note 16, Financial Instruments and Commodity Contracts (Foreign Currency; FV table March 31, 2020; AOCI table)"
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Commodity contracts outstanding at the anchor and carried in the FV table: metal contracts (LME aluminum forwards/options; designated CF net $70M, not designated net $10M; notional table \u2014 CF purchases 63 kt, CF sales (395) kt, not designated (19) kt) and energy contracts (electricity swap, 1M MWh, $6M liability, designated CF, maturing Jan 5, 2022; natural gas forwards 15M MMBTU designated CF, $5M liability; diesel forwards 7M gallons designated CF, $4M liability); nonzero FY2020 OCI recognition on the discrete metal ($163M) and energy ($(18)M) lines. Flag false on the same ASU 2017-12 adoption-mechanic basis stated on the fx face.",
+    "location": "Note 16, Financial Instruments and Commodity Contracts (Metal; Energy; FV table March 31, 2020)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivatives anywhere in the filing \u2014 'credit default' stem zero file-wide; no CDS or credit-contingent payout contract named, held or used (R-B15 not engaged). Credit content is counterparty/credit-risk prose only.",
+    "location": "Whole-document stem sweep (Note 16 and Item 7A)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No own-share derivative instrument: the sole warrant hit is representation-and-warranty prose in the credit agreements; no convertible financing, no bifurcated or embedded feature (embedded/bifurcat stems zero \u2014 liability-host line not engaged), no held warrants, no ASR or own-share forward.",
+    "location": "Whole-document stem sweep; Note on long-term debt (senior notes and credit facilities only)"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2020,
+  "reader": "lane08",
+  "source": "packet"
+ }
+]
