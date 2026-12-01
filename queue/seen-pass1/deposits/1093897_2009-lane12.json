@@ -1,0 +1,42 @@
+[
+  {
+    "cik": 1093897,
+    "fiscal_year": 2009,
+    "accession": "0001354488-10-000862",
+    "coverage": "whole",
+    "reader": "lane12",
+    "source": "gap-cure completion issuance (standing lane-12 claim, lane 12)",
+    "classes": {
+      "ir": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "location": "Note 19 \u2014 Derivative Financial Instruments (notional/fair-value tables at December 31, 2009); Note 1 \u2014 Derivative Loan Commitments and Forward Loan Sale Commitments; Note 18 \u2014 assets/liabilities measured at fair value on a recurring basis; Item 7 (MD&A) \u2014 Mortgage Banking Activities",
+        "evidence": "The filer's own notes classify its mortgage pipeline as freestanding derivative instruments under ASC 815: Note 1 states mortgage loan commitments relating to loans held for sale are derivative instruments recognized at fair value on the balance sheet (SAB 109 servicing value included from January 1, 2008), and that mandatory-delivery forward loan sale commitments are accounted for as derivative instruments recognized at fair value. Note 19 carries the anchor population, all not designated as hedging instruments: mandatory forward sales contracts notional $95,593K (derivative asset $791K, liability $489K), best efforts forward sales contracts notional $5,030K (asset $29K, liability $24K), and rate lock loan commitments notional $63,802K (asset $17K, liability $721K) at December 31, 2009; Note 18's recurring fair-value table carries derivative asset positions of $837,005 and derivative liability positions of $1,234,024 at the anchor (Level 2), footing exactly to the Note 19 components. Under the bank pipeline discriminator the filer's own attribution prices ir ACTIVE_YE. The instruments are undesignated economic hedges, so no dedesignation event arises and the flag is false. Considered and excluded: the FHLB convertible fixed rate advances outstanding at the anchor ($1,500K, $5,000K and $2,000K; Note 11) are the lender's conversion option embedded in the Bank's own borrowings, neither bifurcated nor carried \u2014 issuer-side under the FHLB form, no ir position; the junior subordinated debentures' floating rate (3-month LIBOR plus spread; Note 13) is a term of the Company's own borrowing, not a swap (swap stem zero-hit in the whole read)."
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Item 1 \u2014 Business (commercial lending services); whole-filing stem sweep",
+        "evidence": "No currency contract, cross-currency swap, or foreign-currency exposure is attested on any surface of this domestic community bank's filing; Item 1 states that foreign exchange services are handled through a correspondent bank as agent for the Bank. Swap and cross-currency stems are zero-hit in the whole read and the filer's derivative population (Notes 1 and 19) is confined to mortgage banking interest rate instruments, so R-B1 is not engaged."
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole filing; Notes 1 and 19 (derivative population)",
+        "evidence": "No commodity contract, physical-delivery book, or commodity-linked instrument appears on any surface; the filing carries no derivative population outside the mortgage banking interest rate instruments of Notes 1 and 19, so no NPNS election question engages (REC discriminator). Futures and collar stems are zero-hit in the whole read."
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 15 \u2014 Commitments and Contingent Liabilities; Note 13 \u2014 Junior Subordinated Debentures; Item 7 (MD&A) \u2014 Liquidity, off-balance sheet table",
+        "evidence": "No credit default swap, risk participation agreement, or default-contingent payout contract is attested anywhere ('credit default' stem zero-hit; the filing's 'participation' hits are TARP CPP participation and ordinary loan participations only). The credit surface is commitments to extend credit of $24,488,000, standby letters of credit of $23,000, and loans sold with representations and warranties of $310,945,000 with a $500,000 early-payment-default/indemnification reserve (Note 15) \u2014 FIN 45-family guarantee and indemnity apparatus and counterparty context, never a credit protection position. The Company's guarantee of distributions on its statutory trusts' preferred securities (Note 13) is own-group support apparatus for its own debentures."
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 17 \u2014 Shareholders' Equity and Regulatory Matters (TARP Capital Purchase Program warrant); Note 14 \u2014 Stock Based Compensation (option plans; Phantom Stock Appreciation Rights)",
+        "evidence": "Issuer scope only (eq.issuer): on December 5, 2008 the Company issued to the U.S. Treasury, under the TARP CPP, a warrant to purchase 205,579 common shares at $7.26 per share, immediately exercisable with a ten-year term and proportionate anti-dilution adjustment for stock dividends and splits; the warrant is presented in permanent equity at $501,475 (Note 17) \u2014 an equity-classified issued warrant under the R-B2 main limb, so the liability-classified freestanding exception is not engaged. Also issuer scope: 135,532 plan options outstanding at the anchor and restricted stock inside the compensation apparatus (Note 14), and the assumed First Capital Phantom Stock Appreciation Rights \u2014 cash-settled compensation awards accrued at approximately $83,000 at December 31, 2008 and paid out in full in January 2009; under the phantom-SAR form, share-based payment awards inside the filer's compensation apparatus and outside its own derivative population are issuer scope even when liability-carried, and the January 2009 payout is a compensation settlement, not a position closing (no EXITED). No convertible security is issued (convertib- hits are the FHLB convertible advances of Note 11 and EPS boilerplate), no ASR or own-share forward exists, and share repurchases were spot purchases only (none in 2009)."
+      }
+    }
+  }
+]
