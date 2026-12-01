@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001558370-20-003581",
   "cik": "1585608",
-  "fiscal_year": 2019,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1585608 2019 --lane 14 before any read; packet queue/seen-pass1/packets/1585608_2019/packet.txt (10,041 lines), anchor December 31, 2019, Jaguar Health, Inc..",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity or crypto-instrument position stated anywhere in the filing; zero commodity stems in the sweep.",
+    "location": "Whole filing",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative or credit-contingent payout stated anywhere in the filing; zero 'credit default' stems in the sweep.",
+    "location": "Whole filing",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "Freestanding warrants carried as liabilities stand at the anchor under R-B2 v3: the balance sheet carries a Warrant liability line at December 31, 2019, and the year's remeasurement gain of $1,009,402 in change in fair value of financial instruments 'was due entirely from the remeasurement of the fair value of the Company's warrant liabilities for [the year] ending December 31, 2019' \u2014 the remeasured books being the Series A warrants, the October 2018 Underwriter warrants, the March 2019 LOC warrants and the 2019 Bridge warrants. (The year's conversion option liability extinguishment and the derivative asset settled to zero are the filing's embedded/closed items, recorded in the MD&A passage.)",
-    "location": "Balance sheet \u2014 Warrant liability; MD&A \u2014 Change in fair value of financial instruments"
+    "evidence": "Liability-classified freestanding own-share warrants outstanding at December 31, 2019: warrant liability $3,492 (November 2016 Series A warrants $10; October 2018 Underwriter warrants $3,482, liability-classified under ASC 815-40 for potential cash settlement), remeasured through earnings with a FY2019 gain of $1,009,402 - R-B2 liability-classification split grounds eq ACTIVE_YE. Also in-year: the March 2019 LOC warrants and the 2019 Bridge warrants were liability-classified at issuance (ASC 480-10) and reclassified to equity on July 23, 2019 when their exercise prices became fixed (reclassification, not dedesignation; they rest eq.issuer at the anchor); a freestanding purchased put option over the Company's own Series 1 warrants (derivative asset, initial fair value $136,484) was entered and exercised in October 2019 and settled to zero in-year (purchased side). All other issued warrants (Series 1 and Series 2, Ladenburg, December 2019 PIPE, Oasis pre-funded forwards) were equity-classified at issuance and rest eq.issuer; embedded conversion and default features in own-issued notes stay eq.issuer (R-B7 carve-out).",
+    "location": "Note 3 (Fair Value Measurements - Warrant Liability, Derivative Asset); Note 8 (Warrants); Note 9 (Series B-1 / Warrant Exercise Agreement)",
+    "state": "ACTIVE_YE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No FX contract held or entered in FY2019; Item 7A is 'Not applicable' and the risk-factor passage states the Company does 'not currently employ any hedging or other strategies' against anticipated future foreign-currency exposure, which it 'may seek to do in the future' (R-B8 / R-D5); the $37,555 FY2019 foreign currency gain in other income is a transaction gain with no contract stated.",
+    "location": "Item 7A; Risk Factors; MD&A (other income)",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest-rate swap or other interest-rate derivative held or entered in FY2019; zero 'swap' and zero 'notional' stems file-wide. The June 2017 CVP convertible note's bifurcated default interest-rate-increase feature (issuance-date fair value $5,000) is an embedded feature in an own-issued instrument (R-B7 carve-out, eq.issuer) and was written off as de minimis at September 30, 2018, before FY2019.",
+    "location": "Note 7 (June 2017 Convertible Debt); whole filing",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2019,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
