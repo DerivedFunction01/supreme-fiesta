@@ -24,6 +24,7 @@ Pointer-only: commission, standing rules by citation plus this lane's operative 
 - **Thin cells are hunted, not calibrated against** (SPEC §7): the census's sub-floor cells (every EXITED cell in both eras; cr ACTIVE in both eras; FAS 133 cp/eq ACTIVE) contribute specimens, not shape calibrations.
 - **Venue rule absolute**: no EFTS fetch or compute script runs on the Muse VM in any form; body-level pricing runs on the venue fleet via lane 02's harvest/store and leaf builds. Register-side counting over `register/knowns.csv` is the local form.
 - **Blind reads claim blind**: gold entry by blind whole read only, deposits through lane 13's claim form (`reg.py claim`); never run `reg.py check` on a filing before reading it.
+- **Deposit shape is load-bearing at `fiscal_year`**: every deposit carries accession, cik, fiscal_year, coverage, reader, source, and (on supersessions) supersede beside the classes dict — the importer keys on fiscal_year, and a deposit omitting it enters nothing (354707_2006, catch-up 165: completed at intake from the packet of record). The reader brief's deposit checklist names fiscal_year first; this seat validates it from disk before committing.
 
 ## Relevant acct-cik set — scoping pass (2026-11-29)
 
