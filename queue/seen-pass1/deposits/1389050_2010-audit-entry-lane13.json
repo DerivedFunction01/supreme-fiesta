@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950123-10-017186",
+  "cik": "1389050",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, future, swap, option or NPNS election appears anywhere (stem sweep: 'futures' 0, 'collar' 0; all 12 'commodity' hits are price-exposure or market prose). Item 1 states the firm has 'limited direct exposure to commodity price fluctuations' because the natural gas used as fuel is supplied by customers; steel is discussed only as a physical raw material with price-fluctuation prose. Item 7A and Note 12 confine the derivative inventory to interest rate swaps and foreign currency hedges.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 Business (limited direct commodity exposure) and Item 1A (steel as raw material)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (stem sweep: 'credit default' 0). Credit text is counterparty and customer credit-risk prose only (Note 1 'Concentrations of Credit Risk'; Note 12 counterparty paragraph on the swap counterparties). Note 21's guarantees are performance guarantees through letters of credit, standby/commercial letters of credit and bid/performance bonds securing the firm's own obligations, not credit-derivative positions.",
+    "location": "Whole document read plus stem sweep; nearest text Note 1 concentrations of credit risk, Note 12 counterparty paragraph, Note 21 guarantees table",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No eq position; issuer-side own-share content recorded as scope (eq.issuer), state INACTIVE. In connection with the June 2009 offering of the 4.25% convertible senior notes due June 2014 ($355.0M), the firm purchased call options on its own stock at approximately $23.15 per share and sold warrants on its own stock at approximately $32.67 per share (Note 11); the pair is recorded in equity (consolidated statements of stockholders' equity: 'Issuance of convertible senior notes and purchased call options and warrants sold' $56,745K in additional paid-in capital; cash flow statement: proceeds from warrants sold $53,138K, payment for call options $(89,408)K), so the purchased own-share calls and the issued warrants are equity-classified and are eq.issuer under R-B2 v4. The conversion features of the 4.25% Notes (ASC 470-20 equity component $97.9M recorded in equity, Note 11) and of the 4.75% convertible senior notes due January 2014 ($143,750K) are embedded in the firm's own issued debt and stay issuer-side under the R-B7 carve-out. No liability-classified freestanding own-share instrument, no held warrants, and no entered own-share forward appears (the open-market share repurchase programme is an authorization; no shares were repurchased under it in 2009).",
+    "location": "Note 11 Long-Term Debt (4.25% Notes hedge/warrant pair; 4.75% Notes), consolidated statements of stockholders' equity and of cash flows (financing activities), Note 17 (repurchase programme)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency derivatives were used in-year and none stand at the December 31, 2009 anchor, so the row prices EXITED_YE on in-year use with run-off inside the read year. A foreign currency derivative position stood at December 31, 2008 (Note 13's 2008 fair value table: foreign currency derivatives asset (liability) $(3,312)K). During 2009 a designated foreign currency cash flow hedge recognized a $781K gain in other comprehensive income and $(473)K was reclassified from accumulated other comprehensive income into fabrication revenue, and a non-designated foreign currency derivative recognized a $(106)K loss in other (income) expense, net (Note 12 effects tables for the year ended December 31, 2009). Note 12's December 31, 2009 fair value table lists interest rate hedges only, so no fx derivative is carried at the anchor. The run-off is settlement/maturity framing with no dedesignation or discontinuation event stated, so the flag stays false. The $16.7M foreign currency translation gain in 2009 other income is remeasurement, not a derivative (R-D2 v2), and Item 1A's 'We generally do not hedge exchange rate exposures' is practice prose that does not defeat the Note 12 in-year activity.",
+    "location": "Note 12 Accounting for Derivatives (2009 effects tables; December 31, 2009 fair value table), Note 13 Fair Value Measurements (2008 comparative table), Note 1 hedging policy, Item 7A",
+    "state": "EXITED_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2009 anchor: Note 12 \u2014 'At December 31, 2009, we were a party to interest rate swaps in which we pay fixed payments and receive floating payments on a notional value of $1,445.0 million,' designated as cash flow hedging instruments, weighted average effective fixed rate payable 4.2%, expiring through October 2019 ($1,374.7M expiring through January 2013). Carried at fair value $(83,459)K in total: asset $262K in intangibles and other assets, liabilities $(48,421)K in accrued liabilities and $(35,300)K in other long-term liabilities (Note 12 table; Note 10 accrued liabilities line 'Interest rate swaps fair value' $48,421K). Item 1A corroborates: after taking into consideration interest rate swaps, approximately $406.4M of indebtedness was floating-rate at December 31, 2009. The swaps remain designated at the anchor; the $0.6M of 2009 ineffectiveness expense is not a dedesignation, and the only swap terminations stated are in 2007 (two fair value hedges terminated, $7.0M charge, pre-read-year), so the flag is false.",
+    "location": "Note 12 Accounting for Derivatives (Interest Rate Risk; fair value table), Note 10 Accrued Liabilities, Item 7A Quantitative and Qualitative Disclosures, Item 1A",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2009",
+  "reader": "lane07",
+  "source": "seen-pass1 packet queue/seen-pass1/packets/1389050_2010/ (primary 10-K h69660e10vk.htm), blind whole read by lane07. Designation-year gap: the packet key year is 2010 but the document is the Form 10-K for the fiscal year ended December 31, 2009, so the deposit stands under fiscal_year 2009 with (1389050, 2010) named as the gap. PACKET.md guard discrepancy recorded: the guard part-shell block fired on the primary and was overridden on content verification (Item 7A and Item 8 markers and financial-statement substance present on the tag-stripped text); coverage is priced whole on the document as read.",
+  "supersede": true
+ }
+]
