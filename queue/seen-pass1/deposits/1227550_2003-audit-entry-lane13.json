@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001104659-04-008866",
+  "cik": "1227550",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Trust holds automobile finance receivables only; no commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read (10-K primary, the filing's only substantive document) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit text is Item 7A's receivables-realization sentence \u2014 finance receivables 'estimated to be realized in future periods using discount rates, prepayment and credit loss assumptions based on historical experience' \u2014 which is pool credit-loss estimation for the receivables, not a credit-derivative position of the Trust.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A's finance-receivables realization sentence",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: warrant 0, option 0). The Trust's securities are straight fixed-rate and LIBOR floating-rate notes plus residual certificates held by AFS SenSub Corp. (Item 12) \u2014 the Trust's own issued interests, not equity contracts it entered or holds; the packet's single 'convert' hit is the verb in 'convert variable rate exposures', describing the interest rate swaps' function. No issued warrants or convertible instruments are stated, so nothing records under eq.issuer either.",
+    "location": "Whole document read plus stem sweep; Item 12 (certificate holder) and Item 7A (note classes)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currenc' in the entire packet. The Trust's assets are domestic automobile finance receivables and its debt securities are U.S. dollar fixed-rate and LIBOR-indexed floating-rate notes; the interest rate swaps are single-currency U.S. dollar swaps. No cross-currency swap, currency forward, or other FX contract is stated anywhere, so no CCIRS double-grounding arises under R-B1.",
+    "location": "Whole document read (10-K primary, the filing's only substantive document) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2003 anchor: Item 7A's table of the Trust's interest rate sensitive financial instruments 'as of December 31, 2003' carries Interest rate swaps with notional amounts by expected maturity year ($297,604K for 2004, $176,771K for 2005, $86,690K for 2006, $50,648K for 2007; dollars in thousands), average pay rates 2.58%-3.11%, average receive rates 1.85%-4.85%, and fair value $1,184K. The prose states the position in the present tense: 'The Trust utilizes interest rate swap agreements to convert variable rate exposures on the debt securities to a fixed rate' and 'The Trust is contractually required to provide protection from adverse changes in interest rates when floating rate debt securities are issued.' Maturities run past the anchor with no termination, settlement, or expiry stated. The row grounds on the anchor-dated position table, not on the permission sentence ('The Trust can utilize derivative financial instruments, interest rate swap and cap agreements', R-B8); no cap agreement is stated as held. No designation or dedesignation event is stated.",
+    "location": "Primary, Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' \u2014 interest rate sensitive instruments table as of December 31, 2003 and accompanying prose",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2003",
+  "reader": "lane07",
+  "source": "cycle-3 surge issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

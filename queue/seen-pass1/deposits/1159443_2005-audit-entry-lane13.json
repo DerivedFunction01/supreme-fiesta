@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001159443-05-000010",
+  "cik": "1159443",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Trust's only business is the collection and distribution of payments on residential mortgage loans (Item 1); no commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read (10-K body + Exhibits 31, 99.1-99.3) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). Item 8's generic reference to 'potentially certain payments relating to any credit enhancement facilities' as a possible expense item states no instrument or position; Item 3 reports no material legal proceedings. No credit-contingent payout is described.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 8 expense prose",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: option 0, warrant 0, convertib 0). The Class A and Class B Notes are straight mortgage-backed floating rate notes with no conversion feature or warrant, so nothing records under eq.issuer either; Item 12's noteholder table is ownership of the Notes, not an equity contract.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Currency Swaps outstanding and operating at the June 30, 2005 anchor: Item 7A states in the present tense that pursuant to the Swap Agreements the Issuer Trustee pays a portion of the Collections (Australian-dollar housing-loan payments) to the Currency Swap Providers, who in turn pay U.S. dollars to the Class A Noteholders. The Trust was established under the Note Trust Deed dated February 28, 2005 (inside FY2005), and Exhibit 99.1 reports the June 2005 distribution actually made through this mechanism (stated foreign exchange rate 0.7740; USD coupon paid to Class A1), so the swaps were live at year-end. The termination language in Item 7A is contingency risk text (provider failure to perform / Trust default), not a stated closure event. Carries the fx.ccirs flag (see ir row). No designation language exists in the filing, so no dedesignation event.",
+    "location": "Primary 10-K, Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (Currency Exchange Control Risk / Currency Exchange Risk); corroborated by Exhibit 99.1 aggregate Noteholders Report totals",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "The same Currency Swaps ground ir under R-B1 v2/v3, carrying the ir.ccirs flag: the filing describes a running exchange, on each payment date over the Notes' life, of the Australian-dollar interest-and-principal Collections against the U.S.-dollar interest and principal the Currency Swap Providers pay to the Class A Noteholders - an exchange of interest streams in two currencies in substance (the FSA/ING description side of the R-B1 boundary line), not a principal-only exchange at a forward rate at inception and termination. Named limit recorded for the register seat: the filing names the contracts 'Currency Swap' only and states no rate for either swapped leg; the grounding rests on the described periodic interest-stream exchange. No other rate instrument appears anywhere in the document set (sweep: 'interest rate swap' 0, notional 0). No designation language exists in the filing, so no dedesignation event.",
+    "location": "Primary 10-K, Item 7A (same passage as the fx row); Exhibit 99.1 (3-month BBSW / USD-LIBOR averages and USD coupon lines corroborate the two-currency interest exchange in operation)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2005",
+  "reader": "lane07",
+  "source": "seen-pass1 cycle-3 surge issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

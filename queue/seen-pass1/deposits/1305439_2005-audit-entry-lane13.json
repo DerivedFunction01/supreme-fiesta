@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001305439-05-000009",
+  "cik": "1305439",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Trust's only assets are residential mortgage loans (Item 2); no commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read (10-K body + Exhibits 31, 99.1-99.4) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative or protection contract appears anywhere (sweep: 'credit default' 0). Item 8's only credit text is a generic expense reference \u2014 'potentially certain payments relating to any credit enhancement facilities' \u2014 which states no instrument or position. The Mortgage Insurance Policies in Exhibit 99.3's servicing standards (cl. 2.7(g)) are lenders mortgage insurance over the housing loans, administered by the Servicer; insurance on the collateral, not a credit-derivative position of the Trust.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 8 (p. of the primary) and Exhibit 99.3 Appendix 1 cl. 2.7(g)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: warrant 0, option 0). The Class A Notes (USD floating rate) and Class B Notes (AUD floating rate) are straight debt with no conversion feature or warrant stated, so nothing records under eq.issuer either. The Item 12 table is a noteholder ownership listing, not an equity position of the Trust.",
+    "location": "Whole document read (10-K body + Exhibits 31, 99.1-99.4) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Currency Swaps outstanding at the anchor: Item 7A states in the present tense that, pursuant to the Swap Agreements, 'the Issuer Trustee is required to pay a portion of the Collections to certain swap counterparties (the \"Currency Swap Providers\") who in turn pays (\"Swap Currency Exchange\"), at the direction of the Issuer Trustee, U.S. dollars to or for the account of the Noteholders, (the \"Currency Swap\")' \u2014 the Collections being the Australian-dollar payments on the Housing Loans, the Notes being payable in U.S. dollars. The swaps were entered at issuance (Note Trust Deed dated July 2, 2004, inside FY2005) and operated on each Payment Date through the anchor: Exhibit 99.1 records the fiscal year's USD interest payment of $23,123,026.09 and principal payment of $280,052,105.10 at a stated foreign exchange rate of 0.6860, with the Class A Notes still outstanding at September 30, 2005 (closing principal balance USD 652,680,586.56). Termination is stated only as contingency (Currency Swap Provider failure to perform, or discharge on a Trust default) \u2014 no closure, settlement, or expiry is stated, so the swaps are held at year-end under R-D1. The swaps are the Trust's own contracts (the Issuer Trustee acting for the Trust, the registrant). No designation or dedesignation language exists in the filing.",
+    "location": "Primary, Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (Currency Exchange Control Risk / Currency Exchange Risk); corroborated by Exhibit 99.1 (Aggregate Totals for the Fiscal Year)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, on the R-B1 line: the swaps are named only 'Currency Swap' \u2014 the filing never names a cross-currency interest rate swap, never describes an exchange of interest streams in two currencies, and states no rate for either swapped leg. The legs as described are 'a portion of the Collections' (blended Australian-dollar principal-and-interest collections on the Housing Loans) against 'U.S. dollars to or for the account of the Noteholders' (the note payments) \u2014 neither leg is denominated as an interest amount and no leg rate is stated, so under R-B1 v2/v3 and the boundary pair (Genworth's stated 4.84% swapped-leg rate double-grounds; Allstate/Travelers' silence on the leg's rate is a currency conversion) the swaps ground fx alone, with no ccirs payload. The coupon bases tabulated in Exhibit 99.1 (USD LIBOR 3M for the Class A Notes, BBSW 3M for the Class B Notes) are the Notes' own interest terms, not swap-leg rates, and no exchange of them is described. No other rate instrument appears anywhere: the packet's sole 'interest rate' occurrence is the Servicer's loan-administration covenant to 'set the interest rate charged... on... each Receivable' (Exhibit 99.3, Appendix 1 cl. 2.7(b)), and the sweep records 'interest rate swap' 0 and 'cross-currency' 0.",
+    "location": "Primary, Item 7A (the Currency Swap passage, read whole) plus stem sweep over the full document set",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2005",
+  "reader": "lane07",
+  "source": "seen-pass1 cycle-3 surge round 3 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
