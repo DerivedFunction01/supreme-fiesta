@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001392972-22-000031",
   "cik": "1392972",
-  "fiscal_year": 2021,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1392972 2021 --lane 14 before any read; packet queue/seen-pass1/packets/1392972_2021/packet.txt (2,625 lines), anchor December 31, 2021, PROS Holdings, Inc..",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity instrument content filing-wide: no commodity contract, futures position, collar, or notional is described in the business, MD&A, or notes; the only 'futures' hit is the Item 7A future-consideration sentence priced under fx.",
+    "location": "Whole filing",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit-derivative content filing-wide: zero 'credit default' hits and no credit-contingent payout or protection instrument is described. Note 20 (Concentrations of Credit Risk) is counterparty credit-risk disclosure over cash, securities, and receivables, not a derivative position.",
+    "location": "Whole filing; Note 20",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No equity-derivative contract the firm enters stands as an eq position. The capped call transactions the Company purchased over its own shares in connection with the 2024 and 2027 convertible Notes are equity-classified on the filing's own accounting ('recorded in stockholders' equity and are not accounted for as derivatives') \u2014 a purchased own-share capped call in equity classification is the R-B2 v4 issuer form, carried as the eq.issuer payload. The Notes' conversion features are not bifurcated under the early-adopted ASU 2020-06.",
-    "location": "Note \u2014 Capped Call Transactions; convertible notes note",
-    "features": {
-     "eq.issuer": "Purchased capped call transactions over the Company's own shares, entered May 2019 (with the 1.0% 2024 Notes; cap price $101.62 against a $66.05 conversion price; cost $16.4 million) and September 2020 (with the 2.25% 2027 Notes; cap $78.90 against $41.82; cost $25.3 million), covering the shares initially underlying the Notes, recorded in stockholders' equity (APIC) and outstanding at December 31, 2021. Purchased own-share capped calls in equity classification: issuer payload under R-B2 v4, eq state unset."
-    }
+    "evidence": "Own-share complex only, all equity-classified (eq.issuer under R-B2 v4): the 2019-Notes Note Hedges purchased ($29.4M cost) and Warrants sold ($17.1M proceeds) were both accounted for in APIC, and equity-classified purchased calls/sold warrants in a convertible-note hedge pair stay eq.issuer; the complex is in any case dead before FY2021 (partial terminations May 2019 for $64.8M received / $45.2M paid, remaining Note Hedges exercised Q4 2019, remaining warrants expired August 2020 \u2014 termination and expiry are not dedesignation, flag false). The Capped Calls on the 2024 Notes (May 2019, $16.4M) and 2027 Notes (September 2020, $25.3M) remain outstanding at the anchor but 'are recorded in stockholders' equity and are not accounted for as derivatives,' cost in APIC \u2014 purchased own-share instruments the filing equity-classifies, so eq.issuer, not eq ACTIVE. The Notes' own conversion features were separated into equity under ASC 470-20 and collapsed on the January 1, 2021 ASU 2020-06 adoption (own-issued, R-B7). Equity investments in privately held companies ($5.5M, Note 10) are share holdings at cost, not warrants or options on other firms' shares, so R-D6 v2 is not engaged.",
+    "location": "Note 16 (Note Hedge and Warrant Transactions; Capped Call Transactions); Note 10",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Express statement: 'We currently do not use derivative financial instruments to mitigate foreign currency exchange risks.'",
-    "location": "Risk Factors / market risk passage"
+    "evidence": "Item 7A express non-use (R-D5): 'We currently do not use derivative financial instruments to mitigate foreign currency exchange risks.' The trailing clause ('We continue to review this issue and may consider hedging certain foreign exchange risks through the use of currency futures or options in future years') is R-B8 future-permission language with no position at the anchor, and the filing's single 'futures' hit is that sentence. Item 1A corroborates: 'To date, we have not used risk management techniques or \"hedged\" the risks associated with fluctuations in foreign currency exchange rates.' Balance sheet carries no derivative line.",
+    "location": "Item 7A; Item 1A",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No interest-rate derivative position: stem sweep returns zero 'swap' and zero 'notional' hits filing-wide. The 2024 Notes (1% fixed) and 2027 Notes (2.25% fixed) are plain fixed-rate debt (Note 16), the Revolver was undrawn at December 31, 2021 (Note 17), and Item 7A states no interest-rate fluctuation exposure. AOCI is foreign currency translation only ($(4,659)K), so no derivative AOCI and no R-D2 v2 residue question arises.",
+    "location": "Item 7A; Note 16 (Convertible Senior Notes); Note 17 (Credit Facility)",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2021,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

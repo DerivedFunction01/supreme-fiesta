@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001165527-13-000273",
   "cik": "1399488",
-  "fiscal_year": 2012,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1399488 2012 --lane 14 before any read; packet queue/seen-pass1/packets/1399488_2012/packet.txt (2,997 lines), anchor December 31, 2012, the registrant (CIK 1399488).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Item 7A express non-use: 'we do not hold any derivative instruments and do not engage in any hedging activities' (R-D5). No commodity positions anywhere in the filing. The single 'futures' hit is the name of the Commodity Futures Trading Commission in Part III legal-proceedings boilerplate \u2014 the regulatory frame, not a position of the Company as a party (R-B11).",
+    "location": "Item 7A. Quantitative and Qualitative Disclosures About Market Risk; Part III legal proceedings (CFTC name only)",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Item 7A express non-use: 'we do not hold any derivative instruments and do not engage in any hedging activities' (R-D5). No credit derivatives or credit-contingent payout contracts anywhere in the filing ('credit default' stem: zero hits).",
+    "location": "Item 7A. Quantitative and Qualitative Disclosures About Market Risk",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "A freestanding own-share instrument carried as a derivative liability stands at the anchor: the balance sheet at December 31, 2012 carries 'Derivative liability on option grants $23,980' (December 31, 2011: $23,780) among current liabilities. Under R-B2 v3 a freestanding own-share instrument carried as a derivative liability follows the filing's classification and grounds the eq row. Item 7A frames the filing's derivative instruments as the convertible notes' conversion options, which are embedded and ride as the eq.issuer payload under R-B7; the statements also record extinguishments of derivative liability on convertible notes inside the presented years ($19,193 in 2012) as notes converted.",
-    "location": "Consolidated balance sheet at December 31, 2012; Item 7A; Note 6 (convertible notes)",
-    "features": {
-     "eq.issuer": "Derivative conversion options embedded in the Company's convertible notes (Note 6; $50,000 principal outstanding at December 31, 2012), carried as a derivative liability with extinguishments of $19,193 recorded inside fiscal 2012 on conversions. Embedded conversion features in own-issued convertible notes: issuer payload under R-B7, priced alongside the freestanding option-grant liability that grounds the eq state."
-    }
+    "evidence": "The only derivative in the filing is the bifurcated embedded conversion option in the Company's OWN convertible notes: the balance sheet carries 'Derivative liability on option grants $23,980' at December 31, 2012 ($23,780 at December 31, 2011), and Notes 3(H) and 5 tie it to the embedded conversion options bifurcated under ASC 815-15-25-1 from the Company's own convertible notes ($50,000 principal outstanding at the anchor, 10%, convertible at 60% of the lowest closing prices over the 25 days preceding conversion; derivative value added $23,980 in 2012). Under the R-B7 carve-out, embedded features in own-issued instruments stay eq.issuer and are never the basis for a class ACTIVE; issuer instruments rest under eq.issuer (R-B2). Employee stock options under the 2010 Stock Option Plan are likewise issuer instruments. The Company holds no warrants or options on other firms' shares (the two 'warrant' hits are the equity-compensation-plan table header only), so no eq ground exists and the class is INACTIVE.",
+    "location": "Consolidated Balance Sheets (Derivative liability on option grants); Notes 3(H), 5 and 6 to the Financial Statements; Item 7A",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Item 7A express non-use: 'we do not hold any derivative instruments and do not engage in any hedging activities' (R-D5). No foreign currency contracts, forwards or cross-currency arrangements anywhere in the filing (cross-currency stem: zero hits; 'forward' hits are forward-looking-statement boilerplate and tax loss carryforwards). Renminbi/China content is business and risk-factor prose about IPTV operations, with no FX instrument held.",
+    "location": "Item 7A. Quantitative and Qualitative Disclosures About Market Risk; Item 1A risk factors (China/RMB prose)",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Item 7A states: 'Other than the derivative conversion options on our convertible notes described in Note 6 to our Financial Statements we do not hold any derivative instruments and do not engage in any hedging activities.' Express non-use decides INACTIVE (R-D5). No swaps, caps, floors or any interest rate contracts appear anywhere in the filing (swap/notional/floor stems: zero hits). The only derivative in the filing is the bifurcated embedded conversion option in the Company's own convertible notes, which under R-B7 stays eq.issuer and is never classed by underlying, so it does not ground ir.",
+    "location": "Item 7A. Quantitative and Qualitative Disclosures About Market Risk",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2012,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

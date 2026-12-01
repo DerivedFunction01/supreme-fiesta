@@ -1,46 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001002014-13-000286",
   "cik": "1448900",
-  "fiscal_year": 2013,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1448900 2013 --lane 14 before any read; packet queue/seen-pass1/packets/1448900_2013/packet.txt (8,327 lines), anchor the fiscal 2013 year end, the registrant (CIK 1448900).",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: the 15 CREST power purchase agreements with Southern California Edison held at the anchor are standardized, must-take, physical power-sale contracts (20-year term, Market Price Referent pricing); the filing carries no derivative accounting for them, no commodity position, and no NPNS election statement anywhere (no election language exists to price under R-B9). The only 'futures' hits (4) and the single 'floor' hit are CFTC-frame boilerplate in Item 10's Item 401(f) legal-proceedings eligibility list (Commodity Futures Trading Commission / floor broker), in which the filer was never a party (R-B11); collar sweep 0. INACTIVE licensed by the whole read (R-B3).",
+    "location": "Whole filing; business description and Notes 7-9 (PPAs and interconnection); Item 10 (Item 401(f) boilerplate)",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no credit derivative of any kind; 'credit default' sweep 0, swap 0. The Company's self-insurance election (Note 19, contingent liabilities) is an absence of insurance, not a credit-contingent payout contract. Note 3(q) records management's opinion of no significant credit risk from its financial instruments. INACTIVE licensed by the whole read (R-B3).",
+    "location": "Whole filing; Notes 3(q), 19",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No equity-derivative contract the firm enters stands as an eq position. The filing's warrants are issued warrants the filing itself classifies outside derivative accounting ('The warrants are not a derivative instrument'), outstanding at the anchor in a tabled position \u2014 issued warrants are issuer-side specimen under the EQ boundary, carried as the eq.issuer payload, never setting the eq state.",
-    "location": "Notes \u2014 warrants table and classification statement",
-    "features": {
-     "eq.issuer": "Issued warrants outstanding at the fiscal 2013 year end, tabled at 533,666 warrants with a $0.75 exercise price and 4.37 years of remaining life, expressly stated not to be a derivative instrument (equity-classified). Issued warrants carried as specimen only under the EQ boundary; no eq state follows."
-    }
+    "evidence": "Issuer instruments only, resting under eq.issuer (R-B2): the 533,666 warrants outstanding at March 31, 2013 (Note 18(c)) are all warrants the Company issued \u2014 unit warrants from the May and October 2011 placements and the 166,666 transferable warrants issued with the February 2012 convertible notes \u2014 and they are equity-classified, their relative fair values allocated to additional paid-in capital (Notes 16, 18(c)); Note 18(c) states expressly: 'The warrants are not a derivative instrument.' The conversion feature in the Company's own issued convertible notes was accounted for as a beneficial conversion feature in paid-in capital (CAD$43,429), never bifurcated as a derivative liability, so it stays eq.issuer under the R-B7 carve-out; the notes themselves were repaid in full April 20, 2012. Stock options outstanding (740,000, Note 18(b)) are issuer instruments. No held warrants or options on other firms' shares (R-D6 not engaged); no own-share forwards or ASR (R-B10 not engaged \u2014 the 'forward' sweep hits are forward-looking statements, forward stock splits and loss carryforwards). No designation ever existed, so no dedesignation.",
+    "location": "Notes 16, 18(b), 18(c); consolidated statements of stockholders' equity",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read: no foreign-exchange contract of any kind; cross-currency and swap sweeps 0. The accumulated other comprehensive loss of $(28,035) is solely the currency-translation adjustment of the CAD-functional parent, which is never derivative evidence (R-D2 v2); exchange losses run through profit and loss unhedged. Note 3(q) records management's opinion of no significant currency risk from its financial instruments. INACTIVE licensed by the whole read (R-B3).",
+    "location": "Whole filing; consolidated statements of operations and comprehensive loss; Note 3(q)",
+    "state": "INACTIVE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "Whole read of the FY2013 Form 10-K (year ended March 31, 2013): debt is plain fixed-rate only \u2014 the Clean Focus senior secured promissory note at 6% fixed (carrying $2,902,100 at the anchor, Note 17), vendor carry-back land notes at 6.5% and 0% (Note 14), and the shareholder loan repaid in full April 18, 2012 (a plain loan repayment, not a derivative). Stem sweep: swap 0, hedg 0, notional 0; no derivative asset or liability line on the balance sheet. Note 3(q) records management's opinion that the Company is not exposed to significant interest, currency or credit risks arising from its financial instruments. INACTIVE licensed by the whole read (R-B3).",
+    "location": "Whole filing; Notes 3(q), 14, 17",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2013,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

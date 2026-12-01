@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). The issuing entity's assets are residential mortgage loans held under the May 1, 2007 Pooling and Servicing Agreement; no commodity contract, futures position, or NPNS election is stated anywhere.",
-    "location": "Whole document read (single-document General Instruction J 10-K) plus stem sweep",
+    "evidence": "Whole read: no commodity contract, futures position, or commodity exposure of the issuing entity appears; futures and collar stems return zero hits.",
+    "location": "Whole filing (looked and absent)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). Item 1114(b)(2) of Regulation AB states expressly that no entity or group of affiliated entities provides any external credit enhancement or other support for the certificates; Item 1112(b) states no single obligor represents 10% or more of the pool assets. The Item 1117 legal-proceedings text concerns the servicer and a loan seller, not any credit position of the issuing entity.",
-    "location": "Whole document read plus stem sweep; nearest text is Additional Items, Item 1114(b)(2) of Regulation AB",
+    "evidence": "Item 1114(b)(2) states no entity or group of affiliated entities provides any external credit enhancement or other support for the certificates, and no credit derivative or credit-contingent instrument appears anywhere in the whole read; credit-default stem returns zero hits.",
+    "location": "Item 1114(b)(2) of Regulation AB; whole filing (looked and absent)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant appears anywhere (sweep: warrant 0, option 0, convertib 0). The issuing entity is a securitization trust whose only instruments are its certificates issued under the Pooling and Servicing Agreement; no issued warrants or conversion features are stated, so nothing records under eq.issuer either.",
-    "location": "Whole document read (single-document General Instruction J 10-K) plus stem sweep",
+    "evidence": "Whole read: no equity swap, forward, option, or held warrant appears; the issuing entity is a securitization trust whose only derivative instruments are the interest rate swap and cap at Item 1115(b); warrant stem returns zero hits.",
+    "location": "Whole filing (looked and absent)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currenc' or 'cross-currency' in the entire packet (sweep counts: currenc 0, cross-currency 0). The pool assets are domestic residential mortgage loans and the Item 1115(b) instruments are named interest rate swap and interest rate cap only \u2014 single-currency USD instruments, so no CCIRS double-grounding arises under R-B1.",
-    "location": "Whole document read plus stem sweep; the filing's only derivative passage is Additional Items, Item 1115(b) of Regulation AB",
+    "evidence": "Whole read: no foreign-currency instrument appears anywhere in the document set. The only derivative instruments disclosed (Item 1115(b)) are an interest rate swap and an interest rate cap; cross-currency and forward stems return zero hits.",
+    "location": "Whole filing (looked and absent)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Item 1115(b) of Regulation AB states in the present tense: 'Barclays Bank PLC provides an interest rate swap derivative instrument and an interest rate cap derivative instrument for the issuing entity.' The issuing entity (Securitized Asset Backed Receivables LLC Trust 2007-BR4) is the registrant and the party these transaction instruments serve; the trust was formed under the Pooling and Servicing Agreement dated May 1, 2007, inside FY2007, and no termination, settlement, or expiry of either instrument is stated anywhere in the filing, so both are held at the December 31, 2007 anchor under R-D1. The sentence's 'aggregate significance percentage ... less than 10%' is the Regulation AB disclosure threshold, not an absence \u2014 amount size never decides under R-D7. No hedge designation or dedesignation language exists in the filing, so dedesignated is false.",
-    "location": "Additional Items Required by General Instruction J(2), Item 1115(b) of Regulation AB, 'Certain Derivative Instruments' (primary document)",
+    "evidence": "Item 1115(b) of Regulation AB, Certain Derivative Instruments: 'Barclays Bank PLC provides an interest rate swap derivative instrument and an interest rate cap derivative instrument for the issuing entity.' The registrant trust is party to an interest rate swap and an interest rate cap with Barclays Bank PLC; no termination, settlement, or expiry is stated anywhere in the filing, so both contracts stand at the December 31, 2007 anchor (R-D1). The sub-10% aggregate significance percentage is a disclosure threshold only; amount size never defeats present use (R-D7). No hedge designation or dedesignation language appears, so the flag is false.",
+    "location": "Item 1115(b) of Regulation AB (Additional Items Required by General Instruction J(2))",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2007",
-  "reader": "lane07",
-  "source": "surge cycle-3 issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2007,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
