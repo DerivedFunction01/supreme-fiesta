@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001410578-22-000769",
+  "cik": 1787005,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, future, forward, or NPNS statement of any kind appears in the filing (stem sweep: commodity/NPNS mass is nil; the sole 'futures' hit is the MD&A non-engagement sentence). The balance sheet is loans, GSE mortgage-backed securities, and FHLB stock only.",
+    "location": "Whole read; Note 14 derivative population",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap or other credit-contingent payout contract appears (stem sweep: 'credit default' 0 hits). All credit content is the firm's own lending credit risk and counterparty context (creditdq.context): loan commitments and lines of credit evaluated case-by-case, the FHLB Lender Reserve Account receivable (amounts withheld from sale proceeds against losses on sold loans, an asset of $2,286,690), SBA guarantees received on PPP loans, and FHLB letters of credit obtained by the Company to secure public deposits. No written credit protection is attested in any form.",
+    "location": "Whole read; Note 15 (Commitments and Credit Risk); Note 5 (Lender Reserve Account)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held equity contract of any form: no equity swap, forward, purchased option, ASR, or variable prepaid forward, and no liability-classified freestanding own-share instrument (no warrant liability, no bifurcated conversion feature; 'warrant' sweep hits are the verb form and the exhibit-index caption only, and the sole 'convertib-' hit is Tier 2 capital boilerplate in Item 1's regulation survey). Own-share content is entirely issuer-side, recorded here as eq.issuer: employee/director stock options (296,342 outstanding at Dec 31, 2021) and restricted stock under the 2017 and 2021 Equity Incentive Plans, the ESOP, and the open-market repurchase program (48,379 shares repurchased in 2021; repurchases are issuances-side transactions, not entered forward contracts).",
+    "location": "Whole read; Note 17 (Equity Incentive Plan); Item 5 (issuer purchases); Note 12 (ESOP)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign-currency instrument of any form appears anywhere in the filing: no FX forward, option, or cross-currency swap (stem sweep: cross-currency 0 hits). The registrant is a USD-only Cincinnati thrift; the entire derivative population attested in Note 14 is the two mortgage-banking interest-rate instruments. Foreign-currency exposure is neither held nor hedged.",
+    "location": "Whole read; Note 14 derivative population; Item 7 market risk",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "At the Dec 31, 2021 anchor the filing carries two interest-rate derivative populations at fair value: interest rate lock commitments, notional $8,725,795 (asset derivatives $60,441 in other assets, liability derivatives $7,640 in other liabilities, Level 3), and forward sale commitments, notional $16,842,514 (assets $90,814, liabilities $23,378, Level 2); combined notional $25,568,309, assets $151,255, liabilities $31,018. Note 1 states mortgage loan commitments for loans to be held for sale are derivative instruments under ASC 815 recognized at fair value, and mandatory delivery forward loan sale commitments are accounted for as derivative instruments. Note 5: mandatory delivery contracts outstanding at Dec 31, 2021 of $16.8 million. FY2021 mortgage derivative income (expense) of $(233,412) ran through noninterest income (IRLCs $(445,842), forward sale commitments $212,430). Both instruments' underlying is interest rates (R-B15). Neither population is designated in a hedging relationship (fair value through earnings, no AOCI), and no dedesignation event is stated; MD&A's 'we do not engage in hedging activities, such as engaging in futures, options or swap transactions' addresses ALM hedging instruments, none of which are held, and does not read as non-use against the filer's own anchor-dated carrying table.",
+    "location": "Note 14 (Disclosures About Fair Value), derivative instruments table at December 31, 2021; Note 1 policies 'Derivative Loan Commitments' and 'Forward Loan Sale Commitments'; Note 5; Note 15",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2021,
+  "reader": "lane12",
+  "source": "wave-10 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]

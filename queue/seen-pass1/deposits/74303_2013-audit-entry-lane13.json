@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000074303-14-000021",
+  "cik": "74303",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Commodity forward contracts outstanding at the December 31, 2013 anchor, designated as cash flow hedges of forecasted purchases: notional copper $45.3M, zinc $4.5M, lead $22.8M, natural gas $5.5M ($78.1M total; counterparties Wells Fargo $54.0M, Citibank $24.0M). Item 7A and the derivatives note state open positions in futures contracts through 2018 totaling $78.1M at December 31, 2013 (2012\u2014$114.2M), with a $1.2M pretax gain had all open futures been settled at the anchor. AOCI carried a live derivative gain of $0.9M net of tax at December 31, 2013 (commodity forward contracts), corroborating a live hedge under R-D2 v2; settled futures losses of $1.4M were recognized in cost of goods sold in 2013 (in-year use). The put/call option language in Item 7A is permission form only (R-B8); the grounding contracts are the stated forwards/futures, with the firm as party (R-B11). No NPNS election stated (sweep: 'normal purchase' 0, NPNS 0). No dedesignation event stated.",
+    "location": "Item 8, Note 'Derivative Financial Instruments' \u2014 'Cash Flow Hedges' notional table and fair-value table (commodity contracts $1.3M Level 2 asset at Dec 31, 2013); Item 7A; MD&A 'Derivative Financial Instruments'",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or credit-contingent payout contract anywhere (sweep: 'credit default' 0). The only credit-risk text is the derivatives note's 'Credit Risk and Collateral' section \u2014 counterparty nonperformance exposure on the ir/cp contracts, managed via master netting and collateral thresholds \u2014 which is counterparty risk of other classes' contracts, not a credit-derivative position of the firm (R-B15 not engaged); all other 'credit' hits are the senior revolving credit facility, letters of credit, and credit-rating senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 8, Note 'Derivative Financial Instruments' \u2014 'Credit Risk and Collateral'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant anywhere. The only 'warrant' hits (2) are the shelf-registration sentence ('we may issue debt securities, preferred stock and/or common stock and associated warrants') in MD&A and the Shareholders' Equity note \u2014 no warrants issued or outstanding are stated, so eq.issuer is found-absent. 'Convertib' sweep: 0 hits. Employee stock options, performance shares and restricted stock (Stock-Based Compensation note) are compensation-plan grants, not eq positions; share repurchases under the 2011 program are open-market purchases with no ASR or own-share forward stated (R-B10 not grounded). No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 8, Notes 'Stock-Based Compensation' and 'Shareholders' Equity'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express anchor-dated absence: the derivatives note and MD&A state 'At December 31, 2013 and 2012, we had no forward contracts to buy or sell foreign currencies' and 'We had no fair value of foreign currency contracts as of December 31, 2013 and 2012.' The firm describes a standing practice of entering forward sales/purchase contracts for CAD/AUD-denominated commitments (all expiring within one year, non-hedge-accounted), but no in-year (2013) FX transaction, gain/loss line, or position is stated anywhere \u2014 the 2013 non-designated derivatives effects table carries only interest rate and commodity contracts. Standing programme language with no position in-year and none at year-end is INACTIVE, not EXITED_YE, under R-B5/R-B8. Foreign currency translation adjustments in AOCI are not derivative evidence (R-D2 v2). No dedesignation event stated.",
+    "location": "Item 8, Note 'Derivative Financial Instruments' (FX paragraph and 'Foreign Currency Contracts' fair-value section); MD&A 'Derivative Financial Instruments'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": true,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2013 anchor on the 6.75% Senior Notes due 2016, per the Debt note / Item 7A swap table stated as of December 31, 2013: $125M pay-floating swaps entered March 2010 (Citibank; $65M + $60M tranches) and $125M receive-floating swaps with equal and opposite terms entered October 2011, terms the same as the underlying debt (maturing 2016, after the anchor), settled semi-annually on six-month LIBOR. Fair value at the anchor: swap asset $5.9M (Level 2, in other assets) and swap liability $7.3M (in long-term debt); the swaps reduced interest expense by $2.9M in 2013, so they were live in-year. Dedesignation: in October 2011 the firm expressly de-designated the $125M swaps that had previously been designated as fair value hedges, and the swaps do not meet hedge-accounting criteria thereafter \u2014 a dedesignation event in the filer's own framing (R-B6, FSA side), so the flag is set. The other swap books are closed before the anchor: $73.1M SunBelt Notes swaps terminated June 2012 and $7.7M industrial-revenue-bond swaps terminated March 2012 (both prior-year closures, residue gains amortizing only); the 2001/2002 $75M pair was de-designated January 2009 and ran off with the 2011 Notes. No CCIRS anywhere (sweep: 'cross-currency' 0).",
+    "location": "Item 8, Note 'Debt' \u2014 swap activity table 'December 31, 2013' and swap narrative; Item 7A swap table; Note 'Fair Value Measurements' (interest rate swaps $5.9M asset / $7.3M liability at Dec 31, 2013)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 draw2-cp packet, claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

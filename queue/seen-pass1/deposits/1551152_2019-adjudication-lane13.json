@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001551152-20-000007",
+  "cik": 1551152,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position, or NPNS statement anywhere in the filing. The only 'commodities / financial futures / currencies' text is the description of global-mandate funds held as pension plan assets measured at NAV (Note 12) \u2014 benefit plan assets, not registrant positions.",
+    "location": "Whole filing read; sole commodity/futures surface is Note 12 retirement plan assets",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap or credit-contingent payout contract; Note 11 states none of the company's outstanding derivative instruments contain credit risk related contingent features, and counterparty netting language is context only (creditdq.context). The Abbott separation indemnification is guarantee/indemnity accounting, not a credit position.",
+    "location": "Note 11 Risk Management Policy; Note 10 Contingencies and Guarantees",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No own-share forward, ASR, warrant, or convertible instrument outstanding (convertible stem zero in the whole filing); all debt is plain senior notes and term loans. Share repurchases are open-market spot purchases under a board authorization (4 million shares in 2019), not entered forwards. Employee stock options/RSUs are issuer compensation (eq.issuer). Contingent consideration of $7,340 million is acquisition consideration keyed to development/regulatory/commercial milestones and acquired-product sales \u2014 a non-class underlying that prices no class.",
+    "location": "Note 10 debt (senior notes only); equity note \u2014 Stock Repurchase Program; Note 14 stock compensation",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "FX forwards outstanding at December 31, 2019 in three books: designated cash flow hedges notional $957 million; non-designated forwards notional $7.1 billion; forwards designated as net investment hedges notional EUR 971 million / GBP 204 million / CHF 62 million (Item 7A totals $9,476 million of forwards outstanding). Ded designation event in the read year: in Q3 2019 the company elected to de-designate hedge accounting for EUR 1.4 billion of existing senior Euro notes designated as net investment hedges, which were subsequently repaid in October 2019 \u2014 an express in-year dedesignation of an fx hedging relationship (R-B6), the de-designated instrument being non-derivative FX-denominated debt. ADJUDICATION (lane 13, catch-up 220): dedesignated corrected to FALSE. The in-year event the deposit cites is the de-designation of EUR 1.4 billion of senior Euro notes \u2014 a NON-derivative hedging instrument (the 62709 form), repaid in October 2019. R-B6's flag follows the derivative population: it records the discontinuation of a designated relationship of a derivative instrument priced on the row. No derivative fx relationship is attested de-designated in-year on this deposit's evidence \u2014 the forwards books' designations stand as presented \u2014 so the notes' designation history sets no flag. The event stands recorded here as context.",
+    "location": "Note 11 Financial Instruments \u2014 foreign currency forward exchange contracts (cash flow hedges, non-designated, net investment hedges); Item 7A foreign currency forward table",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps designated as fair value hedges with notional $10.8 billion outstanding at December 31, 2019 (carried $28 million asset / $76 million liability in the Note 11 balance-sheet table), plus swaps designated as cash flow hedges entered in Q4 2019 with notional $2.3 billion at December 31, 2019 changing floating-rate obligations to fixed. Treasury rate locks ($10.0 billion, entered Q3 2019) were net settled on the November 2019 note issuance \u2014 entered and settled within FY2019, subsumed in the ACTIVE class state; settlement at the hedged issuance is not a dedesignation event and no ir dedesignation language appears.",
+    "location": "Note 11 Financial Instruments \u2014 interest rate swap contracts designated as fair value hedges and as cash flow hedges; Item 7A Interest Rate Risk",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2019,
+  "reader": "lane12",
+  "source": "wave-10 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]

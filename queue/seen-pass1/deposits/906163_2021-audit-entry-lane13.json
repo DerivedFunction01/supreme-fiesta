@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000906163-22-000008",
+  "cik": 906163,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position or NPNS statement of any kind; the filing is a homebuilder/mortgage-banker balance sheet of loans held for sale, finished lots under purchase agreements and fixed-rate senior notes.",
+    "location": "whole read + stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap or credit-contingent payout contract; 'credit default' stem returns zero hits. The credit mass is the mortgage repurchase reserve on loans sold (representations-and-warranties recourse, Note 16) and $16,100K of letters of credit outstanding under the Credit Agreement \u2014 FIN 45 guarantee/recourse context (creditdq.context), not a reference-credit payout contract under R-B15.",
+    "location": "whole read + stem sweep; Note 16 (Mortgage Repurchase Reserve); Note 9 (Credit Agreement letters of credit)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held equity contract of any form \u2014 no equity swap, forward, purchased option, ASR or variable prepaid forward, and no liability-classified freestanding own-share instrument. Own-share content is issuer-side only: employee stock options and RSUs under the equity incentive plans (compensation) and open-market treasury purchases; recorded as eq.issuer surface, no eq position (R-B2).",
+    "location": "whole read + stem sweep; Note 12 (Equity-Based Compensation Plans); Item 12 equity compensation plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign-currency instrument, forward, option or cross-currency contract anywhere in the filing; operations are U.S.-only homebuilding and mortgage banking; the sweep returns no foreign-currency or cross-currency hit outside XBRL context references.",
+    "location": "whole read + stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "NVRM's interest rate lock commitments to borrowers ($1,028,451K contractual commitments to extend credit at Dec 31, 2021; net fair value $14,159K asset \u2014 gross assets $15,949K / gross liabilities $1,790K) and open forward delivery sale contracts to investors ($1,184,999K; net fair value $(218)K) are both expressly 'undesignated derivatives' under ASC 815 marked to fair value through earnings and outstanding at the anchor; Note 15's fair-value decomposition carries an explicit interest-rate-movement component and Item 7A carries both lines as the mortgage banking segment's interest-rate-sensitive instruments \u2014 the position prices ir by its interest-rate underlying (R-B15, R-D1).",
+    "location": "Note 15 (Fair Value \u2014 Derivative Instruments and Mortgage Loans Held for Sale); Note 1 accounting policy (Mortgage Repurchase Reserve, Mortgage Loans Held for Sale and Derivatives and Hedging Activities); Item 7A contractual-maturities table",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2021,
+  "reader": "lane12",
+  "source": "wave-10 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]

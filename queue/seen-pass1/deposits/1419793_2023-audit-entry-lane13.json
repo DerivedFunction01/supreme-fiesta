@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001213900-24-034111",
+  "cik": "1419793",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative, futures position, or NPNS election anywhere. Sweep reconciliation: 'commodit' hits are 'commoditized product engineering' (Item 1) and CFTC boilerplate in the Item 10 legal-proceedings attestation; the single 'futures' hit is 'Commodity Futures Trading Commission' in that same boilerplate \u2014 the CFTC frame, not the filer as a party (R-B11). PWT's water-treatment business is physical equipment/services; no commodity contract is stated.",
+    "location": "Whole document read (primary 10-K, Items 1-9C and Notes 1-19) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract anywhere (sweep: 'credit default' 0). All credit text is counterparty/concentration and lending senses (Note 18 customer concentrations, FDIC cash prose, credit lines in Note 13) \u2014 none is a credit position of the firm, and no R-B15 credit-contingent payout is stated.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "ACTIVE on the liability-classified freestanding issued warrants (R-B2 v2/v3): the balance sheet carries Derivative liabilities of $7,742,759 at December 31, 2023, and Note 2's fair-value note states 'The derivative liabilities consist of $7,416,706 for convertible notes outstanding and $326,218 for warrants outstanding' \u2014 issued warrants outstanding at the anchor (64,802,589 warrants outstanding at Dec 31, 2023 per Note 5, incl. 51,413,816 Series Y warrants, 2,500,000 Series Z warrants, 1,561,500 Series U warrants) carried as a derivative liability at fair value through earnings (Level 3; FY2023 change in fair value of derivative liability $(1,836,145) in operations), i.e. freestanding own-share instruments that fail equity classification under the filing's own ASC 815 accounting \u2014 the classification split grounds the eq row on the liability class alone. eq.issuer payload: the embedded conversion features of the firm's own convertible promissory notes (bifurcated under ASC 815-15, $7,416,706 of the derivative liability, Note 6) and the many convertible preferred series (J/L/O/P/Q/R/S/U/W/Y/Z, mezzanine) stay issuer-side under R-B7's own-issued carve-out and R-B2 \u2014 embedded features in own-issued instruments do not class by underlying; equity-classified issued warrants (the balance of the outstanding warrants not carried in the liability) likewise remain eq.issuer. No equity swap, forward, purchased option, or held warrant on another firm's stock is stated; Item 11 states no stock options outstanding at Dec 31, 2023. No dedesignation event (no hedge designation exists in the filing).",
+    "location": "Primary, Consolidated Balance Sheets (Derivative liabilities line) and Note 2 'Fair Value of Financial Instruments' / 'Accounting for Derivatives'; warrants at Note 5 'Warrants'; conversion features at Note 6",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no FX contract, currency swap, or foreign-currency hedge anywhere (sweep: 'swap' 0; 'currenc' hits are 'ordinary financial and currency channels' in the $H2O discussion and 'currently' senses). Item 7A is 'Not required for smaller reporting companies' and no market-risk hedging disclosure exists; the only foreign element is the Buenos Aires real property held for sale (Note 14), a physical asset, not an FX position.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, lock, or rate hedge position anywhere (sweep: 'swap' 0, 'notional' 0; 'interest rate' hits are the risk-free rate inputs to the Binomial lattice valuation of the firm's own derivative liabilities and the 26.07% line-of-credit rate in Note 13). The firm's rate exposure is its own issued debt (convertible promissory notes, Note 6; SBA EIDL and secured loans, Note 9) \u2014 debt hosts, not ir positions. Item 7A not required for smaller reporting companies; no rate-risk hedging programme is stated.",
+    "location": "Whole document read plus stem sweep; nearest text Note 2 fair-value assumptions table and Note 13",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw34-t2d), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

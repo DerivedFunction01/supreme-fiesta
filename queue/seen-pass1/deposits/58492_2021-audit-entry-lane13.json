@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000058492-22-000009",
+  "cik": 58492,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity derivative contract anywhere in the document set: steel scrap/rod and chemical (TDI/MDI/polyol) exposure is physical purchase on short-term supplier commitments with cost pass-through pricing; no futures position or party-stance futures mention (all 'future' sweep hits are ordinary prose), no commodity forward/swap, and no NPNS or normal-purchase statement (stem zero).",
+    "location": "Whole read (Items 1, 1A, 7, 7A, Notes A-U) plus post-read stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap or credit-contingent payout instrument. Credit content is counterparty context only: Note A concentration-of-credit-risk policy (highly-rated counterparties, no collateral generally required) and CECL credit-loss reserves on trade/other receivables \u2014 creditdq.context, never cr evidence.",
+    "location": "Whole read plus post-read stem sweep ('credit default' zero hits)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option, ASR, or held warrant. Own-share content is issuer-side only (eq.issuer): employee stock options and stock units under the Flexible Stock Plan, the s.423 Discount Stock Plan, and open-market share repurchases under the Board's 10M-share annual authorisation (0.25M shares repurchased in 2021, no announced programme schedule, no forward or accelerated structure).",
+    "location": "Note L \u2014 Stock-Based Compensation; Item 5 Issuer Purchases of Equity Securities; whole read plus stem sweep (convertib- zero, warrant hits all 'warranty')",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Currency cash flow hedges outstanding at December 31, 2021: USD-equivalent notional $260.6M expiring through Jun 2023, assets $5.1M / liabilities $0.8M; fair value hedges (foreign currency risk on subsidiaries' assets and liabilities) notional $54.2M expiring Mar 2022, asset $0.4M; derivatives not designated as hedging instruments notional $40.1M expiring Dec 2022, assets $0.4M / liabilities $0.4M. Total derivative assets $5.9M and liabilities $1.2M at the anchor (Note Q).",
+    "location": "Note S \u2014 Derivative Financial Instruments, fair-value table as of December 31, 2021 (p.117-118); Item 7A 'Derivative Financial Instruments'",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "$300.0M of treasury lock agreements entered into during 2021 were settled in Q4 2021 in connection with the November 2021 issuance of $500.0M 3.5% notes due 2051, at a gain of $10.2M (cash flow statement: 'Proceeds from interest rate treasury lock 10.2'); in-year interest-rate derivative use, closed within the year, and the Note S fair-value table at December 31, 2021 carries no interest rate derivative. The $4.5M per year 'Interest rate cash flow hedges' amount reclassified to interest expense is AOCI amortisation residue of hedges settled in earlier years, not a position at the anchor.",
+    "location": "Note S \u2014 Derivative Financial Instruments, 'Interest Rate Cash Flow Hedges' (p.117); MD&A Long-Term Debt (p.50); Consolidated Statements of Cash Flows, 'Proceeds from interest rate treasury lock'",
+    "state": "EXITED_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2021,
+  "reader": "lane12",
+  "source": "wave-9 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
