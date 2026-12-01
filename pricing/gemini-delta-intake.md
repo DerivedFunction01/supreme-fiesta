@@ -129,3 +129,34 @@ at the mining successor seat on the same register basis
 sequenced after the leaf-family pricings whose features
 form its input layer, against the boolean cascade's
 priced form and the read route, at the register's bar.
+
+EFTS-SEMANTICS VERIFY — SETTLED (lane 02, run derivative-
+efts-near-verify-20261201T115600Z, exit 0 on local-main;
+verdict file near-verdict.json): EFTS composes chained
+NEARs as INDEPENDENT NEARs — the shared-occurrence
+reading is refuted. Discriminating specimen: accession
+0000950168-03-000836 (CIK 934648, FY2002) — both 2-term
+legs hold on distinct swap occurrences (no single swap
+satisfies both; cross distances 15 and 78), yet the
+chained query hits the filing in both the 2003-scoped
+set (total 305) and the unbounded set (total 5,994). The
+offline mirror (has_chain_near, single shared middle) is
+STRICTER than the executable form, so family 1's offline
+precision does not transfer to its EFTS-executable form:
+the family's EFTS-executable claim does not stand in its
+mirrored form. Family 1 therefore prices in two forms —
+the composed (executable) form as the candidate, the
+shared-middle form as the stricter offline variant —
+and any staged leaf carries the composed form's price.
+Secondary specimens: quoted-phrase NEAR returns 0 (the
+package's claim confirmed); bare NEAR is the literal-
+word reading (7,348, exactly the explicit AND-near-AND
+count; the package's 2,439 does not reproduce at
+unbounded scope); the package's ladder reproduces
+exactly at its stated 2015-2024 scope (NEAR(5) 274,
+NEAR(40) 1,367) while its AND figure does not (6,450
+measured against its 5,277 — the package's own
+inconsistency, recorded under the intake's basis
+discipline). The verdict binds both candidate
+architectures: the learned candidate's chained features
+inherit the same executability fact.
