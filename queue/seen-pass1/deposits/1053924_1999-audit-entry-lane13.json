@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Company is a residential mortgage originator/seller and thrift holding company; no commodity contract, futures position, or NPNS election is stated anywhere in the document set. The only derivative instrument the filing names at all is the Treasury security lock contract of the ir row.",
-    "location": "Whole document read (10-K body + audited financial statements and Notes 1-25 + EX-21/EX-27) plus stem sweep",
+    "evidence": "No commodity derivative position, contract, or programme appears anywhere in the filing or the stem sweep.",
+    "location": "whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). Every 'credit' occurrence is a lending sense \u2014 borrower credit quality, credit reports, lines of credit, letters of credit regulation, CRA \u2014 or counterparty/credit-risk prose about the loan book; none is a credit-derivative position of the firm.",
-    "location": "Whole document read plus stem sweep",
+    "evidence": "No credit derivative content appears anywhere in the filing; credit discussion is confined to loan-loss provisioning, delinquency, and borrower credit quality.",
+    "location": "whole filing",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward, or purchased option contract held by the firm anywhere in the document set. The equity-linked items present are issuer-side and compensation items only: warrants on the Company's own stock issued by the firm and exercised by holders in 1997 (176,836 shares, $332K \u2014 Statements of Shareholders' Equity and Cash Flows), recorded here as eq.issuer specimens under R-B2, not eq positions; employee stock options under the 1996 Incentive Stock Option Plan (Note 15, 118,400 outstanding at December 31, 1999) are compensation grants, not contracts the firm entered for equity exposure; the Board's share-repurchase authorization (Note 14, up to 1,000,000 shares; 30,000 repurchased December 1998) is an authorization, not a forward or option contract. The IMC Mortgage Company common stock holding (Note 2) is an available-for-sale equity security, not a derivative.",
-    "location": "Whole document read plus stem sweep; issuer specimens at Statements of Shareholders' Equity / Cash Flows (warrant exercises, 1997) and Notes 14-15",
+    "evidence": "The only equity-linked instruments are the registrant's own: options under the 1996 Incentive Stock Option Plan (Note 15) and issuer warrants exercised in FY1997 (statement of shareholders' equity) \u2014 both eq.issuer under R-B2. No warrants or options held on another firm's shares, no purchased own-share contracts, no liability-classified freestanding instruments, and no FY1999 ASR or repurchase appear.",
+    "location": "Note 14; Note 15; Consolidated Statements of Shareholders' Equity",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, currency swap, or FX forward appears anywhere. The only two 'foreign currency' occurrences in the packet are inside the SFAS No. 133 boilerplate summaries (MD&A 'New Accounting Standards' and Note 1), reciting the standard's hedge categories; the Company's operations are domestic residential mortgage lending in U.S. dollars. Its sole historical derivative use is the interest-rate Treasury lock programme of the ir row.",
-    "location": "Whole document read plus stem sweep; nearest text is the SFAS 133 summaries in MD&A and Note 1",
+    "evidence": "No foreign-currency derivative content appears anywhere in the filing; the business is domestic residential mortgage origination and sale, and the stem sweep returns no currency-position hits.",
+    "location": "whole filing",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Express anchor-dated non-use for FY1999 with the programme's history stated: MD&A 'Hedging Activities' \u2014 to offset interest rate fluctuations on fixed-rate loans held for sale 'the Company in certain cases, may enter into Treasury security lock contracts, which function similar to short sales of U.S. Treasury securities... The Company had no hedge contracts or forward commitments outstanding at December 31, 1999. The Company has not entered into any hedge contracts since the fourth quarter of 1997. That commitment expired during the first quarter of 1998.' Note 1 'Hedging' policy states the same contract form and deferral accounting. The last contract therefore expired in FY1998 \u2014 no in-year (FY1999) use and none held at the anchor, so the row is INACTIVE under R-B5, not EXITED_YE. Residue corroborates the dating: the cash-flow statement's 'Change in deferred hedging loss' is $91K in the 1998 column and nil in 1999, and Note 3 carries deferred hedging costs inside loans held for sale (a deferred-cost balance, not a position). No swap, cap, floor, or other rate contract is named anywhere (sweep: swap 0, notional 0). No designation or dedesignation event is stated (pre-FAS 133 filer).",
-    "location": "MD&A 'Hedging Activities' (p. 66) and Note 1 'Hedging' accounting policy; residue at Consolidated Statements of Cash Flows and Note 3",
+    "evidence": "MD&A Hedging Activities states the Company 'had no hedge contracts or forward commitments outstanding at December 31, 1999' and 'has not entered into any hedge contracts since the fourth quarter of 1997,' the last Treasury rate-lock commitment having expired during the first quarter of 1998. The cash-flow statement shows no change in deferred hedging loss in 1999 (a $91K change in 1998), and the balance-sheet caption 'net deferred origination fees and hedging costs' ($(901)K at the anchor) is residue of the pre-1998 hedge programme. No FY1999 use is attested, so the cell is INACTIVE, not EXITED (R-D5 express statement; R-D2 v2 residue form).",
+    "location": "MD&A \u2014 Hedging Activities; Note 1 (Hedging policy); Note 3; Consolidated Statements of Cash Flows",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "1999",
-  "reader": "lane07",
-  "source": "seen-pass1 cycle-3 issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 1999,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

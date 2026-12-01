@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit- 0, futures 0). The registrant is a video game publisher; its cost and procurement prose concerns game manufacturing, platform royalties and licenses, with no commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body + financial statements and Notes 1-17) plus stem sweep",
+    "evidence": "No commodity derivative of any kind: futures, collar, floor and notional stems return zero hits and no commodity contract, hedge or position is described anywhere in the business, MD&A or notes.",
+    "location": "Whole packet sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All credit text is the factoring arrangement (Note 4: the factor assumes substantially all credit risk on accepted receivables \u2014 a receivables sale term, not a credit-derivative position of the firm), customer-bankruptcy receivable write-offs, and credit-risk boilerplate in MD&A.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 4 'Factored Receivables' (p. F-13)",
+    "evidence": "No credit derivative: 'credit default' stem returns zero hits and no credit protection, guarantee-as-derivative or credit-linked instrument is held; the factor's assumption of credit risk on purchased receivables is a factoring/sale arrangement, not a credit derivative position of the registrant.",
+    "location": "Whole packet sweep; factoring note",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No entered equity contract: no equity swap, own-share forward, purchased option, or held warrant appears anywhere in the document set, so the row prices no contract. Issuer instruments recorded under eq.issuer (R-B2): warrants issued in the February 2004 private placement and related issuances, outstanding at October 31, 2006 per Note 3's EPS table \u2014 investor warrants 878,571 shares, placement agent warrants 665,739, lock-up warrants 526,377 \u2014 plus 150,000 warrants issued July 21, 2006 for consulting services (Note 12). Classification (Note 10): the investor warrants were initially liability-classified under EITF 00-19 ($21M fair value liability; $18.5M change-in-fair-value charge in FY2004), but the $39.2M fair value was reclassified to equity on October 29, 2004 upon effectiveness of the resale registration statement; no warrant liability appears on the October 31, 2006 balance sheet and no fair-value change runs through FY2005 or FY2006 earnings, so at the anchor the issued warrants are equity-classified and stay under eq.issuer under R-B2 v2/v3 \u2014 they do not ground the row. The 7% convertible preferred stock's conversion feature is an embedded feature in an own-issued instrument (R-B7 carve-out, eq.issuer side); the preferred auto-converted on October 29, 2004. Employee/director stock options (Note 12) are compensation grants, not eq positions. No dedesignation event stated.",
-    "location": "Note 10 'Private Placement and Secondary Offering' (pp. F-16/F-17), Note 3 EPS antidilution table (p. F-12), Note 12 (pp. F-19/F-20), consolidated balance sheet (p. F-3)",
+    "evidence": "All own-share instruments are issuer-side (eq.issuer): the February 2004 private placement warrants, initially liability-classified under EITF 00-19, were reclassified to equity on October 29, 2004 and the October 31, 2006 balance sheet carries no warrant or derivative liability with zero change in fair value of warrants in FY2005 and FY2006; warrants outstanding at the anchor (878,571 placement, 665,739 placement agent, 526,377 lock-up, 150,000 issued for services July 2006) are equity-classified issued warrants, and there are no held warrants, purchased own-share contracts, equity swaps/forwards or share repurchase forwards.",
+    "location": "Note 10 (warrants); Note 3 EPS; balance sheet at October 31, 2006",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No FX position at the October 31, 2006 anchor and no FX use in fiscal 2006: the statement of operations line 'Realized/unrealized loss on foreign exchange contract' is nil for 2006 (2005: $48K; 2004: $267K). The document set's only FX contract is prior-period: Item 7A \u2014 'For the year ended October 31, 2005 we recorded a $48,000 loss related to a foreign currency forward exchange contract which expired on March 31, 2005' \u2014 with earlier unrealized losses in FY2004 ($0.3M) and FY2003 ($24K) per Item 6 footnotes. The last contract closed in FY2005, before the anchor year began, so there is no in-year (FY2006) use to support EXITED_YE under R-B5/R-D2; the row is INACTIVE on the whole read. Item 7A's remaining FX text is generic market-risk prose ('Foreign exchange contracts used to hedge foreign currency exposure are subject to market risk. We do not enter into derivatives or other financial instruments for trading or speculative purposes.'). The UK subsidiary's translation adjustment in AOCI is not derivative evidence (R-D2). No dedesignation event stated.",
-    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 33), consolidated statement of operations (p. F-4), Item 6 footnotes (3)-(4) (p. 20)",
+    "evidence": "The only foreign currency contract in the filing is a forward exchange contract that expired March 31, 2005 (fiscal 2005), with its $48K loss recorded in FY2005 and no comparable amount in FY2006; the realized/unrealized loss on foreign exchange contract line is zero for FY2006, so there is no FY2006 in-year use and nothing open at the October 31, 2006 anchor.",
+    "location": "Item 7A; MD&A other income discussion; statement of operations",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or other rate contract appears anywhere (sweep counts: swap 0, notional 0, collar 0). The only 'interest rate' text is the factor's borrowing rate (prime plus 1.5% on 50% of advances, Notes 4/7 context and MD&A factoring section) and Item 7A's generic sentence naming interest rates among market risks. The firm's debt is factoring advances and purchase-order/inventory financing at floating rates \u2014 rate exposure, not a position. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A (p. 33) and Note 4 'Factored Receivables' (p. F-13)",
+    "evidence": "No interest rate derivative anywhere in the filing: swap and notional stems return zero hits, debt is factoring/purchase-order financing and notes payable with no swap, cap or hedge attached, and Item 7A states the company does not enter into derivatives or other financial instruments for trading or speculative purposes.",
+    "location": "Item 7A; Notes (whole packet sweep)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2006",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 2 (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2006,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

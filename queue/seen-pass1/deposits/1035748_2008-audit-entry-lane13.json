@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or physical-delivery/NPNS text appears anywhere in the document (sweep: 'futures' 0, 'collar' 0). The registrant is a software company; its purchases are unconditional purchase commitments for goods and services (Note 7 / contractual obligations table) with no commodity underlying and no derivative election stated.",
-    "location": "Whole document read (10-K body + Notes 1-16) plus stem sweep",
+    "evidence": "No commodity instrument of any kind is named in the filing: the commodity, futures, collar and notional stems return zero position hits (futures stem zero filing-wide), and the Company is a sales-performance-management software vendor whose only market risks as stated in Item 7A are interest rates and foreign exchange.",
+    "location": "Item 7A - Market Risk; whole-read stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or purchased protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is counterparty/investment credit-quality prose (investment guidelines and ratings monitoring in Item 7A; the auction rate securities carry AAA ratings, Note 5), customer credit evaluations (Note 1), or tax-credit senses. The ARS put is not credit-contingent in the R-B15 sense \u2014 the filing attributes the ARS shortfall to below-market maximum interest rates and failed-auction illiquidity, the collateral being substantially FFELP-guaranteed \u2014 and is classed ir on its own row.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A market-risk counterparty prose (p. 47) and Note 5 (pp. F-22 to F-24)",
-    "state": "INACTIVE"
+    "evidence": "Purchased put option over the Company's held auction rate securities, held at the anchor: in October 2008 the financial institution holding the ARS issued put option rights entitling the Company to sell the ARS back at par plus accrued and unpaid interest, exercisable June 30, 2010 to July 2, 2012; the rights are carried as a freestanding asset of $492K (Level 3, in deposits and other assets) at December 31, 2008, with a $0.5M gain recorded in FY2008 (Note 5; MD&A Critical Accounting Policies). Classed cr under R-B15 on the Lincoln National purchased-put form: the payout is par against a market discount on debt securities driven by spread widening and credit/liquidity collapse, i.e. credit-contingent in substance. Boundary named for adjudication: the filing frames the protected harm as illiquidity and a below-market coupon on floating-rate debt, so an ir reading (rate-driven debt underlying) or a non-class liquidity-right reading are both arguable; the deposit prices cr on the R-B15 substance line (puttable at par against price drops) and no other cr instrument exists in the filing. The bundled 'no net cost loan' option is a liquidity facility term of the same settlement, not a separate position. Not designated as a hedge, flag false.",
+    "location": "Note 5 - Investments (fair value table and Valuation of Investments and Put Option); MD&A - Critical Accounting Policies, auction rate securities",
+    "state": "ACTIVE_YE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent as contracts on a whole read: no equity swap, equity forward, or purchased option on any firm's shares is stated anywhere. Every equity-linked item is issuer-side: employee stock options, restricted stock units and the ESPP (Note 8 \u2014 compensation grants, not eq positions); the Board-authorized share repurchase programme ($8.0 million repurchased in 2008, shares constructively retired; Rule 10b5-1 plan adopted) is open-market repurchase activity with no forward purchase contract or accelerated share repurchase stated; the Stockholders' Rights Plan (Note 11) is an issued rights instrument; and legacy issued warrants appear only in the EPS anti-dilution table (55 thousand weighted shares in 2006, none in 2007 or 2008). All are eq.issuer-side under R-B2/R-B10 and ground no eq position.",
-    "location": "Whole document read plus stem sweep; issuer items at Note 8 (pp. F-26 to F-31), Note 9 'Repurchase Program' (p. F-32), Note 11 (p. F-35)",
+    "evidence": "Own-share content is issuer-side only: employee stock options, ESPP shares and restricted stock units under the stock-compensation plans, and previously issued warrants that appear only as 2006 antidilutive share counts (55K) and a 2006 exercise issuance - equity-classified issuer instruments recorded in APIC with no warrant or derivative liability anywhere on the balance sheet, so they rest under eq.issuer (R-B2) and ground no eq position. The Company holds no warrants or options on another firm's stock (R-D6 not engaged), has no ASR or own-share forward, and the registered Preferred Stock Purchase Rights are an issuer rights plan.",
+    "location": "Note 8 - Stock-Based Compensation; EPS antidilutive securities table; consolidated statements of stockholders' equity; balance sheet at December 31, 2008",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "The class's only text is the permissive form, with an express anchor-date absence: Item 7A \u2014 'Occasionally, we may enter into forward exchange contracts to reduce our exposure to currency fluctuations on our foreign currency transactions... As of December 31, 2008, we had no foreign currency forward exchange contracts. We had no unrealized gains and losses related to forward exchange contracts for 2008.' Note 1's Foreign Currency policy repeats the 'occasionally may enter' language verbatim, and its FAS 133 paragraph is accounting-mechanics boilerplate only. No forward contract, in-year transaction, notional, or gain/loss is stated anywhere \u2014 permission/practice language with no use in-year and none at the anchor is INACTIVE under R-B5/R-B8, not EXITED. All remaining fx text is translation and transaction-gain prose (foreign currency transaction gains and losses 'insignificant for all years presented').",
-    "location": "Item 7A, 'Foreign Currency Exchange Risk' (p. 47); Note 1, 'Foreign Currency' policy (p. F-12)",
+    "evidence": "Programme language without use (R-B5/R-B8): Item 7A and Note 1 state 'Occasionally, we may enter into forward exchange contracts to reduce our exposure to currency fluctuations,' followed by 'As of December 31, 2008, we had no foreign currency forward exchange contracts' and 'We had no unrealized gains and losses related to forward exchange contracts for 2008.' No forward contract, realized gain/loss on a forward, or other in-year use is attested anywhere, so the row is INACTIVE, not EXITED_YE. The Note 1 derivative-accounting paragraph is SFAS 133 mechanics language (R-D3); the contracts were never described as designated hedges, so the dedesignated flag stays false (R-B6).",
+    "location": "Item 7A - Foreign Currency Exchange Risk; Note 1 - Foreign Currency / derivative instruments policy",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Held purchased put option on the firm's auction rate securities at the anchor: in October 2008 the financial institution holding the firm's ARS issued put option rights entitling the firm to sell its ARS back to the institution at par value plus accrued and unpaid interest, exercisable at any time during June 30, 2010 to July 2, 2012; the rights were received in 2008 and unexercised at December 31, 2008. The firm recorded a put option gain of $0.5 million (consolidated statements of cash flows: 'Put option gain (492)') and carries the 'Asset associated with put option' at fair value $492 thousand (Level 3) in deposits and other assets at December 31, 2008 (Note 5 SFAS 157 table and Level 3 rollforward). The underlying is debt securities (auction rate securities \u2014 education municipal securities substantially collateralized by FFELP-guaranteed loans) whose shortfall the filing attributes to a below-market maximum rate (91-day Treasury + 1.20%) and failed-auction illiquidity, and Item 7A treats the ARS inside its Interest Rate Risk section \u2014 a held option on a debt underlying, classed ir by underlying. No interest rate swaps or other rate contracts appear anywhere (sweep: 'swap' 0, 'notional' 0), and the firm had no outstanding indebtedness at December 31, 2008. The put was never designated as a hedging instrument; no dedesignation event is stated (R-B6).",
-    "location": "Note 5 \u2014 Investments, 'Valuation of Investments and Put Option' (pp. F-22 to F-24) and MD&A 'Valuation of Investments and Put Option' (pp. 36-38); Item 7A 'Interest Rate Risk' (p. 47)",
-    "state": "ACTIVE_YE"
+    "evidence": "No interest-rate contract exists in the filing: the swap stem returns zero hits filing-wide, and Item 7A states that as of December 31, 2008 the Company 'had no outstanding indebtedness for borrowed money' and therefore no debt-instrument market risk. All interest-rate content is investment-portfolio exposure prose (money market, corporate debt, government obligations, auction rate securities) and ARS valuation assumptions - stated practice/exposure language with no position (R-B8).",
+    "location": "Item 7A - Interest Rate Risk; Note 5 - Investments",
+    "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2008",
-  "reader": "lane07",
-  "source": "seen-pass1 issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2008,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0001564590-21-008676",
   "cik": "1061937",
-  "fiscal_year": 2020,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 1061937 2020 --lane 14 before any read; packet queue/seen-pass1/packets/1061937_2020/packet.txt (20,883 lines), anchor December 31, 2020, Host Hotels & Resorts, Inc. / Host L.P..",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No commodity derivative position, programme, or contract anywhere in the filing; the only commodity-adjacent text is counterparty credit-risk prose about counterparties failing to deliver 'contracted commodities or services'. Futures/collar stems return zero position hits.",
+    "location": "Whole read; Item 7A and Notes contain no commodity content",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative of any form; 'credit default' stem returns zero hits and credit content is limited to counterparty credit-risk and credit-facility prose, which is exposure language, not a credit-contingent payout instrument (R-B15 not engaged).",
+    "location": "Whole read; Item 7A and Notes contain no credit-derivative content",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's derivative content is priced on the row named in this deposit's other evidence.",
-    "location": "Whole filing (census)"
+    "evidence": "No equity swaps, forwards, purchased options, or held warrants; all 'warrant' hits are 'representations and warranties'. The firm's own exchangeable debentures and comprehensive stock plans are issuer instruments recorded under eq.issuer (R-B2), not eq positions.",
+    "location": "Whole read; MD&A debt-profile discussion and Notes (debt/equity) \u2014 issuer-side only",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "Three foreign currency forward contracts stand at the anchor: 'We have two foreign currency forward purchase contracts, each with a notional amount of CAD 37 million ($28 million) that mature in March 2021. We also have a foreign currency forward purchase contract with a notional amount of CAD 25 million ($18 million) that matures in February 2021... As of December 31, 2020, the fair value of these contracts was approximately $4 million.' The contracts hedge foreign currency risk on the Canadian/Brazilian operations, designated in part as net investment hedges (fair value changes to OCI) and in part as natural hedges of intercompany loans (through income).",
-    "location": "Item 7A, Exchange Rate Sensitivity"
+    "evidence": "Item 7A: 'We have two foreign currency forward purchase contracts, each with a notional amount of CAD 37 million ($28 million) that mature in March 2021. We also have a foreign currency forward purchase contract with a notional amount of CAD 25 million ($18 million) that matures in February 2021... As of December 31, 2020, the fair value of these contracts was approximately $4 million.' AOCI carries 'Gain on foreign currency forward contracts' of $2M at Dec 31, 2020; contracts designated in part as net investment hedges, no dedesignation event stated.",
+    "location": "Item 7A (Exchange Rate Sensitivity); Notes, Accumulated Other Comprehensive Income (Loss)",
+    "state": "ACTIVE_YE"
    },
    "ir": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No interest rate derivative is stated to stand at the anchor. Item 7A's programme sentence is present-tense policy ('We use derivative financial instruments to manage, or hedge, interest rate risks') paired with 'As of February 19, 2021, we do not have any interest rate derivatives outstanding' \u2014 a report-date statement, not an anchor statement. The only anchor-dated trace is a $(3) million 'Loss on interest rate swap cash flow hedges' component inside accumulated other comprehensive income at both December 31, 2020 and December 31, 2019 \u2014 an unchanged deferred balance, which is residue of a past hedge relationship and does not by itself attest a live swap at the anchor; no in-year 2020 swap activity is stated either, so neither ACTIVE nor either EXITED half is attested.",
-    "location": "Item 7A, Interest Rate Sensitivity; Notes \u2014 Accumulated Other Comprehensive Income (Loss) components table"
+    "evidence": "Item 7A states 'As of February 19, 2021, we do not have any interest rate derivatives outstanding'; the only swap/cap/floor language is may-enter risk-factor prose (R-B8). AOCI carries a static 'Loss on interest rate swap cash flow hedges' of $(3)M at both Dec 31, 2019 and Dec 31, 2020 with no 2020 recognition or material reclassification \u2014 residue of a position closed before the year, historical_only under R-D2 v2, with no in-year use attested.",
+    "location": "Item 7A (Interest Rate Sensitivity); Notes to Consolidated Financial Statements, Accumulated Other Comprehensive Income (Loss)",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2020,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
