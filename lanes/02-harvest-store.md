@@ -932,3 +932,91 @@ owner item.
 - Mention T001658Z and templates3v
   T010630Z (targeted variant on run 1's
   true basis) still running at this stamp.
+
+## Checkpoint 24 — 2026-11-30 ~21:15 EST
+
+- Wedge adjudication closed in one governing
+  form (coordinator's single ruling, accounts
+  77-84 collapsed): a heartbeat-advancing run
+  is not wedged; the collector's CPU limb
+  against a bridge-bound driver is the
+  machinery defect, cure at the runner seat
+  (local-leg stat-before-signal + launch
+  stamp; horizon 2026-12-01 06:00Z).
+- Batch 2 pass fourth fire T015743Z RUNNING
+  on local-main under the countersigned
+  adjudication (unprotected-but-lossless,
+  seed 16,342, $0.7679 of the 3.65 cap).
+  Regime as fired, named for its account:
+  window 1800 (inside lane 13's pricing),
+  chunk-boundary heartbeat mirrored to the
+  run dir at 30s, watchdog at the
+  uncorrected 600s (slow-chain self-exit is
+  a handled terminal, zero decision loss).
+  The run STANDS (coordinator disposition);
+  its live record was stamped with the
+  heartbeat declaration as fired (the local
+  dispatch never stamps it — second facet
+  of the parity gap, in the cure's scope),
+  so the hold engages if the cure lands
+  mid-flight.
+- Any re-fire goes under the revised
+  composition entire, gated on the earlier
+  of the cure's verification or the 06:00Z
+  horizon: per-call bound 120s as
+  implemented in post() (call-timeout
+  accounting; specimen carried undecided
+  into the resume seed; mechanism tests A/B
+  pass at no decision spend); timer-thread
+  heartbeat every 120s carrying the
+  completed count (the chunk heartbeat's
+  worst-case gap prices at ~50,400s — no
+  window sizes off it); watchdog 900s
+  (above the 800s per-specimen ladder worst
+  case); manifest window 1,200 (above the
+  watchdog horizon). Genuine terminal of
+  T015743Z opens Batch 3.
+- Templates3v TERMINAL — exact reproduction:
+  the targeted variant on run 1's true basis
+  (source-keyed prep: fixture cleaned,
+  processed as-is, processed wins; 40-char
+  paragraph floor; per-paragraph occurrence
+  counting, gold fy) agrees 480/480 with run
+  1 and emits the 688 tier-1 records. Staged
+  at scratch/stream/lane07/templates3v-
+  firings.jsonl (sha256 2932f699) + summary +
+  bodies manifest. Prose pass 1 shapes 1-2
+  close at lane 07 on a reproduced
+  instrument; no second variant follows.
+- Mention leg LANDED: T001658Z complete
+  exit 0; store/mention-pre2001/ carries
+  mention-flags.jsonl (2,380 records =
+  476 filings x 5 classes, sha256 9610f5b0)
+  + summary. Population 515 register keys,
+  bodies held 476, 39 missing named in the
+  summary (body-absent, not mention-absent).
+  Mention profile: ir/fx/cp/eq 476 each,
+  cr 79 (the thin battery discriminates).
+  Lane 13 flagged; the join arms there.
+- Routing: pin re-drives LANDED — 354707
+  EX-99.4 on the d10k.htm pin; 65350
+  EX-13.1 + EX-13.2 on the form10k_2008.htm
+  pin (data/20947). Lane 13 re-issued both
+  packets (29aefaa5, shas verified,
+  guard-clean); the unaddressable class is
+  closed at both seats.
+- 821189: submissions scan complete; Feb
+  2004 8-K candidates returned to lane 13 —
+  0000821189-04-000050 (Feb 4, guidance),
+  0000821189-04-000049 (Feb 4, press
+  release), 0000821189-04-000053 (Feb 24,
+  report 2003-12-31 — the delegation target
+  on its face). Accession-direct EX-99.1
+  capture fires on lane 13's naming.
+- Cure12 scan: first fire died on the gzip
+  authoring defect (advertised encoding, no
+  decompression — cured in both scan jobs);
+  re-fire T020222Z running. Its candidates
+  settle the 12 draw34 accession-first
+  resolutions; the resolved set returns to
+  lane 13 ahead of tranche 2's authoring.
