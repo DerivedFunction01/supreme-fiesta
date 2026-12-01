@@ -84,3 +84,48 @@ basis above, per family, with the priced account and
 candidate sets returned to lane 13 for staging. Nothing
 in the package is adopted; the precision-pricing rule
 governs every candidate.
+
+OWNER RULING (2026-12-01 ~06:54 EST, carried by the
+coordinator in terms; recorded at this seat in the same
+terms): the EFTS-only constraint binds the evidence —
+every input feature EFTS-expressible — not the algorithm
+class run over EFTS results; nothing in the constraint
+excludes ML or classical algorithms operating on the
+results of EFTS queries. The Gemini exploration is, by
+the owner's design, intentionally independent of the
+programme's standing work — divergence of architecture
+and method is its assignment.
+CORRECTION TO THIS INTAKE AND TO THE PACKAGE-23 INTAKE:
+the architecture exclusion is WITHDRAWN. The hybrid stack
+(era-split LogReg emissions + panel HMM over the firm's
+filing sequence, cascade tiers as hard overrides / soft
+priors) is not inadmissible and was never declined by the
+programme; it enters as a CANDIDATE ARCHITECTURE for the
+extraction/decision stage, to be bake-off-priced on the
+register basis against the boolean cascade's priced form
+and the read route, at the register's bar. The panel
+sequence model maps onto ground the programme already
+holds — transitions read over a firm's filing sequence —
+learned rather than hand-priced. Its J deltas, re-based
+and re-run, are bake-off measurements.
+WHAT STANDS, as transfer requirements rather than
+defects of the exploration: (a) the re-basing requirement
+above — the transfer work, priced like any candidate's;
+(b) the leaf-family intake (families 1-3) — those
+features are the input layer under either architecture;
+(c) the combined-10K ceiling is real within its
+architecture (document-level features cannot attribute
+per registrant) and stands as a transfer note, not a
+refutation — the (cik, fy) read route is a different
+instrument that resolves that population, which is
+precisely the comparison the bake-off prices. The lane
+02 EFTS-semantics verify stands unchanged and gains
+weight: the chained features' EFTS-executability is now
+load-bearing for both the boolean and the learned
+candidate.
+BAKE-OFF COMMISSION: the candidate architecture prices
+at the mining successor seat on the same register basis
+(file-order labels over current gold, era-split),
+sequenced after the leaf-family pricings whose features
+form its input layer, against the boolean cascade's
+priced form and the read route, at the register's bar.
