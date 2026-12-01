@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001002517-13-000060",
+  "cik": "1002517",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire filing (stem sweep counts: commodity 0, futures 0). No commodity contract, futures position, or NPNS election stated anywhere. (Whole-document completeness: the $450K Level 3 contingent earn-out liability in Note 12 is an acquisition contingent-consideration arrangement \u2014 a non-class underlying under R-B7 that grounds no class state.)",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0). All credit text is concentration-of-credit-risk prose over cash and receivables and the firm's own borrowings; nothing classes under R-B15.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Security price guarantees entered by the firm and outstanding at the September 30, 2013 anchor, accounted for as derivatives: Note 11 \u2014 the firm issues its own shares as partnering/technology-acquisition consideration subject to security price guarantees under which payment (either direction) turns on the firm's own stock price between the issue date and an average price roughly six months later; 'We have determined that these instruments would not be considered equity instruments if they were freestanding'; carried at fair value through earnings (modified Black-Scholes, put and call components). Outstanding at the anchor: guarantees over 1,128,659 shares (193,699 shares issued June 1, 2013, settling December 1, 2013, $3,750K issue-date value; 934,960 shares issued August 15, 2013, settling February 15, 2014, $18,400K), carried as a $(1,044)K liability at September 30, 2013 ($1,758K asset at September 30, 2012); FY2013 loss $(6,603)K and $(3,801)K net paid on in-year settlements (cash-flow line 'Proceeds from settlement of share-based derivatives, net'). Item 7A Equity Price Risk states 'security price guarantees outstanding for approximately 1.1 million shares' at the anchor. These are entered bilateral own-share contracts carried as derivative liabilities at fair value, not instruments the firm issued, so they ground eq present use on the R-B10 entered-contract side; expressly not designated as hedging instruments, so no dedesignation. Issuer-side scope (eq.issuer, recorded here as scope only, state INACTIVE content): the 2.75% Convertible Subordinated Debentures due 2027 ($250M, issued August 13, 2007) and due 2031 ($690M, issued October 24, 2011), whose conversion features are equity components under ASC 470-20 ($54.7M and $156.4M in APIC respectively; no conversion triggers met at the anchor), the Warburg Pincus issued warrants (all equity-classified in the filing's own words, none outstanding at September 30, 2013), compensation stock options/SARs/RSUs/ESPP, and the August 19, 2013 stockholders' rights plan.",
+    "location": "Note 11 'Derivative Instruments \u2014 Security Price Guarantees' and Item 7A 'Equity Price Risk'; issuer-side scope in Notes 10, 15 and 16",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency forward contracts outstanding at the September 30, 2013 anchor: Note 11 \u2014 'As of September 30, 2013 and 2012, we had outstanding forward contracts with a total notional value of $247.8 million and $83.9 million, respectively... The contracts are generally for periods of less than 90 days.' Fair value $2,201K asset at the anchor (Note 12 recurring fair-value table, Level 2); FY2013 gain of $2,182K recognized in other income (expense), net. The contracts are expressly 'not designated as hedging instruments under ASC 815', so they were never designated and no dedesignation arises (R-B6).",
+    "location": "Note 11 'Derivative Instruments \u2014 Forward Currency Contracts', Note 12 fair-value table, and Item 7A 'Foreign Currency Exchange Risk'",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any kind appears anywhere in the filing (stem sweep: 'swap' 0 occurrences filing-wide; Note 11 covers only the forward currency contracts and the security price guarantees). Item 7A's Interest Rate Sensitivity section is exposure prose over $482.2M of variable-rate Credit Facility debt, left unhedged; Note 2's sentence that the firm may 'utilize derivative instruments to hedge specific financial risks such as interest rate and foreign exchange risk' is hedge-accounting policy/mechanics language (R-D3/R-B8). The only cash-flow-hedge trace is AOCI residue: the AOCI component table shows net unrealized gains on cash flow hedge derivatives of zero at September 30, 2013 and zero at September 30, 2012 ($20K at 2011), and the comprehensive income statement shows unrealized amounts on cash flow hedge derivatives of $0 in FY2013, $(20)K in FY2012 and $(210)K in FY2011 \u2014 no position at the anchor and no FY2013 use, so INACTIVE not EXITED under R-D2 v2/R-B5.",
+    "location": "Whole document read plus stem sweep; Item 7A 'Interest Rate Sensitivity', Note 2 policy text, AOCI component table and statements of comprehensive income",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 actuator round 13 (draw 6 cure capture), claimed via reg.py claim for lane 07 before the read; packet document set is the complete 10-K primary (accession 0001002517-13-000060, FY ended September 30, 2013), read whole \u2014 statements and notes inside the primary, no EX-13 designated; the cover designates FY2013 and the packet keys on the designation, so no keying gap",
+  "supersede": true
+ }
+]
