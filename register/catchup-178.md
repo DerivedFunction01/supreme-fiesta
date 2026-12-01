@@ -49,3 +49,11 @@ concordant with catch-up 144) and 62234 FY2007 one step
 further; 46267 FY2000 ir INACTIVE (periodic/lifetime caps
 embedded in the filer's own adjustable-rate loans, never
 bifurcated or carried).
+
+CORRECTION (same catch-up, at entry verification): the figures
+above mis-add. The two adjudication deposits carry five events
+each, so the catch-up enters 110 events and the register
+stands at 12,269 entry events; the head tally as entered is 10
+ACTIVE_YE, 1 EXITED_YE, 89 INACTIVE (62709 fx and 58492 ir
+moving to INACTIVE). The commit message's 12,264 is likewise
+superseded by this line.
