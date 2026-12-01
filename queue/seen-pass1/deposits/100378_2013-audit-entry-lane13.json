@@ -1,43 +1,43 @@
 [
  {
-  "reader": "lane14",
-  "coverage": "whole",
   "accession": "0000100378-13-000044",
   "cik": "100378",
-  "fiscal_year": 2013,
-  "source": "Cycle-3/batch-2 residue surge, non-era blind pool (manifest scratch/stream/cycle3/issuance-manifest.json); claim 100378 2013 --lane 14 before any read; packet queue/seen-pass1/packets/100378_2013/packet.txt (6,510 lines), anchor June 30, 2013, Twin Disc, Incorporated.",
   "classes": {
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's only derivative content is the foreign exchange forward programme priced on the fx row.",
-    "location": "Whole filing (census)"
+    "evidence": "Item 7A states expressly: 'The Company does not utilize commodity price hedges to manage commodity price risk exposure' for its steel and aluminum price exposure. Express non-use decides INACTIVE (R-D5); no futures or commodity contract content appears anywhere (futures stem zero hits).",
+    "location": "Item 7A, Commodity price risk",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's only derivative content is the foreign exchange forward programme priced on the fx row.",
-    "location": "Whole filing (census)"
+    "evidence": "No credit derivative instrument is named anywhere in the filing ('credit default' stem zero hits); the only credit content is trade-receivable credit evaluation and allowance policy, which is false-friend content for this class (R-D5). Whole read plus stem sweep found no credit-contingent payout or credit contract.",
+    "location": "Whole document (Note A, Receivables; Item 7A)",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's only derivative content is the foreign exchange forward programme priced on the fx row.",
-    "location": "Whole filing (census)"
-   },
-   "ir": {
-    "state": "INACTIVE",
-    "dedesignated": false,
-    "evidence": "No contract of this class is named anywhere in the filing (whole-filing census); the filing's only derivative content is the foreign exchange forward programme priced on the fx row.",
-    "location": "Whole filing (census)"
+    "evidence": "No equity contract is held: no held warrants, equity swaps, forwards, purchased options, or ASR contract. The only own-share items are issuer-side and recorded under eq.issuer (R-B2): the Shareholder Rights Plan's preferred stock purchase rights (Note I) and employee/director stock options and performance awards (Note K), none liability-classified or carried as a derivative; share repurchases in fiscal 2013 were open-market purchases under a Board authorization, not a forward/ASR contract (R-B10). AOCI holds only translation and benefit-plan components (Note I) \u2014 no derivative AOCI.",
+    "location": "Note I, Shareholders' Equity; Note K, Stock-Based Compensation",
+    "state": "INACTIVE"
    },
    "fx": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The filing's only derivative programme is foreign exchange: treasury policy restricts derivative transactions to hedging, and 'Periodically, the Company enters into forward exchange contracts to reduce the earnings and cash flow impact of non-functional currency denominated receivables and payables' (primary exposure the Euro). The same passage states the anchor fact: 'At June 30, 2013 and 2012, the Company had no outstanding forward exchange contracts.' The passage is standing programme prose with no position at either year-end and no in-year contract, amount or dated activity stated anywhere in the filing \u2014 the practice form prices INACTIVE, and neither EXITED half is attested (no position at the prior year-end comparative; no in-year activity in the class's own passage).",
-    "location": "MD&A and Notes \u2014 Derivative financial instruments passage"
+    "evidence": "Standing stated-practice language only: 'Periodically, the Company enters into forward exchange contracts to reduce the earnings and cash flow impact of non-functional currency denominated receivables and payables,' with gains/losses recorded in Other Income (Expense), net, and 'At June 30, 2013 and 2012, the Company had no outstanding forward exchange contracts.' No fiscal-2013 transaction, amount, or contract gain/loss is attested anywhere in the document set, and no position is held at the anchor; the only fiscal-2013 foreign currency amounts in other income are transaction gains of $642,000 on the underlying exposures. Programme/practice language with no position in-year and none at year-end is INACTIVE, not EXITED (R-B5, R-B8 stated-practice form).",
+    "location": "Item 7A, Currency risk / Derivative financial instruments; Note A, Derivative Financial Instruments",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Item 7A states expressly: 'the Company did not utilize any financial instruments at June 30, 2013 to manage interest rate risk exposure' on its LIBOR-indexed floating-rate debt; no swap or rate contract is named anywhere in the filing (swap/notional stems return zero hits). Express non-use decides INACTIVE (R-D5). The 4.00% 'rate floor' mentioned in MD&A was a pricing term of the revolver itself, eliminated by amendment in the fourth quarter of fiscal 2011, not a derivative position.",
+    "location": "Item 7A, Interest rate risk; Item 7 MD&A, Interest Expense",
+    "state": "INACTIVE"
    }
   },
+  "coverage": "whole",
+  "fiscal_year": 2013,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

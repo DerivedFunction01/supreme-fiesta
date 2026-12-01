@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The mining/manufacturing/transportation text is the physical equipment-leasing business (equipment owned and leased out, Note 5) with no commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body, Items 1-15, financial statements and Notes 1-10) plus stem sweep",
+    "evidence": "No commodity derivative instrument is mentioned anywhere in the filing (stem sweep: futures 0, collar 0, notional 0); the Partnership's assets are physical equipment held for operating and direct financing leases.",
+    "location": "Whole filing (stem sweep); Item 1, Business",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The only credit text is lessee/counterparty creditworthiness prose (Note 2 'Credit risk' policy; Note 3 concentrations of equipment leased by industry and the Gulfmark lessee concentration) and allowance-for-doubtful-accounts mechanics (Note 4) \u2014 credit exposure of the leasing business, not a credit-derivative position of the Partnership.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 2 credit-risk policy and Note 3 (pp. 18, 22)",
+    "evidence": "Credit content is limited to lessee creditworthiness, allowance for doubtful accounts, and concentrations of credit risk prose (Note 2, Credit risk; Note 3); no credit derivative or credit-contingent contract is stated anywhere ('credit default' stem: 0 hits).",
+    "location": "Note 2 (Credit risk); Note 3",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, or option contract entered or held, and no warrants or conversion features anywhere (sweep: warrant 0, convertib- 0; the 3 'option' hits are the word 'adoption' in accounting-pronouncement prose). The Limited Partnership Units are the Partnership's own equity interests issued in its 1996-98 offering, not derivative contracts; the General-Partner-discretion Unit repurchase provision (Note 9 / Item 12) is a Partnership Agreement term, not an entered bilateral contract or an issued derivative instrument, so nothing records under eq.issuer either.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Partners' capital' (pp. 25-26)",
+    "evidence": "No warrants, options, or equity contracts held or outstanding ('warrant' stem: 0 hits); the only equity instruments are the Partnership's own Limited Partnership Units, which are issuer equity (eq.issuer), not an eq position.",
+    "location": "Whole filing (stem sweep); Note 9, Partners' capital",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no forward currency contract, currency swap, or other FX derivative is stated anywhere. The only foreign-currency content is transaction losses on the Partnership's GBP-denominated operating activity: Note 2 'Other loss, net' details a foreign currency loss of $(6) thousand for 2009 ($(34) thousand for 2008), and MD&A attributes other loss, net to 'losses from foreign currency transactions' (majority British pound); Note 2 segment text states 2% of operating revenues are from UK-domiciled customers. Realised transaction losses on business receipts are not an FX derivative position.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Other loss, net' detail (p. 20) and MD&A 'Other' (p. 8)",
+    "evidence": "The only foreign currency content is transaction losses on foreign-currency transactions ($6K in 2009, $34K in 2008; Note 2, Other loss, net; MD&A attributes them to U.S. dollar weakness against the British pound on UK-customer revenues). No foreign currency contract, forward, or hedge position is stated anywhere in the filing.",
+    "location": "Note 2 (Other loss, net); Item 7 MD&A, Results of Operations",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Interest rate swap agreements existed historically but were closed before the fiscal year began: Note 7 (Receivables funding program) \u2014 the $65 million RF Program 'required AFS, on behalf of the Partnership, to enter into interest rate swap agreements with certain counterparties ... to mitigate the interest rate risk associated with a variable rate note'; 'The RF Program expired as to new borrowings in April 2002 and was terminated in January 2007 with the interest rate swap agreements remaining in effect through December 2008. As of December 31, 2008, all interest rate swap agreements have terminated.' The swaps had effectively fixed the variable rates and were carried at fair value through operations. For FY2009 there is no position at the December 31, 2009 anchor and no in-year use: the change in fair value of interest rate swap contracts is nil for 2009 in both the Statements of Cash Flows and Note 2's other-loss detail (2008: +$7 thousand), and Note 10 states the only financial instrument on the December 31, 2009 and 2008 balance sheets is cash and cash equivalents. Closure completed in the prior year, so this is prior-period only \u2014 INACTIVE, not EXITED_YE (no FY2009 use). No designation or dedesignation language anywhere (sweep: hedg- 0); the swaps were never described as designated hedges, so no dedesignation event.",
-    "location": "Note 7 'Receivables funding program' (p. 24); corroborated by Statements of Cash Flows (p. 15), Note 2 'Other loss, net' (p. 20) and Note 10 'Fair value measurements' (p. 26)",
+    "evidence": "Note 7 (Receivables funding program): the RF Program required interest rate swap agreements to fix the variable rate on the Partnership's borrowings, but 'The RF Program expired as to new borrowings in April 2002 and was terminated in January 2007 with the interest rate swap agreements remaining in effect through December 2008' and 'As of December 31, 2008, all interest rate swap agreements have terminated.' The FY2009 change in fair value of interest rate swap contracts is nil (2009 column) against a $7K gain in 2008 (Statements of Cash Flows; Note 2, Other loss, net). The position closed before FY2009 began: no use in FY2009 and none held at the Dec 31, 2009 anchor.",
+    "location": "Note 7; Statements of Cash Flows; Note 2 (Other loss, net)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2009",
-  "reader": "lane07",
-  "source": "seen-pass1 (lane 13), claimed for lane 07 before the read; packet is the primary 10-K only \u2014 Item 15 designates no EX-13 and the cover states Documents Incorporated by Reference: None, financial statements at Item 8",
+  "fiscal_year": 2009,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

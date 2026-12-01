@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Item 7A names commodity prices only as a general market risk exposure and lists no commodity derivative instrument for any risk class; the filing discloses no commodity futures, swaps, options or other commodity contracts. Feedstock and energy are procured physically, in part through a TDCC subsidiary for a volume-based commission, and Note 14 purchase commitments are take-or-pay/throughput physical commitments with no derivative contract disclosed. No commodity position at or before year-end: INACTIVE.",
-    "location": "Part II, Item 7A (market risk); Note 14 (purchase commitments); Note 19 (commodity procurement through TDCC subsidiary)",
+    "evidence": "Commodity prices are named only as one of the market factors in Item 7A's opening sentence; no commodity instrument, position, notional or VAR row appears anywhere in the whole read (futures and collar stems return zero; the Corporation's raw-material purchases are physical procurement through a TDCC subsidiary per Note 19).",
+    "location": "Item 7A (opening paragraph); whole-document stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument appears anywhere in the filing: the stem sweep returns zero hits for 'credit default', and there are no credit default swaps, credit-linked notes or other credit derivatives. The approximately $5 million of letters of credit in Note 13 and the credit-risk/collateral language around pension plan investments are counterparty and credit context only, never cr evidence. INACTIVE.",
-    "location": "Whole filing (stem sweep); Note 13 (letters of credit); Note 17 (pension plan credit-risk guidelines)",
+    "evidence": "No credit derivative, credit default swap or credit-contingent instrument is mentioned anywhere in the filing ('credit default' stem returns zero); credit content is confined to counterparty/credit-risk prose for pension plan investments in Note 17, which is plan-asset content, not a registrant position.",
+    "location": "Whole-document stem sweep; Note 17 (plan assets)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "The Corporation is a wholly owned subsidiary of TDCC with no publicly traded equity, and the filing contains no warrants, convertible instruments, equity swaps, forwards or other own-share derivative positions (stem sweep: zero hits for 'warrant' and 'convertible'); the equity statement shows only common stock, additional paid-in capital, retained earnings and AOCL movements from pension and translation. No liability-classified freestanding own-share instrument exists. INACTIVE.",
-    "location": "Whole filing (stem sweep); Part II, Item 5 (no public market for the stock); Consolidated Statements of Equity",
+    "evidence": "Equity prices are named only as a market factor in Item 7A's opening sentence. The only derivative positions carried in the filing are inside the pension plan's assets (Note 17: derivatives asset position $30 million / liability position $(12) million at Dec 31, 2021) - plan-asset content, not the registrant's own positions (R-D5). The Corporation is a wholly owned TDCC subsidiary with no own-share contracts, no held warrants (warrant stem returns zero) and no equity derivatives of its own.",
+    "location": "Item 7A (opening paragraph); Note 17, Plan Assets fair-value table",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Item 7A states the Corporation hedges foreign exchange exposure on a net basis using foreign currency forward contracts, over-the-counter option contracts, cross-currency swaps and nonderivative foreign currency instruments, but no FX contract, notional or fair value is disclosed anywhere and no derivative balance appears on the Dec 31, 2021 balance sheet; the only FX amounts in the statements are cumulative translation adjustments on small foreign subsidiaries and remeasurement gains/losses in sundry income. No cross-currency swap is anchored at or before year-end, so no fx position (and no R-B1-style dual grounding) arises; stated practice without a position is INACTIVE.",
-    "location": "Part II, Item 7A (market risk); Note 1 (foreign currency translation); Note 16 (cumulative translation adjustment); Note 19 (related party services)",
+    "evidence": "Item 7A practice language names foreign currency forward contracts, over-the-counter option contracts and cross-currency swaps on a net-exposure basis, but no position at the anchor is stated anywhere: the VAR table carries no foreign-exchange row (interest rate is its only row), the consolidated balance sheet carries no derivative asset or liability, Note 18's fair-value table lists only cash equivalents and long-term debt, and AOCL (Note 16) holds only cumulative translation and pension components with no hedge component. Language alone does not ground (R-B8 stated-practice form).",
+    "location": "Item 7A; Consolidated Balance Sheets at Dec 31, 2021; Note 16; Note 18",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Item 7A states in present-tense practice language that the Corporation hedges interest rate risk using interest rate swaps, swaptions and exchange-traded instruments, and reports an interest-rate VAR of $3 million at Dec 31, 2021, but no swap or other interest rate derivative position is anchored at year-end: the balance sheet carries no derivative assets or liabilities, Note 18's table of the Corporation's own financial instruments lists only cash equivalents and long-term debt, Note 16 AOCL has no hedging component, Note 1 states no derivatives accounting policy, and no notional amount appears anywhere in the filing. Note 19 states TDCC provides monitoring and execution of interest rate and foreign currency risk management to UCC as a service, and parent positions do not flow down to this registrant. Stated practice with no year-end position is INACTIVE.",
-    "location": "Part II, Item 7A (market risk); Note 13 (debt); Note 18 (fair value of own financial instruments); Note 16 (AOCL); Consolidated Balance Sheets",
-    "state": "INACTIVE"
+    "evidence": "Item 7A states the Corporation hedges interest rate exposure using interest rate swaps, swaptions and exchange-traded instruments, and reports a year-end-dated VAR for interest rate of $3 million at Dec 31, 2021 (average daily VAR also $3 million) - a dated VaR is a measurement of a held book, i.e. position evidence at the anchor, not a hypothetical construction. The VAR table's only row is interest rate.",
+    "location": "Item 7A, Quantitative and Qualitative Disclosures About Market Risk (VAR table at Dec 31, 2021)",
+    "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2021,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

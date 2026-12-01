@@ -5,39 +5,41 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity derivative positions are disclosed anywhere in the filing, and MD&A states the Company has historically not engaged in hedging activities for movements in market prices of steel and aluminum raw materials. The aluminum arrangements are physical supply arrangements only: Note 11 noncancelable long-term contracts for the purchase of aluminum at market values expiring through 1999, and fixed-price physical purchases to lock in margins on customer orders described in Item 1.",
-    "location": "MD&A 'General'; Note 11 (Commitments and Contingencies); Item 1 'Raw Materials'",
+    "evidence": "The filing states historically the Company has not engaged in hedging activities intended to manage risks relating to movements in market prices of steel and aluminum raw materials; aluminum/steel price risk is managed by pass-through pricing and fixed-price physical purchases only. Whole-read stem sweep: futures 0, no commodity derivative position or programme stated anywhere.",
+    "location": "Item 1 Business (Raw Materials; hedging statement) and whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit-contingent payout instrument (credit default swap, credit-linked note, or similar) is disclosed. The only credit content is counterparty/credit-risk context: concentrations of credit risk on trade receivables in Note 13 and counterparty-default exposure language in the Note 2 currency swap policy, which is context and never cr evidence.",
-    "location": "Whole filing; Note 13 (Operations and Geographic Data) credit-risk discussion",
+    "evidence": "No credit derivative, credit default swap, or credit-contingent payout instrument anywhere in the filing; the only credit content is counterparty-default exposure prose on the currency swaps and ordinary trade credit. Stem sweep: 'credit default' 0 hits.",
+    "location": "Whole filing (stem sweep); Note 1 policy counterparty-risk sentence",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity derivative positions and no liability-classified freestanding own-share instruments are disclosed. All equity instruments are issuer forms: the redeemable preference shares (Note 6), ordinary shares, and non-voting shares convertible into ordinary shares (Note 7); Item 11 states the Company has not granted any options or stock appreciation rights, and no warrants appear anywhere in the filing.",
-    "location": "Whole filing; Item 11 (Executive Compensation); Notes 6 and 7",
+    "evidence": "No equity derivative contracts, held warrants, equity swaps, forwards, or purchased options; the filing states the Company has not granted any options or stock appreciation rights. Ordinary and redeemable preference shares are the Company's own issued instruments (eq.issuer) and ground no eq position. Stem sweep: warrant 0 hits.",
+    "location": "Whole filing (stem sweep); Item 11 Executive Compensation; Notes 6-7",
     "state": "INACTIVE"
    },
    "fx": {
+    "ccirs": true,
     "dedesignated": false,
-    "evidence": "On December 27, 1996 the Company entered into two currency swap agreements with a major banking institution providing for exchanges of interest payments in Dutch Guilders and Pound Sterling for U.S. Dollars each April 1 and October 1 commencing April 1, 1997, and exchanges of principal at maturity on October 1, 2003 (85.1 million Dutch Guilders for $50 million and 16.0 million Pound Sterling for $25.0 million). The agreements were outstanding at fiscal year-end with a fair value of ($1.8) million at December 27, 1996.",
-    "location": "Note 5 (Long-Term Obligations) to the consolidated financial statements; also MD&A 'General' and Note 2 policy",
+    "evidence": "Same two currency swap agreements (Note 5): exchanges of interest payments in Dutch Guilders and Pound Sterling for U.S. Dollars on April 1 and October 1 of each year from April 1, 1997, with exchange of principal at maturity on October 1, 2003 (85.1M NLG for $50M and 16.0M GBP for $25.0M); entered December 27, 1996 and outstanding at the anchor with fair value ($1.8)M at December 27, 1996 \u2014 cross-currency interest rate swaps grounding fx ACTIVE_YE (fx.ccirs).",
+    "location": "Note 5 (Long-Term Obligations)",
     "state": "ACTIVE_YE"
    },
    "ir": {
+    "ccirs": true,
     "dedesignated": false,
-    "evidence": "The two currency swap agreements entered into on December 27, 1996 are cross-currency interest rate swaps: they exchange interest payments in Dutch Guilders and Pound Sterling for U.S. Dollars and convert the interest rate on $75.0 million of the Notes from 11.25% USD to 10.36% NLG and 12.72% GBP, with fair value of ($1.8) million at December 27, 1996 and principal exchanges at maturity on October 1, 2003, so the interest-rate leg was outstanding at fiscal year-end. Note 2 describes the swaps as reducing the impact of interest rate and exchange rate fluctuations, and the filing nowhere expressly states it has no interest rate swaps.",
-    "location": "Note 5 (Long-Term Obligations) and Note 2 accounting policy 'Financial Instruments with Off-Balance-Sheet Risk' to the consolidated financial statements",
+    "evidence": "Note 5: on December 27, 1996 (the anchor date) the Company entered into two currency swap agreements exchanging interest payments in Dutch Guilders and Pound Sterling for U.S. Dollars, principal exchanged at maturity October 1, 2003; the swaps convert the interest rate on $75.0M of the Notes from 11.25% USD to 10.36% NLG and 12.72% GBP, fair value ($1.8)M at December 27, 1996. The filing states both legs' rates and frames the contracts as converting the interest rate and reducing interest rate fluctuation impact, so under R-B1 v3 the cross-currency interest rate swaps ground ir as well as fx (ir.ccirs).",
+    "location": "Note 5 (Long-Term Obligations); Note 1 policy 'Financial Instruments with Off-Balance-Sheet Risk'",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 1996,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance: blind read of the staged packet; claimed in the register store (reg.py claim, lane 12) before the read",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

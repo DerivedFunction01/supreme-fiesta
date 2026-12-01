@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0, collar 0). No commodity contract, futures position, or NPNS election is stated anywhere; the business is real-estate, franchise and film-finance lending, and no note or MD&A passage names a commodity exposure or contract.",
-    "location": "Whole document read (Form 10-K primary, Items 1-9B and Item 15) plus stem sweep",
+    "evidence": "No commodity instrument, futures contract or commodity hedging mention anywhere in the filing (zero futures/collar hits).",
+    "location": "Whole filing (stem sweep: no commodity instrument hits)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All credit content is loan-portfolio credit quality (allowance for loan losses, classified/nonperforming loans, Notes 4 and 14): Note 14's off-balance-sheet instruments 'consist of commitments to extend credit' only ($248.0M unfunded loan commitments, $1.3M commercial lines at December 31, 2004) \u2014 lending commitments, not credit derivatives \u2014 and no counterparty-credit or protection language attaches to any contract of the firm.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 14 'Financial Instruments with Off-Balance-Sheet Risk' (p. 58) and Note 15 commitments (p. 59)",
+    "evidence": "No credit derivative of any kind. Note 14's off-balance-sheet items are commitments to extend credit ($248.0M unfunded loan commitments) and commercial lines of credit \u2014 ordinary lending commitments, not credit derivatives; zero 'credit default' hits.",
+    "location": "Note 14 \u2014 Financial Instruments With Off-Balance-Sheet Risk",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant is stated anywhere. The 132 'option' hits are the employee/director stock compensation plans (Note 1 policy, Note 12 Stock Plans \u2014 592,339 options outstanding at December 31, 2004, all compensation grants) and Item 12's plan table; 'warrant' occurs only as the verb in 'loans considered to warrant special attention' and in the equity-compensation table's 'Options, Warrants and Rights' column headers \u2014 no warrants are issued or held. The junior subordinated debentures / trust preferred securities (Note 9) are straight issued subordinated debt with no conversion feature stated; 'convertible' appears only in the generic Tier 2 regulatory-capital definition in Item 1. No eq position and no eq.issuer instrument of the firm is stated.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 12 'Benefit Plans \u2014 Stock Plans' (pp. 56-57) and the Item 12 equity compensation plan table (p. 75)",
+    "evidence": "No own-share derivative position held or purchased. The only equity-linked items are the issuer's own stock option plan awards and the Item 12 'Options, Warrants' equity compensation table \u2014 issuer instruments under eq.issuer (R-B2); the 'warrant' stem hits are 'warrant special attention' loan-review prose and that table header.",
+    "location": "Item 12 equity compensation plan table; Stock Option Plan disclosure (proxy-incorporated compensation discussion)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, swap, or hedge is stated anywhere (sweep: swap 0, hedg 0, notional 0; both 'currenc' hits are the word 'occurrence'). The only foreign exposure is lending: $12.2M of film finance loans to producers domiciled outside the United States (Australia, Canada, Germany) at December 31, 2004 \u2014 loans receivable, not currency contracts \u2014 and Item 7A's market-risk disclosure covers interest rate risk only, with no currency position, programme, or in-year currency transaction stated.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Film Finance Loans' (p. 5) and Item 7A (pp. 35-36)",
+    "evidence": "No foreign currency contract, exposure programme or derivative mention of any kind in the filing; no fx instrument content in the whole read or stem sweep.",
+    "location": "Whole filing (stem sweep: no fx instrument hits)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor contract, or hedging instrument is stated anywhere (sweep counts: swap 0, hedg 0, notional 0, collar 0). Item 7A manages interest rate risk entirely through balance-sheet structure \u2014 adjustable-rate loans indexed to six-month LIBOR carrying contractual floors (87.3% of the real estate portfolio; weighted-average floor 6.32%) and lifetime caps (76.7% of adjustable loans; weighted-average cap 11.25%) that are terms of the loans themselves, not derivative contracts \u2014 plus an earnings-simulation model and static GAP analysis; no derivative position at December 31, 2004, no programme language, and no in-year derivative use is stated in the MD&A, the notes (Notes 1-20), or the off-balance-sheet disclosures (Notes 14-15).",
-    "location": "Whole document read (Form 10-K primary, Items 1-9B and Item 15) plus stem sweep; nearest text is Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (pp. 35-36)",
+    "evidence": "No interest rate derivative position or activity anywhere in the filing (zero swap/hedg/notional hits on the whole read). Item 7A manages interest rate risk solely by balance-sheet earnings simulation; the interest rate floors and lifetime caps discussed are contractual terms of real estate loans the Bank originates, not freestanding derivative positions. No express non-use statement; INACTIVE on absence of any position or in-year use.",
+    "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Item 1 loan portfolio discussion",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2004",
-  "reader": "lane07",
-  "source": "seen-pass1 packet (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2004,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

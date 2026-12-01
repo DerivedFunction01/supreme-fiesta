@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The only purchase-hedging text is the foreign-currency forward programme for raw-material and machinery purchases denominated in a foreign currency (Item 7A; Notes 2 and 8) - an fx exposure stating no commodity contract. Item 1's materials and supplies discussion is physical procurement prose (cost-escalation protection through government-contract provisions), and no NPNS election is stated anywhere.",
-    "location": "Whole document read (10-K body + Notes 1-16 + EX-21/24/27) plus stem sweep",
+    "evidence": "No commodity derivative instrument is mentioned anywhere in the filing (stem sweep: futures 0, notional 0, collar 0); materials and supplies are physical purchases for ship construction, with cost-escalation provisions in government contracts, not derivative contracts.",
+    "location": "Whole filing (stem sweep); Item 1, Materials and Supplies",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' text is the Senior Credit Facility and revolving credit facilities (Note 7), investment-policy credit-quality language (Item 7A), and the statement that the cost of replacing the fx contracts in the event of counterparty nonperformance 'is not significant' (Item 7A; Note 8) - counterparty exposure prose on the fx programme, not a credit-derivative position of the firm.",
-    "location": "Whole document read plus stem sweep; nearest text is the Item 7A / Note 8 counterparty-nonperformance sentences",
+    "evidence": "No credit derivative or credit-contingent contract is mentioned anywhere ('credit default' stem: 0 hits); credit content is the Senior Credit Facility terms and counterparty nonperformance cost prose in Item 7A.",
+    "location": "Whole filing (stem sweep); Item 7A; Note 7",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: 'warrant' hits are 'warranty' in tanker cost prose; notional 0). All equity-linked content is compensation and capital structure: employee/director stock option, restricted stock, performance share and stock purchase plans (Notes 2, 12 and 15; 3,562,663 options outstanding at December 31, 1997 under the compensation plans), the CMI ESOP (Note 11), exchange-traded options in the Company's stock (Item 5), and the preferred stock purchase rights associated with the Common Stock (cover; Rights Agreement at Exhibit 4.2) - compensation-plan and issued-capital content, not equity-derivative positions of the firm under R-B2/R-D5. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; nearest text is Notes 2, 12 and 15 (stock compensation plans)",
+    "evidence": "Equity content is issuer-side only: stock options, restricted stock, and performance shares granted under the Company's own compensation plans (Note 12) and the preferred stock purchase rights under the Rights Agreement (Exhibit 4.2) \u2014 all eq.issuer. The 'warrant' stem hits are 'warranty and preservation costs' in the product tanker discussion, not warrants; no warrant or equity contract is held on another firm's stock.",
+    "location": "Note 12, Stock Compensation Plans; Exhibit Index 4.2; Item 7 (Product Tankers)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Stated-practice form with no position at the anchor and no specific in-year transaction stated: Item 7A - 'the Company periodically enters into foreign currency forward exchange contracts to hedge certain specific transactions associated with the purchase of raw material and machinery denominated in a foreign currency... At December 31, 1997, the Company had no foreign currency contracts outstanding.' Note 2 'Risk Management Activities' repeats the practice ('periodically utilizes foreign currency contracts to hedge its exposure to changes in foreign currency exchange rates for firm purchase commitments'), and Note 8 repeats it with the anchor statement for both year-ends: 'At December 31, 1997 and 1996, the Company had no significant foreign currency contracts outstanding'; Note 8's fair-value table carries foreign currency contracts at nil carrying and fair value at both dates. No contract, amount, or 1997 entry or settlement is named anywhere in the document set, so the practice language prices INACTIVE under R-B8's stated-practice form, not EXITED (EXITED requires stated in-year use). No dedesignation event stated.",
-    "location": "Item 7A 'Foreign Currency Risk'; Note 2 'Risk Management Activities'; Note 8 'Financial Instruments' (all primary)",
+    "evidence": "Item 7A and Notes 2 and 8 state a standing practice \u2014 the Company 'periodically enters into foreign currency forward exchange contracts to hedge certain specific transactions' / 'periodically utilizes foreign currency contracts to hedge its exposure ... for firm purchase commitments' (stated-practice form, R-B8) \u2014 but 'At December 31, 1997, the Company had no foreign currency contracts outstanding,' and Note 8's financial instruments table shows foreign currency contracts at nil carrying amount and fair value at both December 31, 1997 and 1996 ('no significant foreign currency contracts outstanding' at either date). No FY1997 contract, notional, or gain/loss is attested, so no in-year use is evidenced: INACTIVE, not EXITED.",
+    "location": "Item 7A, Foreign Currency Risk; Note 2 (Risk Management Activities); Note 8, Financial Instruments",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Permissive language only, with an express anchor-dated absence and no in-year use stated anywhere: Item 7A - 'Interest rate swaps may be used to adjust interest exposure when appropriate, based upon market conditions. Additionally, the Company may use interest rate CAPs to limit the interest rate risk on its floating-rate debt... As of December 31, 1997, the Company had no interest rate derivative contracts outstanding.' Note 8's financial-instruments table lists no interest-rate derivative instrument at December 31, 1997 or 1996, and no swap or cap entered, held, or terminated during 1997 is stated in any note. Permission language without a position at the anchor or stated in-year use is INACTIVE under R-B8/R-B5, not EXITED; the verdict rests on the whole read, not on the stated absence alone (R-B3 v2). No designation or dedesignation language (pre-FAS 133 filing).",
-    "location": "Item 7A 'Interest Rate Risk' (primary); Note 8 'Financial Instruments' table",
+    "evidence": "Item 7A states only permission language: 'Interest rate swaps may be used to adjust interest exposure when appropriate, based upon market conditions. Additionally, the Company may use interest rate CAPs to limit the interest rate risk on its floating-rate debt' (R-B8 \u2014 permission is not use), followed by 'As of December 31, 1997, the Company had no interest rate derivative contracts outstanding.' No interest rate derivative use in FY1997 is attested anywhere in the filing.",
+    "location": "Item 7A, Interest Rate Risk",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "1997",
-  "reader": "lane07",
-  "source": "seen-pass1 cycle-3/batch-2 residue issuance (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 1997,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
