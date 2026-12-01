@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contracts, futures, forwards or commodity exposure language anywhere in the filing; the registrant is an EDA software company and the sweep returns zero commodity stems.",
-    "location": "Whole read: primary Items 1-9, 14 and EX-13 entire; stem sweep confirms no commodity content",
+    "evidence": "No commodity instrument anywhere in the filing; futures and collar stems zero file-wide. The registrant is an EDA software company; looked and absent on a whole read.",
+    "location": "Whole filing \u2014 Notes 1-10, MD&A, Item 8 financial statements",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivatives and no credit-contingent payout instruments. The allowance for doubtful accounts (Schedule II) is a loss reserve, not an instrument; the Silerity and Eagle acquisition earnouts are purchase-price contingencies, not credit-contingent derivative payouts; no collateral, netting or ISDA language is present.",
-    "location": "Whole read: primary Items 1-9, 14 and EX-13 entire, incl. Note 8 Contingencies and Schedule II",
+    "evidence": "No credit derivative and no credit-contingent payout anywhere; 'credit default' stem zero file-wide. Note 8 contingencies are ordinary-course legal proceedings only (R-B15 not engaged). Looked and absent.",
+    "location": "Whole filing \u2014 Notes 1-10 (incl. Note 8 Commitments and Contingencies), MD&A",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swaps, forwards or purchased options, and no held warrants. Equity content is issuer/compensation only: employee and outside-director stock option plans and the 1996 ESPP (Note 6); EPS boilerplate 'common stock equivalents consist of stock options and warrants (using the treasury stock method)' with no identified issued warrant; open-market treasury repurchases (680,000 shares in 1996) with no forward purchase contract or ASR stated. Sole convertible specimen is historical: the $1,000 convertible subordinated promissory note converted as part of the September 1994 Sunrise acquisition consideration (Note 2) - extinguished in 1994, outside the anchor year.",
-    "location": "EX-13 Note 6 (Stockholders' Equity), Note 1 EPS policy, Note 2 (Acquisitions); primary Item 5",
+    "evidence": "Issuer instruments only, recorded eq.issuer under R-B2 v4: employee/director stock option plans (3,915,089 options outstanding at Dec 31, 1996), the 1996 ESPP, and common stock equivalents from stock options and warrants in the EPS computation \u2014 all own-share, equity-side, with no liability classification stated. The Oct 1995 share repurchase authorization was executed in open-market purchases (680,000 shares in 1996) \u2014 no forward purchase contract or ASR was entered (R-B10 not engaged). No warrants or options held on another firm's shares (the Eagle Design Automation interest was an equity-method share investment, sold in 1996 \u2014 not a held warrant, R-D6 v2 not engaged).",
+    "location": "Note 6 \u2014 Stockholders' Equity (Stock Option Plan, Employee Stock Purchase Plan, Stock Repurchase); Exhibit 11 EPS computation",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "'The Company enters into foreign exchange contracts as a hedge against certain foreign accounts receivable. Market value gains and losses are recognized, and the resulting credit or debit offsets foreign exchange gains or losses on those receivables. Realized and unrealized gains and losses on foreign exchange contracts for fiscal year 1996 were insignificant.' Present-tense practice language; no position, notional, amount or outstanding statement tied to the December 31, 1996 anchor anywhere in the document set, and FX contracts are absent from the Note 1 fair-value-of-financial-instruments list (cash, receivables, payables, debt only). INACTIVE under R-D1 / R-B8 stated-practice form.",
-    "location": "EX-13 (Annual Report to Stockholders), Notes to Consolidated Financial Statements, Note 1 - 'Foreign Exchange Contracts' policy paragraph",
-    "state": "INACTIVE"
+    "evidence": "Note 1 policy: 'The Company enters into foreign exchange contracts as a hedge against certain foreign accounts receivable' and, for the anchor year, 'Realized and unrealized gains and losses on foreign exchange contracts for fiscal year 1996 were insignificant' \u2014 an anchor-year attestation that FX contract gains/losses (an effect of derivative transactions) existed to be measured in FY1996, engaging the 127 form; the coexisting practice clause does not govern against it. No position is tied to the Dec 31, 1996 anchor anywhere: no notional, no contracts-outstanding statement, no year-end fair-value table row, so no ACTIVE_YE. The contracts were described colloquially 'as a hedge' with no designation-removal or discontinuance statement, so the flag stays false. MD&A's foreign exchange transaction losses ($25K FY1994, $400K FY1995) are transaction losses on receivables, not this attestation.",
+    "location": "Note 1 \u2014 Summary of Significant Accounting Policies, 'Foreign Exchange Contracts'",
+    "state": "EXITED_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate swaps, caps, collars or rate contracts mentioned in the document set. EX-13 stockholders' letter: 'We have no debt.' Only debt-like items are capital lease obligations ($38 non-current) and a working capital line of credit 'unused at December 31, 1996' at prime (Note 5) - neither is a derivative position.",
-    "location": "Whole read: primary Items 1-9, 14 and EX-13 financial statements and notes; no interest-rate instrument located anywhere",
+    "evidence": "Whole read plus stem sweep: no interest rate swap, cap, or other rate derivative anywhere in the filing (swap and notional stems zero file-wide). Interest content is interest income on cash/marketable securities and capital-lease/debt terms only. Looked and absent.",
+    "location": "Whole filing \u2014 Notes 1-10, MD&A, Item 8 financial statements",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 1996,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

@@ -3,41 +3,41 @@
   "accession": "0000887921-23-000006",
   "cik": "887921",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity contracts, futures, forwards or price hedges of any kind appear in the filing; no commodity-risk disclosure in Item 1A or the notes, and no fair-value-measured instruments at either year-end (Note 9).",
-    "location": "Whole filing",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit derivatives of any kind (stem sweep: 'credit default' 0, ISDA 0, netting 0). Note 10 covers letters of credit only ($8.1M maintained at Dec 31, 2022; ~$6.3M standby LCs supporting insurance programs, cash-collateralized) \u2014 counterparty/collateral context, never cr evidence. Debt collateral and guarantee language throughout is credit context only.",
-    "location": "Whole filing; Note 10 (Financial Instruments)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "No equity derivative positions. Stock Plan options: none exercisable and no option activity in 2022 or 2021 (Note 12) \u2014 issuer equity-compensation form in any case. The Plan 'New Warrants' are to be issued by Reorganized Holdings on the Chapter 11 Effective Date to unsecured noteholders (Note 24 subsequent event): post-anchor and issuer-form under R-B2, not outstanding at December 31, 2022 and not liability-classified freestanding own-share instruments of the registrant at the anchor. RSUs and restricted stock are issuer equity compensation.",
-    "location": "Note 12 (Stock Compensation Plan); Note 24 (Subsequent Events, Plan/New Warrants)",
-    "state": "INACTIVE"
+    "evidence": "No interest rate derivative anywhere in the filing: 'swap' stem is zero file-wide; rate content is floating-rate debt pricing and LIBOR/EURIBOR floors inside the company's own loan terms (host terms, not bifurcated or carried derivatives). The fair value note states: 'As of both December 31, 2022 and December 31, 2021, the Company did not have any financial assets and liabilities that were required to be measured at fair value' \u2014 no derivative carrying at either anchor; AOCI has no derivative component.",
+    "location": "Fair Value Measurements note; Note 14, Accumulated Other Comprehensive Loss; debt note (LIBOR/EURIBOR floors)"
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Item 1A carries practice language only: Products Corporation 'may, from time to time, enter into foreign currency forward exchange contracts to hedge certain net cash flows denominated in foreign currencies,' with notional amount nil at December 31, 2022. No forward position is evidenced at either year-end (Note 9: no fair-value-measured instruments at Dec 31, 2022 or 2021), no forward gains/losses are reported (FX losses are remeasurement of USD-denominated intercompany payables), and AOCI holds no cash-flow-hedge component. Practice language without an anchor position is INACTIVE (R-B5/R-B8), not EXITED_YE.",
-    "location": "Item 1A (Risk Factors, foreign operations); Note 9 (Fair Value Measurements)",
-    "state": "INACTIVE"
+    "evidence": "Standing programme language only, identical in form to the prior read: Products Corporation 'may, from time to time, enter into foreign currency forward exchange contracts,' 'and at December 31, 2022, the notional amount of Products Corporation's foreign currency forward exchange contracts was nil.' No in-year FX derivative use is attested anywhere (no derivative gains/losses, no derivative AOCI component in 2021-2022, nothing carried at fair value), so the row is programme language without use \u2014 INACTIVE, not EXITED (R-B5/R-B8).",
+    "location": "Item 1A, foreign currency risk factor; Note 14, Accumulated Other Comprehensive Loss"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No interest rate swaps, caps, collars or floors held anywhere in the filing (stem sweep: swap 0, collar 0); all 'floor' hits are LIBOR/EURIBOR floors embedded in loan pricing terms, not instruments. Floating-rate debt and LIBOR-transition exposure are discussed as exposure only; Note 9 states no financial assets or liabilities were required to be measured at fair value at December 31, 2022 or 2021.",
-    "location": "Whole filing; Note 8 (Debt), Note 9 (Fair Value Measurements)",
-    "state": "INACTIVE"
+    "evidence": "No commodity derivative of any kind: 'futures' and 'collar' stems are zero file-wide; commodity mentions are raw-material/energy cost risk prose and pension plan asset-class descriptions (plan assets, not the registrant's positions, R-D5).",
+    "location": "Item 1A; Note 11, Pension and Post-retirement Benefits (plan assets)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout: 'credit default' stem is zero file-wide. Note 10 (Financial Instruments) covers only standby and trade letters of credit ($8.1 million maintained at December 31, 2022) \u2014 ordinary credit support, not a credit derivative position (R-B15 not engaged).",
+    "location": "Note 10, Financial Instruments"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity derivative position at the anchor. The filing's warrant content is the 'New Warrants' TO BE ISSUED under the Chapter 11 Plan on its post-year-end effective date \u2014 not issued or outstanding at December 31, 2022, and issuer instruments of Reorganized Holdings in any case, recorded under eq.issuer (R-B2 v4); no liability classification and no fair-value carrying (the fair value note confirms no assets/liabilities were measured at fair value at December 31, 2022 or 2021). No held warrants on others' shares (R-D6 not engaged), no ASR or own-share forward; Stock Plan awards are issuer instruments (eq.issuer).",
+    "location": "Item 1A / Chapter 11 Plan description (New Warrants to be issued under the Plan); Fair Value Measurements note; Note 12, Stock Compensation Plan"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2022,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

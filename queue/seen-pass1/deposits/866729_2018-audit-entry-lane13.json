@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contracts, futures, or NPNS language anywhere; zero sweep hits for collar/floor. Paper and printing exposure appears only as MD&A cost prose ('Paper is purchased directly from paper mills and other third-party sources'; 'it does expect price increases for paper in fiscal 2019') and as physical purchase commitments (Note 5 minimum print quantities $93.4M) \u2014 executory physical commitments, not derivative positions.",
-    "location": "Whole filing read; Item 1 (Production and Distribution), Item 7 MD&A, Note 5 (Commitments) \u2014 no commodity derivative disclosed",
+    "evidence": "No commodity derivative anywhere in the filing; futures and collar stems are zero. Paper is purchased directly from mills and manufacturing volumes are committed under ordinary physical supply agreements \u2014 normal-course physical procurement, with the Company never attested as a party to a commodity contract (R-B11 not engaged).",
+    "location": "Whole filing (stem sweep); Item 1 Business (paper procurement)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit default swaps, credit-linked instruments, or credit-contingent payout features; stem sweep returns zero hits for 'credit default', collateral, netting, and ISDA. The only credit-support item is open standby letters of credit of $5.3M issued under credit lines in support of insurance programs (Note 5) \u2014 counterparty/credit context, never cr evidence. Allowance for doubtful accounts is ordinary receivables accounting.",
-    "location": "Whole filing read; Note 5 (Commitments and Contingencies); Note 18 \u2014 no credit derivative or credit-contingent payout disclosed",
+    "evidence": "No credit derivative, credit default instrument, or credit-contingent payout anywhere in the filing; 'credit default' stem is zero and credit content is limited to ordinary counterparty creditworthiness and receivable collectibility prose (R-B15 not engaged).",
+    "location": "Whole filing (stem sweep)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Only issuer/compensation forms: stock options, restricted stock units, MSPP stock units, and the ESPP (Note 11), plus Class A Stock convertible into Common Stock on a share-for-share basis \u2014 an issuer conversion feature, not an eq position (R-B2). No warrants issued (the sole 'warrant' sweep hit is the verb in the PP&E policy), no convertible debt, and no liability-classified freestanding own-share instruments; no equity swaps, forwards, or purchased options on own or third-party shares.",
-    "location": "Whole filing read; Note 11 (Capital Stock and Stock-Based Awards); Item 5 \u2014 no equity derivative position disclosed",
+    "evidence": "eq.issuer only: employee stock options under the Company's equity plans; fiscal 2018 share repurchases (722,796 shares, ~$27.2 million) were open-market purchases under a Board buy-back authorization \u2014 no accelerated share repurchase, forward purchase contract, or other own-share derivative (R-B10 not engaged). No warrants exist in the filing (the single 'warrant' hit is a verb in the PP&E policy) and no warrants or options on others' shares are held (R-D6 v2 not engaged).",
+    "location": "Item 2, Issuer Purchases of Equity Securities; Note 12, Stock-Based Compensation; whole filing (stem sweep)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Note 18: 'The Company enters into foreign currency derivative contracts to economically hedge the exposure to foreign currency fluctuations associated with the forecasted purchase of inventory, the foreign exchange risk associated with certain receivables denominated in foreign currencies and certain future commitments for foreign expenditures... The notional values of the contracts as of May 31, 2018 and 2017 were $30.0 and $36.5, respectively. Net unrealized gains of $0.4... were recognized at May 31, 2018.' Note 19 names 'foreign currency forward contracts' carried at fair value (Level 2); Item 7A corroborates 'short-term forward exchange contracts' used as of May 31, 2018. Contracts 'are not designated as cash flow hedges' \u2014 not-designated language, not a dedesignation event, so the flag is false.",
-    "location": "Note 18 (Derivatives and Hedging); corroborated by Note 19 (Fair Value Measurements) and Item 7A",
+    "evidence": "Note 18: the Company enters into foreign currency derivative (forward) contracts to economically hedge forecasted inventory purchases, foreign-currency receivables and future foreign expenditure commitments; contracts outstanding at the May 31, 2018 anchor with notional values of $30.0 million ($36.5 million at May 31, 2017) and a net unrealized gain of $0.4 million recognized in other current assets/liabilities at the anchor, marked to market through SG&A. Note 19 confirms foreign currency forward contracts are measured at fair value on a recurring basis (Level 2). The contracts are expressly 'not designated as cash flow hedges' \u2014 not designated is not dedesignation, flag false. Item 7A's statement that the forward contracts 'were not significant as of May 31, 2018' is size language and does not defeat the attested anchor position (R-D7).",
+    "location": "Note 18, Derivatives and Hedging (p. 79); Note 19, Fair Value Measurements; Item 7A",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Item 7A states only rate exposure: 'The Company is subject to the risk that market interest rates and its cost of borrowing will increase and thereby increase the interest charged under its variable-rate debt.' Note 18 covers foreign currency contracts exclusively; Note 4 discloses no swaps/caps/collars. The sole 'swap' sweep hit is the UK pension plan footnote (Note 13): pooled funds that 'invest in UK government bonds and bond index-linked investments and interest rate and inflation swaps' \u2014 pension plan assets in third-party pooled funds, not registrant positions.",
-    "location": "Item 7A; Note 4 (Debt); Note 18 (Derivatives and Hedging) \u2014 no interest-rate derivative disclosed anywhere in the filing",
+    "evidence": "No interest rate derivative of the Company anywhere in the filing. The sole swap reference is in the pension note's plan-asset category descriptions: UK pension plan funds that 'invest in UK government bonds and bond index-linked investments and interest rate and inflation swaps' \u2014 assets of the pension trust, not positions of the Company, which is not a party to them and carries no such position in its own statements. Item 7A addresses only variable-rate debt exposure with no derivative use; LIBOR appears solely as the Loan Agreement's borrowing benchmark.",
+    "location": "Note 11, Pension and Postretirement Benefits \u2014 plan asset categories (footnote (3)); Item 7A; Note 4, Debt",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2018,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

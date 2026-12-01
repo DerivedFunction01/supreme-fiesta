@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Commodity exposure appears only as a supply/price risk factor ('increases in commodity prices, particularly copper, could affect our business'); no commodity forward, future, swap or option contract, and no NPNS election statement, appears anywhere in the filing.",
-    "location": "Item 1A risk factor on raw materials / commodity prices (copper); full-text sweep",
+    "evidence": "Whole read: no commodity instrument, position, or programme stated; futures and collar stems zero file-wide.",
+    "location": "Whole Form 10-K read",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout contract. 'Collateral' hits are debt-subordination boilerplate in the senior/convertible note descriptions; Note 14 addresses counterparty credit risk on cash and receivables, and the $49M letters of credit / $428M surety bonds are commercial performance commitments \u2014 counterparty context only, never cr evidence.",
-    "location": "Note 14, Concentration of Risk; Note 12, Contingencies (letters of credit / surety bonds)",
+    "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument ('credit default' stem zero). Credit content is concentration prose over cash, cash equivalents, and trade receivables only (R-B15 not engaged).",
+    "location": "Whole Form 10-K read (Notes \u2014 credit risk concentrations)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward or purchased option position. Issuer instruments only (eq.issuer, R-B2): $8M senior subordinated convertible notes due 2034 outstanding at December 31, 2014 (issued 2003, conversion price $488.37, cash-settlement of accreted principal at issuer option) and employee stock options/ESPP under the 2006 Incentive Plan \u2014 financing/compensation instruments the firm issues, not equity derivative usage; no liability-classified freestanding own-share instrument held as a position.",
-    "location": "Note 8, Long-Term Debt (Senior Subordinated Convertible Notes); Note 11, Stock-Based Compensation",
+    "evidence": "No equity derivative contract: no equity swap, forward, purchased option, ASR, or held warrant anywhere in the filing. Equity-linked items are issuer-side only (eq.issuer): employee stock options (2,981,111 outstanding) and restricted stock awards under the 2000/2006 incentive plans \u2014 the Item 12 table's 'Options, Warrants and Rights' is the standard column caption and its rows are options and restricted stock alone, with no warrants outstanding; and the $8M senior subordinated convertible notes due 2034 (3.75%) are the Company's own issued debt whose embedded conversion feature is nowhere bifurcated, staying eq.issuer under the R-B7 carve-out. No held warrants on others' shares (R-D6 not engaged).",
+    "location": "Item 12 (Securities Authorized for Issuance under Equity Compensation Plans); Stock Incentive Plan note; Debt note (Senior Subordinated Convertible Notes)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "FX exposure is translation/transaction exposure only: foreign-currency transaction gains/losses run through other income (net gain $0.2M in 2014) and translation adjustments through OCI; no forward, swap or other FX derivative contract is disclosed anywhere in the filing.",
-    "location": "Item 7A (market risk); Note 1, 'Foreign Currency Translation and Transactions'; MD&A results discussion",
+    "evidence": "Whole read: no FX contract, forward, or hedge stated anywhere. Item 7A discloses unhedged transaction exposure (EUR/CAD/GBP/DKK) with a 10% sensitivity only; the income-statement foreign currency amounts (net gain $0.2M in 2014, losses $3.9M/$2.8M in 2013/2012) are transaction/remeasurement gains and losses, not derivative transactions, so the 127 form is not engaged; translation adjustments in OCI are not derivative evidence (R-D2 v2).",
+    "location": "Item 7A; Significant Accounting Policies \u2014 Foreign Currency Translation and Transactions",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Policy language only: the Company 'may include interest rate swaps to convert fixed-rate debt to variable-rate debt, or to convert variable-rate debt to fixed-rate debt,' followed by 'There were no interest rate swaps outstanding at December 31, 2014.' No swap position, notional, balance, gain/loss or termination is stated for any period \u2014 permission/practice language without an anchor position (R-B5/R-B8); the year-end nil statement is an absence attestation, not evidence of an in-year position exited, so EXITED_YE is not grounded.",
-    "location": "Note 1, Summary of Accounting Policies \u2014 'Interest Rate Risk' paragraph",
+    "evidence": "The filing's only swap content is the Interest Rate Risk accounting-policy paragraph: the Company manages rate risk with fixed/variable debt mixes which 'may include interest rate swaps,' swaps would be recorded at fair value with changes in interest expense \u2014 and 'There were no interest rate swaps outstanding at December 31, 2014.' No swap position, notional, in-year entry, termination, or settlement is stated anywhere (all four swap-stem hits sit in that one paragraph); the balance sheet carries no derivative line and OCI contains no derivative component or reclassification (translation and pension only), so there is no R-D2 v2 residue and no in-year use to price an exit. Permission/practice language without a position at the anchor and without attested in-year use: INACTIVE under R-B5/R-B8, not EXITED.",
+    "location": "Significant Accounting Policies \u2014 Interest Rate Risk; Item 7A",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2014,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
