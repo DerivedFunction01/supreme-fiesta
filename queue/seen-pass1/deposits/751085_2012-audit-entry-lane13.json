@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity derivative contract of any form appears in the filing (stem sweep: 'commodity' 0 hits). Raw materials (electronic components, steel, aluminum enclosures) are bought from multiple suppliers in the ordinary course, and the $15.7 million of purchase obligations are ordinary-course purchase commitments with no NPNS election statement and no derivative contract attached.",
-    "location": "Part I, Item 1 (Suppliers and Raw Materials); Part II, Item 7 Summary of Contractual Obligations (purchase obligations)",
+    "evidence": "No commodity instrument anywhere in the filing; stem sweep (futures, collar, cap, floor, cross-currency, swap, notional) returns no commodity contract \u2014 \"cap\" hits are pension-asset \"large cap / small cap\" equity labels only.",
+    "location": "Whole filing (looked and absent)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position is held (stem sweep: 'credit default' 0 hits, 'ISDA' 0 hits, 'netting' 0 hits). Credit content is counterparty/customer context only: credit evaluations of customers with no collateral generally required, and approximately $0.9 million of outstanding letters of credit under the revolving facility - context, never cr evidence.",
-    "location": "Part I, Item 1A (credit risk factor); Note 10 Commitments and Contingencies (Letters of Credit); Note 16 Business Segment and Geographic Information",
+    "evidence": "No credit derivative or credit-contingent payout; the approximately $0.9 million of outstanding letters of credit (Note 10) are the Company's own credit-support commitments, and product warranties (Note 13) are not credit derivatives.",
+    "location": "Whole filing (looked and absent); Notes 10 and 13",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward, or purchased option position is held. The only equity-linked instruments are issuer/compensation forms: employee and director stock options (174 thousand outstanding) and restricted stock under the Company's stock incentive plans, and the registered Preferred Stock Purchase Rights under the 2003 Rights Agreement - all eq.issuer-side under R-B2, not eq usage. No warrants or convertible securities are outstanding (the 'warrant' and 'convertible' sweep hits are product warranties and hypothetical future-financing risk-factor language), and no liability-classified freestanding own-share instrument exists.",
-    "location": "Note 11 Stock-Based Compensation Agreements; Part II, Item 5; cover page (Preferred Stock Purchase Rights)",
+    "evidence": "Equity content is issuer-side only: two stock option plans, restricted stock (Note 11), and the Preferred Stock Purchase Rights; no held warrants or freestanding own-share contracts \u2014 the only \"warrant\" hits are a hypothetical future-financing risk factor and product warranties, and the only \"derivatives\" mention (Note 12) concerns pension plan assets, not the registrant.",
+    "location": "Whole filing (looked and absent); Note 11",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Item 7A states expressly: 'We did not have any foreign currency contracts, or hedge instruments or contracts, outstanding at December 30, 2012, or January 1, 2012.' The accompanying 'may selectively enter into foreign exchange contracts to hedge certain exposures' is permission/practice language with no anchor position (R-B5/R-B8), and no dated in-year FX position or exit is disclosed, so the row is INACTIVE rather than EXITED_YE. Foreign operations (Canada, UK) produce translation adjustments only.",
-    "location": "Part II, Item 7A (Foreign Currency Exchange Rates)",
+    "evidence": "\"We did not have any foreign currency contracts, or hedge instruments or contracts, outstanding at December 30, 2012, or January 1, 2012\"; the coexisting \"we may selectively enter into foreign exchange contracts to hedge certain exposures\" is permission/practice language (R-B8), and no in-year FX derivative transaction is attested anywhere in the filing.",
+    "location": "Part II, Item 7A, Foreign Currency Exchange Rates",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate swap, cap, collar or other rate derivative is disclosed anywhere in the filing (stem sweep: 'swap' 0 hits, 'notional' 0 hits). The Company had no long-term debt at December 30, 2012 and no amounts outstanding under its LIBOR+1.5% Associated Bank revolving facility; Item 7A interest-rate discussion addresses only the sensitivity of pension funding obligations to discount-rate changes, which is liability exposure, not a derivative position.",
-    "location": "Part II, Item 7A (Interest Rates); Note 5 Bank Borrowing Arrangements; Consolidated Balance Sheets",
+    "evidence": "No interest-rate derivative anywhere in the filing; the $12.5M Associated Bank revolver (LIBOR + 1.5%) had no amounts outstanding at December 30, 2012 (Note 5), and Item 7A's interest-rate sensitivity addresses pension funding obligations, not a derivative position.",
+    "location": "Whole filing (looked and absent); Part II, Item 7A; Note 5",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2012,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

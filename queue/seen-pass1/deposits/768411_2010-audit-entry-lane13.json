@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity derivative, futures or forward purchase contract of any kind; the $12,791K of purchase obligations in the contractual-obligations table are ordinary-course inventory purchase orders under standard terms, with no NPNS election statement and no commodity underlying named anywhere in the filing.",
-    "location": "MD&A \u2014 Liquidity and Capital Resources: Contractual Obligations; whole read and stem sweep",
+    "evidence": "No commodity instrument, futures contract, or commodity programme anywhere in the whole read; futures, collar and notional stems return zero hits. Looked and absent.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position; zero 'credit default', ISDA, netting and collateral hits in the sweep. Note 10's statement that the FX swap agreements 'contain credit risk to the extent that our bank counter-parties may be unable to meet the terms' is counterparty context only, never cr evidence. Remaining credit text is customer/distributor credit risk and the allowance for doubtful accounts.",
-    "location": "Notes \u2014 Note 10. Derivative Instruments and Hedging Activities (counterparty paragraph); whole read and stem sweep",
+    "evidence": "No credit derivative or credit-contingent payout anywhere; Note 10's sentence that the foreign currency swap agreements \"contain credit risk to the extent that our bank counter-parties may be unable to meet the terms of the agreements\" is counterparty-risk prose about the fx swaps (R-B15 not engaged), Item 1A's credit-risk factor is trade-receivable exposure to OEM customers and distributors, and Note 14's indemnifications are ordinary-course IP indemnities. Looked and absent.",
+    "location": "Note 10; Item 1A; Note 14",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward or purchased option held, and no liability-classified freestanding own-share instrument. Equity-side items are issuer/compensation forms only under R-B2: employee and director stock options (531,137 outstanding at December 31, 2010), restricted stock units, the Employee Stock Purchase Plan and the director Stock Grant Plan. The Item 5 table caption's 'options, warrants and rights' is the standard caption \u2014 no warrants are outstanding (Note 4 details none), and there is no convertible or other debt on the balance sheet.",
-    "location": "Notes \u2014 Note 4. Accounting for Stock Based Compensation; Item 5 \u2014 Equity Compensation Plan Information",
+    "evidence": "No held warrants, equity swaps, own-share forwards or ASR: the only \"warrants\" hits are the standard \"options, warrants and rights\" column headers of the Item 5 equity compensation plan table, and every underlying award is an issuer instrument \u2014 stock options (531,137 outstanding), restricted stock units and Employee Stock Purchase Plan shares \u2014 which rest under eq.issuer per R-B2 and ground no eq position; the remaining warrant-stem hits are product warranty text.",
+    "location": "Item 5 \u2014 Equity Compensation Plan Information; Note 4 \u2014 Accounting for Stock Based Compensation",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Note 10: 'At December 31, 2010, we had two open swap agreements for $1 million Singapore dollars and \u00a3175,000 British pounds that were purchased on that day' \u2014 foreign currency swap agreements hedging short-term inter-company financing transactions with the UK and Singapore subsidiaries, structured to mature on or about the last day of each quarter and designated as cash flow hedges; fair value at year-end inconsequential (Level 2, Note 3) because purchased on the anchor day, but the positions were held at year-end. Rolling programme corroborated by settlement results: net losses of $(23,000) in FY2010 and $(229,000) in FY2009 offsetting transaction gains on the underlying inter-company balances. Designated throughout; no dedesignation event in FY2010.",
-    "location": "Notes \u2014 Note 10. Derivative Instruments and Hedging Activities; MD&A \u2014 Inflation and Foreign Currency Transactions; Note 3. Fair Value Measurements",
+    "evidence": "Note 10: \"We enter into foreign currency swap agreements to hedge short-term inter-company financing transactions with our subsidiaries in the United Kingdom and Singapore. These currency swap agreements are structured to mature on or about the last day of each quarter and are designated as cash flow hedges. At December 31, 2010, we had two open swap agreements for $1 million Singapore dollars and \u00a3175,000 British pounds that were purchased on that day.\" MD&A repeats the two open agreements at December 31, 2010; Note 3 carries the agreements at fair value as a Level 2 measurement (\"inconsequential\" fair value does not defeat present use, R-D7); 2010 settlements produced net losses of $(23,000) offsetting inter-company balance gains. Positions outstanding at the anchor; no dedesignation or discontinuation is stated.",
+    "location": "Note 10 \u2014 Derivative Instruments and Hedging Activities; MD&A (Inflation and Foreign Currency Transactions); Note 3 \u2014 Fair Value Measurements",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate swap, cap, collar or other rate contract anywhere in the whole read; the only 'interest rate' text is the risk-free rate assumption in the stock-option valuation model. The Note 10 currency swaps are short-term spot/forward exchanges of SGD and GBP principal hedging inter-company financing balances \u2014 no interest-stream exchange is described, so they are not cross-currency interest rate swaps under R-B1 and ground no ir row. The company carries no debt on its balance sheet.",
-    "location": "Notes \u2014 Note 10. Derivative Instruments and Hedging Activities (the filing's only derivative note, foreign currency swaps only); Note 4 (interest-rate mentions are Black-Scholes risk-free-rate assumptions)",
+    "evidence": "No interest rate derivative anywhere in the whole read: the only swaps in the filing are the foreign currency swap agreements of Note 10, named currency swaps hedging short-term inter-company financing transactions with the UK and Singapore subsidiaries, never described as exchanging interest streams in two currencies and never named cross-currency interest rate swaps, so no R-B1 double-grounding arises; no interest rate swap, cap, collar or rate forward is mentioned in any note, Item 1A, or MD&A. Looked and absent.",
+    "location": "Note 10 \u2014 Derivative Instruments and Hedging Activities; whole filing",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2010,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). The business is optical sensors and inspection systems; purchasing is physical component procurement (Item 1 'Manufacturing': components from outside suppliers, inventory purchase orders) with no commodity contract, futures position, or NPNS election stated anywhere (sweep: NPNS 0, 'normal purchase' 0).",
-    "location": "Whole document read (10-K primary, Items 1-9B, 15, financial statements and Notes 1-15) plus stem sweep",
+    "evidence": "No commodity instrument, futures contract, or commodity programme anywhere in the whole read; futures, collar and notional stems return zero hits. Looked and absent.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout anywhere (sweep: 'credit default' 0). The only credit-risk text tied to derivatives is Note 9's counterparty paragraph \u2014 'Our foreign currency swap agreements contain credit risk to the extent that its bank counter-parties may be unable to meet the terms of the agreements' \u2014 which is counterparty risk of the fx swaps, not a credit-derivative position of the firm; all other 'credit' hits are tax-credit / credit-facility senses.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 9 counterparty-risk paragraph (p. 32)",
+    "evidence": "No credit derivative or credit-contingent payout anywhere; Note 9's sentence that the foreign currency swap agreements \"contain credit risk to the extent that its bank counter-parties may be unable to meet the terms of the agreements\" is counterparty-risk prose about the fx swaps, not a credit position (R-B15 not engaged); Note 13 contingencies are ordinary-course claims. Looked and absent.",
+    "location": "Note 9; Note 13",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No entered equity contract and no held warrant on a whole read (sweep: every 'warrant' hit is the product-warranty sense; no equity swap, forward, or purchased option is stated). Issuer-side specimens recorded under eq.issuer: the Rights Agreement dated December 7, 1998 (shareholder rights plan, Item 15 Exhibits 3.3/3.4) \u2014 an instrument the firm issued on its own shares, not an eq position under R-B2. The stock option plans and Employee Stock Purchase Plan (Note 11) are compensation grants, not eq positions. The April 2002 loan to Avanti Optics was represented by a convertible promissory note the firm HELD as lender, but Avanti liquidated in February 2003, its IP was transferred to the firm under the loan, and the remaining carrying value was written off in 2003 \u2014 the note was extinguished before the read year, no conversion occurred, and it was never bifurcated or carried as a derivative, so it grounds neither ACTIVE_YE nor EXITED_YE for FY2004. The 2002 Board share-repurchase authorization (expired October 2003; open-market purchases only) is not an R-B10 entered own-share forward. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; eq.issuer specimen at Item 15 exhibit index (Exhibits 3.3/3.4, p. 39); Avanti note at Note 14 (p. 35) and MD&A Related Party Transactions (p. 18)",
+    "evidence": "No held warrants, equity swaps, own-share forwards or ASR: every \"warrant\" hit in the filing is product \"warranty\" (warranty liability $646,000 at December 31, 2004). The only equity-linked instruments are the company's own issued stock options (973,577 outstanding) and Employee Stock Purchase Plan shares, which rest under eq.issuer per R-B2 and ground no eq position; the exhibit list's 1998 shareholder Rights Agreement is likewise an issuer instrument.",
+    "location": "Note 11 \u2014 Benefit Plans (Stock Option Plan; Employee Stock Purchase Plan); Note 2 warranty reconciliation",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Foreign currency swap agreements outstanding at the anchor: Note 9 \u2014 'We enter into foreign currency swap agreements to hedge short term inter-company financing transactions with our subsidiary in the UK. These currency swap agreements are structured to mature on or about the last day of each quarter and are designated as cash flow hedges. At December 31, 2004, we had one open swap agreement that was purchased on that date. As a result, there were no unrealized gains or losses as of December 31, 2004.' Item 7A repeats the same programme and the open position. During 2004 the firm recognized a net loss of approximately $464,000 from settlement of foreign currency swap agreements, offsetting the approximately $268,000 translation gain on the underlying inter-company balance \u2014 in-year use corroborating the standing programme, and the one open agreement purchased on the anchor date itself is a position held at year-end (the zero unrealized gain/loss is a consequence of the purchase date, not absence \u2014 R-B3 v2). Designated as cash flow hedges; no dedesignation event stated, so dedesignated = false.",
-    "location": "Primary 10-K, Note 9 'Derivative Instruments and Hedging Activities' (p. 32) and Item 7A (p. 20)",
+    "evidence": "Note 9: \"We enter into foreign currency swap agreements to hedge short term inter-company financing transactions with our subsidiary in the UK. These currency swap agreements are structured to mature on or about the last day of each quarter and are designated as cash flow hedges. At December 31, 2004, we had one open swap agreement that was purchased on that date.\" Item 7A repeats the open position at December 31, 2004 and records a net loss of approximately $464,000 from settlement of foreign currency swap agreements during 2004. A swap outstanding at the anchor (purchased on the anchor date, maturing after it) is present use; no dedesignation or discontinuation is stated.",
+    "location": "Note 9 \u2014 Derivative Instruments and Hedging Activities; Item 7A",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or other rate contract is stated anywhere (sweep: notional 0; 'interest rate' occurs only in Item 7A's hypothetical 1% sensitivity over the available-for-sale securities portfolio and in Note 11's Black-Scholes risk-free-rate assumption). The firm carries no debt at all (MD&A: 'We have no debt'; contractual obligations table shows Borrowings $\u2014). The Note 9 currency swaps do not ground ir: the filing names them only 'foreign currency swap agreements' hedging an inter-company financing balance, describes no exchange of interest streams in two currencies, and states no rate for any swapped leg, so under R-B1 v2/v3 they class fx only (the filing does not name them cross-currency interest rate swaps; sweep: 'cross-currency' 0). No express no-interest-rate-swaps statement exists, so the INACTIVE rests on looked-and-absent over the whole read.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 9 (p. 32) and Item 7A interest-rate sensitivity paragraph (p. 20)",
+    "evidence": "No interest rate derivative anywhere in the whole read: the only swaps in the filing are the foreign currency swap agreements of Note 9 / Item 7A, named currency swaps hedging short-term inter-company financing with the UK subsidiary and never described as exchanging interest streams in two currencies and never named cross-currency interest rate swaps, so no R-B1 double-grounding arises; Item 7A's rate content is a hypothetical 1% rate sensitivity on the available-for-sale marketable securities portfolio, not a derivative position. Looked and absent.",
+    "location": "Item 7A; Note 9",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2004",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2004,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

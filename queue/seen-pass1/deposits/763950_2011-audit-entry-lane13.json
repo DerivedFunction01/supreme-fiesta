@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, futures position or NPNS statement of any form. The filing is a CBRNE detection-equipment reseller's 10-K; every 'commodit-' sweep hit is CFTC boilerplate in Item 10's legal-proceedings enumeration (futures commission merchant / commodity trading advisor categories), not a position.",
-    "location": "Whole filing; Notes 1\u201310",
+    "evidence": "The only futures hits are Item 10 director-disqualification boilerplate ('Acting as a futures commission merchant...', CFTC violation findings) \u2014 the CFTC frame, with the filer never a party to any commodity instrument (R-B11); no commodity position of any kind.",
+    "location": "Item 10; whole filing",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position (sweep: 'credit default' 0, ISDA 0, netting 0). The sole collateral hit is customer-credit practice ('the Company required no collateral when it extends credit to its customers') \u2014 counterparty context only, never cr evidence.",
-    "location": "Note 2 \u2014 Concentration of Credit Risk; whole filing",
+    "evidence": "No credit-contingent payout, credit derivative, or credit default instrument anywhere in the filing; the credit default stem is zero file-wide.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward or purchased option held. Issuer forms only under R-B2: 34,000 stock options outstanding at December 31, 2011 (compensation/CEO grants, $66 exercise price), warrants outstanding nil (activity table warrant column empty; 'There were no warrants granted during 2011 and 2010'; the 2005 Trilogy warrant is a settled litigation item, not outstanding). The FY2011 debt-to-stock conversions (3,995,995,423 shares for $439,255 principal + $36,019 interest) were negotiated conversion agreements settling plain fixed-rate promissory notes, recorded as a loss on settlement of debt \u2014 no conversion feature or warrant is carried as a derivative liability anywhere (balance sheet has no derivative liability line), so the R-B2 liability-classified exception does not fire.",
-    "location": "Note 7 \u2014 Equity (Conversion of Debt; Warrants; option/warrant activity table); Item 5",
+    "evidence": "Issuer instruments only, resting under eq.issuer: Note 7 states 'There were no warrants granted during 2011 and 2010' and the options/warrants activity table shows the warrants column nil at December 31, 2010 and December 31, 2011 (options 34,000 outstanding); no warrant or derivative liability on the December 31, 2011 balance sheet; the 2011 debt-to-equity conversions are conversions of the company's own-issued notes (embedded features in own-issued instruments stay eq.issuer, R-B7); no warrants held under R-D6, no entered own-share forward or ASR under R-B10, and no liability-classified freestanding own-share instrument under the R-B2 split.",
+    "location": "Note 7 (Capital Stock / WARRANTS); Item 5",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No foreign-currency forward, option or swap contract stated anywhere (sweep: 'foreign currency' 0). The only FX content is unhedged exposure prose: most sales are in Japan and yen devaluation would hurt competitiveness \u2014 exposure without any anchor position is INACTIVE under R-B5/R-B8.",
-    "location": "Item 1A, Risk Factors \u2014 Currency Risk; whole filing",
+    "evidence": "The 'Currency Risk' risk factor discusses Japanese-yen sales exposure as business prose only; no FX contract, forward, swap, or hedge appears anywhere in the filing, and no FX position is carried at the December 31, 2011 anchor.",
+    "location": "Item 1A Risk Factors (Currency Risk); whole filing",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest-rate swap, cap, collar or other rate contract anywhere in the filing (stem sweep: swap 0, hedg- 0, notional 0). All debt is plain fixed-rate promissory notes at 9%\u201312.5% (Notes 5\u20136) and the December 31, 2011 balance sheet carries no derivative liability; no rate position held at year-end or during FY2011.",
-    "location": "Item 7A (not applicable \u2014 smaller reporting company); Notes 5\u20136, notes payable schedules",
+    "evidence": "No interest rate derivative anywhere in the filing; the swap stem is zero file-wide; Note 6 borrowings are plain fixed-rate promissory notes (several in default or verbally extended), and Item 7A reads 'Not applicable for Smaller Reporting Companies' with no market-risk derivative disclosure.",
+    "location": "Whole filing; Note 6 (Notes Payable) and Item 7A",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2011,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

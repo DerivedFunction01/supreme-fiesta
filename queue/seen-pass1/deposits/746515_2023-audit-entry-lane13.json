@@ -3,41 +3,41 @@
   "accession": "0000950170-24-019394",
   "cik": "746515",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No commodity derivative contract of any form appears in the filing (no futures/forwards/options on any commodity underlying; 'collar' 0 hits). Fuel is discussed only as an integral part of carriers' costs that flows into the Company's buy and sell rates \u2014 a pass-through commercial exposure, not a held position. The $90 million of unconditional purchase obligations are short-term physical capacity reservations with asset-based carriers (space on a guaranteed basis), ordinary-course service procurement, not commodity contracts; no NPNS election statement appears because no derivative or physical commodity purchase contract requiring one is disclosed. INACTIVE.",
-    "location": "Item 1 \u2014 Business; MD&A \u2014 Currency and Other Risk Factors (fuel); Note 8.A (Unconditional Purchase Obligations)",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position of any kind ('credit default' 0 hits, ISDA 0, netting 0, collateral 0). The only credit apparatus is counterparty/guarantee context, which under the binding rules is never cr evidence: the Company was contingently liable for ~$87.4 million under standby letters of credit and guarantees supporting foreign subsidiaries' ordinary-course obligations to direct carriers and customs/VAT duty deferrals (underlying amounts already recorded as subsidiary obligations), plus bank lines of credit. The accounts receivable credit-loss allowance ($6,550) is a CECL valuation allowance on trade receivables, not a credit-contingent payout contract. INACTIVE.",
-    "location": "Note 8.C (Credit Arrangements); MD&A \u2014 Liquidity and Capital Resources; Note 1.C (Accounts Receivable)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "No equity derivative position: no equity swaps, forwards or purchased options over own shares, no ASR forward, no convertible debt (convertib- 0 hits) and no warrants outstanding \u2014 the only 'warrant' hits in the filing are the generic column headers of the Item 12 equity-compensation-plan table. Own-share instruments present are issuer forms only under R-B2: employee/director stock options (1,135 shares outstanding at Dec 31, 2023, all exercisable, equity-classified share-based compensation), RSUs, PSUs and the 2002 Employee Stock Purchase Plan, plus open-market repurchases under the Discretionary Stock Repurchase Plan (12.1 million shares repurchased in 2023). No liability-classified freestanding own-share instrument exists, so the R-B2 exception does not fire. INACTIVE.",
-    "location": "Note 5 (Shareholders' Equity); Item 5 \u2014 Issuer Purchases of Equity Securities; Item 12 equity compensation table",
-    "state": "INACTIVE"
+    "evidence": "Item 7A Interest Rate Risk covers cash and short-term investments only; the Company had no long-term debt at the anchor; swap and notional stems are zero file-wide. Looked and absent.",
+    "location": "Item 7A, Interest Rate Risk"
    },
    "fx": {
+    "state": "EXITED_YE",
     "dedesignated": false,
-    "evidence": "Express non-position statements in three places: 'We had no foreign currency derivatives outstanding at December 31, 2023 and 2022' (Item 7A and MD&A) and Note 1.J repeats no FX derivatives outstanding at both year-ends. The Company states it 'currently do[es] not use derivative financial instruments to manage foreign currency risk' and manages exposure by accelerating intercompany settlements; hedging is entered only in limited locations with regulatory/commercial restrictions on moving money, and 'any such hedging activity during 2023 and 2022 was insignificant.' That activity is undated, unquantified and names no instrument, counterparty or position, so it does not meet the EXITED_YE bar of dated, class-attributed in-year evidence; the operative language is permission/practice form (R-B5/R-B8). Net FX losses of ~$15 million in 2023 are unhedged transaction losses. INACTIVE.",
-    "location": "Item 7A \u2014 Foreign Exchange Risk; MD&A \u2014 Currency and Other Risk Factors; Note 1.J (Foreign Currency)",
-    "state": "INACTIVE"
+    "evidence": "127-form attestation, stated identically in Item 7A, MD&A and Note 1: the Company 'currently do[es] not use derivative financial instruments to manage foreign currency risk and only enter[s] into foreign currency hedging transactions in limited locations where regulatory or commercial limitations restrict our ability to move money freely. Any such hedging activity throughout the year ended December 31, 2023, was insignificant' and 'We had no foreign currency derivatives outstanding at December 31, 2023 and 2022.' In-year FX hedging transactions attested for 2023 (an activity existed to be measured as insignificant; size does not defeat use, R-D7) with no position at the anchor. No designation or discontinuation language anywhere, so the flag is false. AOCI is foreign currency translation only, not derivative evidence.",
+    "location": "Item 7A, Foreign Exchange Risk; MD&A; Note 1 (Foreign Currency)"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No interest rate derivative of any kind appears anywhere in the filing (stem sweep: 'swap' 0 hits, 'interest rate swap' 0, 'notional' 0). The Company had no long-term debt at December 31, 2023 \u2014 only $53 million drawn on foreign subsidiaries' short-term bank lines of credit \u2014 and Item 7A's interest rate risk disclosure covers only cash and cash equivalents invested at short-term market rates, stating a hypothetical 10 bp rate change would not significantly impact earnings. No position held at year-end and no in-year rate contract is stated, so INACTIVE rather than EXITED_YE.",
-    "location": "Item 7A \u2014 Interest Rate Risk; MD&A \u2014 Liquidity and Capital Resources; Note 8.C (Credit Arrangements)",
-    "state": "INACTIVE"
+    "evidence": "No commodity instrument anywhere in the whole read; futures and collar stems are zero file-wide; the filer is never a party to a commodity contract (R-B11 stance absent).",
+    "location": "Whole document"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout; credit-default stem is zero file-wide; standby letters of credit and guarantees support the Company's own subsidiaries' ordinary-course obligations, not credit derivatives (R-B15 not engaged).",
+    "location": "Whole document; commitments note"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer-side only under eq.issuer (R-B2): the only warrant hits are the Item 12 equity-compensation plan table column headers ('Options, Warrants and Rights') over the Company's own stock options, RSUs and PSUs; share repurchases are open-market spot purchases, not an entered forward or ASR (R-B10); no warrants held (R-D6 not engaged).",
+    "location": "Item 12; Note 2 (shareholders' equity)"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2023,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
