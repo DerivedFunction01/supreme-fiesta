@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000832370-11-000002",
+  "cik": "832370",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0, NPNS 0). The firm's inventory is telecom equipment and prepaid calling cards held for resale \u2014 physical procurement and distribution prose (Items 1-2, Note 2 revenue policies) with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read (10-K/A body, Items 1-15, financial statements and Notes 1-25) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit text is exposure prose \u2014 Note 2 'Concentrations of Credit Risk' over trade receivables and Note 7's customer revenue/receivable concentrations \u2014 the credit quality of the firm's own receivables, not an R-B15 payout contract; all other 'credit' hits are the Thermo Credit line-of-credit and lines-of-credit senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentrations of Credit Risk' and Note 7 (F-15, F-19)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract and no held warrant: the filing's entire own-share complex is issuer-side and is recorded here as eq.issuer scope. (1) Issued warrants outstanding at the June 30, 2010 anchor per Note 17's table (~7.93M warrants, strikes $0.01-$6.00, expiries 2010-2014) are carried equity-side throughout: the warrant component of the promissory notes is Black-Scholes valued and recorded as a debt discount credited to additional paid-in capital ($779,091 in FY2010; $1,132,869 expensed in FY2009), and no warrant or derivative liability is carried on either balance sheet \u2014 so R-B2 v2-v4's liability-classification split never engages, even though an event of default in-year reduced the exercise price on 4,145,454 warrants from $0.35 to $0.01 and triggered 1,036,363 additional $0.01 warrants (a down-round feature the filing still equity-classifies). (2) The convertible promissory notes with variable conversion prices (50%/58% of Market Price, most-favored-nations clauses) and the Series D/E/F/G convertible preferred carry conversion features embedded in the firm's own issued instruments, accounted for as beneficial conversion features in APIC ($422,786 FY2010; $462,454 FY2009) and never bifurcated \u2014 eq.issuer under R-B7's carve-out. (3) The June 17, 2010 AGS reserve equity financing agreement (Note 23) is an issuer-side equity line for future sales of the firm's own shares, undrawn at the anchor. (4) Redquartz's 3,750,000 warrants were cancelled in FY2009, before the read year. Compensation options are plan grants (none outstanding at the anchor). No dedesignation event stated; the filing contains no hedge-designation language at all.",
+    "location": "Note 17 'Stockholder's Equity - Warrants' (F-31/F-32), Note 15 'Warrant Component' and convertible-note text (F-24-F-27), Note 23 (F-38), statements of stockholders' equity (F-6/F-7)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent as a contract class on a whole read: no forward, swap, or option on foreign currency anywhere (sweep: swap 0, 'forward contract' 0, 'currency swap' 0). The currency content is denominated debt and remeasurement only: Euro convertible promissory notes and a EUR100,000 note, translated at the transaction-date rate and adjusted quarterly, producing a $158,469 transaction gain in FY2010 against a $71,109 loss in FY2009 (Note 2 'Foreign Currency Transactions'; Note 21) \u2014 remeasurement of the firm's own borrowings, not a contract. Note 21's one embedded form \u2014 the USD $1,000,000 owed to CHVC which 'may, at CHVC's option, have to be paid through a payment of GBP721,000' \u2014 is a settlement-currency option inside an own-debt host that the filing never bifurcates or carries (sweep: bifurcat 0, embedded 0; no derivative line on the balance sheet), so it is non-usage under R-B7. Item 7A is 'Not Applicable to Smaller Reporting Companies'; revenues were 100% U.S. in FY2010.",
+    "location": "Note 21 'Exchange Gains and Losses' (F-37), Note 2 'Foreign Currency Transactions' (F-15), MD&A 'Interest Expense and Foreign Exchange'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet, and no interest-rate contract of any kind. The debt book is plain promissory notes, convertible notes, and lines of credit at stated fixed or prime-plus rates (Notes 14-15); interest expense of $3,457,600 is accrual on those notes plus amortization of warrant/beneficial-conversion debt discounts. The filing contains no hedge-designation language, so the flag is false on the merits.",
+    "location": "Whole document read plus stem sweep; nearest text is MD&A 'Interest Expense and Foreign Exchange' and Notes 14-15 (F-23-F-30)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2010",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 cure-2 window supply (lane 13), packet 832370_2010 (primary.bin: Form 10-K/A for the fiscal year ended June 30, 2010, accession 0000832370-11-000002), the document designating FY2010; the draw key (832370, 2011) stands as the named gap. Claimed via reg.py claim for lane 07 before the read; read blind and whole from the packet.",
+  "supersede": true
+ }
+]

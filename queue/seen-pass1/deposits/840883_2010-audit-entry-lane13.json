@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001193125-11-059400",
+  "cik": "840883",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' in the entire packet (sweep counts: commodity 0, futures contracts 0 \u2014 every 'futur' hit is the ordinary word 'future'). Raw materials and manufactured components appear only as physical inventory/procurement prose (Note 1 Inventories; Item 1 business description of thermal processing equipment) with no commodity contract, futures position, or NPNS election stated anywhere. The firm is a party to no commodity instrument in any period presented.",
+    "location": "Whole document read (10-K body, financial statements and Notes 1-11) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit text is Note 5's concentration-of-credit-risk prose over customer accounts receivable and cash balances \u2014 customer credit exposure of the trade book, not an R-B15 payout contract \u2014 and Item 1A/Item 3 legal and EPA contingency prose, none of it a credit-derivative position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 5 'Concentration of Credit Risk and Significant Customers'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: swap 0, convertib 0). Note 8 documents only compensation-plan instruments \u2014 employee and non-employee-director stock options under the 1993/2003 Equity Incentive Plans and the 1989/1998 director plans (1,277,264 options outstanding at December 31, 2010), restricted stock, and an Employee Stock Purchase Plan \u2014 which are compensation grants, not eq positions, and no warrant or convertible instrument issued by the firm is described anywhere in the filing (the Item 12 table caption 'options, warrants and rights' is the standard plan-table heading; the securities counted there are the Note 8 options), so no eq.issuer payload arises. Treasury stock purchases are open-market repurchases, not own-share contracts. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 8 'Stock Option and Purchase Plans' and Item 12 equity compensation plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign currency position at the December 31, 2010 anchor and no entry, use, or closure in the read year: the filing's only derivative evidence in any class is one comparative cash-flow line \u2014 'Settlement of forward hedge contract' of $30 thousand in the year ended December 31, 2008, under investing activities, with the 2010 and 2009 columns blank. A forward hedge contract therefore existed and was settled in 2008, two years before the read year; prior-year use alone, with no in-year entry or closure and nothing held at the anchor, reads INACTIVE under R-B5 (the 903571 FY2009 fx form), not EXITED. Item 7A and Note 5 state foreign currency exposure (subsidiaries transacting in local currencies; U.S.-dollar and RMB balance-sheet accounts) with no hedging instrument named, and the foreign currency translation adjustments in accumulated other comprehensive income ($1,625 thousand at the anchor) are translation AOCI, non-derivative under R-D2 v2. No designation or dedesignation language appears anywhere in the filing, so the flag is false on the merits.",
+    "location": "Consolidated Statements of Cash Flows, investing activities (2008 comparative column); Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; Note 5",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap', 'notional', or 'collar' in the entire packet. The firm's only debt is a fixed-rate mortgage note secured by its Billerica real property ($8,688 thousand at the anchor; rate reduced from 6.84% to 5.50% by the September 9, 2010 Loan Modification Agreement \u2014 a loan amendment, not a derivative), and Item 7A states expressly: 'As of December 31, 2010, all of our long-term debt obligations are fixed rate financial instruments. Therefore we are not exposed to interest rate risk resulting from variable interest rate of our debt.' Every remaining 'interest rate' hit is the mortgage rate itself, the Black-Scholes risk-free-rate assumption in Note 8, or ASC 820 valuation-methodology prose in Note 9 (R-D3 mechanics language). No interest rate contract in any period presented; no dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; Item 7A market-risk statement; Note 3 'Debt, Capital Leases, Commitments and Contingencies'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2010",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 cure-2 supply (d5cure2), packet 840883_2010, claimed via reg.py claim for lane 07 before the read. PACKET.md guard named a part-shell block ('Part II absent'); the packeted document as read is the complete Form 10-K for the fiscal year ended December 31, 2010 (Items 1-15 all present, Part II and Item 7A/Item 8 verified in the body, matching the packet's own tag-stripped content verification) \u2014 the 1013871_2024/881524_2001 over-block shape; coverage priced whole on the document as read, discrepancy recorded here. Document designates FY2010, matching the packet key \u2014 no re-key, no gap.",
+  "supersede": true
+ }
+]

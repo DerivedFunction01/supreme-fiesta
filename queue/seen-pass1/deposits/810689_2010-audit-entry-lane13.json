@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000950123-11-031278",
+  "cik": "810689",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0, NPNS 0). No commodity contract, futures position, or physical-delivery contract text appears anywhere; the filer is a North Carolina community bank whose business text is lending and deposit-taking only. No dedesignation event stated.",
+    "location": "Whole document read (10-K Items 1-9B, Item 15, financial statements and Notes 1-18) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). Note 17's 'financial instruments whose contract amounts represent credit risk' are commitments to extend credit ($77,268K at December 31, 2010) and standby letters of credit ($1,262K) \u2014 ordinary lending commitments, not credit-contingent payout contracts under R-B15. All other 'credit' text is loan-portfolio credit quality, allowance methodology, and collateral-guarantee prose. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 17 'Commitments and Contingencies' and MD&A 'Off-Balance Sheet Arrangements'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased option, or held warrant appears anywhere in the read (sweep: 'equity swap' 0, 'total return' 0; 'warrant' occurs only as verb senses and in the Item 12 equity-compensation table column header 'Options, Warrants and Rights' \u2014 no warrants are outstanding). The only own-share instruments are employee stock options under the Company's stock option plans (20,486 outstanding at December 31, 2010, Note 8) \u2014 compensation-plan grants, issuer-side scope recorded in the eq.issuer payload, not eq positions. The 'mandatory convertible securities' phrase in Item 1 is Tier 2 capital-category boilerplate, not an instrument of the firm; no convertible or warrant was issued. The common stock repurchase plan was suspended in 2007 and no own-share forward was entered (R-B10). No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Employee stock options outstanding under the Company's stock option plans: 20,486 shares reserved at December 31, 2010 (Note 8), exercise prices substantially above market; compensation grants, equity-classified issuer instruments. No issued warrants or convertibles."
+    },
+    "location": "Whole document read plus stem sweep; issuer instruments at Note 8 'Stock Options' and Item 12 equity compensation plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currenc' in the entire packet \u2014 no foreign currency exposure, contract, or translation text of any kind. The filer is a domestic North Carolina community bank (Bank of Granite) with no foreign operations stated. No FX forward, swap, or option appears; no dedesignation event stated.",
+    "location": "Whole document read (10-K Items 1-9B, Item 15, financial statements and Notes 1-18) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap', 'notional', or 'hedg' in the entire packet; no derivatives note, no derivative asset or liability on the December 31, 2010 balance sheet, and Item 7A reads 'This item is not applicable.' The MD&A asset/liability discussion (ALCO policy, gap analysis, simulation modeling) names no instrument and states no position \u2014 risk-management mechanics only (R-D3/R-B8). The sole rate-linked contract form is Note 11's Federal Home Loan Bank convertible advance ($3,000K at December 31, 2009, $0 at December 31, 2010, due March 9, 2011): the Bank's own borrowing, carried as debt with no bifurcation or derivative carrying value stated \u2014 a non-bifurcated embedded feature in an own-issued borrowing is non-usage under R-B7, and its repayment during 2010 is a debt repayment, not a derivative exit. No designation or dedesignation language appears anywhere in the filing.",
+    "location": "Whole document read plus stem sweep; nearest text is MD&A 'Liquidity and Asset/Liability Management' (Item 7) and Note 11 'Long-Term Borrowings'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2010",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure packet (lane 13 issuance), claimed via reg.py claim for lane 07 before the read; packet keys on the winning candidate's cover designation FY2010 (fiscal year ended December 31, 2010) \u2014 the draw key FY2011 stands as the named gap on this source face; PACKET.md guard part-shell block overridden at issuance on content verification, and the read confirms Item 7, Item 7A, Item 8 and the statement surfaces entire",
+  "supersede": true
+ }
+]
