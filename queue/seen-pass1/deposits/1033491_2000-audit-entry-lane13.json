@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000912057-01-001613",
+  "cik": "1033491",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The Company is an automated-lighting manufacturer/rental business; raw-material and component purchasing prose in Item 1 (Manufacturing) is physical procurement only, with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read (10-K body + financial statements and Notes A-Q) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only guarantee text is the Company's own guarantee of its subsidiaries' credit facilities (Notes E and Q; Exhibit 10.57 cross-border guarantee & indemnity for the London subsidiary's loan) \u2014 the firm's own obligations, not a credit-protection position of the firm under R-B15; all other 'credit' hits are credit-facility / lines-of-credit senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Notes E and Q (credit facility guarantees)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract entered by the firm and no held warrant: no equity swap, own-share forward, or purchased option appears anywhere. Issuer-side content recorded as eq.issuer scope: warrants issued by the Company in connection with credit facility amendments \u2014 242,233 shares at $11.53 issued July 1996 and 53,824 shares at $3.75 issued August 1999, the 1996 warrants repriced to $3.75 in August 1999 \u2014 296,057 warrants outstanding at September 30, 2000, expiring December 31, 2004, none exercised. The warrants are equity-classified in the filing's own accounting (valued at $600 and recorded in stockholders' equity; the repricing write-off taken to additional paid-in capital, with a 'Stock Purchase Warrants' equity column carried at $600 at October 1, 1997 and revalued to zero in fiscal 1999), so they stay under eq.issuer per the R-B2 v2 classification split and ground no eq state. Employee stock options (657,900 outstanding at September 30, 2000 under the fixed option plan) are compensation-plan grants, and the September 1999 Stockholders Rights Plan rights are an issuer instrument; neither is an eq position.",
+    "features": {
+     "eq.issuer": "found \u2014 issued warrants outstanding at the anchor (296,057 shares at $3.75, expiring December 31, 2004), equity-classified and recorded in stockholders' equity; employee stock options and Rights Plan rights also issuer-side"
+    },
+    "location": "Note G 'Stockholders' Equity' (warrants, options, Rights Plan); Note B EPS paragraph (warrants outstanding at September 30, 1999 and 2000); Exhibit index 4.2-4.8 (1996 Warrant Agreement)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign currency derivative contract is stated anywhere in the filing. The Company's currency-risk management is foreign-currency borrowing, not contracts: MD&A and Item 7A state the Company 'has typically hedged a portion of its currency fluctuation risk by borrowing foreign currencies under the Old Credit Facility' and that the GBP London Bank Loan 'serves as an economic hedge for net cash generated from those operations' \u2014 denominated debt is a host borrowing, not an FX derivative position, and the filing itself notes it 'would not qualify for hedge accounting under SFAS No. 133'. The only forward-looking sentence \u2014 'In the future, the Company may use other financial instruments to hedge its foreign currency fluctuation risk' \u2014 is permission language (R-B8), not use. Foreign currency text otherwise is SFAS 52 translation (accumulated other comprehensive income is foreign currency translation adjustment only, $(319) at September 30, 2000). No FX position at the anchor and no in-year FX derivative use, so INACTIVE, not EXITED.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; MD&A 'Liquidity and Capital Resources'; Note E (foreign currency borrowings passage)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "The Company's only interest rate derivatives were interest rate swap agreements with two primary lenders, notional principal $24,200 as of September 30, 1998, converting variable LIBOR exposure on U.S. dollar borrowings to a fixed weighted average rate of 7.79% (Note E). Note B's 'Derivative Instruments' policy and Note E both state the Company terminated the interest rate swap agreements in August 1999 for $300 in cash from the counterparty, recording a gain in SG&A. August 1999 falls in fiscal 1999 (year ended September 30, 1999), before the read year (fiscal 2000, October 1, 1999 - September 30, 2000): the closure is a pre-year closure, no swap was held at the September 30, 2000 anchor, and no interest rate derivative use occurred in fiscal 2000, so the row is INACTIVE under R-B5, not EXITED_YE. No dedesignation event is stated (pre-FAS 133 accrual accounting; the swaps were terminated outright in the prior year). The ISDA Master Agreements in the exhibit index (Exhibits 10.30, 10.31, dated 1993 and 1996) are the terminated swaps' framework documents, not positions. SFAS 133 adoption disclosure (Note B) confirms 'the Company does not have significant derivative activity'.",
+    "location": "Note B 'Derivative Instruments' policy (p. F-9); Note E 'Long-Term Obligations' (swap notional and August 1999 termination, pp. F-12/F-13)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 cure-2 packet (lane 13 issuance), claimed via reg.py claim for lane 07 before the read; packet document set is the primary 10-K only (no EX-13 designated), read whole",
+  "supersede": true
+ }
+]

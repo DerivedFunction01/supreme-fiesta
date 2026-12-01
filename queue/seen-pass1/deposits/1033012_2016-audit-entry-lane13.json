@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001033012-17-000027",
+  "cik": "1033012",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' in the entire filing (stem sweep), and no commodity contract, future, or NPNS election appears anywhere. The derivative inventory in Note 1 (Derivatives policy), Note 11 and Note 22 is confined to interest-rate instruments (swaps, swaptions, Treasury/euro dollar futures, MBS forwards, rate lock commitments).",
+    "location": "Whole document read (10-K Items 1-15, financial statements and Notes 1-25) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0, no CDS). Standby and commercial letters of credit ($30M, Note 21) are guarantee commitments issued for customers, not credit-derivative positions; FHA/VA guarantees attach to loans the firm holds, not to a derivative contract; Note 11's counterparty non-performance prose is exposure language about the ir contracts, not a credit-derivative position of the firm. All other 'credit' hits are loan-credit-quality / lines-of-credit senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 21 Commitments and the Note 11 counterparty-risk paragraph",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Freestanding liability-classified own-share warrants outstanding and carried at the anchor: Note 15 - the May Investor Warrants (granted January 30, 2009 under anti-dilution provisions of the May 2008 private placement) 'do not meet the definition of a contract that is indexed to our own stock under U.S. GAAP. Therefore, the May Investor Warrants are classified as a liability which is recorded in other liabilities... and are measured at fair value' - $4M liability at December 31, 2016 (Note 22 recurring fair value table: warrant liabilities $(4)M, Level 2, Black-Scholes); 378,334 warrants were exercised during 2016 and warrants on 237,627 shares at $10.00 remained at year-end. A liability-classified freestanding own-share instrument is not issuer-side and grounds eq present use under R-B2 v4. Issuer-side scope (eq.issuer, recorded here as scope only): the TARP warrant issued January 30, 2009 (up to ~645,138 shares at $62.00, exercisable through January 30, 2019, still outstanding after the 2016 TARP redemption; not liability-classified in the filing), employee stock options (45,791 outstanding at $80.00) and restricted stock units under the stock-compensation plans (Note 18), and the Item 5 equity compensation plan table (1,507,701 securities). No dedesignation event applies to this class.",
+    "location": "Note 15 - Warrants (p. 103), Note 22 - Fair Value Measurements, Notes 17-18",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: MD&A Market Risk states 'We do not have any material foreign currency exchange risk or equity price risk,' and no foreign-currency derivative, currency swap, cross-currency contract, or forward currency contract appears anywhere in the filing (stem sweep: no 'currency swap' / 'cross-currency' hits; 'currency exchange rates' occurs only in the generic market-risk definition sentence). The 'euro dollar futures' named in Note 11's 2015 comparative table are U.S.-dollar interest-rate futures, priced on the ir row, not FX instruments.",
+    "location": "MD&A 'Market Risk' (Part II, Item 7) plus whole document read and stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate derivatives outstanding at the December 31, 2016 anchor (Note 11): designated cash flow hedges - interest rate swaps on FHLB advances, assets $600M notional / $20M fair value and liabilities $230M / $1M (Note 13: $830M of outstanding advances in a cash flow hedge relationship; AOCI cash flow hedge balance $1M net-of-tax at year-end). Not designated: interest rate swaps and swaptions assets $2,231M / $35M and interest rate swap liabilities $1,129M / $37M (the income table's footnote states these include customer-initiated commercial interest rate swaps; Note 1 states the firm enters interest rate swap contracts with customers and offsetting contracts to hedge them); futures $4,621M / $2M (U.S. Treasury and euro dollar futures per the 2015 comparative table); mortgage-backed securities forwards assets $3,776M / $43M and liabilities $1,893M / $11M; rate lock commitments assets $3,517M / $24M and liabilities $598M / $6M. Note 1 describes the swap mechanics in the filing's own text (hedging forecasted cash flows of variable-rate FHLB advances; MSR/LHFS risk management), satisfying R-B1. No dedesignation or discontinuation of a designated relationship is attested for 2016 - Note 1's de-designation passages are conditional policy prose and the Note 16 AOCI reclassifications are ordinary-course recycling as hedged interest payments occur, so the dedesignated flag is false.",
+    "location": "Note 11 - Derivative Financial Instruments (pp. 96-99), Note 1 'Derivatives' policy, Note 13 - Borrowings, Note 22 - Fair Value Measurements",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2016",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1033012_2016 (draw 5 cure-2 supply), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
