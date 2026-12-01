@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000950134-01-003095",
+  "cik": "923603",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). The business is hotel ownership and percentage leasing; utility/energy content is operating-expense prose only, with no commodity contract, futures position, or NPNS election stated anywhere. The filing's derivative inventory is expressly confined to the interest rate swaps (MD&A and Note 18: 'The Company has no other derivative instruments, including embedded derivatives under SFAS 133').",
+    "location": "Whole document read (10-K body, Notes 1-20, Schedule III, DJONT and Bristol tenant financial statements) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is counterparty exposure prose over the interest rate swap book - Item 7A: 'Swap contracts, such as those described above, contain a credit risk, in that the counterparties may be unable to fulfill the terms of the agreement. The Company minimizes that risk by evaluating the creditworthiness of its counterparties, who are limited to major banks and financial institutions, and does not anticipate nonperformance by the counterparties' (same form in Note 6) - counterparty risk of the ir contracts, not a credit-derivative position of the firm under R-B15; all other 'credit' hits are line-of-credit / credit-agreement senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A's counterparty paragraph (p. 38) and Note 6 'Debt' (p. F-13)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased option, or held warrant appears anywhere in the whole read. Issuer-side scope only, recorded under eq.issuer: the $1.95 Series A Cumulative Convertible Preferred Stock issued by the firm (5,981 thousand shares outstanding at December 31, 2000; each share convertible at the holder's option into 0.7752 shares of common stock; 69,400 shares converted during 2000) - a conversion feature in the firm's own issued instrument, eq.issuer under R-B2 and the R-B7 own-issued carve-out, not an eq position. The statement that approximately $946 million of 'common stock, preferred stock, debt securities, and/or common stock warrants' are 'available for offerings' under shelf registration statements (MD&A; Note 8) is an availability statement - no warrants are stated issued, outstanding, or held. The stock options in Note 14 (1,900,780 outstanding at the anchor, including the 349,443 assumed Bristol employee options the Company purchased and retired in 2000) are compensation-plan grants, not eq positions. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found - $1.95 Series A Cumulative Convertible Preferred Stock issued by the firm, convertible at the holder's option into 0.7752 common shares per preferred share, 5,981 thousand shares outstanding at December 31, 2000 (Note 8); shelf registration names common stock warrants among securities available for future offerings, none stated issued or outstanding"
+    },
+    "location": "Note 8 'Capital Stock' (p. F-14); cover page registered-securities list; Note 14 'Stock Based Compensation Plans' (pp. F-17-F-19)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, currency forward, or currency swap appears anywhere (sweep: currenc 2, both inside the Bristol tenant companies' summary of the SFAS 138 amendments - 'intercompany foreign currency derivatives' and 'foreign-currency denominated assets and liabilities' - standard amendment text, not a position of the firm). The Company owns six hotels in Canada, reports Canadian income tax, and FelCor Canada Co. is a co-borrower under the credit agreement, but no FX position, hedge, or in-year FX use or closure is stated anywhere, so INACTIVE rather than EXITED. Corroborated by the filing's express inventory bound (MD&A and Note 18): 'The Company has no other derivative instruments, including embedded derivatives under SFAS 133' - the interest rate swaps being the only derivatives.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 18 (p. F-24) and the Bristol tenant companies' Note 2 SFAS 138 summary (p. F-47)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap agreements outstanding at the December 31, 2000 anchor: MD&A - 'The Company had interest rate swap agreements with a total notional amount of $250 million that were outstanding at December 31, 2000 and which were designated as cash flow hedges.' Six agreements with four financial institutions modify the interest characteristics of Line of Credit debt without exchange of principal, effectively converting variable rate debt to fixed; the anchor-dated table (MD&A and Note 6) shows five tranches totalling $250M - pay fixed 5.5575%/5.5480%/5.5550% on $125M and 5.7955%/5.8260% on $125M, receive variable 6.8213% at 12/31/00 - maturing July 2003 (the first three tranches are terminable at the variable rate payer's option in July 2001 if not then terminated; an unexercised termination option is not a termination, so the book is held at the anchor under R-D1). Item 7A carries the variable-to-fixed swaps at $250,000 thousand notional with fair value $248 thousand at December 31, 2000; Note 7 states an unrealized net gain of approximately $248,000 at the anchor; the Company received a net $1.8 million under the swaps during 2000 (paid net $1.7M in 1999, $383,000 in 1998). The debt table's 'Line of credit - swapped $250,000' line at both year-ends corroborates. No dedesignation event stated: designation language appears only in the SFAS 133 adoption text effective January 1, 2001, after the anchor, and no discontinuation or dedesignation appears anywhere in the filing, so the flag is false.",
+    "location": "Note 6 'Debt' swap table (pp. F-12-F-13); Note 7 'Fair Value of Financial Instruments' (p. F-13); Item 7A (p. 38); MD&A 'Liquidity and Capital Resources' (pp. 36-38); Note 18 (p. F-24)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure tranche (lane 13), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

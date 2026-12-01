@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950153-00-001433",
+  "cik": "906326",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0). The only commodity-adjacent text is physical operating prose \u2014 increased domestic fuel costs inside other operating expenses (MD&A) \u2014 with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read (10-K/A body, financial statements and Notes 1-12, Schedule II) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'credit swap' 0). The only credit-risk text is Note 1's 'Concentrations of Credit Risk' paragraph \u2014 cash placed with federally-insured institutions and accounts-receivable dispersion \u2014 which is counterparty/customer credit exposure prose, not a credit-derivative position of the firm; letters of credit outstanding of $6,515,000 at June 30, 2000 (Note 4) are bank facilities, not credit derivatives; all other 'credit' hits are credit-facility / credit-risk senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentrations of Credit Risk' and Note 4 letters of credit",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased option, or held warrant appears anywhere in the filing. Issuer-side scope recorded under eq.issuer: the firm's own compensation instruments \u2014 the 1992 Stock Option Plan (3,581,992 options outstanding at June 30, 2000), the 1989 Stock Option Plan (139,000 options outstanding), the 2000 Non-Qualified Stock Option Plan (adopted August 2000, after the anchor), the ESPP and the ESOP \u2014 plus the 1995 shareholder rights plan (rights to purchase Series A Junior Participating Preferred Stock), and plan language that the Company may issue options or warrants outside the plans; no issued warrant is carried as a liability and none is liability-classified, so nothing grounds eq under R-B2 v4. The joint venture partner's option to repurchase one share of the joint venture's stock (Note 2) is the partner's option, not a position of the firm. The Note 6 option agreement (an option to be issued a $25.0 million debenture by a Brazilian ambulance company, entered in fiscal 1999 and terminated in June 2000) is a non-class position \u2014 an option over a debt instrument, recorded on the ir row's note \u2014 and grounds no eq state. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; issuer content at Note 7 (ESOP, ESPP, 1992 Plan, option activity tables), Note 8 (shareholder rights plan), Part III Items 11-12",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use, stated twice in the same words: 'We do not currently engage in foreign currency hedging transactions' (Risk Factors, international operations; and MD&A 'Effects of Inflation and Foreign Currency Exchange Fluctuations'). The surrounding language \u2014 'In the future, we may seek to limit such exposure by entering into forward-foreign exchange contracts or engaging in similar hedging strategies' / 'We may choose to limit such exposure by entering into forward exchange contracts' \u2014 is permission language about the future under R-B8, not a position or a programme in use. All other currency content is translation accounting: SFAS No. 52 translation of the Latin American and Canadian subsidiaries, a $252,000 cumulative translation adjustment at June 30, 2000, and a $173,000 translation adjustment inside the extraordinary loss on the expropriation of the Canadian ambulance service licenses \u2014 translation AOCI is non-derivative under R-D2 v2. No FX contract of any kind is stated. No dedesignation event stated.",
+    "location": "Item 1 Risk Factors (international operations) and Item 7 MD&A 'Effects of Inflation and Foreign Currency Exchange Fluctuations'; translation policy at Note 1 'Foreign Currency Translation'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "The filing's only interest rate derivative is historical and closed before the read year: an interest rate swap entered in November 1998 converting $50.0 million of variable rate borrowings to fixed (pay fixed 4.72%, receive LIBOR-based floating), terminated in June 1999 \u2014 before fiscal 2000 began on July 1, 1999 \u2014 with a $604,000 termination fee received. No swap was used in fiscal 2000 and none was held at the June 30, 2000 anchor; Item 7A's present-tense generalities ('We have entered into interest rate swap agreements to limit the effect of increases in the interest rates on floating rate debt') describe that same closed agreement, whose particulars Item 7A then restates. A pre-year closure with no in-year use reads INACTIVE, not EXITED_YE (R-B5). The termination fee's continued amortization against interest expense (through November 2000 per MD&A; through November 2003 per Note 5) is an amortization tail of the closed position, not a position (R-D2 v2). No dedesignation event: the filing is pre-FAS 133 (SFAS No. 133 adoption due in the fiscal year ending June 30, 2001, Note 1) with no designation language, and a termination/settlement is not a dedesignation. Non-class position noted for whole-document completeness: the Note 6 option agreement, under which the Company might elect to be issued a $25.0 million debenture by a Brazilian ambulance services company \u2014 entered in fiscal 1999 and terminated in June 2000; an option over a debt instrument, classed by no class's underlying and grounding no state.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risks'; Item 7 MD&A 'Liquidity and Capital Resources'; Note 5 'Financial Instruments'; option agreement at Note 6 'Option Agreement'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 cure-2 supply (d5cure2), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

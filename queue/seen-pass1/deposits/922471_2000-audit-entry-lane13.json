@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000950144-01-004789",
+  "cik": "922471",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures' or 'natural gas' in the entire packet (sweep counts: commodity 0, futures 0, collar 0, notional 0). The only fuel text is physical operations prose \u2014 gasoline/diesel storage tanks at rental facilities (Items 1-2, environmental matters) and refueling services sold to rental customers \u2014 with no commodity contract, futures position, or NPNS election stated anywhere. Note 1's derivative inventory text is confined to the SFAS 133 pronouncement paragraph.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-19) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). Credit text is the allowance for doubtful accounts over trade receivables (Note 1), consumer-credit regulation of the discontinued car-sales financing business (Item 1), and letters of credit the firm maintains ($55,490 supporting its self-insurance liability, Note 1; facility letters of credit under the fleet and working-capital facilities) \u2014 facilities and guarantees over the firm's own obligations and counterparty/customer credit senses, not a credit-derivative position of the firm under R-B15. The Cruise America sale-agreement contingency (Note 5, notes receivable settling below face) is a disposal contingency, not a credit contract.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 allowance/self-insurance letter-of-credit prose (F-9) and Note 5 disposal contingency (F-14)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Purchased protective put over another firm's shares, held at the anchor: under the March 6, 2000 ten-year marketing agreement with Homestore.com the Company received 1,085,271 Homestore shares (fair value approximately $70,000) and still held them at December 31, 2000 in prepaid expenses and other assets. Note 8: 'During the first 30 months of the agreement, the Homestore stock is subject to certain put provisions that guarantees the minimum value of the stock received by the Company to be no less than approximately $70,000. In addition, the maximum value is subject to certain limitations during the first 24 months.' The put provisions (with the upside limitation, a collar over the held shares) are a bilateral contract the Company entered as holder with Homestore as counterparty \u2014 a purchased option on another firm's equity outstanding at the anchor (30-month term runs to September 2002), and the filing itself weighs 'the ultimate value of the put provision' in its fourth-quarter 2000 other-than-temporary impairment evaluation of the shares ($30,000 charge). It is not an instrument the Company issued and not compensation content, so it grounds eq present use as an entered contract. Issuer-side instruments (warrants issued to former Ryder TRS shareholders, conversion features of the convertible subordinated notes and trust preferred securities, and make-whole market-value guarantees on Class A stock the Company issued in acquisitions) are recorded under eq.issuer in the features payload and do not ground the row. The 4,056,094 options outstanding under the 1994/2000 stock plans (Note 14) are compensation-plan grants, not eq positions; the Executive Share Purchase Program (Note 11) is officer loan/compensation content. No dedesignation event stated (pre-FAS 133 adoption filing, no designation language).",
+    "features": {
+     "eq.issuer": "found \u2014 warrants issued to former Ryder TRS shareholders and optionholders as acquisition consideration (value capped at $19,000; repurchased by the Company in March and June 2000 for approximately $17,600 and $200, Note 2 / Note 17); conversion feature of the $45,000 convertible subordinated notes due 2007 (conversion price $27.96, Note 9) and of the 6.25% trust preferred securities (convertible into Class A at 1.5179 shares, Note 10); make-whole agreements guaranteeing the market value of Class A common stock issued in the Ryder TRS and other acquisitions (final Ryder TRS payment July 2000; 2000 payments approximately $30,400 cash plus shares to Wooten Ford, Notes 2 and 17) \u2014 all instruments the firm issued or guarantees on its own issued shares, equity-carried as purchase consideration/APIC, none liability-classified as a derivative, so all stay issuer-side under R-B2/R-B10"
+    },
+    "location": "Note 8 'Prepaid Expenses and Other Assets' (F-16) and Note 19 'Significant Non-Cash Transactions' (F-30); Item 1 'Strategic Alliance with Homestore.com' (p. 11)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-hedging statement in Item 7A: 'We do not typically hedge any foreign currency risk since the exposure is not significant' \u2014 approximately 12% of revenue is generated outside the U.S., and no foreign currency contract of any kind appears anywhere in the read. The remaining currency text is SFAS No. 52 translation accounting (Note 1 policy; foreign currency translation adjustment of $(5,493) in stockholders' equity), which is non-derivative AOCI under R-D2 v2 and evidence in no direction, plus foreign-currency debt (foreign notes, Note 9) and foreign tax senses. No position, no in-year use or closure stated. No dedesignation event (no designation language in the filing).",
+    "location": "Item 7A 'Foreign Currency Exchange Rate Risk' (p. 31); Note 1 'Translation of Foreign Financial Statements' (F-10)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet, and no interest rate swap, cap, floor or other rate contract is named anywhere. Item 7A discloses rate exposure only \u2014 fixed-rate debt $2.8 billion (80.2%) and floating-rate debt $685.6 million (19.8%) at December 31, 2000, with a 100-basis-point sensitivity of $6.9 million of interest expense \u2014 and names no hedging instrument. Note 16 (SFAS No. 107 fair values) lists cash, receivables, payables and notes payable only, with no derivative instrument. The filing's only derivative text is Note 1's SFAS 133/137/138 new-pronouncements paragraph, whose 'current limited use of derivatives' phrase names no instrument, programme, amount or date \u2014 standards prose, not a position; no in-year use or closure is stated anywhere, so the row is INACTIVE under R-B5/R-B8, not EXITED. No dedesignation event (SFAS 133 not yet adopted; no designation language).",
+    "location": "Item 7A 'Interest Rate Risk' (pp. 31-32); Note 1 'Derivatives' (F-11); Note 16 'Financial Instruments' (F-28)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure packet (lane 13), claimed via reg.py claim for lane 07 before the read; the document designates the fiscal year ended December 31, 2000, matching the packet key year 2000 \u2014 no designation-year gap",
+  "supersede": true
+ }
+]
