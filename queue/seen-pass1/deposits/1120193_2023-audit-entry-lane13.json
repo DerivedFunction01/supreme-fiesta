@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001120193-24-000006",
+  "cik": 1120193,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity position of the registrant's own is attested. Commodity, power, emission allowance and seafood contracts exist only inside Nasdaq Clearing's central-counterparty book: Nasdaq Clearing 'is the legal counterparty for, and guarantees the fulfillment of, each contract cleared', holds 'precisely equal and offsetting claims to and from clearing members on opposite sides of each contract', and the contracts 'are not used by Nasdaq Clearing for the purpose of trading on its own behalf'. The cleared contracts are not carried on the consolidated balance sheets (no derivative asset or liability line anywhere in the filing); Note 18 discloses only the market value of contracts outstanding prior to netting ($139M commodity and seafood options, futures and forwards at December 31, 2023). A matched CCP book not held for the registrant's own account and not carried is intermediation apparatus, not a position \u2014 distinguished from an intermediation book the filer itself carries at fair value in its own derivative tables, which prices gross. Flip condition: if the register prices CCP matched books as positions, cp (and ir and eq) would price ACTIVE_YE on the disclosed market-value table.",
+    "location": "Note 18, Commitments, Contingencies and Guarantees (Nasdaq Clearing operations)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap, risk participation agreement, or default-contingent payout contract is attested ('credit default' sweep: zero hits). Item 7A's credit risk section is counterparty-exposure prose (customers, counterparties, clearing agents, Nasdaq Execution Services routing) \u2014 context only. Nasdaq Clearing's guarantee of fulfillment of cleared contracts is inseparable from its CCP role over members' matched contracts, supported by member default fund contributions and margin deposits; it is market-utility guarantee apparatus over precisely offsetting claims, not a credit protection position carried in a derivative table (not the RPA/CDS form), so cr prices INACTIVE.",
+    "location": "Item 7A, Credit Risk; Note 18 (Nasdaq Clearing default fund and liability waterfall)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No own-share derivative position is attested: no warrants outstanding as instruments (warrant hits resolve to listed-products prose and the equity compensation plan table header), no convertible notes outstanding, no ASR or freestanding own-share forward, and no liability-classified freestanding own-share instrument. Share-based awards (restricted stock/RSUs, PSUs, stock options, ESPP) sit inside the filer's compensation apparatus and are issuer scope (eq.issuer in scope, state INACTIVE). Stock and index options and futures exist only in Nasdaq Clearing's matched CCP book (see cp evidence) and price nothing for the registrant. Held venture investments including convertible debt investments ($169M) are investment assets carried as investments, with no bifurcated or separately carried feature.",
+    "location": "Note 11, Share-Based Compensation; Note 18 (Nasdaq Clearing)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "The Company uses foreign exchange forward contracts to manage foreign currency exposure of intercompany loans, accounts receivable, accounts payable and other balance sheet items; the contracts are not designated as hedges. The policy note is anchor-dated: 'As of December 31, 2023 and 2022, the fair value amounts of our derivative instruments were immaterial.' Present-tense programme predicated of instruments outstanding at the anchor prices ACTIVE_YE under genus 2 / R-D1, and immaterial fair value is no obstacle under R-D7. The Euro-denominated 2029/2030/2032/2033 Notes designated as a net investment hedge are the issuer's own debt (a non-derivative hedging instrument, issuer-side under R-B7) and price no separate fx row; no dedesignation is attested (dedesignat- sweep: zero hits), so the flag stays false.",
+    "location": "Note 1, Significant Accounting Policies \u2014 Derivative Financial Instruments and Hedging Activities (Non-Designated Derivatives)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate derivative is attested anywhere in the filing. Item 7A states only permission language: 'We may utilize interest rate swap agreements to achieve a desired mix of variable and fixed rate debt' (R-B5/R-B8), and the Item 1A risk factor's 'debt that we have not fixed using interest rate hedges' is generic exposure prose; the variable-rate exposures actually outstanding at the anchor ($291M commercial paper, $339M 2023 Term Loan) are presented unhedged, and no anchor surface carries a swap line (notional sweep: zero hits). Interest rate swaps appear only as products cleared by Nasdaq Clearing as CCP in a matched book (see cp evidence), not as the registrant's own positions.",
+    "location": "Item 7A, Interest Rate Risk; Note 18 (Nasdaq Clearing)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2023,
+  "reader": "lane12",
+  "source": "wave-25 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
