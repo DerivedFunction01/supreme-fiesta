@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950124-00-004430",
+  "cik": "12659",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' in the entire document set (sweep counts: commodit 0, collar 0, embedded 0, bifurcat 0; every 'futur' hit is the word 'future'). The business set is tax preparation, mortgage origination/securitization, broker-dealer and accounting services; no commodity contract, commodity futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document set read (primary 10-K405 + EX-13 MD&A, financial statements and notes) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The credit text is (i) counterparty-nonperformance prose over the ir hedging instruments in the Financial Instruments note, (ii) on- and off-balance-sheet credit risk of the mortgage loan receivables book and the $546,473 commitments to fund mortgage loans - lending credit exposure, not a credit-derivative position, (iii) the allowance for doubtful accounts, and (iv) $131,000 of bank letters of credit provided to clearing organizations satisfying margin deposit requirements - credit support for the broker-dealer, not a cr position under R-B15.",
+    "location": "Whole document set read plus stem sweep; nearest text is the Financial Instruments note's counterparty and credit-risk paragraphs (EX-13, p. 38) and the Commitments and Contingencies note (EX-13, pp. 36-37)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for entered equity contracts on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: both 'warrant' hits are prose senses - 'conditions warrant' and 'representations and warranties'). Issuer-side scope only, recorded here per the eq.issuer boundary: the Convertible Preferred Stock issued in an April 1995 acquisition (conversion feature; 21 shares converted into 84 common shares in fiscal 2000 and none outstanding at April 30, 2000 per the balance sheet), the 1998 shareholder rights plan, and the employee stock option plans (compensation grants, not eq positions). The March 27, 2000 Board authorization to repurchase 12 million shares was executed by open-market purchases only (415.5 thousand shares by April 30, 2000); no forward purchase contract or ASR is stated, so the R-B10 entered-contract test is not met. No dedesignation event stated.",
+    "location": "EX-13, 'Stockholders' Equity' note (pp. 29-30), 'Stock Option Plans' note (pp. 30-32) and 'Shareholder Rights Plan' note (p. 32); primary Item 1 (share repurchase authorization) and MD&A Liquidity (EX-13, p. 19)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "The filing's only foreign-currency exposure is translation of the Canadian, Australian and U.K. tax subsidiaries (CAD, AUD, GBP), and Item 7A states the policy expressly: 'The Company does not hedge translation risks' because cash flows are generally reinvested locally and the exposure is minimal. The accumulated other comprehensive income balance is a translation adjustment only, which is non-derivative AOCI under R-D2 v2. No forward, swap, option or any other FX contract appears anywhere in the document set (sweep: every 'currenc' hit is a translation or Item 7A sensitivity sense; no cross-currency form). INACTIVE on the whole read: express non-hedging of the only FX exposure, plus looked-and-absent for FX contracts.",
+    "location": "Primary Item 7A 'Foreign Exchange Rates' (p. 33); EX-13 'Foreign Currency Translation' policy (p. 25) and 'Comprehensive Income' note (p. 30)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest-rate hedging instruments outstanding at the April 30, 2000 anchor, stated in the Financial Instruments note: the Company sells short FNMA mortgage-backed securities to broker-dealer counterparties as the hedge of its fixed-rate mortgage portfolio - deferred gains on the FNMA securities hedging instrument amounted to $135 at April 30, 2000, and the contract value and market value of this hedging instrument as of April 30, 2000 were $18,706 and $18,584; and a forward commitment (to sell those mortgages) with contract value and market value as of April 30, 2000 of $200,000 and $199,863. Both instruments are the filing's interest-rate risk management complex (Item 7A: hedging 'interest rate risk related to its fixed-rate mortgage portfolio and debt by selling short FNMA mortgage-backed securities and utilizing forward commitments'; policy note 'Hedging and Forward Commitments': the Company classifies these instruments as hedges of specific loan receivables or debt, gains and losses deferred into the hedged items' carrying amounts). The $546,473 of commitments to fund mortgage loans are the lending exposure being hedged, not a separate position. No swap, cap, or CCIRS appears (the only 'swap' hit is the ISDA name in Item 7A). No dedesignation event stated - the note's correlation sentence is conditional mechanics ('If correlation ceases to exist, hedge accounting is terminated'), not an in-year event.",
+    "location": "EX-13, Notes to Consolidated Financial Statements, 'Financial Instruments' note (pp. 37-38) and 'Hedging and Forward Commitments' policy note (p. 26); primary Item 7A 'Non-Trading - Interest Rates' (p. 32)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure packet (lane 13), claimed via reg.py claim for lane 07 before the read. Packet is the complete document set: the primary 10-K405 (accession 0000950124-00-004430) plus the EX-13 portions of the annual report to security holders incorporated by reference, which carry the MD&A and the financial statements and notes; the primary delegates Items 5-8 to the exhibit and carries Item 7A itself. The cover designates the fiscal year ended April 30, 2000, so the deposit stands under FY2000, the packet key year - no gap.",
+  "supersede": true
+ }
+]

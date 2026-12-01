@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000034046-01-000005",
+  "cik": "34046",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0, collar 0). Raw-materials discussion (Item 1: abrasive grade bauxite, petroleum coke, silica sand, natural gas, electric power purchased from Ontario Hydro and Illinois Power) is physical procurement prose only, with no commodity contract, futures position, or NPNS election stated anywhere. The Norwegian joint venture's coke-emission tax text (Note 15(a)(iii)) is regulatory prose about the venture's manufacturing, not a position of the firm.",
+    "location": "Whole document read (10-K body, financial statements and Notes 1-19, Schedule II) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent protection contract appears anywhere (sweep: 'credit default' 0). All 'credit' hits are the U.S. Credit Agreement / line of credit, the Canadian operating demand loan, and the bank letter of credit the Company obtained in support of its own $13,000,000 industrial revenue bonds (Note 9) \u2014 bank facilities over the firm's own debt, not credit-derivative positions of the firm; no counterparty-risk prose attaches to any derivative book beyond the single interest rate swap.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Debt in Default' (letter of credit in support of the bonds)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: warrant 0; the only 'option' hits are 'adoption' substrings). Issuer-side content is recorded in the features payload: the Series A and Series B Preferred Stock are each convertible into 1.125 shares of Common Stock / Class A Common Stock respectively (Note 11) \u2014 a conversion feature embedded in the firm's own issued preferred stock, carried in stockholders' equity, which is eq.issuer scope under R-B2 / the R-B7 own-issued carve-out, not an eq position; EPS treats the convertible preferred as antidilutive (Note 18). Treasury stock is a completed spot repurchase carried at cost, not a forward. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found: Series A Preferred Stock and Series B Preferred Stock, each share convertible into 1.125 shares of Common Stock and Class A Common Stock respectively (Note 11, Capital Stock) \u2014 conversion feature in the firm's own issued preferred stock, equity-carried; no liability-classified freestanding own-share instrument (no issued warrants outstanding; warrant sweep 0)"
+    },
+    "location": "Whole document read plus stem sweep; issuer instrument at Note 11 'Capital Stock' (p. 22)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Stated-practice language only, with no position at the anchor: Note 1(i) \u2014 'From time to time, the Company enters into currency forward contracts in management of foreign currency transaction exposure. Forward foreign currency exchange contracts are purchased to reduce the impact of foreign currency fluctuations on operating results...' \u2014 an accounting-policy / practice statement naming no contract, notional, counterparty, or amount outstanding at December 31, 2000, and no in-year use or closure is stated either. Note 16's fair-value table of financial instruments at December 31, 2000 and 1999 lists no forward contracts (its only derivative line is the interest rate swap agreement). All other currency content is translation and remeasurement: Note 1(g) translation policy, remeasurement gains/losses of ($340,000) / $363,000 / ($662,000) in 2000/1999/1998, and AOCI foreign currency translation adjustments \u2014 translation AOCI is not derivative evidence (R-D2 v2). Practice language without an anchor position is INACTIVE under R-B8 (stated-practice form) / R-B5, not EXITED (no in-year use stated). The policy's reference to contracts 'designated to hedge specific foreign currency commitments' is hedge-accounting mechanics for the practice, not a position, and no dedesignation event is stated (R-B6).",
+    "location": "Note 1(i) 'Currency forward contracts' (p. 17) and Note 16 fair-value table (p. 28); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap agreement outstanding at the December 31, 2000 anchor: Note 16 \u2014 'During 1998, the Company entered into an interest rate swap agreement with a bank to manage its exposure to interest rate movements by effectively fixing the interest rates on its variable rate industrial revenue bonds ($13,000,000 face amount) through December 17, 2001. The fixed interest payments are at a weighted average 4.85%.' Note 16's fair-value table carries the swap at both anchors (carrying amount nil \u2014 pre-FAS 133 non-recognition \u2014 fair value $(27) thousand at December 31, 2000 and $217 thousand at December 31, 1999). Item 7A footnote (a) confirms the position at the anchor: the Company 'has effectively fixed the interest rate on the related obligations at a weighted average of 4.85%... The weighted average variable rate at December 31, 2000 was 5.27%. The interest rate swap agreements mature in December 2001.' Stated maturity falls after the anchor with no termination, settlement, or expiry stated, so the position is held at year-end (R-D1). Plain interest rate swap on the firm's own variable-rate bonds \u2014 no currency leg, no CCIRS question (sweep: cross-currency 0). No designation or dedesignation language anywhere (pre-FAS 133 filing; Item 7A states the Company 'does not enter into derivatives or other financial instruments for trading or speculative purposes', a non-trading statement, not non-use).",
+    "location": "Item 7A footnote (a) (p. 10) and Note 16 'Fair Value of Financial Instruments' (p. 28)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2000",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 34046_2000 (draw 5 cure-2 supply, lane 13 issuance), claimed for lane 07 before the read; packet document set is the primary 10-K only (accession 0000034046-01-000005), no EX-13 in the set and no delegation to one in the body",
+  "supersede": true
+ }
+]
