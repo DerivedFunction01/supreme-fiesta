@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract, future, forward purchase programme or NPNS statement in the whole read. FUEL CHEM is the registrant's own chemical-treatment product segment sold to customers, not a commodity position; the Martin Marietta Restated Product Supply Agreement is a physical supply contract for magnesium hydroxide, never carried as a derivative. Stem sweep: 'futures' zero hits, collar zero hits.",
-    "location": "Item 1 (FUEL CHEM segment) and Note 1; whole read",
+    "evidence": "No commodity derivative or commodity contract: futures/collar/floor stems zero file-wide and no commodity position is stated anywhere; the FUEL CHEM programme is a chemical-treatment service sold to customers and the filing never reads the Company as a party to a futures, swap or forward contract (R-B11 \u2014 no party-stance mention exists).",
+    "location": "Item 1 (Business); whole-read stem sweep",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Credit content is counterparty context only: doubtful-account allowance and customer credit-risk monitoring, standby letters of credit, bank guarantees and performance guarantees issued in support of construction contracts, and the ACT acquisition earn-out (contingent consideration, revalued to zero in 2011, no accrual remaining; gross-margin underlying, non-class). No credit derivative or credit-contingent payout. Stem sweep: 'credit default', ISDA, netting all zero hits; sole 'collateral' hit is 'accounts receivable ... are not collateralized'.",
-    "location": "Note 1 (Allowance for Doubtful Accounts; Risk Concentrations); Note 8 (Performance Guarantees; Contingent Consideration); Note 9",
+    "evidence": "No credit derivative and no credit-contingent payout: 'credit default' stem zero file-wide. Credit content is customer credit-risk and allowance prose plus ordinary contract support \u2014 bank performance guarantees and letters of credit of $4,124 in support of equipment construction contracts (Note 8, Commitments), not credit derivatives. The ACT earnout contingent consideration (Note 8) was concluded not probable in 2011, its accrual fully reversed, with 'no contingent liability accrual remaining as of December 31, 2013' \u2014 in any event a non-class business-performance contingency grounding no class.",
+    "location": "Note 8 (Commitments; Contingent Consideration from Business Acquisition)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward, purchased option or held warrant in the whole read. Issuer instruments only, recorded as eq.issuer: nil-coupon non-redeemable convertible unsecured perpetual loan notes, $76 principal, classified within stockholders' equity, convertible into 6,715 Common Shares (Note 6) - equity-classified conversion feature, not an eq position under R-B2/R-B7. Incentive Plan options, RSUs and SARs are compensation content (Note 7). Stem sweep: all 21 'warrant' hits are 'warranty/warranties/warranted' (product warranties).",
-    "location": "Note 6 (Nil Coupon Non-Redeemable Convertible Unsecured Loan Notes); Note 7 (Stock-Based Compensation)",
+    "evidence": "Issuer instruments only (eq.issuer under R-B2): Incentive Plan stock options and restricted stock units on the Company's own shares (EPS note: 'unexercised options and unvested restricted stock units'; no share warrants are mentioned anywhere in this filing \u2014 the warrant stem hits are all product-warranty prose). The nil coupon non-redeemable convertible unsecured perpetual loan notes ($76 principal, convertible into 6,715 shares) are the Company's own issued notes expressly 'classified within stockholders' equity' (Note 6) \u2014 an embedded conversion feature in an own-issued instrument stays eq.issuer under the R-B7 carve-out; nothing is liability-classified and no derivative liability appears on the consolidated balance sheet. No held warrants or options on another firm's shares (R-D6 not engaged); no own-share forward or ASR.",
+    "location": "Note 5 (Common Shares); Note 6 (Loan Notes); Note 7 (Stock-Based Compensation); Note 1 (EPS)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-use statement, verbatim in both Item 7A and Note 1: 'We do not enter into foreign currency forward contracts or into foreign currency option contracts to manage this risk due to the nature of the transactions involved.' FX exposure (42% international revenues, translation adjustments in AOCI) is present but unmanaged by contracts; no in-year use stated, so INACTIVE not EXITED.",
-    "location": "Item 7A; Note 1, 'Foreign Currency Risk Management'",
+    "evidence": "Express non-use (R-D5), stated twice: Item 7A and Note 1's foreign currency policy \u2014 'We do not enter into foreign currency forward contracts or into foreign currency option contracts to manage this risk due to the nature of the transactions involved.' Remaining currency content is translation/transaction accounting; the AOCI component table carries foreign currency translation adjustments only, with zero derivative recognition or reclassification in any year (no residue signature arises \u2014 there is no derivative AOCI at all).",
+    "location": "Item 7A; Note 1 (Foreign Currency; Accumulated Other Comprehensive Income)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest-rate derivative anywhere in the whole read: Item 7A treats rate exposure as unhedged debt exposure with a hypothetical 100bp sensitivity only; Note 9 facilities are floating-rate (LIBOR plus 250-375bp domestic, undrawn at year-end; 125% of PBOC base rate in China, $1,636 drawn) with no swap, cap, collar or CCIRS stated. Stem sweep: swap, notional, hedg- all zero hits.",
-    "location": "Item 7A (Quantitative and Qualitative Disclosures about Market Risk); Note 9 (Debt Financing)",
+    "evidence": "No interest rate derivative anywhere in the whole read: swap/hedg-/notional stems zero file-wide and the only 'deriv-' occurrence is 'derived principally from' inside the fair-value hierarchy definition. Item 7A states only exposure to rate changes through the debt arrangement (Note 9 revolving facility \u2014 a borrowing term) with a hypothetical 100bp sensitivity; no swap, cap, collar or rate contract is stated at the December 31, 2013 anchor or in-year.",
+    "location": "Item 7A; Note 9 (Debt Financing)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2013,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

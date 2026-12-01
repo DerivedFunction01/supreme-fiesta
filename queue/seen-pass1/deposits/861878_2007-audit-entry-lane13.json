@@ -3,41 +3,41 @@
   "accession": "0001193125-08-043177",
   "cik": "861878",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Express non-use in Item 7A: 'We have exposure to commodity pricing for gas and diesel fuel for our trucks and for the purchase of containers and boxes. We do not hedge these items to manage the exposure.' Whole-read sweep confirms: zero occurrences of 'futures' in the entire packet, no commodity contract, futures position, or NPNS election stated anywhere; the fuel/container cost discussion is physical procurement exposure prose only.",
-    "location": "Primary 10-K, Item 7A 'Quantitative and Qualitative Disclosures about Market Risk' (p. 27); whole document read plus stem sweep",
-    "state": "INACTIVE"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'credit default' in the entire packet and no credit derivative, credit default swap, or protection contract anywhere. The only credit-risk text is counterparty/concentration prose in Note 2 ('Credit risk on trade receivables is minimized as a result of the large size of our customer base') and the firm's own guarantee of a customer's bank loan (Shiraishi-Sogyo Co. Ltd, $4.3 million balance, Note 6 and MD&A 'Guarantees') \u2014 the firm's own guarantee obligation, not a credit-derivative position held by the firm.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Financial Instruments' (p. 37) and Note 6 guarantee paragraph (p. 43)",
-    "state": "INACTIVE"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "No equity swap, equity forward, purchased option, or held warrant appears anywhere on a whole read; zero 'swap' occurrences packet-wide. The only warrant content is issuer-side, recorded here as the eq.issuer specimen: Note 13 \u2014 warrants issued in acquisitions, all outstanding at December 31, 2007: September 2003 warrants to purchase 2,000 shares at $23.63 (exercisable September 2008) and October 2006 warrants to purchase 20,000 shares at $35.33. The filing states no liability or derivative classification for them (no warrant liability is carried; they appear only in the Note 12 share-reserve table, 22,000 warrants, and the Note 11 diluted-EPS warrant line), so they stay under eq.issuer per R-B2 v4 and ground no eq position. Employee stock options, SARs and the ESPP (Note 12) are compensation grants; open-market share repurchases (Item 5) are not entered forwards under R-B10; the convertible notes in the SteriCorp arbitration (Item 3 / Note 16) are notes receivable owed to the firm, not equity contracts. No dedesignation event stated.",
-    "location": "Primary 10-K, Note 13 'Preferred Stock and Warrants' (p. 51) for the eq.issuer specimen; whole document read plus stem sweep",
-    "state": "INACTIVE"
+    "evidence": "Swap stem zero file-wide; no interest rate derivative anywhere. Item 7A rate content is only the 100bp sensitivity of variable-rate obligations (~$4.9M pre-tax); LIBOR/base-rate mentions are borrowing pricing terms of the credit facility. Looked and absent.",
+    "location": "Item 7A; Note on long-term debt; whole filing"
    },
    "fx": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "GBP forward contracts outstanding at the December 31, 2007 anchor: Note 8 \u2014 'In July 2004, we entered into four forward contracts, of which two have settled, to hedge a GBP Sterling-based intercompany loan between our US-based subsidiary, Stericycle International L.L.C. and our subsidiary in the United Kingdom, Stericycle International Ltd... At December 31, 2007, the fair market value of the hedge was recorded as a liability of $2.6 million of which $0.7 million is current. As of December 31, 2007, the total notional amount of hedges outstanding is GBP 11.0 million. At December 31, 2007 the hedges were determined to be 100% effective.' The contracts were prospectively designated as cash flow hedges on October 1, 2005 and the last contract expires in July 2009 \u2014 after the anchor, with no termination stated (R-D1). Note 18 corroborates a live hedge at the anchor: AOCI carries an unrealized cash-flow-hedge gain balance of $398 thousand at December 31, 2007 (fiscal 2007 change +$166 thousand), derivative AOCI of a position still held, not reclassification residue (R-D2 v2). No dedesignation event stated \u2014 the October 2005 designation is the only designation event in the filing.",
-    "location": "Primary 10-K, Note 8 'Derivative Instruments' (p. 44), with Note 2 'Derivative Instruments' (p. 37), Item 7A (p. 27) and Note 18 AOCI table (p. 54)",
-    "state": "ACTIVE_YE"
+    "evidence": "Note 8: two forward contracts for the purchase of GBP hedging the GBP 11M intercompany loan to Stericycle International Ltd (White Rose acquisition financing), entered July 2004 (four contracts, two settled), prospectively designated as cash flow hedges on October 1, 2005 and 100% effective. At December 31, 2007: total notional of hedges outstanding GBP 11.0M, fair value recorded as a liability of $2.6M ($0.7M current); last contract expires July 2009, past the anchor (R-D1). Designated and live at the anchor - AOCI carries the cash flow hedge component (Note 18), corroborating a live hedge under R-D2 v2. No dedesignation or discontinuance stated (the 2004-2005 period was never-designated, R-B6; the 2005 event was a designation, not a removal). Single-currency forwards, not swaps - no ccirs field.",
+    "location": "Note 8 - Derivative Instruments; Note 1 (Derivative Instruments policy); Item 7A"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' in the entire packet, and no interest rate swap, cap, floor, or other rate contract is stated anywhere. Item 7A's interest-rate section is sensitivity prose only \u2014 a hypothetical 100-basis-point adverse move on the variable-rate obligations would add approximately $4.9 million of pre-tax interest expense \u2014 over a floating-rate senior credit facility ($465.4 million outstanding, 5.53% weighted average) and fixed/floating promissory notes (Note 6), with no hedging contract attached. Note 2's financial-instruments list and Note 8 confine the firm's derivatives to the GBP forward contracts. No in-year rate-contract use is stated either, so EXITED does not arise.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A interest-rate paragraph (p. 27) and Note 6 'Long-Term Debt' (pp. 42-43)",
-    "state": "INACTIVE"
+    "evidence": "Express non-hedging (R-D5): Item 7A - 'We have exposure to commodity pricing for gas and diesel fuel for our trucks and for the purchase of containers and boxes. We do not hedge these items to manage the exposure.' Futures/collar stems zero file-wide.",
+    "location": "Item 7A - Quantitative and Qualitative Disclosures about Market Risk"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout; credit-risk content is trade-receivable concentration prose (Note 1) and ordinary guarantees/standby letters of credit ($139.4M), which are credit support, not credit derivatives (R-B15 not engaged). 'Credit default' stem zero.",
+    "location": "Note 1 - Financial Instruments; MD&A guarantees; whole filing"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer instruments only (eq.issuer): Note 13 warrants issued by the Company on its own stock in acquisitions - 2,000 shares at $23.63 (Sept 2003, exercisable Sept 2008) and 20,000 shares at $35.33 (Oct 2006), all outstanding at December 31, 2007, carried in equity with no liability classification stated; employee stock options under the stock plans (Note 12) likewise issuer-side. No held warrants or purchased equity contracts (R-B2 v4, R-D6 v2 not engaged).",
+    "location": "Note 13 - Preferred Stock and Warrants; Note 12 - Stock Based Compensation"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2007",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 7 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2007,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

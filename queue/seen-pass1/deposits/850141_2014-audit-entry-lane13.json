@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity derivative, commodity contract or commodity hedge mentioned anywhere in the filing; post-read stem sweep returned zero commodity hits. Note 2 confines the Company's free-standing derivative instruments to OTC index options on the FIA product.",
-    "location": "Whole filing; Note 2 - Investments (F-59)",
+    "evidence": "No commodity derivative of any kind. Note 2 states the portfolio included no other free-standing derivative financial instruments (futures, forwards, swaps, option contracts or similar) beyond the FIA index call options, and no other embedded derivative features, during the three years ended December 31, 2014; the sole 'futures' hit is that exclusion sentence itself.",
+    "location": "Note 2 - Investments",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative position held; Item 1A's 'credit derivative' mention is inside the same hypothetical permission sentence, with no position. The master-netting arrangements, collateral support agreements and $1,955 of counterparty cash collateral (Note 14) attach to the purchased index call options and are counterparty context, never cr evidence. Collateralized debt obligations held ($528.6M fair value) are securities, not credit derivative contracts.",
-    "location": "Item 1A Risk Factors; Note 2 - Offsetting of Assets and Liabilities (F-64); Note 14 - Derivative Instruments (F-100)",
+    "evidence": "No credit derivative or credit-contingent payout position. 'Credit derivative' appears only in the Risk Factors permission sentence (R-B8). Note 14's counterparty credit-risk and collateral disclosure ($1,955K cash collateral held; maximum economic loss $503K at December 31, 2014) is exposure disclosure on the purchased equity-index call options, not a credit derivative position (R-B15 not engaged \u2014 no payout is credit-contingent).",
+    "location": "Note 14 - Derivative Instruments; Risk Factors (Item 1A)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "Purchased OTC call options on the S&P 500 Index and Dow Jones Industrial Average, bought to fund annual index credits on the fixed indexed annuity launched Feb 2014, outstanding at the Dec 31, 2014 anchor: derivative assets $2,458K in Short-term and Other Investments, aggregate notional $66,600K across four counterparties (Bank of America, Barclays, Credit Suisse International, Societe Generale); Dec 31, 2013 balance was $0. Underlying risk is equity-index performance (R-B15), so the position classes eq. The offsetting FIA embedded derivative liability ($20,049K in Other Policyholder Funds) is the written side inside contracts the firm issues - issuer form, not the grounding position.",
-    "location": "Note 14 - Derivative Instruments (F-99/F-100); Note 1 - Policy Liabilities for Fixed Indexed Annuities (F-53); Note 2 - Offsetting table (F-64); Schedule I (F-102)",
+    "evidence": "Two equity-underlying grounds at the December 31, 2014 anchor. (1) Free-standing purchased OTC call options on the S&P 500 Index and Dow Jones Industrial Average (the indices to which the fixed indexed annuity crediting strategies are linked), bought to fund annual index credits: notional $66,600K and fair value $2,458K asset at December 31, 2014 by counterparty table in Note 14 (Bank of America $8,700K, Barclays $5,000K, Credit Suisse $27,500K, Societe Generale $25,400K), carried in Short-term and Other Investments; 2014 was the programme's first year (December 31, 2013 notional and fair value both nil). (2) Bifurcated embedded derivatives in the FIA contracts \u2014 the future index-credit obligations treated as a series of embedded derivatives, carried at fair value $20,049K liability in Other Policyholder Funds at December 31, 2014 \u2014 classed eq by their equity-index underlying under R-B7 (bifurcated, so classed like a freestanding contract). The Company elected not to use hedge accounting for these derivatives, so they were never designated (R-B6) and the flag is false.",
+    "location": "Note 14 - Derivative Instruments; Note 1 - Policy Liabilities for Fixed Indexed Annuities; Note 2 - Investments",
     "state": "ACTIVE_YE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No foreign-currency derivative disclosed anywhere in the filing; Note 2's negation expressly covers forwards and swaps among free-standing instruments for all three years ended Dec 31, 2014. The only fx derivative sentence is Item 1A's hypothetical 'could enter into foreign currency ... hedging transactions'. Foreign government bonds held ($59.5M) are securities positions, not derivatives.",
-    "location": "Note 2 - Investments (F-59); Item 1A Risk Factors; Item 1 Business - Investments",
+    "evidence": "No foreign currency contract, position or exposure stated anywhere. 'Foreign currency' appears only in the Risk Factors permission sentence ('could enter into foreign currency ... hedging transactions'), which is R-B8 permission language with no position at the anchor; Note 2's exhaustive statement confirms no free-standing derivatives beyond the FIA index call options and no other embedded features in the three years ended December 31, 2014.",
+    "location": "Note 2 - Investments; Risk Factors (Item 1A)",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Note 2: the portfolio's only free-standing derivatives are OTC index option contracts for the fixed indexed annuity; 'no other free-standing derivative financial instruments (futures, forwards, swaps, option contracts or other financial instruments with similar characteristics)'. Item 7A: 'derivatives are only used to manage the interest crediting rate risk within the fixed indexed annuity product' - a purpose framing for the equity-index options, not an interest-rate position. Item 1A's 'could enter into foreign currency, interest rate, credit derivative and other hedging transactions' is permission language with no anchor position.",
-    "location": "Note 2 - Investments (F-59); Item 7A Market Value Risk (F-32); Item 1A Risk Factors",
+    "evidence": "No interest rate derivative position anywhere in the filing. Note 2 states the investment portfolio included no free-standing derivative financial instruments other than the FIA OTC index call options (expressly: no futures, forwards, swaps or other option contracts) and no other embedded derivative features during the three years ended December 31, 2014. The only interest-rate derivative language is the Risk Factors permission sentence ('could enter into foreign currency, interest rate, credit derivative and other hedging transactions') \u2014 R-B8 permission language, no position. The purchased call options hedge interest-crediting risk as a purpose but their underlying is equity indices, so they class eq, not ir.",
+    "location": "Note 2 - Investments; Risk Factors (Item 1A)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2014,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

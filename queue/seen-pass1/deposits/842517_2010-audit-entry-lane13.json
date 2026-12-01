@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract or position of any form in the whole read or the stem sweep (no futures/forward/swap commodity text; the only 'future' hits are ordinary-language and forward-looking-statement boilerplate). Item 7A's commodity mention is borrower-side exposure only: agricultural borrowers' cash flow 'is largely dependent on commodity prices' \u2014 a credit-underwriting observation about customers, not a registrant position.",
-    "location": "Item 7A; whole read",
+    "evidence": "No commodity derivative contract or position anywhere in the filing (futures stem appears only in Item 7A's statement that the Corporation has no futures contracts). Item 7A notes commodity price changes would have an insignificant impact on interest income and cash flows; the commodity-price dependence of agricultural borrowers is loan credit exposure, not a derivative position of the Corporation.",
+    "location": "Item 7A",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative, credit-contingent payout, or credit-protection position anywhere in the read or sweep. Note 12's instruments \u2014 unfunded commitments under lines of credit ($110,201), commercial and standby letters of credit ($4,881), commitments to grant loans ($13,382) \u2014 are ordinary lending commitments and guarantees: counterparty/credit context, never cr evidence. No CDS, no credit-linked form, no R-B15 trigger.",
-    "location": "Note 12 \u2014 Off-Balance-Sheet Activities (Credit-Related Financial Instruments); whole read",
+    "evidence": "No credit derivative or credit-contingent payout contract anywhere in the filing (credit default stem zero). Note 12 off-balance-sheet items are commitments to extend credit and standby letters of credit, which the Corporation considers guarantees \u2014 ordinary lending commitments, not credit derivatives (R-B15 not engaged).",
+    "location": "Note 12 \u2014 Off-Balance Sheet Activities",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward, purchased option, or held warrant in the read or sweep. No warrants or convertible instruments issued: the only own-share form is the Directors Plan, under which deferred board fees convert quarterly into stock units of the Corporation's own common stock, equity-classified in the filing's own words ('does not allow for cash settlement, and therefore, such share based payment awards qualify for classification as equity') \u2014 an issuer/compensation form under eq.issuer (R-B2), not an eq position; no liability-classified freestanding own-share instrument exists.",
-    "location": "Note 16 \u2014 Benefit Plans (Equity Compensation Plan / Directors Plan); Item 12 equity compensation plan table; whole read",
+    "evidence": "Issuer instruments only (eq.issuer): a deferred director compensation plan with 224,663 shares issuable; the equity compensation plan table shows no securities to be issued upon exercise of outstanding options, warrants, or rights under shareholder-approved plans, and no freestanding warrants exist. No held warrants or options on others' shares (R-D6 v2 not engaged) and no liability-classified freestanding own-share instrument (R-B2 v4 not engaged).",
+    "location": "Item 12 \u2014 Security Ownership / Equity Compensation Plan Information table; Note 17 AOCI carries only AFS securities and pension components, no hedge component",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-exposure statement: 'The Corporation has no significant foreign exchange risk... Any changes in foreign exchange rates or commodity prices would have an insignificant impact on the Corporation's interest income and cash flows.' Whole read plus stem sweep found no foreign-currency contract, position, or programme anywhere in the document set.",
-    "location": "Item 7A \u2014 Quantitative and Qualitative Disclosures about Market Risk; whole read",
+    "evidence": "No foreign currency contract, position, or exposure anywhere in the filing. Item 7A states the Corporation has no significant foreign exchange risk and that changes in foreign exchange rates would have an insignificant impact on interest income and cash flows; stem sweep finds no FX instrument. No derivative-transaction attestation engages the 127 form.",
+    "location": "Item 7A \u2014 Quantitative and Qualitative Disclosures about Market Risk",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Undesignated interest rate lock commitments outstanding at the anchor: 'The notional amount of undesignated interest rate lock commitments was $547 and $760 at December 31, 2010 and 2009, respectively'; hedging forward loan sale commitments likewise outstanding: 'The notional amount of undesignated forward loan sale commitments was $1,729 and $3,041 at December 31, 2010 and 2009, respectively.' Item 7A: the Corporation 'does not utilize interest rate swaps or derivatives, except for interest rate locks and forward loan commitments, in the management of its interest rate risk.' Both forms are undesignated (never designated \u2014 no dedesignation event, R-B6); fair values 'deemed insignificant... not recorded' does not negate the outstanding positions (R-D7).",
-    "location": "Note 13 \u2014 On-Balance Sheet Activities (Derivative Loan Commitments; Forward Loan Sale Commitments); corroborated by Item 7A",
+    "evidence": "Note 13: undesignated interest rate lock commitments (derivative loan commitments on held-for-sale mortgage originations) outstanding at the anchor with notional $547K at December 31, 2010 ($760K at December 31, 2009), plus undesignated forward loan sale commitments (mandatory delivery and best efforts) with notional $1,729K at December 31, 2010 ($3,041K at 2009). Fair values deemed insignificant by management and not recorded \u2014 stated immateriality does not defeat present use (R-D7). Item 7A confirms the Corporation uses interest rate locks and forward loan commitments in managing interest rate risk, and holds no interest rate swaps, futures contracts, or other derivative options. Commitments never designated as hedges, so dedesignated=false.",
+    "location": "Note 13 \u2014 On-Balance Sheet Activities (Derivative Loan Commitments; Forward Loan Sale Commitments); Item 7A",
     "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2010,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

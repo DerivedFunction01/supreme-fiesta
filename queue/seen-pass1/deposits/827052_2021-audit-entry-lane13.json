@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Notional volumes outstanding at December 31, 2021 for SCE's economic hedging: electricity options, swaps and forwards 1,869 GWh; natural gas options, swaps and forwards 58 Bcf; congestion revenue rights 33,216 GWh; derivative contracts carried at fair value on the balance sheet at a net asset of $44 million at December 31, 2021. No hedge accounting is used, so no dedesignation event exists.",
-    "location": "Notes \u2014 Note 6. Derivative Instruments: Notional Volumes of Derivative Instruments; Note 4. Fair Value Measurements",
+    "evidence": "SCE commodity derivative positions outstanding at December 31, 2021, carried in Edison International's consolidated statements (subsidiary positions flow up to the parent, R-B13): Note 6 notional volumes table for SCE economic hedging \u2014 electricity options, swaps and forwards 1,869 GWh, natural gas options, swaps and forwards 58 Bcf, congestion revenue rights 33,216 GWh at Dec 31, 2021; fair value table shows commodity derivative contracts with gross assets $76M and gross liabilities $48M (net assets $28M) at the anchor, with 2021 realized gains of $200M in the economic hedging activity table. Contracts are economic hedges, never designated for hedge accounting (unrealized changes run through regulatory assets/liabilities) \u2014 flag false. Separately, PPAs designated as normal purchases and normal sales are non-usage under R-B9 and are not the grounding; the grounding is the fair-value-carried derivative book.",
+    "location": "Note 6, Derivative Instruments (Notional Volumes and Fair Value tables)",
     "state": "ACTIVE_YE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position held (zero 'credit default' hits). All credit language is counterparty context: $45 million power/gas counterparty credit exposure, master netting agreements, collateral posting, and a credit-risk-related contingent feature requiring added collateral if SCE's own rating fell below investment grade (net fair value of derivative liabilities with the feature under $1 million) \u2014 context, never a cr position.",
-    "location": "Notes \u2014 Note 6. Derivative Instruments: Credit and Default Risk; MD&A \u2014 Market Risk Exposures: Credit Risk; MD&A \u2014 Margin and Collateral Deposits",
+    "evidence": "No credit derivative or credit-contingent payout instrument: Note 6's credit content is counterparty credit and default risk management (master netting, collateral pledging) and a credit-risk-related contingent feature on the commodity contracts (additional collateral of $18M if SCE fell below investment grade) \u2014 a collateral feature of commodity contracts whose payout is commodity-price-driven, not a credit-contingent payout classing cr under R-B15. No CDS or credit contract stated.",
+    "location": "Note 6, Credit and Default Risk",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity derivative position held. Equity-side items are issuer/compensation forms only: 2021 Series A/B fixed-rate reset cumulative perpetual preferred stock (not convertible), SCE preference stock expressly 'not convertible into shares of any other class or series', and stock options/RSUs/performance shares/DSUs/ESPP under the incentive plans \u2014 eq.issuer forms under R-B2, not eq usage; no liability-classified freestanding own-share instrument.",
-    "location": "Notes \u2014 Note 14. Equity; Note 9. Compensation and Benefit Plans: Stock-Based Compensation",
+    "evidence": "Issuer instruments only (eq.issuer): Edison International equity compensation plans (options, warrants and rights to be issued under security-holder-approved plans, Part II equity compensation table) are the firm's own share awards. No equity swap, own-share forward/ASR, purchased equity option, or held warrant on another firm's stock is stated anywhere.",
+    "location": "Equity compensation plan table; share-based compensation disclosures",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "No foreign-currency exposure, contract or translation item anywhere in the filing (zero 'foreign currency' hits in the stem sweep); operations are wholly USD/California. The only FX contracts named are foreign exchange contracts held inside the pension/PBOP plan trusts by investment managers (Note 9) \u2014 plan assets, not registrant positions, and excluded on scope.",
-    "location": "Notes \u2014 Note 6. Derivative Instruments; Note 9. Compensation and Benefit Plans (plan assets)",
+    "evidence": "No foreign currency or foreign exchange derivative contract anywhere in the combined filing (no currency swap, forward, or FX exposure stated); looked and absent on the whole read.",
+    "location": "Whole filing",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Note 6 scopes the derivative book to commodity price risk only ('Derivative financial instruments are used to manage exposure to commodity price risk'); the Interest Rate Risk section addresses only the fair value sensitivity of long-term debt, and no interest rate swap, cap or collar appears anywhere in the filing \u2014 floating-rate SOFR debt (term loan, SOFR-plus mortgage bonds) is carried unhedged. SCE does not use hedge accounting, so no dedesignation is possible.",
-    "location": "MD&A \u2014 Market Risk Exposures: Interest Rate Risk; Notes \u2014 Note 6. Derivative Instruments",
+    "evidence": "No interest rate derivative of the registrant anywhere: Note 6 (Derivative Instruments) is scoped to commodity price risk only, and the filing's only interest rate swap / futures / options content sits inside the pension and PBOP plan-asset disclosures (plan investment managers' limited derivative use) \u2014 plan-asset content, not a registrant position (R-D5). Floating-rate debt (SOFR term loan and mortgage bonds) is borrowing terms, not contracts.",
+    "location": "Note 6; benefit plan asset disclosures",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2021,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

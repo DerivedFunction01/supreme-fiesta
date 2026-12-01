@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: the firm is a software company with no commodity exposure stated anywhere; sweep counts futures 0, collar 0, and the only 'commod-' occurrences (4) are 'commoditization' product-market senses in Item 1A/MD&A. No commodity contract, futures position, or NPNS election appears in the document set.",
-    "location": "Whole document read (10-K body incl. Notes 1-16) plus stem sweep",
+    "evidence": "No commodity instrument, futures contract or commodity programme anywhere in the filing; futures/collar stems return zero hits and no commodity exposure is disclosed for this software registrant. Looked and absent.",
+    "location": "Whole filing (stem sweep)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The credit text is concentration-of-credit-risk prose over cash, investments and trade receivables (Item 7A 'Credit Risks'; Note 2), counterparty non-performance exposure on the firm's foreign exchange forwards (Note 2: 'We are exposed to credit loss in case of non-performance by counterparties to foreign exchange contracts'), and FIN 45 indemnifications/guarantees the firm itself issues (Note 15) \u2014 own obligations and counterparty exposure, not credit-derivative positions.",
-    "location": "Whole document read plus stem sweep; nearest text Item 7A 'Credit Risks' (p. 53), Note 2 'Concentration of Credit Risk' (p. F-13) and Note 15 'Indemnifications and Guarantees' (pp. F-37/38)",
+    "evidence": "No credit derivative or credit-contingent payout anywhere; credit content is counterparty/receivable concentration disclosure only (exposure to non-performance by FX contract counterparties, trade receivable concentrations, $5.0M per-issuer investment policy limit), which grounds no cr position (R-B15 not engaged).",
+    "location": "Item 7A, Credit Risks; Notes, Concentration of Credit Risk",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, equity forward, purchased option, or held warrant appears anywhere on a whole read (sweep: 'warrant' 5, all product-warranty senses in Note 15; 'convertib' 0; no convertible debt \u2014 the balance sheet carries no debt beyond lease obligations). Issuer-side content, recorded as eq.issuer specimens under R-B2 and grounding no eq state: employee and director stock options and the ESPP (Notes 2, 10, 12; compensation grants), restricted stock awards (Note 10), and the Stockholder Rights Plan (Note 13 \u2014 one preferred share purchase right per common share, exercisable only on a takeover trigger, expiring December 2011). Share repurchases under the Discretionary and (expired) 10b5-1 programmes (Item 5; Note 11) are open-market purchases, not R-B10 entered forward contracts. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; issuer specimens at Note 13 'Stockholder Rights Agreement' (p. F-35), Note 12 'Employee Benefit Plans' (pp. F-33/34) and Note 11 'Stock Repurchase Programs' (p. F-32)",
+    "evidence": "Issuer instruments only (eq.issuer): employee stock options and restricted stock awards, and the successor Stockholder Rights Plan (each common share carries one preferred share purchase right under the October 26, 2001 Rights Agreement) \u2014 all equity-classified own-share instruments, none liability-classified. All 'warrant' stem hits are 'warranty' (product/service warranties); no held warrants or purchased equity options on others' shares (R-D6 v2 not engaged).",
+    "location": "Notes to Consolidated Financial Statements, Stockholders' Equity / stock compensation; Item 12, Stockholder Rights Plan",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Foreign currency forward exchange contracts outstanding at the December 31, 2005 anchor: Item 7A \u2014 'The table below provides information about our derivative financial instruments, comprised of foreign currency forward exchange contracts as of December 31, 2005,' tabulating 12 currency lines (largest: Singapore dollar $9,983K buy, Euro $(3,527)K sell, Australian dollar $2,550K buy) with total notional $9,863K and net fair value $9,840K at December 31, 2005; 'All instruments mature within one month.' The programme (Item 7A; Note 2 'Foreign Exchange Gains and Losses') runs forwards over short-term inter-company balances, marked to market through income with the underlying balances \u2014 net gain (loss) on the contracts and underlying transactions $(0.5)M in 2005, $(1.5)M in 2004, $0.4M in 2003. The contracts are not designated as hedges (no designation language anywhere; sweep hedg- 0), so no dedesignation event is stated.",
-    "location": "Item 7A 'Foreign Currency Risk' (p. 52), derivative instruments table as of December 31, 2005; corroborated by Note 2 'Foreign Exchange Gains and Losses' (p. F-12)",
+    "evidence": "Foreign currency forward exchange contracts outstanding at December 31, 2005 under an established programme hedging short-term inter-company balances: Item 7A table lists contracts to buy/sell 13 currencies with aggregate notional $9,863K and net fair value $9,840K at December 31, 2005, all maturing within one month. Contracts are undesignated economic hedges marked to market through interest and other income, net (FY2005 net loss on the contracts and underlying transactions $(0.5)M); never designated, so no dedesignation question arises (R-B6 never-designated form).",
+    "location": "Item 7A, Foreign Currency Risk (derivative instruments table); Notes to Consolidated Financial Statements, Foreign Exchange Gains and Losses",
     "state": "ACTIVE_YE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read, with an express class-scoped non-use statement: Item 7A 'Interest Rate Risk' \u2014 'Our exposure to market risk for changes in interest rates relates primarily to our investment portfolio. We do not use derivative financial instruments in our investment portfolio.' Sweep counts: 'swap' 0, 'hedg' 0 across the entire packet; no interest rate swap, cap, floor, or rate forward is stated anywhere, and the balance sheet carries no debt beyond operating/capital lease obligations. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; express statement at Item 7A 'Interest Rate Risk' (p. 53)",
+    "evidence": "No interest rate derivative anywhere in the filing: swap/notional stems attach only to the foreign currency forward table; no swaps, caps, collars or rate contracts. Item 7A Interest Rate Risk states exposure relates to the investment portfolio and 'We do not use derivative financial instruments in our investment portfolio'; the company carries no debt programme carrying rate derivatives. Non-use in substance (R-D5 form).",
+    "location": "Item 7A, Interest Rate Risk",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2005",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 7 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2005,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
