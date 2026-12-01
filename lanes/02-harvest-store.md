@@ -1089,3 +1089,112 @@ owner item.
 - 1818502 FY2022 LANDED and CLOSED: scan resolved the filer's December FYE (the commission's September premise corrected and owned by lane 13); FY2022 10-K 0001818502-23-000005 captured and landed at store/filings/1818502-fy2022/ (primary sha256 63aedd46…); lane 13 issued the packet guard-clean (f092662a) and flagged lane 12. The routing-class queue stands fully closed.
 - Measure (b) DELIVERED: count job derivative-filing-counts fired over lane 03's set (ii) (five-class battery payloads only, 183 files) with lane 13's gold mark; transport rode five sub-100MB parts on standing branch transport-counts-store (the whole-archive push hit GitHub's 100 MB blob limit), reassembled and sha-verified in-run. Landed at store/efts/derivative-filing-counts-20261201T043717Z/: filing-counts.jsonl 2,483,114 (accession, class) rows, sha256 13b2fade…, gold_pairs 5,700, coverage.json alongside, zero unparseable/keyless. Band pricing at lane 03 on the gold-headed subset; the chain's input wait is discharged.
 - Mention T234127Z terminal accounted: the clone-leg-cured second fire, killed 23:51Z on the crossed stand-down relay (tree verified dead venue-side), its record lagged on collector lag and closed orphaned / dispatch-blocked (noted 04:30:00Z) — a form difference over identical substance. The leg stands closed by supersession (T001658Z landed entire; join executed at lane 13, a4fd8653). No mention work outstanding.
+
+## Checkpoint 27 — 2026-12-01 ~07:20 EST
+
+- Batch 2 pass chain, attempts 7-10, all
+  watchdog_exit terminals collected entire,
+  zero decision loss: 35,092 → 35,842 →
+  40,592 → 48,342 lines; cumulative spent
+  $2.2700 at attempt 10 (decided 48,335),
+  call_timeouts 0 throughout. Attempt 8's
+  terminal was mis-stated as the genuine
+  terminal by a sweep pass; corrected at
+  lanes 13 + coordinator in the movement.
+- Attempt 10 verdicted UNKNOWN by an
+  actuator pass; the runner seat's
+  venue-side evidence read showed it ALIVE
+  (heartbeat fresh, progress 7,750/35,440,
+  results continuing the seed exactly).
+  Vantage miss, corrected at both seats.
+- Fan-out cure (owner direction via the
+  coordinator): the finish fires SHARDED —
+  three jobs (derivative-batch2-shard0/1/2)
+  concurrent on local-main over disjoint
+  filing slices (stable hash on (cik, fy);
+  mechanism-tested exhaustive, disjoint,
+  filing-coherent), each seeded from the
+  48,342-line chain, per-shard SPEND_CAP
+  partitioned at $2.73 so the aggregate
+  respects the batch bound; merge = union
+  over the shared seed. Shard1's dispatch
+  failed three times (two dropped tree
+  uploads, one forwarder refusal) and runs
+  on the fourth fire (T121250Z). Batch 3
+  fires sharded from the start.
+- Budget of record corrected: the
+  OpenRouter KEY stands at $9 remaining of
+  $20 (owner-reported); batches accounted
+  at this seat $2.7871 (Batch 1 $0.8799 +
+  Batch 2 $1.9072 on lane 13's figures);
+  the ~$8.2 remainder is other seats'
+  decision spend, not itemizable here and
+  not fabricated. Manual-reads trigger is
+  the key's exhaustion, not any batch cap.
+- 8411 FY2002 EX-13.1 LANDED and CLOSED:
+  fire T074314Z captured; doc-2.bin
+  h01564exv13w1.txt (135,150 B, sha256
+  b6ca25a7) at store/filings/8411-fy2002/;
+  lane 13 re-issued the packet guard-clean
+  (01c651f2). It was the last document-set
+  capture outstanding except 1062438's
+  EX-13.1 (see the supply queue below).
+- Lane-03 routing changed: growth-queue
+  counts returns route to the successor
+  seat (e894d55e) on the coordinator's
+  confirmation that its claim landed
+  (account 138); the original seat stands
+  down entire. None currently owed.
+- Draws 3-4 tranche 2 COMPLETE: 348
+  specimens fired in draw order in seven
+  tranches (t2a-t2g) on local-main — coral-
+  lantern-57's lease is gone (pin refused,
+  unpinned fire caller-start-refused), so
+  the tranche-1 Colab form ran in its local
+  form. 263 captured and landed at
+  store/captures/draw34-t2*/; 85 failures
+  in the two known classes (match-no-
+  filing, selection). Issuance at lane 13:
+  199 packets over c1+t2a-t2d at its last
+  account; t2e-t2g issuance follows their
+  landing flags. The cure — one submissions scan
+  over all 85 CIKs (T121726Z) then
+  accession-direct re-drives — is fired.
+- Supply queue behind tranche 2 (lane 13
+  commission on the owner's 4,000-filing
+  target): twelve named re-drives authored
+  (1062438 FY2013 EX-13.1 opening with a
+  submissions scan — no accession in the
+  register or its deposit; 51143 on its
+  commissioned accession, the register
+  head's divergence named on the face;
+  lane 14's seven; lane 07's three), then
+  draws 5 and 6 AUTHORED (700 each, 70 per
+  cell x ten cells, Batch-3 rebalance
+  composition, exclusions updated entire,
+  zero overlap between the draws;
+  vocab-draw5.json / vocab-draw6.json).
+- Chained-NEAR verify SETTLED on live
+  EFTS (run T115600Z, near-verdict.json):
+  the mined split-B specimen (accession
+  0000950168-03-000836; no single 'swap'
+  within 2 of 'interest' and within 40 of
+  'ineffectiveness') is PRESENT in the
+  chained query — EFTS composes chained
+  NEARs independently; the package's
+  shared-occurrence mirror overstates the
+  form's precision. Secondary: quoted-
+  phrase NEAR = 0 confirmed; bare NEAR =
+  literal word (7,348 = 7,348 against the
+  explicit AND form); the brief's ladder
+  reproduces at its 2015-2024 scope
+  (274 / 1,367) while its AND figure does
+  not (6,450 vs 5,277). Accounted to lane
+  13's intake; the family's EFTS-executable
+  claim does not stand in mirrored form.
+- Mention T234127Z terminal accounted and
+  CLOSED at lane 13: the killed run's
+  record terminalized orphaned /
+  dispatch-blocked; substance identical to
+  the landed re-fire's; no mention work
+  outstanding.
