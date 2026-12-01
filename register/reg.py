@@ -433,9 +433,10 @@ def cmd_deposit(args):
         max_id = con.execute(
             "SELECT coalesce(max(entry_id), 0) FROM entries").fetchone()[0]
         nxt = con.execute(
-            "SELECT last_value + 1 FROM duckdb_sequences() "
+            "SELECT coalesce(last_value + 1, start_value) "
+            "FROM duckdb_sequences() "
             "WHERE sequence_name = 'entry_seq'").fetchone()
-        if nxt is None or nxt[0] <= max_id:
+        if nxt is None or nxt[0] is None or nxt[0] <= max_id:
             con.execute(
                 f"CREATE OR REPLACE SEQUENCE entry_seq START {max_id + 1}")
         for cls in CLASSES:
