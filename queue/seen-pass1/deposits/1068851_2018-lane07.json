@@ -1,0 +1,73 @@
+[
+ {
+  "accession": "0001564590-19-005001",
+  "cik": "1068851",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Item 7's market-risk section: 'with the exception of how commodity prices may impact the Company's borrowers' ability to repay loans, the Company is not subject to foreign exchange or commodity price risk' \u2014 the commodity exception is a borrower-credit sense, not a firm position (the firm is never a party to a commodity instrument, R-B11 stance). Whole read corroborates: agriculture and oil-and-gas text throughout is lending-exposure prose; stem sweep finds futures 0, and no commodity contract, NPNS election, or crypto instrument appears anywhere. No position at the anchor and no in-year use, so INACTIVE, not EXITED.",
+    "features": {
+     "cp.evidence": "Express statement of no commodity price risk (borrower-impact exception only) in Item 7 market-risk section; looked-and-absent on whole read, futures 0 on sweep.",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7, MD&A \u2014 'Interest Rate Sensitivity and Market Risk' (p. 52); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or protection contract appears anywhere (sweep: 'credit default' 0). All credit text is loan-portfolio credit risk, allowance-for-credit-losses methodology, and counterparty prose (Item 1A: exposure in the event of default by a counterparty or client \u2014 counterparty risk of ordinary banking transactions, not a credit-derivative position). Standby letters of credit ($66.3M at Dec 31, 2018, Note 15) are guarantee commitments issued for customers in the ordinary course, not credit-derivative positions of the firm. INACTIVE.",
+    "features": {
+     "cr.evidence": "Looked-and-absent on whole read; only counterparty/loan-credit prose and standby letters of credit (customer guarantee commitments), no credit-derivative position.",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text Note 15 'Off-Balance Sheet Arrangements, Commitments and Contingencies' and Item 1A counterparty risk factor",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, own-share forward, purchased option, or held warrant anywhere in the whole read, and no freestanding liability-classified own-share instrument. The January 2018 share repurchase authorization (up to 5%, ~3.47M shares) is programme language with no purchases made during 2018 \u2014 no ASR or forward contract was entered or outstanding at the anchor, so INACTIVE under R-B5/R-B8/R-B10, not ACTIVE or EXITED. Own-share content is compensation only: Note 12 records no stock options outstanding at December 31, 2018 (all exercised by end of 2017) and restricted stock under the 2004/2012 stock incentive plans; employee compensation awards are not issuer financing instruments, so eq.issuer is found-absent (no warrants or conversion features issued; the junior subordinated debentures assumed in the 2016 Tradition acquisition were redeemed in 2016 and were issuer debt, not an own-share derivative).",
+    "features": {
+     "eq.evidence": "Looked-and-absent on whole read: no equity contract entered; 2018 repurchase authorization unexercised in-year (programme language, none outstanding).",
+     "eq.issuer": "found-absent: no warrants or conversion features issued by the firm; equity-compensation awards only (restricted stock; no options outstanding at Dec 31, 2018), which are not issuer financing instruments",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    },
+    "location": "Item 5 equity compensation plan table; Note 12 'Stock Incentive Programs'; Item 7 'Share Repurchases'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express statement in Item 7's market-risk section: 'with the exception of how commodity prices may impact the Company's borrowers' ability to repay loans, the Company is not subject to foreign exchange or commodity price risk.' Whole read corroborates: no foreign currency contract, forward, option, or cross-currency swap appears anywhere (sweep: cross-currency 0; every 'forward' hit is forward-looking-statements boilerplate, the CECL forward-looking methodology, or the ir non-use sentence); operations are domestic (Texas and Oklahoma banking centers). No position at the anchor and no in-year use, so INACTIVE, not EXITED.",
+    "features": {
+     "fx.evidence": "Express statement of no foreign exchange risk in Item 7 market-risk section; looked-and-absent on whole read, cross-currency 0 on sweep.",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7, MD&A \u2014 'Interest Rate Sensitivity and Market Risk' (p. 52); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement: 'The Company manages its exposure to interest rates by structuring its balance sheet in the ordinary course of business. The Company does not enter into instruments such as leveraged derivatives, interest rate swaps, financial options, financial future contracts or forward delivery contracts for the purpose of reducing interest rate risk... The Company does not own any trading assets.' Whole read corroborates: no derivatives note in Notes 1-18, no derivative asset or liability line on the December 31, 2018 balance sheet, AOCI is unrealized gain/loss on available for sale securities only (Note 16), and the stem sweep finds swap x1 (the non-use sentence itself), notional 0, hedg- x1 ('hedge funds' in Volcker Rule regulation prose). No position at the anchor and no in-year use or closure stated, so INACTIVE under R-B5/R-B8, not EXITED; no designation language anywhere, so no dedesignation event (R-B6).",
+    "features": {
+     "ir.evidence": "Express non-use statement covering interest rate swaps, options, futures and forwards in Item 7 market-risk section; no derivative line on the balance sheet; AOCI securities-only.",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7, MD&A \u2014 'Interest Rate Sensitivity and Market Risk' (p. 52); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 tranche 3 packet (draw6-t03), claimed via reg.py claim for lane 07 before the read; primary 10-K (pb-10k_20181231.htm) read whole \u2014 the packet's document designation year (fiscal year ended December 31, 2018) matches the packet key year, no re-key and no gap"
+ }
+]
