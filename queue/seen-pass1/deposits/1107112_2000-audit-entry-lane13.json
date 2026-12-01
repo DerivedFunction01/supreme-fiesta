@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000912057-01-007829",
+  "cik": 1107112,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract or physical book anywhere; Item 7A's preamble lists commodity price risk only as a generic market-risk category. The filing carries no derivative population in this class, so no NPNS question engages (REC discriminator).",
+    "location": "Item 7A preamble; whole-read sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No CDS, RPA, or default-contingent payout; no guarantee given or held. Note 1's credit surface is counterparty context only (cash at high-quality institutions, customer credit evaluations, no collateral required from customers).",
+    "location": "Note 1 (concentration of credit risk)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Issuer scope only (eq.issuer): Series A convertible preferred sold Feb 2000 and converted entire into common at the April 2000 IPO \u2014 an issuance-side conversion, not a position closing; 1993 and directors' stock option plans are compensation apparatus. No warrants exist (the warrant stem resolves to 'warranty' only), no ASR/forward, no liability-classified freestanding own-share instrument. The option exercised in October 2000 to acquire the remaining 56% of Embarcadero Europe Ltd. (Note 4) was an uncarried control instrument over a 44%-owned affiliate, exercised to complete consolidation and purchase-accounted as a business combination (Note 2) \u2014 never carried as a derivative on any surface; under the subsidiary-share discriminator it prices nothing (flip: a freestanding, separately bargained, carried or cash-settled exercise against an external counterparty over a non-control financial asset would price under the carriage-or-exercise boundary).",
+    "location": "Note 7 (stockholders' equity); Note 8 (stock option plans); Note 4 (related party transactions)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Item 7A states in past tense: 'We used one hedging contract in the fourth quarter of 2000 to hedge our foreign-currency fluctuation risks.' The sentence is predicated of the quarter, not of the Dec 31, 2000 anchor: no anchor-dated outstanding attestation, no notional, no settlement or maturity attested in-year, and no anchor carriage \u2014 the Dec 31, 2000 balance sheet carries no derivative line, Note 1's financial-instruments list contains no derivatives, comprehensive income has no hedge component, and SFAS 133 adoption (2001) is stated to be immaterial. Under genus 2 / R-B5 the mention prices nothing at the anchor, and no attested in-year closing supports EXITED under R-D2. Flip both ways: anchor predication or carriage would price ACTIVE_YE; an attested in-year settlement would price EXITED_YE.",
+    "location": "Item 7A (Foreign Exchange Risk); Note 1 (foreign currency translation; fair value of financial instruments; comprehensive income)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No rate contract on any surface (swap stem zero file-wide). Item 7A's rate surface is exposure only: $34.7M cash in short-term municipal investments. The $2.0M prime-rate revolver was undrawn at Dec 31, 2000 (Note 6) \u2014 own borrowing, issuer-side. No derivative line on the anchor balance sheet.",
+    "location": "Item 7A (Interest Rate Risk); Note 6 (bank credit facility)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2000,
+  "reader": "lane12",
+  "source": "wave-24 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
