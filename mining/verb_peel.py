@@ -59,22 +59,33 @@ GEMINI_IR = [
 
 
 def load_units(knowns_path, db_path):
-    gold = {}
+    # Register key (cik, fiscal_year, risk_class), last
+    # row in file order per key (lane 13 ruling,
+    # 2026-11-30): shared accessions yield one unit per
+    # register row over the same body — combined filings'
+    # per-registrant labels genuinely diverge, so the
+    # (accession, class) collapse does not stand.
+    heads = {}
     for r in csv.DictReader(open(knowns_path)):
-        gold.setdefault(r["accession"], {})[r["risk_class"]] = (
-            r["state"], int(r["fiscal_year"]))
+        heads[(r["cik"], int(r["fiscal_year"]),
+               r["risk_class"])] = (
+            r["state"], r["accession"])
+    by_acc = {}
+    for (cik, fy, cls), (state, acc) in heads.items():
+        if state in ("ACTIVE_YE", "INACTIVE"):
+            by_acc.setdefault(acc, []).append(
+                (cls, state, fy))
     units = []
     cache = {}
-    for acc, rows in gold.items():
+    for acc, rows in by_acc.items():
         text = km.body_text(db_path, acc, cache)
         if text is None:
             continue
         toks = km.tokenize(text)
-        for cls, (state, fy) in rows.items():
-            if state in ("ACTIVE_YE", "INACTIVE"):
-                units.append({"accession": acc, "class": cls,
-                              "state": state, "era": km.era_of(fy),
-                              "toks": toks})
+        for cls, state, fy in rows:
+            units.append({"accession": acc, "class": cls,
+                          "state": state, "era": km.era_of(fy),
+                          "toks": toks})
     return units
 
 
