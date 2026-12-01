@@ -1,44 +1,48 @@
 [
  {
   "accession": "0001193125-10-016470",
-  "cik": "1125259",
+  "cik": 1125259,
   "classes": {
-   "ir": {
-    "state": "ACTIVE_YE",
-    "dedesignated": false,
-    "evidence": "Note 10 recurring fair-value table carries interest rate swaps at a $3M asset at November 30, 2009; footnote (f): U.S. dollar and sterling interest rate swaps designated as fair value hedges, receive fixed / pay floating, effectively changing $625M of fixed-rate debt to U.S. dollar LIBOR or GBP LIBOR-based floating rate debt at November 30, 2009, maturing through 2012. Item 7A interest-rate-risk section confirms the swaps outstanding at the anchor. No termination or dedesignation stated.",
-    "location": "Exhibit 13, Note 10 (Fair Value Measurements, Derivative Instruments and Hedging Activities) and Item 7A Interest Rate Risks"
-   },
-   "fx": {
-    "state": "ACTIVE_YE",
-    "dedesignated": false,
-    "evidence": "Note 10 fair-value table at November 30, 2009: ship foreign currency forwards and options +$41M (Level 2) and net investment hedges -$33M. Footnote (c): foreign currency forwards and options totaling $887M designated as cash flow hedges for two euro-denominated shipbuilding contracts, maturing 2010 (Item 7A adds the Azura forwards entered in 2009 and the 2008 zero-cost collar on Nieuw Amsterdam's final payment, settling 2010). Footnote (d): foreign currency swaps and forwards totaling $526M designated as hedges of net investments in euro-functional foreign operations, swaps maturing 2010 and forwards through 2017. Fiscal 2009 OCI recognition on the live cash flow hedges was a $101M gain and the AOCI derivative component stands at +$12M, so the hedges are live, not residue. The currency swaps are described only as converting U.S. dollar-denominated debt into euro debt, with no leg rates or interest-stream exchange described, so under R-B1 they ground fx only. Footnote (e): the $398M of debt-related currency swaps held at November 30, 2008 were settled in December 2008, inside fiscal 2009; settlement is termination, not dedesignation, flag false, and fx is independently ACTIVE on the anchor positions. Primary Item 1A states the anchor-dated position directly: as of November 30, 2009 the company had entered into foreign currency forwards and/or options on two euro-denominated shipbuilding contracts.",
-    "location": "Exhibit 13, Note 10 footnotes (c), (d), (e) and Item 7A Foreign Currency Exchange Rate Risks; primary Item 1A",
-    "ccirs": "Foreign currency swaps and forwards designated as hedges of net investments in foreign operations with a euro-denominated functional currency, entered into to effectively convert U.S. dollar-denominated debt into euro debt ($526M at November 30, 2009); no leg rates, benchmarks or interest-stream exchange described in the filing."
-   },
    "cp": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Express non-use stated twice: Note 10's Fuel Price Risks section and Item 7A both state 'We do not use financial instruments to hedge our exposure to fuel price risks' (R-D5). Stem sweep finds zero 'futures' hits in either document and no commodity instrument of any kind; fuel exposure is carried unhedged at market prices.",
-    "location": "Exhibit 13, Note 10 Fuel Price Risks and Item 7A Fuel Price Risks"
+    "evidence": "Express named non-use of the filer's principal commodity exposure: Note 10 Fuel Price Risks and Item 7A Fuel Price Risks each state the filer does not use financial instruments to hedge its exposure to fuel price risks. No commodity derivatives appear anywhere in the read set; the only commodity mentions are cost-exposure prose (fuel price pass-through to expenses, steel prices in ship construction).",
+    "evidence_document": "ex13",
+    "location": "Exhibit 13, Note 10, Fuel Price Risks; Item 7A, Fuel Price Risks",
+    "state": "INACTIVE"
    },
    "cr": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "No credit derivative position anywhere in the completed set: zero 'credit default', CDS or credit-derivative hits in either document. Credit content is counterparty credit-risk management prose in Note 10 and the AIG payment-undertaker role inside the Note 7 LILO lease obligations, a contingent lease obligation of the company, not a credit derivative position held by the registrant. The off-balance-sheet statement names no derivative arrangements beyond Note 10.",
-    "location": "Whole completed set; Exhibit 13 Note 10 (credit-risk prose) and Note 7 (LILO obligations)"
+    "evidence": "No credit derivatives, credit default swaps or credit-linked positions appear anywhere in the read set. Credit material is counterparty and receivables credit-risk prose only (Note 10, Concentrations of Credit Risk), and Note 10 states there are no credit risk related contingent features in the derivative agreements; neither grounds cr.",
+    "evidence_document": "ex13",
+    "location": "Exhibit 13, Note 10 (whole note read), Concentrations of Credit Risk",
+    "state": "INACTIVE"
    },
    "eq": {
-    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Equity content is issuer-side only: the Carnival Corporation and Carnival plc stock plans (options, RSAs, RSUs) in Note 12 and the company's own convertible notes (Note 16's FSP APB 14-1 debt/equity separation is issuer accounting) rest under eq.issuer per R-B2/R-B7. The 'Stock Swap' programs are spot sales of shares at market prices with proceeds used for open-market repurchases, executed spot transactions rather than own-share forward contracts, so R-B10 is not engaged. No warrants or options held on other firms' shares (the primary's 'warrant' hits are the Item 12 equity-plan table caption), and no ASR. The 40% GBSL equity-method investee is carried as an investment with notes receivable and no derivative content appears for it anywhere in the filing, so no investee derivative value change is carried in the registrant's statements and the investee boundary grounds nothing.",
-    "location": "Exhibit 13, Notes 12 and 16; primary Items 5 and 12 (Stock Swap programs, equity compensation plan table)"
+    "evidence": "No held own-share derivatives: no purchased capped calls, no entered own-share forwards, no held warrants (the 'warrants' hits are the equity compensation plan table's column header, 'options, warrants and rights'). Issuer-side material only (eq.issuer payload): the 2% convertible notes due 2021 ($595 million, convertible into 15.2 million shares) and the $9 million remaining of the 1.75% convertible notes after the October 29, 2009 put repurchase of $409 million - own-issued convertibles under R-B2, their conversion features embedded in own-issued debt. Employee stock options, RSAs and RSUs under the Carnival Corporation and Carnival plc stock plans are compensation grants.",
+    "evidence_document": "ex13",
+    "location": "Exhibit 13, Note 5 (Debt) and Note 12 (Benefit Plans - Equity Plans); primary Part III equity compensation plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Note 10 recurring fair value table footnote (c): foreign currency forwards and options totaling $887 million at November 30, 2009, designated as foreign currency cash flow hedges for two euro-denominated shipbuilding contracts, maturing in 2010. Footnote (d): foreign currency swaps and forwards totaling $526 million at November 30, 2009, designated as hedges of net investments in foreign operations (swaps mature 2010, forwards through 2017). Corroborated by Item 7A (including forwards entered in 2009 for Azura's final euro shipyard payments and the designated zero cost collar over Nieuw Amsterdam's final payment) and by the primary Item 1A anchor-dated sentence on forwards and/or options over two euro-denominated shipbuilding contracts. Limit: the designated debt-related currency swaps ($398 million at November 30, 2008, footnote (e)) were settled in December 2008 and are absent at the anchor; the filer frames that event as a settlement of the swaps, not a discontinuation of a designated relationship, so no dedesignation event is recorded under R-B6.",
+    "evidence_document": "ex13",
+    "location": "Exhibit 13, Note 10, footnotes (c), (d) and (e); Item 7A, Foreign Currency Exchange Rate Risks; primary Item 1A",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Note 10 recurring fair value table footnote (f): the filer has U.S. dollar and sterling interest rate swaps designated as fair value hedges whereby it receives fixed interest rate payments in exchange for making floating interest rate payments; at November 30, 2009 these swaps effectively changed $625 million of fixed rate debt to U.S. dollar LIBOR or GBP LIBOR-based floating rate debt, maturing through 2012. Exchange mechanics are described in the filing's own text (R-B1 ground). Corroborated by Item 7A Interest Rate Risks ($625 million at November 30, 2009) and Note 5 footnote (a) (71% fixed / 29% floating at the anchor including the effect of interest rate swaps). Limit: the debt-related currency swaps of footnote (e) are currency-framed fixed-to-fixed conversions and ground no ir.",
+    "evidence_document": "ex13",
+    "location": "Exhibit 13, Note 10 (Fair Value Measurements, Derivative Instruments and Hedging Activities), footnote (f); Item 7A, Interest Rate Risks",
+    "state": "ACTIVE_YE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2009,
-  "reader": "lane08",
-  "source": "packet",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/1125259_2009/packet.txt",
   "supersede": true
  }
 ]
