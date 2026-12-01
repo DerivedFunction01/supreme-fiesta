@@ -35,3 +35,12 @@ The round's two investee-boundary instances (HSI 1038262, Omega
 1051964) apply the 96869/Headwaters line as adjudicated at catch-up
 143: an investee's collar or swap grounds nothing where the filer's
 statements carry only an undifferentiated equity-earnings pick-up.
+
+Correction (catch-up 150): adjudication 1 above is REVERSED. The
+purchased ARS put classes ir by underlying under the standing
+adjudication at catch-up 119, which the cr sustainment was entered
+without checking; the register's heads for 1035748 FY2008 are
+restored to ir ACTIVE_YE / cr INACTIVE by the correction recorded
+at catch-up 150. The payout-basis argument stated above does not
+govern where the underlying principle has already adjudicated the
+genus.
