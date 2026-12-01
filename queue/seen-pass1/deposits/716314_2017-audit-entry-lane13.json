@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "No commodity contract of any form appears in the filing (sweep: futures 0, 'normal purchase' 0, no NPNS statement). The only commodity-adjacent content is Item 7A price-risk prose \u2014 'the cost of metals and other materials used in our products have experienced significant volatility' \u2014 which is input-cost exposure passed through product pricing, not a commodity position, and Item 1's statement that the Company has not been materially adversely impacted by raw material availability. No forward purchase, futures, option or swap over any commodity is stated.",
-    "location": "Item 7A - Price Risk; Item 1 Business (raw materials)",
+    "evidence": "No commodity derivative anywhere: futures and collar stems zero file-wide; Item 7A 'Price Risk' is competitive-pricing and materials cost prose with no contract, position or NPNS election stated; the Company is never a party to a commodity instrument.",
+    "location": "Item 7A (Price Risk)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "No credit derivative or credit-contingent payout position appears anywhere (sweep: 'credit default' 0, ISDA 0, collateral 0). All credit content is counterparty/financing context: Note 8's concentrations-of-credit-risk paragraph (cash, CDs and trade receivables placed with high credit quality institutions; no significant concentrations at March 31, 2017 or 2016) and standby letters of credit aggregating $8,372 at March 31, 2017 guaranteeing performance on contracts \u2014 context only, never cr evidence.",
-    "location": "Note 8 - Concentrations of Credit Risk; Note 7 - Debt and Note 8 - Letters of Credit",
+    "evidence": "No credit derivative or credit-contingent payout: credit-default stem zero; Note 8 credit content is concentrations of credit risk (cash, investments, trade receivables) and standby letters of credit ($8,372 at March 31, 2017) guaranteeing the Company's own contract performance, not credit-contingent payout instruments.",
+    "location": "Note 8 (Concentrations of Credit Risk; Letters of Credit)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward or purchased option is held, and no liability-classified freestanding own-share instrument exists (sweep: convertib- 0; all 19 'warrant' hits are 'warranty/warranties' product-warranty text and the Item 12 equity-plan table column caption). Equity-side items are issuer/compensation forms only under R-B2: employee stock options (69K outstanding at March 31, 2017 under the 2000 Incentive Plan), restricted stock awards, and the ESPP. The Board-authorized open-market repurchase program (Note 16; no shares repurchased in fiscal 2017) is an issuer purchase authorization, not an ASR forward. The Preferred Stock Purchase Rights registered under Section 12(g) are an issuer rights-plan instrument, not an eq position. No convertible debt is outstanding.",
-    "location": "Note 11 - Stock Compensation Plans; Note 16 - Purchase of Treasury Stock; cover (Preferred Stock Purchase Rights)",
+    "evidence": "No held warrants or equity derivative positions: all 'warrant' hits are product warranties (Note 5) and the Item 12 equity-compensation table header 'options, warrants and rights'; the only equity-linked instruments are the Company's own stock compensation plans (Note 11), which rest under eq.issuer and ground no eq position.",
+    "location": "Note 5; Note 11; Item 12",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-use at and through the anchor: Item 7A states 'Forward foreign currency exchange contracts were not used in fiscal 2017 or fiscal 2016, and as of March 31, 2017 and 2016, respectively, we held no forward foreign currency contracts'; Note 8 repeats 'At March 31, 2017 and 2016, there were no foreign exchange forward contracts held by the Company,' and Item 1A confirms 'At March 31, 2017, we held no forward foreign currency exchange contracts.' The surrounding language ('At certain times, we may enter into forward foreign currency exchange agreements'; Note 8 'may utilize foreign exchange forward contracts') is permission/practice language without an anchor position (R-B5/R-B8). Because contracts were not used at any point in fiscal 2017, there is no in-year position to support EXITED_YE. Foreign-currency sales were 2% of fiscal 2017 sales and transaction gains/losses are stated to be not significant.",
-    "location": "Item 7A - Foreign Currency; Note 8 - Foreign Exchange Risk Management; Item 1A risk factor (foreign currency fluctuations)",
+    "evidence": "Permission/practice language only, decided against by express non-use in the read year: Item 7A states 'At certain times, we may enter into forward foreign currency exchange agreements to hedge our exposure...' but 'Forward foreign currency exchange contracts were not used in fiscal 2017 or fiscal 2016, and as of March 31, 2017 and 2016, respectively, we held no forward foreign currency contracts.' Note 8 (Foreign Exchange Risk Management) repeats 'may utilize foreign exchange forward contracts' and confirms 'At March 31, 2017 and 2016, there were no foreign exchange forward contracts held by the Company.' No in-year FY2017 transaction is attested and no year-tied 'effect of derivative transactions was not material' attestation appears, so INACTIVE rather than EXITED_YE.",
+    "location": "Item 7A (Foreign Currency); Note 8 (Foreign Exchange Risk Management); Item 1A risk factor",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "No interest rate derivative of any kind appears anywhere in the filing (stem sweep: swap 0, notional 0, collar 0). Item 7A names the Company's market risks as foreign currency exchange rates, price risk and project cancellation risk only \u2014 there is no interest rate risk disclosure. The Company had no bank debt outstanding at March 31, 2017 or 2016 (no short-term borrowings; long-term obligations are capital leases of $250K only); the undrawn JPMorgan Chase revolver's prime/LIBOR-plus-margin pricing is a term of the debt facility itself, not a freestanding rate contract. Interest expense was $10K in each of fiscal 2017, 2016 and 2015.",
-    "location": "Item 7A. Quantitative and Qualitative Disclosures About Market Risk; Note 7 - Debt",
+    "evidence": "No interest rate derivative anywhere in the whole read: swap/notional/collar/floor stems zero file-wide; Note 8 (Financial Instruments and Derivative Financial Instruments) addresses only credit concentrations, letters of credit, foreign exchange forwards and fair values of cash/investments; no rate contract, balance, notional or activity is stated for fiscal 2017 or any comparative year.",
+    "location": "Item 7A; Note 8",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
   "fiscal_year": 2017,
-  "reader": "lane12",
-  "source": "cycle-3 + batch-2 residue issuance (reg.py claim, lane 12)",
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

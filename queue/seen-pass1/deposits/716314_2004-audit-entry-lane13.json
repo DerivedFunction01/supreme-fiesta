@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). Item 1's raw-materials text (material shortages, escalation provisions in customer contracts) and MD&A's metal-shortage threat prose are physical procurement discussion only, with no commodity contract, futures position, or NPNS election stated anywhere. Note 7's derivative inventory is confined to foreign exchange forwards.",
-    "location": "Whole document read (10-K body, financial statements and Notes 1-15) plus stem sweep",
+    "evidence": "No commodity instrument is named or held; futures and collar stems are zero on the whole read. Raw-materials content is physical procurement and shortage prose only.",
+    "location": "Whole filing (looked and absent); Item 1 / MD&A raw-materials discussion",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 7's concentration-of-credit-risk paragraph over cash, investments and trade accounts receivable ('At March 31, 2004 and 2003, the Company had no significant concentrations of credit risk') \u2014 counterparty/receivable exposure prose, not a credit-derivative position; the $1,511 standby letters of credit in Note 7 guarantee the Company's own future performance on contracts, an own obligation, not reference-credit protection. All other 'credit' hits are lines-of-credit / credit-facility senses.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 7 'Concentrations of Credit Risk' and 'Letters of Credit' (p. 26)",
+    "evidence": "Credit content is Note 7 concentrations-of-credit-risk prose (cash, investments, receivables) and standby letters of credit of $1,511K (2004) / $1,394K (2003) guaranteeing future performance on contracts - guarantee commitments, not credit-contingent payout derivatives (R-B15 not engaged). Credit-default stem zero on the whole read.",
+    "location": "Note 7, Concentrations of Credit Risk / Letters of Credit",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity contract entered or held: no equity swap, equity forward, purchased option, or held warrant appears anywhere in the whole read. Issuer-side specimens recorded under eq.issuer: the Shareholder Rights Plan (Note 11) \u2014 adopted July 27, 2000, one Purchase Right attached to each outstanding share of Common Stock, each Right exercisable for one one-hundredth of a share of Series A Junior Participating Preferred Stock at $45.00 upon a 15% acquisition or tender-offer trigger; an instrument the firm issued, not an eq position (R-B2). The 211,695 stock options outstanding at March 31, 2004 (Note 10) and the Long-Term Incentive Plan share equivalent units for outside directors (recorded at fair market value, Item 7A equity-price-risk prose) are compensation-plan grants/liabilities, not eq positions. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; issuer specimen at Note 11 'Shareholder Rights Plan' (p. 33); compensation content at Note 10 (pp. 32-33) and Item 7A (p. 14)",
+    "evidence": "Issuer-side content only under eq.issuer (R-B2): employee/director stock option plans (211,695 options outstanding at the anchor), share equivalent units for outside directors under the Long-Term Incentive Plan (the MD&A equity-price-risk passage prices the SEU liability's mark - compensation content, not an entered equity contract), and the Shareholder Rights Plan (common stock purchase rights). No warrants held (R-D6 not engaged), no equity swap, forward, or ASR.",
+    "location": "Note 10 (Stock Compensation Plans); Note 11 (Shareholder Rights Plan); MD&A, Market Risk (equity price risk / SEUs)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Express non-use at the anchor: Note 7, 'Foreign Exchange Risk Management' \u2014 'At March 31, 2004 and 2003, there were no foreign exchange forward contracts held by the Company.' The surrounding text is permission/practice language only: the Company 'may utilize foreign exchange forward contracts with fixed dates of maturity and exchange rates' (Note 7) and 'At certain times, the Company may enter into forward foreign exchange agreements to hedge its exposure' (Item 7A) \u2014 a may-enter statement under R-B8 with no position at the anchor and no in-year transaction stated anywhere, so INACTIVE, not EXITED_YE (R-B5). Item 7A also states 'The Company does not hedge translation risks'; the cumulative foreign currency translation adjustment in equity is translation AOCI, not derivative evidence (R-D2). No dedesignation event stated ('not designated' language does not appear).",
-    "location": "Note 7 'Financial Instruments and Derivative Financial Instruments \u2014 Foreign Exchange Risk Management' (p. 26); Item 7A Market Risk, foreign exchange paragraphs (pp. 13-14)",
+    "evidence": "Permission/practice language only (R-B8/R-B5): 'At certain times, the Company may enter into forward foreign exchange agreements to hedge its exposure' and 'the Company may utilize foreign exchange forward contracts with fixed dates of maturity and exchange rates,' closed by the express anchor statement 'At March 31, 2004 and 2003, there were no foreign exchange forward contracts held by the Company.' No in-year transaction, notional, balance, or effect is attested anywhere; MD&A adds 'The Company does not hedge translation risks.' No 127-form attestation.",
+    "location": "Note 7, Foreign Exchange Risk Management; MD&A, Market Risk",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet (sweep counts: swap 0, notional 0). Item 7A's interest-rate section is exposure prose over the firm's own borrowings only ('The Company is exposed to interest rate risk primarily through its borrowing activities'; a 1% rate change would impact annual interest expense by $19) \u2014 the debt itself (UK line of credit at bank's rate plus 1 1/2%, US revolver at prime, capital leases, Note 6) is plain borrowing terms, not a rate contract. Note 7's derivative discussion names foreign exchange forwards as the only instrument the Company may utilize. Remaining 'interest rate' hits are the Black-Scholes risk-free-rate assumption and the related-party fixed-rate notes receivable \u2014 neither is a position. No dedesignation event stated.",
-    "location": "Whole document read plus stem sweep; nearest text is Item 7A Market Risk, interest rate paragraph (p. 13) and Note 6 'Debt' (pp. 25-26)",
+    "evidence": "No interest rate contract is named or held anywhere in the filing (swap stem zero on the whole read). Market Risk treats interest rate risk only as variable-rate-debt sensitivity (a 1% change would impact annual interest expense by $19K in 2004, $15K in 2003); debt is bank lines and capital leases. AOCI consists only of the minimum pension liability adjustment and the cumulative foreign currency translation adjustment - no derivative or hedge component.",
+    "location": "MD&A, Market Risk; Note 6 (Debt); Consolidated Balance Sheets / Statements of Changes in Stockholders' Equity (AOCI composition)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2004",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 5 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2004,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]

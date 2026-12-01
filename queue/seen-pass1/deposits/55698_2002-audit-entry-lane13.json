@@ -5,39 +5,39 @@
   "classes": {
    "cp": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). The only commodity-adjacent text is cost-exposure prose: Item 1 states the manufacturers who deliver finished products purchase the raw materials and that the cost of plastic varies with the price of petroleum, and the Item 7 risk factors repeat the petroleum-cost exposure \u2014 physical procurement exposure borne through third-party manufacturers, with no commodity contract, futures position, or NPNS election stated anywhere.",
-    "location": "Whole document read (10-K body, financial statements and Notes 1-10, Schedule II) plus stem sweep; nearest text is Item 1 'Manufacturing and Sources of Supply' and Item 7 risk factors",
+    "evidence": "No commodity instrument is named or held anywhere in the filing (futures and collar stems zero file-wide); raw-material exposure (resin-based plastics, paperboard, cloth; petroleum costs) appears only as input-cost prose about products manufactured by contract manufacturers.",
+    "location": "Whole filing (Item 1 Business; Item 7A)",
     "state": "INACTIVE"
    },
    "cr": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). Note 7's Concentrations of Credit Risk covers cash equivalents, trade receivables, and counterparty exposure on the forward exchange contracts \u2014 counterparty risk of the fx contracts, not a credit-derivative position. The credit insurance the Company purchases for certain foreign customers is an insurance purchase against receivable loss, not a credit derivative. MD&A states the Company had no special-purpose-entity relationships in 2002 or 2001 and so no credit risk from such relationships.",
-    "location": "Whole document read plus stem sweep; nearest text is Note 7 'Concentrations of Credit Risk' and MD&A 'Special Purpose Entities'",
+    "evidence": "No credit-contingent payout instrument anywhere in the filing (credit-default stem zero file-wide); the credit content is trade-receivable concentrations, credit insurance the Company purchases for certain foreign customers, and counterparty assessment for the forward exchange contracts.",
+    "location": "Note 7 (concentrations of credit risk)",
     "state": "INACTIVE"
    },
    "eq": {
     "dedesignated": false,
-    "evidence": "No equity swap, forward, purchased option, or held warrant appears anywhere on a whole read. Issuer specimen recorded under eq.issuer: the Rights Agreement dated November 19, 2001 between the Company and EquiServe Trust Company, N.A. (Exhibit 4.2) \u2014 the common stock purchase rights associated with the common stock named on the cover, a shareholder rights plan the firm issued, not an eq position under R-B2. The 1,397,507 options outstanding at December 31, 2002 (Note 6; Item 12 table) are grants under the 2002 Amended and Restated Equity Incentive Plan and Stock Option Plan for Directors \u2014 compensation plans, not eq positions. Share repurchases (the standing repurchase programme and the 2001 modified Dutch Auction tender, Note 4) are market purchases of treasury stock, not own-share forward contracts entered with a counterparty under R-B10.",
-    "location": "Whole document read plus stem sweep; issuer specimen at Exhibit 4.2 in the Item 15 exhibit index, option plans at Note 6 and Item 12, repurchases at Note 4",
+    "evidence": "Issuer-side items only, resting under eq.issuer: the 2002 Amended and Restated Equity Incentive Plan and the 2002 Amended and Restated Stock Option Plan for Directors (1,397,507 options outstanding at December 31, 2002), the November 19, 2001 Rights Agreement, and treasury stock repurchases including the November 2001 modified Dutch Auction tender (1,014,498 shares at $12,833,400) completed during 2001 - spot repurchases with no ASR or forward purchase contract outstanding (R-B10). No warrants or equity derivatives are held (the single warrant-stem hit is 'warranty costs').",
+    "location": "Note 6 and Item 12 (option plans); Note 4 (treasury stock)",
     "state": "INACTIVE"
    },
    "fx": {
     "dedesignated": false,
-    "evidence": "Stated practice plus prior-year use only; no position at the anchor and no in-year (2002) use stated. Note 1 'Derivative Instruments': 'The Company uses derivative financial instruments in the form of foreign currency forward exchange contracts to manage foreign currency risks... All of the foreign currency forward exchange contracts, although effective hedges from an economic perspective, have not been designated as hedges for accounting purposes... We had no outstanding foreign currency forward exchange contracts as of December 31, 2002 and 2001.' Note 5 'Forward Exchange Contracts' dates the actual contracts to the prior year: 'During 2001, the Company entered into forward exchange contracts with a bank whereby the Company was committed to deliver foreign currency at predetermined rates. The contracts expired within the year. The Company had no foreign currency forward exchange contracts outstanding as of December 31, 2002 and 2001.' Item 7A carries the same form ('At times, we use forward exchange contracts to hedge cash flows arising from sales denominated in foreign currencies... We had no outstanding foreign currency forward exchange contracts as of December 31, 2002 and 2001'). Under R-B5/R-B8, standing practice language with the only dated use in the prior year and none held at the anchor is INACTIVE, not EXITED_YE, which requires in-year use. Named limit on the row's face: Note 5's tail sentence ('Net gains or losses on the settlement of foreign currency forward exchange contracts... were not material... for the years ended December 31, 2002, 2001, or 2000') is the boilerplate tail of the 2001 narrative; a 2002 settlement would require a 2002 entry, which is nowhere stated, and none were outstanding at December 31, 2001. 'Have not been designated as hedges' is never-designated language under R-B6, not a dedesignation event.",
-    "location": "Note 1 'Derivative Instruments' (p. IV-13), Note 5 'Forward Exchange Contracts' (p. IV-16), Item 7A 'Foreign Currency Market Risk' (p. II-10)",
+    "evidence": "Item 7A, Note 1 and Note 5 each state: 'We had no outstanding foreign currency forward exchange contracts as of December 31, 2002 and 2001.' Note 5 dates the only attested contracts to the prior year: 'During 2001, the Company entered into forward exchange contracts with a bank whereby the Company was committed to deliver foreign currency at predetermined rates. The contracts expired within the year.' No FY2002 entry, holding, settlement or other activity is attested anywhere in the document. Note 5's closing sentence ('Net gains or losses on the settlement of foreign currency forward exchange contracts ... were not material to the Company's operating income or net income for the years ended December 31, 2002, 2001, or 2000') is a pooled three-year statement about settlement gains or losses, not an FY2002-tied attestation that derivative transactions occurred in 2002, so the year-tied attestation form does not engage; the standing programme language ('We attempt to reduce material risks by using foreign currency forward exchange contracts'; contracts 'have not been designated as hedges for accounting purposes') is practice language with no position at the anchor (R-B8). 'Not designated' is not dedesignation, so the flag is false.",
+    "location": "Item 7A, p. II-10; Note 1 'Derivative Instruments', p. IV-13; Note 5 'Forward Exchange Contracts', p. IV-16",
     "state": "INACTIVE"
    },
    "ir": {
     "dedesignated": false,
-    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet, and no interest rate contract of any kind is stated. The Company carries no debt: long-term debt is nil in all five years of Item 6, the $10,000,000 unsecured line of credit (Note 2) was undrawn in 2002 and 2001 with no balance outstanding at either year-end, and cash paid for interest was $0 in 2002, 2001 and 2000. Item 7A 'Interest Rate Risks' confines the exposure to interest income on cash equivalents and short-term investments (U.S. treasury obligations and money market instruments) and states: 'We do not attempt to reduce or eliminate our market exposure to changes in interest rates in the United States or in international operations.' The remaining 'interest rate' hits are the SFAS 123 risk-free-rate assumption in the option-pricing table.",
-    "location": "Whole document read plus stem sweep (swap 0, notional 0); nearest text is Item 7A 'Interest Rate Risks' (p. II-10) and Note 2 'Debt'",
+    "evidence": "No interest rate contract anywhere in the filing (swap stem zero file-wide). The only debt is an undrawn $10M unsecured line of credit priced at prime or LIBOR + 1.75%, with no balance outstanding at December 31, 2002 or 2001 and no borrowings incurred in either year; Item 7A's interest-rate-risk discussion addresses interest income on cash equivalents and short-term investments only and states the Company does not attempt to reduce or eliminate its interest rate exposure.",
+    "location": "Item 7A (Interest Rate Risks); Note 2 (line of credit)",
     "state": "INACTIVE"
    }
   },
   "coverage": "whole",
-  "fiscal_year": "2002",
-  "reader": "lane07",
-  "source": "seen-pass1 surge round 5 (lane 13 issuance), claimed via reg.py claim for lane 07 before the read",
+  "fiscal_year": 2002,
+  "reader": "lane08",
+  "source": "packet",
   "supersede": true
  }
 ]
