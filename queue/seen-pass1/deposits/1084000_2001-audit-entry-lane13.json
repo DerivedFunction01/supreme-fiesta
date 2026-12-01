@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0001097630-01-500013",
+  "cik": "1084000",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit' or 'futures' in the entire packet (sweep counts: commodit 0, futures 0). The registrant is a development-stage biomedical company (MRI-compatible pacemaker and antisense gene-therapy technology) with no revenues, no procurement or trading operations, and no commodity contract, futures position, or NPNS election stated anywhere; its 1968-1990 mining-claims history was abandoned in 1990 and carries no positions.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (10-KSB body, financial statements and Notes 1-7, exhibits EX-21/EX-16/EX-2/EX-99.1/EX-99.2) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit-adjacent text is the Note 6 related-party payable to Biophan (plain debt at an imputed 12.48% rate) and the Transfer Agreement's default/remedies boilerplate; no credit position of the firm is stated in any class sense (R-B15 not engaged).",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 6 'Related-Party Transactions' and EX-99.1 Transfer Agreement ss.5-6",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for entered equity contracts on a whole read: no equity swap, own-share forward, purchased option, or held warrant appears anywhere (sweep: swap 0, warrant 2 \u2014 both hits are 'warrant of attachment', a legal-process sense in the Transfer Agreement, not an instrument). Issuer-side scope recorded under eq.issuer: the filing carries no issued warrants or convertible instruments at all (the balance sheet and equity statement show common stock only, issued for cash, services, and the Antisense acquisition); Item 10 states the Board is 'currently considering' a formal programme of incentive stock options \u2014 programme language only, with Item 11 fn. (2) attesting 'As of June 10, 2001, there were no options outstanding' \u2014 so no issuer instrument and no entered contract grounds eq. The contemplated bridge loan with interest payable in common shares is a planned financing, not an entered contract at the anchor.",
+    "features": {
+     "eq.issuer": "found-absent \u2014 no issued warrants or convertibles; incentive stock options under Board consideration only, none outstanding",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; Item 10 'Executive Compensation', Item 11 fn. (2), consolidated balance sheet and statement of stockholders' equity",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'foreign currency', 'deriv', 'hedg', 'swap', or 'notional' in the entire packet. The Company is a U.S.-only development-stage issuer with no revenues, no foreign operations, no foreign-currency exposure, and no forward exchange contract stated anywhere; the four 'forward' sweep hits are forward-looking-statements boilerplate only.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (10-KSB body, financial statements and Notes 1-7, exhibits) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap', 'deriv', 'hedg', or 'notional' in the entire packet. The sole 'interest rate' hit is Note 6's imputed interest rate of 12.48% used to discount the $500,000 related-party payable to Biophan for the MRI intellectual property \u2014 an interest amount as a payment/discount measure on plain debt, which does not ground ir under R-B1 (no exchange of interest streams or swap mechanics described anywhere). The Company's only obligations are accounts payable, non-interest-bearing amounts due to related parties, and that discounted payable; no rate contract was entered, held, or closed in the year.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 6 'Related-Party Transactions' (imputed rate on the Biophan payable)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2001",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure packet (lane 13), claimed via reg.py claim for lane 07 before the read; the packet keys on the document's own designation \u2014 the 10-KSB cover designates the fiscal year ended February 28, 2001 (FY2001) \u2014 and the draw key year FY2000 stands as the named gap on this face",
+  "supersede": true
+ }
+]

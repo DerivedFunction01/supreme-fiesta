@@ -1,0 +1,70 @@
+[
+ {
+  "accession": "0000950170-24-038141",
+  "cik": "1082038",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or commodity exposure text anywhere in the filing (stem sweep: 'commodit' 0, 'futures' 0). The firm's purchases are physical raw materials and excipients for its own products (Item 1 'Suppliers'), with no commodity derivative, forward purchase contract, or NPNS election stated.",
+    "features": {
+     "cp.evidence": "No commodity-derivative content on the whole read; sweep counts: commodit 0, futures 0; Item 1 supplier prose is physical procurement only",
+     "manner.designation": "not_stated",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (Items 1-9C, financial statements and Notes 1-11) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract held or written anywhere (sweep: 'credit default' 0). Credit text is concentration-of-credit-risk prose over the investment portfolio and trade receivables (Note 1) and counterparty/facility senses only. One non-class embedded item is recorded for completeness: Note 8 states the Oxford Loan Agreement's conditionally exercisable call option on an event of default 'is considered to be an embedded derivative which is required to be bifurcated', with its value 'not material' in the periods presented and no carrying amount stated; it is the lender's acceleration remedy embedded in the firm's own borrowing, not a credit-derivative position the firm entered, and it grounds no class state (R-B7 non-class form).",
+    "features": {
+     "cr.evidence": "No credit-derivative position on the whole read; sweep: 'credit default' 0; credit content is Note 1 concentration-of-credit-risk prose over investments and receivables",
+     "embedded": "Note 8 (Term Loan): bifurcated embedded call option exercisable by the lender on an event of default under the firm's own Oxford loan; value stated not material, no carrying amount; recorded as a non-class embedded position grounding no class state",
+     "manner.designation": "not_stated",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text Note 1 'Concentrations of Credit Risk' and Note 8 'Term Loan' (embedded call paragraph)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Freestanding common warrants issued by the firm and liability-classified under ASC 815-40 are outstanding at the December 31, 2023 anchor, carried as current liabilities at fair value and remeasured through earnings: Note 9 - the February 2023 common warrants (600,000 shares outstanding at year-end, fair value $312,000) and the July 2023 common warrants (2,991,027 shares outstanding, none exercised, fair value $912,000); balance sheet warrant liabilities $1,224 thousand at December 31, 2023 (zero at December 31, 2022). The filing concludes both warrant series fail equity classification (fundamental-transaction cash settlement; the highest-VWAP repurchase feature precludes indexation to the firm's own stock) and 'meet the definition of derivatives under ASC 815'. Under R-B2 v2/v3 the classification split governs freestanding own-share instruments: a liability-classified issued warrant is a derivative position the issuer itself reports and grounds the eq row. No hedge designation exists anywhere in the filing, so no dedesignation event arises (R-B6).",
+    "features": {
+     "eq.evidence": "Liability-classified freestanding issued common warrants outstanding at Dec 31, 2023 at fair value through earnings: Feb 2023 series 600,000 shares / $312K; Jul 2023 series 2,991,027 shares / $912K; balance-sheet warrant liabilities $1,224K (Note 3 Level 3 rollforward; Note 9 classification analysis under ASC 815-40)",
+     "eq.issuer": "found: the February 2023 pre-funded warrants were likewise liability-classified but all 300,000 were exercised in November 2023 - none outstanding at the anchor, recorded as issuer history only; compensation stock options (4,128,259 outstanding under the 2000 Stock Plan) and ESPP shares are compensation content, not eq positions",
+     "manner.designation": "not_stated",
+     "read.coverage": "whole"
+    },
+    "location": "Note 9 'Stockholders' Equity' (February 2023 Financing; July 2023 Financing), Note 3 'Financial Instruments - Warrant Liabilities', and Balance Sheet (Warrant liabilities $1,224)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or hedging text anywhere (stem sweep: 'foreign currency' 0, 'exchange contract' 0, 'cross-currency' 0, 'swap' 0). Foreign content is revenue-by-geography only (Note 1: Europe $2,300K, Japan $559K of 2023 revenue) with no FX risk management stated; Item 7A carries an Interest Rate Risk section only, and AOCI consists solely of unrealized losses on available-for-sale securities, which is not derivative AOCI (R-D2 v2).",
+    "features": {
+     "fx.evidence": "No FX contract or programme text on the whole read; sweep: 'foreign currency' 0, 'exchange contract' 0, cross-currency 0; Note 1 geographic revenue table is sales geography only; AOCI is AFS-securities only",
+     "manner.designation": "not_stated",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text Note 1 geographic revenue table and Item 7A (Interest Rate Risk only)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or rate hedge anywhere (stem sweep: 'swap' 0, 'notional' 2 hits both 'notional salary' in Part III compensation text). Item 7A's Interest Rate Risk section covers only the investment portfolio and the floating-rate Oxford Finance term loan (12.75% at December 31, 2023, index plus spread, Note 8), which is carried unhedged - the filing states the exposure, never a contract against it; no position at the anchor and no in-year use, so INACTIVE rather than EXITED (R-B5).",
+    "features": {
+     "ir.evidence": "No rate contract on the whole read; sweep: swap 0; Item 7A states floating-rate exposure on the Oxford term loan (12.75% at Dec 31, 2023) with no hedge contract stated; Note 8 loan terms carry no swap",
+     "manner.designation": "not_stated",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk - Interest Rate Risk'; Note 8 'Term Loan'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1082038_2023 (draw 5 cure supply d5cure, accession 0000950170-24-038141), claimed via reg.py claim for lane 07 before the read; the packet document designates the fiscal year ended December 31, 2023, matching the packet key year - no re-key, no gap",
+  "supersede": true
+ }
+]

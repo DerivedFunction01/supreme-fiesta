@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0001062993-12-001371",
+  "cik": "1083866",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the firm's commodity exposure is physical production only - oil and gas revenues recorded under the sales method from produced gas/oil (Note 2, Revenue Recognition), and the remaining oil and gas assets were sold in December 2011 (Notes 1, 4 and 13). No commodity contract, futures position, forward sale contract or NPNS election is stated anywhere; sweep counts: 'deriv' 0, 'hedg' 0, 'swap' 0, 'futures' 4 (all CFTC/futures-commission-merchant boilerplate in Item 10's legal-proceedings text - the regulatory frame, not a filer position, R-B11), 'commodit' 11 (risk-factor price-exposure prose and the same Item 10 boilerplate). No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (Items 1-9A, financial statements and Notes 1-13, supplementary oil and gas information) plus stem sweep; nearest text is Note 2 'Revenue Recognition' and Notes 4/13 on the physical asset sale",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'deriv' 0). All 6 'credit' hits are non-position senses - restricted cash held as security for corporate credit cards (Note 10, 2010) and creditworthiness prose in the tax note. No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 10 'Restricted Cash'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, own-share forward, purchased option, or held warrant appears anywhere in the filing (sweep: 'total return' 0, 'swap' 0, 'deriv' 0). Issuer-side content only, recorded under eq.issuer: in 2011 the company issued 347,000 share purchase warrants with units - 300,000 in the May 30, 2011 private placement and 47,000 in the June 9, 2011 debt settlement, each warrant exercisable at $0.60 for 24 months (Note 9) - carried in equity with no liability or derivative classification stated anywhere and no warrant liability on the balance sheet, so under R-B2 v2/v3 they remain eq.issuer and do not ground the eq row. Compensation stock options (180,000 outstanding at December 31, 2011 under the 2011 Stock Option Plan, Note 9) are compensation-plan grants, not eq positions. No conversion feature exists: no convertible debt and no preferred shares issued (the single 'convertib' sweep hit is EPS if-converted boilerplate in Note 2). No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "found - 347,000 share purchase warrants issued in 2011 with common-stock units (300,000 private placement May 30, 2011, expiry May 30, 2013; 47,000 debt settlement June 9, 2011, expiry June 9, 2013), exercisable at $0.60, equity-carried with no liability classification stated; plus 180,000 compensation stock options outstanding under the 2011 Stock Option Plan; no conversion feature (no convertible debt, no preferred issued)"
+    },
+    "location": "Note 9 'Capital Stock' (unit issuances, Stock Options and Share Purchase Warrants summaries); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract of any kind is stated anywhere (sweep: 'deriv' 0, 'hedg' 0, 'swap' 0, 'notional' 0; all 13 'forward' hits are forward-looking-statement boilerplate or tax-loss 'carried forward'). The FX content is translation and transaction exposure only: ASC 830 translation policy for the Canadian subsidiary (Note 2), a $15,394 foreign exchange gain in 2011 operations, and a 2010 foreign currency translation adjustment in accumulated other comprehensive income that is translation AOCI, not derivative AOCI (R-D2 v2), standing at nil at both anchors - Note 2 states the company has no comprehensive-loss items at December 31, 2011 and 2010. No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Foreign Currency Translation' and the Consolidated Statement of Stockholders' Equity",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar or other rate contract appears anywhere (sweep: 'swap' 0, 'hedg' 0, 'deriv' 0, 'notional' 0, 'collar' 0). The only borrowing is the related-party loan from a company controlled by the President, bearing interest at a stated fixed 20% per annum (Note 7) - plain debt, not a derivative. The Financial Instruments policy (Note 2 and MD&A) lists the company's financial instruments as cash, receivables, prepaids/deposits, accounts payable and loan payable only. No designation or dedesignation language exists in the filing.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 7 'Loan Payable' and Note 2 'Financial Instruments'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1083866_2011 (draws 3-4 supply, draw5-t10), claimed for lane 07 before the read; the packet's document designation year (fiscal year ended December 31, 2011) matches the packet key year, so no gap is named",
+  "supersede": true
+ }
+]
