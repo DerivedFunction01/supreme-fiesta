@@ -51,6 +51,8 @@ TRANCHES = [
     ('draw6-t07', 'draw 6 tranche 7'),
     ('draw6-t08', 'draw 6 tranche 8'),
     ('draw6-t09', 'draw 6 tranche 9'),
+    ('draw6-t10', 'draw 6 tranche 10'),
+    ('draw6-t11', 'draw 6 tranche 11'),
 ]
 summary = {}
 for tr, landing in TRANCHES:
