@@ -469,6 +469,45 @@ def cmd_open_head(_):
         print(f"{cik}_{fy} ({','.join(cells)}) — {tag}")
 
 
+def cmd_purge_claims(args):
+    """Register-wide claims hygiene, in one pass: delete claims on
+    fully decided keys (the cmd_deposit sweep's population, run
+    whole), claims whose packet face accession stands decided
+    under a different key (a claim that can only produce a
+    duplicate read), and claims whose packet directory no longer
+    exists (struck packets; the claim can never produce a read).
+    Prints every deletion; claims on undecided keys with clean or
+    unparseable faces stand."""
+    con = connect()
+    removed = 0
+    for cik, fy, lane, kind in con.execute(
+            "SELECT cik, fiscal_year, lane, kind FROM claims").fetchall():
+        reason = None
+        reg = con.execute(
+            "SELECT risk_class, state FROM current_state "
+            "WHERE cik = ? AND fiscal_year = ?", [cik, fy]).fetchall()
+        states = dict(reg)
+        if len(states) == len(CLASSES) and all(
+                s in DECIDED for s in states.values()):
+            reason = "key fully decided"
+        elif not os.path.isdir(os.path.join(PACKETS_DIR, f"{cik}_{fy}")):
+            reason = "packet directory gone"
+        else:
+            acc = packet_accession(cik, fy)
+            if acc:
+                others = [(c, f) for c, f in accession_keys(con, acc)
+                          if not (c == cik and f == fy)]
+                if others:
+                    reason = f"accession decided under {others[0]}"
+        if reason:
+            con.execute("DELETE FROM claims WHERE cik = ? AND fiscal_year = ?",
+                        [cik, fy])
+            print(f"PURGED claim {cik} FY{fy} (lane {lane}): {reason}")
+            removed += 1
+    con.close()
+    print(f"purged {removed} claims")
+
+
 def cmd_commission_list(args):
     """Emit the commissionable packet keys, in claim order: a key
     with no register rows (a registered key is a completion or a
@@ -516,7 +555,8 @@ if __name__ == "__main__":
             "claim": cmd_claim, "release": cmd_release, "deposit": cmd_deposit,
             "census": cmd_census, "open-head": cmd_open_head,
             "audit-claim": cmd_audit_claim, "blind-check": cmd_blind_check,
-            "commission-list": cmd_commission_list}
+            "commission-list": cmd_commission_list,
+            "purge-claims": cmd_purge_claims}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)
