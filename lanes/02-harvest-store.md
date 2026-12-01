@@ -809,3 +809,43 @@ owner item.
   superseded, references named; /tmp at 505M free.
 - Still running: templates3 T231706Z, mention
   T234127Z, state-refresh, two routing captures.
+
+## Checkpoint 21 — 2026-11-30 ~19:27 EST
+
+- Mention crossing, full account: the runner seat
+  executed lane 13's superseded stand-down
+  (seq 507050) after its reversal and killed the
+  cured successor T234127Z mid-run (~23:51Z, 153
+  output lines, uncollected, superseded). The
+  settlement (two-artifact join) was never in
+  doubt at the commissioning seats; the
+  coordinator's binding disposition to lanes
+  13/02/03 confirms it and names any unattributed
+  contrary instruction void. The mention run
+  stands re-fired in identical form:
+  T001658Z, running on local-main since
+  00:16:58Z; its landing flags to lane 13.
+- Routing queue: 92487 FY2010 EX-13 landed
+  (store/filings/92487-fy2010/, 29,585,897 B
+  sha-verified). Both Carnival keys (1125259
+  FY2005 and FY2009) failed primary-ambiguous —
+  the capture form fails closed on multi-entry
+  index pages; attempt records stand in the
+  store; a disambiguation extension is lane
+  13/lane 07's call.
+- Batch 2 pass re-fire: seed cured to ride the
+  job's own uploads (the venue-side seed copy
+  was pruned with its run dir); the buffer and
+  staging source dirs stand under the same
+  prune question at the runner seat — the
+  re-fire follows that check in the same
+  movement.
+- Templates3: lane 07 ruled — no closest-variant
+  price, no speculative grid widening; the
+  re-fire runs to terminal under the standing
+  form. The checker-version dimension was
+  eliminated from run 1's own record (its
+  shipped srcpkg checkers are byte-identical
+  to the cure's); the glue-basis read stands
+  commissioned at the runner seat under the
+  sealed register.
