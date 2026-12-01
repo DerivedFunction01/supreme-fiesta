@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001193125-14-073053",
+  "cik": "352825",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep counts over the entire packet \u2014 'commodit' 0, 'futures' 0, 'normal purchase' 0. The only commodity-adjacent text is physical procurement prose: Item 1 'Raw Materials and Supplies' (steel, cement and aggregate purchased from producers/suppliers) and the Tubular Products segment's pipe-coating services for natural gas pipelines (physical services on customers' pipe). No commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 'Raw Materials and Supplies' and Item 1 Tubular Products description",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0). The credit text is Note 6's receivables credit evaluation and allowance prose, surety bonds received guaranteeing customer payment (Note 6), and standby letters of credit issued by the firm ($814 outstanding at December 31, 2013, Note 10) \u2014 the firm's own credit support, not protection positions of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text Note 6 'Accounts Receivable' and Note 10 'Letters of Credit'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for eq contracts on a whole read: no equity swap, equity forward, purchased option, held warrant, or ASR appears anywhere (sweep: swap 0; 'warrant' hits outside product-warranty prose are only the Item 5 equity-compensation table headers). All own-share content is issuer/compensation scope, recorded under eq.issuer: stock options under the 1998 Long-Term Incentive Plan and the 2006 Omnibus Incentive Plan (18,750 outstanding and exercisable at December 31, 2013, Note 16), restricted stock awards and performance units convertible into stock (Note 16), the Preferred Stock Purchase Rights plan (cover; Ex. 4.1), and Board share-repurchase authorizations (May 2011 $25,000 programme, expired December 31, 2013 with no purchases during 2013; December 4, 2013 $15,000 authorization effective January 1, 2014) \u2014 authorizations only, no entered forward contract. No warrants or convertibles issued or held.",
+    "features": {
+     "eq.issuer": "compensation-plan options (18,750 outstanding at Dec 31, 2013), restricted stock and performance units under the 1998/Omnibus plans (Note 16); Preferred Stock Purchase Rights plan; Board repurchase authorizations with no 2013 purchases and no entered forward"
+    },
+    "location": "Whole document read plus stem sweep; issuer scope at Note 16 'Stock-based Compensation', Note 12 'Stockholders' Equity' and Part II Item 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Item 7A states permission/practice language only \u2014 'The Company may manage its exposure to changes in foreign currency exchange rates on firm sale and purchase commitments by entering into foreign currency forward contracts' \u2014 closed by the filing's own non-use statement: 'The Company did not engage in significant foreign currency hedging transactions during the three-year period ended December 31, 2013, and no foreign currency hedges remained outstanding as of December 31, 2013. Realized gains or losses from foreign currency hedges did not exceed $100 in any of the three years ended December 31, 2013.' No contract, notional, or position is stated anywhere (sweep: notional 0; the only 'forward contract' text is this Item 7A passage), and Note 19's recurring fair-value tables at both year-ends carry no derivative asset or liability. No stated in-year transaction or closure, so INACTIVE under R-B5/R-B8, not EXITED. Note 1's foreign currency transaction gains ($433 in 2013) are remeasurement gains in net income, not stated hedge settlements. No dedesignation event stated.",
+    "location": "Part II, Item 7A 'Foreign Currency Exchange Rate Risk' (p. 36); corroborated by Note 19 fair-value tables and Note 13 (AOCI carries pension and translation only)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Item 7A: 'The Company did not have any interest rate derivatives as of December 31, 2013, 2012 or 2011.' Whole-read corroboration: sweep counts swap 0, notional 0 over the entire packet; the filing's only debt is a $125,000 revolving credit facility (undrawn at both year-ends, Note 10) and $56 of capital lease obligations (Note 11), with no swap, cap, or collar text anywhere. Item 7A's designation/AOCI mechanics paragraph is generic hedge-accounting policy language with no position; no dedesignation event stated.",
+    "location": "Part II, Item 7A 'Interest Rate Risk' (p. 36); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 352825_2013 (draws 3-4 supply, draw5-t02), claimed via reg.py claim for lane 07 before the read; primary 10-K d680882d10k.htm (L.B. Foster Company, fiscal year ended December 31, 2013 \u2014 designation year matches the packet key, no gap) read whole plus over-broad stem sweep; packet is primary-only and the Item 15 exhibit index designates no EX-13, so no delegated exhibit is outstanding. Guard discrepancy recorded: PACKET.md's part-shell block fired on the primary and was overridden at issuance on content verification; the document as read is the complete 10-K with Items 7A and 8 present in full, so coverage is priced whole on the document as read.",
+  "supersede": true
+ }
+]

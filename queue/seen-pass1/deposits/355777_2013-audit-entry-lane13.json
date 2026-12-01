@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000355777-14-000009",
+  "cik": "355777",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'NPNS' or 'normal purchase' in the entire document (sweep counts: futures 0, npns 0, crypto 0). The only 'commodit' hits are the Argentine licensee's physical commodity export programmes (developed so the licensee may import LoJack product under Argentine trade controls \u2014 physical trade, no contract of the filer) and SCI cargo-theft prose in MD&A ('commodity product line value increases' driving demand for cargo tracking). No commodity contract, futures position, or NPNS election is stated anywhere; no filer-as-party stance exists (R-B11).",
+    "location": "Whole document read (10-K body, Items 1-9B and Notes 1-13) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or protection contract appears anywhere (sweep: 'credit default' 0). The nearest form is Note 10's loan guarantee: the firm guarantees the amortized value of LoJack Units purchased via auto loans from a financing company, reimbursing dealers on a borrower's default within eighteen months (maximum potential $5,786,000; accrued $148,000 as a reduction of revenue) \u2014 seller recourse on the firm's own product financing, guarantee-accounted as a contingent accrual, not a credit-derivative position entered as a party; MD&A's 'recourse agreements' revenue line is the same family. All other 'credit' hits are lines-of-credit / credit-facility / trade-credit-insurance / customer-creditworthiness senses. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 10 'Loan Guarantees' and Note 7 (Credit Agreement)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No eq position held at the December 31, 2013 anchor and no in-year entry or closure of an eq contract. The one held-warrant position in the filing's history \u2014 1,000,000 warrants (post-split) on Absolute Software's common stock, granted June 2005 under the LoJack for Laptops trademark license and vested through May 2010 \u2014 was exercised in September 2009 and June 2010, before the read year; Note 5 states there were no unvested Absolute warrants outstanding at December 31, 2013, and the shares acquired on exercise were sold in June/July 2013 (a sale of marketable securities, not a warrant closure). The $547,000 of warrant revenue recognized in each of 2011-2013 is deferred-revenue recognition of the vested warrants' fixed vesting-date value over the license term \u2014 a tail, not a position (R-D2 v2 line). Prior-year exercise with no in-year entry/closure reads INACTIVE, not EXITED (R-B5 line). Issuer-side scope is recorded in the features payload: the SCI convertible promissory note and the firm's own compensation-plan options/restricted stock. Open-market repurchases under the Repurchase Plan (35,358 shares in 2013) are not an entered own-share forward (R-B10). No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "SCI (consolidated subsidiary) 11% Convertible Promissory Note issued to SCI's shareholders: original $400,000 note August 10, 2010, replaced October 14, 2011 by a $752,000 note, maturity extended to October 1, 2014; $274,000 due to noncontrolling holders classified as short-term debt at December 31, 2013 (Notes 1, 7). An own-issued convertible; its embedded conversion feature stays eq.issuer under the R-B7 carve-out / R-B2. Compensation-plan stock options (2,601,661 outstanding at the anchor) and restricted stock are likewise issuer scope, not eq positions."
+    },
+    "location": "Note 5 'Absolute Warrants' (p. 66), Note 6 (sale of Absolute shares), Note 7 (SCI convertible note), Note 8 (equity and stock compensation)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use at the anchor: Item 7A \u2014 'As of December 31, 2013, we had no derivative contracts outstanding. We do not enter into financial instrument transactions for trading or speculative purposes.' The surrounding FX text is exposure prose (foreign-currency cash of $1,307,000, translation adjustments in AOCI, transaction gains/losses of $(30,000) in 2013) plus prospective practice language \u2014 'We manage future foreign exchange risk exposures ... by utilizing a hedging strategy if the exposure is material and the hedge is cost effective' and 'We will continue to monitor our foreign currency exposure and will implement a hedging strategy if we feel that we are materially at risk' \u2014 which is permission/practice language with no anchor position and no in-year use stated anywhere in the document set: INACTIVE under R-B8/R-B5, not EXITED. Note 6's 'interest rate and currency swaps' phrase is the fair-value hierarchy's generic Level 2 input example, not a position (R-B12). No designation or dedesignation language exists in the filing (sweep: designat 0, dedesignat 0), so the flag is false.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 47); MD&A Liquidity (p. 46)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor or other rate contract appears anywhere (sweep: 'swap' 1 hit, which is Note 6's fair-value-hierarchy definition giving 'interest rate and currency swaps' as a generic Level 2 input example; 'notional' 0; 'interest rate contract' 0). The firm's rate exposure is plain debt: $6,000,000 drawn under the multicurrency revolving Credit Agreement at a variable 3.41% at December 31, 2013 (Note 7), with Item 7A carrying only a sensitivity statement (a 1% rate increase would add $60,000 of annual interest expense). Item 7A's 'no derivative contracts outstanding' statement covers this class as well. No designation or dedesignation language exists, so the flag is false.",
+    "location": "Item 7A (p. 47) and Note 7 'Debt'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 355777_2013 (draw 5 tranche 8 supply, draw5-t08), claimed via reg.py claim for lane 07 before the read; primary-only document set (10-K lojn201310-k.htm), guard-clean per PACKET.md and confirmed on the read \u2014 the primary is the complete 10-K, no EX-13 designated in the Item 15 index, Part III incorporated by reference to the proxy statement (the protocol's known-empty set); document designation year FY2013 matches the packet key, no gap",
+  "supersede": true
+ }
+]
