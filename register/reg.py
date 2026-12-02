@@ -15,6 +15,11 @@ question and every append goes through this CLI against the one store.
     reg.py audit-claim CIK FY --lane N
                                   claim a REGISTERED filing for a blind
                                   audit read; prints no register states
+    reg.py authorize-completion CIK FY --basis TEXT
+                                  lane 13 only: authorize one completion
+                                  claim of a fully decided key whose
+                                  heads were decided on an incomplete
+                                  document set (document-set debt)
     reg.py blind-check CIK FY     claim state only; never prints states
     reg.py release CIK FY         drop a claim without depositing
     reg.py deposit FILE           validate + append one deposit file
@@ -366,6 +371,57 @@ def cmd_claim(args):
     print(f"CLAIMED {cik} FY{fy} for lane {lane}")
 
 
+AUTH_PATH = os.path.join(REPO, "register", "completion-authorizations.json")
+
+
+def _load_authorizations():
+    if not os.path.exists(AUTH_PATH):
+        return []
+    with open(AUTH_PATH) as f:
+        return json.load(f)
+
+
+def _take_completion_authorization(cik, fy, lane):
+    """Consume the standing lane-13 authorization for (cik, fy), if any.
+
+    Returns the authorization record (now marked consumed by this lane)
+    or None. The file is the register's record of the document-set-debt
+    class: each entry admits exactly one completion claim."""
+    auths = _load_authorizations()
+    for a in auths:
+        if str(a["cik"]) == str(cik) and int(a["fiscal_year"]) == int(fy) \
+                and not a.get("consumed"):
+            a["consumed"] = {"lane": lane}
+            with open(AUTH_PATH, "w") as f:
+                json.dump(auths, f, indent=1)
+            return a
+    return None
+
+
+def cmd_authorize_completion(args):
+    """Record a lane-13 completion authorization for a decided key.
+
+    Usage: reg.py authorize-completion CIK FY --basis TEXT. The basis
+    names the document-set debt: which document was absent from the
+    set the standing heads were decided on, and the evidence that the
+    completed set carries deciding material. One unconsumed
+    authorization per key at a time."""
+    cik, fy = args[0], int(args[1])
+    basis = args[args.index("--basis") + 1]
+    auths = _load_authorizations()
+    for a in auths:
+        if str(a["cik"]) == str(cik) and int(a["fiscal_year"]) == int(fy) \
+                and not a.get("consumed"):
+            print(f"REFUSED: an unconsumed authorization already stands "
+                  f"for {cik} FY{fy}")
+            sys.exit(1)
+    auths.append({"cik": str(cik), "fiscal_year": fy, "basis": basis,
+                  "authorized_by": "lane13", "consumed": None})
+    with open(AUTH_PATH, "w") as f:
+        json.dump(auths, f, indent=1)
+    print(f"AUTHORIZED completion of {cik} FY{fy}: {basis}")
+
+
 def cmd_audit_claim(args):
     """Claim a REGISTERED filing for a blind completion read.
 
@@ -379,7 +435,17 @@ def cmd_audit_claim(args):
     filing): an audit-claim issues only a COMPLETION — a key whose
     standing heads are not all decided, i.e. at least one class stands
     UNRESOLVED or unentered because its document set was incomplete.
-    A fully decided key refuses here, mechanically, whoever asks."""
+    A fully decided key refuses here, mechanically, whoever asks.
+
+    One exception, equally mechanical (document-set-debt class, lane 13
+    ruling at catch-up 585): a key fully decided on an INCOMPLETE
+    document set — the deciding document delegated to an exhibit that
+    was absent from the set read — may be completed once on the
+    completed set, but only under a lane-13 authorization recorded in
+    register/completion-authorizations.json via authorize-completion.
+    The authorization names the key and its basis, is consumed by the
+    claim it admits, and admits exactly one claim. No authorization,
+    no claim: the refusal below stands for every other decided key."""
     lane = args[args.index("--lane") + 1]
     cik, fy = args[0], int(args[1])
     con = connect()
@@ -394,10 +460,13 @@ def cmd_audit_claim(args):
     decided = {"ACTIVE_YE", "INACTIVE", "EXITED_YE"}
     states = dict(reg)
     if len(states) == len(CLASSES) and all(s in decided for s in states.values()):
-        print(f"REFUSED: {cik} FY{fy} is fully decided — duplicate reads "
-              f"are closed (owner order 2026-12-01); audit-claims serve "
-              f"completions of UNRESOLVED keys only")
-        sys.exit(1)
+        auth = _take_completion_authorization(cik, fy, lane)
+        if auth is None:
+            print(f"REFUSED: {cik} FY{fy} is fully decided — duplicate reads "
+                  f"are closed (owner order 2026-12-01); audit-claims serve "
+                  f"completions of UNRESOLVED keys only")
+            sys.exit(1)
+        print(f"COMPLETION AUTHORIZED for {cik} FY{fy}: {auth['basis']}")
     assert_accession_clean(con, cik, fy)
     con.execute(
         "INSERT INTO claims (cik, fiscal_year, lane, kind) VALUES (?, ?, ?, 'audit')",
@@ -737,7 +806,8 @@ if __name__ == "__main__":
             "census": cmd_census, "open-head": cmd_open_head,
             "audit-claim": cmd_audit_claim, "blind-check": cmd_blind_check,
             "commission-list": cmd_commission_list,
-            "purge-claims": cmd_purge_claims}
+            "purge-claims": cmd_purge_claims,
+            "authorize-completion": cmd_authorize_completion}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)
@@ -748,7 +818,7 @@ if __name__ == "__main__":
     # Read-only queries (check, blind-check, census, open-head) keep
     # DuckDB's own read path, unlocked.
     locked = {"import", "deposit", "claim", "audit-claim", "release",
-              "export", "purge-claims"}
+              "export", "purge-claims", "authorize-completion"}
     if sys.argv[1] in locked:
         try:
             with StoreLock():
