@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001564590-19-004453",
+  "cik": "1576169",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the only commodity text in the filing is the generic market-risk enumeration in Item 7A ('The value of a financial instrument might change as a result of changes in interest rates, exchange rates, commodity prices, equity prices and other market changes'), which carries no contract, position, or NPNS election (R-B12 generic terms need class context). Stem sweep over the whole body: 'commodit' 1 hit (that enumeration only), 'futures' 0, 'swap' 0, 'notional' 0. No commodity contract, futures position, or physical purchase/sale programme is stated anywhere.",
+    "location": "Whole document read (10-K body, Items 1-16, financial statements and Notes 1-18, Schedule II) plus stem sweep; nearest text is Item 7A market-risk paragraph",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, credit protection, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'total return' 1 hit which is the common-stock performance graph, 'swap' 0). Credit text is confined to ordinary lending/borrowing and counterparty-creditworthiness senses (Senior Revolver covenants, accounts-receivable creditworthiness policy); no position classes under R-B15.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Issuer-side own-share content only (eq.issuer scope, state INACTIVE): (1) December 2018 issuance of $240,000 aggregate principal 1.25% convertible senior notes due December 15, 2023 (initial conversion rate 18.8076 shares per $1,000, 4,513,824 shares issuable); accounted under ASC 470-20 with the $58,500 equity component ($56,950 net of transaction costs) recorded in additional paid-in capital and the liability component carried at $176,692 \u2014 the embedded conversion feature of the firm's own issued convertible stays eq.issuer under the R-B7 carve-out. (2) In connection with the notes the firm purchased capped call transactions for $33,024 (strike ~$53.17, cap ~$89.98); Note 7 states the cost 'was recorded to stockholders' deficit and will not be re-measured' and the capped calls remain equity-classified \u2014 equity-classified purchased own-share capped calls are eq.issuer under R-B2 v4, not a held eq position; no liability classification or fair-value-through-earnings language appears. (3) Warrant issued to Mercer in February 2015 to purchase up to 580,813 shares expired unexercised on August 24, 2017 (Note 16) \u2014 an issued warrant (issuer side) whose expiry is a prior-year event, not an in-year exit. No held warrants/options, no own-share forwards or ASRs, no liability-classified freestanding own-share instrument anywhere; employee stock options, RSUs and the ESPP are compensation content, not eq positions. No dedesignation event stated.",
+    "location": "Note 7 'Convertible Senior Notes' (capped call and equity-component paragraphs), Note 3 anti-dilutive table, Note 16 'Related Parties' (Mercer warrant), statement of changes in equity (capped call hedge line, $33,024 reduction of APIC)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Item 7A: 'We do not use derivative financial instruments for speculative, hedging or trading purposes, although in the future we might enter into exchange rate hedging arrangements to manage the risks described below.' The exchange-rate leg is future permission language only, with no anchor position and no in-year use \u2014 INACTIVE under R-B8, not EXITED. No FX contract, forward, or currency swap is stated anywhere (sweep: 'swap' 0, 'notional' 0; 'forward' hits are forward-looking-statement and lease-policy senses only). Balance sheet carries no derivative asset or liability line and Note 4's recurring fair-value table holds only money market funds.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Item 7A (quoted at fx) covers derivative financial instruments generally; the Interest Rate Risk section discusses only the variable-rate Senior Revolver (prime plus margin; no amounts outstanding at December 31, 2018 per Note 8) and the convertible notes' terms \u2014 no interest rate swap, cap, lock, or other rate contract is stated anywhere (sweep: 'swap' 0, 'notional' 0, 'dedesignat' 0). No dedesignation event stated.",
+    "location": "Item 7A 'Interest Rate Risk'; Note 8 'Revolving Line of Credit'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 FY2019 tranche (actuator commission), claimed via reg.py claim for lane07 before the read. RE-KEY: the packet document is Benefitfocus, Inc. Form 10-K for the fiscal year ended December 31, 2018 (cover designation); the packet key year 2019 is the gap \u2014 deposit carries the document's designation year 2018 per the designation-year rule, file stays at the packet-key path. GUARD: PACKET.md's part-shell block fired on the primary and was overridden at issuance on content verification; the whole read confirms Items 7A and 8 and the full statements/notes substance are present entire in the primary (bnft-10k_20181231.htm), so coverage is priced whole with the guard discrepancy recorded here. Packet set is the primary only, no exhibits.",
+  "supersede": true
+ }
+]

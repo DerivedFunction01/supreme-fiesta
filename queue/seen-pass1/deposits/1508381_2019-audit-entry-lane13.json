@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001144204-19-033406",
+  "cik": "1508381",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit-' or 'futures' in the entire document (sweep counts: commodit 0, futures 0, NPNS 0). The firm is a rehabilitation-robotics manufacturer selling finished devices; procurement/inventory prose (Notes 3, 6) states no commodity contract, futures position, or normal-purchase election anywhere.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-16) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout anywhere (sweep: 'credit default' 0, 'total return' 0). The only credit text is counterparty/concentration prose - Note 14 (Concentrations of Credit Risk: bank deposits, customer receivable concentrations) and the allowance-for-doubtful-accounts policy in Note 3 - which is credit exposure of the firm's own receivables, not a credit-derivative position. R-B15 not engaged.",
+    "location": "Whole document read plus stem sweep; nearest text Note 14 and Note 3 allowance policy",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract: no equity swap, own-share forward, ASR, purchased option, or held warrant anywhere in the document (the firm's only warrant/option content is instruments it issued). All own-share content is issuer-side and recorded in the eq.issuer payload: 288,517 issued common share purchase warrants outstanding at March 31, 2019 (Note 12, WAEP $40.27, incl. down-round anti-dilution clauses whose effects are recorded against deficit in equity after the ASU 2017-11 adoption) and 182,996 employee/consultant stock options (Note 11, compensation). JUDGMENT CALL NAMED FOR LANE 13: at the prior anchor (March 31, 2018) the balance sheet carried 'Shares to be issued, stock options and warrants' at fair value $5,692,853 as a liability (warrants $1,394,164; options $1,451,393; shares to be issued $2,847,296) because the Company lacked sufficient authorized shares to settle conversions; in FY2019, after the June 12, 2018 authorization increase to 500,000,000 shares, the 263,639 shares were issued, the liability was extinguished, a $2,048,697 mark-to-market gain ran through FY2019 earnings (Note 10(c)), and the stock option and warrant reclassification moved $1,173,534 to APIC. Priced INACTIVE with eq.issuer payload: at the March 31, 2019 anchor the warrants and options stand equity-classified (no derivative or warrant liability on the anchor balance sheet) and the instruments themselves were never terminated - the same warrants remain outstanding in equity form - so the in-year event is a reclassification of subsisting issuer instruments once the authorized-share settlement impediment was cured, not an exit of an eq position; the prior liability carriage rested on that settlement impediment, not on the warrants' terms failing equity classification (post-ASU 2017-11 the down-round feature does not defeat it). COUNTER-READING NAMED: if lane 13 prices the FY2018-anchor fair-value-through-earnings liability carriage of the freestanding warrants as a liability-classified position under R-B2 v2/v3, its in-year extinguishment in June 2018 would price eq EXITED_YE for FY2019 instead. The convertible loans' conversion and anti-dilution features (Note 8(d)(5): conversion feature fair value $406,744 and anti-dilution $1,697,674 at issuance on the April-July 2018 loans, $(337,923) fair value adjustment through earnings, $1,766,495 allocated to equity on conversion) are embedded features in the firm's own issued convertible debt and stay eq.issuer under the R-B7 carve-out; all FY2019 convertible loans converted into shares in-year (July 20, 2018 and March 28, 2019). No dedesignation event stated (no designated hedging relationship exists anywhere in the filing).",
+    "features": {
+     "eq.issuer": "found - issued warrants outstanding at anchor 288,517 (Note 12, WAEP $40.27, down-round anti-dilution, equity-classified at anchor); issued stock options outstanding 182,996 (Note 11, compensation plan); conversion/anti-dilution features of own convertible loans (Note 8(d)) under the R-B7 carve-out; prior-anchor (Mar 31, 2018) liability carriage of shares-to-be-issued/options/warrants at $5,692,853 fair value extinguished in-year on the June 12, 2018 authorized-share increase (Note 10(b)(c)) - reclassification of subsisting issuer instruments, priced not an eq exit; counter-reading (eq EXITED_YE) named in evidence"
+    },
+    "location": "Notes 8(d), 10, 11, 12; consolidated balance sheets at March 31, 2019 and 2018; Item 5 equity compensation plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, currency swap, cross-currency swap, or FX hedging contract anywhere (sweep: swap 0, 'cross-currency' 0, 'forward contract' 0). The firm's exposure is translational/transactional only: subsidiaries' functional currency is the U.S. dollar (changed from CAD April 1, 2015, Note 3), MD&A records a foreign exchange gain of $507 for FY2019 (FY2018 loss $(102,999)) on transactions, and Item 1A names exchange-rate fluctuation as a risk factor with no hedging programme stated. No position at the anchor and no in-year use stated - INACTIVE under R-B5/R-B8, not EXITED.",
+    "location": "Whole document read plus stem sweep; Item 1A exchange-rate risk prose; MD&A Other Expenses (foreign exchange line); Note 3 Foreign Currency Translation policy",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire document. The firm's debt is plain issuer financing - convertible promissory loans at 1%-3% per month, demand notes, a repaid short-term loan (Note 8) - with no interest rate swap, cap, collar, treasury lock, or CCIRS stated anywhere; Item 7A is not required for a smaller reporting company and carries no derivative content. Interest-rate text is loan pricing and Black-Scholes risk-free-rate inputs only.",
+    "location": "Whole document read plus stem sweep (swap 0, notional 0); nearest text Note 8 Notes Payable",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2019",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw6-t03), packet 1508381_2019 guard-clean (no alarms, no blocks); read rests on this packet's document set - primary only, no EX-13 designated in the Item 15 index; claimed via reg.py claim for lane 07 before the read. Cover designates fiscal year ended March 31, 2019 = packet key year; no re-key.",
+  "supersede": true
+ }
+]
