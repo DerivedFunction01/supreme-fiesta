@@ -8,7 +8,7 @@ only generically — derivative instruments named, no class language
 — had no home in the panel: it was forced INACTIVE against classes
 it may well use, or dropped. This spec enters the generic class in
 the panel's design. Status: design landed; the class prices at
-transfer on the programme basis (§5) before its first gold rows
+transfer on the programme basis (§6) before its first gold rows
 enter.
 
 ## 1. Definition, by the two sources
@@ -99,7 +99,49 @@ is executed in the census file at lane 02's seat on this spec's
 ruling; the remaining unbounded stock (non-gen leaves) stands as
 counted.
 
-## 5. Pricing at transfer
+## 5. Decision-stage integration (owner-directed 2026-12-01)
+
+The generic question enters the decision stage under a conditional
+trigger; there is no corpus re-run.
+
+- **The trigger is mechanical, never model-judged.** The generic
+  question is asked only when a hit-store condition fires: a filing
+  (retro pass) or span (prospective intake) carries gen-family hits
+  in present-use-anchored form AND no class ACTIVE stands on that
+  evidence. No trigger, no question — the five-class calls are
+  byte-identical to today, so the untriggered corpus pays zero
+  added tokens.
+- **The question is two-part, class separation first.** On a
+  triggered span the model first attempts class attribution on a
+  careful read — the span may resolve to a class the leaf routing
+  missed; that is the promotion path of §3, recorded as such. Only
+  if the span does not resolve does it return the generic state
+  (the trio + DEDESIGNATED where carried). R-B12 is preserved: a
+  generic read never routes INTO a class row except through this
+  stated promotion on the span's own text.
+- **No re-decision of the decided stock.** The decided filings
+  stand. The retro leg is a targeted pass over a mechanically
+  computed intersection only: filings with gen-family hits present
+  AND all-five INACTIVE AND no class ACTIVE anywhere — computed
+  from the hit store + register at zero model cost (lane 02
+  computes the intersection and its size first; the token price of
+  the pass is stated from that size BEFORE any model spend, in the
+  batch-account form). Filings decided ACTIVE in any class are
+  excluded by the floor rule of §3.
+- **Prospective riding.** New intake (the 5K expansion batches
+  onward) evaluates the trigger at span intake; triggered spans
+  carry the generic question in the same call as their class
+  questions where a call exists (state billed once), or in a
+  gen-only call where none does. The zero-hit controls never
+  trigger (no gen hits), so the control stratum is untouched.
+- **Form pricing before decisions.** The generic question is a form
+  change: its state block (this spec's definition + checklist item
+  1 named as the largest false surface) prices on a panel drawn
+  from gen-hit specimens before it carries register decisions —
+  Jev at the instrument-of-record bar, d1.2 carrying per its own
+  bar, per MODELS.md's standing adoption rule. No mid-pass assembly
+  change.
+## 6. Pricing at transfer
 
 Like every external input, the class prices at transfer on the
 programme basis before adoption: file-order labels over current
@@ -112,3 +154,4 @@ labels at the register's bar. The counts battery's gen leaves are
 that stock's counted form; their standing is lane 02's account
 under §4's corrected bound. No gen gold row enters before the
 transfer pricing lands at this seat.
+
