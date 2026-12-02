@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001283630-18-000024",
+  "cik": "1283630",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or physical-delivery forward appears anywhere (stem sweep: collar 0, crypto 0; 'forward' hits are forward-looking-statement prose and forward-starting-swap policy language in the interest-rate note only). Note 14 scopes the Company's derivative instruments exhaustively: 'The Company uses derivative financial instruments, specifically interest rate swaps and forward starting swaps, for nontrading purposes.' Note 16's purchase commitments are real-estate executory contracts (presale property purchase, construction contracts, JV funding), not commodity forwards; no NPNS election is stated because no physical commodity contract exists to elect on.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 14 derivative-instrument scoping paragraph (p. F-40)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'total return' 0). Credit-risk text is counterparty non-performance prose for the interest rate swaps (Item 7A; Note 14 credit valuation adjustments), which is counterparty risk of the ir contracts, not a credit-derivative position. The MBIA insurance of the on-campus SPEs' project bonds (Note 10) is a third-party credit enhancement on issued debt, not a protection position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A counterparty credit-risk paragraph and Note 10 Bonds Payable",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held or entered equity-derivative position: no held warrants or options on third-party shares, no own-share forward, ASR, or capped call appears anywhere (sweep: 'warrant' hits are only the Item 12 equity-compensation table column headers; 'convertib' 0). Own-share content is issuer-side only and is carried in features: OP Units (Common and Series A Preferred) held by third parties are redeemable for / convertible into ACC common stock (Notes 3, 9, 11); RSAs and RSUs under the 2010 Incentive Award Plan (Note 12; 810,870 nonvested RSAs at the anchor); ATM Equity Program issuances (Note 11). The Core Joint Venture put/call arrangements (Notes 5, 9) price no eq position: the Company's call on the JV partners' remaining membership interests is exercisable only in Q3/Q4 2019 windows at fair market value, is uncarried and unexercised, and its underlying is consolidated real-estate JV interests, not shares \u2014 the carriage-or-exercise discriminator form (uncarried, unexercised rights exercisable only in future windows); the partners' corresponding puts are the redeemable-noncontrolling-interest side.",
+    "features": {
+     "eq.issuer": "Issued own-share instruments only: Common OP Units and Series A Preferred OP Units redeemable for / convertible into ACC common stock (Notes 3, 9, 11); restricted stock awards and restricted stock units under the 2010 Incentive Award Plan (Note 12); common stock issued under the ATM Equity Program (Note 11). Core JV partner put options over their JV membership interests are carried as redeemable noncontrolling interests (Note 9)."
+    },
+    "location": "Whole document read plus stem sweep; issuer-side text at Notes 3, 5, 9, 11, 12 and Item 12",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, cross-currency swap, or FX forward appears anywhere (sweep: 'currenc' hits are 'currently' prose only). Note 13 states the Company's derivative objectives and instruments in interest-rate terms only, and Note 14 scopes its derivative instruments to 'interest rate swaps and forward starting swaps'; Item 7A states the Company's primary market risk exposure relates to interest rate risk and that it does not enter into derivatives for trading or speculative purposes. All operations are U.S. student housing; no foreign-currency exposure is described.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 13 (p. F-39) and Item 7A (p. 49)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Three interest rate swaps outstanding at the December 31, 2017 anchor, all designated and qualifying as cash flow hedges, tabulated identically in Item 7A and Note 13: two swaps on the Cullen Oaks mortgage loan (notionals $13,698K and $13,839K, pay fixed 2.2750%, receive 1-month LIBOR, effective Feb 18, 2014, maturing Feb 15, 2021, fair values $(95)K and $(96)K) and one on the Park Point mortgage loan (notional $70,000K, pay fixed 1.5450%, receive 1-month LIBOR, effective Nov 1, 2013, maturing Oct 5, 2018, fair value $87K); total notional $97,537K, net carrying value $(104)K (asset $87K in other assets, liabilities $191K in other liabilities, Note 13 balance-sheet table). Note 2 policy: the swaps convert floating-rate debt to fixed and are designated as cash flow hedges. No dedesignation event in FY2017: the only in-year removal is the January 2017 EXPIRY of the remaining Term Loan I Facility swaps (Note 13: 'the remaining interest rate swaps on the Term Loan I Facility expired and the remaining immaterial balance in accumulated other comprehensive income was reclassified into earnings'; Item 7A footnote 2 to the same effect) \u2014 expiry at stated maturity is not a dedesignation, so the flag is false. The $412K 'amortization of interest rate swap terminations' running through AOCI in each of 2015, 2016 and 2017 is a pre-2015 termination tail (R-D2 v2: a reclassification tail cannot ground or flag a present row); FY2017 swap-termination cash flow is nil (the $(108)K termination line is FY2016).",
+    "location": "Item 7A derivative table (p. 49) and Note 13 'Derivative Instruments and Hedging Activities' (pp. F-39 to F-40); policy at Note 2 (p. F-23)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2017",
+  "reader": "lane07",
+  "source": "Batch-3 supply (b3-t04) packet, primary 10-K acc2017123110k.htm only; guard blocks=[] alarms=[]. The packet holds the combined American Campus Communities, Inc. / American Campus Communities Operating Partnership, L.P. Form 10-K for the fiscal year ended December 31, 2017 \u2014 an annual report designating FY2017, matching the packet key year (no re-key; interim convention not engaged). Combined-filing scoping under R-B13: ACC consolidates ACCOP, which holds substantially all assets and all debt, so the consolidated swap positions are the parent CIK 1283630's own. Part III is incorporated by reference from the proxy statement (known-empty class); no EX-13 is designated in the filing and Item 8 carries the financial statements and Notes 1-20 entire in the primary. Document set entire as issued; coverage whole.",
+  "supersede": true
+ }
+]
