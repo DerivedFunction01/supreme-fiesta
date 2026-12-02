@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001271833-24-000003",
+  "cik": "1271833",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit-', 'futures', 'NPNS'/'normal purchase', 'crypto' or 'collar' in the entire packet (post-read stem sweep). The registrant is a cable/broadband operator; no commodity contract, futures position, physical-delivery election or crypto instrument is stated anywhere. Note 9's derivative inventory is confined to the cross-currency swaps.",
+    "location": "Whole document read (10-K body, financial statements and Notes 1-20) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap or other credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, 'total return' 0), so R-B15 is not engaged. The credit-shaped text is credit support of the firm's own obligations, not a credit position: $530 million of letters of credit and $296 million of surety bonds collateralizing workers' compensation / auto / general liability claims (Note 17), and intra-group guarantees of the consolidated Obligor Group debt (MD&A guarantor disclosure, Note 8). Counterparty/credit-rating prose elsewhere is not a position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 17 'Commitments and Contingencies' and Note 8 'Long-Term Debt'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity-derivative position on a whole read: no equity swap, forward, purchased option or held warrant is stated anywhere (sweep: 'total return' 0; all 'option' hits are Charter stock-compensation grants). The registrant is a wholly-owned LLC and issues no warrants or convertible instruments of its own. Issuer-side content is recorded in the features payload: A/N's membership units in the indirect parent Charter Holdings are convertible into Charter Class A common stock (a parent-level capital-structure term, not an instrument of this registrant and not an eq position under R-B2); Charter's stock options, restricted stock and RSUs under the stock incentive plan are compensation grants, not positions (Note 14; Item 5 table). No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "No warrants, convertible instruments or conversion features issued by the registrant itself (wholly-owned LLC; membership interests held by CCH I Holdings, LLC). Parent-level issuer content in the filing: Advance/Newhouse Partnership's Charter Holdings common units are convertible into Charter Class A common stock (Item 1A / Note 16); Charter stock incentive plan options, restricted stock and RSUs are compensation grants (Note 14)."
+    },
+    "location": "Whole document read plus stem sweep; Item 5 'Securities Authorized for Issuance Under Equity Compensation Plans', Note 14 'Stock Compensation Plans', Note 16 'Related Party Transactions'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Cross-currency swaps outstanding at the December 31, 2023 anchor: Note 9 - 'Cross-currency derivative instruments are used to manage foreign exchange risk on the Sterling Notes by effectively converting \u00a31.275 billion aggregate principal amount of fixed-rate British pound sterling denominated debt, including annual interest payments and the payment of principal at maturity, to fixed-rate U.S. dollar denominated debt. The cross-currency swaps have maturities of June 2031 and July 2042.' Fair value $440 million at December 31, 2023 ($570 million at December 31, 2022), Level 2, carried in other long-term liabilities; maturities fall after the anchor with no termination, settlement or expiry stated, so the position is held at year-end (R-D1). The swaps are expressly 'not designated as hedges' and are marked to fair value through earnings (2023 change in fair value +$130 million in gain (loss) on financial instruments, net) - never designated, so no dedesignation event (R-B6). Priced fx only under R-B1 v3's fixed-to-fixed clause - see the ir row.",
+    "location": "Notes to Consolidated Financial Statements, Note 9 'Accounting for Derivative Instruments and Hedging Activities' (p. F-19) and Part II Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate position on a whole read. The filing's only swaps are the fixed-to-fixed cross-currency swaps of Note 9 (GBP fixed-rate Sterling Notes, 5.750% due 2031 and 5.250% due 2042, converted to fixed-rate U.S. dollar debt), and they do not ground ir under R-B1 v3's fixed-to-fixed clause: both legs are fixed, no rate is stated for either swapped leg, and the filing frames the contracts exclusively in foreign-exchange terms in both Note 9 and Item 7A ('used to manage foreign exchange risk... effectively converting [sterling] debt... to fixed-rate U.S. dollar denominated debt') - a currency-conversion framing with no interest-rate-terms framing and no designation language (the swaps are expressly not designated). This is the Dana 26780 FY2017 / 102729 FY2022 side of the priced line, against Genworth/FSA/ING/MetLife, where a stated leg rate, a floating leg, or rate framing in designation language carried the second class. Counter-reading named for lane 13: the phrase 'including annual interest payments' describes the interest stream as part of what is converted, which under R-B1's first clause could be read as the filing describing an exchange of interest streams; not taken, because R-B1 v3 prices fixed-to-fixed construction alone as insufficient and the filing states no leg rate and frames the contract as FX conversion. No other interest rate swap, cap, collar or rate contract appears anywhere (whole read plus sweep: 'notional' 0, 'collar' 0); the variable-rate credit facility debt ($12.4 billion, SOFR-based) is unhedged borrowing, and the pension note's liability-matching language is plan-asset content, not a firm position. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; the cross-currency text is Note 9 (p. F-19) and Part II Item 7A; Item 7A's interest-rate-risk table covers debt only",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1271833_2023 (draw 5 tranche 7, draws 3-4 supply), claimed via reg.py claim for lane 07 before the read. Packet guard-clean per PACKET.md and concordant with the document as read: single primary (10-K ccoh-20231231.htm), financial statements inside the primary, no EX-13 designated in the Item 15 exhibit index, no delegated exhibits. Document designates the fiscal year ended December 31, 2023 = packet key year 2023; no re-key.",
+  "supersede": true
+ }
+]

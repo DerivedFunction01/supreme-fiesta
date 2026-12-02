@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001315399-24-000024",
+  "cik": "1315399",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit', 'futures', 'collar' or 'crypto' in the entire packet (stem sweep). The filing's cannabis content is banking services to state-licensed cannabis-industry customers (Item 1 'Cannabis Related Business': deposits $96.7M and cannabis-related loans $27.1M at December 31, 2023; Note 14 repeats the passage) \u2014 the customers' business, with no commodity contract, futures stance (R-B11), NPNS election, or crypto instrument of the firm itself (R-B14 not engaged). No other commodity text exists.",
+    "location": "Whole document read (Items 1-9C, financial statements and Notes 1-16) plus stem sweep; nearest text Item 1 'Cannabis Related Business' and Note 14 (Commitments and Contingencies), cannabis passage",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'total return' 0, CDS/TRS 0). All 'credit' text is lending credit risk, the CECL allowance (Note 4), and concentration/counterparty prose. Considered and not classed: Note 14's commitments to extend credit ($93.8M unused at the anchor) and standby letters of credit ($1.5M) are ordinary-course lending commitments and performance guarantees disclosed as off-balance-sheet credit instruments \u2014 the filing itself prices their risk as 'essentially the same as that involved in extending loan facilities' \u2014 not derivative positions, and no payout is contingent on a credit event of a referenced third party in the R-B15 sense; the counter-reading (a standby letter of credit pays on customer nonperformance, a credit-contingent payout) is named and not taken, on the filing's own lending-instrument framing and the absence of any derivative accounting or contract terms. The Company's guarantee of its own capital trusts' securities (Note 7) is part of its own financing structure, and borrower personal guarantees are collateral support taken, not positions written.",
+    "location": "Whole document read plus stem sweep; nearest text Note 14 'Commitments and Contingencies' (unused commitments and standby letters of credit)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, own-share forward, purchased option, or ASR is stated anywhere, and no warrant is held or carried (sweep: every 'warrant' hit is 'warranted/unwarranted' loan risk-grade prose). The 681,345 stock options outstanding under the 2015/2020 Equity Incentive Plans (Note 10) are employee/director compensation grants, not eq positions. Issuer-side content is recorded in the features payload: the Series B 6% non-cumulative convertible preferred (375 shares outstanding at the anchor, equity-classified in the filing's own words, holder-option conversion at ~137.6 common shares per share; 70 shares converted into 9,628 common shares during 2023). Considered: the capital-trust junior subordinated debentures (Note 7) carry a 'ConvertibleSubordinatedDebtMember' XBRL member label in the inline header, but the body text states no conversion feature for them \u2014 a taxonomy label only; and an own-issued convertible's feature would in any case stay eq.issuer under the R-B7 carve-out. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Series B 6% Non-Cumulative Perpetual Convertible Preferred Stock: 375 shares outstanding at December 31, 2023 ($1,000 liquidation preference per share), accounted for as equity securities in the filing's own words; convertible at the holder's option into approximately 137.6 shares of common stock per share (conversion price $10.64); 70 shares converted into 9,628 common shares during 2023; ~51,600 common shares issuable on full conversion."
+    },
+    "location": "Whole document read plus stem sweep; issuer specimen Note 10 'Preferred Stock' and Item 5 (Market for Common Equity)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currency' in the entire packet, and 'foreign' appears only in the Item 9C heading ('Disclosure Regarding Foreign Jurisdictions that Prevent Inspections \u2014 Not applicable'). The bank's business is entirely domestic (Southern New Jersey, the Philadelphia area, and New York), with no foreign-currency exposure, transaction, translation, or contract stated anywhere; Note 15's fair-value tables and Note 7's borrowings carry no FX instrument. No dedesignation event stated.",
+    "location": "Whole document read (Items 1-9C, financial statements and Notes 1-16) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' in the entire packet, and no interest rate cap, floor contract, collar, or cross-currency swap is stated anywhere (sweep: swap 0, collar 0, cross-currency 0, bifurcat- 0). Interest rate risk is managed by balance-sheet structure alone \u2014 the MD&A 'Interest Rate Sensitivity' repricing-gap table schedules loans, securities, deposits and borrowings by maturity/repricing with no contract named \u2014 and Item 7A reads 'Not applicable'. Note 1 carries no derivatives accounting policy; its only hedge text is the ASU 2020-04 reference-rate-reform boilerplate (the packet's sole 'hedg-'/'dedesignat-' hits), generic standard text under R-D3. Borrowings (Note 7) are plain FHLB advances and subordinated debentures/notes; the 6.50% subordinated notes due 2030 reset from fixed to SOFR + 644bp after July 15, 2025 by their own stated terms \u2014 a term of an issued instrument, not a swap. No designated hedging relationship exists anywhere in the filing, so no dedesignation event arises; flag false.",
+    "location": "Whole document read (Items 1-9C, financial statements and Notes 1-16) plus stem sweep; nearest text MD&A 'Interest Rate Sensitivity' gap table and Note 7 'Borrowings'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw5-t05), packet 1315399_2023 (single primary, pkbk-20231231.htm); claimed via reg.py claim for lane 07 before the read. PACKET.md guard: the part-shell block fired on the primary and was overridden at issuance on content verification (not guard-clean) \u2014 the read confirms the document set entire as issued: Items 1-9C, Item 15 exhibit index (no EX-13 designated; statements and Notes 1-16 inside the primary), Item 16 and signatures all present, Part III incorporated by reference (the known-empty set), so coverage is priced whole on the document as read and no part is missing.",
+  "supersede": true
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001437749-24-007335",
+  "cik": "846913",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'NPNS'/'normal purchase', or 'crypto' in the entire packet (sweep counts: futures 0, NPNS 0, crypto 0), and no commodity contract of any kind is stated. The only commodity-linked arrangement is the Restated Product Supply Agreement with Martin Marietta Magnesia Specialties, LLC (Item 1A; Note 1 'Risk Concentrations') \u2014 a physical requirements contract under which the firm buys 100% of its magnesium hydroxide requirements for delivery in the U.S. and Canada, consumed in FUEL CHEM operations; no NPNS election is stated for it, it is not carried at fair value, and no derivative position is stated, so it is physical procurement, not a cp position (the R-B11 filer-as-party stance is absent; R-B12). No dedesignation event stated.",
+    "location": "Whole document read (Items 1-15, financial statements and Notes 1-14) plus stem sweep; nearest text is the Item 1A raw-materials risk factor and Note 1 'Risk Concentrations'",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap, or other credit-contingent payout contract appears anywhere (sweep: 'credit default' 0; 'total return' 1, a discount-rate sense in the goodwill DCF policy prose). The credit-flavoured instruments present are assurance forms supporting the firm's own obligations: standby letters of credit of $904 outstanding under the BMO Harris Investment Collateral Security agreement (Note 11), and bank performance guarantees and letters of credit of $904 issued to customers in support of the firm's own equipment construction contracts, with no liability recorded (Note 9 'Performance Guarantees'). Neither is a credit derivative position under R-B15 \u2014 no payout is contingent on a third party's credit event. All remaining 'credit' hits are allowance-for-credit-losses (CECL) mechanics and customer credit-risk prose. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Performance Guarantees' and Note 11 'Debt Financing'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract entered by the firm \u2014 no equity swap, own-share forward, ASR, or purchased option \u2014 and no warrants held on another firm's stock appear on a whole read; the 2014 Long-Term Incentive Plan stock options and RSUs are compensation awards, not eq positions. Issuer instruments are recorded under eq.issuer (features): (i) freestanding warrants the firm issued \u2014 2,500,000 private-placement warrants at $5.10 and 350,000 placement agent warrants at $6.45, 2,850,000 outstanding and exercisable at December 31, 2023 (Note 7) \u2014 but the filing carries no warrant or derivative liability for them (the consolidated balance sheet has no such line, and Note 1 states the Company had no assets or liabilities valued using Level 2 or Level 3 inputs in either period presented) and states no fair-value remeasurement, so under R-B2 v2/v3's classification split they are not liability-classified and stay issuer-side rather than grounding the eq row; (ii) the nil coupon non-redeemable convertible unsecured perpetual loan notes, $76 principal, classified within stockholders' equity and convertible into 6,715 shares (Note 6) \u2014 an embedded conversion feature in the firm's own issued instrument, which stays eq.issuer under R-B7's carve-out. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found \u2014 issued warrants outstanding at the anchor: 2,500,000 private-placement warrants (exercise $5.10, issued Feb 11, 2021) and 350,000 placement agent warrants (exercise $6.45), 2,850,000 in total, no liability classification or fair-value remeasurement stated (Note 7); conversion feature: nil coupon non-redeemable convertible unsecured perpetual loan notes, $76 principal, classified in stockholders' equity, convertible into 6,715 shares at $6.50/$11.43 (Note 6). Sub-state: issuer instruments outstanding at year-end; the eq row's state prices contracts only."
+    },
+    "location": "Note 7 'Warrants'; Note 6 'Nil Coupon Non-Redeemable Convertible Unsecured Loan Notes'; Note 1 'Fair Value Measurements'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement, stated twice in identical terms: Item 7A \u2014 'We do not enter into foreign currency forward contracts or into foreign currency option contracts to manage this risk due to the nature of the transactions involved' \u2014 repeated as the 'Foreign Currency Risk Management' policy in Note 1. No FX forward, option, currency swap, or other FX contract appears anywhere in the filing (sweep: swap 0, collar 0, notional 0). The foreign subsidiaries (Italy, China, Chile) generate translation adjustments only, carried in accumulated other comprehensive loss as foreign currency translation \u2014 non-derivative AOCI, which is not derivative evidence in any direction (R-D2 v2). Explicit non-use under R-D5; no designated hedging relationship is stated anywhere, so no dedesignation event.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures about Market Risk' (p. 14); Note 1 'Foreign Currency Risk Management' and 'Accumulated Other Comprehensive Loss'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap', 'notional', or 'cross-currency' in the entire packet (sweep counts: swap 0, notional 0), and no interest rate contract, cap, or CCIRS is stated anywhere. The firm has no outstanding debt other than standby letters of credit under the BMO Harris Investment Collateral Security agreement (MD&A 'Liquidity and Sources of Capital'; Note 11), an arrangement carrying no rate contract. Item 7A's only rate text is a hypothetical sensitivity statement ('A hypothetical 100 basis point adverse move in interest rates along the entire interest rate yield curve would not have a materially adverse effect on interest expense during the year ended December 31, 2023') \u2014 exposure prose with no position, programme, or designation (R-B8 / R-D3). Accumulated other comprehensive loss consists solely of foreign currency translation adjustments, so no AOCI hedge residue arises (R-D2 v2). No dedesignation event stated.",
+    "location": "Whole document read (Items 1-15, financial statements and Notes 1-14) plus stem sweep; nearest text is Item 7A (p. 14) and Note 11 'Debt Financing'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw5-t07), packet 846913_2023, claimed via reg.py claim for lane 07 before the read. Guard discrepancy recorded on this face: PACKET.md's part-shell block fired on the primary and was overridden at issuance on content verification; this read confirms the document set entire \u2014 Item 7A and Item 8 with the full financial statements and Notes 1-14 are present in the primary, and the Item 15 exhibit index designates no EX-13 \u2014 so coverage is priced whole on the document as read.",
+  "supersede": true
+ }
+]

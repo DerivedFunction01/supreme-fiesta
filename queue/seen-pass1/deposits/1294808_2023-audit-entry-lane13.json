@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001999371-24-003850",
+  "cik": "1294808",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit', 'futures', 'NPNS'/'normal purchas' or 'crypto' in the entire packet (sweep counts: commodit 0, futures 0, npns 0, crypto 0). The trust's only assets are the underlying securities (Goldman Sachs junior subordinated debentures), their guarantee and a single-currency interest rate swap agreement; no commodity contract, futures position or NPNS election is stated anywhere.",
+    "location": "Whole document read (10-K body, Items 1-15) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap or other credit-contingent derivative contract appears anywhere (sweep: 'credit default' 0, 'total return' 0). The credit text is exposure prose over the trust's held assets - Item 1A: 'THE TRUST CERTIFICATES ARE SUBJECT TO THE CREDITWORTHINESS OF THE UNDERLYING SECURITIES ISSUER AND THE UNDERLYING SECURITIES GUARANTOR' - which is the credit risk of the held debentures, not a credit-derivative position of the trust. Counter-reading named for lane 13 and not taken: the underlying securities guarantee is a credit-contingent payout held by the trust (R-B15 form); priced non-usage because the guarantee was issued with and is integral to the underlying securities the trust holds - an attribute of the held asset, not a freestanding credit-contingent contract the trust entered. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1A creditworthiness and guarantee passages (pp. 4-6)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract entered or held by the trust: no equity swap, own-share forward, purchased option or held warrant appears anywhere in the filing. The only equity-linked instruments are the call warrants / call options over the trust's own issued trust certificates, held by third-party call warrant holders and exercisable to purchase outstanding trust certificates from certificateholders (Item 1A, pp. 3 and 9: 'whether the call warrant holders exercise their call warrants to purchase the trust certificates'; 'whether the holder of the call options exercises its call options on your trust certificates'). The trust neither holds these warrants (they are over its own certificates, not another firm's stock held by the registrant - R-D6 not engaged) nor entered an equity contract; they are issuer-side own-security instruments, recorded under eq.issuer. The remaining 'option' hits are third-party options over the underlying securities (the underlying securities issuer's redemption option and interest-deferral option), not positions of the trust. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Call warrants (call options) over the trust's own issued PPLUS Trust Certificates Series GSC-2, held by third-party call warrant holders, exercisable to purchase outstanding trust certificates; the trust holds no warrant and entered no equity contract - issuer-side own-security content only, no eq position."
+    },
+    "location": "Item 1A Risk Factors (pp. 3, 9) and whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currency' or 'cross-currency' in the entire packet (sweep counts: currency 0, cross-currency 0, forward 0). The trust's one derivative, the swap agreement, is a single-currency U.S. dollar fixed-for-floating interest rate swap over the U.S. dollar underlying securities; it has no currency leg, so it is not a CCIRS and R-B1 double-grounding does not arise. No foreign currency contract of any kind is stated. No dedesignation event stated.",
+    "location": "Whole document read (10-K body, Items 1-15) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap agreement entered by the trust and outstanding at the December 31, 2023 anchor: the trust passes the fixed-rate interest on the underlying securities (Goldman Sachs junior subordinated debentures) to the swap counterparty and receives floating-rate payments that fund the trust certificates' quarterly floating distributions (rate at least 3.00%, capped at 8.00%). Item 1A states the position in the present tense as a current asset of the trust: 'Currently, the trust has no significant assets other than the underlying securities, the underlying securities guarantee and the swap agreement.' Every termination reference is conditional risk-factor framing (termination events are contingencies; on a swap termination that is not a trust termination event the certificates would convert to a fixed rate of 6.345% per annum payable semiannually - stated as a hypothetical consequence, Item 1A pp. 7-9); no termination, settlement or expiry in or before fiscal 2023 is stated anywhere, so under R-A1/R-D1 the unterminated stated position is held at the anchor. Judgment call named for lane 13: the anchor tie rests on the present-tense asset statement and the operative present-tense floating-rate distribution mechanics, in a filing whose Item 7A and Item 8 are 'Not Applicable' (no year-end notional/fair-value table exists); the counter-reading - prospectus-carried risk-factor boilerplate with no anchor-dated position statement, capping the row at UNRESOLVED - is named and not taken, because the asset inventory is stated for this report in the present tense and the swap is the mechanism by which the certificates currently pay. The swap is never described as designated as a hedging instrument (sweep: designat- 0, hedg- 0) and no dedesignation, discontinuation or termination event is stated, so the flag is false (R-B6).",
+    "location": "Item 1A Risk Factors (pp. 4, 7-9): swap agreement as a current asset of the trust; floating-rate distribution mechanics; 6.345% fixed-rate fallback on a hypothetical swap termination",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1294808_2023 (draw 6 tranche 9, draws 3-4 supply), single primary document (10-K pplus-10k_123123.htm); PACKET.md guard-clean and concordant with the document as read - the primary is the entire document set, no delegated exhibits; document designates fiscal year ended December 31, 2023, matching the packet key year, no re-key; claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001288469-23-000009",
+  "cik": "1288469",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the sole 'commodit-' occurrence in the entire packet is 'computer commodities' in the October 2022 BIS export-control rule discussion (Item 1A) \u2014 regulatory prose, not a contract, and no filer-as-party futures stance exists anywhere (sweep: futures 0, NPNS 0, crypto 0, bitcoin 0, collar 0). The Company is fabless: wafers and assembly are bought from foundries/OSATs on purchase orders (Items 1/7, Note 15 purchase obligations) with no commodity contract, hedging programme, or NPNS election stated. No dedesignation event stated.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-17) plus stem sweep; nearest text is Item 1A export-controls passage",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0, 'total return' 1 = the Item 5 stock performance graph). The only credit-risk text is Note 11's concentration-of-credit-risk prose over cash deposits and customer receivables \u2014 counterparty/deposit exposure, not a credit-derivative position \u2014 and the subsidiary guaranties of the Company's own June 23, 2021 Credit Agreement (Note 8), which are guaranties of the firm's own debt, not cr positions. The Company X contingent consideration (Note 6, Level 3, $2,941K at the anchor) pays on the acquired business's financial and personnel objectives \u2014 a non-class underlying under R-B7, recorded as a non-class position; it is an acquisition earn-out, not a credit-contingent payout under R-B15. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 11 'Concentration of Credit Risk' (p. 109) and Note 6 contingent consideration (pp. 96-98)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract and no held warrant or option on another firm's stock appears anywhere on a whole read (sweep: warrant 19, every hit a product-warranty sense; put option 0, call option 0). 2022 share repurchases (564,449 shares, Note 16 / Item 5) were open-market purchases under the February 2021 $100M programme authorization, suspended July 2022 \u2014 spot purchases, not an ASR or an entered own-share forward under R-B10. Issuer side (eq.issuer, recorded in features): the Company has issued no warrants and no convertible instruments \u2014 the June 23, 2021 Initial Term Loan is priced in Note 8 against 'nonconvertible debt', preferred stock is authorized but none is issued or outstanding, and the year's equity issuances are compensation-plan shares only (2010 Plan options/RSUs/PSUs, ESPP purchase rights, and shares issued in settlement of bonus awards, Note 9), which are not eq positions. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found-absent: no warrants, conversion features, or other issued own-share derivative instruments outstanding at December 31, 2022; the June 23, 2021 term loan is nonconvertible debt (Note 8); 25,000 preferred shares authorized, none issued; equity issued in 2022 is compensation-plan shares only (Note 9)"
+    },
+    "location": "Whole document read plus stem sweep; Item 5 and Note 16 (repurchase programme), Note 9 (stock-based compensation), Note 8 (nonconvertible term loan), Consolidated Balance Sheets (preferred stock: none issued)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Explicit non-use statement at Item 7A: 'To date, our international customer and vendor agreements have been denominated mostly in United States dollars. Accordingly, we have limited exposure to foreign currency exchange rates and do not enter into foreign currency hedging transactions.' Item 1 and MD&A confirm all sales to date are USD-denominated. The remaining FX content is translation of local-functional-currency subsidiaries through AOCI (Note 1 policy; Note 7 AOCI table \u2014 cumulative translation adjustments only) and immaterial transaction gains/losses in earnings (cash flow statement: $(1,829)K gain in 2022) \u2014 neither is a derivative position (R-D2 v2: translation AOCI is not derivative evidence). No FX forward, swap, or option is stated anywhere (sweep: forward hits are wafer-forwarding, roll-forward, and loss-carryforward senses only). No dedesignation event stated.",
+    "location": "Item 7A 'Foreign Currency Risk' (p. 66); Note 1 (Basis of Presentation \u2014 foreign currency translation); Note 7 AOCI component table (p. 100); whole read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate position at the December 31, 2022 anchor and no in-year (2022) use or closure. The only interest rate derivative evidence in the set is historical: the Consolidated Statements of Comprehensive Income carry 'Unrealized gain on interest rate swap' and its reclassification adjustment in the 2020 column only (net $140K after tax), with dashes in the 2021 and 2022 columns, and Note 7's AOCI component table shows the anchor AOCI consists solely of cumulative translation adjustments and pension \u2014 no swap component survives at either the 2021 or 2022 anchor. Under R-D2 v2 that 2020 AOCI/reclassification record is residue of a closed position and cannot ground present use; under R-B5 the EXITED_YE counter-reading fails because EXITED requires use or closure in the read year and the swap's last stated activity is 2020, a pre-year closure, which reads INACTIVE. Note 8 is still headed 'Debt and Interest Rate Swap' but its body carries debt only. The $125.0M Initial Term Loan outstanding at the anchor is unhedged floating-rate debt (adjusted LIBOR + 2.25%, LIBOR floor 0.50% \u2014 a term of the loan itself, never bifurcated, so R-B7 non-usage); Item 7A states the firm mitigates rate risk with principal prepayments, not derivatives. Sweep: notional 0, cross-currency 0, 'cash flow hedge' 0; the one remaining 'swap' hit is the XBRL taxonomy member FederalFundsEffectiveSwapRate in the credit agreement's base-rate definition contexts \u2014 a rate definition, not a position. No dedesignation event stated (designat- 1 = 'undesignated preferred stock'; discontinu- hits are repurchase-programme and IP senses only).",
+    "location": "Consolidated Statements of Comprehensive Income (p. 83, 2020 column only); Note 7 AOCI component table (p. 100); Note 8 'Debt and Interest Rate Swap' (pp. 100-102); Item 7A 'Interest Rate Risk' (p. 66); whole read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2022",
+  "reader": "lane07",
+  "source": "seen-pass1 draw6-t03 packet (lane 13), claimed via reg.py claim for lane 07 before the read; guard-clean single-primary packet, read whole. Designation-year re-key: the packet key is FY2023, but the document is the Form 10-K for the fiscal year ended December 31, 2022 (cover designation; document mxl-20221231.htm), so the deposit stands under fiscal_year 2022 with key year 2023 named as the gap.",
+  "supersede": true
+ }
+]
