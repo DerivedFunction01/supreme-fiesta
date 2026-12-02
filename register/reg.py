@@ -197,6 +197,47 @@ def packet_accession(cik, fy):
     return None
 
 
+def packet_accessions(cik, fy):
+    """Every accession-form token a packet's faces name (PACKET.md
+    then packet.txt), dashless, deduplicated, in face order. A face
+    can name several accessions — a completed pair names its
+    original and its amendment; a proven-gap face names the annuals
+    its scan found — and the accession assertion must see them all:
+    the first-token read let the 1518587_2020 proven-gap face pass
+    because its first-named accession (the undecided FY2018 annual)
+    was clean while its second-named (the decided FY2019 annual)
+    was the convicting one."""
+    d = os.path.join(PACKETS_DIR, f"{cik}_{fy}")
+    out = []
+    for name in ("PACKET.md", "packet.txt"):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            text = open(p, errors="replace").read()
+            for m in re.finditer(r"(\d{10})-(\d{2})-(\d{6})", text):
+                a = "".join(m.groups())
+                if a not in out:
+                    out.append(a)
+            for m in re.finditer(r"\b(\d{20})\b", text):
+                a = m.group(1)
+                if a not in out:
+                    out.append(a)
+    return out
+
+
+def _packet_has_document(cik, fy):
+    """A commissionable packet carries a readable document
+    (primary.bin or packet.txt). A face-only directory — a
+    proven-gap face, a struck packet's residue — has nothing to
+    read and never emits: the 1518587_2020 proven-gap face stood
+    alone in its directory and the verb kept emitting its key,
+    because the accession assertion is blind where the register's
+    CSV-era rows carry no accession for the decided filing the
+    face names."""
+    d = os.path.join(PACKETS_DIR, f"{cik}_{fy}")
+    return any(os.path.exists(os.path.join(d, n))
+               for n in ("primary.bin", "packet.txt"))
+
+
 def packet_cover_year(cik, fy):
     """The fiscal year the packet's own cover designates, read
     from the face or the body head — the designation check the
@@ -268,15 +309,13 @@ def assert_accession_clean(con, cik, fy):
               f"FY{bad_year}, not FY{fy}; the packet does not carry "
               f"the key year's report (filing-year index class)")
         sys.exit(1)
-    acc = packet_accession(cik, fy)
-    if not acc:
-        return
-    for cik2, fy2 in accession_keys(con, acc):
-        if not (cik2 == str(cik) and fy2 == int(fy)):
-            print(f"REFUSED: {cik} FY{fy} — packet accession {acc} "
-                  f"already decided under ({cik2}, {fy2}); duplicate "
-                  f"reads are closed (owner order 2026-12-01)")
-            sys.exit(1)
+    for acc in packet_accessions(cik, fy):
+        for cik2, fy2 in accession_keys(con, acc):
+            if not (cik2 == str(cik) and fy2 == int(fy)):
+                print(f"REFUSED: {cik} FY{fy} — packet accession {acc} "
+                      f"already decided under ({cik2}, {fy2}); duplicate "
+                      f"reads are closed (owner order 2026-12-01)")
+                sys.exit(1)
 
 
 def filing_state(con, cik, fy):
@@ -566,12 +605,12 @@ def cmd_purge_claims(args):
             reason = (f"packet cover designates "
                       f"FY{assert_cover_matches(cik, fy)}, not FY{fy}")
         else:
-            acc = packet_accession(cik, fy)
-            if acc:
+            for acc in packet_accessions(cik, fy):
                 others = [(c, f) for c, f in accession_keys(con, acc)
                           if not (c == cik and f == fy)]
                 if others:
                     reason = f"accession decided under {others[0]}"
+                    break
         if reason:
             con.execute("DELETE FROM claims WHERE cik = ? AND fiscal_year = ?",
                         [cik, fy])
@@ -630,14 +669,14 @@ def cmd_commission_list(args):
         for cik, fy, at in rows:
             if (cik, fy) in decided_keys:
                 continue
-            if not os.path.isdir(os.path.join(PACKETS_DIR, f"{cik}_{fy}")):
+            if not _packet_has_document(cik, fy):
                 continue
-            acc = packet_accession(cik, fy)
-            if not acc:
+            accs = packet_accessions(cik, fy)
+            if not accs:
                 continue
             if assert_cover_matches(cik, fy) is not None:
                 continue
-            if acc_owner.get(acc, set()) - {(cik, fy)}:
+            if any(acc_owner.get(a, set()) - {(cik, fy)} for a in accs):
                 continue
             out.append((at is not None, at, fy, int(cik), f"{cik}_{fy}"))
         out.sort()
@@ -665,8 +704,10 @@ def cmd_commission_list(args):
             cik, fy = m.group(1), int(m.group(2))
             if (cik, fy) in registered or (cik, fy) in claimed:
                 continue
-            acc = packet_accession(cik, fy)
-            if not acc or acc in decided_acc:
+            if not _packet_has_document(cik, fy):
+                continue
+            accs = packet_accessions(cik, fy)
+            if not accs or any(a in decided_acc for a in accs):
                 continue
             if assert_cover_matches(cik, fy) is not None:
                 continue
