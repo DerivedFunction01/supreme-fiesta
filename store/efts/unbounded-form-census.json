@@ -2669,10 +2669,15 @@
    "unbounded_count": 496
   },
   {
-   "set": "delta register \u2014 bare subset in hand (47 of 180)",
-   "total": 47,
-   "bounded": 20,
+   "set": "delta register (180)",
+   "total": 180,
+   "bounded": 148,
    "unbounded": [
+    {
+     "id": "?",
+     "query": "\"federal deposit insurance\" AND \"net interest margin\"",
+     "class": ""
+    },
     {
      "id": "?",
      "query": "\"real estate investment trust\"",
@@ -2775,6 +2780,21 @@
     },
     {
      "id": "?",
+     "query": "\"fixed-to-fixed\" AND \"cross-currency\"",
+     "class": ""
+    },
+    {
+     "id": "?",
+     "query": "no NEAR(4) open NEAR(15) currency",
+     "class": ""
+    },
+    {
+     "id": "?",
+     "query": "not NEAR(4) hold NEAR(12) currency",
+     "class": ""
+    },
+    {
+     "id": "?",
      "query": "\"normal purchases and normal sales\"",
      "class": ""
     },
@@ -2786,6 +2806,11 @@
     {
      "id": "?",
      "query": "\"desired mix of fixed and variable\"",
+     "class": ""
+    },
+    {
+     "id": "?",
+     "query": "\"combined form 10-k\" OR \"this combined form 10-k\" OR \"separate registrants\"",
      "class": ""
     },
     {
@@ -2809,8 +2834,7 @@
      "class": ""
     }
    ],
-   "unbounded_count": 27,
-   "note": "The register's 133 structured leaves stand only in the coordinator's delta-zip extraction (production/query_register.json); the 47 bare leaves are the subset this seat holds."
+   "unbounded_count": 32
   }
  ]
 }
