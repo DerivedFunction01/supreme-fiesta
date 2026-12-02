@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001193125-11-044634",
+  "cik": "9892",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (stem sweep: commodity 0, futures 0) and no NPNS/normal-purchase election stated anywhere. Item 1's raw-materials discussion (oil-based resins, textiles, alloys, latex) is physical procurement prose with no commodity contract or futures position. Note 6's derivative inventory is confined to foreign-exchange forwards/options and one interest rate swap.",
+    "location": "Whole document read plus stem sweep; Note 6 'Financial Instruments' inventory (pp. II-36-II-38)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit-linked note, total return swap, or other credit-contingent payout instrument appears anywhere (stem sweep: 'credit default' 0). The only 'credit risk' text is Note 6 'Concentration Risks' \u2014 periodic evaluation of the credit standing of the banks holding its cash equivalents and trade-receivable concentrations (including the Greece receivables write-down) \u2014 counterparty and collection risk, not a credit-derivative position of the firm. 'Guarantee' hits are product-liability insurance coverage prose and pension plan assets ('Guaranteed insurance contracts' in the Note 12 plan-asset table), i.e. plan-asset content, not firm positions.",
+    "location": "Whole document read plus stem sweep; nearest text Note 6 'Concentration Risks' (p. II-38)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Accelerated share repurchase entered in-year and outstanding at the anchor. Note 9: 'on December 15, 2010, the company entered into an ASR agreement with a bank to repurchase $750 million of the company's outstanding common stock. The company received 8.1 million shares upon initial settlement under the ASR transaction. The initial settlement is subject to an adjustment related to a forward purchase contract based on the volume-weighted average share price of the company's common stock during a predetermined period of less than one year, less a discount. The fair value of the forward purchase contract of $10.2 million was recorded to capital in excess of par value. Upon final settlement of the forward purchase contract, the company will either receive a settlement amount of additional shares of its common stock or be required to remit a settlement amount, payable, at the company's option, in cash or common stock.' Item 5 footnote (3) and MD&A state the same terms; Exhibits 10cb/10cc are the master and supplemental confirmations with Goldman, Sachs & Co. dated December 15, 2010. The firm entered a bilateral forward purchase contract on its own shares with a named bank counterparty and the contract was outstanding at December 31, 2010 (final settlement pending, period less than one year) \u2014 eq present use under R-B10's entered-contract side (ASR-inclusive boundary). Counter-reading named and not taken: the forward is equity-classified (its $10.2M fair value recorded in capital in excess of par value), which under R-B2 v4's classification line for purchased own-share calls/capped calls would point to eq.issuer; R-B10 governs own-share forwards specifically and classes an entered forward purchase agreement outstanding at the anchor as an eq position, and its provenance prices ASR forms as eq usage when entered. No warrants or convertibles were issued (sweep: 'convertib' 0; 'warrant' hits are product-warranty and representations-and-warranties prose only), so no eq.issuer payload arises; the stock options in Note 11 are share-based compensation plan grants, not eq positions. No dedesignation event is possible or stated.",
+    "location": "Note 9 'Debt' (p. II-40); Item 5 'Issuer Purchases of Equity Securities' footnote (3) (p. II-1); MD&A 'Acquisitions and Other Initiatives' (p. II-3); Exhibit Index, Exhibits 10cb/10cc (p. IV-4)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward currency and option contracts outstanding at the anchor. Note 6: 'The notional value of the company's forward currency and option contracts was $182.7 million and $111.7 million at December 31, 2010 and 2009, respectively.' The December 31, 2010 fair-value table shows designated hedging instruments: forward currency contracts $2.8M asset (other current assets) and $1.1M liability (accrued expenses), option contracts $1.5M asset; and non-designated forward currency contracts $1.8M asset, which Note 6 states 'mitigate changes in the value of remeasured foreign currency denominated monetary loans.' Note 1: the FX exposures 'are managed using derivative instruments, mainly through forward currency and option contracts... No derivative instruments extend beyond December 2011. All of these derivative instruments are designated and qualify as cash flow hedges... At December 31, 2010, all of these derivative instruments used were highly effective hedging instruments.' MD&A's contractual obligations table carries forward contracts of $130.5M at December 31, 2010 ('Forward contracts obligate the company for the forward purchase of currencies in which the company has known or anticipated sales or payments'), and Item 7A runs a sensitivity analysis over 'all foreign exchange derivative contracts at December 31, 2010.' No dedesignation or discontinuation event is stated \u2014 the designated hedges were designated and highly effective at year-end \u2014 so the flag is false.",
+    "location": "Note 6 'Financial Instruments \u2014 Foreign Exchange Derivative Instruments' (p. II-36) and derivative fair-value tables (pp. II-37-II-38); Note 1 'Derivative Instruments' (pp. II-28-II-29); MD&A contractual obligations table (p. II-10); Item 7A (p. II-17)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap entered in-year and outstanding at the anchor. Note 6: 'On December 20, 2010, the company entered into an interest rate swap contract in connection with its debt offering... The swap contract effectively converts the 2.875% fixed-rate notes to a floating-rate instrument. The notional value of the company's interest rate swap contract is $250.0 million.' Note 1 states the swap is 'designated and qualifies as a fair value hedge' over the $250M tranche of senior unsecured notes (the 2.875% notes due 2016, issued December 20, 2010, Note 9), under which 'the company exchanges, at specified intervals, the difference between fixed and floating interest amounts calculated by reference to a notional principal amount of this tranche.' Note 6's December 31, 2010 fair-value table carries the interest rate swap contract at $0.7M in other assets, and the fair-value-hedge table records a $0.7M gain on the swap against a $(0.7)M loss on long-term debt for 2010; Item 7A values the debt 'including the effect of the related interest rate swap contract' at approximately $937.7M at December 31, 2010. The swap was entered December 20, 2010 against notes due 2016 with no termination stated, so it was held at the anchor. No dedesignation event is stated; the flag is false.",
+    "location": "Note 6 'Financial Instruments \u2014 Interest Rate Derivative Instruments' (p. II-36) and fair-value/fair-value-hedge tables (pp. II-37-II-38); Note 1 'Derivative Instruments' (p. II-28); Item 7A (p. II-17)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2010",
+  "reader": "lane07",
+  "source": "Batch-3 supply (b3-t01) packet 9892_2010 (primary 10-K d10k.htm, guard blocks=[] alarms=[]), claimed via reg.py claim for lane 07 before the read; whole read of the packet's document set plus stem sweep",
+  "supersede": true
+ }
+]
