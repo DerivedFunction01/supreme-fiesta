@@ -174,6 +174,28 @@ A superseded form re-applied is a defect wherever it appears.
   form's span stock over decided gold, split by the filing's
   decided ir/fx heads, era-split — the guard adopts on that
   price, not before.
+- **The currency-swap guard is ADOPTED on its price**
+  (2026-12-02, run derivative-pricing-cswap-20261202T173941Z;
+  cswap-account.json sha256 d06174b7…3ee). Basis: 20,757
+  unique anchored spans over decided gold, each joined to its
+  filing's register heads; a span counts on ≥1 bare
+  "currency swap(s)" occurrence (an occurrence preceded by
+  cross-/foreign-/single- within 24 chars excluded as a
+  prefixed form). Bare-form spans: 52. By decided heads: both
+  ACTIVE_YE 20, neither 19, fx ACTIVE_YE only 11, ir ACTIVE_YE
+  only 2. Era split: fas133 19, pre2001 19, asu 8, fas161 3,
+  offsetting 3. The guard's IR leg inside the 52:
+  single-currency context 0 spans; interest-rate-swap
+  composition in the same span 3; either 3. The bare form is
+  almost never an ir-only usage — 50 of 52 spans sit in
+  both-active, fx-only, or neither filings — so the guard as
+  proposed is the carried form: bare "currency swap" reads
+  FX; cross-currency and foreign-currency forms read FX
+  always; an IR claim stands only through single-currency
+  context or an interest-rate-swap composition in the same
+  span. The delta registers' unguarded double claim is a
+  defect wherever it seeds; the IR leg's measured size (3 of
+  52) is the price of keeping it.
 - **Unanchored leaves are withdrawn and stay withdrawn.** The
   unanchored "crack spread" and VPPA leaves were withdrawn on the
   anchor rule (checklist item 3); they do not re-enter any register
