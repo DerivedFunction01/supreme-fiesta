@@ -1,0 +1,3554 @@
+{
+ "source": "acct-cik cp_regex.py COMMODITY_MAP + dynamic builders",
+ "map_entries_total": 288,
+ "categories": {
+  "crops": 110,
+  "livestock": 52,
+  "seafood": 56,
+  "energy": 5,
+  "chemicals": 16,
+  "metals": 1,
+  "construction": 28,
+  "forestry": 13,
+  "environmental": 4,
+  "general": 3
+ },
+ "builder_bases": {
+  "build_energy_dynamic_pattern": 18,
+  "build_metals_dynamic_pattern": 34
+ },
+ "n_canonical_names": 372,
+ "hand17": [
+  "crude oil",
+  "natural gas",
+  "heating oil",
+  "gasoline",
+  "gold",
+  "silver",
+  "copper",
+  "aluminum",
+  "corn",
+  "wheat",
+  "soybeans",
+  "cattle",
+  "coffee",
+  "electricity",
+  "coal",
+  "propane",
+  "cotton"
+ ],
+ "names": [
+  {
+   "name": "ammonia",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "ammonia"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "carbon",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "carbon"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "fertilizer",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "fertilizer"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "nitrogen",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "nitrogen"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "petrochemical",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "petrochemical"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "phosphate",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "phosphate"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "plastic",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "plastic"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "polymer",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "polymer"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "potash",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "potash"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "resin",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "resin"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "salt",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "salt"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "silicon",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "silicon"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "soda ash",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "soda ash"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sulfur",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sulfur"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "urea",
+   "category": "chemicals",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "urea"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "asphalt",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "asphalt"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "ballast",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "ballast"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "basalt",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "basalt"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bitumen",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "bitumen"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "brick",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "bricks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cement",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cement"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "clay",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "clay"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "concrete",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "concrete"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "dolomite",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "dolomite"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "drywall",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "drywall"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "fiberglass",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "fiberglass"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "granite",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "granite"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "gravel",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "gravel"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "gypsum",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "gypsum"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "insulation",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "insulation"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "limestone",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "limestone"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "marble",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "marble"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mortar",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mortar"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "paver",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pavers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "plaster",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "plaster"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "precast panel",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "precast panels"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "quartzite",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "quartzite"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "roofing material",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "roofing materials"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sand",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sand"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sheetrock",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sheetrock"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "shingle",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "shingles"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "slate",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "slate"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "tile",
+   "category": "construction",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "tiles"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "almond",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "almonds"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "apple",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "apples"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "apricot",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "apricot",
+    "apricots"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "asparagus",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "asparagus"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "avocado",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "avocados"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "banana",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "bananas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "banana-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "barley",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "barley"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bean",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "beans"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "beeswax",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "beeswax"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "beet",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "beets"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bell-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "berries",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "berries",
+    "berry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "berry",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "berries",
+    "berry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "blueberries",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "blueberries",
+    "blueberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "blueberry",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "blueberries",
+    "blueberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "broccoli",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "broccoli"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "buckwheat",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "buckwheats"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cabbage",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cabbages"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "california reaper",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "california reapers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "canola",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "canola"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "carrot",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "carrots"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cassava",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cassava"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cauliflower",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cauliflowers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "celeries",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "celeries",
+    "celery"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "celery",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "celeries",
+    "celery"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cereal",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cereals"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cherries",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cherries",
+    "cherry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cherry",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cherries",
+    "cherry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "chickpea",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "chickpeas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "chili-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cinnamon",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cinnamon"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "clove",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cloves"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cocoa",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cocoa"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "coconut",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "coconut",
+    "coconuts"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "coffee",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "coffee"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "corn",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "corns"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "cotton",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cotton"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "cranberries",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cranberries",
+    "cranberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cranberry",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cranberries",
+    "cranberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cucumber",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cucumber",
+    "cucumbers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "eggplant",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "eggplant",
+    "eggplants"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "essential oil",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "essential oils"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "fig",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "fig",
+    "figs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "flax",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "flax"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "fruit",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "fruits"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "garlic",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "garlic"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "ginger",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "ginger"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "grain",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "grains"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "grape",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "grapes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "green-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "gum arabic",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "gum arabic"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "hemp",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hemp"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "honey",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "honey"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "horticultural crop",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "horticultural crops",
+    "row crops"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "jalape\u00f1o",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "jalape\u00f1os"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "jalape\u00f1o-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "kiwi",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "kiwi",
+    "kiwis"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "latex",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "latex"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "legume",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "legumes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lemon",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lemon",
+    "lemons"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lentil",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lentils"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lettuce",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lettuces"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lime",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lime",
+    "limes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mango",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mango",
+    "mangoes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "millet",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "millet"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mushroom",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mushrooms"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "natural-rubber",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "natural-rubber",
+    "rubber"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "nutmeg",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "nutmeg"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "oat",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "oats"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "oatmeal",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "oatmeals"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "olive",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "olive",
+    "olives"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "onion",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "onions"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "orange",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "oranges"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "palm oil",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "palm oils"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "papaya",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "papayas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "paprika",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "paprika"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pea",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "peas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "peach",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "peach",
+    "peaches"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pear",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pear",
+    "pears"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pecan",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pecans"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pepper",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pineapple",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pineapples"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pistachio",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pistachios"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "plum",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "plum",
+    "plums"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "potato",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "potato",
+    "potatoes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pulse",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pulses"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pumpkin",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pumpkins"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "quinoa",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "quinoa"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "radish",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "radish",
+    "radishes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "rapeseed",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "rapeseeds"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "raspberries",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "raspberries",
+    "raspberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "raspberry",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "raspberries",
+    "raspberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "red-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "rice",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "rices"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "row crops",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "horticultural crops",
+    "row crops"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "rubber",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "natural-rubber",
+    "rubber"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "rye",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "rye"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "saffron",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "saffron"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "seed",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "seeds"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sorghum",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sorghum"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "soy",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "soy"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "soybean",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "soybeans"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "spice",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "spices"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "spicy-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "spinach",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "spinach"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "squash",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "squash",
+    "squashes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "strawberries",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "strawberries",
+    "strawberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "strawberry",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "strawberries",
+    "strawberry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sugar",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sugars"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sunflower",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sunflowers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sweet potato",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sweet potato",
+    "sweet potatoes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sweet-peppers",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "banana-peppers",
+    "bell-peppers",
+    "chili-peppers",
+    "green-peppers",
+    "jalape\u00f1o-peppers",
+    "peppers",
+    "red-peppers",
+    "spicy-peppers",
+    "sweet-peppers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "tea",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "tea"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "tobacco",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "tobacco"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "tomato",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "tomato",
+    "tomatoes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "triticale",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "triticale"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "turmeric",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "turmeric"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "turnip",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "turnip",
+    "turnips"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "vanilla",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "vanilla"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "vegetable",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "vegetables"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "walnut",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "walnuts"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wheat",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "wheats"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "yam",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "yams"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "zucchini",
+   "category": "crops",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "zucchini"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "biodiesel",
+   "category": "energy",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "biodiesel"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "biomass",
+   "category": "energy",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "biomass"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "butane",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "butane"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "coal",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "coal"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "condensate",
+   "category": "energy",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "condensate"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "crude oil",
+   "category": "energy",
+   "source": "builder composite",
+   "surface_forms": [
+    "crude oil"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "diesel",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "diesel"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "distillates",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "distillates"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "electricity",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "electricity"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "energy",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "energy"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "ethane",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "ethane"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "ethanol",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "ethanol"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "fuel",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "fuels"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "gas",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "gas",
+    "gasoline"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "gasoline",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "gas",
+    "gasoline"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "heating oil",
+   "category": "energy",
+   "source": "builder composite",
+   "surface_forms": [
+    "heating oil"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "kerosene",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "kerosene"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "liquefied natural gas",
+   "category": "energy",
+   "source": "builder composite",
+   "surface_forms": [
+    "liquefied natural gas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "liquefied petroleum gas",
+   "category": "energy",
+   "source": "builder composite",
+   "surface_forms": [
+    "liquefied petroleum gas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lng",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "lng"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lpg",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "lpg"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "naphtha",
+   "category": "energy",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "naphtha"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "natural gas",
+   "category": "energy",
+   "source": "builder composite",
+   "surface_forms": [
+    "natural gas"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "oil",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "oils"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "petroleum",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "petroleum"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "propane",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "propane"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "solar",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "solar"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wind",
+   "category": "energy",
+   "source": "build_energy_dynamic_pattern",
+   "surface_forms": [
+    "wind"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "carbon credit",
+   "category": "environmental",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "carbon credits"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "carbon offset",
+   "category": "environmental",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "carbon offsets"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "emission",
+   "category": "environmental",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "emissions"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "emission allowance",
+   "category": "environmental",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "emission allowances"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cardboard",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cardboards"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "carton",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cartons"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "hardwood lumber",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hardwood lumber",
+    "softwood lumber"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "hardwoods",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hardwoods",
+    "plywoods",
+    "sawnwoods",
+    "softwoods"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "kraft paper",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "kraft papers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "log",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "logs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lumber",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lumber"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "paper",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "papers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "plywood",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hardwoods",
+    "plywoods",
+    "sawnwoods",
+    "softwoods"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pulp",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pulps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sawnwoods",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hardwoods",
+    "plywoods",
+    "sawnwoods",
+    "softwoods"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "softwood lumber",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hardwood lumber",
+    "softwood lumber"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "softwoods",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hardwoods",
+    "plywoods",
+    "sawnwoods",
+    "softwoods"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "timber",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "timber"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "veneer",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "veneers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wood",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "woods"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wood chip",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "wood chips",
+    "wood fibers",
+    "wood panels",
+    "wood pellets",
+    "wood pulps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wood fibers",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "wood chips",
+    "wood fibers",
+    "wood panels",
+    "wood pellets",
+    "wood pulps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wood panels",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "wood chips",
+    "wood fibers",
+    "wood panels",
+    "wood pellets",
+    "wood pulps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wood pellets",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "wood chips",
+    "wood fibers",
+    "wood panels",
+    "wood pellets",
+    "wood pulps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wood pulps",
+   "category": "forestry",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "wood chips",
+    "wood fibers",
+    "wood panels",
+    "wood pellets",
+    "wood pulps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "commodities",
+   "category": "general",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "commodities",
+    "commodity"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "commodity",
+   "category": "general",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "commodities",
+    "commodity"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "raw material",
+   "category": "general",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "raw materials"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "textile",
+   "category": "general",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "textiles"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "alpaca",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "alpacas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "avian",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "avian"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "beef",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "beef"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bison",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "bisons"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "boar",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "boars"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "broiler",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "broilers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "buffalo",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "buffalos"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "butter",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "butter"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "calve",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "calves"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cattle",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cattle"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "cheese",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cheeses"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "chicken",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "chickens"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "dairy",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "dairy"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "dry milk",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "dry milk"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "dry whey",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "dry whey"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "duck",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "ducks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "egg",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "eggs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "feeder cattle",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "feeder cattle",
+    "live cattle"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "feedlot",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "feedlots"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "feedstock",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "feedstocks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "geese",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "geese"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "goat",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "goats"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "goose",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "goose"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "guinea fowl",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "guinea fowls"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "heifer",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "heifers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "hog",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hogs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lamb",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lamb"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lean hog",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lean hogs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "live cattle",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "feeder cattle",
+    "live cattle"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "livestock",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "livestocks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "livestock feed",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "livestock feeds"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "llama",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "llamas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "meat",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "meat"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "milk",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "milk"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "milk powder",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "milk powders"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mutton",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mutton"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pork",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pork"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "poultry",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "poultry"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "rabbit",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "rabbits"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "ruminant",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "ruminants"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sheep",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sheep"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sow",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sows"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "swine",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "swines"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "turkey",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "turkeys"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "veal",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "veal"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "venison",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "venisons"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "waterfowl",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "waterfowls"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "whey",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "whey"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "wool",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "wool"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "yak",
+   "category": "livestock",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "yaks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "alumina",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "alumina"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "aluminum",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "aluminum"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "antimony",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "antimony"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "arsenic",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "arsenic"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bauxite",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "bauxite"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bismuth",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "bismuth"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "chromium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "chromium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cobalt",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "cobalt"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "copper",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "copper"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "diamond",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "diamonds"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "gallium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "gallium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "gemstone",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "gemstones"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "gold",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "gold"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "graphite",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "graphite"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "indium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "indium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "iron",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "iron"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lead",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "lead"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lithium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "lithium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "magnesium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "magnesium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "metal",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "metals"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "molybdenum",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "molybdenum"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "nickel",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "nickel"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "ore",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "ores"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "palladium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "palladium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "platinum",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "platinum"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "potassium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "potassium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "rhodium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "rhodium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "silver",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "silver"
+   ],
+   "in_hand17": true
+  },
+  {
+   "name": "stainless steel",
+   "category": "metals",
+   "source": "builder composite",
+   "surface_forms": [
+    "stainless steel"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "stainless-steel",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "stainless-steel",
+    "steel"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "steel",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "stainless-steel",
+    "steel"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "tin",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "tin"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "titanium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "titanium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "uranium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "uranium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "vanadium",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "vanadium"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "zinc",
+   "category": "metals",
+   "source": "build_metals_dynamic_pattern",
+   "surface_forms": [
+    "zinc"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "abalone",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "abalone"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "albacore",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "albacore"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "anchoves",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "anchoves",
+    "anchovi"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "anchovi",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "anchoves",
+    "anchovi"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "anchovy",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "anchoves",
+    "anchovi"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "aquaculture",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "aquaculture"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bass",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "bass"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "bivalve",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "bivalves"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "blue crabs",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "blue crabs",
+    "king crabs",
+    "snow crabs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "catfish",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "catfish"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "caviar",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "caviars"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "clam",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "clams"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "cod",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "cods"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "crab",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "crabs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "crustacean",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "crustaceans"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "dolphin",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "dolphins"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "eel",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "eels"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "fish",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "fish",
+    "fishes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "flounder",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "flounders"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "grouper",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "groupers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "haddock",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "haddocks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "hake",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "hake"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "halibut",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "halibuts"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "herring",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "herring"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "kelp",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "kelps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "king crab",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "blue crabs",
+    "king crabs",
+    "snow crabs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "kingfish",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "kingfish"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "lobster",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "lobsters"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mackerel",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mackerels"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mahi-mahi",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mahi-mahi"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mariculture",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mariculture"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "mussel",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "mussels"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "octopi",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "octopi",
+    "octopus"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "octopus",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "octopi",
+    "octopus"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "oyster",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "oysters"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "periwinkle",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "periwinkle"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "plaice",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "plaice"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pollock",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pollocks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "pomfret",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "pomfret"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "prawn",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "prawns"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "roe",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "roe"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "salmon",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "salmon"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sardine",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sardines"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "scallop",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "scallops"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sea bass",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sea bass"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "sea urchin",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sea urchin"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "seafood",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "seafoods"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "seaweed",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "seaweeds"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "shark",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "sharks"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "shellfish",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "shellfish",
+    "shellfishes"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "shrimp",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "shrimps"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "snapper",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "snappers"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "snow crabs",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "blue crabs",
+    "king crabs",
+    "snow crabs"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "squid",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "squids"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "swordfish",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "swordfish"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "tilapia",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "tilapias"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "trout",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "trouts"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "tuna",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "tunas"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "uni",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "uni"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "whale",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "whales"
+   ],
+   "in_hand17": false
+  },
+  {
+   "name": "yellowtail",
+   "category": "seafood",
+   "source": "COMMODITY_MAP",
+   "surface_forms": [
+    "yellowtail"
+   ],
+   "in_hand17": false
+  }
+ ]
+}
