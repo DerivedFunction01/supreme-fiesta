@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001533932-19-000044",
+  "cik": "1533932",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'NPNS' or 'normal purchase' in the entire document (stem sweep counts all 0). Note 9's derivative inventory is confined to interest rate contracts and the settled deal contingent FX forward. No commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read plus stem sweep; Note 9 inventory",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap or other credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0; the only 'total return' hits are the Item 5 stock-performance graph). The 'Credit Risk Related Contingent Features' passage in Note 9 is the standard ASC 815 disclosure about the firm's own interest rate contracts (cross-default to its indebtedness; $10.3M termination value on the net liability position) - contingent features of the ir agreements, not a credit position of the firm. All other 'credit' hits are facility, rating and counterparty senses.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 9 'Credit Risk Related Contingent Features'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered own-share derivative position in the read year and none outstanding at the anchor. Issuer-side scope content (eq.issuer): (i) Fifth Third's warrant to purchase approximately 5.6 million Class C Units of Worldpay Holding was net exercised on November 28, 2016 (Note 10) - a pre-read-year exercise of an issued warrant; nothing outstanding, entered or exercised in 2018, so no in-year exit. (ii) Fifth Third's Class B units of Worldpay Holding are exchangeable one-for-one into Class A common stock under the Exchange Agreement (5 million units exchanged June 2018) - an exchange feature of issued units, issuer side. (iii) Open-market share repurchase programmes ($250M authorized October 2016; approximately 1.8 million shares repurchased in 2018; $93M remaining at December 31, 2018) - spot repurchases only; no ASR and no own-share forward stated (sweep: 'accelerated' hits are filer-status, TRA-acceleration and amortization senses only). (iv) Employee stock options, RSUs, PSUs and the ESPP are compensation-plan issuance. Considered and not classed: the TRA call/put options in Note 8 (Fifth Third call options all exercised in the 2018 settlements; one Mercury call option outstanding at the anchor, exercisable December 1, 2018 to June 30, 2019 for a $43.0M cash payment, with holder puts if unexercised) - their underlying is the tax receivable agreement liability, not the firm's own shares, so they ground no eq position.",
+    "location": "Note 10 - Capital Stock ('Warrant Exercise', 'Share Repurchases'); Note 8 - Tax Receivable Agreements; Note 13 and Item 12 equity-plan tables",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Exited on the deal contingent forward: a GBP 1,150M notional deal contingent foreign currency forward entered August 9, 2017 to economically hedge the pound sterling portion of the Legacy Worldpay purchase price, expressly not designated as a hedge for accounting purposes; it settled upon the closing of the acquisition in January 2018 with a realized gain of approximately $69.0M ($35.9M of the gain recognized in 2018; $71.5M proceeds in the 2018 cash flow statement) - in-year closure in the read year, none outstanding at the anchor (Note 15's fair value table carries the forward only at December 31, 2017, a $33.1M asset). The net investment hedges are non-derivative: a portion of the Euro-denominated debt and 100% of the GBP-denominated debt are designated as net investment hedges (Note 9) - the hedging instrument is the firm's own foreign-currency debt, not an FX derivative contract, so it grounds no fx position. No other FX derivative appears anywhere in the whole read. Settlement of a never-designated forward is not a dedesignation event (R-B6); flag false.",
+    "location": "Note 9 - 'Deal Contingent Forward' and 'Net Investment Hedges'; Note 15 - Fair Value Measurements; Consolidated Statements of Cash Flows",
+    "state": "EXITED_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps and interest rate cap agreements designated as cash flow hedges of variable-rate debt, outstanding at December 31, 2018 (Note 9): swaps $1,600M notional in total - $500M January 2018 to January 2019, $600M June 2018 to January 2021, $500M forward-starting June 2019 to June 2021; caps $1,600M notional in total - $1,000M January 2017 to January 2020 at a 0.75% strike, $600M June 2018 to June 2021 at a 2.25% strike. Carried at the anchor (Note 9 table; Note 15 Level 2 totals $24.6M assets / $10.0M liabilities): assets $19.3M other current and $5.3M other long-term, liabilities $1.8M other current and $8.2M other long-term; caps fair value $24.3M. Additional swap and cap agreements were entered in May 2018, with an $8.1M upfront premium paid for the caps. MD&A and Item 7A: the swaps and caps hedge $2.7 billion of approximately $6.1 billion of variable rate debt outstanding at December 31, 2018. No dedesignation or discontinuation event is stated anywhere (sweep: 'dedesignat' 0; the only Note 9 'discontinue' hit is the conditional policy sentence on a derivative ceasing to be highly effective).",
+    "location": "Note 9 - Derivatives and Hedging Activities ('Cash Flow Hedges of Interest Rate Risk'); Note 15; MD&A 'Interest Rate Swaps and Caps'; Item 7A",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1533932_2018 (draw 6 cure capture, run derivative-capture-d6cure); PACKET.md guard clean (declared_type '', role '', alarms [], blocks []) and the document as read is entire - Worldpay, Inc. Form 10-K for the fiscal year ended December 31, 2018 (wp-20181231x10k.htm), single document, no exhibits in the packet; designation year 2018 equals the packet key year, no re-key; claimed via reg.py claim for lane07 before the read",
+  "supersede": true
+ }
+]

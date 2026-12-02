@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001144204-19-017322",
+  "cik": "1512927",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the only 'commodit' occurrence in the document is 'Foreign Currency Insurance Commodities' in Item 1 \u2014 life insurance policies denominated in foreign currencies that Law Broker distributes as agent, not commodity contracts of the firm (sweep: futures 0). No commodity future, forward, swap, or NPNS election is stated anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Foreign Currency Insurance Commodities' product description",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, protection contract, or credit-contingent payout appears anywhere (sweep: 'credit default' 0). All credit text is counterparty/concentration prose \u2014 Note 2 'Concentration of Risk' (cash, deposits, receivables) and Note 22(a) credit-risk management \u2014 not a credit position of the firm. The firm is an insurance broker/agent; it underwrites no credit risk.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 Concentration of Risk and Note 22(a)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "INACTIVE with eq.issuer payload; no entered own-share contract and no held option/warrant position. Issuer-side content: (1) 1,000,000 shares of Series A Convertible Preferred Stock outstanding at the anchor (Note 16), issued July 2, 2012 by reclassification of Mr. Mao's common shares, convertible 1:1 into common stock, 10 votes per share \u2014 an issued convertible instrument, eq.issuer scope. (2) Own-issued convertible bonds: $200,000 current liability at December 31, 2017, nil at December 31, 2018; issued under the June 23, 2016 Convertible Bond Purchase Agreement (Exhibit 10.55); the cash flow statement shows 'Repayment of convertible bonds (200,000)' in 2018. Note 2's ASC 470-20 policy records the notes' embedded conversion feature as a derivative at fair value, but an own-issued convertible's embedded conversion feature stays eq.issuer under the R-B7 carve-out, and in-year repayment of an issuer instrument is not an eq exit. (3) Put option granted BY the Company over 352,166 shares of its own common stock in the February 13, 2015 GHFL acquisition, exercised March 31, 2015 \u2014 issued own-share put, pre-year history. (4) Item 5 'Options and Warrants': 'As of March 29, 2019, we had no outstanding options or warrants exercisable for shares of our Common Stock'; the 2017 Long Term Incentive Plan had no awards granted as of December 31, 2018, and the AHFL ESOP share pools are ungranted commitments \u2014 compensation content, not positions. Considered-and-excluded: the VIE Agreements' Option Agreement granting CU WFOE the irrevocable option to acquire all equity interests in Anhou (2011, re-executed October 24, 2013, 10-year term) is a VIE control/governance arrangement over a consolidated affiliated entity, unexercised and exercisable only as PRC law permits \u2014 it prices no entered equity-derivative position. No held warrants, no own-share forwards, no ASRs.",
+    "location": "Note 16 (Series A Preferred Stock), Note 2 Convertible Bonds policy and Exhibit 10.55, balance sheet and cash flow statement (convertible bonds), Item 1 GHFL acquisition (put option), Item 5 Options and Warrants, Note 2 VIE Agreements (Option Agreement)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Principal call \u2014 INACTIVE under R-B7. The only FX derivative content in the filing is embedded in held bank structured deposits (Notes 4 and 22): a July 7, 2017 Cathay United Bank 185-day structured deposit with an embedded foreign exchange option linked to USDCNH (matured January 8, 2018); a February 2018 CTBC one-month 'FX Swap and Forward Linked' structured product with an embedded foreign exchange forward linked to USDCNH (matured March 29, 2018); and CTBC dual currency investment structured products purchased May-December 2018, each embedding a foreign exchange option linked to USDCNH. Structured deposits stood at $1,248,340 at December 31, 2017 and nil at December 31, 2018; 2018 purchases were $13,696,531 and settlements $14,993,795 (Note 22 Level 3 reconciliation). The filing nowhere states the embedded features are bifurcated (stem sweep: 'bifurcat' 0 occurrences); Note 22 carries the deposits as hybrid instruments measured at fair value in whole. Under R-B7, non-bifurcated embedded derivatives are non-usage, so the deposits price as deposit holdings, not fx positions. Counter-reading named for lane 13: Note 22 states the hybrid valuation is 'predominantly driven by the derivative features embedded within the instruments' and the embedded features are separately valued using a Black-Scholes option pricing model; if that is priced as bifurcation in substance, the in-year entries and maturities with nil at the anchor price fx EXITED_YE. No standalone FX contract, forward, or swap was entered; remaining FX content is operational exposure and translation (Note 22(c): management does not consider its present foreign exchange risk to be significant). No hedge designation exists, so no dedesignation event.",
+    "location": "Note 4 'Time Deposits and Structured Deposits' and Note 22 'Financial Risk Management and Fair Value of Financial Instruments' (structured deposits paragraphs and Level 3 reconciliation)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap or rate derivative appears anywhere (stem sweep: 'swap' has exactly one occurrence \u2014 the name of the CTBC 'FX Swap and Forward Linked' structured product, an FX item in Note 4; 'hedg' 0, 'notional' 0). Borrowings are plain loans: Anhou Loans A and B at fixed 8% (Note 14) and bank revolving facilities priced at TAIFX3/LIBOR plus a margin (Note 10), with no rate contract, cap, floor, or hedge designation stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 10 Short-Term Loans and Note 14 Long-Term Loans",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 FY2018 tranche (actuator commission), claimed via reg.py claim for lane 07 before the read; packet primary only (10-K tv516373_10k.htm), guard-clean per PACKET.md and the document as read is entire",
+  "supersede": true
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "accession": "0001375151-19-000016",
+  "cik": "1375151",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire filing (sweep counts: commodit- 0, futures 0, 'normal purchases' 0, 'notional' 0). The Level 3 contingent consideration liability ($78.2 million at December 31, 2018) is the Brabant Pharma acquisition earnout \u2014 regulatory and sales-based milestone payments (up to $95.0 million) under the October 2014 sale and purchase agreement (Notes 3 and 5) \u2014 an acquisition consideration liability, not a commodity or any other class position. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; contingent consideration at Note 3 (p. F-16) and Note 5 (pp. F-18 to F-20)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, credit protection contract, or credit-linked instrument appears anywhere (sweep: 'credit default' 0). The only credit-risk text is the Note 2 'Concentration of Risk' policy prose on cash deposits and the investment portfolio \u2014 exposure of cash holdings to financial institutions, not a credit-derivative position of the firm; all other 'credit' hits are tax-credit, credit-quality, or lines-of-credit senses. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Risk' (p. F-9)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Liability-classified freestanding issued common stock warrants outstanding at the December 31, 2018 anchor: Note 5 \u2014 'As of December 31, 2018, common stock warrant liabilities consisted of warrants issued in July 2011 in connection with a debt financing arrangement. The warrants entitle the holder to purchase up to 28,125 shares of common stock at an exercise price of $72.00 per share and expires in July 2021.' The warrants are carried on the consolidated balance sheet as 'Common stock warrant liabilities' of $343 thousand (Level 3, Black-Scholes), remeasured at fair value at each reporting date (2018 change in fair value a $169 thousand gain), and the Level 3 rollforward shows no additions and no settlements in 2017 or 2018, so the position stood open at year-end. Under R-B2 v4 a liability-classified freestanding own-share instrument grounds eq ACTIVE_YE; the instruments are the Company's own issued warrants (issuer-side scope content recorded in features), but the liability classification takes them out of the eq.issuer-only treatment. The separate warrants issued in the 2012 common stock offering (1.9 million shares at $20.00) expired in July 2017 \u2014 a prior-year closure, not a 2018 exit, so no EXITED_YE. Employee stock options, RSUs and ESPP purchase rights (Note 10) are equity-classified compensation awards, issuer-side only. The Item 6 'Change in fair value of embedded derivatives' line carries a value only in 2014 (none in 2016-2018) and no bifurcated embedded derivative is described anywhere in the filing; the Company had no debt and no convertible instrument outstanding in 2018. No dedesignation event stated.",
+    "features": {
+     "instrument": "Warrants issued July 2011 in connection with a debt financing arrangement (Exhibit 4.2: warrant dated July 18, 2011 issued to Cowen Healthcare Royalty Partners II, L.P.), exercisable for up to 28,125 shares of common stock at $72.00 per share, expiring July 2021",
+     "scope": "eq.issuer instrument; liability-classified and freestanding, so the R-B2 v4 grounding leg applies over the issuer-side default"
+    },
+    "location": "Note 5 'Fair Value Measurements' (pp. F-18 to F-20), Consolidated Balance Sheets (p. F-3), MD&A 'Change in Fair Value of Common Stock Warrant Liabilities' (p. 63)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with express absence statements: Item 1A \u2014 'We currently have not entered into any foreign currency hedging contracts to reduce the effect of changes in foreign currency exchange rates'; Item 7A 'Foreign Exchange Risk' \u2014 'We have not hedged our foreign currency since the exposure has not been material to our historical operating results.' The exposure is transactional only (GBP- and EUR-denominated cash, payables and accruals from the UK operations), and Note 2 records foreign currency transaction gains and losses as not material for all periods presented \u2014 transaction results, not derivative positions. Sweep: 'swap' 0, 'cross-currency' 0; every 'forward' hit is 'forward-looking statements' or tax carryforward prose. No dedesignation event stated.",
+    "location": "Item 1A Risk Factors (p. 29), Item 7A (p. 66), Note 2 'Foreign Currency Transactions' (p. F-12)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or other interest rate derivative appears anywhere (sweep: 'swap' 0, 'interest rate swap' 0, 'notional' 0, 'cross-currency' 0). The Company had no debt outstanding at December 31, 2018 or 2017 (Note 8: the term loan was repaid in full in December 2017 and the Endo working capital advance was extinguished in September 2017 \u2014 both prior-year closures). Item 7A 'Interest Rate Risk' addresses only the available-for-sale investment portfolio (money market funds, certificates of deposit, U.S. government and agency securities, corporate debt securities, commercial paper), which are investments, not derivative positions. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Interest Rate Risk' (p. 66) and Note 8 'Debt' (pp. F-21 to F-22)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1375151_2018 (draw 5 tranche 2, draws 3-4 supply), claimed via reg.py claim for lane07 before the read; PACKET.md guard: the part-shell block fired on the primary and was overridden at issuance on content verification (ITEM 7A and ITEM 8 markers and statements substance present on the tag-stripped text) \u2014 issued over the block, NOT guard-clean; the document as read is the entire Form 10-K (Items 1-15, financial statements and Notes 1-14, exhibit index, signatures; Part III Items 10-14 proxy-incorporated), so coverage is priced whole with the guard override recorded here",
+  "supersede": true
+ }
+]

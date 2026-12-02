@@ -60,6 +60,7 @@ CSV_PATH = os.path.join(REPO, "register", "knowns.csv")
 RESIDUE_PATH = os.path.join(REPO, "queue", "seen-pass1", "residue.jsonl")
 CLASSES = ["ir", "fx", "cp", "cr", "eq"]
 STATES = {"ACTIVE_YE", "INACTIVE", "EXITED_YE", "UNRESOLVED"}
+DECIDED = {"ACTIVE_YE", "INACTIVE", "EXITED_YE"}
 COLUMNS = ["cik", "fiscal_year", "risk_class", "state", "dedesignated", "accession",
            "document", "evidence_document", "location_in_filing", "panel_reading",
            "tree_reading", "resolving_lane", "resolver", "resolution_date",
