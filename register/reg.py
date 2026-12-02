@@ -257,18 +257,26 @@ def packet_cover_year(cik, fy):
     # for the year ended December 31, 2017...") sits at the head —
     # a first-match read of the loose patterns convicts the
     # comparative mention (the 773141_2019 specimen, cured here).
+    def desig(month, year):
+        # A fiscal year ending in January designates the prior
+        # calendar year (the 52/53-week and January-FYE convention
+        # the EDGAR index class and the filers' own naming use:
+        # the year ended January 1, 2011 is "fiscal 2010" in the
+        # filing's own text — the 769520 specimen).
+        return int(year) - 1 if month == "January" else int(year)
+
     for text in texts:
-        m = re.search(r"For the fiscal year ended\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})", text)
+        m = re.search(r"For the fiscal year ended\s+([A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})", text)
         if m:
-            return int(m.group(1))
+            return desig(m.group(1), m.group(2))
     for text in texts:
         head = text[:6000]
-        for pat in (r"fiscal year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
-                    r"year ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
-                    r"period ended:?\s+(?:[A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})"):
+        for pat in (r"fiscal year ended:?\s+([A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
+                    r"year ended:?\s+([A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})",
+                    r"period ended:?\s+([A-Z][a-z]+)\s+\d{1,2},\s+(\d{4})"):
             m = re.search(pat, head)
             if m:
-                return int(m.group(1))
+                return desig(m.group(1), m.group(2))
     return None
 
 
