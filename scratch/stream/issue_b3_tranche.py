@@ -76,7 +76,7 @@ for key, t in sorted(targets.items()):
     face += [f'- {s}' for s in staged]
     face += ['', f'guard: {g}', '',
              'READ INSTRUCTION: read the whole staged set blind and deposit the five-class verdict at',
-             f'queue/seen-pass1/deposits/{key}-<lane>.json in the standing deposit form (supersede: true).']
+             f'queue/seen-pass1/deposits/{key}-<lane>.json in the standing deposit form.']
     if g.get('blocks'):
         blocked.append((key, g['blocks']))
     open(os.path.join(pdir, 'PACKET.md'), 'w').write('\n'.join(face) + '\n')
