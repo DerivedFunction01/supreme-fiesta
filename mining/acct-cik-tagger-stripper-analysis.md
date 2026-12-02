@@ -379,3 +379,78 @@ EFTS-expressible untested surface, all at population/
 context grade. The remaining items are closed by this
 analysis: untested because post-harvest, with their priced
 counterparts or correct homes cited — not open gaps.
+
+## 4. Addendum — the detector lens (owner sharpening, 2026-12-02)
+
+The inventory above grades by EFTS-expressibility. The
+owner's widening: also grade by whether the apparatus is a
+**standing detector the programme has been reinventing from
+the outside** — pricing its effects specimen-by-specimen
+while the detector itself sat in the defs source. The
+method stated with the ruling: read the defs source for its
+standing detectors before mining for their effects. The
+definitional family is the named quarry of the current
+pricing commission; the other four EFTS-expressible items
+(§3 items 3, 12, 13, 15) queue behind it.
+
+**Type specimens (named by the owner):**
+
+- **DEFINITION_INDICATORS (refer.py)** — a definitional-
+  sentence detector with typed subjects and safety grades.
+  Glossary prose has been priced filing-by-filing as
+  false-friend specimens on the panels while this detector
+  stood in the source. Now under pricing commission
+  (mining/definitional-frame-pricing-spec.md).
+- **build_may_month_regex (old active_use_filter)** — a
+  may/month disambiguator. The modal-window pass measured
+  the contamination it cures (yr0000 concentration at
+  offset +2) from the outside; the detector stood in the
+  source the whole time. Post-harvest in form (no EFTS
+  expression), detector in kind.
+
+**Further standing detectors found by this inventory,
+whose effects the programme prices specimen-by-specimen:**
+
+- **scan_sentence_for_evidence + the EvidenceReason tiers
+  (prefilter_evidence.py)** — a tiered sentence-evidence
+  classifier. The programme's stage decision types
+  (present_use / historical_only / potential_only / non_use
+  / false_friend, MODELS.md) are an outside reinvention of
+  this classifier's output space, rebuilt from panels.
+- **The density scorers — is_hypothetical_noise (hypo.py),
+  is_regulatory_noise (regul.py), is_contractual_noise
+  (contract.py)** — standing boilerplate/hypothetical
+  detectors. Their effects are priced specimen-by-specimen
+  in the boil families and the potential-only reads.
+- **is_standard_debt + validate_sophisticated_buffer
+  (prefilter_database.py)** — a standing context-gate
+  detector for convertibles/warrants. Its questions were
+  priced as rules from specimens (R-B2, R-B7, R-D6); the
+  detector's own gated form was never read as a detector.
+- **is_bank_list_noise (ir_regex.py)** — a standing
+  bank-list prose detector; bank-persona surface is priced
+  specimen-wise under checklist item 4.
+- **is_pnl (prefiltered_lib.py)** — a PnL-context detector;
+  its surface is priced in part as false-friend specimens.
+- **PRIOR_INDICATOR / VAGUE_TIMING (verb_regex.py)** — 
+  temporal detectors; the decision they feed is priced
+  (R-D2) from reads, the detectors untested as forms.
+- **is_routine (verb machinery)** — a programme-language
+  detector; R-B5 prices the decision from reads.
+- **is_immaterial (verb_regex build_immaterial_regexes)** —
+  an immateriality detector standing untested as a form
+  (§3 item 8); the clearest next instance of the pattern
+  after the definitional frame.
+- **EXCLUDE_REGEX_ACCOUNTING_STD + the standards salvage
+  (acct_std.py / prefilter_database.py)** — a standards-
+  boilerplate detector whose positive side is §3 item 3.
+
+**Contrast cases — detectors the programme did find and
+price directly, named so the pattern is not overstated:**
+quantitative zero (found, probed, verdict negative —
+R-B3 v2); find_hedging_context (its mechanism is the
+anchored leaf itself, adopted under the convergence rule);
+NPNS (R-B9); the GLUE_MAP class-context apparatus (R-B12's
+recorded inheritance). The reinvention pattern is real but
+not universal; where a detector was read as a detector, it
+priced quickly.
