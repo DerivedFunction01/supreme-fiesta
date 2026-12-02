@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001193125-13-397605",
+  "cik": "357020",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'collar' or 'NPNS'/'normal purchase' in the entire document (stem sweep). Raw-materials and component discussion (Item 1 Manufacturing and Supply; inventory notes) is physical procurement prose only \u2014 sole-source components, purchase orders, non-cancelable inventory commitments of $14.8M (Note 9) \u2014 with no commodity contract, futures position, or NPNS election stated anywhere. Note 2's Derivatives policy is confined to foreign currency. No filer-as-party commodity stance exists (R-B11).",
+    "location": "Whole document read plus stem sweep (commodity 0, futures 0)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0; the single 'total return' hit is the Item 5 shareholder-return performance graph, an index sense). Credit text is concentration-of-credit-risk prose (Note 2: cash equivalents, marketable securities, trade receivables) and letters of credit the Company OBTAINS from customers on foreign sales \u2014 the firm is beneficiary, not protection seller. The guarantees/indemnification risk factor and Note 9 indemnities are product-performance and IP indemnification obligations, not credit-contingent derivative payouts under R-B15; the $15.0M Verigy merger termination fee (FY2011) is a contract fee, not a derivative. No dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; nearest text Note 2 'Concentration of Credit and Supplier Risk' and Note 9 indemnification paragraphs",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, own-share forward, purchased option, ASR, or held warrant appears anywhere on a whole read (sweep: swap 0, notional 0; every 'warrant' hit is the product-warranty sense or the Item 5 equity-compensation-plan table caption 'options, warrants and rights' \u2014 the plans issue options and RSUs only). Open-market repurchases under the $25M programme (3,294,666 shares repurchased since September 15, 2011; none in the quarter ended July 31, 2013) are spot purchases, not entered own-share contracts (R-B10 programme limb). Employee/director stock options (950,554 outstanding), RSUs (1,968,690) and the ESPP are compensation-plan grants, not eq positions. Issuer-side content is recorded in the eq.issuer payload: the 3.5% Convertible Senior Subordinated Notes due May 2011 \u2014 $33.1M repurchased in FY2010 as a debt extinguishment, the remainder repaid at maturity on May 15, 2011; Note 4 states no 2011 Notes outstanding at July 31, 2013 or 2012. The notes are a matured prior-period issuer instrument; no conversion feature was bifurcated, and under the R-B7 carve-out an own-issued convertible's embedded conversion feature stays eq.issuer in any case. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "3.5% Convertible Senior Subordinated Notes due May 2011 (Note 4): issued convertible notes; $33.1M repurchased in FY2010 at a discount (extinguishment, $0.9M gain), remaining principal repaid at maturity May 15, 2011 with a 7.5% maturity premium; none outstanding at July 31, 2012 or July 31, 2013. Historical issuer instrument only \u2014 no FY2013 position or event."
+    },
+    "location": "Note 4 'Long Term Debt' (convertible notes); Item 5 and MD&A 'Stock Repurchases' (open-market programme); Notes 6-7 (compensation plans)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign currency contract outstanding at the July 31, 2013 anchor and no FX contract entered, held, or settled in the read year. Note 2 'Derivatives' states the filing's entire FX derivative history: during the twelve months ended July 31, 2011 the Company entered into one foreign currency forward contract to minimize exchange-rate effects on foreign-currency net monetary assets; it did not qualify for hedge accounting under ASC 815, and $0.2M of expense was recorded in FY2011. 'During the fiscal year ended July 31, 2012, the Company settled its foreign currency forward contract. Therefore, there are no foreign currency contracts outstanding as of July 31, 2013.' The settlement is an FY2012 event, so the row is INACTIVE, not EXITED_YE: EXITED_YE requires in-year (FY2013) use with none held at year-end, and no FY2013 FX activity is stated anywhere (counter-reading named and not taken). Item 7A's Foreign Currency Exchange Risk section is exposure-only (revenues substantially USD-invoiced; hypothetical 10% sensitivity immaterial), and the Item 1A sentence 'From time to time we may enter into foreign currency hedging arrangements' is permission language under R-B8. The forward was never designated, so no dedesignation event is possible (R-B6); flag false.",
+    "location": "Note 2 'Derivatives' (Summary of Significant Accounting Policies); Item 7A 'Foreign Currency Exchange Risk'; Item 1A international-sales risk factor",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, corroborated by an express anchor statement: Item 7A 'Interest Rate Risk' \u2014 'As of the date of this filing we have no amounts outstanding under any credit facility or debt obligation or any interest rate risk sensitive instruments.' The balance sheet carries no debt at July 31, 2013 or July 31, 2012 (Selected Financial Data: total debt \u2014 for both years; the last debt, the convertible notes, was repaid in FY2011). Sweep: swap 0, notional 0, collar 0. Interest expense in FY2013 is accretion on the facility restructuring liability, not a swap or borrowing cost. No CCIRS or currency swap is named anywhere, so no R-B1 question arises. Nothing was ever designated, so no dedesignation event is possible; flag false.",
+    "location": "Item 7A 'Interest Rate Risk'; Consolidated Balance Sheets (no debt line); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2013",
+  "reader": "lane07",
+  "source": "seen-pass1 Batch-3 supply (b3-t01), claimed via reg.py claim for lane 07 before the read. Packet guard blocks=[] alarms=[]; the document as read matches the guard \u2014 the primary carries Items 1-15 and the financial statements entire, no EX-13 is designated in the Item 15 exhibit index, and Part III is proxy-incorporated (known-empty category). No re-key: the cover designates the fiscal year ended July 31, 2013 = packet key year 2013.",
+  "supersede": true
+ }
+]
