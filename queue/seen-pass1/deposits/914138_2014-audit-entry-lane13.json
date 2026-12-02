@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000914138-15-000005",
+  "cik": "914138",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative of any form. The only 'futures'/'commodit-' hits are the CFTC frame \u2014 the Volcker Rule description in Item 1 (regulatory text naming the Commodity Futures Trading Commission and the prohibition on proprietary trading of commodity futures) and Item 7A's generic market-risk definition sentence \u2014 never the filer as a party to an instrument (R-B11). Loans secured by farmland are credit exposures, not commodity positions. No NPNS election (R-B9 not engaged).",
+    "location": "Whole document (Item 1 Supervision and Regulation \u2014 Volcker Rule text; Item 7A)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative and no credit-contingent payout instrument (sweep: 'credit default' 0, 'credit deriv' 0); R-B15 not engaged. Standby letters of credit ($3,617K at the anchor, Note 15) and commitments to extend credit ($143,012K) are ordinary-course guarantee/commitment instruments the filing carries as off-balance-sheet credit risk, not ASC 815 derivative positions, and ground no class state.",
+    "location": "Note 15 'Financial Instruments With Off-Balance Sheet Risk and Credit Risk'; whole document",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the document set (sweep: 'equity swap' 0, 'convertib' 0). Issuer side recorded under eq.issuer: the TARP Capital Purchase Program warrant issued January 30, 2009 (Note 23) \u2014 originally over 208,202 shares at $15.85, reduced to 104,101 shares after the 2009 public offering; sold by the U.S. Treasury at public auction in 2011 and unexercised at December 31, 2014. The filing carries no warrant liability and gives the warrant dilutive-share treatment only (Note 13) \u2014 an equity-classified issued warrant, which stays under eq.issuer per R-B2 v2/v3 and does not price the row. Stock options and restricted stock under the 2006 Equity Compensation Plan (Note 8) are compensation-plan content, not positions. The share repurchase plan (Item 5) is authorization language with no entered own-share forward or ASR (R-B5/R-B8).",
+    "features": {
+     "eq.issuer": "TARP CPP warrant issued 2009-01-30 over 104,101 common shares at $15.85 (after the 2009 offering reduction from 208,202), sold by Treasury at auction in 2011, unexercised at the 2014 anchor; equity-classified on the filing's face (no warrant liability carried), recorded issuer-side per R-B2."
+    },
+    "location": "Note 23 'Capital Purchase Program and Stock Warrant'; Note 13 (EPS warrant line); Note 8 (compensation plan)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract of any form \u2014 sweep 'cross-curren' 0, 'currency swap' 0; the single 'foreign currency' hit is Item 7A's generic market-risk definition sentence. The Company is a Virginia community bank with no foreign operations or foreign-currency-denominated exposure stated; Note 24's derivative categories are interest rate instruments only. No CCIRS exists, so R-B1 never engages.",
+    "location": "Whole document (Item 7A market-risk definition; Note 24 names interest rate instruments only)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2014 anchor (Note 24): two pay-fixed/receive-floating swaps designated as cash flow hedges \u2014 the 2010 swap, notional $5,155K, pay 2.59%, liability $213K, remaining life 5.8 years, hedging the trust-preferred securities' cash flows (Note 19), and the 2013 swap, notional $10,000K, pay 1.43%, liability $74K, life 4.0 years, hedging FHLB borrowings \u2014 plus undesignated two-way client loan swaps outstanding at the anchor (four positions, total notional $11,498K, assets $50K / liabilities $50K) per Note 24's own table, corroborated by Note 16's fair-value tables (interest rate swap assets $50K, liabilities $337K at the anchor). The AOCI cash-flow-hedge balance of $(185)K at the anchor is live-hedge AOCI corroborating present use (R-D2 v2). The $6,000 of hedge ineffectiveness recognized in 2014 is not a dedesignation; no dedesignation or discontinuation language appears anywhere \u2014 flag false. Judgment call: Note 24's sentence 'The Company had no undesignated interest rate swaps at December 31, 2014 and December 31, 2013' contradicts the positions tables printed directly below it for both years; the anchor-dated tables control. The Southern Trust Mortgage mortgage-banking positions (interest rate lock commitments and MBS forward sales contracts, designated fair value hedges at December 31, 2013) ceased May 15, 2014 on the sale of the Company's majority interest \u2014 a disposal of the subsidiary, not a dedesignation event, and the class stands ACTIVE on the designated swaps regardless.",
+    "location": "Note 24 'Derivatives' (cash flow hedge and two-way client swap tables at December 31, 2014); Note 16 fair value tables; Note 1 'Derivative Financial Instruments'; Note 25 (AOCI)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2014",
+  "reader": "lane07",
+  "source": "stale-census tranche-2 completion read (packet issued at lane 13, capture run derivative-capture-stalet2-20261201T225924Z, sha-verified), claimed via reg.py claim for lane 07 before the read. PACKET.md guard clean (blocks=[], alarms=[]); no discrepancy. Cover designation FY ended December 31, 2014 matches the packet key \u2014 no re-key. Primary-only document set: Item 15 designates no EX-13 (financial statements sit inside the primary); Part III is incorporated by reference to the proxy (CORE known-empty set).",
+  "supersede": true
+ }
+]

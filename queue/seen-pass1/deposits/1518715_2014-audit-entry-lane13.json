@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001518715-15-000075",
+  "cik": 1518715,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Same Item 7A express statement of no commodity price risk. No commodity position in the whole read; sweep commodity hits are the Volcker proprietary-trading regulatory frame and the Item 7A frame sentence only. Forward sale commitments and MBS purchase commitments are mortgage-pipeline interest-rate instruments, not commodity positions; no NPNS question arises.",
+    "location": "Item 7A; Note 11",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap, total return swap, or other credit-contingent payout derivative in the whole read (sweep: 'credit default' zero hits; the single 'total return' hit is the Item 5 stock-performance graph). Note 13's Fannie Mae DUS loss-sharing arrangement (lender responsible for first 5% of losses, maximum 20% of original principal; $752.6M UPB sold; $2.3M reserve) and the mortgage repurchase/indemnification obligations are guarantee and recourse obligations recorded under guarantee accounting, not credit derivative positions; Note 11's derivatives tables list interest-rate instruments only.",
+    "location": "Note 13; Note 11",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased equity option, or held warrant in the whole read; sweep warrant hits are loan-sale representations and warranties and the Item 5 equity compensation plan table ('options, warrants and rights' under equity compensation plans - compensation content). Share-based compensation awards (Note 16: nonqualified options, restricted shares, PSUs) are compensation content, not positions. The trust preferred securities and junior subordinated debentures are expressly non-voting and do not have the right to convert to shares - no issuer conversion feature, so no eq.issuer content arises.",
+    "location": "Note 16; Item 5; Note 11",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Item 7A states expressly: 'Due to the nature of our operations, we are not subject to foreign currency exchange or commodity price risk.' No FX contract appears in the Note 11 derivatives tables or anywhere in the whole read; sweep foreign-currency hits are OFAC/regulatory prose, the Item 7A market-risk frame sentence, and Note 11's 'no derivatives designated as a ... foreign currency hedge instrument' sentence only.",
+    "location": "Item 7A; Note 11",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": true,
+    "evidence": "Note 11 derivatives table at Dec 31, 2014: interest rate swaps $610,150K notional (fair value asset $11,689K / liability $972K), interest rate lock commitments $392,687K (net asset $11,933K), forward sale commitments $934,986K, interest rate swaptions $15,000K notional at the anchor; all non-designated economic hedges of single family MSRs, IRLCs and loans held for sale at year-end, MSR-hedge derivatives producing a $39,727K net gain in 2014. Designated fair value hedges (interest rate swaps converting commercial business loans from fixed to floating) were live during 2014 ($86K ineffectiveness recognized in 2014) and were de-designated in-year: Note 11 states 'During the year ended December 31, 2014, certain fair value hedges were de-designated; therefore, fair value hedge accounting treatment was discontinued,' with the hedged loans' basis adjustments amortizing over their remaining contractual life; Item 9A records termination of the swaps in Q4 2014 and termination of all fair value hedge accounting relationships with the hedged loans still outstanding - an in-year dedesignation event, flag TRUE. Note 11's permitted-instrument menu (futures, floors, forward rate agreements, Treasury options) carries no anchor positions beyond the table and adds no class. No cross-currency swap anywhere.",
+    "location": "Note 11; Item 7A; Item 9A; Note 17",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2014,
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/1518715_2014 (PACKET.md + primary.bin, Form 10-K for FY ended Dec 31, 2014, filed Mar 24, 2015); part-shell guard block overridden at lane 13 on content verification (Item 7/7A/8 and financial statements surfaces verified present in tag-stripped text) - coverage priced whole on the document as read; exhibit index (Item 15) designates no EX-13 (exhibits 21, 23.1, 23.2, 31.1, 31.2, 32, 101) and the financial statements sit inside the primary; Part III incorporated by reference to the 2015 proxy statement (known-empty set); designation year FY2014 = packet key, no re-key",
+  "supersede": true
+ }
+]

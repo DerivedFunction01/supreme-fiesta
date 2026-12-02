@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001564590-21-011252",
+  "cik": "95552",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Financial commodity forwards outstanding at the December 31, 2020 anchor, designated as hedging instruments (Note 4 notional/fair-value table): aluminum forward contracts notional $4,068K, fair value $262K asset; natural gas forward contracts notional $5,523K, fair value $948K. The firm is a party to these contracts (R-B11 stance: its own designated hedge book, carried at fair value on the balance sheet). Separately, Note 1 states the physical commodity purchase contracts (aluminum, natural gas and other raw materials) qualify for the normal purchase normal sale exemption - those are non-usage under R-B9 and do not ground the row; the financial forwards ground it. No dedesignation event stated.",
+    "location": "Note 4 'Derivative Financial Instruments' (pp. 45-46); Note 1 'Derivative Financial Instruments and Hedging Activities' (p. 40, NPNS statement)",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout anywhere (sweep: 'credit default' 0, 'credit deriv' 0, 'total return' 0). Note 4's derivative inventory is confined to foreign exchange forwards, aluminum and natural gas forwards, and interest rate swaps. Every 'credit' hit is a credit-facility, credit-rating, receivables-allowance or counterparty sense - no credit-contingent trigger, so R-B15 is not engaged.",
+    "location": "Whole document read plus stem sweep; Note 4 derivative inventory (pp. 45-46)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option or held warrant anywhere on a whole read: Note 4's derivative inventory carries no equity contracts, and every 'warrant' sweep hit is the verb sense or product-warranty prose. Issuer side (eq.issuer): in 2017 the firm issued 150,000 shares of Series A/B Perpetual Convertible Preferred Stock for $150.0M (Note 11); the conversion option (into 5.3M common shares at a $28.162 conversion price) and the redemption option exercisable upon a 'redemption event' embedded in that own-issued preferred stock are bifurcated and accounted for separately as a derivative liability ($10.9M assigned at issuance; a $1.6M fair-value increase was expensed in 2020). An embedded feature in the firm's own issued instrument stays under eq.issuer per the R-B7 carve-out / R-B2 and grounds no eq state. Employee stock options, RSUs and PSUs (Note 18) are compensation-plan content. No dedesignation event stated.",
+    "location": "Note 11 'Redeemable Preferred Stock' (p. 54); MD&A other-income discussion (p. 22); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign exchange forward contracts outstanding at the December 31, 2020 anchor (Note 4): designated as hedging instruments - notional $421,253K, fair value $1,669K (balance sheet: $1,218K other current assets + $6,531K other non-current assets; $3,435K accrued liabilities + $2,645K other non-current liabilities); not designated as hedging instruments - notional $71,217K, fair value $1,045K. Subsidiaries whose functional currency is the U.S. dollar or the Euro hedge forecasted Mexican Peso and Polish Zloty costs, for up to 48 months. No dedesignation event stated; the designated book remains designated at the anchor with a live derivative AOCI balance.",
+    "location": "Note 4 'Derivative Financial Instruments' (pp. 45-46); Item 1 'Foreign Operations' and Item 1A currency-risk factor hedging text",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap contracts designated as hedging instruments outstanding at the December 31, 2020 anchor: Note 4 notional/fair-value table - notional $200,000K, fair value $(8,965)K liability at December 31, 2020 ($4,771K accrued liabilities + $4,194K other non-current liabilities). Item 1A states the swaps exchange floating for fixed rate interest payments on the Term Loan Facility borrowings, '$50 million maturing September 30, 2022, and $150 million December 31, 2022' - stated maturities after the anchor with no termination, settlement or expiry stated. Plain USD LIBOR swaps; no cross-currency swap appears anywhere (sweep: 'cross-currency' 0), so no R-B1 double-grounding question arises. No dedesignation event stated; the swaps remain designated at the anchor and Note 1 confirms 'interest rate swaps with a notional value of $200.0 million as of December 31, 2020'.",
+    "location": "Note 4 'Derivative Financial Instruments' (p. 46); Item 1A interest-rate risk factor (p. 10); Note 1 ASU 2020-04 paragraph (p. 43)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "stale-census tranche-2 completion read (lane 13 commission), claimed via reg.py claim for lane 07 before the read. Packet is primary only (sup-10k_20201231.htm); Item 15 designates no EX-13 and the financial statements sit inside the primary. PACKET.md guard: part-shell block fired and was OVERRIDDEN at lane 13 on content verification - the read confirms Part II entire in the primary as read (Item 7 MD&A, Item 7A present as the smaller-reporting-company not-required shell, Item 8 financial statements and Notes 1-21, Schedule II), so coverage is priced whole on the document as read; the packet is not guard-clean. Cover designation is the fiscal year ended December 31, 2020, matching the packet key - no re-key.",
+  "supersede": true
+ }
+]
