@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001623613-17-000007",
+  "cik": "1623613",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (stem sweep: commodity 0, futures 0). Note 7 'Financial Instruments and Risk Management' opens by enumerating the risks managed using derivative instruments as foreign currency risk, interest rate risk and equity risk only. The clean energy investments (Note 5) are equity-method interests in LLCs owning refined coal plants held for Section 45 tax credits \u2014 equity interests, not commodity contracts or futures positions of the firm. No commodity contract, NPNS election, or physical-delivery derivative appears anywhere.",
+    "location": "Whole document read (Items 1-15, Notes 1-18) plus stem sweep; Note 7 enumeration of derivative-managed risks",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, total return swap, or credit-contingent payout contract appears anywhere (stem sweep: 'credit default' 0, 'total return' only in the Item 5 performance-graph sense). Note 7's counterparty creditworthiness prose and the master agreements' credit-risk-related contingent termination features are features of the ir/fx contracts, not a credit-derivative position of the firm. Acquisition contingent consideration (Note 7, $564.6M Level 3) is milestone/profit-share earn-out consideration, not a payout contingent on an underlying credit risk, so R-B15 does not engage.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 7 counterparty/master-agreement paragraph",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held or entered own-share or third-party equity derivative position at the anchor. All own-share content is issuer-side (eq.issuer): (1) the warrants issued with the 2008 Cash Convertible Notes \u2014 approximately 43.2 million warrants, equity-classified under ASC 815-40 and recorded in shareholders' equity \u2014 expired and settled on April 15, 2016 by issuance of approximately 17.0 million ordinary shares; issued warrants are eq.issuer under R-B2 v4 and their in-year settlement does not price an exit of a held position. (2) The Cash Convertible Notes' bifurcated cash conversion feature stays eq.issuer under the R-B7 carve-out; the notes matured and were fully redeemed September 15, 2015, and the purchased convertible note hedge settled with them in 2015 \u2014 both prior-year and issuer-side in any event. (3) The call option the Company granted Stichting Preferred Shares Mylan over its own preferred shares (April 2015; exercised July 2015; preferred shares redeemed March 17, 2016) is a written own-share option, issuer-side. (4) The $1 billion Share Repurchase Program (announced November 16, 2015) had zero repurchases in 2016 and a programme alone is not an entered contract under R-B10. Employee stock options, SARs and PSUs (Note 11) are compensation awards, not eq positions. No held warrants on third-party shares appear anywhere.",
+    "features": {
+     "eq.issuer": "Issued warrants on own ordinary shares (43.2M, equity-classified, ASC 815-40) settled April 15, 2016 by issuance of ~17.0M shares; own-issued Cash Convertible Notes' bifurcated cash conversion feature (notes redeemed Sept 15, 2015) and purchased convertible note hedge settled with them; written call option on own preferred shares granted to Stichting Preferred Shares Mylan (redeemed Mar 17, 2016); $1B share repurchase programme with no 2016 repurchases."
+    },
+    "location": "Note 7 'Equity Risk Management'; Note 2 EPS passage (warrant settlement April 15, 2016); Note 3 'Other Transactions' (Foundation call option); Consolidated Statements of Equity ('Shares issued for warrant settlement')",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": true,
+    "evidence": "FX forward contracts outstanding at the December 31, 2016 anchor on two bases: designated cash flow hedges of forecasted foreign-currency sales (asset fair value $21.9M at the anchor; $44.3M of losses reclassified from AOCE into net sales in 2016) and non-designated forwards (asset $14.0M, liability $15.3M at the anchor), so fx is ACTIVE_YE. In-year exited component: non-designated foreign exchange forward and option contracts, total notional kr 45.2 billion, entered in 2016 to economically hedge the SEK cash portion of the Meda Offer price and settled in 2016 ($128.6M loss in other expense, net; $128.6M settlement cash in investing activities); these were expressly non-designated, so they set no flag. Flag TRUE on the net investment hedge: following the Meda acquisition the Company designated Euro borrowings (notional EUR 288M) as a hedge of its investment in Euro-functional subsidiaries; in Q4 2016 it repaid the borrowings 'and as such, the hedging designation was terminated' \u2014 a designated hedging relationship discontinued in-year by termination of the designated instrument while the hedged net investments remain held, which sets the flag under the per-row rule. Counter-reading named: the designated instrument is non-derivative debt rather than an fx derivative contract, and the designation ended by repayment of that instrument rather than by a dedesignation election; priced TRUE because the rule sets the flag on discontinuation of a designated relationship whatever removes the designation. The Euro Notes were designated as net investment hedges only in Q1 2017, after the anchor.",
+    "location": "Note 7 'Foreign Currency Risk Management' and derivative fair-value/effect tables (pp. 116-120); Item 7A 'Foreign Currency Exchange Risk'; Note 3 Meda passage",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": true,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2016 anchor: fair value hedges of the 3.125% Senior Notes due 2023, $750M notional (entered December 2013; variable rate 1.30% at December 31, 2016), designated swap asset $26.2M at the anchor, so ir is ACTIVE_YE. Flag TRUE on the Meda swaps: following the Meda acquisition the Company designated EUR 750M notional of interest rate swaps as cash flow hedges (maturity June 2017); in Q4 2016 it repaid the related debt instrument and terminated these swaps \u2014 a previously designated relationship discontinued in-year by early termination, which fits none of the no-flag forms (not expiry at stated maturity, not termination-and-replacement, not termination at the hedged event). The separate forward-starting swaps (entered September 2015, $500M effective June 2016 plus $500M effective November 2016) were terminated in Q2 2016 upon issuance of the hedged 3.950% Senior Notes due 2026 \u2014 termination at the hedged event itself, the scheduled completion, with the $64.9M loss deferred in AOCE and amortized over the notes' life \u2014 and set no flag. Counter-reading named: the Meda swap termination accompanied extinguishment of the hedged debt, so the hedged cash flows ceased with it; priced TRUE because the flag rule sets the flag on an in-year discontinuation of a designated relationship whatever removes the designation, the only termination carve-outs being replacement, expiry at maturity, and the pre-issuance/issuance form. The 2015 swap terminations ($71.2M loss) price on the FY2015 row, not this one.",
+    "location": "Note 7 'Interest Rate Risk Management', 'Cash Flow Hedging Relationships' and 'Fair Value Hedging Relationships' (pp. 116-117) and derivative fair-value tables (p. 118); Item 7A 'Interest Rate and Long-Term Debt Risk'",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2016",
+  "reader": "lane07",
+  "source": "Packet queue/seen-pass1/packets/1623613_2016/ holds primary.bin only: Mylan N.V. Form 10-K for the fiscal year ended December 31, 2016 (accession 0001623613-17-000007), read whole. Guard blocks=[] alarms=[] per PACKET.md and confirmed on the read: the document is complete in the primary (Items 1-15, financial statements and Notes 1-18, Schedule II); Part III is incorporated by amendment under General Instruction G(3), the known-empty class. Designation year 2016 equals the packet key year; no re-key.",
+  "supersede": true
+ }
+]
