@@ -154,19 +154,34 @@ trigger; there is no corpus re-run.
   annual filing itself, not any accession) and the pass re-sizes
   from the tightened intersection, its count re-computed
   mechanically at lane 02 before any further spend.
-- **UNKNOWN is a state, at both grains.** Span grain: a triggered
-  span whose generic language cannot be resolved on its own text
-  (modal-vs-present undecidable in-span, anchor form ambiguous)
-  returns UNKNOWN — never forced to INACTIVE, since absence of
-  resolution is not absence of use. Filing grain: if every
+- **UNKNOWN is a routing state, narrowly caused — boilerplate is a
+  decision, never an UNKNOWN.** The class's decided states are the
+  trio entire (ACTIVE_YE / INACTIVE / EXITED_YE); UNKNOWN is not a
+  fourth verdict and carries no decided count at any point in its
+  life. The generic question's state block carries the false_friend
+  rule in effect: policy and mechanics language, hedge-accounting
+  and valuation prose, generic capability statements, and modal
+  programme language (checklist item 1's family) are DECIDED —
+  false_friend on the span, INACTIVE-side at the filing — exactly
+  as RULES.md items 3–4 draw the line for the class questions. A
+  span that is boilerplate does not park in UNKNOWN; it is decided
+  and leaves the queue. UNKNOWN is reserved for a span carrying
+  present-use-anchored generic language whose resolution genuinely
+  fails in-span, with the cause named per row: the anchor form
+  ambiguous between two readings; the span truncated at its
+  evidence boundary; self-reference unattributable, so the subject
+  cannot be fixed. A row without a named cause is not UNKNOWN — it
+  returns to the model form as a defect. Filing grain: if every
   triggered span returns UNKNOWN, the filing's generic state is
-  UNKNOWN, not INACTIVE. UNKNOWN rows route to the blind-read
-  conflict queue in the standing form and are excluded from the
-  class's decided counts (evidence-carried, per §3's row-carriage
-  rule) until a read resolves them. The calibration draw prices
-  the UNKNOWN rate as one of its outputs; an UNKNOWN rate above
-  the panel's priced bound is a form defect, cured in the state
-  block, not absorbed.
+  UNKNOWN, not INACTIVE. UNKNOWN rows resolve only by the
+  blind-read conflict queue (a read decides them), never by model
+  re-ask; a row still UNKNOWN after its read stands as a named
+  specimen in the register, not as silent stock. The calibration
+  draw prices the carry: it reports UNKNOWN's composition — count,
+  named causes, and the boilerplate share — where boilerplate
+  found inside UNKNOWN is a form defect counted separately from
+  the UNKNOWN rate's priced bound, cured in the state block and
+  re-priced, not absorbed into the rate.
 - **Blinding — the model never sees the class results.** The
   generic question's context carries the span and the generic
   state block only: not the filing's class decisions, and not the
