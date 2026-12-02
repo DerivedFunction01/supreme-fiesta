@@ -1,10 +1,10 @@
-# Packet 814577 FY2000 — Batch-3 supply (b3-t08full)
+# Packet 814577 FY2000 — COMPLETED SET (annual capture, fy2000 programme)
 
-Accession 0000950149-01-500708. Captured by the Batch-3 capture run (b3-t08full, form complete-submission-v1);
-store at store/captures/b3-t08full/cap-814577_500708/ (lane 02).
+Accession 0000950149-01-500392. The standing packet held an interim or partial document only; the key stands UNRESOLVED x5 as completion stock (catch-up 486 convention). The annual capture (fy2000batch / fy2000pair runs, collected from the venue results tree at lane 13) is now issued as the completed set; its cover designates the fiscal year ended December 31, 2000.
 
-- primary.bin — complete submission 0000950149-01-500708.txt, 39341 B, sha256 2855f1efa30dcf9728c34ce933b42ad5c6d5aeb38684aaf6ba835e73f5a4bbe7
+- primary.bin — f71209e10-k405.txt, 230691 B, sha256 0eceee74d8d1cf0a427de1dc440a2baeb54985cfc8b1469be95eaf968beea9b0
 Sha verified against the capture's index-manifest.json at issuance.
+Superseded packet documents removed: primary.bin 39341 B sha 2855f1efa30d....
 Guard: blocks=[] alarms=[].
 
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+COMPLETION READ: lane 14 takes this key via reg.py audit-claim and deposits a superseding whole read (supersede true) on this completed set. The interim read's findings stand on the shell deposit as context only.

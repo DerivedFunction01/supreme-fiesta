@@ -1,10 +1,10 @@
-# Packet 275866 FY2000 — Batch-3 supply (b3-t07full)
+# Packet 275866 FY2000 — annual capture issued (fy2000 programme)
 
-Accession 0001095811-01-502057. Captured by the Batch-3 capture run (b3-t07full, form complete-submission-v1);
-store at store/captures/b3-t07full/cap-275866_502057/ (lane 02).
+Accession 0001095811-00-003651. The annual capture (fy2000batch run, collected from the venue results tree at lane 13) is issued as this packet; its cover designates the fiscal year ended June 30, 2000. The key carries no register rows (its FY2001 key stands UNRESOLVED as separate completion stock; this FY2000 annual is this key's own document).
 
-- primary.bin — complete submission 0001095811-01-502057.txt, 37904 B, sha256 3edcf613c0420369ab519b4c20563c6d77720154dc88276c607ba3e7651f4a4a
+- primary.bin — a65888e10-k405.txt, 140300 B, sha256 6a90d78e4fb332f43041a555e9385569c9f5fc85b9d64a42944af9efb98befec
 Sha verified against the capture's index-manifest.json at issuance.
+Superseded packet documents removed: primary.bin 37904 B sha 3edcf613c042....
 Guard: blocks=[] alarms=[].
 
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+FIRST READ: lane 12 takes this key via reg.py claim and deposits a whole read in the standing form.
