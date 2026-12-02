@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001628280-26-017506",
+  "cik": "2055116",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: no commodity contract, commodity futures position, or NPNS election anywhere (sweep: futures 0, collar 0). The investment portfolio is fixed maturities, collateralized loan obligations, private equity/credit funds, direct lending entities and real estate; no commodity price exposure is stated in any class context (R-B12).",
+    "location": "Whole document read (10-K body plus Notes 1-17) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Underwriting-related derivative outstanding at the anchor. Note 5(a): 'The Company entered into a retroactive reinsurance contract that is accounted for as a derivative. This reinsurance contract provides indemnification to an insured or cedant as a result of a change in a variable as opposed to an identifiable insurable event.' Note 5(c) and Note 9 carry 'an underwriting-related derivative liability of $3,984 on a reinsurance contract written by GLS' at December 31, 2025 (Level 3, discounted cash flow model, presented in accrued expenses and other liabilities). Note 11's arbitration disclosure pins that liability to the agreement's reinsurance premium protection (RPP) coverage: 'GLS has liabilities of $3,984 subject to the RPP coverage' (RPP premiums received $9,734; net losses of $10,805 previously paid under RPP; aggregate RPP limit approximately $25,000). The RPP payout is a shortfall-contingent protection payment referenced to the cedant's premium portfolio, classed cr under R-B15's class-by-underlying-risk rule for contingent payouts. Counter-reading named: the RPP variable is premium volume, an insurance/operating variable rather than a market credit variable, so on a strict five-class reading the contract is out-of-class and cr would stand INACTIVE with the derivative noted as unclassed; the cr price follows the R-B15 contingent-payout genus. The contract is an underwriting-operations instrument, not a designated hedge, and no dedesignation event is stated; flag false. Not separately priced: the same GLS agreement's adverse development coverage leg ($7,500 held in loss reserves) is insurance-accounted, not derivative-accounted; the Cavello Bay LPT/ADC Agreement meets risk transfer and is accounted for as retroactive reinsurance, not as a derivative (Note 8); issued real-estate joint-venture loan guarantees of $73,170 are uncarried with loss determined remote and no liability accrued (Note 11(g)) and price no position under the carriage discriminator; MD&A states the Company 'does not employ any credit default protection against any of the fixed maturities held' (p. 65).",
+    "location": "Note 2 'Derivative Instruments' policy (F-19); Note 5(a) and 5(c) (F-31 to F-34); Note 9 GLS paragraph (F-43); Note 11 'Arbitration Proceedings' (F-61)",
+    "state": "INACTIVE",
+    "features": {
+     "adjudication_lane13": "cr ACTIVE not sustained at catch-up 445: the RPP payout triggers on the cedant premium-volume variable, an operating variable with no default contingency; the contract is recorded as an unclassed carried derivative under the unclassed-carried-derivative form, grounding no class row"
+    }
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held or entered equity derivative position on a whole read. Issuer-side own-share content (eq.issuer; state stays INACTIVE): (i) Combination earn-out \u2014 former Kestrel LLC equityholders remain entitled to contingent consideration up to the lesser of $45,000 payable in Kestrel Group common shares and 2,750,000 common shares, on EBITDA milestones over the performance period through May 31, 2028; fair value $0 at December 31, 2025 and no liability recognized (Notes 11 and 17); (ii) share compensation \u2014 4,275 options outstanding under the assumed Maiden 2019 Legacy Plan, all vested and exercisable (Note 14), and 136,197 unvested restricted shares (Note 6) \u2014 compensation-plan grants, not eq positions. Considered and excluded: Kestrel's option to acquire the AmTrust Insurance Companies from AmTrust (Exhibit 10.1, Amended and Restated Option Agreement dated May 27, 2025; exercisable for up to three years after the Combination closing) \u2014 an uncarried, unexercised whole-company acquisition right with no carrying amount recognised and no in-year exercise or other activity; under the carriage discriminator an uncarried instrument prices no position. Counter-reading named: R-D6 v2 (holding, not carrying, grounds a held option leg) would price this open-window held call ACTIVE_YE; the INACTIVE price follows the sustained line for uncarried acquisition and governance rights. The 2,237,534 parent common shares held by Maiden Reinsurance are eliminated treasury shares, not a position (Note 6(b)). No dedesignation event stated.",
+    "location": "Note 10 'Management Agreement with AmTrust' (F-53); Note 11 'Other Contingent Commitments' (F-59 to F-60); Note 14 (F-66); Note 17 (F-70 to F-71); Note 6 (F-36)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement, made twice: 'We may employ various strategies (including hedging) to manage our exposure to foreign currency exchange risk... At December 31, 2025, no such hedges or hedging strategies were in force or had been entered into.' The 'had been entered into' limb covers the read year, so the state is INACTIVE, not EXITED_YE. All other foreign currency content is translation and remeasurement prose (euro/British pound net loss reserves, $2.6 million remeasurement losses, $237 foreign currency translation adjustment in AOCI) and foreign-currency-denominated cash securities; no FX forward, swap, or option contract appears anywhere (sweep: swap 0, notional 0). No dedesignation event stated.",
+    "location": "Item 1A Risk Factors, 'International Operations' (p. 33) and Item 7, 'Currency and Foreign Exchange' (p. 75); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: no interest rate swap, cap, floor, or other rate derivative anywhere (sweep: swap 0, notional 0, bifurcat 0, convertib 0). The filing's only derivative instrument is the GLS underwriting-related reinsurance contract carried in cr (Notes 2 and 5). Interest content is cash-instrument prose only: fixed-rate Senior Notes (6.625% due 2046 and 7.75% due 2043, plain unsecured notes redeemable at the issuer's option at par, Note 7), floating-rate collateralized loan obligation holdings and the Fed Funds plus 150bp related-party loan receivable (carried loans/securities, not derivatives), and duration-matching asset-liability prose. AOCI holds only securities unrealized gains and foreign currency translation \u2014 no hedge AOCI line (Note 6(d)); R-D1/R-D2 nothing arises. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text Note 7 (F-37) and Note 5(a) (F-31 to F-32)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2025",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 2055116_2025 (draw 6 cure capture, run derivative-capture-d6cure; store/captures/d6cure/caps/2055116_2025_017506); single document read whole \u2014 Form 10-K kg-20251231.htm, accession 0001628280-26-017506, sha256 eae6f51e24e7575607b0bd28c4361630d48395b2725e9cd09bf47491d117a263 verified against PACKET.md, including financial statements and Notes 1-17 at F-1 to F-72. PACKET.md guard clean (blocks=[], alarms=[]). Cover designates the fiscal year ended December 31, 2025, matching the packet key year \u2014 no re-key and no gap; PACKET.md's note that the cover designation was not machine-readable at issuance was resolved at read time.",
+  "supersede": true
+ }
+]
