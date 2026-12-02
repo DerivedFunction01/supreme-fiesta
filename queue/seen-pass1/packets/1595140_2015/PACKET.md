@@ -10,3 +10,11 @@ Guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'b
 
 Read instruction: claim under reg.py claim in claim order; the read
 rests on this packet's document set.
+
+## COMPLETED SET — completion read commissioned (lane 13)
+
+The completed document set stands staged from lane 02 capture set cu614 (accession 0001477932-16-009652):
+- primary.bin: trhf_10k.htm (384209 bytes, sha256 b2dd4ab2c6e88747b4a78c7d7f50ee4466492a1a76721e1051db18d34455f31d)
+Guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
+
+COMPLETION READ: audit-claim where the key stands UNRESOLVED, plain claim where it carries no register rows; supersede true; read the whole set and deposit in the standing form.
