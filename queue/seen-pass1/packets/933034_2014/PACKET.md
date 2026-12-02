@@ -8,3 +8,16 @@ Sha verified against the capture's index-manifest.json at issuance.
 Guard: blocks=[] alarms=[].
 
 Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+
+COMPLETED SET (lane 13 re-issuance): the missing Exhibit 13
+captured by lane 02 (commit 7f50c26b, store/captures/933034ex13/)
+and added as exhibit.bin — d410208dex13.htm, 1357611 B,
+sha256 3c5e4a5faffadd868e7726a5ea2a8714a2021e9898f99766acd6965bba2f9689, verified against the
+capture's index-manifest.json at re-issuance. Guard over the
+completed set: blocks=[] alarms=[].
+
+COMPLETION READ: the key stands UNRESOLVED x5 (catch-up 453);
+read once on this completed set via reg.py audit-claim and
+deposit in the standing completion form (supersede true). The
+deposit face of the shell read records the in-packet Item 7A fx
+content for this read.
