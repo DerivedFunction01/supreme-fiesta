@@ -1,43 +1,43 @@
 [
-  {
-    "cik": 319655,
-    "fiscal_year": 2000,
-    "accession": "0000950134-01-002934",
-    "coverage": "partial: primary (Form 10-K405) delegates Item 7 (MD&A) and Item 8 (financial statements and notes, incl. Note 5) to Exhibit 13, the Registrant's Annual Report to security holders for fiscal year ended December 31, 2000, designated '(13)' and marked 'Filed herewith' in Item 15; the exhibit is not in the packet, so the filing's evidence-bearing financial statements and notes could not be read (R-B4)",
-    "reader": "lane12",
-    "source": "completion re-issue (reg.py audit-claim, lane 12)",
-    "supersede": true,
-    "classes": {
-      "ir": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "location": "Item 7A (primary); Item 8 financial statements/notes delegated to Exhibit 13 (missing)",
-        "evidence": "Primary read entire: Item 7A states 'The Trust has not entered into derivative financial instruments, derivative commodity instruments or other similar instruments during 2000' - an express non-use statement covering rate instruments on the primary's own surface. No swap/notional/hedging surface exists anywhere in the primary (stem sweep: swap 0, hedg 0, notional 0). Class cannot be decided INACTIVE because coverage is not whole: Item 8's financial statements and notes, where any rate position or commitment would be carried and disclosed, ride in the missing Exhibit 13 (R-B4)."
-      },
-      "fx": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "location": "Item 7A (primary); Item 8 financial statements/notes delegated to Exhibit 13 (missing)",
-        "evidence": "Primary read entire: Item 7A's express non-use statement covers derivative financial instruments generally; no FX forward, currency swap, or CCIRS surface exists in the primary (cross-currency 0, swap 0), and the Trust's sole asset is a USD net overriding royalty interest. Class cannot be decided INACTIVE because coverage is not whole: the financial statements and notes that could carry or disclose an FX position ride in the missing Exhibit 13 (R-B4)."
-      },
-      "cp": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "location": "Item 7A (primary); Item 2 pricing information (primary); Item 8 notes delegated to Exhibit 13 (missing)",
-        "evidence": "Primary read entire: Item 7A expressly negates 'derivative commodity instruments' during 2000; the Trust holds only an owned net overriding royalty interest (a mineral interest, not a contract) and does not market production - BROG markets under index-priced physical sales contracts (Duke Energy contract Jan 1, 2000-Oct 31, 2001) that are BROG's contracts, not the Trust's, and sit outside the Trust's derivative population in any event (REC discriminator). Class cannot be decided INACTIVE because coverage is not whole: the financial statements and notes ride in the missing Exhibit 13 (R-B4)."
-      },
-      "cr": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "location": "Item 3 legal proceedings (primary); Item 8 notes (Note 5) delegated to Exhibit 13 (missing)",
-        "evidence": "Primary read entire: no CDS, risk participation, or credit-contingent payout surface exists in the primary (credit default 0, risk participation 0, ISDA 0, netting 0, collateral 0); litigation and MMS administrative claims are the operator BROG's contingencies, not Trust credit positions, and the Trustee's cash-placement language (U.S.-guaranteed obligations, repos, CDs) is investment policy prose (creditdq.context). Class cannot be decided INACTIVE because coverage is not whole: Note 5 and the remaining financial-statement notes, expressly incorporated by reference for the settlement/contingency discussion, ride in the missing Exhibit 13 (R-B4)."
-      },
-      "eq": {
-        "state": "UNRESOLVED",
-        "dedesignated": false,
-        "location": "Cover and Item 5 (primary); Item 8 financial statements delegated to Exhibit 13 (missing)",
-        "evidence": "Primary read entire: the Trust's only equity is 46,608,796 Units of Beneficial Interest outstanding (plain beneficial interests; no options, warrants, or convertibles attested anywhere in the primary - option 0, warrant 0, convertib 0), so no eq.issuer scope and no held own-share contract is attested on the primary's surfaces. Class cannot be decided INACTIVE because coverage is not whole: the statements of assets, liabilities and trust corpus and the notes that would confirm the capital structure ride in the missing Exhibit 13 (R-B4)."
-      }
-    }
-  }
+ {
+  "accession": "0000950134-01-002934",
+  "cik": 319655,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Item 7A names the class expressly: the Trust has not entered into 'derivative commodity instruments' during 2000. The only commodity contracts in the set are BROG's physical sales contracts for the Trust's production (El Paso Energy Marketing through December 31, 1999; Duke Energy and Marketing L.L.C. from January 1, 2000 to October 31, 2001, priced off published San Juan Basin indices, exhibit Note 6) - the operator's executory physical-delivery sales of the Trust's own production, unmarked and uncarried, kept outside any derivative population and not contracts of the Trust itself; they price nothing under the REC discriminator. No NPNS statement is needed or present because the contracts are never carried as derivatives. INACTIVE.",
+    "location": "primary, Item 7A and Item 2 (Pricing Information); exhibit, Note 6 (Certain Contracts)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit-contingent instrument, credit default swap, risk participation, or guarantee issued by the Trust is attested anywhere in the set; no collateral, netting or ISDA surface exists (stem sweep: credit default 0, collateral 0, netting 0, ISDA 0). The MMS royalty claims, take-or-pay claims and the gas-imbalance settlement are legal/operating contingencies of the operator, not credit positions of the registrant, and no creditdq.context surface arises. INACTIVE.",
+    "location": "primary, Item 3 (Legal Proceedings); exhibit, Notes 5 and 7 (litigation settlement; gas imbalance)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No own-share forward, equity swap, purchased option, or held warrant is attested; no warrant, option or convertible instrument is issued or held anywhere in the set (stem sweep: warrant 0, convertib- 0, option 0). The Units of Beneficial Interest are the grantor trust's own beneficial interests distributed in 1980, not derivative contracts; eq.issuer scope is empty - nothing issuer-side is attested. INACTIVE.",
+    "location": "primary, Item 1 (Business) and cover (Units of Beneficial Interest); exhibit, Note 1 (Trust Organization and Provisions)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "The Item 7A express non-use statement covers derivative financial instruments generally for 2000, and no foreign currency contract, forward, or currency exposure is attested anywhere in the set (stem sweep: forward hits are Section 29 tax carryforward and 'going forward' prose only; no currency/FX content). All production is sold domestically in the San Juan Basin at index prices. INACTIVE under R-D5.",
+    "location": "primary, Item 7A; exhibit, Notes 1-10 (no currency surface)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Item 7A states expressly: 'The Trust has not entered into derivative financial instruments, derivative commodity instruments or other similar instruments during 2000.' No interest rate swap, cap, floor or other rate contract is attested anywhere in the completed set (primary + Exhibit 13 read whole; stem sweep: swap 0, notional 0, hedg- 0). The Trust's only assets are cash/short-term investments and the net overriding royalty interest; no derivative line on the balance sheet at December 31, 2000 or 1999. Express non-use at the anchor year; INACTIVE under R-D5.",
+    "location": "primary, Item 7A (Quantitative and Qualitative Disclosure About Market Risk); exhibit, Statements of Assets, Liabilities and Trust Corpus and Notes 1-10",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2000,
+  "reader": "lane12",
+  "source": "completion re-issue (reg.py audit-claim, lane 12)",
+  "supersede": true
+ }
 ]
