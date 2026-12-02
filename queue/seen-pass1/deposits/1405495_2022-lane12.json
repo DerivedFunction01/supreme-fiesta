@@ -1,0 +1,42 @@
+[
+  {
+    "cik": 1405495,
+    "fiscal_year": 2022,
+    "accession": "0001405495-23-000011",
+    "coverage": "whole",
+    "reader": "lane12",
+    "source": "wave-68 undecided issuance (reg.py claim, lane 12)",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Part II, Item 7A (Interest Rate Risk); Note 9, Obligations; Consolidated Balance Sheets at December 31, 2022 and 2021",
+        "evidence": "No interest rate derivative is attested on any surface: Item 7A states the Company does not hold any derivative, derivative commodity instruments or other similar financial instruments in its investment portfolio, and the balance sheets at both anchors carry no derivative asset or liability line; the stem sweep returns zero hits for swap, notional, futures and collar. The only rate-bearing instruments are the Company's own issued debt \u2014 the 3.50% 2027 Notes and 2.00% 2024 Notes coupons and the ~14.5% effective rate on the Technicolor/Madison CPPIB Credit obligation \u2014 which are borrowing terms of the issuer's own financing, not positions (repurchase form / valuation-input line). No designated hedge relationship exists, so no dedesignation can arise."
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Part II, Item 7A (Foreign Currency Exchange Rate Risk); Note 4, Geographic/Customer Concentration; Note 17, Other (Expense) Income, Net",
+        "evidence": "Item 7A states expressly: 'We do not engage in foreign exchange hedging transactions at this time,' and Note 4 states substantially all revenues are paid in U.S. dollars and not subject to substantial foreign exchange transaction risk. No FX forward, cross-currency swap (zero sweep hits) or other currency contract is attested at either anchor; the euro translation losses in Note 17 ($3.9 million in 2022) are unhedged remeasurement results of foreign subsidiaries, not contracts. Item 1A's reference to costs 'not subject to foreign exchange hedging transactions' is hypothetical risk-factor prose with no anchor position (R-B5/R-B8)."
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Part II, Item 7A (Cash, cash equivalents, restricted cash and short-term investments)",
+        "evidence": "Item 7A states expressly: 'We do not hold any derivative, derivative commodity instruments or other similar financial instruments in our investment portfolio.' The Company is a patent research and licensing business with no commodity operations, no physical commodity book and no commodity contract attested anywhere in the filing (the single commodit- sweep hit is the Item 7A non-holding statement itself); no NPNS question arises because no physical contracts are carried as derivatives (REC discriminator)."
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Part I, Item 1A (counterparty risk on convertible note hedge transactions); Note 6, Concentration of Credit Risk; Note 9, Obligations (Technicolor Contingent Consideration)",
+        "evidence": "No credit default swap, risk participation agreement or credit-contingent payout is attested anywhere (zero sweep hits for 'credit default', ISDA and netting). The Company's exposure to option-counterparty default under the convertible note hedge transactions is unsecured counterparty credit exposure \u2014 creditdq.context, never cr evidence. The Technicolor revenue-sharing contingent consideration is contingent consideration over future licensing revenues, deemed not probable and not accrued at either anchor \u2014 an unclassed contingent item, not an own-default-contingent bifurcated feature, so the own-credit-contingent form never engages. No guarantee of any third party's obligations is attested."
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 9, Obligations (2027 Notes and 2024 Notes and Related Note Hedge and Warrant Transactions); Part II, Item 7 MD&A (Convertible Notes); Consolidated Statements of Shareholders' Equity",
+        "evidence": "eq.issuer scope only: the Company issued the $460.0 million 3.50% Senior Convertible Notes due 2027 (May 27, 2022) and the $126.2 million remaining 2.00% Senior Convertible Notes due 2024; under ASU 2020-06 (adopted January 1, 2021) the embedded conversion features are not bifurcated and the notes are carried as single liability instruments, so the conversion features are issuer-side under R-B2's main limb and the narrowed liability-host line. The purchased convertible note hedge transactions (2027 Note Hedges, cost $80.5 million over ~5.9 million shares; 2024 Note Hedges, cost $72.0 million) are note-hedge calls in the convertible hedge/warrant complexes and are eq.issuer; the warrants sold to the option counterparties (2027 Warrant Transactions, proceeds $43.7 million, strike $106.37; 2024 Warrant Transactions, proceeds $47.6 million, strike $109.43) are issued warrants and likewise eq.issuer. Both call-spread legs are classified in equity (adjustments to APIC: net convertible note hedge transactions $(54,257) thousand and net warrant transactions $39,863 thousand in 2022) and are never liability-carried or fair-value carried, so the R-B2 exception is not engaged and no freestanding liability-classified own-share instrument exists at the anchor. The 2022 repurchase of $273.8 million principal of the 2024 Notes ($11.2 million extinguishment loss) is an issuer financing event under the repurchase form, not a closing; the concurrent partial unwind of the 2024 call-spread legs (hedge proceeds $11.9 million, warrant payment $3.8 million, ~1.6 million shares remaining under each leg) terminates parts of an equity-classified complex that was never a carried position, so it prices nothing. Employee stock options and RSUs under the 2017/2009 Equity Plans are compensation apparatus (phantom-SAR form); the open-market share repurchase programme ($74.4 million in 2022) and the January 2023 Dutch-auction tender offer are issuer financing events with no unsettled ASR forward attested."
+      }
+    }
+  }
+]
