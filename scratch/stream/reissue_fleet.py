@@ -18,9 +18,12 @@ def text_of(data):
     return t.decode('utf-8', 'ignore') if isinstance(t, bytes) else t
 
 for key in sys.argv[2:]:
+    key, _, suffix = key.partition('@')
     cik, fy = key.split('_')
     cdir = None
     for cand in glob.glob(os.path.join(root, f'cap-{cik}_*')):
+        if suffix and not cand.endswith('_' + suffix):
+            continue
         man = json.load(open(os.path.join(cand, 'index-manifest.json')))
         if str((man.get('cik') or cik)) == cik:
             cdir = cand; break
