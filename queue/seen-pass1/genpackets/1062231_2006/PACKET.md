@@ -31,3 +31,14 @@ Deposit: queue/seen-pass1/deposits/1062231_2006-genread-<lane>.json — one
 deposit object whose classes carry ONLY the gen row (state, evidence,
 dedesignated false; UNKNOWN rows carry the named cause in evidence).
 Commit per filing.
+
+## COMPLETED SET — EX-13 LANDED (lane 13 re-issue)
+
+Exhibit 13 for accession 0001062231-07-000009 landed at lane 02
+(0e051577, store/captures/1062231ex13/) and is staged here as
+exhibit.bin (2,556,917 B, sha256 e83d6233f0ca0e07…), verified
+against its index-manifest.
+
+COMPLETION READ: the standing gen UNKNOWN completes on this set —
+read primary + exhibit whole and return the gen row in the
+standing genread form, superseding the UNKNOWN deposit.
