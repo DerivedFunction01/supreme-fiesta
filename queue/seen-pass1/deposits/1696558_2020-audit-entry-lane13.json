@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001213900-20-016032",
+  "cik": "1696558",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures' or 'NPNS' in the entire packet (sweep counts: commodit- 0, futures 0, NPNS 0). Raw materials (fabric, zippers, labels) are purchased on a purchase-order basis from customer-designated suppliers (Item 1) \u2014 physical procurement prose only, with no commodity contract, futures position, or NPNS election stated anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 'Manufacturing and Production'",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap, or protection contract appears anywhere (sweep: 'credit default' 0, 'total return' 0). Credit text is Note 2's cash-deposit concentration and receivables-creditworthiness prose. Nearest form considered and not classed: under the HSBC Factoring Agreement (Note 12) HSBC provides fee-based credit protection (0.35% of face value) on the firm's own receivables assigned for advances \u2014 a debt-purchase service attached to assigned receivables, not a freestanding credit-contingent derivative contract of the firm under R-B15. The filing's guarantees run to the firm's own credit facilities (Note 12) and its own Al-Hasa workshop obligations (Item 2), not to third-party credit.",
+    "location": "Whole document read plus stem sweep; nearest text Note 12 'Credit Facilities' (F-20) and Note 2 'Concentrations and Credit Risk' (F-12)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract: no equity swap, own-share forward, ASR, purchased option, or warrant held on another firm's stock (R-D6's held leg is not engaged \u2014 the firm holds no warrants, it issues them). MD&A's off-balance sheet statement (p. 24) states the company 'has not entered into any derivative contracts that are indexed to our own shares and classified as stockholders' equity, or that are not reflected in our consolidated financial statements.' Every own-share instrument in the filing is an issued warrant recorded in the eq.issuer payload: none is liability-classified \u2014 neither balance sheet carries a warrant or derivative liability, and the warrants are valued once at grant under Black-Scholes as compensation/issuance cost within equity \u2014 so under R-B2 v2/v3 (the filing's own classification governs) none grounds the eq row. The 1,189,500 stock options outstanding under the 2018 Stock Incentive Plan (Note 10) are compensation grants, not eq positions. No dedesignation event is possible: the filing contains no designated hedging relationship (sweep: hedg- 0).",
+    "features": {
+     "eq.issuer": "264,410 warrants to purchase the firm's common stock outstanding at March 31, 2020 and 2019 (weighted average exercise price $6.35), all issued by the firm, equity-classified, fully vested and exercisable, none exercised as of the report date: placement-agent warrants for up to 71,100 units (each unit one share plus a warrant for one-tenth of a share at $6.25; unit exercise price $5.50; expiries May/August/September 2022); five-year investor warrants for 79,000 shares at $6.25 (expiries May/August/September 2022); board-observer warrant for 50,000 shares at $5.00 with cashless exercise, until May 15, 2022; IPO underwriter warrants for 57,200 shares at $8.75 expiring May 2, 2023 (grant-date fair value $160,732 expensed in fiscal 2019). Sources: Item 1A dilution risk factor and Note 10."
+    },
+    "location": "Item 1A risk factor 'stockholders' ownership interest may be diluted by exercises of currently outstanding or committed warrants' and Note 10 'Stock-Based Compensation' (F-16/F-17); MD&A off-balance sheet arrangements (p. 24)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Exposure prose only, no FX contract of any kind. The firm has JOD/HKD/CNY functional-currency subsidiaries and states currency-fluctuation risk (Item 1A, p. 10), but no forward, future, option, or swap on currency is stated anywhere: sweep 'currency swap' 0, 'cross-currency' 0, and all 4 'forward' hits are forward-looking-statement boilerplate or tax/lease carryforward senses. Accumulated other comprehensive loss is foreign currency translation only (FY2020 translation gain $6,116; balance $(8,324)) \u2014 translation AOCI is never derivative evidence under R-D2 v2. The immaterial exchange-rate impact inside other (expense) income is transaction remeasurement, not a contract. INACTIVE under the R-B8/R-D1 anchor test: exposure and translation mechanics state no position at the March 31, 2020 anchor.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1A 'Our results of operations are subject to fluctuations in currency exchange rates' (p. 10) and Note 2 'Foreign Currency Translation' (F-10)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap', 'hedg-', 'notional', 'collar' in the entire packet. The firm's borrowings are unhedged floating-rate bank facilities \u2014 HSBC import/factoring facilities at LIBOR or HIBOR plus 1.5% and the SCBHK import facility at cost of funds plus 1.3% (Note 12) \u2014 with $235 outstanding under the factoring agreement at the March 31, 2020 anchor and nothing under the other facilities. No interest rate swap, cap, collar, or floor is stated, and Item 7A is 'Not applicable' (smaller reporting company). No designated hedging relationship exists, so no dedesignation event.",
+    "location": "Whole document read plus stem sweep; nearest text Note 12 'Credit Facilities' (F-20) and Item 7A (p. 25)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "seen-pass1 draw supply (draw6-t05), claimed via reg.py claim for lane 07 before the read; packet guard-clean and concordant with the read \u2014 single primary 10-K read entire (Items 1-16, financial statements and Notes 1-17; Part III is the known-empty proxy-incorporated set), no EX-13 designated; document designation year (fiscal year ended March 31, 2020) matches the packet key year, no re-key",
+  "supersede": true
+ }
+]

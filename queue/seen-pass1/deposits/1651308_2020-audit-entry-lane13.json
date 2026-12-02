@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001651308-21-000039",
+  "cik": "1651308",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or NPNS election appears anywhere (stem sweep: futures 0, no commodity-derivative language). The only purchase-side commitments are executory physical obligations \u2014 Note 22 / Item 7 purchase commitments of $123,383 (CMO minimum supply purchases and binding inventory purchase orders from BMS and Amgen) \u2014 ordinary supply procurement with no derivative statement. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 22 'Commitments and Contingencies' and Item 7 'Contractual Obligations and Commitments'",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, credit protection, or total return swap appears anywhere (stem sweep: 'credit default' 0, 'total return' 0). All credit text is exposure prose \u2014 deposit and U.S. Treasury counterparty quality (Item 7A 'Interest and Credit Risk'; Note 2 'Concentration of credit risk') and a $112 allowance for credit losses on trade accounts receivable (Note 13) \u2014 none of it is a credit-derivative position of the firm. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Held warrants on another firm's stock at the anchor: Note 6 \u2014 in January 2020 the Company purchased $5,000 of Series B mandatorily convertible, non-voting preferred stock of Leap Therapeutics, Inc. in connection with a strategic collaboration and license agreement; upon Leap shareholder approval in March 2020 the Series B shares converted into Leap common stock and warrants to purchase additional shares of Leap common stock. As of December 31, 2020 the warrants are currently exercisable and are carried at fair value of $6,669 (Level 2, Black-Scholes) within other non-current assets, alongside the Leap common stock at $10,810 (Level 1); the Company's interest is 8.1% of Leap's outstanding common stock, approximately 14.9% inclusive of shares issuable upon exercise of the currently exercisable warrants. Note 2 states the form: 'Derivative financial instruments to purchase public equity securities are recorded at fair value... Changes in fair value of derivative instruments are recorded in other income, net.' Held warrants ground eq present use at the anchor under R-D6 v2 (holding grounds the leg; here they are also carried). Judgment call, counter-reading named: the warrants arrived as an incident of a collaboration equity purchase rather than a trading or hedging programme \u2014 rejected as a state argument because the register classes the instrument held at the anchor, not the acquisition motive. Issuer-side content (eq.issuer scope; does not ground the state): Amgen's Direct Purchase Option to subscribe for additional ADSs of the Company to maintain approximately 20.6% ownership under the Restated Second Amendment to the Amgen Share Purchase Agreement (Note 19; exercisable monthly from December 1, 2020 to December 1, 2023, dilution-only) \u2014 an option held by Amgen over shares the Company would issue; employee share options, RSUs and the ESPP under the 2016/2018 plans (Note 17) are compensation grants; the GET Shareholder Loan at subsidiary BeiGene Biologics carried a debt-to-equity conversion feature settled in a variable number of shares (Note 14, footnote 8) \u2014 an issued-side conversion feature over group equity, never bifurcated or separately carried in the filing, and the loan was repaid in full on September 28, 2020 without conversion, so it prices no position and no in-year exit; the May 2020 shelf registration statement's reference to warrants is unissued capacity only. No dedesignation event stated; the Leap warrants were never hedge-designated.",
+    "location": "Note 6 'Investments \u2014 Equity Securities with Readily Determinable Fair Values (Leap)'; Note 2 fair value table as of December 31, 2020; Note 19 (Direct Purchase Option); Note 14 footnote 8 (Shareholder Loan conversion feature)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use on a whole read. Item 7A: 'We have not used derivative financial instruments to hedge exposure to foreign exchange risk.' Item 1A exchange-rate risk factor: 'We do not regularly engage in hedging transactions to protect against uncertainty in future exchange rates between particular foreign currencies and the U.S. dollar.' No FX forward, swap, option, or other currency contract appears anywhere (stem sweep: swap 0, 'forward contract' 0). The foreign currency translation adjustments in AOCI (Note 18: $23,603 gain in 2020) and remeasurement gains within other income are translation/remeasurement of RMB/EUR/AUD-denominated balances, not contract positions. No dedesignation event stated.",
+    "location": "Item 7A 'Foreign Currency Exchange Rate Risk'; Item 1A exchange-rate risk factor; Note 18 (AOCI components are translation, AFS securities, and pension only \u2014 no hedge component)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or other interest-rate derivative appears anywhere (stem sweep: swap 0, notional 0, collar 0, 'interest rate cap' 0), and the filing contains no hedging programme or designation language of any kind. The interest-rate content is exposure only: floating-rate RMB bank loans and the Senior/Related Party Loans at 5.8% (Note 14) are borrowings, not derivatives, and Item 7A discloses rate sensitivity of the cash/AFS U.S. Treasury portfolio (a hypothetical 100bp move changes portfolio fair value by -$17.1M/+$4.3M) \u2014 a securities portfolio, not a derivative position. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Interest and Credit Risk' and Note 14 'Debt'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1651308_2020, primary.bin only: BeiGene, Ltd. Form 10-K for the fiscal year ended December 31, 2020 (bgne-20201231.htm, 4,224,590 bytes; sha256 verified at issuance per PACKET.md), read whole in the primary (Items 1-16, audited consolidated financial statements and Notes 1-25, exhibit index, signatures) plus post-read stem sweep with every hit eyeballed. Guard discrepancy recorded: PACKET.md guard blocks=['partial-part shell: Part III/IV structure present, Part II absent'] with alarms=[] is a false block on the document as read \u2014 Part II is present in full (Items 5, 6, 7, 7A, 8, 9, 9A, 9B), Part III is incorporated by reference to the definitive proxy statement, and Part IV (Item 15 exhibit index, Item 16) and signatures are present; coverage priced whole on the set as actually read. No re-key: the document's designation year is 2020, the packet key year. Claimed via reg.py claim for lane 07 before the read.",
+  "supersede": true
+ }
+]

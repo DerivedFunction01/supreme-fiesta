@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001635881-21-000012",
+  "cik": "1635881",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'normal purchase' or 'NPNS' in the entire document (sweep counts: futures 0, NPNS 0, collar 0). All 16 'commodit-' hits are price-exposure prose \u2014 oil and natural gas price cyclicality in Items 1/1A and MD&A \u2014 with no commodity contract, exchange-traded position, or physical-delivery (NPNS) election stated anywhere; Item 1 states the firm typically does not take title to the oil or natural gas it compresses, processes or treats. No commodity derivative position in-year or at the December 31, 2020 anchor.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 'Contract Operations' (p. 3) and Item 1A commodity-price risk factors (pp. 12-13)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-protection contract anywhere (sweep: 'credit default' 0, 'credit derivative' 0, 'credit protection' 0; the single 'total return' hit is the Item 5 stock-performance graph heading). Credit text is counterparty/receivables concentration and allowance prose (Note 2 'Concentrations of Credit Risk'; Note 3 allowance for doubtful accounts), not a credit-contingent payout. Considered and excluded: Note 19's PDVSA Gas arrangement \u2014 under the Spin-off separation agreement EESLP contributed to an Archrock subsidiary the right to receive payments measured by a notional amount corresponding to amounts collected from PDVSA Gas on previously nationalized JV assets; the balance sheets reflect neither the contingent liability nor the receivable, the payout trigger is collection on a receivable rather than a credit event, and no position is held at the anchor \u2014 a collection pass-through contingency, not a cr derivative position under R-B15.",
+    "location": "Whole document read plus stem sweep; nearest text Note 19 'Commitments and Contingencies' (p. F-33) and Note 2 (p. F-9)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read for entered or held equity contracts: no equity swap, own-share forward, ASR, purchased option, or held warrant anywhere (sweep: 'equity swap' 0; every 'warrant' hit is the Item 12 compensation-plan table heading 'Options, Warrants and Rights' or product-warranty prose in Notes 3/9). No issuer instruments of the eq.issuer kind either: zero occurrences of 'convertib-' \u2014 the debt complex is a plain revolving credit facility and 8.125% senior notes due 2025 (Note 10) \u2014 and no warrants were issued. The 29,960 outstanding stock options (Item 12; Note 16) are employee compensation grants, not eq positions. The $100.0 million share repurchase program (Note 15) is a spot open-market purchase authorization with no shares repurchased under it during 2020 and no entered forward or ASR contract, so no eq position arises under R-B10. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text Note 15 'Stockholders' Equity' (p. F-29), Note 16 'Stock-Based Compensation and Awards' (pp. F-30-F-31), Note 10 'Debt' (pp. F-22-F-23)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward currency exchange contracts outstanding at the December 31, 2020 anchor: Note 11 \u2014 'As of December 31, 2020, we were a party to forward currency exchange contracts to mitigate exposures to the Argentine Peso and Indonesian Rupiah with a total notional value of $23.5 million. These contracts expire at varying dates through February 2021.' The recurring fair-value table carries foreign currency derivatives liabilities of $247 thousand at December 31, 2020; Item 7A confirms 'a total notional value of $23.5 million derivative financial instruments outstanding to mitigate foreign currency risk' as of December 31, 2020; a $0.4 million loss on the contracts was recognized in 2020 (cash-flow statement: 'Loss on foreign currency derivatives 402'; 2019 settlements of $794 thousand show the programme ran in-year as well). The filing states 'We did not designate these forward currency exchange contracts as hedge transactions' \u2014 never designated, so no dedesignation event and the flag is false (R-B6). Item 1A's 'in the future, we may utilize derivative instruments' sentence is permission language (R-B8) and is not the basis of the verdict; the stated anchor position decides.",
+    "location": "Note 11 'Fair Value Measurements' (p. F-24); Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 50); MD&A 'Other (income) expense, net' (p. 38)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'interest rate swap', 'cross-currency', 'currency swap' or 'collar' in the entire document (sweep counts all 0; the single 'swap' hit is the iXBRL member name FederalFundsEffectiveSwapRate, a borrowing-rate index definition, not a contract). The firm carries $216.5 million of variable-rate revolving borrowings priced at LIBOR/EURIBOR/Base Rate plus a margin grid (Note 10) with no rate hedge, cap, or swap stated anywhere; the LIBOR passages are benchmark-reform risk prose (Item 1A; MD&A) and the facility's rate definition only. Item 7A addresses foreign currency risk alone. No designation or dedesignation language exists (dedesignat- 0).",
+    "location": "Whole document read plus stem sweep; nearest text Note 10 'Debt' (pp. F-22-F-23) and Item 7A (p. 50)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1635881_2020 (draw 5 tranche 11), primary only, no EX-13 designated; claimed via reg.py claim for lane07 before the read. Guard: PACKET.md records the part-shell block fired on the primary and was overridden at issuance on content verification; this read confirms Item 7A and Item 8 markers and the full financial statements and Notes 1-20 present in the primary, so coverage is priced whole on the document as read, with the guard override noted here. Document designates the fiscal year ended December 31, 2020, matching the packet key year - no re-key.",
+  "supersede": true
+ }
+]

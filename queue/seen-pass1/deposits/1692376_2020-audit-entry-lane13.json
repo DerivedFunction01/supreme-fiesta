@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001564590-21-013680",
+  "cik": "1692376",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: commodity 0, futures 0 in the entire document; no commodity contract, futures position, or NPNS election stated anywhere. The business is US investor real-estate lending only (Note 1). No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: 'credit default' 0, 'total return' 0; no credit derivative, credit default swap, total return swap, or other credit-contingent payout contract appears anywhere. All credit text is the firm's own loan-portfolio credit risk \u2014 the CECL allowance (Notes 2, 3, 6), delinquency, nonaccrual and concentration tables \u2014 which is lending exposure, not a cr derivative position. Note 2 states: 'The Company has no off-balance-sheet assets or liabilities and, therefore, no off-balance-sheet credit exposure.' No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; nearest text Note 2 'Off Balance Sheet Credit Exposure' (p. F-15)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract entered by the firm on a whole read plus stem sweep: no equity swap, own-share forward, ASR, purchased option, or held warrant (warrant hits 33, every one issuer-side or in the EPS anti-dilutive table). Issuer instruments are recorded under eq.issuer in features: (1) freestanding warrants issued April 7, 2020 alongside the Series A Preferred private placement \u2014 3,013,125 warrants over the firm's common stock, exercisable until April 7, 2025 at $2.96 (2,008,750 warrants) and $4.94 (1,004,375), with customary antidilution adjustments including for below-exercise-price issuances; the filing records the issuance in equity (APIC credit $2,158K in the equity statement; 'Proceeds from issuance of warrants $2,158' in financing cash flows), carries no warrant liability at either anchor, and states no liability classification or fair-value remeasurement \u2014 equity-classified on the filing's own presentation, so under R-B2 v3 the warrants stay eq.issuer and do not ground the eq row. Counter-reading named: if the below-market-issuance antidilution clause were read as defeating ASC 815-40 equity classification, the warrants would be liability-classified freestanding instruments grounding ACTIVE_YE; the filing's own equity recording and the absence of any warrant liability or remeasurement are the defeating facts. (2) The Series A Convertible Preferred Stock conversion feature (initial conversion price $3.85, Note 18): 'The Company determined that none of the features embedded in the Preferred were required to be accounted for separately as a derivative' \u2014 an embedded feature in the firm's own issued instrument, not bifurcated, stays eq.issuer under the R-B7 carve-out. Stock options under the 2020 Omnibus Incentive Plan (785,000 outstanding, Note 16) are compensation grants, not eq positions. No designated hedging relationship exists, so no dedesignation event is possible.",
+    "features": {
+     "eq.issuer": "Issued warrants (April 7, 2020, with Series A Convertible Preferred placement): 3,013,125 over common stock, strikes $2.96 (2,008,750) / $4.94 (1,004,375), expiry April 7, 2025, customary antidilution; equity-classified on the filing's presentation (APIC $2,158K, no warrant liability, no remeasurement) \u2014 eq.issuer under R-B2 v3. Series A Convertible Preferred conversion feature (initial conversion price $3.85): embedded in own issued instrument, not bifurcated per Note 18 \u2014 eq.issuer under R-B7 carve-out."
+    },
+    "location": "Note 18 'Convertible Redeemable Preferred Stock' (pp. F-39/F-40); Note 17 EPS anti-dilutive table (3,013,125 warrant shares); Consolidated Statements of Changes in Stockholders'/Members' Equity (p. F-7); Note 16 (compensation options)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: 'currenc-' hits are all 'current' false friends; cross-currency 0, 'forward contract' 0, foreign 0. Note 1 states the Company 'does not originate or acquire investments outside of the United States of America'; the loan portfolio sits in 45 states and DC with USD lending only. No FX contract, exposure programme, or translation reserve appears anywhere (no comprehensive income statement; AOCI 0 hits). No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; Note 1 'Organization and Description of Business' (p. F-10)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: swap 0, notional 0, collar 0, 'interest rate cap' 0 in the entire document; the filing carries no derivatives note and no Item 7A (smaller reporting company; Item 1A omitted). LIBOR appears only as the rate basis of the firm's own borrowings \u2014 the 2019 Term Loan at one-month LIBOR plus 7.50% (Note 13(a)) and warehouse facilities at one-month LIBOR plus margins (Note 13(b)) \u2014 which are debt terms, not derivative contracts. Item 1 states the firm intends 'to use leverage primarily to finance our portfolio and not for speculating on changes in the level of interest rates'. Considered and excluded: retained interest-only strips on loan sales (fair value $238K at December 31, 2020) are classified by the filing as trading securities under ASC 320 (Note 24(f)) and are never stated to be derivatives; carried as securities they ground no ir position \u2014 the counter-reading (an IO strip as an interest-rate derivative) is not taken because the filing's own classification is security, not derivative, and no derivative accounting is applied to them. The only 'hedg-' text in the document is ASU 2020-04 reference-rate-reform boilerplate in Note 3, which names no hedging relationship of the firm. No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; nearest text Note 3 (ASU 2020-04, p. F-17), Note 13 (borrowings), Note 24(f) (interest-only strips)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure (accession-direct capture), packet 1692376_2020; claimed via reg.py claim for lane07 before the read. PACKET.md guard clean (declared_type '', role '', alarms [], blocks []) and concordant with the document as read: single primary read entire including the financial statements and Notes 1-26 at Item 15; Part III Items 10-14 are the CORE known-empty set (proxy-incorporated). Document designation year FY2020 (fiscal year ended December 31, 2020) equals the packet key year \u2014 no re-key, no gap.",
+  "supersede": true
+ }
+]
