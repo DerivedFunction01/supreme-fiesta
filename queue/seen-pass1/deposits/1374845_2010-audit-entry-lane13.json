@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0001096906-10-000812",
+  "cik": "1374845",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the company is an exploration-stage oil sands issuer with no production and no revenue in FY2010, and no commodity contract, futures position, forward purchase/sale, or NPNS election is stated anywhere (sweep: 'futures' 4 hits, all CFTC-frame boilerplate in Item 10(f)'s legal-proceedings list \u2014 'futures commission merchant', Commodity Futures Trading Commission \u2014 with no filer-as-party stance, R-B11; 'normal purchases' 0, NPNS 0, 'collar' 0). The Sawn Lake royalty agreement is a royalty-interest asset (2-3% gross overriding royalty on a third party's leases), not a commodity derivative contract the firm entered. Item 7A states the general non-use: 'We do not presently or otherwise engage in market risk sensitive instruments.'",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; Item 7A (p. 22) and Item 10(f) boilerplate",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, total return swap, or credit-protection contract appears anywhere (sweep: 'credit default' 0, 'credit deriv' 0, 'total return' 0). The only credit text is the ASC 825 fair-value policy sentence on assessing 'interest rate risk and credit risk' of financial instruments (Note 1) and ordinary credit-facility senses; the firm's borrowings are related-party demand notes and advances, with no credit-contingent payout. Item 7A's non-use statement covers market-risk instruments generally.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; Note 1 'Fair Value of Financial Instruments' (F-11)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract entered by the firm: no equity swap, own-share forward, purchased option, capped call, or ASR is stated anywhere, and Item 5 records no issuer repurchases in FY2010 ('We made no repurchases of our equity securities during our Fiscal Year 2010'); no stock options are outstanding (MD&A: 'No options have been issued during the past three years. No options are currently outstanding.'). The firm's issued share purchase warrants are issuer instruments recorded under eq.issuer per R-B2: 1,280,000 warrants exercisable at $1.75, issued with the Nov 2007-Mar 2008 private-placement units, equity-classified (unit proceeds carried in equity; no warrant or derivative liability on either balance sheet; MD&A '(a)(4) Derivative liability - Not applicable'), and all expired before the anchor (tranches expired November 23, 2009, December 20, 2009 and March 5, 2010; Note 7: 'As of March 31, 2010, the Company has no outstanding warrants.'). Expiry at stated maturity is not a dedesignation event; no designation language exists in the filing.",
+    "features": {
+     "eq.issuer": "found - issued share purchase warrants: 1,280,000 warrants at $1.75 exercise issued with private-placement units (Nov 23, 2007 / Dec 20, 2007 / Mar 5, 2008 tranches), equity-classified; expired before year end (last tranche expired March 5, 2010); none outstanding at March 31, 2010 (Note 7, F-17)",
+     "read.coverage": "whole"
+    },
+    "location": "Note 7 'Options and Warrants' (F-17), Note 6 'Capital Stock' (F-15/F-16), Item 5 (p. 14), MD&A (a)(4)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Explicit non-use plus looked-and-absent: Item 7A states 'We do not presently or otherwise engage in market risk sensitive instruments,' and no FX forward, currency swap, CCIRS, or option is stated anywhere (sweep: 'swap' 0, 'cross-currency' 0, 'notional' 0). The filing's currency content is translation only: the functional currency is the U.S. dollar, the Canadian subsidiaries' statements are translated under ASC 830, and accumulated other comprehensive income ($434,500 at March 31, 2010) is solely the cumulative translation adjustment - translation AOCI is not derivative evidence (R-D2 v2). Foreign exchange (expense) gain in earnings is a $115 inception-to-date transaction item; the related-party advances balance moved 'solely due to foreign currency translations' - exposure and translation, no position.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Item 7A (p. 22); Note 1 'Foreign Currency Translation' / 'Functional Currency' (F-9/F-10); Consolidated Balance Sheets (F-3)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Explicit non-use plus looked-and-absent: Item 7A states 'We do not presently or otherwise engage in market risk sensitive instruments'; MD&A '(a)(4) Derivative liability - Not applicable'; the off-balance-sheet section (MD&A (a)(6)) states no obligation 'under a contract that would be accounted for as a derivative instrument'. No interest rate swap, cap, collar, or forward rate agreement is stated anywhere (sweep: 'swap' 0, 'notional' 0, 'collar' 0). The firm's only interest-bearing debt is host debt - $750,000 of related-party demand notes at prime plus 2% (Note 5) and $68,034 of related-party advances (balance sheet) - with no rate contract attached. No designation or dedesignation language exists in the filing (sweep: 'designat' hits are 'property designated as a contaminated site').",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Item 7A (p. 22); MD&A (a)(4) and (a)(6) (pp. 16-17); Note 5 (F-14)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2010",
+  "reader": "lane07",
+  "source": "seen-pass1 Batch-3 packet b3-t04 (primary only; the filing's Item 15 index designates no EX-13 and the financial statements sit in the primary itself, F-1 to F-19), claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]

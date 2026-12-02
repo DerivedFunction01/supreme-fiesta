@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0001183740-11-000398",
+  "cik": "1395205",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative contract of any kind appears anywhere in the filing. The firm is an exploration-stage oil and gas company with no production in the fiscal year ended February 28, 2011 and no stated hedging programme; every 'futures' hit is CFTC-frame boilerplate in Item 10's legal-proceedings list (futures commission merchant, commodity pool operator, CFTC violation senses) with no filer-as-party stance (R-B11), and every 'commodit-' hit is market-price prose in the Item 1A risk factors or the same Item 10 boilerplate. No futures, forwards, collars, or options on commodities; no NPNS election and no physical-delivery contract carried as a derivative (sweep: swap 0, notional 0, collar 0, normal purchase 0). No crypto instrument (sweep: bitcoin 0, crypto 0).",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Item 1A commodity-price risk prose and Item 10 CFTC-frame boilerplate",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0). The only 'total return' hits are the Item 5 cumulative total stockholder return performance graph \u2014 a false friend, not a total return swap. All remaining credit content is Note 2's concentration-of-credit-risk prose over cash accounts at financial institutions and credit senses of the Guggenheim line of credit \u2014 counterparty/deposit context, not a credit-derivative position of the firm under R-B15.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Item 5 performance graph and Note 2 'Concentrations of credit risk'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract entered by the firm: no equity swap, own-share forward, purchased option, or ASR appears anywhere, and Item 5 states the issuer purchased none of its shares in the year. The 13,100,000 options outstanding under the 2008 Stock Option Plan (Note 7) are employee/director compensation grants, not eq positions and not issuer financing instruments. Issuer instruments stand in the eq.issuer payload: the 6,000,000 share purchase warrants issued with the fiscal 2009 private placement units at $0.67 (Note 6(b)) were equity-carried in the units with no liability classification or fair-value remeasurement stated anywhere, and all of them left the book before this read year \u2014 1,729,500 exercised and 4,270,500 expired unexercised during the year ended February 28, 2010 \u2014 with none outstanding at February 28, 2010 or February 28, 2011 (Note 6(d) warrant table), so R-B2 v4's liability leg is not engaged and no in-year exit of an entered eq contract exists (not EXITED_YE). The pending American Exploration merger would replace AEC's outstanding warrants with Mainland warrants only if the merger closes; it was unclosed at the anchor and no instrument had been issued.",
+    "features": {
+     "eq.issuer": "found \u2014 issued share purchase warrants (6,000,000 at $0.67, issued with the fiscal 2009 private placement units, Note 6(b)/(d)), equity-classified on the filing's own presentation; sub-state: expired or exercised before year end (1,729,500 exercised and 4,270,500 expired during FY ended February 28, 2010; none outstanding at February 28, 2010 or February 28, 2011). Contingent merger replacement warrants over AEC securities (Note 4) unissued at the anchor, merger unclosed.",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; issuer instruments at Note 6(b) private placements and Note 6(d) share purchase warrants; compensation options at Note 7 and Item 5 plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use (R-D5): Item 7A states 'We do not use derivative financial instruments for speculative trading purposes, nor do we hedge our foreign currency exposure to manage our foreign currency fluctuation risk.' The filing's only FX content is that exposure statement \u2014 functional currency USD with a portion of business transacted in Canadian dollars \u2014 and the statement of stockholders' equity's foreign currency translation adjustments ($195 / $(617) / $422 in the earliest years, nil balance from February 28, 2009 on), which are translation AOCI, never derivative evidence (R-D2 v2). No forward, swap, or option on currency anywhere (sweep: swap 0, forward contract 0, cross-currency 0); no CCIRS, so no R-B1 question. No designation or dedesignation language exists.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; translation adjustments in the Statement of Stockholders' Equity",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or any rate derivative appears anywhere (sweep: swap 0, notional 0, collar 0). The filing's entire interest content is stated rates on host debt \u2014 the Guggenheim bridge loan and $40,000,000 secured advancing line of credit at the lower of 12% or prime plus 7.00% (Note 5, retired in-year from the EXCO sale proceeds) and a related-party demand promissory note at 10% (Notes 8 and 11) \u2014 host-contract terms, not derivative positions. No CCIRS exists, so no R-B1 double-grounding arises. No designation or dedesignation language exists.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 5 (Guggenheim promissory note / line of credit) and Notes 8 and 11 (related-party demand note)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "Batch-3 packet b3-t04 primary only (10-K f10k.htm, accession per PACKET.md), claimed via reg.py claim for lane07 before the read; packet key year 2010 named as a gap \u2014 the document designates the fiscal year ended February 28, 2011 (cover) and self-labels it fiscal 2011, so this deposit keys on the document's designation year 2011. Item 15 designates no EX-13; the financial statements sit in Item 8 of the primary itself.",
+  "supersede": true
+ }
+]
