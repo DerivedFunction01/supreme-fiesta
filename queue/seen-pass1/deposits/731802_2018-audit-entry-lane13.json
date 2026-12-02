@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000731802-18-000039",
+  "cik": "731802",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Commodity contracts outstanding at the anchor: Note 13 \u2014 'As of September 30, 2018, we had 22,874 MMcf of net long commodity contracts outstanding. These contracts have not been designated as hedges.' \u2014 carried on the balance sheet at September 30, 2018 as commodity contract assets of $1,619 thousand and liabilities of $338 thousand. The distribution segment manages winter gas price volatility 'through a combination of physical storage, fixed-price forward contracts and financial instruments, primarily over-the-counter swap and option contracts' (Note 13; Item 7A), hedging approximately 26 percent (approximately 15.0 Bcf) of winter flowing gas requirements for the 2017-2018 heating season in the jurisdictions permitting financial instruments; the firm is itself the contracting party (R-B11 stance). The contracts are carried at fair value as risk management assets/liabilities and no NPNS election is stated for the distribution segment \u2014 the filing's only NPNS election is the discontinued natural gas marketing segment's (Note 15), a pre-sale, prior-period form \u2014 so R-B9 does not remove the position. Never designated, so no dedesignation event is possible in FY2018. No crypto instrument anywhere in the filing (sweep: crypto 0, bitcoin 0), so no cp.crypto flag attaches.",
+    "location": "Note 13 'Commodity Risk Management Activities' and 'Quantitative Disclosures Related to Financial Instruments' (pp. 80-82); Item 7A 'Commodity Price Risk'",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0; the 'total return' hits are the Item 5 shareholder performance graph only). The credit text is Note 16's concentration-of-credit-risk prose (customer and counterparty exposure on trade receivables and energy transactions), credit ratings, and credit facilities \u2014 exposure prose, not a credit-derivative position of the firm under R-B15. Note 13 states the firm's financial instruments 'do not contain any credit-risk-related or other contingent features that could cause accelerated payments.'",
+    "location": "Whole document read plus stem sweep; nearest text is Note 16 'Concentration of Credit Risk' and Note 13's contingent-features sentence",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read for entered equity contracts: no equity swap, own-share forward, purchased option, or accelerated share repurchase appears anywhere (sweep: 'repurchas-' 0 \u2014 no repurchase programme and no issuer purchases reported in Item 5; 'warrant' hits are the Item 5 equity-compensation-plan table header and 'warranted/warranties' prose senses). The November 2017 $400 million public offering and the at-the-market equity distribution programme (no shares sold under it in fiscal 2018) are spot issuances of new shares, not entered own-share forward contracts under R-B10. LTIP stock options and restricted stock units (Note 8; Item 5 plan table) are compensation-plan grants, not eq positions. No warrants or options are held on other firms' shares, so no R-D6 held leg arises. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found-absent \u2014 no issued own-share derivative instruments: the Note 5 debt schedule is plain unsecured senior notes, debentures and a floating-rate term loan with no conversion feature (sweep: 'embedded' 0, 'bifurcat-' 0; the two 'convertib-' hits are pension/postretirement plan-asset prose), and no warrants are outstanding at either anchor (September 30, 2018 or 2017)."
+    },
+    "location": "Whole document read plus stem sweep; Note 5 debt schedule; Note 8 'Stock and Other Compensation Plans'; Item 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of the 'currenc-' stem in the entire document, and the only 'foreign' hits are foreign equity mutual funds inside the available-for-sale securities portfolio table (Note 14) \u2014 securities holdings, not derivative contracts. No foreign currency forward, option, or cross-currency swap is named anywhere (sweep: cross-currency 0); the registrant is a domestic natural gas utility whose risk management (Note 13) is confined to commodity and interest rate instruments. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is the Note 14 available-for-sale securities table",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Forward starting interest rate swaps outstanding at the September 30, 2018 anchor: Note 13's balance-sheet table carries 'Interest rate swap agreements' designated as hedges at a liability fair value of $(56,499) thousand at September 30, 2018 (classified current; $(112,076) thousand noncurrent at September 30, 2017). Note 13: in fiscal 2014 and 2015 the firm entered forward starting interest rate swaps to effectively fix the Treasury yield component associated with $450 million of anticipated fiscal-2019 senior note issuance, designated as cash flow hedges at execution; fiscal 2018 other comprehensive income includes a $43,184 thousand (net of tax) increase in fair value of interest rate agreements \u2014 live positions marked in-year, the reverse of the R-D2 v2 residue signature \u2014 and Note 13's AOCI amortisation table states it 'does not include the expected recognition in earnings of our outstanding interest rate agreements as those financial instruments have not yet settled.' The verdict rests on the anchor-dated balance-sheet table and the not-yet-settled statement, not on the AOCI balance (which also carries run-off of settled vintages). The swaps settled after year-end in connection with the October 4, 2018 senior notes issuance (Note 5 subsequent event), which does not move the anchor state. Flag false: no dedesignation or discontinuation in FY2018 \u2014 the swaps remained designated and effective throughout; the prior vintage (October 2012 swaps over $210 million of the fiscal-2017 issuance) settled in June 2017 at the hedged issuance itself, a prior-year scheduled completion, not a dedesignation. No cross-currency swap exists in the filing, so no R-B1 question arises.",
+    "location": "Note 13 'Interest Rate Risk Management Activities' and 'Financial Instruments on the Balance Sheet' table (pp. 80-83); Note 2 'Financial instruments and hedging activities'; Note 6 AOCI components table",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 Batch-3 supply (b3-t01), packet 731802_2018; claimed via reg.py claim for lane 07 before the read. Guard blocks=[] alarms=[] consistent with the document as read: single-primary document set (financial statements carried in the primary at Item 8; Item 15 exhibit index designates no EX-13; Part III proxy-incorporated, the known-empty category). Document designation year 2018 (FY ended September 30, 2018) = packet key year \u2014 no re-key.",
+  "supersede": true
+ }
+]

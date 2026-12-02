@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001564590-18-022311",
+  "cik": "817720",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures' or 'NPNS' in the entire document (sweep counts: commodity 0, futures 0, NPNS 0). Synaptics is a semiconductor manufacturer; its cost exposure is wafer/component procurement through contract manufacturers, with no commodity contract, futures position, or normal-purchase election stated anywhere. No filer-as-party commodity stance exists to price under R-B11.",
+    "location": "Whole document read (10-K body + Notes 1-14) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, 'total return' 0). The only credit text is Note 1's 'Concentration of Credit Risk' paragraph (cash equivalents, investments and accounts receivable counterparty exposure) and customer-concentration tables \u2014 counterparty/receivables risk prose, not a credit-derivative position of the firm under R-B15.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentration of Credit Risk' (p. F-11)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract entered by the firm: no equity swap, own-share forward, ASR, purchased option, or held warrant appears anywhere (sweep: swap 0, notional 0; every 'warrant' hit is the 'warranty' sense; every 'option' hit is a compensation-plan option, the initial purchasers' option on the Notes offering, or a conversion/redemption/lease option). The $1.3 billion common stock repurchase programme is open-market / privately negotiated purchases held as treasury stock \u2014 programme language with no entered forward or ASR contract, so no eq position under R-B10. The 14.4% equity-method investment in OXi Technology Ltd. is a shareholding, not a derivative. Issuer specimen recorded in the payload: the firm's own 0.50% Convertible Senior Notes due 2022 ($525.0M principal issued June 26, 2017; net carrying amount $450.7M at June 30, 2018), whose conversion feature is an embedded feature of the firm's own issued instrument, accounted for under ASC 470-20 with an $82.1M equity component in additional paid-in capital and not bifurcated as a derivative liability \u2014 eq.issuer under the R-B7 carve-out and R-B2, not an eq position. Employee stock options, DSUs, MSUs, PSUs and the ESPP are compensation-plan content. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found: 0.50% Convertible Senior Notes due 2022, $525.0M principal issued June 26, 2017, outstanding at June 30, 2018 (net carrying $450.7M); conversion rate 13.6947 shares per $1,000 (approx. $73.02/share); equity component $82.1M recorded in APIC under ASC 470-20; conversion feature not bifurcated as a derivative liability \u2014 issuer instrument under R-B2 / R-B7 carve-out"
+    },
+    "location": "Note 6 'Debt \u2014 Convertible Debt' (pp. F-20 to F-21); Item 5 / Note 8 treasury-stock repurchase programme; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Note 1 (Foreign Currency): 'We also enter into foreign currency contracts to manage exposure related to certain foreign currency obligations. The foreign currency contracts are not designated as hedging instruments and, accordingly, are not subject to hedge accounting. As of June 30, 2018 and 2017, we had no outstanding foreign currency forwards. In fiscal 2016 we recognized net realized gains of $4.8 million on foreign currency forward contracts.' No position at the June 30, 2018 anchor and none at the June 30, 2017 anchor; the only stated use is fiscal 2016, two years before the read year, with no fiscal 2018 (or fiscal 2017) activity stated \u2014 so EXITED_YE's in-year-use test fails and the present-tense programme sentence is stated-practice language with no position at the anchor (R-B5 / R-B8 stated-practice form), pricing INACTIVE. Item 7A's sensitivity analysis is expressly run 'assuming no offsetting hedge positions', and the fiscal 2018/2017 foreign currency amounts in the statements are transaction and remeasurement gains/losses, not forward settlements. The contracts were never designated as hedging instruments, so no dedesignation event is possible (R-B6).",
+    "location": "Note 1 'Foreign Currency' (p. F-13); Item 7A 'Foreign currency exchange risk' (p. 50)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire document. Item 7A's interest rate risk disclosure covers only cash and cash equivalents ('Our exposure to market risk for changes in interest rates relates primarily to our cash and cash equivalents. We do not use our investment portfolio for trading or other speculative purposes.'); the remaining 'interest rate' hits are variable-rate bank-debt exposure prose in Item 1A, the Note 1 fair-value sentence on bank debt, and Black-Scholes risk-free-rate assumptions in the compensation notes. No interest rate swap, cap, floor, collar or CCIRS exists; no designated hedge relationship exists, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; Item 7A 'Interest rate risk on Cash, Cash Equivalents' (p. 50)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "seen-pass1 Batch-3 supply (b3-t02), claimed via reg.py claim for lane 07 before the read; packet is the single primary 10-K (no EX-13 designated in the Item 15 index; financial statements carried in the primary itself at F-1 to F-35; Part III proxy-incorporated, known-empty). Document designation year FY ended June 30, 2018 = packet key year 2018, no re-key. Guard blocks=[] alarms=[], consistent with the document as read.",
+  "supersede": true
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001628280-19-001892",
+  "cik": "25445",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'collar' or any NPNS / normal-purchase election (sweep: futures 0, collar 0, NPNS 0). The only 'commodit-' hits are raw-material price exposure prose in the forward-looking statements and Item 1A risk factors (steel, copper, resin, cotton, flax and petroleum-based inputs purchased physically); no commodity contract, futures position, or filer-as-party stance is stated anywhere (R-B11), and Item 7A addresses only interest-rate and foreign-currency risk.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0; the single 'total return' hit is the Item 5 stock performance graph \u2014 total shareholder return, a false friend). All other credit text is counterparty/receivables exposure prose, credit ratings, and credit facilities. The airplane lease's maximum residual value guarantee ($11.1 million, Note 11) is a lease residual guarantee, not a credit-contingent derivative payout (R-B15), and the $57.9 million of open standby letters of credit are bank-issued facilities under a reimbursement agreement, not credit positions of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 11 lease guarantee and Note 12 letters of credit",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, own-share forward, ASR, purchased option, or held warrant appears anywhere. Share repurchases are open-market spot purchases (Item 5; 'Reacquisition of shares on open market' in the Consolidated Statements of Cash Flows), with zero shares purchased as part of any publicly announced plan \u2014 no entered own-share contract, so R-B10's entered side is not engaged. eq.issuer found-absent: the firm has no convertible debt (all notes are straight fixed-rate issues) and has issued no warrants \u2014 every 'warrant' hit in the body is the product-warranty sense, and the Item 12 caption 'options, warrants and rights' heads a population of compensation options, RSUs, DSUs and PRSUs only (Note 6), which are compensation grants, not eq positions. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; Item 5 (p. 15), Note 6 (pp. 68-69), Item 12 table (p. 90)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign exchange contracts outstanding at the anchor: Note 13 \u2014 'Foreign exchange contracts not designated as hedging instruments had a notional value of $2.1 million and $0.8 million as of December 31, 2018 and 2017, respectively'; derivative receivable and liability amounts (each less than $0.1 million at both year-ends) are carried at fair value within 'Other current assets' and 'Accrued liabilities' on the Consolidated Balance Sheets. The contracts are expressly not designated as hedging instruments, so no dedesignation event is possible. The sub-$0.1 million fair values are size only and do not decide (R-D7); the anchor-dated notional outstanding does. Item 7A corroborates the programme (management of market risk 'through the use of interest-rate swap agreements and forward exchange contracts').",
+    "location": "Item 8, Note 13 'Fair Value Measurements' (p. 84); corroborated at Item 7A (p. 37)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the filing's only interest-rate-swap text is Item 7A's programme sentence \u2014 exposures are managed 'through internally established policies and procedures and, when deemed appropriate, through the use of interest-rate swap agreements and forward exchange contracts' \u2014 stated-practice/permission language with no position, notional, or fair value stated for any interest rate swap anywhere in the document set (sweep: swap 1, the Item 7A sentence itself). Note 13, the filing's only derivative-carrying note, enumerates foreign exchange contracts alone; total debt of $949.2 million at December 31, 2018 was entirely fixed-rate (4.20% to 6.55%), so the year-end portfolio carries no rate exposure a swap would hedge; and AOCI comprises only defined-benefit pension/postretirement and currency-translation components \u2014 no hedge AOCI exists. No in-year swap use is stated either, so INACTIVE rather than EXITED_YE (R-B5, R-B8). Nothing was designated, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A (p. 37) and Note 13 (p. 84)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2018",
+  "reader": "lane07",
+  "source": "Batch-3 supply packet b3-t01 (primary only; guard blocks=[] alarms=[], consistent with the document as read \u2014 the financial statements sit in the primary and the Item 15 index designates no EX-13); claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
