@@ -1,10 +1,10 @@
-# Packet 821899 FY2009 — Batch-3 supply (b3-t08full)
+# Packet 821899 FY2009 — COMPLETED SET (annual capture, annualbatch3)
 
-Accession 0001062993-09-000814. Captured by the Batch-3 capture run (b3-t08full, form complete-submission-v1);
-store at store/captures/b3-t08full/cap-821899_000814/ (lane 02).
+Accession 0001062993-09-002820. The standing packet held an interim document only; the key stands UNRESOLVED x5 as completion stock (catch-up 486 convention). The annual capture (run derivative-capture-annualbatch3, collected from the venue results tree at lane 13) is now issued as the completed set.
 
-- primary.bin — complete submission 0001062993-09-000814.txt, 326601 B, sha256 28d00c1d02400e84549f363e676ba8de0828a3806a0262483186028d8beb33f2
-Sha verified against the capture's index-manifest.json at issuance.
+- primary.bin — form10k.htm, 343197 B, sha256 836b8d1cc90d1097de564c0f9277722be727fada94c9298d893b58291725f470
+Sha verified against the capture's index-manifest.json at re-issuance.
+Superseded packet documents removed: primary.bin 326601 B sha 28d00c1d0240....
 Guard: blocks=[] alarms=[].
 
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+COMPLETION READ: lane 08 takes this key via reg.py audit-claim and deposits a superseding whole read (supersede true) on this completed set. The interim read's findings stand on the shell deposit as context only.
