@@ -1,0 +1,50 @@
+[
+ {
+  "accession": "0001493152-22-003934",
+  "cik": "1823383",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the registrant is a pre-combination blank check company with no operations. Sweep counts over the packet text: commod- 1 (the sole hit is 'securities or commodities law violations' in the Item 10 legal-proceedings boilerplate), futures 0, NPNS 0, crypto 0. No commodity contract, futures position, or physical-delivery programme is stated anywhere; the target FAHL's grain business is the target's, pre-closing, and is not a position of this registrant.",
+    "location": "Whole document read (single primary, Items 1-16 and financial statements F-1 to F-20) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0, 'total return' 0). The only credit-risk text is Note 2's concentration-of-credit-risk paragraph on the Company's cash account at a financial institution (FDIC coverage prose) \u2014 deposit counterparty prose, not a credit position of the firm; all other 'credit' hits are credit-facility / tax-credit senses. R-B15 not engaged.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk' (p. F-13)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract and no held warrant: the firm holds no equity swap, own-share forward, purchased option, or warrant on another firm's stock (R-D6 not engaged). All own-share content is issuer-side (see features). The issued warrant complex is freestanding, but the filing's own classification is equity-side for every class: neither balance sheet (December 31, 2021 and 2020) carries a warrant or derivative liability \u2014 total liabilities are accounts payable/accrued expenses and the related-party promissory note only; neither statement of operations carries any fair-value remeasurement of warrants; the Private Warrant proceeds ($3,141,667) were credited to additional paid-in capital; Note 9's recurring fair-value table carries only the marketable securities held in the Trust Account; and the December 2021 transfer of 60,000 warrants to director nominees is accounted for as an equity-classified ASC 718 award (Note 5). Under R-B2 v2/v3 the classification split follows the filing's own ASC 815-40 classification, so the warrants stay under eq.issuer and do not ground the eq row. NAMED CALL for lane 13: Note 7 gives the warrants a down-round exercise-price adjustment (on a below-$9.50 capital raise at the Business Combination closing meeting the stated 60%-proceeds and VWAP conditions, the strike resets to 115% of the higher of Market Value and Newly Issued Price and the $16.50 redemption trigger to 165%) \u2014 the feature class the SEC staff's April 2021 statement identified as failing equity classification for many SPACs. This filing does not adopt that conclusion and liability-carries nothing at either anchor. Priced on the filing's own classification (equity, eq.issuer, INACTIVE). Counter-reading: if the instrument terms are priced over the filing's presentation, the warrants are liability-classified freestanding own-share instruments and eq grounds ACTIVE_YE under R-B2 v3 (the 1819493 FY2023 form).",
+    "features": {
+     "eq.issuer": "Issued warrants outstanding at the December 31, 2021 anchor, all equity-presented by the filing (no liability carriage, no remeasurement): 11,500,000 Public Warrants (one per IPO Unit, strike $11.50, exercisable on the later of Business Combination completion or 12 months from the December 15, 2020 IPO closing, redeemable at $0.01 on the $16.50/20-of-30-trading-days trigger, down-round strike adjustment per Note 7); 4,188,889 Private Warrants sold to the Sponsors at $0.75 (cashless exercise, non-redeemable); 100,833 Placement Warrants inside the Placement Units sold to Up and Up Capital, LLC. Aggregate warrants exercisable for 15,789,722 shares. In December 2021 the Sponsor transferred 60,000 of the warrants to director nominees (ASC 718 equity-classified award, Note 5).",
+     "eq.issuer.note_conversion_option": "The January 11, 2021 related-party promissory Note ($2,600,000 outstanding at the anchor, non-interest bearing) originally carried a lender option to convert outstanding amounts into Private Warrants; the option was terminated by amendment on April 28, 2021 (Note 5). An embedded feature of the firm's own issued note \u2014 issuer-side throughout; it never grounded an eq position, so its in-year termination is not an EXITED event.",
+     "eq.issuer.pipe_forward_sale": "PIPE Subscription Agreement dated December 31, 2021: an accredited investor will purchase newly issued ordinary shares of the post-redomiciliation company at $10.50 per share (lesser of 4.99% of post-closing shares or 1,904,761 shares, approx. $20 million), closing contingent on and concurrent with the Business Combination. A forward sale of newly issued own shares in which the firm takes no equity exposure \u2014 issuer side under R-B10's forward-sale form.",
+     "eq.issuer.earnout": "Contingent Earnout Shares issuable to the Seller under the December 19, 2021 Business Combination Agreement (500,000 / 500,000 / 1,000,000 shares on 2022 / 2023 Adjusted EBITDA and 2024 trading-price targets, through calendar 2024) \u2014 issuer-side contingent consideration; the Business Combination was unclosed at the anchor.",
+     "eq.nonclass_context": "The FAHL Bonds ($9.5 million subscribed December 31, 2021 - January 3, 2022, plus $2.5 million January 19, 2022; 6% convertible bonds of FAHL, the acquisition target, converting into Forafric Global PLC shares on closing) are FAHL's own issued instruments: this registrant is neither issuer nor holder, so they ground no class state and are recorded here for whole-document completeness only."
+    },
+    "location": "Note 7 'Stockholders' Equity \u2014 Warrants' (pp. F-18 to F-19); Balance Sheets (p. F-3); Statements of Operations (p. F-4); Statements of Changes in Stockholders' Equity (p. F-5); Note 3 (p. F-14), Note 4 (p. F-14), Note 5 (pp. F-14 to F-15), Note 9 (p. F-20); Item 1 PIPE and Business Combination sections",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract of any kind (sweep: 'foreign currency' 0, swap 0, forward hits are all forward-looking-statement / carryforward / going-forward senses). The only currency content is the Item 1A risk factor listing 'currency fluctuations and exchange controls' among the generic risks of acquiring a non-U.S. target (FAHL, Gibraltar/Morocco) \u2014 the target's prospective exposure, pre-closing, not a position of this registrant, which holds only USD cash and U.S. government securities / money market funds in the Trust Account.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1A 'Risks Relating to Acquiring and Operating a Business Outside of the United States'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or rate contract of any kind (sweep: swap 0, notional 0, collar 0, hedg- hits are the ASU 2020-06 title and 'hedge fund managers' network prose only). The firm's only borrowing is the non-interest-bearing related-party promissory Note ($2,600,000 outstanding at December 31, 2021, Note 5); Trust Account assets are U.S. government securities and Rule 2a-7 money market funds \u2014 holdings, not derivative positions. The 'interest rate' hits are Item 1A negative-interest-rate risk prose about the Trust Account investments. No designation or dedesignation language exists anywhere in the filing.",
+    "location": "Whole document read plus stem sweep; debt at Note 5 'Related Party Loans' (pp. F-15 to F-16) and Balance Sheets (p. F-3)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2021",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1823383_2021 (single primary, form10-k.htm, accession 0001493152-22-003934), claimed via reg.py claim for lane 07 before the read. The packet keys on the document's own designation \u2014 the cover designates the fiscal year ended December 31, 2021, corroborated by the statement-period headers; the draw key year 2022 stands as the named gap (per PACKET.md). Guard: blocks=[] alarms=[] \u2014 concordant with the read: no EX-13 is designated (all exhibits are incorporated by reference) and the financial statements and notes are carried in the primary itself (F-1 to F-20), so coverage is priced whole on the document as read with no discrepancy. Part III (Items 10-14) and the signature block are the CORE known-empty set.",
+  "supersede": true
+ }
+]

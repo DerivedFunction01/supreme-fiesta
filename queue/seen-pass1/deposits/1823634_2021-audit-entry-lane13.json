@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001193125-22-086629",
+  "cik": "1823634",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodit- 0, futures 0, NPNS 0, crypto 0, collar 0). No commodity contract, futures position, or NPNS election is stated anywhere. The Company is a blank check company that has not commenced operations (Note 1); it holds no physical or commodity exposure of any kind.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-11) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'total return' 0, swap 0). The only credit text is Note 2's 'Concentration of Credit Risk' policy prose over the Company's bank cash account and its FDIC coverage limit, which is deposit-account prose, not a credit-derivative position of the firm; all other 'credit' senses are absent (no lines of credit, no credit ratings discussion). R-B15 is not engaged: no payout in the filing is credit-contingent.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk' (F-11)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "The filing liability-classifies both of its freestanding issued warrant classes under ASC 815-40 and carries them at fair value through earnings at the anchor, which grounds eq present use under R-B2 v2/v3 \u2014 the filing's own classification governs, and a liability-classified freestanding own-share instrument is a derivative position the issuer itself reports. Note 10: 'The Warrants were accounted for as liabilities in accordance with ASC 815-40 and are presented within warrant liabilities in the Company's balance sheets' \u2014 Public Warrants $9,257,500 (Level 1) and Private Placement Warrants $207,000 (Level 2) at December 31, 2021; balance sheet warrant liabilities $9,464,500 at December 31, 2021 ($17,831,667 at December 31, 2020), with the FY2021 change in fair value of $8,367,167 recognized in earnings. MD&A Critical Accounting Policies ('Warrant Liabilities'): 'the warrants do not meet the criteria for equity treatment and must be recorded as liabilities... we classify the warrants as liabilities at their fair value and adjust the warrants to fair value at each reporting period.' Item 1A states the same: 'our warrants are accounted for as derivative liabilities.' Note 8: 13,416,667 Public Warrants and 300,000 Private Placement Warrants outstanding at December 31, 2021 and 2020, each whole warrant exercisable for one share of Class A common stock at $11.50 \u2014 freestanding instruments under a separate warrant agreement with Continental as warrant agent (Note 8; Exhibit 4.4), detachable and separately traded (CTAQW). Counter-reading named for lane 13: under R-B2 v1 (issuance alone) both classes would sit under eq.issuer with eq INACTIVE \u2014 the v1 form the priced stage assembly still carries; the v2/v3 classification split controls the reader read, and because BOTH classes fail equity classification here, no per-class split arises (the 1819493 FY2023 both-classes-liability form). No entered equity contract (equity swap, own-share forward purchase, purchased option, ASR) and no warrant held on another firm's stock appears anywhere in the filing (sweep: swap 0, 'total return' 0; option hits are the underwriters' over-allotment option and election senses only). The warrant complex is also recorded in the eq.issuer payload below as the issuer instruments they are. No dedesignation event: no hedge designation exists anywhere in the filing (dedesignat- 0, discontinu- 0; the single designat- hit is preferred-stock 'designations').",
+    "features": {
+     "eq.issuer": "Issued warrant complex: 13,416,667 Public Warrants (sold in the December 14, 2020 IPO units, CTAQW) and 300,000 Private Placement Warrants (sponsor placement units), each whole warrant exercisable for one Class A share at $11.50, expiring five years after a Business Combination or earlier on redemption/liquidation (Notes 3, 4, 8). Both classes liability-classified under ASC 815-40 and carried at fair value through earnings ($9,464,500 at December 31, 2021; Note 10) \u2014 that liability classification is what grounds the eq state under R-B2 v2/v3. Other issuer-side content: Class B founder shares (10,062,500) convert one-for-one into Class A on completion of a Business Combination (Note 7); Working Capital Loans convertible into placement-type units at the lender's option up to $1,500,000 \u2014 none outstanding at December 31, 2021 (Note 5); post-anchor subsequent event recorded for completeness and grounding nothing at the anchor: January 24, 2022 Sponsor convertible promissory note up to $300,000, $150,000 outstanding at March 28, 2022 (Note 11)."
+    },
+    "location": "Note 10 'Fair Value Measurements' (F-17 to F-19), Note 2 'Warrant Liabilities' (F-10), Note 8 'Warrants' (F-14/F-15), Balance Sheets (F-3), MD&A 'Critical Accounting Policies \u2014 Warrant Liabilities'",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'foreign currency' and no currency contract, forward, or option of any kind (sweep: 'foreign currenc' 0, swap 0, notional 0; all 11 'forward' hits are forward-looking-statements boilerplate, 'going-forward basis', and NOL 'carryforward'). The only 'currency' hits are business senses ('acquisition currency', 'use its shares as currency for acquisitions'). The Company has no operations, no foreign exposure, and its Trust Account holds only U.S. Treasury securities and Treasury money market funds (Notes 2 and 10).",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-11) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet (sweep: swap 0, notional 0, futures 0, collar 0, bifurcat- 0). The Company is a pre-combination blank check company with no borrowings and no debt outstanding at the anchor (Note 6: no long-term debt; the only liabilities are accrued expenses, the warrant liabilities, and the deferred underwriting fee). Its assets are cash and U.S. Treasury securities / Treasury money market funds held in the Trust Account (Notes 2 and 10) \u2014 investments, not derivative positions. The only 'interest rate' hits are MD&A market-risk prose ('increases in interest rates' among general economic factors) and the Monte Carlo / Binomial Lattice 'risk-free interest rate' valuation input used to fair-value the warrant liabilities (Note 10) \u2014 a valuation assumption, not a rate contract. No interest rate swap, cap, hedge, or designation language appears anywhere; Item 7A is not required for smaller reporting companies and nothing in the notes supplies a rate position. No dedesignation event is possible (no designated relationship exists).",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-11) plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2021",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure packet (lane 13), claimed via reg.py claim for lane 07 before the read; packet 1823634_2021 holds the primary only (10-K d312953d10k.htm, accession 0001193125-22-086629) \u2014 no EX-13 is designated in the exhibit index and the financial statements sit inside the primary at Item 8 (F-1 to F-19), so the document set is complete as issued. PACKET.md guard: alarms [], blocks [] \u2014 clean and concordant with the read; no discrepancy. Cover designates the fiscal year ended December 31, 2021, matching the packet key year 2021 \u2014 no re-key.",
+  "supersede": true
+ }
+]

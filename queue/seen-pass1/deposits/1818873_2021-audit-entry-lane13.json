@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001410578-22-000238",
+  "cik": "1818873",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep counts commodit- 0, futures 0, NPNS 0, crypto 0, collar 0 over the entire packet. The registrant is a blank check (shell) company with no operations, no revenues and no procurement (Item 1; Note 1: 'As of December 31, 2021, the Company had not commenced any operations'); no commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read (Items 1-9B, financial statements and Notes 1-10) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep counts 'credit default' 0; the single 'total return' hit is the Item 5 performance graph (cumulative total return of the Class A ordinary shares vs the S&P indices), not an instrument. The only credit text is Note 2's 'Concentration of Credit Risk' paragraph (a cash account at a financial institution vs the FDIC coverage limit) and counterparty/claims prose in the risk factors. No credit derivative, credit default swap, total return swap, or other credit-contingent payout contract appears anywhere; R-B15 is not engaged.",
+    "location": "Whole document read plus stem sweep; nearest text Note 2 'Concentration of Credit Risk' (p. F-15) and Item 5 performance graph (p. 42)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "ACTIVE_YE rests on the filing's own liability classification of its two freestanding issued warrant classes, under R-B2 v2/v3 (the classification split governs freestanding own-share instruments). Note 2 (Warrant Liabilities): the Public Warrants and Private Placement Warrants are accounted for under ASC 815-40; a provision in the Warrant Agreement related to certain tender or exchange offers 'precludes the Warrants from being accounted for as components of equity. As the Warrants meet the definition of a derivative as contemplated in ASC 815, the Warrants are recorded as derivative liabilities on the balance sheets and measured at fair value at inception (on the date of the Initial Public Offering) and at each reporting date in accordance with ASC 820, with changes in fair value recognized in the statements of operations in the period of change.' Balance sheet: warrant liabilities $77,910,000 at December 31, 2021 ($130,037,500 at December 31, 2020); FY2021 change in fair value of warrant liabilities of $52,127,500 ran through earnings. Note 9 measures the classes separately at the anchor: Public Warrants (28,750,000 outstanding) $56,350,000 (Level 1) and Private Placement Warrants (11,000,000 outstanding) $21,560,000 (Level 2), $1.96 per warrant. Both classes are therefore liability-carried derivative positions at the anchor and ground the eq row; neither class is equity-classified in any part of the filing. No dedesignation: no designated hedging relationship exists anywhere in the filing (sweep: dedesignat- 0, discontinu- 0), so the flag is false. Counter-reading named for lane 13: under the superseded v1 issuance-alone carve-out both classes would sit entirely under eq.issuer with eq INACTIVE; R-B2 v2/v3 as amended governs, and this filing's facts are the 1819493 FY2023 specimen's shape (both classes liability-classified). No entered equity contract (equity swap, forward, purchased option, ASR) and no held warrant on another firm's stock is stated anywhere (sweep: swap 0, notional 0; every 'option' hit is the underwriters' over-allotment option, conversion-of-loan language, or an ASU title).",
+    "features": {
+     "eq.issuer": "found - Public Warrants: 28,750,000 freestanding warrants issued in the IPO Units, each exercisable for one Class A ordinary share at $11.50, liability-classified under ASC 815-40 and carried as a derivative liability at fair value $56,350,000 at December 31, 2021 (Note 9, Level 1); these ground the eq state under R-B2 v2/v3 and are recorded here as the issuer specimens. Private Placement Warrants: 11,000,000 freestanding warrants issued to the Sponsor at $2.00 per warrant, exercisable at $11.50, liability-classified on the same terms, fair value $21,560,000 at the anchor (Note 9, Level 2); also grounding. Founder shares: 28,750,000 Class B ordinary shares convertible into Class A ordinary shares one-for-one at the Business Combination (Note 5/Note 7) - an issued-share conversion feature, issuer-side only. Contingent issuer warrants: up to $2,500,000 of Working Capital Loans convertible into warrants at $2.00 per warrant at the lender's option (Item 13 / Note 5) - none issued at the anchor. Director RSUs: 200,000 restricted stock units granted Dec 2020 / Oct 2021, contingent on a Business Combination (Note 6) - compensation under ASC 718, not an eq position."
+    },
+    "location": "Note 2 'Warrant Liabilities' (p. F-13); Balance Sheets (p. F-5) warrant liabilities line; Note 8 'Warrant Liabilities' (pp. F-20-F-21); Note 9 'Fair Value Measurements' (pp. F-21-F-23); MD&A 'Critical Accounting Policies - Warrant Liabilities' (p. 46); Item 1A risk factor 'Our warrants are accounted for as liabilities' (p. 38)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep counts 'foreign currency' 0; the single 'foreign exchange' hit is an Item 1A risk factor about risks of pursuing a cross-border Business Combination (currency fluctuations, exchange controls) - no FX contract, position, or programme is stated. The registrant is a Cayman Islands blank check company with no operations and no foreign-currency exposure; no forward, swap, or option on any currency appears anywhere (sweep: swap 0, forward hits all forward-looking-statement / carryforward senses).",
+    "location": "Whole document read plus stem sweep; nearest text Item 1A cross-border risk factor (p. 27)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep counts swap 0, notional 0, collar 0. Item 7A states 'As of December 31, 2021, we were not subject to any market or interest rate risk' and the Trust Account assets are U.S. government securities with a maturity of 185 days or less / Treasury money market funds. The firm's only borrowing is a non-interest-bearing promissory note from the Sponsor ($812,500 outstanding at the anchor; Note 1 / Note 5), which is plain related-party debt, not a derivative. Every 'interest rate' hit is trust-yield prose, a post-combination risk-factor list, or the Item 7A statement; no interest rate swap, cap, floor, or other rate contract is stated anywhere. No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Item 7A (p. 47); Note 1 and Note 5 (Promissory Note); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2021",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1818873_2021 (draws 3-4 supply, draw6-t04): primary 10-K ipof-20211231x10k.htm (accession 0001410578-22-000238, report date 2021-12-31) read whole in order plus post-read stem sweep. Guard: PACKET.md records the packet guard-clean and the read concurs - no discrepancy: the primary designates no EX-13 and carries its financial statements and notes in Item 8 itself, so the packet's single-document set is the filing's complete substantive set (Part III Items 10-14 and signatures are the CORE known-empty set, covered by the sweep). Document designates the fiscal year ended December 31, 2021, equal to the packet key year - no re-key. Filing already claimed for lane07 before the read; read blind (no register, panel, or prior-deposit material consulted).",
+  "supersede": true
+ }
+]
