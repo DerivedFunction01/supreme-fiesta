@@ -24,3 +24,13 @@ read once on this completed set via reg.py audit-claim and
 deposit in the standing completion form (supersede true). The
 shell deposit records the master-feeder look-through form as
 noted-not-taken for this read.
+
+CORRECTION to the completed-set block above: the capture
+carried BOTH exhibits of the accession. exhibit.bin is
+Exhibit 13.01 (a10-3641_4ex13d01.htm, 843817 B, sha256
+6eda08a1cf4df9463fac023f3a9bd07a49e30d4e439bd6c166f9b050c5409e9f) — the commissioned document;
+exhibit2.bin is Exhibit 13.02 (a10-3641_4ex13d02.htm, 893585 B,
+sha256 65aae0737fa01f0305589f1055e3527d1e3fa06e81f843fec2e8479c65147cce). The completed set is
+primary + 13.01 + 13.02; guard over the full set:
+blocks=[] alarms=[]. The completion read
+rests on the full set.
