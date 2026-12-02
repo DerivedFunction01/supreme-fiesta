@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001350593-17-000062",
+  "cik": "1350593",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: 'commodit-' occurs 5 times, all physical senses \u2014 raw materials (brass ingot, scrap steel, sand, resin) purchased at current market prices, 'commodity municipal castings' as a product description, and Item 7A's Commodity Price Risk section, which states price exposure only and no contract or position. Sweep counts: futures 0, crypto 0, bitcoin 0. No commodity forward, futures position, or NPNS election stated anywhere; Note 8's derivative inventory is confined to interest rate swaps and currency swaps.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-19) plus stem sweep; nearest text is Item 7A 'Commodity Price Risk' (p. 34)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, 'credit swap' 0, 'credit deriv' 0), so R-B15 is not engaged. All 'credit' text is trade-receivable credit losses and allowance (Note 2), corporate/debt credit ratings (MD&A), the ABL/Term Loan credit facilities, and counterparty/credit-risk prose. The Walter Energy joint-and-several federal tax liability and the Tyco indemnities (Item 3, Note 17) are tax/legal contingencies, not credit-derivative positions of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 receivables/credit-loss policy and Item 7A market-risk introduction",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: 'equity swap' 0, 'put option' 0, 'call option' 0, 'capped call' 0, convertib- 0). All 'warrant' hits are product-warranty prose and the Item 12 equity-compensation table column header ('options, warrants and rights'); all option content is employee stock options, RSUs, PRSUs, ESPP and cash-settled phantom units under the compensation plans (Notes 10-11), which are compensation, not eq positions. The firm issued no warrants or convertible debt, so no eq.issuer payload arises. The 2017 open-market repurchases (4,581,227 shares under the buyback authorization) are not an entered own-share forward or ASR; no ASR is stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Notes 10-11 (capital stock and stock-based compensation) and Item 5 issuer purchases",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "U.S. dollar-Canadian dollar currency swap contracts outstanding at the September 30, 2017 anchor: Note 8 \u2014 in connection with the February 2017 Singer Valve acquisition the Company loaned funds to a Canadian subsidiary and 'entered into a U.S. dollar-Canadian dollar swap contract with the Canadian subsidiary and an offsetting Canadian dollar-U.S. dollar swap with a domestic bank' to reduce the currency exposure on the intercompany loan; the swaps are carried on the consolidated balance sheet at a fair value liability of $1.3 million at September 30, 2017 (other noncurrent liabilities), against $nil at September 30, 2016. The parent-subsidiary leg eliminates in consolidation; the offsetting bank-facing contract is the consolidated position. The filing names them 'currency swap contracts' and describes only the currency exchange against the loan \u2014 no interest-stream exchange is described, no rate is stated for either leg, and 'cross-currency' occurs 0 times \u2014 so under R-B1 they ground fx alone and carry no ccirs flag (ir is independently ACTIVE_YE on the plain interest rate swap book). The swaps are expressly 'not designated as hedges', which under R-B6 is never a dedesignation event; flag false.",
+    "location": "Note 8 'Derivative Financial Instruments' (p. F-18) and Note 2 'Derivative Instruments and Hedging Activities' policy",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swap contracts outstanding at the September 30, 2017 anchor: Note 8 \u2014 under the April 2015 contracts the Company receives 3-month LIBOR (floor 0.750%) and pays fixed 2.341% on an aggregate notional of $150.0 million, fixing the cash interest rate on $150.0 million of Term Loan borrowings at 4.841% through September 30, 2021 (maturity after the anchor, no termination stated). Designated as cash flow hedges of future interest payments (shortcut method); carried at a fair value liability of $2.5 million at September 30, 2017 ($1.2 million other current liabilities + $1.3 million other noncurrent liabilities). Corroborated by $1.9 million of FY2017 interest expense on interest rate swap contracts (MD&A and Note 13; $nil in 2016 because the hedge period began September 30, 2016) and by the live-hedge AOCI balance for derivative instruments of $(1.5) million net of tax at the anchor with $3.0 million of current-period OCI (Note 14). The contracts remain designated \u2014 no dedesignation, discontinuation, or termination language appears anywhere in the filing (sweep: dedesignat- 0); flag false. The USD-CAD currency swaps in the same note ground fx alone under R-B1 (no interest-stream exchange described) and add nothing to this row.",
+    "location": "Note 8 'Derivative Financial Instruments' (p. F-18); also MD&A Term Loan section, Item 7A Interest Rate Risk, Notes 2, 13 and 14",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2017",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw5-t08), claimed via reg.py claim for lane 07 before the read; packet guard-clean (PACKET.md: primary passes clean, no alarms, no blocks) and the whole read confirms the document set entire \u2014 primary-only packet with the financial statements and Notes 1-19 carried inside the primary, no EX-13 designated in Item 15, Part III proxy-incorporated (CORE known-empty set)",
+  "supersede": true
+ }
+]

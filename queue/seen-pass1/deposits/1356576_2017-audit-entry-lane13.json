@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001047469-18-001210",
+  "cik": "1356576",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (sweep counts: commodity 0, futures 0). No commodity contract, futures position, or NPNS election stated anywhere; raw-material content is physical procurement/manufacturing prose only (third-party CMO supply of API and finished product).",
+    "location": "Whole document read (10-K body, financial statements and Notes 1-16) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout anywhere (sweep: 'credit default' 0). The only credit text is Note 2's concentration-of-credit-risk prose over cash, accounts receivable and marketable securities (counterparty/customer credit quality) and collectability allowances \u2014 counterparty risk prose, not a credit-derivative position; R-B15 is not engaged.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract on a whole read: no equity swap, own-share forward, purchased option, ASR, or held warrant anywhere; Item 12's footnote confirms the only outstanding equity-compensation securities are stock options (compensation content, not positions). Issuer instruments are recorded under eq.issuer and never ground the row: (i) the conversion option of the 7.50% Convertible Senior Secured Notes ($90.0M issued May 3, 2013) was equity-classified at issuance \u2014 Note 8: 'Conversion option reported as debt discount and APIC' ($22,336K) \u2014 and was never carried as a derivative liability; (ii) the Notes' interest make-whole provision is an embedded feature of the same own-issued instrument, bifurcated and carried as a Level 3 derivative liability ($114K at December 31, 2016, Note 3) \u2014 under the R-B7 carve-out an embedded feature in the firm's own issued instruments stays eq.issuer and is not classed by underlying (the R-B2 classification split governs freestanding instruments only); (iii) issued warrants to purchase common stock were exercised in 2015 (32,523 shares, $652K) and none were outstanding in 2016 or 2017 (Note 11). Sub-state: expired or converted before year end \u2014 the make-whole provision expired May 1, 2017 and all Notes had converted by July 2017 (derivative liabilities and Notes both $0 at December 31, 2017), so no issuer instrument stood at the anchor either; the row is INACTIVE, not EXITED, because issuer instruments never set the eq state. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Conversion feature and interest make-whole provision of the firm's own 7.50% Convertible Senior Secured Notes due 2019 (conversion option equity-classified in APIC at issuance; make-whole bifurcated as a derivative liability, $114K at Dec 31, 2016), plus issued warrants exercised in 2015 \u2014 sub-state: expired or converted before year end (make-whole provision expired May 1, 2017; all Notes converted by July 2017; no warrants outstanding in 2016-2017)"
+    },
+    "location": "Note 8 'Convertible Senior Secured Notes', Note 3 'Fair Value of Financial Instruments', Note 9, Note 11 EPS anti-dilutive table, Item 12 equity compensation plan table",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with an express non-hedging statement: Item 7A \u2014 'We do not hedge our foreign currency exchange rate risk. Transactions denominated in currencies other than U.S. dollar are recorded based on exchange rates of the time such transaction arises.' That is the sole foreign-currency context in the document; no FX forward, swap or option and no cross-currency swap appears anywhere (sweep: 'cross-currency' 0, swap 0).",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read, with express non-use statements: Item 7A \u2014 'We do not engage in any hedging activities against changes in interest rates' and 'We do not have any currency or other derivative financial instruments other than the interest make-whole payment associated with our Notes.' No interest rate swap or any rate contract appears anywhere (sweep: swap 0, notional 0). The interest make-whole is an embedded feature of the firm's own issued convertible Notes and is recorded under eq.issuer per the R-B7 carve-out, not classed by underlying; in any case the provision expired May 1, 2017 and all Notes converted by July 2017, so nothing stood at the anchor. Remaining rate text is investment-exposure prose in Item 7A and valuation-input senses (fair-value hierarchy, Black-Scholes risk-free rate). The firm never designated any hedge, so no dedesignation event exists (sweep: dedesignat- 0; the ASU 2017-12 discussion in Note 2 is pronouncement mechanics, R-D3).",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; Note 3 and Note 8 for the make-whole/Notes complex",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2017",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure packet (accession-direct), claimed via reg.py claim for lane 07 before the read; packet is primary-only and the guard face is clean (alarms [], blocks []), consistent with the read \u2014 the Item 15 exhibit index designates no EX-13 and the financial statements are carried inside the primary, so the document set is entire; cover designates the fiscal year ended December 31, 2017, matching the packet key (no re-key)",
+  "supersede": true
+ }
+]
