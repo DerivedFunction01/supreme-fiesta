@@ -1,11 +1,21 @@
-# Packet 29302 FY1996 — draws 3-4 supply (t2cure-bundle)
+# Packet 29302_1996 — completion re-issuance (catch-up 301 cure)
 
-Accession 0000890566-97-000914 (report date None). Captured by tranche-2 cure bundle re-drive, run derivative-capture-t2cure-bundle-20261201T133319Z; store at store/captures/t2cure-bundle/caps/29302_1996_000914/.
+CIK 29302, FY1996. Accession 0000950129-97-001186 (foreign prefix
+950129, the filing agent's; cover verified at lane 02 and at lane 13
+from the submission itself: CONFORMED SUBMISSION TYPE 10-K405, FOR
+THE FISCAL YEAR ENDED DECEMBER 31, 1996, Commission File Number
+1-7867).
 
-- primary.bin — 10-K 0000890566-97-000914.txt, 18381 B, sha256 e8df38c0838940cd3e45c54875f474990c1ebb342d1803bfc241e208d2496887
-Shas verified against the capture’s index-manifest.json at issuance.
-Guard: the primary passes clean (declared , role , no alarms, no blocks) — this packet is guard-clean.
+Document set: primary.bin = the complete submission text, 600,713 B,
+sha256 7707de3a05204d786bbb1da1150df127f3102c96da9c0a97d5f95f2e55b0511f
+(capture run derivative-capture-29302full-20261202T021839Z, landed at
+lane 02 store/captures/29302full/, commit 8ade3724; sha verified at
+lane 13 against that record).
 
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.
+Guard: clean over the converted text (507,855 chars; no blocks, no
+alarms).
 
-Paired form added at issuance: amendment.bin — the pair's second document (10-K, 0000950129-97-001186.txt, accession 0000950129-97-001186, 600713 B, sha256 7707de3a05204d786bbb1da1150df127f3102c96da9c0a97d5f95f2e55b0511f; manifest-verified; bundle re-drive capture). Read the packet's documents together in the 53669 both-forms form.
+This packet REPLACES the struck packet entire (the header-only
+10-K/A set entered at catch-up 301 as INACTIVE entire on a
+header-only capture). The completion read on this set supersedes
+that entry; supersession to be verified in both orders at intake.
