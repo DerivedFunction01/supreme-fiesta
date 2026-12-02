@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001628280-17-005499",
+  "cik": "1348334",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the only 'commodit-' occurrence in the entire packet is 'commodity hardware' \u2014 the product sense for the firm's appliances (Item 1, Manufacturing). Sweep counts: futures 0, crypto 0, bitcoin 0, NPNS / 'normal purchase' 0. No commodity contract, futures position, or physical-delivery programme is stated anywhere; the firm's purchase commitments (Note 9) are ordinary inventory/services procurement with no derivative or NPNS statement.",
+    "location": "Whole document read (10-K primary, Items 1-9B and Notes 1-12) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The credit text is concentration-of-credit-risk prose over cash and receivables (Note 1), the PCI credit-card security standards (Item 1A), the undrawn SVB credit facility (Note 8), and tax-credit senses. The Level 3 contingent consideration liabilities (Notes 2-3) are acquisition earnout consideration remeasured at fair value, not a credit-contingent payout instrument, and ground no class.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentration of Credit Risk and Significant Customers' (p. 73)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: 'equity swap' 0; all 21 'warrant' hits are 'warranty' \u2014 product warranty prose; 'total return' hits are the Item 5 stock performance graph). Employee stock options, RSUs and the ESPP (Note 5) are compensation-plan content, not eq positions. Issuer side: no warrants or convertible instruments are issued or outstanding \u2014 the redeemable convertible preferred stock line is zero in every presented year, blank-check preferred is authorized but unissued, and no convertible debt exists; the September 2015 stock repurchase programme is an open-market purchase authorization with purchases made in the open market (498K shares in fiscal 2017) \u2014 no ASR and no entered own-share forward, so nothing stands under eq.issuer at the anchor either. The equity-method and cost-method holdings of a privately-held company's stock (Note 2, 'Other Investments') are share investments, not derivative contracts. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 5 'Stockholders' Equity (Deficit)' (pp. 88-90) and Item 5 issuer-purchases table (p. 40)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign exchange forward programme stated, but no position at the anchor and no fiscal-2017 use stated: Item 7A \u2014 'Beginning in fiscal 2015, we utilized foreign exchange forward contracts to manage foreign currency risk associated with foreign currency denominated monetary assets and liabilities, primarily trade receivables... There were no open contracts as of February 28, 2017.' Note 1 (Foreign Currency) repeats the programme in permissive form ('We may utilize foreign exchange forward contracts...') and states 'There were no open contracts as of February 28, 2017 and February 29, 2016', with forward fair-value changes recorded in other expense, net. No notional, contract count, or in-year entry/settlement is stated for any year; no derivative asset or liability appears on either balance sheet; AOCI carries only foreign currency translation and available-for-sale components (no hedge component); the only fiscal-2017 FX figure, the $(0.8) million net loss in Note 11, is attributed by Note 1 to foreign exchange transactions generally, not to the forwards. This is the R-B8 stated-practice form with no anchor position and no in-year use stated, so INACTIVE under R-B5/R-B8 rather than EXITED_YE, which requires stated in-year use or closure. Named flip condition for lane 13: if 'have utilized ... beginning in fiscal 2015' is read as attesting continuing in-year use through fiscal 2017, fx would price EXITED_YE. The forwards are undesignated economic hedges (no designation language anywhere in the filing); no dedesignation event stated.",
+    "location": "Item 7A 'Foreign Currency Exchange Risk' (p. 65); Note 1 'Foreign Currency' (p. 77); Item 1A currency risk factor (p. 24)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' in the entire packet (sweep: swap 0, 'interest rate swap' 0, notional 0). No interest rate swap, cap, collar, or rate contract of any kind is stated. The firm's rate exposure is a fixed-rate 6.23% note payable secured by its headquarters (Note 8) and an undrawn $25.0 million SVB credit facility \u2014 debt instruments, not derivatives; Item 7A's interest-rate sensitivity text concerns the cash and marketable securities portfolio only. No designation or dedesignation language exists.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Interest Rate Sensitivity' (p. 65) and Note 8 'Borrowings' (p. 94)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2017",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw5-t04), packet 1348334_2017; claimed via reg.py claim for lane 07 before the read. Guard discrepancy recorded: PACKET.md's part-shell block fired on the primary and was overridden at issuance on content verification (issued over the block, NOT guard-clean); the read confirms Item 7A and Item 8 markers and the full financial statements and Notes 1-12 are present in the primary, so the document set is entire as read and coverage is whole. No EX-13 is designated (statements sit inside the primary); Part III is incorporated by reference to the definitive proxy (CORE known-empty set).",
+  "supersede": true
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001353283-17-000008",
+  "cik": "1353283",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep counts futures 0, crypto 0, bitcoin 0; the only 'commodit-' hits are 'commodity computing' product senses in Item 1 (the firm's platform runs on commodity hardware). No commodity contract, futures position, or NPNS election stated anywhere in the document set.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep 'credit default' 0, 'total return' hits are the Item 5 stock performance graph only. All credit text is counterparty/collection senses \u2014 Note 1 'Concentration of Risk' (cash, investments, accounts receivable), the allowance for doubtful accounts, and tax-credit carryforwards. No credit derivative, CDS, or credit-contingent payout contract (R-B15) anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentration of Risk'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for entered equity contracts on a whole read: sweep 'equity swap' 0, 'capped call' 0; no equity forward, purchased option, ASR, or held warrant (R-D6) anywhere. Stock options, RSUs, PSUs and the ESPP (Notes 7-8) are employee compensation content, not eq positions. Issuer side (eq.issuer, sub-state: expired or converted before year end): the firm's preferred stock warrants are a pre-IPO financing instrument \u2014 Item 6's five-year table shows 'Change in fair value of preferred stock warrants' only in the fiscal 2013 column ($14,087K), zero thereafter; the warrants converted at the April 2012 IPO and no warrant or convertible instrument of the firm is outstanding at January 31, 2017. Considered and not grounding: the held convertible promissory note investments in a privately-held company (Note 2; $3.0M carrying value at January 31, 2017, classified available-for-sale and carried at fair value as a whole security) \u2014 the filing states no bifurcation of the conversion feature, so under R-B7 the non-bifurcated embedded feature is non-usage, and a held investment security is not an entered equity-derivative contract. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; Note 2 'Assets Measured at Fair Value ... Unobservable Inputs' (convertible note investments), Item 6 (preferred stock warrants line), Notes 7-8 (equity and compensation plans)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency forward contracts in use at the anchor under a rolling balance-sheet hedging programme: Note 1 \u2014 'We use foreign currency forward contracts as a part of our strategy to manage exposure related to foreign currency denominated monetary assets and liabilities. These contracts typically have maturities of one month... carried at fair value as either assets or liabilities on the consolidated balance sheets with changes in the fair value recorded to Other income (expense), net.' Item 7A (present tense): 'We seek to minimize the impact of certain foreign currency fluctuations by hedging certain balance sheet exposures with foreign currency forward contracts. Any gain or loss from settling these contracts is offset by the loss or gain derived from the underlying balance sheet exposures.' MD&A states fiscal 2017 other income (expense) consists in part of 'changes in the fair value of forward exchange contracts', attesting in-year positions marked during the read year. JUDGMENT CALL named for lane 13: no anchor-dated notional or fair-value table exists (amounts are not broken out on the balance sheet face); ACTIVE_YE rests on the combination of the one-month rolling programme against continuing foreign-currency monetary assets/liabilities, the policy note's present-tense balance-sheet carrying statement over the presented balance sheets, and in-year fair-value changes in earnings. The alternatives are named: R-B8 stated-practice INACTIVE (if the carrying language is read as pure policy) and EXITED_YE (if an express anchor tie is required) \u2014 EXITED was rejected because nothing states the programme ceased or stood empty at January 31, 2017. The single 'swap' hit in the document is Item 1A's menu of strategies the firm 'may implement' ('forward contracts, options and foreign exchange swaps') \u2014 permission/menu language under R-B8/R-B12 carrying no position and no CCIRS (R-B1 not engaged). Contracts are expressly NOT designated as hedges under ASC 815, so no dedesignation event (R-B6).",
+    "location": "Note 1 'Foreign Currency Contracts' (Notes to Consolidated Financial Statements); Item 7A 'Foreign Currency Exchange Risk'; MD&A 'Interest and other income (expense), net' components paragraph",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep 'interest rate swap' 0, 'cross-currency' 0, notional 0; the document's only 'swap' occurrence is the Item 1A strategy menu's 'foreign exchange swaps' (fx context, no rate framing \u2014 R-B12, and no CCIRS is named or described, so R-B1 double-grounding does not arise). Item 7A's Interest Rate Risk section covers only the cash/investment portfolio and the undrawn revolver: 'As of January 31, 2017, we had no balance outstanding under this agreement' (Note 6, Silicon Valley Bank facility). Fiscal 2017 interest expense arises from the build-to-suit financing lease obligation, not from any rate contract. No caps, collars, futures, or rate forwards stated; no designation or dedesignation language.",
+    "location": "Whole document read plus stem sweep; Item 7A 'Interest Rate Risk' and Note 6 'Debt Financing Facilities'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2017",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1353283_2017 (draws 3-4 supply, draw5-t09), claimed for lane07 before the read; PACKET.md guard-clean (no alarms, no blocks) and the read confirms the set entire: primary-only packet, the 10-K carries Items 1-9B and the full financial statements with Notes 1-12 in the primary itself, Item 15 designates no EX-13, Part III is proxy-incorporated (CORE known-empty set). Cover designation 'For the Fiscal Year Ended: January 31, 2017' matches the packet key year 2017 - no re-key.",
+  "supersede": true
+ }
+]
