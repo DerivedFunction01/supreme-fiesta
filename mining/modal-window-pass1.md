@@ -116,3 +116,25 @@ family's usable EFTS surface is the priced compounds (NU-4
 form), not new anchor×instrument pairs. Routed to lane 13 for
 staging, lane 14 for the CR cautions, and lane 11 (non-use)
 for the NU forms.
+
+## Disposition (lane 11 reconciliation, bb4c3f65)
+
+Lane 11 (non-use) received the pass at population scope (its
+charter prices per class; the pooled counts carry no
+class-scope price) and adopted the anchor inventory and the
+negative result. **All four forms are returned, none staged
+as a priced form:** the two "future" forms' bound fails
+checklist item 6 in substance (the temporal-noun sense
+dominates beside modals; a cp re-entry needs the contract
+sense fixed in the leaf, priced per era at class scope);
+"periodically NEAR(10) contract" may stand only as a generic
+population leaf (its bound spots nothing under R-B12);
+"periodically NEAR(10) option" is sub-floor on a generic
+cross-class term (re-entry needs a class-qualified term,
+era-stated count, class-scope price). The small
+ACTIVE-skewed anchors and the mined tier are adopted at
+lane 11 as context anchors for combination pricing, as NU
+evidence: none. Lane 11's generator2 extension is also
+recorded: the deemed forms and "opportunistically" appear in
+none of its scoped acct-cik modules either — the divergence
+runs from the tagging as well as from generator2.
