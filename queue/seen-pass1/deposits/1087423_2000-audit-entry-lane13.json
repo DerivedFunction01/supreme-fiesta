@@ -1,0 +1,38 @@
+[
+ {
+  "cik": "1087423",
+  "fiscal_year": 2000,
+  "accession": "0000899243-01-500111",
+  "supersede": true,
+  "classes": {
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', or any commodity contract language in the entire filing (stem sweep: commodity 0 in derivative senses, futures 0, 'forward contract' 0). The registrant is a software/services company (Red Hat, Inc.); no physical-commodity procurement, hedging programme, or NPNS election is stated anywhere."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, protection contract, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 2 'Significant Customers and Credit Risk' \u2014 concentrations of credit risk in temporary cash investments and trade receivables, with ongoing credit evaluations and no collateral required \u2014 counterparty/receivable exposure prose, not a credit-derivative position. All 'guarantee' hits are non-derivative senses (forward-looking-statements disclaimer, web-advertising guaranteed connections, financing-availability prose, FDIC-guaranteed deposits). No guarantee or recourse obligation is carried as a derivative."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative position: no equity swap, forward, purchased option, or held warrant appears anywhere in the filing. Item 7A states the company-wide negative: 'Red Hat did not hold derivative financial instruments as of February 28, 2001, and has never held such investments in the past.' Issuer-side own-share content is recorded in the features payload (eq.issuer): employee stock options under the 1998/1999 plans (17,389,314 options outstanding at February 28, 2001, Note 14) and warrants issued to three employees on October 10, 1995 (969,900 shares underlying at $0.0001 exercise price outstanding at February 28, 2001, Note 14) \u2014 equity-classified compensation instruments issued by the firm, not liability-classified and not carried as derivative liabilities, so they stay under eq.issuer per R-B2 and ground no eq state. Cost-basis investments in other companies (Note 7, $8,000,005) carry no stated warrant or option holding. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found \u2014 issued employee warrants (Oct 10, 1995; 969,900 shares underlying at $0.0001, outstanding at Feb 28, 2001) and employee stock options (17,389,314 outstanding) under Note 14; equity-classified compensation instruments, recorded as issuer payload, state INACTIVE"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use on a whole read: Item 7A states 'Red Hat did not hold derivative financial instruments as of February 28, 2001, and has never held such investments in the past.' The Foreign Currency Risk section of Item 7A describes exposure only \u2014 receivables denominated in foreign currency and translation of non-U.S. operations \u2014 with no forward, swap, or option contract named (sweep: 'currency swap' 0, 'forward contract' 0, swap 0, notional 0). Note 2 records foreign exchange gains and losses as not material for all three years presented, arising from remeasurement/translation, not from contracts. The accumulated other comprehensive income components are an unrealized gain/loss on marketable securities and a foreign currency translation adjustment \u2014 translation AOCI, not derivative AOCI, and no hedge line exists (R-D2)."
+   },
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use on a whole read: Item 7A states 'Red Hat did not hold derivative financial instruments as of February 28, 2001, and has never held such investments in the past.' The Interest Rate Risk section describes only the held portfolio of cash equivalents and fixed-income investments (government and corporate obligations, money market funds) with a maturity/average-rate table \u2014 no interest rate swap, cap, floor, or forward is named anywhere (sweep: swap 0, 'interest rate swap' 0, notional 0). SFAS 133/137 appears only as recent-pronouncement boilerplate (MD&A and Note 2) stating adoption 'is not expected to have a material impact' \u2014 no designated relationship, position, or adoption-date designation exists; pre-FAS 133 era, no dedesignation event stated."
+   }
+  }
+ }
+]
