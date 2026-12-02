@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001077771-21-000011",
+  "cik": "1077771",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (stem sweep counts: commodity 0, futures 0). Note 19's derivative inventory is confined to interest rate lock commitments, interest rate forward sales commitments, interest rate swaps and foreign currency derivatives; no commodity contract, futures position or NPNS election is stated anywhere.",
+    "location": "Whole document read plus stem sweep; derivative inventory at Note 19",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere; Note 19's derivative inventory contains no credit class. The single 'credit default' sweep hit is the loan risk-rating methodology ('credit default risk' scale for borrower grading), and all other 'credit' hits are allowance/CECL/counterparty senses. Standby letters of credit of $115,797K (Note 18) are guarantees issued in the ordinary banking business, not credit-derivative positions, and do not appear in Note 19's derivative inventory - considered and excluded.",
+    "location": "Whole document read plus stem sweep; nearest text Note 18 commitments table and Note 19",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No held warrant/option position and no liability-classified freestanding own-share instrument anywhere on a whole read (stem sweep: convertible 0, capped call 0, equity forward 0, accelerated share 0; the 'warrant' hits are the Item 12 equity compensation plan table header 'options, warrants and rights' and 'not warranted' in a loan-classification definition). Issuer-side content only, carried in features: employee equity compensation under the 2013 Incentive Plan (restricted stock and performance share awards; the filing states only full value awards have been issued under the plan, with 605,000 performance share awards outstanding at December 31, 2020 - Note 20 / Item 12); junior subordinated debentures issued through statutory trusts, a portion carried at fair value under the fair value option (Notes 16 and 22) - issued debt, not an eq position; and spot repurchases under the share repurchase plan (331,000 shares repurchased in 2020, 9.5 million shares remaining authorized at the anchor) with no ASR and no own-share forward entered.",
+    "features": {
+     "eq.issuer": "2013 Incentive Plan full-value awards (restricted stock, performance share awards) granted to employees/directors; junior subordinated debentures issued via statutory trusts (portion at fair value under FVO); spot share repurchases under the 2003-era repurchase plan as extended (331,000 shares in 2020)."
+    },
+    "location": "Note 20 (stock compensation and share repurchase plan), Item 12 equity compensation plan table, Notes 16 and 22 (junior subordinated debentures)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency derivatives outstanding at the anchor: Note 19 - 'The Bank also executes foreign currency hedges as a service for customers. These foreign currency hedges are then offset with hedges with other third-party banks to limit the Bank's risk exposure.' The derivative fair value table at December 31, 2020 carries foreign currency derivatives as assets of $1,269K and liabilities of $1,155K, with gains of $2,424K recorded in 2020. The contracts are entered by the Bank as a party (customer-facing and offsetting third-party legs). None of the Company's derivatives are designated as hedging instruments, so no dedesignation event is stated or possible.",
+    "location": "Note 19 - Derivatives (derivative fair value and gain/loss tables)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate derivatives outstanding at the December 31, 2020 anchor, all free-standing: Note 19 - 'As of December 31, 2020, the Bank had 886 interest rate swaps with an aggregate notional amount of $6.2 billion related to this program' (swaps executed with commercial banking customers, simultaneously hedged with offsetting swaps executed with third parties, cleared through CME/LCH); the fair value table at December 31, 2020 carries interest rate swaps as assets of $313,090K and liabilities of $370K. Also outstanding: interest rate lock commitments (commitments to originate mortgage loans held for sale of $821.1M; derivative asset $28,144K) and interest rate forward sales commitments (forward delivery contracts to sell residential mortgage loans or mortgage-backed securities, $1.0 billion of forward sales commitments; asset $7K, liability $7,257K). Total derivative assets $342,510K (Note 10 / Note 19). Note 19 and Note 1 state 'None of the Company's derivatives are designated as hedging instruments' - all are economic hedges, so no dedesignation event is stated or possible.",
+    "location": "Note 19 - Derivatives; Note 18 commitments table (forward sales commitments $1,003,221K; commitments to originate residential mortgage loans held for sale $821,073K); Note 1 Derivatives policy; Note 10 derivative assets",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "gap-trio cure re-issue",
+  "supersede": true
+ }
+]
