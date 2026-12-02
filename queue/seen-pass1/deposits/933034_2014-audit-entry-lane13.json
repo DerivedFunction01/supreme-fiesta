@@ -3,38 +3,38 @@
   "accession": "0001564590-14-004002",
   "cik": "933034",
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "R-B4 missing-document cap: the delegated financial statements/notes are not in-packet and could speak to this class. In-packet Item 7A covers raw material commodity price exposure (zinc, brass, steel, aluminum, resins) through quarterly material price adjustments negotiated in customer contracts only; no commodity derivative is attested on the primary's face.",
-    "location": "Item 7A Raw Materials Commodity Prices in primary; Item 8 incorporation by reference (2014 Annual Report to Shareholders pp. 30-54, not in-packet)",
-    "state": "UNRESOLVED"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "R-B4 missing-document cap: the delegated financial statements/notes are not in-packet and could speak to this class. No credit derivative content appears anywhere on the primary's face (credit default stem zero).",
-    "location": "Item 8 incorporation by reference (2014 Annual Report to Shareholders pp. 30-54, not in-packet)",
-    "state": "UNRESOLVED"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "R-B4 missing-document cap: the delegated financial statements/notes are not in-packet and could speak to this class. Warrant hits on the primary's face are product-warranty and reps-and-warranties prose only; no own-share instrument or bifurcated feature is attested in-packet, but the uncovered notes are where such an instrument would be carried.",
-    "location": "Item 8 incorporation by reference (2014 Annual Report to Shareholders pp. 30-54, not in-packet)",
-    "state": "UNRESOLVED"
+    "evidence": "No interest rate derivative anywhere in the completed set: swap stem zero in both the shell 10-K and Exhibit 13. Item 7A interest-rate content is exposure prose only \u2014 interest rate fluctuations on borrowings under the secured revolving credit facilities ($2.5M outstanding at June 29, 2014; FY2014 interest expense $45,000; a 10% rate move stated immaterial). Credit facility borrowings price at LIBOR plus 1.0% or prime at the Company's option (host debt terms, Exhibit 13 borrowings note); no swap, cap, floor or bifurcation attested.",
+    "location": "Primary Item 7A 'Interest Rates'; Exhibit 13 MD&A liquidity / borrowings discussion and Credit Facility note"
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "R-B4 missing-document cap: the delegated financial statements/notes are not in-packet and could speak to this class. Recorded from the in-packet Item 7A for the completion read: the Bank of Montreal weekly Mexican peso currency option contracts expired June 28, 2013 (fiscal 2013), were not designated as hedges, and the filing states no such contracts were in effect during fiscal 2014 and none were outstanding as of June 29, 2014 or June 30, 2013; the pre-tax effects table shows nil realized gain/loss for fiscal 2014.",
-    "location": "Item 7A Foreign Currency in primary; Item 8 incorporation by reference (2014 Annual Report to Shareholders pp. 30-54, not in-packet)",
-    "state": "UNRESOLVED"
+    "evidence": "The filing's only derivative instruments were the Bank of Montreal weekly Mexican peso currency option contracts covering peso-denominated Mexican manufacturing costs; the fiscal-2013 contracts expired June 28, 2013. The Derivative Instruments note and Item 7A both state expressly: 'No Mexican peso currency option contracts were in effect during fiscal 2014 and none were outstanding as of June 29, 2014 or June 30, 2013.' The pre-tax effects table shows nil realized/unrealized amounts in the June 29, 2014 column; all activity sits in the fiscal 2013 and 2012 columns. The closure is a fiscal-2013 event, so the exit prices in fiscal 2013 (mirror of the opening-instant form); at the read year's opening instant (June 30, 2013) no position stood and no fiscal-2014 transaction occurred \u2014 no read-year carriage on any surface. Contracts were never designated as hedges ('not designated as hedges'), so no dedesignation.",
+    "location": "Primary Item 7A 'Foreign Currency'; Exhibit 13 Notes, 'Derivative Instruments' policy note and effects table (Other Income, net)"
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Primary is a shell 10-K: Item 8 financial statements and notes (pages 30-54 of the Company's 2014 Annual Report to Shareholders) are incorporated by reference and are NOT in-packet, so under R-B4 this row caps at UNRESOLVED with the missing document named. In-packet Item 7A speaks only to interest-rate exposure on revolving credit borrowings ($2.5M outstanding at June 29, 2014; no interest rate derivative attested on the primary's face), but the uncovered notes could speak to this class.",
-    "location": "Item 8 incorporation by reference (2014 Annual Report to Shareholders pp. 30-54, not in-packet); Item 7A Interest Rates in primary",
-    "state": "UNRESOLVED"
+    "evidence": "No commodity derivative position attested: futures and collar stems zero in both documents. Item 7A names raw material commodity price fluctuation as an exposure only; the Exhibit 13 commitments note lists physical purchase commitments for zinc, other purchased parts and natural gas ($9,035K payable in fiscal 2015) \u2014 physical purchase commitments, not derivative contracts, with no fair-value carriage or derivative treatment stated.",
+    "location": "Primary Item 7A (market risk preamble); Exhibit 13 commitments note (purchase commitments table)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "'Credit default' stem zero in both documents; no credit derivative, CDS or credit-contingent payout instrument attested on any surface. Credit content is counterparty/receivables prose only.",
+    "location": "Whole completed set \u2014 stem sweep (primary.bin + exhibit.bin)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "eq.issuer in form only: every warrant hit in the completed set is product-warranty provision prose (Exhibit 13) or the Item 12 equity-compensation plan table header (options, warrants and rights under share-based plans). Outstanding equity awards are ASC 718 stock options valued under Black-Scholes \u2014 equity-classified share-based payments. No convertible financing, no bifurcated or embedded feature (bifurcat-/embedded/convertib- stems zero in both documents), no freestanding liability-classified own-share instrument and no held warrants \u2014 the liability-host line is not engaged.",
+    "location": "Primary Item 12 equity compensation plan table; Exhibit 13 share-based compensation notes; whole-set stem sweep"
    }
   },
-  "coverage": "part - shell 10-K primary read whole; Item 7A present in-packet, but Item 8 financial statements and notes are delegated to the Company's 2014 Annual Report to Shareholders (pages 30-54), which is not in-packet; all five rows cap at UNRESOLVED under R-B4 with that document named. Document-set route owed: capture of the 2014 Annual Report to Shareholders (Exhibit 13 form) via lane 02.",
+  "coverage": "whole",
   "fiscal_year": 2014,
   "reader": "lane08",
   "source": "packet",
