@@ -1,0 +1,51 @@
+[
+ {
+  "cik": "1043958",
+  "fiscal_year": 2000,
+  "accession": "0000927016-01-500100",
+  "supersede": true,
+  "classes": {
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or NPNS election appears anywhere (sweep counts: futures 0, 'normal purchase' 0, NPNS 0). The only commodity text is price-risk prose over physical procurement \u2014 Item 1 'Suppliers and Raw Materials' (hardwood lumber bought at market-based prices from ~60 sawmill suppliers, ~20% of cost of goods sold) and MD&A 'Inflation' ('commodity price fluctuations' recovered through sales price increases). Physical purchases at market prices state no derivative position; the filer's stance is buyer of physical lumber only (R-B11/R-B12: no party stance to any commodity instrument).",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'total return' 0). The credit text is trade-receivable credit risk (Note 1 'Accounts Receivable and Concentrations of Credit Risk'; Schedule II allowance for doubtful accounts) \u2014 the firm's own customer credit exposure, not a credit-derivative position. The subsidiary guarantees of the Company's own senior subordinated notes (Note 12) and Holdings' guarantee of the bank facilities (Note 4) are guarantees of the group's own debt, not carried as derivatives, and ground no cr position under the guarantee line.",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract the firm entered appears anywhere: no equity swap, own-share forward, ASR, purchased option, or held warrant (sweep: swap 1 \u2014 the Item 7A interest rate swap only; 'total return' 0). Issuer-side content rides as payload: Holdings issued warrants on its own common stock to ISI (2,391.4 shares at $1,000, expiring 2007, and 414.9 shares at $1,371.87, expiring 2009 \u2014 Item 13 'Management Agreement') and a fully-exercisable warrant to the management company in 1999 (fair value $60,000 pushed down \u2014 Note 5); Mr. Goebel's put agreement and the Stockholders Agreement death/disability repurchase rights over Holdings shares (Company jointly and severally liable, ~$18.8 million at December 30, 2000 \u2014 Note 5) are issuer repurchase arrangements over the parent's shares. None is liability-classified or carried as a derivative in the filing, so all stay under eq.issuer (R-B2/R-B10 issuer side); the Holdings stock options in Item 11/Note 8 are employee compensation grants, not positions and not issuer financing instruments.",
+    "features": {
+     "eq.issuer": "found \u2014 warrants on Holdings common stock issued to ISI (2,391.4 shares at $1,000 exp. 2007; 414.9 shares at $1,371.87 exp. 2009) and a fully-exercisable warrant issued to the management company in 1999 (FV $60,000), all outstanding at December 30, 2000; plus the Goebel put agreement and Stockholders Agreement death/disability repurchase rights over Holdings shares (registrant jointly and severally liable, ~$18.8M). Equity-classified / unbifurcated issuer instruments; none liability-classified as a derivative.",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: despite material Canadian operations (Kitchen Craft; (Cdn) $103.9 million of fiscal 2000 sales) and a Canadian-dollar senior credit facility, no foreign currency contract of any kind \u2014 no forward, swap, or option \u2014 is named anywhere in the filing (the sweep's 4 'forward' hits are forward-looking-statements boilerplate and 'from the acquisition date forward'). What the filing carries is exposure and its accounting, not a position: foreign currency transaction loss of $790,947 in fiscal 2000 (gain of $969,188 in fiscal 1999) in the statements of income, the foreign currency translation adjustment in stockholder's equity ($(549,888) at December 30, 2000), and Note 1's translation policy. Exposure plus transaction results, with no FX contract stated, is non-use.",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Interest rate swap entered in December 2000 and outstanding at the December 30, 2000 anchor: Item 7A \u2014 'During December 2000 the Company entered into a one year interest rate swap agreement at 6.11% LIBOR rate on approximately $42.0 million for the first three months, $35.0 million for the second three months, $33.0 million for the third three months, and $30.0 million for the final three months.' A one-year agreement entered in December 2000 runs through December 2001, so the swap (amortizing notional, $42.0M in its first quarter) was held at year-end against the Company's variable-rate debt ($52,548 thousand at the anchor per the Item 7A table). No designation or dedesignation language appears anywhere in the filing (pre-FAS 133 disclosure; the notes state no FAS 133 adoption), so the flag is false. The sweep's only 'swap' and only derivative-instrument hit in the entire document is this agreement.",
+    "features": {
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]
