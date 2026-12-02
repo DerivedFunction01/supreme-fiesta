@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001320461-22-000038",
+  "cik": 1320461,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Item 7A states 'We did not enter into any commodity derivative instruments in 2021' and that the Company will continue to evaluate such instruments; no commodity contract is attested outstanding at either anchor. Raw-material exposure (natural gas, carbon black, steel, aluminum, resins) is managed through procurement arrangements and index-based pricing, which sit outside any derivative population (REC discriminator).",
+    "location": "Item 7A 'Commodity Prices'",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap, risk participation agreement, or credit-contingent payout contract is attested anywhere in the filing ('credit default' stem: zero hits). Note 11's statement that the Company is exposed to credit risk on counterparty nonperformance under its derivative instruments is counterparty context (creditdq.context), not a credit position. Guarantees in the filing run to the Company's own debt (Senior Notes / Senior Secured Notes / facilities) \u2014 own-group support apparatus, not credit protection.",
+    "location": "Note 11 (counterparty credit-risk paragraph); whole-read attestation",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option, ASR, or held own-share contract is attested. eq.issuer scope: the 7% cumulative participating convertible preferred stock is authorized but no shares are issued or outstanding; the 2018 $150.0 million repurchase program is issuer apparatus with no repurchases in 2021 or 2020 and no ASR. Share-based awards (stock options, SAR-eligible plans, RSUs, cash-settled performance units) are compensation apparatus under the phantom-SAR form and are not reached by the R-B2 exception. Tail specimen: LS Mtron Ltd.'s put option over its remaining 19.9% noncontrolling interest, exercised in Q4 2021 for $6,279 thousand (Note 4), is a redeemable-NCI put and prices nothing.",
+    "location": "Note 19 'Equity'; Note 20 'Share-Based Compensation'; Note 4 (LS Mtron put); consolidated balance sheet (preferred stock line)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward foreign exchange contracts designated as cash flow hedges are outstanding at the December 31, 2021 anchor: notional $136,103 thousand ($97,503 thousand at December 31, 2020), hedging transactions up to December 2022, carried at fair value in Note 11's recurring table (assets $647 thousand in other current assets; liabilities $(1,535) thousand in accrued liabilities, Level 2). Item 7A confirms notional $136.1 million and a net liability fair value of $0.9 million at the anchor. 2021 OCI loss $(545) thousand and $1,432 thousand reclassified to cost of products sold are flows of the continuing designated relationships \u2014 no dedesignation or discontinuation is attested, so the flag is false.",
+    "location": "Note 11 'Derivative Instruments and Hedging Activities \u2014 Cash Flow Hedges'; Item 7A 'Foreign Currency Exchange Rate Risk'",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Item 7A states the Company 'historically used interest rate swap contracts' and 'did not enter into any interest rate swap contracts in 2021'; Note 11's recurring fair-value table carries only forward foreign exchange contracts at both December 31, 2021 and December 31, 2020, and its cash-flow-hedge tables list FX forwards only. No interest rate contract is attested outstanding at either anchor and no in-year settlement is attested \u2014 past-tense use with no read-year carriage prices neither ACTIVE nor EXITED (genus 1 / past-tense limb). Variable-rate ABL and Term Loan borrowings are the firm's own debt terms, not positions.",
+    "location": "Item 7A 'Interest Rates'; Note 11 'Fair Value Measurements and Financial Instruments'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2021,
+  "reader": "lane12",
+  "source": "wave-42 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]
