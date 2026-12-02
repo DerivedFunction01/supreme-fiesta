@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000950170-25-037929",
+  "cik": "1966494",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'collar', 'notional', 'NPNS'/'normal purchase' or 'crypto'/'bitcoin' in the entire document (stem sweep counts all 0). The registrant is a clinical-stage cell-therapy company with no product revenue; its purchases are laboratory, clinical and manufacturing services. No commodity contract, futures position, physical-delivery contract or crypto instrument is stated anywhere.",
+    "location": "Whole document read (10-K Items 1-15 and Notes 1-13) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit protection, total return swap or other credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, 'total return' 0; every 'guarantee' hit is the verb sense in forward-looking/IP prose). The only letter of credit in the filing is a $0.6 million letter of credit posted with a financial institution as collateral for the Company's own facility lease (Notes 2 and 5; restricted cash) - the Company's own lease security, not a credit-derivative position. No guarantee issued by the Company over a third party's obligation is stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 5 'Leases' (letter of credit for the San Carlos lease)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity contract entered by the firm and no held warrant: no equity swap, own-share forward, purchased option or ASR is stated anywhere (sweep: 'swap' 0, 'total return' 0; Item 5 records no issuer repurchases in Q4 2024 and no repurchase programme; Note 3's fair-value tables and Note 12 show the investment portfolio is U.S. government/agency marketable securities only, so no warrant on another firm's stock is held - R-D6's held leg finds nothing). The insider trading policy's prohibition on personnel 'options trading in puts, calls or other derivative securities' and 'hedging transactions' (Item 10) is a conduct policy over employees, not a firm position. All own-share derivative content is issuer-side and sits in the eq.issuer payload: (1) pre-funded warrants issued January 2024 under the Exchange Agreement - 1,842,499 warrants, $0.001 exercise price, no expiration, immediately exercisable, outstanding at December 31, 2024 (Note 6 reserved-shares table); the filing's own classification is equity - the exchange was recorded inside stockholders' equity at the $37.6 million fair value of the shares exchanged, the warrants are counted as shares in basic EPS (Note 2), and no warrant liability or remeasurement appears at either balance-sheet date - so under R-B2 v2/v3 they stay eq.issuer and do not ground the row (the liability-classified counter-reading fails on the filing's own balance sheet: no derivative or warrant liability line exists at December 31, 2024 or 2023). (2) The bifurcated embedded derivative liabilities of the Company's own convertible notes, remeasured through earnings until the notes converted into Series A-2 preferred stock in February 2023 (MD&A; Note 2 estimates) - an embedded feature of the firm's own issued instrument, eq.issuer under R-B7's carve-out, and in any event extinguished in February 2023, before the FY2024 read year: no FY2024 position and no in-year exit. (3) The Series A-1 redeemable convertible preferred stock tranche asset/liability (forward obligations over the Company's own preferred stock), fair-valued through earnings until settlement in July/October 2023 - issuer-side, settled before FY2024. (4) The convertible preferred stock itself (Series Seed/A-1/A-2), converted to common at the November 2023 IPO. Employee stock options, RSAs, RSUs and the ESPP (Note 7) are compensation-plan grants, not eq positions. No dedesignation event is possible: no designated hedging relationship exists in the filing (dedesignat- 0).",
+    "features": {
+     "eq.issuer": "found - pre-funded warrants outstanding at the anchor (1,842,499, issued Jan 2024, equity-classified per the filing's own treatment); bifurcated embedded derivative liabilities of own convertible notes (settled on conversion, Feb 2023); Series A-1 preferred tranche obligations (settled Jul/Oct 2023); convertible preferred stock (converted at IPO, Nov 2023)"
+    },
+    "location": "Note 6 'Common Stock' (pre-funded warrants, reserved shares); MD&A 'Change in fair value of derivative liabilities' and Note 2 (convertible-note derivative liabilities, tranche obligations); Statements of Operations and of Stockholders' Equity; whole document read plus stem sweep for the negative",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract of any kind is stated anywhere (sweep: 'swap' 0, 'notional' 0; the three 'currency' hits are hypothetical 'currency risks' of foreign acquisitions in Risk Factors and the foreign currency transaction gains/losses inside 'Other expense, net'). Note 12 states the Company conducts operations solely within the United States. Transaction gains/losses with no contract stated ground no position (R-B12). No FX position at the anchor and none in-year.",
+    "location": "Whole document read plus stem sweep; nearest text is MD&A 'Other expense, net' and Note 12 'Segment information'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor or cross-currency swap appears anywhere (sweep: 'swap' 0, 'notional' 0, 'cross-currency' 0, 'interest rate cap' 0 over the full text). The balance sheet at December 31, 2024 carries no debt and no derivative liability (liabilities are accounts payable, accruals and operating leases only), FY2024 interest expense is nil, and Note 3's recurring fair-value tables list financial assets only. The only debt the Company ever carried, its convertible notes, was settled through conversion in February 2023 and is an own-issued instrument (see eq.issuer), not an interest rate contract. AOCI at the anchor ($291 thousand) is solely the unrealized gain on available-for-sale marketable securities (Statement of Operations and Comprehensive Loss) - securities AOCI, never derivative evidence under R-D2 v2. No designated hedging relationship exists, so no dedesignation event is stated or possible.",
+    "location": "Whole document read plus stem sweep; nearest text is the Balance Sheets, Note 3 'Fair Value Measurement' and MD&A 'Interest expense'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2024",
+  "reader": "lane07",
+  "source": "seen-pass1 window-26 designation read (t2win), packet 1966494_2024 (primary.bin, 10-K crgx-20241231.htm, sha256 verified against the capture index-manifest at issuance), claimed via reg.py claim for lane 07 before the read. Designation year read from the filer's own cover: fiscal year ended December 31, 2024; the draw key year 2025 stands as the named gap. Guard discrepancy recorded on this face: PACKET.md's guard block ('partial-part shell: Part III/IV structure present, Part II absent') is contradicted by the document as read - Part II is present entire (Items 5-9C, MD&A, the Item 7A smaller-reporting-company statement, and the full audited financial statements with Notes 1-13), the exhibit index designates no EX-13, and Part III is proxy-incorporated (known-empty) - so coverage is priced whole on the document as read, per the issuance override recorded in PACKET.md. Blind whole read of the primary in order (Items 1-9C and 15 read entire; Part III and signatures known-empty) followed by the over-broad stem sweep, every hit eyeballed and reconciled.",
+  "supersede": true
+ }
+]

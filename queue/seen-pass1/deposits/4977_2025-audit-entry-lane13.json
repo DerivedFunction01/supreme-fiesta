@@ -1,0 +1,49 @@
+[
+ {
+  "accession": "0001628280-26-011402",
+  "cik": "4977",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: the only 'commodit-' occurrence in the entire document is the regulator name 'U.S. Commodity Futures Trading Commission' in Item 1A. No commodity derivative, futures position, physical delivery contract, or NPNS election appears anywhere; Note 4's derivative inventory is confined to foreign currency and interest rate instruments, and Note 1 states the Company does not use derivatives for trading purposes.",
+    "location": "Whole document read plus stem sweep; Note 4 derivative inventory (pp. 124-132)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: no credit default swap, credit-linked instrument, total return swap, or other credit-contingent payout position is held. 'Credit default swap' occurs only as a valuation input \u2014 issuer-specific CDS spreads and CDS curves used in the internal discounted-cash-flow models that price privately issued securities and the VIE swaps (Note 5; KPMG critical audit matter) \u2014 a market input, not a position of the firm. Note 4's 'Credit Risk Assumed through Derivatives' passage is counterparty exposure on the fx/ir contracts, not a cr position; all other 'credit' text is portfolio credit quality, allowance for credit losses, and lines of credit.",
+    "location": "Whole document read plus stem sweep; nearest text Note 4 (p. 129) and Note 5 (pp. 138, 142)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: no equity derivative position in either direction \u2014 no held or issued warrants (the only 'warrant-' hits are 'representations and warranties' boilerplate in Item 15), no convertible notes (Note 9 and Schedule II list plain senior notes and subordinated debentures only), no equity swaps, forwards or options, no capped calls, and no accelerated share repurchase; the 33.0 million shares repurchased in 2025 were open-market purchases under board authorizations (Note 11). Employee stock options, stock appreciation rights and restricted stock under the Long-Term Incentive Plan (Note 12) are share-based compensation awards, not freestanding own-share derivative instruments, and no issued warrant or convertible exists, so no eq.issuer content attaches. The August 2025 pre-capitalized trust facility agreements (Note 9) are unexercised rights to issue senior notes in exchange for Treasury strips \u2014 debt issuance arrangements with no issuances outstanding at December 31, 2025, not equity derivatives.",
+    "location": "Whole document read plus stem sweep; Note 9 (pp. 158-166), Note 11 (p. 171), Note 12 (pp. 175-178)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency derivatives outstanding at December 31, 2025 (Note 4 balance sheet classification table): foreign currency forwards designated as net investment hedges, notional $1,828M, asset fair value $120M; non-qualifying foreign currency forwards $945M; foreign currency options $25,000M notional (standalone puts and zero-cost collars hedging Aflac Japan's U.S. dollar investments, forecasted yen cash flows and long-term yen-weakening exposure); foreign currency swaps $49M; foreign currency swaps in consolidated VIEs $2,960M notional, liability fair value $760M; foreign currency swaps-VIE designated as cash flow hedges $18M. Total derivative fair values (assets $179M, liabilities $972M) tie to Note 5 and Item 7A. The net investment hedge was effective during 2025 and the cash flow hedges stand designated at year-end; no dedesignation event occurred in 2025.",
+    "features": {
+     "fx.ccirs": "Outstanding at the anchor: the consolidated-VIE foreign currency swaps swap interest and principal across currencies \u2014 Note 4 describes the cash-flow-hedge VIE swaps as used 'to swap the U.S. dollar variable rate interest and principal payments to fixed rate Japanese yen interest and principal payments' \u2014 an exchange of interest streams in two currencies, carrying the cross-currency interest rate swap flag under R-B1's descriptive route. The swaps the filing names cross-currency swaps (associated with senior notes and subordinated debentures) matured in March 2025 and are not outstanding at the anchor."
+    },
+    "location": "Note 4 'Derivative Instruments' (pp. 124-132); corroborated by Note 5 fair value hierarchy (p. 134), Item 7A and Schedule II Note (B) (p. 203)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at December 31, 2025: notional $36,728M (Note 4 non-qualifying strategies table), fair value asset $14M / liability $189M \u2014 receive-fixed, pay-floating swaps cleared through a central clearinghouse, used to economically hedge interest rate fluctuations in variable-rate investments. Interest rate swaptions are a stated programme instrument (fair value hedges of AFS securities) but none were outstanding at the anchor \u2014 the Note 4 table carries no swaption row and its non-qualifying notional total of $65,682M reconciles exactly without one, and the filing states there were no fair value hedges during 2025 or 2024 \u2014 so swaptions are not a basis. The cross-currency swaps on senior notes and subordinated debentures matured in March 2025 (Notes 4-5); that is a maturity of non-designated swaps, not a dedesignation. No dedesignation event occurred in 2025: the $121M cumulative fair value hedging adjustment in Note 4 is the residue of fair value hedges discontinued before 2024, which cannot ground present use or set the flag (R-D2 v2).",
+    "features": {
+     "ir.ccirs": "The outstanding consolidated-VIE foreign currency swaps described at fx.ccirs exchange interest streams in two currencies (U.S. dollar variable-rate interest and principal swapped to fixed-rate Japanese yen interest and principal), double-grounding ir under R-B1; ir is independently ACTIVE_YE on the plain interest rate swaps."
+    },
+    "location": "Note 4 'Derivative Instruments' (pp. 124-132); Note 5 (pp. 134, 142-143)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2025",
+  "reader": "lane07",
+  "source": "seen-pass1 claimed-stock pass (actuator commission), claimed via reg.py claim for lane 07 before the read; packet guard-clean, single primary document afl-20251231.htm, sha256 dd0ede54458caa2ca21ddefee3a0632cb99aeee2f40f3304dd628e24140b9f2c verified against PACKET.md; Item 15 exhibit index designates no EX-13, document set entire",
+  "supersede": true
+ }
+]

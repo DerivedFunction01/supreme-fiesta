@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001437749-25-030050",
+  "cik": "50471",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'NPNS' or 'crypto' in the entire packet (sweep counts: commodity 0, futures 0, NPNS 0, crypto 0, notional 0). ReposiTrak is a SaaS business; its cost base is personnel, hosting and data-center services. No physical-delivery contract, commodity forward/future, or NPNS election is stated anywhere, and no balance-sheet or note line carries a commodity position.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-17) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, 'total return' 0). The only credit text is Note 2's concentration-of-credit-risk prose over cash deposits and trade receivables, and the available-for-sale impairment policy (allowance for credit loss on held debt securities) \u2014 counterparty/asset credit risk of the firm's own holdings, not a credit-derivative position under R-B15. The AFS portfolio itself (U.S. government/agency, corporate debt, MBS, commercial paper, CDs) is held securities, not derivative use.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentration of Credit Risk and Significant Customers' and 'Impairment Consideration of Investments'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract entered by the firm: no equity swap, own-share forward, purchased option, or ASR is stated anywhere. The Share Repurchase Program (Item 5; Note 13) is open-market / privately negotiated spot repurchases under Rule 10b-18 (8,681 shares repurchased in FY2025; $7,792,173 authorization remaining) \u2014 programme authorization with spot purchases only, no forward or ASR contract entered, so no eq position under R-B10. Issuer instruments sit in the eq.issuer payload: (i) fixed warrants issued in private placements and the March 2018 Series B restructuring \u2014 1,100,893 outstanding at June 30, 2025 (1,085,068 at $4.00 and 15,825 at $10.00, all exercisable, weighted-average remaining life 0.60 years), carried equity-side in Note 13 with no warrant liability on either balance sheet and no fair-value remeasurement; 7,912 shares were issued on warrant exercises in FY2025 for $79,120 cash proceeds. Equity-classified issued warrants stay eq.issuer under R-B2 v4; the liability-classified freestanding leg does not engage because the filing carries no warrant liability. (ii) Series B Convertible Preferred Stock, 336,098 shares outstanding at the anchor \u2014 an own issued convertible instrument whose conversion feature stays eq.issuer under the R-B7 carve-out (no bifurcation stated); the Board-approved redemption at $10.70 per share (280,372 shares redeemed in FY2025) is retirement of an issued instrument, not an eq position event. Employee stock options, RSUs and the ESPP are compensation-plan awards, not eq positions. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found \u2014 issued fixed warrants outstanding at year end: 1,100,893 warrants (1,085,068 @ $4.00, 15,825 @ $10.00), equity-classified, Note 13; and Series B Convertible Preferred Stock, 336,098 shares outstanding at June 30, 2025, conversion feature not bifurcated, under Board-approved redemption at $10.70/share"
+    },
+    "location": "Note 13 'Stockholders Equity' (Warrants table; Preferred Stock; Share Repurchase Program) and Item 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Item 7A: 'Each of our contracts require payment in U.S. dollars. We therefore do not engage in hedging transactions to reduce our exposure to changes in currency exchange rates, although in the event any future contracts are denominated in a foreign currency, we may do so in the future. As a result, our financial results are not affected by factors such as changes in foreign currency exchange rates.' The 'may do so in the future' tail is R-B8 permission language beside an express present non-use, not a position. Corroborated on the whole read: Note 2 states all revenues for both years were generated from sales in North America; no FX forward, currency swap or CCIRS appears anywhere (sweep: swap 0, cross-currency 0; every 'currency' hit is this Item 7A passage). No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; corroborated by Note 2 revenue disaggregation (all North America)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'swap' or 'notional' in the entire packet (sweep counts: swap 0, notional 0, 'fair value hedge' 0, 'cash flow hedge' 0). The firm has no interest rate swap, cap, floor, treasury lock or CCIRS. Its only borrowings are equipment financing leases at fixed rates (5.0% / effective APR 5.95%) and the U.S. Bank revolving credit facility, which carried a zero balance at June 30, 2025 and 2024 and was not renewed \u2014 terminated March 15, 2024 with no amounts due (Note 8; MD&A: 'zero bank debt'); a host facility's SOFR-plus-spread pricing term is a debt term, not a derivative position, and the facility's prior-year termination with no balance and no in-year derivative use is not an EXITED form. The balance sheet carries no derivative asset or liability at either anchor, and accumulated other comprehensive loss ($11,256) is solely unrealized loss on available-for-sale securities \u2014 securities AOCI, never derivative evidence under R-D2 v2. No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 8 'Line of Credit' and the Consolidated Balance Sheets (no derivative line items)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2025",
+  "reader": "lane07",
+  "source": "seen-pass1 draws 3-4 supply (draw6-t04), packet 50471_2025 primary (10-K trak20250930_10k.htm), claimed via reg.py claim for lane 07 before the read. Packet guard: the part-shell block fired on the primary and was overridden at issuance on content verification; the read confirms Item 7A and Item 8 (financial statements and Notes 1-17, pp. F-1 to F-22) substance present entire in the primary, so coverage is priced whole on the document as read. Part III is proxy-incorporated (known-empty set) and the exhibit index designates no EX-13; all five rows rest on the primary.",
+  "supersede": true
+ }
+]
