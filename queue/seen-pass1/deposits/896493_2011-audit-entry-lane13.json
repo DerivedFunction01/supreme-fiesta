@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001437749-12-010148",
+  "cik": "896493",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'forward contract', NPNS or 'normal purchase' in the entire document (sweep counts: futures 0, NPNS 0). The only 'commodit-' hits are product prose ('commodity-type products', 'transition away from a dependence on standard, commodity products' in Item 1 / MD&A). Raw-materials discussion (Item 1 'Raw Materials') is physical procurement of electronic components through subcontractors, with no commodity contract, futures position, or NPNS election stated anywhere; Note 7 commitments are operating leases only. No filer-as-party commodity stance exists to engage R-B11.",
+    "location": "Whole document read (10-K/A body incl. Item 1 'Raw Materials', MD&A, Notes 1-13) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'total return' 0). The only credit-risk text is Note 2n 'Concentrations of credit risks' \u2014 cash, deposits and trade receivables counterparty/collection prose \u2014 and the MD&A allowance-for-doubtful-accounts policy; neither is a credit-derivative position of the firm, and R-B15 is not engaged. No guarantees, letters of credit, or credit facilities are stated (sweep: 'guarantee' hits are manufacturing production guarantees in Item 1 business prose; 'letter of credit' 0, 'line of credit' 0).",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2n (p. F-15) and MD&A 'Allowance for Doubtful Accounts'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, own-share forward, purchased option, ASR, or held warrant appears anywhere (sweep: 'put option' 0, 'call option' 0, 'forward contract' 0). Item 5 / Note 10 record no issuer repurchases beyond option exercises (financing cash flow is solely proceeds from exercise of options, $38K in 2011). Issuer-side content is recorded in the eq.issuer payload: 792,763 stock options outstanding at December 31, 2011 under the 1996/1998/2002 Incentive Share Option Plans (Note 2k / Note 8c; compensation grants, ASC 718) and 221,500 warrants and options issued to consultants and service providers outside the plans (Note 8d, ASC 505-50), all equity-carried \u2014 the filing states no liability classification for any of them and the balance sheet carries no warrant or derivative liability, so no liability-classified freestanding instrument engages R-B2 v4's grounding leg. The Series A Redeemable Convertible Preferred (500,000 shares authorized) had 0 shares issued and outstanding at December 31, 2011 and 2010 (balance sheet; Note 8a), so no conversion feature was ever issued. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Issued own-share instruments, all equity-classified on the filing's own presentation: (i) 792,763 options outstanding at Dec 31, 2011 under the 1996/1998/2002 Incentive Share Option Plans (wtd avg exercise $1.33, Note 8c); (ii) 221,500 warrants/options issued to consultants and service providers outside the plans, outstanding at Dec 31, 2011 (Note 8d: Aug 2002 10,000 @ $0.55; Feb 2005 70,000 @ $1.19; Mar 2006 100,000 @ $1.16; Dec 2010 41,500 @ $1.51, the last granted to Telkoor employees); (iii) Series A cumulative Redeemable Convertible Preferred, 500,000 shares authorized, 0 issued and outstanding at Dec 31, 2011 and 2010 (Note 8a) \u2014 authorized only, no conversion feature outstanding. No issued instrument is liability-classified anywhere in the filing."
+    },
+    "location": "Whole document read plus stem sweep; issuer instruments at Note 2k (p. F-12/F-14), Note 8a/8c/8d (pp. F-20/F-21), Item 12 equity compensation table (p. 31)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract of any kind \u2014 no forward, swap, option, or CCIRS (sweep: 'forward contract' 0, 'foreign exchange' 0, swap hits are 'hot-swappable' product prose only; the word 'derivative' occurs zero times in the document). The FX content is exposure and translation only: the wholly-owned UK subsidiary DPL operates in pound sterling (MD&A 'Foreign Currency Fluctuations'), producing a foreign currency translation loss of $18,000 in OCI for 2011 ($62,000 for 2010) under ASC 830 (Note 2b) \u2014 translation AOCI, which is non-derivative AOCI under R-D2 v2 and grounds nothing in either direction. Financial income/expense movement is attributed to 'foreign currency fluctuations' on balances, not to any contract. Item 7A is 'Not applicable' (smaller reporting company) and states no position. No express non-use sentence exists; the row rests on the whole read plus sweep.",
+    "location": "Whole document read plus stem sweep; FX text at MD&A 'Foreign Currency Fluctuations' (p. 16), Note 2b (p. F-8/F-9), Statements of Changes in Shareholders' Equity (p. F-6)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate contract of any kind (sweep: swap hits are 'hot-swappable' power supplies only; 'notional' 0, 'hedg-' 0, 'derivative' 0). The firm carries no debt at either anchor: the December 31, 2011 and 2010 balance sheets show no borrowings (liabilities are accounts payable, related-party trade payables, customer advances and accruals), the cash flow statement's only financing flow is proceeds from option exercises, and 'borrow' / 'line of credit' / 'credit facilit-' all return 0. The only 'interest rate' text is the risk-free rate assumption inside the Black-Scholes stock-compensation policy (Note 2k) \u2014 valuation mechanics, not a position. Item 7A is 'Not applicable' and states no position.",
+    "location": "Whole document read plus stem sweep; balance sheets pp. F-3/F-4, Note 2k (p. F-12), Item 7A (p. 20)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "seen-pass1 Batch-3 supply (b3-t08) packet 896493_2012, claimed via reg.py claim for lane 07 before the read. KEY-YEAR GAP: the packet key is FY2012, but the packet's sole document is Digital Power Corporation's Form 10-K/A Amendment No. 2 for the fiscal year ended December 31, 2011 (accession 0001437749-12-010148; the Earlier Filings refiled in their entirety, only Item 11 substantively revised) \u2014 an annual report designating FY2011, so under the designation-year instruction this deposit is keyed to FY2011 and the FY2012 key year is named here as the gap. No FY2012 annual report is in the packet.",
+  "supersede": true
+ }
+]

@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0001144204-12-014793",
+  "cik": "946644",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'NPNS' or 'normal purchase' in the entire document (stem sweep). The filer is a specialty pharmaceutical company; raw-material and supplier discussion (Item 1, Item 1A) is physical procurement prose with no commodity contract, futures position or NPNS election stated anywhere. No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read (Form 10-K, Items 1-9B and Notes 1-23) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). The only credit-risk text is Note 18 'Concentrations of Credit Risk' (cash placed with high-quality financial institutions; no credit-based sales in 2011, 2010 or 2009) - counterparty/institution exposure prose, not a credit-derivative position. The warrants' embedded Put (Note 19) pays cash on a Fundamental Transaction (merger, going-private or non-exchange acquirer), a change-of-control event, not a credit event, so it is not credit-contingent under R-B15. The sweep's single 'total return' hit is the Item 5 performance graph (Total Return To Shareholders), a false friend. No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 18 (F-32)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "ACTIVE on the filing's own liability classification of its freestanding May 2009 warrants (R-B2 v2/v3: a freestanding warrant the filing itself liability-classifies as a derivative is an eq position, not an eq.issuer instrument). MD&A 'Fair Value': 'In connection with equity financings on May 11 and 19, 2009, we issued warrants (the \"Warrants\") that are single compound derivatives containing both an embedded right to obtain stock upon exercise (a \"Call\") and a series of embedded rights to settle the Warrants for cash upon the occurrence of certain events (each, a \"Put\")'. The Consolidated Balance Sheet carries 'Redeemable warrants' as a long-term liability of $380,000 at December 31, 2011 ($2,805,000 at December 31, 2010), remeasured at fair value through earnings each quarter (Monte Carlo, Level 3; 2011 valuation gain $2,425,000) under ASC 480 / ASC 815 (Notes 19 and 9(c); MD&A 'Redeemable Warrants' critical accounting policy). Outstanding at the anchor: Series I investor warrants 6,136,363 shares at $1.65 (none exercised), Rodman Series I warrants 750,000 at $1.38 (none exercised), May 18, 2009 warrants 2,272,440 remaining of 4,167,440 at $1.31 (1,895,000 exercised), Rodman warrants 654,884 at $1.34375 (none exercised) - 9,813,687 shares in aggregate, matching Item 1A. The warrants are freestanding instruments issued under the Securities Purchase Agreements; the Call/Put are components of the warrant instrument itself, not an embedded feature of a host contract, so the R-B7 carve-out does not take them issuer-side. No hedge designation is claimed for them and no dedesignation event is stated.",
+    "features": {
+     "eq.issuer": "found: issued warrants outside the liability-classified May 2009 set are recorded in equity - the February 2009 Standby Financing Agreement Commitment Warrants ($0.51 exercise price, ten-year term; $241,000 recorded as financing costs in additional paid-in capital in 2009) and the remaining issued warrants in the Note 9(d)(ii) table (10,978,246 warrants outstanding in total at December 31, 2011, weighted average exercise price $1.55). No convertible debt or conversion feature is outstanding. The Series A Junior Participating Preferred Stock rights under the November 2002 Rights Plan (Note 9(e)) are also issuer instruments. Employee and director stock options under the equity plans are compensation, not issuer financing instruments.",
+     "read.coverage": "whole"
+    },
+    "location": "Item 7 MD&A 'Fair Value' and 'Redeemable Warrants Valuation Adjustment'; Consolidated Balance Sheet (Redeemable warrants, long-term liabilities); Note 9(c) 'Equity Financings' and Note 19 'Fair Value' (F-32 to F-35)",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or currency swap appears anywhere (sweep: 'foreign currency' 0, 'swap' 0, 'forward' hits all forward-looking-statement boilerplate). The Belgian subsidiary Hemispherx Biopharma Europe N.V./S.A. 'has minimal activity' (Note 1) and revenues for the three years ended December 31, 2011 'were earned in the United States' (Note 10). Comprehensive loss consists solely of net loss and unrealized gains/losses on securities (Note 2(g)); there is no currency translation adjustment and no hedge AOCI line, so R-D1/R-D2 are not engaged. Foreign bonds held in the 2010 investment portfolio (Note 5) are securities holdings, not FX derivative positions, and none are held at December 31, 2011. No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 (subsidiaries) and Note 10 (segment)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor or other rate contract appears anywhere (sweep: 'swap' 0, 'hedg-' 0, 'notional' 0). The firm's only borrowings are the Margin Account Loan (Note 21: Wells Fargo Advisors margin loan established July 26, 2011, effective rate approximately 3% per annum on the Wells Fargo Base Rate less 2.75%, principal balance $1,695,000 at December 31, 2011) and capital leases (Note 20) - host debt, not derivative positions. Every 'interest rate' occurrence is a valuation input (risk-free rates in the warrant Monte Carlo and option Black-Scholes models, Notes 4 and 19) or Item 7A investment prose; the rate sensitivity of the warrant liability's fair value is a valuation input of the eq instrument, not an ir position (R-D8). Item 7A states only that excess cash is invested in money market accounts or three-to-twelve-month instruments under conservative policies. No dedesignation event stated.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A (p. 51) and Note 21 'Margin Account Loan' (F-36)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 946644_2012 (Batch-3 supply b3-t08, accession 0001144204-12-014793), claimed via reg.py claim for lane 07 before the read. GAP: the packet key year is FY2012, but the document the packet holds is Hemispherx Biopharma, Inc.'s Form 10-K for the fiscal year ended December 31, 2011; this deposit is keyed to the document's designation year FY2011 under the designation-year instruction, and no FY2012 annual report is in the packet.",
+  "supersede": true
+ }
+]

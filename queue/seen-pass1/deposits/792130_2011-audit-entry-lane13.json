@@ -1,43 +1,43 @@
 [
  {
-  "accession": "0001072613-11-000658",
   "cik": 792130,
+  "fiscal_year": 2011,
+  "accession": "0001072613-11-000900",
+  "coverage": "whole",
+  "reader": "lane12",
+  "source": "completion re-issue (reg.py audit-claim, lane 12)",
+  "supersede": true,
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Interim context only, not priced to FY2011: Item 3 states expressly the Company did not hold any commodity instruments at June 30, 2011; no commodity contract, physical book or commodity programme language appears anywhere in the interim document (a prepackaged-software company; inventories are $56K of product stock, nothing carried as a derivative, so no NPNS question arises on this document). The FY2011 annual evidence is missing.",
-    "location": "Form 10-Q Item 3; Note 1 (Basis of Presentation)",
-    "state": "UNRESOLVED"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "Interim context only, not priced to FY2011: no CDS, risk participation agreement or credit-contingent payout is attested anywhere in the interim document (credit default / risk participation / ISDA / netting stems all zero); the credit surfaces present are customer credit evaluations and receivable allowances (creditdq.context in kind), ordinary-course intellectual-property and services indemnifications (unrecorded, no costs ever incurred), and an approximately $125,000 letter of credit provided as a security deposit for the Company's own Chelmsford sublease, cash-collateralized by restricted cash \u2014 support for the Company's own obligation, not a position on a reference obligor. The FY2011 annual evidence is missing.",
-    "location": "Form 10-Q Note 1 (Concentration of Credit Risks); MD&A Off Balance Sheet Arrangements / Contractual Obligations",
-    "state": "UNRESOLVED"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "Interim context only, not priced to FY2011: eq.issuer scope in kind \u2014 stock options (469,662 outstanding at June 30, 2011) and restricted stock units (183,177 unvested) under the 2006/2011 Equity Compensation and Incentive Plans are compensation apparatus, and Note 1 states all share-based awards are accounted for as equity instruments with no liability awards granted, so no R-B2-exception instrument is attested in the interim document; option exercises ($388,000 proceeds, nine months ended June 30, 2011) are issuance events. The Math Strategies Option Purchase Agreement \u2014 an unexercised, uncarried option to purchase intellectual property rights for a formula price based on royalties paid \u2014 is an executory purchase option over IP, not an own-share or financial-asset contract. No warrant or convertible is attested (warrant- hits resolve to product warranty text). The instruments' FY2011 anchor treatment belongs to the missing Form 10-K.",
-    "location": "Form 10-Q Note 1 (Share-Based Compensation) and Note 4 (Shareholders' Equity); MD&A Liquidity and Capital Resources (Math Strategies Option Purchase Agreement)",
-    "state": "UNRESOLVED"
+    "location": "Item 7A (Quantitative and Qualitative Disclosures about Market Risk); Consolidated Balance Sheets at September 30, 2011 and 2010",
+    "evidence": "Item 7A states anchor-dated: 'At September 30, 2011, the Company did not participate in or hold any derivative financial instruments or commodity instruments.' No rate contract is attested anywhere in the read: the balance sheet carries no borrowings at either anchor (liabilities are accounts payable, accrued expenses, deferred revenue and other liabilities only), there is no interest expense (interest income only), and the post-read sweep returns zero hits for swap, notional, cross-currency and interest-rate-swap stems. Non-use is attested, not merely unobserved."
    },
    "fx": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Interim context only, not priced to FY2011: Item 3 states 'At June 30, 2011, the Company did not participate in or hold any derivative financial instruments or commodity instruments' and 'Currently, the Company does not engage in foreign currency hedging activities'; no FX forward, swap or CCIRS is attested anywhere in the interim document (cross-currency stems zero), so no R-B1 grounding is recorded even as context; accumulated other comprehensive loss consists solely of foreign currency translation adjustments ($(1,131)K at June 30, 2011, $(1,077)K at September 30, 2010) \u2014 an unhedged item with no contract \u2014 and Euro/British Pound transaction gains and losses run through interest income and other income (expense), net. The FY2011 Form 10-K's own surfaces govern the September 30, 2011 anchor.",
-    "location": "Form 10-Q Item 3; Note 5 (Comprehensive Income (Loss)); MD&A Results of Operations",
-    "state": "UNRESOLVED"
+    "location": "Item 7A; Note 1 (Foreign Currency Translations and Transactions; Comprehensive Income); Consolidated Statements of Operations",
+    "evidence": "Item 7A's anchor-dated non-holding statement covers derivative financial instruments entire, and Item 7A adds 'Currently, the Company does not engage in foreign currency hedging activities.' No FX forward, currency swap or CCIRS is attested anywhere (all such stems zero on the sweep), so R-B1 never engages. The currency surfaces are unhedged exposure and results, not contracts: accumulated other comprehensive loss ($(1,198)K at the anchor) is solely foreign currency translation adjustments (Note 1: the only OCI item is foreign currency translation adjustments), and foreign currency transaction gains of $89,000 (FY2011) and $24,000 (FY2010) are gains on unhedged transactions reflected in earnings."
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "Interim context only, not priced to FY2011: the packeted 10-Q attests no interest rate contract of any form (swap/notional stems zero on the sweep); the Company carries no borrowings at either interim balance sheet date (liabilities are accounts payable, accrued expenses, deferred revenue and other liabilities); Item 3's market-risk disclosure names foreign currency exchange rate risk as the primary exposure and no rate programme; the risk-free rate appears only as a Black-Scholes valuation input to compensation options (Note 4), which is not a position. Whether any rate contract stood at the September 30, 2011 anchor is the missing FY2011 Form 10-K's question.",
-    "location": "Form 10-Q Item 3 (Quantitative and Qualitative Disclosures About Market Risk); condensed consolidated balance sheets at June 30, 2011 and September 30, 2010",
-    "state": "UNRESOLVED"
+    "location": "Item 7A; Item 1 (Business); Note 1 (Inventories)",
+    "evidence": "Item 7A's anchor-dated statement expressly covers commodity instruments: at September 30, 2011 the Company 'did not participate in or hold any derivative financial instruments or commodity instruments.' No commodity contract, futures position or physical book is attested anywhere in the read; Datawatch is a prepackaged-software company whose inventories ($49K) are software manuals, compact disks and retail packaging materials, nothing carried as a derivative, so no NPNS question arises under the REC discriminator."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note 1 (Guarantees and Indemnifications); MD&A (Off Balance Sheet Arrangements, Contractual Obligations and Contingent Liabilities and Commitments); Note 1 (Restricted Cash)",
+    "evidence": "No CDS, risk participation agreement or credit-contingent payout is attested anywhere (credit-default, risk-participation, ISDA and netting stems all zero on the sweep). The credit surfaces are creditdq.context only: ordinary-course intellectual-property and services indemnification agreements and the 30-day product warranty (unrecorded; the Company has never incurred costs under them), director indemnifications, customer credit evaluations and receivable allowances, and the prior-year $89,000 irrevocable letter of credit held as a security deposit securing the Company's own Chelmsford lease (released in fiscal 2011 when the former sublease expired) \u2014 own-obligation support, not a credit position. The Company guarantees no other party's obligations."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note 6 (Shareholders' Equity); Note 1 (Share-Based Compensation); Item 1 / MD&A (Math Strategies agreement)",
+    "evidence": "eq.issuer scope: the only own-share instruments are compensation apparatus \u2014 stock options (459,662 outstanding at September 30, 2011) and restricted stock units (294,344 unvested) under the 1996/2006/2011 plans \u2014 and Note 6 states expressly 'All of the Company's stock compensation awards are accounted for as equity instruments and there have been no liability awards granted,' so the R-B2 exception for liability-classified freestanding own-share instruments is not reached (phantom-SAR form); fiscal 2011 option exercises (197,248 shares; $388,000 proceeds) are issuance events, not closings. The Math Strategies Option Purchase Agreement is an unexercised, uncarried executory option to purchase intellectual property rights (a non-financial asset) at a royalty-multiple formula price \u2014 neither carriage nor exercise under the carriage-OR-exercise boundary. No warrants, convertible instruments, ASR, equity swap or held own-share contract is attested (warrant hits are product-warranty prose only; convertible stems zero)."
    }
-  },
-  "coverage": "partial: packet holds only an interim document \u2014 Form 10-Q for the quarterly period ended June 30, 2011 (Datawatch Corporation, fiscal year end September 30; filed 2011-08-11), with Section 302/906 certifications and XBRL exhibits as the only other documents; the FY2011 annual report (Form 10-K for the fiscal year ended September 30, 2011) the key calls for is not present in the packet, so no class can be priced for FY2011 (interim convention, catch-up 486: an interim report keys no fiscal-year row)",
-  "fiscal_year": 2011,
-  "reader": "lane12",
-  "source": "wave-57 undecided issuance (reg.py claim, lane 12)",
-  "supersede": true
+  }
  }
 ]
