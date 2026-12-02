@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000950170-23-006604",
+  "cik": "1302028",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: sweep counts futures 0, NPNS 0, 'normal purchase' 0, collar 0; the only two 'commodit-' hits are macroeconomic prose (sales correlating with 'the prices of commodities' in Item 1; 'a decrease in commodity prices' in Item 1A). Steel and components are purchased physically (Item 1 'Raw Materials'); no commodity contract, futures position, or NPNS election is stated anywhere, so no position and not even an R-B9 election form arises.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 'Raw Materials' and Item 1A cyclicality risk factor",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0, 'total return' 0, standby 0, 'credit protection' 0). All credit text is the allowance for credit losses on trade receivables (Note 3; Schedule II), customer credit-quality risk prose (Item 1A, Rabern rental credit risk), and credit-facility senses. The only 'guarantee' hits are lease residual value guarantees, which the filing states the leases do not contain. R-B15 is not engaged: no instrument's payout is credit-contingent. The Valla contingent consideration (Note 6, Level 3, $207 at December 31, 2021, remeasured to $0 at December 31, 2022) is acquisition purchase-price consideration, not a credit-contingent payout, and grounds no class.",
+    "location": "Whole document read plus stem sweep; nearest text Note 3 'Allowance for Credit Losses' and Schedule II",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, ASR, or held warrant appears anywhere (sweep: 'total return' 0, convertib- 0, put/call option 0; all 25 'warrant' hits are product-warranty senses \u2014 Note 17 accrued warranties). The firm issues no warrants or convertible instruments: the balance sheet carries no warrant or derivative liability, and Note 18's equity content is compensation only (restricted stock units, market- and performance-condition RSUs, and the CEO's 100,000 plan stock options under the 2019 Equity Incentive Plan \u2014 plan grants, not eq positions). The 35,035 shares repurchased in 2022 were spot purchases from employees at market close to satisfy withholding tax on vesting restricted shares (Item 5 / Note 18), not an entered forward or ASR contract under R-B10. No eq.issuer instrument exists to record. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text Note 18 'Equity' and Item 5 'Issuer Purchases of Equity Securities'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward currency exchange contracts outstanding at the December 31, 2022 anchor: Note 7 \u2014 the Company enters into forward currency exchange contracts so that exchange gains and losses on assets and liabilities denominated in other than the reporting units' functional currency (Euro, Chilean Peso vs U.S. Dollar exposures; PM Group's Euro-denominated intercompany receivable from its Chilean subsidiary) are offset by changes in the contracts' market value. Note 7's balance-sheet table, headed 'Total derivatives not designated as a hedge instrument', carries asset derivatives \u2014 foreign currency exchange contracts \u2014 of $124 at December 31, 2022 ($75 at December 31, 2021), located in prepaid expense and other current assets; Note 6 carries the same contracts at fair value, Level 2, $124. Note 7 names a contract held at the anchor: at December 31, 2022 the Company had entered into a forward currency exchange contract maturing January 31, 2023 obligating it to sell 2,400,000 Chilean Pesos for 2,513 Euros. Effect on operations: forward currency contracts loss of $(132) in 2022 and gain of $278 in 2021, in foreign currency transaction gains (losses). The contracts 'have been determined not to be considered a hedge under ASC 815-10' and 'During 2022 and 2021, there were no forward currency contracts designated as cash flow hedges' \u2014 never designated, so no dedesignation event under R-B6 and the flag is false.",
+    "location": "Note 7 'Derivative Financial Instruments' (p. 43), Note 6 'Fair Value Measurements' (pp. 41-42), Note 3 'Derivatives\u2014Forward Currency Exchange Contracts' (p. 38)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or cross-currency swap is disclosed anywhere (sweep: 'interest rate swap' 0 in body text, 'currency swap' 0, cross-currency 0, collar 0, notional 0). The Company's debt (Note 12) is floating-rate borrowings \u2014 U.S. facilities at Prime plus 0.5%, Italian working capital at 3-month Euribor plus 175-355 bps, fixed-rate PM Group term loans at 3.5% \u2014 with no hedging instrument stated against any of it; Item 1A states the exposure ('The Company's business is sensitive to increases in interest rates... variable rate debt') without a position. Note 3's only derivatives policy section covers forward currency exchange contracts alone. Sweep reconciliation: the only 'swap' hits in the packet are XBRL member names (InterestRateSwapMember, DesignatedAsHedgingInstrumentMember/CashFlowHedgingMember) inside the inline-XBRL hidden header's context definitions; the only valued facts tagged on those contexts are the forward currency contracts' gain/loss (132 / 278) that Note 7 attributes to forward currency contracts, and no swap asset, liability, or notional is carried anywhere in the statements. The ASC 848 reference-rate-reform text in Note 3 is accounting-policy boilerplate (R-D3), and AOCI carries foreign currency translation only (Statements of Comprehensive Loss) \u2014 no derivative AOCI under R-D1/R-D2.",
+    "location": "Whole document read plus stem sweep; nearest text Note 12 'Revolving Term Credit Facilities and Debt' and Item 1A interest-rate sensitivity risk factor",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2022",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 tranche 1 packet (draw6-t01), claimed via reg.py claim for lane 07 before the read; single-primary packet, guard-clean per PACKET.md and concordant with the read \u2014 the primary carries the full financial statements and notes (no EX-13 designated in the exhibit index), Part III proxy-incorporated (known-empty); document designates fiscal year ended December 31, 2022, matching the packet key year 2022, no re-key",
+  "supersede": true
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001562762-22-000037",
+  "cik": "1237831",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit', 'futures', or 'crypto' in the entire packet (sweep counts: commodit 0, futures 0, crypto 0, NPNS 0). No commodity contract, futures position, or physical purchase contract with an NPNS election is stated anywhere; procurement and supply discussion is ordinary-course operating prose. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'credit default' or 'total return' in the entire packet (sweep counts: both 0). No credit derivative, credit default swap, total return swap, or credit protection contract appears anywhere; all 'credit' text is the Citizens Bank revolving credit facility, letter-of-credit sublimit, and credit-quality prose for cash and marketable securities \u2014 none of it a credit-derivative position of the firm. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 11 (revolving credit facility) and Item 7A credit-quality prose",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No own-share derivative position on a whole read. All five 'warrant' hits are product 'warranty' prose \u2014 no warrants issued or held. No convertible debt outstanding: the two 'convertib' hits are (a) hypothetical future convertible debt named as a possible liquidity source in the risk factors \u2014 unissued \u2014 and (b) Class B common stock convertible into Class A at the holder's option, a term of the issued shares themselves, not a freestanding own-share contract; no liability-classified freestanding own-share instrument is carried at either anchor. 'Business acquisition liabilities' ($70,525K Level 3 at Dec 31, 2021) are acquisition contingent consideration whose underlyings are regulatory/commercial milestones, product performance, and future revenues \u2014 non-class underlyings under R-B7, grounding no class state; the portion payable in restricted stock units is purchase consideration, not an own-share forward or ASR the firm entered for equity exposure (counter-reading \u2014 RSU-payable contingent consideration as an own-share-linked liability \u2014 considered and excluded on the R-B7 non-class-underlying form). Share repurchases were open-market purchases through a broker under the March 2020 $200M programme (2.7M shares repurchased in 2020, none in 2021) \u2014 no ASR or forward purchase contract stated, and spot repurchases price nothing under R-B10. Employee stock options and RSUs are compensation-plan content. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; contingent consideration at Note 3 / fair value note (Level 3 rollforward), repurchase programme at Note 12 and Item 2, Class B conversion term in the equity note and Item 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "No foreign currency derivative position at either anchor on a whole read. Item 7A states the absence expressly: 'We do not currently hold derivatives to hedge our exposure to foreign currency exchange rate fluctuations; however, we may choose to hedge our exposure in the future.' The forward-looking clause is R-B8 permission/future language with no anchor position and no in-year use or closure stated, so it prices INACTIVE, not EXITED. All 18 'forward' hits are forward-looking-statements boilerplate and tax/lease 'carryforward' senses \u2014 no FX forward contract. The balance sheet carries no derivative assets or liabilities, and accumulated other comprehensive income holds only unrealized losses on marketable securities and foreign currency translation adjustments, which are non-derivative AOCI under R-D2 v2. No dedesignation event stated; the six 'designat' hits are preferred-stock series designations, share-class designations, and available-for-sale designation of marketable securities \u2014 no hedge designation anywhere.",
+    "location": "Whole document read plus stem sweep; absence statement at Item 7A (Foreign Currency Exchange Rate Risk), AOCI components in the consolidated statements of equity and comprehensive income",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate derivative position on a whole read. The single 'swap' occurrence in the entire packet is an XBRL taxonomy member name (us-gaap:FederalFundsEffectiveSwapRateMember) in the hidden tagging block \u2014 not a position, and no swap text appears anywhere in the document body. Item 7A's interest rate risk section ties exposure to the revolving credit facility and to cash/marketable securities, and states there were no borrowings outstanding under the facility at the anchor (Note 11: $125.0M Citizens Bank revolver, undrawn at Dec 31, 2021); the debt itself is not a derivative and no rate contract is stated. The ASU 2020-04 reference-rate-reform passage mentioning 'hedging relationships' is generic accounting-standard text describing optional expedients, not a position of the firm. All remaining 'interest rate' hits are risk-factor prose and Black-Scholes risk-free-rate assumptions. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; Item 7A (Interest Rate Risk) and Note 11 (revolving credit facility)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2021",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1237831_2022 (draws 3-4 supply, draw5-t02), claimed for lane07 before the read. RE-KEY: the packet's document is Globus Medical, Inc. Form 10-K for the fiscal year ended December 31, 2021 (gmed-20211231x10k.htm), so the deposit is made under the document's designation year FY2021; the packet key year 2022 is named here as the gap. PACKET.md guard: clean (no alarms, no blocks); the read confirms the document set entire \u2014 single primary document with the financial statements inside it, Part III proxy-incorporated (the known-empty set), no EX-13 in the set \u2014 coverage priced whole on the document as read, no guard discrepancy.",
+  "supersede": true
+ }
+]
