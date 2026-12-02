@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001437749-15-003226",
+  "cik": "1121484",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative contract of any kind appears anywhere (sweep counts: futures 0, 'normal purchase' 0, npns 0). Every 'commodit-' hit is commodity-price business prose \u2014 customer capital spending sensitivity to oil and natural gas prices \u2014 not a position of the firm. The $181.4 million of purchase obligations (MD&A contractual obligations) are open purchase orders in the offshore products segment, ordinary physical procurement with no derivative framing, no fair-value carrying and no NPNS election stated, so they ground no cp state (R-B12). No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap or other credit-contingent payout contract appears anywhere (sweep: 'credit default' 0; the only 'total return' hits are the Item 5 cumulative stockholder return performance graph). Credit text is customer/counterparty credit-risk prose (allowance for doubtful accounts, customer concentration, Note 3 'Receivables and Concentration of Credit Risk') and standby letters of credit ($35.5 million outstanding under the credit facility at December 31, 2014; Note 3 guarantees paragraph, maximum ~$42.9 million) \u2014 guarantee instruments, not credit-derivative positions of the firm under R-B15. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 3 'Receivables and Concentration of Credit Risk' and 'Guarantees' paragraphs",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract: no equity swap, own-share forward, purchased option or ASR appears anywhere (sweep: 'equity swap' 0, 'put option' 0, 'call option' 0, swap 0). The $500 million Board-authorized share repurchase programme ($350.1 million / 4,228,530 shares repurchased through December 31, 2014, Item 5 table and Note 12) is programme language executed by open-market purchases (including under a Rule 10b5-1 agreement) \u2014 no bilateral contract was entered and none was outstanding at the anchor, so it is INACTIVE under R-B10/R-B5, not EXITED_YE. Stock options and restricted stock under the 2001 Equity Participation Plan (Note 16) are compensation awards, not eq positions. Issuer instrument recorded in the features payload: the firm's own 2 3/8% contingent convertible senior subordinated notes, converted in full in July 2012 and none outstanding at the anchor. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found (historical, none outstanding at anchor): 2 3/8% Contingent Convertible Senior Subordinated Notes issued by the firm \u2014 conversion feature is an issuer instrument under R-B2/R-B7 carve-out; converted in July 2012 ($220.6 million of common stock issued on conversion, $175.0 million principal paid), zero outstanding at December 31, 2014 and December 31, 2013 per Note 11 and the Selected Financial Data balance sheet lines"
+    },
+    "location": "Whole document read plus stem sweep; repurchase programme at Part II, Item 5 and Note 12; 2 3/8% Notes at Note 3 (EPS), Note 9 and Consolidated Statements of Stockholders' Equity",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency forward purchase contracts outstanding at the December 31, 2014 anchor: Item 7A \u2014 'As of December 31, 2014 and 2013, we had outstanding foreign currency forward purchase contracts with notional amounts of $5.4 million and $7.4 million, respectively, related to expected cash flows denominated in Euros.' Note 3 repeats the same anchor-dated statement. Corroborated by a live hedge AOCI movement in the read year: the Consolidated Statements of Comprehensive Income carry 'Unrealized gain (loss) on forward contracts, net of tax' of +$6 thousand for 2014 (2013: +$402 thousand) \u2014 a position still held at the anchor with effects deferred in AOCI (R-D2 live-hedge corroboration), and Note 3 lists foreign currency forward contracts among the firm's financial instruments carried at fair value. The Item 1A sentence 'we may enter into foreign exchange agreements' is permission language (R-B8) and is not the basis of the verdict; the stated outstanding position is. No termination, discontinuation or dedesignation of the forward contracts in 2014 is stated anywhere (the $0.9 million reclassification loss named in Item 7A/Note 3 is dated 2013 and is ordinary hedge recycling as the hedged cash flows occurred), so the dedesignated flag is false.",
+    "location": "Part II, Item 7A 'Foreign Currency Exchange Rate Risk'; Note 3 'Foreign Currency Exchange Rate Risk'; Consolidated Statements of Comprehensive Income",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap or any other interest-rate derivative appears anywhere (sweep counts: swap 0, 'interest rate swap' 0, 'cross-currency' 0, collar 0). The only rate content is exposure prose over host debt: Item 7A 'Interest Rate Risk' discusses the $140.7 million of floating-rate revolver borrowings (LIBOR plus 1.50%-2.50%) with a hypothetical 1% sensitivity of ~$1.4 million of annual interest expense \u2014 no contract is stated, and the revolver itself (Note 11) is a borrowing, not a derivative position. No express ir non-use statement exists; the INACTIVE rests on the whole read plus sweep. No dedesignation event stated (no designation language of any kind in the filing).",
+    "location": "Whole document read plus stem sweep; nearest text is Part II, Item 7A 'Interest Rate Risk' and Note 11 'Long-term Debt'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2014",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1121484_2014 (Batch-3 supply b3-t03, accession 0001437749-15-003226): single-document set, primary 10-K ois20141231_10k.htm read whole plus stem sweep; guard blocks=[] alarms=[]; no EX-13 or other delegated exhibit in the set (Part III proxy incorporation is the known-empty class); claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
