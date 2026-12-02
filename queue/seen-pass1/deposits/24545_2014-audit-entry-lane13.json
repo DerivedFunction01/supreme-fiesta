@@ -1,0 +1,38 @@
+[
+ {
+  "cik": "24545",
+  "fiscal_year": 2014,
+  "accession": "0000024545-15-000004",
+  "supersede": true,
+  "classes": {
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Commodity swaps outstanding at the December 31, 2014 anchor: Note 17 \u2014 'As of year end, we had financial commodity swap contracts in place to hedge changes in the prices of natural gas, aluminum, including surcharges relating to our aluminum exposures, corn and diesel... These contracts are not designated in hedge accounting relationships.' Balance-sheet table at December 31, 2014: commodity swaps notional $111.1M, asset derivatives $0.6M, liability derivatives $(9.5)M (net fair value $(8.9)M per the fair-value-measurements table and Item 7A's commodity pricing management line: notional $111.1M, fair value $(8.9)M). The firm is a party to OTC swaps carried at fair value as derivatives. The NPNS election stated in Note 1 and Note 17 ('We have historically elected to apply the NPNS exemption to certain contracts... typically transacted with our suppliers') attaches to the supplier physical purchase contracts and prices those contracts non-usage under R-B9; it does not reach the market-based commodity swap book, which the filing carries as derivatives. No dedesignation event (the swaps are not designated)."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: Note 17's derivative inventory is confined to interest rate, foreign currency and commodity instruments; no credit default swap, credit derivative, or protection contract held by the firm appears anywhere. The only 'credit default swap' text in the filing is Note 16's pension PLAN asset listing (credit default swaps $(5.0)M inside plan investments at December 31, 2013) \u2014 plan-asset content, not a position of the firm (R-D5). Note 19's guarantees (guarantees of indebtedness and other obligations of equity investments and consolidated subsidiaries; the Montr\u00e9al Canadiens Bell Centre ground-lease guarantee, $5.3M non-current liability at December 31, 2014) are guarantee/recourse obligations the filer does not carry as derivatives and ground no cr row. Note 17's counterparty-risk prose is exposure language about the ir/fx/cp counterparties, not a credit position."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity contract the firm entered as a user: no equity swap, equity forward, purchased option on another firm's shares, or held warrant anywhere in the filing (sweeps: 'equity swap' 0, 'total return' 0, 'accelerated share' 0). All own-share content is issuer-side and rides in the eq.issuer payload: (1) the June 2012 EUR 500M zero-coupon convertible note issued to the StarBev seller \u2014 its embedded conversion feature was bifurcated and carried as a derivative liability at fair value through earnings, but the note was put and settled in 2013 and Note 17 states the feature 'was settled in full and therefore is no longer outstanding as of December 31, 2014' (the 2014 not-in-hedging-relationship results table carries no conversion-feature line, against $(5.4)M in 2013) \u2014 the bifurcated feature was outstanding at no point in 2014 and prices on the FY2013 row, not this one; (2) the 2007 $575M convertible notes' purchased call options were settled at the notes' July 30, 2013 maturity, and the warrants issued simultaneously with those notes expired December 2013 through February 6, 2014, all out-of-the-money \u2014 equity-classified issued warrants and purchased own-share calls are the issuer complex under R-B2, grounding no eq position; (3) Note 17 at December 31, 2014: 'we have concluded that no embedded derivative instruments warrant separate fair value accounting.' Share-based awards (Note 14) are compensation content.",
+    "features": {
+     "eq.issuer": "found \u2014 issued warrants (2007 convertible-note warrants, final expiry February 6, 2014, all out-of-the-money) and conversion features of own issued convertible notes (the bifurcated StarBev seller-note feature, settled in full in 2013; the 2007 notes' conversion feature with its purchased call options, settled at the July 2013 maturity)"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": true,
+    "evidence": "Foreign currency forwards outstanding at the anchor: Note 17 \u2014 'As of year end, we have financial foreign exchange forward contracts in place... These contracts have been designated as cash flow hedges of forecasted foreign currency transactions.' Balance-sheet table at December 31, 2014: forwards notional $343.4M, asset derivatives $31.6M, no liability derivatives; Item 7A confirms notional $343.4M / fair value $31.6M. The cross currency swap book exited in-year: designated as a net investment hedge of the Canadian operations, $226.6M notional / $(71.7)M fair value at December 31, 2013, and Note 17 states 'in January 2014, we early settled the final remaining CAD 241 million notional of our outstanding currency swaps designated as a net investment hedge of our Canadian operations for $65.2 million and thus as of December 31, 2014, we do not have any cross currency swap positions outstanding' (2014 net-investment-hedge OCI gain on the swaps of $6.5M before settlement). No cross currency swap is outstanding at the anchor, so no fx.ccirs grounding arises; fx rests on the forwards. Dedesignated TRUE: the January 2014 early settlement terminated designated hedging instruments (the net-investment-hedge swaps) while the hedged item \u2014 the net investment in the Canadian business \u2014 remains outstanding (the Canada segment operates on and its translation balance persists in AOCI). Counter-readings named and not taken: the filer uses no 'dedesignation' word for the 2014 settlement and net-investment-hedge amounts remain in CTA until disposal of the foreign operation, so a narrative-attestation-only pricing would set the flag false; and the terminated swaps' R-B1 interest-rate side could be argued to carry the flag into the ir row \u2014 not taken, because the designation terminated was the net-investment (foreign currency) designation and no interest-rate-designated relationship was discontinued in 2014."
+   },
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Interest rate swaps outstanding at the December 31, 2014 anchor, $844.2M aggregate notional (Note 17 balance-sheet table; Item 7A maturity table totals $844.2M, fair value $(2.2)M): (1) $500M receive-fixed (3.5%) / pay LIBOR-plus-spread swaps entered during 2014, designated as fair value hedges of the $500M 3.5% notes due 2022 \u2014 Note 17 'Interest Rate Swaps' (unrealized gain of $10.8M in 2014 interest expense, fully offset by the hedged item; carrying value of the notes increased by $10.8M); (2) forward starting interest rate swaps entered from Q2 2014, CAD 400M notional at a weighted average fixed rate of 2.81%, effective September 2015 to September 2025, designated as cash flow hedges of the future interest payments on a forecasted debt issuance (OCI loss $(13.3)M recognized in 2014). No interest-rate-designated relationship was terminated or dedesignated in 2014: the forward-starting swaps' required early termination occurs in 2015 at the forecasted issuance (after the anchor, and the scheduled-completion form in any case), and the 2012 Treasury Locks settled in 2012. The cross currency swaps exchanged interest streams while outstanding in January 2014, but no cross currency swap is outstanding at the anchor, so no ir.ccirs grounding is needed or taken; ir rests on the plain swap book."
+   }
+  }
+ }
+]
