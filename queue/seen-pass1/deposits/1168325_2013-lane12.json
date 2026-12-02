@@ -1,0 +1,43 @@
+[
+  {
+    "cik": 1168325,
+    "fiscal_year": 2013,
+    "accession": "0001102624-14-000010",
+    "coverage": "whole",
+    "reader": "lane12",
+    "source": "completion re-issue (reg.py audit-claim, lane 12)",
+    "supersede": true,
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole filing read; Note 6 (Fair Value Measurements) is the only surface naming interest rate swaps",
+        "evidence": "No interest rate contract is held, entered, or settled on any surface of the FY2013 10-K. The only 'interest rate swap' mentions are the generic ASC 820 Level 2 definitional boilerplate in Note 6 ('Instruments in this category generally include non-exchange-traded derivatives such as commodity swaps, interest rate swaps, options and collars'), which names instrument categories, not positions. The company's debt is fixed-rate convertible and promissory notes (Notes 3-5); Item 7 states there were no off-balance sheet arrangements. Full read plus post-read stem sweep (swap 2 hits, both the Note 6 boilerplate; notional 0) attests the absence."
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole filing read; no FX surface exists",
+        "evidence": "No foreign currency contract, forward, cross-currency swap, or FX exposure is attested anywhere in the FY2013 10-K; operations are a domestic retail/website business (Item 1) and the post-read stem sweep returns no cross-currency or FX-instrument hit. Full read plus sweep attests the absence; no CCIRS exists, so R-B1 is not engaged."
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole filing read; Note 6 boilerplate and Item 3/Part III boilerplate are the only commodity-word surfaces",
+        "evidence": "No commodity contract is held or described. 'Commodity swaps' appears only inside the ASC 820 Level 2 definitional sentence in Note 6, and every 'futures' hit is the CFTC legal-proceedings boilerplate litany in Part III. The company's inventory is retail merchandise (comics, toys, collectibles, Note 1), not commodity positions. Full read plus sweep attests the absence."
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole filing read; Item 3 (Legal Proceedings) is the only contingent-claim surface",
+        "evidence": "No credit default swap, risk participation agreement, credit-contingent payout, or own-credit bifurcated feature exists on any surface (sweep: 'credit default' 0, 'cds' 0). The Item 3 Summit Trading arbitration demand seeks shares and damages under a pre-acquisition consulting agreement - a legal contingency, not a credit position; the company gives no guarantee of any third party's obligations. Collateral/netting/ISDA language is absent (sweep 0). Full read plus sweep attests the absence."
+      },
+      "eq": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "location": "Note 7 (Derivative Instruments); Note 8 (Common Stock); Note 9 (Warrants); Balance Sheet at September 30, 2013 (Derivative liability $969,675); Note 6 Level 3 table",
+        "evidence": "Freestanding issued warrants are liability-classified and carried at the anchor: during FY2013 the company issued 6,250,000 warrants (exercise $0.04) with its unit placement (Notes 8-9), and Note 7 states these warrants qualify for derivative accounting because the convertible notes' conversion options have no explicit share limit, so 'all other share settle-able instruments must also be classified as liabilities' under ASC 815; $718,000 of derivative liability was recognized on the warrants granted. The warrants remain outstanding at September 30, 2013 (Note 9: 6,250,000 outstanding) inside the balance sheet's derivative liability of $969,675 (Level 3, Note 6). Under the R-B2 exception and the warrant-book ACTIVE pole, freestanding liability-classified warrants carried at the anchor ground eq ACTIVE_YE. The embedded conversion options in the FY2013 convertible notes (42% discount, no share cap; Notes 3 and 7) are bifurcated features of the issuer's own financing whose underlying is the issuer's own equity and are recorded here as eq.issuer context only; their partial settlement on in-year conversions ($221,200 reclassified to additional paid-in capital, Note 7) is an issuance event on conversion, not a closing of the surviving warrant book, so no EXITED_YE arises. Flip conditions: eq would fall to INACTIVE (eq.issuer only) if the warrants were equity-classified or never liability-carried; the position would price EXITED_YE if the liability-carried warrant book had been extinguished or reclassified to equity within FY2013 - it was not (post-year-end exercise of 2,250,000 warrants on November 19, 2013 is an FY2014 event, Item 5)."
+      }
+    }
+  }
+]
