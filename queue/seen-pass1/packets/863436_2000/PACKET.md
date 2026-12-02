@@ -6,4 +6,15 @@ Accession 0000912057-01-506063. Captured by the draw-5 cure run (derivative-capt
 Sha verified against the capture's index-manifest.json at issuance.
 Guard: blocks=[] alarms=[].
 
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.
+COMPLETED SET (lane 02 capture, commit cd6cce14): the EX-13 of the
+same accession has landed; the annual report absent from the
+primary rides it.
+- exh13.bin — EX-13 a2043169zex-13.txt, accession
+  0000912057-01-506063, 156216 B, sha256
+  bbc045232361d5fe37a9e5163966ec1da0752594445d1f6c660218a9699bc7b9
+Guard over the completed set (primary.bin + exh13.bin): clean, no
+alarms, no blocks.
+
+Read instruction: COMPLETION read — claim under reg.py audit-claim
+(the standing heads are UNRESOLVED), read the completed set entire,
+deposit with supersede true, source "completion EX-13 re-issue".
