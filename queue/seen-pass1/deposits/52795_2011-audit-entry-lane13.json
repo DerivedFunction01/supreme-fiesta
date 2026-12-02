@@ -1,43 +1,43 @@
 [
  {
-  "accession": "0000950123-11-044346",
   "cik": 52795,
+  "fiscal_year": 2011,
+  "accession": "0001193125-12-081094",
+  "coverage": "whole",
+  "reader": "lane12",
+  "source": "completion re-issue (reg.py audit-claim, lane 12)",
+  "supersede": true,
   "classes": {
-   "cp": {
+   "ir": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "FY2011 annual evidence missing; interim context recorded, not priced to FY2011. The packeted Q1 2011 10-Q attests no commodity contract or physical book; copper appears only as price exposure on products sold (MD&A: higher copper prices added approximately $25.2M of revenues in Q1 2011 and $5.0M of gross profit), which is operating exposure prose, not a carried derivative, and no NPNS question arises on this document. The FY2011 Form 10-K governs the class.",
-    "location": "Interim document only: Form 10-Q MD&A (commodity price exposure prose); no commodity note",
-    "state": "UNRESOLVED"
-   },
-   "cr": {
-    "dedesignated": false,
-    "evidence": "FY2011 annual evidence missing; interim context recorded, not priced to FY2011. The packeted Q1 2011 10-Q attests no credit default swap, risk participation agreement, or credit-contingent payout (credit-default / risk-participation / ISDA / netting stems all zero on the sweep); Note 6's counterparty investment-grade creditworthiness prose is creditdq.context, and the parent's full and unconditional guarantee of substantially all subsidiary debt (Notes 9 and 14) is own-group support, not a credit position. The FY2011 Form 10-K governs the class.",
-    "location": "Interim document only: Form 10-Q Note 6 (counterparty prose), Note 9 and Note 14 (parent guarantee)",
-    "state": "UNRESOLVED"
-   },
-   "eq": {
-    "dedesignated": false,
-    "evidence": "FY2011 annual evidence missing; interim context recorded, not priced to FY2011. eq.issuer scope only in the interim document: the $300M convertible Notes due 2013 and the 3.25% zero-coupon convertible Notes due 2033 are issued convertibles under R-B2's main limb (Q1 2011 partial repurchase of the 2033 notes for $46.7M and $2.5M of holder conversions are issuer financing events under the repurchase form, not closings); employee/director stock options and units are compensation apparatus under the phantom-SAR form. No held own-share contract, warrant, or liability-classified freestanding own-share instrument is attested in the interim document; the FY2011 anchor treatment belongs to the missing Form 10-K.",
-    "location": "Interim document only: Form 10-Q Note 3 (convertible notes in EPS), Note 5 (debt repurchases/conversions), Note 11 (stock-based compensation)",
-    "state": "UNRESOLVED"
+    "location": "Note 1 (Interest rate agreements); Item 7A",
+    "evidence": "One interest rate swap outstanding at December 30, 2011 (GBP 15 million notional, pay fixed through July 2012), designated cash-flow hedge of U.K. revolving borrowings; fair value not significant at the anchor (R-D7). The Euro 25M swap attested in the interim context matured in November 2011 \u2014 scheduled maturity, not a dedesignation; the surviving GBP book prices ACTIVE under the partial-termination form in kind. No FY2011 dedesignation attested; the 2009 cancellation of interest rate hedging contracts is an FY2009 event, outside the read year."
    },
    "fx": {
+    "state": "ACTIVE_YE",
     "dedesignated": false,
-    "evidence": "FY2011 annual evidence missing; interim context recorded, not priced to FY2011. The packeted Q1 2011 10-Q's Note 6 attests foreign currency forward contracts outstanding with notional of approximately $205.3 million at April 1, 2011 and $223.0 million at December 31, 2010, purchased to minimize the effect of fluctuating foreign currency-denominated accounts, not designated as hedges for accounting purposes, fair value not significant at either date (Note 7); gains of $2.2M were recorded in Q1 2011. Whether any forward population stands at the FY2011 anchor is the missing 10-K's question; no cross-currency swap is attested in the interim document, so no R-B1 grounding is recorded even as context.",
-    "location": "Interim document only: Form 10-Q Note 6, Derivative Instruments and Hedging Activities (foreign currency forward contracts)",
-    "state": "UNRESOLVED"
+    "location": "Note 1 (foreign currency forward contracts); Item 7A",
+    "evidence": "Foreign currency forward contracts outstanding at December 30, 2011, notional approximately $161.3 million (approximately $223.0 million at December 31, 2010), not designated as hedges for accounting purposes, fair value not significant at the anchor \u2014 ACTIVE under genus 2 / R-D7. FY2011 revaluation of the forwards recorded in Other, net against the offsetting transaction gains and losses on the hedged foreign currency-denominated accounts."
    },
-   "ir": {
+   "cp": {
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "FY2011 annual evidence missing; interim context recorded, not priced to FY2011. The packeted Q1 2011 10-Q's Note 6 attests two interest rate swap agreements outstanding at April 1, 2011 (GBP 15 million notional, pay fixed through July 2012; Euro 25 million notional, pay fixed through November 2011), designated as cash flow hedges of forecasted interest payments on U.K. and continental Europe revolving borrowings; AOCI carries an unrealized loss on derivatives of $(0.1)M at April 1, 2011 and $(0.7)M at December 31, 2010, and Note 7 states the swaps' fair value was not significant at either date. The Euro swap matures before the FY2011 anchor (December 30, 2011) and the GBP swap after it, so the interim document cannot establish the anchor population; the FY2011 Form 10-K governs.",
-    "location": "Interim document only: Form 10-Q Note 6, Derivative Instruments and Hedging Activities (interest rate agreements)",
-    "state": "UNRESOLVED"
+    "location": "Item 1A; MD&A; Note 6 (purchase obligations)",
+    "evidence": "Copper price exposure attested only as Item 1A risk-factor prose and MD&A mark-up pass-through language; no commodity contract, forward or physical book is carried as a derivative on any surface. Purchase obligations are product purchase orders kept outside the derivative population entire (REC discriminator \u2014 no NPNS question arises)."
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Notes 5 and 11; Item 7A",
+    "evidence": "No credit default swap, risk participation agreement or credit-contingent payout attested on any surface. The parent's full and unconditional guarantees of subsidiary debt (Notes 5 and 11) are own-group support; Item 7A counterparty-creditworthiness monitoring prose is creditdq.context; the Anixter Receivables Corporation securitization is a consolidated-VIE financing facility, not an RPA."
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "location": "Note 5 (Notes due 2013; convertible note hedge and warrant transactions); Note 9",
+    "evidence": "eq.issuer scope: the Notes due 2013 ($300 million, conversion price $59.78, 5.0 million shares reserved) are outstanding at the anchor, and both legs of the convertible hedge/warrant complex \u2014 the purchased call option (strike $59.78, 5.0 million shares) and the sold warrant (strike $77.98, 5.0 million shares, not exercisable prior to note maturity) \u2014 are outstanding at the anchor; purchased note-hedge calls and issued warrants are eq.issuer under R-B2. The Notes due 2033 retired in the third quarter of 2011 by repurchases and bondholder conversions are an issuer financing event under the repurchase form, not a closing. Employee stock options and stock units are compensation apparatus (phantom-SAR form). No freestanding liability-carried own-share instrument and no held own-share contract \u2014 the R-B2 exception and R-B10 are unreached."
    }
-  },
-  "coverage": "partial: packet holds only an interim document \u2014 Form 10-Q for the quarterly period ended April 1, 2011 (Anixter International Inc., filed 2011-05-04); the FY2011 annual report (Form 10-K for the fiscal year ended December 30, 2011) the key calls for is not present in the packet, so no class can be priced for FY2011 (interim convention, catch-up 486: an interim report keys no fiscal-year row)",
-  "fiscal_year": 2011,
-  "reader": "lane12",
-  "source": "wave-57 undecided issuance (reg.py claim, lane 12)",
-  "supersede": true
+  }
  }
 ]
