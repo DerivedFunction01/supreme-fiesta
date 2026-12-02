@@ -1,10 +1,7 @@
-# Packet 769644 FY2000 — Batch-3 supply (b3-t07full)
+# PACKET 769644_2000 — COMPLETION READ (completed set)
 
-Accession 0000950152-01-506267. Captured by the Batch-3 capture run (b3-t07full, form complete-submission-v1);
-store at store/captures/b3-t07full/cap-769644_506267/ (lane 02).
+- accession: 0000950152-01-501467
+- primary.bin: doc-1.bin (501502 bytes, sha256 e50a392a1e6cda4526471343345b572e9db3d3b92b33bb1dfa2c297ee9a48c61)
+- guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}
 
-- primary.bin — complete submission 0000950152-01-506267.txt, 474746 B, sha256 e7604f0745e0f52f2075d0faba7464efdeb19e035e40ef9d2dbf5a7950805ab2
-Sha verified against the capture's index-manifest.json at issuance.
-Guard: blocks=[] alarms=[].
-
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+COMPLETION READ: this is the correct-year annual (10-K405 for the fiscal year ended February 3, 2001 = fiscal 2000), superseding the FY1999 annual previously staged. Audit-claim and read whole; return a superseding whole read in the standing deposit form.

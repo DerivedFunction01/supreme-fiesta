@@ -1,10 +1,8 @@
-# Packet 723612 FY2000 — Batch-3 supply (b3-t07full)
+# PACKET 723612_2000 — COMPLETION READ (completed set)
 
-Accession 0001005477-01-003156. Captured by the Batch-3 capture run (b3-t07full, form complete-submission-v1);
-store at store/captures/b3-t07full/cap-723612_003156/ (lane 02).
+- accession: 0000912057-01-505442
+- primary.bin: doc-1.bin (512130 bytes, sha256 24008339acea50d8a362fc43e236a049862150548b8dbe8a3b9ea460594fc84c)
+- amendment.bin: doc-1.bin (523311 bytes, sha256 a283d09fd589f9b9a4adb590c82e45f7d47d3945612466fe885b974dfc8ee280)
+- guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}
 
-- primary.bin — complete submission 0001005477-01-003156.txt, 147073 B, sha256 79ce7bbabb5b737bdd6cc502dd655163ed4369bf5a6ee88a274b457ec9382a66
-Sha verified against the capture's index-manifest.json at issuance.
-Guard: blocks=[] alarms=[].
-
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+Designation settled at lane 13: both the original 10-K and the 10-K/A designate the fiscal year ended December 31, 2000. COMPLETION READ: audit-claim and read the set whole; return a superseding whole read in the standing deposit form.

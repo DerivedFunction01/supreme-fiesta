@@ -1,10 +1,8 @@
-# Packet 891456 FY2011 — Batch-3 supply (b3-t08full)
+# PACKET 891456_2011 — COMPLETION READ (completed set)
 
-Accession 0001193125-11-296235. Captured by the Batch-3 capture run (b3-t08full, form complete-submission-v1);
-store at store/captures/b3-t08full/cap-891456_296235/ (lane 02).
+- accession: 0001193125-12-075924
+- primary.bin: doc-1.bin (2387541 bytes, sha256 b2ca6176df65955e719e7e100b7d6219930ee5702314c728215cef60d8385c6c)
+- amendment.bin: doc-1.bin (29707 bytes, sha256 3f1cf0d96030f048c9b337afdf67ef6f85c0b74f7db75a7eff36535693fc67f6)
+- guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}
 
-- primary.bin — complete submission 0001193125-11-296235.txt, 10962730 B, sha256 ee6e6c56957a121407082f9ffbd95b081c258a9e9576ba19ee012c4e3669b169
-Sha verified against the capture's index-manifest.json at issuance.
-Guard: blocks=[] alarms=[].
-
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+COMPLETION READ: the original FY2011 10-K and its 10-K/A are both staged. Audit-claim and read the set whole; return a superseding whole read in the standing deposit form.

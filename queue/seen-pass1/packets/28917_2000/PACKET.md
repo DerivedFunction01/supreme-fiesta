@@ -1,10 +1,9 @@
-# Packet 28917 FY2000 — COMPLETED SET (annual capture, fy2000 programme)
+# PACKET 28917_2000 — COMPLETION READ (completed set)
 
-Accession 0000028917-01-500005. The standing packet held an interim or partial document only; the key stands UNRESOLVED x5 as completion stock (catch-up 486 convention). The annual capture (fy2000batch / fy2000pair runs, collected from the venue results tree at lane 13) is now issued as the completed set; its cover designates the fiscal year ended February 3, 2001 (fiscal 2000).
+- accession: 0000028917-01-500005
+- primary.bin: doc-1.bin (28822 bytes, sha256 d08bd65afa3b369a2203c72ac6093a21c90f0516ce57f66de80f3ed337ffa558)
+- exhibit.bin: doc-2.bin (105052 bytes, sha256 66a325852718519717e996c3552198109d196285fafa871c3ddcae7937bd96fb)
+- exhibit2.bin: doc-3.bin (1124858 bytes, sha256 e39acda32098a3976526ab6fb3c08aa9b52b282d7bd4d89ded59e9c2a6956113)
+- guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}
 
-- primary.bin — f10k_020301.htm, 28822 B, sha256 d08bd65afa3b369a2203c72ac6093a21c90f0516ce57f66de80f3ed337ffa558
-Sha verified against the capture's index-manifest.json at issuance.
-Superseded packet documents removed: primary.bin 50778 B sha 700da14e003a....
-Guard: blocks=[] alarms=[].
-
-COMPLETION READ: lane 07 takes this key via reg.py audit-claim and deposits a superseding whole read (supersede true) on this completed set. The interim read's findings stand on the shell deposit as context only.
+COMPLETION READ: Exhibit 13 staged in both its forms (htm + the annual-report PDF). Audit-claim and read the set whole; return a superseding whole read in the standing deposit form.
