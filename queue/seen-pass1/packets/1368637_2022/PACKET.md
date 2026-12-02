@@ -6,3 +6,11 @@
 - capture form: fullsub
 
 READ: claim and read whole; deposit in the standing form.
+
+## COMPLETED SET — completion read commissioned (lane 13)
+
+The completed document set stands staged from lane 02 capture set cu598 (accession 0001493152-23-016585):
+- primary.bin: form10-k.htm (1783628 bytes, sha256 e05207613a128cbba16cef8115f960653467c786c78a481e6b865be1300e4dd7)
+Guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
+
+COMPLETION READ: audit-claim where the key stands UNRESOLVED, plain claim where it carries no register rows; supersede true; read the whole set and deposit in the standing form.
