@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001553350-22-000259",
+  "cik": "888981",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (sweep counts: commodity 0, futures 0, 'normal purchase' 0). The only commodity-adjacent text is physical procurement prose \u2014 COVID-19 risk factors describing shortages and price increases in the raw materials (ink ingredients) the Company buys from suppliers. No commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1A COVID-19 risk factors (pp. 5-6)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'total return' 0). Note 3 'Concentration of Credit Risk' covers cash deposits in excess of FDIC coverage and trade receivables only; Note 10 records ongoing credit evaluations of customers \u2014 counterparty/customer credit prose, not a credit-derivative position of the firm (R-B15 not engaged).",
+    "location": "Whole document read plus stem sweep; nearest text Note 3 (p. F-9) and Note 10 (p. F-12)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, own-share forward, purchased option, ASR, or held warrant appears anywhere. Item 5 records issuer purchases of equity securities: None; Note 9 states the Company had no active stock option plan and no outstanding warrants at December 31, 2021. All own-share instrument content is issuer-side and is recorded in the eq.issuer payload: the warrants were freestanding but the filing itself equity-classifies them ('the warrants were an equity instrument in accordance with FASB ASC 815', relative fair value credited to additional paid-in capital), so under R-B2 v2/v4 they stay under eq.issuer and ground no eq position; the convertible debentures' embedded conversion feature likewise stays eq.issuer under the R-B7 carve-out. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "Issued warrants: granted in earlier periods to the convertible debenture holders, to purchase 691,365 shares at $0.02 per share (exercisable two years after issuance, expiring seven years after issuance); filing equity-classifies them under ASC 815, relative fair value recorded as a discount to the notes payable with offsetting credit to additional paid-in capital (Note 5). 550,000 exercised in 2020; the remaining 141,365 exercised in Q2 2021 (Item 5: May 2021, 141,365 shares at $0.02, proceeds ~$2,800); none outstanding at December 31, 2021 (Note 9 warrant table: outstanding at December 31, 2021 \u2014 nil). Conversion feature: convertible debentures of ~$97,900 plus ~$46,100 accrued interest, held by seven investors at 7%, were converted in Q3 2020 into 5,758,992 shares of restricted common stock; no convertible debentures outstanding at December 31, 2020 or December 31, 2021 (Note 5). Sub-state: expired or converted before year end (warrants exercised in full during 2021; debentures converted during 2020)."
+    },
+    "location": "Whole document read plus stem sweep; issuer instruments at Note 5 'Convertible Debentures' (p. F-9), Note 9 'Stock Options, Warrants and 401(k) Savings Plan' (p. F-12), Item 5 (p. 9)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, option, or hedge appears anywhere. The single 'currenc-' sweep hit is the false friend 'concurrence' in the forward-looking-statements factor list; all 23 'forward' hits are forward-looking-statement boilerplate or tax carryforwards. The Company earns substantial foreign licensee revenues (approximately 58% of gross revenues in 2021; Note 10 geographic table: Asia $1,041,300 of $1,951,900) but states no FX contract against that exposure \u2014 exposure prose only. Item 7A is 'Not Applicable'. No designation language exists in the filing (the sole 'designat-' hit is 'designated manufacturers' in Item 1).",
+    "location": "Whole document read plus stem sweep; Item 7A (p. 14) and Note 10 geographic information (p. F-12)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or other interest-rate contract appears anywhere (sweep counts: swap 0, notional 0, 'cross-currency' 0). The only interest-bearing arrangements are host borrowings: the undrawn $150,000 Santander revolving line of credit at the bank's prime rate / prime plus 1.5% (Note 4 \u2014 'There have been no borrowings under the line of credit since its inception'), whose rate terms are the borrowing's own, and the 7% convertible debentures (issuer host debt, converted in 2020, Note 5). Item 7A is 'Not Applicable'. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text Note 4 'Line of Credit' (p. F-9) and Item 7A (p. 14)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2021",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 888981_2022 (Batch-3 supply b3-t08, accession 0001553350-22-000259); the packet holds the FY2021 annual report \u2014 Nocopi Technologies, Inc. Form 10-K for the fiscal year ended December 31, 2021 \u2014 so the deposit is keyed to the document's designation year 2021 under the designation-year instruction, with the packet key year 2022 named here as the gap; the deposit file stays at the packet-key path. Claimed via reg.py claim for lane 07 before the read.",
+  "supersede": true
+ }
+]
