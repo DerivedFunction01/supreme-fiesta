@@ -154,6 +154,23 @@ trigger; there is no corpus re-run.
   annual filing itself, not any accession) and the pass re-sizes
   from the tightened intersection, its count re-computed
   mechanically at lane 02 before any further spend.
+- **Calibration outcome and the scoped retro adoption (2026-12-02,
+  catch-up 601; adoption call at the coordinator's seat).** The
+  calibration closed at 150 of 150: gen ACTIVE_YE 3 (all
+  pre-2001), INACTIVE 146, UNKNOWN 1 standing (91419_2012,
+  incorporation boundary, behind its EX-13 capture). Era yields:
+  pre-2001 3/29 (10.3%); fas133 0/31; fas161/offsetting 0/59;
+  asu 0/30. The retro pass fires in the SCOPED form: the
+  pre-2001 pool only (66 filings, expected yield ≈7 generic-only
+  ACTIVE at the measured rate), firing on lane 02's genpanel2
+  form-pricing account when it lands, without re-pricing — the
+  per-decision price firms from that account and the leg's spend
+  is small against the Liquid pool. The later-era leg (823
+  filings) is HELD, not cancelled: zero yield across 120
+  calibration reads is this section's named trigger-tightening
+  condition, and the leg re-opens only on new evidence — a
+  tightened trigger form, or a later-era calibration specimen
+  that resolves gen ACTIVE.
 - **UNKNOWN is a routing state, narrowly caused — boilerplate is a
   decision, never an UNKNOWN.** The class's decided states are the
   trio entire (ACTIVE_YE / INACTIVE / EXITED_YE); UNKNOWN is not a
