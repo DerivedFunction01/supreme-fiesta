@@ -1,10 +1,18 @@
-# Packet 815097 FY2016 — draw 5 cure supply, filename-pin rung (issued at lane 13)
+# Packet 815097_2016 — FY2016 10-K + EX-13 (completed set)
 
-Captured on the cure ladder's third rung (store/captures/d5cure-pins/)
-after the direct and bundle legs refused; the draw-5 cure's selection
-ladder closes with this specimen.
-primary.bin (10-K a2016form10-kfrontpart.htm): 1191894 B sha256 906153bea6cfa99110d30855af5fe51a3668a8fa22ab536550bbfb1e6847a73f (manifest match: True)
-Accession 0000815097-17-000001; store at store/captures/d5cure-pins/caps/815097_2016/.
-Guard: blocks=[] alarms=[].
-Content probes on the tag-stripped primary: {'item 7a': 4, 'item 8\\b': 3, 'financial statements': 12, 'part ii': 8}.
-Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+Accession: 0000815097-17-000001 (Carnival Corporation & plc).
+Primary: the 10-K front part as issued. Exhibit: EX-13
+(a2016ex-13.htm, sequence 6) — captured by run
+derivative-capture-815097ex13-20261202T003327Z on azure,
+collected at lane 13 DIRECTLY from the venue results store
+(owner direction 2026-12-01: the completion read does not
+wait on the lane-02 issuance hand-off, which had failed
+verification twice). Exhibit sha256 df1b11efdcee1eee... matches
+the run's index-manifest exactly (2,344,814 bytes).
+
+Issuance basis (lane 13): the key stands UNRESOLVED x5 at
+catch-up 373 — the front part incorporates Items 5(a)/6/7/
+7A/8 from this Exhibit 13, designated filed herewith. This
+completed set (primary + exhibit) is the filing unit for
+the completion read under lane 07's standing claim.
+Guard over the combined set: blocks=[], alarms=[].
