@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0000950170-25-030835",
+  "cik": "1439725",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (sweep counts: commodity 0, futures 0, NPNS/'normal purchase' 0, crypto 0). The firm is a diagnostics laboratory; its procurement is reagents and test components bought spot from suppliers (Bio-Rad, Freenome), with no commodity contract, futures stance as a party (R-B11), or NPNS election stated anywhere.",
+    "location": "Whole document read (10-K body, financial statements and Notes 1-17) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, 'total return' 0). All 'credit' text is accounts-receivable credit risk and allowance for credit losses (Notes 2 and 11), the Perceptive Credit Agreement itself, and credit-rating/facility senses \u2014 none is a credit-derivative position of the firm under R-B15. Considered and excluded as non-class underlyings under R-B7: the Indi contingent consideration (underlying was a gross-margin target achieved in 2021; thereafter a fixed payment schedule, fully paid in 2024) and the contingent value rights (underlying is proceeds of the ficlatuzumab drug interest) \u2014 neither payout is credit-contingent and neither grounds a class state.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentrations of Credit Risk' and Note 11 credit concentration of accounts receivable",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract and no held warrant: no equity swap, own-share forward, ASR, or purchased option appears anywhere in the document, and the firm holds no warrants on another firm's stock (R-D6 has nothing to ground). All own-share content is issuer-side and sits in the eq.issuer payload. The one contested call is the Tranche C Warrants: freestanding warrants over 1,000,000 shares that would become exercisable only concurrently with a Tranche C borrowing, liability-classified in form (Note 8: they 'did not meet the criteria for equity treatment'), which expired September 30, 2024 when the undrawn commitment lapsed. They price no position and no in-year exit: the filing carries the warrant liability at $0 at both anchors (Note 4 Level 3 rollforward: $61K at December 31, 2022, +$1,274K fair-value change in 2023, -$1,335K Tranche B reclassification, $0 at December 31, 2023 and December 31, 2024), no fair-value change was recorded in 2024, and exercisability never attached because the borrowing never occurred. COUNTER-READING NAMED (not taken): EXITED_YE on the form of a liability-classified freestanding issued warrant standing into the read year and expiring in-year \u2014 defeated here because in that form the warrants are presently exercisable, carried at a nonzero liability at the prior anchor, and remeasured through the read year, whereas these were carried at zero, never remeasured in 2024, and exercisable only on a future contingency (the carriage-or-exercise boundary). Note 17's February 2025 Fifth Amendment (Tranche C availability extended; the warrants as amended to become exercisable on a future draw) is a subsequent event outside the read year. Also considered: the contingent value rights (3,999 CVRs over a 15% interest in ficlatuzumab, liability-carried at $0 at both anchors) are a non-class underlying under R-B7 and ground no class. Employee options, RSUs, the Bonus-to-Options Program and the ESPP (Note 12) are compensation, not positions. No dedesignation event is possible: the filing has no designated hedging relationship of any class.",
+    "features": {
+     "eq.issuer": "Perceptive warrant complex issued as loan consideration (Note 10): Initial Warrants over 3,000,000 shares at $1.0648, equity-classified in the filing's own words, immediately exercisable, outstanding at December 31, 2024, expiring November 21, 2032; First Amendment Warrants over 500,000 shares at $1.6254, equity-classified, outstanding at the anchor, expiring May 10, 2033; Tranche B Warrants over 1,000,000 shares at $1.0648 \u2014 liability-classified until the December 15, 2023 Tranche B draw, remeasured to $1,335K and reclassified to additional paid-in capital on that date (a prior-year liability-to-equity reclassification: payload only, not an FY2024 exit), equity-classified and outstanding at the anchor, expiring December 15, 2033; Tranche C Warrants over 1,000,000 shares \u2014 liability-classified in form but carried at $0 at December 31, 2023, never exercisable absent a Tranche C draw, expired September 30, 2024 (see the eq evidence face for the priced call). 2018 lender warrant over Series G preferred, converted at the October 2020 IPO into warrants over 103,326 common shares at $4.46, equity-side, outstanding at the anchor. Series A Non-Voting Convertible Preferred Stock issued April 2024 ($35.0M) and converted May 23, 2024 into 30,434,280 common shares \u2014 an own-issued convertible; its conversion feature stays eq.issuer under the R-B7 carve-out and the conversion is an issuer-side event, not an eq exit."
+    },
+    "location": "Note 4 - Fair Value (Warrant Liabilities), Note 8 - Debt (Security Instruments and Warrants), Note 10 - Equity (Warrants); Note 13 anti-dilutive warrant counts (4,603K at December 31, 2024 vs 5,603K at December 31, 2023) reconcile the complex",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or cross-currency swap appears anywhere (sweep: 'foreign currency' 1 hit \u2014 macroeconomic risk-factor prose about 'foreign currency fluctuations' in Item 1A; 'cross-currency' 0, notional 0). Note 15 states substantially all revenue and all long-lived assets are in the United States; the sole foreign touchpoints are licensed technology and prospective international sales, with no FX position, programme, or permission language stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1A general economic conditions risk factor",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express non-use statement in Item 7A: 'Historically, we have not entered into derivative agreements such as interest rate caps and swaps to manage our floating interest rate exposure.' The whole read corroborates: the firm's only rate exposure is the floating-rate Perceptive Term Loan Facility ($40.0M outstanding at the anchor, one-month term SOFR floored at 3.0% plus 9.0% margin, Note 8), which is unhedged host debt, and no interest rate swap, cap, floor, or cross-currency swap appears anywhere (sweep: swap 1 \u2014 the Item 7A sentence itself; notional 0). Remaining 'interest rate' hits are the loan's own rate terms, the 6% lease-allowance repayment rate, and Black-Scholes risk-free-rate inputs for option/warrant valuation. No designated hedging relationship exists, so no dedesignation event is possible.",
+    "location": "Item 7A 'Interest Rate Risk'; Note 8 - Debt (Perceptive Term Loan Facility interest rate terms)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2024",
+  "reader": "lane07",
+  "source": "seen-pass1 draw5-t01 packet (lane 13 issuance), claimed via reg.py claim for lane 07 before the read. Single primary document read whole: Form 10-K bdsx-20241231.htm (Biodesix, Inc.), accession 0000950170-25-030835, fiscal year ended December 31, 2024 \u2014 designation year on the cover equals the packet key year 2024, no re-key. PACKET.md guard-clean (no alarms, no blocks), concordant with the read: the Item 15 exhibit index designates no EX-13 and the financial statements and Notes 1-17 sit inside the primary, so the document set is entire; Part III is proxy-incorporated, the known-empty set. All five rows rest on the primary.",
+  "supersede": true
+ }
+]

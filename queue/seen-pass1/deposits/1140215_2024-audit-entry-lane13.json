@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001641172-25-001344",
+  "cik": "1140215",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or NPNS election anywhere (sweep counts: futures 0, NPNS 0, 'normal purchase' 0, notional 0, collar 0). The only 'commodity' hits (2) are macroeconomic prose \u2014 Item 1A 'pricing pressure (including as a result of commodity inflation)' and MD&A 'volatile commodity markets' among recession drivers \u2014 with no contract and no filer-as-party stance (R-B11/R-B12). Raw-materials discussion (Item 1) is physical procurement: ingredients, glass bottles and aluminium cans bought spot from multiple suppliers with 'few long-term contracts', no hedging stated.",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 'Raw Materials' and Item 1A competition risk factor",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit protection, total return swap, or credit-contingent payout anywhere (sweep: 'credit default' 0, 'total return' 0). All 'credit' text is the CECL allowance for credit losses on trade receivables (Note 2, $859 at the anchor), lines of credit as financing (Notes 6-7), credit-rating/concentration prose, and the CEO's personal guaranty of a $500,000 line-of-credit over-advance (Item 13, repaid by September 30, 2024) \u2014 a guaranty received by the firm over its own borrowing, not a credit-derivative position written or held (R-B15 not engaged).",
+    "location": "Whole document read plus stem sweep; nearest text Note 2 'Accounts Receivable' and Item 13 related-party guaranty",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract, no held warrant or purchased option on another firm's shares, no ASR (2024 repurchases: none; the only repurchase is 274 shares from an officer in 2023) \u2014 the eq row prices contracts only and none exist. eq.issuer payload: (1) Issued warrants to purchase 549,292 shares outstanding at the anchor (Note 13; weighted-average exercise $8.77, 1.84 years remaining; 313,346 granted May 25, 2023 with the D&D-led share purchase at $2.50, three-year term), presented equity-side \u2014 no warrant liability is carried on either balance sheet (Dec 31, 2023 or 2024), no remeasurement runs through either year's results, and Note 13 carries them as an equity schedule, so they stay eq.issuer under R-B2 v2/v3. Counter-reading named and not taken: the Modified EBITDA definition lists 'changes in fair value of warrant expense' among its adjustments, which read alone could suggest liability remeasurement grounding eq ACTIVE_YE; it is defeated by the filing's own statements \u2014 the reconciliation shows no such adjustment line in either year, the statements of operations carry no warrant fair-value line, and no warrant liability stands at either anchor, so the label is definition boilerplate, not a classification. (2) SAFE agreements: $4,097 received in Q1 2024 from D&D, Union Square Park Partners LP and John J. Bello (plus Bello's $300,000 March 2023 SAFE), initially recorded as a liability at $5,490 (June 30, 2024 balance sheet) with fair-value changes through earnings (a $1,393 loss, then a $1,393 gain on conversion), converted September 9-10, 2024 into 2,731,205 shares \u2014 none outstanding at the anchor. Priced eq.issuer: a SAFE is an instrument the firm issues, a prepaid forward sale of its own newly issued shares at the next financing's price, issuer-side under R-B10's issued limb / forward-sale form. Counter-reading named: the SAFE was liability-carried at fair value through earnings during 2024 and is freestanding, so under the letter of the R-B2 v3 split it could price as a liability-classified freestanding own-share instrument that stood into the read year and exited in-year (eq EXITED_YE, the 1368308 form) \u2014 not taken, because the split's specimens are option-type instruments (warrants, written puts, written calls) the holder elects to exercise, while a SAFE is a forward issuance contract with no exercise decision, and the register's forward-sale-of-newly-issued-shares form prices issuer-side. (3) Own-issued convertible debt: the Whitebox secured convertible Original Notes ($10,250 at Dec 31, 2023) and Option Notes ($6,504 after the August 1, 2024 exercise), equitized in full on November 19, 2024 into 22,478,074 shares under the D&D exchange agreement (Note 8) \u2014 conversion features stay eq.issuer under the R-B7 carve-out, and the in-year conversion is an issuer-side event, not an eq exit; Note 7's new Whitebox senior secured loan ($9,900 drawn at the anchor) is captioned 'Secured Convertible Note Payable' in its schedule though the agreement text states no conversion terms \u2014 an issued instrument either way. (4) Series A Convertible Preferred Stock, 9,411 shares outstanding (Note 11) \u2014 eq.issuer. Employee and director stock options (323,878 outstanding, Note 12) are compensation-plan grants, not positions. No dedesignation event is possible: no designated hedging relationship exists anywhere in the filing (sweep: hedg- 0, dedesignat- 0, no AOCI).",
+    "location": "Note 13 'Stock Warrants' (F-21/22), Note 10 'Issuance of Common Stock' (SAFE agreements, F-18), Note 8 'Secured Convertible Notes Payable' (F-15/16), Note 7 (F-15), Note 11 'Series A Convertible Preferred Stock' (F-18/19), MD&A Modified EBITDA definition (p. 21/25)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'foreign currency', 'cross-currency', swap, notional or collar in the entire packet. The firm sells internationally (Item 1: exports through U.S.-based exporters to Canada, the U.K., the EU, South Africa, the Caribbean and Asia-Pacific) but states no foreign exchange contract, forward, or hedging programme anywhere; Item 7A is omitted as a smaller reporting company and contains no market-risk disclosure. International sales exposure without a stated contract grounds nothing (R-B12).",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 'International Distribution'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, or rate contract of any kind (sweep: swap 0, hedg- 0, notional 0, collar 0, 'accumulated other comprehensive' 0 \u2014 the statements carry no AOCI and no hedge accounting). Every 'interest rate' hit is non-position text: Item 1A/MD&A macroeconomic prose ('adverse changes in interest rates'), the Black-Scholes risk-free-rate input for employee stock options (Note 2/Note 12), and Note 2's statement that the carrying values of the firm's borrowings approximate fair value because their rates are prevailing market rates. Interest expense ($5,481) is coupon/PIK interest on the firm's own debt (Notes 6-8), not a derivative position. No designation or dedesignation language exists.",
+    "location": "Whole document read plus stem sweep; nearest text Note 2 'Fair Value of Financial Instruments' (F-11)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2024",
+  "reader": "lane07",
+  "source": "seen-pass1 draw-5 cure-2 packet (d5cure2), claimed via reg.py claim for lane 07 before the read; primary 10-K (accession 0001641172-25-001344) read whole \u2014 Items 1-9C, financial statements and Notes 1-18, Item 15 exhibit index (Part III Items 10-14 and the signature block are the CORE known-empty set); guard clean (blocks=[], alarms=[]) and concordant: the Item 15 index designates no EX-13/13.1 and the financial statements sit inside the primary, so the document set is entire; cover designates the fiscal year ended December 31, 2024, matching the packet key \u2014 no re-key",
+  "supersede": true
+ }
+]
