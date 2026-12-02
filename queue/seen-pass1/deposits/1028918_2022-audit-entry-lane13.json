@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001028918-23-000015",
+  "cik": "1028918",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: Item 7A states expressly 'The Company has minimal direct market risk from foreign exchange and no exposure from commodities' (R-D5 express non-use for cp), and Note 19's complete derivative inventory (designated fair value hedge interest rate swaps; non-designated interest rate swaps, foreign exchange contracts, and equity warrants) contains no commodity contract; no commodity, futures, or NPNS text appears anywhere in the filing on the post-read stem sweep.",
+    "location": "Item 7A (p. 89); Note 19 derivative inventory; whole-document stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for credit derivatives on a whole read: Note 19's complete derivative inventory contains no credit default swap, total return swap, or other credit-contingent payout contract. Considered and not classed: (1) standby letters of credit of $45,412K at the anchor (Note 15) - conditional commitments guaranteeing customer performance, the credit-support/guarantee genus, not an R-B15 payout contract; (2) the Freddie Mac multifamily securitization reimbursement agreement (Note 10) - the Company must reimburse Freddie Mac for defaulted contractual principal and interest payments on the securitized loan pool, capped at 10% of the pool's original principal ($50.9M maximum exposure; loss reserve of $334K carried in other liabilities at the anchor); it is a recourse/credit-support obligation accounted for as a loss reserve and is absent from the filing's own derivative inventory. COUNTER-READING NAMED for lane 13: the reimbursement agreement is a payout contingent on borrower defaults over a loan portfolio; if default-contingent reimbursement agreements class cr under R-B15, this row flips to ACTIVE_YE. Loan commitments to extend credit ($2,443,791K, Note 15) are lending commitments, not derivatives; no interest rate lock commitment derivative is disclosed (loans held for sale are SBA guaranteed portions).",
+    "location": "Note 19 derivative inventory; Note 15 - Off-Balance Sheet Arrangements, Commitments, and Contingencies; Note 10 - Variable Interest Entities (multifamily loan securitization)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Held equity warrant assets outstanding at the December 31, 2022 anchor: Note 19 - the Company holds two warrants to purchase equity shares of private companies, acquired in the acquisition of Opus Bank (received through its lending activities, accounted for as loan origination fees, with net settlement terms qualifying as derivatives under ASC 815), carried at fair value $1,894K in other assets at the anchor (Level 3, Black-Scholes; $1,889K at December 31, 2021), expiring March 12, 2023 and July 28, 2025; the loans associated with the warrants no longer exist, but the warrants are held and carried at the anchor, grounding eq present use under R-D6 v2 (holding grounds the leg; here also carried, so no carriage-discriminator question arises). Issuer-side content (eq.issuer; state unaffected): employee equity compensation plans only - 159,751 stock options outstanding plus restricted stock/RSUs under the 2022, 2015, and 2005 plans (Note 16; Item 12 plan table); no warrants on the Company's own stock are outstanding at the anchor (Note 18 shows a dilutive stock warrant effect in 2020 only, none in 2021 or 2022, and no anti-dilutive potential common shares at December 31, 2022 or 2021). The three subordinated notes (Note 13) are plain fixed-to-floating debt with no conversion or warrant features. No dedesignation event (the warrants are not designated hedges).",
+    "location": "Note 19 - Derivative Instruments (Equity Warrant Assets); Note 17 Level 3 fair value tables; Note 16; Note 18; Note 13",
+    "state": "ACTIVE_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign exchange spot and forward contracts offered to customers as accommodations, with offsetting contracts with institutional counterparties, outstanding at the December 31, 2022 anchor: Note 19 derivative table - foreign exchange contracts of $22K notional on the asset side (fair value $1K) and $143K notional on the liability side (fair value $1K) at the anchor; gain on foreign exchange contracts of $490K recognized in other income in 2022 (2021: $82K; 2020: $0). The contracts are freestanding and are not designated as hedging instruments. Counter-reading named and not taken: Item 7A states the Company 'has minimal direct market risk from foreign exchange' - a market-risk characterization, not a statement of non-use; contracts outstanding at the anchor ground present use, and amount size never decides (R-D7).",
+    "location": "Note 19 - Derivative Instruments (Foreign Exchange Contracts and derivative tables); Item 7A",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Designated fair value hedges outstanding at the December 31, 2022 anchor: pay-fixed, receive-floating interest rate swaps hedging fixed-rate loans under the last-of-layer method against the USD-SOFR benchmark - Note 19 states aggregate designated notional of $1.20 billion at both December 31, 2022 and December 31, 2021; the anchor table splits this into asset-side swaps of $900,000K notional (fair value $63,710K) and liability-side swaps of $300,000K notional (fair value $72K), with a cumulative fair value hedging basis adjustment on loans held for investment of $(61,926)K at the anchor (also carried in the MD&A and Note 4 loan tables). 2022 fair value hedge results recognized in interest income: interest rate swap contracts +$68,322K and hedged items $(56,628)K (net gain on fair value hedging relationships of $10,705K per the Item 7 non-GAAP reconciliation). Non-designated back-to-back customer interest rate swaps with identical offsetting dealer swaps are also outstanding at the anchor ($112,124K notional on each side; fair values $12,524K asset / $12,525K liability, Note 19). No dedesignation, discontinuation, or termination of any designated hedging relationship is stated anywhere in the filing - the Note 1 passage on hedge accounting being discontinued if a relationship ceases to qualify is accounting-policy text only - so the flag is false. No interest rate lock commitment derivatives are disclosed; loan commitments are priced on the cr face.",
+    "location": "Note 19 - Derivative Instruments; Note 1 (Derivatives as Part of Designated Accounting Hedges); Item 7 non-GAAP core net interest margin reconciliation",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2022",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1028918_2022 (Batch-3 supply b3-t03), claimed via reg.py claim for lane07 before the read. Packet holds a single primary document: Pacific Premier Bancorp, Inc. Form 10-K for the fiscal year ended December 31, 2022, accession 0001028918-23-000015 - an annual report whose designation year (2022) equals the packet key year, so no re-key and the interim convention is not engaged. PACKET.md guard blocks and alarms are empty; no exhibits are delegated. Read whole: Items 1-15, consolidated financial statements and Notes 1-24 (Part III incorporated by reference to the proxy statement per the form), plus a post-read stem sweep.",
+  "supersede": true
+ }
+]
