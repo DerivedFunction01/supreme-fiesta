@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001193125-12-116803",
+  "cik": "1470699",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'futures', 'commodity contract', 'NPNS' or 'normal purchase' in the entire filing (sweep counts: futures 0, collar 0, NPNS 0). The registrant is a subscription-based education software (SaaS) provider; no commodity position, purchase contract or physical-delivery contract of any kind is stated anywhere in Items 1-15 or Notes 1-19.",
+    "location": "Whole document read (10-K body, financial statements and Notes 1-19) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0; the single 'total return' hit is the Item 5 stock performance graph). All 'credit' text is the GE Capital credit facility, deposit concentration-of-credit-risk prose (Note 2) and customer credit evaluations. The Alloy acquisition earnout (Note 3 / Note 11: contingent payments of up to $1.0 million on achievement of sales objectives, fair value $0.5 million) is a revenue-contingent purchase-price obligation, not a credit-contingent payout, and classes no class under R-B15/R-B7's underlying line.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 3 (Alloy contingent consideration) and Note 11 (Commitments and Contingencies)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, own-share forward, purchased option, ASR or held warrant appears anywhere in the filing (sweep: 'warrant' occurs only inside 'warranties' in the Merger representations text; 'convertib-' 0; Item 5: 'Archipelago Learning Purchases of its Equity Securities: None'). The only equity-linked content is issuer/compensation-side and is recorded in the eq.issuer payload: employee and director stock options (1,031 thousand outstanding at December 31, 2011 under the 2009 Omnibus Incentive Plan and the predecessor LLC plans), restricted common stock and restricted stock units, the ESPP, and the December 2011 U.K. 'Shadow Options' cash-settled compensation arrangement. Preferred stock is authorized but none issued and outstanding at December 31, 2011 or 2010 (Note 12 / balance sheet). No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found - issuer/compensation instruments only, no eq position: stock options outstanding 1,031 thousand at Dec 31, 2011 (weighted-average exercise price $13.17, Note 14); restricted common stock and RSUs outstanding 915 thousand (Note 14); ESPP (500,000 shares authorized); U.K. 'Shadow Options' approved December 2011 - cash payments to U.K. employees on change in control based on share-price appreciation, a compensation arrangement, not an entered equity contract. No warrants issued or outstanding; no convertible securities; preferred stock authorized 10,000,000 shares, none issued."
+    },
+    "location": "Whole document read plus stem sweep; issuer content at Note 14 (Stock-Based Compensation), Note 12 (Stockholders' Equity) and Item 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express non-use (R-D5): Item 7A - 'Historically, we have not used derivative financial instruments to manage foreign currency exchange rate risk'; Item 1A - 'We do not engage in any hedging activities with respect to currency fluctuations.' No FX forward, currency swap or CCIRS appears anywhere (sweep: 'forward' hits are forward-looking-statement boilerplate and tax-loss 'carryforwards'; 'cross-currency' 0). The foreign currency losses ($(18) thousand in 2011, $(161) thousand in 2010) are transaction losses on intercompany balances between EducationCity U.S./U.K. and U.S. dollar cash accounts held at EducationCity U.K., not contracts. Accumulated other comprehensive income ($1,497 thousand at December 31, 2011) is solely the currency translation adjustment of the U.K. subsidiary - non-derivative AOCI under R-D2 v2, never derivative evidence.",
+    "location": "Item 7A (Foreign Currency Exchange Rate Risk), Item 1A risk factor on exchange-rate fluctuations, MD&A Other Income (Expense), Note 2 (Foreign Currency policy) and Consolidated Statements of Changes in Equity (AOCI composition)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "The firm's only interest rate derivative - a single interest rate swap entered December 2007 alongside the GE Capital credit facility (initial notional $45.5 million, pay fixed 4.035% against three-month LIBOR, expressly NOT designated as a cash flow hedge) - was settled/terminated on December 21, 2010, before FY2011 began, its notional having amortized to $30.5 million at termination. MD&A states: 'We did not hold any derivative positions during the year ended December 31, 2011,' and the derivative loss line is nil for 2011 (versus $(49) thousand in 2010 and $(518) thousand in 2009, both swap years). No swap was held at the December 31, 2011 anchor and there was no in-year (FY2011) use, so the row is INACTIVE rather than EXITED_YE (R-B5: the exit year was FY2010); the December 31, 2011 and 2010 balance sheets carry no derivative asset or liability and Note 4's recurring fair-value table holds cash equivalents only. The swap was never designated, so no dedesignation event exists (R-B6).",
+    "location": "MD&A, Other Income (Expense) - Derivative loss paragraphs (2011-vs-2010 and 2010-vs-2009 comparisons); Consolidated Statements of Income (Derivative loss line); Consolidated Statements of Cash Flows (Unrealized loss on interest rate swap, 2009 only); Item 7A (Interest Rate Risk)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2011",
+  "reader": "lane07",
+  "source": "Batch-3 supply (b3-t05) packet 1470699_2011, primary 10-K (d297444d10k.htm) read whole; claimed via reg.py claim for lane 07 before the read",
+  "supersede": true
+ }
+]
