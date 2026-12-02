@@ -8,3 +8,11 @@ Sha verified against the capture's index-manifest.json at issuance.
 Guard: blocks=[] alarms=[].
 
 Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+
+## COMPLETED SET — completion read commissioned (lane 13)
+
+The completed document set stands staged from lane 02 capture set fleet1a (accession 0000814547-18-000010):
+- primary.bin: fico10-k2018.htm (2472689 bytes, sha256 28753fc2f2bf2cd18a1e5b5b7bd27172b5a23bf0eb12a2c1589e85b92317a9db)
+Guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
+
+COMPLETION READ: audit-claim where the key stands UNRESOLVED, plain claim where it carries no register rows; supersede true; read the whole set and deposit in the standing form.
