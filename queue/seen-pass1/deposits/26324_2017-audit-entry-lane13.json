@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0000026324-18-000003",
+  "cik": "26324",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity', 'futures', 'NPNS' or 'normal purchase' in the entire packet (sweep counts: commodity 0, futures 0). Oil-and-gas text is business and market prose only (severe-service valve sales to downstream markets; the Downstream oil and gas business divested in 2015, Note 2) with no commodity contract, no futures position held as a party (R-B11 stance unmet), and no NPNS election stated anywhere (R-B9 not engaged). Crypto stems also zero (bitcoin 0, crypto 0).",
+    "location": "Whole document read (10-K primary, Items 1-15 and Notes 1-21) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0; 'total return' occurs only in the Item 5 performance-graph caption). Credit text is counterparty and customer credit risk only: Note 4 receivables credit-risk diversification, Item 7A counterparty credit-risk management prose, standby letters of credit and bank guarantees given as performance security (Note 18), and the WEC pre-petition billings receivable (Note 18) - none is a credit-derivative position of the firm, and R-B15 is not engaged.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 4 'Receivables' and Item 7A counterparty-risk paragraph",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere (sweep: warrant 5 - the Item 5 equity-compensation-plan table caption 'options, warrants, and rights', acquisition representations-and-warranties prose in Note 3, and warranty reserves; 'total return' is the performance graph only). The 2017 share repurchases (526,094 shares, $52M) are open-market purchases under the announced repurchase programme (Item 5 table) - no entered own-share forward contract or ASR is stated, so nothing grounds eq under R-B10's entered-contract side. Employee stock options, PSUs, RSUs and the ESPP (Note 14) are compensation content. No issued warrants or convertible instruments exist - the debt is straight senior notes (Note 12); 'convertib' hits are cash-equivalents prose and pension plan-asset bond funds. No eq.issuer content to record.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 5 'Securities Authorized for Issuance Under Equity Compensation Plans' and 'Issuer Purchases of Equity Securities'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Forward foreign currency contracts in use at the anchor under a live programme: Note 1 ('Derivatives') - the Corporation uses forward exchange and currency option contracts to hedge a portion of existing and anticipated foreign currency denominated transactions, all recorded at fair value through earnings, with (gains)/losses of ($0.3)M in 2017, $11.5M in 2016 and $11.0M in 2015; Item 7A - 'We used forward foreign currency contracts to manage our currency rate exposures during the year ended December 31, 2017'; Note 9's undesignated-hedges table carries forward exchange contract amounts for 2017 ($(346)K in general and administrative expenses). Anchor: Note 9, 'Effects on Consolidated Balance Sheets' - 'As of December 31, 2017 and December 31, 2016, the fair values of the asset and liability derivative instruments are immaterial.' The only derivative instruments the firm held at December 31, 2017 are these FX contracts (the interest rate swaps were terminated in February 2016 and none re-entered), so the sentence states FX derivative assets and liabilities existing at the anchor at immaterial fair value; under R-D7 and R-B3 v2 a size statement is not an absence, so the row prices ACTIVE_YE. The contracts are expressly 'not designated for hedge accounting' (Note 9) - never designated, so no dedesignation event (R-B6).",
+    "location": "Note 9 'Fair Value of Financial Instruments' (incl. 'Effects on Consolidated Balance Sheets' and 'Undesignated hedges' table), Note 1 'Derivatives - Forward Foreign Exchange and Currency Option Contracts', and Item 7A 'Foreign Currency Exchange Rates'",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate position at the anchor and no in-year use or closure in 2017: the firm's only swaps - fixed-to-floating interest rate swaps entered January 2012 (on the $200M 4.24% notes due 2026 and $25M of the 3.84% notes due 2021) and March 2013 (on the $100M 3.85% notes due 2025 and $75M 4.05% notes due 2028), designated as fair value hedges - were all terminated on February 5, 2016 for a $20.4M cash receipt (Note 9), a prior-year closure. Item 7A: 'In 2016, we terminated our previous interest rate swap agreements and did not enter into any interest rate swap agreements', and fixed-rate exposure was 100% at December 31, 2017 and 2016 without swaps; Note 9's fair value hedge effects table is $0 for 2017 and 2016. What remains in 2017 is the termination gain carried in debt as 'Unamortized interest rate swap proceeds' ($14,820K at December 31, 2017, Note 12) amortizing into interest expense - residue of a closed position, not present use - plus programme language ('periodically uses', 'may, from time to time, enter into interest rate swaps'), which is INACTIVE under R-B5/R-B8, not EXITED, because the closure fell in 2016, not the read year. Flag false: the 2016 termination was a settlement of the swaps at fair value with mutual release (R-B6 settlement framing), is not an event of the read year, and no dedesignation language appears anywhere (sweep: dedesignat- 0); AOCI carries no hedge component (Note 19: translation and pension only).",
+    "location": "Note 9 'Fair Value of Financial Instruments - Interest Rate Risks and Related Strategies' and Item 7A 'Interest Rates'; residue at Note 12 'Debt' (unamortized interest rate swap proceeds)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2017",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 6 cure tranche (lane 13), claimed via reg.py claim for lane 07 before the read; PACKET.md guard clean (blocks=[], alarms=[]) and the read confirms the set: primary-only packet, Item 15 designates no EX-13, financial statements inside the primary, Part III proxy-incorporated (known-empty)",
+  "supersede": true
+ }
+]
