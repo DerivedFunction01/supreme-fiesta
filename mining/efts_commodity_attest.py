@@ -61,10 +61,43 @@ def efts_retry(q, size=1):
                 delay = 5 * tries
             print(f"efts {exc.code} q={q!r} backoff {delay}s", flush=True)
             time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            # transport failure (reset/timeout): the first azure fire
+            # died here uncaught at ~13 min; back off and continue
+            tries += 1
+            if tries > 6:
+                raise
+            delay = 10 * tries
+            print(f"efts transport {exc!r} q={q!r} backoff {delay}s", flush=True)
+            time.sleep(delay)
 
 
 def term(name):
     return f'"{name}"' if " " in name or "-" in name else name
+
+
+def _attest_one(rec, row):
+    for anchor in ("derivative", "hedging"):
+        q = f"{term(rec['name'])} NEAR(15) {anchor}"
+        try:
+            d = efts_retry(q, size=1)
+            row[f"hits_{anchor}"] = d["hits"]["total"]["value"]
+            row[f"hits_{anchor}_relation"] = d["hits"]["total"].get("relation")
+        except urllib.error.HTTPError as exc:
+            row[f"hits_{anchor}"] = None
+            row[f"error_{anchor}"] = f"http {exc.code}"
+        time.sleep(0.3)
+    if row.get("hits_derivative"):
+        try:
+            d = efts_retry(f"{term(rec['name'])} NEAR(15) derivative", size=100)
+            ciks = set()
+            for h in d["hits"]["hits"]:
+                for c in h["_source"].get("ciks", []):
+                    ciks.add(c)
+            row["page1_distinct_ciks_derivative"] = len(ciks)
+        except urllib.error.HTTPError as exc:
+            row["error_ciks"] = f"http {exc.code}"
+        time.sleep(0.3)
 
 
 def main():
@@ -75,27 +108,10 @@ def main():
     for i, rec in enumerate(names):
         row = {"name": rec["name"], "category": rec["category"],
                "source": rec["source"], "in_hand17": rec["in_hand17"]}
-        for anchor in ("derivative", "hedging"):
-            q = f"{term(rec['name'])} NEAR(15) {anchor}"
-            try:
-                d = efts_retry(q, size=1)
-                row[f"hits_{anchor}"] = d["hits"]["total"]["value"]
-                row[f"hits_{anchor}_relation"] = d["hits"]["total"].get("relation")
-            except urllib.error.HTTPError as exc:
-                row[f"hits_{anchor}"] = None
-                row[f"error_{anchor}"] = f"http {exc.code}"
-            time.sleep(0.3)
-        if row.get("hits_derivative"):
-            try:
-                d = efts_retry(f"{term(rec['name'])} NEAR(15) derivative", size=100)
-                ciks = set()
-                for h in d["hits"]["hits"]:
-                    for c in h["_source"].get("ciks", []):
-                        ciks.add(c)
-                row["page1_distinct_ciks_derivative"] = len(ciks)
-            except urllib.error.HTTPError as exc:
-                row["error_ciks"] = f"http {exc.code}"
-            time.sleep(0.3)
+        try:
+            _attest_one(rec, row)
+        except Exception as exc:  # one name never kills the leg
+            row["error_row"] = repr(exc)
         rows.append(row)
         if (i + 1) % 50 == 0:
             print(f"{i+1}/{len(names)} names, {time.time()-t0:.0f}s", flush=True)
