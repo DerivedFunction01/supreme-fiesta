@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001227025-21-000034",
+  "cik": "1227025",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Whole read: no commodity contract, futures position, or NPNS election anywhere in the filing (commodity and futures stems nil on the post-read sweep; no 'normal purchase' text). The $25.8 million of purchase commitments in Note 14 are ordinary open purchase orders for materials, certain of them cancellable without penalty - no commodity derivative and no filer-as-party futures stance (R-B11). No crypto position (R-B14). No cp position entered, held, or settled in FY2020.",
+    "location": "Note 14 (commitments - purchase obligations); whole-document stem sweep (commodit-/futures nil)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Whole read: no credit default swap, total return swap, or other credit-contingent payout anywhere in the filing ('credit default' and 'total return' stems nil on the post-read sweep); credit content is concentration-of-credit-risk disclosure, bank credit facilities, and letters of credit only. The filing's one instrument expressly named a derivative - the Rusnano 'penalty payment derivative' (Notes 9 and 14) - is not a cr instrument: it is the performance/investment-commitment penalty (including an exit fee) under the 2012 private-placement Rights Agreement, capped at $5.0 million, $2.0 million accrued at December 31, 2018, settled in April 2019 in the sale of the Russian subsidiary with $1.0 million cancelled as consideration. Its underlying is outside the five classes (R-B7 non-class position); it closed in 2019 with no FY2020 activity and grounds no class state. No cr position in FY2020.",
+    "location": "Notes 9 and 14 (penalty payment derivative); Note 2 (concentration of credit risk); whole-document stem sweep (credit default / total return nil)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Whole read: no equity swap, own-share forward, purchased option, accelerated share repurchase, or held warrant anywhere in the filing (swap stem nil on the post-read sweep; the sole 'embedded' hit is an XBRL taxonomy member in the filing header, and the sole 'convertib-' hit is RMB convertibility). Own-share content is employee-compensation only: stock options, restricted stock units including market-based and performance-based units, the employee stock purchase plan, and cash-settled stock appreciation units (150,000 outstanding at December 31, 2020, approximately $0.7 million liability in accrued and other current liabilities, Note 17) - compensation-plan content, not an eq position and not issuer financing. The diluted-EPS note's lead-in sentence lists 'common stock warrants' among the anti-dilutive securities excluded from the computation, but its table states no warrant row or share count for 2018, 2019, or 2020, and no warrant instrument, issuance, or terms are described anywhere in the filing - no issued warrant is attested (eq.issuer found-absent, carried in features). No eq position entered, held, or settled in FY2020.",
+    "features": {
+     "eq.issuer": "found-absent - the EPS note's lead-in phrase names 'common stock warrants' among excluded anti-dilutive securities, but the accompanying table carries no warrant row or count for 2018-2020 and no warrant instrument, issuance, or terms appear anywhere in the filing; no issued warrant or conversion feature is attested."
+    },
+    "location": "Note 6 (EPS - anti-dilutive securities); Notes 16 and 17 (equity plans; stock appreciation units); whole-document stem sweep (swap nil)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "The filing's one classed derivative programme: Note 2 states the Company established a hedging program using monthly forward exchange contracts as economic hedges of foreign-exchange exposure on net intercompany activities, expressly 'not designated for hedge accounting,' marked to market through other income. The programme ran 2016-2018: a $2.2 million loss on the contracts was recognised in 2018, and the cash-flow statement shows 'Gain on foreign currency hedges' and 'Settlement of foreign currency hedges' in 2018 only, nil in 2019 and 2020. Note 2 and Item 7A both state the Company discontinued entering into forward exchange contracts in the second half of 2018 (Note 2: 'temporarily discontinued'). Monthly contracts last entered in H2 2018 cannot stand at the December 31, 2020 anchor, and no contract was entered, held, or settled in FY2020, so INACTIVE for FY2020; the counter-reading EXITED_YE is rejected because R-B5/R-A1 require in-year use - the programme's exits price on the FY2018 row. Flag false: the contracts were never designated for hedge accounting, so no designated relationship ever existed to dedesignate (R-B6); discontinuing entry into a non-designated programme is not a dedesignation event. Corroboration: the balance sheet carries no derivative asset or liability line at December 31, 2020 or 2019, and AOCI (Note 15) holds foreign-currency translation and defined-benefit pension only, no hedge component (R-D1/R-D2: nothing to attribute).",
+    "location": "Note 2 (Foreign currency); Item 7A; Consolidated Statements of Cash Flows (2018 columns); Note 15 (AOCI)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Whole read: no interest rate swap, cap, collar, or other interest-rate derivative anywhere in the filing (swap and notional stems nil on the post-read sweep). Debt is host borrowing only - the Wells Fargo revolving credit facility ($21.0 million outstanding at December 31, 2020, with a LIBOR-based pricing option) and the Mitsubishi/Yamanashi Japanese term loans (TIBOR-based) - with no rate hedge stated against any of it; Item 7A's interest-rate discussion addresses the investment portfolio and floating-rate borrowing exposure only. No ir position entered, held, or settled in FY2020.",
+    "location": "Note 10 (debt); Item 7A (interest rate risk); whole-document stem sweep (swap/notional nil)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/1227025_2020/primary.bin - NeoPhotonics Corporation Annual Report on Form 10-K for the fiscal year ended December 31, 2020 (signed February 25, 2021), read whole in the packet primary: Parts I-IV complete, Part III incorporated by reference to the definitive proxy statement by form design, Item 15 exhibit index read; this filing incorporates no EX-13 or delegated exhibit and the packet holds no exhibits. Packet guard face blocks=[] alarms=[] agrees with the document as read. Designation year 2020 equals the packet key year; no re-key. Non-class tail form: the Rusnano 'penalty payment derivative' (Notes 9 and 14), a performance-commitment penalty whose underlying is outside the five classes, settled April 2019 - named on the cr face; it grounds no class state.",
+  "supersede": true
+ }
+]
