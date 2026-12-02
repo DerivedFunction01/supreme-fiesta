@@ -16,10 +16,23 @@ Sources: the tagging = acct-cik's taxonomy
 NoiseReason tiers, `verb_core.py`, `verb_regex.py`, `gen_regex.py`,
 and the per-class regexes `ir_regex.py` / `fx_regex.py` /
 `cp_regex.py` / `cr_regex.py` / `eq_regex.py`); the old2 generator =
-acct-cik's old template generator (`old/old2/defs/`,
-`NotionalSentence.build()` in `notional_definitions.py`, inventories
-in `common_data.py`) — the PHRASE-LOCK-PLAN's named inspiration
-source and SPEC.md's phrase-form-first passage's basis.
+acct-cik's old template generator (`old/old2/`) — the
+PHRASE-LOCK-PLAN's named inspiration source and SPEC.md's
+phrase-form-first passage's basis. Its construction source of
+record is `generator2.py` (4,655 lines): full-persona prose
+generation — GenerationScenario / ScenarioArchetype
+(`defs/scenario_definitions.py`; debt, FX, commodity, equity
+exposures built per persona), the per-class narrative policy
+generators (`_generate_debt_narrative`, `_generate_fx_narrative`,
+`_generate_cp_narrative`, `_generate_eq_narrative`),
+financial-statement tables, and in
+`generate_narrative_from_scenario` a full Item 7A summary section
+with its own drop probability (the persona sometimes omits 7A, as
+firms do). The owner singles it out because the templates are close
+to what firms actually use. The `defs/notional_definitions.py`
+templates (`NotionalSentence.build()`, inventories in
+`common_data.py`) remain a source for the zero and comparative
+forms, subordinate to generator2 for narrative constructions.
 
 ## The checklist
 
@@ -81,18 +94,28 @@ source and SPEC.md's phrase-form-first passage's basis.
    templates are bounded constructions by design (item 7). Check: a
    leaf whose query carries no bound fails before it fires.
 
-7. **The old2 template inventory is the bounded-form stock.** The
-   constructions the owner already built ARE the bounded forms: the
+7. **generator2's narrative constructions are the bounded-form
+   stock.** The constructions the owner already built ARE the
+   bounded forms firms actually write: generator2's per-persona
+   narrative constructions per class (`_generate_debt_narrative`,
+   `_generate_fx_narrative`, `_generate_cp_narrative`,
+   `_generate_eq_narrative` in `generator2.py`) and its Item 7A
+   summary construction (`generate_narrative_from_scenario`,
+   including the 7A-omission variant). Subordinate sources: the
    notional sentence forms (`NotionalSentence.build()` — subject,
    verb, notional/fair-value, anchor year, maturity, comparison and
    zero forms, `zero_notional_format` nil / zero / amount), the
    termination inventory (`common_data.py`: 12 present-tense
    termination verbs, 9 past-tense, 9 termination nouns), and the
    per-class sentence generators (`ir_data.py`, `fx_data.py`,
-   `cp_data.py`, `eq_data.py`). A candidate construction the
-   templates already cover is a rediscovery unless it prices beyond
-   them. Check: new phrase-form candidates reconcile against the
-   template inventory before they are claimed as new.
+   `cp_data.py`, `eq_data.py`). A mining or delta candidate whose
+   construction generator2 already covers is a rediscovery unless
+   it prices beyond the template; a candidate diverging from
+   generator2's constructions names the divergence and prices it —
+   real firms do write off-template, and the divergence is priced,
+   never assumed away. Check: new phrase-form candidates reconcile
+   against generator2 first, the notional templates second, before
+   they are claimed as new.
 
 ## Corrections layer — superseded forms, carried corrected
 
