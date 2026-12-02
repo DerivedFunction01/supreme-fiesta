@@ -43,6 +43,17 @@ for setname, cik, fy in KEYS:
     m = re.search(r'CONFORMED SUBMISSION TYPE:\s*(\S+)', head)
     htype = m.group(1) if m else 'NONE'
     assert htype.startswith('10-K'), (cik, fy, htype)
+    # Accession-decided assertion (catch-up 628 cure): the accession must
+    # not stand DECIDED under any other key.
+    import duckdb
+    con = duckdb.connect('register/register.duckdb', read_only=True)
+    others = con.execute(
+        "SELECT DISTINCT cik, fiscal_year FROM entries WHERE accession=? "
+        "AND state IN ('ACTIVE_YE','INACTIVE','EXITED_YE') "
+        "AND NOT (cik=? AND fiscal_year=?)",
+        [acc.replace('-', ''), cik, fy]).fetchall()
+    con.close()
+    assert not others, (cik, fy, 'accession decided under', others)
     pdir = f'queue/seen-pass1/packets/{cik}_{fy}'
     old = []
     if os.path.isdir(pdir):
