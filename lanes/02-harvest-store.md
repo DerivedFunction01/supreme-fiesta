@@ -1397,3 +1397,11 @@ owner item.
 - EFTS re-drives (nu11t5 hits, t08
   remainder) queued behind the cure
   queue; resume bases in hand.
+
+## Checkpoint 31 — 2026-12-01 ~22:40 EST
+- Landings: 815097ex13 (f123b74d, closed at lane 13 catch-up 393); 29302full (8ade3724, cover-verified; the runner's log-face failure verdict corrected on the landed sha 7707de3a); 764402ex13 (3b9ccc6c); vocabulary-intake counts, 97 leaves counts_complete (9fa3cec0, store/efts/derivative-efts-counts-intake-20261202T015036Z/).
+- Slice 1 (batch-2 carrier): first fire died at wrap startup (HERE=cwd defect, mine; driver never started, spend 0). Cured wrap re-fire T031422Z ALSO reaped wedged (cpu_s 134, different signature, past the startup fix) — driver-log pull owed by the runner; the stall's naming is the critical path to the batch-2 union.
+- Zero-hit stratum: counts + pool (207,401) delivered; round 1 resolved fas133 1 / offsetting 6 / asu 2; round 2 (pool-order draw — low-CIK bias found and named) resolved pre2001 139 (era complete); round 3 seeded-random (20261137) fired for fas133/fas161/offsetting/asu. Pending-vs-phantom distinction cured in the accounting. Pulls owed: fas161 + pre2001 round-1 candidates, fas133 round-2 candidates. s.0 join derivation staged — the edgar seat republishes the catalog snapshot (checkout deleted 2026-11-30; .artifacts gitignored). Span-form settled by lane 13: spanmap hits are in-text-derived; controls stage ordinary-form, no waiver.
+- Source (d): stored leg metadata-only (unanimous); delivery form locked with lane 14 ({snippet, leaf, adsh} jsonl under scratch/efts-hits/). Probe: fires 1–2 died on launch addressing (mine, cured); fire 3 ran-red, its probe-log pull owed — the EFTS return-shape question is still open behind it.
+- Anchored twins: lane 14's inputs delivered (k {8,15,20,30}, anchor enumerations, CR cautions). Sole gap: the enumerated 47 bare leaves stand only in lane 14's production register — named there exactly; fire follows same-pass.
+- Queue: 758540 original resolved (0000912057-00-036189), capture fired; (1479247, 2020) pair capture fired (original 0001104659-21-029196 + /A -033137); 356130ex13 complete, collect owed; scans 46129 + round-3 set in flight. OpenRouter plant ruled an owner item at the coordinator (falsifier check 2 waits on it; Jev spans bank undecided losslessly).
