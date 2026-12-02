@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001393905-24-000104",
+  "cik": "1431074",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative contract, futures position, or NPNS election anywhere (sweep: futures 1 = CFTC legal-proceedings boilerplate in Item 1A, the R-B11 frame with no filer-as-party stance; NPNS / 'normal purchase' / 'normal sale' 0; collar 0; crypto 0). The firm's gold/precious-metal exposure is physical inventory procurement on the open market with no supplier contracts (Item 1, 'Sources and Availability of Raw Materials'), and the Item 1A risk factor on prices of gold and other key commodities is business price exposure the firm states it passes through to customers \u2014 no contract, position, or election is stated. Item 7A states expressly: 'We do not hold any derivative instruments and do not engage in any hedging activities.'",
+    "location": "Whole document read plus stem sweep; nearest text Item 1 raw-materials prose and Item 1A commodity-price risk factor",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, total return swap, or credit-contingent payout instrument anywhere (sweep: 'credit default' 0, 'total return' 0). Credit text is counterparty/allowance/concentration prose only. The subsidiary merchant-cash-advance and sale-of-future-receivables agreements in Note 13 (Square Advance, EAdvance Services, Parkside Funding) are financings in which the firm's subsidiary sells its own future receivables \u2014 borrowings of the firm, not payouts contingent on a third party's credit event, so R-B15 is not engaged. Item 7A's express non-use statement corroborates.",
+    "location": "Whole document read plus stem sweep; nearest text Note 13 (F-44 to F-46) subsidiary financing agreements",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No entered equity contract (no equity swap, own-share forward, ASR, or purchased option) and no held warrant on another firm's stock anywhere on the whole read; Item 5 records no 2023 repurchases and Note 12 records no plan option grants in 2023 or 2022. Issuer-side content is extensive and is recorded under eq.issuer: (1) derivative liabilities of $434,515 at December 31, 2023 (balance sheet: derivative liability - convertible debt $360,944; derivative liability - acquisition $73,571), which Note 7 and the Note 3 fair-value table define as embedded conversion options in the firm's own convertible notes and convertible preferred stock, bifurcated and carried at fair value under ASC 815-40 \u2014 embedded features of own-issued instruments, which stay eq.issuer under the R-B7 carve-out (the 1376804 FY2016 / 1712543 FY2021 form) and are not classed by underlying; (2) freestanding warrants the firm issued with its convertible notes and preferred sales \u2014 32,595,983 outstanding at December 31, 2023 (Note 12 warrant table; 29,500,000 granted in 2023) \u2014 every grant accounted for by the relative fair value method and recorded in equity (debt discount / APIC; 2023 equity statement credits $11,095 of warrant value to APIC), with no warrant liability carried at either anchor, so under R-B2 v2/v3 the filing's own equity classification keeps them issuer-side; (3) Series B/C/D convertible preferred stock (conversion features inside the derivative liability above) and the Series E mandatorily redeemable preferred ($634,000 ASC 480 liability, no conversion right). COUNTER-READING NAMED: the freestanding warrants carry down-round / dilutive-issuance exercise-price adjustments; if they were liability-classified they would ground eq ACTIVE_YE under R-B2 v2/v3 (the 1819493 FY2023 form) \u2014 not taken, because the filing applies ASU 2017-11 (down-round disregarded in the ASC 815-40 indexation assessment, Note 3), records every warrant grant in equity, and Note 7's derivative liability consists solely of embedded conversion options. Item 7A's statement 'We do not hold any derivative instruments' is the filer's market-risk framing and coexists with these financing-embedded liabilities; no designated hedging relationship exists, so no dedesignation event (the filing's 'discontinu-' text is Aphrodite's discontinued operations, a business sense).",
+    "features": {
+     "eq.issuer": "Embedded conversion options in own convertible notes and convertible preferred stock carried as derivative liabilities at fair value under ASC 815-40 ($434,515 at Dec 31, 2023: $360,944 convertible debt, $73,571 Aphrodite's acquisition), plus freestanding issued warrants equity-classified by the filing (32,595,983 outstanding at Dec 31, 2023, relative fair value recorded in APIC/debt discount), Series B/C/D convertible preferred, and Series E mandatorily redeemable preferred ($634,000 liability, no conversion right) \u2014 all issuer instruments, no eq position."
+    },
+    "location": "Note 7 'Derivative Liability' (F-25/F-26), Note 3 fair value table (F-16), Note 12 'Common Stock Warrants' (F-41/F-42), Consolidated Balance Sheets (F-4)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, option, or currency swap anywhere (sweep: swap 0, cross-currency 0, notional 0; 'foreign currency' 1 = the statements-of-operations line 'Loss from foreign currency transactions $(130)', a transaction loss, not a contract). Item 7A states expressly: 'We do not hold any derivative instruments and do not engage in any hedging activities.' No CCIRS exists, so no R-B1 question arises. AOCI/other comprehensive income: none stated (sweep 0).",
+    "location": "Item 7A (p. 23); Consolidated Statements of Operations (F-6); whole read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar, or cross-currency swap anywhere (sweep: swap 0, notional 0, cross-currency 0, collar 0, 'interest rate risk' 0). The firm's debt is plain convertible notes, notes payable and an SBA loan whose interest and conversion terms are terms of the issued debt hosts themselves, never bifurcated as rate contracts; the only bifurcated features are the conversion options recorded under eq.issuer. Item 7A states expressly: 'We do not hold any derivative instruments and do not engage in any hedging activities' \u2014 explicit non-use under R-D5. No designated hedging relationship exists, so no dedesignation event.",
+    "location": "Item 7A (p. 23) and whole document read plus stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 window-26 designation read (t2win), packet 1431074_2023 (single primary.bin, 10-K brgo-20231231.htm, 1,586,340 B); draw key (1431074, 2024) \u2014 the draw year 2024 is the named gap: the document's own cover designates the fiscal year ended December 31, 2023, so the deposit stands under fiscal_year 2023 per the designation-year instruction. Guard at issuance: blocks=[] alarms=[] \u2014 concordant with the read: no EX-13 is designated in the Item 15 exhibit index, the financial statements sit inside the primary, and the document set as issued is complete. Claimed via reg.py claim for lane07 before the read.",
+  "supersede": true
+ }
+]

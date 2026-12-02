@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001104659-21-029196",
+  "cik": "1479247",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "ACTIVE on the filer's own exchange-traded commodity futures book at the December 31, 2020 anchor, carried on the statements of financial condition: USCI held 3,114 open futures contracts (599 NYMEX + 792 ICE Futures + 915 CBOT + 0 CME + 621 LME + 187 COMEX; aggregate notional $103,584,456; unrealized gain $7,293,344) and CPER held 741 COMEX copper futures (notional $60,893,412; unrealized gain $4,296,063), with FY2020 realized gain (loss) on closed futures of $(30,357,891) (USCI) and $3,547,675 (CPER) \u2014 filer-as-party stance in the strongest form (own positions, own margin, own gains/losses) under R-B11. Decisive scope sentence (Item 1, OTC Derivatives): 'During the 12 month reporting period ended December 31, 2020, each Trust Series limited its derivatives activities to Futures Contracts.' The futures are expressly non-designated (Note 9 ASC 815 tables caption them 'Derivatives not Accounted for as Hedging Instruments' at both anchors), so no dedesignation event is possible and the flag is false. R-B9 considered and not engaged: no NPNS election is stated anywhere and the contracts are carried as derivatives at fair value (the series intend to close positions before settlement). Crypto considered and excluded under R-B14: the USCF Crescent Crypto Index Fund (XBET) series never commenced operations, held $0 of assets at the anchor, and withdrew its registration on June 25, 2020 \u2014 no crypto position was ever held, so no cp.crypto flag arises. Options on futures appear only in capability/commission prose; the schedules list futures contracts only.",
+    "location": "Statements of Financial Condition (pp. 102-105); Schedules of Investments at December 31, 2020 (pp. 106, 109); Note 3 holdings sentences (p. 128); Note 9 (pp. 136-137); Item 7 'Contractual Obligations' (p. 95)",
+    "state": "ACTIVE_YE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: no credit default swap, credit derivative, total return swap, guarantee, or credit-contingent payout contract appears anywhere. The 'credit default' stem returns exactly 2 hits, both the CFTC mandatory-clearing regulation prose in Item 1A ('if a Trust Series enters into an interest rate or index-based credit default swap that is subject to these requirements...') \u2014 hypothetical regulatory text, not a position. All remaining credit text is counterparty/clearinghouse credit-risk prose (Item 7 Market/Credit Risk; Note 6) about the futures book, and Item 7A states no Trust Series had any OTC activities during the reporting period. Item 7's off-balance-sheet paragraph names only service-provider indemnification provisions, not credit support. No designated relationship ever existed, so no dedesignation event; flag false.",
+    "location": "Whole read of primary.bin and amendment.bin plus stem sweep; nearest text is the Item 1A CFTC clearing prose and Note 6",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: no own-share derivative in either direction \u2014 no warrants (the 'warrant' stem returns 2 hits, both the adverb 'warranted'), no convertible instruments, no options on the Trust's shares, no ASR, and no own-share forward. The Trust's shares are issued and redeemed spot in 50,000-share Creation/Redemption Baskets against cash/Treasuries, which are not derivative contracts under R-B10; the sponsor's holdings (USCF: 5 USCI shares, 40 CPER shares) are ordinary shareholdings. The held side is likewise empty: the schedules of investments hold only commodity futures, U.S. Treasury obligations and money market funds \u2014 no held warrants or options for R-D6 v2 to ground. Item 5 basket redemptions are settlements of issued shares, not own-share derivative positions. No designated relationship ever existed, so no dedesignation event; flag false.",
+    "location": "Whole read of primary.bin and amendment.bin plus stem sweep; Schedules of Investments (pp. 106-110); Note 3 share-issuance text (pp. 126-128)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: no foreign currency forward, currency swap, cross-currency swap (CCIRS), or currency option appears anywhere as a position, so R-B1's currency-swap limb never engages. The OTC channel is closed by the filing's own statements: Item 1 limits FY2020 derivative activity to Futures Contracts, Item 7A states no Trust Series had any OTC activities during the reporting period, and Note 6 states all futures held through December 31, 2020 were exchange-traded. The Schedules' 'Foreign Contracts' are commodity futures traded on foreign exchanges (LME aluminum/tin/zinc, ICE cocoa/sugar), not currency contracts \u2014 the inline-XBRL ForeignExchangeFutureMember label is the taxonomy member for those foreign-exchange-traded futures' fair-value rows, considered and excluded as an fx grounding. The Statements of Operations lines 'Realized gain (loss) on foreign currency transactions' ($0 in FY2020 and FY2019; $51 in FY2018) and 'Change in unrealized gain (loss) on foreign currency translations' ($0/$0/$(13)) are spot settlement translation on the LME book, not contracts, and Item 1 states the series do not hedge FX translation risk. The 'foreign currency' stem returns 3 hits total (CFTC forward-market regulation prose plus the two statement line labels). No designated relationship ever existed, so no dedesignation event; flag false.",
+    "location": "Whole read of primary.bin and amendment.bin plus stem sweep; Schedules of Investments at December 31, 2020 (pp. 106-109); Statements of Operations (p. 114); Item 7A (pp. 96-97)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read of both documents: no interest rate swap, cap, floor, collar, treasury lock, or any other interest-rate contract appears anywhere as a position. The filing's own scope statements close the question: Item 1 (OTC Derivatives) \u2014 'During the 12 month reporting period ended December 31, 2020, each Trust Series limited its derivatives activities to Futures Contracts'; Item 7A \u2014 'During the reporting period of this annual report on Form 10-K, no Trust Series had any OTC activities'; Note 6 \u2014 'All of the futures contracts held by each Trust Series through December 31, 2020 were exchange-traded.' All 80 'swap' occurrences reconcile to capability/permission prose (Other Related Investments priority language), CFTC regulation and margin prose, the FCM 'Futures and Cleared Swaps Agreement' account agreement (Note 5), Authorized Participant exchange-for-swap mechanics, the tax opinion's generic instrument list, and personnel titles ('swaps associated person'). No CCIRS exists, so no R-B1 question arises; interest income on Treasuries/cash collateral is not a derivative position. Note 9 captions the Trust's only derivatives 'not Accounted for as Hedging Instruments' \u2014 no designated relationship ever existed, so no dedesignation event is possible; flag false.",
+    "location": "Whole read of primary.bin (Items 1-15, Notes 1-11) and amendment.bin plus stem sweep; decisive text at Item 1 'OTC Derivatives', Item 7A (pp. 96-97), Note 6 (p. 132) and Note 9 (pp. 136-137)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2020",
+  "reader": "lane07",
+  "source": "gap-cure re-issuance (lane 13): packet queue/seen-pass1/packets/1479247_2020/ as the both-forms pair \u2014 primary.bin Original Form 10-K accession 0001104659-21-029196 (FY ended December 31, 2020, United States Commodity Index Funds Trust) and amendment.bin 10-K/A Amendment No. 1 accession 0001104659-21-033137; guard blocks=[] alarms=[]; blind whole read of both documents after plain reg.py claim for lane07; document designation year FY2020 matches the packet key, no re-key",
+  "supersede": true
+ }
+]
