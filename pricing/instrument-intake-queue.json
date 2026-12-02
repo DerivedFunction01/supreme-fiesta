@@ -1,0 +1,399 @@
+{
+ "source": "lane 14 instrument-inventory reconciliation, 2026-12-02: acct-cik defs layer (acct-cik-scout2/main/database_filter/defs/{ir,fx,cp,cr,eq}_regex.py + derivatives_core.py + shared_context.py, AST literal extraction, 238 instrument forms) against the counted stock (harvest/efts-counts.json, 669 ids; queries from harvest/leaves.json), pricing/vocabulary-intake.json (97) and the delta register (query_register.json copy on disk, 180 rows). Coverage tiers: counted / intake / delta-only / none, phrase-form then NEAR word-set form.",
+ "own_leaves": [
+  {
+   "class": "ir",
+   "form": "interest rate option(s)",
+   "note": "coordinator-named gap 1: stands only inside delta inst-union packs; verified at this seat: no counted leaf carries the contiguous phrase and no defs literal carries it (the tagging composes it adjective x base). Standalone leaf, bounded by the class phrase itself."
+  },
+  {
+   "class": "ir",
+   "form": "eurodollar futures",
+   "era_split": "era-shaped: the LIBOR-era exchange contract, wound down into the June 2023 LIBOR cessation; count pre133/fas133/fas161/offsetting in full, expect ~zero in asu2017 \u2014 the era split is the finding either way"
+  },
+  {
+   "class": "ir",
+   "form": "eurodollar options",
+   "era_split": "same LIBOR-era split as eurodollar futures"
+  },
+  {
+   "class": "ir",
+   "form": "floating rate cap",
+   "note": "rate-adjective x cap composition"
+  },
+  {
+   "class": "ir",
+   "form": "treasury rate floor",
+   "note": "the floor counterpart of the counted treasury (rate) lock family"
+  },
+  {
+   "class": "ir",
+   "form": "pay fixed receive floating swap",
+   "note": "the tagging's pay/receive structure form \u2014 the canonical swap description in filing prose"
+  },
+  {
+   "class": "ir",
+   "form": "single currency basis swap",
+   "note": "basis-swap family, single-currency leg (distinct from the cross-currency form)"
+  },
+  {
+   "class": "fx",
+   "form": "fx forward",
+   "note": "the plain short form; the counted stock carries the spelled-out foreign exchange forward family only"
+  },
+  {
+   "class": "fx",
+   "form": "currency futures",
+   "note": "exchange-traded (CME) family"
+  },
+  {
+   "class": "fx",
+   "form": "foreign exchange futures",
+   "note": "spelled-out twin of currency futures"
+  },
+  {
+   "class": "fx",
+   "form": "currency cap",
+   "note": "fx cap family"
+  },
+  {
+   "class": "fx",
+   "form": "currency cap agreement",
+   "note": "fx cap family, agreement form"
+  },
+  {
+   "class": "fx",
+   "form": "foreign exchange cap",
+   "note": "fx cap family, spelled-out form"
+  },
+  {
+   "class": "fx",
+   "form": "currency rate swap",
+   "note": "a filing-side naming of the cross-currency / currency swap family"
+  },
+  {
+   "class": "fx",
+   "form": "foreign exchange rate swap",
+   "note": "spelled-out twin of currency rate swap"
+  },
+  {
+   "class": "fx",
+   "form": "foreign exchange rate forward",
+   "note": "rate-interposed forward form"
+  },
+  {
+   "class": "fx",
+   "form": "currency rate put options",
+   "note": "rate-interposed put form"
+  },
+  {
+   "class": "fx",
+   "form": "foreign exchange rate put",
+   "note": "rate-interposed put form, spelled out"
+  },
+  {
+   "class": "fx",
+   "form": "foreign exchange rate collar",
+   "note": "rate-interposed collar form"
+  },
+  {
+   "class": "fx",
+   "form": "japanese yen contract",
+   "note": "single-currency named form attested in the tagging"
+  },
+  {
+   "class": "fx",
+   "form": "japanese yen option",
+   "note": "single-currency named form attested in the tagging"
+  },
+  {
+   "class": "fx",
+   "form": "forward rate agreement",
+   "note": "cross-listed in fx_regex; its home class is ir (the FRA family) \u2014 count once, at ir"
+  },
+  {
+   "class": "cr",
+   "form": "credit default option",
+   "note": "named CR instrument with no counted leaf"
+  },
+  {
+   "class": "cr",
+   "form": "credit default cap agreement",
+   "note": "named CR instrument with no counted leaf"
+  },
+  {
+   "class": "eq",
+   "form": "derivative warrants",
+   "note": "the listed derivative-warrant family (exchange-traded warrant products)"
+  },
+  {
+   "class": "eq",
+   "form": "bond warrants",
+   "note": "warrants issued with bond offerings, as the tagging names them"
+  },
+  {
+   "class": "eq",
+   "form": "dividend futures",
+   "note": "exchange-traded dividend futures family"
+  },
+  {
+   "class": "eq",
+   "form": "dividend option",
+   "note": "dividend option form"
+  },
+  {
+   "class": "eq",
+   "form": "equity linked swap",
+   "note": "equity-linked swap naming"
+  },
+  {
+   "class": "eq",
+   "form": "market index option",
+   "note": "index-option generic form"
+  },
+  {
+   "class": "eq",
+   "form": "market index swap",
+   "note": "index-swap generic form"
+  },
+  {
+   "class": "eq",
+   "form": "s&p 500 option",
+   "note": "named-index option form attested in the tagging"
+  },
+  {
+   "class": "eq",
+   "form": "s&p 500 swap",
+   "note": "named-index swap form attested in the tagging"
+  },
+  {
+   "class": "eq",
+   "form": "share option",
+   "note": "the plain share-option form (distinct from the counted employee stock option programme leaves)"
+  },
+  {
+   "class": "eq",
+   "form": "stock swap",
+   "note": "stock-for-stock / equity swap naming as the tagging carries it"
+  },
+  {
+   "class": "eq",
+   "form": "forward contract on own shares",
+   "note": "the own-share forward family (ASR-adjacent); regex residue in extraction ('own ?share') normalized here"
+  },
+  {
+   "class": "eq",
+   "form": "prepaid forward contract on own shares",
+   "note": "the prepaid own-share forward \u2014 the ASR settlement form"
+  },
+  {
+   "class": "cp",
+   "form": "freight swap",
+   "note": "the FFA family \u2014 freight derivatives are a real OTC market"
+  },
+  {
+   "class": "cp",
+   "form": "forward freight contract",
+   "note": "FFA family, contract form"
+  },
+  {
+   "class": "cp",
+   "form": "freight forward contract",
+   "note": "FFA family, inverted form"
+  },
+  {
+   "class": "cp",
+   "form": "container freight derivative",
+   "note": "container freight derivatives (the post-2020 exchange/OTC family)"
+  },
+  {
+   "class": "cp",
+   "form": "dark spread",
+   "note": "power-market spread form (power price less fuel and carbon cost)"
+  },
+  {
+   "class": "cp",
+   "form": "spark spread",
+   "note": "power-market spread form"
+  },
+  {
+   "class": "cp",
+   "form": "natural gas cap",
+   "note": "named-underlier cap form"
+  },
+  {
+   "class": "cp",
+   "form": "power forward",
+   "note": "electricity forward form"
+  },
+  {
+   "class": "cp",
+   "form": "salmon price swaps",
+   "note": "attested pairing (the Fish Pool salmon market); specimen grain"
+  }
+ ],
+ "delta_only_to_count": [
+  {
+   "class": "cp",
+   "forms": [
+    "crack spread",
+    "fixed-price swap"
+   ]
+  },
+  {
+   "class": "cr",
+   "forms": [
+    "markit cdx"
+   ]
+  },
+  {
+   "class": "fx",
+   "forms": [
+    "euro forward",
+    "foreign currency exchange swap",
+    "foreign currency option",
+    "foreign exchange derivative",
+    "foreign exchange option",
+    "foreign exchange swap",
+    "forward foreign exchange contract"
+   ]
+  },
+  {
+   "class": "ir",
+   "forms": [
+    "fixed rate swap",
+    "forward rate swap",
+    "interest rate cap agreement"
+   ]
+  }
+ ],
+ "nonsense_packs": [
+  {
+   "pack_id": "cp.nonsense_exotic_underlier_x_instrument",
+   "class": "cp",
+   "kind": "generator cross-product: exotic or non-traded underlyings composed with instrument bases; no listed market and no attested pairing for any member",
+   "forms": [
+    "avian forward price arrangements",
+    "fish-linked call contracts",
+    "ginger related put option",
+    "mackerel price contract",
+    "zucchini index contract"
+   ],
+   "query": "\"avian forward\" OR \"fish-linked call\" OR \"ginger\" NEAR(10) \"put option\" OR \"mackerel price contract\" OR \"zucchini index contract\"",
+   "note": "one OR pack, bounded per member as always; at ~zero the group closes at one query's cost; material hits unpack the group for specimen pricing (a hit means the form is not nonsense or is a false-friend family)"
+  },
+  {
+   "pack_id": "cp.nonsense_false_friend",
+   "class": "cp",
+   "kind": "false-friend composition: a building-material underlier composed with an instrument base; the phrase's live sense is construction, not a contract",
+   "forms": [
+    "marble floor"
+   ],
+   "query": "\"marble floor\" NEAR(15) derivative",
+   "note": "packed alone because its hit mode differs: hits are expected and read as false friends, priced on specimens if the bounded form returns anything"
+  }
+ ],
+ "physical_sense_to_lane11": [
+  {
+   "class": "cp",
+   "forms": [
+    "commodity fixed price contracts",
+    "commodity price contracts",
+    "fixed-price contract",
+    "electricity forward purchase contracts",
+    "physical delivery contract",
+    "physical delivery contracts",
+    "physical forward agreement",
+    "physical forward agreements",
+    "physical forward contract",
+    "physical forward contracts"
+   ],
+   "note": "owner's three-way split, bucket 2: physical purchase/sale sense \u2014 NPNS-adjacent, the non-use side. Routed to lane 11's family (kin to the counted NPNS leaf and the purchase-obligations leaves); never packed with the nonsense groups, never counted as instrument evidence."
+  }
+ ],
+ "ambiguous_specimen_price": [
+  {
+   "class": "cp",
+   "form": "natural gas forward sale",
+   "note": "a forward sale of gas reads physical (NPNS) or financial on its face; price on specimens, not by the word"
+  },
+  {
+   "class": "fx",
+   "form": "foreign exchange lock contract",
+   "note": "the lock base on an FX underlier \u2014 treasury-lock analogue or programme prose; price on specimens"
+  },
+  {
+   "class": "fx",
+   "form": "cap contract",
+   "note": "unanchored fragment in the fx file; the class it belongs to is not determinable from the form \u2014 specimen price or drop at lane 02's staging"
+  },
+  {
+   "class": "ir",
+   "form": "floating rate hedge contract",
+   "note": "generic hedge-contract naming; no instrument base \u2014 price on specimens"
+  }
+ ],
+ "excluded_residue": [
+  {
+   "kind": "organizations and market infrastructure, not instruments",
+   "forms": [
+    "commodity futures trading commission",
+    "national futures association",
+    "futures industry association",
+    "options clearing corporation",
+    "international swaps & derivatives association",
+    "chicago board options (CBOE name fragment)",
+    "london international financial futures and options (LIFFE name fragment)",
+    "ice futures (exchange name)"
+   ]
+  },
+  {
+   "kind": "defs-source test-string fragments",
+   "forms": [
+    "commodity derivatives tests:",
+    "credit derivatives tests:",
+    "equity derivatives tests:",
+    "fx derivatives tests:",
+    "interest rate derivatives tests:"
+   ]
+  },
+  {
+   "kind": "restriction-lookbehind negatives in fx_regex \u2014 the tagging EXCLUDES these senses (crypto/digital/virtual/single are lookbehind restrictions on 'currency'); they are the tagging's negative space, not its inventory",
+   "forms": [
+    "crypto currency floor",
+    "crypto currency swaps",
+    "digital currency collar",
+    "digital currency swaps",
+    "virtual currency contract",
+    "virtual currency forward",
+    "single currency contract"
+   ]
+  },
+  {
+   "kind": "enumeration phrases \u2014 filing sentences listing several instruments; covered by their constituents' leaves, not separate intake items",
+   "forms": [
+    "equity options and swaps",
+    "equity options, warrants and futures",
+    "equity option and warrants",
+    "stock agreement, options and warrants",
+    "stock options, warrants and caps",
+    "stock option agreement"
+   ]
+  },
+  {
+   "kind": "state and programme phrases, not instrument forms",
+   "forms": [
+    "warrant accounted for as a liability",
+    "option granted",
+    "options granted"
+   ]
+  },
+  {
+   "kind": "cross-class listings \u2014 the form's home class already carries it",
+   "forms": [
+    "asset swap / asset swaps (listed in eq_regex; home class ir/cr)",
+    "forward rate contract / forward rate option (listed in fx_regex; the FRA family, homed at ir with forward rate agreement above)"
+   ]
+  }
+ ]
+}
