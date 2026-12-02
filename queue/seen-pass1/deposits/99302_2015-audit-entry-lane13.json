@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001206774-15-002052",
+  "cik": 99302,
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, future, or physical commodity book is attested anywhere in the filing (futures stem zero-hit on the sweep). The registrant is a calibration-services and test-instrument distribution business; Item 7A's market-risk disclosure addresses interest rates and foreign currency only, so no NPNS or REC question engages.",
+    "location": "Whole-document read; Item 7A covers interest-rate and foreign-currency risk only",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap, risk participation agreement, or default-contingent payout contract is attested anywhere ('credit default' stem zero-hit on the sweep). The only credit surface is the pledge of the Company's U.S. assets and a majority of Transcat Canada Inc.'s stock as collateral security for its own Revolving Credit Facility borrowings - counterparty context (creditdq.context) and own-obligation support apparatus, never cr evidence.",
+    "location": "Note 3 - Debt (Other Terms); whole-document read",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "eq.issuer scope only: stock options and performance-based restricted stock units under the 2003 Incentive Plan are compensation apparatus (phantom-SAR/comp form), outside the filer's derivative population and not reached by the R-B2 exception; share repurchases are issuer financing events. No freestanding own-share forward, ASR, equity swap, issued warrant or convertible is attested (convertib- stem zero-hit; warrant hits are Item 12 table boilerplate and the word 'warranted'), so no eq position prices.",
+    "location": "Note 6 - Stock-Based Compensation; Note 1, Shareholders' Equity",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Anchor-dated attestation in both Item 7A and Note 1: 'On March 28, 2015, the Company had a foreign exchange contract, which matured in April 2015, outstanding in the notional amount of $6.1 million.' The Company continually utilizes short-term foreign exchange forward contracts to hedge Canadian-dollar receivables; hedge accounting is not applied and the net change in fair value (a gain of $0.9 million in fiscal year 2015) is recognized in other expense. A forward contract outstanding at the fiscal year-end anchor prices ACTIVE_YE under R-D1. The contracts were never designated, so no dedesignation event arises and the flag is false.",
+    "location": "Item 7A, Foreign Currency; Note 1, Foreign Currency Translation and Transactions",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Item 7A states at the anchor: 'On March 28, 2015, we had no hedging arrangements in place to limit our exposure to upward movements in interest rates.' Borrowings under the Revolving Credit Facility accrue at one-month LIBOR plus a margin - the benchmark rate is the borrowing's own accrual term (a valuation/accrual input), not a swap position. No interest rate swap, cap or other rate contract is attested anywhere in the filing (swap stem zero-hit on the sweep); no rate position at either anchor and no attested in-year settlement, so neither ACTIVE nor EXITED prices.",
+    "location": "Item 7A, Interest Rates; Note 3 - Debt",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2015,
+  "reader": "lane12",
+  "source": "wave-37 undecided issuance (reg.py claim, lane 12)",
+  "supersede": true
+ }
+]

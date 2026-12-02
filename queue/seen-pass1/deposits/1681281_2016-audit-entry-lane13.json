@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001021432-17-000120",
+  "cik": "1681281",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire packet (sweep counts: commodity 0, futures 0 \u2014 every 'futur-' hit is a temporal sense: future tax consequences, future issuance, future financial statements). The registrant is a non-operating blank check shell with no operations, no revenues and total assets of $0 at December 31, 2016; no commodity contract, futures position, or NPNS election is stated anywhere.",
+    "location": "Whole document read (primary only) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'total return' 0, deriv- 0). The only credit text is Note 1's concentration-of-credit-risk policy prose about cash placed with banking institutions (FDIC limit) \u2014 counterparty/deposit prose, not a credit-derivative position; the balance sheet carries no assets and only $1,500 of accrued professional fees.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentration of Risk'",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'warrant' or 'convertib-' in the entire packet (sweep counts: warrant 0, convertib- 0). Note 1 (Loss Per Common Share) states expressly: 'As of December 31, 2016, there are no outstanding dilutive securities.' Item 11 states no stock option or other compensation programs have been adopted, and Item 12 states the Company 'does not have any compensation plans and has not authorized any securities for future issuance.' The only equity event of the period is the issuance of 20,000,000 founders' common shares for services (Item 5; Note 5) \u2014 a plain common-stock issuance, not an issuer derivative instrument, so no eq.issuer content stands to record. The 'incentive stock options' phrase in Item 7 is prose about benefits a future target company might seek, not an instrument of this registrant. No equity swap, forward, purchased option, or held warrant exists.",
+    "location": "Whole document read plus stem sweep; Note 1 'Loss Per Common Share', Item 11, Item 12, Note 5",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'currency', 'swap', or 'cross-currency' in the entire packet (sweep counts: currency 0, swap 0). The only two 'foreign' hits are Item 1's shell-purpose sentence \u2014 the Company was formed 'to provide a method for a foreign or domestic private company to become a reporting company' \u2014 business-description prose about a hypothetical future combination target, not a foreign-currency position or contract (R-B12: no class context). No FX contract of any kind is stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Business'",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'deriv-', 'hedg-', 'swap', or 'notional' in the entire packet (sweep counts: deriv 0, hedg 0, swap 0, notional 0, designated 0). The balance sheet at December 31, 2016 shows total assets of $0 and no debt of any kind; the only interest text is the cash-flow statement's supplemental disclosure 'Interest $ -'. The registrant is a development-stage blank check shell (incorporated July 22, 2016) with no operations and no borrowings, so no interest rate contract could be anchored anywhere in the document set. No designation or dedesignation language exists.",
+    "location": "Whole document read (primary only) plus stem sweep; Balance Sheet and Statement of Cash Flows",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2016",
+  "reader": "lane07",
+  "source": "seen-pass1 draw 5 cure-2 window supply, issued at lane 13, claimed via reg.py claim for lane 07 before the read. Packet keyed on the document's own designation: the cover designates 'For the fiscal year ended December 31, 2016', so fiscal_year is 2016; the draw key was (1681281, 2017) and the draw year 2017 stands as the named gap against the document's FY2016 designation. Guard: PACKET.md blocks=[] alarms=[] \u2014 guard-clean, and the read confirms the face: Item 8 attaches the financial statements inside the primary and Item 15 designates no EX-13 ('There are no financial statement schedules nor exhibits filed herewith', only SOX certifications 31/32 listed), so the document set is complete as issued and coverage is priced whole on the document as read.",
+  "supersede": true
+ }
+]

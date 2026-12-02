@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0001564590-16-013381",
+  "cik": "1293971",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit-' or 'futures' in the entire filing (sweep counts: commodit 0, futures 0, NPNS/'normal purchase' 0, crypto 0). The business is gene-therapy research and development with no physical commodity procurement programme, no futures position in any stance (R-B11 never engages), and no normal-purchase/normal-sales election stated anywhere (R-B9 not engaged).",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit protection contract, or credit-contingent payout instrument anywhere (sweep: 'credit default' 0; the single 'total return' hit is the Item 5 stock performance graph). The only credit text is Note 2's 'Concentrations of credit risk' policy over cash equivalents and the available-for-sale portfolio (U.S. Treasuries, agency securities, certificates of deposit under an AA+/Aa1 investment policy) \u2014 investment/counterparty credit-risk prose, not a credit-derivative position; R-B15 is not engaged. No designation language exists, so the flag is false on the merits.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text Note 2 'Concentrations of credit risk and off-balance sheet risk' (F-10)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option, or held warrant is entered or held anywhere in the filing (sweep: 'forward contract' 0; the only 'swap' hits are the Item 5 'stock swap method' of option-exercise payment; the firm holds no warrant on another firm's stock, so R-D6 v2 never engages). Issuer-side content stands under the eq.issuer feature: warrants to purchase convertible preferred stock issued in financing transactions, liability-classified and remeasured through earnings before the IPO (2013 re-measurement $0.4M); on the June 2013 IPO they converted automatically into common stock warrants and the $655K warrant liability was reclassified to additional paid-in capital \u2014 equity-classified from then on, with no outstanding warrant liability at December 31, 2015 or 2014 (Note 12). 177,276 warrants stood outstanding at December 31, 2014 and all were exercised during 2015 (cashless net exercise, 164,049 shares issued \u2014 Item 5); zero warrants outstanding at the December 31, 2015 anchor. Equity-classified issued warrants stay under eq.issuer per R-B2 v2/v3 and never price the row, so their in-year exercise raises no EXITED question. Compensation stock options, RSUs and the ESPP (Notes 9 and 12) are plan content, not positions. No designation language exists, so the flag is false on the merits.",
+    "features": {
+     "eq.issuer": "Issued warrants to purchase convertible preferred stock from financing transactions; liability-classified and remeasured at fair value pre-IPO, converted into common stock warrants and reclassified to additional paid-in capital (equity-classified) at the June 2013 IPO; 177,276 outstanding at Dec 31, 2014, all exercised during 2015 (cashless net exercise, 164,049 shares issued), no warrant liability at either anchor \u2014 sub-state: none outstanding at year end (exercised in-year).",
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; issuer specimen at Note 2 'Warrants to purchase convertible preferred stock' (F-12), Note 12 'Warrants' (F-27), Item 5 'Recent Sales of Unregistered Securities' (p. 66)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency forward, currency swap, option, or hedging contract of any form (sweep: 'cross-currency' 0, 'currency swap' 0, 'hedg-' 0, 'notional' 0). The foreign subsidiaries (France, Australia, Bermuda) use the U.S. dollar as their functional currency (Note 2), and transaction remeasurement gains/losses run through other income (expense), net \u2014 remeasurement of balances, not an FX position. Item 1A names 'foreign currency fluctuations' only as a general international-operations risk factor with no instrument stated. No CCIRS is named or described, so no R-B1 double-grounding question arises. No designation language exists, so the flag is false on the merits.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text Note 2 'Foreign currency translation' (F-9) and Item 1A international-operations risk factor (p. 50)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, treasury lock, or other rate contract appears anywhere (sweep: 'swap' 3 hits, all the Item 5 'stock swap method'; 'notional' 0; 'hedg-' 0; the word 'derivative' 0). The company carries no borrowings \u2014 it is financed by equity offerings and the Celgene collaboration \u2014 and the balance sheet carries no derivative line; Note 4's fair-value inventory is cash, marketable securities and contingent consideration only. Item 7A addresses solely the interest-rate sensitivity of the investment portfolio (a hypothetical uniform 100bp increase would decline the marketable securities' fair value by $7.6M) \u2014 portfolio exposure prose with no hedging instrument. No CCIRS is named or described, so R-B1 never engages. No designation or dedesignation language exists, so the flag is false on the merits.",
+    "features": {
+     "read.coverage": "whole"
+    },
+    "location": "Whole document read plus stem sweep; nearest text Item 7A 'Quantitative and Qualitative Disclosures about Market Risks' (p. 83) and Note 4 'Fair value measurements' (F-17)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2015",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1293971_2015 (draws 3-4 supply, draw5-t04), accession 0001564590-16-013381, primary only (10-K blue-10k_20151231.htm, report date 2015-12-31); claimed for lane07 before the read. Guard: PACKET.md's part-shell block fired on the primary and was overridden at issuance on content verification \u2014 issued over the block, NOT guard-clean; the read confirms Item 7A and Item 8 substance present in the primary as read, so coverage is priced whole on the document as read and the discrepancy is recorded here on the source face. Document designation year (fiscal year ended December 31, 2015) matches the packet key \u2014 no re-key. Item 15 designates no EX-13; the financial statements sit inside the primary (F-1 to F-32).",
+  "supersede": true
+ }
+]
