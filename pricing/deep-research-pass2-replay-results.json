@@ -1,0 +1,122 @@
+{
+ "replay": "deep-research-pass2",
+ "checks": {
+  "1_supply_fix_backfire": {
+   "falsifier": "no currently-agreeing INACTIVE cell whose position-like text lives only in its exhibit",
+   "control_sample": {
+    "filings_with_agreeing_inactive": 397,
+    "exhibit_carrying_sampled": 4,
+    "skipped": {
+     "1000181_1999": "no exhibit in held set",
+     "1000756_1997": "no exhibit in held set",
+     "1001171_2017": "no exhibit in held set",
+     "1001865_2001": "no exhibit in held set",
+     "1002822_2010": "no exhibit in held set",
+     "1003344_2012": "no exhibit in held set",
+     "1005101_2008": "no exhibit in held set",
+     "1005699_2011": "no exhibit in held set",
+     "1007008_1996": "no exhibit in held set",
+     "100790_2020": "no exhibit in held set",
+     "1009672_2011": "no exhibit in held set",
+     "1011630_1999": "no exhibit in held set",
+     "1013749_1996": "no exhibit in held set",
+     "1015665_2000": "no exhibit in held set",
+     "1018724_2009": "no exhibit in held set",
+     "101911_1996": "no exhibit in held set",
+     "1019542_1998": "no exhibit in held set",
+     "1020476_2002": "no exhibit in held set",
+     "1022916_1997": "no exhibit in held set",
+     "1023184_1997": "no exhibit in held set",
+     "1024732_1998": "no exhibit in held set",
+     "1025361_1997": "no exhibit in held set",
+     "1026743_1996": "no exhibit in held set",
+     "1027282_1998": "no exhibit in held set",
+     "1029744_2017": "no exhibit in held set",
+     "1037403_1999": "no exhibit in held set",
+     "1038052_1997": "no exhibit in held set",
+     "1038773_2011": "no exhibit in held set",
+     "1038773_2013": "no exhibit in held set",
+     "1041368_2009": "no exhibit in held set",
+     "1043505_2000": "no exhibit in held set",
+     "1048566_2007": "no exhibit in held set",
+     "1051470_2018": "no exhibit in held set",
+     "1051470_2019": "no exhibit in held set",
+     "1051470_2020": "no exhibit in held set",
+     "1051964_1998": "no exhibit in held set",
+     "1054000_1998": "no exhibit in held set",
+     "1056386_2018": "no exhibit in held set",
+     "1061937_2020": "no exhibit in held set",
+     "1062530_2012": "no exhibit in held set"
+    },
+    "fetch_failures": []
+   },
+   "cells_tested": 8,
+   "witnesses": [],
+   "verdict": "FALSIFIER SURVIVES \u2014 zero witnesses in the sampled population; the backfire candidate is falsified at this sample"
+  },
+  "3_top_band_floor": {
+   "falsifier": ">=0.90 FPs not disproportionately duplication / definitional / table-shape vs the 0.70-0.90 band",
+   "composition": {
+    "top": {
+     "n": 33,
+     "types": {
+      "duplication": 9,
+      "other": 23,
+      "table-shape": 1
+     },
+     "named_share": 0.303
+    },
+    "mid": {
+     "n": 32,
+     "types": {
+      "other": 22,
+      "duplication": 10
+     },
+     "named_share": 0.3125
+    }
+   },
+   "verdict": "FALSIFIER SURVIVES \u2014 no disproportion in the named types at the top band"
+  },
+  "4_detection_vs_occupancy": {
+   "falsifier": "filing-form covariates do not predict FN membership better than span-count alone",
+   "population": {
+    "cells": 151,
+    "fn": 86,
+    "with_incorporation": 150
+   },
+   "span_count_auc": 0.2666,
+   "per_covariate_auc": {
+    "era_post2008": 0.5761,
+    "exhibit": 0.5407,
+    "combined": 0.4156,
+    "incorp_de": "missing (submissions fetch failed)"
+   },
+   "joint_covariates_only_auc": 0.6885,
+   "joint_with_span_count_auc": 0.7708,
+   "verdict": "FALSIFIER FAILS \u2014 filing-form covariates alone (AUC 0.6885) beat span-count alone (AUC 0.2666) by >=0.05"
+  },
+  "2_table_shape_mimicry": {
+   "falsifier": "no comparable >=0.90 fire rate on table-free narrative windows in a control replay",
+   "run": "derivative-falsifier-replay2-20261202T095521Z",
+   "outputs_sha256_prefix": "c3a4996e",
+   "spanmap_regeneration": "byte-identical to the killed fire's log; 631 files / 76,025 spans (the proven regeneration over the batch-2 union)",
+   "agreement_spans_available": 67255,
+   "sampled": {
+    "narrative": 60,
+    "tabular": 60
+   },
+   "fire_rate_ge_090": {
+    "narrative": 0.0,
+    "tabular": 0.0
+   },
+   "spent": 0.0059,
+   "verdict": "FALSIFIER FAILS \u2014 narrative windows fire at >=0.90 at a comparable rate to tabular windows; shape alone does not explain the top-band fires"
+  }
+ },
+ "population": {
+  "classified_specimens": 151,
+  "span_covered": 145,
+  "agreement_cells": 1181,
+  "agreeing_inactive_cells": 1052
+ }
+}
