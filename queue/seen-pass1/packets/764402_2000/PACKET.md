@@ -7,3 +7,12 @@ Sha verified against the capture's index-manifest.json at issuance.
 Guard: blocks=[] alarms=[].
 
 Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.
+
+COMPLETED SET (lane 13 re-issuance, 2026-12-01): exhibit.bin added —
+EX-13 gcb10k12312000ex13.txt, 181,605 B, sha256
+37aae95abf1ff59b48f188ed908921b3c18bed95db35cc0a1f6919658a8a41ad,
+accession 0001025537-01-500013, captured by lane 02
+(store/captures/764402ex13/, commit 3b9ccc6c), sha verified against
+the capture's index-manifest.json at re-issuance. Guard over the
+completed set (primary + EX-13, 179,669 converted chars): blocks=[]
+alarms=[]. The completion read rests on this completed set.
