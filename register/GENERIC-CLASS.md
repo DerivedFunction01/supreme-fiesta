@@ -141,6 +141,47 @@ trigger; there is no corpus re-run.
   Jev at the instrument-of-record bar, d1.2 carrying per its own
   bar, per MODELS.md's standing adoption rule. No mid-pass assembly
   change.
+- **Calibration before the full retro pass.** The intersection's
+  size (889 as first computed) is a ceiling, not a fire order.
+  First a calibration draw from the intersection — era-stratified
+  across the register's era bands (pre-2001 / fas133 / fas161 /
+  offsetting / asu) at the floor form, 30 filings per era, 150 in
+  all, seeded — blind-read on the programme basis; the draw states
+  the generic yield per era (promotions to a class / generic
+  ACTIVE / generic INACTIVE / UNKNOWN). The full pass fires only
+  on the calibration's price: if the yield is thin, the trigger
+  tightens (e.g. present-use-anchored gen hits required in the
+  annual filing itself, not any accession) and the pass re-sizes
+  from the tightened intersection, its count re-computed
+  mechanically at lane 02 before any further spend.
+- **UNKNOWN is a state, at both grains.** Span grain: a triggered
+  span whose generic language cannot be resolved on its own text
+  (modal-vs-present undecidable in-span, anchor form ambiguous)
+  returns UNKNOWN — never forced to INACTIVE, since absence of
+  resolution is not absence of use. Filing grain: if every
+  triggered span returns UNKNOWN, the filing's generic state is
+  UNKNOWN, not INACTIVE. UNKNOWN rows route to the blind-read
+  conflict queue in the standing form and are excluded from the
+  class's decided counts (evidence-carried, per §3's row-carriage
+  rule) until a read resolves them. The calibration draw prices
+  the UNKNOWN rate as one of its outputs; an UNKNOWN rate above
+  the panel's priced bound is a form defect, cured in the state
+  block, not absorbed.
+- **Blinding — the model never sees the class results.** The
+  generic question's context carries the span and the generic
+  state block only: not the filing's class decisions, and not the
+  trigger's condition (a model told all five classes read INACTIVE
+  here is being told where to look — the trigger condition is
+  itself information and biases toward generic ACTIVE /
+  promotion). This binds the retro pass outright. For prospective
+  riding, the same-call form is conditional on a leakage
+  measurement in the form pricing: the panel runs the generic
+  question in two forms — blinded (span only) and exposed (the
+  call's class results visible in shared context) — and the
+  divergence is priced; same-call riding stands only if the
+  divergence is nil within the panel's noise, otherwise the
+  generic question always fires as a separate gen-only call. The
+  default is blind until the measurement clears.
 ## 6. Pricing at transfer
 
 Like every external input, the class prices at transfer on the
