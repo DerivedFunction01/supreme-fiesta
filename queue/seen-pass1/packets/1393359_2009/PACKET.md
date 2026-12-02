@@ -8,3 +8,19 @@ Sha verified against the capture's index-manifest.json at issuance.
 Guard: blocks=[] alarms=[].
 
 Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.
+
+COMPLETED SET (lane 13 re-issuance): the missing Exhibit 13.01
+(the 2009 Annual Report, to which the primary delegates its
+financial statements) captured by lane 02 (run
+derivative-capture-1393359ex13-20261202T083624Z) and added as
+exhibit.bin — a10-3641_4ex13d01.htm, 843817 B, sha256
+6eda08a1cf4df9463fac023f3a9bd07a49e30d4e439bd6c166f9b050c5409e9f, verified against the
+capture's index-manifest.json at re-issuance (collected from
+the venue results tree). Guard over the completed set:
+blocks=[] alarms=[].
+
+COMPLETION READ: the key stands UNRESOLVED x5 (catch-up 472);
+read once on this completed set via reg.py audit-claim and
+deposit in the standing completion form (supersede true). The
+shell deposit records the master-feeder look-through form as
+noted-not-taken for this read.
