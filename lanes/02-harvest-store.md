@@ -1285,6 +1285,7 @@ owner item.
   re-drive; t08 remainder re-drive —
   priced when lane 13's coverage read
   calls.
+
 - Checkpoint 29 (2026-12-01 ~13:47 EST):
   gap-key cure COMPLETE at this seat —
   23 named-gap keys dispositioned: 20
@@ -1331,3 +1332,68 @@ owner item.
   re-drive; t08 remainder re-drive —
   priced when lane 13's coverage read
   calls.
+
+## Checkpoint 30 — 2026-12-01 ~21:00 EST
+
+- Draws 5/6 capture programmes complete
+  (464/700, 385/700) with cures closed;
+  gap-key cure 20 issued, 3 proven gaps.
+- Stale census: tranche 1 closed (10
+  landed 46155d6e, issued; 3 proven
+  gaps), tranche 2 closed (11 landed
+  de7b98db; 1470795 proven gap),
+  1533526 landed 599cbecf, 1025536_2014
+  proven gap (widened window holds
+  FY2012 + FY2013 only), 29302_1996
+  original resolved under a foreign
+  prefix (0000950129-97-001186, 10-K405,
+  report 1996-12-31), capture in flight.
+- Batch 2: slice 0 terminal (57,975
+  lines, $2.7234 cumulative), slice 2
+  delivered; the union waits on slice 1.
+- Liquid direct route adopted (SPEC s.5
+  as amended): driver variant staged
+  fresh from the cured form, sha256
+  7d8d2c20, route=liquid-direct on every
+  record, exit 5 unplanted. Plant landed
+  on azure (/content/liquid.env,
+  hash-verified at the coordinator seat,
+  instance-scoped). First direct-route
+  batch = 5K expansion + zero-hit
+  controls on azure (placement ruling);
+  slice 1 fires separately in the same
+  form, sequenced at lane 13.
+- Zero-hit control stratum: derivation
+  authored in the s.0 accession-join
+  form (scratch/stream/zerohit/), draw
+  excludes register keys (the stage's
+  buffer skips them). Blocked: extracts
+  catalog snapshot 4fb77297c5ead34b is
+  absent VM-wide (search to depth 8
+  negative; the edgar-sec checkout no
+  longer stands at its documented path).
+  stop: zero-hit derivation waits on the
+  catalog snapshot's location or its
+  republication from the edgar seat.
+- Falsifier replay: checks 1/3/4
+  verdicted, landed 6b140281; check 2
+  waits on the OpenRouter plant plus
+  spanmaps as a packaged upload.
+- 815097_2016 EX-13 captured venue-side
+  (2,344,814 B, sha df1b11ef); its
+  doc-1.bin missed the collect — the
+  hash-verified pull stands with the
+  runner seat.
+- Vocabulary-intake counts: the
+  incumbent fire's record stands
+  (20261130T080534Z, leaf set identical
+  to d285131's 97) but its outputs stand
+  nowhere consumable; re-fired on azure
+  (derivative-efts-counts-intake
+  T015036Z), counts land to the store on
+  completion. Anchored-twin sweeps
+  (SL-29–SL-38) wait on lane 14's anchor
+  enumerations + k sweep set.
+- EFTS re-drives (nu11t5 hits, t08
+  remainder) queued behind the cure
+  queue; resume bases in hand.
