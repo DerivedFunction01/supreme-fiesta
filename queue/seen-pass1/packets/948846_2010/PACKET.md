@@ -7,3 +7,11 @@ Shas verified against the capture’s index-manifest.json at issuance.
 Guard: the part-shell block fired on the primary and is overridden on content verification (ITEM 7A and ITEM 8 markers and statements substance present on the tag-stripped text) — issued over the block, NOT guard-clean; the override is recorded here on the packet’s face.
 
 Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.
+
+## COMPLETED SET — completion read commissioned (lane 13)
+
+The completed document set stands staged from lane 02 capture set fleet2a (accession 0000948846-11-000013):
+- primary.bin: form10-k.htm (2452166 bytes, sha256 b73f800c744eed40b0b573b5d8f48f37632ba682a5d6f92c26566d119c67a584)
+Guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
+
+COMPLETION READ: audit-claim where the key stands UNRESOLVED, plain claim where it carries no register rows; supersede true; read the whole set and deposit in the standing form.

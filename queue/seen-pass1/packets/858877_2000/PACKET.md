@@ -8,3 +8,11 @@ Shas verified against the capture’s index-manifest.json at issuance.
 Guard: the primary passes clean (declared , role , no alarms, no blocks) — this packet is guard-clean.
 
 Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.
+
+## COMPLETED SET — completion read commissioned (lane 13)
+
+The completed document set stands staged from lane 02 capture set fleet1c (accession 0001095811-00-003692):
+- primary.bin: f65797e10-k.txt (242027 bytes, sha256 e0c743353ce97c6e72dac407a5c3034f44bf3fea7a3e22f0af5adf615873f5ac)
+Guard over the completed set: {'declared_type': '', 'role': '', 'alarms': [], 'blocks': []}.
+
+COMPLETION READ: audit-claim where the key stands UNRESOLVED, plain claim where it carries no register rows; supersede true; read the whole set and deposit in the standing form.
