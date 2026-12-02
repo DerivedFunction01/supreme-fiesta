@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001002014-13-000132",
+  "cik": "1550929",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of any commodity contract, futures position, or NPNS election (sweep counts: swap 0, notional 0, bifurcat- 0, embed- 0, NPNS 0). Every 'commodity'/'futures' hit in the document is CFTC-frame boilerplate in the Item 10 disciplinary-history disclosure (futures commission merchant / commodity trading advisor / Commodity Futures Trading Commission), which under R-B11 does not ground CP usage \u2014 the filer is nowhere read as a party to a commodity instrument. The company is an exploration-stage issuer with no leases, no production, and no purchases of any kind at the anchor; Item 1's oil and gas price discussion is market/regulatory prose, not a position. No commodity position was entered, held, or exited in FY2012.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-6) plus stem sweep; nearest text is Item 10 CFTC-frame disciplinary boilerplate",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0, 'total return' 0). The document's only 'credit' occurrence is 'accredited investors' in the Item 5 penny-stock discussion. The balance sheet carries no credit-linked instrument: assets are cash and deferred offering costs only; liabilities are accounts payable and a non-interest-bearing related-party advance. Nothing classes under R-B15.",
+    "location": "Whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract of any kind: no equity swap, own-share forward, purchased option, ASR, or held warrant appears anywhere in the whole read, and the issuer side is expressly found-absent. Item 5: 'There are no outstanding options or warrants to purchase, or securities convertible into, our common stock.' Notes 2(h) and 4 repeat: 'The Company has no stock option plan and has not issued any warrants or other potentially dilutive securities.' The eq.issuer payload is therefore found-absent \u2014 no warrants, conversion features, or other issuer instruments exist to record. The only share issuances are the 10,000,000 founder shares sold for cash on October 4, 2011 (Note 4) and the unsold S-1 public offering. No dedesignation event is possible (no designation language anywhere).",
+    "location": "Item 5 (p. 13) and Notes 2(h) and 4 to the financial statements; whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Express statement of non-use (R-D5): Note 2(d) 'Financial Instruments' \u2014 after noting possible future exposure to foreign currency rate fluctuations, the filing states 'Currently, the Company does not use derivative instruments to reduce its exposure to foreign currency risk.' No FX contract of any kind appears in the whole read (sweep: swap 0, notional 0, hedg- 0). Note 2(g)'s foreign currency translation policy is accounting mechanics over a U.S.-dollar functional currency, not a position. No dedesignation event stated.",
+    "location": "Note 2(d) to the financial statements (p. 25); whole document read plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'interest rate', 'swap', 'notional', or any hedge/designation language in the entire document (sweep counts: swap 0, notional 0, hedg- 0, 'interest rate' 0). The company has no interest-bearing debt at the December 31, 2012 anchor: total liabilities of $49,475 are accounts payable/accrued liabilities ($7,911) and a related-party advance of $41,564 that Note 3 states is 'unsecured, non-interest bearing and due on demand'. No interest-rate contract was entered, held, or exited in FY2012, and no designation or dedesignation language exists.",
+    "location": "Whole document read (10-K body + financial statements and Notes 1-6) plus stem sweep; nearest text is Note 3 'Due to Related Party'",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2012",
+  "reader": "lane07",
+  "source": "seen-pass1 Batch-3 supply (b3-t06) packet, claimed via reg.py claim for lane 07 before the read; packet document set is the primary 10-K only \u2014 no EX-13 or other delegated exhibit is named in PACKET.md, and the financial statements sit in Item 8 of the primary itself",
+  "supersede": true
+ }
+]
