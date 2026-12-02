@@ -1,0 +1,90 @@
+# Design note — the classifier as a declarative spec
+
+Findings first. The programme's classifier, when built, is a
+declarative spec in the edgar-sec engine/reflow form — an
+ordered rule cascade over a single feature registry — not a
+learned model in the Gemini form. Every component the
+architecture needs already exists in the programme in an
+unregistered shape; the build is a registration and pricing
+exercise, not an invention. The LLM decision stage's place
+in this architecture is the residual reader for what the
+spec leaves undecided, not the primary classifier. Adoption
+follows measurement, on the comparison stated in §4. No
+build is commissioned by this note.
+
+## 1. The reference form (owner's, from edgar-sec)
+
+- An ordered RuleEngine cascade: rules fire in a stated
+  order, each decision a pure function returning confidence,
+  evidence, and trace.
+- A single FEATURE_REGISTRY: every FeatureSpec carries its
+  predicate, its measured optimal threshold, and its
+  hypothesis provenance.
+- GroupQuota caps on correlated evidence: a correlated
+  family counts once against the quota, never as independent
+  votes.
+- SynergyRule combinations: features priced in combination,
+  so a singly-weak feature can still earn its place paired.
+- ML's role is offline: discover and price the feature list.
+  Nothing learned sits in the production decision path.
+- The tables taxonomy's FAMILY_SPECS registry is the second
+  reference form: family specs with vocabulary tiers and
+  shape constraints, typed evidence.
+
+## 2. The mapping onto what the programme already holds
+
+- **Leaves and locks are predicates awaiting a registry.**
+  Every priced cascade leaf (phrase leaves, NEAR forms,
+  anchor and lock conditions) is a FeatureSpec predicate in
+  prose form; registration gives each its measured threshold
+  and provenance instead of a place in a prompt.
+- **The seeding rule is thresholds plus SynergyRules.**
+  Features are priced singly AND in combination, and single
+  rejections stay provisional — that is exactly the
+  FeatureSpec threshold discipline with synergy pricing
+  beside it. The bake-off's combination cells become
+  SynergyRules with their measured gains as the rule bodies.
+- **GroupQuota is the standing answer to correlated
+  evidence.** OR packs and twin families are one evidence
+  group, not independent votes — the twin family's
+  construction defect (catch-up record, lane 02's account)
+  is what un-grouped counting costs. The quota form prices
+  the correction once, in the registry, instead of in every
+  downstream consumer.
+- **The checklist and corrections layer are the provenance
+  field, already being written.** Every FeatureSpec's
+  hypothesis provenance is a checklist item, a corrections-
+  layer ruling, or a catch-up citation; the registry inherits
+  them by reference rather than restating them.
+- **The register's rules are the cascade's ordered head.**
+  R-B1–R-B15, the designation-year rule, the interim
+  convention, and the adjudication forms are already an
+  ordered rule set with named precedence; the spec's cascade
+  opens with them as hard rules, and the feature tiers score
+  only what the rules leave open.
+
+## 3. The decision stage's place
+
+The LLM stage (Jev / d1.2 under MODELS.md's bars) becomes
+the residual reader: it decides only the filings the spec
+leaves undecided — the UNKNOWN and conflict queue — under
+the same bars. Consequences: the decided bulk carries no
+per-decision token cost; the gen leakage/blinding apparatus
+retires with the primary-classifier role (a residual reader
+sees one filing at a time, on the queue's terms); and every
+spec decision is reproducible from its trace, which the
+register's audit form already demands of a read.
+
+## 4. The adoption comparison
+
+Per the standing pattern, the architecture adopts on
+measurement, not on this note. The comparison that adopts
+it: the spec classifier against the current decision stage
+over current gold — file-order labels, per class and per
+era — priced on the register's bar (the MODELS.md adoption
+rule). Disagreements are specimen-named, not averaged away:
+each disagreement files as a specimen with its trace, and
+the architecture adopts only where its disagreements price
+as the decision stage's errors or as named, accepted losses.
+The comparison's population and price are stated by whoever
+commissions it; this note fixes its form.
