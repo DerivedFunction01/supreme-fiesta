@@ -1,0 +1,42 @@
+[
+  {
+    "cik": 1506929,
+    "fiscal_year": 2011,
+    "accession": "0001056520-11-000441",
+    "coverage": "whole",
+    "reader": "lane12",
+    "source": "wave-60 undecided issuance (reg.py claim, lane 12)",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Balance Sheets (Item 8); Note 5 Due to Related Party; MD&A Liquidity and Capital Resources",
+        "evidence": "No interest rate contract of any kind attested anywhere in the filing. The only borrowing is a non-interest-bearing demand loan of $26,000 from a director/officer (Note 5), on which interest was not even imputed; cash paid for interest is $0 in all periods. No swap, notional, or rate-management language exists in the document (post-read sweep: swap 0, notional 0, 'interest rate' 0)."
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole filing (Items 1-9B and Notes 1-8); Item 7 MD&A",
+        "evidence": "No foreign currency contract, forward, or cross-currency instrument attested; the company is a Nevada exploration-stage miner with USD financial statements, no foreign operations, no foreign-currency balances or transactions disclosed (sweep: 'foreign currency' 0, 'cross-currency' 0). No CCIRS, so R-B1 never engages."
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Item 1 Business (Mineral Claim Purchase Agreement); Note 6 Mineral Property Costs",
+        "evidence": "No commodity derivative contract or physical book. The only commodity-linked term is the 3% royalty to Gold Explorations, LLC on mineral commodities sold from the Property \u2014 a purchase-price term of the May 17, 2010 Mineral Claim Purchase Agreement (Note 6); the company is exploration-stage with no production, no sales, and no revenues, and the royalty is uncarried and unmarked, kept outside any derivative population entire (REC discriminator \u2014 no NPNS question arises). The purchase agreement itself is an executory installment purchase of mineral claims (a non-financial asset), neither carried as a derivative nor a financial-asset position (carriage-OR-exercise boundary: neither side)."
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 2 Concentrations of Credit Risk; whole filing",
+        "evidence": "No credit default swap, risk participation agreement, or credit-contingent payout attested (sweep: 'credit default' 0, 'risk participation' 0, ISDA 0, netting 0, collateral 0). Note 2's concentration disclosure covers only the company's own cash at financial institutions \u2014 counterparty context (creditdq.context), never cr evidence. The company guarantees no other party's obligations; 'guarantee' hits are no-guarantee risk-factor prose."
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 3 Capital Stock; Note 2 EPS computation; Item 5 Equity Compensation Plan Information",
+        "evidence": "No held own-share contract and no freestanding own-share instrument of any kind. eq.issuer scope is empty: Note 3 states 'The Company has no stock option plan, warrants, or other dilutive securities'; the EPS note states the company 'has no potentially dilutive securities, such as options or warrants, currently issued and outstanding' (options and warrants both shown as '-' in the diluted share computation); no preferred shares are outstanding; the only equity ever issued is 2,500,000 plain common shares for cash. Nothing issued or held prices in eq."
+      }
+    }
+  }
+]
