@@ -129,6 +129,21 @@ The pipeline is one entry over the programme's parts:
   at run start and states which cells it activated and which it
   skipped as sub-floor. Lane 13 carries the readiness state in the
   extraction accounting.
+- **Bare instrument names price recall only (owner rule,
+  2026-11-30)**: a bare instrument-name hit is recall evidence,
+  never precision evidence, however high its in-sample precision
+  reads — a rare instrument phrase's precision is a property of
+  the negative pool, not of corroborated structure, and does not
+  survive a change of pool, era, or population. Bare-instrument
+  leaves are spotting leaves: they generate candidates and
+  harvest, their TP enters recall accounting, and no precision
+  figure rests on them. Precision is priced only on the
+  combination: instrument + at least one non-instrument slot
+  (notional / designated / fair value / maturity / agreement
+  structure), NEAR-bound where the binding is the claim.
+  Equivalence classes admit true surface variants only — a
+  neighbouring instrument's phrase (treasury rate lock is the
+  named specimen) buys no precision for this class.
 - **Derivation is by combination (owner principle, 2026-11-29)**:
   single features spot and propose; no single feature carries a
   verdict. The combination legs (FP-Growth over firing sets, the
@@ -204,7 +219,9 @@ The ML route's tier prices from this column. Two forms, costed
 separately: **(a) train a model** on the filled decisions (keep
 side); **(b) extract features so no model is needed at decision
 time** (compile side). Every pass on this lane's record to date
-is form (b); form (a) is unrun on this lane. The route's sunk basis is the filled register
+is form (b); form (a)'s benchmark and training passes stand at
+`mining/forma-benchmark-pass1.md` and
+`mining/forma-training-pass1.md`. The route's sunk basis is the filled register
 itself — already paid at the decision stage (the decision-model
 route's measured $0.000046/decision, d1.2, is what filled it) —
 and its distinguishing cost line is the whole-corpus fetch:
@@ -224,6 +241,7 @@ which decisions compute locally at $0 marginal money cost.
 | suffix account pass 2 | GEN re-derivation + evaluated prefix pools (inside the wall) | 5,219.1 s settled shard wall over 381 units (13.7 s/unit); named waste: one dead full run (~3,600 s, timeout) + two starved hp-envy shards | MSI | $0 money; per unit as pass 1 |
 | optimization proof (PMI leg, before → after) | stored basis, identical-output burden | 726.16 s → 8.03 s | MSI | the optimized path is the pipeline's path; the delta is the form-(b) prep dividend |
 | **form (a) — benchmark pass 1** (train a model; report `mining/forma-benchmark-pass1.md`) | register staging (the filled register is the sunk basis) | 198.1 s for the full grid (105 fits over 534 basis units, assembly included); per fit ≤0.87 s (forest), ≤0.07 s (logits / NB / tree) | hp-envy | $0 money; per decision 1–2×10⁻⁵ s (linear / NB / tree), ~2.5×10⁻³ s (forest) |
+| **form (a) — training pass 1** (training itself: full-basis fits, both eras; report `mining/forma-training-pass1.md`) | register staging (the filled register is the sunk basis) | 267.2 s for all 210 fits over 1,795 basis units, assembly included; per fit ≤0.81 s | MSI local-main | $0 money; per decision ≤2.4×10⁻⁴ s (linear / NB / tree), ≤6.2×10⁻⁴ s (forest) |
 
 Read against the decision-model route's $0.000046/decision
 forever: form (b)'s marginal money cost is $0 after the
