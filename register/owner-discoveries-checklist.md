@@ -117,6 +117,20 @@ forms, subordinate to generator2 for narrative constructions.
    against generator2 first, the notional templates second, before
    they are claimed as new.
 
+8. **The panel carries a generic/fallback class (gen) — NAMED GAP,
+   owner correction 2026-12-01.** A firm-year whose derivative use
+   is attested in present-use form but stated only generically has
+   a home in the panel: Campbell carries the residual category
+   (use attested, risk class not specified) and acct-cik carries
+   the same fallback as its gen family (`gen_regex.py` + the
+   generator's generic constructions; the counts battery's gen
+   leaves are that family's leaves). A pass that forces generic
+   present-use into a class INACTIVE, or drops it, without engaging
+   the gen class is a rediscovery of this gap. Priced form in
+   progress: the class's design, boundary rules, bound correction,
+   and transfer pricing stand in `register/GENERIC-CLASS.md`
+   (commissioned at lane 13, 2026-12-01).
+
 ## Corrections layer — superseded forms, carried corrected
 
 Where a later ruling or the tagging supersedes an earlier form, the
