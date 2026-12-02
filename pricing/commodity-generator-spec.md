@@ -191,6 +191,18 @@ silently back-filled into the set.
   snippet text, or when fresh broad-form queries run through lane
   02's harvest form and their returns are mined before storage drops
   the text; the generator consumes either form unchanged.
+- **Source D probe verdict (lane 02, 2026-12-01):** the EFTS
+  search-index return carries no text under the harvest's own
+  request form — both broad forms return the standard envelope and
+  `_source` is metadata only (no highlight, no snippet, no offsets).
+  The fresh-query leg therefore cannot retain snippets from search
+  returns. Disposition adopted at this seat: the snippet is cut from
+  the hit documents through the standing Archives machinery (query +
+  accession provenance unchanged, the generator's {snippet, leaf,
+  adsh} input form unchanged); the harvest's document leg is bounded
+  (broad forms × era years, hits capped per form) and priced by the
+  commission at lane 02's seat. Source D populates on that delivery
+  and the generator re-runs as run2.
 - **Disposition:** the 1,910 leaves fire counts at lane 02 in the
   standing counts form, ungated; lane 13 stages survivors. Lane 03's
   attestation counts over the register names are in flight at lane
