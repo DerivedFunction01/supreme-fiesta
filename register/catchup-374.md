@@ -9,4 +9,4 @@ Eleven deposits, 55 events; all eleven decided whole. Register at 21,349 entry e
 
 No flags set; no adjudication was required.
 
-Tranche 2 closes entire: the twelfth key, 1470795_2014, stands as a PROVEN GAP — the ±2 widening scan (run derivative-scan-stale-t2w-20261201T234545Z) returns its 2012–2016 window holding only the FY2012 report (0001445305-13-000557) and the FY2013 report (0001470795-14-000009); no FY2014 candidate exists. Proven gaps now stand at six: 1075058_2015, 1062449_2017, 1016169_2022, 1044082_2014, 1357231_2014, 1143921_2014, and 1470795_2014 — seven with this key.
+Tranche 2 closes entire: the twelfth key, 1470795_2014, stands as a PROVEN GAP — the ±2 widening scan (run derivative-scan-stale-t2w-20261201T234545Z) returns its 2012–2016 window holding only the FY2012 report (0001445305-13-000557) and the FY2013 report (0001470795-14-000009); no FY2014 candidate exists. Proven gaps now stand at seven: 1075058_2015, 1062449_2017, 1016169_2022, 1044082_2014, 1357231_2014, 1143921_2014, and 1470795_2014.
