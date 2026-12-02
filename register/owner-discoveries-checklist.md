@@ -146,6 +146,34 @@ A superseded form re-applied is a defect wherever it appears.
   filing's own text describes the interest exchange.) Wherever the
   checklist or a seeding register cites the delta leaf, it is named
   superseded.
+- **The currency-swap guard (owner's question, verified first-hand
+  from the tagging at the coordinator's seat, 2026-12-02).** The
+  owner asked whether a guard exists — foreign-currency swap to
+  FX, bare "currency swap" otherwise (Wikipedia's treatment
+  classes currency swaps under IR). Verified in the acct-cik defs:
+  NO foreign guard exists. `fx_regex` classes bare "currency
+  swap" STRICT (line 345) unconditionally; "cross currency swap"
+  and "foreign currency exchange swap" also STRICT. The only
+  guard in the tagging runs the other way: "single currency
+  contract (IR)" is NONE in FX, and `ir_regex` carries
+  "single[- ]currency" plus "(cross|multi)-currency interest"
+  compositions — the tagging's implicit rule is single-currency
+  → IR territory, every other currency-swap form → FX, no
+  "foreign" qualifier required. The delta registers meanwhile
+  carry bare "currency swap" UNGUARDED IN BOTH CLASSES
+  (`ir_inst_cswap` under ir; "currency swap"/"cross-currency
+  swap" inside the fx packs): the defect is the double claim
+  with no guard anywhere, not only the IR leaf's class.
+  Proposed explicit guard, to be priced on gold before
+  adoption: bare "currency swap" reads FX unless a
+  single-currency context stands in the span (then IR);
+  cross-currency and foreign-currency forms read FX always; an
+  IR claim on a currency swap stands only through
+  single-currency context or an interest-rate-swap composition
+  in the same span. Pricing commissioned at lane 02: the bare
+  form's span stock over decided gold, split by the filing's
+  decided ir/fx heads, era-split — the guard adopts on that
+  price, not before.
 - **Unanchored leaves are withdrawn and stay withdrawn.** The
   unanchored "crack spread" and VPPA leaves were withdrawn on the
   anchor rule (checklist item 3); they do not re-enter any register
