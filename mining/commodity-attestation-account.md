@@ -30,6 +30,18 @@
   probing an unquoted NEAR form (preferred, keeps proximity) and
   an AND-phrase form (fallback, labeled), landing
   `mining/commodity-attestation-multiword.json`.
+- **Cure leg landed** (run
+  `derivative-mining-commodity-attest-mw-20261202T032604Z`,
+  local-main, exit 0, wall 107.9 s): the unquoted NEAR form works —
+  crude oil and natural gas cap at 10,000, heating oil 6,100,
+  liquefied natural gas 5,551. Multiword split: attested **22**,
+  thin **23**, unattested **7** (the seven are pepper/crab variant
+  forms — california reaper, jalapeño-peppers, spicy-peppers,
+  horticultural crop, guinea fowl, blue crabs, snow crabs). 34 of
+  52 counted by the near-unquoted form, 18 by the AND-phrase
+  fallback (mostly hyphenated forms), form recorded per count in
+  the JSON. **Register split, final: attested 97, thin 156,
+  unattested 119, of 372.**
 - Reading for lane 14's generator: the register's vocabulary is
   mostly legacy breadth — 112 of 320 single-word names show no
   EFTS mass near derivative/hedging terms at all, and the attested
