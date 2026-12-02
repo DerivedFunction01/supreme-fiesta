@@ -1,43 +1,43 @@
 [
  {
   "reader": "lane14",
-  "coverage": "partial",
+  "coverage": "whole",
+  "supersede": true,
   "accession": "0001628280-23-004975",
   "cik": "899045",
   "fiscal_year": 2022,
-  "source": "Actuator commission (deriv-idle-lane-reminder, 2026-12-01 22:04 EST pass, drawn from reg.py commission-list), claim order position 4; claim 899045 2022 --lane 14 before any read and the packet face accession checked against the register before reading (no decided rows carry it); packet queue/seen-pass1/packets/899045_2022/primary.bin, accession 0001628280-23-004975 (24,314 folded lines), anchor December 31, 2022, the registrant (CIK 899045).",
+  "source": "Completion re-issue (lane 13 issuance, 2026-12-01): the part-shell packet is replaced entire by lane 02's complete submission (commit fbe55d1d, store/captures/fullpair22/), primary.bin 19,904,302 B, sha256 5cb11de3c036 verified at this seat against lane 13's record; guard over the completed set blocks=[] alarms=[] \u2014 the part-shell block on the old face is discharged; audit-claim 899045 2022 --lane 14 (claim of record for the completion read); read once on the completed set entire (221,393 folded lines), anchor December 31, 2022, Lamar Media Corp (combined filing). This deposit supersedes the UNRESOLVED x5 deposit made on the partial set at the 22:04 EST pass.",
   "classes": {
    "cp": {
-    "state": "UNRESOLVED",
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The packet's face carries the standing part-shell guard block (blocks=['partial-part shell: Part III/IV structure present, Part II absent \u2014 the packeted document is a partial part, not the filing unit']) with no override: the packeted document is a partial part, not the filing unit, so no whole-filing verdict can price on it (CORE item 3). All five classes deposit UNRESOLVED at partial coverage; the claim stands at this seat for the completion read on the full filing.",
-    "location": "Packet face (PACKET.md Guard line)"
+    "evidence": "No contract of this class is named anywhere in the completed set (whole-filing census of the complete submission); the filing's derivative content is priced on the row named in this deposit's other evidence.",
+    "location": "Whole filing (census)"
    },
    "cr": {
-    "state": "UNRESOLVED",
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The packet's face carries the standing part-shell guard block (blocks=['partial-part shell: Part III/IV structure present, Part II absent \u2014 the packeted document is a partial part, not the filing unit']) with no override: the packeted document is a partial part, not the filing unit, so no whole-filing verdict can price on it (CORE item 3). All five classes deposit UNRESOLVED at partial coverage; the claim stands at this seat for the completion read on the full filing.",
-    "location": "Packet face (PACKET.md Guard line)"
+    "evidence": "No contract of this class is named anywhere in the completed set (whole-filing census of the complete submission); the filing's derivative content is priced on the row named in this deposit's other evidence.",
+    "location": "Whole filing (census)"
    },
    "eq": {
-    "state": "UNRESOLVED",
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The packet's face carries the standing part-shell guard block (blocks=['partial-part shell: Part III/IV structure present, Part II absent \u2014 the packeted document is a partial part, not the filing unit']) with no override: the packeted document is a partial part, not the filing unit, so no whole-filing verdict can price on it (CORE item 3). All five classes deposit UNRESOLVED at partial coverage; the claim stands at this seat for the completion read on the full filing.",
-    "location": "Packet face (PACKET.md Guard line)"
+    "evidence": "No contract of this class is named anywhere in the completed set (whole-filing census of the complete submission); the filing's derivative content is priced on the row named in this deposit's other evidence.",
+    "location": "Whole filing (census)"
    },
    "fx": {
-    "state": "UNRESOLVED",
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The packet's face carries the standing part-shell guard block (blocks=['partial-part shell: Part III/IV structure present, Part II absent \u2014 the packeted document is a partial part, not the filing unit']) with no override: the packeted document is a partial part, not the filing unit, so no whole-filing verdict can price on it (CORE item 3). All five classes deposit UNRESOLVED at partial coverage; the claim stands at this seat for the completion read on the full filing.",
-    "location": "Packet face (PACKET.md Guard line)"
+    "evidence": "No contract of this class is named anywhere in the completed set (whole-filing census of the complete submission); the filing's derivative content is priced on the row named in this deposit's other evidence.",
+    "location": "Whole filing (census)"
    },
    "ir": {
-    "state": "UNRESOLVED",
+    "state": "INACTIVE",
     "dedesignated": false,
-    "evidence": "The packet's face carries the standing part-shell guard block (blocks=['partial-part shell: Part III/IV structure present, Part II absent \u2014 the packeted document is a partial part, not the filing unit']) with no override: the packeted document is a partial part, not the filing unit, so no whole-filing verdict can price on it (CORE item 3). All five classes deposit UNRESOLVED at partial coverage; the claim stands at this seat for the completion read on the full filing.",
-    "location": "Packet face (PACKET.md Guard line)"
+    "evidence": "The completed set's rate content is accounting-standard prose \u2014 the reference rate reform ASU (optional expedients for contracts and hedging relationships referencing LIBOR) and an XBRL disclosure reference to derivatives in AOCI guidance; no swap, cap or other rate contract, position or balance is attested anywhere in the complete submission.",
+    "location": "Accounting pronouncements / references (whole completed set)"
    }
-  },
-  "supersede": true
+  }
  }
 ]
