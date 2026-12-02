@@ -1,0 +1,46 @@
+[
+ {
+  "accession": "0001558370-24-001535",
+  "cik": "1581091",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodity' or 'futures' in the entire document (sweep counts: commodity 0, futures 0), no NPNS or normal-purchase text (0), and no crypto instrument text (crypto 0, bitcoin 0). The registrant is a real estate / mortgage franchisor; no commodity contract, futures position, or physical-delivery programme is stated anywhere, and Note 2's only derivative policy section is 'Foreign Currency Derivatives'.",
+    "location": "Whole document read (Items 1-15 and Notes 1-16) plus stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, total return swap, or credit-contingent payout appears anywhere (sweep: 'credit default' 0; the single 'total return' hit is the Item 5 stock performance graph). Item 7A's 'Credit Risk' section is franchisee receivable exposure managed by quarterly reviews and franchise termination, with bad debt expense of 2.0% of revenue - counterparty/receivable risk of the franchise business, not a credit-derivative position. The Note 14 litigation is antitrust class actions, not a credit instrument. No dedesignation event stated.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Credit Risk' (p. 59)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, own-share forward, purchased option, ASR, or held warrant anywhere (sweep: 'equity swap' 0, 'warrant' only in the Item 12 equity-compensation table header; 'notional' 0). Issuer side recorded under eq.issuer: the January 2022 Board-authorised $100.0 million Class A repurchase programme ($3.4 million / 160,405 shares repurchased in 2023, $62.5 million remaining at December 31, 2023) is an authorisation only - no entered forward purchase contract or ASR is stated, so it is not an eq position under R-B10/R-B8. Equity-based compensation (time- and performance-based RSUs and 310,830 vested options outstanding, Note 13 and Item 12) is compensation content, not an eq position; Class A and Class B common stock carry no conversion rights, and no warrants or convertible instruments have been issued. Also recorded for whole-document completeness under R-B7: the Motto and Gadberry Group contingent consideration (Note 11, $2.76 million at fair value) pays on acquisition revenue (8% of Motto gross receipts) - a revenue underlying, a non-class position grounding no class state. No dedesignation event stated.",
+    "features": {
+     "eq.issuer": "found - $100.0M Board-authorised Class A share repurchase programme (Jan 2022), $3.4M repurchased in 2023, $62.5M remaining at Dec 31, 2023; authorisation only, no entered own-share forward or ASR stated; RSU/PSU and option compensation grants under the Incentive Plans; no warrants or convertibles issued"
+    },
+    "location": "Whole document read plus stem sweep; issuer content at Item 5 'Purchases of Equity Securities by the Issuer' (p. 41), Note 5 'Share Repurchases and Retirement' and Note 13 'Equity-Based Compensation'",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Foreign currency forward contracts outstanding at the December 31, 2023 anchor: Note 2 - 'The Company had a short-term $74.0 million Canadian dollar forward contract that matures in the first quarter of 2024 that net settles in U.S. dollar based on the prevailing spot rates at maturity.' The stated maturity falls after the anchor with no termination or settlement stated, so the position is held at year-end (R-D1). The programme is live and recurring: the Company 'uses short duration foreign currency forward contracts, generally with maturities ranging from a few days to a few months' against foreign-currency asset/liability positions (primarily the CAD intercompany loan from the INTEGRA acquisition), recognising a net loss of $1.1 million on the contracts in 2023 and a net gain of $3.8 million in 2022; Item 7A confirms 'we enter into short-term foreign currency forwards to minimize exposures related to foreign currency'. Counter-reading named and not taken: Item 7A's lead-in ('We use derivative instruments to mitigate the impact of certain of our market risk exposures') is class-unspecified on its face, but Note 2 specifies the instrument and the anchor-dated position, so the row rests on the specified forward, not the generic sentence. The contracts are expressly NOT designated as accounting hedges - never-designated language, which under R-B6 is not a dedesignation event; flag false.",
+    "location": "Note 2 'Foreign Currency Derivatives' (p. 78) and Item 7A 'Currency Risk' (p. 59)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Express non-use at the anchor: Item 7A - 'We are subject to interest rate risk in connection with borrowings under our Senior Secured Credit Facility which bear interest at variable rates. At December 31, 2023, $448.5 million in term loans were outstanding under our Senior Secured Credit Facility. We currently do not engage in any interest rate hedging activity, but given our variable rate borrowings, we monitor interest rates and if appropriate, may engage in hedging activity prospectively.' That is an explicit statement of no interest rate hedging (R-D5 non-use form) over a live floating-rate exposure; the trailing 'may engage in hedging activity prospectively' is permission language under R-B8, not use. Whole read and sweep corroborate: no interest rate swap, cap, floor, or collar anywhere (sweep: 'interest rate swap' 0, 'collar' 0; the only 'swap' strings in the document are the XBRL context name 'SecuredOvernightFinancingRateSofrOvernightIndexSwapRate', which names the term loan's benchmark rate axis, not a contract - the counter-reading is named and rejected on that basis). Note 10's debt is plain floating-rate term debt (Adjusted Term SOFR + 2.50%, 8.0% at the anchor) with no swap attached. No dedesignation event stated.",
+    "location": "Item 7A 'Interest Rate Risk' (p. 59); corroborated by Note 10 'Debt' and the whole-document stem sweep",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "2023",
+  "reader": "lane07",
+  "source": "seen-pass1 Batch-3 supply (b3-t06) packet, claimed via reg.py claim for lane 07 before the read; packet document set is the primary 10-K only (rmax-20231231x10k.htm) - no EX-13 or other delegated exhibit in the set, Part III proxy-incorporated (known-empty class); document is the annual report for the fiscal year ended December 31, 2023, so the designation year 2023 equals the packet key year and no re-key applies",
+  "supersede": true
+ }
+]
