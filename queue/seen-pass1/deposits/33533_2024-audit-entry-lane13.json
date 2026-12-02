@@ -1,0 +1,43 @@
+[
+ {
+  "cik": "33533",
+  "fiscal_year": 2024,
+  "accession": "0001174947-24-000742",
+  "coverage": "partial: packet holds only an interim document \u2014 the complete submission (accession 0001174947-24-000742, SEC header conformed submission type 10-Q, filed 2024-05-13) contains exactly one substantive document, the Form 10-Q for the quarterly period ended March 31, 2024, plus EX-31/32 certifications and XBRL exhibits; the annual report the key calls for, the Form 10-K for the fiscal year ended June 30, 2024 (registrant fiscal year end 0630), is absent from the packet \u2014 interim convention (catch-up 486): UNRESOLVED x5 at the key, interim surfaces recorded as context only and never projected onto fiscal 2024 in either direction",
+  "reader": "lane12",
+  "source": "wave-69 undecided issuance (reg.py claim, lane 12)",
+  "classes": {
+   "ir": {
+    "state": "UNRESOLVED",
+    "dedesignated": false,
+    "location": "Form 10-Q for the quarterly period ended March 31, 2024 (sole substantive document of the packet) \u2014 Item 3; MD&A Liquidity and Capital Resources; balance sheets at March 31, 2024 and June 30, 2023",
+    "evidence": "Interim context only (catch-up 486 \u2014 never projected onto fiscal 2024): the 10-Q attests no borrowings at all \u2014 the balance sheets at March 31, 2024 and June 30, 2023 carry no debt and no derivative line, and MD&A states the Company did not borrow any funds during the last two fiscal years; the only rate surface is an undrawn $3,000,000 line of credit expiring February 28, 2025 (a borrowing facility, not a position), and Item 3 market-risk disclosure is omitted entire under the smaller-reporting-company exemption from Item 305 of Regulation S-K. Swap/notional/hedg- stems are zero in the interim document. The missing Form 10-K for the fiscal year ended June 30, 2024 is the only document that can price the June 30, 2024 anchor."
+   },
+   "fx": {
+    "state": "UNRESOLVED",
+    "dedesignated": false,
+    "location": "Form 10-Q for the quarterly period ended March 31, 2024 \u2014 whole document (no FX surface); MD&A income-tax discussion",
+    "evidence": "Interim context only (catch-up 486): no foreign exchange contract, forward, or cross-currency surface anywhere in the interim document (currenc-/cross-currency/forward-contract stems zero); the sole foreign-currency reference is the foreign derived intangible income (FDII) benefit in the MD&A tax-rate discussion \u2014 a tax attribute, not a contract. No CCIRS is attested, so R-B1 never engages on the interim surfaces. The missing Form 10-K for the fiscal year ended June 30, 2024 is the only document that can price the anchor."
+   },
+   "cp": {
+    "state": "UNRESOLVED",
+    "dedesignated": false,
+    "location": "Form 10-Q for the quarterly period ended March 31, 2024 \u2014 whole document (no commodity surface)",
+    "evidence": "Interim context only (catch-up 486): no commodity contract, physical book, or NPNS statement anywhere in the interim document (commodit- stem zero); the registrant is a power-electronics OEM whose component purchases are executory procurement under fixed-price contracts, kept outside any derivative population entire, so no NPNS question arises on the interim surfaces (REC discriminator). The missing Form 10-K for the fiscal year ended June 30, 2024 is the only document that can price the anchor."
+   },
+   "cr": {
+    "state": "UNRESOLVED",
+    "dedesignated": false,
+    "location": "Form 10-Q for the quarterly period ended March 31, 2024 \u2014 Note 5 (Commitments and Contingencies); Note 7 (Recently Issued Accounting Standards)",
+    "evidence": "Interim context only (catch-up 486): no CDS, risk participation agreement, or credit-contingent payout attested anywhere in the interim document (all such stems zero; bifurcat- zero, so the own-credit-contingent form never engages). Note 5's standby letters of credit, entered 'primarily relating to the guarantee of future performance on certain contracts', aggregated to zero at March 31, 2024 and June 30, 2023 \u2014 performance support over the Company's own contracts, creditdq.context; Note 7's ASU 2016-13 credit-losses adoption is receivables/allowance accounting context, not a credit position. The missing Form 10-K for the fiscal year ended June 30, 2024 is the only document that can price the anchor."
+   },
+   "eq": {
+    "state": "UNRESOLVED",
+    "dedesignated": false,
+    "location": "Form 10-Q for the quarterly period ended March 31, 2024 \u2014 Note 4 (Stock Based Compensation); Note 8 (Employee Stock Ownership Plan); Part II Item 2 (repurchase authorization)",
+    "evidence": "Interim context only (catch-up 486): no warrants or convertibles attested in the interim document (warrant hits are product-warranty prose; convertib- stem zero), so no eq.issuer scope arises on the interim surfaces. Note 4's options under the 2017 and 2007 Plans (321,656 outstanding at March 31, 2024) and Note 8's leveraged ESOP sit inside the compensation apparatus (phantom-SAR form); exercises of 30,125 options in the nine months are issuance events. The Board's share repurchase authorization ($783,460 remaining at March 31, 2024; no shares repurchased in the quarter and no ESOP shares repurchased in either period) is an unexecuted authorization with no ASR forward attested \u2014 neither-side form. The missing Form 10-K for the fiscal year ended June 30, 2024 is the only document that can price the anchor."
+   }
+  },
+  "supersede": true
+ }
+]
