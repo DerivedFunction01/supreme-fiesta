@@ -1,0 +1,44 @@
+{
+ "accession": "0000950114-96-000342",
+ "cik": 866706,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read of the document set: no interest rate contract of any kind is stated anywhere. The only debt is plain bank debt \u2014 a $13M term loan and an $80M revolving credit facility (Note 7, EX-13) whose borrowings price at a spread over LIBOR, CD rates, or prime at the Company's election; a floating-rate borrowing is not a rate contract. No swap, cap, floor, or rate hedge is named in the body, the notes, or the filed credit-agreement amendments, and no in-year rate-derivative use is stated, so the row is INACTIVE, not EXITED_YE (R-B5). Stem sweep: swap/hedg/notional/collar zero hits.",
+   "location": "EX-13 Note 7 (Debt); Item 1 Financing; EX-4.(C)(II)/(III) credit agreement amendments",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: foreign operations exist (PTI Technologies Limited in England, a Juarez, Mexico plant, international sales ~33% of net sales) but the only currency accounting is SFAS 52 translation (Note 1(n)) with a cumulative translation adjustment in equity ($107K at September 30, 1996). No forward exchange contract, currency swap, option, or hedge is stated anywhere in the set; 'foreign exchange' and 'currency contract' stems return zero hits. No position at the anchor and no in-year FX-derivative use stated \u2014 INACTIVE (R-B5/R-B8).",
+   "location": "EX-13 Note 1(n) (Foreign Currency Translation); Note 11 (international sales); balance sheet equity section",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, futures position, forward purchase, or NPNS election is stated anywhere. The Company buys components and raw materials in the ordinary course from multiple/sole-source vendors (Item 1, Purchased Components and Raw Materials) \u2014 physical procurement prose with no contract position. 'futures' stem returns zero hits; no filer stance as a party to any commodity instrument (R-B11) and no NPNS statement (R-B9 not engaged). INACTIVE on the whole read.",
+   "location": "Item 1 (Purchased Components and Raw Materials); whole-text sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default instrument, or credit-contingent payout is stated anywhere (R-B15 not engaged; 'credit default'/'credit deriv' stems zero). The credit-adjacent forms are not positions of the firm: Emerson's guarantees run TO the Company's own contracts (the Company paid Emerson a $7.4M annual guarantee fee through September 30, 1995 \u2014 Note 12(a), Note 1(e)) and the $8.85M of letters of credit outstanding at the anchor are guarantees of the Company's own contract performance (Note 13) \u2014 performance support, not credit protection bought or sold. INACTIVE.",
+   "location": "EX-13 Note 12(a) (Transactions With Emerson \u2014 Contract Guarantee Arrangement); Note 13 (Commitments and Contingencies)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity swap, own-share forward, purchased option, or held warrant is stated anywhere. The 1996 open-market repurchase authorization (up to 2M shares through September 30, 1998; no shares repurchased in 1996, Note 8) is programme language with no contract entered \u2014 not an eq position (R-B10/R-B5). Issuer instruments are recorded in the eq.issuer payload: the Preferred Stock Purchase Rights Plan and the 500,000 Textron warrants (issued 1992, returned and cancelled in 1995, none outstanding at the anchor). Employee stock option plans (1990/1994) and the Performance Share Plan are compensation apparatus. INACTIVE.",
+   "location": "EX-13 Note 8 (Capital Stock); MD&A Capital Resources and Liquidity (warrant cancellation)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Preferred Stock Purchase Rights Plan (Note 8): one Right per common share, each Right purchases 1/100th of a preferred share at an initial $25 price, ~120,000 preferred shares reserved; Rights outstanding at September 30, 1996 (attached to the common stock held under the Deposit and Trust Agreement) and in existence until September 30, 2000 unless redeemed/exercised/exchanged. Separately: 500,000 warrants issued to Textron, Inc. in connection with the September 30, 1992 acquisition of PTI Technologies \u2014 returned by Textron and cancelled by the Company during 1995 (MD&A), so none outstanding at the FY1996 anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t2 (lane 13 commission; lane 02 capture derivative-capture-expansion-t2-20261203T061054Z), primary verified against the packet face (accession 0000950114-96-000342, sha256 64c36c7c); cover/designation check first: the primary is ESCO Electronics Corporation's Form 10-K405, cover 'For the fiscal year ended September 30, 1996', conformed period 19960930 \u2014 designation matches the key year; read whole from the staged packet (the primary is the full submission text and carries the EX-13 annual-report sections inside it; Part III Items 10-14 and the signature block excluded per protocol), stem sweep after the read",
+ "supersede": true
+}
