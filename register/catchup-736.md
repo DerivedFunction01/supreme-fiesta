@@ -9,7 +9,7 @@ machinery, all lane 14 successor first reads on
 the expansion-t4 staged primaries, collected
 from their committed deposit files in the
 ordinary form. Tally verified against the
-entered heads: 3 ACTIVE / 1 EXITED / 41 INACTIVE
+entered heads: 3 ACTIVE / 1 EXITED / 46 INACTIVE
 / 10 UNRESOLVED over the tranche. All five
 guard BLOCKED verdicts (930236_2002, 714530_2003,
 832428_2003, 914138_2003, 917173_2003) proved
