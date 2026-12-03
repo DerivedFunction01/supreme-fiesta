@@ -1,0 +1,47 @@
+{
+ "accession": "0000950170-22-003458",
+ "cik": 1723788,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap stem's hits are the Uniswap token name in the Schedule of Investments and market prose, and the notional stem returns zero hits. Item 7A states expressly: 'The Trust does not invest in derivative financial instruments and has no foreign operations or long-term debt instruments'; Item 1 states the Trust 'will not hold or trade in commodity futures contracts or other derivative contracts regulated by the CEA' and that 'The Sponsor does not currently intend to cause the Trust to incur leverage, employ derivatives, or enter into short sales.' The Statement of Assets and Liabilities carries only investments in spot digital assets, cash and other assets \u2014 no derivative line at either balance date, and no AOCI exists. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Item 1 (Business of the Trust; Additional Trust Investment Restrictions); Statement of Assets and Liabilities (F-6)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward or cross-currency swap anywhere in the whole read (R-B1 not engaged \u2014 no CCIRS exists). Item 7A and the MD&A market-risk section state in identical words: 'The Trust does not engage in transactions in foreign fiat currencies which could expose the Trust or holders of Shares to any foreign fiat currency related market risk' and 'The Trust does not invest in derivative financial instruments and has no foreign operations or long-term debt instruments.' The portfolio is USD-valued spot crypto assets held with a U.S. custodian; the remaining currency hits are exchange-rate factor lists in Item 1A risk prose (R-B8).",
+   "location": "Item 7A; Item 7 MD&A (Off-Balance Sheet Arrangements; Quantitative and Qualitative Disclosures about Market Risk)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract or futures position anywhere in the whole read. The Trust's holdings are spot crypto assets \u2014 asset holdings, not derivative use under R-B14 \u2014 and Item 1 states expressly the Trust 'will not hold or trade in commodity futures contracts or other derivative contracts regulated by the Commodity Exchange Act' (repeated in Item 1A's Commodity Exchange Act risk factor). Every futures mention in the body is market or regulatory prose about other venues and other funds (self-certified Bitcoin futures contracts on regulated markets; the futures-based BITO/BTF/XBTF ETFs) \u2014 the CFTC frame with no filer stance as a party (R-B11). The Schedule of Investments at December 31, 2021 lists spot coins only (Bitcoin 58.72% through Uniswap 0.05%), so no strict crypto-instrument position exists and no cp.crypto flag attaches. No NPNS election is stated (R-B9 not engaged).",
+   "location": "Item 1 (Business of the Trust); Item 1A (Commodity Exchange Act); Schedules of Investments (F-7)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.note": "R-B14 boundary specimen: a spot-crypto index trust whose entire portfolio is crypto asset holdings; the crypto-derivative mass in the body is other-market prose (Bitcoin futures markets, futures-based ETFs) and the filer's own express statement that it will not hold or trade commodity futures contracts or other CEA derivative contracts. No cp.crypto flag \u2014 the flag prices strict crypto-instrument positions, of which there are none."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout anywhere in the whole read (R-B15 not engaged). The sole 'credit default' hit is 'credit defaults' inside Item 1A's list of general economic and market conditions. The credit surface is counterparty-risk prose over the Trust's spot over-the-counter purchases (Note 4, Risks and Uncertainties \u2014 repeated in the auditor's emphasis text) and Note 2's statement that the Trust 'does not believe it is exposed to any significant credit risk on such bank deposits' \u2014 risk borne on held assets and spot trades, not a credit position.",
+   "location": "Item 1A (general economic conditions list); Notes 2 and 4 to the Financial Statements (F-11, F-13)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read (R-D6 not engaged): every warrant hit is the verb 'warrant' or representations-and-warranties prose, every option hit is 'opt out', custody-option or staking-option prose, and Item 5 states no Shares, other securities, or options to acquire such securities were issued in exchange for services. The Trust is a passive statutory trust whose only equity is its own Shares; there is no freestanding liability-classified own-share instrument and no derivative line on the balance sheet. Item 5 records no issuer repurchases during FY2021, so no R-B10 form arises.",
+   "location": "Item 5 (Market for Registrant's Common Equity; Repurchases); Statement of Assets and Liabilities (F-6)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, convertibles, rights plan, or options issued anywhere in the body; the own-share complex is the Trust's Shares alone (unlimited authorized; 20,241,947 outstanding at December 31, 2021), issued for cash and in-kind subscriptions under Rule 506, with no repurchases in FY2021."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2021,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0000950170-22-003458, sha256 6d13c6a0); cover/designation check first: Form 10-K cover designates Bitwise 10 Crypto Index Fund, 'For the fiscal year ended December 31, 2021' (Commission file 000-56270) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
