@@ -1,0 +1,45 @@
+{
+ "accession": "0001628280-26-003598",
+ "cik": 1177394,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate derivative position in FY2025 or at the anchor: Note 8 states the Company terminated its remaining interest rate swaps in May 2023 and had no interest rate swaps designated as cash flow hedges outstanding during fiscal years 2024 or 2025. The FY2023 interest rate swap amounts in the OCI table ($937K gains recognized in OCI; $9,494K reclassified to interest expense) are prior-era activity, and the exit event predates FY2025, so the row is INACTIVE rather than EXITED_YE. Item 7A manages interest rate exposure through the fixed/variable debt mix (a $750.0M variable-rate term loan at the anchor) and names no interest-rate derivative. The Senior Notes' interest-rate adjustment on a credit-rating downgrade is an embedded term of the Company's own debt, nowhere bifurcated, so it is non-usage under R-B7.",
+   "location": "Item 8, Note 8 - Derivative Instruments (Cash Flow Hedges); Item 7A (Interest Rate Risk); Note 10 - Borrowings",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Forward foreign currency exchange contracts stood at the November 30, 2025 anchor in all three designation buckets of Note 8's fair-value table: not designated, $2,697,479K notional (other current assets $7,386K; other accrued liabilities $7,026K); designated cash flow hedges, $120,073K notional (assets $96K; liabilities $107K), with FY2025 OCI losses of $(1,728)K on forward contracts and reclassifications into revenue, cost of revenue and selling, general and administrative expenses; designated net investment hedges of the euro-denominated net investment, $673,644K notional (liabilities $27,462K current and $14,822K long-term), maturing in various periods through 2031, with FY2025 settlements of $(347)K in investing activities. Zero-cost foreign currency collar contracts designated as net investment hedges also stood at the anchor at $300,000K notional (other long-term liabilities $3,500K). Item 7A confirms the forward book at the anchor (one-day 95% VaR approximately $3.0M at November 30, 2025). No dedesignation event is stated; Note 8's de-designation passage is policy language only, so the dedesignated flag is not set.",
+   "location": "Item 8, Note 8 - Derivative Instruments (fair-value table; effect on AOCI and operations table); Item 7A (Foreign Currency Risk); Note 2 (derivative policy)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "FX forward contracts outstanding at the anchor in three buckets: undesignated balance-sheet hedges $2,697,479K notional; designated cash flow hedges of forecasted sales, inventory purchases and operating expenses $120,073K notional; designated net investment hedges of euro foreign operations $673,644K notional, maturities through 2031",
+    "fx.collar": "zero-cost foreign exchange collar contracts (put and call options to sell or purchase euros at predetermined strikes) combined with forwards as designated net investment hedges, $300,000K notional at the anchor"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Commodity price changes are named only as an exposure in Note 8's opening paragraph; no commodity derivative instrument, position or notional appears anywhere in the filing - the derivative fair-value and activity tables carry foreign currency forwards and collars only.",
+   "location": "Item 8, Note 8 - Derivative Instruments",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument (R-B15): Note 8 states the Company does not use derivative instruments to cover credit risk, and no credit default swap or credit-linked position appears. The guarantee forms evaluated are non-derivative: Note 16's contingent obligation to repurchase repossessed inventory from financial institutions upon customer default (loss limited to repossession cost less resale value; amount not reasonably estimable; no pending defaults or repossession obligations) and Note 10's $68.0M standby letters of credit, under which the Company is contingently liable for reimbursement - neither is a credit derivative or a credit-contingent payout contract.",
+   "location": "Item 8, Note 8 - Derivative Instruments; Note 10 - Borrowings; Note 16 - Commitments and Contingencies",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No own-share derivative position: Note 8 states the Company does not use derivative instruments to cover equity risk. No issuer warrants or convertible instruments appear - every 'warrant' stem hit in the body is product-warranty prose or extended warranty service contracts, and Note 10's debt is straight senior notes and term loans. Share repurchases in FY2025 ($596.1M) were open-market and Rule 10b5-1 purchases under the March 2024 program, with no accelerated share repurchase or forward contract, so R-B10 is not engaged; awards under the stock incentive plans and the ESPP are share-based compensation, not derivative positions.",
+   "location": "Item 8, Note 8 - Derivative Instruments; Note 4 - Share-Based Compensation; Note 5 - Stockholders' Equity; Note 10 - Borrowings",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "source": "expansion tranche t13 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t13-20261203T115241Z), primary verified against the packet face (accession 0001628280-26-003598, sha256 451af737); guard partial-part BLOCKED verdict evaluated on the body: FALSE - Part II Items 5-9C, the MD&A, Item 7A and the audited financial statements with Notes 1-16 all stand in the staged body and no Exhibit 13 delegation appears, so the filing reads whole; cover/designation check: TD SYNNEX Corporation, Form 10-K for the fiscal year ended November 30, 2025, Commission File Number 001-31892 - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
