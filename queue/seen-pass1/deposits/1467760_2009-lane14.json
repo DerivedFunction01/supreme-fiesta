@@ -1,0 +1,59 @@
+{
+ "accession": "0001193125-10-059664",
+ "cik": 1467760,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate swap, cap, floor, collar or other rate contract is named as entered, described as held, or carried anywhere in the document set: the December 31, 2009 consolidated balance sheet carries no derivative asset or liability, Note 3's fair-value table carries only AAA-rated CMBS ($153,614), and Note 11's fair-value-of-financial-instruments table lists only securities available-for-sale, commercial mortgage loans and TALF borrowings. Every rate-derivative mention is permission or programme language: Item 1, 'We may, from time to time, utilize derivative financial instruments to hedge the interest rate risk associated with our borrowings, if any'; Item 1's match-funding passage naming 'interest rate swap agreements, interest rate cap agreements, or other financial instruments' as techniques the Company may use; MD&A, 'to the extent we enter into interest rate swap agreements as part of our hedging strategy, the value of these agreements to increase/decrease' (conditional sensitivity prose); Item 7A's technique list ('using hedging instruments, interest rate swap agreements and interest rate cap agreements'; 'such as purchasing an interest rate swap'); and Note 2's hedge-accounting policy ('we may use a variety of derivative financial instruments to manage, or hedge, interest rate risk') - mechanics/policy text under R-D3. The TALF loans' rate being 'fixed on the settlement date at the applicable LIBOR swap rate' (Note 6) is a benchmark pricing term of the borrowings, not a swap contract of the Company. The Company commenced operations September 29, 2009 and no in-year rate use is attested anywhere, so the state is INACTIVE under R-B5/R-B8, not EXITED_YE. Stem sweep confirms: 'swap' 9 hits, all in the passages above; 'notional' 0; 'collar'/'lock' 0; 'floor' only '43rd Floor' and the JPMorgan Facility's 'no floor' rate term (a January 2010 facility, post-anchor).",
+   "location": "Item 1 Business (Financing Strategy); Item 7 MD&A (Changes in market interest rates); Item 7A (Interest rate risk); Note 2 (Hedging instruments and hedging activities); Notes 3, 6, 11; Consolidated Balance Sheet at December 31, 2009",
+   "state": "INACTIVE",
+   "features": {
+    "ir.swaps": "found-absent: no interest rate swap, cap, floor, collar or other rate contract entered or held; only permission/programme language (Item 1 'may, from time to time, utilize derivative financial instruments'; Item 7A technique list) and hedge-accounting policy mechanics in Note 2",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency forward, FX swap, currency option or cross-currency contract of any form is named, described or carried anywhere in the document set; no CCIRS is named or described, so R-B1 double-grounding is not engaged. The stem sweep's sole 'currency' hit is the units line in Item 1 ('All currency figures expressed herein are expressed in thousands'); 'cross-currency' 0 hits. The registrant is a U.S. commercial real estate finance company whose assets (CMBS, mezzanine loans) and borrowings (TALF loans, JPMorgan Facility) are all U.S. dollar denominated, and no foreign currency exposure is stated. No FX position at the anchor and none in-year.",
+   "location": "Whole document set (Item 1 units line is the sole currency mention); Consolidated Balance Sheet and Notes 3-6, 11",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or other FX contract of any form; R-B1 double-grounding not engaged",
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity swap, forward, future, option, collar or other commodity contract anywhere in the document set (stem sweep: 'commodit' 0 hits, 'collar' 0). The registrant's portfolio is commercial real estate debt only - AAA-rated CMBS ($151,045 face) and two mezzanine loans ($50,000) at December 31, 2009 (Item 1; Notes 4-5; Schedule IV) - with no physical-delivery business and no NPNS election stated. 'Future' hits are future-tense prose and forward-looking-statements boilerplate. No commodity position at the anchor and none in-year.",
+   "location": "Item 1 Business (target assets); Notes 4-5; Schedule IV - Mortgage Loans on Real Estate",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit default swap, credit derivative, purchased or sold credit protection, or credit-contingent payout of any form (stem sweep: 'credit default' 0 hits, 'credit swap' 0). The credit surface is exposure borne as lender and investor, not an instrument: Item 7A 'Credit risk' and MD&A 'Credit risk' describe loss exposure on the Company's own CMBS and loan assets, and the MD&A off-balance sheet section states the Company has 'not guaranteed any obligations of unconsolidated entities or entered into any commitment to provide additional funding to any such entities' - no guarantee issued, so R-B15 is not engaged. The Note 10 deferred underwriting fee is a contingent payment obligation tied to the Company's own Core Earnings hurdle, not a credit-contingent payout on a reference credit. No credit position at the anchor and none in-year.",
+   "location": "Item 7A (Credit risk); Item 7 MD&A (Credit risk; Off-balance sheet arrangements); Note 10 - Commitments and Contingencies",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, own-share forward or other entered equity contract: Item 5 states 'We did not repurchase any of our equity securities from September 29, 2009 (commencement of operations) to December 31, 2009', and Item 5's equity compensation plan table shows zero securities to be issued upon exercise of outstanding options, warrants and rights at December 31, 2009. No freestanding own-share instrument is liability-classified - the balance sheet carries no warrant or derivative liability. The issuer side is recorded on the eq.issuer payload: no warrants or conversion features were issued; capital was raised as plain common stock (10,000,000 IPO shares and 500,000 private placement shares, Item 5 / Note 8), and the 262,500 restricted shares granted under the 2009 Equity Incentive Plan (Note 9) are equity compensation, not issuer financing instruments. No eq position at the anchor and none in-year.",
+   "location": "Item 5 (Recent Purchases of Equity Securities; Securities Authorized For Issuance Under Equity Compensation Plans); Note 8 - Stockholders' Equity; Note 9 - Share-Based Payments",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants or conversion features issued as financing; capital raised as plain common stock (IPO 10,000,000 shares at $20.00 on September 29, 2009 plus 500,000-share concurrent private placement); 262,500 restricted shares granted under the 2009 Equity Incentive Plan are equity compensation, not issuer financing instruments; no shares repurchased in the period",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-10-059664, sha256 4affc882); guard-clean; cover/designation check first: Form 10-K cover of Apollo Commercial Real Estate Finance, Inc. designates 'For the fiscal year ended December 31, 2009' - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
