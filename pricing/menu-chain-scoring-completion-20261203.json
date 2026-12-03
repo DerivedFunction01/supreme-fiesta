@@ -1,0 +1,1098 @@
+{
+ "fragment": "menu-chain scoring completion, lane 14, 2026-12-03",
+ "completes": "pricing/menu-chain-scoring-20261203.json (304b71f4) \u2014 held classes fx/cp/eq/cr",
+ "specimen_frame": "register current_state heads, decided states only (ACTIVE_YE / EXITED_YE / INACTIVE), accession filing-year 2001-2025; hits joined to gold by accession, dashless on BOTH sides (hit adsh and register accession alike). Divergent-state accessions (same accession + class under two keys with different decided states) dropped and counted.",
+ "frame_notes": {
+  "same_state_duplicate_rows_collapsed": 85,
+  "accessions_outside_2001_2025": 6010,
+  "accessions_unparseable": 630
+ },
+ "gold_frame": {
+  "ir": {
+   "usage": 1330,
+   "ACTIVE_YE": 1203,
+   "EXITED_YE": 127,
+   "INACTIVE": 3484,
+   "total": 4814,
+   "divergent_accessions_dropped": 5
+  },
+  "fx": {
+   "usage": 1112,
+   "ACTIVE_YE": 1009,
+   "EXITED_YE": 103,
+   "INACTIVE": 3701,
+   "total": 4813,
+   "divergent_accessions_dropped": 5
+  },
+  "cp": {
+   "usage": 580,
+   "ACTIVE_YE": 545,
+   "EXITED_YE": 35,
+   "INACTIVE": 4234,
+   "total": 4814,
+   "divergent_accessions_dropped": 5
+  },
+  "eq": {
+   "usage": 748,
+   "ACTIVE_YE": 656,
+   "EXITED_YE": 92,
+   "INACTIVE": 4069,
+   "total": 4817,
+   "divergent_accessions_dropped": 0
+  },
+  "cr": {
+   "usage": 298,
+   "ACTIVE_YE": 281,
+   "EXITED_YE": 17,
+   "INACTIVE": 4519,
+   "total": 4817,
+   "divergent_accessions_dropped": 0
+  }
+ },
+ "delivery_audit": {
+  "cpmatrix_rd1": {
+   "rows": 345934,
+   "duplicate_rows_on_leaf_id": 86,
+   "distinct_leaf_id_pairs": 345848,
+   "leaves": 208,
+   "menu_clique_leaves_present": [],
+   "leaf_prefixes": [
+    "cp"
+   ]
+  },
+  "cpmatrix_original_T021411Z": {
+   "rows": 219610,
+   "duplicate_rows_on_leaf_id": 1,
+   "distinct_leaf_id_pairs": 219609,
+   "leaves": 113,
+   "menu_clique_leaves_present": [],
+   "leaf_prefixes": [
+    "cp"
+   ]
+  },
+  "merged_reading": "rd1 is the merged set of record (345,934 rows = the original 219,610 banked lines re-walked/completed); dedupe applied to the rd1 file itself on (leaf, id)",
+  "menu_local_T021859Z_clique_store": {
+   "rows": 901332,
+   "duplicate_rows_on_leaf_id": 583,
+   "distinct_leaf_id_pairs": 900749,
+   "leaves": 48,
+   "leaves_with_hits_by_class": {
+    "ir": 44,
+    "fx": 4
+   }
+  },
+  "chain_shards": {
+   "chain_a": {
+    "rows": 157814,
+    "duplicate_rows_on_leaf_id": 93,
+    "distinct_leaf_id_pairs": 157721,
+    "leaves": 3
+   },
+   "chain_b": {
+    "rows": 17624,
+    "duplicate_rows_on_leaf_id": 2,
+    "distinct_leaf_id_pairs": 17622,
+    "leaves": 2
+   },
+   "anchor_universe_accessions": {
+    "menu.chain_ir_anchor": 134795,
+    "menu.chain_fx_anchor": 4712,
+    "menu.chain_cp_anchor": 10144,
+    "menu.chain_cr_anchor": 12358,
+    "menu.chain_eq_anchor": 4470
+   }
+  }
+ },
+ "classes": {
+  "ir": {
+   "inventory": {
+    "adj_leaves_banked": 28,
+    "adj_leaves_total": 28,
+    "pos_leaves_banked": 16,
+    "pos_leaves_total": 16,
+    "path_edges_banked": 7,
+    "path_edges_total": 7,
+    "computable": true
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 1266,
+    "ACTIVE_YE": 862,
+    "EXITED_YE": 66,
+    "INACTIVE": 338,
+    "precision": 0.733,
+    "recall": 0.6977,
+    "active_share_of_usage_hits": 0.9289
+   },
+   "curve_universe": {
+    "L0_anchor": 134795,
+    "L1_anchor_and_any_path_edge": 37601,
+    "L2_anchor_and_path_component_ge3": 17226,
+    "L3_anchor_and_path_component_ge4": 4183,
+    "L4_chain_hit_component_ge2_with_position": 22802
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 362,
+     "ACTIVE_YE": 320,
+     "EXITED_YE": 10,
+     "INACTIVE": 32,
+     "precision": 0.9116,
+     "recall": 0.2481,
+     "active_share_of_usage_hits": 0.9697
+    },
+    "ge3": {
+     "specimens_hit": 248,
+     "ACTIVE_YE": 225,
+     "EXITED_YE": 5,
+     "INACTIVE": 18,
+     "precision": 0.9274,
+     "recall": 0.1729,
+     "active_share_of_usage_hits": 0.9783
+    },
+    "ge4": {
+     "specimens_hit": 74,
+     "ACTIVE_YE": 69,
+     "EXITED_YE": 2,
+     "INACTIVE": 3,
+     "precision": 0.9595,
+     "recall": 0.0534,
+     "active_share_of_usage_hits": 0.9718
+    },
+    "pooled": {
+     "specimens_hit": 362,
+     "ACTIVE_YE": 320,
+     "EXITED_YE": 10,
+     "INACTIVE": 32,
+     "precision": 0.9116,
+     "recall": 0.2481,
+     "active_share_of_usage_hits": 0.9697
+    }
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 547,
+     "ACTIVE_YE": 233,
+     "EXITED_YE": 18,
+     "INACTIVE": 296
+    },
+    "both": {
+     "n": 362,
+     "ACTIVE_YE": 320,
+     "EXITED_YE": 10,
+     "INACTIVE": 32
+    },
+    "variantA_clique_only": {
+     "n": 678,
+     "ACTIVE_YE": 284,
+     "EXITED_YE": 23,
+     "INACTIVE": 371
+    },
+    "variantA_both": {
+     "n": 362,
+     "ACTIVE_YE": 320,
+     "EXITED_YE": 10,
+     "INACTIVE": 32
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 909,
+     "ACTIVE_YE": 553,
+     "EXITED_YE": 28,
+     "INACTIVE": 328,
+     "precision": 0.6392,
+     "recall": 0.4368,
+     "active_share_of_usage_hits": 0.9518
+    },
+    "ge3": {
+     "specimens_hit": 612,
+     "ACTIVE_YE": 417,
+     "EXITED_YE": 17,
+     "INACTIVE": 178,
+     "precision": 0.7092,
+     "recall": 0.3263,
+     "active_share_of_usage_hits": 0.9608
+    },
+    "ge4": {
+     "specimens_hit": 426,
+     "ACTIVE_YE": 314,
+     "EXITED_YE": 11,
+     "INACTIVE": 101,
+     "precision": 0.7629,
+     "recall": 0.2444,
+     "active_share_of_usage_hits": 0.9662
+    },
+    "pooled": {
+     "specimens_hit": 909,
+     "ACTIVE_YE": 553,
+     "EXITED_YE": 28,
+     "INACTIVE": 328,
+     "precision": 0.6392,
+     "recall": 0.4368,
+     "active_share_of_usage_hits": 0.9518
+    },
+    "definition": "position pair on a component noun - the definition under which 304b71f4's filed clique figures reproduce (see clique_definition_reproduction)"
+   },
+   "clique_variantA_sensitivity": {
+    "ge2": {
+     "specimens_hit": 1040,
+     "ACTIVE_YE": 604,
+     "EXITED_YE": 33,
+     "INACTIVE": 403,
+     "precision": 0.6125,
+     "recall": 0.4789,
+     "active_share_of_usage_hits": 0.9482
+    },
+    "ge3": {
+     "specimens_hit": 655,
+     "ACTIVE_YE": 432,
+     "EXITED_YE": 19,
+     "INACTIVE": 204,
+     "precision": 0.6885,
+     "recall": 0.3391,
+     "active_share_of_usage_hits": 0.9579
+    },
+    "ge4": {
+     "specimens_hit": 432,
+     "ACTIVE_YE": 318,
+     "EXITED_YE": 11,
+     "INACTIVE": 103,
+     "precision": 0.7616,
+     "recall": 0.2474,
+     "active_share_of_usage_hits": 0.9666
+    },
+    "pooled": {
+     "specimens_hit": 1040,
+     "ACTIVE_YE": 604,
+     "EXITED_YE": 33,
+     "INACTIVE": 403,
+     "precision": 0.6125,
+     "recall": 0.4789,
+     "active_share_of_usage_hits": 0.9482
+    },
+    "menu_only_pooled": {
+     "specimens_hit": 345,
+     "ACTIVE_YE": 103,
+     "EXITED_YE": 10,
+     "INACTIVE": 232,
+     "precision": 0.3275,
+     "recall": 0.085,
+     "active_share_of_usage_hits": 0.9115
+    },
+    "definition": "position pair anywhere in the filing (instrument-menu-family.md literal form) - does not reproduce the filed figures",
+    "note": "menu-only pooled is identical under both variants by construction (the stratum turns on position absence, not on the position limb)"
+   },
+   "menu_only_stratum": {
+    "status": "not reproduced - carried as filed in 304b71f4, not re-derived",
+    "note": "Three candidate definitions of the original menu-only population (position pair absent filing-wide / complement of the hit within the component population / some position-free component) give ir chain cells of 48 / 155 / 199 specimens on the current frame against 497 filed on the smaller frame; none reproduces, and the filed figures sit closest to the unconditioned component populations themselves (517 chain / 1,223 clique on the current frame). No verdict in either fragment rests on this stratum.",
+    "rederived_variant_some_position_free_component": {
+     "chain": {
+      "ge2": {
+       "specimens_hit": 199,
+       "ACTIVE_YE": 124,
+       "EXITED_YE": 5,
+       "INACTIVE": 70,
+       "precision": 0.6482,
+       "recall": 0.097,
+       "active_share_of_usage_hits": 0.9612
+      },
+      "ge3": {
+       "specimens_hit": 91,
+       "ACTIVE_YE": 51,
+       "EXITED_YE": 4,
+       "INACTIVE": 36,
+       "precision": 0.6044,
+       "recall": 0.0414,
+       "active_share_of_usage_hits": 0.9273
+      },
+      "ge4": {
+       "specimens_hit": 28,
+       "ACTIVE_YE": 10,
+       "EXITED_YE": 3,
+       "INACTIVE": 15,
+       "precision": 0.4643,
+       "recall": 0.0098,
+       "active_share_of_usage_hits": 0.7692
+      }
+     },
+     "clique_pooled": {
+      "specimens_hit": 345,
+      "ACTIVE_YE": 103,
+      "EXITED_YE": 10,
+      "INACTIVE": 232,
+      "precision": 0.3275,
+      "recall": 0.085,
+      "active_share_of_usage_hits": 0.9115
+     }
+    }
+   }
+  },
+  "fx": {
+   "inventory": {
+    "adj_leaves_banked": 2,
+    "adj_leaves_total": 10,
+    "pos_leaves_banked": 2,
+    "pos_leaves_total": 10,
+    "path_edges_banked": 0,
+    "path_edges_total": 4,
+    "computable": false
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 111,
+    "ACTIVE_YE": 100,
+    "EXITED_YE": 2,
+    "INACTIVE": 9,
+    "precision": 0.9189,
+    "recall": 0.0917,
+    "active_share_of_usage_hits": 0.9804
+   },
+   "curve_universe": {
+    "L0_anchor": 4712,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   },
+   "menu_only_stratum": {
+    "status": "not reproduced - carried as filed in 304b71f4, not re-derived",
+    "note": "Three candidate definitions of the original menu-only population (position pair absent filing-wide / complement of the hit within the component population / some position-free component) give ir chain cells of 48 / 155 / 199 specimens on the current frame against 497 filed on the smaller frame; none reproduces, and the filed figures sit closest to the unconditioned component populations themselves (517 chain / 1,223 clique on the current frame). No verdict in either fragment rests on this stratum.",
+    "rederived_variant_some_position_free_component": {
+     "chain": {
+      "ge2": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge3": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge4": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      }
+     },
+     "clique_pooled": {
+      "specimens_hit": 0,
+      "ACTIVE_YE": 0,
+      "EXITED_YE": 0,
+      "INACTIVE": 0,
+      "precision": null,
+      "recall": 0.0,
+      "active_share_of_usage_hits": null
+     }
+    }
+   }
+  },
+  "cp": {
+   "inventory": {
+    "adj_leaves_banked": 0,
+    "adj_leaves_total": 10,
+    "pos_leaves_banked": 0,
+    "pos_leaves_total": 10,
+    "path_edges_banked": 0,
+    "path_edges_total": 4,
+    "computable": false
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 120,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 4,
+    "INACTIVE": 53,
+    "precision": 0.5583,
+    "recall": 0.1155,
+    "active_share_of_usage_hits": 0.9403
+   },
+   "curve_universe": {
+    "L0_anchor": 10144,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   },
+   "menu_only_stratum": {
+    "status": "not reproduced - carried as filed in 304b71f4, not re-derived",
+    "note": "Three candidate definitions of the original menu-only population (position pair absent filing-wide / complement of the hit within the component population / some position-free component) give ir chain cells of 48 / 155 / 199 specimens on the current frame against 497 filed on the smaller frame; none reproduces, and the filed figures sit closest to the unconditioned component populations themselves (517 chain / 1,223 clique on the current frame). No verdict in either fragment rests on this stratum.",
+    "rederived_variant_some_position_free_component": {
+     "chain": {
+      "ge2": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge3": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge4": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      }
+     },
+     "clique_pooled": {
+      "specimens_hit": 0,
+      "ACTIVE_YE": 0,
+      "EXITED_YE": 0,
+      "INACTIVE": 0,
+      "precision": null,
+      "recall": 0.0,
+      "active_share_of_usage_hits": null
+     }
+    }
+   }
+  },
+  "eq": {
+   "inventory": {
+    "adj_leaves_banked": 0,
+    "adj_leaves_total": 6,
+    "pos_leaves_banked": 0,
+    "pos_leaves_total": 8,
+    "path_edges_banked": 0,
+    "path_edges_total": 3,
+    "computable": false
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 107,
+    "ACTIVE_YE": 47,
+    "EXITED_YE": 6,
+    "INACTIVE": 54,
+    "precision": 0.4953,
+    "recall": 0.0709,
+    "active_share_of_usage_hits": 0.8868
+   },
+   "curve_universe": {
+    "L0_anchor": 4470,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   },
+   "menu_only_stratum": {
+    "status": "not reproduced - carried as filed in 304b71f4, not re-derived",
+    "note": "Three candidate definitions of the original menu-only population (position pair absent filing-wide / complement of the hit within the component population / some position-free component) give ir chain cells of 48 / 155 / 199 specimens on the current frame against 497 filed on the smaller frame; none reproduces, and the filed figures sit closest to the unconditioned component populations themselves (517 chain / 1,223 clique on the current frame). No verdict in either fragment rests on this stratum.",
+    "rederived_variant_some_position_free_component": {
+     "chain": {
+      "ge2": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge3": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge4": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      }
+     },
+     "clique_pooled": {
+      "specimens_hit": 0,
+      "ACTIVE_YE": 0,
+      "EXITED_YE": 0,
+      "INACTIVE": 0,
+      "precision": null,
+      "recall": 0.0,
+      "active_share_of_usage_hits": null
+     }
+    }
+   }
+  },
+  "cr": {
+   "inventory": {
+    "adj_leaves_banked": 0,
+    "adj_leaves_total": 6,
+    "pos_leaves_banked": 0,
+    "pos_leaves_total": 8,
+    "path_edges_banked": 0,
+    "path_edges_total": 3,
+    "computable": false
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 335,
+    "ACTIVE_YE": 202,
+    "EXITED_YE": 12,
+    "INACTIVE": 121,
+    "precision": 0.6388,
+    "recall": 0.7181,
+    "active_share_of_usage_hits": 0.9439
+   },
+   "curve_universe": {
+    "L0_anchor": 12358,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   },
+   "menu_only_stratum": {
+    "status": "not reproduced - carried as filed in 304b71f4, not re-derived",
+    "note": "Three candidate definitions of the original menu-only population (position pair absent filing-wide / complement of the hit within the component population / some position-free component) give ir chain cells of 48 / 155 / 199 specimens on the current frame against 497 filed on the smaller frame; none reproduces, and the filed figures sit closest to the unconditioned component populations themselves (517 chain / 1,223 clique on the current frame). No verdict in either fragment rests on this stratum.",
+    "rederived_variant_some_position_free_component": {
+     "chain": {
+      "ge2": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge3": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      },
+      "ge4": {
+       "specimens_hit": 0,
+       "ACTIVE_YE": 0,
+       "EXITED_YE": 0,
+       "INACTIVE": 0,
+       "precision": null,
+       "recall": 0.0,
+       "active_share_of_usage_hits": null
+      }
+     },
+     "clique_pooled": {
+      "specimens_hit": 0,
+      "ACTIVE_YE": 0,
+      "EXITED_YE": 0,
+      "INACTIVE": 0,
+      "precision": null,
+      "recall": 0.0,
+      "active_share_of_usage_hits": null
+     }
+    }
+   }
+  }
+ },
+ "clique_definition_reproduction": {
+  "finding": "304b71f4's clique prices reproduce under position-on-a-component-noun (variant B): on the grown register, ge2 909 specimens P .639 / R .437, ge4 426 P .763 / R .244, clique-only residue 547 @ P .459 - against filed 876 @ P .638 / R .441, 411 @ P .766 / R .248, residue 527 @ P .455. The family account's literal anywhere-in-filing reading (variant A) gives ge2 1,040 @ P .613 / R .479 on the same frame and does not reproduce the filed figures. The chain definition (anchor + path component + position pair on a component noun) reproduces the filed closing-in curve exactly on universe accessions (134,795 / 37,601 / 17,226 / 4,183 / 22,802), which fixes the machinery.",
+  "primary": "variant B",
+  "sensitivity": "variant A carried per class where computable (ir only)"
+ },
+ "delivery_finding": {
+  "headline": "The CPMATRIX merged set does not close GAP-CLIQUE-FX/CP/EQ/CR.",
+  "evidence": [
+   "Run registry entry for derivative-efts-counts-cpmatrix-local-rd1-20261203T160316Z: fired derivative-efts-counts-cpmatrix-local-leaves.json (caller lane-02), not the menu clique register.",
+   "rd1 hits.jsonl leaf census: 208 distinct leaves, every one cp.<commodity>_near_<term>_w{8,20,30} (the cp commodity-name NEAR matrix); zero of the 112 menu clique leaf ids; zero menu.* leaves of any kind.",
+   "The original cpmatrix run (T021411Z) is the same family: 113 distinct leaves, all cp.*, zero menu leaves.",
+   "The only banked menu clique hit store remains menu-local T021859Z: 2,417 of 5,600 cells harvested, 48 leaves with hits (ir 44/44, fx 4/20, cp 0/20, eq 0/14, cr 0/14) - byte-for-byte the inventory 304b71f4 recorded. No other venue results dir carries menu clique hit sets (counts.json leaf census over every derivative-efts-counts-* dir).",
+   "Consequence: fx chain, cp/eq/cr chain and clique are exactly as computable as they were at 304b71f4 - which is to say not computable, except fx's truncated 4-leaf artefact, which no verdict rests on then or now."
+  ],
+  "dedupe": {
+   "rule": "hit rows deduplicated on (leaf, id) - the harvest row identity - before any intersection, in every set this completion touches",
+   "cpmatrix_rd1": {
+    "rows": 345934,
+    "duplicate_rows": 86,
+    "distinct_leaf_id_pairs": 345848
+   },
+   "cpmatrix_original_T021411Z": {
+    "rows": 219610,
+    "duplicate_rows": 1,
+    "distinct_leaf_id_pairs": 219609
+   },
+   "menu_local_T021859Z": {
+    "rows": 901332,
+    "duplicate_rows": 583,
+    "distinct_leaf_id_pairs": 900749
+   },
+   "chain_a": {
+    "rows": 157814,
+    "duplicate_rows": 93,
+    "distinct_leaf_id_pairs": 157721
+   },
+   "chain_b": {
+    "rows": 17624,
+    "duplicate_rows": 2,
+    "distinct_leaf_id_pairs": 17622
+   },
+   "note": "The delivery note's duplicate warning (219,610 banked lines against a 219,525 progress counter) is confirmed in kind: the merged rd1 file carries 86 duplicate rows on (leaf, id). They are immaterial to any price - and the set prices nothing here, its leaf family being disjoint from the menu register."
+  }
+ },
+ "ir_recheck": {
+  "verdict": "ir ADOPT stands as filed at 304b71f4; figures re-derived on the grown register move by at most .004 precision / .004 recall on the adoption pair",
+  "chain_ge2_position": {
+   "specimens_hit": 362,
+   "ACTIVE_YE": 320,
+   "EXITED_YE": 10,
+   "INACTIVE": 32,
+   "precision": 0.9116,
+   "recall": 0.2481,
+   "active_share_of_usage_hits": 0.9697
+  },
+  "clique_best_precision_stratum_ge4": {
+   "specimens_hit": 426,
+   "ACTIVE_YE": 314,
+   "EXITED_YE": 11,
+   "INACTIVE": 101,
+   "precision": 0.7629,
+   "recall": 0.2444,
+   "active_share_of_usage_hits": 0.9662
+  },
+  "clique_only_residue": {
+   "n": 547,
+   "ACTIVE_YE": 233,
+   "EXITED_YE": 18,
+   "INACTIVE": 296
+  },
+  "filed": {
+   "chain_ge2": "P .914 / R .252 (349 specimens)",
+   "clique_ge4": "P .766 / R .248 (411)",
+   "residue": "P .455 (527)"
+  },
+  "dominance": "chain P .912 at R .248 still strictly dominates the clique best-precision stratum P .763 at R .244"
+ },
+ "verdicts": {
+  "fx": "HOLD - stands. Chain and clique remain unpriced on banked sets (2/10 adjacency + 2/10 position leaves banked, 0/4 path edges; the delivery named as the completion carries no menu leaves). Anchor node re-priced on the grown register: P .919 / R .092. GAP-CLIQUE-FX and GAP-INCUMBENT stand.",
+  "cp": "HOLD - stands. No link hit sets banked (0/20 leaves); chain and clique unpriced. Anchor node re-priced: P .558 / R .116. GAP-CLIQUE-CP and GAP-INCUMBENT stand (cp incumbent keeps only its standing document-side price, P .667 / R .194).",
+  "eq": "HOLD - stands. No link hit sets banked (0/14 leaves); chain and clique unpriced. Anchor node re-priced: P .495 / R .071 - still the weakest node of the five. GAP-CLIQUE-EQ and GAP-INCUMBENT stand.",
+  "cr": "HOLD - stands. No link hit sets banked (0/14 leaves); chain and clique unpriced. Anchor node re-priced: P .639 / R .718 - still the highest-recall node of the five. GAP-CLIQUE-CR and GAP-INCUMBENT stand.",
+  "ir": "ADOPT stands as filed (304b71f4); re-derived on the grown register with no material movement (see ir_recheck)."
+ },
+ "gaps": [
+  "GAP-CLIQUE-FX: fx clique hit sets partial in the one banked store (menu-local T021859Z): 4/20 leaves, 0/4 chain path edges. Unchanged by the CPMATRIX delivery. Affected: fx chain verdict, fx clique price.",
+  "GAP-CLIQUE-CP: no cp clique hit sets banked (0/20 leaves). Unchanged. Affected: cp chain and clique prices, cp verdict.",
+  "GAP-CLIQUE-EQ: no eq clique hit sets banked (0/14 leaves). Unchanged. Affected: eq chain and clique prices, eq verdict.",
+  "GAP-CLIQUE-CR: no cr clique hit sets banked (0/14 leaves). Unchanged. Affected: cr chain and clique prices, cr verdict.",
+  "GAP-INCUMBENT: no accession-level hit sets for the wide-window NEAR(15) incumbents in any class; every verdict's incumbent leg rests on the accounts' standing prices over non-identical frames. Unchanged. Affected: all five classes' incumbent comparisons.",
+  "GAP-DELIVERY: the set delivered as the clique completion (CPMATRIX merged set, run derivative-efts-counts-cpmatrix-local-rd1-20261203T160316Z) is a different leaf family (cp commodity-name NEAR matrix) and intersects the menu clique register in zero leaves. The closing act for GAP-CLIQUE-* remains what 304b71f4 named: completion of the menu-local clique hit harvest - 3,183 of 5,600 cells outstanding (fx 16 leaves, cp 20, eq 14, cr 14), counts for all 112 leaves already standing, no new fire needed beyond the hit harvest itself."
+ ],
+ "supersession": "This fragment completes 304b71f4 and supersedes its held portion in three respects only: (1) the four HOLD verdicts are re-issued on the audited delivery, resting on the delivery finding rather than on the expectation that the named supply closes the gaps; (2) the anchor-node prices and the ir figures are re-stated on the grown register; (3) the \"What closes the gaps\" account is corrected - the CPMATRIX merged set is not the clique completion. The ir ADOPT verdict stands as filed."
+}
