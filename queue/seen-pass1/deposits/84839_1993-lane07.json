@@ -1,0 +1,62 @@
+[
+ {
+  "accession": "0000950168-94-000091",
+  "cik": "84839",
+  "fiscal_year": "1993",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet 84839_1993 (expansion tranche t18), primary.bin = full submission 0000950168-94-000091.txt (10-K + EX-3 bylaws + EX-13 annual report + EX-21/23/24), guard-clean. Read entire: 10-K body (Part III Items 10-14 proxy-incorporated, known-empty; signatures skipped), schedules I/VIII/X, and EX-13 read in place (it is the delegated Item 5/6/7/8 carrier: MD&A, statements of financial position/income/cash flows, Notes 1-8). Post-read stem sweep over the whole submission: swap/notional/collar/floor/cross-currency/currency/'credit default'/bifurcat-/embedded/NPNS/'normal purchase'/dedesignat-/warrant/convertib-/hedg-/derivative/futures/forward all zero hits; 'commitment' hits are Note 6 operating leases and litigation only.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any form. The Company had no long-term debt during the three years ended Dec 31, 1993 (MD&A) and the five-year summary shows long-term debt of zero for 1989-1993; the balance sheet carries no borrowings at all. Interest appears only as interest income ($2,390K in 1993). No swap/cap/floor/collar/notional hit anywhere in the submission.",
+    "location": "EX-13 MD&A Financial Condition; Statements of Financial Position p.16; Five-Year Financial Summary p.24",
+    "features": {
+     "read.coverage": "whole",
+     "ir.considered": "1982 twenty-year 'safe harbor' tax-benefit lease (Note 5, $29,096K invested in federal income tax benefits) is a tax-benefit lease investment amortised at a constant rate of return, not an interest-rate position; installment trade receivables carry time charges at market-approximating rates (Note 2) - customer financing terms, not positions."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No FX contract or hedge of any kind. Item 1(d) (foreign/domestic operations and export sales) is marked Inapplicable; the 'currency' stem returns zero hits in the entire submission; the only foreign references are the Item 1(d) heading and bylaws boilerplate. Orkin serves Mexico and Puerto Rico and EX-21 lists Orkin S.A. de C.V. (Mexico, consolidated) - operating exposure only, no currency instrument disclosed.",
+    "location": "10-K Item 1(d); EX-13 Notes 1-8 (no FX disclosure); EX-21 subsidiary list",
+    "features": {
+     "read.coverage": "whole",
+     "fx.ccirs": "no cross-currency instrument named or described; no CCIRS question arises"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position or forward purchase book. The businesses are services (termite/pest control, plantscaping, lawn care, protective services); Item 1(c)(iii) states raw-materials sourcing presents no particular problem; Materials and Supplies ($15,829K) are physical operating inventory. Futures/forward stems zero hits.",
+    "location": "10-K Item 1(c)(iii); EX-13 Statements of Financial Position (Materials and Supplies)",
+    "features": {
+     "read.coverage": "whole",
+     "cp.npns": "no NPNS/normal-purchase election stated anywhere, and no forward book exists for one to attach to"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout (R-B15 not engaged). Note 6 contingencies are operating leases and ordinary-course service lawsuits only; no guarantee of third-party debt, no letter of credit, no credit derivative. The money-back and termite retreatment/damage-repair guarantees in Item 1 are warranties of the Company's own services; accrued insurance expenses are self-insurance reserves for the Company's own general liability/workers' compensation/vehicle risks (Note 1).",
+    "location": "EX-13 Note 6 Commitments and Contingencies; Note 1 (Insurance); 10-K Item 1(c)(x)",
+    "features": {
+     "read.coverage": "whole",
+     "cr.considered": "service guarantees and self-insurance accruals considered and not classed - own-performance/own-risk items, not entered credit positions"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No warrants issued or held, no convertibles, no bifurcated features, no liability-classified freestanding own-share instrument (warrant/convertib- stems zero hits). Schedule I holdings are fixed-income debt securities only (U.S. Government, agency mortgage debt obligations, corporate bonds/notes) - plain investments, not equity-linked positions. Pension plan assets include listed stocks (incl. Rollins shares) but those are plan assets, not registrant positions.",
+    "location": "Schedule I Marketable Securities; EX-13 Note 8 (pension plan assets); EX-13 Notes 1-8 (no equity-linked disclosure)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "1984 employee incentive stock option plan: 114,206 options outstanding at Dec 31, 1993, granted at fair market value on grant date (EX-13 Note 8) - issuer-side compensation, non-usage; treasury stock held at cost is a capital item, not a position"
+    }
+   }
+  }
+ }
+]
