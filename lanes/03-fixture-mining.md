@@ -57,7 +57,7 @@ Pointer-only: commission, operative rules, binding inputs, records of record, ow
 
 ## Owed items (checkable form — each names its discharging record)
 
-- **Smoke-test addendum**: discharged by an addendum section in `mining/bakeoff-pass2.md` recording the readiness re-fire's run identifier and results, with the run's JSON deposited under `mining/`.
+- **Smoke-test addendum**: DISCHARGED 2026-12-03 — addendum section in `mining/bakeoff-pass2.md` recording readiness re-fire `derivative-mining-pipeline-azure-20261203T140125Z` (azure-oasis-52, ran-green) and its results, JSON deposited as `mining/pipeline-smoke-azure.json` (commit b6ff8220).
 - **B-basis completion** (post-2001 INACTIVE bodies): discharged batch-wise under the batch feed (SPEC §7) — a pipeline or KMeans run record over each landed batch's post-2001 bodies, with the coverage statement in that batch's pass report superseding the pre-2001-only coverage note incrementally; no single consolidated re-fire is awaited.
 - **Batch residue fills** (batch feed, SPEC §7): each batch's residue issues as reader packets under the standing claim form; discharged per batch by this lane's deposits for the packets it takes, in open-head order — first stock: Batch 1's residue (the shards 4–7 tranche), on its roll-up account.
 - **Pre-2001 chain-head re-run**: discharged by a re-run record over the corrected pre-2001 store (store sha differing from `306e5868…`) and updated figures in `mining/pre2001-pass1.md`.
