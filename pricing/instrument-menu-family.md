@@ -199,3 +199,28 @@ clique in a usage frame is the construction's earning form.
 Adoption reads the strata, not the pooled price: a stratum
 that prices as boilerplate is excluded from the SynergyRule's
 firing condition rather than diluting it.
+
+## Body-side sizing — landed (2026-12-02)
+
+The sizing pass over the held stores (`pricing/menu_sizing_
+pass.py`; machine record `pricing/instrument-menu-sizing.
+json`) joined **681 held bodies** to gold by accession and
+detected the menu pattern body-side (≥2 distinct class nouns
++ a position term inside a 45-token window). Carrier rates
+among held gold rows:
+
+| class | ACTIVE held → carriers | INACTIVE held → carriers | carrier sizes |
+|---|---|---|---|
+| ir | 78 → 30 (38%) | 140 → 7 (5%) | 2–6 |
+| fx | 67 → 29 (43%) | 155 → 10 (6%) | 2–4 |
+| cp | 64 → 27 (42%) | 158 → 11 (7%) | 2–4 |
+| eq | 27 → 14 (52%) | 194 → 26 (13%) | 2–3 |
+| cr | 13 → 3 (23%) | 211 → 2 (1%) | 2 |
+
+The gold base for the comparison is real for ir/fx/cp (27–30
+ACTIVE carriers each on held bodies), scorable-thin for eq
+(14, with an INACTIVE carrier rate of 13% that the strata
+must explain) and specimen-thin for cr (3). The EFTS-side
+scoring over lane 02's hit sets runs over the full gold, not
+only the held bodies; the held-body numbers size the pattern
+and stand as the body-side cross-check.
