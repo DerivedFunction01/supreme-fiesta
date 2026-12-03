@@ -1,0 +1,67 @@
+[
+ {
+  "accession": "0000950133-94-000047",
+  "cik": "104889",
+  "coverage": "whole",
+  "fiscal_year": "1993",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 104889_1994 (primary 10-K plus EX-10.4 Supplemental Executive Retirement Plan, EX-11, EX-21, EX-23, EX-24 read in place; Part III Items 10-14 and the signature block excepted as known-empty; post-read stem sweep over the whole submission with every hit eyeballed). RE-KEY: the packet key year is 1994, but the filing is The Washington Post Company's Form 10-K for the fiscal year ended January 2, 1994, which the filing itself designates fiscal 1993 (Note A: 'The fiscal year 1993, which ended on January 2, 1994, included 52 weeks'; cover: 'For the fiscal year ended January 2, 1994'; conformed period of report 19940102; FYE 1231 on a 52-53 week year ending the Sunday nearest December 31). Deposit carries fiscal_year 1993 under the designation-year rule and the key year 1994 is named here as the gap. CIK NOTE: the accession's first segment (0000950133) is the filing agent's CIK; the submission header's FILER block names WASHINGTON POST CO with CENTRAL INDEX KEY 0000104889, matching the key CIK - the filing is the registrant's own 10-K and is deposited under cik 104889. Guard-clean face sustained on the body: complete 10-K with financial statements and Notes A-N in place, no EX-13 delegation, no missing carrier; coverage whole.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar or other rate contract appears anywhere (stem sweep: swap 0, notional 0, collar 0; the only 'interest rate' hit is the PBGC actuarial rate in EX-10.4). Total debt at the anchor is two fixed-rate note issues (Note F: 10.1 percent European Currency Unit notes due 1996 and 10.875 percent Eurodollar notes due 1995; long-term debt $51,768 thousand at January 2, 1994) - plain borrowing terms, not positions. No hedging policy passage and no rate instrument is named in the notes, MD&A or exhibits.",
+    "location": "Note F (Debt); whole submission read plus stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "ir.instruments": "none",
+     "ir.debt": "fixed_rate_notes_only"
+    }
+   },
+   "fx": {
+    "state": "EXITED_YE",
+    "dedesignated": false,
+    "evidence": "Forward foreign currency contracts were used and exited in-year. MD&A states twice that 1992 other expense 'included the recognition of unrealized losses on the company's forward foreign currency contracts' (1993-vs-1992 and 1992-vs-1991 Non-operating items discussions). 'Unrealized' marks an open forward book marked through income at the fiscal 1992 year-end (January 3, 1993), i.e. at the opening of the keyed year; the contracts related to the company's foreign operations, principally the U.K. cable systems (Item 1; Notes K and M), and the U.K. cable franchises were sold in September 1993. No forward contract, balance, notional, or 1993 gain/loss on forwards is disclosed anywhere in the FY1993 statements or notes, and no FX contract is outstanding at the January 2, 1994 anchor: a book present entering the year and gone by the anchor is EXITED_YE. No hedge-accounting designation or discontinuation language appears (the losses ran through other income as unrealized marks), so the dedesignated flag is false. NAMED CALL with counter-reading: both MD&A mentions attribute the losses solely to 1992, so if the book was in fact closed within 1992 after the loss recognition the closure would be pre-period (historical_only, INACTIVE); not taken, because 'unrealized' implies positions still open when marked at the FY1992 year-end and the hedged U.K. exposure was held until its September 1993 disposition. Separately considered and not classed: the 10.1 percent European Currency Unit notes ($50,000,000 face due 1996, carried $50,368 thousand at the anchor, Note F) are foreign-currency-denominated debt - a monetary liability, not an FX derivative contract - so they do not ground an fx position; the $1.4 million Eurodollar notes are U.S.-dollar instruments. No cross-currency swap exists, so no ccirs flags arise.",
+    "location": "MD&A, Non-operating items (both comparison sections); Note K (Acquisitions and Dispositions); Note F (Debt); Item 1 (U.K. cable operations)",
+    "features": {
+     "read.coverage": "whole",
+     "fx.forward": "exited_in_year",
+     "fx.ccirs": "none",
+     "fx.denominated_debt": "ecu_notes_50m_due_1996_considered_not_a_derivative_position",
+     "fx.named_call": "unrealized_1992_losses_mark_open_book_at_fy1993_opening; closure_in_1992_counter_reading_recorded"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position or forward purchase book appears anywhere (stem sweep: futures 0, NPNS 0, 'normal purchase' 0). Newsprint and magazine paper are bought under ordinary supply arrangements at prevailing market prices (Item 1, Production and Raw Materials: about 250,000 tons of newsprint in 1993 from a number of suppliers); no NPNS election is stated and no derivative book exists for one to attach to. The newsprint-mill interests (Bowater Mersey 49 percent, Bear Island limited partnership interests) are equity-method investments in affiliates (Note D) whose own positions, if any, are not disclosed and would scope out.",
+    "location": "Item 1 (Production and Raw Materials); Note D; whole submission read plus stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "cp.instruments": "none"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit-contingent payout or issued guarantee appears anywhere (stem sweep: 'credit default' 0, guarantee 0). Note L contingencies are ordinary-course civil lawsuits (libel and invasion of privacy) only; multi-employer pension contributions (Note H) are benefit funding, not credit positions. R-B15 is not engaged.",
+    "location": "Note L (Contingencies); whole submission read plus stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "cr.instruments": "none"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer side only (eq.issuer, no position): employee stock options under the Stock Option Plan (155,000 shares subject to options outstanding at January 2, 1994, Note G) and restricted stock awards under the Long-Term Incentive Compensation Plan (27,955 awards outstanding) are compensatory issuer instruments; Class A to Class B share conversions are issuer capital-structure mechanics. No warrants or convertibles exist anywhere (stem sweep: warrant 0, convertib- 0) and preferred stock is authorized but none issued, so no liability-classified freestanding own-share instrument arises. No held warrants or options on another firm's stock: the investments in affiliates (Cowles Media 28 percent, International Herald Tribune 50 percent, Bowater Mersey 49 percent, Bear Island Paper/Timberlands limited partnership interests, Note D; EX-21) are straight equity interests with no option or warrant features disclosed, and the right to convert the company's majority limited-partnership interest in American PCS, L.P. into a general-partner interest is a governance right over its own controlled partnership, not a freestanding held option.",
+    "location": "Note G (Capital Stock, Stock Options and Stock Awards); Note D (Investments in Affiliates); EX-21",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "stock_option_plan_and_ltip_awards",
+     "eq.held_warrants": "none"
+    }
+   }
+  }
+ }
+]
