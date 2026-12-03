@@ -1,0 +1,45 @@
+[
+ {
+  "accession": "0001021408-03-005105",
+  "cik": "891504",
+  "fiscal_year": "2002",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 891504_2002 (primary.bin: d10k.htm, NaPro BioTherapeutics, Inc. Form 10-K for the fiscal year ended December 31, 2002, accession 0001021408-03-005105, document cover verified first), claimed by lane 13 for lane 07 before the read. Guard-block disposition: the packet guard's block ('shell primary (declared undeclared): no Part II headings and no financial-statements surface in the body') is a heading-format false positive on the body as read \u2014 Part II (Items 5, 6, 7, 7A, 8, 9) is present entire in the body and the audited consolidated financial statements stand in the body itself (Index to Consolidated Financial Statements at F-1; Report of Independent Auditors, Ernst & Young LLP, F-2; Consolidated Balance Sheets F-3; Notes to Consolidated Financial Statements from F-9), so coverage 'whole' stands on the document as read and no Exhibit 13 look is owed; the only incorporation by reference is Part III to the 2003 proxy statement, the known-empty class. Form note: the PACKET.md face carries a completion-read / 'supersede: true' instruction conflicting with the commissioning brief; the brief governs \u2014 ordinary first read, no supersede field \u2014 and the discrepancy is recorded here.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar or any rate contract appears anywhere (stem sweep: swap 0, hedg- 0, notional 0, cap 0, floor 0, collar 0). The filing's only indebtedness is plain debt on its own terms \u2014 $20.0 million of secured debt from Abbott at a primary interest rate of 6.5% (notes payable $20,030 thousand total at December 31, 2002) \u2014 a term of the issued borrowing, not a contract. Item 7A's market-risk disclosure states no interest-rate derivative position, and no AOCI or hedge residue exists. No CCIRS exists, so no R-B1 double-grounding arises.",
+    "location": "Whole document read plus stem sweep; nearest text the notes-payable note (Abbott secured debt) in the Notes to Consolidated Financial Statements and Item 7A 'Quantitative and Qualitative Disclosures about Market Risk'"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, currency swap, cross-currency swap or FX forward appears anywhere (sweep: 'currenc/foreign exchange' 7 hits, every one exposure prose). Item 7A states the exposure without any contract: Mayne Pharma's sales are made in the currencies of the countries where it sells paclitaxel, so NaPro's realized price is affected by fluctuations of those currencies against the U.S. dollar, and 'in the past, currency fluctuations were a significant factor in reductions in the price we charged Mayne Pharma' \u2014 exposure and a pricing-adjustment reserve only, no hedge stated or entered. All 'forward' hits are forward-looking-statement and net-operating-loss-carryforward senses. No CCIRS, so no R-B1 question.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures about Market Risk' (Mayne Pharma currency exposure passage); whole document read plus stem sweep"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: 'commodit' 0 hits, futures 0 hits, no NPNS or normal-purchase text anywhere, and no commodity contract, future or position of any form is stated. The registrant is a paclitaxel/biotherapeutics firm; its purchase and supply arrangements (Abbott, Mayne Pharma, Tzamal) are product supply agreements with no commodity-derivative leg.",
+    "location": "Whole document read plus stem sweep (commodit 0, futures 0, NPNS 0)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: 'credit default' 0 hits and no CDS, credit-linked, total-return or other credit-contingent payout instrument appears anywhere. All credit content is counterparty/receivables and allowance prose and the firm's own borrowings; no instrument whose payout is contingent on a third party's credit exists in the document set, so no R-B15 question arises.",
+    "location": "Whole document read plus stem sweep ('credit default' 0 hits)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for eq contracts on a whole read: no equity swap, equity forward, ASR, purchased option over another firm's shares, or held warrant appears anywhere. Every equity-linked instrument in the filing is one the firm issues, recorded in the eq.issuer payload: (i) issued warrants outstanding at December 31, 2002 of 111,000 (exercise $1.88\u2013$8.75, expiring 2003; Note 7 warrant table), including the three-year placement-agent warrant for 100,000 shares at $8.75 valued at $592,000 with that portion of proceeds credited to Additional Paid-in Capital \u2014 equity-classified on the filing's own accounting, with no liability classification and no derivative-liability carrying stated, so the R-B2 v2/v3 split does not ground the row; (ii) the February 2002 issuance of $8.0 million principal of five-year 4% debentures convertible into common stock at $15 per share to TL Ventures V, L.P. and an affiliate (due 2007; carried at $5,151 thousand net as 'Convertible debentures - related party' at the anchor), whose conversion feature the filing records as a $3.1 million discount amortized over the term \u2014 an equity-side beneficial conversion feature, never bifurcated or carried as a derivative liability (sweep: embedded 0, bifurcat 0); (iii) the Preferred Stock Purchase Rights under the Amended and Restated Rights Agreement dated September 25, 2001 (stockholder rights plan). Employee and director stock options and the ESOP are compensation, not issuer financing instruments, and are not recorded as positions.",
+    "location": "Note 7 'Common Stock Warrants and Options' (warrant activity table); Item 5 / MD&A and the debt note on the February 2002 convertible debentures; Consolidated Balance Sheets ('Convertible debentures - related party'); whole document read plus stem sweep",
+    "features": {
+     "eq.issuer": "Issued warrants outstanding at December 31, 2002: 111,000 warrants, exercise prices $1.88-$8.75, expiring 2003 (Note 7), including a three-year placement-agent warrant for 100,000 shares at $8.75 per share valued at $592,000 and credited to additional paid-in capital (equity-classified; no liability classification stated). Conversion feature: $8.0 million principal of 4% convertible debentures due 2007 issued February 2002 to TL Ventures V, L.P. and an affiliated fund, convertible at $15 per share (automatic conversion on stated average-price thresholds; holder conversion at the 20-day average price if the firm cannot repay at maturity), conversion feature recorded as a $3.1 million discount in equity and amortized over the term, carried net at $5,151 thousand at December 31, 2002 \u2014 unbifurcated, equity-classified. Also: Preferred Stock Purchase Rights under the Amended and Restated Rights Agreement dated September 25, 2001 (rights plan, exercisable only on a 20% acquisition trigger)."
+    }
+   }
+  }
+ }
+]
