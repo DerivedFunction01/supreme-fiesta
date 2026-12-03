@@ -1,0 +1,45 @@
+[
+  {
+    "accession": "0000826253-03-000018",
+    "cik": "826253",
+    "fiscal_year": "2003",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "seen-pass1 packet 826253_2002 (primary.bin: Aura Systems, Inc. Form 10-K, document aura10-k2003.txt, accession 0000826253-03-000018, cover verified first), claimed for lane 07 before the read. FISCAL-YEAR RE-KEY ON THE FACE: the packet key is 826253_2002 but the staged filing is the 10-K for the fiscal year ended February 28, 2003, which the filer designates 'fiscal 2003' throughout (cover: 'For the fiscal year ended February 28, 2003'; Item 5 quarterly table headed Fiscal 2003 for the quarters ended May 31, 2002 - February 28, 2003; MD&A 'The Company's fiscal 2003 net loss was $16.1 million'); the deposit therefore carries fiscal_year 2003 and the anchor is February 28, 2003 - a +1 against the queue key, for the register seat to re-key as the Heinz FY1997/FY1998 form provides. Form note: the PACKET.md face carries a completion-read / 'supersede: true' instruction conflicting with the commissioning brief; the brief governs - ordinary first read, no supersede field - and the discrepancy is recorded here. Guard over the staged set was clean (blocks=[] alarms=[]), concordant with the read: the single staged primary is the complete 10-K with financial statements and notes in the body (no Exhibit 13 delegation; Part III Items 11-13 deferred to a 10-K amendment are the known-empty class).",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express non-use at the anchor plus looked-and-absent on a whole read: Item 7A states 'At February 28, 2003, the Company did not have any derivative instruments which created exposure to market risk for interest rates, foreign currency rates, commodity prices or other market price risks. The Company's long term notes receivable and long term debt obligations all bear interest at fixed rates and, therefore, have no exposure to interest rate fluctuations.' Sweep: swap 0 hits, floor 0, collar 0, notional 0 in the entire filing. Every obligation in Note 9 is fixed-rate (litigation payable 8%, equipment note 8.45%, building trust deed 7.625%, restructured trade debt 8%, convertible notes 8% and 5%, related-party note 12.3%); no interest rate swap, cap, floor or other rate contract is stated in-year or at the anchor. No designation or dedesignation language exists anywhere - flag false.",
+        "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; Note 9 'Notes Payable and Convertible Notes Payable'"
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read, covered by the same Item 7A express statement (no derivative instruments creating exposure to foreign currency rates at February 28, 2003). Sweep: 'currenc' 2 hits only - the Item 7A sentence itself and the SFAS 130 comprehensive-income definition in Note 3 (foreign currency translation adjustments named as a definition example; the Company states it had no comprehensive income items in any period presented). No FX forward, currency swap or cross-currency swap anywhere (swap 0 hits), so no R-B1 question arises. Note 16's geographic revenue split (Canada $27k, Europe $21k, Asia $59k of $1,104k in fiscal 2003) is sales exposure only, with no contract stated.",
+        "location": "Item 7A; Note 3 'Comprehensive Income'; Note 16 'Segment Information'"
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: 'commodit' sweep 1 hit in the entire filing - the Item 7A express statement that the Company had no derivative instruments creating exposure to commodity prices at February 28, 2003. No commodity contract, futures position or NPNS/normal-purchase text anywhere; the filer is a mobile power generator manufacturer whose only market-risk sentence is the Item 7A non-use statement.",
+        "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; whole document read plus stem sweep (commodit 1 hit, the 7A sentence)"
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: 'credit default' sweep 0 hits; no credit default swap, credit-linked note or other credit-contingent payout instrument anywhere in the filing (R-B15 not engaged). All credit text is counterparty/collection content - the allowance for doubtful accounts (Schedule II), the FDIC deposit-insurance note in Note 3, and creditor litigation and debt-restructuring prose - none of it a credit derivative position of the filer.",
+        "location": "Whole document read plus stem sweep (credit default 0 hits); nearest text Note 3 'Cash and Cash Equivalents' / 'Accounts Receivable' and Schedule II"
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity contract entered by the firm: no equity swap, own-share forward/ASR, purchased option or held warrant anywhere in the read. Issuer-side content is recorded under eq.issuer and does not ground the row: (i) warrants outstanding to purchase 48,956,727 shares at February 28, 2003 (average exercise $0.20; 33,956,727 at February 28, 2002), including 15,000,000 issued December 1, 2002 to the Aura Realty Purchasers (exercise $0.15/$0.20/$0.25 by period, expiring November 30, 2007) whose $659,321 Black-Scholes value was credited to additional paid-in capital in the statement of stockholders' equity - equity-classified on the filing's own presentation, with no warrant or derivative liability carried on the balance sheet, so the R-B2 v2/v3 liability split does not ground eq; (ii) convertible notes payable of $3,762,317 at the anchor (Note 9(e) $1,750,000 at 8% and Note 9(h) $2,012,320 at 5%) whose beneficial conversion features were recorded in equity ($1,484,837 APIC credit; $316,619 and $1,168,218 of interest expense) and were NOT bifurcated or carried as derivative liabilities - embedded features in own-issued instruments stay under eq.issuer per R-B7's carve-out; (iii) employee/director stock options (39,810,401 outstanding) are compensation only. Considered and not grounding: the Deutsche Financial Services settlement (Note 11) gives Aura a right to repurchase its own unsold settlement shares from DFS at $0.80 (year 1) / $1.00 (year 2) from March 12, 2001 - a purchased own-share call form arising inside a litigation settlement, not carried or classified as a derivative asset anywhere in the filing; under the R-B2 v4 purchased-side line it sits in the issuer complex, recorded here for the register seat to overrule. Long-term investments (Note 8: Aquajet ~4.2%, Algo Technology ~2.9%, Telemac <1%) are plain common-stock holdings at cost - no held warrant or option over another firm's shares. No dedesignation event is stated - flag false.",
+        "location": "Note 12 'Stockholders' Equity - Warrants'; Note 9(e)/(h); Note 4 'Sale of Aura Realty'; Note 11 'Commitments and Contingencies - Settlements' (DFS repurchase right); Consolidated Balance Sheet (convertible notes payable $3,762,317; no derivative liability line)",
+        "features": {
+          "eq.issuer": "found - issued warrants outstanding at Feb 28, 2003: 48,956,727 shares at avg $0.20 (incl. 15,000,000 Aura Realty Purchaser warrants, $659,321 Black-Scholes value credited to APIC, equity-classified, no liability carried); conversion features of the $3,762,317 convertible notes payable (8% and 5% series) recorded as beneficial conversion features in APIC ($1,484,837), not bifurcated; Series A Convertible Redeemable Preferred designated/issued only after the anchor (Mar 25/31, 2003, Note 18 subsequent events). Considered form: DFS settlement repurchase right over own shares ($0.80/$1.00, two years from Mar 12, 2001), unrecorded as a derivative - issuer complex under R-B2 v4."
+        }
+      }
+    }
+  }
+]
