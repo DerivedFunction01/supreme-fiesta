@@ -1,0 +1,61 @@
+[
+ {
+  "accession": "0001357615-17-000035",
+  "cik": "1357615",
+  "fiscal_year": "2016",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion tranche t10 first read on the staged primary (store/captures/expansion-t1/caps/1357615_2016/), claimed for lane 07. Guard-clean packet. Read whole (Part III Items 10-14 and signatures excluded as known-empty; Part III incorporates the 2017 proxy statement) plus post-read stem sweep with every hit eyeballed. No Exhibit 13 is designated or delegated to; Item 15 lists the consolidated financial statements as filed in Item 8 of the primary itself.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: the registrant holds no interest rate derivative. Item 7A states expressly: 'We had no derivative financial instruments to manage interest rate risk related to outstanding borrowings' \u2014 the $650 million of variable-rate Credit Agreement borrowings outstanding at December 31, 2016 (weighted average rate 2.00% for 2016) are unhedged, with only a 50bp sensitivity disclosed. NAMED CALL: Note 21's Interest rate risk paragraph discloses that 'certain of our unconsolidated subsidiaries and joint ventures' manage their own variable rate borrowings with interest rate swaps (unrealized net losses immaterial at December 31, 2016, 2015 and 2014) \u2014 those swaps are positions of unconsolidated investees, not of the registrant, and are scoped out under the registrant-scope rule (R-B13 form); they do not ground the row. No swap/cap/collar/floor contract is entered by KBR itself anywhere in the filing (the sole swap- and notional hits are this Note 21 paragraph and the Note 21 FX notionals). No CCIRS \u2014 no R-B1 question.",
+    "location": "Item 7A Quantitative and Qualitative Discussion about Market Risk; Note 21 Financial Instruments and Risk Management (Interest rate risk)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.jv_swaps": "Interest rate swaps held by unconsolidated subsidiaries and joint ventures over their own variable rate borrowings (unrealized net losses immaterial at Dec 31, 2016) \u2014 investee positions scoped out; registrant holds none."
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 21: as of December 31, 2016 the gross notional value of foreign currency exchange forwards and option contracts used to hedge balance sheet exposures was $81 million (all durations 12 days or less), and the company also had approximately $14 million gross notional of cash flow hedges (durations 31 months or less) \u2014 both books outstanding at the anchor. Item 7A and Note 1 policy: balance sheet hedges (FX forwards and options over non-functional currency assets/liabilities) are marked to market through earnings; forecasted-transaction hedges are generally designated as ASC 815 cash flow hedges carried at fair value with the effective portion in AOCL. Fair value of the balance sheet and cash flow hedges was immaterial at December 31, 2016 and 2015 (Level 2, in other current assets / other current liabilities). 2016 activity corroborates live use: balance sheet hedges fair value change $(7) million offset by +$27 million remeasurement; net settlement of derivative contracts $(9) million in 2016 operating cash flows; AOCL 'changes in fair value of derivatives' component $(3) million at December 31, 2016. No dedesignation or discontinuation stated anywhere (dedesignat- zero hits).",
+    "location": "Note 21 Financial Instruments and Risk Management (Foreign currency risk); Item 7A; Note 1 Derivative Instruments policy; Consolidated Statements of Comprehensive Income; Note 17 AOCL components",
+    "features": {
+     "read.coverage": "whole",
+     "fx.balance_sheet_hedges": "FX forwards and currency options over non-functional currency balance sheet exposures, $81M gross notional at Dec 31, 2016, durations 12 days or less, marked to market through earnings (not designated).",
+     "fx.cash_flow_hedges": "FX forwards and options over forecasted foreign currency sales and purchase transactions, ~$14M gross notional at Dec 31, 2016, durations 31 months or less, generally designated as ASC 815 cash flow hedges."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: no commodity contract of any form. Every commodit- hit is market-exposure prose (customers' capital spending driven by crude oil and natural gas prices; licensed technologies for producing commodity chemicals) \u2014 no forwards, futures, swaps or options over any commodity, and no purchase book that could carry an NPNS election (NPNS / 'normal purchase' zero hits; R-B9 not engaged).",
+    "location": "Item 1 Business; Item 1A Risk Factors; Item 7 MD&A Business Environment",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: no credit-contingent payout instrument ('credit default' zero hits; no CDS, no credit derivative named anywhere; R-B15 not engaged). Credit content is Note 1's concentration-of-credit-risk policy (cash and equivalents and trade receivables), and Note 13's letters of credit, surety bonds and guarantees \u2014 $450 million of letters of credit utilized at December 31, 2016 ($85 million under the Credit Agreement, $365 million under uncommitted bank lines; $168 million supporting joint venture contract obligations) plus surety bonds, all credit support for the filer's own contractual performance, advanced payments and funding commitments, not entered credit derivatives. The KBR, Inc. guarantee of up to GBP 95 million supports its own UK subsidiary's pension funding obligation \u2014 own-group support.",
+    "location": "Note 1 Concentration of Credit Risk; Note 13 Debt and Other Credit Facilities (Letters of credit, surety bonds and guarantees); Item 7 contractual obligations (pension guarantee)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: no warrants issued or held (all warrant- hits are the 'warranties' word sense for engineering and construction work), no convertible debt or convertible preferred (convertib- zero hits; balance sheet preferred stock 50,000,000 shares authorized, 0 issued and outstanding), no held warrants or options on another firm's stock, and no liability-classified freestanding own-share instrument at the anchor. The only own-share instruments are compensation awards under the KBR Stock and Incentive Plan (employee stock options, stock appreciation rights, restricted stock/RSUs) and ESPP share issuances \u2014 issuer-side compensation, recorded under eq.issuer. Pension plan assets include hedge fund holdings (Note 12) \u2014 plan assets, not registrant positions.",
+    "location": "Note 19 Share-based Compensation and Incentive Plans; Note 17 Shareholders' Equity; Consolidated Balance Sheets (preferred stock authorized, none issued)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "No issued warrants or convertibles outstanding. Issuer side is compensation only: KBR Stock and Incentive Plan grants (stock options, SARs, restricted stock/RSUs; ~6.8 million shares available for future grants at Dec 31, 2016; no stock options granted in 2016) and ESPP share issuances. Preferred stock 50,000,000 shares authorized, 0 issued and outstanding at December 31, 2016."
+    }
+   }
+  }
+ }
+]
