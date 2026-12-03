@@ -4,41 +4,53 @@
  "classes": {
   "ir": {
    "dedesignated": false,
-   "evidence": "No interest-rate contract anywhere in the whole read. The company was dormant under a Chapter 7 trustee from February 5, 1991 until it emerged on September 29, 1998 with no assets and no liabilities, and conducted no operations in FY1998; the December 31, 1998 balance sheet carries every borrowing line at zero (notes payable - banks, secured notes payable, other loans payable all $-0-), and the only 1998 liability is $7,912 of accrued liabilities. The pre-1991 bank and secured notes visible in the 1990 comparative column were extinguished in the bankruptcy, pre-year. No in-year use, so INACTIVE not EXITED_YE (R-B5). Stem sweep: swap, notional, collar, floor stems all zero hits.",
-   "location": "Consolidated Balance Sheets F-2/F-3; Item 7 MD&A (Liquidity and Capital Resources)",
-   "state": "INACTIVE"
+   "evidence": "No interest-rate contract anywhere in the document set. The Company was inactive under a Chapter 7 trustee from February 5, 1991 until it emerged September 29, 1998 and conducted no business in FY1998; the December 31, 1998 balance sheet carries no debt at all (total assets $0; only $7,912 of accrued liabilities). Stem sweep: swap / hedg- / notional / 'interest rate' all zero hits. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7 MD&A (Liquidity and Capital Resources); Consolidated Balance Sheets F-2/F-3; Notes 2-3",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "looked-and-absent over the whole read: no swap, cap, collar or rate contract named; no borrowing outstanding at the anchor"
+   }
   },
   "fx": {
    "dedesignated": false,
-   "evidence": "No foreign-exchange contract, forward, or cross-currency swap anywhere in the whole read (R-B1 not engaged; no CCIRS). The only foreign surface is historical and operational: the April 1988 contract with the Totalizator Agency Board of Victoria, Australia to supply cashless wagering systems, which ceased with operations in February 1991 and yields no revenue; the planned Monte Carlo broadcast origination is forward-looking plan language (R-B8). No FX position in-year or at the December 31, 1998 anchor.",
-   "location": "Item 1 Business (TAB contract); Note 2 to the Consolidated Financial Statements",
-   "state": "INACTIVE"
+   "evidence": "No foreign-currency contract, forward or CCIRS anywhere (R-B1 not engaged). The sole currency mention is product description: the planned Roulabette terminal manages wagers 'or the equivalent in most any currency' \u2014 a terminal feature, not a position. No foreign operations or FX exposure stated.",
+   "location": "Item 1 Business; Note 2 (Business of the Company)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "looked-and-absent over the whole read: no FX contract or cross-currency swap named; one 'currency' hit, in the Roulabette terminal description"
+   }
   },
   "cp": {
    "dedesignated": false,
-   "evidence": "No commodity contract, futures position, or NPNS-elected physical contract anywhere in the whole read. The registrant is a dormant casino wagering-systems developer with no operations, no inventory and no assets at the anchor; no filer stance as a party to any commodity instrument (R-B11) and no NPNS election stated (R-B9 not engaged). Stem sweep: no commodity or futures hits of any kind.",
-   "location": "Whole read; Consolidated Balance Sheets F-2/F-3 (all asset lines $-0- at December 31, 1998)",
-   "state": "INACTIVE"
+   "evidence": "No commodity contract, futures position or NPNS election anywhere; the registrant is a casino wagering-systems developer with no commodity surface. Stem sweep: futures / commodit- stems zero hits; no filer stance as a party to any commodity instrument (R-B11 looked-and-absent).",
+   "location": "Whole read, Item 1 Business",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "looked-and-absent over the whole read: no commodity contract, futures stance or NPNS election"
+   }
   },
   "cr": {
    "dedesignated": false,
-   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged). The filing's credit surface is the bankruptcy itself: the Chapter 7 trustee paid one hundred percent of all approved creditors' claims in cash in September 1998, and the company emerged with no liabilities; no guarantee, letter of credit, or written credit protection is stated as outstanding at the December 31, 1998 anchor. Stem sweep: 'credit default' zero hits; 'credit' mass is the historical creditor-claims narrative.",
-   "location": "Item 1 Recent Events; Note 3 to the Consolidated Financial Statements (History of the Company)",
-   "state": "INACTIVE"
+   "evidence": "No credit derivative or credit-contingent payout (R-B15 not engaged); guarantee stem zero hits. The 'credit' mass is wagering credit accounts and credit meters in the product description, the chemically-encoded card technology's credit-card comparison, and creditors' claims in the bankruptcy narrative \u2014 exposure and business senses, not a written credit position.",
+   "location": "Whole read, Items 1 and 3; Note 3 (History of the Company)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "looked-and-absent over the whole read: no CDS, credit-contingent payout or written credit protection"
+   }
   },
   "eq": {
    "dedesignated": false,
-   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the whole read, and no freestanding liability-classified own-share instrument (no derivative or warrant liability on either balance sheet; total assets are zero). The own-share surface is issuer-side only and is carried on the eq.issuer payload: a planned but unissued convertible preferred placement, and stock option plans proposed for shareholder ratification but not adopted or granted. Stem sweep: warrant stem zero hits.",
-   "location": "Item 4 (Submission of Matters to a Vote of Shareholders); Item 5 (Description of the Company's Securities); Item 7 MD&A (funding plan)",
+   "evidence": "No equity swap, forward, purchased option or held warrant, and no freestanding liability-classified own-share instrument (no derivative or warrant liability on either balance sheet). Issuer specimens are carried on the eq.issuer payload: the planned private placement of Senior Cumulative Convertible Preferred Shares is a proposed financing not issued at the anchor (R-B8 plan language); the stock option / stock award plan and directors' option plan are proposals to be put to a shareholder vote at the next annual meeting, not adopted, with no options outstanding; the 1985 private placement of restricted shares and convertible debentures is a pre-year issuer instrument of the Chapter 11 reorganization era; and Note (d) records an obligation to issue 46,600 common shares to former Video Wagering shareholders contingent on Video earnings (Video not in operation since October 1988).",
+   "location": "Item 4 (proposed preferred authorization and option plans); Item 7 MD&A and Note 3 (planned convertible preferred placement; 1985 convertible debentures); Note (d) Commitments and Contingencies (46,600 contingent shares)",
    "state": "INACTIVE",
    "features": {
-    "eq.issuer": "Planned private placement of Senior Cumulative Convertible Preferred Shares to raise approximately $4,000,000 of new working capital (Item 7 MD&A; Notes, History of the Company) \u2014 a stated financing plan only: no preferred shares were issued or outstanding at December 31, 1998, the authorized capital is common stock only (100,000,000 shares, $.01 par; 60,477,352 issued and outstanding), and Item 4 seeks shareholder authority for the Board to create up to 1,000,000 preferred shares with conversion, redemption and liquidation rights to be fixed on issuance \u2014 unissued issuer-side plan language under R-B2/R-B8, never an eq position. Also issuer-side: the proposed stock option and stock award plan and the proposed Directors Stock Option Plan, both to be put to a vote at the next annual meeting (Item 4), neither adopted nor the source of any grant at the anchor; and the historical convertible debentures of the mid-1980s post-confirmation private placement (Notes), long settled pre-year."
+    "eq.issuer": "issuer-side specimens only: proposed Senior Cumulative Convertible Preferred private placement (unissued at the anchor); proposed employee and directors' stock option plans (unadopted, none outstanding); 1985 convertible debentures of the reorganization-era private placement; contingent obligation to issue 46,600 shares to former Video shareholders"
    }
   }
  },
  "coverage": "whole",
  "fiscal_year": 1998,
  "reader": "lane14",
- "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000055234-99-000007, sha256 7270165a); cover/designation check first: Form 10-K cover designates Kenilworth Systems Corporation, 'For the fiscal year ended DECEMBER 31, 1998' (SEC header conformed period of report 19981231, fiscal year end 1231) \u2014 designation matches the key year; financial statements stand in the primary itself (Part IV Item 14, F-1 to F-18) \u2014 no exhibit delegation, no shell; read whole from the staged packet under the pre-2001 form",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000055234-99-000007, sha256 7270165a); cover/designation check first: Form 10-K cover designates Kenilworth Systems Corporation 'For the fiscal year ended DECEMBER 31, 1998' \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form",
  "supersede": true
 }
