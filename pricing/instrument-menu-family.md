@@ -337,3 +337,54 @@ must explain) and specimen-thin for cr (3). The EFTS-side
 scoring over lane 02's hit sets runs over the full gold, not
 only the held bodies; the held-body numbers size the pattern
 and stand as the body-side cross-check.
+
+## The chain form — priced beside the clique (owner's mapping, 2026-12-02)
+
+The owner's mapping, verified first-hand in the source and
+relayed by the coordinator: **GLUE is our NEAR chain.** In
+acct-cik, `derivative_lib.py`'s GLUE_MAP holds the class
+modifiers — "interest rate", "foreign currency", the commodity
+names, "equity", "credit/default" — and `classify_users.py`'s
+chained-instrument logic reconstructs chained instruments:
+strip conjunctions/commas, strip other categories' glue, and
+the strict instrument matches the residue ("interest rate and
+foreign currency swaps" → the IR strict form matches after FX
+glue removal). The modifier **distributes** over the conjoined
+nouns. `find_hedging_context`'s DOUBLE_BASE_REGEX ("swaps,
+locks", "cap and floor") adds that two conjoined bases in one
+sentence is itself a context signal.
+
+The EFTS translation, in the owner's form: **one
+specific-enough phrase + a chain that connects, at document
+level**, priced beside the clique on the same specimens.
+Anchor = one strict specific phrase per class (double-quoted,
+standalone/AND leg — never inside NEAR, per the settled rule).
+Links = the remaining terms — conjoined instrument nouns plus
+the class-glue modifiers — each connected to the chain by a
+narrow NEAR pair or document-level co-presence, intersected
+over hit sets. Topology is a **path, not a complete graph**:
+n−1 links against the clique's n(n−1)/2. The chain is the
+cheaper form, and the comparison question is where the
+clique's extra pairs earn anything the path doesn't. The
+chain's target construction is exactly the tagger's:
+shared-modifier distribution over conjoined nouns ("interest
+rate swaps, caps and floors" — the phrase anchors IR, the
+chain connects caps/floors under the same distributed
+modifier).
+
+Register: `pricing/tuning-menu-chain.json` — **5 anchor
+leaves, 250 cells**. The links are not re-authored: the path
+edges are a named subset of the fired clique pairs and the
+position pairs are the clique register's own, both reused by
+leaf id in the register's note, so the chain's marginal fire
+is the anchors alone and its hit sets intersect lane 02's
+clique returns. Chain hit, per class: anchor fires ∧ a path
+component of ≥2 class nouns ∧ a position pair on a component
+noun; sub-cliques by component size 2 / 3 / 4+; strata (a)
+and (b) read exactly as the clique's. Adoption per class
+against the clique and the wide-window incumbent as before;
+a class whose chain matches its clique keeps the cheaper
+form, the delta recorded as a price. The DOUBLE_BASE signal
+joins the scoring as a body-side context feature on held
+bodies — two conjoined bases in one sentence — and carries
+no leaf.
