@@ -1,5 +1,5 @@
 {
- "note": "Tuning pass family 4 \u2014 gen NEAR(8) family stepped: all 23 leaves to 15, the 17 significance forms also to 20 (40 leaf-counts; the 6 nd leaves take width 20 from step 0's re-expressions). CENSUS CORRECTION to the price: the family stands at 23 leaves (17 significance forms + 6 nd near8 forms), not 21 \u2014 the price's 21 undercounted the significance forms by 2. NEAR(30) excluded by name in the price. Priced in pricing/near-tuning-pass-price.md family 4.",
+ "note": "Tuning pass family 4 \u2014 gen NEAR(8) family stepped: all 23 leaves to 15, the 17 significance forms also to 20 (40 leaf-counts; the 6 nd leaves take width 20 from step 0's re-expressions). CENSUS CORRECTION to the price: the family stands at 23 leaves (17 significance forms + 6 nd near8 forms), not 21 \u2014 the price's 21 undercounted the significance forms by 2. NEAR(30) excluded by name in the price. Priced in pricing/near-tuning-pass-price.md family 4. CURE 2026-12-02: the 6 nd @15 steps were authored in the defective quoted-operand NEAR form and are re-expressed in the step-0 flat form; no quoted operand stands inside NEAR in this register.",
  "leaves": [
   {
    "id": "gen.sig_recognized_earnings_w15",
@@ -158,55 +158,55 @@
    "id": "gen.nd_deriv_act_near8_notional_w15",
    "class": "gen",
    "kind": "near",
-   "query": "\"derivative activities\" NEAR(15) notional",
+   "query": "\"derivative activities\" AND activities NEAR(15) notional",
    "source": "tuning-pass-family4-lane14",
    "role": "evidence",
-   "from": "tuning companion of gen.nd_deriv_act_near8_notional (width step ->15, priced in pricing/near-tuning-pass-price.md family 4)"
+   "from": "tuning companion of gen.nd_deriv_act_near8_notional (width step ->15, priced in pricing/near-tuning-pass-price.md family 4) CURED 2026-12-02: quoted-operand NEAR form replaced by the step-0 flat form at w15 (phrase-operand NEAR returns exactly 0 on the EFTS API route \u2014 settled mechanism, owner-ordered run at the coordinator seat)."
   },
   {
    "id": "gen.nd_deriv_act_near8_fv_w15",
    "class": "gen",
    "kind": "near",
-   "query": "\"derivative activities\" NEAR(15) \"fair value\"",
+   "query": "\"derivative activities\" AND \"fair value\" AND activities NEAR(15) value",
    "source": "tuning-pass-family4-lane14",
    "role": "evidence",
-   "from": "tuning companion of gen.nd_deriv_act_near8_fv (width step ->15, priced in pricing/near-tuning-pass-price.md family 4)"
+   "from": "tuning companion of gen.nd_deriv_act_near8_fv (width step ->15, priced in pricing/near-tuning-pass-price.md family 4) CURED 2026-12-02: quoted-operand NEAR form replaced by the step-0 flat form at w15 (phrase-operand NEAR returns exactly 0 on the EFTS API route \u2014 settled mechanism, owner-ordered run at the coordinator seat)."
   },
   {
    "id": "gen.nd_futures_act_near8_notional_w15",
    "class": "gen",
    "kind": "near",
-   "query": "\"futures activities\" NEAR(15) notional",
+   "query": "\"futures activities\" AND activities NEAR(15) notional",
    "source": "tuning-pass-family4-lane14",
    "role": "evidence",
-   "from": "tuning companion of gen.nd_futures_act_near8_notional (width step ->15, priced in pricing/near-tuning-pass-price.md family 4)"
+   "from": "tuning companion of gen.nd_futures_act_near8_notional (width step ->15, priced in pricing/near-tuning-pass-price.md family 4) CURED 2026-12-02: quoted-operand NEAR form replaced by the step-0 flat form at w15 (phrase-operand NEAR returns exactly 0 on the EFTS API route \u2014 settled mechanism, owner-ordered run at the coordinator seat)."
   },
   {
    "id": "gen.nd_futures_act_near8_fv_w15",
    "class": "gen",
    "kind": "near",
-   "query": "\"futures activities\" NEAR(15) \"fair value\"",
+   "query": "\"futures activities\" AND \"fair value\" AND activities NEAR(15) value",
    "source": "tuning-pass-family4-lane14",
    "role": "evidence",
-   "from": "tuning companion of gen.nd_futures_act_near8_fv (width step ->15, priced in pricing/near-tuning-pass-price.md family 4)"
+   "from": "tuning companion of gen.nd_futures_act_near8_fv (width step ->15, priced in pricing/near-tuning-pass-price.md family 4) CURED 2026-12-02: quoted-operand NEAR form replaced by the step-0 flat form at w15 (phrase-operand NEAR returns exactly 0 on the EFTS API route \u2014 settled mechanism, owner-ordered run at the coordinator seat)."
   },
   {
    "id": "gen.nd_swap_act_near8_notional_w15",
    "class": "gen",
    "kind": "near",
-   "query": "\"swap activities\" NEAR(15) notional",
+   "query": "\"swap activities\" AND activities NEAR(15) notional",
    "source": "tuning-pass-family4-lane14",
    "role": "evidence",
-   "from": "tuning companion of gen.nd_swap_act_near8_notional (width step ->15, priced in pricing/near-tuning-pass-price.md family 4)"
+   "from": "tuning companion of gen.nd_swap_act_near8_notional (width step ->15, priced in pricing/near-tuning-pass-price.md family 4) CURED 2026-12-02: quoted-operand NEAR form replaced by the step-0 flat form at w15 (phrase-operand NEAR returns exactly 0 on the EFTS API route \u2014 settled mechanism, owner-ordered run at the coordinator seat)."
   },
   {
    "id": "gen.nd_swap_act_near8_fv_w15",
    "class": "gen",
    "kind": "near",
-   "query": "\"swap activities\" NEAR(15) \"fair value\"",
+   "query": "\"swap activities\" AND \"fair value\" AND activities NEAR(15) value",
    "source": "tuning-pass-family4-lane14",
    "role": "evidence",
-   "from": "tuning companion of gen.nd_swap_act_near8_fv (width step ->15, priced in pricing/near-tuning-pass-price.md family 4)"
+   "from": "tuning companion of gen.nd_swap_act_near8_fv (width step ->15, priced in pricing/near-tuning-pass-price.md family 4) CURED 2026-12-02: quoted-operand NEAR form replaced by the step-0 flat form at w15 (phrase-operand NEAR returns exactly 0 on the EFTS API route \u2014 settled mechanism, owner-ordered run at the coordinator seat)."
   },
   {
    "id": "gen.sig_recognized_earnings_w20",
