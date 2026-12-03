@@ -1,0 +1,50 @@
+{
+ "accession": "0001410636-26-000034",
+ "cik": 1410636,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 11: as of December 31, 2025 the Company had entered into six treasury lock agreements (terms 10 or 30 years, aggregate notional $200 million, average fixed rate 4.47%, terminating June and September 2026), designated as cash flow hedges with fair value recorded in AOCI; Item 7A states the locks' fair value at December 31, 2025 was a $2 million gain position and Note 18 carries a $2 million Level 2 mark-to-market derivative asset. In-year terminations (February 2025: 10 locks, $500 million notional, $3 million pre-tax gain deferred in AOCI; May and August 2025: 11 locks, $450 million notional, $13 million pre-tax net gain deferred in AOCI) are settlements at the related debt issuances, not dedesignation events; no ineffectiveness recognized in 2025, 2024 or 2023. Item 1A / Item 7A interest-rate swap and forward-starting swap language is past-use and permission language beside the live lock book (R-B5/R-B8 form). No dedesignation event is stated anywhere in the filing (zero dedesignat- hits; no tabular hedge-discontinuance caption) - dedesignated false under R-B6.",
+   "location": "Item 7A; Note 2 (Derivative Financial Instruments policy); Note 11 (Long-Term Debt); Note 18 (Fair Value)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "instrument": "U.S. Treasury lock agreements designated as cash flow hedges of forecasted debt issuances",
+    "anchor_position": "six agreements outstanding at December 31, 2025, aggregate notional $200 million, $2 million gain fair value in AOCI",
+    "in_year_activity": "21 treasury locks terminated in-year at the February and August 2025 note issuances, gains of $3 million and $13 million deferred in AOCI and amortized over the notes' tenors",
+    "post_anchor_tail": "four further treasury locks entered February 2026 ($150 million notional) recorded as a subsequent-event tail, not anchor evidence"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole body: operations are entirely within the United States; no foreign currency contract, forward, option or cross-currency swap is stated in Item 7A, Note 2's derivative policy (interest-rate hedging only) or any note; the stem sweep's sole 'currency' hit is the income-tax accounting standard's 'reporting currency' boilerplate and 'foreign currenc' returns zero hits.",
+   "location": "Whole filing (Item 7A; Notes 1-20); stem sweep",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole body: Item 7A states commodity price risk (chemicals, electricity and other commodities) is managed through contractual arrangements and expected recovery through rates, with no commodity derivative, future, forward or swap position stated; Note 16's purchased-water agreements are executory physical supply contracts with minimum quantities and no derivative or NPNS-election language; the stem sweep returns two 'commodity' hits, both the Item 7A exposure passage.",
+   "location": "Item 7A; Note 16 (Commitments and Contingencies); stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole body: no credit derivative, credit default swap or credit-contingent payout is stated anywhere (zero 'credit default' and 'credit deriv' sweep hits); Item 7A credit risk is customer accounts-receivable default exposure managed by credit and collection policies, letters of credit or prepayment, and derivative counterparty credit risk is managed by dealing only with institutions rated A- or better - risk-management language, not a credit position under R-B15. The parent support agreement for AWCC debt (Note 11) is functional-guarantee support of the group's own obligations, classing nothing.",
+   "location": "Item 7A; Note 11; Note 16; stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held-side equity derivative position and no freestanding liability-classified own-share instrument: Note 18's recurring fair value table carries no equity derivative, and the stem sweep's warrant hits are the forward sale agreements' anti-dilution clause and exhibit boilerplate. The issuer complex is carried on the eq.issuer payload: (i) the August 2025 Forward Sale Agreements over 8,098,592 shares of the Company's own common stock at an initial forward price of $139.657, which Note 9 states 'will be classified as equity transactions because they are indexed to the Company's common stock and physical settlement is within the Company's control,' with no proceeds received as of December 31, 2025 and settlement at the Company's discretion on or prior to December 31, 2026 - an own-share forward the firm issues, issuer-side under R-B2/R-B10, not an eq position; (ii) AWCC's $1,035 million 3.625% Exchangeable Senior Notes due 2026 (Note 11), exchangeable into parent common stock and carried as current debt with no bifurcated derivative liability stated - issuer-side under R-B2; (iii) the February 2015 anti-dilutive repurchase programme (10 million shares authorized, 5.1 million remaining, no repurchases in 2025, 2024 or 2023) and the equity-classified 2017 Omnibus Plan awards.",
+   "location": "Note 9 (Shareholders' Equity); Note 11 (Long-Term Debt); Note 17 (EPS); Item 5",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "August 2025 equity Forward Sale Agreements over 8,098,592 own shares (initial forward price $139.657, estimated net proceeds about $1,131 million on full physical settlement, none received at December 31, 2025, equity-classified per Note 9); AWCC $1,035 million 3.625% Exchangeable Senior Notes due June 15, 2026 exchangeable into parent common stock at 5.8213 shares per $1,000; anti-dilutive repurchase programme with no repurchases in 2023-2025"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001410636-26-000034, sha256 3d54d1a3); guard partial-part BLOCKED verdict evaluated on the body: FALSE - Part II stands entire in the staged body (Items 5, 6 [Reserved], 7, 7A, 8 in-body; Item 8 answered by the audited consolidated financial statements and Notes 1-20 bound into the same document; no Exhibit 13 delegation); cover/designation check: Form 10-K cover designates American Water Works Company, Inc., 'For the fiscal year ended December 31, 2025' - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
