@@ -1,0 +1,48 @@
+{
+ "accession": "0001277902-25-000043",
+ "cik": 1277902,
+ "classes": {
+  "ir": {
+   "dedesignated": true,
+   "evidence": "Note 19: five portfolio layer method fair value swaps entered 2023, designated hedging instruments over closed portfolios of fixed-rate mortgages and fixed-rate municipal AFS securities; four remain active at December 31, 2024 with total notional $176.0M ($175,993K table) and fair value liability $112K. Undesignated matched customer swaps also held at the anchor: interest rate swaps with commercial loan borrowers (floating-to-fixed) with simultaneous mirror swaps with a third party, notional $133,942K and fair value +/-$5,913K at December 31, 2024. Dedesignation event in-year: in October 2024 a portfolio layer method fair value swap over fixed-rate mortgages, notional $250.0M, was discontinued, 'fully dedesignated', and terminated for a $2.1M payment - an attested anchor-year dedesignation event under R-B6, so the flag is set on the event, not on any reclassification caption. Two further swaps were discontinued in January 2025 (post-anchor; the $50.0M municipal-securities swap among them) and do not bear on the FY2024 flag. Item 7A names interest rate caps and interest rate lock commitments on mortgage loans held-for-sale as management tools, but Note 19 carries no cap or IRLC position and loans held-for-sale were $0 at December 31, 2024, the filer nowhere classing its rate locks as derivatives - the bank-pipeline convention's negative leg (944745/1172097 form); no separate grounding taken. A residual 'Investment hedge' AOCI component ($34K at January 1, 2024) ran to zero during 2024 (Note 20).",
+   "location": "Item 8 Note 19 - Derivatives; Item 7 MD&A hedging discussion; Item 7A; Item 8 Notes 17, 18, 20",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.plm_fair_value_swaps": "Designated portfolio layer method fair value hedges: pay-fixed swaps over closed portfolios of fixed-rate mortgages and municipal AFS securities; four active at December 31, 2024, notional $176.0M, liability fair value $112K; one $250.0M mortgage-portfolio swap fully dedesignated and terminated in October 2024 ($2.1M paid, $1.6M basis adjustment remaining at the anchor).",
+    "ir.customer_swaps": "Undesignated matched (back-to-back) interest rate swaps: swaps with commercial loan borrowers converting floating-rate payments to fixed, simultaneously mirrored with a third-party counterparty; notional $133,942K, fair value $5,913K asset / $(5,913)K liability at December 31, 2024."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep find no foreign currency contract, forward, option or cross-currency swap anywhere in the filing; operations are domestic (West Virginia / Northern Virginia banking, USD throughout, no foreign operations or foreign-currency balances named). Foreign exchange rates appear only inside Item 7A's generic market-risk category list, beside the filer's own statement that its market risk is composed primarily of interest rate risk - class-unspecified boilerplate grounding nothing under R-B12. No CCIRS is named, so R-B1 is not engaged.",
+   "location": "Whole filing (Items 1-15, Notes 1-24); Item 7A market risk",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep find no commodity contract, future, swap or NPNS election. The only commodity mentions are regulatory boilerplate (the Volcker rule paragraph's 'commodity futures and options' in Item 1) and Item 7A's generic market-risk category list - no position in any year under R-B12. The digital-asset item in MD&A is a wind-down of digital asset program deposit account relationships (Fintech/BaaS accounts), not a crypto or commodity instrument; no bitcoin/crypto term appears in the filing (R-B14 check negative).",
+   "location": "Whole filing (Items 1-15, Notes 1-24); Item 1 regulation; Item 7 MD&A",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep find no credit default swap, credit derivative or credit-contingent payout; Note 19's derivative tables carry interest rate instruments only. Credit content is the loan ACL/CECL apparatus (Note 3), counterparty-risk prose, and ordinary-course off-balance-sheet commitments - commitments to extend credit $453,937K and standby letters of credit $41,064K at December 31, 2024 (Note 8) carried under the unfunded-commitments credit-loss liability, nowhere classed by the filer as derivatives and carrying no credit-event payout trigger under R-B15. The trust-preferred guarantee and the December 2024 sale-leaseback guaranty are plain guarantees of the filer's own obligations, not credit derivatives.",
+   "location": "Whole filing (Items 1-15, Notes 1-24); Item 8 Note 8 - Commitments and Contingent Liabilities; Note 19",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Bifurcated embedded derivative held at the anchor, classed eq by its underlying under R-B7: under the December 2022 agreement to sell a portion of the filer's shares of Interchecks Technologies, Inc. (a former equity method investment), the remaining installment payment is based on a future economic event of Interchecks and is 'accounted for and separately recorded as a derivative' (Note 19, Embedded Derivative); fair value $648K asset at December 31, 2024 and December 31, 2023, no gain or loss in 2024, valued by Monte Carlo with unobservable inputs deferred payment $0-$49.1M and volatility 59% (Notes 17 and 18) - the payout rides on the sold equity stake's economics, an equity underlying in a third party's shares, not the filer's own shares. Own-share side searched whole: no warrants, convertible instruments, share repurchases under contract, ASR or own-share forwards stand anywhere in the filing (employee stock options and RSUs are ASC 718 compensation apparatus), so no eq.issuer payload is carried.",
+   "location": "Item 8 Note 19 - Derivatives (Embedded Derivative); Item 8 Notes 17 and 18",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.embedded": "Bifurcated embedded derivative in the December 2022 Interchecks Technologies share-sale agreement: installment receivable contingent on a future economic event of Interchecks, separately recorded as a derivative at fair value $648K at December 31, 2024 (Monte Carlo; deferred payment $0-$49.1M, volatility 59%, term 4.75 years); classed eq by underlying under R-B7."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001277902-25-000043, sha256 1a274073); cover/designation check first: Form 10-K cover designates MVB Financial Corp., 'For the fiscal year ended December 31, 2024' - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
