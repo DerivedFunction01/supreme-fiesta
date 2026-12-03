@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-11-078412",
+ "cik": 1162194,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract of any form is named anywhere in the filing (the swap stem returns zero hits on the whole-body sweep). The borrowings are fixed-rate: the loan and security agreement bears interest at 13.5% per annum (Note 5) and Item 7A states the interest rates on the long-term debt are fixed with no material interest-rate exposure; no in-year use is stated either, so the row is INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest Rate Sensitivity); Note 5; whole-filing census",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'To date, we have not entered into any material foreign currency hedging contracts although we may do so in the future' - express non-use through the anchor with future permission only (R-B8). No FX contract, forward or cross-currency swap is named anywhere (currency-swap and cross-currency stems return zero hits); accumulated other comprehensive loss is foreign currency translation adjustment and available-for-sale amounts only, which is not derivative evidence (R-D2). No CCIRS arises (R-B1 not engaged).",
+   "location": "Item 7A (Foreign Currency Exchange Risk); Note 2 (Foreign Currency; Comprehensive Loss)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or physical-delivery derivative is named anywhere in the filing; the filer is a microfluidic-systems manufacturer with no commodity programme, and no NPNS election is stated (R-B9 not engaged).",
+   "location": "Whole filing (census)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap or other credit-contingent payout instrument is named anywhere (credit-default and credit-derivative stems return zero hits; R-B15 not engaged). The filing's credit content is counterparty and receivable exposure borne by the filer (Note 2, Concentrations of Business and Credit Risk) and ordinary-course IP indemnification provisions (Note 7), neither of which is a credit position.",
+   "location": "Note 2; Note 7; whole-filing census",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Freestanding warrants to purchase convertible preferred stock outstanding at the anchor and liability-classified by the filing itself: Note 9 records 386,698 warrants outstanding at December 31, 2010 with a fair value of approximately $1,052,000, 'recognized at fair value and classified as liabilities in the consolidated balance sheets'; the balance sheet carries 'Convertible preferred stock warrants' of $1,052K in current liabilities at December 31, 2010 and the warrants are remeasured through earnings (2010 loss from changes in fair value of $445K). Under R-B2 v2/v3 a freestanding own-share instrument the filing liability-classifies is a derivative position the issuer reports and grounds the eq row. The conversion features of the convertible preferred stock itself are embedded features in own-issued instruments and stay issuer-side under the R-B7 carve-out, recorded in the eq.issuer payload.",
+   "location": "Note 9 (Convertible Preferred Stock Warrants); Note 2 (Convertible Preferred Stock Warrants; Fair Value of Financial Instruments); Consolidated Balance Sheets",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.issuer": "Warrants to purchase convertible preferred stock issued since 2001 in connection with debt and note financings (lender warrants under the 2005 Agreement, the 2008 Amendment, the 2009 Agreement and the 2010 Amendment - including 57,784 Series E-1 warrants issued June 2010 at $12.11 per share - and 220,176 Series E warrants issued August 2009 at $24.22 per share with the convertible notes): 386,698 outstanding at December 31, 2010, liability-classified and carried at fair value $1,052K; the liability class grounds the eq state under R-B2 v2/v3 and the instruments are also recorded here as the issuer complex. Convertible preferred stock (10,296K shares, Series A through E-1) outstanding at the anchor with holder conversion features - embedded features in own-issued instruments, issuer-side under the R-B7 carve-out. Sub-state: outstanding at year end; the February 2011 IPO conversion and partial expiry of these warrants is post-anchor (Note 9)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b4-20261203T141013Z), primary verified against the packet face (accession 0001193125-11-078412, sha256 c7ee93de); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE on the body - the staged primary is the complete Form 10-K of Fluidigm Corporation with Part II present in full (Item 6 selected data, Item 7 MD&A, Item 7A market risk, Item 8 financial statements and Notes 1-17), so the read proceeded on the whole body; cover/designation check first: the cover designates 'For the fiscal year ended December 31, 2010' - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
