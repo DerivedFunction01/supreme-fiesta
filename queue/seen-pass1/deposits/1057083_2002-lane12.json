@@ -1,0 +1,42 @@
+[
+  {
+    "cik": 1057083,
+    "fiscal_year": 2002,
+    "accession": "0000950137-03-001881",
+    "coverage": "whole",
+    "reader": "lane12",
+    "source": "round-2 unseen tranche 1 (reg.py claim, lane 12)",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Item 7A (p.35); Item 8 Consolidated Balance Sheets (p.39); Note 1, Cash Equivalents and Short-Term Investments",
+        "evidence": "No interest-rate contract of any kind is named, carried, or attested anywhere in the filing (post-read sweep: swap 0, notional 0, hedg- 0). Item 7A states the registrant manages interest rate risk solely by maintaining a conservative portfolio of highly-rated, short-term A or better government/corporate obligations and money market funds, and states 'We do not hold or issue derivative, derivative commodity instruments or other financial instruments for trading purposes.' The December 31, 2002 balance sheet carries no debt (long-term debt $0; interest expense $0 in 2002 and 2001) and no derivative line on the fair-value surface; accumulated unrealized holding gain of $263,000 is on plain available-for-sale securities."
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Item 7A (p.35); Note 1, Basis of Consolidation and Foreign Currency Translation (p.43)",
+        "evidence": "No FX forward, option, currency swap, or cross-currency swap appears on any surface (sweep: swap 0, cross-currency 0). Item 7A: international sales are denominated in U.S. dollars to manage currency sensitivity; residual exposure is translation of foreign subsidiaries only, with the foreign-exchange effect $35,000 for 2002 and $0 for 2001 \u2014 unhedged translation exposure, not a position. Note 1 records translation gains/losses of the Japanese subsidiary in accumulated other comprehensive income (cumulative translation adjustment $35,000 at December 31, 2002). The Item 7A non-holding/non-issuance statement for derivatives covers this class."
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Item 7A (p.35); Item 7 MD&A, Liquidity and Capital Resources (p.21)",
+        "evidence": "No commodity contract, futures position, or physical programme is attested anywhere (sweep: futures 0, collar 0); 'derivative commodity instruments' is named only inside Item 7A's express non-use sentence. MD&A states that as of December 31, 2002 the registrant had 'no outstanding firm inventory purchase contract commitments with our major suppliers,' so no physical population exists for an NPNS question to engage; the registrant is a software modem/WLAN supplier whose inventories are finished goods only."
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Item 7A (p.35); Note 1, Concentrations of Credit Risk (pp.43-44) and Cash Equivalents/Restricted Cash; Note 2, Short-Term Investments (p.51); MD&A/Note 1 FIN 45 pronouncement discussion",
+        "evidence": "No credit default swap, risk participation agreement, credit-contingent payout, or own-credit feature appears anywhere (sweep: 'credit default' 0, participation 1 in a non-credit sense). FIN 45 appears only as recent-pronouncement boilerplate, with adoption stated to have had no material impact and no guarantee liability recorded; the only letter-of-credit surface is a certificate of deposit supporting a stand-by letter of credit for the registrant's own facilities lease obligations (own-obligation support, not a credit position). Held corporate bonds (Note 2, $27,667K at December 31, 2002) are plain available-for-sale securities with no attached default contingency, so the attached-CDS boundary is not engaged; Note 1's credit-risk text is counterparty context only."
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 9, Common Stock \u2014 Warrants (p.60); Note 10, Stock Repurchases (pp.60-61); Note 1/Note 9 stock-compensation apparatus; Item 7 MD&A (DTI earn-out, subsequent event)",
+        "evidence": "No equity swap, own-share forward, purchased option, or ASR is attested anywhere, and no derivative liability is carried at the anchor. The only own-share instruments are issuer-side: warrants issued in February 1998 with the Series C preferred (2,417 shares) and in December 1998 for the CSD acquisition (200,000 shares), all exercised by 2000 \u2014 eq.issuer under R-B2, never liability-classified, and in any event extinguished before the read year. Employee/director stock options, restricted stock, and the ESPP are the compensation apparatus (phantom-SAR form). The 2002 repurchase of 775,800 shares for ~$5.3M is an issuer financing event under the repurchase form, not a closing. The DTI earn-out (March 2003 subsequent event, revenue-target contingent consideration) is an unclassed earnout-form item and post-anchor in any case."
+      }
+    }
+  }
+]
