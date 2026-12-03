@@ -1,0 +1,64 @@
+[
+  {
+    "accession": "0001331875-20-000008",
+    "cik": "1331875",
+    "fiscal_year": "2019",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Packet 1331875_2019 (expansion-t14), primary fnf12311910-k.htm read whole locally. GUARD DISPOSITION: packet face carries a partial-part BLOCKED verdict claiming Part II absent; the staged body itself is the complete 10-K — Part I, Part II entire (Items 5, 6, 7, 7A, 8 with full audited consolidated financial statements and Notes A-T, 9/9A/9B), Part III (Items 10-14 incorporated by reference to proxy, known-empty exclusion), Part IV with exhibit index confirming financial statements sit in Item 8 — no EX-13 designated or delegated to. Verdict priced FALSE POSITIVE on the staged body; coverage whole. Post-read stem sweep run with every hit eyeballed.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate contract of any form. The three swap hits resolve to: the us-gaap FederalFundsEffectiveSwapRateMember taxonomy name; the five-year LIBOR swap rate used only as a benchmark input to the operating-lease discount rate (Note B); and the Revolving Credit Facility cross-default boilerplate referencing termination events under 'significant interest rate, equity or other swap contracts' generically. Item 7A states all $838M of long-term debt at Dec 31, 2019 is fixed-rate, none floating; rate risk is managed through investment-portfolio duration only. The combined AOCI caption 'foreign currency translation and cash flow hedging' ($(11)M at the anchor) discloses no hedge instrument, notional, or hedge-accounting policy anywhere in the filing — the word 'derivative' appears zero times — so no position is evidenced. No CCIRS question.",
+        "location": "Item 7A (Part II); Note B Leases; Note J Notes Payable (Revolving Credit Facility terms); Note A/OCI component table",
+        "features": {
+          "read.coverage": "whole",
+          "ir.swap_hits": "taxonomy member name, lease discount-rate benchmark, credit-agreement cross-default boilerplate only",
+          "ir.aoci_caption": "combined 'foreign currency translation and cash flow hedging' caption with no disclosed hedging instrument — considered, not a position"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No FX contract, forward, or hedge of any form. Operations in Canada and India produce foreign currency translation adjustments only; the combined AOCI caption 'Unrealized (loss) gain on foreign currency translation and cash flow hedging' ($(11)M at Dec 31, 2019; $(15)M at 2018; $(7)M at 2017) is a single combined component with no derivative instrument, notional, or fair value disclosed anywhere in the filing, and Item 7A names no currency hedging programme. No cross-currency swap exists — no CCIRS question.",
+        "location": "Consolidated Statements of Comprehensive Earnings; Note A (AOCI component table); Item 7A",
+        "features": {
+          "read.coverage": "whole",
+          "fx.aoci_caption": "combined translation/cash-flow-hedging caption, translation-driven, no instrument disclosed — considered, not a position",
+          "fx.ccirs": "absent — no cross-currency instrument"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity contract, forward book, or futures position of any form; commodity stems produce no position hits. No NPNS/normal-purchase election is stated and no forward book exists for one to attach to.",
+        "location": "Whole filing (stem sweep)",
+        "features": {
+          "read.coverage": "whole",
+          "cp.npns": "no election stated; no forward book exists"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit default swap or credit-contingent payout ('credit default' zero hits; R-B15 not engaged). Guarantee content is operating business (trustee sales guarantees, title underwriting) and subsidiary guarantees of the registrant's own obligations — credit support, not entered credit-derivative positions. Credit-risk content is Item 7A concentration prose over cash equivalents, short-term investments, and trade receivables.",
+        "location": "Item 1 Business; Item 7A; Note M Commitments and Contingencies",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No warrants issued or held — all 13 warrant- hits are the home-warranty product line or the word 'warranted'. No liability-classified freestanding own-share instrument and no held warrants on another firm's stock. Issuer side (eq.issuer): FNF's own convertible notes were finally settled in August 2018 (pre-period; interest expense discussion, Item 7), none outstanding at Dec 31, 2019 and no FY2019 activity, so no EXITED form for FY2019; remaining equity-linked content is Omnibus Plan stock options/restricted stock (compensation). Considered and not classed: the THL put over its 21% ServiceLink minority interest — a written put held by the minority partner, exercisable since January 2018, settled at fair value in cash or FNF stock at FNF's election, carried as redeemable noncontrolling interest at its $344M initial value in mezzanine equity (fair value ~$176M, exercise not probable) — not liability-classified and not carried as a derivative, so it does not ground eq.",
+        "location": "Item 7 MD&A (interest expense / convertible note settlement); Note O Employee Benefit Plans; Note A (Redeemable Non-controlling Interest)",
+        "features": {
+          "read.coverage": "whole",
+          "eq.issuer": "own convertible notes finally settled August 2018, none outstanding at Dec 31, 2019, no FY2019 activity; Omnibus Plan options/restricted stock are compensation",
+          "eq.considered": "THL written put over 21% ServiceLink NCI, mezzanine-classified redeemable NCI, not a derivative — non-grounding"
+        }
+      }
+    }
+  }
+]
