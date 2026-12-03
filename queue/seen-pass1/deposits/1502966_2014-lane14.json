@@ -1,0 +1,44 @@
+{
+ "accession": "0001493152-14-003959",
+ "cik": 1502966,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use in the MD&A: 'We have no outstanding off-balance sheet guarantees, interest rate swap transactions or foreign currency contracts. We do not engage in trading activities involving non-exchange traded contracts.' No rate contract anywhere in the whole read (swap stem's only hit is that sentence; hedg-/notional/collar stems zero hits); the consolidated balance sheets carry no derivative asset or liability line and no AOCI component exists. The firm's only borrowing was a related-party revolving note (settled April 9, 2014) - plain debt, not a rate position. No in-year rate-contract use stated either, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7 MD&A, Off-Balance Sheet Arrangements; Consolidated Balance Sheets (Item 8)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "The same MD&A sentence expressly states no foreign currency contracts are outstanding. No FX contract, forward, or cross-currency form anywhere in the whole read (cross-currency stem zero hits) - no CCIRS, so R-B1 is not engaged. The forward-looking-statements preamble lists 'the risk of foreign currency exchange rate' among generic risk boilerplate (R-D3 policy form, no programme, amount, or position), and the FY2013 'exchange loss' of $4,445 in MD&A is a transaction result, not a stated contract.",
+   "location": "Item 7 MD&A, Off-Balance Sheet Arrangements; Forward Looking Statements preamble; Item 7 Results of Operations",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11), and no NPNS election (R-B9 not engaged). The only commodit- hits are Part III legal-proceedings boilerplate ('federal or state securities or commodities law'; CFTC named as a disciplinary authority) - the regulatory frame, not a position; the registrant is a cannabis-testing / digital-microscopy firm with no commodity surface.",
+   "location": "Whole filing read (Item 10 legal-proceedings boilerplate carries the only commodity tokens)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere in the whole read (credit-default stem zero hits; R-B15 not engaged). The credit surface is Note 8's concentration of credit risk over cash deposits at financial institutions (deposits exceeding FDIC insurance by $4,602,620) - deposit exposure, not a credit derivative position; no credit protection bought or sold is stated.",
+   "location": "Note 8 (Concentration of Credit Risk); whole filing read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant, or own-share forward contract anywhere in the whole read, and no freestanding liability-classified own-share instrument: the balance sheet carries no warrant or derivative liability, and the filing nowhere liability-classifies an issued own-share instrument, so the R-B2 v2/v3 ACTIVE leg is not engaged. The issuer complex - the Series A Convertible Preferred conversion feature and the subsidiary's consultant warrants, both equity-carried in the filing's own presentation - is recorded under eq.issuer. Options under the 2012 Stock Incentive Plan and the non-plan options (4,067,618 outstanding at the anchor) are compensation apparatus.",
+   "location": "Note 9 (Stockholders' Equity); Consolidated Balance Sheets; Item 5(d) equity compensation table",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex, equity-carried in the filing's own presentation, grounding no eq state: (1) Series A Convertible Preferred Stock - 6,000,000 shares issued April 9, 2014 for $6,000,000 under the Securities Purchase Agreements; 5,850,000 shares outstanding at September 30, 2014 (150,000 converted into 7,500,000 common shares in Q4 FY2014); conversion price the lesser of $0.02 and 70% of the average of the three lowest daily VWAPs over the twenty trading days preceding conversion, with a 4.99% beneficial-ownership blocker; carried in stockholders' equity (preferred stock $5,850 plus APIC) with no derivative liability recorded and no bifurcation stated - an embedded conversion feature in the firm's own issued instrument, issuer-side under the R-B7 carve-out and R-B2. (2) Subsidiary warrants - on April 19, 2014 DigiPath, Corp. (the digital-microscopy subsidiary) granted five-year Common Stock Purchase Warrants to consultants Steven Barbee and Eric Stoppenhagen, each for 3,000,000 shares at $0.10, immediately vested with a cashless-exercise provision; the Company recorded the $343,533 expense as a non-controlling interest because the warrants are issued by the subsidiary - equity treatment, not a liability classification, so they stay issuer-side under R-B2 v2. (3) The 2012 Stock Incentive Plan and non-plan options are compensation apparatus."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t11 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t11-20261203T110808Z), primary verified against the packet face (accession 0001493152-14-003959, sha256 ea0300be); guard partial-part BLOCKED verdict evaluated on the body: FALSE - the staged body is the complete filing unit (cover, Part I entire, Part II entire including Item 5, Item 6 omitted as a smaller reporting company, Item 7 MD&A in full, Item 7A omitted as a smaller reporting company, Item 8 with the audited consolidated financial statements and Notes 1-13, Items 9/9A/9B, Part III, Part IV Item 15 exhibit index and signatures); the guard's Part II-absent finding does not hold on the body, so the body was read whole; cover/designation check: Form 10-K cover designates DigiPath, Inc., 'For the fiscal year ended September 30, 2014' (Commission file number 000-54239) - designation matches the key year; anchor September 30, 2014; read whole from the staged packet (Part III Items 10-14 and the signature block excluded per protocol), plus the over-broad stem sweep with every hit context eyeballed (hedg-/notional/collar/bifurcat-/embedded/NPNS/credit-default/cross-currency stems all zero; the sole swap hit is the express non-use sentence; deriv- mass is 'derived from' prose)",
+ "supersede": true
+}
