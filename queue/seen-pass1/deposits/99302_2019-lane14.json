@@ -1,0 +1,47 @@
+{
+ "accession": "0001206774-19-001847",
+ "cik": 99302,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap stem returns zero hits over the entire body. Item 7A (Interest Rates) states expressly: 'On March 30, 2019, we had no hedging arrangements in place for our Revolving Credit Facility to limit our exposure to upward movements in interest rates' \u2014 the $6.5M variable-rate (one-month LIBOR plus margin) revolver balance at the anchor is unhedged exposure, not a position, and the $14.5M 2018 Term Loan is the firm's own fixed-rate (4.15%) debt (Note 3). No rate contract use in-year, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part II, Item 7A (Interest Rates); Item 8, Note 3 (Long-Term Debt) \u2014 whole read",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign exchange forward contract outstanding at the March 30, 2019 anchor: Item 7A (Foreign Currency) and Note 1 state the Company 'continually utilizes short-term foreign exchange forward contracts' against its Canadian-dollar receivables, does not apply hedge accounting (net fair-value change a gain of less than $0.2M in fiscal 2019, recognized in other expense), and \u2014 decisively \u2014 'On March 30, 2019, we had a foreign exchange contract, which matured in April 2019, outstanding in the notional amount of $4.3 million', renewed in April 2019 and continuing in place: a position held at the year-end anchor with maturity after it (R-D1). Never designated (no hedge accounting), so no dedesignation event (R-B6); no cross-currency swap named anywhere, so no CCIRS double-grounding (R-B1 not engaged).",
+   "location": "Part II, Item 7A (Foreign Currency); Item 8, Note 1 (Foreign Currency Translation and Transactions)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "Short-term foreign exchange forward contracts hedging Canadian-dollar-denominated accounts receivable; one contract outstanding at March 30, 2019 in the notional amount of $4.3M, maturing April 2019 and renewed in April 2019; not designated \u2014 hedge accounting not applied, net fair-value change (fiscal 2019 gain of less than $0.2M) recognized in other expense, offset by the fair-value change on the underlying CAD receivables"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: the commodity, futures-contract, NPNS and normal-purchase stems return zero hits over the entire body. The oil-and-gas content is customer-industry exposure prose (a portion of the customer base is in the oil and gas industry; volatility there affects demand for the firm's products and services) \u2014 no instrument and no stance as a party to one (R-B11 not engaged).",
+   "location": "Whole read \u2014 Part I, Item 1A (oil and gas volatility risk factor); sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default stems zero). The credit surface is the firm's own secured borrowings and their covenants (Note 3), trade accounts receivable with a $338K allowance for doubtful accounts, and vendor credit from manufacturers \u2014 own obligations and counterparty exposure borne, not a credit position.",
+   "location": "Whole read \u2014 Item 8, Notes 1, 3 and 4",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant at the anchor in the whole read. No warrants issued (the body's warrant hits are 'if warranted' prose and the Item 12 equity-compensation table header) and no convertible instruments; the firm's debt is plain term/revolver borrowings (Note 3). Share repurchases (less than 0.1M shares in fiscal 2019) were open-market / tax-withholding repurchases under the 2003 Incentive Plan and the Board-approved Share Repurchase Plan \u2014 executed purchases, not an entered forward or ASR (R-B10 not engaged). Employee stock options and restricted stock units under the 2003 Plan and the ESPP are compensation apparatus, recorded under eq.issuer.",
+   "location": "Part II, Item 5 (Issuer Purchases); Item 8, Notes 5 and 6 \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side equity complex, no derivative position: 2003 Incentive Plan stock options (291K outstanding at March 30, 2019, weighted-average exercise price $11.16) and time/performance-based restricted stock units (compensation apparatus); Employee Stock Purchase Plan (650K shares, 85% of market price); Board-approved Share Repurchase Plan for officers/directors/key employees (announced October 31, 2011, capped at $1.0M per fiscal year, no shares repurchased under it in fiscal 2019). No warrants or convertible instruments issued."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2019,
+ "reader": "lane14",
+ "source": "expansion tranche t12 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t12-20261203T112325Z), primary verified against the packet face (accession 0001206774-19-001847, sha256 0b9ec9e3); cover/designation check first: Form 10-K cover designates Transcat, Inc., 'For the fiscal year ended: March 30, 2019' (Commission File Number 000-03905) \u2014 designation matches the key year; anchor March 30, 2019; the financial statements stand inside the primary at Item 8 (Notes 1\u201310), no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
