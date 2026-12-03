@@ -1,0 +1,56 @@
+{
+ "accession": "0001193125-10-052670",
+ "cik": 1169770,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no interest rate contract of any kind anywhere in the filing. Item 7A manages rate risk by balance-sheet structure alone (OTS net-portfolio-value rate-shock tables; ALM strategies are adjustable-rate loan origination, shorter-term consumer loans and FHLB advances to align repricing) and names no derivative instrument. The filing's only 'swap' token is Note 18's valuation-methodology phrase \u2014 discounted cash flows for Level 3 securities 'calculated using spread to swap and LIBOR curves' \u2014 mechanics text under R-D3, not a position; notional / collar / floor / treasury-lock / rate-lock stems are all zero on the sweep. Note 2 carries no SFAS 133 / ASC 815 derivative accounting policy, only the March 2008 FASB derivative-disclosure guidance adoption paragraph ('did not have a material effect'). The balance sheet carries no derivative asset or liability line, and AOCI is unrealized gains on available-for-sale securities only (Note 19) \u2014 non-derivative AOCI under R-D2. No in-year use is stated either, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A, Quantitative and Qualitative Disclosures about Market Risk; Note 18, Fair Values of Financial Instruments; Note 2, Summary of Significant Accounting Policies; Note 19, Other Comprehensive Income",
+   "state": "INACTIVE",
+   "features": {
+    "ir.evidence": "looked-and-absent: no rate contract, designation language, or derivative carrying value stated anywhere in a filing whose Item 7A is an NPV/ALM disclosure with no instrument named; the sole swap token is a Level 3 valuation-curve reference in Note 18"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no foreign-currency contract, exposure, or operation anywhere in the filing \u2014 a San Diego / Riverside County thrift operating in U.S. dollars only; no currency swap and no cross-currency form (cross-currency stems zero on the sweep), so R-B1 is not engaged.",
+   "location": "whole filing (Parts I, II and IV read entire); Item 1, Business",
+   "state": "INACTIVE",
+   "features": {
+    "fx.evidence": "looked-and-absent: no FX instrument, foreign operation, or currency-denominated position stated anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures position, or physical-delivery book of any kind \u2014 a community thrift with no commodity surface; no NPNS election stated (NPNS / normal-purchase stems zero on the sweep), so R-B9 is not engaged, and no futures stance as a party (R-B11).",
+   "location": "whole filing (Parts I, II and IV read entire)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.evidence": "looked-and-absent: no commodity instrument or contract stated anywhere in the filing"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere (R-B15 not engaged; credit-default / credit-derivative / credit-protection stems zero on the sweep). The credit surface is the loan book itself and Note 11's off-balance-sheet credit instruments: commitments to extend credit of $0 at December 31, 2009 ($983K at December 31, 2008), unused lines of credit of $53.9 million, and standby letters of credit of $20 thousand \u2014 ordinary-course lending commitments and own-obligation support, none a credit derivative position.",
+   "location": "Note 11, Loan Commitments and Other Related Activities; Item 7, Liquidity and Commitments (commitments table)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.evidence": "no credit-contingent payout: the credit surface is lending, loan commitments, and standby letters of credit supporting customers' own obligations \u2014 none a credit derivative"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered: no equity swap, own-share forward, purchased option, or held warrant anywhere in the filing; the December 2009 share purchases were tax-liability sales related to employee stock benefit plans under a buyback plan terminated on TARP participation \u2014 executed purchases, not forwards (R-B10). The issuer complex is recorded under eq.issuer: the TARP warrant issued to the U.S. Treasury, equity-classified and outstanding at the anchor. The Series A Preferred Stock carries no conversion feature (fixed-rate cumulative perpetual preferred, redeemable at par); employee stock options and restricted stock awards are compensation apparatus (Notes 9 and 15), not issuer financing instruments.",
+   "location": "Note 13, Preferred Stock; Item 1, Business (TARP Capital Purchase Program); Item 5, Issuer Purchases of Equity Securities; Note 16, Earnings/(Loss) Per Common Share",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "warrant issued to the U.S. Treasury under the TARP Capital Purchase Program (November 21, 2008): up to 280,795 shares of common stock at an exercise price of $10.31 per share, ten-year term, immediately exercisable; $193 thousand of the $19.3 million proceeds allocated to the warrant on relative fair value (Black-Scholes) and recorded in additional paid-in capital \u2014 equity-classified, no derivative liability carried; outstanding at December 31, 2009; sub-state: outstanding at year end"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "expansion tranche t7 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t7-20261203T083804Z), primary verified against the packet face (accession 0001193125-10-052670, sha256 6e5f3043); cover/designation check first: Form 10-K cover designates First PacTrust Bancorp, Inc., 'For the fiscal year ended December 31, 2009' \u2014 designation matches the key year; anchor December 31, 2009; financial statements stand inside the primary at Item 8 (Notes 1-21) \u2014 no delegation to an absent exhibit; read whole from the staged packet (Part III Items 10-14 and the signature block excluded per protocol)",
+ "supersede": true
+}
