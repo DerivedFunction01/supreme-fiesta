@@ -1,0 +1,44 @@
+{
+ "accession": "0001477932-10-000163",
+ "cik": 1453593,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set: swap-, notional- and 'interest rate' stems return zero hits over the whole read and sweep. The firm carries no borrowings at all \u2014 the December 31, 2009 balance sheet shows total current liabilities of $40,897 (accounts payable, accrued expenses, income taxes payable) and MD&A states 'We have no long-term liabilities' \u2014 so there is no debt whose rate could be swapped, capped or locked, and no in-year use: INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Whole filing; Balance Sheet (p. F-3); MD&A Liquidity and Capital Resources (p. 13)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract, forward or cross-currency swap anywhere (R-B1 not engaged; currenc- stems zero hits). The business is wholly domestic \u2014 assembly in Columbus, Ohio, sales to U.S. school systems, municipalities and dealers \u2014 with no foreign operations, foreign-currency exposure or translation surface stated; Item 7A (Quantitative and Qualitative Disclosures About Market Risk) reads 'Not applicable'.",
+   "location": "Whole filing; Item 1 Business (pp. 1-4); Item 7A (p. 17)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11), and no NPNS election stated (R-B9 not engaged). The only commodit- hits in the body are the CFTC/securities-law disciplinary-history boilerplate of Part III Item 10 \u2014 the regulatory frame, not a position. Kit inputs (plastic piping, sheeting, disposable supplies) are ordinary-course physical purchases from three vendors, and MD&A's fuel/packaging price discussion names no hedging instrument (R-B8).",
+   "location": "Whole filing; Item 1 Raw Materials (p. 3); MD&A Matters that May or Are Currently Affecting Our Business (p. 12)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere (R-B15 not engaged; 'credit default', guarantee and 'letter of credit' stems all zero hits). The firm writes no credit protection and holds no credit instrument; the only credit surface is the allowance-for-doubtful-accounts policy on its own trade receivables, with management determining no reserve was required at December 31, 2009 or 2008 \u2014 exposure borne on its own receivables, not a credit position.",
+   "location": "Whole filing; Note 2 Allowance for Doubtful Accounts (p. F-7); MD&A Critical Accounting Policies (p. 14)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant, and no freestanding liability-classified own-share instrument. Express statements close the class: MD&A states 'We did not grant any stock options or warrants during the year ended December 31, 2009, nor have any options been granted in prior periods'; Note 5 states 'As of December 31, 2009 and 2008, there were no common stock equivalents issued and outstanding'; Item 5 states the company has no equity compensation plans; the 2009 share repurchase in the equity statement is the $1.00 redemption of the founder's 100 shares, an executed cash purchase, not an own-share forward (R-B10 programme limb not engaged). The issuer complex is recorded on the eq.issuer payload as found-absent.",
+   "location": "Whole filing; MD&A Critical Accounting Policies \u2014 Stock-based compensation (p. 15); Note 5 Earnings Per Share (p. F-11); Item 5 (p. 10)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, conversion features or other issuer instruments were ever issued \u2014 no options or warrants granted in 2009 or any prior period (MD&A), no common stock equivalents outstanding at December 31, 2009 or 2008 (Note 5), and no preferred shares outstanding (Item 5; Note 6); the 5,000,000 authorized blank-check preferred shares are unissued authorization language only (R-B8)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001477932-10-000163, sha256 945283d5); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE \u2014 the staged body carries the complete filing unit (Part II Items 5-9B present in body order, MD&A at Item 7, Item 7A present, and the audited financial statements with Notes 1-8 at pages F-1 through F-12 following the signature page), so the verdict does not stand and the read is whole; cover/designation check first: Form 10-K cover designates K-Kitz, Inc., 'For the fiscal year ended December 31, 2009' (Commission file number 333-158426) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
