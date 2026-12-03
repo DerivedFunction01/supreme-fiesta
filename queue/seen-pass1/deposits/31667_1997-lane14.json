@@ -1,0 +1,44 @@
+{
+ "accession": "0000930661-97-001421",
+ "cik": 31667,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read. The firm's only debt is the State Bank revolving credit facility (Note 5: $9,000,000 line, $2,010,000 drawn at February 28, 1997, interest at prime, 8.25% at the anchor, maturing June 30, 1997) -- a pricing term of the firm's own borrowing, not a position. MD&A interest discussion is borrowing-cost prose only. Stem sweep: swap 0 hits, hedg- 0, notional 0, collar 0, floor 0; every 'interest rate' hit is the note's own rate, the borrowing table's weighted average rates, or the Black-Scholes risk-free input in Note 9. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Note 5 -- Note Payable; Item 7 MD&A (interest expense discussion); stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-exposure in the filer's own words: Item 1(c)(i) states the Company pays for the Usborne books in U.S. dollars and 'is not directly subject to any currency fluctuations.' No FX contract, forward, option or cross-currency swap is named anywhere in the whole read; no CCIRS, so R-B1 is not engaged. Remaining 'currenc-' hits are the credit agreement's 'lawful currency of the United States' payment boilerplate (Exhibit 10.21).",
+   "location": "Item 1(c)(i) -- Narrative Description of Business; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read. The 'future' stem hits are ordinary prose (future sales, future expansion, future rental commitments, future loan advances under the credit agreement) -- no filer stance as a party to any futures instrument (R-B11). The firm's purchases are physical book inventory from its UK supplier under ordinary purchase commitments (Note 8: approximately $1,072,000 of inventory purchase commitments at the anchor), with no NPNS election stated (R-B9 not engaged).",
+   "location": "Whole read; Note 8 -- Commitments; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout anywhere in the whole read (R-B15 not engaged). The 'default' stem mass (40 hits) is the filed credit agreement's Events of Default and default-rate boilerplate over the firm's own bank borrowing; the 'guarantee' hits are that agreement's covenants prohibiting the Company from guaranteeing others' obligations and an ERISA Title IV reference -- own-obligation contract terms, not a written credit position. The credit surface in the statements is the allowance for doubtful accounts over trade receivables (Note 10) -- exposure borne, not a position.",
+   "location": "Exhibit 10.21 Credit Agreement Articles I/VIII; Note 10 -- Supplementary Information; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, own-share forward, purchased option, accelerated share repurchase, or held warrant anywhere in the whole read, and no freestanding liability-classified own-share instrument. Note 9 ('Capital Stock, Stock Options and Warrants') carries only the 1981/1992 Incentive Stock Option Plans -- employee compensation options (309,800 outstanding at the anchor), which are not issuer financing instruments and not eq contracts; the EPS policy's generic 'stock options and stock warrants' phrase (Note 1) names no warrant instrument, and no warrant is described or outstanding anywhere in the document set. Treasury stock purchases and sales (equity statement) are open-market transactions, not entered own-share forwards (R-B10 not engaged).",
+   "location": "Note 9 -- Capital Stock, Stock Options and Warrants; Note 1 -- Earnings Per Share policy; Statement of Changes in Shareholders' Equity (F-4)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants or conversion features issued -- the warrant stem's hits are the Note 9 heading, the generic EPS-policy phrase 'stock options and stock warrants,' and representations-and-warranties boilerplate in the filed credit agreement; no convertible instrument is stated anywhere in the whole read. The Incentive Plan stock options are employee compensation, not issuer financing instruments."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1997,
+ "reader": "lane14",
+ "source": "expansion tranche t16 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t16-20261203T133117Z), primary verified against the packet face (accession 0000930661-97-001421, sha256 830817b9); cover/designation check first: Form 10-K cover designates Educational Development Corporation 'For the fiscal year ended February 28, 1997' -- designation matches the key year; read whole from the staged packet under the pre-2001 form (10-K body, financial statements F-1 to F-14, and the filed Exhibit 10.21 credit agreement, EX-11 and EX-23 read; Part III Items 10-14 proxy-incorporated content and the signature block excluded per protocol), plus the over-broad stem sweep with every hit context eyeballed",
+ "supersede": true
+}
