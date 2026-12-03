@@ -1,0 +1,45 @@
+{
+ "accession": "0001193125-11-078243",
+ "cik": 1327978,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 6 (Hedging Activities): at December 31, 2010 the Company had three outstanding interest rate swaps and three outstanding interest rate caps designated as cash flow hedges of interest rate risk, total notional $154.0 million, plus one outstanding interest rate cap not designated as a hedge (notional approximately $336.0 million, fair value an asset of approximately $76,000); derivative instruments stood at an asset of $130,000 and a liability of $45,000 at the anchor, and the accumulated OCI cash-flow-hedge balance was $(21.0) million with approximately $274,000 of reclassification expected on active hedges of floating rate debt \u2014 positions held at the fiscal year-end anchor (R-D1). No FY2010 dedesignation event: MD&A states 'We recognized no loss on derivatives from discontinuances of cash flow hedges in 2010' \u2014 the forward-starting-swap discontinuances were FY2008 (approximately $9.5 million) and FY2009 (approximately $9.6 million) events; FY2010 missed-forecast ineffectiveness was $6,000 and is not framed as a discontinuance, so the dedesignated flag does not set (R-B6). The undesignated zero cost collar held at December 31, 2009 (notional $9.7 million) matured in the quarter ended March 31, 2010.",
+   "location": "Item 8, Note 6 Hedging Activities (F-30 to F-32); Note 8 fair value tables; Item 7 MD&A, Loss on Derivatives",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap.pay_fixed": "three interest rate swaps designated as cash flow hedges at December 31, 2010 (receipt of variable-rate amounts from the counterparty in exchange for fixed-rate payments over the life of the agreements, without exchange of the underlying notional amount); combined with the three designated caps, total designated notional $154.0 million (Note 6)",
+    "ir.cap": "three purchased interest rate caps designated as cash flow hedges at December 31, 2010 (part of the combined $154.0 million designated notional, Note 6); and one interest rate cap not designated as a hedge, notional approximately $336.0 million, recorded as an asset with a fair value of approximately $76,000 at the anchor (Note 6)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract appears on the whole read or the stem sweep: operations are North American real property and USD debt investments; the 'foreign' hits are FIRPTA / foreign-investor tax text and the 'currenc' hits are 'currently'/'concentration' noise plus the forward-starting-swap risk passage. No currency forward, option, swap or cross-currency instrument is named anywhere.",
+   "location": "Whole document (read entire + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract appears on the whole read or the stem sweep: 'commodit' stem zero hits; no physical or financial commodity forward, future, swap or option is named, and no NPNS question arises (R-B9 not engaged).",
+   "location": "Whole document (read entire + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout contract appears on the whole read or the stem sweep (R-B15 not engaged): 'credit default' and 'credit deriv' stems zero hits. The filer's credit surface is held CMBS and CRE-CDO securities carried as investments (other-than-temporary impairment and credit-loss rollforward, Note 2) and loan-loss provisions on its debt related investments \u2014 held securities and receivables, not derivative contracts; the counterparty nonperformance / credit-valuation-adjustment language in Note 8 attaches to the interest rate book only.",
+   "location": "Whole document (read entire + stem sweep); Item 8, Note 2 and Note 8",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative position stands: no equity swap, forward, purchased option or held warrant on the whole read or the stem sweep ('warrant' hits are the word 'warranty' in the share-value disclaimer). Tail forms, none setting the state: the 90,000 stock options granted to independent directors under the equity incentive plan are compensation apparatus, not issuer financing instruments, and are not recorded in the eq.issuer payload (standing form); the Operating Partnership's OP Units and Special Units are the filer's own issued capital interests (noncontrolling interests, Note 10), carrying no freestanding own-share contract the filing liability-classifies, so the R-B2 classification split does not engage; the single 'convertib' hit is Advisor acquisition-fee menu language listing debt investment types the Advisor may originate (Note 12) \u2014 programme language with no held instrument (R-B5 form).",
+   "location": "Whole document (read entire + stem sweep); Item 8, Note 2 (Stock-Based Compensation), Note 10, Note 12",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion tranche t8 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t8-20261203T093007Z), primary verified against the packet face (accession 0001193125-11-078243, sha256 58c7fe5b); cover/designation check first: Dividend Capital Total Realty Trust Inc., Form 10-K 'FOR THE FISCAL YEAR ENDED DECEMBER 31, 2010' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
