@@ -1,0 +1,44 @@
+{
+ "accession": "0001213900-16-012552",
+ "cik": 1556266,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no interest rate swap, cap, floor, collar, treasury lock or rate forward anywhere in the filing (stem census: swap 0, hedg- 0, notional 0, collar 0); Item 7A is 'Not applicable' and names no market-risk instrument; Note 14's borrowings are plain fixed-rate Agricultural Bank of China loans (6.31% / 6.89%) with no hedge attached; neither year-end balance sheet carries a derivative asset or liability line and the notes carry no ASC 815 derivative or hedge-accounting policy. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk - Not applicable); Note 14 (Short-Term Bank Loans); Consolidated Balance Sheets (F-2); whole filing (Items 1-9B, Notes 1-27)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no foreign currency contract, forward, option or cross-currency swap anywhere in the filing (currency-swap and cross-currency stems zero), so R-B1 is not engaged. The foreign-currency surface is translation only: the PRC subsidiaries keep RMB books translated into the USD reporting currency under Note 2(k); accumulated other comprehensive income is solely the cumulative foreign currency translation adjustment ($5,041,139 at the anchor - translation AOCI, non-derivative under R-D2); and the statements carry a small foreign exchange transaction loss ($8,077 in FY2015) with no instrument behind it.",
+   "location": "Note 2(k) (Foreign currency translation); Consolidated Balance Sheets (F-2, accumulated other comprehensive income); Consolidated Statements of Operations and Comprehensive Loss (F-3); whole filing (Items 1-9B, Notes 1-27)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures stance (R-B11), physical-delivery purchase or sale contract, or NPNS election (R-B9 not engaged) anywhere in the filing; the registrant is a PRC microcredit lender and financial lessor with no commodity surface at all.",
+   "location": "whole filing (Items 1-9B, Notes 1-27)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent derivative position anywhere in the filing (credit-default stems zero; Note 4(a) credit risk is the loan book's own lending risk). Considered and excluded: the firm's financial guarantee service contracts - guarantees issued to banks protecting them against borrower default on $11,653,342 of underlying loans at December 31, 2015 (Notes 2(n) and 26(2)) - are the registrant's guarantee-service product, carried as an accrual-basis guarantee liability for probable losses ('Accrual for financial guarantee services' $19,322,557), never presented as derivative instruments or accounted for as credit derivatives; the payout form is own-obligation support on the firm's issued guarantees, not a credit position, so R-B15's credit-derivative leg is not engaged. No purchased or sold credit protection instrument exists.",
+   "location": "Note 2(n) (Financial guarantee service contract); Note 26(2) (Guarantee Commitments); Note 4(a) (Credit risk); whole filing (Items 1-9B, Notes 1-27)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract position: no equity swap, own-share forward entered as a party (R-B10), purchased option, or held warrant anywhere in the filing, and no freestanding own-share instrument is liability-classified - every issued warrant is recorded in additional paid-in capital in the filing's own presentation, so under R-B2 v2/v3 nothing grounds the row. The VIE Exclusive Option Agreement (WFOE's option to purchase the Wujiang Luxiang shareholders' equity interests, Item 1 / Note 1) is the consolidation control apparatus over the registrant's own VIE, not an equity-derivative position. Issuer specimens are recorded under the eq.issuer payload.",
+   "location": "Note 21 (Capital Transaction - Warrants; Preferred Stock); Item 1 / Note 1 (VIE Exclusive Option Agreement); Consolidated Balance Sheets (F-2)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issued warrants, all recorded as additional paid-in capital (equity-classified in the filing's own presentation), Note 21: IPO underwriters' warrants over 95,900 shares at $6.50, exercisable over the three years from February 10, 2014 (outstanding at the anchor); Follow-on Offering (May 13, 2014) public warrants over 875,000 shares at $5.60, recorded as additional paid-in capital; Follow-on underwriter warrants over 252,500 shares at $4.80 with cashless exercise, recorded as additional paid-in capital. Series A and Series B convertible preferred (745 / 760 shares issued 2012-2013) converted automatically into common stock at the August 16, 2013 IPO, the $752,500 discount accounted for as a beneficial conversion feature in equity - pre-year issuer form. Restricted shares issued to officers/directors in FY2015 (135,000 shares, $248,400) are compensation apparatus."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t11 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t11-20261203T110808Z), primary verified against the packet face (accession 0001213900-16-012552, sha256 17077f5a); guard partial-part BLOCKED verdict evaluated on the body: FALSE - Part II stands entire in the staged body (Item 5 market data, Item 6 not applicable, Item 7 MD&A in full, Item 7A 'Not applicable', Item 8 answered by the audited consolidated financial statements and Notes 1-27 bound into the same document at F-1-F-37, Items 9/9A/9B), so the body proves whole and was read whole; cover/designation check: Form 10-K cover designates China Commercial Credit, Inc., 'For the fiscal year ended December 31, 2015' (Commission file 001-36055) - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
