@@ -1,0 +1,63 @@
+[
+ {
+  "accession": "0001171843-12-000663",
+  "cik": "311094",
+  "fiscal_year": "2011",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion tranche t6 first read on the staged primary (store/captures/expansion-t1/caps/311094_2011/), claimed for lane 07. GUARD DISPOSITION: the packet face's partial-part BLOCKED verdict (Part II absent) is a FALSE POSITIVE on the staged body \u2014 the body is the complete Form 10-K of Westamerica Bancorporation for the fiscal year ended December 31, 2011, with Part II present entire (Item 5, Item 6, Item 7 MD&A, Item 7A, Item 8 financial statements and Notes 1-21, Items 9/9A/9B), read whole plus post-read stem sweep. No Exhibit 13 is designated or delegated to (the proxy statement is incorporated only for Part III Items 10-14, the known-empty exclusion).",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use stated twice: Item 7A and Item 7 (Asset/Liability and Market Risk Management) \u2014 'The Company does not currently engage in trading activities or use derivative instruments to control interest rate risk, even though such activities may be permitted with the approval of the Company's Board of Directors.' The permission clause is the R-B8 permissive form and states no position; interest rate risk is managed by balance-sheet simulation only. Whole-read sweep: swap- 0 hits, notional 0, collar 0; no rate contract, programme position, or AOCI hedge residue anywhere (Note 18 AOCI is AFS securities and post-retirement benefit only). No in-year use stated, so INACTIVE, not EXITED_YE (R-B5).",
+    "location": "Item 7A, Quantitative and Qualitative Disclosures About Market Risk; Item 7, MD&A \u2014 Asset/Liability and Market Risk Management",
+    "features": {
+     "evidence_document": "primary",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Item 7A and Item 7 state 'Other types of market risk, such as foreign currency exchange risk and commodity price risk, are not significant in the normal course of the Company's business activities.' Whole read: no FX contract, forward, or currency position of any form; the only currency content is foreign currency commissions within fee income (MD&A noninterest income) and forward-looking boilerplate. No cross-currency swap named \u2014 no R-B1 question.",
+    "location": "Item 7A; Item 7, MD&A \u2014 Asset/Liability and Market Risk Management",
+    "features": {
+     "evidence_document": "primary",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Item 7A and Item 7 state commodity price risk 'is not significant in the normal course of the Company's business activities.' Whole read: no commodity contract, futures position, or NPNS election anywhere; commodit- hits are the forward-looking-statements boilerplate list and the Item 7A sentence itself. The filer is a Northern/Central California commercial bank with no commodity business (R-B11 stance absent).",
+    "location": "Item 7A; Item 7, MD&A \u2014 Asset/Liability and Market Risk Management",
+    "features": {
+     "evidence_document": "primary",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read: no credit derivative, credit default swap, or credit-contingent payout instrument (R-B15 not engaged). The single 'credit default' hit is the Note 12 fair-value discount 'due to credit default risk' applied to purchased covered/non-covered loans \u2014 a valuation input on the loan book, not an instrument. Note 14 commitments are ordinary-course lending exposures (unfunded loan commitments $348,621 thousand; standby letters of credit $27,221 thousand; commercial letters of credit $454 thousand at December 31, 2011), funding at current market rates if drawn \u2014 credit extension, not an entered credit-derivative position.",
+    "location": "Note 12, Fair Value Measurements; Note 14, Commitments and Contingent Liabilities (whole read)",
+    "features": {
+     "evidence_document": "primary",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read; all option content is employee stock option compensation (Note 9). The open-market share repurchase programme (Board authorization July 28, 2011, up to 2 million shares) is programme language with open-market purchases only \u2014 no entered own-share forward (R-B10). Issuer instruments stand under eq.issuer and do not ground the row (R-B2).",
+    "location": "Item 5; Note 9, Shareholders' Equity (whole read)",
+    "features": {
+     "evidence_document": "primary",
+     "read.coverage": "whole",
+     "eq.issuer": "found \u2014 warrant issued to the U.S. Department of the Treasury on February 13, 2009 to purchase 246,640 shares of common stock at $50.92 per share, expiring February 13, 2019, outstanding at December 31, 2011 (Item 5; Note 9); $1,207 thousand of the Series A Preferred proceeds allocated to the warrant on a relative-fair-value basis (equity-side allocation, no liability classification stated); the Series A Preferred Stock itself was fully redeemed by November 18, 2009; the 1986 common share purchase rights expired December 31, 2009"
+    }
+   }
+  }
+ }
+]
