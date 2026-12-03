@@ -92,6 +92,39 @@ build is commissioned by this note.
   opens with them as hard rules, and the feature tiers score
   only what the rules leave open.
 
+## 2b. Compiler requirements (owner, via the coordinator,
+2026-12-02) — binding on the finalized query compiler
+
+1. **Chain traversal with a terminal residue price.** The
+   compiler traverses the feature chain in the cascade's
+   order and knows when it stands at the last feature in
+   the chain. At the terminal node it assembles the
+   chain's accumulated feature set — every feature the
+   traversal has carried to that point — and prices the
+   ANCHORLESS RESIDUE: the features (and the filings they
+   select) that price positive or negative while carrying
+   no actual derivative or risk-class anchor. The residue
+   is a priced output of the compilation, not an
+   afterthought — it is the audit that keeps unanchored
+   signal visible instead of silently carried into a
+   class row. Price form, per chain, on gold: the
+   anchorless share of the chain's positive price and
+   the anchorless share of its negative price.
+2. **Exemption registry with reasons.** A feature that
+   does not need the anchor requirement does not simply
+   lack it — it stands in an exemption registry beside
+   the feature registry, each entry naming the feature,
+   the requirement it is exempt from, and the reason.
+   Standing reason shapes (enumerated from the stock):
+   the form IS its class's anchor; the gen context-bound
+   forms, whose subject is the anchor; shared/frame forms
+   whose anchor is the filing frame itself;
+   definitionally-anchored forms. **An exemption without
+   a reason does not compile** — the enforcement form,
+   matching the checklist's intake gate: unregistered
+   anchorlessness is a defect; registered exemption with
+   a reason is a decision.
+
 ## 3. The decision stage's place
 
 The LLM stage (Jev / d1.2 under MODELS.md's bars) becomes
