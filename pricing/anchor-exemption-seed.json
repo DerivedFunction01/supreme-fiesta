@@ -1,0 +1,31 @@
+{
+ "note": "Anchor-exemption seed for the compiler's exemption registry, from lane 14's authored stock (census 2026-12-02 over 1,167 leaves in 17 registers). Only leaves whose exemption is intended are listed, each with its reason shape and reason. All other leaves in this seat's registers carry an anchor under the anchor rule's full reading (instrument noun incl. singulars, class/underlying term, derivative(s), hedging form, notional, risk-class phrase). Future registers authored at this seat carry anchor_exemption on the face of any anchor-exempt leaf.",
+ "exemptions": [
+  {
+   "leaf_ids": "gen.sig_* (34 leaves in pricing/tuning-gen-sig.json: verb x {earnings, income} NEAR forms at w15/w20, plus \"comprehensive income\" and \"statement of operations\")",
+   "shape": "gen context-bound",
+   "reason": "The gen family's significance leg: the form measures where an amount is recognized/reported, and is meaningful only inside the gen combination whose other leg carries the derivative anchor. The leaf is deliberately anchorless; its context is the gen frame, supplied by the combination."
+  },
+  {
+   "leaf_ids": "gen.nd_discontinued_accounting, gen.nd_discontinued_accounting_w10, gen.nd_discontinued_accounting_w20 (pricing/designation-family.json)",
+   "shape": "definitionally-anchored",
+   "reason": "The interrupted-construction fallback for 'discontinued hedge accounting': the anchor term (hedge) is the dropped middle term of the construction the leaf prices. The construction is definitionally the hedge-designation discontinuation form; no other population reads 'discontinued ... accounting' in this frame."
+  },
+  {
+   "leaf_ids": "ir.rate_lock, ir.rate_locks, ir.lock_agreement, ir.lock_agreements (pricing/vocabulary-intake.json)",
+   "shape": "form-is-the-anchor",
+   "reason": "A rate lock (interest rate lock commitment) is itself the ir instrument; the phrase names the instrument with no separate anchor term to add."
+  },
+  {
+   "leaf_ids": "cr.g1_default_event (\"event of default\"), cr.g1_default_basket (\"first-to-default\") (pricing/cr-near-gen-tranche1.json)",
+   "shape": "form-is-the-anchor",
+   "reason": "Credit-event and basket-default phrases that name the credit instrument/event itself; the phrase is the anchor."
+  },
+  {
+   "leaf_ids": "menu.*_*_guarantees (7 leaves across pricing/tuning-menu-c1.json, tuning-menu-c2.json, tuning-menu-c4.json)",
+   "shape": "form-is-the-anchor",
+   "reason": "Guarantees are a cr-class instrument (the cr anchor set prices guarantee forms); inside the menu constructions the member term is the instrument noun itself, class-bound by the pair's set membership. Registered defensively: on the class-term reading the leaves are anchored and need no exemption; if the compiler's anchor list does not carry 'guarantee', this entry is their exemption."
+  }
+ ],
+ "census_artifacts_not_exemptions": "The naive token census flags 215 of 1,167 leaves; all but the 49 classified at this seat resolve as anchored under the rule's full reading \u2014 commodity underlyings with 'contracts' (the cp matrix form, ruled anchored), singular instrument nouns (put/call in the eq tuning forms), credit-structure terms (tranche/default in cr.g1_tranche_default*), designation vocabulary (de-designated, removes designation), ASR and capped-call phrase forms. The eq accelerated-repurchase forms stand as form-is-the-anchor if the compiler requires an entry; not listed above because 'repurchase' in the ASR construction names the eq instrument \u2014 flagged here so the registry author can rule it once."
+}
