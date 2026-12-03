@@ -1,0 +1,53 @@
+{
+ "accession": "0000950144-97-002709",
+ "cik": 763901,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swaps outstanding at December 31, 1996 in Note 25's table of derivative instruments held at December 31: pay floating/receive fixed $25,000K notional (fair value $98K) and pay fixed/receive floating $115,000K notional (fair value $(13)K); the swap activity table shows an ending balance of $140,000K for 1996; the same table carries interest rate caps of $13,250K and interest rate swaptions of $22,149K notional (fair value $1,233K). MD&A corroborates: at December 31, 1996 the notional of derivative off-balance sheet items was $162 million of which $140 million were interest rate swaps. Trading interest rate futures and options were also held at year-end fair values (Note 25 trading tables; Note 1 trading securities policy names interest rate futures and options contracts). Accrual/hedge accounting language is mechanics only; no dedesignation event is stated anywhere (pre-FAS 133 era).",
+   "location": "Note 25 - Risk Management and Trading Activities, derivative instruments held at December 31 table (F-65) and interest rate swaps activity table; MD&A Risk Management section",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap.receive_fixed": "pay floating/receive fixed interest rate swaps, $25,000K notional at December 31, 1996, fair value $98K (Note 25 held-at-December-31 table)",
+    "ir.swap.pay_fixed": "pay fixed/receive floating interest rate swaps, $115,000K notional at December 31, 1996, fair value $(13)K (Note 25); swap activity ending balance $140,000K",
+    "ir.cap.purchased": "interest rate caps, $13,250K notional in the held-at-December-31 table (Note 25); Note 1 policy: the Corporation uses protected interest rate agreements (CAPS) to reduce vulnerability to adverse rate fluctuations, premium amortized over the agreement's life",
+    "ir.swaption": "interest rate swaptions, $22,149K notional at December 31, 1996, fair value $1,233K (Note 25 held-at-December-31 table)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign exchange contracts are carried in Note 25's table of the derivative instruments the Corporation held at December 31, with 1996/1995 notional, average and fair-value amounts on the row (values 178 / 748 / 963 / 484 as linearized). Note 25's foreign exchange contracts section states the Corporation enters into FX contracts in the spot or futures market for customers, with forward and futures contracts to purchase or sell currencies settling over periods of up to one year and recorded at market value; trading forwards and futures contracts stood at a $680K liability fair value at December 31, 1996 (net losses $(2,429)K). Note 23 lists foreign exchange contracts among the off-balance sheet financial instruments the Corporation is a party to. No cross-currency interest rate swap is named anywhere in the filing, so no fx.ccirs payload arises and R-B1 double-grounding does not apply.",
+   "location": "Note 25 - Risk Management and Trading Activities, held-at-December-31 table and Foreign exchange contracts section (F-65/F-66); Note 23",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward.commitment": "foreign exchange contracts (spot, forward and futures contracts to purchase or sell currencies) carried in Note 25's held-at-December-31 table with 1996 amounts; trading forwards and futures contracts at $680K liability fair value at December 31, 1996"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity contract, no commodity futures position with the filer as a party, and no NPNS election anywhere. The filing's futures are interest rate futures (Note 1 trading securities policy) and currency futures (Note 25). The only commodit- hits in the body are the bank-note programme's Indexed Notes boilerplate inside the exhibit offering documents (notes that may be issued with principal or interest indexed to commodity prices) \u2014 issuer programme language under R-B8, with no issued commodity-indexed note or commodity position stated.",
+   "location": "whole read (Items 1-9, Notes 1-30, MD&A, exhibits) + over-broad stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit default swap, credit derivative, or credit-contingent payout instrument anywhere (credit default / credit deriv / credit protection stems all zero). The credit surface is counterparty credit-risk prose on the derivative book (Note 25), commitments to extend credit and standby/commercial letters of credit (Note 23 \u2014 credit extension in the lending business, not credit derivatives), the parent's guarantee of subsidiary BanPonce Financial Corp's debt issuance and the FDICIA capital-plan guarantee (financing/regulatory guarantees; no payout contingent on a third-party credit event in derivative form under R-B15), and government-guaranteed loans.",
+   "location": "whole read (Items 1-9, Notes 1-30, MD&A, exhibits) + over-broad stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, equity forward, purchased equity option, or held warrant anywhere \u2014 every warrant- hit is representations-and-warranties boilerplate in the exhibit bank-note distribution agreements, and no stock-index contract appears. Issuer specimen recorded under eq.issuer: the Series A Participating Cumulative Preferred Stock Purchase Rights (shareholder rights plan) outstanding at year-end. Considered and not classed: the preferred stock of Citizens Bank (Jamaica) purchased in Q1 1996, convertible into an additional 10% of that bank's common equity \u2014 a held equity investment security, not a freestanding option or warrant contract; the December 1994 stock repurchase programme (no shares repurchased) is programme language, not an entered own-share forward (R-B10); employee stock option plans are compensation apparatus.",
+   "location": "whole read (cover, exhibit index Ex. 4.2/10.2, Notes 1-30, MD&A) + over-broad stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Series A Participating Cumulative Preferred Stock Purchase Rights (shareholder rights plan under the Rights Agreement dated August 11, 1988; Certificates of Resolution creating the series at Exhibit 4.2) \u2014 registered under Section 12(g) and outstanding at December 31, 1996; issuer instrument under R-B2, no state effect"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t2 (lane 13 commission; lane 02 capture derivative-capture-expansion-t2-20261203T061054Z), primary verified against the packet face (accession 0000950144-97-002709, sha256 13b4e762); cover/designation check first: the Form 10-K cover designates BanPonce Corporation, 'For the Fiscal Year Ended December 31, 1996' (conformed period of report 19961231, fiscal year end 1231) \u2014 designation matches the key year; read whole from the staged packet (Items 1-9 and Notes 1-30 read entire, Part III Items 10-14 and signature block excluded per protocol, followed by the over-broad stem sweep with every hit context eyeballed)",
+ "supersede": true
+}
