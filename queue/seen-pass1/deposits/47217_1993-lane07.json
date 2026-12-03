@@ -1,0 +1,64 @@
+[
+ {
+  "accession": "0000899243-94-000006",
+  "cik": "47217",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no commodity contract, futures position, or forward purchase book anywhere in the submission (futures/forward stems zero hits). No NPNS election is stated and no derivative forward book exists for one to attach to \u2014 the Park-Ohio question does not arise.",
+    "features": {
+     "cp.npns": "no election stated; no forward book exists for an election to attach to",
+     "read.coverage": "whole"
+    },
+    "location": "Whole submission (10-K primary, EX-13, EX-21, EX-23, EX-99) \u2014 stem sweep negative",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap or credit-contingent payout contract anywhere in the submission ('credit default' stem zero hits); R-B15 not engaged. The 'Concentrations of credit risk' passage (EX-13 pp.33-34) is exposure discussion over cash investments and trade receivables; the letters of credit and bank guarantees named there are collateral the company requires from its customers, and the flooring arrangements are with third-party financing companies \u2014 credit support, not entered credit positions.",
+    "features": {
+     "cr.considered": "customer-collateral letters of credit/bank guarantees and third-party flooring arrangements priced as credit support received, not credit positions",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13, Notes to Consolidated Financial Statements, 'Financial Instruments \u2014 Concentrations of credit risk' (pp.33-34); whole-submission stem sweep otherwise negative",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No warrants issued or held (warrant stem zero hits), no convertible instruments (convertib- stem zero hits), no bifurcated features. Equity-linked content is issuer-side only: three employee stock option plans (1979/1985/1990; 13,912 thousand options outstanding at Oct 31, 1993), the Employee Stock Purchase Plan, restricted stock and stock appreciation rights \u2014 compensation/issuer instruments recorded under eq.issuer. Long-term stock investments ($88M carrying, $106M fair value, EX-13 p.34) are plain shareholdings, not held warrants or options. Preferred stock authorized 300,000,000 shares, none issued.",
+    "features": {
+     "eq.issuer": "employee stock option plans (13,912K options outstanding at the anchor), ESPP, restricted stock, SARs \u2014 issuer-side compensation only; issued non-bifurcated instruments none; no liability-classified freestanding own-share instrument",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13, Notes, 'Shareholders' Equity' (pp.36-37) and 'Fair value of financial instruments' table (p.34); whole-submission stem sweep",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Financial Instruments note (EX-13 p.33): 'The company had foreign exchange contracts of $3.0 billion and $2.5 billion outstanding at October 31, 1993 and 1992, respectively. The foreign exchange contracts require the company to exchange foreign currencies for U.S. dollars and generally mature within six months.' Fair value table at October 31, 1993 (p.34): 'Foreign exchange contracts, including options' carrying amount $32 million, estimated fair value $66 million. No cross-currency swap is named or described anywhere in the submission \u2014 no CCIRS question arises.",
+    "features": {
+     "fx.ccirs": "false \u2014 no cross-currency swap named or described",
+     "fx.forwards": "foreign exchange contracts $3.0B outstanding at Oct 31, 1993, including options per the fair-value table; exchange foreign currencies for USD; generally mature within six months",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13, Notes to Consolidated Financial Statements, 'Financial Instruments \u2014 Off-balance-sheet risk' (p.33) and 'Fair value of financial instruments' table (p.34)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Financial Instruments note (EX-13 p.33): 'The company enters into interest rate swap agreements to manage its exposure to interest rate changes. The transactions generally involve the exchange of fixed and floating interest payment obligations without the exchange of the underlying principal amounts.' Fair value table at October 31, 1993 (EX-13 p.34) carries an anchor-dated line 'Interest rate swap agreements' at carrying amount $-- and estimated fair value $26 million, attesting swap agreements outstanding at the year-end anchor. Named immateriality call: the note's statement that off-balance-sheet exposures under the swaps 'were not material' at October 31, 1993 and 1992 is priced as immaterial, not absent \u2014 the anchor-dated fair-value entry governs. Counter-reading (no position, on the nil carrying amount and the not-material sentence) recorded and not taken.",
+    "features": {
+     "ir.named_call": "immateriality \u2014 filer states swap exposures 'not material' at the anchor; priced ACTIVE_YE (immaterial is not absent) on the anchor-dated fair-value table entry",
+     "ir.swaps": "interest rate swap agreements outstanding at Oct 31, 1993; fixed/floating payment exchange, no principal exchange; estimated fair value $26M at the anchor",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13, Notes to Consolidated Financial Statements, 'Financial Instruments \u2014 Off-balance-sheet risk' (p.33) and 'Fair value of financial instruments' table (p.34)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1993",
+  "reader": "lane07",
+  "source": "Packet 47217_1993 (expansion tranche t17): full staged submission read in place \u2014 Form 10-K primary plus EX-13 (1993 Annual Report to Shareholders, the Item 8 financial-statements carrier) riding inside the submission, EX-21, EX-23, EX-99; Part III Items 10-14 and signature block excepted as known-empty; post-read stem sweep with every hit eyeballed. Guard-clean packet. Pre-FAS 133 era filing."
+ }
+]
