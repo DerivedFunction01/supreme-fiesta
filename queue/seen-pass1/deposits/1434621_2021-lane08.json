@@ -1,0 +1,43 @@
+[
+ {
+  "accession": "0001434621-22-000009",
+  "cik": "1434621",
+  "classes": {
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Whole read of the 10-K for the fiscal year ended December 31, 2021 (packet key year; no miskey). Item 7A states that other than the Credit Facility the Company does not have any financial instruments exposed to significant market risk, and the Credit Facility was undrawn at December 31, 2021. No interest rate swap, cap, collar or other rate contract appears on any surface; Note 2 carries no derivatives or hedging policy, the consolidated balance sheets carry no derivative asset or liability lines, and comprehensive income equals net income (no AOCI hedging component). Post-read stem sweep: 'swap' stem one hit file-wide, inside the Inline XBRL header taxonomy string only; no rate position at the anchor, at the opening instant, or in-year.",
+    "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Note 2 (Significant Accounting Policies); Note 15 (Debt \u2014 Credit Facility); whole read",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Whole read: no foreign currency forward, option, swap or cross-currency position on any surface; the marketplace operations are U.S.-dollar denominated and no foreign operation or currency exposure is attested. Post-read stem sweep: 'cross-currency' stem zero file-wide (no ccirs); 'forward' hits are forward-looking-statement boilerplate and net-operating-loss carryforwards only. No FX position at the anchor, at the opening instant, or in-year.",
+    "location": "Whole read of the 10-K (no foreign-exchange surface)",
+    "state": "INACTIVE"
+   },
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Whole read: no commodity derivative position or programme on any surface. Post-read stem sweep: 'commodit' stem zero file-wide; the Company operates online consumer marketplaces for loans, credit cards and insurance with no commodity book.",
+    "location": "Whole read of the 10-K (no commodity surface)",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "Whole read: no credit default swap, total return swap or credit-linked instrument on any surface. Post-read stem sweep: 'credit default' stem zero file-wide; the sole 'total return' hit is the Item 5 comparative stock performance graph (cumulative total stockholder return), not an instrument. Credit content is the Consumer segment's credit-card and loan marketplace operations and ordinary credit-loss allowances, not credit derivatives.",
+    "location": "Item 5 (stock performance graph); Note 22 (Segment Information); whole read",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Whole read: no equity swap, equity forward, purchased option or held warrant on another firm's stock; the Stash Financial interest ($158.1M carrying value) is plain equity securities under the measurement alternative, not a derivative (Note 8). Issuer-side only (eq.issuer in form): the 0.50% Convertible Senior Notes due 2025 ($575.0M) and the 0.625% Convertible Senior Notes due 2022 ($169.7M principal remaining) were outstanding at the December 31, 2021 anchor; the 2020 Hedge purchased call options (covering 1.2M shares, strike approximately $461.19, $124.2M paid July 24, 2020) and the sold 2020 Warrants (1.2M shares, strike $709.52) were outstanding at the anchor, and after the July 24, 2020 pro-rata partial termination the remaining 2017 Hedge calls and 2017 Warrants (0.8M shares each; warrant strike $266.39) also remained outstanding \u2014 all indexed to the Company's own stock, equity-classified with net cost recorded in additional paid-in capital (Note 15), and under the register boundary issuer warrants/conversion features and their note-hedge calls are issuer instruments, not eq usage. Remaining equity surfaces are the Company's own stock options, RSUs and ESPP.",
+    "location": "Note 15 (Debt \u2014 Convertible Note Hedge and Warrant Transactions); Note 8 (Investments in Equity Securities); Item 15 exhibit index (Exhibits 4.5, 4.6, 10.18, 10.19, 10.30\u201310.33)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2021,
+  "reader": "lane08",
+  "source": "packet",
+  "supersede": true
+ }
+]
