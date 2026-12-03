@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-10-043035",
+ "cik": 1466258,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative position was held at the December 31, 2009 anchor and none was used in-year. The only rate contracts named are interest rate locks entered in March 2005 (for the $300 million Senior Notes due 2015) and in Q3 2008 (for the ~$1.4 billion Senior Notes due 2013 and 2018), each 'effectively terminated upon issuance of the underlying debt' - both closed before FY2009; the $2.8 million reclassified out of AOCI into 2009 interest expense is the amortisation tail of the closed 2008 locks (R-D2 residue, not in-year use), with $12.6 million of deferred losses still in AOCI at year-end. The Trane cross currency swap does not ground this row under R-B1 v2/v3: it is named only a 'cross currency swap', is nowhere described as exchanging interest streams in two currencies, no rate is stated for the swapped (U.S. dollar) leg, and the filing frames it as a foreign currency cash flow hedge - on the priced description line, silence on the leg's rate is a currency conversion only. The December 31, 2009 derivative fair-value table carries currency derivatives alone. Whole read plus stem sweep: no interest rate swap, lock in force, cap, floor or collar.",
+   "location": "Note 14 - Financial Instruments ('Other Hedging Instruments'); Item 7A (Interest Rate Exposure)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Currency derivatives (forward contracts) stood outstanding at the December 31, 2009 anchor: notional $884.8 million excluding the cross currency swap; balance-sheet fair values at year-end of $0.3 million asset / $2.7 million liability designated as accounting hedges and $7.0 million asset / $5.2 million liability not designated; Item 7A rests on 'the firmly committed currency derivative instruments in place at December 31, 2009' and Note 16 confirms the year-end derivative instruments are forward contracts related to non-U.S. currencies. In-year tail: the cross currency swap assumed in the June 2008 Trane acquisition, fixing the U.S. dollar cash flows on the GBP 60.0 million 8.25% senior notes, matured and settled on June 1, 2009 with the notes (cash-flow statement: settlement of cross currency swap, $26.9 million paid) - priced on this row alone under R-B1 v2/v3 (no rate stated for the swapped leg; framed as a foreign currency cash flow hedge), so no ccirs payload is carried; maturity is not a dedesignation event.",
+   "location": "Note 14 - Financial Instruments ('Currency and Commodity Hedging Instruments' and fair-value tables); Item 7A (Foreign Currency Exposures); Note 16",
+   "state": "ACTIVE_YE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Commodity derivatives were used in-year and none stood at the anchor. The class stood outstanding at December 31, 2008 (notional $21.3 million); the FY2009 income-effects table for derivatives not designated as hedges records a $1.8 million gain on commodity derivatives in 2009 earnings (Other, net), evidencing positions live during FY2009; and the filing states expressly 'The Company had no commodity derivatives outstanding as of December 31, 2009' (Item 7A: 'We do not have any committed commodity derivative instruments in place at December 31, 2009'; raw-material exposure otherwise managed with fixed price supply contracts). In-year use with none held at year-end is EXITED_YE. The discontinuance of hedge accounting for the commodity hedges occurred during 2008 - a prior-year event, not an anchor-year dedesignation - so the dedesignated flag stays false.",
+   "location": "Note 14 - Financial Instruments ('Currency and Commodity Hedging Instruments'; not-designated income-effects table); Item 7A (Commodity Price Exposures)",
+   "state": "EXITED_YE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument is named anywhere in the whole read (credit default / CDS / credit derivative stems: zero hits). The credit surface is exposure borne, not a position: counterparty concentration on the Company's own forward contracts (Note 14), the retained first-loss interest in the Company's own receivables under the accounts receivable purchase facility (Note 12), guarantees of the group's own public debt and Trane's energy-savings performance guarantees under service contracts (Note 23) - own-obligation support, none of it a credit-contingent payout under R-B15.",
+   "location": "Whole filing (census); Note 14 (Concentration of Credit Risk); Note 12; Note 23",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or other entered equity contract was used in-year or stood at the anchor. The only equity derivatives named are the two total return swaps entered in August 2006 to hedge share-based compensation expense ($52.6 million aggregate notional), terminated in part on June 11, 2007 and settled in full on August 6, 2007 - prior years only, so no EXITED_YE leg arises for FY2009. The share repurchase programme shows zero purchases in every quarter of 2009 (programme language only, R-B5/R-B8). Issuer instruments ride the row as payload under eq.issuer.",
+   "location": "Note 14 - Financial Instruments ('Other Hedging Instruments' - total return swaps); Item 5 (issuer purchases table)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "4.5% Exchangeable Senior Notes due 2012, $345 million issued April 2009 by IR-Global and outstanding at December 31, 2009: holders may exchange into cash up to principal plus cash, ordinary shares or a combination for the option remainder at the Company's option; proceeds allocated ~$305 million to debt and ~$39 million (after fees) to equity under ASC 470 - an embedded exchange feature in an own-issued instrument, equity-side under the R-B2/R-B7 carve-out, outstanding at year end. Also embedded on the issuer side: the holder put feature on the $343.6 million fixed-rate debentures outstanding at the anchor (early repayment at the holder's option on each issuance anniversary; $2.1 million put-exercised during 2009), carried as debt, not bifurcated as a derivative. Employee stock options, SARs, RSUs and performance shares (Note 18) are compensation apparatus, not issuer financing instruments, and are not carried here."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-10-043035, sha256 d1cad276); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE on the body - the staged primary is the complete Form 10-K (Parts I, II, III and IV all present; Item 7 MD&A, Item 7A and the Item 8 financial statements with Notes 1-25 and Schedule II read in full), so the read proceeded on coverage whole; cover/designation check first: Form 10-K cover designates Ingersoll-Rand plc, 'For the fiscal year ended December 31, 2009', Commission File No. 001-34400 - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
