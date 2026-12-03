@@ -1,0 +1,71 @@
+[
+ {
+  "accession": "0000950152-94-000341",
+  "cik": "80661",
+  "fiscal_year": "1993",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet 80661_1993 (expansion-t18 supply); primary.bin = full 10-K submission 0000950152-94-000341.txt (967,862 B, guard-clean). Whole submission read in place: 10-K body Parts I/II/IV and Item 14(d) schedules, EX-13 (1993 Annual Report) carrying the Item 8 consolidated financial statements and Notes 1-12 read in place inside the submission, EX-10.B/C compensation plans, EX-21 subsidiaries, EX-28 statutory Schedule P; EX-4 indentures and EX-11/EX-24 stem-swept. Part III Items 10-14 and signature block excepted as known-empty (Part III incorporated from proxy statement; Item 13 related-party substance duplicated in EX-13 Note 10, read). Post-read stem sweep over the entire submission with every hit eyeballed: swap x2, forward x4, convertib- x20, warrant x8 (all 'warranty'/trustee boilerplate), option x82 (borrowing-facility rate options, issuer redemption options, employee stock options); notional/collar/floor/cross-currency/'credit default'/bifurcat-/embedded/NPNS/'normal purchase'/dedesignat-/hedg-/derivative/futures stems all zero hits.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "EX-13 Note 2 (Investments): 'As of December 31, 1993 and 1992, the Company had forward and future positions with contract values of $901.2 million and $375.9 million, respectively, offset by short forward, future or interest rate swap positions (market values of $3.5 million and $1.7 million, respectively)'. Interest rate swap positions are among the offsetting positions held at the December 31, 1993 anchor; the long forward/future book is a fixed-income investment book. EX-13 Note 1 policy: 'Financial instruments with off-balance-sheet risk are used in normal investment activities and include commitments to extend credit and various forward, future and interest rate swap positions.'",
+    "location": "EX-13 (1993 Annual Report), Note 2 - Investments, final paragraph; Note 1 - Reporting and Accounting Policies (Investments)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.instruments": "interest rate swaps (short, offsetting) plus forward/future positions on fixed-income investments",
+     "ir.forward_future_contract_value_ye1993": "$901.2 million (YE1992: $375.9 million)",
+     "ir.offset_market_value_ye1993": "$3.5 million combined market value of short forward, future or interest rate swap offset positions (YE1992: $1.7 million)",
+     "ir.named_call": "Swap disclosure sits inside an aggregate offsetting-positions sentence with no swap-only notional or market value broken out. Counter-reading: swaps named only as one possible offset type, not necessarily held at the anchor. Not taken: the sentence reports positions actually held at both year-ends with market values stated for the offset book, and the $901.2M forward/future investment positions ground ir independently.",
+     "ir.hedge_accounting": "none designated; cost/market differences flow into net realized gains (losses) on security sales when realized (Note 1); no dedesignation language anywhere (dedesignat-/hedg- stems zero)"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "EX-13 Note 2 (Investments): '...and unmatched short foreign currency positions as of December 31, 1993 with contract values of $80.9 million (market values of $1.9 million)'. Outright short foreign currency positions held at the anchor, expressly unmatched (not offset by the forward/future book). No cross-currency swap is named or described anywhere in the submission (cross-currency stem zero hits), so no CCIRS question arises and no fx.ccirs flag is set.",
+    "location": "EX-13 (1993 Annual Report), Note 2 - Investments, final paragraph",
+    "features": {
+     "read.coverage": "whole",
+     "fx.instrument": "unmatched short foreign currency positions (investment activities)",
+     "fx.contract_value_ye1993": "$80.9 million",
+     "fx.market_value_ye1993": "$1.9 million",
+     "fx.ccirs": "false - no cross-currency swap named or described; positions are outright short currency positions",
+     "fx.context": "Company also operates in Canada (~2% of revenues/assets, Item 1(d)); the anchor positions are investment-book positions per Note 2, not translation exposure"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no commodity contract, commodity futures or commodity forward book anywhere in the submission. The only forward/future positions are the financial investment positions disclosed in EX-13 Note 2 (fixed-income forwards/futures and foreign currency), with interest rate swaps as offsets. No NPNS/'normal purchase' language exists (stems zero) and no commodity book exists for an election to attach to.",
+    "location": "Whole submission; EX-13 Note 2 (sole forward/future disclosure, financial underlyings only)",
+    "features": {
+     "read.coverage": "whole",
+     "cp.npns": "no election stated and no commodity forward book exists for one to attach to - NPNS question does not arise"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout contract anywhere in the whole read; no credit default swap or credit derivative named ('credit default' stem zero hits). Considered and not classed: the $46.0 million of committed uncollateralized lines and letters of credit ($0 outstanding at December 31, 1993; $1.7 million at YE1992) in EX-13 Note 2 are the Company's own commitments to extend credit - stand-ready lending support, not an entered credit position; reinsurance counterparty exposure (Note 3) is insurance credit risk monitoring, not a credit derivative. R-B15 not engaged.",
+    "location": "EX-13 (1993 Annual Report), Note 2 - Investments; Note 3 - Reinsurance",
+    "features": {
+     "read.coverage": "whole",
+     "cr.considered": "$46.0M committed uncollateralized lines/letters of credit, $0 outstanding at YE1993 - own commitments to extend credit (stand-ready support), not a credit-contingent payout position"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No warrants issued or held (all 8 'warrant' hits are 'warranty' covenants and trustee-warrant boilerplate in the EX-4 indentures); no held warrants or options on another firm's stock - the investment portfolio's equity securities are plain common and preferred stocks (Schedule I; the 4.9% MBNA stake bought 1991 was a plain shareholding, sold entire in 1993, EX-13 Note 10). No bifurcated embedded feature is recorded anywhere (bifurcat-/embedded stems zero). Issuer side only, recorded under eq.issuer: employee stock options under the 1989 Incentive Plan (4,488,887 outstanding at YE1993) and the 1985 Restricted Stock Plan are compensation; the issued $75.0M Floating Rate Convertible Subordinated Debenture due 2008 was converted into 9,000,000 Common Shares on December 16, 1992 - before FY1993 - and is a non-bifurcated issued convertible, non-usage and historical only in any event.",
+    "location": "EX-13 Note 9 - Employee Benefit Plans (Incentive Compensation Plans); EX-13 Note 10 - Related Party Transactions; Schedule I - Summary of Investments; 10-K Item 7 MD&A",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "issued convertible debenture ($75.0M FR Convertible Subordinated Debenture due 2008, converted Dec 16, 1992, pre-period) and employee stock option/restricted stock plans - issuer-side non-usage, non-bifurcated",
+     "eq.held": "none - no warrants or options on another firm's stock held; portfolio equities are plain common/preferred shares"
+    }
+   }
+  }
+ }
+]
