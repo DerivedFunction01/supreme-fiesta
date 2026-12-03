@@ -132,3 +132,29 @@ prose — those specimens fail step 4 (a non-definitional
 instrument sentence exists) and sit in the control, which is
 where the price will show whether the conjunction's
 strictness is what earns.
+
+## Addendum — filing-level flag emit (lane 14 join)
+
+The step-3 classification emits, as a by-product of the
+same run, a join file for lane 14's instrument-menu
+(boilerplate-gradient stratum, defined by definitional-frame
+presence — this pricing is its frame source; one detector,
+no second build). Shape: one row per (accession, class)
+classified, as JSONL or CSV, fields:
+
+- `accession`, `risk_class`
+- `n_instrument_sentences` — sentences carrying a class
+  instrument term (step 2)
+- `n_definitional_sentences` — of those, definitional under
+  the detector (step 3)
+- `definitional_share` — n_definitional / n_instrument
+  (null where n_instrument = 0; such specimens are out of
+  the test's scope but may stand in the emit for coverage,
+  flagged by the null)
+- `definition_only` — boolean, step 4's verdict
+
+Lane 14 joins on (accession, class). If the stratum needs
+flags over bodies beyond the gold population (all
+fixture-held bodies), that is a separate detector run over
+the stores at lane 03 under commission — the emit shape is
+the same.
