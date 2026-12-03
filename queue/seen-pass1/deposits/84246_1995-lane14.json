@@ -1,0 +1,44 @@
+{
+ "accession": "0000912057-96-005193",
+ "cik": 84246,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set. Note 2 states expressly: 'The Company does not invest in derivative securities or collateralized mortgage obligations (CMOs).' Interest rate risk is managed by asset/liability matching of fixed-income securities to anticipated liability payouts (MD&A, Liquidity). The debt stack is plain: $46M 6.0% convertible debentures due 2003, the 9.75% Industrial Development Bond retired December 1, 1995, and $2.8M drawn on a $10M line at a variable 6.48% at the anchor (Note 4) \u2014 pricing terms of the firm's own borrowings, not positions. No in-year derivative use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "EX-13 Note 2 (Investments); Note 4 (Long-Term Debt); MD&A Liquidity and Capital Resources",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract, forward, or cross-currency swap anywhere; no CCIRS named, so R-B1 is not engaged. The foreign surface is holdings and operations only: foreign-government bonds of $498,208 inside the held-to-maturity portfolio (Schedule I / Note 2), Canadian and Bermuda subsidiaries (EX-21.1), and Item 1(d)'s statement that foreign operations are not material. Exposure without an instrument is not use (R-B8).",
+   "location": "10-K Item 1(d); Schedule I; EX-13 Note 2; EX-21.1",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11), no NPNS election (R-B9 not engaged). The ophthalmic segment's contact lenses, frames and sunglasses are physical inventory bought and sold in the ordinary course; the insurance book is property/casualty coverages, not commodity positions.",
+   "location": "Whole document set (10-K body, Schedules I-VI, EX-13 statements and Notes 1-12)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere (R-B15 not engaged). The credit surface is exposure borne on the firm's own book: reinsurance recoverables of $197.3M with a $16.3M allowance for insolvent reinsurers (Notes 1E/5, Schedule V) \u2014 counterparty risk on its own reinsurance assets, not written credit protection. The one standby letter of credit ($2,070,000, Note 10) was issued for the Company's own account to secure amounts sought in litigation over an insurance claim \u2014 support of its own obligation, not a credit position.",
+   "location": "EX-13 Notes 1E, 5, 10; Schedule V",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held warrant, equity swap/forward, purchased option, or freestanding liability-classified own-share instrument; no derivative liability is carried anywhere. The issuer complex stands on the eq.issuer payload: the $46M 6.0% convertible debentures and the 1995 Incentive Stock Option Plan options (65,625 granted at $20.60, all outstanding at December 31, 1995, none exercisable, Note 8). ESOP and Rabbi Trust purchases are of the Company's own shares for compensation plans \u2014 programme/plan purchases, not entered own-share forwards (R-B10).",
+   "location": "EX-13 Note 4 (Long-Term Debt); Note 8 (Employee Benefits); Schedule II",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "$46,000,000 of 6.0% convertible debentures issued July 28, 1993, maturing July 15, 2003, outstanding at December 31, 1995, convertible at the holder's option into RLI Corp. common stock at an adjusted conversion price of $26.00 per share (Note 4); embedded conversion feature in own-issued debt, issuer-side under the R-B2/R-B7 carve-out. Also on the payload's face: the 1995 non-qualified Incentive Stock Option Plan \u2014 65,625 options granted in 1995 at $20.60, all outstanding and none exercisable at the anchor (Note 8) \u2014 compensation apparatus."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t18 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t18-redrive-20261203T140418Z), primary verified against the packet face (accession 0000912057-96-005193, sha256 985e850b); cover/designation check first: Form 10-K cover designates RLI Corp., 'For the fiscal year ended December 31, 1995' (SEC header: conformed period of report 19951231) \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form: the 10-K body delegates Items 5-8 substance to the Annual Report to Shareholders, which stands inside the same primary as Exhibit 13 and was read entire as the document set under R-B4 (statements, Notes 1-12, MD&A), together with Schedules I-VI and EX-11/21/23/28/27; stem sweep over the whole set returns exactly one derivative-stem hit \u2014 Note 2's express non-use sentence",
+ "supersede": true
+}
