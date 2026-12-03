@@ -1,0 +1,44 @@
+{
+ "accession": "0000903112-97-000488",
+ "cik": "919745",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no interest rate swap, cap, floor, collar or other rate contract is stated anywhere in the filing. The sole rate-form text is the category list in the Senior Indebtedness definition of the issued convertible note (Exhibit 10.24 \u00a71(a)(vi): 'obligations of the Company with respect to interest swap obligations and foreign exchange agreements') \u2014 a definitional category of a subordination clause, stating no position held or entered. No in-year rate-derivative use is stated, so no EXITED leg (R-B5).",
+   "location": "Whole filing; only hit at Note I / Exhibit 10.24 \u00a71(a)(vi)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no foreign currency contract, forward, option or hedge is stated anywhere; the stem 'currenc' has zero hits in the body outside the same definitional category list in Exhibit 10.24 \u00a71(a)(vi) (foreign exchange agreements named as a Senior Indebtedness category only). The Danish subsidiary's operations (HemaSure A/S) carry no stated FX derivative or hedging activity. No in-year FX use stated, so no EXITED leg (R-B5).",
+   "location": "Whole filing; only hit at Exhibit 10.24 \u00a71(a)(vi)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: 'commodit' stem zero hits; no commodity contract, futures position as a party, or physical-delivery contract is stated. The single-source supply contract for blood filter media is an ordinary purchase arrangement with no NPNS election stated and no derivative contract to elect on (R-B9 not engaged).",
+   "location": "Whole filing (stem sweep zero)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit default swap, credit-linked instrument or credit-contingent payout is stated (R-B15 not engaged). Credit surface is context only: customer credit evaluations and a $10,000 doubtful-accounts allowance (Note E), the definitional 'indebtedness of others guaranteed by the Company' category in Exhibit 10.24 \u00a71(a), and Sepracor's guarantee of the Company's own equipment-lease obligations (Note H) \u2014 the Company is the guarantee's beneficiary, not a protection seller.",
+   "location": "Whole filing; Notes E and H; Exhibit 10.24 \u00a71(a)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, forward, purchased option or held warrant is stated; no entered equity contract. Employee/director stock option plans and the employee stock purchase plan (Note K) are compensation apparatus. All own-share instruments in the filing are instruments the Company issues, recorded in the eq.issuer payload under R-B2 with no state effect; none is liability-classified as a derivative (pre-FAS 133 filing, no derivative-liability classification stated).",
+   "location": "Note I; Note K; Exhibits 10.24, 10.25 \u00a73/Exhibit A, 11.1",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer instruments, financing side only (R-B2): (1) 12% Convertible Subordinated Note issued to Novo Nordisk A/S, principal $11,721,989 due December 31, 2001, carried at $8,687K at December 31, 1996 net of the $3,000,000 forgiveness contingency, convertible by either party commencing January 1998 into Common Stock at $10.50 per share (Note I; Exhibit 10.24); (2) warrant issuable to American Red Cross BioMedical Services under the Master Strategic Alliance Agreement \u00a73 for up to 400,000 shares at $18.50 per share, electable prior to December 31, 1996 per the Exhibit A project schedule, expiring four years from June 5, 1996 (Exhibit 10.25); (3) underwriter's option to purchase 217,500 shares at $10.50 (150% of the IPO price), exercisable April 14, 1995 to April 14, 1999 (Note K); (4) pre-IPO warrants referenced in the Exhibit 11.1 SAB 83 cheap-stock footnote. None is liability-classified as a derivative in the filing; all stay issuer-side with no eq state effect."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t2 (lane 13 commission; lane 02 capture derivative-capture-expansion-t2-20261203T061054Z), primary verified against the packet face (accession 0000903112-97-000488, sha256 5aeb3b74); cover/designation check first: Form 10-K cover designates 'For the fiscal year ended December 31, 1996' and the SEC header carries conformed period of report 19961231 \u2014 designation matches the key year; read whole from the staged packet (Parts I-II, Item 14 financial statements and all filed exhibits; Part III Items 10-13 incorporated by reference and the signature block excluded per protocol), followed by the over-broad stem sweep with every hit context eyeballed",
+ "supersede": true
+}
