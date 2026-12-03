@@ -1,0 +1,47 @@
+{
+ "accession": "0001193125-11-030827",
+ "cik": 1200375,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap, notional, collar and floor stems return zero hits over the entire body. The only borrowings were the GE Capital / Oxford Finance loans (plain term loans at a stated 9.4% per annum, Note 8), repaid in full in October 2010 - 'After the repayment, we no longer have any outstanding debt obligations' - so no debt and no rate position stands at the December 31, 2010 anchor. Item 7A's interest-rate content is limited to cash and money market funds with the express statement 'We do not enter into investments for trading or speculative purposes.' No in-year rate use is attested either, so INACTIVE under R-B5, not EXITED_YE. No CCIRS - R-B1 not engaged.",
+   "location": "Part II, Item 7A (Interest Rate Sensitivity); Item 8, Note 8 (Financing Obligations) and Consolidated Balance Sheets - whole read; sweep stems (swap/notional/collar/floor zero hits)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Item 7A: 'Although it is possible to do so, we have not hedged our foreign currency since the exposure has not been material to our historical operating results'; the closing sentence 'We may consider hedging our foreign currency as we continue to expand internationally' is future permission language, R-B8. No FX forward, option or currency swap appears anywhere in the whole read (swap stem zero hits); the foreign exchange amounts in the statements are transaction and translation amounts recorded in interest expense and other, net (FX losses of $314K in 2010, Note 5) and the cumulative translation adjustment in AOCI - translation AOCI is not derivative evidence (R-D2). No CCIRS - R-B1 not engaged.",
+   "location": "Part II, Item 7A (Foreign Currency Risk); Item 8, Note 2 (Foreign Currency Translation) and Note 5 (Interest Expense and Other, Net) - whole read; sweep stems",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "found: Item 7A states expressly the company has not hedged its foreign currency exposure; future hedging is permission language only (R-B8)"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures position, forward purchase or NPNS election of any form (futures stem zero hits; the forward stem's hits are forward-looking-statement boilerplate and NOL carryforwards). The registrant is a biocatalyst developer whose petroleum and biomass content is business and market prose - price-of-oil and feedstock-availability risk factors over Shell's future biofuel commercialization, with no contract the filer is a party to (R-B11 stance not present; R-B12 - no class context for any generic term). Physical purchases are enzymes, intermediates and inventory in the ordinary course (Note 2, Inventories).",
+   "location": "Whole read; Part I, Item 1A risk factors (petroleum price / biomass availability) and Item 8, Note 2 (Inventories) - sweep stems",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap or credit-contingent payout anywhere in the whole read - R-B15 not engaged ('credit default' zero hits). The credit surface is exposure borne, not protection bought or sold: Note 2's Concentrations of Credit Risk (cash, marketable securities and accounts receivable; allowance for doubtful accounts of $58K at the anchor) and Note 9's indemnification provisions in licensor/licensee/collaborator agreements, for which no accruals stood in any period presented. The $562K standby letter of credit securing the Redwood City facility lease (Note 9) is a lease collateral arrangement, not a credit position.",
+   "location": "Whole read; Item 8, Note 2 (Concentrations of Credit Risk) and Note 9 (Commitments and Contingencies - Indemnifications; letter of credit) - sweep stems",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, ASR or held warrant anywhere in the whole read, and no liability-classified freestanding own-share instrument stands at the anchor, so no eq position under R-B2 v2/v3 or R-B10. The issuer warrant complex is recorded on the payload: freestanding warrants on Series D redeemable convertible preferred stock (issued with debt offerings 2004-2007) were liability-classified and remeasured through earnings pre-IPO (liability $2,009K at December 31, 2009; 2010 remeasurement loss $677K), but on the April 27, 2010 IPO they automatically converted into warrants on common stock and their $2,686K fair value was reclassified from liabilities to additional paid-in capital; Note 10 states 'We had no liability for redeemable convertible preferred stock warrants at December 31, 2010' and the balance sheet warrant liability is nil at the anchor - the warrants outstanding at year-end are equity-classified, so under R-B2 v2/v3 they remain issuer-side and never set the state (the liability phase ended by conversion at the IPO, with the instruments continuing in equity form at the anchor - no EXITED_YE leg). Considered and excluded on the row: the 10,000,000 common shares of CO2 Solution Inc. held as an available-for-sale investment (Note 4; fair value $1,650K at the anchor) are an outright shareholding, not an equity-derivative contract; employee and non-employee stock options (7,795,693 outstanding, Note 12) are compensation apparatus, outside the eq.issuer payload per the FEATURES.md boundary.",
+   "location": "Item 8, Note 10 (Warrants), Note 2 (Redeemable Convertible Preferred Stock Warrant Liability), Note 6 (Fair Value - warrant liability rollforward), Consolidated Balance Sheets (warrant liability nil at December 31, 2010) and Note 4 (CO2 Solution shareholding) - whole read; sweep stems",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found: warrants issued in connection with debt offerings 2004-2007, outstanding at year end in equity-classified common-stock form - 266,070 shares under warrant at December 31, 2010 (Note 10 table: 6,066 @ $1.05 exp. Oct 2012; 184,895 @ $5.96 exp. May 2013; 2,384 @ $12.45 exp. Feb 2016; 72,727 @ $8.25 exp. Sep 2017), 61,600 warrants exercised in 2010 in a net share transaction for 42,217 shares. Sub-state history: as warrants on Series D redeemable convertible preferred stock they were freestanding and liability-classified at fair value through earnings (liability $2,009K at December 31, 2009; $677K remeasurement loss in 2010); on the April 27, 2010 IPO they converted automatically into common-stock warrants and the $2,686K fair value was reclassified to additional paid-in capital, with no warrant liability at the anchor - equity-classified at year end, recorded here under R-B2 v2/v3"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b4-20261203T141013Z), primary verified against the packet face (accession 0001193125-11-030827, sha256 452359b8); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE - the staged primary is the complete Form 10-K on its own form, Part II entire in-body (Item 5 at text p.56, Item 6 Selected Financial Data, Item 7 MD&A, Item 7A market risk, Item 8 audited consolidated financial statements with Notes 1-17), so no carrier is missing and nothing is delegated to an absent exhibit; the read proceeded on coverage whole with the evaluation recorded here; cover/designation check first: Form 10-K cover designates Codexis, Inc., 'For the fiscal year ended: December 31, 2010' - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
