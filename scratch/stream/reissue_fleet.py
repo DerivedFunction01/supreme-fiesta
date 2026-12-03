@@ -38,6 +38,8 @@ for key in sys.argv[2:]:
         docs.append((d.get('role') or 'primary', d.get('filename'), data, sha))
     pdir = f'queue/seen-pass1/packets/{key}'
     os.makedirs(pdir, exist_ok=True)
+    stale_txt = os.path.join(pdir, 'packet.txt')
+    if os.path.exists(stale_txt): os.remove(stale_txt)
     for old in glob.glob(os.path.join(pdir, '*.bin')):
         os.remove(old)
     names = {'primary': 'primary.bin', 'ex13': 'exhibit.bin', 'amendment': 'amendment.bin'}
