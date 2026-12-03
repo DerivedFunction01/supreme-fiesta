@@ -111,3 +111,91 @@ as a SynergyRule — a combination whose members are pairwise
 leaves — replacing the wide-window list leaf it beat, or
 standing beside it where the prices split by sub-clique size.
 Nothing fires until the coordinator takes this price.
+
+## Extension (owner, 2026-12-02) — more bases, fired
+
+The clique treatment extends to the option-family bases.
+Class-bound treatment per base, since the bases are not
+class-neutral: calls and puts join the ir/fx/cp/eq sets as
+bare bases (their class rides the set membership and the pair
+partner — the bound named in each leaf); **spreads enter only
+in compound form**, the class adjective as an AND leg —
+credit spreads → cr, crack spreads → cp, call spreads → eq
+(the defs stock's own forms: cp_regex "(?:dark|crack|spark)
+spreads?", eq_regex "call spreads?"); **bid-ask is excluded
+by name as noise**. Options were already members of the
+ir/fx/cp/eq sets; the underlier-bound forms (equity options,
+commodity options, currency options, index options) ride
+their class sets through that membership. Register:
+`pricing/tuning-menu-clique-ext.json` — **87 leaves = 4,350
+cells** (ir 21, fx 15, cp 24, eq 21, cr 6; pairs involving at
+least one new base, plus the new bases' position pairs),
+fired at lane 02 on the coordinator's word with the base
+family, same hit-set deliverable.
+
+## More constructions — candidates, priced, not fired
+
+The same geometry (a span that defeats one leaf's window,
+members pairwise-close) stands in other list-shaped
+constructions in the defs/generator stock. Each is priced as
+a candidate in the family's form: the fired pair sets (base
+112 + extension 87) are reused free; the new leaves are the
+construction's frame anchors; scoring is the family's scoring
+with the strata below.
+
+- **C1 — "consisting of / comprised of" enumerations.** Frame
+  anchors: {consisting, comprised} NEAR(4) each class noun —
+  2 frames × 31 members (base + extension sets) = **62 leaves
+  = 3,100 cells**. The enumeration's members then price
+  through the fired clique unchanged.
+- **C2 — "such as" menus.** Frame anchors: "such as" carried
+  as an AND leg with noun NEAR(4) noun is not the form; the
+  candidate's leaves are `such NEAR(3) <noun>` per member —
+  **31 leaves = 1,550 cells** — plus the fired clique over the
+  listed members.
+- **C3 — Item 7A opening instrument menus.** No new leaves:
+  the fired sets scored with the firing restricted to the
+  Item 7A span, a body-side scoring restriction over the held
+  bodies (one scripted pass at this seat, no EFTS cost). The
+  candidate's price is the scoring pass alone.
+- **C4 — Hedge-programme enumerations** ("we use X, Y and Z
+  to manage…"). Frame anchors: {use, uses, used} NEAR(4) each
+  member + manage NEAR(8) member — priced at **62 leaves =
+  3,100 cells**. Checklist item 1 caution named on the
+  candidate: programme prose is the capability-adjacent form,
+  so C4's earning form is expected to be its position-carrying
+  stratum only; the strata decide, not the prior.
+
+Each candidate fires only on the coordinator's word, in this
+order of expected value: C1, C2, C4, C3 (C3 last because its
+evidence is scoring-side only).
+
+## The boilerplate gradient — strata of the scoring
+
+A bare list of derivative bases is disproportionately
+boilerplate or definition (the stock "derivative instruments
+include…" sentence lives in policy notes and glossary prose),
+so no clique price is reported unstratified. Every clique
+firing is stratified by:
+
+- **(a) Position stratum:** position-pair present (the full
+  clique form) vs **menu-only** (adjacency pairs firing with
+  no instrument–position pair in the filing).
+- **(b) Frame stratum:** definitional frame present vs absent,
+  the frame source being **lane 03's definitional pricing —
+  `refer.py` DEFINITION_INDICATORS** (defs layer, in flight at
+  lane 03). This seat consumes lane 03's detector output over
+  the same accession set; no second detector is built. The
+  stratum definition is coordinated with lane 03 (note sent
+  2026-12-02): per accession, the frame is present when the
+  filing's menu windows carry a definition-indicator hit in
+  lane 03's output form.
+
+Prices report per class × sub-clique size × (a) × (b). The
+owner's expectation, stated as the hypothesis the scoring
+tests: the menu-only clique inside a definitional frame
+prices near the false-friend side; the position-carrying
+clique in a usage frame is the construction's earning form.
+Adoption reads the strata, not the pooled price: a stratum
+that prices as boilerplate is excluded from the SynergyRule's
+firing condition rather than diluting it.
