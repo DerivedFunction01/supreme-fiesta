@@ -1,0 +1,44 @@
+{
+ "accession": "0000950124-96-004183",
+ "cik": 56701,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no interest-rate derivative anywhere in the document set on the whole read - the swap and hedg stems return zero hits and no rate swap, cap, floor, collar or rate contract is named in the notes, MD&A or any exhibit. The Company's borrowings are plain floating-rate bank debt: an unsecured working capital facility at the bank's prime rate or LIBOR plus 2.25% ($470,000 drawn at June 30, 1996) and the Canadian subsidiary's line at prime plus 1.5% (undrawn at the anchor); the rate terms are loan pricing, not contracts over rates. The fair-value-of-financial-instruments note reaches only cash, receivables, payables, long-term debt and deferred compensation. Looked, whole read plus sweep, no position.",
+   "location": "Note 2 - Notes Payable and Long Term Debt; Note 1 - Fair Value of Financial Instruments; Item 7 MD&A - Financial Condition and Liquidity; whole document set - census",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no currency derivative anywhere in the document set on the whole read - no forward, swap or option over foreign currency is named in the body or in any exhibit (the currency stem returns no hits in the exhibits; forward hits are a loss carryforward and a bylaws dissent-forwarding clause). The foreign surface is operating only: the Canadian subsidiary Koss Ltd., export sales of $6,481,135 in fiscal 1996, and a cumulative translation adjustment of $(107,230) carried in stockholders' investment; the $474,784 in commitments for foreign letters of credit are trade-finance commitments under the working capital facility, not FX contracts. Looked, whole read plus sweep, no position.",
+   "location": "Note 2 - Notes Payable and Long Term Debt (letters of credit utilization); Note 8 - Industry Segment Information, Foreign Operations and Significant Customers; Consolidated Balance Sheets (cumulative translation adjustment)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no commodity contract of any kind anywhere in the document set on the whole read - no futures, forward, swap or option over any commodity, and no NPNS or normal-purchase election is stated; every 'future' hit is ordinary prose (future years, future taxable income, future payments) and the license exhibits' product schedules (clock radios, radios, audio systems) are trademark royalty content, not positions. The Company manufactures stereophones and buys raw materials in the ordinary course with no commodity programme stated. Looked, whole read plus sweep, no position.",
+   "location": "Whole document set - census; Item 1 - Business (raw materials)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no credit derivative or credit-contingent payout instrument anywhere in the document set on the whole read - no credit default swap, purchased or sold protection, or credit-linked form; every default hit is license-agreement default/termination boilerplate or bylaws text. The credit surface is trade-credit context only: the Note 1 concentration-of-credit-risk policy over customer receivables and the Note 10 allowance for doubtful accounts. Hagemeyer N.V.'s guarantee runs the other way - it guarantees its subsidiary Trabelco N.V.'s royalty and payment obligations owed TO the Company under the license agreements (Exhibits 10.14/10.15), a parent guarantee of commercial license obligations in the Company's favour, not a credit-contingent derivative position of the Company under R-B15. Looked, whole read plus sweep, no position.",
+   "location": "Note 1 - Concentration of Credit Risk; Note 10 - Supplementary Information (allowance for doubtful accounts); Exhibits 10.14 and 10.15 - Hagemeyer guarantee of Trabelco obligations",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no equity-derivative contract the firm enters stands anywhere in the document set on the whole read - no equity swap, forward purchase contract with a counterparty, purchased option, accelerated share repurchase, or held warrant; every warrant hit is 'warranty claims' in accrued liabilities, product-warranty holder lists, or representations-and-warranties prose in the bylaws and license exhibits. The own-share surface is issuer-side only and is carried in the eq.issuer payload: the written put over the Company's own shares under the 1980 Stock Purchase Agreement with the Chairman. The employee incentive stock option plans (1983 Plan and 1990 Plan; 552,500 options outstanding at June 30, 1996, Note 3) are compensation apparatus, not issuer financing and not eq positions; the Board-authorized open-market repurchase programme ($3,000,000 authorization; 251,947 shares bought and retired in fiscal 1996) is executed purchases, not a forward contract. Looked, whole read plus sweep, no position.",
+   "location": "Note 3 - Stock Options and Stock Purchase Agreements; Exhibit 10.5 - Stock Purchase Agreement; Item 7 MD&A (share repurchases); whole document set - census",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Written put over the Company's own shares under the Stock Purchase Agreement dated June 27, 1980 with Chairman John C. Koss (Exhibit 10.5; summarised in Note 3): if Koss dies, his estate's personal representative may, within 12 months after the date of death, demand that the Company purchase shares of Company common stock owned by the estate (or a designee) at 95% of the fair market value per share on the demand date, in an amount sufficient to provide total cash proceeds not greater than the lesser of (i) $2,500,000 or (ii) the amount of estate, inheritance, legacy and succession taxes and funeral and administration expenses that would determine the amount qualifying as a redemption under Internal Revenue Code Section 303; payment is not less than 25% cash at closing with the balance on a negotiable promissory note payable over four years at the prime rate; the Company funds a substantial portion with a $1,150,000 life insurance policy. The agreement stands outstanding at the June 30, 1996 anchor, unexercised (the contingency - death - has not occurred). The shares subject to it are carried on the balance sheet as a 'Contingently Redeemable Equity Interest' of $1,490,000, presented between liabilities and stockholders' investment and offset as contingently redeemable common stock within stockholders' investment - the filing's own classification of the instrument is redeemable equity, not a derivative liability carried at fair value through earnings, so under R-B2 v3 the freestanding written put stays on the issuer side and does not ground the eq row (the same instrument's liability classification on SFAS 150 adoption belongs to the FY2004 filing's presentation, not this era's). Sub-state: outstanding at year end."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t1 (lane 13 commission; lane 02 capture derivative-capture-expansion-t1-bundle-20261203T060402Z), primary verified against the packet face (accession 0000950124-96-004183, sha256 6f5fdc2a); cover/designation check first: Form 10-K405 (conformed submission type 10-K405), Koss Corporation, 'For the fiscal year ended June 30, 1996', conformed period of report 19960630, fiscal year end 0630 - designation matches the key year; read whole from the staged packet (primary carries the financial statements in-body at Item 8, pages 14-25; no delegation to an absent exhibit - the exhibits filed herewith, including Exhibit 10.5, are inside the primary document and were read)",
+ "supersede": true
+}
