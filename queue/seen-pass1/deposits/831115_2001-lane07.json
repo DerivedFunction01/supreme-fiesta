@@ -1,0 +1,45 @@
+[
+ {
+  "accession": "0000831115-02-000008",
+  "cik": "831115",
+  "fiscal_year": "2001",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 831115_2001 (primary hti10k_12-2001.txt, Heartland Technology, Inc. Form 10-K for the fiscal year ended December 31, 2001; read whole \u2014 Parts I, II and IV, Schedule II and Exhibit 21; Part III Items 10-14 and the signature block excluded as known-empty). Key already claimed for lane 07 before the read. PACKET.md face carried a completion-read / 'supersede: true' instruction conflicting with the commissioning brief's ordinary first-read form; the brief governs \u2014 ordinary first read, no supersede field \u2014 and the discrepancy is recorded here. No EX-13 delegation: Items 7, 7A and 8 and the full consolidated financial statements (2001 PwC set and the 2000/1999/1998 Ernst & Young set bound into the same document) are carried in the primary itself; Heartland Partners, L.P.'s own Item 8 statements ride as Exhibit 99.1 for that separate registrant and are not this registrant's derivative disclosure, and HTI's condensed Heartland financials are in Note 6.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. Item 7A addresses interest rate risk on the debt book only: approximately $225,000 of long-term debt at variable (prime-based) rates, $5,651,000 at a fixed 8% and $2,375,000 at a fixed 13%, and states 'The Company does not have any other financial instruments for which there is a significant exposure to interest rate changes.' No interest rate swap, cap, floor, collar, hedge or notional amount appears anywhere (stem sweep: swap 0, hedg- 0, notional 0, cap 0, floor 0, collar 0; 'deriv-' only in 'derived from'; no SFAS 133 or other comprehensive income mention). All rate content is the terms of the firm's own borrowings (LSNB lines and term loans, WFBC facility, 13% affiliate line of credit, 8% seller notes). No position in-year or at the anchor, and no designation or dedesignation language exists.",
+    "location": "Item 7A (Quantitative and Qualitative Disclosures about Market Risk); Notes 7 and 9 (debt terms); whole document read plus stem sweep"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, swap, hedge or currency instrument of any kind is named anywhere (stem sweep: the single 'currenc-' hit is the substring in 'occurrence'; forward hits are forward-looking-statement boilerplate and tax carryforwards). The only foreign element is operating: approximately $2,536,000 of Partnership product shipped to Europe in 2000 (Note 15) \u2014 sales exposure with no FX instrument stated. No CCIRS, so no R-B1 double-grounding question arises.",
+    "location": "Whole document read plus stem sweep; Note 15 (Europe shipments, operating only)"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero occurrences of 'commodit-' and no commodity contract, futures position, or NPNS/normal-purchase language anywhere (stem sweep: commodit 0; 'future' hits are ordinary word senses \u2014 future payments, results, cash flows). The filer is an electronics contract manufacturer and real estate partnership holder; metals and chemicals appear only as manufacturing inputs and environmental-compliance prose in Item 1. No commodity position in-year or at the anchor.",
+    "location": "Whole document read plus stem sweep; Item 1 (raw materials / environmental prose)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit-linked note, or credit-contingent payout instrument appears anywhere (stem sweep: 'credit default' 0). The guarantee text is credit support of affiliated obligations, not a credit-contingent payout on a reference entity (R-B15 not engaged): Zecal's $1,450,000 guarantee of HTI Z's WFBC debt (paid March 30, 2001), HTI's guarantees of the Solder and Zecal seller obligations, and the Partnerships' Plan Liabilities \u2014 all disclosed as contingencies/related-party support and none carried as a derivative. No credit position in-year or at the anchor.",
+    "location": "Whole document read plus stem sweep; Item 1 and Notes 6, 7, 11 (guarantees and contingent liabilities)"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract position at the anchor: no equity swap, forward, purchased option, ASR, or held warrant appears anywhere in the document set. All warrant content is issuer-side (recorded under eq.issuer): warrants the firm issued with its own financings, valued at $1,247,000 by Black-Scholes and recorded as a debt discount / paid-in-capital credit, with no liability classification or derivative-liability carrying stated, so under R-B2 v2/v3 they do not ground the eq row. The warrants LZ Partners received are over Zecal Technology, LLC equity and are held by LZ, not by HTI. Employee stock options (50,000 outstanding at December 31, 2001) and stock appreciation rights (25,000) under the 1997 Plan are compensation, not positions. Named tail form, recorded but not grounding: LZ holds a put which, if exercised, could require HTI to repurchase LZ's investment in Zecal (a joint-venture LLC interest, not HTI's own shares), unexercised at the anchor and disclosed only as a contingency in Note 11 \u2014 a written put over a JV partner's interest, outside the entered-contract forms the eq row prices. No dedesignation event stated.",
+    "location": "Item 1 and Item 7 (Series B note and Series C warrant grants); Notes 7 and 9 (debenture warrants); Note 11 (LZ put); Notes 14/16 (compensation options and SARs); Consolidated Statements of Stockholders' Equity ('Value of warrants issued')",
+    "features": {
+     "eq.issuer": "Issued warrants outstanding at year end (sub-state: outstanding at year end), all equity-side (APIC / debt-discount treatment, no liability classification stated): (i) Series A warrants for 330,000 shares at $2.375, issued December 23, 1999 with the $2,000,000 13% subordinated debentures, exercisable until March 17, 2004; (ii) Series B warrants for 75,000 shares at $4.00, issued October 20, 2000 with the $375,000 Series B Subordinated Note, exercisable until October 17, 2007; (iii) Series C warrant for 320,000 shares at $1.05, granted February 16, 2001 to Heartland Partners, L.P. as a line-of-credit incentive, five-year life. The 405,000 Series A/B warrants were valued at $1,247,000 (Black-Scholes); 'Value of warrants issued' credited to additional paid-in capital $1,247,000 in 2000 and $301,000 in 2001. No conversion feature: the debentures and notes are straight debt, 'convertib-' sweep 0."
+    }
+   }
+  }
+ }
+]
