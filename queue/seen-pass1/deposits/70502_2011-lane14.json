@@ -1,0 +1,48 @@
+{
+ "accession": "0000070502-11-000270",
+ "cik": 70502,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swaps outstanding at the May 31, 2011 anchor: notional $10,939,563 thousand (pay fixed-receive variable $5,638,123 thousand; pay variable-receive fixed $5,301,440 thousand), carried at fair value (derivative assets $343,760 thousand; derivative liabilities $477,433 thousand), maturities running through 2045; in-year designated use also stated - two treasury-lock contracts entered December 2010 on forecasted transactions, cash flow hedge accounting, settled January 2011 with the $3 million gain in OCI amortising through 2018. No dedesignation event stated (never-designated / non-qualifying is the filing's standing form).",
+   "location": "Note 8, Derivative Financial Instruments; Item 7, MD&A - Market Risk / Derivative Financial Instruments (notional and maturity table at May 31, 2011); Consolidated Balance Sheets",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "interest rate exchange agreements outstanding at May 31, 2011, notional $10,939,563 thousand - pay fixed-receive variable $5,638,123 thousand and pay variable-receive fixed $5,301,440 thousand; generally not hedge-accounted, changes in fair value through derivative losses",
+    "ir.treasury_lock": "two derivative contracts (treasury locks) entered December 2010 to mitigate risk on forecasted transactions, designated cash flow hedges, settled January 2011; $3 million cash settlement gain recorded in OCI, amortising as interest expense through 2018; $0.4 million ineffectiveness gain in FY2011 derivative cash settlements"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express anchor statements: 'At May 31, 2011 and 2010, there were no foreign currency derivative instruments outstanding' and 'There were no cross currency or cross currency interest rate exchange agreements to which we were a party at May 31, 2011 and 2010'; foreign currency adjustments are zero for FY2009-FY2011 (last nonzero FY2007) and Note 8's FY2011 derivative settlements are interest rate swaps only. The stated practice of entering a foreign currency exchange agreement at each foreign-denominated debt issuance is programme language with no in-year issuance or position stated - INACTIVE under R-B8, not EXITED_YE (no in-year use). No CCIRS is named or outstanding, so R-B1 double-grounding does not arise and no ccirs payload is carried.",
+   "location": "Item 7, MD&A - Market Risk / Derivative Financial Instruments; Note 8, Derivative Financial Instruments; Item 6, Selected Financial Data (foreign currency adjustments row)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole read and stem sweep: no commodity contract, commodity futures position or NPNS / normal-purchase election anywhere in the document set (commodit-, futures and NPNS stems return zero hits); the registrant is a cooperative finance lender whose only derivative book is interest rate exchange agreements.",
+   "location": "Whole read + stem sweep (no location - looked and absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the whole read (R-B15 not engaged): 'credit default swap' appears only as CDS levels used as credit-spread valuation inputs for the interest rate swaps, and 'credit default information' as loan-rating data. The rating triggers in the swaps are credit risk-related contingent features the filing states are 'not separate financial instruments'; the guarantee and letter-of-credit book (Note 12) is member-obligation guarantee business with reimbursement obligations, not a credit derivative position.",
+   "location": "Note 8, Derivative Financial Instruments (rating triggers); Note 13, Fair Value Measurement (CDS levels as valuation inputs); Note 12, Guarantees",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract and no issuer instrument: the cover states the registrant is a tax-exempt cooperative 'unable to issue any equity capital stock'; the whole read and sweep find no warrants (only representations-and-warranties and credit-classification senses), no convertible instruments, no equity swaps, forwards or purchased options. Holdings of Federal Agricultural Mortgage Corporation Series C preferred and Series A common stock are investments, not equity-derivative contracts.",
+   "location": "Cover page; Note 2, Investments in Equity Securities; whole read + stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent - no warrants, conversion features or other issuer equity instruments; registrant states it is unable to issue any equity capital stock (tax-exempt cooperative); member capital securities and subordinated certificates are debt, recorded in liabilities"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "expansion tranche t6 (actuator commission; lane 02 capture derivative-capture-expansion-t6-pins-20261203T081355Z), primary verified against the packet face (accession 0000070502-11-000270, sha256 8507ff4e); guard partial-part BLOCKED verdict evaluated on the body: FALSE - the staged body proves whole, carrying Part I Items 1-4, Part II Items 5-9A entire (Selected Financial Data, full MD&A including Market Risk at Item 7A cross-reference, Controls), Part IV Item 15 and the complete audited consolidated financial statements with Notes 1-17 at Item 8; the guard's Part II-absent call does not hold on the body, so the filing was read whole and deposits whole; cover/designation check: Form 10-K cover designates National Rural Utilities Cooperative Finance Corporation, 'For the fiscal year ended May 31, 2011' - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
