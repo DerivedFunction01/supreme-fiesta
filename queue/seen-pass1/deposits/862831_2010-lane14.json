@@ -1,0 +1,57 @@
+{
+ "accession": "0000950123-11-022632",
+ "cik": 862831,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Mortgage-pipeline derivatives held at the anchor: Note 9 states the Company extends rate lock agreements to borrowers related to the origination of residential mortgage loans and, to mitigate the interest rate risk in those rate locks and in closed loans held for sale, enters into forward commitments to sell individual residential mortgages \u2014 'Rate lock agreements and forward commitments are considered derivatives and are recorded at fair value.' Forward sales commitments totaled $8.0 million at December 31, 2010, with positive fair values of $187K included in other assets and negative fair values of $13K included in other liabilities at the anchor ($4.5 million and +$63K at December 31, 2009); loans held for sale of $3,138K stand on the anchor balance sheet. The filer's own statement classes its rate locks as derivatives, so the pipeline grounds the row under the register's bank-pipeline convention. No swap or other rate contract anywhere (swap/notional stems zero on the sweep); Item 7A manages rate risk by simulation and gap analysis only. No designation or dedesignation event is stated for any instrument.",
+   "location": "Note 9, Commitments and Contingencies (Financial Instruments with Off-Balance Sheet Risk); Note 3, Loans Held for Sale and Mortgage Servicing Rights; Consolidated Statements of Financial Condition (Loans held for sale); Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.rate_lock": "rate lock agreements extended to borrowers on residential mortgage loans the Company intends to sell, classified as derivatives by the filer's own Note 9 and recorded at fair value; loans held for sale $3,138K at December 31, 2010",
+    "ir.forward": "forward commitments to sell individual residential mortgages, hedging the rate-lock pipeline and closed loans held for sale: $8.0 million outstanding at December 31, 2010, positive fair value $187K in other assets and negative fair value $13K in other liabilities at the anchor ($4.5 million and +$63K at December 31, 2009)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no foreign-currency contract, exposure, or operation anywhere in the filing \u2014 a Western/Central New York banking franchise operating in U.S. dollars; no currency swap and no cross-currency form (cross-currency and swap stems zero on the sweep), so R-B1 is not engaged. The only currency surface is the pension plan's investment guideline prohibiting unhedged currency exposure in plan assets \u2014 plan-asset content, not a firm position.",
+   "location": "whole filing (Parts I, II and IV read entire); Item 1, Business; Note 16, Employee Benefit Plans (plan investment guidelines)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.evidence": "looked-and-absent: no FX instrument, foreign operation, or currency-denominated position stated anywhere in a filing that discloses its one derivative form (the mortgage pipeline) expressly in Note 9"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures position, or physical-delivery book of any kind \u2014 a community bank holding company with no commodity surface; no NPNS election stated (NPNS / normal-purchase stems zero on the sweep), so R-B9 is not engaged, and no futures stance as a party (R-B11).",
+   "location": "whole filing (Parts I, II and IV read entire)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.evidence": "looked-and-absent: no commodity instrument or contract stated anywhere in the filing"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere (R-B15 not engaged; credit-default / credit-derivative stems zero on the sweep). The credit surface is the loan book itself; standby letters of credit of $6,524K issued to guarantee customers' performance to third parties (Note 9), with the obligations recorded at the fair value of fees received (Note 1(g)) \u2014 ordinary-course guarantee support of customers' own obligations, not a credit derivative position; and SBA / government guarantees the Company receives on its own loans (Item 1), which run in the firm's favour.",
+   "location": "Note 9, Commitments and Contingencies; Note 1(g), Off-Balance Sheet Financial Instruments; Item 1, Government Guarantee Programs",
+   "state": "INACTIVE",
+   "features": {
+    "cr.evidence": "no credit-contingent payout: the credit surface is lending, standby letters of credit supporting customers' own obligations, and guarantees received on the firm's own loans \u2014 none a credit derivative"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered: no equity swap, own-share forward, purchased option, or held warrant anywhere in the filing; treasury-stock activity was open-market and employee-withholding repurchases, not forward contracts (R-B10). The issuer complex is recorded under eq.issuer: the TARP warrant issued to the U.S. Treasury in December 2008, equity-classified and outstanding at the anchor. The Series A 3% and Series B-1 8.48% preferred stock are expressly non-convertible; employee stock options and restricted stock awards are compensation apparatus (Note 13), not issuer financing instruments.",
+   "location": "Note 11, Shareholders' Equity (Preferred Stock and Warrant); Item 5, Market for Registrant's Common Equity; Note 19, Subsequent Event",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "warrant issued to the U.S. Treasury under the TARP Capital Purchase Program (December 23, 2008): up to 378,175 shares of common stock at an exercise price of $14.88 per share, ten-year term, anti-dilution adjustments; $2.0 million of the $37.5 million proceeds allocated to the warrant and recorded in additional paid-in capital \u2014 equity-classified, no derivative liability carried; outstanding at December 31, 2010, and Note 19 confirms the February 2011 Series A preferred redemption has no effect on the outstanding warrant; sub-state: outstanding at year end"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion tranche t6 (actuator commission; lane 02 capture derivative-capture-expansion-t6-20261203T080915Z), primary verified against the packet face (accession 0000950123-11-022632, sha256 252e3a42); guard partial-part BLOCKED verdict evaluated on the body: it does not hold \u2014 the staged body carries the complete filing unit, Part II standing entire (Item 5, Item 6, Item 7 MD&A in full, Item 7A, and Item 8 with the audited consolidated financial statements and Notes 1-19), so the body was read whole; cover/designation check: Form 10-K cover designates Financial Institutions, Inc., 'For the fiscal year ended December 31, 2010' \u2014 designation matches the key year; anchor December 31, 2010; read whole from the staged packet (Part III Items 10-14 and the signature block excluded per protocol)",
+ "supersede": true
+}
