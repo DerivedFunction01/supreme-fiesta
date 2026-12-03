@@ -1,0 +1,63 @@
+{
+ "accession": "0001193125-15-085345",
+ "cik": 727920,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "At December 31, 2014 the Note 3 category table carries a live interest rate book: floors $2,100M notional ($120M asset), swaps $11,608M notional ($605M asset / $15M liability), futures $10,647M notional, swaptions $4,800M notional ($72M asset), with 2014 gains reported per line; Item 7A's sensitivity table carries the same book at the anchor. The hedging programmes do not qualify for hedge accounting and no dedesignation event is stated anywhere (zero dedesignat- hits) \u2014 never-designated form, R-B6.",
+   "location": "Note 3, Derivatives and Offsetting Assets and Liabilities \u2014 Derivative Instruments by Category table at/for YE Dec 31, 2014; Item 7A derivative sensitivity table",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "Interest rate swaps $11,608M notional at Dec 31, 2014 ($605M asset / $15M liability), incl. TIPS asset swaps (pay variable / receive fixed) replicating fixed-coupon bonds",
+    "ir.floor": "Interest rate floors $2,100M notional ($120M asset) hedging crediting rates on interest-sensitive annuity contracts",
+    "ir.futures": "Interest rate futures $10,647M notional at the anchor; open exchange-traded Treasury and Eurodollar futures named in Note 3",
+    "ir.swaption": "Swaptions $4,800M notional ($72M asset) reducing minimum-guarantee risk on interest-sensitive life and annuity contracts"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 3's category table carries 'Other freestanding contracts: Foreign currency Contracts' at December 31, 2014 \u2014 $149M notional, $2M asset derivatives, $3M gains in 2014 net investment income (2013: $112M notional); Note 7's fair value table carries Currency Contracts in Other invested assets at the anchor, and Note 3 names open currency futures on the Euro/U.S. dollar, Pound/U.S. dollar and Yen/U.S. dollar among the exchange-traded futures positions. Size does not decide (R-D7). No cross-currency swap appears anywhere (zero cross-currency hits) \u2014 R-B1 not engaged, no ccirs flag.",
+   "location": "Note 3, Derivative Instruments by Category table (Other freestanding contracts) at Dec 31, 2014; Note 7 fair value measurements table; Note 3 Equity-Based and Treasury Futures Contracts passage",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.futures": "Currency futures on EUR/USD, GBP/USD and JPY/USD among open exchange-traded futures at Dec 31, 2014 (initial margin $32M group)",
+    "fx.contracts": "Foreign currency contracts tabled as other freestanding contracts: $149M notional, $2M asset at Dec 31, 2014"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read. The only commodity surface is the SCS/SIO/MSO/IUL product menu: contract owners may participate in the performance of 'an index, ETF or commodity price movement' up to a cap, and the firm enters derivative contracts whose payouts emulate 'the index, ETF or commodity price'. No commodity-underlying position, notional, or fair value is stated at the anchor or in-year; the freestanding category table has no commodity row, and the embedded indexed-features liability ($380M) is stated in aggregate over the index/ETF/commodity bases with no commodity segment identified. Menu/programme language with no stated position is INACTIVE (R-B5/R-B8); no futures stance as a party in commodities (R-B11) and no NPNS election (R-B9 not engaged).",
+   "location": "Whole read \u2014 MD&A Derivatives (SCS/SIO/MSO/IUL crediting-rate section); Note 3 derivatives note and category table (no commodity row)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.note": "Commodity appears only as one participation basis in the SCS/SIO/MSO/IUL indexed-product menu; no commodity-underlying derivative position is stated anywhere in the document set"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Note 3's category table carries credit contracts at December 31, 2014: credit default swaps $1,942M notional ($9M asset / $27M liability). The General Account strategy (begun Q2 2013) sells single-name investment-grade CDS to replicate fixed-maturity credit exposure \u2014 the firm is obligated to pay the referenced amount less recovery on a reference-entity credit event \u2014 and in Q3 2014 the firm bought protection on the super senior tranche of the CDX index. Payouts are credit-contingent (R-B15 substance, here the filer's own credit-contracts class). Item 7A carries the same CDS line at the anchor ($1,911M, Insurance Group scope).",
+   "location": "Note 3, Derivatives utilized for General Account Investment Portfolio; Derivative Instruments by Category table (Credit contracts) at Dec 31, 2014; Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cr.cds": "Sold single-name CDS, $1,942M total credit-contracts notional at Dec 31, 2014 ($9M asset / $27M liability), replicating fixed-maturity credit exposure; SNAC terms, no recourse provisions",
+    "cr.cdx": "Protection purchased Q3 2014 on the super senior tranche of the investment-grade CDX index, hedging General Account credit exposure"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Note 3's category table carries a live equity book at December 31, 2014: futures $5,933M notional, swaps (total return and/or other equity swaps) $1,169M notional ($22M asset / $15M liability), options $6,896M notional ($1,215M asset / $742M liability); Item 7A's equity sensitivity table carries the same book at the anchor; the VA-guarantee hedge programme also uses variance swaps. No issuer specimen: no warrants (sweep hits are prose only), no convertibles (zero convertib- hits), no rights plan \u2014 the wholly-owned insurer issues none; equity-compensation options are on AXA parent shares under parent plans (compensation apparatus). No eq.issuer payload.",
+   "location": "Note 3, Derivative Instruments by Category table (Equity contracts) at/for YE Dec 31, 2014; Item 7A equity sensitivity table",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.futures": "Exchange-traded equity index futures $5,933M notional at Dec 31, 2014 (S&P 500, Russell 2000, NASDAQ 100, Euro Stoxx, FTSE 100, Topix, EAFE)",
+    "eq.swap": "Total return and/or other equity swaps $1,169M notional ($22M asset / $15M liability) in the VA-guarantee hedge programme",
+    "eq.options": "Equity options $6,896M notional ($1,215M asset / $742M liability) at the anchor; variance swaps also used for realized-volatility exposure"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t9 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t9-20261203T101135Z), primary verified against the packet face (accession 0001193125-15-085345, sha256 30e37669); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 the staged primary is the complete filing unit (Part II entire: Items 5-9B, MD&A with Derivatives section, Item 7A, Item 8 with audited consolidated financial statements and Notes 1-20); no financial-statement carrier is delegated to an absent exhibit; cover/designation check: Form 10-K cover designates AXA Equitable Life Insurance Company, 'For the fiscal year ended December 31, 2014' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
