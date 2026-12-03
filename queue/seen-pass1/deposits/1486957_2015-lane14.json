@@ -1,0 +1,50 @@
+{
+ "accession": "0001193125-16-475979",
+ "cik": 1486957,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the filing: the swap stem returns zero hits over the whole body, Item 7A's interest-rate sensitivity table carries only the investment portfolio and the long-term debt, and Note 14 states the derivative financial instruments at December 31, 2015 consisted of FX forward contracts. The $300 million Credit Agreement term loan is floating-rate (LIBOR plus a margin; 1.67% at the anchor) and unhedged, and the Credit Agreement expressly has no floor for the base rate or the Eurocurrency rate (MD&A / Note 6) -- the debt's own pricing terms, not a rate position. No cross-currency swap is named, so R-B1 is not engaged. No in-year rate-contract use either, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole primary (Item 7A Interest Rate Sensitivity; Notes 6 and 14)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 14: at December 31, 2015 the Company's derivative financial instruments consisted of FX forward contracts, total notional $42.6 million with maturities extending to March 2017, all designated as cash flow hedges of forecasted foreign-currency transactions related to long-term contracts. Item 7A's anchor-dated Exchange Rate Sensitivity table carries the book: contracts to purchase Canadian Dollars $25,244K (maturing 2016, fair value $(3,790)K) and $10,287K (2017, $(432)K), and U.S. Dollar (selling Canadian Dollars) contracts $3,279K (2016, $132K) and $3,758K (2017, $174K) -- net fair value $(3.9) million per Note 15. Note 1's AOCI components carry a net unrealized loss on derivative financial instruments of $(688)K at the anchor, with $(6,550)K of loss recognized in OCI during FY2015 and $5,804K reclassified into earnings -- a live designated hedge book held at the year-end anchor (R-D1; live-hedge AOCI corroboration, R-D2). No cross-currency swap is named anywhere, so R-B1 is not engaged.",
+   "location": "Note 14 (Derivative Financial Instruments); Item 7A (Exchange Rate Sensitivity); Note 1 (Comprehensive Income / AOCI components); Note 15 (Derivatives fair value)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "FX forward contracts outstanding at December 31, 2015, total notional $42.6 million, maturities extending to March 2017, primarily contracts to purchase or sell Canadian Dollars, all designated as cash flow hedges; anchor balance-sheet carrying per Note 14: assets $132K (accounts receivable-other) + $174K (other assets), liabilities $3,790K (accounts payable) + $432K (other liabilities); approximately $0.7 million of net losses deferred in accumulated other comprehensive income at the anchor"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11; the futures stem returns zero hits over the whole body), and no normal-purchases/normal-sales election (R-B9 not engaged; NPNS stem zero). The body's sole 'commodity' hit is contract price-escalation prose in Item 1 ('price adjustments for items such as labor and commodity prices') -- cost pass-through language in government and commercial contracts, not an instrument. Steel and raw-material costs appear only as contract-estimate drivers (Note 11 / MD&A).",
+   "location": "Whole primary",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere (R-B15 not engaged; the credit-default stem returns zero hits over the whole body). The credit surface is Note 12's customer-concentration prose (U.S. Government contracts 88% of FY2015 revenues; utilities for Nuclear Energy), counterparty nonperformance risk borne on the FX forward book (Note 14 -- risk borne, not protection bought or sold), and own-obligation support: $82.2 million of letters of credit and $19.3 million of surety bonds outstanding at the anchor, plus the spin-off performance guarantees recorded under cr.note. No credit derivative is named in any note.",
+   "location": "Whole primary (Notes 10, 12 and 14; MD&A Liquidity and Capital Resources)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "Guarantee-form support recorded for whole-document completeness: at the June 30, 2015 spin-off of BWE the firm stood guarantor on performance guarantees for projects executed by BWE totaling $1,542 million; approximately $1,072 million remained outstanding at December 31, 2015 (expiration dates 2016 to 2035), carried at a $9.3 million estimated fair-value liability in other liabilities, with BWE obligated to use commercially reasonable efforts to terminate or be substituted on the guarantees and to indemnify the firm for losses (Note 2; MD&A Master Separation Agreement); in February 2016 (post-anchor) BWE notified the firm it had been released from substantially all of them. Performance guarantees of the spun-off business's project obligations, indemnified by that business -- own-obligation support, not a credit-contingent payout position; it grounds no class state."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant, or accelerated share repurchase anywhere in the filing, and no freestanding liability-classified own-share instrument: preferred stock is authorized but none issued, no warrants or convertibles were issued (every 'warrant' hit in the body is warranty or representations-and-warranties prose, the equity-compensation-plan table header, or the held USEC warrants recorded under eq.note), and no rights plan is named. Share repurchases were executed open-market purchases under Board authorizations (2,429,016 shares for approximately $69.7 million in the year ended December 31, 2015, Note 8; Item 5 table) -- no forward purchase contract with a counterparty, so R-B10 is not engaged. Employee stock options, cash-settled stock appreciation rights, restricted stock units and performance units (Note 9) are compensation apparatus, not issuer financing instruments or class positions.",
+   "location": "Whole primary (Item 5 issuer purchases table; Notes 8 and 9)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.note": "Held-warrant history recorded for whole-document completeness: the warrants the firm held on USEC Inc., received with its investment in USEC Series B-1 12.75% Convertible Preferred Stock, were written off through impairments of $27.0 million (2012) and $19.1 million (2013) and were extinguished in USEC's emergence from Chapter 11 on September 30, 2014, in exchange for 7.98% of Centrus Energy Corp. common stock and approximately $20.2 million principal amount of 8.0% PIK Toggle Notes due 2019/2024 (Note 15). The exchange closed before FY2015 began, so no warrant was held at the FY2015 anchor and R-D6 is not engaged; the Centrus common stock and notes held at the anchor are investments in the investment portfolio (Note 13), not derivative positions."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t11 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t11-20261203T110808Z), primary verified against the packet face (accession 0001193125-16-475979, sha256 7d57a6c0); guard partial-part BLOCKED verdict evaluated on the body: FALSE -- the staged body is the complete filing unit (Part I entire; Part II entire: Item 5, Item 6, Item 7 MD&A in full, Item 7A, Item 8 with the audited consolidated financial statements and Notes 1-18 bound in-body, Items 9/9A/9B; Part IV Item 15 and signatures; the only incorporation by reference is Part III Items 10-14 to the proxy statement, the known-empty exclusion; Exhibit 13 and annual-report-to-shareholders stems return zero hits, no delegation to an absent exhibit -- the guard's structure test missed Part II entire); cover/designation check: Form 10-K cover designates BWX Technologies, Inc., 'For the fiscal year ended December 31, 2015' (Commission File Number 001-34658) -- designation matches the key year; read whole from the staged packet -- primary read entire in order (Part III Items 10-14 and the signature block excluded per protocol), plus the over-broad stem sweep with every hit context eyeballed (swap/cross-currency/bifurcat-/embedded/NPNS/dedesignat-/credit-default/collar/futures/put-option/call-option stems all zero; deriv- mass is the FX forward complex in Notes 1/14/15 and Item 7A plus 'derived from' and 'non-derivative asbestos claims' prose)",
+ "supersede": true
+}
