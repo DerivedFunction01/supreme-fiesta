@@ -1,0 +1,44 @@
+{
+ "accession": "0000072633-96-000004",
+ "cik": 72633,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract of any kind in the whole read: no swap, cap, collar, or rate forward named anywhere (swap/hedg-/notional stems zero hits). The Trust carries no debt at all \u2014 the October 31, 1995 balance sheet shows only cash distributions payable and trust corpus \u2014 and funds temporarily held are invested in interest bearing bank deposits, certificates of deposit, U.S. Treasury Bills or other government obligations (Item 1(a)), which are holdings, not rate contracts; interest income of $76,569 is earned on those holdings. No position in-year and none at the anchor, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 1(a) Business; Statements of Assets, Liabilities and Trust Corpus (F-2); Statements of Income and Expenses (F-3)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign exchange contract, forward, or currency swap in the whole read, and no CCIRS (R-B1 not engaged). Royalties are paid to the Trust in Deutsche marks and converted into U.S. dollars (Item 1(c)); the MD&A discusses mark/dollar exchange-rate movements (average mark value up 14.6% in fiscal 1995) as a factor affecting the dollars received on conversion of royalty receipts \u2014 currency exposure on receipts and spot conversion, with no hedging instrument stated anywhere (R-B8). No position in-year and none at the anchor.",
+   "location": "Item 1(c) Narrative Description of Business; Item 7 MD&A (Fiscal 1995 versus Fiscal 1994)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS-elected purchase in the whole read (futures stem zero hits; no filer stance as a party to any commodity instrument, R-B11). The Trust's assets are overriding royalty rights on sales of natural gas, casinghead gas, crude oil, condensate and sulfur under German concessions and leases (Items 1-2; EX-99.1) \u2014 royalty interests in the operators' production, not commodity derivative positions; the Trust conducts no active business operations and is precluded by the Trust Agreement from undertaking production activities. The sulfur royalty's price-threshold condition (no payments in fiscal 1995, price below the escalated base price) is a term of the royalty right itself, not a commodity contract.",
+   "location": "Item 1(a)/(c) Business; Item 2 Properties; EX-99.1 Davis Report (Description of Holdings)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout in the whole read ('credit default' stem zero hits; R-B15 not engaged). The filing's contingent liability (Note 3) is the Trust's fiduciary obligation for unclaimed units and distributions of predecessor-corporation shareholders and the Delaware escheat settlement (Item 3; EX-99.2) \u2014 an unclaimed-property obligation, not a credit position written or purchased; the indemnity bonds in Item 3 are coverage held for disputed-unit proceedings, not protection written by the Trust.",
+   "location": "Note 3 to Financial Statements (Contingent liability); Item 3 Legal Proceedings; EX-99.2",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant at the anchor in the whole read (warrant stem fires only on 'not warranted' prose in EX-99.1; option stem zero hits; R-D6 not engaged). The Trust's capital is units of beneficial interest (8,313,984 outstanding at October 31, 1995); units issuable in exchange for unexchanged predecessor-corporation shares (876,606 units, Note 3) and the escheat-settlement unit issuances are exchanges/issuances of the Trust's own units, not equity contracts, and no warrants or conversion features are issued anywhere in the document set.",
+   "location": "Cover (Units of Beneficial Interest); Item 5 Market for the Registrant's Units; Note 3 to Financial Statements; EX-27",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent \u2014 no warrants or conversion features issued by the Trust appear anywhere in the document set on the whole read; the Trust's only equity is its units of beneficial interest, and the units issuable on exchange of predecessor-corporation shares or under the escheat settlement are issuances of those units, not issuer derivative instruments."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000072633-96-000004, sha256 97b4ea57); cover/designation check first: Form 10-K cover designates North European Oil Royalty Trust, 'For the fiscal year ended October 31, 1995' \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form. Document set read entire: seq 1 Form 10-K, seq 2 EX-99.1 (Davis reserve report), seq 3 EX-99.2 (escheat settlement notice), seq 4 EX-27; Part III Items 10-13 are proxy-incorporation stubs and the signature block excluded per protocol. Stem sweep over the whole set: swap/hedg-/notional/futures/floor/collar/'credit default' stems zero hits; deriv- fires once ('derived'), warrant once ('not warranted'), 'fair value' once (Note 1 royalty-rights book value), forward once ('from 1992 forward') \u2014 every hit eyeballed, all prose senses.",
+ "supersede": true
+}
