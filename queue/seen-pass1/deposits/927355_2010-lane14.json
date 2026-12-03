@@ -1,0 +1,49 @@
+{
+ "accession": "0001047469-10-005629",
+ "cik": 927355,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 8 states the position at the anchor: on October 1, 2005 the Company entered into a receive variable/pay fixed interest rate swap on a total notional amount of $4.2 million with Wachovia Bank, National Association, hedging the term loan (floating LIBOR plus 1.75%); the swap locks the interest rate on the outstanding principal balance at 6.38% through June 30, 2011 \u2014 a stated maturity after the March 28, 2010 anchor with no termination, settlement or expiry stated (R-D1). It is a designated cash flow hedge qualifying under the short-cut method, and its fair value at March 28, 2010 was an unrealized loss of $(97,600), net of tax, carried in other long-term liabilities and accumulated other comprehensive loss \u2014 AOCI of a live hedge, corroborating present use (R-D2); Note 16's fair-value table carries the swap agreement as the sole liability measured at fair value (Level 2, $(97,600)). MD&A repeats the swap and the 6.38% lock in both comparative discussions. The swap was designated and remains designated; no dedesignation event is stated anywhere (R-B6).",
+   "location": "Note 8 (Long-Term Debt), interest rate swap passage and fair-value sentence; Note 16 (Fair Value of Financial Instruments), liabilities-at-fair-value table; MD&A, Liquidity and Capital Resources (term loan / swap passage) and Interest, Net discussions",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "Receive variable / pay fixed interest rate swap with Wachovia Bank, National Association, entered October 1, 2005, total notional $4.2 million at inception over the term loan (LIBOR plus 1.75%); locks the rate on the outstanding principal balance at 6.38% through June 30, 2011; designated cash flow hedge (short-cut method); fair value at March 28, 2010 an unrealized loss of $(97,600) net of tax, in other long-term liabilities and AOCI.",
+    "ir.swap.pay_fixed": "The swap is pay-fixed (6.38%) / receive-variable (LIBOR) over the term loan's floating rate, entered to eliminate variability in interest cash outflows."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence over the whole read: no foreign currency contract, forward, option or cross-currency swap appears anywhere in the document set. Note 1 states approximately 97% of sales are to customers in the United States and over 99% of sales are made in United States dollars; MD&A states the China direct-sourcing purchases are all denominated in U.S. dollars. The stem sweep's single 'currency' hit is the global-financial-crisis risk factor's macro prose ('fluctuations in equity and currency values worldwide'); cross-currency stems are zero. No CCIRS is named or described, so R-B1 double-grounding is not engaged.",
+   "location": "Whole document (read + sweep); Note 1 (Organization); MD&A, Gross Profit (direct sourcing passage); Item 1A (financial crisis risk factor)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence over the whole read: the 'commodit-' stem returns zero hits in the entire body; there is no commodity contract, no futures position or stance as a party (R-B11), and no normal-purchases/normal-sales election statement (R-B9 not engaged). Freight fuel-surcharge exposure in Item 1A is an expense-risk narrative over purchased shipping services, not a commodity contract of the firm.",
+   "location": "Whole document (read + sweep); Item 1A (shipping / fuel surcharge risk factor)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence over the whole read: no credit-contingent payout instrument appears anywhere \u2014 credit default, credit derivative and CDS stems all return zero hits, so R-B15 is not engaged. The filing's credit surface is the trade-credit risk the firm extends to its own customers (Item 1A credit-risk factor; Note 18 Concentration of Risk; the allowance for doubtful accounts in Schedule II) and counterparty prose \u2014 customer credit exposure management, not a credit derivative position. No guarantees of third-party debt are stated (the 'guarantee' hits are the Performance and Delivery Guarantee shipping charge and 'no guarantee of future business' prose).",
+   "location": "Whole document (read + sweep); Item 1A (customer credit risk factor); Note 18 (Concentration of Risk); Schedule II",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence of an equity contract over the whole read: no equity swap, own-share forward, purchased option, or held warrant stands at the anchor, and no freestanding own-share instrument is liability-classified (Note 16's fair-value table carries the interest rate swap as the only derivative liability). The stock buyback programme is executed open-market and negotiated purchases (36,195 shares repurchased in fiscal 2010; the July 2008 Brightpoint block purchase), not an entered forward or accelerated share repurchase contract (R-B10). The 'warrant' stem's only hits are product warranties passed through from manufacturers. Issuer-side specimens are recorded in the eq.issuer payload: the Shareholder Rights Plan (Note 19). Employee stock options, PSUs, restricted stock and the Team Member Stock Purchase Plan (Notes 14-15) are compensation apparatus, not issuer financing instruments. Non-class form recorded for whole-document completeness: the TerraWave/GigaWave earn-out contingent consideration (Notes 4 and 6) is an earnings-threshold acquisition contingency recorded as additional cost of the acquired businesses (goodwill), an underlying outside the five classes and not bifurcated as a derivative \u2014 non-usage under R-B7's non-class limb, grounding no class state.",
+   "location": "Whole document (read + sweep); Note 19 (Shareholder Rights Plan); Note 11 (Stock Buyback); Item 5 (buyback disclosure); Notes 4 and 6 (earn-out contingent consideration)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Shareholder Rights Plan adopted February 1, 2008 (Rights Agreement with Mellon Investor Services, LLC): one Series A Junior Participating Preferred Stock purchase right issued per outstanding common share (exercise price $65.00 per one one-thousandth of a preferred share; exercisable only on a 20% acquisition trigger); rights outstanding and untriggered at March 28, 2010, with stated expiry February 11, 2011 \u2014 sub-state: outstanding at year end. (The plan's post-anchor termination on April 26, 2010 is recorded in Note 20 as a subsequent event and does not change the anchor state.) No warrants issued (warrant hits are product warranties only) and no conversion features: preferred stock is authorized (500,000 shares) with no shares issued and outstanding.",
+    "eq.note": "Non-class specimen: TerraWave/GigaWave earn-out contingent consideration (four-year period ending April 2010, contingent on business-unit earnings thresholds; approx. $2.7 million further expected at the anchor, unaccrued) is recorded as additional cost of the acquired businesses / goodwill, an earnings underlying outside the five classes, not bifurcated \u2014 non-usage under R-B7, grounding no class."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion tranche t7 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t7-20261203T083804Z), primary verified against the packet face (accession 0001047469-10-005629, sha256 3a6c93ec); guard partial-part BLOCKED verdict evaluated on the body: does not hold \u2014 the staged body is the complete filing unit (cover, Part I, Part II Items 5-9A(T) entire, Part III incorporation stubs, Part IV with Item 15 and Schedule II, the audited consolidated financial statements with Notes 1-20 inside Item 8, and signatures); cover/designation check first: Form 10-K cover designates TESSCO Technologies Incorporated, 'For the fiscal year ended March 28, 2010' (Commission file number 0-24746) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
