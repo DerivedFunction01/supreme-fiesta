@@ -1,0 +1,175 @@
+{
+ "budget_pools": {
+  "keeper_set_only": true,
+  "liquid": {
+   "funds": "the d1.2-carrying strata: the disagreement stratum's span decisions and the zero-hit control stratum",
+   "pool_usd_approx": 2,
+   "route": "liquid-direct"
+  },
+  "note": "per spec section 3; spend reports per stratum from usage.cost, in the batch-account form, to lane 13",
+  "openrouter": {
+   "funds": "Jev: the agreement-sample consistency checks and the expansion batches' decision stage, including the gen retro completion",
+   "pool_usd_approx": 5
+  }
+ },
+ "draw": "derivative-expansion-draw",
+ "exclusions": {
+  "decided_accessions": 4724,
+  "decided_keys": 4776,
+  "dedupe_note": "one accession in the frame can surface under two fiscal years (per-document rows carry their own report_date); a drawn accession serves exactly one key \u2014 later keys fall back to their next ranked accession, and a key with no unconsumed accession is skipped",
+  "draw_time_accession_dedupe": {
+   "fallbacks_used": 0,
+   "keys_skipped_accession_consumed": 2
+  },
+  "new_leg_removed_by_accession_exclusion": 28,
+  "repeat_leg_base_candidates": 50433,
+  "repeat_leg_removed": {
+   "decided_accession": 190,
+   "unresolved_accession": 4,
+   "unresolved_key": 55
+  },
+  "unresolved_accessions": 321,
+  "unresolved_accessions_note": "320 at the pass-1 census, 321 in the first authored extract; the restated extract shipped with this fire carries the set regenerated from current knowns.csv heads (any row whose head state is UNRESOLVED, the base state before any ' - ' annotation), which stands at 321; used as an exclusion only",
+  "unresolved_shell_keys": 121
+ },
+ "frame": {
+  "accession_choice": "one accession per (cik, fiscal_year): primary-document accessions preferred, base form before amendment, earliest filing_date, accession ascending",
+  "annual_forms": [
+   "10-K",
+   "10-K/A",
+   "10-K405",
+   "10-K405/A",
+   "10-KSB",
+   "10-KSB/A",
+   "10-KT",
+   "10-KT/A",
+   "20-F",
+   "20-F/A",
+   "40-F",
+   "40-F/A"
+  ],
+  "annual_keys": 283253,
+  "annual_rows": 343302,
+  "company_profiles_rows": 995055,
+  "distinct_annual_accessions": 343246,
+  "filing_targets_rows_read": 27474268,
+  "fiscal_year_basis": "year of report_date",
+  "rows_skipped_no_report_date": 56,
+  "snapshot": "runs/edgar-catalog-republish-20261202-20261202T234157Z/catalog-snapshot.tar (read in place on local-main)"
+ },
+ "new_firms": {
+  "cp_priority": {
+   "cause": "no per-filing cp hit frame exists: the EFTS hit stores carry zero cp.* leaf hits and the cp counts runs (cpmatrix, cpmulti) emitted aggregate counts.json only, so no banked frame can rank new-firm candidates by cp exposure; the cp-priority leg is stated as a named shortfall, not silently dropped and not rebalanced",
+   "drawn": 0,
+   "status": "shortfall"
+  },
+  "distinct_firms_drawn": 2061,
+  "draw_rule": "one key per firm first \u2014 the firm's tail-most era key; firms ordered tail-era-first (pre-2001, FAS 133, FAS 161, Offsetting, ASU) with a seeded shuffle inside each era group; additional years of a firm enter only in later rounds if the firm pool exhausts",
+  "drawn": 2061,
+  "firms_with_multiple_keys": 0,
+  "per_era_drawn": {
+   "ASU": 0,
+   "FAS 133": 759,
+   "FAS 161": 351,
+   "Offsetting": 176,
+   "pre-2001": 775
+  },
+  "pool": {
+   "candidate_keys": 59635,
+   "firms_with_filed_annuals": 5048,
+   "per_era_keys": {
+    "ASU": 27198,
+    "FAS 133": 8762,
+    "FAS 161": 6644,
+    "Offsetting": 13209,
+    "pre-2001": 3822
+   }
+  },
+  "share_of_draw": 0.75,
+  "source": "catalog republication company_tickers firms with no key in gold, joined to filed annual reports in the catalog filing_targets frame",
+  "tail_priority": "implemented era-side in draw order: pre-2001, FAS 133, FAS 161, Offsetting, ASU",
+  "target": 2061
+ },
+ "register_basis": {
+  "decided_count_lag": "commission states 4,752 decided; catchup-666 ledger states 4,753; the earlier verified current_state census states 4,754 \u2014 a \u00b11 register-ledger lag, named here rather than hidden. On the commissioning seat's ruling the exclusions were restated against the current register before this fire: current_state over current knowns.csv heads states 4,776 decided keys (distance 2,724 to the 7,500 target), and the draw size stays 2,748 on the seat's ruling. This draw is priced on the restated extract shipped with the job, and its exclusions are that extract's sets: 4,776 decided keys, 121 UNRESOLVED shell keys, 4,724 decided accessions, 321 UNRESOLVED accessions.",
+  "decided_keys": 4776,
+  "gold_era_mass": {
+   "ASU": 1091,
+   "FAS 133": 794,
+   "FAS 161": 986,
+   "Offsetting": 1090,
+   "pre-2001": 815
+  },
+  "gold_firms": 3328
+ },
+ "repeats": {
+  "drawn": 687,
+  "per_era": {
+   "ASU": {
+    "drawn": 157,
+    "gold_mass": 1091,
+    "pool": 11347,
+    "shortfall": 0,
+    "shortfall_cause": null,
+    "target": 157
+   },
+   "FAS 133": {
+    "drawn": 114,
+    "gold_mass": 794,
+    "pool": 12413,
+    "shortfall": 0,
+    "shortfall_cause": null,
+    "target": 114
+   },
+   "FAS 161": {
+    "drawn": 142,
+    "gold_mass": 986,
+    "pool": 7523,
+    "shortfall": 0,
+    "shortfall_cause": null,
+    "target": 142
+   },
+   "Offsetting": {
+    "drawn": 157,
+    "gold_mass": 1090,
+    "pool": 10990,
+    "shortfall": 0,
+    "shortfall_cause": null,
+    "target": 157
+   },
+   "pre-2001": {
+    "drawn": 117,
+    "gold_mass": 815,
+    "pool": 7911,
+    "shortfall": 0,
+    "shortfall_cause": null,
+    "target": 117
+   }
+  },
+  "share_of_draw": 0.25,
+  "source": "gold firms (register current_state census) at filed annual years not in gold, from the catalog filing_targets frame",
+  "target": 687
+ },
+ "seed": 20261203,
+ "shortfalls": [],
+ "smoke_run": false,
+ "spec": "pricing/expansion-draw-spec.md (owner direction 2026-12-02, as amended 19:36 EST)",
+ "target": {
+  "basis": "full remaining gap to the 7,500 target against the register's decided count",
+  "new_firms": 2061,
+  "repeats": 687,
+  "total": 2748
+ },
+ "ticker_source": {
+  "frame_ticker_bearing_firms": 8032,
+  "note": "the frame as published carries 8,032 ticker-bearing firms against the spec's stated 7,956 (delta 76); the draw proceeds on the frame as published and names both numbers",
+  "sec_live_list_fallback_used": false,
+  "source": "catalog republication company_tickers (Step A, published on MSI 2026-12-02) \u2014 source of record",
+  "spec_stated_firms": 7956
+ },
+ "totals": {
+  "drawn": 2748,
+  "new_share": 0.75,
+  "repeat_share": 0.25
+ }
+}
