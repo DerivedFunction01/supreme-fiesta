@@ -1,0 +1,44 @@
+{
+ "accession": "0001396440-25-000018",
+ "cik": 1396440,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'As of December 31, 2024, we had not entered into any interest rate hedging arrangements.' The stem sweep finds zero 'swap' hits in the entire document and no rate contract, cap, floor or collar entered into by the Company; the Consolidated Balance Sheets carry no derivative asset or liability line. Item 1A's interest-rate risk factor is capability language only ('We can use interest rate risk management techniques... Such techniques could include various interest rate hedging activities') - permission text with no position (R-B8) - and its derivatives risk factor is Rule 18f-4 framework text ('We expect to qualify as a \"limited derivatives user\"'). The SOFR floors and maximum base rates in the Consolidated Schedule of Investments are contractual terms of portfolio loans the Company holds, not derivative contracts of the Company. No in-year rate-derivative use is stated either, so INACTIVE, not EXITED (R-B5). Zero 'dedesignat' and zero 'discontinu' hits in the whole document - no dedesignation event, flag false (R-B6).",
+   "location": "Part II Item 7A 'Quantitative and Qualitative Disclosures About Market Risk'; Part I Item 1A (interest rate risk factor; derivatives / Rule 18f-4 risk factor); Item 8 Consolidated Balance Sheets",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract anywhere in the whole read: the sweep finds zero 'swap' and zero 'cross-currency' hits, and no forward, option or cross-currency interest rate swap position is named, so the R-B1 CCIRS double-grounding is not engaged. The only foreign-currency surface is exposure prose - Item 1A's foreign-securities and market risk factors and Note C's geographic composition of the investment portfolio (Canada 1.2% / other non-United States 1.3% at fair value) - holdings exposure, not a contract; 'unavailability of currency hedging techniques' in the force-majeure risk factor is generic market prose. The balance sheet carries no AOCI component (zero 'accumulated other comprehensive' hits). No in-year FX position is stated, so INACTIVE, not EXITED (R-B5/R-B8).",
+   "location": "whole document (Part I Item 1A risk factors; Note C - Investment Portfolio Composition, geographic tables)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS election anywhere in the whole read (R-B9 not engaged). The only commodity touchpoint is Item 7A's framework sentence: 'Due to our limited use of derivatives, we have claimed an exclusion from the definition of the term \"commodity pool operator\" under the Commodity Exchange Act' - a regulatory exclusion claimed on limited use, naming no contract or position (sweep: 'commodity' 2 hits, both this sentence and its Item 1A twin). The 'futures' hits are NinjaTrader, LLC - a portfolio company that operates a futures trading platform, in whose secured debt the Company invests - a portfolio company's business, not a Company position (R-B11).",
+   "location": "Part II Item 7A; Item 8 Consolidated Schedule of Investments (NinjaTrader, LLC)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout instrument anywhere in the whole read (R-B15 not engaged; sweep: zero 'credit default' hits, no letter of credit or standby issued by the Company). The guarantee surface runs the other way: the Funds' SBIC debentures are guaranteed BY the SBA, the Company being obligor and beneficiary rather than protection writer, and the guarantees, equity pledges and personal guaranties named in Item 1's LMM / Private Loan structuring prose are protections the Company obtains from portfolio companies and their affiliates in connection with its loans - held-side credit support, not written credit protection.",
+   "location": "whole document (Part I Item 1 Business - LMM and Private Loan investment strategies; Note E - Debt, SBIC Debentures)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "The Company holds warrants on portfolio companies' equity at the December 31, 2024 anchor. The Consolidated Schedule of Investments (December 31, 2024) lists 'Warrants (27)' positions across the Control, Affiliate and Non-Control/Non-Affiliate sections - among them FCC Intermediate Holdco, LLC (12 units; cost $3,920K, fair value $10,840K), ITA Holdings Group, LLC (193,307 warrants; cost $2,091K, fair value $5,690K), MoneyThumb Acquisition, LLC (59,368 warrants; fair value $594K), Analytical Systems Keco Holdings, LLC (420 units), Bridge Capital Solutions Corporation (82 units), Ziegler's NYPD, LLC (587 units), AAC Holdings, Inc. (574,598 shares), OnAsset Intelligence, Inc. (4,699 shares) and Bluestem Brands, Inc. (163,295 shares); schedule footnote (27): warrants are presented in equivalent shares/units with a strike price of $0.01 per share/unit. Note C's Level 3 rollforward carries an 'Equity Warrant' category at $17,123K fair value at December 31, 2024 (from $6,610K at December 31, 2023, with $4,514K of new warrant investments during 2024), and MD&A's portfolio composition table carries equity warrants at 0.3% of cost and 0.4% of fair value at the anchor. Held warrants ground eq present_use under R-D6 v2 (holding, not carrying, decides; here they are also carried at fair value). Issuer side: the Company has no warrants or convertible instruments of its own outstanding - its equity apparatus is common stock, restricted stock awards (ASC 718), the DRIP and the ATM Program - so no eq.issuer payload arises (R-B2).",
+   "location": "Item 8 Consolidated Schedule of Investments, December 31, 2024 (Warrants (27) lines; footnote (27)); Note C - Fair Value Hierarchy, Level 3 rollforward ('Equity Warrant' line); Part II Item 7 MD&A portfolio composition table",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.held_warrants": "warrants held on portfolio companies' equity securities at December 31, 2024, presented in equivalent shares/units at a $0.01 strike (Schedule of Investments footnote (27)); named positions include FCC Intermediate Holdco, LLC (fair value $10,840K), ITA Holdings Group, LLC (193,307 warrants, fair value $5,690K) and MoneyThumb Acquisition, LLC (59,368 warrants, fair value $594K); Note C Level 3 'Equity Warrant' category fair value $17,123K at the anchor, with $4,514K of new warrant investments during 2024 - held at year-end under R-D6 v2"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001396440-25-000018, sha256 80ecab7c); cover/designation check first: Form 10-K cover, Main Street Capital Corporation (Commission File No. 814-00746), 'For the fiscal year ended December 31, 2024' - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
