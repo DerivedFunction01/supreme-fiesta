@@ -1,0 +1,50 @@
+{
+ "accession": "0000950123-11-019045",
+ "cik": 1386278,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap, notional, collar and cross-currency stems return zero hits over the entire body. Item 7A states expressly: 'We do not hold or enter into derivatives or other financial instruments for trading or speculative purposes.' The only rate surface is the firm's own borrowing \u2014 a $10.0M line of credit at LIBOR plus 3.50% (Note 7) with no outstanding borrowing at December 31, 2010 or 2009 \u2014 a loan's own rate term, not a position; the anchor balance sheet carries no debt. No in-year use attested, so INACTIVE not EXITED_YE (R-B5). No CCIRS named anywhere (R-B1 not engaged).",
+   "location": "Part II, Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Item 8, Note 7 (Borrowing Agreements) \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Express non-use statement at Item 7A: 'We do not hold or enter into derivatives or other financial instruments for trading or speculative purposes' \u2014 stated generally, covering the rate class; no rate contract stands anywhere in the filing."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract of any form in the whole read: the currency-swap and cross-currency stems return zero hits. Item 7A states expressly: 'We have no foreign operations, and we do not transact business in foreign currencies,' and the Item 7A derivatives non-use statement covers the class. No CCIRS (R-B1 not engaged); no translation surface (no foreign operations, so no AOCI translation residue, R-D2 not engaged).",
+   "location": "Part II, Item 7A (Quantitative and Qualitative Disclosures About Market Risk) \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Express non-use at Item 7A: no foreign operations and no business transacted in foreign currencies, beside the general statement that the firm does not hold or enter into derivatives."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: the commodity, futures, NPNS and normal-purchase stems return zero hits over the entire body. A prepaid card program manager with no physical-delivery business; no futures stance as a party (R-B11 not engaged) and no NPNS election stated (R-B9 not engaged).",
+   "location": "Whole read \u2014 sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; the credit-default and credit-protection stems return zero hits). The credit surface is exposure borne, not a position: Note 8 concentrations of credit risk over cash, receivables and settlement assets; cardholder overdraft receivables and their reserve (Note 3); and the standard indemnifications of Note 13 \u2014 no protection bought or sold and no guarantee written on a reference credit.",
+   "location": "Item 8, Notes 3 (Accounts Receivable), 8 (Concentrations of Credit Risk) and 13 (Commitments and Contingencies) \u2014 whole read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant in the whole read, and no freestanding own-share instrument is liability-classified at the anchor \u2014 the December 31, 2010 balance sheet carries no warrant or derivative liability. The firm's contingent repurchase right over the Walmart shares is an equity-carried own-share right (the shares stand in stockholders' equity; the lapsed portion is recognized as stock-based retailer incentive compensation), recorded on the eq.issuer payload under the R-B2 v4 purchased-side line rather than grounding the state. The remaining own-share surface is the issuer complex on the payload: the unvested contingent warrant (unrecorded, measured at zero), the equity-classified 2006 freestanding warrant (repurchased June 2009), and the conversion features (all converted at the July 2010 IPO). Nothing grounds the eq state under R-B2 v2/v3.",
+   "location": "Item 8, Note 9 (Stockholders' Equity); Note 11 (Earnings Per Common Share) \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex, no eq position: (1) Contingent warrant issued March 3, 2009 under a sales and marketing agreement (PayPal) to purchase up to 4,283,456 shares of Class B common stock at $23.70 (3,426,765 shares, plus a further 856,691 on additional marketing activities), contingent on sales volume/revenue targets \u2014 no performance conditions met at December 31, 2010, the warrant unvested, measured at its lowest aggregate fair value of zero and assigned no value in the financial statements; outstanding in contingent form at year end (Note 9; excluded from basic EPS, Note 11). (2) Freestanding warrant to purchase 500,000 shares of common stock issued October 2006 with the Series D financing \u2014 equity-classified (share settlement only), recorded in additional paid-in capital at an allocated $1.3M; repurchased by the firm in June 2009 on exercise of a purchased call option ($2.0M) \u2014 closed before the anchor year (Note 9). (3) Conversion features: Series A/B/C/C-1/C-2 convertible preferred (24,942 thousand shares) converted automatically into Class B common stock at the July 27, 2010 IPO \u2014 none outstanding at year end; Series D redeemable convertible preferred redeemed in full December 19, 2008 (Note 9). (4) 2,208,552 Class A shares issued to Walmart in May 2010 subject to the firm's right to repurchase them at $0.01 per share upon termination of the commercial agreement; the right lapses as to 36,810 shares per month over the 60-month term \u2014 1,914,072 shares still subject at December 31, 2010; the shares are carried in stockholders' equity and the lapsed portion is recognized as stock-based retailer incentive compensation ($13.4M in 2010) (Notes 9 and 10). Employee stock options under the 2001/2010 plans are compensation apparatus, outside this payload."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0000950123-11-019045, sha256 fc94bb25); guard-clean; cover/designation check first: Form 10-K cover designates Green Dot Corporation, 'For the fiscal year ended December 31, 2010' (Commission file number 001-34819) \u2014 designation matches the key year; anchor December 31, 2010; the financial statements stand inside the primary at Item 8 (Notes 1\u201316), no delegation to an absent exhibit; read from the staged packet",
+ "supersede": true
+}
