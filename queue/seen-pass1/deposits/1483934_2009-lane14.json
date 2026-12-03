@@ -1,0 +1,65 @@
+{
+ "accession": "0000919574-10-004025",
+ "cik": 1483934,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "One interest rate swap book held at the anchor: Note 9 - Senatore Shipping Company Limited and Noemi Shipping Company Limited each signed an amortizing interest rate swap with The Royal Bank of Scotland plc on April 15, 2005 (initial notional $56,000,000) to fix the interest rate of the 2005 Credit Facility (LIBOR plus 0.70%); the contracts were amended on February 15, 2007 by reducing the then notional amount by 50% to $24,850,000 (the Company received $366,000 on the amendment, recognized in the 2007 realized loss on derivative financial instruments) and the swap continued thereafter. Notional at December 31, 2009 was $19,900,000 at an effective fixed rate of 4.79% (Item 5.B and Item 11 concur), carried on the balance sheet as a derivative financial instruments liability of $1,685,310 at the anchor (current $814,206, non-current $871,104; Note 17's fair-value table carries the same $1,685,310 as the FVTPL derivative population). In-year use is attested on the face of the income statement: realized loss on derivative financial instruments of $808,085 and unrealized gain of $956,120 for the year ended December 31, 2009. The swap began in May 2005 and was scheduled to end in May 2015; it was terminated and settled only on April 9, 2010, when the 2005 Credit Facility was repaid from IPO proceeds (Note 9: settled for a payment of $1,850,000) - a post-anchor event, so the position was held at the fiscal year-end anchor and the state is ACTIVE_YE, not EXITED_YE. Dedesignated flag false: Note 9 states expressly 'The Company has not elected to apply hedge accounting for these swaps' and Item 11 'Currently, we are not using hedge accounting for our interest rate swaps' - the swaps were never designated, so no anchor-year dedesignation event under R-B6 exists; the April 2010 termination is post-anchor in any case. Item 5.B's 'In the future, we may enter into interest rate swaps' is permission language beside a held position and does not disturb the row.",
+   "location": "Note 9 Derivative financial instruments; Item 5.B Interest Rate Swaps; Item 11 Interest Rate Risk; consolidated balance sheet, Derivative financial instruments (Note 9); Note 17 Financial instruments",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "amortizing interest rate swaps with The Royal Bank of Scotland plc signed April 15, 2005 by the two vessel-owning subsidiaries over the 2005 Credit Facility: notional $19,900,000 at December 31, 2009, effective fixed rate 4.79%, fair-value liability $1,685,310 at the anchor (current $814,206 / non-current $871,104), scheduled to end May 2015, settled April 9, 2010 on repayment of the facility; FY2009 realized loss $808,085 and unrealized gain $956,120 on the income statement face",
+    "ir.note": "Never designated: the Company has not elected to apply hedge accounting for these swaps (Note 9) and does not use hedge accounting for its interest rate swaps (Item 11), so the dedesignated flag is false on the never-designated form and no R-B6 event is attested; the February 15, 2007 amendment halved the then notional to $24,850,000 for a $366,000 receipt and the swaps continued - a partial notional reduction, not a termination or an exit",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency forward, option, swap or other FX contract is named, described or carried anywhere in the document set, and Item 11 states the negative expressly: 'We have not entered into any hedging contracts to protect against currency fluctuations. However, we have some ability to shift the purchase of goods and services from one country to another... We may seek to hedge this currency fluctuation risk in the future' - express non-use plus future permission language (R-B5/R-B8). The functional currency of the Company and all subsidiaries is the US dollar (Note 1); the only FX amounts in the statements are retranslation differences on monetary items recognized in the income statement (a loss of $36,626 in 2009, Note 1 Foreign currencies) - spot retranslation of Euro-denominated operating expenses, not a contract. Note 17 confirms the derivative population: 'Derivative financial instruments, comprised solely of interest rate swaps'. No cross-currency swap is named or described, so R-B1 double-grounding is not engaged. No in-year FX use is attested, so the state is INACTIVE, not EXITED_YE.",
+   "location": "Item 11 Foreign Exchange Rate Risk; Note 1 Foreign currencies policy; Note 17 Financial instruments (derivative population)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.evidence": "found-absent: no foreign currency forward, option or swap named or described anywhere in the document set; express non-use in Item 11 ('We have not entered into any hedging contracts to protect against currency fluctuations') with only future permission language beside it; the only FX amounts are retranslation differences on monetary items (2009 loss $36,626, Note 1)",
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap named or described; the sole derivative population is the interest rate swaps of Note 9 (Note 17: derivative financial instruments comprised solely of interest rate swaps), so R-B1 double-grounding is not engaged",
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity swap, forward, future, option or collar appears anywhere in the document set (stem sweep: 'futures' only in generic securities prose and an industry discussion of the oil futures market; 'collar' 0; 'cap' only the MARPOL sulfur cap and OPA liability caps). Bunkers are bought physically as vessel consumables. The one priced form is recorded on the row (cp.note): the 50% profit-and-loss sharing arrangement embedded in the charter-in of one of the Company's own chartered-out vessels (Note 13) - an operating-lease charter term settled as an adjustment to charterhire expense, not bifurcated by the filer, and outside the filer's derivative population, which Note 17 states is comprised solely of interest rate swaps; a non-bifurcated embedded feature is non-usage under R-B7, and the charter-in itself ended May 1, 2009 in any case. No commodity position at the anchor and none in-year.",
+   "location": "Note 13 Charter hire expense; Note 17 Financial instruments (derivative population); Item 5.A charterhire discussion",
+   "state": "INACTIVE",
+   "features": {
+    "cp.evidence": "found-absent: no commodity swap, forward, future, option or collar named or described anywhere in the document set; bunkers are purchased physically for vessel consumption and the filer's derivative population is stated to comprise solely interest rate swaps (Note 17)",
+    "cp.note": "Charter-in profit/loss sharing considered and priced as non-usage: under Note 13, a vessel chartered-in from May 29, 2008 to May 1, 2009 at $26,750 per day (treated as an operating lease) carried a profit and loss sharing arrangement - the Company paid 50% of the vessel's pool earnings above $26,750 per day and the charterer bore 50% below it (additional income of $108,426 in 2009; expense of $1,007,000 in 2008) - an earnings-sharing term of a physical charter contract, settled through charterhire expense, never bifurcated, carried or classed as a derivative by the filer; non-bifurcated embedded features are non-usage under R-B7, and the arrangement terminated with the charter on May 1, 2009",
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit default swap, credit derivative, sold or purchased credit protection, or credit-contingent payout of any form appears anywhere in the document set (stem sweep: 'credit default' 0 hits, 'credit deriv' 0), so R-B15 is not engaged. The credit surface is exposure borne: Note 17's Credit risk section runs over non-performance by customers and derivative instrument counterparties on the Company's own assets (carrying amount of financial assets stated as the maximum exposure to credit risk; no material credit losses and no impairment losses on financial assets in 2009, 2008 or 2007). The Company writes no protection on any third party's credit and no guarantee of any third party's derivative or debt obligation is stated; the vessel mortgages and earnings assignments in Note 8 secure the Company's own borrowings.",
+   "location": "Note 17 Financial instruments - Credit risk; Note 8 Bank loan (security for own borrowings)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.evidence": "found-absent: no credit default swap, credit derivative or credit-contingent payout named or described anywhere in the document set; the credit surface is counterparty exposure borne on the Company's own financial assets (Note 17 Credit risk), not written credit protection, so R-B15 is not engaged",
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, equity forward, purchased equity option, held warrant or convertible appears anywhere in the document set, and no liability-classified freestanding own-share instrument: the balance sheet carries no warrant or derivative liability beyond the interest rate swaps of Note 9. The capital at the anchor is plain common stock - 1,500 registered shares of $1.00 par (5,589,147 shares after the March 2010 split given retroactive effect), held 100% by the Lolli-Ghetti family (Notes 1 and 10) - and Note 16 states 'There were no dilutive instruments in any of these periods' (2009, 2008, 2007), basic and diluted EPS identical. The eq.issuer payload is found-absent: no warrants or convertible instruments were issued by the Company at any time in the periods presented. The equity forms that do appear are all post-anchor and are recorded here so they are not mistaken for anchor positions: the April 6, 2010 IPO (12,500,000 shares at $13.00) and the underwriters' over-allotment option exercised May 4, 2010 (450,000 shares) are 2010 issuances (Notes 10 and 18); the 2010 Equity Incentive Plan (Item 6.B) was adopted for post-IPO grants and its first awards - 559,458 restricted shares to executive officers and 9,000 to independent directors - were issued June 18, 2010 (Note 18). Item 16E records no purchases of the Company's shares by the issuer during the period covered.",
+   "location": "Note 10 Common shares; Note 16 Earnings per share; Note 18 Subsequent events; Item 6.B Compensation (2010 Equity Incentive Plan); Item 16E",
+   "state": "INACTIVE",
+   "features": {
+    "eq.evidence": "found-absent: no equity swap, forward, purchased option, held warrant or convertible named or described anywhere in the document set; no dilutive instruments in any period presented (Note 16) and no derivative liability on the balance sheet other than the interest rate swaps",
+    "eq.issuer": "found-absent: no warrants, convertible instruments or other issuer-side equity-linked instruments issued by the Company in any period presented; capital at the anchor is plain common shares held 100% by the Lolli-Ghetti family (Notes 1, 10). The 2010 Equity Incentive Plan awards (559,458 restricted shares to officers, 9,000 to directors, issued June 18, 2010) and the underwriters' over-allotment option (exercised May 4, 2010) are post-anchor 2010 forms recorded on the eq row's evidence, not anchor positions",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B exception re-drive (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-bpin3-20261203T144819Z), primary verified against the packet face (accession 0000919574-10-004025, sha256 bb925a81); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE - the staged primary is the complete Form 20-F of Scorpio Tankers Inc. on its own form: Part I (Items 1-12, including Item 5 operating review and Item 11 market risk), Part II (Items 13-16G) and Part III (Items 17-19) are all present in-body, with the Item 18 audited consolidated financial statements and Notes 1-18 bound in-body (F-1 to F-28, balance sheet, income, equity and cash flow statements); the guard's 'Part II absent' premise is false on the body and in any case rests on 10-K part headings a 20-F does not carry - no carrier is missing and the statements are not delegated to an absent exhibit; cover/designation check first: Form 20-F annual report 'For the fiscal year ended December 31, 2009', Scorpio Tankers Inc. (Republic of the Marshall Islands), IFRS as issued by the IASB, Item 18 elected - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
