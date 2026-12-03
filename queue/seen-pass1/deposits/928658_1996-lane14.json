@@ -1,0 +1,47 @@
+{
+ "accession": "0000928658-97-000001",
+ "cik": 928658,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swaps outstanding at the anchor: Note 4 and MD&A state the Company entered interest rate swap agreements in February and May 1995 fixing rates on $28 million (6.9%) and $10 million (5.8%) of credit-agreement borrowings, plus applicable margin, for two years \u2014 both run past December 31, 1996 with no termination, settlement or expiry stated, so both are held at the year-end anchor (R-D1); an additional $25 million interest rate swap was completed in 1996 fixing rates on $25 million from February 1997 until February 1999 at 5.9% plus margin, an entered contract at the anchor. Considered and not separately grounding: the April 1996 headquarters lease's LIBOR-variable rent and the agreement with the lessor to fix rental payments Jan 1997\u2013Sep 1998 (Note 6) \u2014 a lease payment term, not a named swap. No dedesignation event attested (pre-FAS 133 form).",
+   "location": "Item 7 MD&A, Liquidity and Capital Resources; Notes to Consolidated Financial Statements, Note 4 (Long-Term Debt)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "Three pay-fixed interest rate swaps over credit-agreement borrowings: $28M at 6.9% and $10M at 5.8% (entered Feb/May 1995, two-year terms running past the Dec 31, 1996 anchor), and $25M at 5.9% (completed 1996, fixing Feb 1997\u2013Feb 1999); all plus the applicable LIBOR margin."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and stem sweep: no foreign-currency contract, forward, option or cross-currency swap named anywhere in the document set; operations are domestic U.S. truckload carriage and no currency exposure or hedging is stated. No CCIRS, so R-B1 double-grounding does not arise. The sole currenc- sweep hit is 'occurrence' in the insurance passage.",
+   "location": "Whole read (Parts I\u2013II, financial statements and Notes 1\u201312, EX-27) plus stem sweep",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and stem sweep: no commodity futures, forwards, options or swaps and no NPNS election. Diesel fuel is bought physically through negotiated service-center discounts; the fuel surcharge agreements with customers (Item 1, MD&A) are weekly DOE-indexed pass-through pricing terms on freight rates, not commodity derivative positions of the Company. The sole commodit- hit is 'general commodities' in the motor-carrier business description.",
+   "location": "Whole read (Parts I\u2013II, financial statements and Notes 1\u201312, EX-27) plus stem sweep; Item 1 (Fuel Availability and Cost)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and stem sweep: no credit-contingent payout, credit default swap or purchased/written credit protection (R-B15 not engaged). The credit surface is ordinary-course only: bank deposits in excess of FDIC limits (Note 8), cross-default covenants in the debt agreements, a $10 million letter-of-credit sublimit inside the credit agreement with none stated issued, and tractor-manufacturer trade-in value guarantees received on related-party equipment sales (Note 5) \u2014 none is a credit-derivative position.",
+   "location": "Whole read (Parts I\u2013II, financial statements and Notes 1\u201312, EX-27) plus stem sweep; Notes 4, 5 and 8",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held warrant, equity swap, equity forward or purchased option on another firm's stock, and no liability-classified freestanding own-share instrument, anywhere in the whole read or sweep (warrant- hits are product-warranty prose). Issuer instruments stand under the eq.issuer payload only: the Incentive Stock Plan options (283,250 outstanding at December 31, 1996, 82,500 exercisable; Note 12) and the Series I preferred shares issued in the May 1994 Tenn-Ga transaction and converted into Class A common at the 1994 IPO (Notes 1 and 10).",
+   "location": "Notes to Consolidated Financial Statements, Note 12 (Incentive Stock Plan) and Note 10 (Capital Structure)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer instruments only, no eq position: Incentive Stock Plan options outstanding at Dec 31, 1996 (283,250 shares, strikes at grant-date fair value $16.50/$15.50, APB 25 accounting, SFAS 123 disclosure only); Series I preferred (2,500,000 shares issued May 1994 in the Tenn-Ga equipment acquisition) converted into Class A common at the November 1994 IPO."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "bulk supply, broken-anchor envelope class (actuator commission; lane 02 capture derivative-capture-bulk-envelope-20261203T152533Z under lane 13's carrier designation), complete-submission envelope verified against the packet face (accession 0000928658-97-000001, sha256 2136da5b); cover/designation check first: SEC header conformed submission type 10-K, conformed period of report 19961231, and the document body's own cover is FORM 10-K, 'For the Fiscal Year Ended December 31, 1996', Covenant Transport, Inc. (the envelope <TYPE> tag reads 10-Q but the header and cover designate the FY1996 annual report) \u2014 designation matches the key year; read whole from the staged envelope under the pre-2001 form",
+ "supersede": true
+}
