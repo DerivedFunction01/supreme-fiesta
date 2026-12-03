@@ -1,0 +1,47 @@
+{
+ "accession": "0001412408-26-000079",
+ "cik": 1412408,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap stem returns zero hits over the entire body. Item 7A (Interest rate risk) covers only money market cash equivalents and the variable-rate Bridge Loan \u2014 $90.0 million outstanding at January 31, 2026 at three-month SOFR plus 4.0% (Note 6), a pricing term of the firm's own borrowing, repaid in the post-year-end March 13, 2026 Refinancing. No rate hedge, cap, floor or collar in-year or at the anchor, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part II Item 7A (Interest rate risk); Note 6 - Debt and finance leases (Bridge Loan)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency forward contracts outstanding at the January 31, 2026 anchor: Note 17 states the Company entered into two foreign currency forward contracts during the year ended January 31, 2026 to buy Canadian Dollars in exchange for U.S. Dollars, hedging CAD-denominated payroll payments; at the anchor the total notional was CAD 16,100 thousand \u2014 CAD 14,490 thousand designated as foreign currency cash flow hedges and CAD 1,610 thousand not designated (economic hedges). Fair values at the anchor: designated CFH liability $133 thousand and non-designated $14 thousand, both in accrued expenses (Note 9 recurring table: foreign currency forward contracts $148 thousand, Level 2); remaining maturity 3 months. AOCI cash flow hedge component is live at $(133) thousand with FY2026-only activity ($182 thousand recognized, $(315) thousand reclassified), corroborating a live designated book under R-D2. No cross-currency swap is named anywhere, so R-B1 double-grounding is not engaged. No dedesignation event is stated anywhere \u2014 the reclassification is the effective-portion recycling of a live hedge, not a discontinuance \u2014 so the flag stands false under R-B6.",
+   "location": "Note 17 - Derivative instruments and hedging activities; Note 3(ah); Part II Item 7A (Foreign currency exchange risk); Note 9 - Fair value measurements",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "Two FX forward contracts (buy CAD / sell USD) entered in FY2026 against CAD payroll exposure, outstanding at Jan 31, 2026: total notional CAD 16,100K (CAD 14,490K designated cash flow hedges, CAD 1,610K undesignated economic hedges); anchor fair value liability $133K designated + $14K undesignated in accrued expenses; 3-month remaining maturity."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: the commodity stem returns zero hits over the entire body. Note 17 confines the derivative population to the FX forwards; the business is healthcare software and payments with no commodity exposure surface. R-B9/R-B11 not engaged.",
+   "location": "Whole read; Note 17 - Derivative instruments and hedging activities (population confined to FX forwards)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default and credit-protection stems zero). The credit surface is held credit assets, not protection written: cardholder receivables carried at fair value with default-rate valuation inputs (Note 9), and the AccessOne securitization, under which losses from patient non-payment on transferred receivables are borne by the healthcare providers under the recourse terms and the Company's representations and warranties expressly do not expose it to risk of default on the transferred receivables (Note 19); the retained deferred purchase price receivable is a beneficial interest measured under the fair value option, not a credit position. No guarantee of any third party's debt.",
+   "location": "Note 19 - Securitization program and variable interest entities; Note 9 - Fair value measurements (Level 3 inputs)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, ASR, or held warrant anywhere in the whole read, and no issued warrants or convertibles (the warrant hits are representations-and-warranties prose in Note 19; the convertible stem returns zero hits; no preferred shares issued or outstanding). FY2026 repurchases: none \u2014 the March 2025 Board programme (up to 2.5 million shares via open market, privately negotiated, block purchases or Rule 10b5-1 plans) is programme language with no forward or ASR entered, so R-B10's programme limb prices INACTIVE under R-B5/R-B8. Options, RSUs, TSR PSUs, ESPP and share-settled liability awards are ASC 718 compensation apparatus (Note 8).",
+   "location": "Part II Item 5 (Issuer Purchases of Equity Securities); Note 8 - Equity-based compensation; Consolidated Balance Sheets (preferred stock)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, convertibles, or rights plan issued anywhere in the body; the own-share complex is the March 2025 Board-authorized repurchase programme (2.5M shares, no FY2026 repurchases, no ASR/forward entered) and ASC 718 compensation instruments."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2026,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001412408-26-000079, sha256 b0d0a05f); cover/designation check first: Form 10-K cover designates Phreesia, Inc., \"For the fiscal year ended January 31, 2026\" (Commission File Number 001-38977) \u2014 designation matches the key year; anchor January 31, 2026; read whole from the staged packet (Part III Items 10-14 and signature block excluded per protocol) plus the over-broad stem sweep with every uncovered hit context eyeballed",
+ "supersede": true
+}
