@@ -1,0 +1,44 @@
+{
+ "accession": "0001641172-25-001538",
+ "cik": 1289850,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the filing (whole read + sweep: swap/hedg/notional stems zero hits). The Company had no term debt or borrowings at December 31, 2024 or 2023 (MD&A liquidity), so there is no rate exposure under management and no rate position in-year or at the anchor; INACTIVE, not EXITED_YE (R-B5). The only AOCI is unrealized gain on available-for-sale U.S. government bonds (Notes 2 and 4; statements of comprehensive loss) \u2014 securities AOCI, never derivative evidence (R-D2). No Item 7A market-risk disclosure of any derivative programme.",
+   "location": "MD&A, Liquidity and Capital Resources; Notes 2, 4 and 5 to Financial Statements",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option or cross-currency swap anywhere in the filing (whole read + sweep: 'foreign currency' and cross-currency stems zero hits; every 'forward' hit is forward-looking-statements boilerplate). Foreign exposure is revenue-side only \u2014 sales outside the United States were approximately 14% of 2024 revenues (Note 13) and Item 1A names currency exchange rate fluctuations among foreign-expansion risks \u2014 exposure prose with no instrument and no position at the anchor (R-B8). No CCIRS, so R-B1 is not engaged.",
+   "location": "Note 13 to Financial Statements (Segment Reporting); Item 1A Risk Factors",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS election anywhere in the filing (whole read + sweep: futures/NPNS stems zero hits). The sole 'commodity' hit is the product sense \u2014 monofilaments 'are a commodity sold by multiple medical supply companies' (Item 1) \u2014 the Company is not a party to any commodity instrument (R-B11 stance not engaged; R-D5 product sense).",
+   "location": "Item 1 Business; whole filing (census)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the filing (whole read + sweep: credit-default, guarantee and letter-of-credit stems zero hits), so R-B15 is not engaged. The credit surface is Note 2's Concentrations of Credit Risk policy over cash equivalents, trade receivables and the held AFS securities portfolio, and Note 2's statement that 'The Company does not have any off-balance sheet credit exposure related to its customers' \u2014 counterparty/asset credit quality, not a credit position (R-D3/R-D5).",
+   "location": "Note 2 to Financial Statements (Concentrations of Credit Risk; Accounts Receivable)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant at the anchor in the whole read (R-D6 not engaged); Item 5 records no issuer purchases of equity securities in 2024. The own-share complex is issuer-side and carried on the eq.issuer payload: Series B convertible preferred stock outstanding at the anchor, the 2007 shareholder rights plan, historical warrant issuances with none stated outstanding at the anchor, and compensation options/RSUs/ESPP. Tail form: the contingent value rights (CVRs) described in Item 1 and Note 17 are merger consideration to be issued by electroCore to the Company's stockholders at the Merger Effective Time in 2025 \u2014 post-anchor and not a position of the Company at December 31, 2024.",
+   "location": "Note 12 to Financial Statements (Stockholders' Equity); Item 5; Item 1 and Note 17 (Proposed Merger)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Series B convertible preferred stock: 200 shares issued and outstanding at December 31, 2024 and 2023, convertible at the holder's option into the equivalent of 8 shares of common stock (Note 12). Shareholder rights plan: Series A Junior Cumulative Preferred Stock purchase rights under the Shareholder Rights Agreement dated March 7, 2007, as amended (Amendment No. 17 in connection with the Merger Agreement; Amendment No. 18 dated March 28, 2025 extending the term) \u2014 a poison-pill rights instrument, issuer-side. Item 1A records that the Company 'has sold shares of common stock, convertible preferred stock and warrants on several occasions in the past' \u2014 historical warrant issuances, none stated outstanding at the anchor. Employee stock options (62,898 outstanding at the anchor), restricted stock units and the ESPP are compensation apparatus (Note 3). The at-the-market common stock facility was terminated in 2024 (Item 1/MD&A)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001641172-25-001538, sha256 0cb028d0); cover/designation check first: Form 10-K cover designates NeuroMetrix, Inc., 'For the fiscal year ended December 31, 2024' (Commission File Number 001-33351) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
