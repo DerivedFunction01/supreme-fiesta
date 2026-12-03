@@ -1,0 +1,58 @@
+[
+ {
+  "accession": "0001047469-12-001783",
+  "cik": "881524",
+  "fiscal_year": "2011",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion tranche t6 first read on the staged primary (store/captures/expansion-t1/caps/881524_2011/), claimed for lane 07. Guard disposition: the packet face's partial-part BLOCKED verdict (Part II absent) does not survive the staged body \u2014 the body carries Part II entire (Item 5, Item 6 Selected Financial Data, Item 7 MD&A, Item 7A, Item 8 with the full financial statements and Notes) alongside Parts I, III and IV, so the body proves whole and was read whole; the disposition is recorded here. Primary-only document set: the Item 15 index designates no EX-13 and the primary delegates nothing (Part III alone incorporates the proxy statement, the known-empty exclusion). Cover confirms VIVUS, Inc., Form 10-K for the fiscal year ended December 31, 2011 \u2014 fiscal_year 2011 as keyed, no \u00b11 discrepancy.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or any rate contract anywhere in the body (stem sweep: swap-/hedg-/notional/collar all 0 hits). No debt is outstanding at the anchor \u2014 the December 31, 2011 consolidated balance sheet carries no debt line at all (total liabilities are current liabilities only, $10,972K) and 2011 interest expense was $3K. The two historical borrowings closed pre-period: the Crown Bank loan (prime + 1% with a 7.5% floor \u2014 a borrowing term inside the loan agreement, not a freestanding contract) was paid in full on October 15, 2010, and the Deerfield loan was paid off in Q4 2010 (the $6M loss on early extinguishment is a 2010 event). Item 7A treats interest rates only as a sensitivity illustration over the available-for-sale portfolio (a hypothetical 100bp increase would reduce AFS fair value by ~$440K) \u2014 hypothetical illustration, not a position. No cross-currency swap is named or described, so no R-B1 question arises.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures about Market Risk' (Market and Interest Rate Risk); Consolidated Balance Sheets, Item 8; MD&A 'Financing Activities' (Crown Bank loan) and Notes, 'Crown Bank N.A. Loan' / 'Deerfield Financing'",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, hedging programme, or foreign-currency position or exposure is stated anywhere in the body. The sole 'currency' hit in the entire document is the Item 7A preamble's generic SEC definition of market risk sensitive instruments ('sensitive to future changes in interest rates, currency exchange rates, commodity prices or other market factors'), which names no instrument of this firm. The business is domestic: MUSE rights were sold to Meda AB (USD terms) and avanafil is licensed from MTPC against USD milestone payments. No CCIRS is named or described \u2014 no R-B1 question.",
+    "location": "Item 7A preamble (sole currency mention); whole body read and swept",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or commodity exposure of any kind; the only 'commodit-' hits are the Item 7A preamble's generic market-risk definition text (SEC boilerplate, no firm stance as a party \u2014 R-B11 frame without stance). The registrant is a pharmaceutical developer; no NPNS election is stated anywhere in the body, so no R-B9 question arises.",
+    "location": "Item 7A preamble (sole commodity mentions); whole body read and swept",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument anywhere (sweep: 'credit default' 0 hits; R-B15 not engaged). Credit content is (i) MD&A/Item 7A prose about credit-market conditions and the risks of the available-for-sale investment portfolio (mortgage-backed, asset-backed and auction rate securities) \u2014 investment holdings and market commentary, not entered credit positions \u2014 and (ii) ordinary-course indemnifications (customer/CRO intellectual-property indemnities and officer/director indemnities). The Off-Balance Sheet Arrangements section states expressly: 'We have not guaranteed any debt or commitments of other entities or entered into any options on non-financial assets,' and no special purpose entities have been established.",
+    "location": "MD&A 'Off-Balance Sheet Arrangements' and 'Indemnifications'; Item 7A credit-market prose; whole body read and swept",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased equity option, or held warrant on another firm's stock stood at December 31, 2011, and none was entered in 2011. The one historical held-option specimen closed before the fiscal year began: under the Option and Put Agreement with the Deerfield Affiliates (dated April 3, 2008; amended and restated March 16, 2009) the Company held an option to purchase all outstanding shares of common stock of the Deerfield Sub; it exercised the Option on October 21, 2010 (aggregate consideration $27.1M) and the Deerfield Sub was dissolved in December 2010 \u2014 a pre-period closure with no in-year use, so it is historical_only and does not price EXITED_YE (R-B5). All remaining option content is compensation (the 1994/2001/2010 stock option plans, the 1994 ESPP, the April 30, 2010 inducement grant of 400,000 shares, and consultant/assignment-agreement options \u2014 compensation, not positions) or business options that are not equity-derivative contracts (MTPC's exclusive option under the avanafil license; lease extension options). The warrant stem's hits are word senses only ('warrant that a cardiovascular outcomes trial be conducted'; representations and warranties).",
+    "location": "Item 1 and Notes, 'Deerfield Financing' (Option and Put Agreement, exercised October 21, 2010); Item 12 equity compensation plan table; Notes, 'Stockholder Rights Plan'",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "Preferred Share Purchase Rights under the Stockholder Rights Plan adopted March 26, 2007 \u2014 one right issued for each share of common stock held by stockholders of record at the close of business on April 13, 2007, exercisable into preferred stock ($1.00 par value; 5,000 shares authorized; no preferred shares issued or outstanding at December 31, 2011 and 2010); rights outstanding at year end in plan form. No warrants or conversion features issued by the Company are outstanding."
+    }
+   }
+  }
+ }
+]
