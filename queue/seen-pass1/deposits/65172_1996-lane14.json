@@ -1,0 +1,44 @@
+{
+ "accession": "0000912057-96-007487",
+ "cik": 65172,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the read or the stem sweep (swap / hedg- / notional / 'interest rate' stems all zero hits). The Trust carries no debt at all \u2014 the balance sheet's only liabilities are a distribution payable and accrued expenses (F-2) \u2014 and its only rate-adjacent content is interest income on U.S. Government securities held to maturity (Note 1, Note 2) plus inflation-index adjustments inside the royalty and trustee-compensation formulas, which are terms of the lease assignments the Trust holds as assignor, not positions. The Agreement of Trust prohibits the Trust from engaging in any business. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "10-K Item 8 / EX-13 financial statements: Balance Sheet (F-2), Note 1 (Investments; Fair Value of Financial Instruments), Note 2 (U.S. Government Securities); whole read of the document set",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract of any kind anywhere in the read or the stem sweep (currenc- / 'exchange rate' stems zero hits); the Trust is a domestic Minnesota iron-ore royalty trust whose income is U.S.-dollar royalties and interest on U.S. Government securities. No cross-currency swap is named, so R-B1 is not engaged.",
+   "location": "Whole read: 10-K Items 1-9 and EX-13 entire",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, no futures position or stance as a party (R-B11), and no normal-purchase/normal-sale election (R-B9 not engaged). The Trust is a passive royalty recipient: overriding royalties are computed on the lessee Northshore's iron-ore volumes and selling prices, and the Land Trust fee-royalty rate adjusts by reference to pellet prices and the All Commodities Producer Price Index \u2014 index-referenced terms of the lease assignments it holds, not commodity derivative contracts the Trust entered; the Agreement of Trust prohibits the Trust from engaging in any business at all.",
+   "location": "EX-13: Trustees' Discussion and Analysis (royalty computation), Leasehold Royalties, Land Trust and Fee Royalties; 10-K Item 1",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout anywhere (default stem zero hits; R-B15 not engaged). The credit surface is concentration on a single lessee \u2014 royalties receivable from Northshore Mining Corporation, with the Reserve Mining Chapter 11 history narrated in Item 3 and Note 3 \u2014 exposure borne on the Trust's own royalty receivables, not a written credit position.",
+   "location": "10-K Item 3 (Legal Proceedings); EX-13 Note 3 (Unallocated Reserve); whole read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the read or the stem sweep (warrant stem zero hits), and no freestanding liability-classified own-share instrument. The only own-share instrument is the Units of Beneficial Interest themselves (13,120,010 outstanding), plain trust equity; the Trust has no option plans, warrants, or convertible securities.",
+   "location": "10-K cover and Item 5 / EX-13 Certificates of Beneficial Interest; whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent \u2014 no warrants, conversion features, or other issuer instruments appear anywhere in the document set on the whole read; the Trust's sole equity is its 13,120,010 Units of Beneficial Interest, with no option plan and no convertible security."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000912057-96-007487, sha256 beb3d6d9); cover/designation check first: the Form 10-K405 cover designates Mesabi Trust 'FOR FISCAL YEAR ENDED JANUARY 31, 1996' and the submission header carries conformed period of report 19960131 \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form: the 10-K body entire with the financial statements in-body (F-1 through F-8), plus Exhibit 13 bound in the same primary, which carries the business, properties, market, selected financial data and MD&A substance the 10-K incorporates by reference (R-B4 document set), plus EX-27; Part III items are governance/ownership content; over-broad stem sweep run after the read with every hit context eyeballed",
+ "supersede": true
+}
