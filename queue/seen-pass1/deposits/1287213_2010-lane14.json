@@ -1,0 +1,53 @@
+{
+ "accession": "0001047469-11-001850",
+ "cik": 1287213,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A states the Company does 'not hold any derivative financial instruments that could expose us to significant market risk'; its interest rate exposure is unhedged variable-rate term loan borrowings ($121,154 outstanding at December 31, 2010; base rate/eurodollar plus margins with rate floors, Note 7) with only a hypothetical 1%/1.5%/2% sensitivity disclosed. No interest rate swap, cap, floor or collar anywhere in the filing (swap, notional, collar stems: zero hits); Note 2 states the Company had no financial instruments accounted for at fair value at December 31, 2010 and 2009; comprehensive income is exclusively pension/postretirement adjustments. No in-year rate-derivative use is stated, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest Rate Risk); Note 7 (Long-Term Debt); Note 2 (Fair value measurements)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Item 7A express statement: the Company does not hold any derivative financial instruments that could expose it to significant market risk; interest rate risk is borne unhedged on the variable-rate term loan."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract of any form: 'currency' and 'foreign exchange' stems return zero hits in the whole filing; sales are North American (less than 1% outside North America, Note 2 Segment Reporting) and Item 7A names only interest rate and steel price exposures. No cross-currency swap is named or described, so R-B1 double-grounding does not arise; no FX position in-year or at the December 31, 2010 anchor.",
+   "location": "whole filing (Item 7A; Note 2, Segment Reporting)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap is named or described anywhere in the filing; R-B1 is not engaged."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Item 7A Commodity Price Risk states the express non-use: 'We do not use any derivative or hedging instruments to manage the price risk' of steel, the primary commodity in manufacturing; steel cost exposure is borne and mitigated through price increases and invoice surcharges. No commodity forward, future or swap, no filer's stance as a party to any commodity contract (R-B11), and no NPNS election is stated (R-B9 not engaged) anywhere in the filing.",
+   "location": "Item 7A (Commodity Price Risk); Item 1A (steel price risk factor)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "Item 7A express non-use statement: the Company does not use any derivative or hedging instruments to manage steel price risk."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout (R-B15 not engaged): 'credit default' and 'credit deriv' stems return zero hits. The only credit-contingent arrangement is the Note 2 distributor financing programme, under which the Company gives a third-party financing company recourse to repurchase remaining inventory and reimburse legal fees if a distributor's financed receivable is uncollectible (distributor-financed purchases $1,696 in 2010; $1,267 owed by distributors at the anchor; repossessed-inventory repurchases of $91 in 2010) \u2014 a recourse obligation on the Company's own product sales, not a credit derivative or protection contract. Remaining credit content is concentration-of-credit-risk disclosure over cash deposits and trade receivables, exposure borne (Note 2).",
+   "location": "Note 2 (Financing program; Concentration of credit risk)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract entered: no equity swap, forward, purchased option, own-share forward (R-B10) or held warrant (R-D6) anywhere in the filing, and no freestanding liability-classified own-share instrument (R-B2 v2/v3) \u2014 the balance sheet carries no warrant or derivative liability. Issuer-side items are recorded under eq.issuer. Employee stock options (356,613 outstanding at December 31, 2010 under the 2004 Plan, Note 13) and the Item 5 equity compensation plan table are compensation apparatus, not issuer financing positions. Stock repurchases were negotiated retirements of management shares/options (Notes 13 and 16), not entered forward contracts; no purchases of registered equity securities were made in Q4 2010 (Item 5).",
+   "location": "Note 13 (Stock-Based Compensation); Note 16 (Redeemable stock and stockholders' equity); Item 5",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer instruments, none outstanding at the December 31, 2010 anchor in derivative form: Series A redeemable convertible preferred stock \u2014 all shares redeemed before 2009, none outstanding at December 31, 2010 or 2009; the single Series B and single Series C redeemable preferred shares outstanding at December 31, 2009 were repurchased/redeemed concurrent with the May 2010 IPO ($1,000 per share), none outstanding at the anchor; deferred common stock units (174,229 at December 31, 2009) converted into common stock in Q4 2010 on lock-up expiry, none outstanding at the anchor; no warrants issued or outstanding are disclosed (the 2004 Securityholders Agreement exhibit references name historical warrantholders only)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b4-20261203T141013Z), primary verified against the packet face (accession 0001047469-11-001850, sha256 be24026e); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE \u2014 the body is the complete Form 10-K of Douglas Dynamics, Inc., carrying Part I, Part II entire (Item 5, Item 6, Item 7 MD&A, Item 7A, Item 8 cross-reference, Items 9-9B), Part III incorporation stubs, Part IV with exhibit index, and the full audited consolidated financial statements with Notes 1-19 in-body (F-1 to F-39); no carrier is missing and no statements are delegated to an absent exhibit; cover/designation check first: cover designates 'For the fiscal year ended December 31, 2010' \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
