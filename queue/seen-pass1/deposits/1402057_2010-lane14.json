@@ -1,0 +1,54 @@
+{
+ "accession": "0001193125-11-056194",
+ "cik": 1402057,
+ "classes": {
+  "ir": {
+   "dedesignated": true,
+   "evidence": "Two interest rate swap agreements outstanding at December 31, 2010 with combined notional $2,000.0 million (Note 8: the $1,500.0 million swap, fixed 4.155% vs one-month LIBOR after the April 28, 2009 amendment, and the $500.0 million swap at fixed 3.9125% vs one-month LIBOR; both terminate January 14, 2011, after the anchor, with no earlier termination stated); Item 7A states the aggregate fair value liability of the two swaps at December 31, 2010 was $2.8 million and the balance sheet carries 'Fair value of interest rate swap agreements' in current liabilities. Four forward-starting interest rate cap agreements entered April 2010 ($1,100.0 million combined notional, $5.9 million premiums paid, 3.5% three-month LIBOR strike, effective January 14, 2011 through January 14, 2013, not designated as hedges) are carried on the December 31, 2010 balance sheet as the asset 'Fair value of interest rate cap agreements'. Dedesignation event in the anchor year: on December 17, 2010 the Company discontinued hedge accounting on the amended $1,500.0 million swap as a result of the Term Loan amendment (Note 7 amendment effective December 17, 2010), the swap itself remaining outstanding at year-end; an earlier discontinuance of the original swap's hedge accounting with simultaneous re-designation of the amended swap occurred in 2009 (prior-year event). AOCI swap residue corroborates a live designated book through the anchor (R-D2 live-hedge leg).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Note 8, Derivative Instruments and Hedging Activities; Note 1, Derivatives policy; Consolidated Balance Sheets",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "two pay-fixed swaps outstanding at the anchor, combined notional $2,000.0M, aggregate FV liability $2.8M at Dec 31, 2010, both terminating Jan 14, 2011",
+    "ir.caps": "four forward-starting caps entered Apr 2010, $1,100.0M notional, $5.9M premiums paid, carried as a balance-sheet asset at the anchor, not designated"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no foreign currency contract of any form (no forwards, swaps, options; cross-currency 0 hits, no CCIRS named or described, R-B1 not engaged). The only currency content is translation of the Canadian subsidiary \u2014 foreign currency translation adjustment in AOCI (Note 1, Foreign Currency Translation), which is not derivative evidence (R-D2) \u2014 the cash-flow statement's effect-of-exchange-rate-changes line, and a general Item 1A enumeration of 'foreign currency fluctuations' among external business risks with no instrument stated (R-B12).",
+   "location": "Whole read; Note 1 (Foreign Currency Translation); Item 1A risk enumeration",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency or currency swap named or described anywhere in the whole read; no interest-stream exchange in two currencies"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: the registrant is an IT products and services reseller; 'commodit-' stems return zero hits filing-wide; no commodity contract, no futures stance as a party (R-B11), no NPNS election stated (R-B9 not engaged), no physical-delivery derivative form anywhere in the document set.",
+   "location": "Whole read",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no credit derivative, CDS or credit-contingent payout instrument ('credit default', 'credit deriv', CDS all zero hits; R-B15 not engaged). Considered and excluded: Note 8's 'Credit-risk-related Contingent Features' are cross-default triggers on the Company's own swap obligations (settlement at termination value $6.6M if the underlying debt is accelerated) \u2014 a contingent feature of its own interest rate swaps, not a credit-contingent payout on a reference credit. Remaining credit surface is trade receivable collectability borne (allowance for doubtful accounts) and the Revolving Loan Defaulting Lender's non-funding, neither a position.",
+   "location": "Whole read; Note 8 (Credit-risk-related Contingent Features)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "Note 8 credit-risk-related contingent features are cross-default triggers on the filer's own swaps, priced non-cr: the payout is the swaps' own termination value on the filer's own default, not credit-contingent on a reference credit (R-B15)"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No entered equity contract: no equity swap, forward, purchased option or held warrant anywhere in the whole read or sweep (warrant hits are product warranties only); no own-share forward or ASR (R-B10 not engaged); no freestanding own-share instrument is liability-classified (R-B2 v2/v3 not engaged). Issuer complex recorded on eq.issuer: the registrant issued no warrants or convertible instruments; all outstanding common stock (100,000 Class A and 910,735 Class B shares) is held by CDW Holdings LLC (Item 5). The equity-linked surface is parent-level compensation apparatus \u2014 CDW Holdings LLC's 2007 Incentive Equity Plan Class B Common Units (191,651 granted and outstanding at Dec 31, 2010), Class A Common Units held by sponsors and management investors, and 74,826 notional MPK Plan II units (Notes 11-12) \u2014 Holdings LLC units granted to coworkers, not instruments of the registrant and not eq positions.",
+   "location": "Item 5; Notes 11-12 (CDW Holdings LLC Equity; Equity-Based Compensation); Consolidated Balance Sheets",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "no warrants or convertibles issued by the registrant; equity-linked surface is CDW Holdings LLC incentive units (191,651 Class B Common Units outstanding at the anchor; 74,826 notional MPK II units), parent-level compensation apparatus"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-11-056194, sha256 cefd350a); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE \u2014 the staged primary is the complete Form 10-K with Part II present entire (Item 5, Item 6 Selected Financial Data, Item 7 MD&A, Item 7A, Item 8 financial statements and Notes 1-18, Schedule II); no carrier missing and no exhibit delegation of the statements; cover/designation check first: Form 10-K cover designates CDW Corporation 'For the fiscal year ended December 31, 2010' \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
