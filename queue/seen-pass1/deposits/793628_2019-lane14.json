@@ -1,0 +1,56 @@
+{
+ "accession": "0001553350-20-000529",
+ "cik": 793628,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Item 11: 'We are not currently exposed to interest rate risk as we do not have any outstanding interest-bearing financial instruments'; all borrowings are non-interest-bearing related-party balances (Notes 16/21); Note 18 (F-47): 'The Group has not used any derivatives and other instruments for hedging purposes. The Group does not hold or issue derivative financial instruments for trading purposes.' No rate contract, no designation, no in-year use \u2014 INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 11 (Interest rate risk); Notes to consolidated financial statements, Note 18 (F-47)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "express Item 11 statement of no outstanding interest-bearing financial instruments, corroborated by the Note 18 derivative non-use statement and a balance sheet carrying no derivative line at Dec 31, 2019 or 2018"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Item 11: 'We have not engaged any foreign currency contracts to hedge our potential foreign currency exchange exposure, if any'; Note 18 (F-47): 'The Group has not used any derivatives and other instruments for hedging purposes. The Group does not hold or issue derivative financial instruments for trading purposes.' The only FX content is translation exposure: OCI is foreign-currency translation adjustment only (F-5), never derivative evidence (R-D2). No CCIRS named or described (R-B1 not engaged). No in-year use \u2014 INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 11 (Foreign currency exchange rate risk); Notes, Note 18 (F-47); consolidated statement of comprehensive income (F-5)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "express Item 11 statement that no foreign currency contracts have been engaged, corroborated by the Note 18 derivative non-use statement; currency exposure carried unhedged as cash balances in CNY/HK$/US$ (Item 5.B)"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Item 11: 'We were not exposed to commodity price risk as of December 31, 2019, as we did not have any copper ore in inventory on that date.' The 2019 copper ore trading is physical spot purchase and resale \u2014 revenue recognized at a point in time on delivery (Note 10; Note 2.4(o)) \u2014 with no futures position: SHFE/COMEX/LME references are market-price frame only, the filer never a party (R-B11); no NPNS election is stated for any contract (R-B9 not engaged). Note 18 (F-47): 'The Group has not used any derivatives and other instruments for hedging purposes. The Group does not hold or issue derivative financial instruments for trading purposes.'",
+   "location": "Item 11 (Commodity price risk); Item 4.A (Copper Ore Trading); Notes, Note 10 (F-39) and Note 18 (F-47)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity derivative position at the anchor and none in-year; the copper ore book is spot physical delivery, and exchange price references are frame, not stance (R-B11)"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default instrument, or credit-contingent payout anywhere in the document set (credit-default stem zero over the whole body); the credit surface is counterparty and trade-receivable ECL exposure (Note 18(a)) and related-party support letters running to the Group, not from it. Note 18 (F-47): 'The Group has not used any derivatives and other instruments for hedging purposes. The Group does not hold or issue derivative financial instruments for trading purposes.' R-B15 not engaged.",
+   "location": "Notes, Note 18(a) (F-47/F-48); whole-document stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit-contingent payout form present; credit content is receivable/counterparty credit risk borne, not a credit position"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract and no outstanding issuer instrument: Note 14 states the Company had no potential diluted shares in any presented year (2017\u20132019); the equity compensation table shows zero outstanding options, warrants and rights, with 4,982,183 shares merely available for future issuance under the 2014 Equity Compensation Plan (permission, not an instrument \u2014 R-B8); issued share count unchanged at 24,910,916 across 2017\u20132019 (Note 17); Item 16E records no issuer purchases of equity securities in 2019, so no own-share forward/ASR (R-B10 not engaged); no warrant is held on another firm's stock (R-D6 not engaged). Note 17(b)'s mention of warrant exercises is a historical description of the other-capital-reserves balance, with no instrument outstanding at the anchor.",
+   "location": "Notes, Note 14 (F-43), Note 17 (F-46); Item 6 equity compensation plan table; Item 16E",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, convertibles, or options issued and outstanding at Dec 31, 2019; the 2014 Equity Compensation Plan is an unissued authorization (4,982,183 shares available), recorded as permission under R-B8"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2019,
+ "reader": "lane14",
+ "source": "expansion tranche t12 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t12-793628f-20261203T112559Z), primary verified against the packet face (accession 0001553350-20-000529, sha256 b0b635e4); Form 20-F; guard partial-part BLOCKED verdict evaluated on the body on its own form: FALSE \u2014 the body is the complete filing unit on the 20-F's own structure: Part I Items 1\u201316H entire and the audited consolidated financial statements stand in-body under Item 18 (Appendix A, F-1\u2013F-55, Ernst & Young Hua Ming report), with Item 5 operating and financial review in-body; no delegation to an absent exhibit; cover/designation check: cover designates China Natural Resources, Inc., Form 20-F annual report 'For the fiscal year ended December 31, 2019' \u2014 designation matches the key year; IFRS reporter, anchor Dec 31, 2019; read whole from the staged packet (Item 6 directors/compensation/governance and signature block excluded as the known-empty class; every sweep hit outside the read eyeballed)",
+ "supersede": true
+}
