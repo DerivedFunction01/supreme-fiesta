@@ -1,0 +1,44 @@
+{
+ "accession": "0000277375-15-000128",
+ "cik": 277375,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read or the stem sweep (swap hits are Dodd-Frank regulatory-frame text only; no cap, collar, lock or treasury-lock hits). The only rate surface is exposure: the bank line of credit is variable-rate (LIBOR plus spread, Note 9) but Item 7A and Note 9 state no borrowings were outstanding on it at June 30, 2015 or June 30, 2014 (in-year draws of $126,000 in 2015 were borrowed and repaid), and the only term debt is the fixed-rate 4.26% Series A Notes (Note 10). Exposure without an instrument and no in-year rate-contract use stated, so INACTIVE under R-B5/R-B8, not EXITED_YE.",
+   "location": "Item 7A (interest rate paragraph); Notes 9 and 10",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no foreign currency contract, exposure or foreign operation is named anywhere; no cross-currency swap (cross-currency stems zero hits), so R-B1 is not engaged. All operations are in Kentucky and all supply is domestic.",
+   "location": "Whole filing (Items 1-9B, Notes 1-18)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "The filing's only derivative-qualifying contracts are natural gas purchase and sale (forward) contracts, and the filing expressly designates all of them as normal purchases and normal sales: Item 7A - 'While some of our natural gas purchase and natural gas sales contracts meet the definition of a derivative, we have designated these contracts as normal purchases and normal sales'; Note 1 (Derivatives) - 'All such contracts have been designated as normal purchases and sales and as such are accounted for under the accrual basis and are not recorded at fair value'; Note 8 repeats the designation. Under R-B9 an NPNS-designated physical contract is non-usage for its class. The anchor-dated forward purchase contracts ($590,000 at fixed prices expiring December, 2016 per Item 7A; Note 13 forward purchase agreements beginning July, 2015 with minimum purchase obligations of $440,000 / $150,000 for fiscal 2016 / 2017) sit inside that designated population, and Item 7A states none of the natural gas contracts are accounted for using the fair value method. Item 1A's statement that the firm 'currently use[s], and historically ha[s] used, forward commodity contracts, which meet the criteria of a derivative' is the stated-practice surface the NPNS designation scopes out - no fair-value-carried commodity position exists at the anchor.",
+   "location": "Item 7A; Note 1 (Derivatives); Note 8 (Risk Management and Derivative Instruments); Note 13",
+   "state": "INACTIVE",
+   "features": {
+    "npns": "All natural gas purchase and sale contracts, including the forward purchase contracts outstanding at the anchor ($590,000 fixed-price, expiring December 2016), are designated by the filing as normal purchases and normal sales and accrual-accounted, not recorded at fair value (Item 7A; Note 1; Note 8) - NPNS-elected physical contracts, non-usage under R-B9."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere: credit default / credit derivative stems zero hits in the sweep, no CDS, sold protection, guarantee or standby letter of credit is stated; R-B15 not engaged. The only credit surface is Item 1A customer/counterparty credit-risk prose over trade receivables and the allowance for doubtful accounts (Schedule II) - the firm's own receivable exposure, not a credit position.",
+   "location": "Whole filing (Item 1A; Notes 1-18)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the whole read or sweep; no issued warrants (Item 12: the Incentive Compensation Plan 'does not provide for the awarding of options, warrants or rights'); no convertible instrument (convert- stems zero hits; the Series A Notes are plain fixed-rate debt, Note 10); no own-share forward or ASR - share issuance is under the Dividend Reinvestment and Stock Purchase Plan (Note 7) and the Incentive Compensation Plan's stock and performance share awards (Note 16), which are compensation apparatus, not eq contracts, and carry no eq.issuer specimen. The balance sheet carries no AOCI component at all.",
+   "location": "Whole filing (Item 5; Item 12; Notes 7, 10 and 16)",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t9 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t9-20261203T101135Z), primary verified against the packet face (accession 0000277375-15-000128, sha256 d84e0ccf); cover/designation check first: Form 10-K cover designates Delta Natural Gas Company, Inc., 'For the fiscal year ended June 30, 2015' - designation matches the key year; read whole from the staged packet (Part III Items 10-14 and signature block excluded per protocol), stem sweep run over the whole body with every hit context eyeballed",
+ "supersede": true
+}
