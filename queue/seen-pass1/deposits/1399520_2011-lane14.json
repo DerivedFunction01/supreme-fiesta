@@ -1,0 +1,44 @@
+{
+ "accession": "0001144204-12-018079",
+ "cik": 1399520,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A states the trust-account investments (U.S. government securities of 180 days or less, or Rule 2a-7 money market funds) carry no material interest-rate-risk exposure; at the anchor the trust held demand-deposit cash only (Note 2). No interest rate swap, cap, floor, collar or other rate contract appears anywhere in the whole read (swap/collar/floor stems zero hits; the only rate text is the Item 7A exposure statement and an 8.25% imputed rate on a since-consolidated related-party loan). No in-year rate-contract use is stated, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Note 2 (Investment in Trust Account); whole-document stem sweep",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure or foreign operation anywhere in the whole read (foreign-currency and cross-currency stems zero hits); a domestic blank-check company whose sole asset is the USD trust account. No CCIRS, so R-B1 double-grounding is not engaged.",
+   "location": "Whole document (read + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance as a party (R-B11), or NPNS/normal-purchase election (R-B9 not engaged) anywhere in the whole read (commodit-, futures and NPNS stems zero hits); a development-stage SPAC with no operations and no physical-delivery book.",
+   "location": "Whole document (read + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere (R-B15 not engaged; credit-default/CDS stems zero hits). Every credit hit in the sweep is creditor-claims prose around the trust account and liquidation (claims of creditors, debtor/creditor law, fiduciary duty to creditors) \u2014 not a credit derivative position; the BCM/Rapp trust indemnity is own-obligation support, not a credit contract.",
+   "location": "Whole document (read + stem sweep); Items 1/1A creditor-claims risk prose",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, own-share forward, purchased option or held warrant anywhere in the whole read. Issuer side under eq.issuer: the 5,750,000 public warrants issued in the October 28, 2011 Offering units are equity-classified by the filing itself \u2014 MD&A states the warrants satisfy SFAS 133 paragraph 11 and EITF 00-19 paragraphs 12-33 (no net-cash settlement under any circumstances) and are classified within permanent equity as additional paid-in capital; the December 31, 2011 balance sheet carries no warrant or derivative liability. Under R-B2 v2 an equity-classified issued warrant stays under eq.issuer and does not ground the eq row. Founder-share repurchases in March/April 2011 were executed purchases, retired as treasury stock, not a forward (R-B10); no equity compensation plan exists (Item 5: None).",
+   "location": "Item 1 (Business \u2014 Offering/warrant terms); Item 7 MD&A (warrant accounting evaluation); Note 1(a) and Note 4 (unit issuance); Balance Sheet F-3 (no derivative liability)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Public warrants to purchase 5,750,000 shares of common stock at $5.00 per share, issued October 28, 2011 as part of the Offering units (one warrant per unit) and outstanding at December 31, 2011; exercisable only after the post-business-transaction registration statement becomes effective, expiring 45 days thereafter, with no cash settlement if registered shares cannot be delivered. Equity-classified by the filing under SFAS 133 para. 11 / EITF 00-19 and carried in permanent equity as additional paid-in capital (APIC $28,369K at the anchor) \u2014 outstanding at year end sub-state."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "expansion tranche t8 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t8-20261203T093007Z), primary verified against the packet face (accession 0001144204-12-018079, sha256 e574d8e9); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 Part II stands entire in the staged document (Item 5 market data, Item 6 selected financial data, Item 7 MD&A in full, Item 7A market risk, Item 8 with the audited financial statements and Notes 1-5, Items 9/9A/9B), followed by Part III, Item 15 and signatures, so the body proves whole and was read whole; cover/designation check: Form 10-K cover designates Committed Capital Acquisition Corporation, \"For the fiscal year ended December 31, 2011\" (Commission File Number 000-52651) \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
