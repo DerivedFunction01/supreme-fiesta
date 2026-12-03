@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-10-018161",
+ "cik": 1069530,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'We have no holdings of derivative financial or commodity instruments.' The balance sheet at December 31, 2009 carries no derivative line and no borrowings of any kind; no derivative position, programme, or in-year use is stated anywhere in the document set. Interest-rate content is confined to Item 7A's sensitivity prose over the available-for-sale securities portfolio (a hypothetical 50bp rise reduces AFS fair value ~$0.7M) \u2014 holdings exposure, not a rate contract. No swap, cap, floor, collar, or treasury lock appears (swap/notional/collar/floor stems zero hits). No in-year use stated, so INACTIVE not EXITED_YE (R-B5). AOCI ($347K) is unrealized gains on AFS securities only \u2014 non-derivative AOCI (R-D2).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures about Market Risk); Balance Sheets at December 31, 2009; Note 2/Note 4 (marketable securities)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'We have no holdings of derivative financial or commodity instruments.' The balance sheet at December 31, 2009 carries no derivative line and no borrowings of any kind; no derivative position, programme, or in-year use is stated anywhere in the document set. No foreign-currency contract, exposure, or foreign operation is stated anywhere; no cross-currency form exists (cross-currency stems zero hits), so no CCIRS arises and R-B1 is not engaged.",
+   "location": "Item 7A; whole-document read and stem sweep (no FX carrier)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'We have no holdings of derivative financial or commodity instruments.' The balance sheet at December 31, 2009 carries no derivative line and no borrowings of any kind; no derivative position, programme, or in-year use is stated anywhere in the document set. The Item 7A sentence names commodity instruments expressly. No commodity contract, no futures stance as a party (R-B11), and no NPNS/normal-purchase election (R-B9 not engaged) appears anywhere in the set.",
+   "location": "Item 7A; whole-document read and stem sweep (no commodity carrier)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'We have no holdings of derivative financial or commodity instruments.' The balance sheet at December 31, 2009 carries no derivative line and no borrowings of any kind; no derivative position, programme, or in-year use is stated anywhere in the document set. No credit-contingent payout instrument exists (R-B15 not engaged; credit-default stems zero hits). The credit surface is Note 2's concentration-of-credit-risk prose over cash at two financial institutions and Item 7A's 'our credit risk is immaterial' \u2014 counterparty/custodial context, not a credit position; the remaining 'credit' mass is tax credits.",
+   "location": "Note 2 (Cash, Cash Equivalents and Concentration of Credit Risk); Item 7A",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'We have no holdings of derivative financial or commodity instruments.' The balance sheet at December 31, 2009 carries no derivative line and no borrowings of any kind; no derivative position, programme, or in-year use is stated anywhere in the document set. No equity swap, forward, purchased option, or held warrant appears. The 2008 stock repurchase programme was executed open-market purchases, not an own-share forward (R-B10). Employee stock options, Performance Awards and the ESPP are compensation apparatus. Issuer instruments stand in the eq.issuer payload.",
+   "location": "Note 6 (Stockholders' Equity and Stock-Based Compensation); Item 1 (license agreements); Item 5",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "License-consideration warrants issued by the firm, both unvested at the anchor and neither liability-classified: (i) warrant to AECOM to purchase up to 150,000 shares at $6.77/share, vesting on commercial milestones \u2014 unvested at December 31, 2009 and expired unvested in January 2010 (Item 1, AECOM Agreement); (ii) warrant to Poetic Genetics to purchase up to 300,000 shares at $8.86/share, vesting only on commercialization milestones, not currently vested, terminates February 2027 (Item 1, Poetic License). Note 6 states: 'As of December 31, 2009, we have no outstanding exercisable warrants.' Also issued and outstanding: the Stockholder Rights Plan \u2014 one right per common share to purchase one one-thousandth of a Series A Participating Preferred share at $40.00 (Note 6; Risk Factors). All are issuer financing instruments under R-B2, equity-classified in the filing's presentation, grounding no eq position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "expansion tranche t7 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t7-20261203T083804Z), primary verified against the packet face (accession 0001193125-10-018161, sha256 bec7a901); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 the staged body is the complete filing unit: cover, Part I (Items 1-4), Part II entire (Item 5, Item 6, Item 7 MD&A, Item 7A, Item 8 audited financial statements with Notes 1-11, Items 9/9A/9B), Part III stubs and Part IV stand in the one document; the guard's structure test missed Part II, which is present in full; cover/designation check: Form 10-K cover designates Pain Therapeutics, Inc., 'For the Fiscal Year Ended December 31, 2009' (Commission File No. 000-29959) \u2014 designation matches the key year; anchor December 31, 2009; read whole from the staged packet (Part III Items 10-14 and signature block excluded per protocol) plus the over-broad stem sweep with every hit context eyeballed",
+ "supersede": true
+}
