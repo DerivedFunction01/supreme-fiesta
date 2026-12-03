@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-19-214070",
+ "cik": 709283,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: swap/notional/collar stems return zero hits in the body. Item 7A carries the variable-rate Senior Secured Term Loan ($162.9 million outstanding at March 31, 2019) as sensitivity prose only - a 100bp move changes annual interest expense by ~$1.6 million - with no hedge stated; the debt itself is the firm's own floating-rate borrowing (Note 5). No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest Rate Risk); Note 5: Long-Term Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract at the anchor and none in-year. Item 1A states the firm 'have used in the past, and may use in the future, foreign currency forward contracts and derivative instruments to hedge' FX exposure - past-use plus permission language with no position stated at the anchor (R-B5/R-B8); Item 7A states exposures are minimized by natural hedges and 'We may enter into foreign exchange derivative contracts or other economic hedges in the future.' No forward is stated outstanding at March 31, 2019, the balance sheet carries no derivative line, and accumulated other comprehensive loss ($1,410K) is foreign currency translation adjustment only - non-derivative (R-D2). No CCIRS (R-B1 not engaged). No FY2019 in-year use is stated, so INACTIVE not EXITED_YE.",
+   "location": "Item 1A (foreign currency risk factor); Item 7A (Foreign Exchange Risk); Note 3 (functional currency / translation policy)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11), no NPNS election (R-B9 not engaged). The sole 'commodit-' hit is 'commoditized device products' competition prose in Item 1A.",
+   "location": "Whole read; stem sweep (commodit- single hit, Item 1A)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere (credit-default stems zero hits; R-B15 not engaged). The credit surface is Note 3 concentration-of-credit-risk prose over receivables and cash at financial institutions, and restricted cash held as bank guarantees / cash collateral for the firm's own insurance, VAT, tax-audit and lease obligations - own-obligation support, not a credit position.",
+   "location": "Note 3: Summary of Significant Accounting Policies (Concentrations; Restricted Cash)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held warrant, equity swap/forward, or purchased option, and no liability-classified freestanding own-share instrument stands at the anchor: the fair value note states expressly 'As of March 31, 2019, there were no liability classified warrants outstanding' and the warrant liability table reads $-- at March 31, 2019 ($272K at March 31, 2018). Under R-B2 v2/v3 the filing's own classification at the anchor governs: every issued warrant population is equity-classified at March 31, 2019 and stays under eq.issuer (see payload). The in-year liability-classified phase of the reset warrants ended by reclassification to stockholders' deficit on the filer's own ASC analysis when the reset prices fixed - the instruments persist as the firm's own equity, so the form is recorded on the payload's face, not as an EXITED state. Convertible Notes were repaid in full in November 2017 (pre-year; Note 10) - issuer specimen, historical.",
+   "location": "Note on fair value measurements (Warrant Liability); Note 5: Long-Term Debt; Note 10: Net Loss Per Share",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Term Loan Warrants: 7,110,616 shares at $1.33, exercisable until December 27, 2028, issued with the Senior Secured Term Loan - equity-classified within stockholders' deficit at $8.8M fair value under early-adopted ASU 2017-11, whose down-round clause keeps the Down Round Feature from precluding equity classification. August 2018 Amendment Warrants (TCW): 4,398,132 issued Sep-Nov 2018, initially liability-classified and remeasured through earnings on the exercise-price reset provision (FY2019 loss ~$0.4M); 549,766 repurchased December 27, 2018 on repayment of the TCW Term Loan; exercise price reset to $1.62 fixed on February 1, 2019 and the $5.6M fair value reclassified to additional paid-in capital - equity-classified at the anchor. February 2018 Amendment Warrants: 75,000 outstanding and liability-classified ($272K) at March 31, 2018; exercise price reset and became fixed in Q4 FY2019 and the fair value was reclassified to stockholders' deficit - equity-classified at the anchor. Level 3 warrant liability rollforward FY2019: issuances $5,683K, settlements $(615)K, fair value changes $297K, reclassifications to stockholders' deficit $(5,637)K, ending balance $--. Convertible Notes convertible into common stock were repaid in full in November 2017 (pre-year)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2019,
+ "reader": "lane14",
+ "source": "expansion tranche t12 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t12-20261203T112325Z), primary verified against the packet face (accession 0001193125-19-214070, sha256 25a537c4); guard partial-part BLOCKED verdict evaluated on the body: FALSE - Part II stands entire in the staged body (Item 5, Item 6, Item 7 MD&A in full, Item 7A, Item 8 with the audited consolidated financial statements and Notes bound in-body, Items 9/9A/9B), so the body proves whole and was read whole; cover/designation check: Form 10-K cover designates Quantum Corporation, 'For the fiscal year ended March 31, 2019' - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
