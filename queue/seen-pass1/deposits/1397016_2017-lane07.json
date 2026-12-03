@@ -1,0 +1,58 @@
+[
+  {
+    "accession": "0001615774-17-007478",
+    "cik": "1397016",
+    "fiscal_year": "2017",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Expansion tranche t11 first read on the staged primary (store/captures/expansion-t1/caps/1397016_2017/, packet s108458_10k.htm). Guard disposition: the packet face's partial-part BLOCKED verdict (Part II absent) is a FALSE POSITIVE \u2014 the staged body is the complete 10-K with Part II present entire (Item 5, Item 7 MD&A, Item 8 with full financial statements and Notes 1-15, Item 9, Item 9A; Items 6 and 7A omitted by the filer as a smaller reporting company), alongside Parts I, III and IV. Read whole (Part III Items 10-14 and signatures excluded as known-empty) plus post-read stem sweep with every hit eyeballed. No Exhibit 13 is designated or delegated to; the financial statements ride in the primary itself and Documents Incorporated by Reference are None.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep: no interest rate contract of any form (swap/notional/collar stems zero hits). The only interest-bearing obligation is the Avidbank revolving credit facility at prime plus 2.5% ($2.2M facility as amended October 17, 2016; $300 thousand outstanding at October 1, 2017 and October 2, 2016; interest expense $20 thousand in FY2017) \u2014 a borrowing term, not a position. No CCIRS named, so no R-B1 question arises.",
+        "location": "Note 9 Debt Financing (Credit Facility \u2014 Avidbank); Item 1 Business",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep: no foreign currency contract, exposure or programme anywhere; every currenc- hit resolves to the word 'occurrence'. The filer is a wholly domestic U.S. defense-optics manufacturer (Richardson/Dallas, Texas). No CCIRS named, so no R-B1 question arises.",
+        "location": "Whole filing (stem sweep)",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep: no commodity contract of any form (commod- stem resolves only to 'accommodate'); no forwards, futures or purchase contracts over commodities, and no NPNS or normal-purchase election is stated anywhere (R-B9 not engaged).",
+        "location": "Whole filing (stem sweep)",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep: no credit-contingent payout instrument ('credit default' zero hits; R-B15 not engaged). Credit content is the parent's guaranty of its own subsidiary's Avidbank obligations and a $250 thousand standby letter of credit issued as a lease condition (Note 9; Note 7) \u2014 credit support for the filer's own obligations, not an entered credit derivative.",
+        "location": "Note 9 Debt Financing; Note 7 Commitments and Contingencies",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Liability-classified freestanding issued warrants outstanding at the October 1, 2017 anchor: on August 26, 2016 the Company issued 4,125,200 warrants (including 166,500 underwriter warrants) in its public offering, each exercisable for one common share at $1.50 through August 26, 2021. Note 13 states the warrants are freestanding, legally detachable instruments that are puttable for cash upon a fundamental transaction at the holder's option and therefore required liability classification under ASC 480; the balance sheet carries a Warrant Liability of $3,607 thousand at October 1, 2017 ($3,118 thousand at October 2, 2016), re-measured at fair value each period (Level 3, binomial lattice), with a $489 thousand loss on change in fair value in FY2017 and none of the warrants exercised during FY2017 or FY2016. Under R-B2 v2/v3 a liability-classified freestanding own-share instrument outstanding at the anchor grounds the eq row. The warrants were never designated as hedging instruments, so no dedesignation event arises (R-B6).",
+        "location": "Note 13 Warrant Liabilities; Consolidated Balance Sheet (Warrant Liability $3,607); Note 12 Stockholders Equity; Item 1A risk factor (4,125,200 warrants outstanding at $1.50)",
+        "features": {
+          "read.coverage": "whole",
+          "eq.issuer": "Equity-classified issuer instruments at the anchor: Series C convertible preferred stock, 174 shares outstanding at October 1, 2017 (400 issued in the August 26, 2016 offering at $5,000 per share; conversion price $1.20; conversion option not bifurcated as a derivative under ASC 815 per the Note 2 policy, beneficial conversion feature accounted in equity under ASC 470-20 \u2014 R-B7 own-issued carve-out). Series A and Series B preferred were fully converted or redeemed during FY2016 and stand at zero at the anchor. Stock options under the 2009 Stock Option Plan and RSUs under the 2016 Restricted Stock Unit Plan (182,000 unvested RSUs) are compensation (R-D5)."
+        }
+      }
+    }
+  }
+]
