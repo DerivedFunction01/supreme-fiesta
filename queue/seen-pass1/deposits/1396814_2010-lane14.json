@@ -1,0 +1,62 @@
+{
+ "accession": "0001193125-11-084354",
+ "cik": 1396814,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A states the negative expressly: 'We do not engage in any hedging activities against changes in interest rates' and 'Our exposure to market risk is confined to our cash and cash equivalents' ($26.1 million at December 31, 2010) - explicit non-use under R-D5. No interest rate swap, cap, floor, collar or lock is named, described or carried anywhere in the document set (stem sweep: 'swap' 0 hits, 'notional' 0, 'collar' 0, 'hedg-' only the Item 7A non-use sentence). The floating-rate Hercules term loan (prime plus spread, Note 10) is the borrowing itself, not a rate contract. No in-year rate use is attested, so the state is INACTIVE, not EXITED_YE.",
+   "location": "Item 7A Quantitative and Qualitative Disclosures about Market Risk; Note 10 Debt (Hercules Credit Facility)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.evidence": "found-absent: no interest rate swap, cap, floor, collar or lock named or described anywhere in the document set; express non-use statement in Item 7A ('We do not engage in any hedging activities against changes in interest rates')",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency forward, option, swap or other FX contract is named, described or carried anywhere in the document set (stem sweep: 'forward' hits are forward-looking-statement and NOL carryforward senses only; 'currency' hits are the functional-currency policy and Item 7A exposure prose). Item 7A discloses euro-denominated supply revenue and royalties from EU commercial partners ($7.6 million in 2010) with a hypothetical 10% sensitivity estimate (approximately $0.7 million) - exposure language with no instrument, and Note 2 records that realized foreign currency transaction gains and losses 'were not significant in any period'; the functional currency is the U.S. dollar. No cross-currency swap is named, so R-B1 double-grounding is not engaged.",
+   "location": "Item 7A Quantitative and Qualitative Disclosures about Market Risk; Note 2 Summary of Significant Accounting Policies - Foreign Currencies",
+   "state": "INACTIVE",
+   "features": {
+    "fx.evidence": "found-absent: no FX forward, option or swap named or described anywhere in the document set; the FX surface is euro-denominated revenue exposure disclosed in Item 7A and translation/transaction measurement in Note 2",
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap named or described; R-B1 double-grounding not engaged",
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity swap, forward, future, option or other commodity contract appears anywhere in the document set (stem sweep: 'commodit-' 0 hits; 'future' hits are ordinary future-tense and subsequent-events prose). The registrant is a specialty pharmaceutical company (DepoFoam products EXPAREL, DepoCyt(e), DepoDur) with no commodity business, no futures stance as a party (R-B11) and no physical-delivery contract classed as a derivative, so no NPNS question arises (R-B9 not engaged).",
+   "location": "Item 1 Business (whole document set; stem sweep)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.evidence": "found-absent: no commodity contract of any form named or described anywhere in the document set",
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit default swap, credit derivative or credit-contingent payout of any form appears anywhere in the document set (stem sweep: 'credit default' 0 hits), so R-B15 is not engaged. The credit surface is exposure borne: Note 2's credit-risk paragraph runs over cash and cash equivalents and accounts receivable (approximately $1.3 million of cash balances above Federally insured limits), and the guarantees in the filing run in the registrant's favour (investor guarantees of the GECC and Hercules facilities, Note 10) - support received for the company's own borrowings, not protection written on any third party's credit.",
+   "location": "Note 2 Summary of Significant Accounting Policies - Credit Risk; Note 10 Debt (facility guarantees)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.evidence": "found-absent: no credit default swap, credit derivative or credit-contingent payout named or described anywhere in the document set; the credit surface is counterparty exposure borne on cash and receivables and guarantees received on the company's own facilities",
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, equity forward, purchased equity option or held warrant appears anywhere in the document set, and no liability-classified freestanding own-share instrument: the balance sheet carries no warrant or derivative liability, and every issued warrant's value is recorded equity-side (additional paid-in capital or a debt discount / prepaid interest amortized through interest expense). The entire own-share surface is issuer-side and is recorded on the eq.issuer payload: the warrants issued with the 2009 Convertible Notes, to the San Diego landlord, to the Hercules lenders and with the December 2010 Convertible Notes, all outstanding at the anchor; the conversion features of the convertible notes including the beneficial conversion features allocated to additional paid-in capital (embedded features in own-issued instruments, R-B7 carve-out); and the Series A convertible preferred stock. Employee and director stock options under the 2007 Plan are share-based compensation, not contracts the firm entered for equity exposure. No own-share forward contract was entered (R-B10 not engaged).",
+   "location": "Note 11 Stockholders' Equity - Warrants; Note 10 Debt (2009 Convertible Notes, December 2010 Convertible Notes, Hercules Credit Facility)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "warrants issued by the company, all outstanding at December 31, 2010 and none liability-classified: (i) January 22, 2009 warrants issued with the 2009 Convertible Notes to purchase 158,061 shares of common stock at $2.69 per share, expiring January 21, 2014 - fair value determined by Black-Scholes and allocated to additional paid-in capital, recorded as a discount to the notes (Note 10 / Note 11); (ii) July 2, 2009 warrants to the landlord of the two San Diego facilities exercisable for 23,244 shares of Series A convertible preferred stock at $13.44 per share, expiring the earlier of July 1, 2016 or the fifth anniversary of the IPO - recorded as prepaid interest (Note 11 / Note 13); (iii) November 24, 2010 warrants issued with the Hercules Credit Facility to purchase 178,986 shares of Series A convertible preferred stock at $13.44 per share, valued at approximately $0.6 million and recorded as a discount to the facility (Note 10 / Note 11); (iv) December 29, 2010 warrants issued with the December 2010 Convertible Notes to purchase 167,361 shares of common stock at $13.44 per share, expiring December 29, 2017, fair value $0.5 million recorded as a discount to the notes (Note 10 / Note 11). Also issuer-side: the conversion features of the 2009 and December 2010 Convertible Notes, including the beneficial conversion features allocated to additional paid-in capital ($0.5 million for the December 2010 notes), and the 6,322,640 shares of Series A convertible preferred stock (Note 11), all of which converted into common stock at the February 2011 IPO (Note 18). Equity-classified issued warrants stay under eq.issuer under R-B2 v2/v3 and ground no eq position.",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-11-084354, sha256 cb27e3d7); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE - the staged primary is the complete Form 10-K (Part I Items 1-4, Part II Items 5-9B including MD&A, Item 7A and Item 8 financial statements at F-1-F-35 with Notes 1-18, Part IV Item 15), so no carrier is missing and the read proceeded on coverage whole; cover/designation check first: the Form 10-K cover designates Pacira Pharmaceuticals, Inc. 'For the fiscal year ended: December 31, 2010' - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
