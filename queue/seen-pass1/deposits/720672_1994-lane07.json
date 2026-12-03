@@ -1,0 +1,64 @@
+[
+  {
+    "accession": "0000720672-95-000005",
+    "cik": "720672",
+    "classes": {
+      "cp": {
+        "dedesignated": false,
+        "evidence": "No commodity position or contract anywhere in the submission (sweep: futures 2 hits = the FAS 119 non-use sentence and Note I's no-proprietary-trading sentence; NPNS/'normal purchase' 0). The registrant is a securities broker-dealer and investment adviser; it sells investment company shares, unit investment trusts and insurance products as distribution, none of which is a commodity book. No NPNS election is stated and no forward book exists for one to attach to, so the absence of an election is not load-bearing on this face.",
+        "features": {
+          "read.coverage": "whole"
+        },
+        "location": "Whole submission read plus stem sweep; nearest text EX-13 Recent Accounting Pronouncements passage and Note I",
+        "state": "INACTIVE"
+      },
+      "cr": {
+        "dedesignated": false,
+        "evidence": "No credit-contingent payout or credit derivative anywhere in the submission (sweep: 'credit default' 0, guarantee 0; R-B15 not engaged \u2014 no CDS, no credit-linked note, no sold protection). Note I (Financial Instruments With Off-Balance-Sheet Credit Risk) discloses ordinary collateralized brokerage counterparty exposure \u2014 customer margin accounts, customer short sales and customer-written option contracts, securities loaned, pledged customer securities \u2014 controlled by daily mark-to-market, margin requirements and credit limits; that is counterparty credit risk on the Company's own brokerage receivables, not a credit-contingent contract written by the registrant. The standby letters of credit on deposit with the Options Clearing Corporation ($1,000,000) and National Securities Clearing Corporation ($350,000) (Note D) are stand-ready margin support for clearing, not cr positions.",
+        "features": {
+          "named_call.note_i_credit_risk": "counter-reading \u2014 Note I's off-balance-sheet credit risk is a credit-contingent exposure classing cr \u2014 not taken: the exposure is the risk that customers/counterparties default on their own collateralized brokerage obligations to the Company, with daily marking and margin controls; the registrant has written no payout contingent on a third party's credit event, and standby clearing letters of credit are stand-ready support",
+          "read.coverage": "whole"
+        },
+        "location": "Note I and Concentrations of Credit Risk passage (EX-13); Note D standby letters of credit; whole submission read plus stem sweep",
+        "state": "INACTIVE"
+      },
+      "eq": {
+        "dedesignated": false,
+        "evidence": "Issuer-side only (eq.issuer payload); no held position and no liability-classified freestanding own-share instrument. (1) $10,000,000 aggregate principal 11.25% Senior Convertible Notes due September 1, 1997-2000 (Note J), convertible into common stock at $7.78 per share, carried in long-term debt ($11,520K total with the Todd notes) \u2014 issued convertibles, conversion feature embedded and non-bifurcated (bifurcat-/embedded sweep zero). (2) Employee stock options under the 1983/1985/1987 plans \u2014 375,299 shares under option at December 31, 1994 (Note G) \u2014 and ESPP/ESOP/restricted stock awards (Note F). (3) Preferred Stock Purchase Rights (Note K poison-pill rights plan, one right per common share, $40 exercise price, expire July 1997), equity-carried. Held side: no warrants or options on another firm's stock are held at the anchor \u2014 the only warrant hits are the Capital West warrants of the February 1995 subsequent-event sale (see named call). General/limited partnership interests of approximately $530,000 (Note M) are plain partnership interests, not options or warrants. The Company handles listed put/call options for customers as agent (Item 1) and carries no proprietary option position (Note I).",
+        "features": {
+          "eq.issuer": "$10M 11.25% Senior Convertible Notes due 1997-2000 (conversion price $7.78, non-bifurcated); employee stock options (375,299 shares under option at the anchor); Preferred Stock Purchase Rights plan (Note K); ESPP/ESOP and restricted stock awards",
+          "named_call.convertible_notes": "counter-reading \u2014 the Senior Convertible Notes are carried as long-term debt, so their conversion feature is a liability-carried own-share instrument grounding eq \u2014 not taken: issued convertible notes are eq.issuer non-usage; the conversion option is an embedded, non-bifurcated feature of a debt host, not a freestanding liability-classified own-share instrument under the anchor classification test",
+          "named_call.listed_options": "counter-reading \u2014 'The Company deals in listed options' (EX-13) and customer option writing through margin accounts (Note I) ground eq \u2014 not taken: the dealing is agency handling of customer put/call transactions on the exchanges and the Note I passage prices the counterparty credit risk of those customer accounts; no proprietary option position is carried at the anchor, and Note I states the Company does not engage in proprietary trading of short options or futures",
+          "named_call.oklahoma_warrants": "counter-reading \u2014 the warrants to purchase a minority interest in Capital West Corp. are held warrants over another firm's stock and ground eq under the holding test \u2014 not taken: the warrants are unissued purchase consideration under the Oklahoma-operations sale agreement announced February 7, 1995 as a subsequent event (Note Q), with closing expected in the second quarter of 1995; no warrants were held at the December 31, 1994 anchor (no such asset on the balance sheet), and a position received or entered after the anchor does not ground the class",
+          "read.coverage": "whole"
+        },
+        "location": "Note J (Senior Convertible Notes), Note G (option plans), Note K (Preferred Stock Purchase Rights), Note Q (subsequent event), Note M (partnership interests); EX-11 (if-converted EPS)",
+        "state": "INACTIVE"
+      },
+      "fx": {
+        "dedesignated": false,
+        "evidence": "No foreign-exchange contract or foreign-currency exposure of any form anywhere in the submission (sweep: currency 0, cross-currency 0, forward resolves only to tax 'carryforward' and the FAS 119 sentence). The registrant is a wholly domestic U.S. broker-dealer (72 locations in 15 states, Item 2); no FX forward, option or cross-currency swap is named, so no fx.ccirs question arises. The FAS 119 non-use statement covers forwards expressly.",
+        "features": {
+          "named_call.fas119_statement": "see ir row \u2014 the same express non-use statement covers FX forwards",
+          "read.coverage": "whole"
+        },
+        "location": "Whole submission read plus stem sweep; nearest text EX-13 Recent Accounting Pronouncements passage",
+        "state": "INACTIVE"
+      },
+      "ir": {
+        "dedesignated": false,
+        "evidence": "No interest-rate contract of any form. The only swap hit in the submission is the express non-use statement in EX-13 (Recent Accounting Pronouncements): 'The Company does not deal in complex derivative financial instruments, such as futures, forwards, and swaps, and therefore has no disclosure requirements in accordance with [FASB] Statement 119.' Sweep: notional/collar/hedg-/dedesignat- zero. All debt is plain borrowing: short-term bank demand loans ($65,650K at Dec 31, 1994, weighted average 6.81%, Note B), the revolving subordinated note at prime (Note C, $50K advance outstanding), the fixed-rate 11.25% Senior Convertible Notes (Note J), Todd promissory notes at 3.83% (Note J), and capital leases (Note D). No cap, floor, collar, swap or rate option is itemized anywhere; interest-rate sensitivity runs only through securities inventory carried at market.",
+        "features": {
+          "named_call.fas119_statement": "the express FAS 119 non-use statement as to futures, forwards and swaps licenses INACTIVE rather than UNRESOLVED on the ir/fx/cp faces; corroborated by Note I ('The Company does not engage in proprietary trading of volatile securities such as short options and futures') and by the balance sheet, whose securities owned are only U.S. Government, state/municipal and corporate obligations and corporate stocks",
+          "read.coverage": "whole"
+        },
+        "location": "EX-13 Recent Accounting Pronouncements passage (following MD&A Liquidity); Notes B, C, J; whole submission read plus stem sweep",
+        "state": "INACTIVE"
+      }
+    },
+    "coverage": "whole",
+    "fiscal_year": "1994",
+    "reader": "lane07",
+    "source": "Packet 720672_1994 (expansion draw bulk supply, bulk shard A (local-main)): primary 10-K 0000720672-95-000005 read whole in place \u2014 all 5 documents of the submission (10-K Parts I, II and IV with Schedules I/II; EX-11 EPS computation; EX-13, the 1994 Annual Report to Stockholders portions carrying Item 7 MD&A and Item 8 financial statements with Notes A-Q, read in place as the delegated Part II carrier, including the EX-13 text riding after the 10-K signature block; EX-21 subsidiaries; EX-23 consent). Part III Items 10-14 are proxy-incorporated and excepted as known-empty; signature block excepted. Guard-clean face sustained on the body \u2014 no carrier missing. Registrant identity: cover names STIFEL FINANCIAL CORP., Commission file number 1-9305; the accession's first segment 0000720672 is the registrant's own CIK 720672 exactly as keyed \u2014 no agent-CIK discrepancy. Fiscal-year verification: cover reads 'For the fiscal year ended December 31, 1994'; the Company changed its fiscal year-end from the last Friday in July to a calendar year-end in 1993 (Note A / Note N), so the keyed year is the calendar year ended December 31, 1994 \u2014 NO +/-1 discrepancy, fiscal_year '1994' as keyed. Post-read stem sweep over the whole submission with every hit eyeballed (notional/collar/cross-currency/currency/'credit default'/bifurcat-/embedded/NPNS/'normal purchase'/dedesignat-/hedg-/guarantee all zero; swap 1 hit = the FAS 119 non-use sentence; derivative 3, futures 2, warrant 2, convertib- 10, forward 8, option 42, floor 5 hits resolved in the class rows)."
+  }
+]
