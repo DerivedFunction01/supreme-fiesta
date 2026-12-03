@@ -1,0 +1,63 @@
+[
+ {
+  "accession": "0000912057-94-001174",
+  "cik": "49826",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position or forward purchase book anywhere in the submission (futures/forward stems resolve only to tax carryforwards). Raw materials (metals, plastics) are physical inputs bought from numerous commercial sources (Item 1 Raw Materials). No NPNS election is stated and no derivative book exists for one to attach to.",
+    "features": {
+     "cp.npns": "no NPNS election stated; no forward book exists",
+     "read.coverage": "whole"
+    },
+    "location": "10-K Item 1 Business - Raw Materials; whole-submission stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout contract of any form (credit default/guarantee/letter-of-credit stems zero hits); R-B15 not engaged. Allowances for uncollectible accounts ($18,000K, Schedule VIII) are reserves against the Company's own trade receivables, not an entered credit position.",
+    "features": {
+     "cr.considered": "allowances for uncollectible accounts on own trade receivables priced as own-receivable credit risk, not a credit position",
+     "read.coverage": "whole"
+    },
+    "location": "Whole-submission stem sweep; Schedule VIII (10-K p. 10)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "No warrants issued or held (warrant stem zero hits), no convertible securities (convertib- stem zero hits), no bifurcated features. Equity-linked content is issuer-side only: employee stock options under the 1979 Stock Incentive Plan (2,334,526 shares under option at Dec 31, 1993, priced at 100% of fair market value at grant) and stock incentive grants - compensation, recorded under eq.issuer. Preferred stock (300,000 shares authorized) is unissued and the filing states the Company has no present commitments to issue any.",
+    "features": {
+     "eq.issuer": "issued employee stock options under the 1979 Stock Incentive Plan and a CEO phantom stock agreement (Exhibits 10(g)/(h), incorporated by reference) are issuer-side compensation, non-usage; no warrants, convertibles or liability-classified freestanding own-share instruments",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13 Comments - Stock Options; Common Stock; Preferred Stock (p. 34)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "NAMED CALL: the only hedg- hit in the entire submission is the translation accounting policy in EX-13: 'TRANSLATION ADJUSTMENTS, OFFSET BY CERTAIN FOREIGN CURRENCY HEDGE GAINS AND LOSSES, ARE NOT INCLUDED IN INCOME BUT ARE REPORTED AS A SEPARATE COMPONENT OF STOCKHOLDERS' EQUITY.' No instrument is ever named (no forward, swap, option or contract), no notional or hedge gain/loss amount is stated or separable from the net translation adjustment of $(38,996)K at Dec 31, 1993, and no anchor-dated FX position is disclosed anywhere; MD&A's Foreign Currency passage discusses only translation effects on earnings (4 cents per share). Priced policy language without an anchor position - INACTIVE, not ACTIVE_YE and not EXITED_YE. Counter-reading: the present-tense policy could be read as evidencing a live net-investment hedge programme at the anchor (the stated-practice form), which would ground ACTIVE_YE; not taken because no instrument, amount or position is identified on this text.",
+    "features": {
+     "fx.named_call": "translation policy sentence referencing foreign currency hedge gains/losses offset in equity; no instrument, notional or anchor position disclosed; priced INACTIVE as policy language without an anchor position",
+     "fx.translation_only": "foreign subsidiaries translated at end-of-period rates; equity adjustment from foreign currency translation $(38,996)K at Dec 31, 1993",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13 Comments on Financial Statements - Consolidation and Translation; MD&A Foreign Currency (p. 21)",
+    "state": "INACTIVE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any form anywhere in the submission (swap/notional/collar stems zero). Debt is plain borrowings only: commercial paper, 7-1/2% notes due 1998, 5-7/8% notes due 2000, capitalized lease obligations and foreign subsidiary borrowings at stated rates (EX-13 Long-Term Debt and Short-Term Debt comments; Schedule IX). The $300M revolving credit facility's borrowing 'options' are facility terms, undrawn at the anchor. Advances to the 50%-owned JV are made at the prime rate - a loan receivable term, not a position.",
+    "features": {
+     "ir.issuer_debt_terms": "plain fixed-rate notes, commercial paper and capitalized leases only; no rate contract disclosed",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13 Comments on Financial Statements - Long-Term Debt; Short-Term Debt; Schedule IX (10-K p. 11)",
+    "state": "INACTIVE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1993",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/49826_1993 (expansion t17, guard-clean). Complete submission read in place: Form 10-K primary read entire except Part III Items 10-14 and signature block; Item 8 financial statements and Items 5/6/7 delegated to EX-13 (1993 Annual Report pp. 4, 20-39) riding inside the staged submission, read entire in place; EX-3.(C), EX-21, EX-22, EX-23, EX-24 swept. Post-read stem sweep over the whole submission with every hit eyeballed: swap/notional/collar/cross-currency/credit default/bifurcat-/embedded/NPNS/normal purchase/dedesignat-/warrant/convertib-/derivative/futures/guarantee/letter of credit all zero hits; hedg- exactly one hit (the translation policy sentence priced on the fx face); floor = floor space; forward = tax carryforwards."
+ }
+]
