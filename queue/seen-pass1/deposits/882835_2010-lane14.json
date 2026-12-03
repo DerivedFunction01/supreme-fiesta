@@ -1,0 +1,47 @@
+{
+ "accession": "0000882835-11-000004",
+ "cik": 882835,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Three interest rate swap agreements entered in October 2009, $500M aggregate notional, designated as fair value hedges of the $500M 6.625% senior notes due 2013, expiring August 2013; the swaps effectively convert the notes to a variable-rate obligation at a weighted average spread of 4.377% plus LIBOR. Note 10: the fair value of the swap was an asset balance of $14.1M at December 31, 2010 (liability $3.2M at December 31, 2009), and Note 9 carries the 2013 notes net of a +$14,092K fair value swap adjustment at the anchor \u2014 positions outstanding at the fiscal year-end anchor (R-D1). No termination or dedesignation stated; designated, never dedesignated (R-B6).",
+   "location": "Note 10 (Fair Value); Item 7A (Quantitative and Qualitative Disclosures about Market Risk); MD&A, Description of Certain Indebtedness \u2014 Senior Notes due 2013; Note 9 (Long-Term Debt)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "interest rate swaps entered October 2009, $500M aggregate notional, designated fair value hedges of the 6.625% senior notes due 2013, expiring August 2013; fair value an asset of $14.1M at December 31, 2010"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Explicit non-use: Item 1A states \"At present, we do not hedge against foreign currency risks.\" Item 7A discusses foreign currency exchange exposure (euros, Canadian dollars, British pounds, Danish krone; translation adjustments through comprehensive earnings) with no contract of any kind named; the whole read and stem sweep found no FX forward, option, or swap and no cross-currency form anywhere (cross-currency stems zero hits), so no CCIRS arises and R-B1 is not engaged. No position at the anchor and no in-year use stated, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 1A (Risk Factors \u2014 Unfavorable changes in foreign exchange rates); Item 7A (foreign currency exchange risks passage)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence over the whole read and sweep: no commodity contract, no futures position or stance as a party (R-B11; futures stem zero hits), and no NPNS / normal-purchase election stated (R-B9 not engaged; stems zero). The only commodity surface is Item 1A risk-factor prose on raw-material and component prices (\"increases in commodity prices, particularly copper\") \u2014 price exposure prose with no contract, classed as no position under R-B12.",
+   "location": "whole document (looked, no evidence); Item 1A (Risk Factors \u2014 Changes in the supply of, or price for, raw materials)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the whole read and sweep (credit-default and CDS stems zero hits), so R-B15 is not engaged. The credit surface is Note 16 concentration of credit risk over cash, cash equivalents and trade receivables, $317M of surety bonds and $55.3M of standby letters of credit / bank guarantees \u2014 own-obligation support, not credit derivatives. Considered and excluded: the 2013 senior notes interest-rate adjustment on a Moody's/S&P downgrade of the notes' rating is an embedded feature of the firm's own issued debt, not bifurcated and not carried as a derivative \u2014 non-usage under R-B7's non-bifurcated limb.",
+   "location": "Note 16 (Concentration of Risk); Note 14 (Contingencies \u2014 surety bonds); MD&A, Contractual Cash Obligations (standby letters of credit and bank guarantees); Note 9 / MD&A (2013 notes rating-adjustment term)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read and sweep; no freestanding liability-classified own-share instrument (R-B2 v3 not engaged). Issuer instruments are recorded under eq.issuer: the senior subordinated convertible notes due 2034, $91.0M outstanding at December 31, 2010 \u2014 the conversion feature is embedded in own-issued debt, its liability/equity components separated under the cash-conversion guidance with the equity component in additional paid-in capital, not bifurcated as a derivative liability, so it stays issuer-side under R-B2 and the R-B7 carve-out; the contingent cash interest feature is likewise embedded in the own-issued notes and unbifurcated. Employee stock options, restricted stock and the ESPP (Note 12) are compensation apparatus, false_friend for eq (R-D5); the Item 12 table caption \"Options, Warrants and Rights\" heads the employee-option count only, with no warrants outstanding stated.",
+   "location": "Note 9 (Long-Term Debt \u2014 Convertible Notes); MD&A, Description of Certain Indebtedness \u2014 Senior Subordinated Convertible Notes; Note 12 (Stock-Based Compensation)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "senior subordinated convertible notes due 2034, $91.0M outstanding at December 31, 2010 (issued December 2003, $230M at an original issue discount of 60.498%, effective yield 3.75%); conversion price $424.84 at the anchor; conversion feature embedded in own-issued debt, liability/equity components separated under the cash-conversion guidance, not bifurcated as a derivative liability; contingent cash interest (0.25% per annum when the notes trade at 120% or more of accreted value) likewise embedded and unbifurcated, paid for each six-month period since January 15, 2009"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion tranche t7 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t7-20261203T083804Z), primary verified against the packet face (accession 0000882835-11-000004, sha256 599c05fd); guard partial-part BLOCKED verdict evaluated on the body: does not hold \u2014 Part II stands entire in the staged document (Item 5 market data, Item 6 selected financial data, Item 7 MD&A in full, Item 7A market risk, Item 8 audited consolidated financial statements with Notes 1-17 and Schedule II, Items 9/9A/9B), so the body proves whole and was read whole; cover/designation check: Form 10-K cover designates Roper Industries, Inc., \"For the fiscal year ended December 31, 2010\" \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
