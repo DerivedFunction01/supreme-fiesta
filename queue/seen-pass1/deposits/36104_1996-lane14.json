@@ -20,10 +20,10 @@
    "evidence": "Foreign currency commitments outstanding at December 31, 1996: commitments to purchase $870M and commitments to sell $867M, entered to help customers reduce foreign currency exchange rate risk with offsetting positions taken. Intermediated interest rate and foreign exchange caps and floors purchased $122M and written $122M at the anchor. No cross-currency swap is named anywhere in the whole read or the stem sweep (cross-currency 0 hits), so no R-B1 CCIRS double-grounding arises.",
    "location": "Note N, Off-Balance Sheet Risk (contract/notional table; Foreign Currency Commitments section); MD&A credit-risk discussion of foreign exchange transactions for customers (context)",
    "state": "ACTIVE_YE",
-   "features": [
-    "fx.forward.commitment",
-    "fx.capfloor.intermediated"
-   ]
+   "features": {
+    "fx.forward.commitment": "foreign currency commitments to purchase $870M / to sell $867M at Dec 31, 1996 (Note N)",
+    "fx.capfloor.intermediated": "intermediated interest-rate-and-FX caps/floors purchased $122M / written $122M at the anchor (Note N)"
+   }
   },
   "cp": {
    "dedesignated": false,
@@ -42,9 +42,9 @@
    "evidence": "No entered equity contract as a market participant on a whole read. Issuer-side surface carried on the eq.issuer payload: (i) Metropolitan Financial Corporation warrants assumed under the January 24, 1995 Supplemental Warrant Agreement filed in full as Exhibit 4E - each warrant exercisable for 0.90 of a share of the Company's common stock at $6.94 per share, expiring November 20, 2000, and registered under Section 12(g) per the cover face, outstanding at December 31, 1996; (ii) warrants issued under the October 2, 1995 warrant agreement (Exhibit 4D; registration statement 33-61667 for warrants issued in settlement of the Edina Realty litigation); (iii) Note J Periodic Stock Purchase Rights and risk event warrants issued in the July 1990 private placements, outstanding in form (PSPRs exercisable on a dividend shortfall through July 2000; risk event warrants exercisable on a change in control below $13.875 per share); (iv) Series 1991A Convertible Preferred Stock called November 29, 1996, all remaining shares converted or redeemed as of December 31, 1996 - an in-year issuer conversion/redemption event with none outstanding at the anchor. Employee stock options and SARs under the 1987 and 1996 stock plans (Notes J and L; Exhibits 10B and 10K) are compensation apparatus, not entered contracts; the FBS Capital I $300M company-obligated mandatorily redeemable capital securities are issuer capital securities, not an equity contract.",
    "location": "Cover face (Section 12(g) warrants); Exhibit 4E Supplemental Warrant Agreement and Exhibit 4D index entry; Exhibit 23 consent (S-3 33-61667); Note J (PSPRs, risk event warrants, Series 1991A call); Exhibit 11 (1991A conversion shares)",
    "state": "INACTIVE",
-   "features": [
-    "eq.issuer"
-   ]
+   "features": {
+    "eq.issuer": "Metropolitan warrants assumed under the Jan 24, 1995 Supplemental Warrant Agreement (Exhibit 4E; 0.90 share per warrant at $6.94, expiring Nov 20, 2000); Oct 2, 1995 litigation-settlement warrants (Exhibit 4D); Note J PSPRs and risk event warrants from the July 1990 placements (exercisable on dividend shortfall through July 2000); Series 1991A Convertible Preferred called Nov 29, 1996, all remaining shares converted or redeemed at Dec 31, 1996 — issuer-side specimens under R-B2, no state effect"
+   }
   }
  },
  "coverage": "whole",
