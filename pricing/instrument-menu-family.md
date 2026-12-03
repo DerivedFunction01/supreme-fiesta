@@ -229,7 +229,21 @@ firing is stratified by:
   at this seat), so the intersection is exact; the
   accession-level roll-up is the (b) form wherever only
   accession-level data exists (the EFTS hit-set scoring),
-  named as the coarser stratum there.
+  named as the coarser stratum there. **The basis string,
+  named by lane 03 (2026-12-02):** the one cleaning path —
+  `mine_full.html_to_text`, as `kmeans_extract.body_text`
+  applies it over the decompressed blob: UTF-8 decode with
+  errors=replace; an HTMLParser extractor (tags stripped,
+  character references decoded by the parser,
+  convert_charrefs), text parts concatenated; then whitespace
+  fully collapsed — body_text is
+  `" ".join("".join(parts).split())`, every whitespace run a
+  single ASCII space, no newlines. Offsets index that
+  collapsed string in its original case; consumers lowercase
+  after the fact. This seat's scoring applies html_to_text
+  identically (the function itself, from its home — not a
+  re-implementation), so the bases are the same string by
+  construction.
   **Population, named at this seat (2026-12-02): all
   fixture-held bodies (914 accessions)** — a separate detector
   run over the stores at lane 03's seat under commission, same
