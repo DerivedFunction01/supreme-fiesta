@@ -1,0 +1,63 @@
+[
+ {
+  "accession": "0000950146-96-000501",
+  "cik": "318306",
+  "fiscal_year": "1995",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet 318306_1995 (expansion draw bulk supply, bulk shard A (local-main)): primary 10-K 0000950146-96-000501 read whole in place - Parts I, II and IV, financial statements and Notes 1-9 riding in the primary as the Item 8 section after the signature block, plus EX-3.(I), EX-10.16 (Patent Purchase Agreement), EX-10.17, EX-23 and EX-27 swept in place; no EX-13 delegation and no missing carrier (guard-clean face sustained on the body). Accession first segment 950146 is the filing agent's CIK; header COMPANY DATA names ACCESS PHARMACEUTICALS INC with CENTRAL INDEX KEY 0000318306, matching the key CIK. Cover designates the fiscal year ended December 31, 1995 (conformed period 19951231, FYE 1231) - fiscal_year 1995 as keyed, no +-1 discrepancy.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest-rate contract of any form anywhere in the filing (stem sweep: swap 0, notional 0, hedg- 0, derivative 0, collar 0, floor 0). The December 31, 1995 balance sheet carries no debt at all: total liabilities of $443,000 are accounts payable, accrued lease settlement, a financed insurance premium, accrued merger expenses and $7,000 of long-term liabilities; the statements of cash flows show only capital-lease principal payments ($5,000 in 1995). Interest and dividend income of $54,000 is earned on cash and cash equivalents. There is no borrowing facility, swap, cap, collar or rate programme passage to price.",
+    "location": "Whole document read plus stem sweep; Balance Sheets (p. 34) and Statements of Cash Flows (p. 37) of the financial statements section",
+    "features": {
+     "ir.book": "none - no rate contract named or itemized; no debt outstanding at the anchor",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign-exchange contract, foreign-currency debt or translation position anywhere (stem sweep: currency 0, cross-currency 0, swap 0). The Company's revenues are USD licence/royalty amounts from Block Drug Company (Actinex and Amlexanox royalties, Notes 7-8) and contract R&D; no FX policy passage, notional or anchor amount exists. No CCIRS question arises.",
+    "location": "Whole document read plus stem sweep; Notes 7 and 8 to the financial statements",
+    "features": {
+     "fx.book": "none - no FX contract or foreign-currency item named",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity, futures or forward book (stem sweep: futures 0, NPNS 0, 'normal purchase' 0, forward hits are forward-looking-statement prose and tax-loss carryforwards only). ACCESS is a development-stage pharmaceutical company with no product sales and no physical purchase/sale programme; its Block arrangements are drug-IP licences and royalty streams, not commodity contracts, and no NPNS election is stated or needed - there is no derivative forward book for an election to attach to.",
+    "location": "Whole document read plus stem sweep; Item 1 Business and Notes 7-8",
+    "features": {
+     "cp.book": "none - no commodity/futures/forward book; no NPNS election stated",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout contract (stem sweep: 'credit default' 0; the single 'guarantee' hit is prose - 'there is no guarantee an NDA will be approved'). The Company issues no guarantee and writes no credit protection; R-B15 is not engaged. The $100,000 loan to API (Note 6 / Note 9) is a plain 7% promissory-note receivable, a held loan asset, not a credit derivative.",
+    "location": "Whole document read plus stem sweep; Notes 5, 6 and 9 to the financial statements",
+    "features": {
+     "cr.book": "none - no credit-contingent payout; no guarantee issued",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "All equity-linked items are issuer-side (eq.issuer payload) and none is liability-classified. Note 2(b): under the 1990 Conversion Agreement, Sentinel Charitable Remainder Trust holds a right to subscribe for up to 500,000 Units at $2.50 per Unit - each Unit one share of Common Stock plus warrants exercisable in the aggregate for 700,000 shares (500,000 at $6.25 and 200,000 at $2.50, expiring January 1, 2000); the December 14, 1995 Letter Agreement extended the subscription right to January 1, 1999. These are instruments issued/issuable by the registrant over its own shares, and the December 31, 1995 balance sheet carries them in equity - there is no liability caption and no mezzanine/temporary-equity caption for them (preferred stock authorized, none issued), so the liability-classified exception does not fire under the anchor-classification test. Also issuer-side: 1987 Stock Awards Plan options (976,097 outstanding at the anchor) and SARs (338,665; share-settled under the 1992 Board resolution that no SARs be paid in cash), Non-Employee Director Plan options (279,117), and the ESOP. Post-anchor issuer-side items that do not ground FY1995: the 600,000 warrants at $1.00 granted to Mr. Blech under the January 29, 1996 consulting agreement (Note 9) and up to 750,000 warrants at $0.75 issuable to former API holders under the January 25, 1996 merger terms (Note 2(b)). Held side is empty: the Company holds no warrants or options over another firm's stock (assets are cash, receivables and the API note). Named calls: (1) ACCESS's option to sell its Amlexanox rights to Block, exercised May 30, 1995 and consummated September 21, 1995 - counter-reading EXITED_YE on a held option exercised in-year not taken: the underlying is drug IP/licence rights, not an equity security, and the retained royalty is licence revenue. (2) The June 1994 right to re-purchase the 10% Block Joint Venture interest was extinguished in the December 31, 1994 Joint Venture dissolution - pre-period, historical_only context, no FY1995 position. (3) The option to license hypericin from VimRx Pharmaceuticals is an IP licence option, not an equity underlying.",
+    "location": "Note 2(b) Warrants and Note 3 Stock Option Plan/ESOP (pp. 40-42); Item 12 footnote (5) and Item 13 (Sentinel/Blech); Note 9 Subsequent Events (p. 46)",
+    "features": {
+     "eq.issuer": "Sentinel Conversion Agreement Units/warrants (equity-carried), 1987 Plan options and SARs, Director Plan options, ESOP; post-anchor Blech and API-merger warrants named as context",
+     "eq.held": "none - no warrants/options over another firm's stock held",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]
