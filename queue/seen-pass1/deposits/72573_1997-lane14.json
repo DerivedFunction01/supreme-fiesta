@@ -1,0 +1,48 @@
+{
+ "accession": "0000950123-97-003355",
+ "cik": 72573,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and stem sweep: no interest rate swap, cap, collar, floor or other rate contract named anywhere in the document set (swap/notional/collar/floor stems return zero hits). The Company's debt is its $40,000,000 of 6.56% fixed-rate Senior Notes due January 31, 2005 (Note 4) and bank borrowings under demand and revolving lines priced at prime or LIBOR plus 1% (Note 3) - pricing terms of its own borrowings, not rate positions. No in-year rate-contract use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Notes 3 and 4; stem sweep over the whole document set",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 5 'Foreign Currency Management' tables the Company's financial instruments outstanding at January 31, 1997: foreign currency forward amounts (primarily U.S. dollar - Swiss franc contracts) of $56,176 contract amount / $50,041 fair value and purchased options of $7,450 contract amount, all maturing within one year and held for hedging purposes only, covering identifiable inventory purchase commitments and equity invested in international subsidiaries, with net deferred hedging charges of $640,000 in other current assets at the anchor - an anchor-dated outstanding position, present_use (R-D1). MD&A corroborates in present terms: the Company 'hedges its Swiss franc purchases using a combination of forward contracts, purchased currency options and spot purchases.' No cross-currency swap anywhere in the set (cross-currency stems zero hits), so R-B1 is not engaged.",
+   "location": "Note 5 (Notes to Consolidated Financial Statements, F-9/F-10); Item 7 MD&A, Gross Margins",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "foreign currency forward contracts outstanding at January 31, 1997, contract amount $56,176K / fair value $50,041K, primarily USD-Swiss franc, maturing within one year, hedging identifiable inventory purchase commitments (generally up to eighteen months) and net investments in international subsidiaries (Note 5 table)",
+    "fx.option": "purchased foreign currency options outstanding at January 31, 1997, contract amount $7,450K / fair value $0, held for hedging purposes only alongside the forward book (Note 5 table)"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and stem sweep: no commodity contract, futures position or stance as a party (R-B11), and no NPNS election (R-B9 not engaged) anywhere in the document set. The only commodity-adjacent surface is Note 3's Swiss line of credit of 1,500,000 Swiss francs for the purchase of gold, secured by physical gold inventory ($0 pledged at January 31, 1997; $827,000 at January 31, 1996) - a borrowing facility over physical inventory holdings, not a commodity derivative position; watch components and precious stones are ordinary-course physical purchases (Item 1).",
+   "location": "Note 3; Item 1 (Sources and Availability of Supplies); stem sweep over the whole document set",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and stem sweep: no credit default swap, credit derivative or credit-contingent payout anywhere (credit-default stems return zero hits; R-B15 not engaged). The credit surface is exposure borne on the Company's own trade receivables (Note 1 concentrations of credit risk from department store chains; allowance for doubtful accounts $3,876,000 at the anchor) and counterparty-credit guidelines on its own hedging banks (Note 5). Considered and excluded: the Coach license agreement's (EX-10.32 para. 18) parent guarantee of a wholly-owned assignee's license obligations is guarantee-form support of the Company's own group obligations, not a written credit position.",
+   "location": "Note 1; Note 5; EX-10.32 para. 18; stem sweep over the whole document set",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the document set, and no freestanding liability-classified own-share instrument: the balance sheet carries no warrant or derivative liability at January 31, 1997 or 1996. The issuer complex stands on the eq.issuer payload: the Class A Common Stock conversion feature (each Class A share convertible at the holder's option into one Common share, converting automatically on transfer outside permitted transferees - an own-issued equity instrument, issuer-side under R-B2) and the 1996 Stock Incentive Plan employee options (509,800 outstanding at the anchor, Note 12), compensation apparatus. Preferred Stock is authorized (5,000,000 shares) with none issued.",
+   "location": "Item 1 (Corporate Organization); Note 12; Consolidated Balance Sheets F-3",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Class A Common Stock conversion feature: 2,585,322 Class A shares outstanding at January 31, 1997, each convertible at the holder's option into one share of Common Stock and converting automatically on transfer to a non-permitted transferee - an embedded conversion feature of the Company's own issued shares, issuer-side under R-B2, not an eq position; alongside it the 1996 Stock Incentive Plan (509,800 employee options outstanding at the anchor, Note 12) as compensation apparatus"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1997,
+ "reader": "lane14",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000950123-97-003355, sha256 d86a1c12); cover/designation check first: the Form 10-K405 cover designates Movado Group, Inc. 'FOR FISCAL YEAR ENDED JANUARY 31, 1997' (SEC header: conformed period of report 19970131, fiscal year end 0131) - designation matches the key year; read whole from the staged packet under the pre-2001 form (10-K body entire, financial statements in-body at Item 8, and the bound exhibits EX-4.1, EX-10.32, EX-11, EX-21.1, EX-23.1, EX-27 read as the document set; Part III Items 10-13 are proxy-incorporation stubs and the signature block excluded per protocol)",
+ "supersede": true
+}
