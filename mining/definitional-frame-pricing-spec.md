@@ -158,3 +158,28 @@ flags over bodies beyond the gold population (all
 fixture-held bodies), that is a separate detector run over
 the stores at lane 03 under commission — the emit shape is
 the same.
+
+**Span-level emit (lane 14's designed form, added at their
+coordination):** the detector's unit is the sentence, so the
+classification also emits one row per instrument sentence:
+`accession`, `risk_class`, `sent_start`, `sent_end`
+(character offsets into the fixture-store `body_text` for
+the accession), `is_definitional`, `instrument_term`
+(the anchor term matched). Lane 14's stratum — frame
+PRESENT when a definitional sentence's span intersects a
+menu window where the clique's pairs fire — intersects
+these spans with its window spans. Two coordination facts:
+(1) offsets are into the store body_text; if lane 14's
+window spans are computed over a different text basis, the
+basis is aligned before the run, not after. (2) A
+definitional hit is an instrument-anchored definitional
+sentence; the frame measures the prose manner in the
+window, not the pair's own term, which matches the
+stratum's boilerplate-gradient intent.
+
+**Detector identity, for citation:** acct-cik
+`database_filter/defs/refer.py`, `build_definition_regex`,
+compiled as `DEFINITION_INDICATORS`, run unmodified in
+form (2); form (1) counts its EFTS projection, the tokens
+{defined, definition, means, represents, refers} at
+NEAR(6) from a class term.
