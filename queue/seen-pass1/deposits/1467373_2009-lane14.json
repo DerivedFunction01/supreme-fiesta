@@ -1,0 +1,48 @@
+{
+ "accession": "0001193125-09-209671",
+ "cik": 1467373,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use at Item 7A: 'we have not used derivative financial instruments to alter the interest rate characteristics of our investment holdings or debt instruments.' Note 7 confines the derivative book to foreign currency forward exchange contracts and Note 8 states the derivative instruments consist of deliverable and non-deliverable FX forwards only; no interest rate swap, cap, floor or collar anywhere in the whole read (swap stem's sole hit is a Note 8 valuation-input mention of credit default swap pricing for the FX forwards). No CCIRS, so R-B1 double-grounding is not engaged. No in-year rate-contract use is attested, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest Rate Risk); Note 7 (Derivative Financial Instruments); Note 8 (Fair Value Measurements)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency forward exchange contracts outstanding at the August 31, 2009 anchor: Note 7's anchor-dated table gives notional to buy $1,913,263K (fair value $(17,018)K) and to sell $106,962K (fair value $(403)K). Designated cash flow hedges of forecasted Global Delivery Network intercompany expenses are carried on the balance sheet at the anchor (assets $7,847K; liabilities $26,384K), with AOCI on live hedges of $(10,575)K net of tax (Note 4) \u2014 present_use under R-D1/R-D2, not residue. Undesignated forwards hedging balance-sheet exposures (intercompany loans) also stand at the anchor (assets $5,757K; liabilities $4,641K; fiscal 2009 net gain $32,244K). Item 7A corroborates: hedge portfolio sensitivity of ~$180M to a 10% FX move as of August 31, 2009. No dedesignation event: Note 7 states the Company 'did not discontinue any cash flow hedges during fiscal 2009' \u2014 dedesignated false under R-B6.",
+   "location": "Note 7 (Derivative Financial Instruments); Item 7A (Foreign Currency Risk); Note 4 (AOCI)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "Deliverable and non-deliverable foreign currency forward exchange contracts outstanding at Aug 31, 2009 \u2014 designated cash flow hedges (USD/INR, USD/PHP, GBP/INR; maturities up to three years) and undesignated balance-sheet hedges (maturities under one year); anchor notional to buy $1,913,263K / to sell $106,962K.",
+    "no_trading": "Note 7 states expressly: 'The Company does not enter into derivative transactions for trading purposes' \u2014 no-trading statement read in context at its seat in the derivatives note."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures position, or NPNS election anywhere; the commodity and futures stems return no position contexts (a management consulting/technology/outsourcing business with no physical-delivery operations). Note 7/Note 8 confine the entire derivative book to FX forwards.",
+   "location": "Whole read \u2014 Item 1 (Business); Note 7; Note 8; Item 7A",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout anywhere in the whole read (R-B15 not engaged). The sole 'credit default swap' string is Note 8's list of observable inputs (forward rates, yield curves, credit default swap pricing) to the third-party valuation models for the FX forwards \u2014 a pricing input, not an instrument held. The filing's credit surface is counterparty credit risk borne on its own FX forwards (maximum loss ~$13,604K at the anchor, Note 7) and client-receivable collectibility \u2014 exposure borne, not protection bought or sold.",
+   "location": "Note 7 (Derivative Financial Instruments \u2014 credit risk passage); Note 8 (Fair Value Measurements)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, equity forward, purchased option or held warrant anywhere in the whole read; the two 'warrant' hits are the Item 12 equity-compensation table's column headers. No freestanding own-share instrument is liability-classified as a derivative (no warrant/derivative liability on the balance sheet), so the R-B2 v3 split grounds nothing. Considered and excluded on the row: the Avanade minority holders' put rights (Note 16) run over a subsidiary's shares, are quantified only as a hypothetical minority-interest adjustment, and carry no derivative-liability classification \u2014 not the registrant's own-share position. Issuer complex recorded under eq.issuer.",
+   "location": "Note 13 (Shareholders' Equity); Note 16 (Commitments and Contingencies); Item 12",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Accenture SCA Class I common shares held by senior executives, redeemable at the holder's option at market value, payable in cash or Accenture Class A shares one-for-one (Note 13), and Accenture Canada Holdings Inc. exchangeable shares, exchangeable one-for-one with a company cash-settlement election at market price (Note 13) \u2014 issued own-share-linked instruments, equity/minority-interest classified, outstanding at the anchor. Employee options/RSUs under the SIP (Note 12) are compensation apparatus, not issuer financing instruments, and are not carried here."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-09-209671, sha256 f7be75f8); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE on the body \u2014 the staged primary is the complete Form 10-K of Accenture plc (Parts I-IV entire; Item 7 MD&A, Item 7A market risk, and Item 8 financial statements with Notes 1-19 in-body at F-1-F-44); no carrier is missing and no substance is delegated to an absent exhibit; cover/designation check first: Form 10-K cover designates Accenture plc, 'For the fiscal year ended August 31, 2009' \u2014 designation matches the key year (anchor August 31, 2009); read whole from the staged packet, full read plus over-broad stem sweep",
+ "supersede": true
+}
