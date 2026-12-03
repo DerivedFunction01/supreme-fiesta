@@ -1,0 +1,50 @@
+{
+ "accession": "0001047469-11-002202",
+ "cik": 1374310,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A states the Company's market risk 'consists primarily of interest rate risk associated with our cash and cash equivalents' and 'We have no long-term or short-term debt'; cash is invested in money market funds and U.S. Treasury securities (Note 13 fair-value table at December 31, 2010: $25.0M U.S. Treasury securities and $26.0M money market funds, Level 1 only, and 'no financial liabilities that are measured at fair value on a recurring basis'). The $150 million senior revolving credit facility (Note 12) was undrawn at December 31, 2010 and 2009 with no borrowings during 2010 or 2009 \u2014 an unused commitment bearing a commitment fee, not a rate position. No interest rate swap, cap, floor or collar anywhere in the filing ('interest rate swap' stem: zero hits; the consolidated balance sheet carries no derivative asset or liability). No in-year rate-derivative use is stated, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest Rate Risk); Note 12 (Senior Revolving Credit Facility); Note 13 (Fair Value Measurements); Consolidated Balance Sheets",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Item 7A: no long-term or short-term debt outstanding and interest rate exposure confined to cash and cash equivalents invested in money market funds and U.S. Treasury securities; no interest rate derivative of any form is held or stated."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract of any form: the Company operates U.S. securities and futures exchanges, reports in U.S. dollars and discloses no foreign operations, foreign-currency balances or translation exposure; Item 7A names interest rate risk on cash as the market risk, and no FX forward, option or swap is named or described anywhere in the filing. No cross-currency swap is named or described, so R-B1 double-grounding does not arise; no FX position in-year or at the December 31, 2010 anchor.",
+   "location": "whole filing (Item 7A; Notes 1-19)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap is named or described anywhere in the filing; R-B1 is not engaged."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract of the Company's own: the filing's commodity content is the marketplace the Company operates \u2014 options on ETFs/ETNs based in part on commodities and CFE futures on the Company's own volatility indexes \u2014 in which the Company is the exchange, not a party (R-B11 stance: CFTC-frame and product-description text only; OCC, not the Company, is issuer/counterparty/guarantor of contracts traded). The Company holds no commodity forward, future or swap position, states no NPNS election (R-B9 not engaged) and Item 7A states 'The Company does not trade options for its own account.'",
+   "location": "Item 1 (Products; Futures); Item 7A; Note 1 (Nature of Business)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout (R-B15 not engaged): 'credit default' stem returns zero hits and no CDS, total return swap or protection contract is named anywhere. The guarantee text in the filing is the OCC's \u2014 'The OCC acts as the issuer, counterparty and guarantor for all options contracts traded on our options exchanges' \u2014 a function of the separate clearing corporation (in which the Company holds a 20% cost-method investment, Note 1/Note 4), not a credit position of the registrant (R-B13 attribution). The Company's own credit content is concentration-of-credit-risk disclosure over cash and receivables from highly-rated clearing firms, exposure borne (Note 1).",
+   "location": "Item 1 (Clearing System); Note 1 (Concentrations of Credit Risk); Note 4 (Investment in Affiliates)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract entered: no equity swap, forward, purchased option, accelerated share repurchase or own-share forward (R-B10), and no held warrant (R-D6), anywhere in the filing; the balance sheet carries no warrant or derivative liability, and no freestanding own-share instrument is liability-classified (R-B2 v2/v3). Item 7A states 'The Company does not trade options for its own account.' The November 2010 tender offers were completed spot repurchases of Class A-1 and Class A-2 shares (Item 5), closed before the anchor with no forward purchase contract outstanding. Issuer-side items are recorded under eq.issuer; restricted stock granted under the LTIP (Note 16) is equity-compensation apparatus, excluded from the eq.issuer payload per its boundary.",
+   "location": "Item 5 (Purchases of Equity Securities by the Issuer); Item 7A; Note 15 (Common Stock); Note 16 (Stock-Based Compensation)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent in derivative form: no warrants issued or outstanding and no conversion feature in any issued instrument is disclosed. Issuer equity activity in the year is the June 18, 2010 restructuring issuance (Exchange Seats into 74,400,000 Class A shares; 16,333,380 Class B shares under the Settlement Agreement), the initial public offering of 13,455,000 unrestricted shares, automatic conversions of Class A/B into Class A-1/A-2 and of Class A-1 into unrestricted stock on December 15, 2010, and the completed November 24, 2010 tender-offer repurchases of 5,983,713 Class A-1 and 5,983,713 Class A-2 shares at $25.00 \u2014 spot issuances and repurchases, none a derivative instrument; preferred stock is authorized (20,000,000 shares) with no shares issued and outstanding at December 31, 2010."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001047469-11-002202, sha256 3cfca4d6); guard-clean; cover/designation check first: cover designates CBOE Holdings, Inc., Form 10-K 'For the Fiscal Year ended December 31, 2010' (Commission File No. 001-34774) \u2014 designation matches the key year; financial statements stand in the primary at Item 8 with no delegation to an exhibit (Item 15 exhibit index carries no financial-statement exhibit); read from the staged packet",
+ "supersede": true
+}
