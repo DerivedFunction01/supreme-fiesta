@@ -1,0 +1,69 @@
+[
+ {
+  "accession": "0001104659-08-021198",
+  "cik": "1082198",
+  "fiscal_year": "2007",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion tranche t5 first read on the staged primary (store/captures/expansion-t1/caps/1082198_2007/), claimed for lane 07 by lane 13 successor 2. Telesource International, Inc., Form 10-K for the fiscal year ended December 31, 2007 (cover-confirmed; fiscal_year \"2007\" as keyed, no +/-1 gap). Packet guard-clean. Primary-only document set: the cover states 'Documents Incorporated by Reference: None' and the Item 13 exhibit index designates no Exhibit 13, so no delegation arises and no exhibit is missing. Read set: primary entire (Parts I, II, IV and the notes; Part III Items 9-14 and the signature block are the known-empty/governance exclusion) plus the post-read stem sweep with every hit eyeballed.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar, or any rate contract appears anywhere (sweep: swap- 0, collar 0, floor 0, notional 0, cross-currency 0). The debt is plain borrowing at stated rates - Commercial Bank of Kuwait loan at LIBOR plus 3% ($4,540,000 at December 31, 2007), Arab Banking Corporation facility at 1.25% plus LIBOR (paid off September 26, 2007), Bank of Hawaii loans at prime (paid June 3, 2007), ANZ vehicle leases at 10.5%-11.5% (Note 8) - borrowing terms, not positions. The three 'interest rate' hits are Note 2(k)'s variable-rate carrying-value prose, the 6.74% Treasury-rate discount rate in the sales-type lease (Note 6), and the 6% rate on the 2006 SHBC borrowings (Note 14). No CCIRS is named or described, so no R-B1 question arises.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 8 'Long-term Debt and Credit Arrangements' and Note 2(k) 'Fair Value of Financial Instruments'",
+    "features": {
+     "ir.evidence": "looked-and-absent: no rate contract of any form on a whole read; debt is prime/LIBOR-priced borrowing only",
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Foreign currency forward exchange contracts outstanding at the anchor: Note 13 states 'As of December 31, 2007, the Company had entered into foreign exchange contracts in Fijian dollars amounting to $20.2 million and in U.S. dollars in the amount of $13.3 million. These contracts are for delivery of Fijian dollars over a period of ten months' - an anchor-dated outstanding book whose delivery period runs past year-end (R-D1). Note 2(d): the Company 'attempts to reduce the exposure to exchange risk by entering into foreign forward exchange contracts' and 'manages cash flow exposure of certain payables and anticipated transactions through the use of foreign currency forward exchange contracts' for the Fiji U.S. Embassy construction project; 'At December 31, 2007, the Company did not apply hedge accounting treatment to any of its foreign currency forward exchange contracts. Accordingly, the change in fair value of these contracts was recorded in income. (See footnote 13)' - never designated, which is not a dedesignation event (R-B6), so the flag stands false. The auditor's report records adoption of SFAS 133 as of January 1, 2007 'in connection with its foreign currency forward contracts'; Note 13 records $63K of foreign exchange gains in 2007 and the statement of operations a $243,178 foreign exchange gain. No cross-currency interest rate swap is named or described (sweep: cross-currency 0), so no fx.ccirs flag. Translation adjustments in equity ($142,230 in 2007) are not relied on (R-D2 v2).",
+    "location": "Note 13 'Financial Instruments With Off-balance Sheet Risk and Concentrations of Credit Risk'; Note 2(d) 'Foreign Currency'; Report of Independent Registered Public Accounting Firm (SFAS 133 adoption sentence)",
+    "features": {
+     "fx.evidence": "found: foreign currency forward exchange contracts outstanding at December 31, 2007 - FJD $20.2M and USD $13.3M, delivery of Fijian dollars over ten months",
+     "manner.designation": "none_designated: hedge accounting expressly not applied at December 31, 2007; fair-value changes recorded in income",
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract of any form (sweep: commodit- 2 hits, both non-positions - Item 1's market prose about aggregators and brokers taking profit from 'that portion of the commodity price structure that can be brokered', and Note 2(f)'s revenue-recognition sentence for energy sales 'in the period in which the commodity is delivered'). The Fiji power operations convert fuel provided by the customer (Fiji Electricity Authority) into electricity for a fee - the firm holds no fuel position and states no futures stance as a party (R-B11). No NPNS election is stated anywhere (sweep: 'normal purchase' 0, npns 0), so no R-B9 question arises.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Competition' and Note 2(f) 'Revenue Recognition'",
+    "features": {
+     "cp.evidence": "looked-and-absent: no commodity contract; fuel is customer-provided under the Fiji O&M agreements",
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0). Note 13's standby letters of credit and financial guarantees (approximately $4.6 million at December 31, 2007) are the Company's own obligations, further secured under letters of credit obtained by SHBC on the Company's behalf - credit support for the firm's own performance, not an entered credit-derivative position; no payout in the filing is contingent on a third party's credit event, so R-B15 is not engaged. Remaining credit text is counterparty/customer concentration prose (Notes 3 and 4, CUC delinquency) and the Item 1/Note 2 references to creditworthy customers.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 13 'Standby letters of credit and financial guarantees' paragraph",
+    "features": {
+     "cr.evidence": "looked-and-absent: no credit-contingent payout instrument; Note 13 guarantees/LCs are the firm's own secured obligations",
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, equity forward, purchased option, or held warrant appears anywhere, and no own-share forward contract was entered (no ASR or forward purchase agreement). The warrant content is issuer-side only and is recorded under eq.issuer: Note 11 states 2,999,999 warrants were outstanding at December 31, 2007 and 2006, 'issued at various dates in 2003 and 2004, expire in 2008 and 2009 and are exercisable between $0.50 and $1.50 per share', excluded from diluted EPS as anti-dilutive; no liability or derivative classification is stated for them anywhere in the filing and no warrant liability stands on the balance sheet, so under the R-B2 v2 classification split they remain issuer instruments and do not ground the row. The exhibit index (Exhibit 10.16) lists a further issued instrument, 'Warrant to Purchase 1,000,000 Shares of Common Stock between SHBC and Telesource International, Inc.' (previously filed). Note 10: 50,000,000 shares of Series A Cumulative Convertible Preferred Stock are authorized with none issued or outstanding at December 31, 2007 or 2006 - an authorized-unissued conversion feature, issuer-side. All option content is compensation (180,000 non-employee director options at $1.25 under the 2000 plans, Notes 12/Item 5; no grants in 2007 or 2006) - false_friend under R-D5.",
+    "location": "Note 11 'Earnings Per Share' (warrants outstanding); Note 10 'Stockholder's Equity' (convertible preferred authorized, none issued); Item 13 exhibit index (Exhibit 10.16 warrant)",
+    "features": {
+     "eq.evidence": "looked-and-absent: no entered equity contract and no held warrant on a whole read",
+     "eq.issuer": "found: 2,999,999 warrants issued 2003-2004 outstanding at December 31, 2007 (exercisable $0.50-$1.50, expiring 2008-2009; Note 11), no liability classification stated and no warrant liability carried, so issuer-side under R-B2 v2; Exhibit 10.16 warrant to purchase 1,000,000 shares issued to SHBC (previously filed); Series A Cumulative Convertible Preferred authorized 50,000,000 shares, none issued or outstanding (Note 10)",
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   }
+  }
+ }
+]
