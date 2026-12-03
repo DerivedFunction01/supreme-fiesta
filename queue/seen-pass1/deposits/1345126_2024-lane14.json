@@ -1,0 +1,44 @@
+{
+ "accession": "0001345126-25-000015",
+ "cik": 1345126,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the word 'derivative' never appears as an instrument in the filing (all 13 deriv- stem hits are derive/derived prose). Item 7A's interest-rate section is sensitivity prose over the variable-rate borrowings (a 100bp SOFR increase would add ~$4.8M annual interest expense on the Dec 31, 2024 borrowings) with no swap, cap, floor or collar position stated; the only 'swap' tokens in the document are XBRL taxonomy member names for the SOFR Overnight Index Swap Rate benchmark used in the 2022 Credit Facility's pricing \u2014 a term of the firm's own borrowing, not a position. The consolidated balance sheets carry no derivative asset or liability line at Dec 31, 2024 or Dec 31, 2023, and the fair value note states there were no assets or liabilities measured at fair value on a recurring basis at either date. No in-year use is stated, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest Rate Risk); Consolidated Balance Sheets (F-5); Note \u2014 Fair Value Measurement (F-48)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option or cross-currency swap anywhere in the whole read (R-B1 not engaged \u2014 no CCIRS named). Item 7A's foreign-exchange section is exposure prose only: the firm is 'exposed to foreign currency exchange rate risk arising from transactions in the normal course of business' and 'foreign exchange transactions do not materially affect our operations'. The only currency content in comprehensive income is foreign currency translation adjustments \u2014 non-derivative AOCI, never derivative evidence (R-D2). The fair value note states no recurring fair-value measurements at Dec 31, 2024 or Dec 31, 2023.",
+   "location": "Item 7A (Foreign Exchange Rate Sensitivity); Consolidated Statements of Comprehensive Income (F-7); Note \u2014 Fair Value Measurement (F-48)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read. The single 'commodity' hit is PrimaLoft business prose (down-insulation pricing 'tied to commodity pricing of goose and duck meat') \u2014 market context, the filer never a party to a commodity instrument (R-B11 stance test); the raw-material hits are operating-business prose; the filing's only futures-adjacent content is none. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 1 (PrimaLoft business discussion); whole-read stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; 'credit default' and 'credit protection' stems return zero hits). The credit surface is Item 7A's counterparty and trade-receivable credit-risk prose (cash equivalents with major financial institutions; unsecured trade receivables with an allowance for credit losses) and own-obligation forms: the Senior Notes are expressly not guaranteed by subsidiaries, and the Swiss pension plan assets are reinsured/guaranteed by Swiss Life \u2014 neither is a credit position of the filer.",
+   "location": "Item 7A (Credit Risk); Note \u2014 Debt (2029 Senior Notes); Note \u2014 Pension (Swiss Life reinsurance)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant at the anchor in the whole read (R-D6 not engaged), and no freestanding liability-classified own-share instrument (R-B2 split not engaged): every 'warrant' hit in the body is product-warranty or representations-and-warranties prose, and no warrant instrument is issued or outstanding. Considered and excluded on this row: (i) the written put option issued to a noncontrolling shareholder in connection with the 5.11 acquisition (Level 3 liability, $1,442K at January 1, 2023) \u2014 a redemption-type put over subsidiary shares held by the noncontrolling holder, not an own-share instrument under R-B2/R-B10 and not a held equity contract; it was terminated during the period ended March 31, 2023, before FY2024 began, so there is no FY2024 in-year use and no EXITED_YE leg; (ii) the King's Camo contingent consideration (Velocity earn-out, $3.0M potential, $1.3M final), paid April 2023 \u2014 acquisition contingent consideration on a non-class underlying, settled pre-year. The fair value note states no recurring fair-value measurements at either anchor and a Level 3 balance of $0 at Dec 31, 2023 with no Level 3 measurements during 2024.",
+   "location": "Note \u2014 Fair Value Measurement (F-48); whole-read stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex recorded, none of it an eq position: Series A, Series B and Series C Preferred Shares of the Trust (4,551 / 6,192 / 6,754 shares outstanding at Dec 31, 2024) \u2014 each series is expressly not convertible into Trust common shares, carries cumulative distributions, and is redeemable at the Company's option at $25.00 per share after its stated date; Trust common shares and treasury shares are plain equity. No warrants, convertible notes, rights plan, ASR or own-share forward are issued or outstanding anywhere in the filing."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-pins-20261203T122519Z), primary verified against the packet face (accession 0001345126-25-000015, sha256 2bb3fe20); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 Part II stands entire in the staged body (Item 7 MD&A, Item 7A, Item 8 answered by the audited consolidated financial statements and Notes bound into the same document at F-1 onward; Part I entire; Part IV Item 15 present; no Exhibit 13 delegation anywhere); cover/designation check: Form 10-K cover designates Compass Diversified Holdings, 'For the fiscal year ended December 31, 2024' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
