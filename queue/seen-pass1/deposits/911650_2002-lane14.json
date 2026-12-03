@@ -1,0 +1,44 @@
+{
+ "accession": "0000950134-02-007940",
+ "cik": 911650,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set: no swap, cap, floor, collar or hedge language (stem sweep zero for swap/hedg/notional/collar/floor). The only rate surface is exposure prose - Item 7 Market Risk states the Company is subject to some interest rate risk but has no bank debt and a 10% rate move would not materially affect earnings, fair values or cash flows - and Note 5's GE Capital $30M revolving facility (entered Oct 3, 2001; drawn intra-year, no balance outstanding at March 31, 2002; Index Rate plus .25%). Exposure and a plain borrowing facility are not a rate position, and no in-year derivative use is stated, so INACTIVE under R-B5, not EXITED_YE.",
+   "location": "Item 7 - Management's Discussion and Analysis, Market Risk; Note 5 - Bank Financing and Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, programme or exposure statement anywhere in the document set: the currenc- stem returns zero hits over the whole read and sweep; operations are distribution in the United States and Canada with no FX instrument named. Looked and absent over a whole read.",
+   "location": "Whole document (Item 1 - Business; Item 7; Notes 1-13) - no FX surface",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance or NPNS statement anywhere in the document set: the commodit- stem returns zero hits and no futures language of any kind appears (no party stance under R-B11, no CFTC frame). The Company distributes entertainment product; it states no commodity position or programme. Looked and absent over a whole read.",
+   "location": "Whole document (Item 1 - Business; Item 7; Notes 1-13) - no commodity surface",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument anywhere in the document set (R-B15 not engaged): the credit surface is customer credit evaluation and doubtful-account / sales-return reserves (Note 1; Schedule II), customer-default reserve prose in the critical-accounting-policies discussion, and the GE Capital credit facility - trade-credit and borrowing context only, no protection bought or sold and no payout contingent on a credit event.",
+   "location": "Note 1 - Accounting Policies (revenue recognition / credit evaluations); Item 7 - Critical Accounting Policies, Allowance for Doubtful Accounts; Schedule II",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered: no equity swap, no own-share forward or ASR (R-B10), no purchased option and no held warrant (R-D6) anywhere in the document set. The own-share surface is issuer-side only - the warrants and conversion features recorded in the eq.issuer payload (Note 6) - and the 1992 Stock Option Plan grants (Item 5; Note 7), which are compensation apparatus. The October 2000 board authorization to repurchase up to 5,000,000 shares was executed as open-market purchases (2,414,192 shares in FY2002), not a forward contract.",
+   "location": "Note 6 - Shareholders' Equity; Note 7 - Stock Options and Grants; Item 5 - Equity Compensation Plan Information",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Note 6: Class A Convertible Preferred Stock issued May 1, 1998 ($20M private placement), convertible into five common shares, all converted in fiscal 2000; each investor received a five-year warrant to purchase five common shares at $3.50, and the placement agent received warrants for 380,953 shares at $2.625 - 72,408 warrants outstanding at March 31, 2002 and 2001, none liability-classified or carried as a derivative. Class B Convertible Preferred Stock (Fletcher International, Aug 20, 1999): 34,000 shares plus a three-year warrant for up to 16,000 Class B shares; 20,390 shares converted May 17, 2000, the remaining 13,610 repurchased Oct 24, 2000 and the warrant returned and all Subscription Agreement purchase/sale rights terminated in November 2000. Sutro & Co. warrant for 10,000 common shares at $4.50 issued October 1, 2000. All are equity-classified issued instruments recorded under eq.issuer per R-B2 v3/v4, not eq positions; the Class A nondetachable conversion feature is an embedded feature in an own-issued instrument and stays on the eq.issuer side under R-B7's carve-out."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2002,
+ "reader": "lane14",
+ "source": "expansion tranche t4 (lane 13 commission; lane 02 capture derivative-capture-expansion-t4-20261203T065240Z), primary verified against the packet face (accession 0000950134-02-007940, sha256 2425b904); cover/designation check first: Form 10-K cover designates Navarre Corporation, 'For the fiscal year ended March 31, 2002' - designation matches the key year (anchor March 31, 2002); Item 8 carries the financial statements at the end of the primary itself, no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
