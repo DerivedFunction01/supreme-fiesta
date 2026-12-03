@@ -1,0 +1,44 @@
+{
+ "accession": "0001013762-11-000505",
+ "cik": 747540,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the document set (swap / notional / collar / hedg- stems zero hits over the whole read and sweep; the word 'derivative' never appears). The firm's only rate surface is the pricing term of its own borrowing: the $1,000,000 asset-based Credit Line accrues interest at the greater of prime plus 2.0% or 6.75% (Note M; balance on the line $0 at November 30, 2010, Note N) \u2014 a lender's rate term inside the loan itself, not a rate position entered by the firm. MD&A's prime-rate sensitivity passage (Item 7, Inflation) is exposure prose over that borrowing. No in-year rate-derivative use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole filing \u2014 Note M/N (Line of Credit); Item 7 MD&A, Inflation (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, forward, option, or cross-currency swap anywhere in the document set (no CCIRS \u2014 R-B1 not engaged; currenc- hits are exposure prose and the purchasing practice only). The firm buys predominantly Asian-manufactured goods but states it typically purchases in United States currency 'in order to minimize the risk of currency fluctuations' (Item 1, Product Availability); the remaining currency content is foreign-exchange risk-factor exposure language (Items 1/1A) with no instrument stated, and Item 7A (market risk) is 'Not Applicable'. No instrument and no hedged position \u2014 INACTIVE.",
+   "location": "Whole filing \u2014 Item 1 (Product Availability; Foreign Trade Regulation); Item 1A Risk Factors; Item 7A (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, no futures stance as a party (R-B11; the only 'future' hits are ordinary prose and the counterparty name Future Electronics Inc. in the exhibit index), and no NPNS election stated (R-B9 not engaged) anywhere in the document set. The firm buys physical electronic components (capacitors, discrete components, audibles) from ~16 Asian manufacturers on 30\u201360 day open account for resale, with no written long-term supply agreements (Item 1); its purchase commitments are ordinary inventory purchase orders, nowhere classed as derivatives by the filer, and its component price exposure is borne through inventory (Item 1A inventory risk factor), not through any commodity instrument.",
+   "location": "Whole filing \u2014 Item 1. Business (Inventory; Product Availability); Item 1A Risk Factors (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout instrument anywhere in the document set (R-B15 not engaged; credit-default stems zero hits). The credit surface is exposure borne: trade-receivable collectability assessment and allowance (Note B[2]; Note B[6] concentration of credit risk \u2014 receivables and FDIC-limited cash balances) and the accrued unpaid Series C preferred dividends ($150,907, Note D) \u2014 none of it protection bought or sold, and no guarantee written by the firm is stated.",
+   "location": "Whole filing \u2014 Note B[2] Accounts Receivable; Note B[6] Concentration of Credit Risk; Note D Accrued Expenses (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, no held warrant (R-D6), and no entered own-share forward contract (R-B10) anywhere in the document set; the November 30, 2010 balance sheet carries no derivative or warrant liability line, and no issued own-share instrument is liability-classified on the filing's own presentation (the Series C preferred is carried in shareholders' equity). The November 2002 board authorization to repurchase up to 1,000,000 common shares was never executed ('The Company has not repurchased any shares to date pursuant to such authority', Note F[4]; Item 5: Issuer Repurchases \u2014 None) \u2014 programme language with no contract entered, INACTIVE under R-B5/R-B8. The issuer complex is carried on the eq.issuer payload. Employee/director stock options (600,000 issued May 2010 under the 2010 Incentive Stock Plan at $0.25, outstanding at the anchor; the 1995 plan's remaining 53,000 options expired July 2010) are equity-compensation apparatus, not issuer financing instruments, and are excluded from the payload per the FEATURES.md eq.issuer boundary; the February 25, 2011 grant of 85,000 options is a post-anchor subsequent event (Note P).",
+   "location": "Note F \u2014 Shareholders' Equity [1]\u2013[5]; Item 5 (Equity Compensation Plan Information; Issuer Repurchases); Consolidated Balance Sheets at November 30, 2010",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Conversion feature outstanding at year end: 32,700 shares of Non-Voting Redeemable Convertible Series C Preferred Stock issued and outstanding at November 30, 2010 (of 100,000 authorized in November 2000), each share automatically convertible into 10 shares of common stock upon shareholder approval, $5.00 per share liquidation preference, cumulative dividends $0.50 per share per annum with $150,907 accrued and unpaid at the anchor (Note F[1]; Note D); carried in shareholders' equity, no liability classification stated (sub-state: outstanding at year end). Expired before year end: the Class A Warrants issued with the July 1996 Units expired in April 2004 (Item 1/Item 1A deregistration narrative). Contingent and unissued: the employment agreements promise each of the two officers a warrant to purchase, at nominal value, up to 9.5% of the Company's common stock if the Company makes or receives a 'firm commitment' for a public offering (Note I) \u2014 a promised future issuance, not an instrument outstanding at the anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b4-20261203T141013Z), primary verified against the packet face (accession 0001013762-11-000505, sha256 9dc57e6a); guard-clean; cover/designation check first: Form 10-K cover designates Surge Components, Inc., 'For the fiscal year ended November 30, 2010' \u2014 designation matches the key year; anchor November 30, 2010; read whole from the staged packet (Part III Items 10-14 and the signature block excluded per protocol; no EX-13 delegation \u2014 the financial statements stand in-body at F-1-F-24)",
+ "supersede": true
+}
