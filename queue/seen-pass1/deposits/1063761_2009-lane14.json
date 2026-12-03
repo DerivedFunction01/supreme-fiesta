@@ -1,0 +1,51 @@
+{
+ "accession": "0001047469-10-001324",
+ "cik": 1063761,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 3 (Derivative Financial Instruments): 'As of December 31, 2009, we had the following outstanding interest rate derivatives' \u2014 Interest Rate Swaps 4 instruments, $694.2 million notional; Interest Rate Caps 3 instruments, $388.4 million notional. Note 8: caps mature July 2010 and June 2014 (after the anchor, no termination stated); swaps carry a net liability of $12.7 million at December 31, 2009 ($13.0M in other liabilities, $0.3M asset). MD&A Summary of Financing corroborates: $694.2M notional fixed-rate swaps at Dec 31, 2009 converting variable-rate debt to fixed. AOCI carries accumulated derivative losses on live designated cash flow hedges (2009 unrealized gain on interest rate hedge agreements $1,509K in the comprehensive income statement). No dedesignation event is stated anywhere; AOCI reclassification of live-hedge amounts is not one (R-B6).",
+   "location": "Note 3 (Derivative Financial Instruments) and Note 8 (Indebtedness and Derivative Financial Instruments), Notes to Consolidated Financial Statements (Exhibit 13.1 bound into the primary); MD&A 'Summary of Financing' (Exhibit 13.1)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "Four interest rate swap agreements outstanding at December 31, 2009, $694.2 million aggregate notional, weighted average fixed pay rate 2.79% / variable receive 0.60%, designated cash flow hedges converting variable-rate debt to fixed; net liability carrying value $12.7 million at the anchor.",
+    "ir.cap": "Three interest rate cap agreements outstanding at December 31, 2009, $388.4 million notional, maturing July 2010 and June 2014; no net value at the anchor and hedge accounting generally not applied to them."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 3 (Derivative Financial Instruments): 'We entered into USD-Yen forwards during 2009 for approximately \u00a53 billion that we expect to receive through April 2011 at an average exchange rate of 97.1 USD:Yen, of which approximately \u00a51.6 billion remains as of December 31, 2009. The December 31, 2009 liability balance related to these forwards was $0.7 million' \u2014 forwards outstanding at the anchor hedging Yen-denominated receivables, fair-value changes in earnings. No cross-currency swap is named anywhere (cross-currency stems zero), so R-B1 double-grounding is not engaged and no ccirs payload is carried.",
+   "location": "Note 3 (Derivative Financial Instruments), Notes to Consolidated Financial Statements (Exhibit 13.1 bound into the primary)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "USD-Yen currency forward agreements entered in 2009 over approximately \u00a53 billion of expected Yen receipts through April 2011; approximately \u00a51.6 billion remaining at December 31, 2009 with a $0.7 million liability balance at the anchor, undesignated (changes in fair value reflected in earnings)."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity contract, futures position, or NPNS election anywhere in the document set (commodit-, NPNS and normal-purchase stems zero hits). The registrant is a retail real estate REIT; the only derivative population stated is interest rate swaps/caps (Note 3/Note 8) and USD-Yen forwards (Note 3). Energy sale/purchase activity is property operating services revenue, not commodity derivative positions.",
+   "location": "Whole document set (primary incl. bound-in Exhibit 13.1) \u2014 looked, no evidence",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Note 3 (Derivative Financial Instruments): 'We have no credit-risk-related hedging or derivative activities.' Stem sweep corroborates: credit-default / CDS / credit-derivative stems zero hits. The Operating Partnership's $47.2 million of loan guarantees supporting joint venture mortgage debt (Note 11) are own-obligation support of JV financings, not credit-contingent payout instruments (R-B15 not engaged); tenant credit risk and allowance for credit losses are lending/lease credit exposure, not derivative positions.",
+   "location": "Note 3 (Derivative Financial Instruments), Notes to Consolidated Financial Statements (Exhibit 13.1 bound into the primary) \u2014 express statement of non-use",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, own-share forward, purchased option, or held warrant anywhere. The only warrant text is Item 1 financing-policy permission language ('we may issue our debt securities which may be ... accompanied by warrants') \u2014 no warrants issued or outstanding (R-B8). Issuer instruments are recorded under eq.issuer: the Series I 6% Convertible Perpetual Preferred Stock outstanding at the anchor (conversion feature in an own-issued instrument, R-B2 carve-out; its temporary-equity classification rests on a change-of-control cash put, and it is not liability-classified as a derivative). Employee/director stock options under the 1998 Stock Incentive Plan are compensation apparatus; the expired $1.0 billion repurchase programme made no 2009 purchases and states no forward/ASR form.",
+   "location": "Note 10 (Equity \u2014 Temporary Equity) and Note 3, Notes to Consolidated Financial Statements (Exhibit 13.1 bound into the primary); Item 1 (Financing Policies)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Series I 6% Convertible Perpetual Preferred Stock outstanding at December 31, 2009 (carrying amount $404,558K, equal to liquidation value, classified in temporary equity for its change-of-control cash put); convertible into common stock at 0.847495 shares per share through March 31, 2010 after the conversion trigger price of $74.18 was met at the anchor \u2014 an embedded conversion feature in an own-issued instrument under the R-B2 carve-out, not an eq position. Related Series I preferred units of the Operating Partnership stand in temporary equity on the same terms."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "expansion tranche t7 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t7-pins-20261203T084442Z), primary verified against the packet face (accession 0001047469-10-001324, sha256 24ea7e12); cover/designation check first: Form 10-K cover designates Simon Property Group, Inc., 'For the fiscal year ended December 31, 2009' \u2014 designation matches the key year; read whole from the staged packet. Items 6/7/7A/8 incorporate Exhibit 13.1 (2009 Annual Report to Stockholders) by reference and that exhibit's content \u2014 MD&A and the audited consolidated financial statements with Notes 1-15 \u2014 stands bound into the staged primary and was read there in full; no carrier is missing, so no UNRESOLVED cap applies.",
+ "supersede": true
+}
