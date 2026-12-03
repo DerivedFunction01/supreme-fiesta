@@ -1,0 +1,63 @@
+[
+ {
+  "accession": "0000950132-94-000053",
+  "cik": "79879",
+  "fiscal_year": "1993",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet 79879_1993 (expansion draw tranche t18 supply, expansion-t18); primary 10-K 0000950132-94-000053.txt read whole locally from the staged packet (all six documents: 10-K body and schedules, EX-11, EX-13 1993 Annual Report to Shareholders read in place inside the staged submission as the Item 5/6/7/8 carrier, EX-21, EX-23, EX-24); guard-clean packet; pre-FAS 133 era filing judged on era-native disclosures; post-read stem sweep eyeballed (swap/notional/collar/floor/cross-currency/\"credit default\"/bifurcat-/embedded/NPNS/dedesignat-/warrant/convertib-/hedg-/futures all zero hits).",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any form anywhere in the submission (swap/notional/collar/floor stems zero hits). Debt is plain borrowings only: 9.3% notes due 1999 ($122.6M), 9% non-callable debentures due 2021 ($148.0M), ESOP fixed-rate notes at weighted average 8.5% ($151.0M) and variable-rate notes at 2.71% at Dec 31, 1993 ($123.0M), non-U.S. subsidiary borrowings at stated fixed/variable rates, commercial paper and bank notes (Note 5; Schedule IX). Note 16 (Financial Instruments) enumerates the entire financial-instrument portfolio -- cash and marketable securities, company-owned life insurance, deferred compensation liabilities and short- and long-term debt instruments -- with no swap, cap, floor or other rate derivative. Revolving credit agreements ($565M committed) are borrowing facilities, $12M used at the anchor.",
+    "location": "EX-13 Notes 5 and 16; Schedule IX",
+    "features": {
+     "read.coverage": "whole",
+     "ir.debt_terms": "Fixed and floating coupons on issued debt (incl. ESOP variable-rate notes at 2.71%) are terms of the registrant's own borrowings, not freestanding rate positions."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No FX contract, forward, option or hedge instrument anywhere (hedg- stem zero hits; currency hits are SFAS 52 translation only). Non-U.S. operations use local functional currencies; translation adjustments are deferred in equity (CTA $(60.0)M at Dec 31, 1993, Note 1/Note 6). MD&A attributes the 1993 long-term debt decrease to repayment of $112M European and $58M Canadian obligations with cash from operations -- plain foreign-currency-denominated debt repaid, not contracts on currency. No CCIRS question arises: no cross-currency instrument exists.",
+    "location": "EX-13 Note 1 (foreign currency translation), Note 5, MD&A Financial Resources",
+    "features": {
+     "read.coverage": "whole",
+     "fx.historical_only": "MD&A (1992 vs 1991): $78M of New Zealand dollar debt matured in December 1992 and was refinanced with commercial paper -- a prior-year plain-debt maturity, not a derivative position and not a 1993 exit.",
+     "fx.exposure": "Unhedged translation exposure of consolidated non-U.S. subsidiaries; exposure is not a position."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures or forward book anywhere (futures stem zero hits; forward hits are word senses only). Raw materials (sand, soda ash, energy, ethylene, titanium dioxide, epoxy resins, polyvinyl butyral) are purchased from outside sources under supply arrangements for planned operating requirements -- physical procurement. No NPNS/normal-purchase election is stated and no derivative forward book exists for one to attach to.",
+    "location": "10-K Item 1 (Raw Materials); whole-submission stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "cp.npns": "No NPNS election stated; no forward book exists, so the stated-election question does not arise."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout contract anywhere (\"credit default\" stem zero hits); R-B15 not engaged. The only guarantee in the filing is PPG's guarantee of / direct borrowing for ESOP loans (Note 10) -- stand-ready credit support of the registrant's own employee plan, with the ESOP borrowings recorded as the registrant's own debt; not an entered credit position. Note 12 commitments and contingencies are litigation and environmental remediation reserves ($90M), which are not credit underlyings.",
+    "location": "EX-13 Notes 10 and 12",
+    "features": {
+     "read.coverage": "whole",
+     "cr.considered": "PPG guarantee of ESOP borrowings ($182M loans payable by the ESOP at Dec 31, 1993) priced as own-plan credit support, not a cr position; allowance for doubtful accounts ($25.6M) is a reserve on the registrant's own receivables."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No warrants issued or held, no convertibles, no bifurcated features (warrant/convertib-/bifurcat- stems zero hits). Equity-linked content is issuer-side only: employee stock options under the stock option plan (2,522,346 outstanding at Dec 31, 1993, Note 11), the ESOP, the Shareholders' Rights Plan (preferred share purchase rights attached to common shares), and 10M shares of preferred stock authorized but unissued. The balance-sheet 'Investments' line ($264.5M) holds plain investments; the 1993 gain was on the sale of an interest in an insurance company (Note 13) -- a plain equity interest sold, not a held warrant or option. PPG shares held by the pension trusts are plan assets, not registrant positions.",
+    "location": "EX-13 Notes 6, 10, 11, 13; 10-K cover (Preferred Share Purchase Rights)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "Issued own-share instruments only: employee stock options (2,522,346 outstanding at the anchor), ESOP shares, Shareholders' Rights Plan preferred share purchase rights; preferred stock authorized, none issued. All non-usage under the issuer carve-out; no liability-classified freestanding own-share instrument."
+    }
+   }
+  }
+ }
+]

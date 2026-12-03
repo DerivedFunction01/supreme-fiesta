@@ -1,0 +1,47 @@
+{
+ "accession": "0000950130-97-001348",
+ "cik": 87347,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Long-Term Debt note states expressly: 'At December 31, 1996, there were no interest rate swap arrangements outstanding' and 'Interest rate swap arrangements had no impact in 1996' (the only effect stated is an immaterial one on 1995 interest expense, prior year) \u2014 no FY1996 use attested and none held at the anchor, so INACTIVE not EXITED_YE (R-B5). The standing practice sentence ('At times, interest rate swap arrangements are entered into to adjust non-US dollar denominated debt and interest rates into US dollars') is practice language under R-B8; the swaps' described cross-currency function gives R-B1 nothing to attach to \u2014 no swap is outstanding or in-year, so no ccirs double-grounding arises. Long-term debt itself is plain variable-rate borrowing (rates up to 7%, reset semi-annually), a term of the firm's own debt, not a position.",
+   "location": "Notes to Consolidated Financial Statements \u2014 Long-Term Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Translation note: 'Currency exchange contracts are entered into as a hedge against the effect of future settlement of assets and liabilities denominated in other than the functional currency of the individual businesses... At December 31, 1996, contracts were outstanding to purchase the US dollar equivalent of $103 million in various foreign currencies and to sell the equivalent of $62 million at forward rates on the dates the contracts were entered. These contracts mature on various dates in 1997.' Forward contracts outstanding at the anchor ground ACTIVE_YE under R-D1. MD&A Currency Risks corroborates the hedging policy and states there are no material unhedged non-functional-currency assets, liabilities or commitments.",
+   "location": "Notes to Consolidated Financial Statements \u2014 Translation of Non-US Currencies",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "Currency exchange (forward) contracts outstanding at December 31, 1996: purchase the US dollar equivalent of $103 million in various foreign currencies and sell the equivalent of $62 million at forward rates, maturing on various dates in 1997; entered as hedges of future settlement of non-functional-currency assets and liabilities, gains/losses recognized as rates fluctuate offsetting the underlying currency gains/losses."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and the stem sweep (futures/commodity stems zero hits): no commodity contract, no futures stance as a party (R-B11), no NPNS election (R-B9 not engaged). The registrant is an oilfield and measurement services provider; oil and gas prices enter only as market conditions affecting customers' activity, never as a contract the firm holds.",
+   "location": "Whole filing \u2014 Notes and MD&A (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere in the document set (R-B15 not engaged; credit-default stems zero hits). The credit surface is exposure borne, not a position: the doubtful-accounts allowance ($58,981K at the anchor) and the Long-Term Debt note's statement that exposure on nonperformance by swap counterparties 'is not significant' \u2014 counterparty exposure on the firm's own (inactive) arrangements, not written credit protection.",
+   "location": "Whole filing \u2014 Consolidated Balance Sheet and Long-Term Debt note (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held warrant, equity swap/forward, purchased option, or freestanding liability-classified own-share instrument anywhere in the document set. The issuer complex is carried on the eq.issuer payload: the warrant issued in the January 1993 acquisition of the remaining 50% of the Dowell Schlumberger group \u2014 to purchase 7,500,000 Schlumberger shares at $59.95, valued at $100 million, expiring in 7.5 years (c. 2000), fully vested and nontransferable, outstanding at the anchor \u2014 an issued financing instrument under R-B2. Employee stock option plans (12,198,398 options outstanding at the anchor) and the Discounted Stock Purchase Plan are compensation apparatus; 1995/1994 treasury purchases are executed programme purchases, not entered own-share forwards (R-B10 programme limb).",
+   "location": "Notes to Consolidated Financial Statements \u2014 Capital Stock; Stock Compensation Plans",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrant issued January 1993 as part of the purchase price for the remaining 50% interest in the Dowell Schlumberger group of companies: to purchase 7,500,000 shares of Schlumberger Limited Common Stock at an exercise price of $59.95 per share, valued at $100 million, expiring in 7.5 years, fully vested and nontransferable; outstanding at December 31, 1996. Issuer-side financing instrument under R-B2, not an eq position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t18 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t18-redrive-20261203T140418Z), primary verified against the packet face (accession 0000950130-97-001348, sha256 a76a438f); cover/designation check first: Form 10-K405 cover designates Schlumberger N.V. (Schlumberger Limited), 'For fiscal year ended DECEMBER 31, 1996' (conformed period of report 19961231) \u2014 designation matches the key year; anchor December 31, 1996; financial statements and notes stand in-body in the primary (Item 8) \u2014 no exhibit delegation, no shell; read whole from the staged packet under the pre-2001 form (Part III Items 10-14 and the signature block excluded per protocol; the bound exhibits \u2014 Supplementary Benefit Plan, subsidiaries list, consent, powers of attorney, Form S-8 undertakings \u2014 are compensation/governance boilerplate covered by the stem sweep)",
+ "supersede": true
+}
