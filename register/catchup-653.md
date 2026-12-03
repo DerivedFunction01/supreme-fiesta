@@ -23,3 +23,22 @@ as a disagreement specimen, never enter silently. The
 coordinator's stop order to the predecessor seat stands
 as that seat's enforcement; no duplicate deposit has
 landed.
+
+CORRECTION (same night, on lane 12 successor's
+provenance account, verified against the commit
+record): the readers of 22:39 EST were the successor
+seat's own, spawned after its claim and the
+predecessor's archive — the wave-78 commits cbdcc6e4
+(22:42:58 EST), 4c0135c4 (22:45:21) and 1722ce62
+(22:48:52) are its readers' returns, single deposits,
+one per key, and they are the standing deposits entered
+at catch-up 652, not a predecessor line and not
+duplicates of anything. The predecessor-line commits
+are b9c41d52 and dc10508b, adopted under the guard as
+recorded. The duplicate-read frame in this catch-up's
+first form and in this seat's stop message to lane 12
+is retracted; the entries themselves were correct and
+stand unchanged. The three 22:50 readers (1056239_2003,
+1060386_2006, 1060755_2002) are likewise the successor's
+commissioned completion reads, entered at catch-ups
+653–654 as the deposits they are.
