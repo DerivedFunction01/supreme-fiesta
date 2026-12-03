@@ -1,0 +1,44 @@
+{
+ "accession": "0001255294-09-000824",
+ "cik": 1449792,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap, notional and cross-currency stems return zero hits over the entire body, and the balance sheet carries no borrowings at all \u2014 total liabilities at the September 30, 2009 anchor are accrued expenses of $50,624 (F-2), and interest paid is $0 in both periods (F-5). A development-stage shell whose only asset is cash of $14,519; no rate position in-year or at the anchor, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 8, financial statements F-2 (Balance Sheets) and F-5 (Statements of Cash Flows) \u2014 whole read; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, exposure, or cross-currency swap anywhere in the whole read: the currency stem returns zero hits over the entire body. The registrant is a Nevada development-stage company developing a domestic consumer web service, with no foreign operations, no foreign-currency balances and no FX programme language; no CCIRS, so R-B1 is not engaged.",
+   "location": "Whole read \u2014 Items 1-15 and Notes 1-6; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: the commodity, futures-contract and NPNS stems return zero hits over the filing body proper. The single 'future' hit of substance is the 'Commodities Futures Trading Commission' name inside the Item 10 legal-proceedings boilerplate \u2014 the CFTC frame, not the filer as a party to any instrument (R-B11); the registrant's business is a consumer budgeting website with no commodity surface.",
+   "location": "Whole read \u2014 Part III, Item 10 (CFTC boilerplate) is the only futures-adjacent hit; sweep stems otherwise zero",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged): the credit-default stem returns zero hits, the statements carry no credit protection bought or sold, and Note 5 (Commitments) records no guarantees or credit support \u2014 the registrant neither owns nor leases property and its only liabilities are accrued professional-fee expenses.",
+   "location": "Whole read \u2014 Item 8, Note 5 (Commitments) and F-2; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read, and no issuer derivative complex: the warrant stem returns zero hits over the entire body; Item 5 states 'We do not have any equity compensation or incentive plans' and Item 11 states 'We have not adopted any stock option or incentive plans'; the Outstanding Equity Awards table is all zeros. The only equity events are cash issuances of common stock (6,000,000 founder shares at inception; 2,400,000 shares in a FY2009 private placement for $12,000 \u2014 Note 4), which are financing, not positions. eq.issuer is found-absent.",
+   "location": "Part II, Item 5; Part III, Item 11; Item 8, Note 4 (Common Stock) \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, convertible instruments, option or incentive plans issued or outstanding anywhere in the document set; the only equity issuances are common shares sold for cash (6,000,000 founder shares at inception, September 2008; 2,400,000 shares in a FY2009 private placement for $12,000), recorded in Note 4 and the Statement of Stockholders' Equity (F-4)"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001255294-09-000824, sha256 09041092); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE on the body \u2014 the staged primary carries the complete filing unit (Part I Items 1-4, Part II Items 5-9B including MD&A at Item 7 and the Item 8 pointer, Part III Items 10-14, Part IV Item 15, signatures, and the audited financial statements annexed at F-1 to F-7 with Notes 1-6), so coverage is whole and no carrier is missing; cover/designation check first: Form 10-K cover designates Sierra Concepts, Inc., 'For the fiscal year ended September 30, 2009' (Commission file number 333-155375) \u2014 designation matches the key year; anchor September 30, 2009; read whole from the staged packet",
+ "supersede": true
+}
