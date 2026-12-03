@@ -196,11 +196,19 @@ firing is stratified by:
   per-(accession, class) grain matches the clique scoring's
   grain); definitional share is reported alongside as a
   covariate, so a threshold variant prices from the same run.
-  The flags cover the fixture-held gold population, so the
-  (b)-stratified prices are sub-population prices and are
-  named as such wherever they report; the (a) stratum and the
-  pooled prices run over the full gold. One detector, one
-  run, both consumers.
+  **Population, named at this seat (2026-12-02): all
+  fixture-held bodies (914 accessions)** — a separate detector
+  run over the stores at lane 03's seat under commission, same
+  emit shape — chosen over the gold-specimen emit riding lane
+  13's pricing run, because that emit is a drawn subset and
+  the stratum needs flags for every gold accession the
+  scoring touches that has a held body; the fixture-held
+  population is the maximal, draw-independent joinable set.
+  The (b)-stratified prices are therefore computed on the
+  gold ∩ fixture-held population and are named as
+  sub-population prices wherever they report; the (a) stratum
+  and the pooled prices run over the full gold. One detector,
+  one run, both consumers.
 
 Prices report per class × sub-clique size × (a) × (b). The
 owner's expectation, stated as the hypothesis the scoring
