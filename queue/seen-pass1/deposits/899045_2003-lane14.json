@@ -1,0 +1,44 @@
+{
+ "accession": "0000950134-04-003215",
+ "cik": 899045,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative anywhere in the document set: swap, notional, collar and floor stems return zero hits on the whole read plus sweep, and hedg- hits are only the SFAS 149 pronouncement titles. Item 7A discloses exposure only - approximately $1,015.0 million of variable-rate bank debt outstanding at December 31, 2003 with a 200-basis-point sensitivity illustration - and states mitigation by issuing fixed-rate debt and by the facility's capability to fix rates at LIBOR plus margin for periods of up to twelve months, a borrower rate election inside the loan agreement, not a derivative contract. No hedge designation, no AOCI derivative component (other comprehensive income is never mentioned), and no in-year derivative use stated either, so the row is INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Note 8 - Long-term Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, forward, option or cross-currency swap anywhere in the document set: the currenc- stem returns zero hits on the whole read plus sweep. The only foreign surface is foreign income-tax lines in Notes 10 and 6 and the Ontario, Canada logo-sign operation; no FX exposure, programme or position is stated, and no CCIRS exists, so R-B1 is not engaged.",
+   "location": "whole document set (read + stem sweep); Notes 10 and 6 - Income Taxes",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "commodit- stem zero hits across the whole document set; no commodity contract, no futures stance as a party (R-B11), and no NPNS election stated (R-B9 not engaged). The registrant is an outdoor advertising company with no commodity book.",
+   "location": "whole document set (read + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the document set (R-B15 not engaged; credit-default stem zero hits). The guarantee surface is intra-group support of the group's own debt - subsidiaries guarantee Lamar Media Corp.'s obligations under its publicly issued notes (Note 15) - plus the FIN 45 pronouncement summary; standby letters of credit of $5.6 million in the commitments table are ordinary commercial commitments, and the allowance for doubtful accounts is trade-credit context only.",
+   "location": "Note 15 - Summarized Financial Information of Subsidiaries; MD&A contractual obligations table; Note 18 / MD&A new-pronouncements (FIN 45)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered: no equity swap, own-share forward or ASR (R-B10), purchased option, or held warrant anywhere in the document set (warrant stem zero hits). The own-share surface is issuer-side only - the conversion features of the Company's own convertible notes, recorded in the eq.issuer payload - and compensation apparatus (1996 Equity Incentive Plan options and the 2000 Employee Stock Purchase Plan, Note 13). Note 18 states expressly: 'The Company currently does not have any financial instruments that are within the scope of SFAS No. 150,' so no liability-classified freestanding own-share instrument grounds the row under R-B2 v3.",
+   "location": "Note 8 - Long-term Debt; Note 13 - Benefit Plans; Note 18 - New Accounting Pronouncements (SFAS 150)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Conversion features of the Company's own issued convertible notes: (i) 2 7/8% Convertible Notes due 2010, $287,500 thousand issued June 16, 2003 and outstanding at December 31, 2003 (Note 8) - an embedded conversion feature in the firm's own issued debt, recorded under eq.issuer per R-B2 / R-B7 carve-out, not an eq position and not bifurcated; (ii) 5 1/4% Convertible Notes due 2006, $287,500 thousand, convertible into Class A common stock at 21.6216 shares per $1,000 principal, redeemed in full on July 16, 2003 - the in-year redemption of an issuer instrument is carried on this payload's face, not as an EXITED state."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2003,
+ "reader": "lane14",
+ "source": "expansion tranche t4 (lane 13 commission; lane 02 capture derivative-capture-expansion-t4-20261203T065240Z), primary verified against the packet face (accession 0000950134-04-003215, sha256 5e3ac058); cover/designation check first: combined Form 10-K cover designates 'For the fiscal year ended December 31, 2003' for Lamar Advertising Company (Commission File Number 0-30242) and Lamar Media Corp. (1-12407) - designation matches the key year; CIK 899045 is Lamar Advertising Company, the consolidating parent: under R-B13 the parent's consolidated statements carry the combined complex's positions on the parent's own row, and the statements stand inside the primary at Item 8 (both the Lamar Advertising and Lamar Media statement sets were read in place), so no exhibit is absent; read whole from the staged packet",
+ "supersede": true
+}
