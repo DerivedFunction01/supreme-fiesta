@@ -1,0 +1,58 @@
+[
+ {
+  "accession": "0000927016-98-001288",
+  "cik": "916529",
+  "fiscal_year": "1997",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "expansion tranche t2 first read on the staged primary (store/captures/expansion-t1/caps/916529_1997/), claimed for lane 07 by lane 13 successor 2; Electric Fuel Corporation Form 10-K for the fiscal year ended December 31, 1997, read entire (Part III Items 10-14 and signature block excluded as known-empty) plus post-read stem sweep",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep (swap-, cap, floor, collar, notional all 0 hits): no interest rate contract of any form. The Company has no long-term debt outstanding at December 31, 1997 (Item 6 balance sheet data; balance sheet); the only borrowing is EFL's FIBI line of credit at FIBI prime + 2%, used as credit support (letters of credit and bank guarantees of approximately $410,000 issued at the anchor, Item 7 Liquidity). Every interest-rate hit is a loan term or an assumption, not a position: the stockholder promissory notes' 7%/CPI-linked and 6.2% rates (Item 13; Note 5a(3)-(4)), the SFAS 123 risk-free rate assumption of 6% to 8% (Note 5b(5)), and option-plan boilerplate. No CCIRS anywhere, so no R-B1 question.",
+    "location": "Item 7, Liquidity and Capital Resources (FIBI Credit Facility); Item 6 balance sheet data; Consolidated Balance Sheets; Note 8e (fair value of financial instruments lists cash, marketable debt securities, receivables and payables only)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: the filing carries a stated derivatives practice but no position at the anchor and no in-year use. Note 1L (Derivatives) states the Company 'periodically enters into foreign currency forward contracts' to hedge foreign currency exposure on firm commitments, with gains and losses deferred into the hedged transaction - present-tense practice language with no contract, notional, counterparty or anchor-dated amount stated anywhere in the document set (R-B8 stated-practice form; R-D4). MD&A states the anchor position expressly: 'At the present time, the Company is not engaged in any hedging activities' (Item 7, Liquidity) and 'while in the past, the Company has engaged in currency hedging in an effort to decrease the impact of short-term currency fluctuations, the Company is not currently engaging in currency hedging' (Item 7, Impact of Inflation and Currency Fluctuations). The past use is undated and no 1997 transaction is stated, so EXITED_YE's in-year-use requirement is not met (R-B5): INACTIVE. The FIBI Credit Facility's capacity - it 'enables EFL to enter into up to US $4.0 million in currency hedging forward contracts with a 5% collateral requirement' - is the permissive form, a bank-line power, not a position (R-B8). Note 7's non-dollar monetary balances are balance holdings, not contracts, and Note 9d's exchange differences ($128,871 loss in 1997) are transaction gains/losses on those balances. No cross-currency swap is named, so no R-B1 double-grounding arises.",
+    "location": "Note 1L (Derivatives); Item 7, Liquidity and Capital Resources (FIBI Credit Facility; 'not engaged in any hedging activities'); Item 7, Impact of Inflation and Currency Fluctuations ('not currently engaging in currency hedging'); Note 7 (monetary balances in non-dollar currencies)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep (commodit- 0 hits, futures 0, no NPNS/normal-purchase text): no commodity contract of any form. Zinc, potassium hydroxide and the other battery inputs are physical raw materials bought and consumed in manufacturing (Item 1, Manufacturing; Regulatory and Environmental Matters); price and supply content is business exposure prose with no contract and no party stance as a futures or forward holder (R-B11, R-B12).",
+    "location": "Item 1, Business (Manufacturing; Regulatory and Environmental Matters); whole-document sweep",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep ('credit default' 0 hits; no credit-contingent payout instrument of any form): the only credit content is Note 1M's concentration-of-credit-risk passage - most cash, cash equivalents and marketable debt securities are deposited with Israeli and U.S. banks and U.S. brokers, and trade-receivable exposure is limited by the institutional customer base - counterparty/receivable exposure disclosure, not an entered credit derivative (R-B15 not engaged). The letters of credit and bank guarantees of approximately $410,000 issued under the FIBI facility (Item 7) are credit support for EFL's own obligations, and the $58,000 lessor letter of credit (Note 4c) is the same form. Note 8e's fair-value note lists the Company's financial instruments as cash, marketable debt securities, receivables and payables only.",
+    "location": "Note 1M (Concentration of Credit Risks); Item 7, Liquidity and Capital Resources; Note 4c; Note 8e",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep (warrant 5 hits, convertib- 1 hit, all false friends): no equity swap, forward, purchased option or held warrant, and no convertible instrument issued or outstanding. The warrant hits are SFAS 128 boilerplate (Note 1N(1)) and Note 9e(2)-(3), where shares purchased with non-recourse stockholder notes are 'assumed - for per share computation - to be warrants' - an EPS convention, anti-dilutive, not an issued instrument; the EX-10.37 heading 'Outstanding Warrants and Options' covers only the extension of a departing executive's 90,000 compensation options. Preferred stock is authorized (1,000,000 shares) with no shares outstanding and no conversion feature outstanding. All option content is compensation: the 1991/1993 employee plans and 1995 non-employee director plan (1,616,363 options outstanding at December 31, 1997 at a $5.38 weighted average exercise price, APB 25 accounting with SFAS 123 pro-forma disclosure, Note 5b), recorded under eq.issuer. The 1993 Plan's Section 7(g) company call option over purchase-grant shares is a repurchase mechanic inside the compensation plan, not an entered freestanding position. Treasury stock purchases (72,300 shares in 1996, retired in 1997) are spot purchases, not own-share forwards (R-B10).",
+    "location": "Note 5b (Common Stock Option Plans); Note 9e (Loss Per Share); Note 1N(1); EX-10.8 (1993 Stock Option and Restricted Stock Purchase Plan, Section 7(g)); EX-10.37 Section 4.1",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "No warrants or conversion features issued and outstanding: preferred stock authorized 1,000,000 shares, none outstanding (Consolidated Balance Sheets; Note 5). Compensation stock options under the 1991 and 1993 Employee Plans and the 1995 Non-Employee Director Plan - 1,616,363 options outstanding at December 31, 1997 (weighted average exercise price $5.38, 784,800 exercisable), APB 25 accounting - are compensation only, including the 5-year options over 20,000 shares granted to a consultant in the 1996 treasury-stock transaction (Note 5a(3)) and the extension to February 28, 2000 of a departing executive's 90,000 options (EX-10.37). The 1993 Plan's Section 7(g) call option, executed by an employee on purchasing stock under a purchase grant in favour of the Company, is a plan repurchase mechanic. None is liability-classified and none grounds the row (R-B2, R-D6)."
+    }
+   }
+  }
+ }
+]
