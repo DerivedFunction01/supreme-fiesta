@@ -1,0 +1,48 @@
+{
+ "accession": "0001410578-23-000330",
+ "cik": 1903382,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 12 (Derivative Financial Instruments): as of December 31, 2022 the Company had interest rate caps and swaps which effectively limit its exposure to interest rate risk by providing a ceiling on the underlying floating interest rate for $74.6 million of its floating rate debt. Balance-sheet table at December 31, 2022 (2021: nil for both): interest rate caps fair value $4,702K and interest rate swaps fair value $647K, both carried in accounts receivable, prepaids and other assets; 2022 income recognised in interest expense: caps $2,437K gain, swaps $647K gain (total $3,084K, agreeing to the cash-flow statement line 'Fair value adjustment of interest rate caps and swaps $(3,084)'); caps were purchased in-year for $2,265K (financing activities, 'Purchase of interest rate caps'). Note 10 footnote (6): the Wayford at Concord loan's SOFR rate is subject to a 2.50% rate cap through April 2025, with a referral to Note 12 - one of the cap positions. The Company states it 'has not designated any of the interest rate derivatives as hedges' - the book is undesignated, no AOCI component (sweep: aoci 0, dedesignat- 0), so no dedesignation event exists and the flag is false. Charter/Item 1 menu language naming floors, futures, forwards and options is permission-only for those unexercised forms (R-B5/R-B8); the held book is caps and swaps only.",
+   "location": "Note 12 - Derivative Financial Instruments (F-32 to F-33); Note 11 - Fair Value of Financial Instruments; Note 10 footnote (6); combined consolidated statements of cash flows (F-6)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.rate_caps": "Purchased interest rate caps held at December 31, 2022, fair value $4,702K in accounts receivable, prepaids and other assets; $2,265K premium paid in 2022 financing activities; includes the 2.50% SOFR cap through April 2025 over the Wayford at Concord loan (Note 10 footnote 6); undesignated, 2022 gain $2,437K in interest expense.",
+    "ir.rate_swaps": "Interest rate swaps held at December 31, 2022, fair value $647K in accounts receivable, prepaids and other assets; receive-variable / pay-fixed over the life of the agreements without exchange of notional; undesignated, 2022 gain $647K in interest expense; caps and swaps together ceiling the floating rate on $74.6M of floating rate debt."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'We are not subject to foreign exchange rates or commodity price risk.' The only foreign-currency derivative vocabulary in the filing is the REIT hedging-transaction risk factor's permission sentence ('we may enter into ... interest rate and/or foreign currency swaps, caps, and floors ... From time to time') - practice/permission language with no in-year position, INACTIVE under R-B8. Note 12's derivative book is interest-rate only; sweep: cross-currency 0 hits, ccirs 0 hits, no CCIRS named or framed, so R-B1 is not engaged.",
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Part I Item 1A risk factors (REIT hedging transactions); Note 12",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'We are not subject to foreign exchange rates or commodity price risk.' No commodity contract, futures or forward position appears anywhere in the filing; the futures/forward vocabulary in Part I is the charter investment-policy menu (permission language, R-B5/R-B8) and forward-looking-statements prose; Note 12's derivative book is interest-rate only.",
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Part I Item 1 (charter investment policy); Note 12",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit protection position or credit-contingent payout anywhere in the filing (sweep: 'credit default' 0 hits, 'credit deriv' 0 hits). Note 12's credit-risk-related contingent features passage was considered and excluded: it is an acceleration provision on the Company's own interest rate derivative obligations, triggered by the Company's own default on its own indebtedness - not a credit-contingent payout on a reference credit, so R-B15 is not engaged and the instruments carrying the feature class ir. The remaining credit surface is the CECL allowance on the Company's own loan and preferred-equity investments (Note 7: provision balance $59K at December 31, 2021 to $0 at December 31, 2022 on the Hartley sale) and tenant/loan credit-risk prose - none of it derivative evidence.",
+   "location": "Note 12 - Derivative Financial Instruments (credit-risk-related contingent features); Note 7 - loans and preferred equity investments (CECL)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position: no warrants (sweep warrant hits are representations-and-warranties prose and charter authorisation language), no convertible instruments outstanding, no rights plan, no own-share forwards or ASRs, no liability-classified freestanding own-share instrument (R-B2 not engaged). The BHM Incentive Plans authorise options and stock appreciation rights, but the only FY2022 grants were LTIP Units (Manager Grant 405,796 units; Director Grants of 5,339 units each; Retainer Grants of 764 units each - Note 14), which are Operating Partnership compensation units, not derivative positions. Series A Redeemable Preferred Stock was designated by Articles Supplementary with no shares issued or outstanding at December 31, 2022 (registered on Form S-11 filed January 25, 2023). The issuer complex is carried on the eq.issuer payload.",
+   "location": "Note 14 - Stockholders' Equity (F-35 to F-39); Item 5; Form 10-K cover",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex at the anchor, no derivative position: Class A common stock 3,835,013 shares and Class C common stock 8,489 shares outstanding (distributed October 6, 2022 in the spin-off from Bluerock Residential Growth REIT); Operating Partnership OP Units and LTIP/C-LTIP Units (limited partners other than the Company owned approximately 67.00% of the common units at December 31, 2022), OP Units exchangeable for Class A common stock one-for-one or redeemable for cash at the Company's election; BHM Incentive Plans (3,597,109 shares authorised) under which only LTIP Unit grants were made in FY2022; Series A Redeemable Preferred Stock designated by Articles Supplementary, no shares issued or outstanding at December 31, 2022."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2022,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0001410578-23-000330, sha256 f1849bf2); guard partial-part BLOCKED verdict evaluated on the body: FALSE - Part II stands entire in the staged body (Item 5; Item 7 MD&A; Item 7A; Item 8 incorporating the audited combined consolidated financial statements bound in-body at F-1 et seq., Notes 1-16 including Note 12 Derivative Financial Instruments), no Exhibit 13 delegation anywhere, so the body proves whole and is read whole; cover/designation check: Form 10-K cover designates Bluerock Homes Trust, Inc., 'For the fiscal year ended December 31, 2022' - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
