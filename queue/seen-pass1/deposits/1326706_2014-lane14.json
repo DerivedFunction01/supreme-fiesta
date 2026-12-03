@@ -1,0 +1,44 @@
+{
+ "accession": "0001144204-15-019323",
+ "cik": 1326706,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No rate contract anywhere in the whole read (swap / interest-rate-swap / notional / collar stems all zero hits). The firm's debt is fixed-rate own-issued convertible promissory notes (6% secured notes; 10% Series B-1/B-2 notes) priced on the eq row; the sole LIBOR hit is the Office of the Chief Scientist royalty linkage in Note 6 (grants repayable 'linked to the dollar including accrued interest at the LIBOR rate') - a royalty term of a government grant, not a rate position. Item 7A is 'Not applicable' and the statements of comprehensive loss carry no AOCI component at all. No in-year rate-contract use stated, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole filing read; Note 6 (OCS royalties); Item 7A",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Note 2(r): 'The Company and its subsidiary have no off-balance-sheet concentration of credit risk such as foreign exchange contracts, option contracts or other foreign hedging arrangements.' No FX contract, forward, or cross-currency form anywhere in the whole read (cross-currency stem zero hits) - no CCIRS, so R-B1 is not engaged. The NIS expense exposure (Israeli subsidiary) is unhedged; ASC 830 remeasurement gains/losses are translation mechanics, not contracts.",
+   "location": "Note 2(r) (Concentrations of credit risk); Note 2(b) (ASC 830 remeasurement)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance as a party (R-B11), or NPNS election (R-B9 not engaged) anywhere in the whole read - a medical-device registrant whose only input surface is component purchasing from suppliers; no commodity vocabulary beyond that.",
+   "location": "Whole filing read",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere in the whole read (credit-default stem zero hits; R-B15 not engaged). The credit surface is Note 2(r)'s concentration-of-credit-risk prose over cash at major banks and trade receivables, and Note 6's contingent OCS royalty obligation (payable only out of product sales) - exposure and own-obligation forms, not a credit position.",
+   "location": "Note 2(r); Note 6 (Commitments and Contingent Liabilities)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Note 8 and the balance sheet carry the freestanding warrants the firm issued to the convertible-note investors (warrants to purchase 563,910 shares of Common stock at $2.66, issued February 2013 through December 2014 with the secured convertible promissory notes) as a liability: Note 2(i) states the warrants include down-round protection and are accounted for as a liability under ASC 815-40, measured at fair value each reporting period until exercised or expired, with changes through earnings; the balance sheet carries 'Warrants to purchase Common stock' of $734K at December 31, 2014 as a long-term liability (Level 3 rollforward in Note 8: $253K at January 1 + $343K issued in 2014 + $138K change in fair value = $734K; Note 11 carries the $138K change in fair value of warrants in FY2014 financial expense). The warrants expire February 2018 through December 2019, so they stand outstanding at the anchor. Under R-B2 v2/v3 a freestanding own-share instrument the filing liability-classifies is a derivative position the issuer itself reports and grounds the eq row; size never decides (R-D7). No held equity contract, equity swap, purchased option, or own-share forward (share issuances, the 7-for-1 reverse split, and post-year-end conversions are capital actions; R-B10 not engaged).",
+   "location": "Note 8 (Fair Value Measurements - warrant Level 3 rollforward); Note 2(i) (Warrants); Consolidated Balance Sheets (Warrants to purchase Common stock $734)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.issuer": "Issuer complex recorded, none of it grounding the row beyond the liability-classified warrants: (1) the warrants to purchase 2,319,062 shares of Series B-2 Preferred stock issued November 2011 at a fixed $0.199 exercise price, expiring November 15, 2018, whose $571K issuance-date fair value 'was recorded as equity in accordance with ASC 470' (Note 7(a) / Note 10(d)) - equity-classified, so they stay issuer-side under R-B2 v2, the classification split running inside this one capital structure; (2) the convertible promissory note complex (Series B-1 and B-2 notes, ASC 480 liabilities at accreted value, and the $1,500K secured convertible notes) whose conversion features are embedded in the firm's own issued instruments - the ASC 470-20 beneficial conversion feature is measured and recognized in additional paid-in capital, not bifurcated as a derivative liability (Note 2(o)'s bifurcation sentence is policy text, R-D3; the balance sheet carries no embedded-derivative liability) - so the features stay issuer-side under the R-B7 carve-out; (3) Series A-1 (222,620 shares) and Series A-2 (171,612 shares) convertible preferred outstanding at the anchor, and the authorized Series C preferred (none outstanding at the anchor); (4) employee and consultant stock options under the 2004 and 2014 plans are compensation apparatus."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001144204-15-019323, sha256 77821265); cover/designation check first: Form 10-K cover designates NanoVibronix, Inc., 'For the fiscal year ended: December 31, 2014' (Commission file 001-36445) - designation matches the key year; anchor December 31, 2014; financial statements stand inside the primary at F-1-F-33 (Item 8) - no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
