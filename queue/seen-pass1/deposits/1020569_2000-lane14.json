@@ -1,0 +1,47 @@
+{
+ "accession": "0000912057-01-504806",
+ "cik": 1020569,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 2(e) and Note 4(a): on December 20, 2000 the Company entered into an interest rate swap contract \u2014 a variable-for-fixed swap of interest payments payable on the last two principal payments ($48,000 on November 30, 2005 and $51,500 on February 28, 2006) of the Company's Tranche B term loan; notional value $99,500, fixed rate 5.9%, variable rate based on periodic three-month LIBOR; the fair value of the swap as of December 31, 2000 was a liability of $214 \u2014 a position entered in-year and held at the year-end anchor, with no termination stated (Item 7A states the same December 2000 contract). The January 2001 second swap (Note 4(a); Note 17 subsequent event) is post-anchor and not counted; SFAS 133 was adopted prospectively beginning January 1, 2001, context only for this year. No dedesignation event stated.",
+   "location": "Note 2(e) Derivative Instruments and Hedging Activities; Note 4(a) Debt; Item 7A Quantitative and Qualitative Disclosure About Market Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap.pay_fixed": "single-currency interest rate swap, pay fixed 5.9% / receive variable three-month LIBOR, notional $99,500, entered December 20, 2000 over the Tranche B term loan principal payments due November 30, 2005 ($48,000) and February 28, 2006 ($51,500); fair value a liability of $214 at December 31, 2000"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: the only foreign-exchange derivative in the document set is historical \u2014 a foreign currency exchange agreement entered in December 1998 and exercised on December 30, 1998 to acquire British pounds sterling to finance the January 4, 1999 acquisition of Iron Mountain Europe Limited, cash-settled in January 1999 (Notes 2(e), 16); Note 2(e) states expressly: 'As of December 31, 2000, the Company did not have any such foreign exchange agreement.' No FX contract was entered or held during FY2000, so no EXITED_YE leg arises (R-B5: EXITED requires in-year use). Foreign currency translation adjustments in equity and FX gains/losses on the Canadian subsidiary's U.S.-dollar-denominated 8 1/8% notes and on intercompany balances (Notes 2(d), Item 7 MD&A) are exposure and remeasurement, not positions.",
+   "location": "Note 2(e) Derivative Instruments and Hedging Activities; Note 2(d) Foreign Currency Translation; Note 16 Noncash Transactions; Item 7A",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no commodity contract, commodity futures position, or physical-delivery contract anywhere in the document set (commod- stem: zero hits; no NPNS statement); the registrant is a records and information management services company with no commodity book.",
+   "location": "whole document (Items 1-9 and 14; Notes 1-17)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no credit derivative, credit default swap, or credit-contingent payout anywhere in the document set (credit-default / credit-derivative stems: zero hits); every 'credit' hit is the Amended Credit Agreement, credit facilities, or tax credits. The guarantees in Note 4(b) are subsidiary guarantees of the Company's own Parent and Subsidiary notes \u2014 own-debt financing support, not a payout contingent on a third party's credit event (R-B15 not engaged).",
+   "location": "whole document; Note 4(b) Debt \u2014 Publicly Issued Notes (guarantees)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no equity swap, equity forward, purchased equity option, or held warrant anywhere in the document set; employee stock options and the employee stock purchase plan are compensation arrangements, and options issued as acquisition consideration are issuer-side. The $6.5 million investment in the convertible preferred stock of a technology development company (Note 2(j)) is a held equity security recorded at cost \u2014 a holding, not an equity-derivative contract entered \u2014 and does not ground the eq row. The one issuer instrument in the set is recorded under eq.issuer.",
+   "location": "Note 7 Capital Stock and Stock Options; Note 2(j) Investment in Preferred Stock; Item 6 Selected Consolidated Financial Information",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Redeemable put warrant of the predecessor: Item 6's selected financial data records 'Accretion of Redeemable Put Warrant' of $280 for 1996 only, with no accretion in 1997-2000 and no such instrument carried on the December 31, 2000 balance sheet \u2014 an issued own-share instrument under R-B2, historical, none outstanding at the anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2000,
+ "reader": "lane14",
+ "source": "expansion tranche t3 (lane 13 commission; lane 02 capture derivative-capture-expansion-t3-20261203T064220Z), primary verified against the packet face (accession 0000912057-01-504806, sha256 44036e59); cover/designation check first: Form 10-K cover designates Iron Mountain Incorporated, 'FOR THE FISCAL YEAR ENDED DECEMBER 31, 2000' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
