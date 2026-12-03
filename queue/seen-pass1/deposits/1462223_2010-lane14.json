@@ -1,0 +1,44 @@
+{
+ "accession": "0001225279-10-000131",
+ "cik": 1462223,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole staged packet read entire plus the post-read stem sweep: no interest-rate contract of any form is stated anywhere in the filing - zero swap/hedg-/notional/cap/floor/collar hits across the whole body. The only borrowings are the $65,000 note payable at 5% per year (Note 4) and $9,150 of related-party advances with interest imputed at 8% (Note 4) - plain debt, neither classed as a derivative by the filer. Item 7A is answered 'Not applicable.' No hedge designation exists in the filing, so no dedesignation event (flag false).",
+   "location": "Item 7A Quantitative and Qualitative Disclosures About Market Risk; Note 4 Notes Payable; Balance Sheet (F-1); stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole staged packet read entire plus the post-read stem sweep: no foreign-exchange contract of any form is stated anywhere in the filing. The filer is an Oklahoma development-stage company with no foreign operations, no foreign-currency exposure and no revenue; no currency swap or cross-currency swap is named, so R-B1 is not engaged. Item 7A is answered 'Not applicable.' No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Item 1 Business; Item 7A; Notes to Financial Statements; stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole staged packet read entire plus the post-read stem sweep: no commodity contract of any form is stated anywhere in the filing. The filer is a development-stage manufacturer of a sand-cleaning prototype unit with no revenue and no operations; no futures stance is read with the filer as a party (R-B11) and no NPNS election is stated (R-B9 not engaged). Zero commodity-instrument hits across the whole body.",
+   "location": "Item 1 Business; Item 7 MD&A; Notes to Financial Statements; stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole staged packet read entire plus the post-read stem sweep: no credit derivative or credit-contingent payout is stated anywhere in the filing (R-B15 not engaged - zero 'credit default' hits across the whole body). The only credit surface is the bankruptcy history of the predecessor AMS Health Sciences, Inc. and ordinary accounts payable - neither is an instrument of this filer. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Item 1 Business (reorganization history); Balance Sheet (F-1); stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole staged packet read entire plus the post-read stem sweep: no entered equity contract is stated - no equity swap, forward, purchased option, held warrant or own-share forward (R-B10/R-D6 not engaged). Item 5 states 'To date, we have not granted any stock options,' no warrants are issued, and the balance sheet carries no warrant or derivative liability, so nothing grounds eq under R-B2 v2/v3; the one own-share instrument, the convertible note, is an issuer instrument recorded on the eq.issuer payload. The Note 1 ASC 815 policy paragraph is accounting-policy boilerplate with no instrument behind it. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Note 3 Capital Structure; Note 4 Notes Payable; Item 5 Market for Registrant's Common Equity; Balance Sheet (F-1); stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "outstanding at year end - $65,000 convertible note issued August 1, 2008 (Note 4), convertible at the holder's option into 2,000,000 shares of common stock at $0.035 per share, maturity extended July 28, 2009 to February 28, 2011 and outstanding at the February 28, 2010 anchor (balance sheet: convertible notes payable $70,129); the filer accounted for the conversion feature as equity under ASC 470 (the note discounted in its entirety, $65,000 credited to additional paid-in capital, discount fully amortized by the anchor) and did not bifurcate it as a derivative liability, so the feature stays issuer-side under R-B2 / the R-B7 carve-out. No warrants issued and no preferred shares issued or outstanding (Note 3)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Blind whole read of the staged packet only (queue/seen-pass1/packets/1462223_2010: PACKET.md + primary.bin, 10-K f100909sarecovery10k02282010.htm, 206,520 B, sha256 88e875280d2469364e9cabda01fd222022bad74dc62879c55e8b88f6f9489714); cover/designation check: Form 10-K cover designates SA Recovery Corp., 'For the fiscal year ended February 28, 2010' (Commission File No. 000-53641) - designation matches the key year and the accession is the FY2010 annual report's own; anchor February 28, 2010. Venue guard: BLOCKED - partial-part shell ('Part III/IV structure present, Part II absent') - disposition FALSE on the staged body itself: Part II stands entire in the primary (Items 5, 6, 7 MD&A, 7A, 8 with the full audited financial statements F-1 to F-5 and Notes 1-8, 9, 9A, 9B), so the body proves whole and reads whole. Read entire and in order (Part III Items 10-14 and the signature block excluded as known-empty) plus the over-broad stem sweep, every hit context eyeballed.",
+ "supersede": true
+}
