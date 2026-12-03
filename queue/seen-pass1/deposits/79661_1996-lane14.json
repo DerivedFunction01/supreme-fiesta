@@ -1,0 +1,56 @@
+{
+ "accession": "0000079661-97-000003",
+ "cik": 79661,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the document set. The registrant itself carries no debt (Selected Financial Data: Long-Term Obligations None in all five years; no interest expense on its own statements). The only rate content is the equity-method investee Justice Investors' Wells Fargo revolving line priced at LIBOR plus 2% and at prime (Items 2 and 7; Note 3, Note B and the partnership's Long-Term Debt note) \u2014 pricing terms of the partnership's own borrowings, including the statement that the rate on $4,000,000 of principal is guaranteed not to exceed 11.5%, which is a capped-rate term of that borrowing, not a freestanding cap position; the partnership is an unconsolidated equity-method investee, so its terms do not flow to the registrant's row in any case (R-B13). Stem sweep: swap / hedg- / notional / collar stems all zero hits. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7 MD&A (Financial Condition); Item 2 Properties; Notes 1 and 3; Justice Investors statements at Item 14(d), Long-Term Debt note",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "looked-and-absent over the whole read: no swap, cap, collar or rate contract of the registrant named; the sole rate surface is the investee partnership's LIBOR/prime borrowing terms"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, forward or CCIRS anywhere (R-B1 not engaged). The registrant is a domestic San Francisco hotel-partnership investor with no foreign operations or currency exposure stated; the sole currenc- stem hit is the word 'occurrence' in the forward-looking-statements boilerplate. No FX contract named in the whole read.",
+   "location": "Whole read, Items 1 and 7",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "looked-and-absent over the whole read: no FX contract, forward or cross-currency swap named; no foreign operation or exposure stated"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS election anywhere; the registrant is a real-estate/hotel partnership investor with no commodity surface. Stem sweep: futures / commodit- stems zero hits; no filer stance as a party to any commodity instrument (R-B11 looked-and-absent).",
+   "location": "Whole read, Item 1 Business",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "looked-and-absent over the whole read: no commodity contract, futures stance or NPNS election"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere (R-B15 not engaged); guarantee- hits are the lease's minimum guaranteed rent and the rate guarantee inside the partnership's borrowing terms, and the credit mass is lines of credit, deferred tax credits and the partnership's deposit concentration-of-credit-risk note \u2014 exposure borne on its own bank deposits, not a written credit position. No CDS or protection written or held is stated.",
+   "location": "Whole read; Justice Investors notes at Item 14(d), Concentrations of Credit Risk",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "looked-and-absent over the whole read: no CDS, credit-contingent payout or written credit protection"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant, and no freestanding liability-classified own-share instrument; eq.issuer recorded found-absent \u2014 no warrants, convertibles or option plans are issued or stated anywhere in the set (750,000 shares issued and outstanding, constant across all periods). Two forms considered and recorded: (1) the December 1996 Board-authorized limited buy-back programme \u2014 programme language with no repurchases made as of December 31, 1996, INACTIVE under the R-B10 programme limb / R-B5 / R-B8, not an entered own-share forward; (2) Note 2's short investment positions of approximately $97,000 at the anchor, all covered by long positions, with margin use stated in Note 1 \u2014 short sales of portfolio securities are positions in the securities themselves, not equity-derivative contracts (no swap, forward, purchased option or held warrant), and class nothing on this row.",
+   "location": "Item 1 Business (buy-back programme); Note 1 (margin; short-position accounting) and Note 2 (short positions of approximately $97,000 at December 31, 1996, all covered)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, conversion features or option plans issued anywhere in the document set; shares outstanding constant at 750,000"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t18 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t18-redrive-20261203T140418Z), primary verified against the packet face (accession 0000079661-97-000003, sha256 a8ce64f0); cover/designation check first: Form 10-K cover designates Portsmouth Square, Inc., 'For the fiscal year ended December 31, 1996' (conformed period of report 19961231) \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form",
+ "supersede": true
+}
