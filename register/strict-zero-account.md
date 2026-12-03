@@ -1,72 +1,82 @@
 # Strict-zero account — decided keys with zero EFTS hits across the programme's term universe
 
-Filed by the register seat on lane 02 successor 3's join return
-(operative run derivative-hitjoin-20261203T192920Z on local-main,
-collected and stamped; the v1 run T191750Z stands superseded by
-it). Evidence of record: hitjoin-account.json and
-per-key-totals.csv banked at the venue results tree
-(pipeline/venue/results/derivative-hitjoin-20261203T192920Z/).
+Filed by the register seat on lane 02 successor 3's settled-basis
+join return (operative run derivative-hitjoin3-20261203T203003Z
+on local-main, ran green, exit 0, finished 20:31:23Z; its value
+landed by the sweep's self-collect — the record carries no
+collected_at stamp). Evidence of record: hitjoin-account.json
+(216,203 B, sha256 prefix bc168d0f) and per-key-totals.csv
+(540,782 B, sha256 prefix b9ee9b7c) banked at the venue results
+tree (pipeline/venue/results/
+derivative-hitjoin3-20261203T203003Z/). This account supersedes
+the interim account filed on the v2 battery basis (run
+derivative-hitjoin-20261203T192920Z); the interim's figures stand
+below only where named as superseded.
 
-## Basis
+## Basis (the settled form)
 
-Term set: the counts battery — every banked hits store at the
-venue-runner seat (venue results + derivative store/efts),
-deduplicated by run id: 28 distinct stores, 6,579,722 hit records
-scanned, 266 distinct leaves. Union rule: a decided key is
-non-zero iff any covered leaf hits any of its head accessions;
-counted per key as distinct (leaf, hit id) pairs, existence once,
-generations never summed. Register side: knowns.csv at HEAD
-(git d7271bbb extract) — the join's heads computation reads 5,950
-decided keys. Reconciliation: the catch-up line at the join's
-snapshot read 5,947 — a Δ3 snapshot-timing difference; entries
-continued after the snapshot (the register stands at 6,156
-decided at catch-up 1150), so every figure below is stated on
-the 5,950-key basis and the account re-issues on the open
-tail's terminals.
+Term set: the union of distinct EFTS query strings across all
+leaf registers committed under pricing/ at the named HEAD —
+2,732 distinct query strings (2,969 leaf ids mapped to queries;
+the per-file leaf counts stand in the evidence JSON's basis
+block). Coverage: a term counts only where a banked hit store
+covers it — 408 covered terms; 2,324 uncovered terms form the
+open tail named below. Counting: existence, once — a decided key
+is non-zero iff any covered term hits any of its accessions in
+any banked store; generations never summed. Stores scanned: 30;
+hit records scanned 7,093,492, of which 3,907,816 from leaves
+outside the term set (out of the join by the settlement).
+Register side: the run's basis block names knowns.csv at commit
+c0abddd4 (catch-up 1155) and its heads computation reads 6,152
+decided keys; this seat's heads recount at that commit reads
+6,150 — a Δ2 named here, unresolved at this seat, moving no
+deliverable's form. The HEAD named for the fire from this seat
+was d0d7ebc9; the run's extract stands at c0abddd4, and every
+figure below is stated on the run's 6,152-key basis.
 
 ## The four deliverables
 
-1. **Strict-zero decided keys: 1,432 of 5,950.** The key list
-   stands in hitjoin-account.json (strict_zero_keys).
-2. **State distribution:** INACTIVE ×5 = 592. The remaining 840
-   are exceptions to the expectation, every one named
-   individually in hitjoin-account.json
-   (2_exceptions_not_inactive_x5), with the full state-pattern
-   census in the account's deliverables: the largest exception
-   patterns are ACTIVE_YE in exactly one class (ir-only 179,
-   cp-only 109, fx-only 84), then ir/fx ACTIVE pairs (87),
-   ir/fx/cp ACTIVE triples (84), fx/cp pairs (44), ir/cp pairs
-   (42), all-five ACTIVE (11), and a long tail of EXITED-bearing
-   patterns. Zero hits under the battery sits badly with an
-   ACTIVE_YE head — the 840 are named without a verdict; they
-   are the register's own tension to resolve.
-3. **Whole-primary-read restriction, under both rules:**
-   literal rule (every head's evidence_document == "primary"
-   and coverage == "whole" exactly) reads 6 — an artifact of
-   the register's own vocabulary, since most heads record the
-   primary by its form/filename ("10-K" ×28,795 head rows)
-   rather than the word "primary", and coverage carries
-   long-form "whole: …" strings; intent rule (coverage starts
-   "whole", not scoped, evidence not an EX-13 surface) reads
-   1,383. The full evidence_document and coverage censuses
-   stand in the account. The strict-zero set barely moves
-   between the rules, which is itself the finding: most
-   strict-zero keys were decided on whole reads. The intent
-   rule is the operative reading; the literal form is recorded
-   as a vocabulary artifact.
-4. **Contrast:** decided INACTIVE-×5 keys WITH hits = 2,185
-   (against 592 strict-zero INACTIVE-×5) — the mention-only
-   population.
+1. **Strict-zero decided keys: 1,919 of 6,152 — an UPPER
+   BOUND.** Only 408 of the 2,732 settled terms carry banked
+   coverage; every tail term that lands can only move keys out
+   of the strict-zero set. The key list stands in the evidence
+   JSON (strict_zero_keys). (Interim battery-basis figure,
+   superseded: 1,432 of 5,950.)
+2. **State distribution:** INACTIVE ×5 = 976. The remaining
+   **943 exceptions are named individually** in the evidence
+   JSON (2_exceptions_not_inactive_x5) with the full
+   state-pattern census (50 patterns; largest: ir-only
+   ACTIVE_YE 202, cp-only ACTIVE_YE 113, ir/fx ACTIVE_YE 106,
+   fx-only ACTIVE_YE 105, ir/fx/cp ACTIVE_YE 84, fx/cp
+   ACTIVE_YE 46, ir/cp ACTIVE_YE 42, eq-only ACTIVE_YE 36,
+   plus EXITED-bearing tails) — named without a verdict, as the
+   register's own tension to resolve.
+3. **Whole-primary-read restriction: NOT ANSWERED on this
+   basis.** The run's extract carries no head coverage values
+   (its census reads coverage None on all 30,760 head rows), so
+   both the literal and intent rules return 0 as a data
+   artifact, not a count. The interim's intent-rule figure
+   (1,383, on the superseded battery basis) stands as the only
+   whole-read figure of record; a settled-basis whole-read
+   count is owed on a re-run whose extract carries the coverage
+   field.
+4. **Contrast: decided INACTIVE-×5 keys WITH hits = 1,942.**
+   (Interim, superseded: 2,185.)
 
-## Open tail
+## Open tail — the re-run is owed by name
 
-Three stores stand excluded, named on the join's face:
-beacon-a (walking at the join's fire), menu
-(timeout-truncated), and the cpmatrix original (killed
-mid-walk); the five FAILED counts shards (entryverb-a,
-entryverb-b, v27-a, v27-b, beacon-b) likewise stand outside
-the covered set pending their re-drives' terminal
-collections. Completion of any excluded store can only shrink
-the strict-zero set, so **1,432 is an upper bound** on strict
-zeros over the full term universe. The account re-issues on
-the tail's terminals with the re-run owed by name.
+The headline remains an upper bound while any of these stands
+open, each as named in the evidence JSON's basis block:
+beacon-chain shard B (re-drive in flight); v2.7-candidate
+(cure-v2 re-drives in flight); entryverb (cure-v2 re-drives in
+flight); the twins2b hits.jsonl shortfall (no hits store stands
+for that run); the r3 leaves under the collector
+(near_commodity_* walks not terminal-banked); and the ev_fence_*
+terms (fired from constructed uncommitted forms — the register
+carries descriptive text, not query strings, so they are
+uncovered by the settlement's own term-set rule). On the tail's
+terminals the join re-runs and this account re-issues. A further
+hitjoin3 fire (T204250Z) stands in starting state at the runner
+seat; if it completes as a re-run of this same basis it
+supersedes this account's figures, and that is named here so
+the supersession, if it comes, is expected.
