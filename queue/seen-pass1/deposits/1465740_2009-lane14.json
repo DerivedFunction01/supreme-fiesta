@@ -1,0 +1,47 @@
+{
+ "accession": "0001144204-10-011524",
+ "cik": 1465740,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swap outstanding at the anchor: Note 6 states that as of December 31, 2009 the Company had an outstanding interest rate swap contract with a positive fair value of $363,666 (carried as a derivative asset on the balance sheet) and outstanding notional of $100 million, in place to economically hedge its LIBOR-based repurchase-agreement debt; the agreement matures in December 2011 and established a fixed interest rate of 1.168% \u2014 a stated maturity after the anchor with no termination, settlement or expiry stated, so held at year-end (R-D1). Item 1 corroborates: 'At December 31, 2009, our hedging instruments consisted solely of swaps... At December 31, 2009, we were a party to fixed-rate swaps with an aggregate notional amount of $100.0 million'; Item 7A: derivative financial instruments 'currently limited to interest rate swaps as of December 31, 2009'. The swaps are accounted for as trading instruments \u2014 the Company elected not to apply hedge accounting and never designated them (Note 2 / Note 6), so no dedesignation event is attested and the flag stays unset (R-B6). Unrealized gain on interest rate swap agreements of $363,666 runs through 2009 income.",
+   "location": "Note 6 \u2014 Derivative Instruments and Hedging Activities (Repurchase Agreements; Balance Sheet Presentation table); Item 1. Business \u2014 Financing Strategy; Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "One pay-fixed interest rate swap outstanding at Dec 31, 2009: $100,000,000 notional, fair value asset $363,666, fixed rate 1.168%, entered Q4 2009 to hedge LIBOR-based repurchase agreements, maturing December 2011; accounted for as a trading instrument (hedge accounting not applied)."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, forward, or cross-currency swap anywhere in the document set (cross-currency / currency-swap stems zero hits over the whole read and sweep); R-B1 not engaged. Note 6 states the position expressly: 'In compliance with the Company's REIT requirements, the Company does not have exposure to foreign denominated assets or liabilities. As such, the Company is not subject to foreign currency risk.' The only other currency text is the REIT gross-income test discussion of hedges of currency risk in the abstract (Item 1A), permission/framing language with no instrument (R-B8).",
+   "location": "Note 6 \u2014 Derivative Instruments and Hedging Activities (Foreign Currency Risk); whole filing (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance as a party (R-B11), or NPNS election (R-B9 not engaged) anywhere in the document set. The only futures/caps/options hits are the two permission lists \u2014 Note 2 and Note 6: 'The Company may, at times, enter into various forward contracts including short securities, Agency to-be-announced securities (TBAs), options, futures, swaps, and caps' \u2014 permissive language, not use (R-B8), and bare generic terms with no class context (R-B12); Note 6 states the actual position: 'the Company has limited its derivative trading activity to interest rate swap agreements.' The firm's assets are RMBS and cash; no physical commodity business exists to carry a commodity position.",
+   "location": "Note 6 \u2014 Derivative Instruments and Hedging Activities; Note 2 \u2014 Derivative Financial Instruments, at Fair Value; whole filing (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the document set (R-B15 not engaged; credit-default / credit-derivative stems zero hits over the whole read and sweep). Note 6 states the derivative position expressly: for non-Agency investment securities 'the Company does not hold derivative instruments to specifically hedge credit risk.' The credit surface is exposure borne, not protection bought or sold: credit risk retained on the non-Agency RMBS portfolio (Note 6 Credit Risk; MD&A 'Credit losses'), counterparty replacement-cost exposure on the firm's own swap (Note 6), and GSE guarantees running to the Company on its Agency holdings. None of these is a credit derivative position of the firm.",
+   "location": "Note 6 \u2014 Derivative Instruments and Hedging Activities (Credit Risk); whole filing (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "In-year use with none held at the anchor: forward sales agreements under which Capitol purchased 5,994,661 shares of its own common stock at $9.87 per share (cash paid $59,167,303, financing activities) at the October 28, 2009 merger closing \u2014 bilateral forward purchase contracts over the firm's own shares, entered as a party with named counterparties, performed and settled in-year, with none outstanding at December 31, 2009; under R-B10 an entered own-share forward is an eq contract, so the in-year entry and settlement price EXITED_YE under the R-B5 combination form. No equity swap, purchased option, held warrant (R-D6), or liability-classified freestanding own-share instrument stands at the anchor. Considered and not counted: the 6,875,130 shares converted to cash at the closing were holders exercising the charter conversion right under the merger agreement, not a forward contract entered by the firm. Issuer instruments stand under the eq.issuer payload only.",
+   "location": "Item 1. Business \u2014 Consummation of the Merger Transaction; Note 10 \u2014 Stockholders' Equity (share reconciliation); Consolidated Statements of Cash Flows (financing activities)",
+   "state": "EXITED_YE",
+   "features": {
+    "eq.issuer": "Issued warrants outstanding at year end: 33,249,000 warrants to purchase common stock at $11.00 per share, expiring November 7, 2013 (26,249,000 converted from Capitol's IPO warrants and 7,000,000 converted from the sponsors' private-placement warrants), equity-classified \u2014 carried in additional paid-in capital (sponsors' warrant proceeds of $7,000,000 recorded in APIC at issuance) with no warrant liability on the December 31, 2009 balance sheet, so they stay issuer-side under R-B2 v2 and do not ground the eq state. Restricted stock granted to independent directors under the 2009 equity incentive plan is compensation, not an issuer financing instrument."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001144204-10-011524, sha256 b39990bc); guard-clean; cover/designation check first: Form 10-K cover designates Two Harbors Investment Corp., 'For the Fiscal Year Ended: December 31, 2009', Commission file number 1-34506 \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
