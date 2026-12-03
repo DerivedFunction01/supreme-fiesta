@@ -1,0 +1,44 @@
+{
+ "accession": "0001090727-24-000008",
+ "cik": 1090727,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swaps were used in-year and none stood at the anchor: the floating-to-fixed swap carried at Dec 31, 2022 (USD 28 million notional; $5 million non-current liability) is absent from the Dec 31, 2023 tables, the Dallas/Fort Worth facility-bond swap (variable cash flows swapped to a fixed 5.11%) was terminated in July 2023, and Note 9 states 'There were no outstanding interest rate swaps as of December 31, 2023'; 2023 AOCI activity on interest rate contracts ($(1) million recognized, $(10) million reclassified to interest expense) confirms in-year designated use. Termination/maturity in-year; no dedesignation event is stated (Note 17's de-designation language is generic policy), so the dedesignated flag is not set.",
+   "location": "Item 8, Note 17 (Outstanding Positions; AOCI recognition tables) and Note 9 (Fixed-Rate Senior Notes; Facility Notes and Bonds)",
+   "state": "EXITED_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency derivatives stood at the anchor: Note 17 outstanding notionals at Dec 31, 2023 of EUR 4,408 million, GBP 663 million, CAD 1,550 million and HKD 1,822 million \u2014 forwards and a combination of purchased and written options designated as cash flow hedges of forecasted foreign currency revenue and of anticipated settlements of principal and interest on foreign currency debt \u2014 with designated contract assets of $95 million current and $63 million non-current and liabilities of $26 million current and $65 million non-current, plus a $1 million non-designated liability; net investments in foreign operations are hedged with foreign-currency-denominated debt (a non-derivative). Cross currency swaps are named only in Note 1's generic net-investment-hedge policy definition and appear in no outstanding position, so R-B1 is not engaged.",
+   "location": "Item 8, Note 17 (Foreign Currency Risk Management; Outstanding Positions; Balance Sheet Recognition); Item 7A (Foreign Currency Exchange Rate Risk)",
+   "state": "ACTIVE_YE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position in-year or at the anchor: Note 17 states 'As of December 31, 2023 and 2022, we had no outstanding commodity hedge positions' and Item 7A states no commodity contracts were outstanding at either date; fuel price risk is managed through fuel surcharges (a pricing mechanism), and no commodity contract use is stated anywhere in the filing.",
+   "location": "Item 8, Note 17 (Commodity Risk Management; Outstanding Positions); Item 7A (Commodity Price Risk)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the filing: the stem sweep returns no credit default, credit swap or credit protection form; Note 17's Credit Risk Management addresses counterparty risk on the filer's own derivative book (counterparty credit guidelines, zero-threshold bilateral collateral, master netting), which is not a credit position.",
+   "location": "Item 8, Note 17 (Credit Risk Management); whole-filing stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No own-share derivative position: 2023 repurchases of 12.8 million class B shares ($2.25 billion) were purchases under the Board's 2021 and 2023 authorizations, with accelerated share repurchase programs named only as a possible future form ('Future share repurchases may be in the form of accelerated share repurchase programs') \u2014 no ASR or own-share forward was entered, so R-B10 is not engaged; no warrants, equity swaps or equity forwards appear. The issuer-side complex is carried on the eq.issuer payload.",
+   "location": "Item 8, Note 12 (share repurchases; capital stock) and Note 13 (stock-based compensation)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side own-equity complex under R-B2, not an eq position: employee non-qualified stock options outstanding at Dec 31, 2023 (1,382 thousand options, Note 13), restricted stock and performance units under the 2021 Omnibus Incentive Compensation Plan, and class A common shares convertible into class B shares by their terms (Note 12)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "source": "expansion tranche t13 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t13-20261203T115241Z), primary verified against the packet face (accession 0001090727-24-000008, sha256 5c8c65e7); cover/designation check first: Form 10-K cover designates United Parcel Service, Inc. for the fiscal year ended December 31, 2023 \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
