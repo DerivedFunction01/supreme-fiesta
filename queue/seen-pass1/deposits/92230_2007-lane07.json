@@ -1,0 +1,58 @@
+[
+ {
+  "accession": "0001193125-08-041900",
+  "cik": "92230",
+  "fiscal_year": "2007",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion tranche t4 first read on the staged primary (store/captures/expansion-t1/caps/92230_2007/), claimed for lane 07 by lane 13 successor 2. GUARD DISPOSITION: the packet face carries a partial-part BLOCKED verdict (Part II absent); on the staged body itself the verdict is a heading-format false positive \u2014 the body carries Part II entire (Item 5 market and issuer purchases, Item 6 selected financial data, Item 7 MD&A including the Market Risk Management section, Item 8 financial statements with Notes 1-21), so the body was read whole and coverage is 'whole'. Document set is the primary alone: the Item 15 exhibit index designates no EX-13 (Part III Items 10-14 incorporate the proxy statement, known-empty and excluded per protocol, as is the signature block). Cover confirms BB&T Corporation, Form 10-K, fiscal year ended December 31, 2007 \u2014 fiscal_year '2007' as keyed, no \u00b11 discrepancy. Read entire plus post-read stem sweep with every hit eyeballed.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 19's year-end table (Dec 31, 2007) carries a full interest-rate book: receive-fixed swaps $12,564M notional (FV +$266M), pay-fixed swaps $6,393M (-$154M), forward-starting receive-fixed swaps $2,326M, forward-starting pay-fixed swaps $1,099M, other swaps $5,457M, caps/floors/collars and other option trades $3,650M, futures contracts $8,690M, interest rate lock commitments $1,203M, forward commitments $2,028M, swaptions $1,741M, when-issued securities and forward rate agreements $1,703M \u2014 total derivatives $47,197M notional, net FV +$181M (MD&A: '$47.2 billion outstanding, estimated net fair value $181 million at December 31, 2007'). Designated at the anchor: cash flow hedges $6.8B notional (business loans $2,119M; short-term funding $1,750M; medium-term bank notes and FHLB advances $2,934M) and fair value hedges $8.7B (long-term debt $8,300M; municipal securities $446M). Note 10 corroborates: the fixed-rate subordinated/secured notes 'were swapped to floating rates based on LIBOR'. AOCI carries live cash-flow-hedge balances at the anchor ($14M after-tax unrecognized gains on swaps/floors/collars hedging business-loan interest payments), corroborating present use for live hedges under R-D2 v2; the same AOCI passage's $7M of gains on previously terminated swaps is a closed-position residue component and grounds nothing by itself. No dedesignation or discontinuation event is stated anywhere (sweep: dedesignat- 0; the sole discontinu- hit is Note 1's hedge-accounting mechanics sentence, R-D3) \u2014 flag false.",
+    "location": "Note 19 'Derivative Financial Instruments' and Note 1 'Summary of Significant Accounting Policies \u2014 Derivative Financial Instruments' (Notes to Consolidated Financial Statements, Item 8); MD&A 'Market Risk Management' (Item 7); Note 10 'Long-Term Debt' footnotes (1),(3),(6)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 19's year-end table carries a stated line 'Foreign exchange contracts' with notional amount $227M at December 31, 2007 ($258M at December 31, 2006) and estimated fair value shown as nil. A year-end-dated notional in the filer's own derivative table is a position held at the anchor (R-D1); the nil fair value is a rounded filer-stated zero carrying value, which is not evidence of absence (R-B3 v2), and amount size never decides (R-D7). Note 1 lists 'foreign exchange contracts' among the derivative instruments BB&T uses to manage economic risk and for client facilitation. No cross-currency swap is named or described anywhere (sweep: 'cross-currency' 0) and no interest-stream exchange in two currencies is stated, so no fx.ccirs flag arises and no R-B1 question is priced. The foreign currency translation adjustment in OCI is translation AOCI, never derivative evidence (R-D2 v2), and is not relied on.",
+    "location": "Note 19 'Derivative Financial Instruments' table (Item 8); Note 1 'Summary of Significant Accounting Policies \u2014 Derivative Financial Instruments'",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: no commodity contract, future, swap or option of any form appears; Note 19's derivative table contains no commodity row. The only commodit- hits (3) are false friends: the market-risk capital rule's reference to 'foreign exchange or commodity positions' in trading accounts (regulatory frame text, Regulatory Considerations) and the defined-benefit plan assets' alternative-investments allocation 'which include real estate, hedge funds, private equities and commodities' (plan-asset content, R-D5). No NPNS election is stated (sweep: 'normal purchase' 0, 'npns' 0), so no R-B9 question arises.",
+    "location": "Whole document read plus stem sweep; nearest text is the 'Regulatory Considerations' market-risk capital passage (Item 1) and Note 14 'Benefit Plans' plan-asset allocation",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: no credit derivative, credit default swap, credit-linked note or other credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, 'credit deriv' 0), so R-B15 is not engaged. The credit content is the allowance/provision-for-credit-losses apparatus, Note 19's counterparty credit-risk paragraph (exposure discussion \u2014 netting agreements, cash collateral received $75M / posted $8M at the anchor \u2014 not an instrument), and Note 15's standby letters of credit and financial guarantees written ($3.4B at Dec 31, 2007) and commercial letters of credit ($41M), which are customer-performance guarantees and trade commitments, not entered credit-derivative positions.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 15 'Commitments and Contingencies' and the credit-risk paragraph of Note 19 (Item 8)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: no equity swap, equity forward, purchased equity option, or held warrant on another firm's stock appears (sweep: 'equity swap' 0). The warrant hits resolve to the Item 12 equity-compensation-plan table's 'options, warrants and rights' column headings (compensation content, R-D5), the 2005 universal shelf registration's unissued capacity to issue 'warrants to purchase debt securities, preferred stock or common stock' in future offerings (permission, not an outstanding instrument, R-B8), and 'representations and warranties' word senses. Note 19's 'options on contracts purchased and sold' ($106M notional) are options on financial futures contracts inside the rate book, not equity contracts. No ASR or own-share forward is stated.",
+    "location": "Whole document read plus stem sweep; nearest text is the equity compensation plan table (Item 12, incorporated in Part I) and the MD&A 'Liquidity' universal-shelf paragraph",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "found-absent: no issued warrants or conversion features outstanding at December 31, 2007 (sweep: convertib- 0 hits). The firm's capital instruments are non-convertible: subordinated notes, junior subordinated debentures to unconsolidated capital trusts (Trust I 5.85% due 2035, Trust II 6.75% due 2036, Trust IV 6.82% fixed-to-floating due 2077) and the acquired trusts' preferred/capital securities (Note 10) \u2014 issuer debt with no conversion feature, recorded here for completeness. The 2005 universal shelf ($2.0B remaining capacity) names warrants and stock purchase contracts among securities that may be issued in future offerings; none were issued or outstanding at the anchor."
+    }
+   }
+  }
+ }
+]
