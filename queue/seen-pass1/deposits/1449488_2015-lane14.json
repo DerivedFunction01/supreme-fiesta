@@ -1,0 +1,47 @@
+{
+ "accession": "0001449488-16-000090",
+ "cik": 1449488,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use stated three times over the whole read: Item 1A (Interest Rate Risk) - 'We currently are not a party to an interest rate swap contract or other derivative instrument designed to hedge our exposure to interest rate fluctuation risk'; Item 7A (Interest Rate Risk) - 'We are not a party to an interest rate swap contract or other derivative instrument designed to hedge our exposure to interest rate fluctuation risk', over $235.0M of variable-rate Credit Agreement borrowings outstanding at December 31, 2015; Note B (Financial Instruments) - 'we have no interest rate swap contracts outstanding to hedge this potential risk exposure'. Note J confines the Partnership's derivative contracts to foreign currency forwards. No rate contract held at the anchor and no in-year rate-contract use stated, so INACTIVE not EXITED_YE (R-B5). The 7.25% Senior Notes are the firm's own issued fixed-rate debt, not a rate position.",
+   "location": "Part I, Item 1A (Interest Rate Risk); Part II, Item 7A (Interest Rate Risk); Notes to Consolidated Financial Statements, Note B (Financial Instruments) and Note J - whole read",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency forward purchase contract outstanding at the December 31, 2015 anchor: Item 7A and Note J table a forward purchase of Mexican pesos, US dollar notional $4,641K, traded exchange rate 17.45, settlement date January 19, 2016 - a stated maturity after the anchor with no termination or settlement stated, so held at year-end (R-D1); fair value $(14)K carried as a current liability at December 31, 2015 (Level 2, Note B fair-value table and Note J). The 30-day forward programme ran in-year (approximately $514K of net gains recognized in FY2015, in other expense, net). The contracts are economic hedges expressly 'not formally designated as hedge contracts' - never designated, so no dedesignation event (R-B6). No CCIRS anywhere (R-B1 not engaged).",
+   "location": "Part II, Item 7A (Exchange Rate Risk); Notes to Consolidated Financial Statements, Note J - Market Risks and Derivative Contracts (Foreign Currency Derivative Contracts); Note B (Fair Value Measurements)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "30-day foreign currency forward purchase/sale programme over the Mexican peso (and Canadian dollar in the prior year) mitigating currency exchange risk on selected foreign-subsidiary transactions; undesignated economic hedges marked through earnings; at December 31, 2015 one forward purchase of Mexican pesos outstanding - US$4,641K notional at 17.45, settling January 19, 2016, fair value $(14)K current liability; no credit-risk contingent features"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Item 7A (Commodity Price Risk) states the Partnership does not take title to any natural gas or oil in connection with its services and accordingly has no direct exposure to fluctuating commodity prices, and 'We do not currently hedge, and do not intend to hedge, our indirect exposure to fluctuating commodity prices.' No commodity contract, no futures stance as a party (R-B11), and no NPNS election (R-B9 not engaged) anywhere in the whole read; Note J's generic 'swap and collar agreements' sentence is capability language over the FX forward programme only (R-D3/R-B8). Commodity-price content is confined to demand-side exposure of the compression business.",
+   "location": "Part II, Item 7A (Commodity Price Risk); Notes to Consolidated Financial Statements, Note J - whole read",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default stems zero). The credit surface is trade accounts receivable concentration with customers in the energy industry (Note B, Financial Instruments; allowances for doubtful accounts $1,973K at the anchor) and customer-credit risk-factor prose - counterparty/receivable credit risk borne, not a credit position. Note J states none of the FX forward contracts contain credit-risk related contingent features.",
+   "location": "Notes to Consolidated Financial Statements, Note B (Financial Instruments) and Note J; Part I, Item 1A - whole read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read, and no issuer warrant or convertible instrument: the body's warrant tokens are 'representations and warranties' prose and the Item 12 equity-compensation-plan table headers. Issuer repurchases of common units in Q4 2015 were nil (Item 5 table) - no own-unit forward or ASR (R-B10 not engaged). The firm's own equity is partnership common units plus phantom unit / performance phantom unit awards under the 2011 Long Term Incentive Plan (Note I) - compensation apparatus, not an eq position.",
+   "location": "Part II, Item 5 (Issuer Purchases of Equity Securities); Notes to Consolidated Financial Statements, Note I - Equity-Based Compensation - whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "No warrants, conversion features, or rights plan issued. Own-equity instruments of record are the Partnership's common units (33,186,155 outstanding at December 31, 2015) and the general partner's incentive distribution rights, plus phantom unit and performance phantom unit awards under the Amended and Restated 2011 Long Term Incentive Plan (401K units nonvested at the anchor, Note I) - equity-classified compensation, issuer-side under R-B2"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t11 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t11-20261203T110808Z), primary verified against the packet face (accession 0001449488-16-000090, sha256 572085f1); cover/designation check first: Form 10-K cover designates CSI Compressco LP, 'For the fiscal year ended December 31, 2015' - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
