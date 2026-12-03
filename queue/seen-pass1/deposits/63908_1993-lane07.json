@@ -1,0 +1,71 @@
+[
+ {
+  "accession": "0000063908-94-000013",
+  "cik": "63908",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no commodity contract, futures position, or commodity forward book anywhere in the submission (futures stem zero hits; forward hits are the FX forwards only). Food and packaging are physical purchases from numerous independent suppliers under quality specifications (Item 1, Products). No NPNS/'normal purchase' language exists (zero hits) and no forward book exists for an election to attach to.",
+    "features": {
+     "cp.npns": "no election stated and no derivative forward book exists \u2014 the NPNS question does not arise",
+     "read.coverage": "whole"
+    },
+    "location": "Item 1 Business \u2014 Products; whole-filing stem sweep",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit default swap or credit-contingent payout contract anywhere ('credit default' stem zero hits); R-B15 not engaged. Considered and not classed: Schedule VII guarantees of securities of other issuers (affiliate unsecured notes, principal and interest, ~$154.7 million in aggregate across ten issuers) and the Debt Financing note's guarantees of foreign affiliate loans of $154.7 million and of the LESOP ESOP Notes ($171.3 million Series A, $89.0 million Series B) \u2014 stand-ready credit support of affiliates and the ESOP, not entered credit positions. Counterparty credit-rating monitoring on the exchange agreements (p.43) is exposure management, not a credit position.",
+    "features": {
+     "cr.considered": "Schedule VII affiliate-note guarantees and ESOP/affiliate loan guarantees priced as stand-ready credit support, not credit-contingent payout positions",
+     "read.coverage": "whole"
+    },
+    "location": "Item 14 Schedule VII \u2014 Guarantees of Securities of Other Issuers (p.61); Item 8, Debt Financing \u2014 Guarantees (p.43)",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Capital Stock note \u2014 COMMON EQUITY PUT OPTIONS (p.49): 'In December 1992, the Company sold 2.0 million common equity put options. At December 31, 1992, the $94.0 million exercise price of these options was classified in common equity put options and the related offset was recorded in common stock in treasury, net of premiums received. In April 1993, these options expired unexercised. In April 1993, the Company also sold 1.0 million common equity put options which expired unexercised in July 1993.' The consolidated balance sheet carries the caption 'COMMON EQUITY PUT OPTIONS $94.0' at December 31, 1992 and nil at December 31, 1993; the statement of shareholders' equity records the 1993 'Common equity put options expiration' of $94.0 million. Written puts over the Company's own shares were therefore live freestanding positions during FY1993 and none stood at the December 31, 1993 anchor.",
+    "features": {
+     "eq.dedesignation": "none \u2014 expiration of written puts is not a hedge dedesignation event; the instruments were not hedge-designated",
+     "eq.issuer": "employee stock options outstanding 27.5 million at the anchor under the 1992/1975 plans (compensation); Series B and Series C ESOP Convertible Preferred Stock issued to the LESOP (issued convertible preferred, non-bifurcated); Series E 7.72% Cumulative Preferred Stock issued December 1992; Preferred Share Purchase Rights under the 1988 shareholder rights plan; subsidiary preferred interests; ESOP/profit-sharing plan put rights on distributed plan shares in the EX-10 amendments (plan mechanics) \u2014 all issuer-side non-usage",
+     "eq.named_call": "written common equity put options are freestanding own-share instruments carried in a liability caption at exercise price ($94.0 million at December 31, 1992, outside shareholders' equity), so the liability-classified freestanding own-share exception grounds eq; both tranches expired unexercised in-year (April and July 1993) with none at the anchor, giving EXITED_YE rather than ACTIVE_YE",
+     "eq.named_call.counter_reading": "eq.issuer non-usage under the temporary-equity put form (Boeing 12927 / Masland specimens) \u2014 distinguished on the carrying: those puts sat in temporary/mezzanine equity, whereas McDonald's puts were liability-classified at exercise price, which is the exception's trigger. The puts were sold alongside the Board-authorized share repurchase programme (MD&A p.28: the 1992 authorization included 'the use of derivatives'); programme context does not reclass a liability-classified freestanding instrument",
+     "read.coverage": "whole"
+    },
+    "location": "Item 8, Financial Comments \u2014 Capital Stock / Common Equity Put Options (p.49); Consolidated Balance Sheet (p.34); Consolidated Statement of Shareholders' Equity (p.36)",
+    "state": "EXITED_YE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Debt obligations table (p.44): 'Net asset positions of currency exchange agreements (included in miscellaneous other assets)' $108.8 million at December 31, 1993 \u2014 currency exchange agreements outstanding at the anchor, expiring through 2003 (p.43). Exchange Agreements note (p.43): 'The Company also had short-term forward foreign exchange contracts outstanding at December 31, 1993, with a U.S. Dollar equivalent of $83.4 million in various currencies, primarily the Japanese Yen, Deutsche Mark and British Pound Sterling.' MD&A (p.27): total foreign-denominated debt 'including the effects of currency exchange agreements' was $3.1 billion at year-end 1993; the Company 'actively hedges the seven currencies that have significant potential impact.' Policy note (p.37): 'Non-U.S. Dollar financing transactions generally are effective as hedges of long-term investments in the corresponding currency.'",
+    "features": {
+     "fx.ccirs": "true \u2014 the same currency exchange agreements carry periodic exchange of interest payments and a stated receivable-leg rate (5.6%), grounding fx as cross-currency swaps with the ir leg attached; neither the fixed-to-fixed nor the no-rate-stated exception applies on this text",
+     "fx.dedesignation": "none stated",
+     "fx.forwards": "short-term forward foreign exchange contracts outstanding at December 31, 1993, $83.4 million U.S. Dollar equivalent (JPY, DEM, GBP principally) independently ground ACTIVE_YE",
+     "fx.net_investment_hedge": "non-USD financing transactions stated generally effective as hedges of long-term investments in the corresponding currency; foreign-denominated debt $3.1 billion at the anchor including currency exchange agreement effects",
+     "read.coverage": "whole"
+    },
+    "location": "Item 8, Financial Comments \u2014 Debt Financing / Exchange Agreements (p.43) and Debt Obligations table (p.44); Item 7 MD&A \u2014 Financings (p.27)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Debt Financing note (EXCHANGE AGREEMENTS, p.43): the Company 'uses derivatives and has entered into agreements for the exchange of various currencies. Certain of these agreements also provide for the periodic exchange of interest payments. These agreements, as well as additional interest-rate exchange agreements, expire through 2003' \u2014 interest-rate exchange agreements outstanding at December 31, 1993. Financial Instruments policy (p.37): 'Interest-rate exchange agreements are designated and generally are effective as hedges of the Company's interest-rate exposures.' Debt obligations table (p.44): U.S. Dollar fixed-rate debt 'Fixed-converted via exchange agreements' $(1,449.0) million at a 5.6% weighted rate for 1993, footnote (2) stating a portion of USD fixed-rate debt 'effectively has been converted into other currencies and/or into floating-rate debt through the use of exchange agreements' with the fixed rate on the receivable portion stated. MD&A Financings (p.27): interest-rate exchange agreements and interest-rate caps 'used to effectively convert fixed-rate to floating-rate debt, or vice versa, and to limit interest expense.'",
+    "features": {
+     "ir.caps": "interest-rate caps named in MD&A as used to limit interest expense; programme colour, not separately anchored at year-end \u2014 not needed for the state",
+     "ir.ccirs": "true \u2014 currency exchange agreements providing for the periodic exchange of interest payments ground ir as cross-currency interest rate swaps; a rate is stated for the receivable leg (5.6% on converted USD debt, table footnote 2) so the no-rate-stated exception does not apply; conversion runs into other currencies and/or floating-rate debt with express interest-payment exchange, so the fixed-to-fixed-without-interest-rate-framing exception does not apply; no express no-interest-rate-swaps statement exists (the opposite is stated)",
+     "ir.dedesignation": "none \u2014 MD&A notes the Company 'periodically retires, redeems, and repurchases debt, and terminates exchange agreements' as portfolio management; no in-year discontinuation of hedge accounting with an identified position is stated; dedesignat- stem zero hits",
+     "ir.plain_swaps": "additional interest-rate exchange agreements outstanding at the anchor, expiring through 2003, independently ground ACTIVE_YE",
+     "read.coverage": "whole"
+    },
+    "location": "Item 8, Financial Comments \u2014 Debt Financing / Exchange Agreements (p.43), Debt Obligations table (p.44), Summary of Significant Accounting Policies \u2014 Financial Instruments (p.37); Item 7 MD&A \u2014 Financings (pp.26-27)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1993",
+  "reader": "lane07",
+  "source": "Packet 63908_1993 (expansion tranche t17): complete submission text read in full \u2014 10-K primary entire except Part III Items 10-14 (proxy-incorporated stubs) and signature block; financial statements in-body at Item 8 (no EX-13 delegation); EX-10 compensation-plan amendments, EX-11, EX-12, EX-21, EX-23 swept. Post-read stem sweep with every hit eyeballed. Cover and conformed period 19931231 verify fiscal_year 1993 as keyed, no +/-1 discrepancy. Guard-clean packet."
+ }
+]
