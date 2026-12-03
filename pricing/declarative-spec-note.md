@@ -44,6 +44,23 @@ build is commissioned by this note.
   FeatureSpec threshold discipline with synergy pricing
   beside it. The bake-off's combination cells become
   SynergyRules with their measured gains as the rule bodies.
+- **Named synergy type: pairwise clique decomposition
+  (owner, via the coordinator, 2026-12-02).** A
+  multi-instrument list construction ("derivative
+  instruments, including interest rate swaps, caps, floors
+  and collars, with aggregate notional amounts of…")
+  decomposes into narrow pairwise leaves —
+  instrument–instrument adjacencies and
+  instrument–position-term pairs — whose JOINT firing in
+  one filing is the evidence; no member is priced as a
+  standalone feature. In registry terms it is a
+  SynergyRule whose members are pairwise leaves and whose
+  evaluation needs accession-level hit-set intersection
+  (lane 02's stores carry it; raw counts do not). Lane 14
+  holds the pricing commission — clique form vs the
+  wide-window list leaf on the same gold specimens — and
+  the form enters the registry vocabulary now, ahead of
+  that price, so the build has it from the start.
 - **GroupQuota is the standing answer to correlated
   evidence.** OR packs and twin families are one evidence
   group, not independent votes — the twin family's
