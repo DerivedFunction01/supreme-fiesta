@@ -1,0 +1,44 @@
+{
+ "accession": "0000912057-95-001615",
+ "cik": 97134,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read (swap/notional/collar stems zero hits). The Company's debt is plain borrowing: short-term bank borrowings and lines of credit (Note 10) and long-term bank loans and notes at stated fixed rates (9.5% and 9.6% due 1995, 8.68% due 1997, notes at 8.56% due 2001) plus industrial development revenue bonds at variable rates due in 1994 (Note 11) \u2014 a borrowing's own rate term is not a position, and the commitment fees on the unused lines are recorded as interest expense. No rate position in-year and none at the anchor, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Notes 10 (Short-Term Borrowings) and 11 (Long-Term Debt), EX-13.1 pp. 26-27",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 13 (Foreign Currency Contracts): as of December 31, 1994 the Company had outstanding seven guilder forward exchange contracts totaling $9,812,000 entered to hedge the net investment in Tennant Holding B.V. (maturing 1995, at rates from 1.6675 to 1.7972 guilders per dollar), eight yen foreign currency option contracts totaling $4,000,000 hedging anticipated sales transactions (maturing 1995), and two other outstanding forward hedging contracts totaling $2,198,000 relating to other foreign operations \u2014 positions stated outstanding at the anchor ground ACTIVE_YE (R-D1). Corroborated by Note 1's policy of treating certain forward exchange contracts as an economic hedge of the net investment in Tennant Holding B.V., the deferred tax liability 'Deferred gain, hedge of forward foreign exchange contracts' ($46,000 at December 31, 1994, Note 5), and the cash flow statement's 'Settlement of foreign currency hedging contracts' line ($(881,000) in 1994). No contract is named or described as a cross-currency interest rate swap \u2014 the book is single-currency forwards and purchased currency options \u2014 so R-B1 double-grounding is not engaged.",
+   "location": "Note 13 (Foreign Currency Contracts), EX-13.1 p. 27; Note 1 (Economic Hedge of Net Investment in Tennant Holding B.V.), EX-13.1 p. 23; Note 5 deferred taxes, EX-13.1 p. 25",
+   "state": "ACTIVE_YE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS-elected purchase in the whole read (futures/collar stems zero hits; no filer stance as a party to any commodity instrument, R-B11). The Company manufactures floor maintenance equipment and floor coatings; raw materials and purchased components are bought in the ordinary course, with no significant problems and no disproportionate dependence on any single vendor stated (Part I) \u2014 physical purchases for production, not commodity derivative positions, and no commodity hedge is stated in the MD&A's inflation discussion (EX-13.1 p. 16).",
+   "location": "Part I (Raw Materials and Purchased Components); EX-13.1 MD&A, Impact of Inflation",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout anywhere in the whole read (default and 'credit default' stems zero hits; R-B15 not engaged). The filing's credit surface is exposure borne on the Company's own receivables \u2014 trade receivables less allowance for doubtful accounts ($2,294,000 at December 31, 1994), installment accounts receivable and the net investment in sales-type leases (Notes 1 and 8) \u2014 plus bank lines of credit (Note 10); none of it is a credit position written or purchased, and no guarantee of another party's debt is stated.",
+   "location": "Consolidated Balance Sheets, EX-13.1 p. 19; Notes 1, 8 and 10, EX-13.1 pp. 23, 26",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant in the whole read (R-D6 not engaged). The Company's common-stock repurchases are executed purchases made to maintain shares outstanding at about 9.8 million, a practice discontinued effective January 1, 1995 (MD&A, EX-13.1 p. 16; Consolidated Statements of Shareholders' Equity) \u2014 executed programme purchases, not an own-share forward contract outstanding at the anchor (R-B10). The stock incentive/restricted share plans and the leveraged ESOP are compensation apparatus (Notes 14-15). The one issuer instrument, the preferred share purchase rights plan, is recorded under eq.issuer.",
+   "location": "Note 14 (Common and Preferred Stock), EX-13.1 pp. 27-28; MD&A (Dividends and Common Stock), EX-13.1 p. 16",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found \u2014 preferred share purchase rights plan outstanding at the anchor: each share of outstanding common stock is accompanied by one preferred share purchase right entitling the registered holder to purchase one-twentieth of a share of junior participating preferred stock, $.02 par value, for $75.00; the rights are not exercisable or transferable apart from the common stock until a person or group acquires 20% or more, or tenders for 20% or more, of the outstanding common stock; redeemable by the Company at $.05 per right; the rights expire December 23, 1996 (Note 14, EX-13.1). An issued poison-pill instrument, issuer-side under R-B2; preferred stock of 1,000,000 authorized shares had none issued at December 31, 1994 or 1993."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1994,
+ "reader": "lane14",
+ "source": "expansion tranche t18 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t18-redrive-20261203T140418Z), primary verified against the packet face (accession 0000912057-95-001615, sha256 15c943fe); cover/designation check first: Form 10-K405 cover designates Tennant Company, 'FOR THE FISCAL YEAR ENDED DECEMBER 31, 1994', Commission File Number 0-4804 \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form. The 10-K body delegates Parts I and II substance to Exhibit 13.1 (portions of the 1994 Annual Report to Shareholders), which stands inside the packet's document set as sequence 3 and was read entire under R-B4 \u2014 MD&A, financial statements and Notes 1-18 read there (evidence_document ex13 for the statement-carried rows). Document set read: seq 1 Form 10-K405 body, seq 2 EX-10.4 (Excess Benefit Plan), seq 3 EX-13.1, seq 4 EX-23.1 auditors' consent, seq 5 EX-27 financial data schedule; Part III items are proxy-incorporated and the signature block excluded per protocol. Post-read stem sweep over the whole set: deriv-/swap-/notional/default/collar/lock stems zero hits; hedg- hits are exactly the FX hedge passages (Note 1 policy, Note 5 deferred gain, Note 13, the equity-statement hedge line and the cash-flow settlement line); warrant hits are product-warranty prose; forward/option hits are the Note 13 contracts, lease extension options and the benefit plan's settlement option; 'fair value' fires once on pension plan assets \u2014 every hit eyeballed.",
+ "supersede": true
+}
