@@ -115,3 +115,18 @@ are caught only where a literal or the coordinator's pass names them —
 phrase-containment, then NEAR word-set containment within a single query;
 a word-set match is recorded as NEAR-form coverage, the weaker tier.
 Counts fire at lane 02; nothing in this account is a count.
+
+## The physical-contract family at J-N1 (lane 11's account, 2026-12-02)
+
+The physical-sense forms routed out of this reconciliation stand
+in lane 11's beacon-chain account (`pricing/nonuse-chains-
+beacon-2026-12-02.md`) at junction J-N1 as a **named, unpriced
+sibling branch** to the NPNS election (N1c). The pricing rule,
+as routed by the coordinator and recorded here at the family's
+home: a fixed-price purchase contract is physical procurement
+evidence; it carries derivative-side weight only through an
+explicit NPNS exception or a stated derivative election in the
+same evidence. The branch prices at J-N1 when this
+reconciliation's split lands — the intake queue is fired at
+lane 02, and the physical-contract subset prices on its counts'
+return under that rule, per branch, on its own basis.

@@ -1,0 +1,563 @@
+{
+ "note": "Beacon-anchored chain firing (lane 14, on lane 11's account at pricing/nonuse-chains-beacon-2026-12-02.md, commit 70f987ed). The chains fire as successive intersections over accession-level hit sets: L0 beacon -> L1 class context -> L2 junction branch -> (L3 anchor-date and L4 attestation are read links, not hit sets). Set sizes are reported per branch, per link, so the closing-in is measured at every intersection; the beacon combination keeps two prices \u2014 the beacon node fixed carrying class certainty, the links carrying state semantics \u2014 and no price is pooled across an OR junction or across bases (evidence-string / body / hit-set are separate bases, per lane 11's standing example at J-T1: 12/15 evidence vs 8/13 body). SPINE COMPOSITION BY REFERENCE (already-authored leaves, re-fired for hit sets where their earlier fires returned counts only): ir beacon menu.chain_ir_anchor / ir.irs_pl, L1 t08.n1_ir_notional + ir.near_swap_outstanding; fx beacon menu.chain_fx_anchor, L1 t08.n1_fx_notional + bch.l1_fx_outstanding (this register); cp beacons are the generator's named-underlying leaves (checklist item 2 \u2014 never the generic word), L1 t08.n1_cp_notional + t08.n1_cp_swap_notional; cr beacon menu.chain_cr_anchor / cr.cds_pl, L1 cr.ndx_cds_pl_near_notional + bch.l1_cr_outstanding (this register); eq beacon menu.chain_eq_anchor, L1 bch.l1_eq_notional (this register) + the lane 15 prefixed usage-verb anchors; gen beacons gen.deriv_instruments / gen.deriv_contracts, L1 bch.l1_gen_notional (this register). T1b for eq rides eq.gq_asr_completed by reference. THIS REGISTER authors the L2 branch realizations absent from the stock (census at authoring: NPNS forms 0, closure-verb NEAR forms 0, modal-compound forms 0, denial forms 0, none-outstanding negation forms 0) plus the four L1 companion gaps: 62 leaves / 3,100 cells. NOT FIRED, by name: the eliminated branches (ZERO \u2014 filer-stated zeros as absence, rejected entire at lane 11 as register law; dated closure; dedesignation language as a detector; the J-P1 population anchors \u2014 from time to time / deemed forms, context inventory only) and the branches that are not hit-set realizations (T1d comparative disappearance and T1e AOCI residue \u2014 evidence / register-signature bases; T1f lapse, J-T2 branch (iii), N1d corroboration, N1e looked-and-absent, P1b decision-panel type, P1d \u2014 read-level forms whose price is the read's). J-X1 and J-X2 are scoring-side gates over the branch sets plus the whole-read leg; they carry no leaves. J-T3 (dedesignation fork) rides the designation family already fired (desig14); the flag is orthogonal to state and no dedesignation detector is authored. CHECKLIST RECONCILIATION: item 1 governs Chain 3 \u2014 every P1a leaf realizes potential-only and converts to a filing state only through J-X2 at a whole read; item 3 \u2014 no link fires unanchored: every leaf in this register carries its class beacon/context or class target phrase in the leaf itself; item 6 \u2014 every NEAR operand is bare (no quoted operand inside NEAR, either quote type) and every phrase leg is a class-bound or state-bound form named in the leaf. Per-branch gold prices stand in lane 11's account on their own bases and are not restated here.",
+ "leaves": [
+  {
+   "id": "bch.t1a_ir_terminated",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate\" AND terminated NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), ir: closure verb terminated at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_ir_settled",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate\" AND settled NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), ir: closure verb settled at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_ir_unwound",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate\" AND unwound NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), ir: closure verb unwound at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_fx_terminated",
+   "class": "fx",
+   "kind": "near",
+   "query": "\"foreign currency\" AND terminated NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), fx: closure verb terminated at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_fx_settled",
+   "class": "fx",
+   "kind": "near",
+   "query": "\"foreign currency\" AND settled NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), fx: closure verb settled at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_fx_unwound",
+   "class": "fx",
+   "kind": "near",
+   "query": "\"foreign currency\" AND unwound NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), fx: closure verb unwound at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_cp_terminated",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"commodity\" AND terminated NEAR(15) contracts",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), cp: closure verb terminated at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_cp_settled",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"commodity\" AND settled NEAR(15) contracts",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), cp: closure verb settled at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_cp_unwound",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"commodity\" AND unwound NEAR(15) contracts",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), cp: closure verb unwound at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_cr_terminated",
+   "class": "cr",
+   "kind": "near",
+   "query": "\"credit\" AND terminated NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), cr: closure verb terminated at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_cr_settled",
+   "class": "cr",
+   "kind": "near",
+   "query": "\"credit\" AND settled NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), cr: closure verb settled at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_cr_unwound",
+   "class": "cr",
+   "kind": "near",
+   "query": "\"credit\" AND unwound NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), cr: closure verb unwound at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_eq_terminated",
+   "class": "eq",
+   "kind": "near",
+   "query": "\"equity\" AND terminated NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), eq: closure verb terminated at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_eq_settled",
+   "class": "eq",
+   "kind": "near",
+   "query": "\"equity\" AND settled NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), eq: closure verb settled at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1a_eq_unwound",
+   "class": "eq",
+   "kind": "near",
+   "query": "\"equity\" AND unwound NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1a (core closure), eq: closure verb unwound at class scope; the branch set is the union of the three verb leaves intersected with the spine (L0 beacon, L1 companion) and the S1 transaction leg where the stock carries it; evidence-basis price at lane 11: T1a 8/15 EXITED, 0/73 NU-2 false"
+  },
+  {
+   "id": "bch.t1b_ir_completed",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate\" AND completed NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1b (completion), ir: completed/finalized realization; eq rides the stock leaf eq.gq_asr_completed by reference. Evidence price: 2/15, 0 false"
+  },
+  {
+   "id": "bch.t1b_fx_completed",
+   "class": "fx",
+   "kind": "near",
+   "query": "\"foreign currency\" AND completed NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1b (completion), fx: completed/finalized realization; eq rides the stock leaf eq.gq_asr_completed by reference. Evidence price: 2/15, 0 false"
+  },
+  {
+   "id": "bch.t1b_cp_completed",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"commodity\" AND completed NEAR(15) contracts",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1b (completion), cp: completed/finalized realization; eq rides the stock leaf eq.gq_asr_completed by reference. Evidence price: 2/15, 0 false"
+  },
+  {
+   "id": "bch.t1b_cr_completed",
+   "class": "cr",
+   "kind": "near",
+   "query": "\"credit\" AND completed NEAR(15) swaps",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1b (completion), cr: completed/finalized realization; eq rides the stock leaf eq.gq_asr_completed by reference. Evidence price: 2/15, 0 false"
+  },
+  {
+   "id": "bch.t1c_ir_terminated_repaid",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate\" AND terminated NEAR(20) repaid",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1c (causation), ir: closure on debt payoff; evidence price 3/15, 0/73 false; the body form was eliminated at lane 11, this leaf is the hit-set realization of the evidence leg"
+  },
+  {
+   "id": "bch.t1c_ir_cancelled_repayment",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate\" AND cancelled NEAR(20) repayment",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-T1 branch T1c (causation), ir: cancelled-on-repayment realization of the debt-payoff pair"
+  },
+  {
+   "id": "bch.n1a_ir_does_not_use",
+   "class": "ir",
+   "kind": "phrase",
+   "query": "\"does not use\" AND \"interest rate swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), ir: DID_NOT_HOLD realization \u2014 negation phrase as AND leg bound to the class target phrase in the same leaf (checklist item 6); price at lane 11: 92 rows, 0 ACTIVE, 0 EXITED"
+  },
+  {
+   "id": "bch.n1a_ir_did_not_enter",
+   "class": "ir",
+   "kind": "phrase",
+   "query": "\"did not enter into\" AND \"interest rate swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), ir: did-not-enter realization of the denial apparatus"
+  },
+  {
+   "id": "bch.n1a_fx_does_not_use",
+   "class": "fx",
+   "kind": "phrase",
+   "query": "\"does not use\" AND \"foreign currency swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), fx: DID_NOT_HOLD realization \u2014 negation phrase as AND leg bound to the class target phrase in the same leaf (checklist item 6); price at lane 11: 92 rows, 0 ACTIVE, 0 EXITED"
+  },
+  {
+   "id": "bch.n1a_fx_did_not_enter",
+   "class": "fx",
+   "kind": "phrase",
+   "query": "\"did not enter into\" AND \"foreign currency swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), fx: did-not-enter realization of the denial apparatus"
+  },
+  {
+   "id": "bch.n1a_cp_does_not_use",
+   "class": "cp",
+   "kind": "phrase",
+   "query": "\"does not use\" AND \"commodity derivatives\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), cp: DID_NOT_HOLD realization \u2014 negation phrase as AND leg bound to the class target phrase in the same leaf (checklist item 6); price at lane 11: 92 rows, 0 ACTIVE, 0 EXITED"
+  },
+  {
+   "id": "bch.n1a_cp_did_not_enter",
+   "class": "cp",
+   "kind": "phrase",
+   "query": "\"did not enter into\" AND \"commodity contracts\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), cp: did-not-enter realization of the denial apparatus"
+  },
+  {
+   "id": "bch.n1a_cr_does_not_use",
+   "class": "cr",
+   "kind": "phrase",
+   "query": "\"does not use\" AND \"credit default swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), cr: DID_NOT_HOLD realization \u2014 negation phrase as AND leg bound to the class target phrase in the same leaf (checklist item 6); price at lane 11: 92 rows, 0 ACTIVE, 0 EXITED"
+  },
+  {
+   "id": "bch.n1a_cr_did_not_enter",
+   "class": "cr",
+   "kind": "phrase",
+   "query": "\"did not enter into\" AND \"credit default swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), cr: did-not-enter realization of the denial apparatus"
+  },
+  {
+   "id": "bch.n1a_eq_does_not_use",
+   "class": "eq",
+   "kind": "phrase",
+   "query": "\"does not use\" AND \"equity swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), eq: DID_NOT_HOLD realization \u2014 negation phrase as AND leg bound to the class target phrase in the same leaf (checklist item 6); price at lane 11: 92 rows, 0 ACTIVE, 0 EXITED"
+  },
+  {
+   "id": "bch.n1a_eq_did_not_enter",
+   "class": "eq",
+   "kind": "phrase",
+   "query": "\"did not enter into\" AND \"equity contracts\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), eq: did-not-enter realization of the denial apparatus"
+  },
+  {
+   "id": "bch.n1a_gen_does_not_use",
+   "class": "gen",
+   "kind": "phrase",
+   "query": "\"does not use\" AND \"derivative instruments\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), gen: DID_NOT_HOLD realization \u2014 negation phrase as AND leg bound to the class target phrase in the same leaf (checklist item 6); price at lane 11: 92 rows, 0 ACTIVE, 0 EXITED"
+  },
+  {
+   "id": "bch.n1a_gen_did_not_enter",
+   "class": "gen",
+   "kind": "phrase",
+   "query": "\"did not enter into\" AND \"derivative contracts\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a (express denial, NU-1), gen: did-not-enter realization of the denial apparatus"
+  },
+  {
+   "id": "bch.n1a_gen_no_derivative_financial_instruments",
+   "class": "gen",
+   "kind": "phrase",
+   "query": "\"no derivative financial instruments\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1a, gen: the canonical express non-use statement (Item 7A form), class-resolving at the read under GENERIC-CLASS promotion"
+  },
+  {
+   "id": "bch.n1b_ir_none_outstanding",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate swaps\" AND none NEAR(10) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), ir: absence realization at the anchor; carries cross-chain gate J-X1 (an in-year transaction leg exits to Chain 1); never prices class INACTIVE alone (scope or whole read supplies it)"
+  },
+  {
+   "id": "bch.n1b_ir_not_outstanding",
+   "class": "ir",
+   "kind": "near",
+   "query": "\"interest rate swaps\" AND not NEAR(6) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), ir: not-outstanding realization"
+  },
+  {
+   "id": "bch.n1b_fx_none_outstanding",
+   "class": "fx",
+   "kind": "near",
+   "query": "\"foreign currency swaps\" AND none NEAR(10) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), fx: absence realization at the anchor; carries cross-chain gate J-X1 (an in-year transaction leg exits to Chain 1); never prices class INACTIVE alone (scope or whole read supplies it)"
+  },
+  {
+   "id": "bch.n1b_fx_not_outstanding",
+   "class": "fx",
+   "kind": "near",
+   "query": "\"foreign currency swaps\" AND not NEAR(6) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), fx: not-outstanding realization"
+  },
+  {
+   "id": "bch.n1b_cp_none_outstanding",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"commodity contracts\" AND none NEAR(10) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), cp: absence realization at the anchor; carries cross-chain gate J-X1 (an in-year transaction leg exits to Chain 1); never prices class INACTIVE alone (scope or whole read supplies it)"
+  },
+  {
+   "id": "bch.n1b_cp_not_outstanding",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"commodity contracts\" AND not NEAR(6) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), cp: not-outstanding realization"
+  },
+  {
+   "id": "bch.n1b_cr_none_outstanding",
+   "class": "cr",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND none NEAR(10) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), cr: absence realization at the anchor; carries cross-chain gate J-X1 (an in-year transaction leg exits to Chain 1); never prices class INACTIVE alone (scope or whole read supplies it)"
+  },
+  {
+   "id": "bch.n1b_cr_not_outstanding",
+   "class": "cr",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND not NEAR(6) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), cr: not-outstanding realization"
+  },
+  {
+   "id": "bch.n1b_eq_none_outstanding",
+   "class": "eq",
+   "kind": "near",
+   "query": "\"equity swaps\" AND none NEAR(10) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), eq: absence realization at the anchor; carries cross-chain gate J-X1 (an in-year transaction leg exits to Chain 1); never prices class INACTIVE alone (scope or whole read supplies it)"
+  },
+  {
+   "id": "bch.n1b_eq_not_outstanding",
+   "class": "eq",
+   "kind": "near",
+   "query": "\"equity swaps\" AND not NEAR(6) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1b (none-outstanding, NU-2), eq: not-outstanding realization"
+  },
+  {
+   "id": "bch.n1c_npns_phrase",
+   "class": "cp",
+   "kind": "phrase",
+   "query": "\"normal purchases and normal sales\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1c (NPNS election, NU-3): the filing\u2019s own stated election; 2 specimens on gold, both INACTIVE cp; class context supplied by the spine intersection"
+  },
+  {
+   "id": "bch.n1c_npns_exception",
+   "class": "cp",
+   "kind": "phrase",
+   "query": "\"normal purchases and normal sales exception\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-N1 branch N1c (NPNS election, NU-3): exception-named realization of the stated election"
+  },
+  {
+   "id": "bch.p1a_ir_may_enter_into",
+   "class": "ir",
+   "kind": "phrase",
+   "query": "\"may enter into\" AND \"interest rate swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), ir: modal leg bound to the class target in-leaf; 18 rows at lane 11, clean at class scope; the chain realizes potential-only \u2014 a filing state only via J-X2 at a whole read"
+  },
+  {
+   "id": "bch.p1a_ir_may_use",
+   "class": "ir",
+   "kind": "phrase",
+   "query": "\"may use\" AND \"interest rate swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), ir: may-use realization"
+  },
+  {
+   "id": "bch.p1a_fx_may_enter_into",
+   "class": "fx",
+   "kind": "phrase",
+   "query": "\"may enter into\" AND \"foreign currency swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), fx: modal leg bound to the class target in-leaf; 18 rows at lane 11, clean at class scope; the chain realizes potential-only \u2014 a filing state only via J-X2 at a whole read"
+  },
+  {
+   "id": "bch.p1a_fx_may_use",
+   "class": "fx",
+   "kind": "phrase",
+   "query": "\"may use\" AND \"foreign currency swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), fx: may-use realization"
+  },
+  {
+   "id": "bch.p1a_cp_may_enter_into",
+   "class": "cp",
+   "kind": "phrase",
+   "query": "\"may enter into\" AND \"commodity derivatives\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), cp: modal leg bound to the class target in-leaf; 18 rows at lane 11, clean at class scope; the chain realizes potential-only \u2014 a filing state only via J-X2 at a whole read"
+  },
+  {
+   "id": "bch.p1a_cp_may_use",
+   "class": "cp",
+   "kind": "phrase",
+   "query": "\"may use\" AND \"commodity derivatives\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), cp: may-use realization"
+  },
+  {
+   "id": "bch.p1a_cr_may_enter_into",
+   "class": "cr",
+   "kind": "phrase",
+   "query": "\"may enter into\" AND \"credit default swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), cr: modal leg bound to the class target in-leaf; 18 rows at lane 11, clean at class scope; the chain realizes potential-only \u2014 a filing state only via J-X2 at a whole read"
+  },
+  {
+   "id": "bch.p1a_cr_may_use",
+   "class": "cr",
+   "kind": "phrase",
+   "query": "\"may use\" AND \"credit default swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), cr: may-use realization"
+  },
+  {
+   "id": "bch.p1a_eq_may_enter_into",
+   "class": "eq",
+   "kind": "phrase",
+   "query": "\"may enter into\" AND \"equity swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), eq: modal leg bound to the class target in-leaf; 18 rows at lane 11, clean at class scope; the chain realizes potential-only \u2014 a filing state only via J-X2 at a whole read"
+  },
+  {
+   "id": "bch.p1a_eq_may_use",
+   "class": "eq",
+   "kind": "phrase",
+   "query": "\"may use\" AND \"equity swaps\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), eq: may-use realization"
+  },
+  {
+   "id": "bch.p1a_gen_may_enter_into",
+   "class": "gen",
+   "kind": "phrase",
+   "query": "\"may enter into\" AND \"derivative instruments\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), gen: modal leg bound to the class target in-leaf; 18 rows at lane 11, clean at class scope; the chain realizes potential-only \u2014 a filing state only via J-X2 at a whole read"
+  },
+  {
+   "id": "bch.p1a_gen_may_use",
+   "class": "gen",
+   "kind": "phrase",
+   "query": "\"may use\" AND \"derivative instruments\"",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "J-P1 branch P1a (potential-only compound, NU-4), gen: may-use realization"
+  },
+  {
+   "id": "bch.l1_fx_outstanding",
+   "class": "fx",
+   "kind": "near",
+   "query": "\"foreign exchange\" AND derivative NEAR(20) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "L1 class-context companion, fx: outstanding at the priced w20 (t08.n1 form, companion to t08.n1_fx_notional)"
+  },
+  {
+   "id": "bch.l1_eq_notional",
+   "class": "eq",
+   "kind": "near",
+   "query": "\"equity swaps\" AND swap NEAR(20) notional",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "L1 class-context companion, eq: notional at the priced w20 on the eq beacon head"
+  },
+  {
+   "id": "bch.l1_cr_outstanding",
+   "class": "cr",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND swap NEAR(20) outstanding",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "L1 class-context companion, cr: outstanding at the priced w20 (companion to cr.ndx_cds_pl_near_notional)"
+  },
+  {
+   "id": "bch.l1_gen_notional",
+   "class": "gen",
+   "kind": "near",
+   "query": "\"derivative instruments\" AND derivative NEAR(20) notional",
+   "source": "beacon-chain-firing-lane14",
+   "role": "combination",
+   "from": "L1 class-context companion, gen: notional at w20 in the t08 form; the gen beacon carries no class context \u2014 this companion measures the generic surface only, promotion happens at junctions"
+  }
+ ]
+}
