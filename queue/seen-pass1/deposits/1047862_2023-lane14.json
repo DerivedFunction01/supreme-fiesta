@@ -1,0 +1,56 @@
+{
+ "accession": "0001047862-24-000012",
+ "cik": 1047862,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swaps of the Clean Energy Businesses were live consolidated positions into FY2023: $982 million notional at December 31, 2022 (Note Q n.(c)), $106 million of interest-rate-swap assets in the December 31, 2022 fair-value table (Note R), $5 million of swap-related amounts recognized in other interest expense in 2023 (Note Q n.(b)), and MD&A attributing 2023 net interest expense in part to lower unrealized gains on interest rate swaps through the sale date. The positions left the group with the March 1, 2023 sale of all of the stock of the Clean Energy Businesses; no interest rate swap is held at December 31, 2023 (Note R's 2023 fair-value table carries no interest-rate-swap line). In-year use, none held at the anchor. The swaps were economic hedges never described as designated, and no dedesignation event is stated.",
+   "location": "Note Q - Derivative Instruments and Hedging Activities; Note R - Fair Value Measurements; Item 7 MD&A (Clean Energy Businesses results of operations)",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.note": "The $(1) million AOCI caption 'unrealized losses on derivatives qualified as cash flow hedges' is static at $(1) million in both 2023 and 2022, with no current-period OCI recognition and no position in the current fair-value table - the R-D2 residue signature; it grounds nothing. The Utilities' own rate exposure is managed through mostly fixed-rate issuance and their variable-rate debt is unhedged; no rate contract is stated for the Utilities in any period."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no foreign currency contract, forward, option, or cross-currency swap is stated anywhere in the document set. Item 7's market-risk section names only interest rate, commodity price, and investment risks; Note Q's derivative population is the commodity book plus the exited Clean Energy Businesses interest rate swaps. No CCIRS is named, so no fx.ccirs payload arises (R-B1 not engaged).",
+   "location": "Whole read: Item 7 Financial and Commodity Market Risks; Note Q; Note R",
+   "state": "INACTIVE",
+   "features": {
+    "fx.note": "Foreign-currency words appear only as pension-plan cash-equivalent content and translation prose; no FX position is stated in any period presented."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Con Edison's subsidiaries hedge market price fluctuations associated with physical purchases and sales of electricity, natural gas, steam and, to a lesser extent, refined fuels using derivative instruments including futures, forwards, basis swaps, options, transmission congestion contracts and financial transmission rights contracts (Note Q), carried at fair value at the anchor: commodity derivative assets $100 million and liabilities $314 million at December 31, 2023 (Note R), hedged volumes tabled at December 31, 2023 (electric energy 34,892,535 MWh; capacity 44,400 MW; natural gas 325,690,000 Dt; refined fuels 3,780,000 gallons), and Item 7 pricing a 10 percent market-price decline at a $149 million decline in fair value of the anchor book. These are economic hedges for which the Utilities do not elect hedge accounting - never designated, so no dedesignation event.",
+   "location": "Note Q - Derivative Instruments and Hedging Activities (incl. hedged-volume table at December 31, 2023); Note R - Fair Value Measurements; Item 7 Commodity Price Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.note": "Qualifying contracts designated as normal purchases or normal sales are not reported at fair value (Note Q); those NPNS-elected physical contracts are non-usage under R-B9 and ground nothing - the ACTIVE rests on the fair-value-carried book, whose positions the Utilities hold as parties (own margin deposits of $7 million at the anchor, Note Q n.(b)) under R-B11's stance test. Pension-plan futures and hedge-fund content is plan-asset content, not a firm position."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative position is stated anywhere in the whole read. Credit default swaps are named only inside Note Q's counterparty credit-policy list ('The Companies use credit policies to manage this risk, including an established credit approval process, monitoring of counterparty limits, netting provisions within agreements, collateral or prepayment arrangements, credit insurance and credit default swaps'), with no position, notional, or carrying amount at the anchor or in-year - policy/practice language under R-B8/R-D3, grounding nothing. The credit-risk-related contingent features tabled in Note Q are collateral features of the commodity book, not a credit-contingent payout instrument (R-B15 not engaged).",
+   "location": "Note Q - Derivative Instruments and Hedging Activities (credit risk passage and contingent-features table); whole read",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "Note Q's credit exposure figures ($92 million Con Edison / $90 million CECONY at December 31, 2023) measure counterparty replacement cost on the open energy book - exposure borne, not a credit position held."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "In March 2023 Con Edison entered into accelerated share repurchase agreements with two dealers to repurchase $1,000 million in aggregate of Con Edison's Common Shares - a bilateral own-share contract entered as a party, within R-B10's ASR-inclusive entered-contract limb. The $1,000 million was paid in 2023 (consolidated statement of cash flows: repurchase of common shares $(1,000) million) and Con Edison received deliveries of 10,543,263 Common Shares in aggregate; no ASR forward or other own-share contract is carried or stated outstanding at December 31, 2023. In-year use, none held at the anchor.",
+   "location": "Item 7 Liquidity and Capital Resources (2023 transactions); capitalization note (Common Shares); consolidated statement of cash flows (financing activities)",
+   "state": "EXITED_YE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants or conversion features issued - the warrant stem's only hits are 'insufficient market liquidity to warrant inclusion in Level 1' valuation prose, and no convertible instrument is stated anywhere in the whole read. LTIP stock options and units (Note O) are employee compensation, not issuer financing instruments."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "source": "expansion tranche t13 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t13-1047862p-20261203T115515Z), primary verified against the packet face (accession 0001047862-24-000012, sha256 662e66ac); guard partial-part BLOCKED verdict evaluated on the body: FALSE - Part II stands entire in the staged body (Item 5 at p.47, Item 7 MD&A including Financial and Commodity Market Risks, Item 7A incorporating Item 7 intra-document, Item 8 with the audited consolidated financial statements and Notes A-X bound in-body), so the body proves whole and was read whole; cover/designation check: combined Form 10-K cover designates Consolidated Edison, Inc. (CIK 1047862 - the consolidating parent in this combined filing, read on the consolidated scope under R-B13) 'FOR THE FISCAL YEAR ENDED DECEMBER 31, 2023' - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
