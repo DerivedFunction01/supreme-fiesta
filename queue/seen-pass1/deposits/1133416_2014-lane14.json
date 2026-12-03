@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-15-096928",
+ "cik": 1133416,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read (swap/notional/collar stems zero hits). Item 7A states the firm, due to the nature of its operations, assets and absence of debt, 'is not exposed to any significant market risks at December 31, 2014 and 2013'; the balance sheet carries no debt (total liabilities $1,703K are accounts payable, accrued expenses and accrued dividends) and no derivative line at either year-end. No in-year rate-contract use is stated, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Consolidated Balance Sheets (F-3); whole-document stem sweep",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure or foreign operation anywhere in the whole read (cross-currency stems zero hits); a domestic clinical-stage biotech whose only currency text is Item 7A's no-significant-market-risk statement. No CCIRS, so R-B1 double-grounding is not engaged.",
+   "location": "Whole document (read + stem sweep); Item 7A",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance as a party (R-B11), or NPNS/normal-purchase election (R-B9 not engaged) anywhere in the whole read (commodit-/NPNS stems zero hits); a pre-revenue drug developer with no physical-delivery book.",
+   "location": "Whole document (read + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere (R-B15 not engaged; credit-default stems zero hits). The only credit surface is Note 2's concentration-of-credit-risk policy over cash and certificates of deposit at well-capitalized institutions ('no significant concentrations of credit risk') \u2014 exposure prose, not a credit position.",
+   "location": "Note 2 (Concentration of Credit Risk); whole document (read + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the whole read, and no liability-classified freestanding own-share instrument at the anchor: Note 2 states there were no warrant liabilities as of December 31, 2014 or 2013, the balance sheet carries no derivative or warrant liability line, and the outstanding issued warrants are equity-classified on the filing's own ASC 815-40 analysis (Note 6 on the 2012 offering warrants; the May 2013 Class A-2/Class B modification charged within equity under ASC 718). Under R-B2 v2/v3 the issued warrants and the convertible preferred conversion features stay under eq.issuer and do not ground the row. Employee/director/consultant stock options are compensation apparatus. No designation language of any kind, so no dedesignation event (R-B6).",
+   "location": "Note 2 (Warrants policy); Note 5 (Stockholders' Equity); Note 6 (Warrants and Warrant Liabilities); Consolidated Balance Sheets (F-3)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "5,470,995 issued warrants outstanding at Dec 31, 2014 (Note 6 table), all equity-classified: Class B investor warrants 4,000,000 @ $3.00 held by the 10X Fund (Series B-1/B-2 transactions, expiring Feb-May 2019/2020 tranches), modified May 6, 2013 (cashless exercise extended to all Class B; Class A-2 and Class B lives extended five years) with the $8,763K incremental fair value charged within equity under ASC 718 (equity statement: Modification of warrants, APIC +8,763 / retained deficit -8,763); March 28, 2012 offering warrants 1,317,161 @ $5.63 expiring Mar 28, 2017, expressly determined under ASC 815-40 to be not derivative liabilities and recorded in APIC (Note 6); consultant and placement-agent warrants (incl. 20,000 @ $5.45 granted Oct 30, 2014). Note 2 warrant policy: 'There were no warrant liabilities as of December 31, 2014 or 2013' \u2014 no liability-classified freestanding own-share instrument at the anchor, so R-B2 v2/v3 does not ground the row. Conversion features of the firm's own issued preferred stay issuer-side: Series A 12% convertible (1,402,500 shares o/s), Series B-1/B-2 redeemable convertible (mezzanine; embedded beneficial conversion feature accreted within the instrument), Series C super dividend convertible (176 shares o/s; its post-conversion dividend right requires bifurcation but was de minimis at issuance and at both year-ends \u2014 embedded in an own-issued instrument, R-B7 carve-out). Historical form: the Feb 2006/Series A warrants were liability-classified at issuance (anti-dilution provision; shares issuable exceeded authorized shares), reclassified to equity in Q2 2008 on the authorized-share increase, and expired Feb 4, 2012 \u2014 no FY2014 consequence."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001193125-15-096928, sha256 a8df5a38); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 the staged body is the complete filing unit (cover, Part I entire, Part II entire with Item 6 selected data, Item 7 MD&A in full, Item 7A, Item 8 answered by the audited consolidated financial statements and Notes 1-13 bound into the same document at F-1-F-29 behind Item 15 and the signature block, Items 9/9A/9B, Part III proxy-incorporation stubs, Part IV); no Exhibit 13 delegation anywhere (exhibit-13 and annual-report-to-shareholders stems zero hits), so the body was read whole; cover/designation check: Form 10-K cover designates Galectin Therapeutics Inc., 'For the fiscal year ended December 31, 2014' (Commission File No. 001-31791) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
