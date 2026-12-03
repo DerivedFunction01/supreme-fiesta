@@ -1,0 +1,67 @@
+[
+  {
+    "accession": "0000912057-96-004491",
+    "cik": "356171",
+    "fiscal_year": "1995",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Packet 356171_1995 (expansion draw bulk supply, bulk shard A (local-main)): primary 10-K405 0000912057-96-004491 read whole in place \u2014 Parts I, II and IV entire (Part III Items 10-14 proxy-incorporated stubs and signature block excepted as known-empty), EX-11.1 read, EX-13.1 (1995 Annual Report to Shareholders: consolidated statements, Notes A-T, MD&A) read in place as the delegated Items 7-8 carrier including the text riding after the signature block, EX-23.1/EX-23.2/EX-27 read; post-read stem sweep over the whole submission with every hit eyeballed. Guard-clean face sustained on the body \u2014 not a shell: the statements/notes carrier (EX-13.1) rides inside the staged submission. Accession first segment 912057 is the filing agent's CIK; header COMPANY DATA names the registrant TRICO BANCSHARES with CENTRAL INDEX KEY 0000356171, matching the key CIK \u2014 deposited under cik '356171'. Cover designates 'For the fiscal year ended December 31, 1995' (calendar-year filer, FYE 1231, conformed period 19951231); no \u00b11 discrepancy, fiscal_year '1995' as keyed.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "MD&A 'OFF-BALANCE SHEET ITEMS' states expressly: 'The Bank has not entered into any contracts for financial derivative instruments such as futures, swaps, options etc.', and that commitments to extend credit were the sole source of off-balance-sheet risk. Note F itemizes all long-term debt as fixed-rate FHLB loans, FHLB repurchase agreements and capital lease obligations \u2014 plain borrowings; sweep hits for swap/notional/collar/cap/floor/hedg-/dedesignat- are zero apart from that sentence.",
+        "location": "EX-13.1 MD&A, Off-Balance Sheet Items (Exhibit 13.1 p.40); Note F - Long-Term Debt and Other Borrowings",
+        "features": {
+          "ir.swap": "none disclosed \u2014 express non-use statement",
+          "named_call": "Mortgage operations (Note A): mortgage loans held for sale of $783,000 at December 31, 1995 with the Company having 'entered into commitments to sell all of these loans at year end' could be read as mortgage-pipeline forward sale commitments grounding ir. Not taken: the loans are sold 'for cash proceeds equal to the fair value of the loans', no price or notional terms distinct from the held-for-sale loans themselves are itemized, and the filer states both that commitments to extend credit were its sole off-balance-sheet instruments and that it has not entered into any derivative contracts \u2014 there is no itemized commitments-to-sell book separate from the loans held for sale.",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Zero hits for currency/cross-currency over the whole submission; Item 1 states the Bank 'does not offer trust services or international banking services'; operations are wholly domestic (northern California counties), all deposits and loans USD. No FX contract, foreign-currency debt or translation item exists; no CCIRS question arises.",
+        "location": "Item 1 Business \u2014 Provision of Banking Services; whole-submission stem sweep",
+        "features": {
+          "fx.forward": "none disclosed",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity/futures/forward book: the MD&A express non-use statement names futures among the derivative contracts not entered into; no NPNS election is stated and there is no forward book for one to attach to. Agricultural loans are ordinary balance-sheet lending, not commodity positions.",
+        "location": "EX-13.1 MD&A, Off-Balance Sheet Items; Note A / Item 1 loan discussion",
+        "features": {
+          "cp.futures": "none disclosed \u2014 express non-use statement",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Note O discloses the only off-balance-sheet credit forms: commitments to extend credit ($78,027K across commercial/consumer/real-estate categories at December 31, 1995) and standby letters of credit of $414K issued 'to guarantee the performance of a customer to a third party... primarily issued to support private borrowing arrangements' \u2014 stand-ready support, not a credit-contingent payout contract; no credit derivative is named anywhere (R-B15 not engaged).",
+        "location": "Note O - Financial Instruments With Off-Balance Sheet Risk; Note Q fair-value passage on commitments and standby letters of credit",
+        "features": {
+          "cr.standby_lc": "$414K at December 31, 1995 \u2014 stand-ready support",
+          "named_call": "Counter-reading: a standby letter of credit pays on customer nonperformance and is therefore credit-contingent under R-B15. Not taken under the standing rule: guarantees and stand-ready support are not cr positions; no payout referenced to a credit event under a derivative contract exists.",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No held warrants/options on another firm's stock and no liability-classified freestanding own-share instrument. Issuer-side only: Note J stock option plans (518,830 options outstanding at December 31, 1995 under the 1995/1993/1989 plans) and the Series B cumulative nonvoting preferred stock, carried inside shareholders' equity at $3,899K at December 31, 1994 and redeemed August 1, 1995 on its stated redemption date. Balance sheet carries no liability or mezzanine/temporary-equity caption for any own-share instrument.",
+        "location": "Note J - Stock Options; Note H - Preferred Stock; Consolidated Balance Sheets (shareholders' equity)",
+        "features": {
+          "eq.issuer": "Stock option plans (518,830 options outstanding at the anchor) and Series B 10.5% cumulative nonvoting preferred (8,000 shares, $500 liquidation value), equity-carried and redeemed August 1, 1995 on its stated redemption date \u2014 issued instruments, non-usage.",
+          "named_call_1": "Counter-reading: the in-year redemption of the Series B preferred is an EXITED or a liability-form written instrument. Not taken: the preferred was carried inside shareholders' equity (not a liability caption and not mezzanine), it is an issued share redeemed on its stated date, and EXITED prices the exit of a grounding held position, which an issued equity-classified share never is. The Series C preferred redemption (December 1993) is pre-period and the same issuer-side form.",
+          "named_call_2": "EX-11.1 caption 'Income before adjustment for interest expense on convertible capital notes' could be read as evidencing a convertible note. Not taken: no such instrument exists \u2014 Note F itemizes all long-term debt with no convertible note, no balance-sheet caption carries one, no interest adjustment amount is shown, and Note A states common stock equivalents consist solely of options under the stock option plans. A legacy exhibit caption, not a position. The 'mandatory convertible debt securities / hybrid capital instruments' phrases in Item 1 and MD&A are generic regulatory Tier 2 capital definitions, no instrument issued.",
+          "named_call_3": "The equity statement's 'DEBT GUARANTEE FOR ESOP' contra-equity column ($(120)K at December 31, 1992) was eliminated in 1993 \u2014 pre-period; in any event a guarantee of the Company's own ESOP borrowing is stand-ready support over its own shares, issuer-side, not a position at the FY1995 anchor.",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]
