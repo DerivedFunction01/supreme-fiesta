@@ -1,0 +1,44 @@
+{
+ "accession": "0001214659-16-010883",
+ "cik": 1437283,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: swap/notional/collar stems zero hits; every 'interest rate' hit is a Black-Scholes risk-free-rate input for the firm's own option/warrant valuations. Debt is fixed-rate 10% paper (Notes 4-5); no hedge designation, no AOCI derivative component (sole OCI item is foreign currency translation). No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole filing (stem sweep: swap 0, notional 0, collar 0); Notes 4-5 (F-13/F-14)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract, forward, or cross-currency instrument anywhere (cross-currency stem zero hits; no CCIRS, R-B1 not engaged). The only currency content is ASC 830 translation of the former England office (GBP functional currency, office closed September 2015; cumulative translation adjustment released on closing) - translation AOCI is not derivative evidence (R-D2). Item 7A not required; MD&A's reduced 'foreign exchange losses' are the closed office's translation items, not contracts.",
+   "location": "Note 1, Foreign Currency Translation (F-9); Item 7 MD&A (p.12); Consolidated Statement of Comprehensive Loss (F-5)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance (R-B11 - every 'future' hit is prose), no NPNS election (R-B9 not engaged; NPNS stem zero hits). A pre-revenue consumer-payments technology firm with no physical-delivery book.",
+   "location": "Whole filing (stem sweep: commodit- mass nil, NPNS 0)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere (credit-default stem zero hits; R-B15 not engaged). The only credit surface is Note 1's concentration-of-credit-risk prose over cash deposits at a financial institution (FDIC coverage) - counterparty/deposit prose, not a credit position.",
+   "location": "Note 1, Concentration of Credit Risk Involving Cash (F-9)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No eq contract position: no equity swap, forward, purchased option, or held warrant (R-D6 not engaged); no freestanding liability-classified own-share instrument stands at the anchor. Every derivative-classified item is issuer-side: the Series A and Series B convertible preferred conversion features are embedded derivatives in the firm's OWN issued instruments (Note 8) - under R-B7's carve-out they stay under eq.issuer and are not classed by underlying; the filing values them at $0 at December 31, 2015 in any case. All issued warrants are equity-classified in the filing's own words (ASC 480-10-25), staying under eq.issuer under R-B2 v2/v3; the 2015 secured convertible notes' conversion feature is accounted for as a beneficial conversion feature (Note 1 policy: does not qualify for derivative treatment). Specimens carried on the eq.issuer payload.",
+   "location": "Note 8 - Convertible Preferred Stock (F-16/F-17); Note 10 warrant table (F-21); Note 4 (F-13); Note 1 convertible-notes policy (F-10)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issued warrants, all equity-classified under ASC 480-10-25 and outstanding at Dec 31, 2015 (26,365,896 warrants, wtd avg $1.02, Note 10): Series A Warrants 10,860,000 @ $1.00 and Series B Warrants 2,837,800 @ $1.00 issued with the 2014 preferred placements, 2015 note warrants @ $0.90 (Notes 5/13), and the Feb 2014 warrant-exchange/modification population. Embedded conversion features of the firm's own Series A Preferred (BCF $1,648,825 Jan 2014 tranche + $3,489,000 Apr 2014 tranche) and Series B Preferred ($375,841), each classified by the filing as an embedded derivative liability under ASC 815 at issuance and each valued $0 at Dec 31, 2015 (Series A first tranche $0 at Dec 31, 2014); the three sum to the $5,513,666 FY2014 'change in fair value of embedded derivative liability' gain. Series A/B Preferred themselves classified permanent equity. 2015 10% Secured Convertible Notes ($2,940,000, convertible into Series B Preferred) carry a beneficial conversion feature, not derivative treatment. All issuer-side financing under R-B2/R-B7 carve-out; none grounds the eq row."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t11 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t11-20261203T110808Z), primary verified against the packet face (accession 0001214659-16-010883, sha256 1e7dbc0c); guard partial-part BLOCKED verdict evaluated on the body: FALSE - Part II stands entire in the staged body (Items 5, 6 not applicable, 7 MD&A, 7A not required, Item 8 answered by the audited financial statements bound into the same primary at F-1 to F-24 after the signature page, Items 9/9A/9B) and Part I likewise entire; the body proves whole and was read whole; cover/designation check: Form 10-K cover designates Virtual Piggy, Inc., 'For the fiscal year ended December 31, 2015' (Commission File Number 0-53944) - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
