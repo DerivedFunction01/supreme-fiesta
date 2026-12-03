@@ -1,0 +1,58 @@
+[
+ {
+  "accession": "0000826253-11-000025",
+  "cik": "826253",
+  "fiscal_year": "2011",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "expansion tranche t6 first read on the staged primary (store/captures/expansion-t1/), claimed via reg.py claim for lane 07 before the read; packet guard-clean, primary-only document set (no Exhibit 13; financial statements carried in Item 8 of the primary); cover designation year 2011 (fiscal year ended February 28, 2011) matches the packet key, no gap",
+  "classes": {
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative, futures contract, or commodity-linked instrument appears anywhere (sweep: 'commodity' 0, 'notional' 0, 'collar' 0; every 'future' hit is ordinary prose \u2014 future cash flows, future delivery of product, forward-looking statements). The firm's inventory is manufactured AuraGen/VIPER components and finished units held for sale (Note 3), not commodity contracts, and no purchase or sale contract is stated to be a derivative or NPNS-elected. No dedesignation event (sweep: 'dedesignat' 0, 'hedg' 0).",
+    "location": "Whole document read plus stem sweep; nearest text is Note 3 'Inventories' (F-11 to F-12) and the Item 1 product description",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'deriv' 1 hit = 'revenues derived from sales'). The credit text is trade-credit only \u2014 the accounts-receivable allowance policy (Note 2) and customer creditworthiness prose \u2014 plus the going-concern and Chapter 11 history in Item 1A/Note 11, none of it a credit-derivative position of the firm and no R-B15 instrument: no payout in the filing is contingent on a credit event. No dedesignation event.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 2 'Accounts Receivable' (F-8) and Item 1A risk factors",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative position: every own-share instrument in the filing is issuer-side and equity-classified, recorded as eq.issuer under R-B2, not priced as a position. Warrants outstanding at February 28, 2011: 8,688,576 at $0.75-$4.00 (Note 10 warrant table, F-16), including 2,069,840 five-year warrants attached to the fiscal 2011 private placements at $0.75-$1.50, 250,000 Board-member warrants at $0.75, and 1,400,000 CEO options re-characterized as warrants; 1,644,057 warrants at $4.00 expired during fiscal 2011. Employee options outstanding under the 2006 Employee Stock Option Plan: 5,304,500 at $0.75 (Note 10, F-15), expensed under ASC 718/505-50 with Black-Scholes. Convertible notes outstanding at the anchor (Notes 6-7): the $500,000 7% note convertible at $3.00 per share due 2013; two fiscal-2010 convertible notes totaling $290,000 at $0.75 (past due); the CEO's $360,000 convertible note at $0.75 (converted after year end, Note 15) and the President's $50,000 convertible note at $0.75. The CEO note's $72,000 beneficial conversion feature was recorded in additional paid-in capital as a debt discount \u2014 an equity BCF, not a bifurcated derivative; the balance sheet carries no derivative liability, and no ASC 815 bifurcation or liability classification of any warrant, option, or conversion feature is stated anywhere (sweep: 'bifurcat' 0, 'embedded' 0, 'derivative liability' 0). No warrants or options held on another firm's stock. No dedesignation event.",
+    "location": "Note 10 'Stockholders' Equity' \u2014 Warrants and Employee Stock Options (F-14 to F-16); Note 6 'Notes Payable' (F-13); Note 7 'Notes Payable \u2014 Related Party' (F-13); Part II Item 5 unregistered sales; Consolidated Balance Sheet (F-2)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "outstanding at year end: 8,688,576 issued warrants ($0.75-$4.00, incl. 2,069,840 five-year warrants attached to fiscal 2011 private placements and 250,000 Board warrants), 5,304,500 employee options under the 2006 Plan at $0.75, and convertible notes outstanding at February 28, 2011 ($500,000 7% note convertible at $3.00 due 2013; $290,000 convertible notes at $0.75; CEO $360,000 and President $50,000 convertible notes at $0.75, the CEO note carrying a $72,000 beneficial conversion feature recorded in APIC). All equity-classified; no liability classification, bifurcation, or derivative-liability carrying stated."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign-exchange contract, currency derivative, or FX hedging disclosure appears anywhere (sweep: 'currency' 0, 'exchange rate' 0; 'foreign' hits are foreign-based suppliers and foreign marketing prose). The firm sells internationally \u2014 distributors in South Korea, Israel, France/Indonesia and Mexico (Item 1) and a geographic revenue split in Note 14 (Canada $842,780; Europe $76,876; Asia $653,580) \u2014 but no FX position, programme, or exposure-management language is stated, so there is no anchor position and nothing to price. No dedesignation event.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Business' distributor disclosure and Note 14 'Segment Information' (F-19)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest-rate swap, cap, floor, or collar appears anywhere (sweep: 'swap' 0, 'collar' 0, 'notional' 0; 'floor' hits are the second floor of the leased facility in Item 2; 'cap' hits are the Koyah Partners names). All borrowings are fixed-rate with no rate-risk management stated: the Breslow related-party demand notes at 10% ($8,500,000 plus $1,193,110 accrued interest at February 28, 2011, Note 7), short-term demand notes at 10% (Note 6), and the 7% convertible note \u2014 fixed coupons on the issuer's own debt are not interest-rate derivative positions. No dedesignation event.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 6 'Notes Payable' (F-13), Note 7 'Notes Payable \u2014 Related Party' (F-13), and MD&A 'Liquidity and Capital Resources'",
+    "features": {
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]
