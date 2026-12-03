@@ -1,0 +1,47 @@
+{
+ "accession": "0000927016-99-001004",
+ "cik": 66479,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "ACTIVE_YE: cross-currency (U.S. dollar/Japanese yen) debt swap agreements covering both principal and interest stand open at December 31, 1998 \u2014 $110,000 thousand of debt swapped (1994 swap $80,000 at a yen rate of 4.49 percent maturing 2004; December 1997 swap $30,000 at 1.39 percent maturing 2003), the interest-rate component's cash differential accrued as an adjustment to interest expense; the swaps ground ir beside fx under R-B1 on the filing's own interest-rate framing (see ir.ccirs payload). No standalone interest rate swap, cap, floor or other rate contract stands apart from the cross-currency swaps.",
+   "location": "Note J, Long-term Debt (swap terms); Note A, Financial Instruments policy; MD&A, Market Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.ccirs": "U.S. dollar to Japanese yen debt swap agreements covering both principal and interest, $110,000 thousand in aggregate, open at December 31, 1998 ('the effect of foreign currency exchange rate fluctuations resulting from the yen swap agreements open at December 31, 1998 are included in translation adjustments'): a January 1994 swap exchanging $80,000 of dollar debt service obligations for a yen obligation of 8,760,000 yen bearing interest at 4.49 percent, maturing 2004, and a December 1997 currency swap exchanging $30,000 for 3,840,000 yen at 1.39 percent, maturing 2003; the dollar debt swapped carried a weighted average fixed interest rate of 6.7 percent against a weighted average fixed yen rate of 3.6 percent. The filing frames the contracts in interest-rate terms on its face \u2014 entered 'to manage interest and foreign currency exchange rate exposures', 'the cash differential paid or received under the interest rate component of the debt swap agreements are accrued and recognized as an adjustment to interest expense', and cash flows 'related to the interest rate swap' \u2014 so the fixed-to-fixed form double-grounds under R-B1 v3 on the filing's own rate framing with stated rates on both legs."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "ACTIVE_YE on two grounds: (1) the U.S. dollar/Japanese yen debt swap agreements described in the ir row, hedging the net equity/yen exposure, open at December 31, 1998 and maturing 2003/2004 (fx.ccirs payload); (2) foreign currency option contracts to sell yen outstanding at the anchor \u2014 'At December 31, 1998, the Company has only option contracts to sell yen aggregating $47,288' (thousand), all open options expiring within 15 months, unamortized premiums of $1,389 included in other current assets at December 31, 1998, with realized gains net of premiums of $2,232 in 1998.",
+   "location": "Note K, Foreign Exchange; MD&A, Market Risk \u2014 Foreign Exchange",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.ccirs": "U.S. dollar to Japanese yen debt swap agreements covering both principal and interest, $110,000 thousand in aggregate, open at December 31, 1998 ('the effect of foreign currency exchange rate fluctuations resulting from the yen swap agreements open at December 31, 1998 are included in translation adjustments'): a January 1994 swap exchanging $80,000 of dollar debt service obligations for a yen obligation of 8,760,000 yen bearing interest at 4.49 percent, maturing 2004, and a December 1997 currency swap exchanging $30,000 for 3,840,000 yen at 1.39 percent, maturing 2003; the dollar debt swapped carried a weighted average fixed interest rate of 6.7 percent against a weighted average fixed yen rate of 3.6 percent. The filing frames the contracts in interest-rate terms on its face \u2014 entered 'to manage interest and foreign currency exchange rate exposures', 'the cash differential paid or received under the interest rate component of the debt swap agreements are accrued and recognized as an adjustment to interest expense', and cash flows 'related to the interest rate swap' \u2014 so the fixed-to-fixed form double-grounds under R-B1 v3 on the filing's own rate framing with stated rates on both legs."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "INACTIVE on a whole read: no commodity contract of any kind is attested \u2014 no futures, forwards, swaps, options or physical-delivery contracts over any commodity underlying appear anywhere in the filing or its exhibits; the stem sweep returns zero commodity and zero futures hits. The Company's exposures are interest-rate and foreign-currency only, managed through the yen swaps and options recorded in the ir/fx rows.",
+   "location": "Whole-filing read; Note A, Financial Instruments; MD&A, Market Risk",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "INACTIVE on a whole read: no credit default swap, credit-linked instrument, risk participation, guarantee of a third party's obligations, or credit-contingent payout appears anywhere in the filing. The credit surface is counterparty/customer context only \u2014 exposure to nonperformance by the major-financial-institution counterparties to the debt swap agreements, monitored with amounts limited by policy, and ongoing credit evaluations of trade customers (creditdq.context form) \u2014 which is not a credit position under R-B15.",
+   "location": "Whole-filing read; MD&A, Market Risk \u2014 Credit Risk; Note A, Concentration of Credit Risk",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "INACTIVE on a whole read: no equity swap, equity forward, purchased equity option, ASR, or held warrant over own or third-party shares stands in the filing. The equity surface is the two fixed stock option plans of Note O (employee/director compensation apparatus, not issuer financing instruments and not entered contracts) and representations-and-warranties language in the exhibit credit/note-purchase agreements; the single 'warrant' stem hit in the primary is product warranty/repair services prose. No convertible instrument exists in the filing (zero convertible hits).",
+   "location": "Whole-filing read; Note O, Stock Plans; Exhibits 10.12/10.13 (representations and warranties)",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1998,
+ "reader": "lane14",
+ "source": "round2-exited completion set (lane 13 commission; lane 02 exitedt02full capture), primary verified against the packet face (accession 0000927016-99-001004); cover-form/designation check first: Form 10-K for the fiscal year ended December 31, 1998 (Millipore Corporation) \u2014 designation matches the key year; read whole from the staged submission (10-K document entire, exhibits swept)",
+ "supersede": true
+}
