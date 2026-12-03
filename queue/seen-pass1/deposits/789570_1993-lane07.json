@@ -1,0 +1,62 @@
+[
+ {
+  "accession": "0000898430-94-000218",
+  "cik": "789570",
+  "fiscal_year": "1993",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion draw bulk supply packet 789570 FY1993 (bulk shard A, local-main), guard-clean face sustained on the body. Primary is the complete 6-document submission (PUBLIC DOCUMENT COUNT: 6): Form 10-K, EX-10.21 Participation Agreement, EX-10.22 Letter of Credit and Reimbursement Agreement, EX-13 Annual Report, EX-21, EX-23. Cover verifies fiscal year ended December 31, 1993 against the key -- no +/-1 discrepancy. Items 5-8 delegate to the 1993 Annual Report to Stockholders, which rides inside the submission as EX-13 and was read in place (MD&A, financial statements, Notes 1-17); Part III Items 10-14 are proxy-incorporated stubs (known-empty class) and the signature block excepted. Whole read plus post-read stem sweep with every hit eyeballed.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate swap, cap or collar is held by the Company or any consolidated subsidiary. The only swap text in the submission is in EX-10.21 (Participation Agreement dated November 9, 1993, the synthetic equipment-lease financing): the defined term 'Swap Agreement(s)' covers interest rate swap/cap/collar agreements entered into by a Certificate Holder in respect of its own Certificate, or by The Industrial Bank of Japan, Limited, Los Angeles Agency in respect of its nonrecourse loan to MGM Trust No. 2 -- the investors'/lender's own funding hedges, not positions of the registrant. Under Section 7.5 the Lessee and Sublessee (MGM Grand Hotel entities) merely indemnify an Indemnitee against 'Excess Costs' of funding such a Swap Agreement at a rate higher than 5% per annum; no MGM entity is a swap counterparty, and the financial statements disclose no swap (EX-13 Notes 1-17 silent; sweep: 'swap' 5 hits, all in EX-10.21 table of contents / Section 7.5 / the definition; 'hedg-' 0; 'notional' 0). NAMED CALL: the Section 7.5 indemnity is stand-ready support of another party's hedge funding cost, not an entered IR position of the registrant. Counter-reading recorded and not taken: the indemnity gives the MGM group contingent economic exposure to a Certificate Holder's swap funding cost above 5% -- but the swap counterparty is the Certificate Holder/IBJ, and an indemnity of a third party's hedge cost is not a derivative contract the registrant holds. Registrant debt is fixed-rate (11-3/4% and 12% First Mortgage Notes of MGM Finance; $10M laundry facility loan) with no rate contracts.",
+    "location": "EX-10.21 Section 7.5 (Swap Agreement Indemnity) and Annex A definition of 'Swap Agreement(s)'; EX-13 Note 11 (Long Term Debt)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.swap_agreement_scope": "third-party funding hedges only (Certificate Holders / IBJ Los Angeles Agency)",
+     "ir.section_7_5_indemnity": "Excess Costs above 5% per annum -- considered, not classed"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: no foreign exchange contract, forward, or currency swap appears anywhere ('cross-currency' 0; 'currency' 3 hits, all Bank Secrecy Act currency-transaction reporting in Item 1 and 'Comptroller of the Currency' in EX-10.21; 'foreign' hits are foreign-gaming regulation, tax-indemnity and foreign-corporation qualification boilerplate). Operations are a Las Vegas hotel/casino/theme park and a domestic charter airline; EX-13 Note 17 states revenues and assets of operations outside the United States are not significant. No CCIRS question arises -- no cross-currency instrument exists in the filing.",
+    "location": "Whole submission read plus stem sweep; EX-13 Note 17 (Industry Segments)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position or forward book appears anywhere ('futures' 0; 'commodity' 0; 'forward' hits are notice-forwarding boilerplate in the exhibits and net-operating-loss carryforwards). The sole commodity exposure is MGM Grand Air's jet fuel, and Item 1 states affirmatively that 'MGM Grand Air purchases fuel on standard airline trade terms, which do not provide protection against price increases or assure availability of supplies' -- spot purchases, expressly unhedged. No NPNS / normal-purchase election is stated anywhere ('NPNS' 0, 'normal purchase' 0), and no forward book exists for an election to attach to.",
+    "location": "Item 1, 'MGM Grand Air -- Fuel'; whole submission read plus stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "cp.fuel": "jet fuel bought on standard trade terms, expressly no price protection"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap or credit-contingent payout contract appears anywhere ('credit default' 0; R-B15 not engaged -- no payout in the filing is contingent on a third-party credit event). The Company is guarantor of its consolidated subsidiaries' obligations (Guarantor under EX-10.21 for the Lessee/Sublessee obligations; guarantor of MGM Finance's First Mortgage Notes under the May 1, 1992 Indenture) and is account party on the Bank of America letter of credit under EX-10.22 (Commitment the lesser of $7,000,000 and 20% of the Master Lease balance) supporting its own group's lease obligations -- guarantees and stand-ready credit support, not credit-derivative positions. Note 16 also records an irrevocable $100,000,000 bank letter of credit procured by controlling shareholder Tracinda, outstanding May to October 1992, assuring the Company's additional-equity obligation: pre-period (expired before FY1993) and support provided by the shareholder, not a registrant position.",
+    "location": "EX-10.21 (Guarantor; Section 2.1(d)-(e)); EX-10.22 Sections 1.1 ('Commitment') and 2.1; EX-13 Note 16 (Related-Party Transactions)",
+    "features": {
+     "read.coverage": "whole",
+     "cr.guarantees": "intra-group guarantees of consolidated subsidiaries' notes and lease obligations -- stand-ready support, not classed"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Every equity-linked instrument in the filing is the registrant's own issuance: common stock (including the 1991 and 1992 rights offerings, Notes 5, and the August 1993 public offering, Note 6) and the Note 14 nonqualified/incentive stock option plans (1,792,100 options outstanding at December 31, 1993 -- issuer compensation). No warrants or convertible securities are issued or outstanding ('convertib-' 1 hit is the 'Disqualified Capital Stock' defined-term boilerplate in EX-10.21; 'warrant' hits are representations-and-warranties boilerplate), and EX-10.21 representation (ab) confirms there are no outstanding subscriptions, options, warrants, calls or rights relating to any capital stock of the Lessee or Sublessee. No warrant or option on another firm's stock is held: the only held option is the November 1992 no-cost two-year option granted by Tracinda to purchase approximately 18 acres of undeveloped land at Tracinda's purchase cost (Note 16) -- its underlying is real property, not an equity security, so it does not ground eq. Recorded under eq.issuer as non-usage.",
+    "location": "EX-13 Notes 5, 6, 14 and 16; EX-10.21 representation (ab)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "common stock, rights offerings, and employee stock option plans only; Tracinda land purchase option is a real-property underlying, not an equity position"
+    }
+   }
+  }
+ }
+]
