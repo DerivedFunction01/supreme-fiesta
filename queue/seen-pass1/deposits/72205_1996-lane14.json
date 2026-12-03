@@ -1,0 +1,44 @@
+{
+ "accession": "0000897069-97-000015",
+ "cik": 72205,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set: no swap, cap, collar or rate forward is named in the 10-K body, the EX-10 agreements, or EX-13 Notes 1-14, and the stem sweep returns zero hits on swap/hedg/notional/collar. The firm's only rate surface is the pricing of its own bank borrowings (SunTrust line at LIBOR + 250bp, AmSouth line at 30-day LIBOR + 2.25%, floor plan loans up to prime + 1.50%) \u2014 terms of its own debt, not positions; Note 9 states no borrowings were outstanding under either credit facility at the November 2, 1996 anchor. No in-year derivative use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "EX-13 Note 9 (Financing Agreements); EX-10 Revolving Credit Agreement sec. A.5 and Loan Agreement sec. 1 (rate terms of own borrowings)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, or cross-currency swap anywhere in the set; the sweep returns zero hits on currency/cross-currency stems. Item 1 states all sales in the last two fiscal years were made in Florida and the notes state no foreign operations or currency exposure \u2014 exposure itself is absent, and no CCIRS arises (R-B1 not engaged).",
+   "location": "Item 1 (Description of Business \u2014 sales exclusively in Florida); EX-13 Notes 1-14 (no currency instrument)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS-elected contract anywhere in the set; the sweep returns zero hits on commodity/futures stems. Lumber, plywood and other components are ordinary-course physical purchases from outside suppliers with no contract position stated, and the firm takes no stance as a party to any futures instrument (R-B11 looked-and-absent; R-B9 not engaged \u2014 no election stated).",
+   "location": "Item 1 (component purchases from outside suppliers); EX-13 Notes 1-14 (no commodity instrument)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout position (R-B15 not engaged). Considered and excluded on this row: the dealer floor plan repurchase agreements (Item 1; EX-13 Note 13) \u2014 on a dealer's default to its own financing source the firm must repurchase its own manufactured homes at 70-100% of invoice price, contingent liability approximately $1,270,000 at the anchor, no homes repurchased in 1996, 1995 or 1994. The obligation settles by physical repurchase of the firm's own product and is disclosed as an ordinary-course contingent liability of the distribution channel \u2014 guarantee-form support on its own sold production, not a credit derivative position. The remaining credit surface is trade receivables concentration in Florida (Note 1).",
+   "location": "Item 1 (repurchase agreements with dealer financing institutions); EX-13 Note 13 (Repurchase Agreements) and Note 1 (Concentration of Credit Risk)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the set, and no freestanding liability-classified own-share instrument; the balance sheet carries no derivative or warrant liability. The issuer complex is recorded under eq.issuer: stock options granted February 1993 to an investor relations consultant over 20,000 shares, exercised December 18, 1995 at $5.00/$7.00 (Note 10) \u2014 issuer instruments under R-B2; preferred stock authorized in series, never issued. Treasury stock purchases (19,600 shares in fiscal 1995, none in fiscal 1996) are outright open-market repurchases, not entered own-share forwards (R-B10).",
+   "location": "EX-13 Note 10 (Stockholders' Equity) and Consolidated Statements of Changes in Stockholders' Equity",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Stock options granted February 1993 to an investor relations consultant to purchase 20,000 shares of common stock, exercised December 18, 1995 (5,000 shares at $5.00 and 15,000 shares at $7.00); preferred stock $.10 par, 500,000 shares authorized in series, none ever issued. Issuer instruments recorded under R-B2; no warrants or conversion features issued."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000897069-97-000015, sha256 e90d5cd0); cover/designation check first: the Form 10-K cover designates 'For the fiscal year ended November 2, 1996' (conformed period of report 19961102) \u2014 designation matches the key year; Item 8 delegates the financial statements to Exhibit 13, which stands inside the packet's document set (EX-13, sequence 4) and was read in full as part of the set under R-B4; read whole from the staged packet under the pre-2001 form (10-K body, EX-10 credit agreements, EX-13 statements and Notes 1-14, EX-21, EX-27; Part III Items 10-14 proxy-incorporated and signature block excluded)",
+ "supersede": true
+}
