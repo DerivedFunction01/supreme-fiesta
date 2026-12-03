@@ -1,0 +1,410 @@
+{
+ "note": "Tuning pass family 1, tranche B \u2014 the intake matrix's multiword names (crude oil, natural gas, heating oil; 15 leaves, AND + head-token form) stepped to widths {8,20,30} (45 leaf-counts). CORRECTION to the price's arithmetic: these 45 are a subset of the matrix's 85 leaves, not additive to them \u2014 the family totals 255 leaf-counts and the pass total is ~509, not ~554. The two-tranche structure stands as priced. priced in pricing/near-tuning-pass-price.md",
+ "leaves": [
+  {
+   "id": "cp.crude_oil_near_futures_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(8) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_futures (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_futures_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(20) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_futures (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_futures_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(30) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_futures (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_forwards_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(8) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_forwards (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_forwards_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(20) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_forwards (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_forwards_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(30) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_forwards (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_swaps_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(8) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_swaps (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_swaps_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(20) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_swaps (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_swaps_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(30) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_swaps (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_options_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(8) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_options (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_options_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(20) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_options (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_options_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(30) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_options (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_contracts_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(8) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_contracts (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_contracts_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(20) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_contracts (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.crude_oil_near_contracts_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"crude oil\" AND oil NEAR(30) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.crude_oil_near_contracts (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_futures_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(8) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_futures (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_futures_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(20) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_futures (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_futures_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(30) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_futures (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_forwards_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(8) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_forwards (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_forwards_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(20) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_forwards (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_forwards_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(30) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_forwards (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_swaps_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(8) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_swaps (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_swaps_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(20) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_swaps (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_swaps_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(30) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_swaps (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_options_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(8) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_options (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_options_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(20) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_options (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_options_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(30) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_options (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_contracts_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(8) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_contracts (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_contracts_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(20) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_contracts (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.natural_gas_near_contracts_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"natural gas\" AND gas NEAR(30) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.natural_gas_near_contracts (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_futures_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(8) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_futures (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_futures_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(20) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_futures (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_futures_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(30) futures",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_futures (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_forwards_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(8) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_forwards (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_forwards_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(20) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_forwards (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_forwards_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(30) forwards",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_forwards (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_swaps_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(8) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_swaps (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_swaps_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(20) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_swaps (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_swaps_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(30) swaps",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_swaps (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_options_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(8) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_options (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_options_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(20) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_options (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_options_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(30) options",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_options (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_contracts_w8",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(8) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_contracts (width step ->8, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_contracts_w20",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(20) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_contracts (width step ->20, priced in pricing/near-tuning-pass-price.md family 1)"
+  },
+  {
+   "id": "cp.heating_oil_near_contracts_w30",
+   "class": "cp",
+   "kind": "near",
+   "query": "\"heating oil\" AND oil NEAR(30) contracts",
+   "source": "tuning-pass-family1-lane14",
+   "role": "evidence",
+   "from": "tuning companion of cp.heating_oil_near_contracts (width step ->30, priced in pricing/near-tuning-pass-price.md family 1)"
+  }
+ ]
+}
