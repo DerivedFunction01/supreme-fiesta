@@ -1,0 +1,753 @@
+{
+ "fragment": "beacon-chain-scoring-supplement-20261203 (lane 14) \u2014 shard A seven priced; T1b cp/cr, T1c completion, N1a fx/cp/ir unions completed",
+ "completes": "pricing/beacon-chain-scoring-20261203.json (47e1c3ac) and pricing/beacon-chain-scoring-completion-20261203.json (c82b5538): the seven shard-A counts-only leaves carried as hold-by-gap in both",
+ "register_scored": "pricing/beacon-chain-firing.json (62 leaves / 3,100 cells), beacon-chain protocol in pricing/instrument-menu-family.md",
+ "hit_store": "derivative-efts-counts-beacon-a-supp-20261203T221419Z (shard A supplement, local-main): counts.json sha256 3e93801c9212c937e33e6d9f89a9b1e69f6a89eba1badb11af9b4f48841db8e4, hits.jsonl 8,313,834 B sha256 38f5f257502eaada628953044b9571a1329715615efa8cd2b9a42b5b1343f9a4 \u2014 24,511 rows over the seven leaves, deduped on (leaf, accession) before any intersection: 598 duplicate rows removed, 23,913 distinct (leaf, accession) pairs; 347 cells harvested, tranche_complete True, hit_errors none, no query_error on any of the seven. The fresh counts SUPERSEDE the partial-form counts standing in shard A's banked set for these leaves (counts-phase HTTP 500 truncations) and are used throughout this fragment.",
+ "spine_stores": [
+  "derivative-efts-counts-chain-a-20261203T151817Z + chain-b (menu anchors, L0)",
+  "derivative-efts-counts-t08-20261130T185508Z (L1 t08.n1_* companions)",
+  "derivative-efts-counts-beacon-a-20261203T151817Z (shard A banked branch sets)",
+  "derivative-efts-counts-beacon-b-rd1-20261203T195638Z (shard B bch.l1 companions)"
+ ],
+ "frame": "register current heads, decided states only (ACTIVE_YE/EXITED_YE/INACTIVE), accession filing-year 2001-2025 \u2014 the shard A / completion frame, re-measured after register growth; join accession-exact with dash normalization on both sides (hit adsh and register accession stripped of dashes); accessions registered under two keys with divergent states dropped per class (ir 3, fx 4, cp 2, cr 0, eq 0 \u2014 identical to both prior fragments). Loader validation: all 24 shard-A leaf universes and all 5 anchor universes in the first companion reproduce exactly from the banked sets under this pipeline, and the rd1 dedupe reproduces the completion companion's 7,064 duplicate rows / 217,549 distinct pairs exactly.",
+ "frame_totals": {
+  "ir": {
+   "n": 4869,
+   "ACTIVE_YE": 1220,
+   "EXITED_YE": 127,
+   "INACTIVE": 3522,
+   "usage": 1347,
+   "conflicts_dropped": 3
+  },
+  "fx": {
+   "n": 4868,
+   "ACTIVE_YE": 1028,
+   "EXITED_YE": 103,
+   "INACTIVE": 3737,
+   "usage": 1131,
+   "conflicts_dropped": 4
+  },
+  "cp": {
+   "n": 4869,
+   "ACTIVE_YE": 553,
+   "EXITED_YE": 38,
+   "INACTIVE": 4278,
+   "usage": 591,
+   "conflicts_dropped": 2
+  },
+  "cr": {
+   "n": 4872,
+   "ACTIVE_YE": 290,
+   "EXITED_YE": 17,
+   "INACTIVE": 4565,
+   "usage": 307,
+   "conflicts_dropped": 0
+  },
+  "eq": {
+   "n": 4872,
+   "ACTIVE_YE": 666,
+   "EXITED_YE": 94,
+   "INACTIVE": 4112,
+   "usage": 760,
+   "conflicts_dropped": 0
+  }
+ },
+ "counts_supersession": {
+  "bch.t1b_cp_completed": {
+   "partial_form_counts_in_shard_A": 12693,
+   "fresh_counts": 16488
+  },
+  "bch.t1b_cr_completed": {
+   "partial_form_counts_in_shard_A": 1161,
+   "fresh_counts": 1161
+  },
+  "bch.t1c_ir_cancelled_repayment": {
+   "partial_form_counts_in_shard_A": 1074,
+   "fresh_counts": 1543
+  },
+  "bch.n1a_ir_did_not_enter": {
+   "partial_form_counts_in_shard_A": 2352,
+   "fresh_counts": 3399
+  },
+  "bch.n1a_fx_does_not_use": {
+   "partial_form_counts_in_shard_A": 453,
+   "fresh_counts": 591
+  },
+  "bch.n1a_cp_does_not_use": {
+   "partial_form_counts_in_shard_A": 911,
+   "fresh_counts": 911
+  },
+  "bch.n1a_cp_did_not_enter": {
+   "partial_form_counts_in_shard_A": 216,
+   "fresh_counts": 418
+  }
+ },
+ "class_price_anchor_node": {
+  "ir": {
+   "anchor": "\"interest rate swaps\"",
+   "universe": 134795,
+   "hits": 1268,
+   "ACTIVE_YE": 864,
+   "EXITED_YE": 66,
+   "INACTIVE": 338,
+   "P": 0.733,
+   "R": 0.69,
+   "target": "USAGE"
+  },
+  "fx": {
+   "anchor": "\"foreign currency swaps\"",
+   "universe": 4712,
+   "hits": 112,
+   "ACTIVE_YE": 101,
+   "EXITED_YE": 2,
+   "INACTIVE": 9,
+   "P": 0.92,
+   "R": 0.091,
+   "target": "USAGE"
+  },
+  "cp": {
+   "anchor": "\"commodity swaps\"",
+   "universe": 10144,
+   "hits": 120,
+   "ACTIVE_YE": 63,
+   "EXITED_YE": 4,
+   "INACTIVE": 53,
+   "P": 0.558,
+   "R": 0.113,
+   "target": "USAGE"
+  },
+  "cr": {
+   "anchor": "\"credit default swaps\"",
+   "universe": 12358,
+   "hits": 335,
+   "ACTIVE_YE": 202,
+   "EXITED_YE": 12,
+   "INACTIVE": 121,
+   "P": 0.639,
+   "R": 0.697,
+   "target": "USAGE"
+  },
+  "eq": {
+   "anchor": "\"equity swaps\"",
+   "universe": 4470,
+   "hits": 107,
+   "ACTIVE_YE": 47,
+   "EXITED_YE": 6,
+   "INACTIVE": 54,
+   "P": 0.495,
+   "R": 0.07,
+   "target": "USAGE"
+  }
+ },
+ "leaf_state_prices": {
+  "bch.t1b_cp_completed": {
+   "class": "cp",
+   "universe": 16077,
+   "hits": 295,
+   "ACTIVE_YE": 73,
+   "EXITED_YE": 2,
+   "INACTIVE": 220,
+   "P": 0.007,
+   "R": 0.053,
+   "target": "EXITED_YE"
+  },
+  "bch.t1b_cr_completed": {
+   "class": "cr",
+   "universe": 1134,
+   "hits": 13,
+   "ACTIVE_YE": 3,
+   "EXITED_YE": 0,
+   "INACTIVE": 10,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "bch.t1c_ir_cancelled_repayment": {
+   "class": "ir",
+   "universe": 1460,
+   "hits": 20,
+   "ACTIVE_YE": 4,
+   "EXITED_YE": 1,
+   "INACTIVE": 15,
+   "P": 0.05,
+   "R": 0.008,
+   "target": "EXITED_YE"
+  },
+  "bch.n1a_ir_did_not_enter": {
+   "class": "ir",
+   "universe": 3355,
+   "hits": 36,
+   "ACTIVE_YE": 22,
+   "EXITED_YE": 4,
+   "INACTIVE": 10,
+   "P": 0.278,
+   "R": 0.003,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_fx_does_not_use": {
+   "class": "fx",
+   "universe": 587,
+   "hits": 24,
+   "ACTIVE_YE": 21,
+   "EXITED_YE": 1,
+   "INACTIVE": 2,
+   "P": 0.083,
+   "R": 0.001,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_cp_does_not_use": {
+   "class": "cp",
+   "universe": 896,
+   "hits": 20,
+   "ACTIVE_YE": 16,
+   "EXITED_YE": 0,
+   "INACTIVE": 4,
+   "P": 0.2,
+   "R": 0.001,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_cp_did_not_enter": {
+   "class": "cp",
+   "universe": 404,
+   "hits": 8,
+   "ACTIVE_YE": 6,
+   "EXITED_YE": 0,
+   "INACTIVE": 2,
+   "P": 0.25,
+   "R": 0.0,
+   "target": "INACTIVE"
+  }
+ },
+ "partner_realizations_repriced_current_frame": {
+  "bch.t1c_ir_terminated_repaid": {
+   "class": "ir",
+   "universe": 16390,
+   "hits": 156,
+   "ACTIVE_YE": 51,
+   "EXITED_YE": 6,
+   "INACTIVE": 99,
+   "P": 0.038,
+   "R": 0.047,
+   "target": "EXITED_YE"
+  },
+  "bch.n1a_ir_does_not_use": {
+   "class": "ir",
+   "universe": 12236,
+   "hits": 163,
+   "ACTIVE_YE": 115,
+   "EXITED_YE": 11,
+   "INACTIVE": 37,
+   "P": 0.227,
+   "R": 0.011,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_fx_did_not_enter": {
+   "class": "fx",
+   "universe": 119,
+   "hits": 3,
+   "ACTIVE_YE": 2,
+   "EXITED_YE": 0,
+   "INACTIVE": 1,
+   "P": 0.333,
+   "R": 0.0,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_cr_does_not_use": {
+   "class": "cr",
+   "universe": 1184,
+   "hits": 34,
+   "ACTIVE_YE": 17,
+   "EXITED_YE": 1,
+   "INACTIVE": 16,
+   "P": 0.471,
+   "R": 0.004,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_cr_did_not_enter": {
+   "class": "cr",
+   "universe": 422,
+   "hits": 10,
+   "ACTIVE_YE": 4,
+   "EXITED_YE": 1,
+   "INACTIVE": 5,
+   "P": 0.5,
+   "R": 0.001,
+   "target": "INACTIVE"
+  },
+  "bch.t1b_ir_completed": {
+   "class": "ir",
+   "universe": 1129,
+   "hits": 13,
+   "ACTIVE_YE": 5,
+   "EXITED_YE": 1,
+   "INACTIVE": 7,
+   "P": 0.077,
+   "R": 0.008,
+   "target": "EXITED_YE"
+  },
+  "bch.t1b_fx_completed": {
+   "class": "fx",
+   "universe": 611,
+   "hits": 7,
+   "ACTIVE_YE": 3,
+   "EXITED_YE": 0,
+   "INACTIVE": 4,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  }
+ },
+ "branch_state_prices": {
+  "t1b_cp": {
+   "class": "cp",
+   "universe": 16077,
+   "hits": 295,
+   "ACTIVE_YE": 73,
+   "EXITED_YE": 2,
+   "INACTIVE": 220,
+   "P": 0.007,
+   "R": 0.053,
+   "target": "EXITED_YE"
+  },
+  "t1b_cr": {
+   "class": "cr",
+   "universe": 1134,
+   "hits": 13,
+   "ACTIVE_YE": 3,
+   "EXITED_YE": 0,
+   "INACTIVE": 10,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "t1c_ir": {
+   "class": "ir",
+   "universe": 17686,
+   "hits": 176,
+   "ACTIVE_YE": 55,
+   "EXITED_YE": 7,
+   "INACTIVE": 114,
+   "P": 0.04,
+   "R": 0.055,
+   "target": "EXITED_YE"
+  },
+  "t1c_ir_per_realization_chain_form": {
+   "bch.t1c_ir_terminated_repaid": {
+    "universe": 5914,
+    "hits": 66,
+    "ACTIVE_YE": 44,
+    "EXITED_YE": 4,
+    "INACTIVE": 18,
+    "P": 0.061,
+    "R": 0.031,
+    "target": "EXITED_YE"
+   },
+   "bch.t1c_ir_cancelled_repayment": {
+    "universe": 386,
+    "hits": 8,
+    "ACTIVE_YE": 4,
+    "EXITED_YE": 1,
+    "INACTIVE": 3,
+    "P": 0.125,
+    "R": 0.008,
+    "target": "EXITED_YE"
+   }
+  },
+  "n1a_ir": {
+   "class": "ir",
+   "universe": 15232,
+   "hits": 191,
+   "ACTIVE_YE": 133,
+   "EXITED_YE": 14,
+   "INACTIVE": 44,
+   "P": 0.23,
+   "R": 0.012,
+   "target": "INACTIVE"
+  },
+  "n1a_fx": {
+   "class": "fx",
+   "universe": 696,
+   "hits": 27,
+   "ACTIVE_YE": 23,
+   "EXITED_YE": 1,
+   "INACTIVE": 3,
+   "P": 0.111,
+   "R": 0.001,
+   "target": "INACTIVE"
+  },
+  "n1a_cp": {
+   "class": "cp",
+   "universe": 1296,
+   "hits": 28,
+   "ACTIVE_YE": 22,
+   "EXITED_YE": 0,
+   "INACTIVE": 6,
+   "P": 0.214,
+   "R": 0.001,
+   "target": "INACTIVE"
+  },
+  "n1a_cr_full_branch_recomputed": {
+   "class": "cr",
+   "universe": 1543,
+   "hits": 43,
+   "ACTIVE_YE": 20,
+   "EXITED_YE": 2,
+   "INACTIVE": 21,
+   "P": 0.488,
+   "R": 0.005,
+   "target": "INACTIVE"
+  }
+ },
+ "chain_curves": {
+  "chain1_t1b_cp": {
+   "class": "cp",
+   "target": "EXITED_YE",
+   "L0_universe": 10144,
+   "L2_universe": 16077,
+   "L0xL2_universe": 892,
+   "anchor_only": {
+    "universe": 10144,
+    "hits": 120,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 4,
+    "INACTIVE": 53,
+    "P": 0.033,
+    "R": 0.105,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "universe": 892,
+    "hits": 19,
+    "ACTIVE_YE": 9,
+    "EXITED_YE": 1,
+    "INACTIVE": 9,
+    "P": 0.053,
+    "R": 0.026,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 3016,
+   "L0xL1xL2_universe": 258,
+   "anchor_x_L1": {
+    "universe": 3016,
+    "hits": 43,
+    "ACTIVE_YE": 29,
+    "EXITED_YE": 2,
+    "INACTIVE": 12,
+    "P": 0.047,
+    "R": 0.053,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 258,
+    "hits": 7,
+    "ACTIVE_YE": 5,
+    "EXITED_YE": 0,
+    "INACTIVE": 2,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "L1_status": "full \u2014 both t08 companions banked",
+   "L1_companions": [
+    "t08.n1_cp_notional",
+    "t08.n1_cp_swap_notional"
+   ]
+  },
+  "chain1_t1b_cr": {
+   "class": "cr",
+   "target": "EXITED_YE",
+   "L0_universe": 12358,
+   "L2_universe": 1134,
+   "L0xL2_universe": 119,
+   "anchor_only": {
+    "universe": 12358,
+    "hits": 335,
+    "ACTIVE_YE": 202,
+    "EXITED_YE": 12,
+    "INACTIVE": 121,
+    "P": 0.036,
+    "R": 0.706,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "universe": 119,
+    "hits": 3,
+    "ACTIVE_YE": 2,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 1597,
+   "L0xL1xL2_universe": 22,
+   "anchor_x_L1": {
+    "universe": 1597,
+    "hits": 60,
+    "ACTIVE_YE": 32,
+    "EXITED_YE": 6,
+    "INACTIVE": 22,
+    "P": 0.1,
+    "R": 0.353,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 22,
+    "hits": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "L1_status": "partial \u2014 bch.l1_cr_outstanding banked (shard B rd1); cr.ndx_cds_pl_near_notional leg not banked in any delivered store",
+   "L1_companions": [
+    "bch.l1_cr_outstanding"
+   ]
+  },
+  "chain1_t1c_ir": {
+   "class": "ir",
+   "target": "EXITED_YE",
+   "L0_universe": 134795,
+   "L2_universe": 17686,
+   "L0xL2_universe": 6233,
+   "anchor_only": {
+    "universe": 134795,
+    "hits": 1268,
+    "ACTIVE_YE": 864,
+    "EXITED_YE": 66,
+    "INACTIVE": 338,
+    "P": 0.052,
+    "R": 0.52,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "universe": 6233,
+    "hits": 74,
+    "ACTIVE_YE": 48,
+    "EXITED_YE": 5,
+    "INACTIVE": 21,
+    "P": 0.068,
+    "R": 0.039,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 58052,
+   "L0xL1xL2_universe": 2894,
+   "anchor_x_L1": {
+    "universe": 58052,
+    "hits": 530,
+    "ACTIVE_YE": 457,
+    "EXITED_YE": 30,
+    "INACTIVE": 43,
+    "P": 0.057,
+    "R": 0.236,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 2894,
+    "hits": 33,
+    "ACTIVE_YE": 29,
+    "EXITED_YE": 2,
+    "INACTIVE": 2,
+    "P": 0.061,
+    "R": 0.016,
+    "target": "EXITED_YE"
+   },
+   "L1_status": "partial \u2014 ir.near_swap_outstanding not banked in any delivered store",
+   "L1_companions": [
+    "t08.n1_ir_notional"
+   ]
+  },
+  "chain2_n1a_ir": {
+   "class": "ir",
+   "target": "INACTIVE",
+   "L0_universe": 134795,
+   "L2_universe": 15232,
+   "L0xL2_universe": 15223,
+   "anchor_only": {
+    "universe": 134795,
+    "hits": 1268,
+    "ACTIVE_YE": 864,
+    "EXITED_YE": 66,
+    "INACTIVE": 338,
+    "P": 0.267,
+    "R": 0.096,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "universe": 15223,
+    "hits": 191,
+    "ACTIVE_YE": 133,
+    "EXITED_YE": 14,
+    "INACTIVE": 44,
+    "P": 0.23,
+    "R": 0.012,
+    "target": "INACTIVE"
+   },
+   "L0xL1_universe": 58052,
+   "L0xL1xL2_universe": 7316,
+   "anchor_x_L1": {
+    "universe": 58052,
+    "hits": 530,
+    "ACTIVE_YE": 457,
+    "EXITED_YE": 30,
+    "INACTIVE": 43,
+    "P": 0.081,
+    "R": 0.012,
+    "target": "INACTIVE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 7316,
+    "hits": 80,
+    "ACTIVE_YE": 67,
+    "EXITED_YE": 7,
+    "INACTIVE": 6,
+    "P": 0.075,
+    "R": 0.002,
+    "target": "INACTIVE"
+   },
+   "L1_status": "partial \u2014 ir.near_swap_outstanding not banked in any delivered store",
+   "L1_companions": [
+    "t08.n1_ir_notional"
+   ]
+  },
+  "chain2_n1a_fx": {
+   "class": "fx",
+   "target": "INACTIVE",
+   "L0_universe": 4712,
+   "L2_universe": 696,
+   "L0xL2_universe": 696,
+   "anchor_only": {
+    "universe": 4712,
+    "hits": 112,
+    "ACTIVE_YE": 101,
+    "EXITED_YE": 2,
+    "INACTIVE": 9,
+    "P": 0.08,
+    "R": 0.002,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "universe": 696,
+    "hits": 27,
+    "ACTIVE_YE": 23,
+    "EXITED_YE": 1,
+    "INACTIVE": 3,
+    "P": 0.111,
+    "R": 0.001,
+    "target": "INACTIVE"
+   },
+   "L0xL1_universe": 2513,
+   "L0xL1xL2_universe": 447,
+   "anchor_x_L1": {
+    "universe": 2513,
+    "hits": 73,
+    "ACTIVE_YE": 70,
+    "EXITED_YE": 1,
+    "INACTIVE": 2,
+    "P": 0.027,
+    "R": 0.001,
+    "target": "INACTIVE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 447,
+    "hits": 16,
+    "ACTIVE_YE": 13,
+    "EXITED_YE": 1,
+    "INACTIVE": 2,
+    "P": 0.125,
+    "R": 0.001,
+    "target": "INACTIVE"
+   },
+   "L1_status": "full \u2014 both companions banked (bch.l1_fx_outstanding in shard B rd1)",
+   "L1_companions": [
+    "t08.n1_fx_notional",
+    "bch.l1_fx_outstanding"
+   ]
+  },
+  "chain2_n1a_cp": {
+   "class": "cp",
+   "target": "INACTIVE",
+   "L0_universe": 10144,
+   "L2_universe": 1296,
+   "L0xL2_universe": 142,
+   "anchor_only": {
+    "universe": 10144,
+    "hits": 120,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 4,
+    "INACTIVE": 53,
+    "P": 0.442,
+    "R": 0.012,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "universe": 142,
+    "hits": 2,
+    "ACTIVE_YE": 1,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.5,
+    "R": 0.0,
+    "target": "INACTIVE"
+   },
+   "L0xL1_universe": 3016,
+   "L0xL1xL2_universe": 36,
+   "anchor_x_L1": {
+    "universe": 3016,
+    "hits": 43,
+    "ACTIVE_YE": 29,
+    "EXITED_YE": 2,
+    "INACTIVE": 12,
+    "P": 0.279,
+    "R": 0.003,
+    "target": "INACTIVE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 36,
+    "hits": 2,
+    "ACTIVE_YE": 1,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.5,
+    "R": 0.0,
+    "target": "INACTIVE"
+   },
+   "L1_status": "full \u2014 both t08 companions banked",
+   "L1_companions": [
+    "t08.n1_cp_notional",
+    "t08.n1_cp_swap_notional"
+   ]
+  }
+ },
+ "verdicts": {
+  "chain1_t1b_cp": "REJECT the hit-set realization as an EXITED_YE detector (295 on-frame hits, 2 EXITED, P .007 / R .053; 73 ACTIVE \u2014 36x the EXITED yield; chain form anchor^branch P .053 on n=19, full chain P .000 on n=7). The shard A HOLD-BY-GAP lifts to a reject; T1b is now rejected in all four classes it was fired for.",
+  "chain1_t1b_cr": "REJECT the hit-set realization as an EXITED_YE detector (13 on-frame hits, 0 EXITED, P .000 / R .000; chain form n=3 with 0 EXITED, full chain n=0). No measurable state price. The shard A HOLD-BY-GAP lifts to a reject.",
+  "chain1_t1c_ir_completed_branch": "REJECT stands for the completed branch. Per realization from the junction node: terminated_repaid leaf P .038 / chain P .061 (reproduces the first fragment's .039 / .061 under register growth); cancelled_repayment leaf P .050 on n=20 (1 EXITED) / chain P .125 on n=8 \u2014 the family's best T1c chain reading and still ACTIVE-plurality usage mass on a single-digit n. Union: leaf P .040 / R .055 (176 hits, 7 EXITED against 55 ACTIVE and 114 INACTIVE), chain form P .068, full chain P .061 with 29 of 33 hits ACTIVE. The added realization does not cure the branch.",
+  "chain2_n1a_ir_union": "REJECT stands, now on the full branch (union 191 hits, 44 INACTIVE, P .230 / R .012; 147 of 191 hits are usage states). The added did_not_enter realization prices P .278 on n=36 (26 usage) \u2014 same signature as does_not_use (P .227 recomputed). Full chain P .075: the L1 link concentrates ACTIVE mass, as in every prior N1a stage.",
+  "chain2_n1a_fx_union": "REJECT as an INACTIVE detector on the completed branch (union 27 hits, 3 INACTIVE, P .111 / R .001; 23 ACTIVE). The first fragment's HOLD-BY-GAP (banked realization n=3) lifts to a reject: does_not_use prices P .083 on n=24 with 21 ACTIVE hits. Chain form P .111 (branch inside anchor), full chain P .125 on n=16 with 13 ACTIVE.",
+  "chain2_n1a_cp_union": "REJECT as an INACTIVE detector on the branch's first price (union 28 hits, 6 INACTIVE, P .214 / R .001; 22 ACTIVE, 0 EXITED). Both realizations bleed the same way (does_not_use P .200 n=20; did_not_enter P .250 n=8). Chain form is unmeasurable: anchor^branch holds 2 on-frame specimens. The first fragment's HOLD-BY-GAP lifts to a reject.",
+  "chain2_n1a_cr": "REJECT stands unchanged \u2014 the branch was already full in the first fragment; recomputed on the grown frame it prices identically (43 hits, P .488 / R .005). Nothing in this round touches it.",
+  "standing_verdicts_unchanged": "Every other verdict in 47e1c3ac and c82b5538 stands as filed. With this round, 55 of the register's 62 leaves carry hit-set prices."
+ },
+ "gaps": {
+  "shard_B_rd1_leaves_counts_only": {
+   "leaves": [
+    "bch.l1_gen_notional",
+    "bch.n1c_npns_exception",
+    "bch.p1a_eq_may_enter_into",
+    "bch.p1a_gen_may_enter_into",
+    "bch.p1a_gen_may_use",
+    "bch.p1a_ir_may_enter_into",
+    "bch.p1a_ir_may_use"
+   ],
+   "note": "counts-only inside the beacon-b rd1 set (same query_error class); their own supplementary fire is commissioned at lane 02's runner seat and they price on that supplement's landing. Blocked by them, link by link: the N1c branch union (npns_exception leg), the P1a eq branch union (may_enter_into leg), the P1a ir and P1a gen branches entire, and the gen chain's L1 stage (l1_gen_notional)."
+  },
+  "gen_spine_hit_set_owed": {
+   "leaf": "gen.deriv_instruments",
+   "note": "counts stand (312,630 in the 2026-11-29 harvest store) but no hit set is banked in any delivered store; owed, riding lane 02's by-reference census. The gen beacon therefore still prices on its contracts leg only (gen.deriv_contracts), as in the completion fragment."
+  },
+  "note": "This is the fragment's entire remaining gap. Nothing else in the beacon family stands unpriced."
+ }
+}
