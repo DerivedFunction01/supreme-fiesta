@@ -1,0 +1,44 @@
+{
+ "accession": "0000950123-97-002267",
+ "cik": 70866,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no interest rate swap, cap, collar, floor, or other rate contract is stated anywhere in the document set. Note 10 (EX-13) exhausts the filing's derivative and off-balance-sheet instrument population - foreign exchange forward contracts, foreign exchange swap contracts, and letters of credit only - and Note 2's derivative policy speaks only of qualifying foreign currency hedges. Debt (Note 6) is plain borrowings: foreign bank debt, long-term bank debt priced at 8.50%-LIBOR + 2% as a term of the borrowing itself, medium-term notes at 8.95-9.49%, and a 7.64% note payable, with no swap or hedge stated against any of it; the $600M revolving credit facility was undrawn at the anchor. The set's only 'interest rate contract' text is Section 3.7 of the Distribution Agreement (EX-2), a contingent clause covering contracts AT&T might later identify as relating primarily to the NCR business - it names no contract, amount, or position (R-B8 / R-D3). No in-year rate-contract use is stated, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "EX-13 Note 10 - Financial Instruments; EX-13 Note 2 - Derivative Financial Instruments; EX-13 Note 6 - Debt Obligations; EX-2 Section 3.7 (considered)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 10 (EX-13): foreign exchange forward contracts outstanding at December 31, 1996 - notional $1,342M, carrying amounts $16M asset / $26M liability, fair values $17M / $12M - with a per-currency table of forward notionals at the anchor (British pounds $515M, German marks $285M, Canadian dollars $217M, Swiss francs $25M, Spanish pesetas $53M, French francs $64M, Dutch guilders $32M, other $151M); and foreign exchange swap contracts outstanding at the anchor - notional $190M, carrying liability $23M (fair value $23M). The contracts are designated for firmly committed or forecasted purchases and sales, generally expected to occur in less than one year; MD&A states NCR attempts to mitigate currency changes 'through the use of foreign currency contracts (See Notes 2 and 10)'. The swap contracts are named 'foreign exchange swap contracts' - currency exchanges with no interest-stream exchange described and no cross-currency interest rate swap naming anywhere (zero 'cross-currency' hits); Note 2's policy speaks only of foreign currency hedges - so no fx.ccirs payload and no R-B1 double-grounding into ir (R-B1 v2/v3).",
+   "location": "EX-13 Note 10 - Financial Instruments (Foreign Currency Exchange Contracts; fair-value and notional tables); EX-13 MD&A - Factors That May Affect Future Results; EX-13 Note 2",
+   "state": "ACTIVE_YE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity contract, commodity futures position, or NPNS election anywhere (zero 'commodit-' hits, zero 'futures' hits). Note 10 confines the filing's derivative population to foreign currency exchange contracts and letters of credit. Systemedia's paper and media products are the firm's own manufactured goods, not commodity positions; no filer stance as a party to any commodity instrument (R-B11).",
+   "location": "Whole read - EX-13 Note 10 (population); stem sweep over the full document set",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit default swap, credit derivative, or credit-contingent payout instrument anywhere (R-B15 not engaged; zero 'credit default' hits). Note 10's Concentration of Credit Risk passage is exposure prose over cash and equivalents, investments, trade receivables, and off-balance-sheet instruments - risk borne, not a position. Letters of credit ($76M notional at the anchor) are purchased guarantees that ensure NCR's own performance or payment to third parties - own-obligation support, not written credit protection.",
+   "location": "EX-13 Note 10 - Financial Instruments (Concentration of Credit Risk; Letters of Credit); whole read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, equity forward, purchased option, or held warrant on any firm's stock (R-D6 not engaged; every 'warrant' hit is representations-and-warranties prose, charter text, or the rights plan itself). No freestanding own-share instrument is liability-classified as a derivative anywhere in the set. The issuer complex - the Preferred Share Purchase Rights Plan adopted at the Distribution and the stock compensation arrangements of Note 14 - is recorded under eq.issuer per R-B2; employee stock options are compensation apparatus, not issuer financing instruments, and are not carried on the payload.",
+   "location": "EX-13 Note 14 - Stock Compensation Plans; EX-4.2 (rights plan); whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found - outstanding at year end: Preferred Share Purchase Rights Plan of NCR Corporation, dated as of December 31, 1996, by and between NCR Corporation and The First National Bank of Boston (EX-4.2) - one Right per outstanding common share, each Right entitling the holder to purchase one one-hundredth of a share of Series A Junior Participating Preferred Stock under the plan's terms; the Rights are evidenced with the common stock certificates (EX-4.1) and were outstanding at the December 31, 1996 anchor. An issued poison-pill rights instrument, equity-classified, recorded issuer-side under R-B2 - it does not set the eq state. No warrants or conversion features over NCR's own shares are otherwise issued; the substitute stock options converted from AT&T awards at the Distribution (6,871 thousand shares under option at December 31, 1996, Note 14) and the NCR Management Stock Plan / WorldShares Plan grants are employee compensation, excluded from this key by its registered definition."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000950123-97-002267, sha256 64640ee5); cover/designation check first: Form 10-K405 cover designates NCR Corporation, 'For the fiscal year ended December 31, 1996' - designation matches the key year; read whole from the staged packet under the pre-2001 form. The 10-K body delegates Parts I/II substance to the 1996 Annual Report to Shareholders, which stands inside the packet's document set as EX-13 and was read in full as part of the set under R-B4; the fx row's evidence is carried by EX-13 Note 10, the remaining rows rest on the whole set.",
+ "supersede": true
+}
