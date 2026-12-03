@@ -1,0 +1,64 @@
+{
+ "accession": "0001104659-10-007827",
+ "cik": 1475260,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swaps appear only as permission/practice language: MD&A Interest Rates section ('We may also enter into interest rate swap transactions from time to time') and the derivative accounting policy's generic description of interest rate swap agreements. Note 18's summary of unrealized risk management positions at December 31, 2009 and 2008 carries commodity price positions only - no interest rate position at either year end; the interest rate risk note states the majority of the debt portfolio was fixed rate at December 31, 2009 with nil earnings sensitivity to a one percent rate change on floating rate debt. No in-year interest rate position is asserted anywhere in the read. Permission language with no in-year position prices INACTIVE under R-B5/R-B8.",
+   "location": "MD&A Risk Management - Interest Rates; MD&A Critical Accounting Policies - Derivative Financial Instruments; Consolidated Financial Statements Note 18 (Financial Instruments and Risk Management), Summary of Unrealized Risk Management Positions and Interest Rate Risk",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "ir.evidence": "permission-language only (may enter into interest rate swap transactions from time to time); Note 18 unrealized positions commodity-only at both year ends; no position asserted in-year or at the anchor"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign exchange contracts appear only as permission language: MD&A Foreign Exchange section ('we may enter into foreign exchange contracts, in conjunction with crude oil marketing transactions'; 'we may enter into cross currency swaps on a portion of our debt') and the accounting policy ('We may also purchase foreign exchange forward contracts to hedge anticipated sales'). Note 18's unrealized risk management positions at December 31, 2009 and 2008 carry no foreign exchange position; the reported foreign exchange gains and losses are translation of the U.S. dollar debt issued from Canada, the U.S. dollar Partnership Contribution Receivable, and translation of the U.S. dollar commodity risk management balances - none is an FX derivative contract. No cross-currency swap position stands, so no R-B1 ccirs grounding arises. Permission language with no in-year position prices INACTIVE under R-B5/R-B8.",
+   "location": "MD&A Foreign Exchange; MD&A Risk Management - Foreign Exchange; Consolidated Financial Statements Note 7 (Foreign Exchange (Gain) Loss, Net) and Note 18, Summary of Unrealized Risk Management Positions",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "fx.evidence": "permission-language only (may enter into foreign exchange contracts / cross currency swaps / FX forwards); no FX position in Note 18 at either year end; FX gains and losses are balance translation, not contracts",
+    "fx.ccirs": "found-absent: cross currency swaps named only in permission language, no position at the anchor or in-year, so no ccirs payload grounds fx or ir"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Commodity risk management positions stand at the December 31, 2009 anchor in Note 18: crude oil WTI NYMEX fixed price contracts 24,600 bbls/d for term 2010 at an average price of US$76.99/bbl, fair value -$47 million, plus other financial positions -$8 million (crude oil net fair value -$55 million); natural gas NYMEX fixed price contracts 437 MMcf/d for 2010 at US$6.08/Mcf and 56 MMcf/d for 2011 at US$6.75/Mcf, plus Canada basis swaps for 2010 and 2011-2013 (natural gas net fair value +$51 million); and two Canadian dollar power purchase derivative contracts commenced January 1, 2007 for 11 years (to December 31, 2018) carried at a fair value liability of $8 million. Balance sheet risk management assets of $59 million and liabilities of $71 million at the anchor corroborate. Realized risk management gains of $973 million in 2009 confirm in-year use. The filer elected not to designate any 2009 price risk management activities as accounting hedges, so no dedesignation event arises and the flag stays false.",
+   "location": "Consolidated Financial Statements Note 18 (Financial Instruments and Risk Management), Net Fair Value of Commodity Price Positions at December 31, 2009 and Summary of Unrealized Risk Management Positions; MD&A Risk Management - Commodity Price",
+   "state": "ACTIVE_YE",
+   "features": {
+    "read.coverage": "whole",
+    "cp.evidence": "Note 18 anchor-dated position table: crude oil fixed price swaps, natural gas fixed price and basis swaps, power purchase derivative contracts, with notionals, terms and fair values at December 31, 2009",
+    "cp.swaps": "crude oil WTI NYMEX fixed price 24,600 bbls/d term 2010; natural gas NYMEX fixed price 437 MMcf/d 2010 and 56 MMcf/d 2011 plus Canada basis swaps 2010 and 2011-2013; power contracts to December 31, 2018"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and the stem sweep: the word 'default' returns zero hits in the entire filing; no credit default swaps, credit derivatives or credit-contingent payout contracts appear anywhere. The credit material in the filing is counterparty and receivables credit risk management (Note 18 Credit Risk: Board-approved credit policies, investment grade counterparties, over 98 percent of receivables and derivative credit exposures with investment grade counterparties) and agency credit ratings of the filer's own debt - neither is a credit-class derivative position, and no R-B15 credit-contingent payout is present.",
+   "location": "Whole filing read plus stem sweep; Consolidated Financial Statements Note 18, Credit Risk; AIF Credit Ratings",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "cr.evidence": "looked-and-absent: zero 'default' hits filing-wide; credit sections address counterparty/receivables credit risk and own-debt ratings only; no credit derivative or credit-contingent payout"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-class contracts are held: no own-share forwards or repurchase contracts, no held warrants or equity swaps appear in the read (the only 'warrant' hits filing-wide are 'warranties' in legal text). Issuer-side instruments stand on the eq.issuer payload: the Employee Stock Option Plan with 39,603,522 Cenovus Options outstanding at December 31, 2009 (including Cenovus Replacement Options issued under the Arrangement, all with associated TSARs), and the Shareholder Rights Plan under which a right attaches to each issued Common Share (rights-plan form, issuer-side under R-B2). TSARs, SARs and DSUs are cash-settled compensation apparatus carried on the payload's face, not eq positions.",
+   "location": "AIF Description of Capital Structure (Shareholder Rights Plan; Employee Stock Option Plan; Securities Authorized for Issuance Under Equity Compensation Plans); Consolidated Financial Statements Notes 15 and 17",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "eq.evidence": "no eq contracts held at the anchor or in-year; issuer instruments carried on eq.issuer only",
+    "eq.issuer": "Employee Stock Option Plan: 39,603,522 options outstanding at December 31, 2009 (weighted average exercise price $27.19), including Cenovus Replacement Options with associated TSARs granted under the November 30, 2009 Arrangement; Shareholder Rights Plan: one right attached to each issued Common Share, exercisable only after a separation time at 50 percent of market price (poison-pill form); TSARs/SARs/DSUs are cash-settled compensation units"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B exception re-drive (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-bpin3-20261203T144819Z), primary verified against the packet face (accession 0001104659-10-007827, sha256 b5745637); guard-clean; cover/designation check first: Form 40-F of Cenovus Energy Inc. designating the fiscal year ended December 31, 2009 - designation matches the key year; the 40-F's Principal Documents section binds the Annual Information Form, MD&A and Consolidated Financial Statements for FY2009 inside the primary itself, so the full document set stands in the packet and was read whole under R-B4; read from the staged packet",
+ "supersede": true
+}
