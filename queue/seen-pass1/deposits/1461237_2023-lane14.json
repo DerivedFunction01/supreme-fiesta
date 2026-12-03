@@ -1,0 +1,57 @@
+{
+ "accession": "0001140361-24-016056",
+ "cik": 1461237,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate derivatives held at the December 31, 2023 anchor by the Master Funds: interest rate futures and options in all three funds (Graham Commodity Strategies interest-rate derivative assets $12,921,454 / liabilities $11,912,265 at December 31, 2023) and interest rate swaps open at the anchor in Graham K4D Trading Ltd. \u2014 long fair value $2,181,752 and short $(1,854,095) in its December 31, 2023 condensed schedule of investments; swap notionals long $55,047,196 / short $41,168,070 with derivative assets $2,213,846 / liabilities $(1,886,189) in the volume table; K4D also recorded FY2023 interest-rate swap realized loss $(85,400) and unrealized gain $122,749. Trading positions, never designated (no hedge-accounting or designation language anywhere in the filing), so no dedesignation event (R-B6). No cross-currency swap is named anywhere (stem sweep: 'cross-currency'/'cross currency' zero hits), so R-B1 double-grounding is not engaged and no ir.ccirs payload attaches.",
+   "location": "Item 8, GAIT financial statements, Note 3 \u2014 Graham K4D Trading Ltd. condensed schedule of investments and primary-underlying-risk volume table at December 31, 2023; Note 2 (Swap Contracts)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.note": "Interest rate swaps are held only by Graham K4D Trading Ltd. among the Master Funds; the other two funds' rate exposure at the anchor is futures and options on futures. Item 7 MD&A records FY2023 trading losses in Long Term/Intermediate Rates $(899,944) and gains in Short Term Rates $88,961, and the December 31, 2023 sector distribution shows Long/Intermediate Rates 239.0% and Short Term Rates (676.6)% of net assets."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency forwards open at the December 31, 2023 anchor in all three Master Funds: Graham Commodity Strategies forwards derivative assets $5,192,010 / liabilities $(3,295,635); Graham Derivatives Strategies $1,324,819 / $(1,376,839); Graham K4D Trading Ltd. $2,262,695 / $(10,930,128) \u2014 K4D's schedule names Swiss franc/U.S. dollar forwards maturing January\u2013March 2024 (notionals up to CHF 69,733,000 short) \u2014 alongside currency futures and extensive currency options (Derivatives Strategies' book is predominantly FX options, e.g. USD/JPY digital puts). FY2023 Item 7 trading gains in Foreign Exchange were $470,339 and the December 31, 2023 sector distribution shows Foreign Exchange 390.9% of net assets. No cross-currency interest rate swap is named anywhere, so no fx.ccirs payload attaches (R-B1 not engaged).",
+   "location": "Item 8, GAIT financial statements, Note 3 \u2014 Master Funds' condensed schedules of investments and volume tables (foreign currency exchange rate) at December 31, 2023; Item 7",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.note": "Spot currency contracts are part of the stated trading programme (Item 1) but the anchor positions evidenced in the schedules are forwards, futures and options; the forwards are OTC contracts with Bank of America, N.A. and Barclays as primary counterparties (Item 1)."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Commodity futures and options held at the December 31, 2023 anchor in all three Master Funds, the complex a party to the contracts on its own margin with its own gains and losses (R-B11 stance): volume tables at December 31, 2023 show commodity price futures derivative assets/liabilities of $171,705/$(176,210) (Graham Commodity Strategies), $54,090/$0 plus commodity options $1,543,270/$(643,320) (Graham Derivatives Strategies, incl. gold futures options), and $1,998,827/$(6,829,853) (Graham K4D). Item 7 records FY2023 trading results in Agriculture/Softs, Base Metals, Energy and Precious Metals and a December 31, 2023 sector distribution with nonzero commodity-sector percentages. No NPNS election is stated anywhere (R-B9 not engaged).",
+   "location": "Item 8, GAIT financial statements, Note 3 \u2014 primary-underlying-risk volume tables and condensed schedules at December 31, 2023; Item 7 sector tables",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.note": "Virtual-currency futures appear only as permission language ('The Fund may also trade futures on virtual currencies', Items 1/1A) with no virtual-currency position in any December 31, 2023 schedule or volume table, so no position is recorded and the cp.crypto flag does not attach (R-B8/R-B14). Graham Commodity Strategies traded commodity swaps in FY2022 (realized loss $(5,991,484)) but no commodity swap position is carried at the 2023 anchor."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence on a whole read: no credit derivative, credit default swap, credit-linked instrument or credit-contingent payout position appears anywhere in the filing. The Master Funds' derivative disclosures classify every position by interest rate, foreign currency exchange rate, commodity price and equity price risk only. The sole 'credit default' hit in the body is Item 1A's Dodd-Frank prose (the CFTC's 2012 clearing mandate 'affecting certain interest rate and credit default swaps') \u2014 regulatory frame, no position. GAIT Note 2's 'Credit Risk Related Contingent Features' passage concerns ISDA net-asset maintenance covenants on the Master Funds' own OTC derivatives (Graham K4D Trading Ltd. in a net liability position of $8,339,776 at December 31, 2023): a contingent feature of the funds' own rate/FX book, not a credit-contingent payout instrument, so R-B15 is not engaged. Counterparty credit-risk management prose (Note 2) is risk borne, not a credit position.",
+   "location": "Whole read; Item 8, GAIT financial statements, Note 2 (Derivative Instruments; Credit Risk Related Contingent Features) and Note 3 risk-class tables; Item 1A (Central Clearing)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "No credit-risk category exists in any Master Fund's primary-underlying-risk taxonomy in either the December 31, 2023 or December 31, 2022 tables."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Equity index futures and options held at the December 31, 2023 anchor in all three Master Funds: volume tables show equity price derivative assets at December 31, 2023 of $1,049,488 (Graham Commodity Strategies futures), $3,375,338 assets / $(3,473,888) liabilities (Graham Derivatives Strategies options \u2014 S&P 500 E-mini June 2024 $5,200 call and $4,400 put long, $5,100 call and $4,150 put short) and $3,653,907 / $(2,195,196) (Graham K4D futures, U.S. and foreign index). Item 7 records FY2023 Equities trading gains of $1,591,464, the largest sector gain, and the December 31, 2023 sector distribution shows Equities (48.8)% of net assets. These are equity contracts the complex is party to, not issuer instruments (R-B2/R-D6).",
+   "location": "Item 8, GAIT financial statements, Note 3 \u2014 condensed schedules of investments and volume tables (equity price) at December 31, 2023; Item 7",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, convertible instruments, rights or other issuer instruments appear anywhere in the filing \u2014 the sole 'warrant' hit is 'represent and warrant' prose in Item 1A; the registrant issues only Units of membership interests (Item 5).",
+    "eq.note": "Exchange memberships and CME Group shares held by the Master Funds (Note 2/Note 3 schedules) are exchange-membership assets carried at fair value, not equity derivative positions, and ground nothing."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001140361-24-016056, sha256 150cc384); cover/designation check first: Form 10-K cover designates Graham Alternative Investment Fund II LLC, Core Macro Portfolio, 'For the fiscal year ended December 31, 2023' (Commission File Number 0-53965) \u2014 designation matches the key year; read whole from the staged packet. The registrant owns 52.41% of Graham Alternative Investment Trading LLC (GAIT) at December 31, 2023; GAIT invests in the three Graham Master Funds, whose derivative positions are carried in Item 8 (GAIT financial statements, Note 3) and are the Fund's positions on the filing's own master-feeder presentation (Item 1: 'the term Fund shall include GAIF II, the Feeder Fund and the master funds'). Anchor December 31, 2023.",
+ "supersede": true
+}
