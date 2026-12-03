@@ -1,0 +1,44 @@
+{
+ "accession": "0001564590-22-004429",
+ "cik": 1607678,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no interest-rate contract of any kind anywhere in the document set \u2014 swap, hedg-, notional, cap, floor and collar stems all return zero hits, and no derivative asset or liability line stands on either balance sheet (Note 3 confines the fair-value population to cash equivalents and available-for-sale investments). The firm carries no debt at the anchor (liabilities are accounts payable, accrued liabilities and lease obligations only); its only rate surface is interest income on its AFS portfolio. No position in-year or at the December 31, 2021 anchor, so INACTIVE rather than EXITED_YE (R-B5); no designation ever existed, dedesignated false (R-B6).",
+   "location": "whole document (read entire + stem sweep); Consolidated Balance Sheets; Note 3 (Fair Value of Financial Instruments)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no foreign-exchange contract, forward, option or currency swap anywhere (no CCIRS \u2014 R-B1 not engaged). The entire FX surface is the Note 1 Foreign Currency policy \u2014 translation of the Australian subsidiary (formed June 2021) into USD with adjustments in AOCI, and a foreign currency transaction gain of $7,000 for FY2021 ($0 for FY2020) carried in other income: transaction/translation exposure, not a position (R-B8; AOCI here is unrealized loss on AFS securities and translation, never derivative evidence, R-D2). Item 7A is not provided (smaller reporting company) and states no position. No FX position in-year or at the anchor.",
+   "location": "whole document (read entire + stem sweep); Note 1 (Foreign Currency policy); Consolidated Statements of Operations (foreign exchange gain $7,000)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no commodity contract, no futures position with the filer as a party, no forward purchase contract and no NPNS election anywhere \u2014 commodit-, futures-contract and NPNS stems return zero hits (R-B11 stance test never engaged; R-B9 not engaged). The firm's operations are clinical-stage drug development with no physical-delivery contracting surface.",
+   "location": "whole document (read entire + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no credit default swap, credit derivative or credit-contingent payout anywhere \u2014 credit-default and CDS stems return zero hits, so R-B15 is not engaged. The only credit surface is the Note 1 Concentration of Credit Risk policy over cash, cash equivalents and marketable securities held at federally insured depositories, and the investment policy's credit-quality limits (Note 2): credit exposure borne on held securities, not a credit position.",
+   "location": "whole document (read entire + stem sweep); Note 1 (Concentration of Credit Risk); Note 2 (Investments in Marketable Securities)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no equity swap, equity forward, purchased option or held warrant anywhere, and no freestanding liability-classified own-share instrument \u2014 the balance sheets carry no warrant or derivative liability at December 31, 2021 or 2020, and Note 3's fair-value population contains no derivative. Every own-share instrument is issuer-side and equity-classified in the filing's own presentation (exercises credited to additional paid-in capital; no ASC 815-40 liability classification or fair-value remeasurement stated), so the complex is recorded under the eq.issuer payload and grounds no eq position (R-B2 v2/v3). No dedesignation event of any kind, dedesignated false.",
+   "location": "whole document (read entire + stem sweep); Note 6 (Stockholders' Equity); Note 8 (Warrants); Consolidated Balance Sheets",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issued warrants, all equity-classified in the filing's own presentation (no warrant liability carried; exercises credited to APIC): (i) June 2017 Purchaser Warrants \u2014 up to 2,812,337 shares at $1.30, exercisable Dec 19, 2017 through Dec 19, 2022, 4.99%/9.99% beneficial-ownership limitation, standard split/dividend anti-dilution adjustments; 487,087 shares under warrant outstanding at December 31, 2021 (Note 8; Note 7 reserved shares), 150,000 exercised in FY2021 and 248,308 in FY2020; (ii) April 2016 offering warrants \u2014 7,500,000 plus 1,125,000 over-allotment, $1.50 exercise price, expired April 13, 2021 (3,618,312 exercised in FY2021, 29,101 expired unexercised); (iii) Ligand Warrant \u2014 960,000 shares at $1.50 issued April 13, 2016 with the Ligand loan and security agreement, exercised in full in FY2021; (iv) the conversion feature of the secured convertible promissory note previously issued to Ligand (repaid; the warrant above was part of the repayment consideration) \u2014 embedded own-issued feature, issuer-side under R-B2/R-B7 carve-out; (v) the March 17, 2020 board-authorized repurchase programme (up to $50.0M of common stock and outstanding warrants, two years) is programme language with no shares or warrants repurchased through December 31, 2021 \u2014 no entered own-share forward (R-B10 programme limb, R-B5)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2021,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0001564590-22-004429, sha256 16ba8120); cover/designation check first: Form 10-K cover designates Viking Therapeutics, Inc., 'For the fiscal year ended December 31, 2021' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
