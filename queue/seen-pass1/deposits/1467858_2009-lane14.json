@@ -1,0 +1,59 @@
+{
+ "accession": "0001193125-10-078119",
+ "cik": 1467858,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "In-year use with none held at the anchor. Note 20's gains and (losses) table for nondesignated derivatives records interest rate swap derivatives in Interest expense in both fiscal-2009 periods (Successor July 10-December 31, 2009: $(1) million; Predecessor January 1-July 9, 2009: $(38) million), and in May 2009 Old GM paid $631 million to terminate commodity, foreign currency exchange and interest rate contracts prior to stated maturity (Note 20). The December 31, 2008 book (Note 18: $4.5 billion notional pay-variable swaps, plus $469 million of swaps and cap agreements at bankruptcy-remote subsidiaries) was run off in-year. At the anchor the filing states it expressly twice: Note 20, 'At December 31, 2009 we did not have any interest rate swap derivatives,' and Item 7A, 'At December 31, 2009 we did not have any interest rate swap derivative positions to manage interest rate exposures'; Note 23's Successor fair-value table carries no interest rate swap row. EXITED_YE: in-year use, none held at year-end.",
+   "location": "Note 20, Derivative Financial Instruments and Risk Management (Interest Rate Swap Derivatives; gains and (losses) on nondesignated derivatives table; May 2009 terminations); Item 7A, Interest Rate Risk; Note 18, Interest Rate Risk Management",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.swaps": "Interest rate swaps held and used during fiscal 2009 (December 31, 2008: $4.5 billion notional pay-variable agreements hedging fixed-rate debt fair value, Note 18), producing earnings effects in both 2009 periods and settled in part in the May 2009 early terminations; none outstanding at December 31, 2009 (Note 20; Item 7A). A derivative transaction with GMAC as counterparty (Note 30, derivative gains (losses) of $(1) million Successor / $(2) million Predecessor 2009) corroborates in-year rate-derivative activity in both periods.",
+    "ir.note": "Cross-currency swaps considered: Note 18 records Old GM cross currency swaps of $2.3 billion notional at December 31, 2008 hedging the foreign currency denominated bonds MLC retained in the 363 Sale; no cross-currency swap is stated outstanding at December 31, 2009 (Note 23's Successor table carries no cross-currency row), the filing states no rate character for the swapped legs, and the fx row is independently ACTIVE on the forward/option book, so no ccirs payload is carried and R-B1 double-grounding is not engaged at the anchor. Dedesignation: hedge accounting ceased October 1, 2008 (Notes 4 and 20, effectiveness failure in the Q4 2008 tests) and the MD&A de-designation items are year-ended-2008 comparisons; at December 31, 2009 and 2008 no outstanding contracts were designated at all, so no anchor-year dedesignation event is attested and the flag stays false (R-B6)."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency derivatives outstanding at the anchor. Note 20: 'At December 31, 2009 we partially managed foreign currency exchange risk through the use of foreign currency options and forward contracts we acquired from Old GM in connection with the 363 Sale,' with total notional of nondesignated foreign currency exchange derivatives of $6,333 million at December 31, 2009; in December 2009 the company began purchasing foreign currency exchange options (original expirations up to 13 months). Item 7A: such contracts have remaining maturities of up to 20 months at December 31, 2009. MD&A fair-value section: net Level 3 liabilities of $672 million at December 31, 2009 'primarily comprised of foreign currency derivatives'; Item 7A fair value of derivatives in a net liability position $680 million at the anchor.",
+   "location": "Note 20, Foreign Currency Exchange Derivatives (notional table at December 31, 2009); Item 7A, Foreign Currency Exchange Rate Risk; MD&A, Fair Value Measurements",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "Foreign currency forward contracts acquired from Old GM in the 363 Sale and held at December 31, 2009, economically hedging forecasted foreign-currency purchases and sales of parts and vehicles and cash flows on foreign currency denominated debt; part of the $6,333 million total notional of nondesignated foreign currency exchange derivatives at December 31, 2009 (Note 20).",
+    "fx.options": "Foreign currency options held at December 31, 2009: contracts acquired from Old GM carried at the anchor plus new options purchased in December 2009 with original expiration terms of up to 13 months (Note 20); Item 7A gives remaining maturities of up to 20 months for the foreign currency contract book at December 31, 2009."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Commodity derivatives outstanding at the anchor. Note 20: 'At December 31, 2009 our exposure to commodity prices was partially managed through the use of nondesignated commodity options. At December 31, 2009 we had not entered into any commodity forward contracts,' with a notional table at December 31, 2009 (aluminum and aluminum alloy 39 thousand metric tons; copper 4; lead 7; heating oil 10,797 thousand gallons; natural gas 1,355 thousand MMBTU and 150 thousand gigajoules). Item 7A: 'We resumed Old GM's commodity hedging program using options in December 2009,' and the net fair value asset of commodity derivatives was $11 million at December 31, 2009.",
+   "location": "Note 20, Commodity Derivatives (notional table at December 31, 2009); Item 7A, Commodity Price Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.options": "Nondesignated commodity options outstanding at December 31, 2009 over aluminum, copper, lead, heating oil and natural gas (notionals per Note 20's table), entered under the commodity hedging programme resumed in December 2009; net fair value asset of commodity derivatives $11 million at December 31, 2009 (Item 7A). No commodity forward contracts at the anchor.",
+    "cp.note": "Purchase-contract population priced and closed: Old GM's supplier purchase contracts that were accounted for as derivatives because they did not qualify for the normal purchases and normal sales scope exception (ASC 815-10) were terminated in the period January 1-July 9, 2009 or retained by MLC in the 363 Sale; Note 20 states 'At December 31, 2009 we did not have any purchase contracts accounted for as derivatives.' No NPNS election is stated anywhere in the filing, so R-B9 is not engaged; the anchor position rests on the options book alone."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no credit derivative, credit default swap position, or other credit-contingent payout instrument appears anywhere in the document set (R-B15 not engaged). Every 'credit default swap market' occurrence is a valuation reference for the firm's own nonperformance risk in pricing its derivative liabilities (Notes 4, 20 and 23; MD&A Fair Value Measurements). Counterparty credit risk on the derivative book is exposure borne, not protection bought or sold (Note 20: maximum loss if counterparties failed to perform $159 million at December 31, 2009). Note 21's guarantees (residual-value guarantees, supplier-performance guarantees, payment guarantees on GMAC commercial loans to dealers including the $127 million GMAC Brazil dealer floor plan guarantee at December 31, 2009) are guarantee-form support disclosed in the guarantees note, not derivative positions. Derivatives held inside the pension and OPEB plan-asset portfolios (Notes 4 and 19) are plan-trust assets, not positions of the registrant.",
+   "location": "Whole document (Notes 4, 19, 20, 21, 23; Item 7A, Counterparty Risk and Concentration of Credit Risk)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "Guarantee complex considered and excluded on the register's guarantee-form line: Note 21 payment guarantees on GMAC loans to third parties (dealers, rental car companies) and the GMAC Brazil floor-plan guarantee are FIN 45 guarantee-form support of the distribution channel, carried in the guarantees note and never as derivatives; they class no cr position, consistent with the register's guarantee-form specimens. The Delphi Benefit Guarantee Agreements (Note 21) are pension/OPEB benefit guarantees, not credit-contingent payouts."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Held warrants at the anchor. Note 20, Other Derivatives: 'In September 2009 in connection with an agreement with American Axle, we received warrants to purchase 4 million shares of American Axle common stock exercisable at $2.76 per share. The fair value of the warrants on the date of receipt was recorded as a Non-current asset. Gains and losses related to these warrants were recorded in Interest income and other non-operating income, net. At December 31, 2009 the fair value of these warrants was $25 million.' Item 7A, Equity Price Risk: 'Our exposure includes certain investments we hold in warrants of other companies. At December 31, 2009 the fair value of these warrants was $25 million.' Warrants held over another firm's shares are eq present use under R-D6.",
+   "location": "Note 20, Other Derivatives; Item 7A, Equity Price Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.issuer": "Successor's own warrants, outstanding at year end, equity-classified and issuer-side under R-B2: issued July 10, 2009 in the 363 Sale to MLC (two warrants, each to acquire 45.5 million shares of common stock, exercisable at $30.00 per share to July 10, 2016 and at $55.00 per share to July 10, 2019) and to the New VEBA (warrant to acquire 15.2 million shares at $126.92 per share to December 31, 2015); Note 20: 'These warrants are being accounted for as equity' (Notes 2, 20, 27; Item 5). Also recorded: Old GM's warrants to the UST for 122 million shares at $3.57, which Old GM liability-carried as a derivative (Note 27) \u2014 predecessor-issued instruments, returned by the UST and cancelled in the 363 Sale; they were never the successor registrant's instruments and none stood at the anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-10-078119, sha256 eb5a44f5); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE - the staged primary is the complete Form 10-K of General Motors Company (Parts I-IV entire: Item 7 MD&A, Item 7A market risk, Item 8 financial statements with Notes 1-35 and Schedule II; only Part III Items 10-14 and the signature block excluded per CORE.md), no Part II absence and no missing carrier; cover/designation check first: Form 10-K cover designates General Motors Company, 'For the year ended December 31, 2009' - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
