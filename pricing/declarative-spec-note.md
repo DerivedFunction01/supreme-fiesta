@@ -73,6 +73,22 @@ build is commissioned by this note.
   as rejections — provisional and revivable in
   combination under the seeding rule, as the synergy form
   provides.
+- **Named synergy type: CHAIN (owner's mapping, via the
+  coordinator, 2026-12-02).** GLUE is the NEAR chain, as
+  acct-cik carries it: GLUE_MAP (derivative_lib.py) holds
+  the class modifiers, and classify_users.py's
+  chained-instrument logic strips conjunctions and other
+  categories' glue so a strict instrument matches the
+  residue — the modifier distributes over conjoined
+  nouns. The compiler's form: one specific anchor phrase
+  (a double-quoted AND leg) plus a path of connecting
+  links — narrow NEAR pairs, or document-level
+  co-presence over hit sets — priced as a conjunction.
+  Target construction: shared-modifier distribution over
+  conjoined instrument nouns ("interest rate and
+  currency swaps" prices both classes from the one
+  modifier). Lane 14 prices chain vs clique vs the
+  incumbent construction per class on the same specimens.
 - **GroupQuota is the standing answer to correlated
   evidence.** OR packs and twin families are one evidence
   group, not independent votes — the twin family's
