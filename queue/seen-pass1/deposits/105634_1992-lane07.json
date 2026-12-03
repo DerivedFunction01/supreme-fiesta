@@ -1,0 +1,66 @@
+[
+  {
+    "accession": "0000950130-94-001354",
+    "cik": "105634",
+    "fiscal_year": "1992",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Packet 105634_1992 (bulk shard A, local-main): primary.bin = full 10-K405/A submission, 18 documents, guard-clean. Primary Form 10-K read entire (Parts I, II, IV, Notes 1-18, Schedules II/III/VII/VIII/IX; Part III Items 10-14 and signature block excepted as known-empty); exhibits swept (EX-4.12/4.13/4.14 credit agreements, EX-10 letters/plans, EX-21, EX-27). Financial statements and notes ride in the primary itself - no EX-13 delegation, no missing carrier; decides whole. Post-read stem sweep over the entire submission: swap/notional/collar/cross-currency/'credit default'/bifurcat-/embedded/NPNS/'normal purchase'/dedesignat-/hedg-/derivative/futures all zero hits.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate contract of any form anywhere in the submission. All rate content is terms of the Company's own borrowings: revolver at prime plus 3/4%, senior notes 9.1% to 10.95%, 12% subordinated notes, JWS prime-rate revolvers (6% at 12/31/92), DIP facility at 12% (Feb 1994, post-period). No swap, cap, floor, collar or hedge is named in MD&A, Note 3, Note 4 or Schedule IX.",
+        "location": "Notes 3 and 4; Schedule IX; MD&A Liquidity and Capital Resources",
+        "features": {
+          "read.coverage": "whole",
+          "ir.debt_terms_only": "All interest-rate references are pricing terms of issued debt and credit facilities, not freestanding rate positions.",
+          "ir.ccirs": "false - no cross-currency instrument exists; no CCIRS question arises."
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No FX contract, forward or hedge. The only foreign-currency content is SFAS 52 translation: cumulative translation adjustments of $(3,930) thousand at December 31, 1992 (foreign currency translation adjustments of $2,836 / $1,971 / $(8,737) thousand in 1990/1991/1992), undistributed earnings of foreign subsidiaries of $16.2 million, and foreign operations (Canada, UK, Europe) - exposure and translation only, no positions.",
+        "location": "Consolidated Statements of Shareholders' Equity; Note 5 (Income Taxes); Note 15 (Segment Information)",
+        "features": {
+          "read.coverage": "whole",
+          "fx.translation_only": "Foreign currency exposure is unhedged translation exposure of consolidated foreign subsidiaries; no contract is disclosed.",
+          "fx.ccirs": "false - no cross-currency swap named or described."
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity contract, futures position or forward purchase/sale book anywhere in the submission (futures stem zero hits; the only 'forward' hits are tax loss/credit carryforwards). Procurement is physical: construction materials inventories of $6,618 thousand and percentage-of-completion construction contracts are operating activity, not a derivative book.",
+        "location": "Note 2 (Inventories; Revenue Recognition); stem sweep of full submission",
+        "features": {
+          "read.coverage": "whole",
+          "cp.npns": "No NPNS / normal-purchase election is stated anywhere, and no derivative forward book exists for one to attach to - the Park-Ohio question does not arise."
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit-contingent payout contract (R-B15 not engaged; 'credit default' stem zero hits). Considered and not classed: the parent guarantees wholly-owned subsidiaries' obligations (Schedule III Note 4: $6.2M mortgage note, $5.2M French, $2.2M German, $6.5M Canadian, $2.5M Belgian facilities, plus leases/contracts/performance bonds; Schedule VII: Erlanger Land Co. mortgage $6.2M) - stand-ready intra-group credit support. Letters of credit outstanding of $38.2M at 12/31/92 secure the Company's and captive Defender's own insurance obligations as collateral - support received/posted for own obligations, not an entered credit position.",
+        "location": "Schedule III Note (4) Guarantees; Schedule VII; Note 13 (Insurance Reserves); Note 17",
+        "features": {
+          "read.coverage": "whole",
+          "cr.considered": "Parent guarantees of wholly-owned subsidiary debt and $38.2M of letters of credit collateralising own insurance obligations are stand-ready credit support, not credit-contingent payout positions."
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity derivative position held at the December 31, 1992 anchor. Issuer side only (see eq.issuer). The one held-warrant item in the filing - warrants to buy up to 10% of ENTEX Information Services, Inc.'s common stock for a nominal amount, received as sale consideration - arose in August 1993, after the anchor date, so no held position existed at year-end 1992 (see eq.named_call).",
+        "location": "Note 6 (Capital Stock and Warrants); Note 10 (Discontinued Operations); MD&A Liquidity and Capital Resources",
+        "features": {
+          "read.coverage": "whole",
+          "eq.issuer": "Warrants of participation distributed 1969 (1,152,649 warrants, expire December 31, 1994, carried in shareholders' equity at $576 thousand); 7 3/4% Convertible Subordinated Debentures due 2012 ($7,040 thousand outstanding at anchor); $4.25 Convertible Exchangeable Preferred Stock (425,000 shares, issued for Businessland notes, exchangeable at the Company's option for 8.5% Convertible Subordinated Notes due 2006); employee stock options/SARs under the 1986, 1991 and 1992 plans (3,226,239 options outstanding). All issued, non-bifurcated, none liability-classified freestanding - non-usage.",
+          "eq.named_call": "ENTEX warrants: in August 1993 the Company received warrants to buy up to 10% of the purchaser's (ENTEX's) common stock for a nominal amount as part of the consideration for the sale of its U.S. information services subsidiary; the Company ascribed no value to them. Priced as NOT grounding eq for FY1992: the warrants were received eight months after the December 31, 1992 anchor and did not exist at year-end. Counter-reading recorded: under the holding test a held warrant on another firm's stock grounds eq and an ascribed value of zero is not absence - that test would be met from August 1993 (an FY1993 fact), but it cannot be met at the FY1992 anchor.",
+          "eq.considered": "'Guaranteed future value of stock issued to acquire businesses' - a $12,308 thousand charge recorded against capital surplus in the 1992 statement of shareholders' equity: a value guarantee over the Company's own shares issued as acquisition consideration, settled within equity, not liability-classified - eq.issuer non-usage. Warrants to purchase reorganized JWP stock under the proposed Chapter 11 plan were not issued at the anchor and are issuer-side in any event. Cash flow statement shows $5,690 thousand of equity and other losses in an unconsolidated subsidiary in 1992; no positions of any investee are disclosed, so no scope-out payload arises."
+        }
+      }
+    }
+  }
+]
