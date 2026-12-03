@@ -1,0 +1,53 @@
+{
+ "accession": "0001047469-05-005556",
+ "cik": 1099800,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 11's year-end table states interest rate swap agreements outstanding at December 31, 2004: notional $157.5 million, fair value $(2.2) million; Note 10 states the Company had in place three interest rate swaps at December 31, 2004 (pay fixed / receive floating, over floating-rate U.S. dollar and Yen denominated debt under the revolving credit facilities) set to expire in May and July 2005 \u2014 stated maturities after the anchor with no termination, settlement or expiry stated, so the positions are held at year-end (R-D1). Note 2 (Derivatives) and Item 7A confirm the swaps are designated as hedges of underlying exposures as of December 31, 2004. The swaps are single-currency interest rate swaps over foreign-currency-denominated debt, not cross-currency interest rate swaps \u2014 no CCIRS is named anywhere in the set (cross-currency stems zero hits), so R-B1 double-grounding is not engaged. The hedge-discontinuation passage in Note 2 is prospective policy mechanics; no dedesignation event is stated for any contract (R-B6).",
+   "location": "Note 11 Financial Instruments and Risk Management \u2014 Derivative Financial Instruments table; Note 10 Long-Term Debt, Credit Facilities and Lease Obligations; Note 2 Summary of Significant Accounting Policies \u2014 Derivatives; Item 7A \u2014 Interest Rate Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap.pay_fixed": "three interest rate swaps in place at December 31, 2004, pay fixed / receive floating at specified intervals on an agreed notional, total notional $157.5 million, fair value $(2.2) million at December 31, 2004 (Note 11 table), executed as an integral part of specific debt transactions converting floating-rate U.S. dollar and Yen denominated revolver debt to fixed; the swaps in place at the anchor expire in May and July 2005 (Note 10)",
+    "no_trading": "express no-trading statement: 'The Company does not use any of these instruments for trading or speculative purposes' (Item 7A; Note 2 \u2014 Derivatives), covering the interest rate and currency derivative complex"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 11's year-end table states two currency position families outstanding at December 31, 2004: forward currency agreements, notional $54.2 million, fair value $(5.2) million, and option-based products, notional $236.6 million, fair value $(2.9) million \u2014 year-end-dated notionals and fair values, present_use (R-D1); the derivative liability of $10.3 million in Note 9's accrued liabilities is the sum of the table's three fair values. Item 7A (Currency Risk) describes the programme live at the anchor: forward exchange contracts and option-based products (purchased put options and at times written (sold) call options creating collars) hedging forecasted intercompany and third-party foreign currency transactions and net investments in international affiliates, with a calculated value-at-risk of $5.0 million at December 31, 2004 on the portfolio. No cross-currency interest rate swap is named anywhere in the set, so R-B1 is not engaged. All instruments designated as hedges at December 31, 2004 (Note 2); no dedesignation event stated (R-B6).",
+   "location": "Note 11 Financial Instruments and Risk Management \u2014 Derivative Financial Instruments table; Item 7A \u2014 Currency Risk; Note 2 Summary of Significant Accounting Policies \u2014 Derivatives; Note 9 Accounts Payable and Accrued Liabilities (derivative liability)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "forward currency agreements outstanding at December 31, 2004, notional $54.2 million, fair value $(5.2) million (Note 11 table), providing for purchase or sale of foreign currencies at specified future dates at specified exchange rates, hedging forecasted intercompany and third-party transactions and net investments in international affiliates",
+    "fx.option": "option-based currency products outstanding at December 31, 2004, notional $236.6 million, fair value $(2.9) million (Note 11 table) \u2014 purchased put options and at times written (sold) call options to create collars over currency exposures (Item 7A); $1.4 million of option time value expensed in 2004 (Note 11)",
+    "no_trading": "express no-trading statement: 'The Company does not use any of these instruments for trading or speculative purposes' (Item 7A; Note 2 \u2014 Derivatives), covering the interest rate and currency derivative complex"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read plus the stem sweep: the commodit- stem returns zero hits across the entire document set, and no commodity contract, futures stance, or NPNS election appears anywhere in the filing \u2014 a cardiovascular medical-device manufacturer's filing with no commodity surface. No position at the anchor and no in-year use stated, so INACTIVE (R-B5/R-B8 do not arise; no programme language names the class).",
+   "location": "Whole document set read entire (Items 1-9A, 15 and Notes 1-20) plus over-broad stem sweep \u2014 commodit-, NPNS and normal-purchase stems zero hits",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the set (R-B15 not engaged): credit-default, credit-derivative, credit-protection and CDS stems all return zero hits over the whole read and sweep. The filing's credit surface is counterparty credit risk on the Company's own derivative book (Item 7A Credit Risk \u2014 credit standards, counterparty diversification, ISDA master netting, all counterparties rated 'AA' or better, no counterparty default in the four years ended December 31, 2004), trade-credit concentrations (Item 7A Concentrations of Credit Risk; allowance for doubtful accounts), and credit facilities \u2014 none of it a credit derivative position of the Company.",
+   "location": "Item 7A \u2014 Credit Risk and Concentrations of Credit Risk; Note 11 Financial Instruments and Risk Management; whole read plus stem sweep \u2014 credit-default / credit-derivative / credit-protection stems zero hits",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract entered: no equity swap, forward, purchased option or held warrant anywhere in the set (warrant stem zero hits over the whole read and sweep), so the eq state prices no contract. The own-share surface is issuer-side only and is recorded under eq.issuer: the 3.875% convertible senior debentures (conversion feature embedded in the Company's own issued debt, unbifurcated) and the Series A Junior Participating Preferred Purchase Rights under the Stockholder Rights Plan. The stock repurchase programs were executed as open-market and privately negotiated purchases (1,713,200 shares repurchased in 2004), not own-share forward contracts (R-B10). Employee stock options, the ESPP and the Executive Option Plan are compensation apparatus (R-D5 false friend for this class); the WorldHeart preferred stock and other affiliate stakes are available-for-sale investment holdings, not equity derivative contracts.",
+   "location": "Note 10 Long-Term Debt (convertible senior debentures); Note 12 Common Stock (Stockholder Rights Plan; Treasury Stock repurchase programs); Item 5 Issuer Purchases of Equity Securities; whole read plus stem sweep \u2014 warrant stem zero hits",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "3.875% convertible senior debentures due May 15, 2033 \u2014 $150.0 million issued at par in May 2003 and outstanding at December 31, 2004, convertible into 18.29 shares of common stock per $1,000 principal (conversion price $54.66), holders may require purchase on May 15, 2008/2013/2018 and the Company may redeem on or after May 15, 2008 (Note 10): conversion feature embedded in the Company's own issued instrument, unbifurcated, issuer-side under R-B2 and the R-B7 carve-out; the debentures' contingent interest feature (0.25% from May 15, 2008 if the Notes trade at or above 120% of principal) is stated to be an embedded derivative to which no value was assigned at issuance or at December 31, 2004 \u2014 not bifurcated or carried, non-usage under R-B7's non-bifurcated limb. Series A Junior Participating Preferred Purchase Rights under the Stockholder Rights Plan adopted March 31, 2000 (one right per common share to purchase 1/100 of a Series A share, exercisable only on a 15% acquisition event; rights expire March 31, 2010) \u2014 issued rights, issuer-side (Note 12). Sub-state: both instruments outstanding at year end."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2004,
+ "reader": "lane14",
+ "source": "expansion tranche t5 (lane 13 commission; lane 02 capture derivative-capture-expansion-t5-20261203T072705Z), primary verified against the packet face (accession 0001047469-05-005556, sha256 b379fe03); cover/designation check first: Form 10-K cover designates Edwards Lifesciences Corporation, 'For the Fiscal Year Ended December 31, 2004' \u2014 designation matches the key year; read whole from the staged packet (financial statements stand inside the primary at Item 8, Notes 1-20; no delegation to an absent exhibit)",
+ "supersede": true
+}
