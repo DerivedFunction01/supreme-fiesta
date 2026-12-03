@@ -1,0 +1,60 @@
+{
+ "accession": "0001144204-10-009679",
+ "cik": 1463000,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate swap, cap, floor, collar, treasury lock or other rate contract named, described or carried anywhere in the document set (stem sweep: 'swap' 0 hits, 'notional' 0, 'collar'/'floor'/'lock' 0). The filer states the negative expressly in three places: Item 5 / Note 13(c) Interest Rate Risk - 'We are not exposed to interest rate risk'; Note 3(d) on adopting CICA Section 3865 'Hedges' - 'The Company currently does not have any hedges'; Note 13(g) Market Risk - 'We do not have activities related to derivative financial instruments or derivative commodity instruments.' Note 2's financial-instruments policy concurs: the instruments are short-term and 'the Company is not exposed to any significant interest rate or credit risks arising from these financial instruments.' The anchor balance sheet and Note 13's fair-value table carry only cash $172,905, other receivables $20,421, accounts payable $152,984, income taxes payable $10,215 and loans payable $167,500 (Note 11: unsecured, non-interest bearing, repayable on demand) - no derivative asset or liability line in either year. No in-year rate use is attested, so the state is INACTIVE, not EXITED_YE.",
+   "location": "Item 5 Financial Instruments and Risk Factors / Notes 2, 3(d), 13(a)-(g) to the consolidated financial statements",
+   "state": "INACTIVE",
+   "features": {
+    "ir.swaps": "found-absent: no interest rate swap, cap, floor, collar or treasury lock named or described anywhere in the document set; express non-exposure and no-hedges statements in Item 5 and Notes 3(d)/13",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX forward, FX swap, currency option or cross-currency contract of any form; no CCIRS is named or described, so R-B1 double-grounding is not engaged. The filer's entire FX surface is unhedged exposure: Item 4/5 risk factors - gas prices 'are primarily determined in reference to U.S. dollars but are settled with the Company in Canadian dollars' and 'We do not hedge this exposure'; Note 13(b) Foreign Exchange Risk repeats the exposure and states 'The Company considers this risk to be limited' with no instrument named. Note 2's foreign-currency policy is a translation policy only (balance-sheet items at closing rates, income items at average rates, gains/losses in net income) over a CAD-reporting registrant whose only segment is Canadian oil and gas (Note 5). No FX position at the anchor and none in-year.",
+   "location": "Item 5 / Note 13(b) Financial Instruments and Risk Factors; Note 2 Foreign Currencies policy; Note 5 Segmented Information",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency swap of any form; R-B1 double-grounding not engaged",
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity swap, forward, future, option, collar or other commodity contract; the registrant is a micro-cap Alberta natural gas producer (0.5% non-convertible gross overriding royalty, Haynes well; 5.1975% working interest, Botha unit, acquired Feb 27, 2009) selling its own production at market. The negative is express: risk factors - 'Our operating results are subject to oil and natural gas price volatility... We do not engage in hedging activities'; Note 13(g) - 'We do not have activities related to derivative financial instruments or derivative commodity instruments.' Item 5's Commodity Price Sensitivity table runs over revenue and net-loss figures only (a revenue sensitivity, carrying no risk management position), and Note 7's ceiling-test benchmark price table (WTI/AECO forecasts) is a valuation input to impairment, not a contract. No NPNS election is stated because no physical contract is classed as a derivative in the first place. No commodity position at the anchor and none in-year.",
+   "location": "Item 5 Operating and Financial Review / risk factors; Notes 7, 12, 13(f)-(g) to the consolidated financial statements",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit default swap, credit derivative, sold or purchased credit protection, or credit-contingent payout of any form (stem sweep: 'credit default' 0 hits, 'credit deriv' 0). Note 13(a) Credit Risk is counterparty-collection risk on natural gas marketer receivables only ('receivables from natural gas marketers are collected on the 25th day of each month following production'; the majority of gas is marketed through a major international energy company) - exposure narrative with no instrument and no payout contingent on a credit event, so R-B15 is not engaged. The only 'guarantee' hits in the set are the bylaws' corporate power to give a guarantee on behalf of the Company (Exhibit 1.4/1.5 boilerplate) and the Note 16 recitation of SFAS No. 163 on financial guarantee insurance contracts - neither is a position of the registrant. No standby letters of credit or guarantees issued are stated anywhere.",
+   "location": "Note 13(a) Credit Risk; Note 16 Recently Issued United States Accounting Standards (SFAS 163 recitation)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.guarantees_considered": "bylaw guarantee powers (Exhibits 1.4/1.5) and the SFAS 163 standards recitation in Note 16 considered and excluded - corporate-capacity boilerplate and an accounting-standards summary, not an issued guarantee or credit-contingent payout under R-B15",
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or other entered equity position, and no liability-classified freestanding own-share instrument: the balance sheet carries no warrant or derivative liability, and Note 9 carries the entire issued warrant population within shareholders' equity at $431,134. The equity surface is issuer-side throughout and is recorded on the eq.issuer payload: 16,335,820 common share purchase warrants outstanding at August 31, 2009, all issued in units across the FY2008-FY2009 private placements, the Feb 27, 2009 acquisition of 1354166 Alberta Ltd. and the Feb 27, 2009 debt settlement, valued at issuance under Black-Scholes and recorded as equity amounts with no liability classification and no fair-value-through-earnings remeasurement stated - equity-classified issued warrants under R-B2 v2, grounding no eq position; the 2000 Stock Option Plan, under which no options have ever been issued (Item 6 confirms no option/SAR grants outstanding at the anchor); and marketable securities of $1 (quoted-company shares written down to $1, Note 6) - holdings, not derivatives. Item 10.E's 'straddle, hedging or conversion transaction' language is shareholder-tax disclaimer boilerplate, not a registrant position.",
+   "location": "Note 9 Share Capital and Contributed Surplus (warrant table); consolidated balance sheet (Warrants $431,134 within equity); Item 5 Share Capital; Note 6 Marketable Securities",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "16,335,820 issued common share purchase warrants outstanding at August 31, 2009 carried at $431,134 within shareholders' equity (2,575,000 at $0.20 expiring Apr 14, 2011 from the Apr 14, 2008 placement; 13,760,820 at $0.07 expiring Feb 2014 from the Feb 5 / Feb 25, 2009 placements, the Feb 27, 2009 acquisition of 1354166 Alberta Ltd. and the Feb 27, 2009 debt settlement), Black-Scholes valued at issuance and equity-classified under R-B2 v2; 2000 Stock Option Plan authorized with no options ever issued; no convertible instruments outstanding",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B exception re-drive (actuator commission; lane 02 capture derivative-capture-bulk-bpin3-20261203T144819Z), primary verified against the packet face (accession 0001144204-10-009679, sha256 11fc689f); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE - the staged primary is the complete Form 20-F of Eagleford Energy Inc. (formerly Eugenic Corp.) on its own form, Parts I-III entire with Item 17 financial statements and notes bound in-body (F-1 to F-31); a 20-F carries no 10-K Part II in any case, and the body carries the full filing - cover, Items 1-19, audited consolidated statements and Notes 1-17; cover/designation check first: Form 20-F annual report 'For the fiscal year ended August 31, 2009', Canadian GAAP, CAD reporting currency, Item 17 elected - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
