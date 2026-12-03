@@ -1,0 +1,44 @@
+{
+ "accession": "0000950134-04-005140",
+ "cik": 1058057,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set: no swap, cap, floor, collar or rate hedge is named (stem sweep zero for swap/notional/collar/floor; the only hedg- hit is the Item 7A foreign-currency sentence). Item 7A's Interest Rate Risk section addresses only the cash-equivalent and short-term investment portfolio - fixed and variable rate securities held, with a maturity/rate table - which is holdings exposure, not a rate contract. The only debt-like obligations are capital leases (Note 11); there is no SFAS 133, designation or hedge-accounting text anywhere in the filing, and AOCI is available-for-sale securities only. No in-year rate-contract use is stated either, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A, Interest Rate Risk; Note 1, Fair Value of Financial Instruments; Consolidated Balance Sheets (capital lease obligations only)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "The filing's only foreign-currency derivative text is Item 7A's stated-practice sentence: 'Occasionally, we will enter into short-term forward exchange contracts to hedge exposures for purchases denominated in foreign currencies such as the Singapore Dollar and the New Israeli Shekel. We do not enter into any other derivative financial instruments for trading or speculative purposes.' No forward position, notional, or fair value at the January 31, 2004 anchor is stated anywhere, and no in-year forward transaction is stated - present-tense practice language with no position at the anchor is INACTIVE under R-B8's stated-practice form and the R-D1 anchor test, and is not EXITED_YE because no in-year use is stated (R-B5). Substantially all sales and the majority of expenses are U.S.-dollar denominated; the functional currency is the U.S. dollar and foreign currency re-measurement was not significant in fiscal 2004, 2003 or 2002. No cross-currency swap is named, so no R-B1 double-grounding arises.",
+   "location": "Item 7A, Foreign Currency Exchange Risk; Note 1, Foreign Currency Transactions",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, commodity future, or physical-delivery contract anywhere in the document set: the filer is a fabless semiconductor company, its purchase commitments are foundry manufacturing orders (Note 11), and no NPNS election or normal-purchase derivative statement appears (stem sweep zero for NPNS/normal purchase/bifurcat; every future/option hit is forward-looking boilerplate, tax carryforwards, or employee stock options). Looked-and-absent over the whole read.",
+   "location": "Whole document (Items 1-15 and Notes 1-14 read entire; stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout instrument anywhere (R-B15 not engaged; stem sweep zero for credit default/default). The credit surface is trade credit only: Note 1's Concentration of Credit Risk covers cash equivalents, short-term investments and accounts receivable with ongoing customer credit evaluations, and the remaining credit hits are credit memos, credit losses on receivables, and research/investment tax credits. Note 11's indemnities, commitments and guarantees are ordinary-course intellectual-property, lease and director-and-officer indemnities with no liability recorded - not payouts contingent on a credit event.",
+   "location": "Note 1, Concentration of Credit Risk and Significant Customers; Note 11, Indemnities, Commitments and Guarantees",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract the firm enters stands as an eq position: no equity swap, own-share forward, purchased option, or held warrant appears anywhere in the document set (stem sweep: every warrant hit is the issued RADLAN warrants below or product warranty; every option hit is employee/director compensation). The warrants the Company issued in the RADLAN acquisition are equity-classified issuer instruments recorded under the eq.issuer payload per R-B2 - they were valued and recorded as purchase consideration in equity, are not liability-classified, and no derivative liability is carried for them. No convertible instrument is outstanding (preferred stock is authorized but none issued); the 511,628 shares reserved for contingent issuance to former RADLAN shareholders are contingent purchase consideration, not an own-share contract. Employee stock options and the ESPP are compensation apparatus, not issuer financing instruments.",
+   "location": "Note 7, Warrants; Note 2, Acquisitions (RADLAN); Note 8, Shareholders' Equity",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrants issued June 2003 in connection with the RADLAN acquisition: warrants to purchase 543,183 shares of common stock at an exercise price of $18.41 per share, valued at approximately $7.5 million under Black-Scholes and recorded as part of the RADLAN purchase accounting (equity consideration; not liability-classified, no derivative liability carried). Approximately 1,714 warrants were exercised in fiscal 2004 for a net issuance of 971 shares; the warrants have a five-year life from issuance (to June 2008). Sub-state: outstanding at year end (January 31, 2004)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2004,
+ "reader": "lane14",
+ "source": "expansion tranche t5 (lane 13 commission; lane 02 capture derivative-capture-expansion-t5-20261203T072705Z), primary verified against the packet face (accession 0000950134-04-005140, sha256 e8276b28); cover/designation check first: Form 10-K cover designates Marvell Technology Group Ltd., 'For the fiscal year ended January 31, 2004' - designation matches the key year (anchor January 31, 2004); financial statements stand inside the primary at Item 8, no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
