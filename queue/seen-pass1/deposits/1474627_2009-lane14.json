@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-10-073104",
+ "cik": 1474627,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the document set (swap / notional / collar / floor stems zero hits over the whole read and sweep). The firm's only borrowing is the RMB10,000,000 ICBC line of credit at a variable rate (average 5.58% in 2009; 7.84% in 2008), secured by BTL's building and guaranteed by BDL and an officer (Note 8) \u2014 a plain bank loan whose own rate term is exposure, not a position; the balance sheet carries no derivative line and Note 5 records the pledge only. No in-year rate-derivative use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Note 8 \u2014 Short-Term Borrowings; Consolidated Balance Sheets at December 31, 2009 (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract, forward, option or cross-currency swap anywhere in the document set (swap stem zero hits over the whole read and sweep; R-B1 not engaged). The currency surface is translation only: BDL and BTL keep their accounts in RMB and DHK in HKD, translated under ASC 830-10 with the resulting adjustments in other comprehensive income (Note 2) \u2014 translation AOCI is not derivative evidence in any direction (R-D2), and the policy's settlement gain/loss sentence names no instrument. All revenues are derived from China (Note 16).",
+   "location": "Note 2 \u2014 Foreign Currency Translation; Note 16 \u2014 Concentrations (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, no futures stance as a party (R-B11; the futures stem carries only forward-looking-statement and impairment-policy senses), and no NPNS election stated (R-B9 not engaged) anywhere in the document set. The Company distributes and assembles medical devices and sells under firm customer orders with fixed terms (Notes 1 and 2, Revenue Recognition) \u2014 physical product purchases and sales, no commodity position of any form.",
+   "location": "Whole filing \u2014 Item 7 Overview; Note 1 \u2014 Organization and Principal Activities (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the document set (R-B15 not engaged; credit-default stems zero hits). Considered and excluded on this row: the MD&A off-balance-sheet statement \u2014 the Company states it 'has not entered into any financial guarantees or other commitments to guarantee the payment obligations of any third parties' and holds no retained or contingent interest in assets transferred to an unconsolidated entity serving as credit support; the guarantees in the set run the other way, BDL and an officer guaranteeing the Company's own ICBC line (Note 8) \u2014 support received on its own borrowing. The remaining credit surface is trade-receivable collectability (Notes 2 and 16), exposure borne, not protection bought or sold.",
+   "location": "Item 7 \u2014 Off-Balance Sheet Commitments and Arrangements; Note 8 \u2014 Short-Term Borrowings",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, no held warrant (R-D6), and no entered own-share forward (R-B10) anywhere in the document set; the MD&A states expressly that the Company 'has not entered into any derivative contracts that are indexed to our shares and classified as shareholder\u2019s equity or that are not reflected in our consolidated financial statements'. The issuer complex is carried on the eq.issuer payload: the Series A and Series B convertible preferred shares, both converted 1-to-1 into common shares on October 31, 2009, none outstanding at the anchor. The share incentive plan approved December 7, 2009 is to be implemented only after the public offering, the Company granted no equity awards in 2009 or 2008 (Item 11), and Item 12's table shows zero securities to be issued upon exercise of outstanding options, warrants and rights under approved plans \u2014 compensation apparatus with nothing outstanding, excluded from the payload per the FEATURES.md boundary.",
+   "location": "Note 13 \u2014 Shareholders\u2019 Equity (Convertible Preferred Shares); Item 7 \u2014 Off-Balance Sheet Commitments and Arrangements; Item 12 table",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Convertible preferred shares issued as financing: 120,000 Series A shares issued October 2003 for $1,200,000 (liquidation preference $10 per share) and 182,635 Series B shares issued during 2007 for $2,000,000 (liquidation preference $10.95074 per share); non-redeemable, noncumulative dividends when and if declared, one vote per as-converted share. On October 31, 2009 each preferred share was converted into one common share and all preferred shares in authorized capital were re-designated as common shares \u2014 none outstanding at December 31, 2009 (sub-state: converted in-year, none at year end). Post-anchor item, not outstanding at the anchor: the founders\u2019 600,000 Make-Good escrow shares placed into escrow on March 22, 2010 in connection with the IPO (Note 13), an element of the offering for which the Company recognizes no compensation expense."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-10-073104, sha256 b7792647); guard BLOCKED partial-part verdict evaluated on the staged body: proved FALSE \u2014 the staged primary is the complete Form 10-K (Part I, Part II Items 5\u20139B with the MD&A in-body, Part III, Part IV, and the Item 8 financial statements with Notes 1\u201316 bound in-body following the signature pages); no carrier is missing and no financial-statement delegation runs to an absent exhibit (the IPO-prospectus incorporation in Part I Items 1\u20132 and Part III covers business, property and governance text only); cover/designation check first: Form 10-K cover designates Dehaier Medical Systems Limited, 'For the fiscal year ended December 31, 2009' \u2014 designation matches the key year; anchor December 31, 2009; read whole from the staged packet (Part III Items 10\u201314 and the signature block excluded per protocol)",
+ "supersede": true
+}
