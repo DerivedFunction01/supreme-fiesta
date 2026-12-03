@@ -1,0 +1,71 @@
+[
+ {
+  "accession": "0000831001-22-000036",
+  "cik": "831001",
+  "fiscal_year": "2021",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion tranche t13 first read on the staged primary (10-K c-20211231.htm) at store/captures/expansion-t1/caps/831001_2021/, claimed for lane 07; whole read of the staged body plus post-read stem sweep with every hit eyeballed. Guard disposition: FALSE POSITIVE \u2014 the packet face's partial-part BLOCKED verdict (Part II absent) does not survive the staged body: the body is the complete Citigroup 2021 Form 10-K in annual-report layout, carrying Part II entire in substance \u2014 Item 5/7 MD&A (Management's Discussion and Analysis, Capital Resources, Supervision/Regulation), Item 7A (Managing Global Risk), Item 8 with the full audited consolidated financial statements and Notes 1\u201325 including Note 22 Derivatives, Item 9A (Disclosure Controls and Procedures / Management's Annual Report on Internal Control) \u2014 alongside Part I (Business, Risk Factors), Part III (Items 10\u201314 proxy-incorporated, known-empty exclusion) and Part IV Item 15. No EX-13 is designated or delegated to; the financial statements ride in Item 8 of the primary. Coverage whole. Cover and XBRL period (2021-01-01 to 2021-12-31) confirm fiscal year 2021 as keyed, no gap.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 22 Derivative Notionals at December 31, 2021: interest rate swaps designated as ASC 815 hedging instruments $267,035M notional, plus trading interest rate contracts $27,270,067M notional (swaps $21,873,538M; futures and forwards $2,383,702M; written options $1,584,451M; purchased options $1,428,376M). Own-risk hedging is live at the anchor: Citi issues fixed-rate long-term debt and enters receive-fixed, pay-variable interest rate swaps as fair value hedges (hedged long-term debt carrying amount $149,305M at YE2021), and cash flow hedges stand in AOCI with ~$614M net gain expected to be reclassified within 12 months. Dedesignation flag false: the 'Discontinued Hedge Accounting' passage is policy prose (management may voluntarily de-designate; a relationship that is not highly effective must be de-designated), and the fair-value-hedge table carries a declining stock of de-designated basis adjustments (long-term debt $4,989M at YE2020 to $3,936M at YE2021; AFS $342M to $212M) amortizing from pre-period dedesignations \u2014 no discrete 2021 dedesignation/discontinuation event with a position's fate is stated anywhere in the filing.",
+    "location": "Note 22 Derivatives \u2014 Derivative Notionals table (p.247), Hedging discussion, Fair Value Hedges and Cash Flow Hedges sections (pp.254\u2013256)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.notional_hedging_swaps_usd_m": "267035",
+     "ir.notional_trading_total_usd_m": "27270067",
+     "ir.dedesignation": "no in-year event stated; de-designated basis-adjustment stock is pre-period and amortizing (historical_only residue, not a 2021 event)"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 22 Derivative Notionals at December 31, 2021: foreign exchange contracts designated as hedging instruments $98,224M notional (swaps $47,298M; futures, forwards and spot $50,926M) plus trading FX contracts $11,921,335M notional (swaps $6,288,193M; futures/forwards/spot $4,316,242M; written options $664,942M; purchased options $651,958M). FX contracts hedge non-U.S.-dollar-denominated debt, foreign-currency AFS securities and net investment exposures at the anchor. Named CCIRS call: cross-currency swaps are named as designated hedging instruments (FX fair value hedges of foreign-currency AFS securities and long-term debt; net investment hedges alongside FX forwards, options and foreign-currency debt), and cross-currency basis of $2M sits in AOCI at YE2021, so live CCIRS positions stand at the anchor \u2014 but the filing states no interest rate for either leg of any cross-currency swap and frames the instruments purely as hedges of foreign-exchange-rate movements, so under the R-B1 no-rate-stated / no-interest-rate-framing exception the contracts ground fx only and no fx.ccirs or ir.ccirs flag attaches (ir is independently ACTIVE_YE on its own swap book).",
+    "location": "Note 22 Derivatives \u2014 Derivative Notionals table (p.247); Significant Accounting Policies hedging note (cross-currency basis in AOCI); Note 22 Fair Value Hedges / Net Investment Hedges sections",
+    "features": {
+     "read.coverage": "whole",
+     "fx.notional_hedging_total_usd_m": "98224",
+     "fx.notional_trading_total_usd_m": "11921335",
+     "fx.ccirs": "not attached \u2014 cross-currency swaps designated as FX fair value / net investment hedges with cross-currency basis $2M in AOCI at YE2021, but no interest rate stated for either leg and FX-risk framing only (R-B1 exception); priced fx only"
+    }
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 22 Derivative Notionals at December 31, 2021: commodity and other contracts \u2014 trading $348,249M notional (swaps $91,962M; futures and forwards $157,195M; written options $51,224M; purchased options $47,868M) plus futures and forwards designated as hedging instruments $2,096M. Note 25: as part of its commodity trading activities Citi executes forward purchase and forward sale derivative contracts indexed to unallocated precious metals, with approximately $15.2B and $10.5B notional outstanding at December 31, 2021, accounted for as derivatives at fair value through earnings; unallocated precious metals accounts are hybrid instruments bifurcated into a debt host (fair value option, ~$0.3B carrying amount) and a commodity forward derivative \u2014 a bifurcated embedded derivative classed cp by underlying under R-B7. NPNS: no normal-purchase/normal-sales election is stated anywhere in the filing (sweep: 'normal purchase' 0, 'NPNS' 0) \u2014 the absence is recorded; the commodity book is carried at fair value as derivatives, so nothing takes it out of usage.",
+    "location": "Note 22 Derivatives \u2014 Derivative Notionals table (p.247); Note 25 (unallocated precious metals forwards and bifurcated hybrid instruments); Note 1 Significant Accounting Policies (physical commodities inventory)",
+    "features": {
+     "read.coverage": "whole",
+     "cp.notional_trading_total_usd_m": "348249",
+     "cp.npns": "no NPNS / normal-purchase election stated anywhere in the filing; absence recorded \u2014 the forward book is carried at fair value as derivatives, so the absence leaves it as usage",
+     "cp.embedded": "bifurcated commodity forward embedded in unallocated precious metals hybrid instruments (R-B7, classed by underlying)"
+    }
+   },
+   "cr": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 22 Derivative Notionals at December 31, 2021: credit derivatives \u2014 protection sold $572,486M notional and protection purchased $645,996M notional, total $1,218,482M, held as trading derivative instruments at the anchor, with a dedicated Credit Derivatives section carrying fair values by reference-entity rating. The instruments are credit-contingent payouts (credit default swaps and credit-linked notes, the latter described in Note 22 as a debt security with an embedded credit default swap) classed cr by underlying credit risk under R-B15. Managing Global Risk corroborates a live purchased-protection book: $39.6B of purchased credit protection in derivative form economically hedging funded and unfunded corporate credit exposures at YE2021 ($36.0B on individual reference entities).",
+    "location": "Note 22 Derivatives \u2014 Derivative Notionals table and Credit Derivatives section (pp.247, 257\u2013258); Managing Global Risk \u2014 Credit Risk (purchased credit protection)",
+    "features": {
+     "read.coverage": "whole",
+     "cr.notional_protection_sold_usd_m": "572486",
+     "cr.notional_protection_purchased_usd_m": "645996",
+     "cr.basis": "credit default swaps and credit-linked notes; credit-contingent payouts classed by underlying credit risk (R-B15)"
+    }
+   },
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 22 Derivative Notionals at December 31, 2021: equity contracts held as trading derivative instruments $1,230,987M notional (swaps $269,062M; futures and forwards $71,363M; written options $492,433M; purchased options $398,129M) \u2014 positions over third-party equity underlyings in Citi's market-making book, held at the anchor. Note 1's derivatives policy corroborates that derivatives used for trading purposes include equity swap agreements, options and warrants. Issuer side: no liability-classified freestanding own-share instrument is carried, and no issued warrants or convertible securities of Citigroup stand as positions at the anchor \u2014 the equity book is third-party underlyings, so eq.issuer is recorded found-absent.",
+    "location": "Note 22 Derivatives \u2014 Derivative Notionals table (p.247); Note 1 Significant Accounting Policies (derivatives used for trading include equity swaps, options, warrants)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.notional_trading_total_usd_m": "1230987",
+     "eq.issuer": "found-absent: no liability-classified freestanding own-share instrument and no issued warrants/convertibles standing as positions at December 31, 2021; the equity derivative book is over third-party underlyings"
+    }
+   }
+  }
+ }
+]
