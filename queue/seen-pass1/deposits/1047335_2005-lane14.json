@@ -1,0 +1,44 @@
+{
+ "accession": "0000950144-06-002368",
+ "cik": 1047335,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use in two places: Item 7A \u2014 'We do not currently use any derivative instruments to hedge our interest rate exposure. We have not used derivative instruments for trading purposes'; MD&A off-balance-sheet passage \u2014 'We may or may not in the future elect to use financial derivative instruments to hedge interest rate exposure in the future. At December 31, 2005, we did not participate in any such financial investments.' The future-election sentence is may-elect permission (R-B8); no rate contract, notional, or in-year use is stated anywhere, so INACTIVE not EXITED_YE (R-B5). Item 7A quantifies only loan exposure ($5.7M variable-rate debt, ~$27K per 10% move). Sweep: swap/notional/collar/floor stems zero hits.",
+   "location": "Item 7A (Interest Rate Risk); Item 7 MD&A, Off Balance Sheet Arrangements and Debt Guarantees",
+   "state": "INACTIVE",
+   "features": {
+    "no_trading": "Item 7A: 'We have not used derivative instruments for trading purposes and the use of such instruments in the future would be subject to strict approvals by our senior officers.'"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract, forward, option, or cross-currency swap named anywhere in the whole read or sweep (cross-currency and currency-swap stems zero hits; the sole 'currency' hit is the Item 1A risk factor's generic market-risk enumeration \u2014 'interest rates, foreign currency exchange rates and commodity prices' \u2014 class-unspecified vocabulary under R-B12). Operations are domestic (southeastern/midwestern US health care centers); no CCIRS, so R-B1 is not engaged.",
+   "location": "Item 1A Risk Factors (market-risk enumeration); whole read + stem sweep",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance, or NPNS election anywhere in the whole read or sweep (commodit- stem's only hit is the same Item 1A generic market-risk enumeration, R-B12; NPNS/'normal purchases' stems zero hits). A long-term health care operator with no commodity book; Item 7A addresses interest rate and equity price risk only.",
+   "location": "Item 1A Risk Factors (market-risk enumeration); Item 7A; whole read + stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere (credit-default stems zero hits; R-B15 not engaged). The credit surface is guarantee obligations accounted for under SFAS 5 / FIN 45: guarantees of managed and other centers' first-mortgage debt ($9,269K, fee-bearing at 0.5-2.0% for management agreements) and of National/ESOP debt ($7,564K), $16,833K total maximum exposure with $1,044K accrued (Notes 1, 13; MD&A) \u2014 ordinary-course guarantee support of managed/related entities, not a credit derivative position. The former right of lenders to require NHC to purchase the National/ESOP senior secured notes at par under a guaranty and contingency purchase agreement was removed by the March 31, 2005 amendment and was guarantee-form in any case. 'We have no outstanding letters of credit.' Cross-default provisions are terms of the guaranteed debt, not instruments.",
+   "location": "Note 13 (Guarantees); Note 1 (Other Noncurrent Liabilities / FIN 45); Item 7 MD&A, Off Balance Sheet Arrangements and Debt Guarantees",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant, or own-share forward anywhere in the whole read or sweep (warrant stem zero hits). No warrants, convertible instruments, or rights plan are issued or outstanding \u2014 balance sheet preferred stock authorized, none issued; no eq.issuer specimen stands. Employee/director stock option plans, the ESPP and the 2005 Stock Option/ESPP/Physician Stock Purchase/SAR plan (Note 12; 1,431,000 options outstanding at the anchor) are compensation apparatus. The Aiken, SC right of first refusal is a purchase right over a health care facility, not over shares (R-B10 not engaged); lease renewal options are real-estate terms.",
+   "location": "Note 12 (Stock Option Plan); Note 13 (Outstanding Offer to Purchase Facility); Item 5 (no repurchase programme in 2005)",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2005,
+ "reader": "lane14",
+ "source": "expansion tranche t5 (lane 13 commission; lane 02 capture derivative-capture-expansion-t5-20261203T072705Z), primary verified against the packet face (accession 0000950144-06-002368, sha256 0d111d9f); guard partial-part BLOCKED verdict evaluated on the body: does NOT hold \u2014 Part II stands entire in the staged body (Item 5 market data, Item 6 selected financial data, Item 7 MD&A in full, Item 7A market risk, Item 8 audited consolidated financial statements with Notes 1-16, Items 9/9A), the statements placed after the Part I narrative in the document's own order; Item 15(a)(2) financial statement schedules ride in the filing's own Ex-13 (schedules only \u2014 the statements and notes that carry derivative evidence stand in the primary at Item 8); cover/designation check: Form 10-K cover designates National HealthCare Corporation 'For the fiscal year ended December 31, 2005' \u2014 designation matches the key year; read whole from the staged packet (Part III Items 10-14 proxy-incorporated and signature block excluded per protocol) plus the over-broad stem sweep over the full text",
+ "supersede": true
+}
