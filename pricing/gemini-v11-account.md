@@ -169,6 +169,24 @@ computation.
   decided filings are packet-covered; the rest are
   unpriced here and no figure extrapolates to
   them.
+- Environment correction (2026-12-03, after the
+  owner's word): the numpy absence above was this
+  seat's job form, not the repo. The repo declares
+  its environment in pyproject.toml (numpy==2.1.3
+  among nine pins) and builds it into var/venv via
+  init_venv.py; venue jobs are to run repo code
+  with that venv's interpreter. The v11 job ran the
+  instrument under the venue's system python
+  instead. Verified the same day: run
+  `derivative-mining-venvcheck2-20261203T134133Z`
+  built var/venv from origin master's pyproject on
+  the venue and imported the pinned stack
+  (numpy 2.1.3, scipy 1.14.1, duckdb 1.1.3), exit
+  0, readback `lane-03-venvcheck2-readback`. The
+  priced figures stand as produced — the
+  pure-stdlib instrument is the run of record;
+  the correction governs this seat's job form from
+  here, not the price.
 
 ## Checklist reconciliation
 
