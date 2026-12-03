@@ -1,0 +1,53 @@
+{
+ "accession": "0001326428-12-000006",
+ "cik": 1326428,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 7 (Interest Rate Swaps) and Note 1 policy: the Company 'may from time to time enter into interest rate swap agreements' and 'At December 31, 2011, and December 31, 2010, the Company had no outstanding interest rate swap agreements.' All agreements were canceled during FY2010 (April 2010 restructuring, realized losses ~$74M; September 2010 cancellation of all remaining agreements, realized loss ~$50M); FY2011 realized and unrealized interest rate swap gains/losses are nil in Note 7's gains table and on the statements of operations. No FY2011 use and none held at the anchor: permission language with the exit completed in the prior fiscal year is INACTIVE under R-B5/R-B8, not EXITED_YE. The swaps were never designated as cash flow hedges, so no dedesignation event (R-B6).",
+   "location": "Item 8, Note 7 - Derivatives (Interest Rate Swaps); Note 1 - Derivative Instruments; Item 1 Business strategy; Item 7 MD&A other income",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, currency exposure, or foreign operation appears anywhere in the whole read or the stem sweep: all properties, production and sales are in the United States (Mid-Continent, Permian Basin, Michigan, California, Williston Basin), sales priced off NYMEX/PEPL in USD. No cross-currency swap exists, so R-B1 is not engaged; no FX evidence of any class.",
+   "location": "Whole filing (Items 1-15 and Notes 1-15 read entire; stem sweep over the full body)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Note 7 open-positions table at December 31, 2011: natural gas fixed-price swaps through 2016 (2,745 MMMBtu in 2016), natural gas puts through 2015, oil fixed-price swaps through 2015 (including counterparty-extendable swaps on 14,750 Bbl/d), oil puts for 2012-2013, PEPL basis differential swaps through 2015 and oil trade-month roll swaps through 2015; gross fair value assets $880.2M and liabilities $320.8M, carried net on the balance sheet as derivative instruments ($255.1M current assets, $321.8M noncurrent assets, $14.1M current and $3.5M noncurrent liabilities). In-year activity: new oil and gas swaps entered through 2016 and roll swaps entered October 2011; FY2011 realized gains on commodity derivatives ~$257M. Contracts were not designated as cash flow hedges; no collars outstanding at the anchor.",
+   "location": "Item 8, Note 7 - Derivatives (Commodity Derivatives, open positions table, Balance Sheet Presentation, Gains (Losses) on Derivatives); Note 8; Item 1; Item 7 MD&A; Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.swaps": "fixed-price oil and natural gas swaps outstanding at December 31, 2011 (natural gas swaps through 2016, oil swaps through 2015), including counterparty-extendable oil swaps on 14,750 Bbl/d exercisable for 2016-2018",
+    "cp.puts": "purchased oil and natural gas put options outstanding at the anchor (natural gas puts through 2015; oil puts 2012-2013; premiums paid in 2011 to buy and reprice puts)",
+    "cp.basis": "PEPL natural gas basis differential swaps through 2015 and oil trade-month roll swaps (October 2011-December 2015) outstanding at the anchor",
+    "creditdq.context": "Note 7 counterparty credit-risk passage over the commodity book: counterparties are Credit Facility participants or affiliates, minimum credit quality standards, counterparty netting under the governing agreements, no collateral posted or received, maximum loss on complete counterparty failure approximately $880 million at December 31, 2011 - corroboration only, not cr evidence",
+    "manner.trading_statement": "no_trading_stated - Item 7A: all of the Company's market risk sensitive instruments were entered into for purposes other than trading; derivatives are used to reduce exposure to fluctuations in the prices of oil and natural gas",
+    "cp.note": "September 2011 cancellation of the 2016 oil and natural gas swaps (realized gains ~$27M applied to increase prices on existing 2012 swaps) is an in-year restructuring inside a standing book, not an exit; net receivable of ~$7M from Lehman Commodity Services on canceled derivative contracts carried in other current assets with $51M general unsecured claims under the March 2011 Termination Agreements (Note 11)"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative position and no credit-contingent payout anywhere in the whole read (R-B15 not engaged). Credit default swap spreads appear only as valuation inputs: Note 8 and Item 7A state that assumed credit risk adjustments, based on published credit ratings, public bond yield spreads and credit default swap spreads, are applied to the Company's commodity derivatives - an input, not a position. The counterparty credit-risk apparatus (Note 7, MD&A) is context over the commodity book and is carried on the cp row as creditdq.context; the Lehman receivable is a claim on terminated commodity contracts, not a credit exposure instrument.",
+   "location": "Item 8, Note 8 - Fair Value Measurements; Note 7 credit risk passage; Item 7A counterparty credit risk; Item 7 MD&A Counterparty Credit Risk",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held-side equity derivative: no equity swap, own-unit forward, purchased option or held warrant appears in the whole read or sweep. The debt stack is a revolving Credit Facility and plain fixed-rate senior notes (2017/2018/2019/2020/2021) with no convertibles. Unit repurchases under the October 2008 $100M programme (529,734 units in FY2011 at $32.76 average) are executed open-market and negotiated purchases, not an entered forward contract or ASR, so they ground nothing under R-B10. LTIP unit options (1,409,993 outstanding), restricted units and phantom units are compensation apparatus.",
+   "location": "Whole filing (Items 1-15 and Notes 1-15 read entire; stem sweep over the full body); Note 3 - Unit Repurchase Plan; Note 5; Note 6 - Debt",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "150,000 unit warrants granted in 2007 to certain individuals in connection with an acquisition transition services agreement, all outstanding and fully exercisable at December 31, 2011, exercise price $25.50 per unit, expiring 10 years from issuance (Note 5) - issuer-side specimen under R-B2, not an eq position",
+    "eq.note": "the August 2011 equity distribution agreement (up to $500M of units sold through a sales agent; 788,164 units sold in FY2011) is a unit issuance facility, not a derivative; anti-dilutive unit equivalents referenced in Note 12 are the Plan's unit options and warrants"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "expansion tranche t8 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t8-20261203T093007Z), primary verified against the packet face (accession 0001326428-12-000006, sha256 32a821af); guard partial-part BLOCKED verdict evaluated on the body: FALSE - the staged primary carries Part I Items 1-4, Part II Items 5-9B entire, Item 8 with the audited consolidated financial statements and Notes 1-15 entire, supplementary oil and gas data, Part IV Item 15 and signatures; no statement carrier is delegated to an absent exhibit; cover/designation check: Form 10-K cover designates LINN Energy, LLC for the fiscal year ended December 31, 2011 - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
