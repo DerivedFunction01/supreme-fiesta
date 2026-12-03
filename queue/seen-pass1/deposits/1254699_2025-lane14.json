@@ -1,0 +1,44 @@
+{
+ "accession": "0001254699-26-000004",
+ "cik": 1254699,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap stem returns zero hits over the entire body and no cap/floor/collar contract is named. Item 7A manages rate exposure only by 'maintaining what QVC believes is an appropriate mix of fixed and variable rate debt'; Note 7's debt is plain fixed-rate senior secured notes plus the SOFR-based revolving Credit Facility ($2,900M at Dec 31, 2025), whose benchmark pricing is a term of the firm's own borrowing, not a position. Note 2(q)'s derivatives passage is accounting mechanics only (R-D3), and Note 14 carries no derivative asset or liability at December 31, 2025 or 2024. The only derivative cash flows in the statements are FY2023 proceeds of $167M and payments of $179M (Consolidated Statements of Cash Flows), stated generically as 'derivative instruments' with no class named anywhere in the document (R-B12) and two years before the anchor year \u2014 no FY2025 use and none held at the anchor, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest rate risk); Note 2(q); Note 7 Debt; Note 14 Financial Instruments and Fair Value Measurements; Consolidated Statements of Cash Flows (investing activities)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, or cross-currency swap anywhere in the whole read (no CCIRS, so R-B1 is not engaged; every 'forward' hit is forward-looking-statement boilerplate or tax carryforwards). Item 7A's foreign currency section is translation exposure only: foreign subsidiaries' statements are translated with adjustments recorded in other comprehensive income, and the Statements of Comprehensive Income and Equity show foreign currency translation adjustments as the sole OCI component in 2025, 2024 and 2023 \u2014 translation AOCI is never derivative evidence (R-D2). Item 7A adds that the Credit Agreement 'historically provided' multi-currency borrowing ability to mitigate FX risk and that no borrowings in foreign currencies were outstanding at December 31, 2025, 2024 or 2023 \u2014 no FX position at the anchor and no FY2025 FX derivative use.",
+   "location": "Item 7A (Foreign currency exchange rate risk); Consolidated Statements of Comprehensive Income; Consolidated Statements of Equity; Note 2 foreign currency translation policy",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read or the stem sweep: the only 'collar' hit is 'white collar' jobs prose and the only 'floor' hit is a retail 'floor plan'. The firm's purchase obligations ($2,386M in the MD&A contractual obligations table) are open purchase orders for inventory and non-inventory purchases \u2014 ordinary-course merchandise buying, not commodity derivatives, and no NPNS election is stated for any contract (R-B9 not engaged).",
+   "location": "Whole read; Item 7 MD&A, Off-balance Sheet Arrangements and Aggregate Contractual Obligations table",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read ('credit default' stem zero hits; R-B15 not engaged). The credit surface is own-obligation support only: subsidiary guarantees of the Borrowers' obligations under the Credit Agreement and of the senior secured notes (Note 7; MD&A guarantor summarized information), and $254M of outstanding trade letters of credit at December 31, 2025 \u2014 none of it a payout contingent on a reference credit. Note 12's contingencies are legal and tax proceedings.",
+   "location": "Note 7 Debt; Note 12 Commitments and Contingencies; Item 7 MD&A (Parent Issuer and Subsidiary Guarantor Summarized Financial Information)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, ASR, or held warrant anywhere in the whole read ('warrant' stem zero hits; Item 5 states there is no established trading market for the registrant's equity and one holder of record). The registrant's own capital is a single common share held by Qurate Retail Group, Inc. The exchangeable senior debentures named in the Chapter 11 discussion (3.75% due 2030 and 4.00% due 2029 'LINTA Notes') are issued by Liberty Interactive LLC, an affiliate under QVC Group \u2014 not by the registrant \u2014 so they are not attributable to QVC, Inc. and carry no eq.issuer payload for this key (R-B13); the registrant's own notes are plain senior secured debt with no conversion feature (Note 7). Note 10's options/RSUs/PSUs are QVC Group equity awards to QVC employees under the parent's Incentive Plan \u2014 compensation apparatus (R-D5), not the registrant's equity-derivative positions.",
+   "location": "Item 5; Note 1 Basis of Presentation (Debt Instruments / LINTA Notes); Note 7 Debt; Note 10 Stock-Based Compensation",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: the registrant QVC, Inc. has issued no warrants, convertible or exchangeable instruments of its own \u2014 its capital is one common share held by Qurate Retail Group, Inc. and its debt is plain senior secured notes and a revolving credit facility; the exchangeable debentures in the filing are issued by affiliate Liberty Interactive LLC, not the registrant (R-B13)"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001254699-26-000004, sha256 16dc7581); cover/designation check first: Form 10-K cover designates QVC, Inc. (Commission File Number 001-38654), 'For the fiscal year ended December 31, 2025' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
