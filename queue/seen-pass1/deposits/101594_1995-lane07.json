@@ -1,0 +1,68 @@
+[
+ {
+  "accession": "0000950109-95-003715",
+  "cik": "101594",
+  "fiscal_year": "1995",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Blind first read, claimed-stock batch (FY1995 block), packet queue/seen-pass1/packets/101594_1995 (bulk shard A capture derivative-capture-bulk-a1-20261203T141027Z, guard-clean face sustained on the body). Whole read of the Form 10-K primary (U.S. Energy Corp., fiscal year ended May 31, 1995) except Part III Items 10-14 (proxy-incorporated) and the signature block, including the GMMV financial statements riding after the signature block and the staged exhibits EX-10.41/10.42/10.43, EX-21, EX-27, followed by a full stem sweep with every hit eyeballed. Accession first segment 950109 is the filing agent's CIK; header COMPANY DATA names US ENERGY CORP with CENTRAL INDEX KEY 0000101594, matching the key CIK - deposited under the key CIK. Cover designates the fiscal year ended May 31, 1995 (FYE 0531); fiscal_year '1995' as keyed, no +/-1 discrepancy, no re-key.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest-rate contract of any form anywhere in the filing: the stem sweep returns zero hits for swap, notional, collar, cross-currency, hedg-, dedesignat- and derivative across the whole submission including exhibits. Debt (Note G) is plain borrowing only: a $1,000,000 bank line at prime plus .5% ($960,000 outstanding at the anchor), Brunton lines at prime plus 1%, an FNG line at prime plus 2.25%, and installment notes at fixed 7.5%-11.75% - borrower pricing terms of the registrant's own facilities, not freestanding rate positions. No cap, floor, swap, hedge or deferral passage exists; no SFAS 107/119 derivative disclosure is made.",
+    "location": "Note G (Debt); full-text stem sweep of the entire submission",
+    "features": {
+     "ir.instrument_forms": "none disclosed",
+     "ir.borrower_rate_terms": "prime-plus spreads on the registrant's own bank lines priced borrowing terms, not freestanding options",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign-exchange contract, forward, or currency position of any form: the sweep returns no currency-contract text and the filing states 'All operations are in the United States.' The only currency content is exposure prose - Brunton's optics are manufactured in Japan and Korea and Item 1 notes that 'further erosion of the dollar against the yen could lead to price increases which may be difficult for Brunton to pass along' - with no instrument, no policy passage naming FX contracts, and no deferral mechanic. No CCIRS question arises (no cross-currency instrument exists).",
+    "location": "Item 1 (Brunton - Optics); full-text stem sweep",
+    "features": {
+     "fx.instrument_forms": "none disclosed",
+     "named_call": "Brunton's yen exposure prose could be read as an FX programme; not taken - exposure language without an instrument, anchor amount or mechanic is not usage (the 2488 form).",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity futures or forward book at the registrant: futures/forward/NPNS/'normal purchase' stems return no contract text (forward hits are tax carryforwards only). The only commodity-priced contracts in the filing are Sheep Mountain Partners' long-term uranium supply contracts with utilities (base-price escalated contracts with a floor price; market-related contracts priced off the Nuexco Exchange Value, some with a price ceiling) - SMP is a 50% equity-method investee (Note E), so its positions scope out; independently the contracts are physical delivery supply contracts for U3O8 concentrates, satisfied by production, inventory or spot purchases for delivery, never market-carried or net-settled, with floor/ceiling terms that are non-bifurcated pricing provisions of physical contracts. The AMAX advance royalty of 50,000 pounds of molybdenum (or cash equivalent) is a royalty receivable under a mineral properties agreement, not a forward position; uranium and gold ore stockpiles are physical inventory (Note B). No NPNS election is stated and no registrant book exists for one to attach to.",
+    "location": "Item 1 (SMP Marketing; Uranium Market Information); Notes E and F (SMP contracts); Note F (AMAX advance royalties)",
+    "features": {
+     "cp.instrument_forms": "none at the registrant; physical U3O8 delivery supply contracts held at the SMP equity-method partnership only",
+     "named_call": "The floor price in SMP's base-escalated contracts and the ceilings in its market-related contracts could be read as embedded commodity collar terms grounding cp at the registrant through its 50% share; not taken - SMP is an unconsolidated equity-method investee whose positions scope out, and the terms are non-bifurcated pricing provisions of physical delivery contracts that are never net-settled.",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout contract written by the registrant (R-B15 not engaged): 'credit default' stem zero and no CDS or credit derivative appears anywhere. Every guarantee in the filing runs in the registrant's or its ventures' favour or is stand-ready support received: Kennecott Corporation guarantees GMMV's Sweetwater Mill environmental obligations and holds a commercial bank letter of credit securing GMMV's reclamation bonding; UNOCAL's $8,000,000 reimbursement undertaking runs to GMMV. The registrant's recorded reclamation and environmental liabilities (Note K) are its own assumed obligations, not payouts contingent on a third party's credit event.",
+    "location": "Item 1 (Sweetwater Mill); Note K (Commitments, Contingencies and Other - GMMV)",
+    "features": {
+     "cr.instrument_forms": "none disclosed",
+     "named_call": "Kennecott Corporation's guarantee of GMMV's environmental obligations could be misread as a credit position; not taken - the guarantee runs to the venture from the other venturer's parent (support received), and no payout in the filing is contingent on a reference credit event.",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "All equity-linked items are issuer-side and equity-carried (eq.issuer payload): the March 1995 private placement of 400,000 shares at $3.00 (Note J) carries terms by which the Company, AT ITS OPTION, will either redeem the shares at $3.50 cash or issue one additional share for each three purchased - management intends to issue the additional 133,333 shares - and the placement is carried wholly within shareholders' equity ($4,000 par plus $1,196,000 additional paid-in capital, less 56,667 shares taken into treasury) with no liability or settlement-obligation caption anywhere on the balance sheet; forfeitable common stock of $1,370,100 (187,820 shares, forfeitable until earned under the stock bonus plan) is presented in a separate caption between liabilities and shareholders' equity - mezzanine-style carrying, which is not liability classification; the affiliate options over 150,000 shares at $3.50 (April 1993, Note C) and the 1989 Stock Option Plan (371,200 options) are issued instruments. The warrants to purchase 81,243 shares at $4.80 for the selling agent attach to the June/July 1995 private placement - entered after the May 31, 1995 anchor - and are issuer-side in any event. Held side: the 400,000 SRRI shares received in fiscal 1994 and the marketable equity securities are plain shareholdings; no held warrants or options on another firm's stock exist. The registrant's options are over real property (the Cyprus Amax Gunnison purchase option exercised in fiscal 1995, the Pangolin sale options, and the June 14, 1995 Arrowstar hangar option, which is also post-anchor) - real-estate underlyings, not equity securities.",
+    "location": "Note J (Shareholders' Equity); Consolidated Balance Sheets (forfeitable common stock caption); Note C (affiliate options); MD&A Capital Resources (placement terms)",
+    "features": {
+     "eq.issuer": "March 1995 placement redemption-or-bonus-share term at the issuer's option; forfeitable stock bonus shares carried in a separate mezzanine-style caption; affiliate options (150,000 at $3.50); 1989 Stock Option Plan; ESOP shares",
+     "named_call": "The placement's $3.50 cash redemption term could be read as a freestanding written put over own shares live at the anchor grounding eq (the Adobe liability form); not taken - redemption is the Company's own option with a share-settlement alternative management has elected, and the placement sits wholly within shareholders' equity with no settlement-obligation or liability caption, so the anchor-classification test fails and the instrument is eq.issuer non-usage. Counter-reading recorded.",
+     "named_call_2": "The forfeitable common stock caption between liabilities and equity could be read as liability classification; not taken - mezzanine/temporary-equity-style carrying of issued bonus shares forfeitable until earned is expressly not liability classification (the Boeing form).",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]
