@@ -1,0 +1,64 @@
+[
+ {
+  "accession": "0000217346-94-000009",
+  "cik": "217346",
+  "fiscal_year": "1993",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet 217346_1994 (expansion draw bulk supply, bulk shard A (local-main)): primary 10-K 0000217346-94-000009 read whole in place \u2014 Parts I, II and IV of the 10-K body, financial statement Schedules III/VIII/IX/X carried in the primary, and EX-13 (Textron's 1993 Annual Report to Shareholders, the delegated statements/notes carrier) read in place inside the submission (MD&A Financial Review, consolidated statements, Summary of Significant Accounting Policies, Notes 1-18, borrowing-group statements, quarterly and five-year data); exhibits EX-10.11 (employment agreement), EX-10.18 (directors' deferred income plan), EX-12.1/EX-12.2 (fixed-charge ratios) and EX-22 (subsidiary list) read; the two credit agreements EX-10.20.A/EX-10.20.B stem-swept entire with every hit eyeballed (loan conversion options and Eurodollar rate mechanics only \u2014 borrowing terms, no derivative positions); EX-23/EX-24 are consent/power-of-attorney signature-class documents. Part III Items 10-14 and the signature block excepted per the read form. Guard-clean face sustained on the body \u2014 the statements/notes carrier rides inside the submission, so this is not a shell. Registrant identity verified from the submission header: FILER COMPANY CONFORMED NAME 'TEXTRON INC', CENTRAL INDEX KEY 0000217346 \u2014 the registrant is CIK 217346 exactly as keyed and the accession's first segment is the registrant's own. FISCAL-YEAR DISCREPANCY (+/-1): the packet key says 1994, but the filing is fiscal 1993. Cover: 'For the fiscal year ended January 1, 1994'; Textron's 52-53-week year ended January 1, 1994 is designated fiscal 1993 throughout the filing \u2014 the statements carry columns 1993/1992/1991 for the period ended January 1, 1994, EX-13 is the 'Annual Report to Shareholders for the Year 1993', the Five-Year Summary labels the year ended January 1, 1994 as '1993', and Item 1 speaks of realignment 'at the end of 1993'. Deposit therefore carries fiscal_year '1993' under the designation-year rule (the 1000209/826253 re-key form); the anchor is January 1, 1994, the last day of fiscal 1993. Post-read stem sweep over the whole submission with every hit eyeballed: swap 0, collar 0, cross-currency 0, 'credit default' 0, bifurcat- 0, embedded 0, NPNS 0, 'normal purchase' 0, dedesignat- 0, derivative 0, futures 0; notional 1 (the Note 8 interest rate exchange agreements table); hedg- 1 ('hedge trimmers', Homelite product line); forward 1 (rotor tilt); warrant 43 (representations-and-warranties boilerplate in the credit agreements and one product-warranty provision); convertib- 8 (the two issued convertible preferred series); currency 7 (Eurocurrency reserve boilerplate, FAS 52 translation policy, translation adjustment line); floor 15 (building floors and floorplan receivables); guarantee hits resolved in the cr row.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 8 (Debt and Credit Facilities): 'Under interest rate exchange agreements, Textron and its finance subsidiaries make periodic fixed payments in exchange for periodic variable payments... to mitigate their exposure to increases in interest rates on a portion of their variable rate debt.' Agreements outstanding at the anchor (January 1, 1994): Textron Parent Company Borrowing Group $621.4 million notional at a 9.05% weighted average fixed rate, expiring through 2004; finance subsidiaries $446.6 million notional at 9.46%, expiring through 2000; total $1,068.0 million (prior year-end $1,372.6 million). The Summary of Significant Accounting Policies carries a dedicated 'Interest Rate Exchange Agreements' passage (differentials accrued and recognised in interest expense over the lives of the agreements; counterparty nonperformance risk 'insignificant at January 1, 1994'), and Note 15's FAS 107 table carries the hedged debt as 'Variable rate debt fixed by interest rate exchange agreements' ($621.4M parent / $446.6M finance subsidiaries at January 1, 1994). MD&A corroborates: 'By utilizing medium- and long-term fixed rate financing, as well as interest rate exchange agreements, Textron's finance subsidiaries effectively had a ratio of variable rate debt to total debt of 52% at December 31, 1993.' Pay-fixed/receive-variable single-currency USD swaps in substance, held at the anchor \u2014 ACTIVE_YE. No termination or discontinuation of hedge accounting is disclosed for 1993 (the notional decline is expiry/run-off inside a continuing book), so the dedesignated flag is false.",
+    "location": "EX-13, Note 8 (annual report p. 51) and Summary of Significant Accounting Policies (p. 45); Note 15 (pp. 57-58); MD&A Financial Review (p. 31)",
+    "features": {
+     "ir.exchange_agreements": "pay-fixed/receive-variable interest rate exchange agreements on variable rate debt; $1,068.0M total notional at January 1, 1994 (parent $621.4M at 9.05%, finance subsidiaries $446.6M at 9.46%)",
+     "ir.ccirs": "no \u2014 single-currency USD fixed-for-floating exchanges; no currency leg, so no ir.ccirs grounding and no fx grounding from these agreements",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign exchange contract of any form is disclosed anywhere in the submission: stem sweep returns zero hits for swap/cross-currency/forward-contract content in an FX sense, and Note 15's FAS 107 table of financial instruments lists no FX contracts. The Summary of Significant Accounting Policies states only that 'Foreign exchange gains and losses included in income (which relate principally to transactions denominated in foreign currencies) in 1993, 1992 and 1991 were not material' \u2014 transaction gains on foreign-currency-denominated business, not contracts \u2014 and translation adjustments run through shareholders' equity (FAS 52). MD&A's references to 'foreign exchange gains in 1992' are the same transaction-gain item. CCIRS boundary (named call): the interest rate exchange agreements might be misread as currency exchanges by name; not taken \u2014 Note 8 states the agreements exchange periodic fixed for periodic variable payments on variable rate debt at stated USD weighted-average fixed rates (9.05%/9.46%), and Note 15 classes the hedged item as variable rate debt; no currency is exchanged for either leg, so no fx.ccirs flag attaches and the agreements ground ir only. AFS's foreign operations (Canada, Australia, New Zealand, Spain, UK) are operating businesses funded in their markets; no FX hedging programme, policy passage or anchor position is stated.",
+    "location": "Whole submission (stem sweep); EX-13, Summary of Significant Accounting Policies (translation/FX policy, p. 45); Note 15 (pp. 57-58); Note 8 (p. 51)",
+    "features": {
+     "fx.ccirs": "no cross-currency instrument exists in the filing; the exchange agreements are single-currency interest rate exchanges",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position or forward purchase book is disclosed anywhere: futures stem zero, no NPNS/'normal purchase' language exists in the filing, and Note 15's financial-instrument table carries no commodity contracts. Textron's manufacturing divisions buy raw materials and components physically in the ordinary course (long-term government and commercial contracts are for the sale of Textron's own products \u2014 helicopters, aircraft, engines \u2014 not commodity purchase positions). No election is stated and no book exists for one to attach to, so the absence of an NPNS election is not load-bearing on this face.",
+    "location": "Whole submission (stem sweep); EX-13 Notes 2/3/5 and Note 15",
+    "features": {
+     "cp.npns": "no election stated; no commodity forward book exists",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout contract or credit derivative is disclosed (R-B15 not engaged); 'credit default' stem zero. Considered and not classed: (1) Note 7's state insurance guaranty-fund mechanism \u2014 state admission laws require all admitted insurers collectively to guarantee policyholders the solvency of other admitted insurers; Textron's insurance subsidiaries 'have not been required to date to make any significant payments pursuant to such guarantees' (named call: priced a statutory assessment/stand-ready mechanism, not a credit-contingent derivative position \u2014 no contract, no referenced credit instrument, no position carried; the insolvency-trigger counter-reading under R-B15 is recorded and not taken). (2) TFC's recourse to Textron on $771.0 million of finance receivables and operating lease equipment (Note 18) \u2014 intra-group recourse eliminated in consolidation, stand-ready support. (3) The parent guarantee in Section 9 of the credit agreements guarantees Textron's own subsidiaries' facility borrowings \u2014 stand-ready support of own-group debt. (4) AFS/Balboa credit life and credit disability insurance is insurance underwriting on its own loan customers, not a credit derivative. (5) Finance receivables credit exposure is lending, carried through the allowance for credit losses.",
+    "location": "EX-13, Note 7 (p. 49), Note 18 notes (p. 64), Note 3; EX-10.20.A/EX-10.20.B Section 9 (Guarantee)",
+    "features": {
+     "cr.guaranty_fund": "state insurance guaranty-fund collective solvency guarantee priced statutory stand-ready support, not a credit-contingent payout (named call)",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held warrant or option on another firm's stock and no liability-classified freestanding own-share instrument exists. Issuer-side only (eq.issuer): the $2.08 Cumulative Convertible Preferred Stock, Series A (convertible into 2.2 common shares, carried in equity at $9.2M) and the $1.40 Convertible Preferred Dividend Stock, Series B (convertible into 1.8 shares, $7.4M) \u2014 issued non-bifurcated convertibles; the Preferred Stock Purchase Rights plan (one-half Right per common share, $175 exercise price for Series C Junior Participating Preferred units, expiring March 1996) \u2014 a poison-pill rights plan; employee stock options under the 1990 Long-Term Incentive Plan (3,997,494 shares under option at January 1, 1994, 2,119,377 exercisable); and the directors' Deferred Income Plan stock units (fictional bookkeeping units, cash-settled unfunded obligations). Named call \u2014 the PRC share-purchase commitment: Textron committed to buy the 1,696,500 Textron common shares held by The Paul Revere Corporation in four annual installments beginning April 10, 1994 at the average market price over the preceding quarter, recorded in the Parent Group balance sheet as a $98.8 million accrued liability (at the December 31, 1993 closing price) and an additional investment in PRC. Priced eq.issuer non-usage: the counterparty is Textron's own consolidated subsidiary, the shares are already accounted for as treasury stock of the Parent Company Borrowing Group, and settlement is at future market value \u2014 an intra-group buyback of treasury shares, not a freestanding market instrument. Counter-reading (a forward over own shares carried as a liability grounds eq under the liability-classified own-share form) recorded and not taken. Also considered: the investment in Avdel plc is a plain shareholding carried at cost (consolidation precluded by the FTC order) \u2014 no option or warrant; the Japanese Defense Agency's option to buy five additional LCAC craft is the customer's option over goods, not a registrant-held equity option; Textron's October 1993 sale of 16.7% of PRC is a share sale, not a derivative.",
+    "location": "EX-13, Note 9 Shareholders' Equity (pp. 52-53), Note 18 / Schedule III discussion (MD&A p. 30; 10-K p. 26); cover (securities registered); EX-10.18",
+    "features": {
+     "eq.issuer": "$2.08 convertible preferred Series A and $1.40 convertible preferred Series B (non-bifurcated); Preferred Stock Purchase Rights plan; 1990 LTIP employee options (3,997,494 outstanding); directors' deferred income stock units",
+     "eq.prc_forward": "commitment to purchase 1,696,500 own shares held by consolidated subsidiary PRC in four annual installments from April 10, 1994 at future average market price ($98.8M accrued) priced intra-group treasury buyback, not a freestanding own-share instrument (named call)",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]
