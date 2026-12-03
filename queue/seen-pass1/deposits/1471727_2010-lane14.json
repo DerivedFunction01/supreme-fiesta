@@ -1,0 +1,57 @@
+{
+ "accession": "0001019687-10-004414",
+ "cik": 1471727,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any kind appears on the whole read: no swap, cap, floor, collar, or rate forward is named anywhere (stem sweep: swap/hedg/notional/collar stems zero hits). The only debt is a $7,440 unsecured officer loan due on demand bearing interest at 10% (Notes 3 and 4) \u2014 a plain borrowing, not a rate contract; the balance sheet carries no derivative asset or liability. Item 7A is not applicable (smaller reporting company), so the class rests on looked-and-absent over the whole body of a development-stage shell with no operations.",
+   "location": "Whole document; Item 8, Balance Sheet and Notes 3-4 (Related Party / Due to Officer); Item 7A",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract is named anywhere on the whole read: no currency forward, future, option, or swap appears, and no cross-currency swap is named, so R-B1 is not engaged (stem sweep: swap zero hits; the single 'currency' hit is Note 1's statement that management believes the Company 'is not exposed to significant currency or credit risks arising from these financial instruments'). The financial statements are expressed in US dollars and the Company has no foreign operations or revenue. Looked-and-absent on the whole read.",
+   "location": "Whole document; Item 8, Note 1 (Fair value of Financial Instruments) and Note 7",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract of any form appears on the whole read: no futures, forwards, or physical-delivery contracts, and no NPNS election is stated, so R-B9 is not engaged and R-B11 finds no futures mention in any stance. The Company is a development-stage energy-drink marketer that has not commenced major operations, has no revenue, and holds only cash, prepaid expenses, and equipment. Looked-and-absent on the whole read.",
+   "location": "Whole document; Item 1 Business; Item 8, Balance Sheet and Note 1",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout appears anywhere on the whole read (credit-default stems zero hits; R-B15 not engaged). The only credit surface is Note 1's fair-value policy statement that management believes the Company is not exposed to significant credit risks from its financial instruments (cash, payables, accrued liabilities) \u2014 counterparty context, not a credit position.",
+   "location": "Item 8, Note 1 (Fair value of Financial Instruments); whole document",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract the firm enters appears on the whole read: no equity swap, forward, purchased option, or held warrant is named (stem sweep: swap zero hits). Item 5 states expressly that no options or warrants were issued, cancelled, expired, or exercised during the year ended August 31, 2010, Note 1 states the Company has never issued any stock options and there were no outstanding potential common stock equivalents, and Item 11 confirms no outstanding equity awards \u2014 so no issuer warrant specimen stands at the anchor either; the risk-factor passage contemplating future issuance of shares, warrants, or convertible securities is permission/future language under R-B8 and grounds nothing. The 2,000,000 shares of preferred stock issued for cash on August 15, 2009 are an issuer financing instrument recorded under eq.issuer; the filing states no conversion feature for them in-year (a post-anchor conversion of 1,000,000 preferred shares into common is recorded only as an October 12, 2010 subsequent event in Note 9). The June 7, 2010 board-approved five-for-one forward stock split was rescinded before distribution and is a corporate action, not an own-share forward contract under R-B10.",
+   "location": "Item 5 (Options and Warrants Issued/Cancelled/Expired/Exercised); Item 8, Note 1 (Basic and diluted loss per share; Stock-based compensation), Note 6 (Stockholders' Equity), Note 9 (Subsequent Events); Item 1A Risk Factors",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "eq.issuer": "2,000,000 shares of preferred stock issued August 15, 2009 to two individual investors in a Rule 506 private placement for $5,000 cash, outstanding at the August 31, 2010 anchor (Note 6; Balance Sheet). No conversion feature stated in-year; Note 9 records a subsequent event \u2014 on October 12, 2010 (post-anchor) one preferred holder converted 1,000,000 preferred shares into 3,000,000 common shares. No warrants or options issued or outstanding at the anchor (Item 5; Note 1). Issuer instrument only; eq state unset."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "actuator commission 2026-12-03 15:19 EST pass (bulk shard B (azure) supply, run derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001019687-10-004414, 10-K sportend_10k-083110.htm, 1008651 B, sha256 0e1b6efb); packet guard-clean (no BLOCKED verdict issued) and the staged body proves whole on its own form \u2014 complete 10-K with audited financial statements F-1 to F-12 inside the primary, no delegation to an absent exhibit; cover/designation check first: Form 10-K cover 'For the fiscal year ended August 31, 2010' (Sport Endurance, Inc.) \u2014 designation matches the key year, anchor August 31, 2010; read whole from the staged packet",
+ "supersede": true
+}
