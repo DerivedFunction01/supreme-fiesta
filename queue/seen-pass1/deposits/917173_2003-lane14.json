@@ -1,0 +1,44 @@
+{
+ "accession": "0001035704-03-000691",
+ "cik": 917173,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A states the rate exposure and its mitigation together: at June 30, 2003 the exposure is cash deposits only, and at June 30, 2002 floating-rate borrowings (Wells Fargo term loan at 10.25%, Asvan note at 10.00%) \u2014 in both cases 'we have no financial instruments in place to manage the impact of changes in interest rates.' Note 4's debt is plain loans throughout (Wells Fargo revolver/term loan, the Sirenza 25% secured Loan Facility, the Asvan promissory note), every balance repaid, assumed or forgiven at the May 5, 2003 asset-sale closing, so no debt stands at the anchor; swap/notional stems return zero hits over the whole read. No rate contract in-year either, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A, Quantitative and Qualitative Disclosures about Market Risk; Note 4, Notes Payable and Long-term Obligations (F-15/F-16)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract of any kind is named anywhere in the document set: the currency stem returns zero hits, Item 7A names no currency exposure or instrument, and the foreign surface is operating exposure only (net sales by country in Item 1 and Note 11, receivables from foreign customers insured or letter-of-credit backed). No in-year FX use is stated, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A; Item 1, Financial Information about Geographic Regions; Note 11 (F-25/F-26); whole read",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance or NPNS statement anywhere in the document set: the commodit- stem returns zero hits over the whole read and the filer's business (RF/microwave components, sold May 5, 2003) carries no commodity book. Looked-and-absent on a whole read.",
+   "location": "Whole read \u2014 no commodity surface in any part of the document set",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument is named (R-B15 not engaged): the credit surface is Note 11's trade-credit practice (customer credit evaluations, private indemnity insurance on foreign receivables, letters of credit required of foreign customers \u2014 counterparty context, not a position) and the MD&A's FIN 45 paragraph, which states adoption of the guarantor standard had no material impact and records no guarantee issued. No protection bought or sold in-year or at the anchor.",
+   "location": "Note 11, Certain Risks and Concentrations (F-25); MD&A, Effect of Recently Issued Accounting Standards (FIN 45)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract is entered or held: no equity swap, forward, purchased option or held warrant anywhere in the document set (the Sirenza common stock received in the asset sale is an equity security holding carried as a trading investment, not an eq derivative contract \u2014 considered and excluded). Issuer-side specimens stand in the eq.issuer payload; no freestanding own-share instrument is liability-classified anywhere in the filing, so the R-B2 v3 split grounds nothing. Employee stock options, the ESPP and the stock award plan are compensation apparatus, and every outstanding option was canceled concurrent with the May 5, 2003 closing.",
+   "location": "Note 7, Stockholders' Equity (F-20\u2013F-23); Note 2(d), Marketable Securities (F-9); Item 14 exhibit index",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Rights Agreement with American Securities Transfer, Inc. dated March 15, 1996 (Exhibit 4.2, incorporated by reference), as amended October 7, 2002 (Exhibit 4.7) \u2014 a shareholder rights plan standing on the exhibit index; and the Form of Warrant to Purchase Common Stock issued to the Purchasers under the Securities Purchase Agreement dated March 4, 1997 (Exhibit 4.6, incorporated by reference). Neither is carried or liability-classified in the financial statements, and Item 12 states: 'As of June 30, 2003, the Company had no securities to be issued upon exercise of outstanding options, warrants or rights. All equity compensation plans have been terminated in connection with the asset sale and dissolution.' Recorded as issuer specimens under R-B2; no eq position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2003,
+ "reader": "lane14",
+ "source": "expansion tranche t4 (lane 13 commission; lane 02 capture derivative-capture-expansion-t4-20261203T065240Z), primary verified against the packet face (accession 0001035704-03-000691, sha256 7f291d7b); guard partial-part BLOCKED verdict evaluated on the body: it does not hold \u2014 Part II stands entire in the document (Items 5, 6, 7, 7A, 8, 9, 9A in place) and Item 8's financial statements stand inside the primary at pages F-1 to F-34 with Schedule II at F-37, their placement after Part III in the document's layout being what the guard's structure test missed; the body proves whole and was read whole; cover/designation check first: Form 10-K cover designates VL Dissolution Corporation (formerly Vari-L Company, Inc.), 'For the fiscal year ended June 30, 2003', Commission File No. 0-23866 \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
