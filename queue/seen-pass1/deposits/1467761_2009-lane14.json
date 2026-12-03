@@ -1,0 +1,44 @@
+{
+ "accession": "0001354488-10-001043",
+ "cik": 1467761,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract of any form anywhere in the whole read: no swap, cap, floor, collar, forward or hedge is named (swap/hedg-/notional stems return zero hits on the post-read sweep). The company carried no debt at the anchor - total liabilities at December 31, 2009 are accounts payable and accrued expenses only, Note 3 states the Company did not have any long-term debt at December 31, 2009, and the MD&A states it has no line of credit. The only rate-bearing items are plain terms: the mortgage retired in the 2006 headquarters sale (Note 8) and the 6% RedMoon convertible notes the Company held as an investment (Note 15), whose embedded conversion feature is not bifurcated and is non-usage under R-B7. No designation or dedesignation language exists anywhere in the filing.",
+   "location": "Balance Sheets F-3; Notes 2(i), 3, 8, 15",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use in the foreign-currency policy itself: Note 2(l) states 'The Company does not use derivative financial instruments.' The FX surface is exposure only - a portion of revenues denominated in foreign currencies, a U.K. branch with local functional currency, foreign currency transaction gains and losses 'not material for any period presented', translation adjustments carried in accumulated other comprehensive income ($362,899 at the anchor; translation AOCI is never derivative evidence, R-D2), and risk-factor prose on exchange-rate fluctuation. No forward, option, swap or cross-currency swap is named anywhere (R-B1 not engaged).",
+   "location": "Note 2(l) Foreign Currencies; Item 7 MD&A and Risk Factors; Balance Sheet F-3 (accumulated other comprehensive income)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: a modem and communications-hardware maker buying components and selling finished product. No commodity contract, no futures stance as a party (R-B11 not engaged - no futures position is stated anywhere), and no NPNS election; the only commodity-adjacent mass is component-cost and fuel-cost prose in the business and risk-factor text, which names no contract.",
+   "location": "whole filing; Item 1 Business; Item 7 MD&A / Risk Factors",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout anywhere (R-B15 not engaged): no credit default swap, no written protection, no payout triggered by a reference credit. The credit surface is exposure borne - customer concentration and receivable valuation allowances (Notes 2 and 11), credit-market prose in the risk factors - plus the spin-off indemnification undertakings to Zoom Technologies (to be renamed Leimone United) and Gold Lion under the Separation and Distribution Agreement and the Share Exchange Agreement (risk factors; Note 10 tax indemnity), which are transaction indemnities for representations, warranties and pre-distribution taxes, not credit-contingent payout instruments.",
+   "location": "Notes 2, 10, 11; Item 7 Risk Factors (indemnification)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, or purchased option entered as a party, no warrant held on another firm's stock at the anchor (R-D6), and no liability-classified freestanding own-share instrument: the balance sheet carries no derivative or warrant liability and no issued instrument is liability-classified. Considered and excluded on the row: (i) the held Unity Business Networks Series A preferred shares, convertible at the Company's option into 15% of Unity's common stock, and the held RedMoon 6% convertible notes - conversion features embedded in held cost-method investments, nowhere bifurcated by the filer, hence non-usage under R-B7 (the Unity position was sold September 30, 2009 and the investment is no longer on the balance sheet at the anchor; the RedMoon notes were written to zero at December 31, 2008); (ii) the option to purchase all outstanding stock of RedMoon, which terminated unexercised on August 31, 2008 - a prior-year closure with no FY2009 in-year use, so no EXITED_YE leg. The equity-compensation apparatus (732,000 options outstanding at December 31, 2009 under the 2009 Stock Option Plan and the 2009 Directors Stock Option Plan, Note 9 and Item 12) is compensation, not issuer financing, and is recorded here rather than on the eq.issuer payload per the register's FEATURES.md boundary.",
+   "location": "Notes 9 and 15; Item 12; Balance Sheet F-3",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent - no warrants issued and no conversion features issued as financing anywhere in the filing; the firm's own-share instruments are employee and director stock options only (2009 Stock Option Plan and 2009 Directors Stock Option Plan, Note 9), which are compensation apparatus excluded from this payload by the register's eq.issuer definition"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001354488-10-001043, sha256 f7d562c3); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE on the body - the staged primary is the complete Form 10-K (Parts I-IV entire, Item 7 MD&A, Item 8 financial statements with Notes 1-17 in-body; the guard's Part II absence does not hold), so the read proceeds on coverage whole with the evaluation recorded here; cover/designation check first: Form 10-K cover of Zoom Telephonics, Inc., 'For the fiscal year ended December 31, 2009' - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
