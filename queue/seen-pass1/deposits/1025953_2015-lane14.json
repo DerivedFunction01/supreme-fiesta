@@ -1,0 +1,48 @@
+{
+ "accession": "0001025953-16-000180",
+ "cik": 1025953,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the filing: no swap, cap, floor, collar or treasury lock is named in any note, the balance sheet carries no derivative asset or liability line, Note 2's accounting policies carry no derivative or hedge-accounting policy, and Item 7A is 'Not applicable.' The only rate content is the Senior Notes' own pricing term (1.0% per annum until January 1, 2016, thereafter three-month LIBOR plus 3.5% to the March 30, 2033 maturity, Note 6) -- a term of the firm's own issued debt, not a rate position. AOCI ($1,436K at the anchor) is unrealized gains on available-for-sale securities only -- non-derivative AOCI (R-D2). No in-year rate-contract use either, so INACTIVE not EXITED_YE (R-B5). Recorded under ir.note: the one 'derivative' token in the whole body sits inside the MD&A's description of the residual mortgage securities' cash-flow composition ('payments or receipts on or from derivative contracts') -- those contracts are the securitization trusts' own, inside non-consolidated VIEs whose only balance-sheet presence is the residual securities the Company holds (Note 4: $2,011K at the anchor); the trusts' contracts are not the registrant's positions (attribution, R-B13 form).",
+   "location": "Whole primary (Item 7A; Notes 2, 4, 6, 8; MD&A Critical Accounting Estimates -- Mortgage Securities)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.note": "Trust-level derivative contracts inside the residual cash-flow composition: MD&A Critical Accounting Estimates states the residual securities' cash flows include 'payments or receipts on or from derivative contracts' -- contracts of the sponsored securitization trusts (non-consolidated VIEs, Note 4), not contracts the registrant entered; they ground no class state and are recorded here for whole-document completeness."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no foreign currency contract, exposure, or foreign operation anywhere; no cross-currency swap, so R-B1 is not engaged. The body's single 'currency' hit is the fair-value hierarchy's Level 2 boilerplate ('such as quoted interest or currency exchange rates,' Note 8) -- valuation-methodology text, R-D3 policy form, not an FX position.",
+   "location": "Whole primary (Note 8 fair value hierarchy text is the only currency context)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11), and no normal-purchases/normal-sales election (R-B9 not engaged) -- a former mortgage lender turned acquisition vehicle holding corporate notes and residual mortgage securities, with no commodity surface; the commodity stem returns zero hits over the whole body.",
+   "location": "Whole primary",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere (R-B15 not engaged; credit-default and credit-derivative stems return zero hits). The credit surface is held-asset quality -- the available-for-sale portfolio's credit inputs in Note 8's valuation text and the residual securities' underlying-loan credit losses -- and the legacy loan repurchase/indemnification demands of Note 7 (representations-and-warranties obligations on loans sold through 2007, no reserve recorded, no payments since 2010): own-obligation legacy support, not a credit derivative position, and no credit protection bought or sold is stated.",
+   "location": "Whole primary (Notes 4, 7 and 8 carry the whole credit surface)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant, or accelerated share repurchase anywhere in the filing, and no freestanding liability-classified own-share instrument: the filing's only own-share instrument is the equity-classified shareholder rights plan recorded under eq.issuer (R-B2 v2). No warrants or convertibles were issued (every 'warrant' hit in the body is representations-and-warranties prose from the legacy loan-sale complex). Employee stock options (10,549K antidilutive options outstanding, Note 9) and nonvested shares are compensation apparatus, not issuer financing instruments. AOCI is available-for-sale securities only -- not derivative AOCI (R-D2). Recorded under eq.note: the StreetLinks earn-out receivable, a revenue-underlying non-class position.",
+   "location": "Whole primary (Item 1A rights plan; Note 9 EPS/compensation; Note 3 earn-out)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Shareholder rights plan, outstanding at the December 31, 2015 anchor (sub-state: outstanding at year end): Item 1A states 'we have a shareholder rights plan to protect our net operating loss carryforwards by preventing any shareholder from becoming a 5% shareholder, which may constitute a change in control of the Company' -- an NOL-protective rights plan, an issuer instrument under R-B2; it does not ground the eq row. No issued warrants or conversion features stand beside it (found-absent over the whole read).",
+    "eq.note": "Non-class position recorded for whole-document completeness (R-B7 non-class-underlying form): the StreetLinks sale's post-closing earn-out -- up to $12.0 million contingent on StreetLinks' total revenue in fiscal 2015/2016 (Note 3; the 2015 target was not met) -- a revenue-contingent receivable the filing treats as an unrecognized gain contingency; its underlying is revenue, outside the five classes, and it grounds no class state."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001025953-16-000180, sha256 d90acfa9); cover/designation check first: Form 10-K cover designates Novation Companies, Inc., 'For the Fiscal Year ended December 31, 2015' (Commission File Number 001-13533) -- designation matches the key year; read whole from the staged packet -- primary read entire in order (Parts I, II and IV entire including Item 8 financial statements and Notes 1-10; Part III Items 10-14 and the signature block excluded per protocol), plus the over-broad stem sweep with every hit context eyeballed (swap/hedg-/notional/collar/floor/lock/cross-currency/bifurcat-/embedded/NPNS/credit-default stems all zero; the sole 'derivative' hit is the trust-level sentence recorded under ir.note)",
+ "supersede": true
+}
