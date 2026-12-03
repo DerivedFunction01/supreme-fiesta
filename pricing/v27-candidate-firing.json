@@ -1,5 +1,5 @@
 {
- "note": "v2.7 delta candidate register firing (lane 14's pricing commission from the coordinator's v2.7 delta pricing commission; finalization input). Accession-level hit sets for the delta's _v27 leaves over the current gold population, joinable by accession like the clique/chain/beacon sets. Queue order at lane 02: behind the clique counts legs, the menu CHAIN anchors, and the beacon-chain firing. EXCLUSIONS: (a) the slop leaf sh_gl_not_use_slop_v27 and any slop variants are HELD OUT of this fire until lane 02's live verification of the ~N form lands (coordinator's parallel commission); held leaves are listed under held_out, not in leaves. (b) ir_gl_zero_swap_or_v27 and cr_gl_cds_term_v27 (the EXITED-enrichment pair) are ABSENT from the delta's production/query_register.json (verified at staging, 2026-12-03) \u2014 they do not block this register; lane 14 supplies their query text from the delta's audit/wJ3 study or holds them as unformed. On collection the sets are named to lane 14 successor; its priced fragment (adopt / reject / hold per leaf with local gold counts) files under pricing/ and is named to lane 13 successor 2 and the coordinator.",
+ "note": "v2.7 delta candidate register firing (lane 14's pricing commission from the coordinator's v2.7 delta pricing commission; finalization input). Accession-level hit sets for the delta's _v27 leaves over the current gold population, joinable by accession like the clique/chain/beacon sets. Queue order at lane 02: behind the clique counts legs, the menu CHAIN anchors, and the beacon-chain firing. EXCLUSIONS: (a) the slop leaf sh_gl_not_use_slop_v27 and any slop variants are HELD OUT of this fire until lane 02's live verification of the ~N form lands (coordinator's parallel commission); held leaves are listed under held_out, not in leaves. (b) ir_gl_zero_swap_or_v27 and cr_gl_cds_term_v27 (the EXITED-enrichment pair) are ABSENT from the delta's production/query_register.json (verified at staging, 2026-12-03) \u2014 they do not block this register; lane 14 supplies their query text from the delta's audit/wJ3 study or holds them as unformed. On collection the sets are named to lane 14 successor; its priced fragment (adopt / reject / hold per leaf with local gold counts) files under pricing/ and is named to lane 13 successor 2 and the coordinator. SUPPLEMENT (lane 14, 2026-12-03): the two EXITED-enrichment leaves are appended under supplement with query text recovered from the delta's wJ1 count-first study, where both were live-verified against EFTS (status 200, pass); they join the same fire without changing the queue order. With them the candidate set is complete: 68 register leaves + 2 supplement + the slop leaf held out pending verification = the delta's full testable contribution.",
  "leaves": [
   {
    "id": "sh_boil_cap_ftt_v27",
@@ -623,6 +623,26 @@
    "source": "v27-delta-query-register",
    "role": "nonuse_nu1",
    "from": "supreme-fiesta production v2.7 delta, production/query_register.json (delta bundle supreme_fiesta_production_v2_7_delta_0_i2am.zip)"
+  }
+ ],
+ "supplement": [
+  {
+   "id": "ir_gl_zero_swap_or_v27",
+   "class": "ir",
+   "kind": "combination",
+   "query": "\"no interest rate swap\" OR \"no interest rate swaps\" OR \"no interest rate derivative\" OR \"no interest rate hedge\" OR \"held no interest rate\"",
+   "source": "v27-delta-wJ1-study",
+   "role": "exit",
+   "from": "supreme-fiesta v2.7 delta, research/v27_wJ1_efts_count_first_glue_chains.json (query text recovered by lane 14 from the study; absent from production/query_register.json). wJ1 live verification: status 200, pass, 2,232 hits. wJ3 guard diagnostics on delta gold: n_on_s1_lock 10, inact_fp 1, act_tp 6, exit_fp 3, fp_rate 0.4."
+  },
+  {
+   "id": "cr_gl_cds_term_v27",
+   "class": "cr",
+   "kind": "near",
+   "query": "credit NEAR(2) default NEAR(2) swaps NEAR(8) terminated",
+   "source": "v27-delta-wJ1-study",
+   "role": "exit",
+   "from": "supreme-fiesta v2.7 delta, research/v27_wJ1_efts_count_first_glue_chains.json (query text recovered by lane 14 from the study; absent from production/query_register.json). Bare-token NEAR chain in the Wave J form. wJ1 live verification: status 200, pass, 437 hits. wJ3 guard diagnostics on delta gold: n_on_s1_lock 109, inact_fp 8, act_tp 98, exit_fp 3, fp_rate 0.101."
   }
  ]
 }
