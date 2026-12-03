@@ -1,0 +1,44 @@
+{
+ "accession": "0000808450-14-000085",
+ "cik": 808450,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 14 (Interest-Rate Contracts): interest rate caps outstanding, notional $134 million at October 31, 2014 ($78 million at October 31, 2013), held by the Mexican Financial Services operation as required under the terms of its variable-rate asset-backed securities; Note 13 fair value table carries interest rate caps as a $1 million Level 2 asset (other noncurrent assets) at October 31, 2014; Note 14 gain/loss table records a $1 million interest rate cap loss in interest expense for 2014. Cross currency swaps ($27 million notional outstanding at the anchor) considered and not double-grounded: the filing names them only 'cross currency swaps', describes no interest-stream exchange and no rate on a swapped leg, and their dedicated purpose sentence is peso foreign-exchange exposure, so no ir.ccirs payload under R-B1 v2/v3. Note 1/Note 14: none of the company's derivatives qualified for hedge accounting in 2014, 2013 or 2012; no dedesignation event anywhere in the filing.",
+   "location": "Note 14, Financial Instruments and Commodity Contracts (Interest-Rate Contracts); Note 13, Fair Value Measurements",
+   "state": "ACTIVE_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 14 outstanding foreign currency contracts table at October 31, 2014: forward exchange contracts EUR 4 million maturing November 2014, EUR 4 million December 2014, EUR 5 million January 2015 and EUR 9 million February-October 2015, entered as economic hedges of anticipated Canadian dollar, Brazilian real and euro cash flows; cross currency swaps of $27 million notional also outstanding at the anchor (Mexican Financial Services operation, peso exposure) ground fx in their own right. Note 13 shows foreign exchange contracts at $0 fair value at October 31, 2014 ($4 million asset at October 31, 2013) - a stated zero carrying does not negate the tabled outstanding contracts (R-B3). No fx.ccirs payload: the swaps are not framed as exchanging interest streams (see ir row). No hedge accounting designation; no dedesignation event.",
+   "location": "Note 14, Financial Instruments and Commodity Contracts (Foreign Currency Contracts table); Note 13, Fair Value Measurements",
+   "state": "ACTIVE_YE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Note 14 (Commodity Price Risk): commodity forward contracts outstanding at October 31, 2014 - diesel fuel $24 million notional and steel $23 million notional, maturities December 31, 2014 through October 31, 2015; Note 13 carries a $2 million commodity forward contracts liability at October 31, 2014; Note 14 gain/loss table records commodity forward contract losses in costs of products sold for 2014, 2013 and 2012. The Note 1 normal purchases and normal sales election reaches 'certain commodity contracts' (physical purchase contracts) only; the forwards carried at fair value as derivatives are positions (R-B9). Item 7A's statement that commodity price risk on the derivative position is 'not material' does not decide the class (R-D7). No hedge accounting designation; no dedesignation event.",
+   "location": "Note 14, Financial Instruments and Commodity Contracts (Commodity Price Risk); Note 13, Fair Value Measurements; Item 7A",
+   "state": "ACTIVE_YE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument anywhere in the filing; the stem sweep returns zero hits for 'credit default', 'credit deriv', 'credit protection' and 'credit-linked'. The credit surface is own-obligation support only: Note 15 GE Operating Agreement loss sharing (the company reimburses GE for credit losses above the first 10 percent of financed value on contracts GE finances; $1.5 billion outstanding principal at October 31, 2014), residual value guarantees and limited dealer repurchase agreements, stand-by letters of credit and surety bonds of $90 million obtained from third-party institutions, and a $13 million fleet-customer credit commitment programme under which the company carries the receivables - guarantee and lending forms, not credit derivative positions; R-B15 is not triggered. Note 13's $8 million Level 3 guarantees liability is the same guarantee complex.",
+   "location": "Note 15, Commitments and Contingencies; Note 13, Fair Value Measurements",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract: no equity swap or forward and no purchased option or warrant over another firm's shares anywhere in the filing. Issuer complex only: the warrants sold in connection with the 2009 sale of the 3.00% 2014 Convertible Notes (4,814,551 outstanding at October 31, 2014, expiring April 2015) and the call options purchased on the company's own shares (part unwound in the second quarter of 2014 alongside the $404 million note repurchase; the remainder expired worthless on October 15, 2014 when the 2014 notes were paid in full) are expressly classified in permanent equity in additional paid-in capital (Notes 14 and 17), so both take the eq.issuer payload under R-B2 v2/v3/v4 and do not ground eq. The conversion features of the 4.50% 2018 Convertible Notes ($22 million equity component) and 4.75% 2019 Convertible Notes ($44 million equity component), the Series D convertible junior preference stock, and the preferred stock purchase rights under the Stockholder Rights Plan (live at the anchor; the plan, as amended into a Tax Asset Protection Plan, expired November 3, 2014) are likewise issuer-side. The pension Plans' asset hedges (February 2012 put spread collar and zero-cost swaption collar, restructured March 2013; May 2014 purchase of S&P 500 index call options, $183 million notional) are plan assets, not registrant positions (R-D5); Note 19 stock-based compensation is compensation apparatus.",
+   "location": "Note 14, Financial Instruments and Commodity Contracts; Note 17, Stockholders' Deficit; Note 10, Debt; Note 18, Earnings Per Share",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "freestanding warrants sold on the company's own shares (4,814,551 outstanding at October 31, 2014, expiring April 2015) and call options purchased on its own shares (expired worthless October 15, 2014), both expressly classified in permanent equity in additional paid-in capital; conversion features of the 2018 and 2019 Convertible Notes, Series D convertible junior preference stock, and preferred stock purchase rights under the Stockholder Rights Plan live at the anchor (expired November 3, 2014) - all issuer-side under R-B2, none grounds eq"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t9 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t9-20261203T101135Z), primary verified against the packet face (accession 0000808450-14-000085, sha256 d9a3dc4c); cover/designation check first: Navistar International Corporation Form 10-K for the fiscal year ended October 31, 2014 - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
