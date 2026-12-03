@@ -1,0 +1,44 @@
+{
+ "accession": "0001144204-10-029858",
+ "cik": 1468639,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the document set (swap / notional / collar stems zero hits over the whole read and sweep; the only deriv-/hedg- hits are the ASC 815-40 citation in Note 1's warrant-accounting policy). The firm's rate surface is the pricing terms of its own borrowings only \u2014 the Wachovia promissory note at prime plus 1.5% (extended February 2010 at a fixed 7%, Note 9), the 9% Nevada limited partnership term note (Note 10), and fixed-rate vehicle notes at 5.40%\u20138.99% (Note 8) \u2014 terms of its own debt, not positions. No in-year rate-derivative use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole filing \u2014 Note 8\u2014Long Term Debt; Note 9\u2014Promissory Note Payable; Note 10\u2014Term Note Payable, Related Party (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, forward, option, or cross-currency swap anywhere in the document set (foreign-currency / cross-currency stems zero hits over the whole read and sweep); R-B1 not engaged. The Company operates only in Florida (petroleum contracting licensed in Florida; one Georgia warehouse leased through B&M) and states no foreign-currency exposure \u2014 no instrument and no exposure (R-B8).",
+   "location": "Whole filing \u2014 Item 1. Business; Item 2. Properties (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, no futures stance as a party (R-B11; futures stem zero hits), and no NPNS election stated (R-B9 not engaged) anywhere in the document set. The Company's petroleum business is physical services \u2014 removal/replacement and relining of underground storage tanks and construction for petroleum facilities (Item 1) \u2014 performed for customers; it holds no petroleum or other commodity position, and its contract work is construction services revenue under percentage-of-completion (Note 1), not physical-delivery commodity contracts of its own.",
+   "location": "Whole filing \u2014 Item 1. Business (Petroleum Contracting); Note 1\u2014Revenue and Cost Recognition (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the document set (R-B15 not engaged; credit-default stems zero hits). Considered and excluded on this row: the performance bonds on the Company's own government/municipal construction contracts (Note 4) \u2014 the Company posts $507,028 of restricted cash deposits with a third-party bonding agency and pays a fee on the uncovered percentage; the bonds guarantee the Company's OWN performance and any claim runs against the Company, so they are surety over its own obligations, not a credit position; founding stockholders' guarantees of the Company's own vehicle financing and leased facilities (Note 17) \u2014 support received on the firm's own obligations; Note 1's concentration-of-credit-risk passage is credit exposure borne on contracts receivable, not protection bought or sold.",
+   "location": "Note 4\u2014Restricted Cash Deposits; Note 17\u2014Related Party Transactions; Note 1\u2014Concentration of Credit Risk",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, no held warrant (R-D6), and no entered own-share forward (R-B10) anywhere in the document set; the December 31, 2009 balance sheet carries no derivative or warrant liability line. The issuer complex is carried on the eq.issuer payload: 3,525,053 issued warrants outstanding at the anchor, every tranche recorded through additional paid-in capital / capital stock with no liability classification and no fair-value remeasurement through earnings (Notes 10 and 12; Statements of Changes in Stockholders' Deficit) \u2014 equity-classified issued warrants stay under eq.issuer under R-B2 v2/v3 and never set the eq state. Executive and director stock options (Item 11 tables) are equity-compensation apparatus, not issuer financing instruments, and are excluded from the payload per the FEATURES.md eq.issuer boundary.",
+   "location": "Note 12\u2014Common Stock Purchase Warrants; Note 10\u2014Term Note Payable, Related Party; Balance Sheets at December 31, 2009",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "3,525,053 warrants to purchase the Company's common stock outstanding at December 31, 2009 (weighted average exercise price $0.70; remaining contractual life 1.5\u20139.6 years), all equity-classified on the filing's own presentation \u2014 recorded through additional paid-in capital and capital stock, no warrant liability carried and no remeasurement through earnings (sub-state: outstanding at year end). Components: 2,734,054 outstanding at December 31, 2008, including the 2008 private-placement unit warrants (one warrant per unit share) and placement-assistance warrants; 1,543,499 issued in 2009, of which 632,000 were issued to the Nevada limited partnership as additional compensation on the related-party term note (exercise $0.30 per share, vested at funding, valued at $181,201 by Black-Scholes and expensed to financing costs with the corresponding increase to additional paid-in capital \u2014 Note 10), and the remainder issued for compensation and fees ($212,009 to payroll and related costs, $24,939 to professional fees \u2014 Note 12); 752,500 warrants previously issued to terminated employees were cancelled in 2009. Issued after the anchor and not outstanding at year end: 500,000 warrants to Ryan Seddon at $0.60 per share, exercisable five years, issued April 20, 2010 under the Modification Agreement (Note 19), and warrants to purchase 250,000 shares at $0.75 per share, exercisable five years, issued May 13, 2010 to the minority B&M Construction shareholders as acquisition consideration (Item 1; Note 19)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001144204-10-029858, sha256 9d248dae); guard-clean; cover/designation check first: Form 10-K cover designates SSGI, Inc., 'For the fiscal year ended December 31, 2009' \u2014 designation matches the key year; anchor December 31, 2009; read whole from the staged packet (Part III Items 10\u201314 and the signature block excluded per protocol; Documents Incorporated by Reference: None \u2014 no EX-13 delegation; the financial statements stand in-body at F-1\u2013F-22)",
+ "supersede": true
+}
