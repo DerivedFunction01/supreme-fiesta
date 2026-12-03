@@ -1,0 +1,58 @@
+{
+ "accession": "0001193125-10-069040",
+ "cik": 1468328,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate agreement outstanding at the December 31, 2009 anchor: entered March 2007 under the prior credit facility, three-year term expiring March 2010 (after the anchor), $22.5M notional, LIBOR cap 6.0% / floor 3.72% before margin, carried at fair value with a $191K mark-to-market liability inside accrued interest at December 31, 2009 (Note 5; $778K at December 31, 2008) and a $0.6M mark-to-market gain in 2009 interest expense (MD&A; cash-flow statement 'Change in fair value of financial instrument' $(586)K). The instrument was never designated \u2014 the filing states the ASC 815 hedge accounting criteria were not met and it 'does not qualify as an accounting hedge' \u2014 so there is no dedesignation event (R-B6) and the flag stays false. Position held at year-end with stated expiry after it (R-D1).",
+   "location": "Part II, Item 7 MD&A (Interest Expense; Indebtedness \u2014 Former Credit Facility); Item 8, Note 1 (Derivative Financial Instrument) and Note 5 (Details of Certain Balance Sheet Accounts)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "Interest rate swap agreement (LIBOR collar form: cap 6.0%, floor 3.72%, before applicable margin) on $22.5M notional of the prior term loan, entered March 2007, expiring March 2010; not designated as a hedge (ASC 815 criteria not met), marked to market through interest expense; fair value a $191K liability in accrued interest at December 31, 2009 (Level 2, counterparty-modelled); 2009 mark-to-market gain $0.6M, 2008 charge $0.8M",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option, or cross-currency swap anywhere in the whole read: the filer is a domestic (16-state) homecare provider with all revenue from U.S. payors; the currency stem mass is nil and no CCIRS is named (R-B1 not engaged). Looked-and-absent over a filing that does disclose its one derivative (the interest rate agreement) in detail, so an FX position would have been disclosed.",
+   "location": "Whole read \u2014 no FX instrument named in any item or note; sweep stems for currency/foreign exchange nil",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: commodity and futures stems return zero hits over the entire body; the firm is a homecare services provider with no physical-delivery business and no stance as a party to any commodity instrument (R-B11 not engaged).",
+   "location": "Whole read \u2014 sweep stems commodity/futures zero",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default stems zero). The credit surface is exposure borne, not a position: trade receivables from Medicare/state payors with a $4,813K allowance (Note 1/Note 5), $7,165K standby letters of credit securing the firm's own workers' compensation deductible obligations, and its own borrowings and guarantees of its subsidiaries under the credit facility \u2014 own obligations, not written or purchased credit protection.",
+   "location": "Whole read \u2014 Item 8, Notes 1, 5, 6, 14 and 15",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant at the anchor in the whole read (warrant stem zero hits). No freestanding own-share instrument is liability-classified: the Series A preferred conversion feature is an issuer instrument recorded under eq.issuer (converted into 4,077,000 common shares at the November 2, 2009 IPO, before the anchor), and the 2006/2009 Plan stock options (606,786 outstanding at December 31, 2009) and 3,000 restricted stock awards are equity-classified compensation apparatus. No own-share forward or ASR was entered (R-B10 not engaged).",
+   "location": "Part II, Item 5; Item 8, Notes 8 and 10 \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side equity complex, no derivative position: Series A preferred stock (37,750 shares, 10% cumulative dividends) with conversion feature \u2014 converted November 2, 2009 into 4,077,000 common shares at 1:108, accrued unpaid dividends of $13,109K settled $173K in cash with the remaining $12,936K converted into 10% subordinated dividend notes ($7,819K outstanding at December 31, 2009); 2006 Plan and 2009 Plan employee stock options (606,786 outstanding at December 31, 2009, weighted-average exercise price $9.51, equity-classified compensation) and 3,000 unvested restricted stock awards. No warrants issued.",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-10-069040, sha256 b2b7eea1); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE \u2014 the staged primary is the complete Form 10-K (Addus HomeCare Corporation): Part I Items 1-4, Part II entire (Item 5, Item 6, Item 7 MD&A, Item 7A, Item 8 with the audited consolidated financial statements and Notes 1-17, Item 9/9A/9B), Part IV Item 15 \u2014 no carrier is missing, so the read proceeded on coverage whole with this evaluation recorded here; cover/designation check first: Form 10-K cover designates Addus HomeCare Corporation, 'For the fiscal year ended December 31, 2009' (Commission file number 001-34504) \u2014 designation matches the key year; anchor December 31, 2009; read from the staged packet",
+ "supersede": true
+}
