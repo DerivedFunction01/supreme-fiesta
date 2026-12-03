@@ -49,6 +49,12 @@ of them driven by a failure or an owner rule, none by a width price.
   comparison by design; the counts stand at lane 02 and no twin
   ids stand in this tree's master (669 counted ids) at audit
   time, and no adoption has been drawn from them.
+- **CR ndxv verb pairs (recount family):** the flat-form
+  re-expressions of the CDS verb constructions were authored and
+  counted at both NEAR(20) and NEAR(30) — 24 stems × 2 widths
+  standing in the master (`cr.ndxv_*_20` / `cr.ndxv_*_30`, sg and
+  pl). The recount that carried them established non-zero vs
+  mechanism-zero; no 20-vs-30 price has been drawn from the pairs.
 - **Body-side single-width prices:** CP specifics-context swaps
   priced at NEAR(8) document-side (P 1.000 / R .226); the modal
   window at NEAR(10) (`periodically NEAR(10) contract`, 19 occ /
