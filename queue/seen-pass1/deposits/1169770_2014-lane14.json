@@ -1,0 +1,58 @@
+{
+ "accession": "0001169770-15-000004",
+ "cik": 1169770,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 15 derivative table at December 31, 2014: pay-fixed, receive-variable interest rate swaps of $50.0M notional designated as cash flow hedges under ASC 815, carried as a $235 thousand liability at the anchor (cash-flow-hedge component of AOCI $(136) thousand); interest rate lock commitments held at the anchor (asset-side notional $179.9M at $5,750 thousand fair value; liability-side notional $10.1M at $197 thousand), which Note 1 states are considered derivatives and recorded at fair value; mandatory forward commitments held at the anchor (asset notional $25.7M; liability notional $364.8M). Total derivative assets $6,379 thousand and derivative liabilities $3,235 thousand at December 31, 2014 (Notes 3 and 15). Item 7A: 'The Company does use derivative instruments to hedge its mortgage banking risks.' No dedesignation or discontinuance event in FY2014 \u2014 the hedge was entered September 30, 2013 and runs to September 27, 2018, and the AOCI cash-flow-hedge component moved on unrealized loss only.",
+   "location": "Item 8, Note 15 (Risk Management and Derivative Instruments) and Note 3 fair-value tables; Note 1 (Accounting for Derivative Instruments and Hedging Activities); Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "Designated cash-flow-hedge book: pay-fixed, receive-variable swaps, $50.0M notional, hedging LIBOR variability on variable-rate deposits; $235 thousand liability at December 31, 2014 \u2014 the quantified designated form beside the pipeline book.",
+    "ir.rate_lock": "IRLCs on loans intended for sale, expressly classed as derivatives by the filer and carried at fair value through mortgage banking revenue \u2014 the bank-pipeline convention's positive leg in quantified form (the 914138/862831/1464423 line), here with anchor-dated notionals on both the asset and liability sides.",
+    "ir.forward_commitments": "Mandatory forward commitments / TBA forward sales hedging the lock-to-sale window, non-designated freestanding derivatives held at the anchor; Note 21 carries total forward commitments of $422.3M and IRLCs of $190.0M at December 31, 2014."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A states expressly: 'Other types of market risk, such as foreign currency exchange risk and commodity price risk, do not arise in the normal course of the Company's business activities and operations.' Whole read and stem sweep find no foreign-currency instrument of any kind \u2014 no currency swap, forward or option, and no cross-currency swap (zero cross-currency hits), so no ccirs payload arises under R-B1.",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); whole-document stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "fx.note": "Negative on the filer's own express non-exposure statement, corroborated by a zero-hit sweep for every FX instrument stem."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "The same Item 7A sentence states commodity price risk does not arise in the normal course of the Company's business; whole read and sweep find no commodity instrument, contract or NPNS election anywhere in the filing.",
+   "location": "Item 7A; whole-document stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cp.note": "Negative on the filer's own express non-exposure statement; no physical-contract surface exists to carry an R-B9 question."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, credit-contingent payout or sold credit protection anywhere in the filing. The sole 'credit default' context in the whole document is the mortgage loan-sale representation-and-warranty surface (borrower credit default on sold loans may require repurchase; reserve for loss on repurchased loans $8.3M at December 31, 2014) \u2014 a repurchase obligation on the filer's own sold production, not a credit derivative under R-B15. SBA guarantees run from the U.S. Small Business Administration to the filer on its SBA loans, not protection sold by the filer.",
+   "location": "Whole read (Notes 1, 14 and MD&A repurchase-reserve passages); whole-document stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "Considered and excluded: the loan-sale repurchase reserve and SBA government guarantees \u2014 neither is a credit-contingent payout instrument of the filer."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held-side or written own-share derivative position, and no freestanding liability-classified own-share instrument, anywhere in the filing; the equity surface is issuer-side only and is carried on the eq.issuer payload. Employee stock options, restricted awards and share-settled stock appreciation rights (Note 16) are compensation awards, not class positions.",
+   "location": "Item 8, Note 18 (Stockholders' Equity \u2014 Warrants; Tangible Equity Units); Note 2 (Beach acquisition consideration); Note 16",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side specimens, no eq position: (i) warrants issued November 1, 2010 (TCW Shared Opportunity Fund V, L.P. up to 240,000 shares; COR Advisors LLC up to 1,395,000 shares of non-voting common stock) still outstanding at December 31, 2014 at an adjusted exercise price of $9.32 per share, exercisable through November 1, 2015 and tranche terms thereafter; (ii) prepaid stock purchase contracts issued May 21, 2014 as the equity component of the 8.00% tangible equity units \u2014 equity-classified in additional paid-in capital at a relative fair value of $54.4M, 656,692 contracts settled early during FY2014 and 723,308 still outstanding at December 31, 2014, settling in voting common stock by May 2017; (iii) Beach Business Bank acquisition warrants (1,401,959 shares, $1.0M fair value, $14.00 strike) expired June 30, 2013 without exercise \u2014 pre-year tail carried on the payload's face, not as an EXITED state."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001169770-15-000004, sha256 017eeccb); cover/designation check first: Form 10-K cover designates Banc of California, Inc., 'For the fiscal year ended December 31, 2014' (Commission file 001-35522) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
