@@ -1,0 +1,44 @@
+{
+ "accession": "0000950131-96-001285",
+ "cik": 58492,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no interest rate derivative contract is named or carried anywhere in the filing (swap stem zero hits over the whole text; no cap, floor or collar). Note A states the Company has minimal continuing exposures to interest rate fluctuations 'none of which have been hedged by the use of derivative instruments' \u2014 express non-use of derivative instruments for the rate exposure. The debt book is plain financing: fixed-rate medium-term notes, variable-rate revolving credit and commercial paper, and industrial development bonds (Note E); the revolving agreements' election among base rate / LIBOR / CD / money-market rate is a loan term, not a rate contract. No in-year rate position is stated either, so no EXITED_YE leg arises (R-B5).",
+   "location": "Note A, Summary of Significant Accounting Policies \u2014 Concentration of Credit Risks, Exposures and Financial Instruments; Note E, Long-Term Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: Note A carries the filing's only FX-derivative statement, in stated-practice form: 'From time to time, the Company will enter into forward exchange contracts to hedge equipment purchase commitments in foreign currencies. The amounts outstanding under the forward contracts at any point in time are not significant to the Company.' No forward is tied to the December 31, 1995 anchor \u2014 no notional, carrying value, or year-end outstanding amount is stated \u2014 and no in-year transaction is stated, so the sentence prices as programme/practice language with no position at the anchor (R-B8 stated-practice form; R-B5: no stated in-year use, so no EXITED_YE). The same note states the Company's other foreign currency exposures are unhedged. Foreign sales are a minor portion of the business (Item 1).",
+   "location": "Note A, Summary of Significant Accounting Policies \u2014 Concentration of Credit Risks, Exposures and Financial Instruments; Item 1, Business (international division)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no commodity contract of any kind is named anywhere in the filing \u2014 no futures, forwards, swaps or options over any commodity, and no normal-purchase/normal-sales election is stated (R-B9 not engaged). The Company buys steel rod, coil steel, aluminum ingot and other raw materials physically for its own production and sale (Item 1, Raw Materials); every 'future' stem hit in the filing is lease commitments, pension provisions or compensation-exhibit text. No commodity position in-year or at the anchor.",
+   "location": "Item 1, Business \u2014 Raw Materials; whole-text stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no credit derivative, credit default swap, credit-linked instrument, guarantee or credit-contingent payout stands anywhere in the filing (default and guarantee stems zero hits). The credit surface is context only: customer credit evaluations and allowances for potential credit losses on trade receivables (Note A), and the Company's own bank credit facilities and commercial paper programme (Item 7; Note E) \u2014 none of it a credit position under R-B15. Contingencies (Note K) are environmental proceedings only.",
+   "location": "Note A, Summary of Significant Accounting Policies \u2014 Concentration of Credit Risks, Exposures and Financial Instruments; Note K, Contingencies",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "INACTIVE: no equity-derivative contract the firm enters stands as an eq position \u2014 no equity swap, forward, purchased option, ASR or held warrant (warrant stem zero hits over the whole text). The own-share surface is issuer-side only and is carried in the eq.issuer payload: the 1989 preferred stock purchase rights plan. Employee stock options under the stock option plans (2,632,389 outstanding at December 31, 1995, Note G) and the stock purchase/bonus plans (Note H) are compensation apparatus, not positions.",
+   "location": "Note G, Capital Stock; Note H, Employee Benefit Plans",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Preferred stock purchase rights plan (Note G; Rights Agreement dated February 15, 1989, Exhibit 4.2): in 1989 the Company declared a dividend distribution of one preferred stock purchase right (a Right) for each share of common stock; the Rights are attached to and traded with the common stock (registered as 'Preferred Stock Purchase Rights' on the cover) and may only become exercisable under circumstances involving actual or potential acquisitions of the Company's common stock, whereupon the holder may be entitled to purchase shares of Series A junior preferred stock, shares of the Company's common stock, or shares of the acquiring entity. The Rights remain in existence until February 15, 1999 unless exercised, exchanged or redeemed earlier \u2014 an issued issuer-side instrument outstanding at the anchor, recorded under eq.issuer under R-B2; it is not a contract the firm entered to take equity exposure and does not ground the eq row."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t1 (lane 13 commission; lane 02 capture derivative-capture-expansion-t1-bundle-20261203T060402Z), primary verified against the packet face (accession 0000950131-96-001285, sha256 9ae6d454); cover/designation check first: Form 10-K for the fiscal year ended December 31, 1995 (Leggett & Platt, Incorporated; conformed period of report 19951231) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
