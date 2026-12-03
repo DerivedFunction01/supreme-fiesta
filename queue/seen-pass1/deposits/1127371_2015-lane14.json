@@ -1,0 +1,44 @@
+{
+ "accession": "0001127371-16-000146",
+ "cik": 1127371,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no interest rate swap, cap, floor contract, futures stance or rate lock anywhere in the filing (stem census: swap 0, notional 0, collar 0, lock 0); Item 7A manages interest rate risk by repricing structure and net-interest-income simulation alone and names no derivative instrument. The commitments surface is lending commitments, not derivatives: Note 13 carries commitments to extend credit of $215,952K and standby letters of credit of $1,214K at December 31, 2015, Note 1 records loan commitments when funded, and there is no ASC 815 derivative policy paragraph and no derivative asset or liability line on either year-end balance sheet; Note 3's recurring fair-value table carries only available-for-sale securities and states no liabilities are measured at fair value on a recurring basis. The bank-pipeline convention is not engaged: mortgage activity is brokerage only (permanent single-family loans offered through mortgage broker services; loan placement fees of $1,042K in MD&A), with no loans held for sale, no rate locks and no forward sale commitments, and the filer nowhere classes its commitments as derivatives. The junior subordinated deferrable interest debentures ($5,155K, three-month LIBOR plus 1.60%) are plain floating-rate trust-preferred debt, not a swap. AOCI is securities-only, hence non-derivative (R-D2).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Note 13 (Commitments and Contingencies); Note 1 (loan commitment policy); Note 3 (Fair Value Measurements); whole filing (Items 1-9B, Notes 1-19)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no foreign currency contract, forward, option or foreign operation anywhere in the filing; Item 1 states the Bank offers no international banking services and the statistical disclosure states there are no known foreign deposits. No cross-currency swap exists, so R-B1 is not engaged.",
+   "location": "whole filing (Items 1-9B, Notes 1-19); Item 1 (Business \u2014 no international banking services; statistical Table H)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract or physical-delivery purchase/sale contract anywhere in the filing and no NPNS election (R-B9 not engaged); the only commodity-adjacent text is the Volcker Rule regulatory summary in Item 1 (commodity futures named as a prohibited-activity category), which is not a position of the filer.",
+   "location": "whole filing (Items 1-9B, Notes 1-19); Item 1 (Volcker Rule summary)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no credit derivative and no credit-contingent payout contract anywhere in the filing (stem census: 'credit default' 0). The credit surface is the loan book itself \u2014 allowance for credit losses of $9,610K at December 31, 2015 under ASC 450-20/310-10 \u2014 and Note 13's standby letters of credit ($1,214K), which are the Bank's own-obligation support issued to guarantee customer obligations in the ordinary lending course and are carried at their fee liability ('not significant'), not as credit derivatives; no R-B15 trigger-substance payout exists.",
+   "location": "Note 13 (Commitments and Contingencies \u2014 standby letters of credit); MD&A (Asset Quality; Allowance for Credit Losses); whole filing (Items 1-9B, Notes 1-19)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the whole read. The only issuer specimen is the U.S. Treasury CPP warrant, carried on the eq.issuer payload: issued in 2009 with the Series A preferred and repurchased in August 2011 \u2014 entirely pre-FY2015, with nothing outstanding at the anchor \u2014 so it neither grounds the row under R-B2 nor takes an EXITED form. Employee stock options and restricted stock under the 2000/2005/2015 plans (Note 15; Item 5 table) are share-based compensation apparatus, not an equity derivative position; no options were granted in 2013-2015. No preferred stock is outstanding at December 31, 2015 (Series A redeemed 2011; Series C redeemed December 31, 2013).",
+   "location": "Note 14 (Shareholders' Equity \u2014 Capital Purchase Program / Small Business Lending Fund); Note 15 (Share-Based Compensation); Item 5 (equity compensation plan table); whole filing",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "U.S. Treasury warrant to purchase 79,037 shares of common stock, issued in 2009 in connection with the Treasury's Capital Purchase Program purchase of the Company's Series A Fixed Rate Cumulative Preferred Stock; repurchased by the Company in August 2011 for $185,000 in connection with the redemption of the Series A Stock (funded by the Series C / Small Business Lending Fund issuance); the Series C Preferred was itself redeemed on December 31, 2013 \u2014 no warrant, convertible or preferred instrument outstanding at December 31, 2015"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001127371-16-000146, sha256 97b48e4c); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 Part II stands entire in the staged body (Items 5-9B in-body, Item 7 MD&A in full, Item 7A, Item 8 with the audited consolidated financial statements and Notes 1-19; the guard missed Part II because the item headings render in 'ITEM 7-' / 'ITEM 8 -' forms), read whole; cover/designation check: Form 10-K, Central Valley Community Bancorp, 'For the fiscal year ended December 31, 2015' \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
