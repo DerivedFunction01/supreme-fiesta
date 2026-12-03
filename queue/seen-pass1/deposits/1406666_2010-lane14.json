@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-11-045511",
+ "cik": 1406666,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole 10-K read entire plus the post-read stem sweep: no interest-rate contract is stated anywhere in the filing - zero hedg-/notional/cap/collar hits in the sweep, and the single 'swap' hit is product prose ('add or swap line cards'). Item 7A carries interest rate risk only as exposure: the investment portfolio (money market funds, U.S. government bonds, commercial paper, corporate debt) and variable-rate borrowings under the SVB loan agreement. The $20.0M term loan was repaid in full on May 4, 2010 and there were no outstanding borrowings under the term loan or the revolving facility at December 31, 2010. The LIBOR/prime floors in the loan agreement are rate terms of the borrowing itself, never bifurcated or carried as a derivative - non-usage under R-B7's line. No hedge designation exists anywhere in the filing, so no dedesignation event (flag false).",
+   "location": "Part II, Item 7A Quantitative and Qualitative Disclosures About Market Risk - Interest Rate Risk; MD&A Liquidity and Capital Resources (SVB loan agreement); Notes to Consolidated Financial Statements, Note 10 Loans Payable; stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole 10-K read entire plus the post-read stem sweep: no foreign currency contract of any form is stated anywhere in the filing. Item 7A's Foreign Currency Risk section states sales contracts are primarily denominated in U.S. dollars; the residual exposure is the Chinese subsidiary whose functional currency is the Chinese Renminbi (translation) and U.S.-dollar payments to foreign contract manufacturers - exposure borne, not a derivative position, and Note 1's foreign currency translation adjustments run through stockholders' equity (non-derivative AOCI, R-D2). No currency swap or cross-currency swap is named anywhere (zero swap hits in the sweep), so R-B1 is not engaged. No hedge designation exists, so no dedesignation event (flag false). INACTIVE rests on looked-and-absent over the whole read; the filing carries no express class non-use statement for fx.",
+   "location": "Part II, Item 7A - Foreign Currency Risk; Notes to Consolidated Financial Statements, Note 1 (Foreign Currency Translation); stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole 10-K read entire plus the post-read stem sweep: no commodity contract of any form is stated anywhere in the filing - no futures, forwards, swaps, options or physical-delivery contracts over any commodity underlying, and no NPNS election (R-B9 not engaged). The Company sells broadband access systems and software; its input-cost surface (component pricing through its contract manufacturer) is procurement exposure borne as business risk, with no futures stance read with the filer as a party (R-B11 - the sweep returns no commodity-futures language at all). Zero notional/collar hits across the body.",
+   "location": "Whole body - Part I, Item 1 Business (Manufacturing); Item 1A Risk Factors; Notes to Consolidated Financial Statements; stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole 10-K read entire plus the post-read stem sweep: no credit derivative or credit-contingent payout is stated anywhere in the filing (R-B15 not engaged - zero 'credit default' hits). The credit surface is customer credit risk borne: Note 1's Credit Risk and Inventory Supplier Concentrations section (cash, marketable securities and trade receivables; ongoing credit evaluations; allowance for doubtful accounts) and the Item 1A customer-credit-risk factor. Note 8's Guarantees section is standard indemnification prose (leases, officers/directors, customer IP indemnities, vendor indemnities) with no liability recorded - indemnities against third-party claims, not payouts contingent on a reference credit. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Notes to Consolidated Financial Statements, Note 1 (Credit Risk and Inventory Supplier Concentrations) and Note 8 Commitments and Contingencies - Guarantees; Part I, Item 1A Risk Factors (customer credit risks); stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole 10-K read entire plus the post-read stem sweep: no entered equity contract is stated - no equity swap, forward, purchased option, held warrant or own-share forward purchase contract (R-B10 not engaged; the RSU net-share settlements are equity-compensation tax-withholding settlements, not bilateral contracts with a counterparty). The only own-share derivative-shaped instruments are warrants the Company issues. Those warrants were liability-classified before the IPO (balance sheet 'Preferred stock warrant liabilities' of $195K at December 31, 2009, remeasured through earnings - $173K expense in 2010), but on the March 26, 2010 IPO they automatically converted into warrants to purchase common stock and the $0.2 million liability was reclassified to additional paid-in capital (Note 1; Note 11); from conversion they are equity-classified and 'will no longer require revaluation in future periods'. A reclassification of a continuing instrument is not an exit, and at the December 31, 2010 anchor no freestanding liability-classified own-share instrument stands - so nothing grounds eq under R-B2 v2/v3 and the complex is carried on the eq.issuer payload. No dedesignation event (flag false).",
+   "location": "Notes to Consolidated Financial Statements, Note 1 (Preferred Stock Warrants; IPO reclassification), Note 11 Preferred Stock Warrant Liabilities, Note 13 Stockholders' Equity (Shares Reserved for Issuance); Consolidated Balance Sheets; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found - warrants to purchase convertible preferred stock (Series E/H/I, 50K shares at December 31, 2009, fair value $195K), liability-classified and remeasured at fair value through earnings while the preferred was outstanding; on the March 26, 2010 IPO all outstanding preferred stock warrants automatically converted into warrants to purchase common stock and the $0.2 million warrant liability was reclassified to additional paid-in capital (Notes 1 and 11) - equity-classified from conversion, no longer revalued. Converted common stock warrants outstanding at the December 31, 2010 anchor: 65K shares reserved for issuance (Note 13, Shares Reserved for Issuance; Note 3 antidilutive table, common stock warrants 65K at December 31, 2010). Sub-state: outstanding at year end, equity-classified. Also issuer-side: all convertible preferred stock (Series A-J) converted into common stock at the IPO on March 26, 2010 (Note 12) - conversion features are financing instruments under R-B2, never eq positions. Employee stock options and RSUs are equity-compensation apparatus, outside this payload per the FEATURES.md boundary."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Staged packet read (expansion draw bulk supply, bulk shard B (azure), run derivative-capture-bulk-b5-20261203T141012Z): queue/seen-pass1/packets/1406666_2010 primary.bin (10-K d10k.htm, 1,407,365 B, sha256 b4d825d6914436953b163a058ec1788e9237291b3928bbb34dc5d248499ad34b per PACKET.md, shas verified against the capture's index-manifest.json at issuance; sha re-verified at this read); cover/designation check: Form 10-K cover designates Calix, Inc., 'For the fiscal year ended December 31, 2010' (Commission file number 001-34674) - designation matches the key year, anchor December 31, 2010, accession 0001193125-11-045511 is the FY2010 annual report filed in 2011, not a prior-year accession; guard disposition: the packet's venue-guard BLOCKED verdict (partial-part shell, 'Part III/IV structure present, Part II absent') is FALSE on the body - the staged body is the complete filing unit: Part I Items 1-4, Part II Items 5-9B entire including MD&A, Item 7A market risk, Item 8's audited consolidated financial statements with Notes 1-18 and Schedule II, and Part IV Item 15, all present in order; read whole entire and in order (Part III Items 10-14 incorporated by reference to the proxy and the signature block excluded as known-empty) plus the post-read over-broad stem sweep",
+ "supersede": true
+}
