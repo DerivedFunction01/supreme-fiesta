@@ -1,0 +1,519 @@
+{
+ "fragment": "entryverb-scoring-20261203 (shard b leg)",
+ "register_scored": "pricing/family-entryverb-queue.json (16 variants; shard b partition = the 8 leaves in the rd2 counts)",
+ "hit_store": "derivative-efts-counts-entryverb-b-rd2-20261203T195521Z (azure re-drive, COMPLETE + collected): counts.json sha256 fe1617d0e2b9814a622529480c4fe1270f78e0136df5bb189ae482aed63b042b, hits.jsonl sha256 24d554e1bd48d00d3c9855d28174f65db3592e9e636c5ac6711753f7ec8dc095, 126 hit rows / tranche_complete",
+ "frame": "register current heads, decided states only (ACTIVE_YE/EXITED_YE/INACTIVE), accession filing-year 2001-2025 \u2014 the menu chain frame",
+ "join": "accession-exact, with dash normalization on both sides (hit adsh and register accession alike stripped of dashes)",
+ "dedupe": "hit rows deduped on (leaf, accession) before any intersection: 126 rows, 1 duplicate removed, 125 distinct (leaf, accession) pairs",
+ "frame_totals": {
+  "ir": {
+   "n": 4830,
+   "ACTIVE_YE": 1207,
+   "EXITED_YE": 127,
+   "INACTIVE": 3496,
+   "usage": 1334,
+   "conflicts_dropped": 3
+  },
+  "fx": {
+   "n": 4829,
+   "ACTIVE_YE": 1014,
+   "EXITED_YE": 103,
+   "INACTIVE": 3712,
+   "usage": 1117,
+   "conflicts_dropped": 4
+  },
+  "cp": {
+   "n": 4830,
+   "ACTIVE_YE": 546,
+   "EXITED_YE": 35,
+   "INACTIVE": 4249,
+   "usage": 581,
+   "conflicts_dropped": 2
+  },
+  "eq": {
+   "n": 4833,
+   "ACTIVE_YE": 659,
+   "EXITED_YE": 92,
+   "INACTIVE": 4082,
+   "usage": 751,
+   "conflicts_dropped": 0
+  },
+  "cr": {
+   "n": 4833,
+   "ACTIVE_YE": 283,
+   "EXITED_YE": 17,
+   "INACTIVE": 4533,
+   "usage": 300,
+   "conflicts_dropped": 0
+  }
+ },
+ "leaves": {
+  "ev_slot_fx": {
+   "class": "fx",
+   "leg": "slot",
+   "form": "entered NEAR(6) forward OR entered NEAR(6) \"currency swap\" OR entered NEAR(6) \"foreign exchange\" (verb forms entered/enters/entering)",
+   "price_evidence_basis": "ACT total 210, fx 159",
+   "cells_fired": 65,
+   "counts_total": 0,
+   "query_error": "HTTP 500",
+   "hit_accessions_deduped": 0,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "fx": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cp": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "eq": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cr": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    }
+   }
+  },
+  "ev_slot_cp_futures": {
+   "class": "cp",
+   "leg": "slot",
+   "form": "entered NEAR(6) futures (verb forms entered/enters/entering)",
+   "price_evidence_basis": "cp slot total ACT 118 split: futures forms to cp; forward forms shared with fx (fx 59 of the unsplit slot)",
+   "cells_fired": 52,
+   "counts_total": 0,
+   "query_error": "HTTP 500",
+   "hit_accessions_deduped": 0,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "fx": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cp": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "eq": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cr": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    }
+   }
+  },
+  "ev_slot_cr": {
+   "class": "cr",
+   "leg": "slot",
+   "form": "entered NEAR(6) \"credit default swap\" OR entered NEAR(6) \"credit derivative\" (verb forms entered/enters/entering)",
+   "price_evidence_basis": "ACT total 36, cr 31 \u2014 near-pure",
+   "cells_fired": 75,
+   "counts_total": 0,
+   "query_error": null,
+   "hit_accessions_deduped": 0,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "fx": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cp": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "eq": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cr": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    }
+   },
+   "price": {
+    "hits": 0,
+    "recall_vs_cr_usage": 0.0
+   }
+  },
+  "ev_slot_eq": {
+   "class": "eq",
+   "leg": "slot",
+   "form": "entered NEAR(6) warrant OR entered NEAR(6) \"total return swap\" (verb forms entered/enters/entering)",
+   "price_evidence_basis": "ACT total 19, eq 6 \u2014 weak by construction (eq instruments are issued, not entered into); minor variant",
+   "cells_fired": 75,
+   "counts_total": 0,
+   "query_error": null,
+   "hit_accessions_deduped": 0,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "fx": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cp": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "eq": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cr": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    }
+   },
+   "price": {
+    "hits": 0,
+    "recall_vs_eq_usage": 0.0
+   }
+  },
+  "ev_fence_force": {
+   "class": "shared",
+   "leg": "fence",
+   "form": "\"entered into force\" (NOT leg)",
+   "price_evidence_basis": "0/0/0 on evidence \u2014 body price owed",
+   "cells_fired": 75,
+   "counts_total": 126,
+   "query_error": null,
+   "hit_accessions_deduped": 125,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 4,
+     "ACTIVE_YE": 1,
+     "EXITED_YE": 0,
+     "INACTIVE": 3,
+     "off_frame": 121
+    },
+    "fx": {
+     "on_frame": 4,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 4,
+     "off_frame": 121
+    },
+    "cp": {
+     "on_frame": 4,
+     "ACTIVE_YE": 1,
+     "EXITED_YE": 0,
+     "INACTIVE": 3,
+     "off_frame": 121
+    },
+    "eq": {
+     "on_frame": 4,
+     "ACTIVE_YE": 1,
+     "EXITED_YE": 0,
+     "INACTIVE": 3,
+     "off_frame": 121
+    },
+    "cr": {
+     "on_frame": 4,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 4,
+     "off_frame": 121
+    }
+   },
+   "price": {
+    "distinct_accessions": 125,
+    "on_frame_accessions": 4,
+    "on_frame_usage_bearing_any_class": 3,
+    "on_frame_ACTIVE_YE_any_class": 3,
+    "on_frame_all_INACTIVE": 1,
+    "note": "per-class splits in per_class_on_frame; the same 4 accessions stand on-frame in every class"
+   }
+  },
+  "ev_fence_merger": {
+   "class": "shared",
+   "leg": "fence",
+   "form": "\"entered into\" NEAR(10) \"merger agreement\" (NOT leg)",
+   "price_evidence_basis": "2/2/6 on evidence \u2014 body price owed",
+   "cells_fired": 75,
+   "counts_total": 0,
+   "query_error": null,
+   "hit_accessions_deduped": 0,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "fx": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cp": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "eq": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cr": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    }
+   }
+  },
+  "ev_fence_credit_facility": {
+   "class": "shared",
+   "leg": "fence",
+   "form": "\"entered into\" NEAR(10) \"credit agreement\" (NOT leg)",
+   "price_evidence_basis": "1/1/0 on evidence \u2014 body price owed",
+   "cells_fired": 75,
+   "counts_total": 0,
+   "query_error": null,
+   "hit_accessions_deduped": 0,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "fx": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cp": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "eq": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cr": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    }
+   }
+  },
+  "ev_fence_slot_negative": {
+   "class": "shared",
+   "leg": "fence",
+   "form": "\"entered into\" AND agreement with NO instrument token in window (NOT leg, slot-negative form)",
+   "price_evidence_basis": "bare-agreement NOT rejected as cut (fires 171 ACTIVE incl. the seed form itself); slot-negative is the entered form",
+   "cells_fired": 75,
+   "counts_total": 0,
+   "query_error": null,
+   "hit_accessions_deduped": 0,
+   "per_class_on_frame": {
+    "ir": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "fx": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cp": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "eq": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    },
+    "cr": {
+     "on_frame": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "off_frame": 0
+    }
+   }
+  }
+ },
+ "fence_force_pooled": {
+  "distinct_accessions": 125,
+  "accessions_on_frame_any_class": 4,
+  "accessions_with_any_usage": 3,
+  "accessions_with_any_ACTIVE_YE": 3
+ },
+ "chains_within_shard_b": "no chain prices: ev_fence_force is the only shard-b leaf with a hit set; every intersection the register composes within shard b alone is empty (slot leaves zero or error-gapped), and the operative chains (anchor ^ slot, anchor ^ NOT fence) require shard-a leaves",
+ "gaps": {
+  "shard_a_leaves": [
+   {
+    "leaf_id": "ev_exact_seed_ir",
+    "class": "ir",
+    "leg": "exact"
+   },
+   {
+    "leaf_id": "ev_exact_seedshape",
+    "class": "shared",
+    "leg": "exact"
+   },
+   {
+    "leaf_id": "ev_anchor_past",
+    "class": "shared",
+    "leg": "anchor"
+   },
+   {
+    "leaf_id": "ev_anchor_present",
+    "class": "shared",
+    "leg": "anchor"
+   },
+   {
+    "leaf_id": "ev_anchor_infinitive_potential",
+    "class": "shared",
+    "leg": "anchor-potential-surface"
+   },
+   {
+    "leaf_id": "ev_pair_interest",
+    "class": "ir",
+    "leg": "pairwise-class"
+   },
+   {
+    "leaf_id": "ev_pair_swap",
+    "class": "shared",
+    "leg": "pairwise-class"
+   },
+   {
+    "leaf_id": "ev_slot_ir",
+    "class": "ir",
+    "leg": "slot"
+   }
+  ],
+  "error_gap_leaves": [
+   {
+    "leaf_id": "ev_slot_fx",
+    "class": "fx",
+    "leg": "slot",
+    "error": "HTTP 500 (leaf-level query_error in counts; recorded totals are not a zero)"
+   },
+   {
+    "leaf_id": "ev_slot_cp_futures",
+    "class": "cp",
+    "leg": "slot",
+    "error": "HTTP 500 (leaf-level query_error in counts; recorded totals are not a zero)"
+   }
+  ]
+ },
+ "verdicts": {
+  "ev_fence_force": "REJECT as a NOT leg on the body basis (on-frame n=4: 3 usage-bearing, 1 all-INACTIVE)",
+  "ev_fence_merger": "REJECT (inert on bodies: zero occurrences over 75 cells; evidence price 2/2/6 not reproduced)",
+  "ev_fence_credit_facility": "REJECT (inert on bodies: zero occurrences over 75 cells; evidence price 1/1/0 not reproduced)",
+  "ev_fence_slot_negative": "HOLD \u2014 priced-by-absence (true zero, cleared at lane 02); the anchor NOT form, its price completes in chain form when shard a lands",
+  "ev_slot_cr": "REJECT (zero body yield over 75 cells, no query error; recall 0/300 vs cr usage; evidence price does not reproduce)",
+  "ev_slot_eq": "REJECT (zero body yield over 75 cells, no query error; recall 0/751 vs eq usage)",
+  "ev_slot_fx": "HOLD-BY-ERROR-GAP (HTTP 500 in counts; not a zero, not priced)",
+  "ev_slot_cp_futures": "HOLD-BY-ERROR-GAP (HTTP 500 in counts; not a zero, not priced)"
+ }
+}
