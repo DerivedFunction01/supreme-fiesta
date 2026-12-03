@@ -1,0 +1,56 @@
+{
+ "accession": "0000088000-96-000007",
+ "cik": 88000,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set. The firm's debt is plain fixed-rate borrowing: 10% First Mortgage Bonds due 2001 (Note 4, $12,000,000), the Aquafilter first mortgage at 9.75% and a 4.9% installment note; MD&A's interest-rate text is prose on higher borrowings and rates raising interest expense, and bond proceeds were invested in short-term Treasury Bills and similar paper. The stem sweep returns zero hits on swap / hedg- / notional / collar. No in-year derivative use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "EX-13 Note 4 (Long-Term Debt); EX-13 MD&A, Liquidity and Capital Resources",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "looked-and-absent over the whole read plus stem sweep: no swap, cap, collar or other rate contract named in the 10-K body, the EX-13 statements, notes or MD&A"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward or cross-currency swap anywhere; currenc- stem zero hits. The foreign surface is operating only: trademarks registered in several countries and the Canadian market opened in 1995 as a sales expansion, with no hedging instrument stated. No CCIRS, so R-B1 is not engaged.",
+   "location": "EX-13 Description of Business (Strategy; Patents and Trademarks)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "looked-and-absent over the whole read plus stem sweep: no FX contract or CCIRS named anywhere in the document set"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS election anywhere; commodit- and futur- stems return only prose senses (future sales/operations). Raw materials are purchased from a number of suppliers in the ordinary course; the firm takes no stance as a party to any commodity instrument (R-B11).",
+   "location": "EX-13 Description of Business (Manufacturing)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "looked-and-absent over the whole read plus stem sweep: no commodity contract, futures stance or NPNS election stated"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere (R-B15 not engaged); credit-default stem zero hits. The credit surface is the trade-receivables doubtful-accounts allowance (Schedule II; Note 5 deferred taxes) and the Army environmental contingency claim against the Company (Note 10) \u2014 the firm's own asserted liability, not a written credit position; the bylaws' power to guarantee obligations of others (EX-3.2) is permissive charter boilerplate with no instrument stated (R-B8).",
+   "location": "EX-13 Note 10 (Contingent Liabilities); 10-K Schedule II; EX-3.2 bylaws",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "looked-and-absent over the whole read plus stem sweep: no CDS, guarantee contract or credit-contingent payout stated"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant, and no freestanding liability-classified own-share instrument; the balance sheet carries no derivative or warrant liability. The issuer complex is recorded under eq.issuer.",
+   "location": "EX-13 Note 6 (Common Stock); EX-13 Consolidated Balance Sheets",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Incentive stock option plans adopted 1981 and 1986 and the 1993 non-qualified plan for outside directors: options outstanding at December 31, 1995 of 414,300 shares under the 1986 plan (avg $3.29) and 290,000 under the 1993 plan (avg $3.19), the 1981 plan expired in 1991 with none outstanding; plus the Employee Stock Ownership Plan (45,400 shares contributed in 1995) and the 1987 Restricted Stock Plan \u2014 issuer-side compensation instruments under R-B2, not eq positions. No warrants or convertibles issued or outstanding."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t18 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t18-redrive-20261203T140418Z), primary verified against the packet face (accession 0000088000-96-000007, sha256 cb74549e); cover/designation check first: Form 10-K cover of Scott's Liquid Gold-Inc. designates 'For the fiscal year ended December 31, 1995' (conformed period of report 19951231) \u2014 designation matches the key year; the 10-K delegates Items 1-8 substance to the 1995 Annual Report (Exhibit 13), which stands inside the packet's document set and was read in full under R-B4; read whole from the staged packet under the pre-2001 form",
+ "supersede": true
+}
