@@ -20,15 +20,16 @@ Bases, named per result and never pooled:
   lane 03's defflags emit (20471f5e; lane 13's form-(2) pricing
   at 87f33424 the standing disposition extended here).
 - **Sentence-concentration leg** (def leaves × the emit's 1,580
-  definitional sentences): NOT priced in this account — the
-  emit carries offsets without text and the fixture stores live
-  on the venue. Instrument staged
-  (pricing/v27delta_defflags_venue.py; fire form: venue job on
-  local-main, caller derivative-user:lane-11, stores + spans as
-  inputs, output v27delta-defflags-data.json). Every def
-  disposition below is the register-evidence price; the
-  sentence leg can raise a candidate, it cannot lower one
-  already rejected on specimen read.
+  definitional sentences): priced 2026-12-03, run
+  derivative-v27delta-defflags-20261203T124800Z on local-main
+  (caller derivative-user:lane-11), bodies materialized from
+  the staged stores through lane 03's own body path; frame
+  exact (150,754 sentences, 1,580 definitional). Data:
+  pricing/v27delta-defflags-data.json. Dispositions as amended
+  by the sentence-leg addendum at the end of §(1): the leg
+  raised one candidate (ir_def_swap_agree), confirmed one
+  rejection (fx_def_curr_is), and re-based two admissions
+  (cr_def_cds_is, eq_def_warr_is).
 
 Probe: pricing/v27delta_probe.py; data:
 pricing/v27delta-probe-data.json.
@@ -87,14 +88,40 @@ phrase-form candidates, register-evidence basis:
   cross-currency compounds; require glossary position) and
   body-priced from zero.
 - **FP-guard specimens (the menu's cp/cr pre-2001 cells of
-  lane 13's form-(2)):** unmoved on the register basis — the
-  guard accessions stand outside the register (lane 13's
-  priced fact), and on register pre-2001 cp/cr heads the def
-  family fires ~nothing (notional_is 1 cp ACTIVE pre-2001;
-  non_deriv 3 INACTIVE pre-2001 across classes). The def
-  leaves neither fire on nor disturb the guard specimens on
-  any basis available locally; the sentence leg (staged)
-  carries the cell-level fire test.
+  lane 13's form-(2)):** unmoved on every basis — the guard
+  accessions stand outside the register (lane 13's priced
+  fact); on register pre-2001 cp/cr heads the def family
+  fires ~nothing (notional_is 1 cp ACTIVE pre-2001;
+  non_deriv 3 INACTIVE pre-2001 across classes); and on the
+  sentence basis **no def leaf fired inside any guard cell**
+  (guard_fires empty for all eight leaves).
+
+**Sentence-leg addendum (2026-12-03, run …T124800Z).**
+Definitional base rate 1,580 / 150,754 ≈ 1.05%. Per leaf
+(definitional hits / non-definitional hits):
+ir_def_swap_agree **40 / 50** — 44% of its fires sit in
+definitional sentences, ~42× the base rate: the family's one
+true definitional-concentration leaf. **Raised**: admitted as
+the ir definitional burden/context form at J-B1 (its
+register-evidence thinness was the adjudicator-paraphrase
+limit, not the filing form's). Every other leaf: **0
+definitional hits** — notional_is 0/43, glossary 0/65, scope
+0/8, non_deriv 0/10, cr_def_cds_is 0/60, fx_def_curr_is
+0/147, eq_def_warr_is 0/3. Consequences: fx_def_curr_is's
+rejection is confirmed on the sentence basis (fires widely,
+never definitionally). cr_def_cds_is is re-based: its CDS
+definition prose sits in non-definitional sentences (position
+prose, unflagged by the detector) — it stands as a cr class
+context form at J-B1, not as a definitional-frame form.
+eq_def_warr_is is downgraded to candidate only (3 body fires
+entire). sh_def_non_deriv's fixture-body mass is thin entire
+(10 fires, none definitional): its admission as burden
+candidate stands on the register-evidence basis alone, and
+the sentence leg does not corroborate a definitional-frame
+reading for it — the R-B7 ground it tracks is a scope
+determination, not glossary prose. notional_is / glossary /
+scope stay candidates: they fire in ordinary prose and do
+not mark the definitional frame on this basis.
 
 ## (2) Boilerplate burden leaves — J-B1 genre branches
 
@@ -184,19 +211,20 @@ enters a cascade composition before its body price.
 ## What survives to finalization
 
 - J-B1 burden/context forms admitted: sh_def_non_deriv_v27
-  (eq/ir candidate), cr_def_cds_is_v27 (cr context),
-  eq_def_warr_is_v27 (eq candidate, sub-forms split at body
-  stage), sh_boil_legal_deriv_v27 (legal genre, window-level).
+  (eq/ir candidate, register basis), cr_def_cds_is_v27
+  (cr class context), ir_def_swap_agree_v27 (ir definitional,
+  raised on the sentence leg), sh_boil_legal_deriv_v27
+  (legal genre, window-level).
 - Declined: fx_def_curr_is_v27 (rejected as cut),
   sh_boil_trans133_v27 (NOT-context stands),
   sh_boil_cap_ftt_v27 (potential-chain form, already homed).
-- Candidates only (sub-floor/thin on evidence):
-  sh_def_notional_is_v27, sh_def_deriv_glossary_v27,
-  sh_def_scope_v27, ir_def_swap_agree_v27.
+- Candidates only (sub-floor/thin, no definitional
+  concentration on the sentence leg): sh_def_notional_is_v27,
+  sh_def_deriv_glossary_v27, sh_def_scope_v27,
+  eq_def_warr_is_v27.
 - Grammar: K-hop admitted as link realization (hop-2,
   terminal anchor required); not a spine form, not a state
   link.
-- Open leg: sentence-level definitional concentration
-  (defflags emit × def leaves, incl. the guard cells) —
-  instrument staged at pricing/v27delta_defflags_venue.py,
-  venue fire owed.
+- Sentence leg landed (run …T124800Z): ir_def_swap_agree
+  raised to admitted (ir definitional form, 40/50); guard
+  cells fired by no leaf, unmoved on all bases.
