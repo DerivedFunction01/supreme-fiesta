@@ -1,0 +1,48 @@
+{
+ "accession": "0001002105-04-000068",
+ "cik": 914138,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Mortgage-pipeline derivatives held at the anchor under the register's bank-pipeline convention: Note 1 states the Company enters into rate lock commitments on mortgage loans intended to be sold and that those commitments 'are considered to be derivatives', protected by best-efforts forward delivery commitments; loans held for sale of $11,192K stand on the December 31, 2003 balance sheet, Note 16 values them off 'commitments on hand from investors' at the reporting date, and 2003 originations of loans held for sale were $214,025K. The swap leg is historical only: two interest rate swaps entered May 2000 ($8,525,000 notional at December 31, 2001, 24-month term) matured in May 2002, with swap income in 2001/2002 and none in 2003, and Note 15's contract-amount table at December 31, 2003 and 2002 carries no swap line \u2014 no swap held at the anchor and no FY2003 swap use, so the ACTIVE rests on the pipeline alone. No designation or dedesignation event is stated for any instrument.",
+   "location": "Note 1, Derivative Financial Instruments; Note 16, Loans Held for Sale; Consolidated Balance Sheets (Loans held for sale); Consolidated Statements of Cash Flows (originations of loans held for sale); swap leg at Note 15 and Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.rate_lock": "rate lock commitments on mortgage loans intended to be sold, classified as derivatives by the filer's own Note 1, hedged with best-efforts forward delivery commitments; loans held for sale $11,192K at December 31, 2003 with investor commitments on hand at the reporting date (Note 16)",
+    "ir.swap.historical": "two interest rate swaps entered May 2000 to convert fixed-rate promotional CDs to variable, $8,525,000 notional at December 31, 2001, weighted-average fixed payment rate 7.00%, matured May 2002; income $251K (2001) and $170K (2002), none in 2003 and none outstanding at the anchor \u2014 a closed prior-period leg recorded for context, grounding no part of the state"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over a whole read: no foreign currency contract, forward, option, or swap is named anywhere; the only currency surface is Item 7A's generic market-risk sentence listing foreign currency exchange rates among the standard risk categories, beside the statement that the Company's primary market risk exposure is interest rate risk. No CCIRS, so no R-B1 question.",
+   "location": "Whole document read; Item 7A (market-risk category list)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over a whole read: the sole 'commodit' occurrence in the filing is Item 7A's generic market-risk category list; no commodity contract, futures position or stance, or NPNS election appears anywhere in the document set.",
+   "location": "Whole document read; Item 7A (market-risk category list)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument (R-B15 not engaged): no credit derivative, credit default swap, or credit-linked contract is named; the credit surface is ordinary-course lending commitments to extend credit ($50,473K) and standby letters of credit ($5,010K) at December 31, 2003 (Note 15 / MD&A off-balance-sheet section) and the FIN 45 guarantee-adoption disclosure, none of which is a credit derivative position.",
+   "location": "Note 15; MD&A, Financial Instruments with Off-Balance-Sheet Risk; whole document read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered or held: no equity swap, forward, purchased option, or held warrant appears. Issuer-side forms stand under eq.issuer: the trust preferred capital notes are the Company's own junior subordinated debentures with issuer call/redemption terms, non-bifurcated terms of own issued debt under the R-B7 carve-out. The Note 8 stock options are employee compensation apparatus. The Note 18 GPIA purchase option was an acquisition option over a target's shares, exercised April 1, 2002 \u2014 closed before FY2003, nothing held at the anchor and no in-year use, so no EXITED leg.",
+   "location": "Note 19 (Trust Preferred Capital Notes); Note 8 (Stock Option Plan); Note 18 (GPIA acquisition)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "trust preferred capital notes issued through ICBI Capital Trust I ($10M, November 2001, LIBOR floating, mandatory redemption December 8, 2031, callable from December 8, 2006) and MFC Capital Trust II ($5M, December 2003, LIBOR floating, mandatory redemption January 23, 2034, callable from January 23, 2009), backed by the Company's junior subordinated debt securities \u2014 issuer call/redemption terms of the Company's own issued debt, not bifurcated and not an eq position"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2003,
+ "reader": "lane14",
+ "source": "expansion tranche t4 (lane 13 commission; lane 02 capture derivative-capture-expansion-t4-20261203T065240Z), primary verified against the packet face (accession 0001002105-04-000068, sha256 864b5e2a); guard partial-part BLOCKED verdict evaluated on the body: it does not hold \u2014 the staged body carries the complete filing unit (Part I Items 1-4, Part II Items 5-9A entire including the Item 7 MD&A and Item 7A, and the audited financial statements with Notes 1-21 filed following Item 15), so the body proves whole and was read whole; cover/designation check first: Form 10-K cover of Middleburg Financial Corporation, 'For the fiscal year ended December 31, 2003' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
