@@ -1,0 +1,50 @@
+{
+ "accession": "0001213900-20-005153",
+ "cik": 822663,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swap entered June 2015 on the euro term-loan debt (EUR 100M at inception), exchanging the variable rate to a fixed rate of approximately 1.2%; not designated for hedge accounting (fair-value changes in earnings; interest expense includes swap gains of $0.2M in 2019 and $0.3M in 2018). Note 4 fair-value table at December 31, 2019 carries the interest rate swap as a liability of $30K (Level 2; $207K at December 31, 2018), and Note 5 states the swap valuation is a liability included in long-term debt \u2014 a position held at the year-end anchor. No termination, settlement or dedesignation stated; the swap was never designated, so no dedesignation event (R-B6).",
+   "location": "Item 7A, Interest Rate Risk Management; Notes 4, 5 and 10 to the consolidated financial statements",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "interest rate swap on the 5-year euro term loan, entered June 2015, variable rate exchanged to fixed ~1.2%, liability $30K at December 31, 2019 per the Note 4 fair-value table; undesignated, changes in fair value through earnings"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency forward exchange contracts outstanding at December 31, 2019 with notional amounts of approximately U.S. $18.5 million, GB GBP 2.7 million and JPY 105.0 million, all maturities less than one year (Item 7A and Note 5). Note 4 fair-value table at December 31, 2019 carries forward exchange contract assets of $16K (hedge-accounted) and $112K (not hedge-accounted). The designated subset are cash flow hedges with a live derivative AOCI component (Note 16: net derivative instruments $52K at December 31, 2019 with current-period OCI recognition and reclassification, not a closed-position residue). No cross-currency interest rate swap is named anywhere \u2014 the only swap is the single-currency euro interest rate swap \u2014 so no ccirs double-grounding arises (R-B1). No dedesignation event stated.",
+   "location": "Item 7A, Foreign Exchange Risk Management; Notes 4, 5 and 16 to the consolidated financial statements",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "foreign currency forward exchange contracts outstanding at December 31, 2019, notionals ~US$18.5M / GBP 2.7M / JPY 105.0M, maturities under one year; designated subset carried as cash flow hedges through AOCI, remainder undesignated at fair value through earnings"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity contract, futures position, commodity swap or option, NPNS election or crypto instrument is stated anywhere in the filing; the registrant is a fragrance manufacturer/distributor and no commodity programme or position appears in the business description, MD&A, Item 7A or Notes 1-17.",
+   "location": "Whole document (read entire plus stem sweep); no carrying location",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit default swap, credit derivative or credit-contingent payout instrument is stated anywhere (credit-default and credit-derivative stems return zero hits). Credit content is counterparty/concentration prose over bank deposits and credit lines and the license agreements minimum royalty guarantees, which are the firm own obligations, not credit-contingent payouts (R-B15).",
+   "location": "Whole document (read entire plus stem sweep); no carrying location",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, own-share forward, purchased option, ASR or held warrant is stated. No issuer warrant or convertible instrument exists: preferred stock is authorized but none issued, the debt is a term loan and a license installment obligation (neither convertible), and the only options are employee/director stock options under the share-based payment plans (Note 12), which are compensation apparatus. Treasury stock is unchanged at 9,864,805 shares at both year-ends with no repurchase or forward purchase contract stated.",
+   "location": "Note 12 (Equity Share-Based Payments); consolidated balance sheet equity section; Item 5",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, conversion features or other issuer instruments stated anywhere in the filing; preferred stock authorized, none issued; employee stock options are compensation apparatus only"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2019,
+ "reader": "lane14",
+ "source": "expansion tranche t12 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t12-20261203T112325Z), primary verified against the packet face (accession 0001213900-20-005153, sha256 7a982c23); cover/designation check first: Form 10-K cover designates Inter Parfums, Inc., For the fiscal year ended December 31, 2019 \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
