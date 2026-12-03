@@ -1,0 +1,48 @@
+{
+ "accession": "0000034782-96-000010",
+ "cik": 34782,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note M (EX-13): Trustcorp Mortgage Company, a wholly-owned consolidated subsidiary, manages the interest rate risk of its mortgage loan commitments by entering into contracts for future deliveries of loans, and commitments to sell loans aggregated $56 million outstanding at December 31, 1995 \u2014 forward delivery contracts held at the anchor ground ACTIVE_YE. Same note: Trustcorp was counterparty to interest rate swap agreements during 1995 (notional $20-50 million, average maturities 8-17 days, exchange of fixed and variable rate interest payments with its warehouse lender), with no interest rate swap agreements outstanding as of December 31, 1995 and 1994 \u2014 in-year swap use with an empty anchor, recorded as the row's tail, not an EXITED leg, because the forward commitments stand at the anchor. Commitments to originate and purchase loans ($187 million) are lending commitments, not positions. No other rate contract anywhere in the document set.",
+   "location": "EX-13 (annual shareholders report), Notes to Consolidated Financial Statements, Note M - Financial Instruments with Off-Balance-Sheet Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.forward_sale_commitments": "Commitments to sell loans of $56 million outstanding at December 31, 1995 (Note M); the filing states the interest rate risk of Trustcorp's mortgage loan commitments is managed by entering into contracts for future deliveries of loans or other financial instruments",
+    "ir.swaps": "Trustcorp Mortgage Company interest rate swaps with its warehouse lender used during 1995 at notional amounts of $20 million to $50 million with average maturities of 8 to 17 days; none outstanding at December 31, 1995 or December 31, 1994 (Note M)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read of the 10-K body and the EX-13 (Items 1-9A entire, Notes A-Q): no foreign exchange contract, forward, option or cross-currency swap anywhere; no CCIRS named, so R-B1 is not engaged. The only foreign surface is debt securities issued by foreign governments held in the investment portfolio (Note D) \u2014 holdings, not FX positions.",
+   "location": "Whole read: 10-K body Items 1-14 and EX-13 MD&A and Notes A-Q (Note D - Investment Securities)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures position or stance as a party (R-B11), and no normal-purchases/normal-sales election (R-B9 not engaged); the commodity and futures stems return zero hits in the sweep over the entire document set.",
+   "location": "Whole read: 10-K body Items 1-14 and EX-13 MD&A and Notes A-Q",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap or credit-contingent payout anywhere (R-B15 not engaged; credit-default stems zero hits). The credit surface is guarantee-form support in the ordinary course: commercial and standby letters of credit totaling $15 million at December 31, 1995 (Note M) \u2014 conditional commitments guaranteeing customer performance, carried in Note B's off-balance-sheet instruments line at $(193) thousand \u2014 and Note O's guarantees and liability for assets held in trust arising in the normal course of business; exposure borne on the firm's own loan book (Notes F and N), not a written credit position.",
+   "location": "EX-13, Note M - Financial Instruments with Off-Balance-Sheet Risk; Note B - Fair Values of Financial Instruments; Note O - Commitments and Contingent Liabilities",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere (warrant stem zero hits over the whole document set; R-D6 not engaged), and no freestanding liability-classified own-share instrument. The own-share complex is issuer-side throughout and carried on the eq.issuer payload: employee incentive stock option plans (1992 Plan and the 1988/1992 agreements; 555,656 options outstanding at December 31, 1995), restricted forfeitable stock awards (105,958 shares issued and unearned), and the employee stock purchase plan. Preferred stock is authorized (10,000,000 shares) but unissued (Note I); the long-term debt (Note G) is plain term loans, FHLB borrowings and subordinated notes with no conversion feature.",
+   "location": "EX-13, Note H - Common Stock; Note I - Preferred Stock; whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Employee incentive stock option plans (1992 Stock Option Plan and non-qualified agreements of 1988 and 1992; 555,656 options outstanding at December 31, 1995, 493,840 exercisable), restricted forfeitable common stock awards (105,958 shares issued and unearned at the anchor), and an employee stock purchase plan (34,346 shares issued); 10,000,000 shares of preferred stock authorized but unissued; no warrants, convertible instruments or rights plan anywhere in the filing"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t16 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t16-20261203T133117Z), primary verified against the packet face (accession 0000034782-96-000010, sha256 d1f59ec3); cover/designation check first: the Form 10-K cover designates 1st Source Corporation 'For the fiscal year ended December 31, 1995' - designation matches the key year; read whole from the staged packet under the pre-2001 form - the 10-K body entire plus the EX-13 annual shareholders report bound in the same submission, which carries Items 5, 6, 7 and 8 by incorporation by reference, plus EX-11, EX-21, EX-23 and EX-27; stem sweep run after the read",
+ "supersede": true
+}
