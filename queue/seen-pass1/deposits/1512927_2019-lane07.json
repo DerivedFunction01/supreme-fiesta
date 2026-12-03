@@ -1,0 +1,45 @@
+[
+  {
+    "accession": "0001104659-20-036932",
+    "cik": "1512927",
+    "fiscal_year": "2019",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "seen-pass1 packet 1512927_2019 (primary.bin: China United Insurance Service, Inc. Form 10-K for the fiscal year ended December 31, 2019, document tm205301-1_10k.htm, accession 0001104659-20-036932, cover verified first), claimed via reg.py claim for lane 07 before the read. Form note: the PACKET.md face carries a completion-read / 'supersede: true' instruction conflicting with the commissioning brief; the brief governs — ordinary first read, no supersede field — and the discrepancy is recorded here. Guard over the staged set was clean (blocks=[] alarms=[]), concordant with the read: the single staged primary is the complete 10-K (Part III Items 10–14 and the signature block are the known-empty class and were not read; Item 15 is an exhibit index).",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole document read plus stem sweep; nearest text Note 8 'Short-Term Loans' (F-21/F-22) and Item 7 MD&A 'Other income (expenses)'",
+        "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar or any rate contract appears anywhere (sweep: 'interest rate swap' 0 hits, 'swap' 0, 'hedg-' 0, 'notional' 0, 'interest rate cap' 0; the single 'floor' hit is the '5th Floor' headquarters address). The filer's only interest-bearing exposure is plain revolving bank debt — $8,100,000 of short-term loans at December 31, 2019 (O-Bank TAIFX3 + 0.5%, FEIB higher of LIBOR/TAIFX3 + 0.85%, CTBC cost of funds + 1%, KGI LIBOR + 0.9%), which are terms of the debt itself, not contracts; total interest expense $208,008 in 2019. No designation or dedesignation language exists in the filing, so no dedesignation event arises."
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole document read plus stem sweep; nearest text Item 1A Risk Factors (currency exchange risk), Note 2 'Foreign Currency Transactions' (F-9), Item 1 'Foreign Currency Insurance Commodities'",
+        "evidence": "Looked-and-absent on a whole read: no foreign currency contract, currency swap, cross-currency swap or FX forward appears anywhere (sweep: 'currency swap' 0, 'cross-currency'/'cross currency' 0, 'swap' 0, 'hedg-' 0; all 20 'forward' hits are forward-looking-statement boilerplate, the CECL 'forward-looking expected loss model' and NOL carryforwards). The 35 'currenc-' hits are translation and exposure only: functional currencies NTD/RMB/HKD with a foreign currency translation gain of $1,010,688 in OCI for 2019, Taiwan/PRC foreign-exchange regulation text, and Item 1A's statement that operations 'expose us to currency exchange and repatriation risks' with no hedge or contract stated. The 'Foreign Currency Insurance Commodities' are life insurance policies denominated in foreign currencies that the Taiwan segment distributes to customers — products sold, not positions of the firm. Item 7A is not provided (smaller reporting company). No CCIRS exists, so no R-B1 double-grounding arises."
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole document read plus stem sweep; nearest text Item 1 'Foreign Currency Insurance Commodities' and Consolidated Statements of Cash Flows (F-5, structured deposits lines)",
+        "evidence": "Looked-and-absent on a whole read: no commodity contract, future, or commodity position of the firm appears anywhere (sweep: 'futures' 0, 'commodit-' 2 hits, both the 'Foreign Currency Insurance Commodities' product category the Taiwan segment distributes; no NPNS or normal-purchase text). The one commodity-adjacent instrument form, bank structured deposits, has zero 2019 activity: the cash flow statement shows purchases of structured deposits of nil in 2019 against $13,696,531 purchased and $14,993,795 matured in 2018, and no structured deposit is held at December 31, 2019 (the balance sheet carries time deposits of $38,731,658 and cash equivalents only). Prior-year (2018) deposit activity is not in-year use for the 2019 anchor, so the row is INACTIVE, not EXITED_YE."
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole document read plus stem sweep; nearest text Note 2 'Concentration of Credit Risk' (F-11/F-12)",
+        "evidence": "Looked-and-absent on a whole read: no credit default swap, credit protection, CDS, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, 'swap' 0, 'deriv-' hits are all 'derived/derive' word senses). The 2 'credit risk' hits are the Note 2 concentration disclosure over cash, time deposits and commission receivables held with banks and insurers (approximately $2,293,000 insured and $50,108,000 uninsured at December 31, 2019) — counterparty exposure of ordinary assets, not a credit derivative position. The firm is an insurance broker/agent that distributes other insurers' products and does not underwrite or sell credit protection."
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Item 5 'Options and Warrants' (p.51); Note 12 'Preferred Stock' (F-24/F-25); Note 2 'Variable Interest Entities — Option Agreement' (F-14/F-15); Item 1 GHFL acquisition (Put Option)",
+        "evidence": "Looked-and-absent for eq contracts on a whole read: no equity swap, equity forward, ASR, purchased option over another firm's shares, or held warrant appears anywhere. Item 5 states expressly: 'As of March 10, 2020, we had no outstanding options or warrants exercisable for shares of our Common Stock'; no awards were granted under the 2017 Long Term Incentive Plan as of December 31, 2019; and Note 2 (EPS) states the Company 'does not have any potentially dilutive instrument' as of December 31, 2019 and 2018. The VIE Option Agreement is named and priced here: CU WFOE holds an exclusive, irrevocable option to acquire all of the Anhou shareholders' equity interests at the lower of RMB1 ($0.16) and the lowest lawful price (Second VIE Agreements, October 24, 2013, 10-year term, renewable at WFOE's election). It does not ground eq: it is the intra-group control instrument of the VIE consolidation structure over a consolidated affiliated entity's equity, struck at a nominal fixed RMB1, never carried or accounted for as a derivative, and takes no equity-market exposure — the firm already consolidates Anhou as primary beneficiary. It is recorded as a named tail form for lane 13 rather than silently absorbed. Issuer-side content is recorded in the eq.issuer payload: the Series A Convertible Preferred conversion feature, the GHFL put option issued and exercised in 2015, and convertible bonds repaid in 2018.",
+        "features": {
+          "eq.issuer": "Series A Convertible Preferred Stock: 1,000,000 shares issued and outstanding at December 31, 2019 and 2018, each convertible 1-for-1 into common stock at the holder's option, participating with common on dividends/liquidation, equity-classified (Note 12; Note 2 EPS: no potentially dilutive instrument) — embedded conversion feature in an own-issued instrument, not bifurcated, not an eq position. Also: put options issued to Mr. Chwan Hau Li over 352,166 shares of the Company's common stock under the February 13, 2015 GHFL Acquisition Agreement, exercised March 31, 2015 (issuer instrument, closed long before the anchor); convertible bonds of $200,000 repaid in 2018 per the cash flow statement, none outstanding in 2019."
+        }
+      }
+    }
+  }
+]
