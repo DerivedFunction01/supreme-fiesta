@@ -1,0 +1,45 @@
+[
+  {
+    "accession": "0001130319-09-000109",
+    "cik": "1137048",
+    "fiscal_year": "2008",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "seen-pass1 packet 1137048_2008 (primary.bin: o53536e10vk.htm, Odyssey Re Holdings Corp. Form 10-K for the fiscal year ended December 31, 2008, accession 0001130319-09-000109, document cover verified first), claimed via reg.py claim for lane 07 (re-cure claim loop) before the read. Form note: the PACKET.md face carries a completion-read / 'supersede: true' instruction conflicting with the commissioning form; the commissioning form governs \u2014 ordinary first read, no supersede field \u2014 and the discrepancy is recorded here. Guard over the staged set was clean (blocks=[] alarms=[]). Scope note: the HWIC Asia Fund financial statements appended at the end of the document set are an investee fund's own statements (period ended August 16, 2006); they were read for scope and ground no state for this registrant under the registrant-scope rule. Embedded-derivative note: the hybrid fixed income securities' embedded derivatives have not been bifurcated since the January 1, 2007 SFAS 155 fair-value election (the whole hybrids are carried as trading securities), so no separate embedded position is classed (R-B7 non-bifurcated form).",
+    "classes": {
+      "ir": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Two interest-rate positions held at the December 31, 2008 anchor. (1) Interest rate swaps entered December 2008: 'In December 2008, we entered into five-year interest rate swap contracts, with an aggregate notional value of $140.0 million, pursuant to which we receive a floating interest rate of three-month LIBOR and pay a fixed interest rate of 2.49%' (debt note; repeated in Schedule II parent-only information); MD&A: 'As of December 31, 2008, we were party to floating to fixed interest rate swap contracts with a notional amount of $140.0 million' with fair value in other liabilities of $32.6 thousand; the derivative positions table carries interest rate swaps at notional $140,000 thousand, fair value $(33) thousand at December 31, 2008. (2) Eurodollar futures entered in Q3 2008 'to manage its interest rate risk': positions table futures contracts notional $791,000 thousand, fair value $(68) thousand at December 31, 2008 (MD&A notional $791.0 million, long position). The filing states its derivative instruments do not qualify for hedge accounting, so no designation and no dedesignation event arises on this row; the 2006 interest rate options (disposal loss $10,200 thousand in the gains table) are a prior-year form only.",
+        "location": "Note 'Derivative Investments and Short Sales' positions table (interest rate swaps; futures contracts rows); MD&A market-risk / liquidity sections (December 2008 swap entry; Eurodollar futures passage); long-term debt note (swap entry passage)"
+      },
+      "fx": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Forward currency contracts outstanding at the anchor: positions table \u2014 forward currency contracts notional $533,890 thousand, fair value asset $28,225 thousand at December 31, 2008 (2007: $149,211 thousand / $(2,763) thousand). MD&A: 'We manage this risk on a macro basis by entering into forward currency contracts. As of December 31, 2008 and 2007, we were party to forward currency contracts with notional amounts of $533.9 million and $149.2 million, respectively,' fair value $28.2 million in other invested assets at December 31, 2008; 2008 net realized gains on the contracts $66.7 million. No cross-currency swap is named anywhere in the filing (the swaps named are credit default, total return and interest rate swaps only), so no R-B1 double-grounding arises on this row. Contracts are not designated as hedges (the filing's derivatives do not qualify for hedge accounting); no dedesignation event.",
+        "location": "Note 'Derivative Investments and Short Sales' positions table (forward currency contracts row) and following forward-currency passage; MD&A foreign currency exchange rate risk section"
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no commodity contract, commodity swap/future/option, or commodity position is stated anywhere in the registrant's filing (stem sweep: 'commodit' 0 hits in the entire document). The only futures in the registrant's own disclosure are the Eurodollar (interest-rate) futures classed on the ir row; the futures contracts in the appended HWIC Asia Fund statements are that investee fund's own positions (period ended August 16, 2006) and ground nothing for this registrant under the registrant-scope rule. No NPNS or normal-purchase text appears.",
+        "location": "Whole document read plus stem sweep (commodit 0 hits); derivative positions table in the 'Derivative Investments and Short Sales' note carries no commodity row"
+      },
+      "cr": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Purchased credit default swap protection held at the anchor: positions table \u2014 credit default swaps notional $1,782,868 thousand, cost $30,776 thousand, fair value asset $82,843 thousand at December 31, 2008 (2007: $4,978,553 thousand / $307,573 thousand), average term to expiration 2.5 years. MD&A: the Company purchased CDS 'referenced to various issuers in the banking, mortgage and insurance sectors... that provide a hedge against adverse movements in the fair value of investments and other corporate assets resulting from systemic financial and credit risk'; as buyer it pays fixed premiums 'in exchange for the credit default protection on a specified asset' \u2014 the payout is credit-contingent, classing cr by underlying risk under R-B15. In-year reduction is not an exit: during 2008 the Company sold CDS of $3.1 billion notional (original cost $64.8 million) for $576.8 million of proceeds, and the remaining portfolio (cost $30.8 million, fair value $82.8 million, notional $1.8 billion) stands held at December 31, 2008; counterparties posted $65.7 million of government-securities collateral under the swap agreements at the anchor. Not designated as a hedge (no hedge accounting qualification); no dedesignation event.",
+        "location": "Note 'Derivative Investments and Short Sales' positions table (credit default swaps row) and following CDS passage; MD&A investments section (CDS purchase/sale account)"
+      },
+      "eq": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Held equity contracts at the anchor. (1) Warrants held as investments: positions table \u2014 warrants notional $163,116 thousand, cost $5,577 thousand, fair value $1 thousand at December 31, 2008; the note states 'The Company has investments in warrants, which are contracts that grant the holder the right to purchase... an underlying financial instrument at a given price and time' \u2014 warrants the firm HOLDS on other issuers' instruments, held at year-end, ground eq present use under R-D6 (amount size never decides, R-D7). (2) Purchased call options: positions table call options notional $75,324 thousand, cost $22 thousand at December 31, 2008 \u2014 the index call options on SPDRs / iShares S&P/TSX 60 held in connection with the total return swap transactions, of which 'the majority... expired in 2008 and the last of which was closed out as of January 14, 2009', i.e. open at the anchor. In-year exit recorded but not the class state: the equity index and common stock total return swaps (notional $691,013 thousand at December 31, 2007) were closed out entire in Q4 2008 ('we closed out our entire total return swap portfolio during the fourth quarter of 2008'), which is in-year eq use inside a class that stands ACTIVE at the anchor on the held warrants and calls. Employee stock option plans are compensation and are not counted. No hedge designation applies to these positions; no dedesignation event.",
+        "features": {
+          "eq.issuer": "Convertible senior debentures due 2022 issued June 2002 ($110.0M aggregate principal, issuer-side conversion feature): conversions through March 31, 2007 issued 1.9M shares ($40.1M), and the remaining $22.5M principal was called for redemption in March 2007 \u2014 an issued convertible, recorded issuer-side only, nothing outstanding at the 2008 anchor."
+        },
+        "location": "Note 'Derivative Investments and Short Sales' positions table (warrants; call options; total return swaps rows) and following warrants / total return swap passages; MD&A investments section (TRS close-out account); long-term debt note (convertible debentures passage)"
+      }
+    }
+  }
+]
