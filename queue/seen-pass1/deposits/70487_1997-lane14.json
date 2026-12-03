@@ -4,41 +4,41 @@
  "classes": {
   "ir": {
    "dedesignated": false,
-   "evidence": "Whole read: no interest rate contract of any kind. The Company carried no debt at December 31, 1997 (Item 6 balance sheet data: Total debt nil for 1997 and 1996; EX-27 BONDS 0 and INTEREST-EXPENSE 0) and Item 7A (Quantitative and Qualitative Disclosure About Market Risk) states 'Not applicable.' The only rate text in the document set is the 6.00% risk-free interest rate assumption in the SFAS 123 Black-Scholes disclosure for employee stock options (Note 5) - a valuation input, not a position. No swap, cap, floor, collar or forward rate agreement is named anywhere; no in-year use, so INACTIVE not EXITED_YE (R-B5).",
-   "location": "Item 6 Selected Financial Data (balance sheet data); Item 7A; Note 5; EX-27; whole-document stem sweep",
+   "evidence": "No interest rate contract of any kind anywhere in the document set: the Company carries no debt at all at the anchor (balance sheet total debt nil at December 31, 1997 and 1996; cash paid for interest $0 in 1997 and 1996), its only financial assets are U.S. government agency available-for-sale securities, and Item 7A (market risk) states 'Not applicable.' No swap/cap/collar/notional stem fires anywhere in the body. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A; Balance Sheets Dec 31, 1997/1996; Statements of Cash Flows supplementary information",
    "state": "INACTIVE"
   },
   "fx": {
    "dedesignated": false,
-   "evidence": "Whole read: no foreign currency contract, forward, option or cross-currency swap named anywhere in the document set (R-B1 not engaged). The registrant is a domestic healthcare survey and market-research firm headquartered in Lincoln, Nebraska serving U.S. healthcare clients; no foreign operations, foreign subsidiaries or currency-denominated instruments appear in the business description, statements or notes. Investments are U.S. government agency debt securities only (Note 2).",
-   "location": "Item 1 Business; Note 2 Investments in Marketable Debt Securities; whole-document stem sweep",
+   "evidence": "No foreign currency contract, forward, or cross-currency swap anywhere; no currency stem fires in the body. The Company is a domestic healthcare survey-services firm (Lincoln, Nebraska; U.S. clients incl. a DoD subcontract performed in the U.S. and Europe as survey services, not an FX position); no FX exposure or hedging instrument is stated. No CCIRS, so R-B1 is not engaged.",
+   "location": "Item 1 Business; whole read and stem sweep (currency/cross-currency zero hits)",
    "state": "INACTIVE"
   },
   "cp": {
    "dedesignated": false,
-   "evidence": "Whole read: no commodity contract, future, forward or option of any kind; the Company sells survey-based performance measurement and market research services and holds no physical commodity position. No futures stance as a party (R-B11) and no NPNS election or physical-delivery contract is stated anywhere (R-B9 not engaged).",
-   "location": "Item 1 Business; whole-document stem sweep",
+   "evidence": "No commodity contract, futures position, or NPNS-elected physical contract anywhere; no commodity/futures stem fires in the body. The Company sells survey and market-research services and holds no commodity exposure; no filer stance as a party to any futures instrument (R-B11 looked-and-absent).",
+   "location": "Item 1 Business; whole read and stem sweep (commodity/futures zero hits)",
    "state": "INACTIVE"
   },
   "cr": {
    "dedesignated": false,
-   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument (R-B15 not engaged). The only guarantee in the document set is the Guarantee of Office Lease bound into EX-10.7, under which individuals guarantee the Company's own office-lease performance to its landlord - support of the registrant's own obligation, not a credit position written or held by the registrant. The remaining credit surface is trade receivables from hospitals and insurers on unsecured credit terms (Note 1) - exposure borne, not a position.",
-   "location": "EX-10.7 (Guarantee of Office Lease); Note 1; whole-document stem sweep",
+   "evidence": "No credit derivative or credit-contingent payout anywhere (R-B15 not engaged); no credit-default stem fires in the body. The only credit surface is the allowance for doubtful accounts on trade receivables from services rendered on unsecured credit terms \u2014 exposure borne on the firm's own receivables, not a written credit position.",
+   "location": "Note 1 (unsecured credit basis; concentration via one client); Balance Sheets (allowance for doubtful accounts $62,808); Schedule II",
    "state": "INACTIVE"
   },
   "eq": {
    "dedesignated": false,
-   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the whole read, and no freestanding liability-classified own-share instrument. The own-share instruments are issuer-side only and recorded under eq.issuer per R-B2: options granted under the 1997 Equity Incentive Plan concurrent with the October 1997 IPO (168,843 granted at $15.00; 167,130 outstanding at December 31, 1997, none exercisable), and the Director Stock Plan (30,000 shares reserved; no options granted under it at the anchor). Both plans are equity-carried compensation apparatus under APB 25 intrinsic value (Note 5).",
-   "location": "Note 5 Stock Option Plans; Item 5(b) (Offering); EX-10.2 Director Stock Plan",
+   "evidence": "No equity swap, forward, purchased option, or held warrant, and no freestanding liability-classified own-share instrument: the balance sheet carries no derivative or warrant liability, and the only equity-linked instruments are the firm's own issued stock options under its compensation plans, recorded under the eq.issuer payload (R-B2). The October 1997 IPO issuance of 1,250,000 shares is a primary issuance, not an entered own-share forward (R-B10 not engaged).",
+   "location": "Note 5 Stock Option Plans; Note 4 Common Stock; Balance Sheets shareholders' equity",
    "state": "INACTIVE",
    "features": {
-    "eq.issuer": "1997 Equity Incentive Plan options (167,130 outstanding at Dec 31, 1997 at $15.00, granted concurrent with the IPO, none exercisable) and Director Stock Plan (30,000 shares reserved, no grants at the anchor) - issued own-share options, equity-classified compensation apparatus, recorded issuer-side; no warrants or convertibles issued"
+    "eq.issuer": "1997 Equity Incentive Plan: options to purchase 168,843 shares granted concurrent with the October 1997 IPO at the $15 IPO price, 167,130 outstanding at December 31, 1997 (none exercisable), intrinsic-value accounting with SFAS 123 fair-value pro forma disclosure only \u2014 issuer compensation options, not an eq position. Director Stock Plan (EX-10.2): formula nonqualified options of 1,000 shares per outside director at each annual meeting; no options granted under it at the anchor, 30,000 shares reserved. Preferred stock: 2,000,000 shares authorized, none issued. No warrants or convertible instruments issued anywhere in the document set."
    }
   }
  },
  "coverage": "whole",
  "fiscal_year": 1997,
  "reader": "lane14",
- "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000897069-98-000161, sha256 59b84a68); cover/designation check first: Form 10-K405 cover of National Research Corporation states 'For the fiscal year ended December 31, 1997' and the SEC header carries conformed period of report 19971231 - designation matches the key year; read whole from the staged packet under the pre-2001 form",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000897069-98-000161, sha256 59b84a68); cover/designation check first: Form 10-K405 cover designates National Research Corporation 'For the fiscal year ended December 31, 1997' (conformed period of report 19971231) \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form (10-K body entire, Part III proxy-incorporated items and signature block excluded per protocol; bound exhibits EX-10.2 Director Stock Plan, EX-10.6 DoD subcontract addendum, EX-10.7 office lease and EX-27 read as part of the document set) plus the over-broad stem sweep with every hit context eyeballed",
  "supersede": true
 }
