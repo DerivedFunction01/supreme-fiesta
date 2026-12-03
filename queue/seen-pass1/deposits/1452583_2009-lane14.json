@@ -1,0 +1,44 @@
+{
+ "accession": "0001144204-10-020643",
+ "cik": 1452583,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read of the 10-K body and Notes 1-14: no interest rate swap, cap, collar or other rate contract is named anywhere (stem sweep: 'swap' 0 hits, 'notional' 0 hits, 'collar' 0 hits). The only rate-bearing items are plain borrowings -- a $20,000 stockholder loan at 6% annual interest (Note 8) and non-interest-bearing officer loans payable on demand -- and the prime-plus rate terms with a 7%/9% floor and 10%/12% cap, which belong to the post-year-end February 15, 2010 non-binding iStreet Global financing term sheet in Note 14 (subsequent events): terms of a prospective borrowing, not a freestanding cap/floor position, and after the anchor in any case. No in-year rate-derivative use is attested, so INACTIVE rather than EXITED_YE (R-B5).",
+   "location": "Notes 8 and 14; whole-document stem sweep",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option or cross-currency swap appears anywhere in the document set (stems 'foreign currency' and 'cross-currency'/'cross currency' 0 hits). The registrant is a domestic wind-park developer (North Dakota, South Dakota, Montana) reporting in USD with no foreign operations or currency exposure stated. No CCIRS is named or described, so R-B1 double-grounding is not engaged.",
+   "location": "Item 1 Business; whole-document stem sweep",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "The only commodity-class surface is forward-looking hedging intent for future electricity and Renewable Energy Certificate sales: Item 1A ('Our hedging strategy may not adequately manage our commodity price risk...') and the MD&A 'Hedging' section state the Company 'may enter into a financial hedge' with institutional investors, describe the terms of 'anticipated financial hedges', and state it 'may seek to sell forward a portion of our RECs' -- programme/intent language with no position in-year or at the anchor (R-B5, R-B8). The Company had 0 MW in operation and $0 revenue for FY2009, and the audited balance sheet (F-3) and notes carry no derivative asset, liability or hedge position; no NPNS election is stated anywhere (stem 0 hits) and no futures position is held (the NYMEX electricity futures sentence is generic third-party market description in Item 1). INACTIVE, not EXITED_YE: no in-year use is attested.",
+   "location": "Item 1A Risk Factors; Item 7 MD&A - Hedging; Consolidated Balance Sheets F-3",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument appears anywhere in the document set (stem 'credit default' 0 hits). The entire credit surface is production/investment tax credits, prospective credit facilities and letters of credit, and the Note 3 concentration-of-credit-risk note over bank deposits -- none of it a credit derivative or credit-contingent payout, so R-B15 is not engaged.",
+   "location": "Note 3 - Concentration of Credit Risk; whole-document stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant is attested anywhere in the document set. The equity surface is the registrant's own issued warrant complex (Note 6): 7,235,752 warrants outstanding at December 31, 2009, all equity-classified -- carried in additional paid-in capital and expensed as stock-based compensation under ASC 718 (Black-Scholes); the balance sheet carries no warrant or derivative liability, and Note 3 states the Company had no Level 2 or Level 3 assets or liabilities at December 31, 2009 or 2008 and did not elect the fair value option. Under R-B2 v2/v3, equity-classified issued warrants stay under eq.issuer; no liability-classified freestanding own-share instrument exists to ground the row. The in-year exercise of 5,000,000 warrants (Note 6) is an issuer-side event, not an eq position exit.",
+   "location": "Note 6 - Stockholders' Equity (Deficit); Note 3 - Fair Value of Financial Instruments",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issued warrant complex outstanding at the anchor (Note 6 reconciliation, balance at December 31, 2009: 7,235,752 warrants, weighted-average exercise price $1.17): 2,000,000 at $0.001 granted to the CFO (fully vested September 15, 2009), 1,000,000 at $0.10 issued in the merger to an original Crownbutte ND member, 1,100,000 at $0.50 and 3,118,000 at $2.50 from the 2008 private placements, and 17,752 legacy ProMana warrants; 5,000,000 warrants (the former VP of Project Development's $0.01 grants) were exercised during FY2009. All are equity-classified in APIC under ASC 718; none is liability-classified or carried as a derivative."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001144204-10-020643, sha256 be365f35); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE -- the staged body carries the complete filing unit (Parts I-IV in sequence per its table of contents, Item 7 MD&A, and Item 8's audited consolidated financial statements at F-1 to F-21 with Notes 1-14), so the read proceeded on coverage whole; cover/designation check first: Form 10-K cover designates Crownbutte Wind Power, Inc., 'For the fiscal year ended: December 31, 2009', Commission file number 333-156467 -- designation matches the key year; read from the staged packet",
+ "supersede": true
+}
