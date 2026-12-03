@@ -1,0 +1,51 @@
+{
+ "accession": "0001193125-15-094071",
+ "cik": 828944,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Mortgage pipeline: Note 17 states 'Rate-locked loan commitments we intend to sell in the secondary market are accounted for as derivatives' \u2014 the filer's own derivative statement for its rate locks (the register's bank-pipeline convention, positive leg: 914138 / 862831 / 1070154 / 1464423_2011), with the pipeline live at the anchor: residential mortgage loan commitments $22.6M and commitments to sell residential mortgages $34.6M at December 31, 2014, loans held-for-sale carried at fair value $28.5M; corroborated by Note 2's Array acquisition accounting carrying 'derivative assets and liabilities relating to the loan commitment pipeline'. No own-book swap/cap/floor position and no designation language anywhere; Item 7A manages rate risk by gap/simulation and balance-sheet structure alone.",
+   "location": "Note 17 (Commitments and Contingencies \u2014 Secondary Market Loan Sales); Consolidated Statements of Condition (loans held-for-sale at fair value); Note 2 (Business Combinations)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.forward": "forward sale commitments over the held-for-sale mortgage pipeline: commitments to sell residential mortgages $34.6M at December 31, 2014 ($24.2M at December 31, 2013), against loans held-for-sale at fair value $28.5M",
+    "ir.note": "the pipeline derivatives are carried under the filer's contingency presentation, not as a fair-value derivative line: Note 18's recurring fair-value tables carry no derivative asset or liability at either year-end and Note 1 carries no ASC 815 policy paragraph \u2014 the ACTIVE rests on the filer's own anchor-dated statement that its rate-locked commitments are derivatives, corroborated by the live held-for-sale pipeline (the 1070154 carrying-assertion form)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no FX contract, forward, option or foreign-currency exposure programme anywhere in the filing; no cross-currency swap, so R-B1 is not engaged. The bank's market-risk surface (Item 7A) is interest-rate only.",
+   "location": "whole filing (Items 1-9B, Notes 1-24)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11) \u2014 the only 'commodity futures' text is the Volcker Rule regulatory summary in Item 1 \u2014 and no NPNS election (R-B9 not engaged).",
+   "location": "whole filing (Items 1-9B, Notes 1-24)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Swap guarantees: Note 17 states the firm entered agreements with four unrelated financial institutions that entered interest rate swap transactions with customers referred by the firm, the institutions having recourse to the firm for any exposure 'in the event the customer defaults on the swap agreement and the agreement is in a paying position to the third-party financial institution', and states 'These swap guarantees are accounted for as credit derivatives' \u2014 a credit-contingent payout (customer default is the trigger), classed cr by its underlying risk under R-B15, the filer's own 'credit derivatives' naming corroborating. Live book at the anchor: 101 guaranteed customer swaps outstanding at December 31, 2014, initial notional approximately $417.9M, aggregate fair value of the swaps a liability of $16.5M with 99 swaps in paying positions to a third party; no reserves held for the guarantees. The swaps themselves are the customers' contracts with the third-party institutions, not the firm's ir positions.",
+   "location": "Note 17 (Commitments and Contingencies \u2014 Swap Guarantees)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cr.evidence": "sold credit protection in guarantee form over referred customers' interest rate swaps: payout contingent on customer default with the swap in a paying position to the third-party institution; 101 swaps, ~$417.9M initial notional, $16.5M aggregate fair-value liability at December 31, 2014"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the whole read; repurchases were executed open-market/programme purchases, not own-share forwards (R-B10). Issuer specimens under eq.issuer: two 2009 equity-raise warrants, both equity-classified (proceeds allocated between the shares and the warrants within equity; no warrant liability carried at any year-end) \u2014 the Peninsula warrant repurchased in-year, the U.S. Treasury warrant repurchased in 2012 \u2014 so neither grounds the row under R-B2 v2 and neither is an EXITED form.",
+   "location": "Note 12 (Stock and Common Stock Warrants); Item 5 (Warrants and Share Repurchases); whole filing",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "two issued warrants from 2009 equity raises, both equity-classified and carried in stockholders' equity: (1) Peninsula Investment Partners warrant to purchase 129,310 shares at $29.00 (10-year, immediately exercisable; $1.5M of the $25.0M proceeds allocated to the warrants) \u2014 outstanding into FY2014 and repurchased by the Company during 2014 for $6.3M (81,233 common share equivalents), the in-year repurchase carried on this payload's face, not as an EXITED state; (2) U.S. Treasury (CPP) warrant to purchase 175,105 shares at $45.08 issued with the 52,625 shares of fixed-rate cumulative perpetual preferred ($52.6M) \u2014 repurchased September 12, 2012 for $1.8M, the preferred redeemed in 2013; none outstanding at the anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t9 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t9-20261203T101135Z), primary verified against the packet face (accession 0001193125-15-094071, sha256 53412892); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 the staged body is the complete filing unit (Items 1-9B entire, Item 7 MD&A in full, Item 7A, Item 8 with the audited consolidated financial statements and Notes 1-24; only Part III Items 10-14 incorporated by reference to the proxy statement, the known-empty exclusion); cover/designation check first: Form 10-K cover designates WSFS Financial Corporation, 'For the fiscal year ended December 31, 2014' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
