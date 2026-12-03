@@ -1,0 +1,54 @@
+{
+ "accession": "0000950117-98-000419",
+ "cik": 773840,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swap agreements outstanding at December 31, 1997 (Note 17, Financial Instruments): swaps effectively changed $300 million of fixed-rate debt at an average rate of 9.53% to U.S. commercial paper based floating rate debt at an effective average rate of 8.04% (counterparty may terminate if short-term rates drop below a predetermined level; no termination stated), and other swaps changed $58 million of LIBOR-based floating rate debt at 4.80% to fixed rate debt at 6.81%; swaps mature through the year 2000, after the anchor, with no termination, settlement or expiry stated. The year-end table of outstanding derivative instruments carries interest rate swap agreements held at notional principal $358 million, fair value $3 million at December 31, 1997. Item 7A of the primary carries the same position in its December 31, 1997 sensitivity table (interest rate swaps notional 358, fair value 3). No cross-currency swap is named anywhere in the document set, so no R-B1 double-grounding arises.",
+   "location": "Note 17 Financial Instruments (EX-13, Annual Report to Shareowners p.34); Item 7A Quantitative and Qualitative Disclosure About Market Risk (primary, Form 10-K p.18)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap.fixed_to_floating": "$300 million of fixed-rate debt at an average 9.53% effectively changed to U.S. commercial paper based floating rate debt at an effective average rate of 8.04% at December 31, 1997; counterparty termination right if short-term rates drop below a predetermined level",
+    "ir.swap.floating_to_fixed": "$58 million of LIBOR-based floating rate debt at an average 4.80% effectively changed to fixed rate debt at an effective average rate of 6.81% at December 31, 1997; swaps mature through the year 2000"
+   },
+   "evidence_document": "ex13"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency forward and option agreements held or written at December 31, 1997, maturing through 1999 (Note 17, Financial Instruments): the year-end table of outstanding derivative instruments carries foreign currency forward agreements held at notional $708 million (fair value $1 million), forward agreements written at notional $649 million (fair value $23 million) and foreign currency options held at notional $150 million (fair value $4 million), options written nil at the anchor. The Company hedges transaction exposures (intercompany loans, receivables, payables, firm commitments) and the translated U.S. dollar value of net income of foreign subsidiaries with forward and option agreements; options are written only in combination with purchased options as an integral transaction. Item 7A of the primary carries the same anchor-dated positions (forwards written 649, forwards held 708, options held 150). No cross-currency interest rate swap is named, so no fx.ccirs payload arises.",
+   "location": "Note 17 Financial Instruments (EX-13, Annual Report to Shareowners pp.34-35); Item 7A (primary, Form 10-K p.18)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "foreign currency forward agreements held $708 million notional and written $649 million notional at December 31, 1997, maturing through 1999, hedging transaction exposures and net income of foreign subsidiaries",
+    "fx.option": "foreign currency options held $150 million notional at December 31, 1997 (fair value $4 million); options written only in combination with purchased options as an integral transaction, nil outstanding at the anchor"
+   },
+   "evidence_document": "ex13"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read of the document set (primary plus the EX-13 annual report pages filed inside it) with the over-broad stem sweep: no commodity derivative, commodity forward, futures position or physical-delivery contract is stated anywhere. The Company's commodity surface is physical raw-material purchasing only (Item 1 Business, Raw Materials: cumene, natural gas, sulfur, ethylene and other feedstocks purchased under multi-year contracts in the ordinary course); no NPNS election is stated and no contract is carried as a derivative. 'HF/derivatives' in the Item 1 product table is a product-class name (hydrofluoric acid derivatives, a chemical product line), not a financial instrument. INACTIVE on the whole read.",
+   "location": "Whole document set read entire (Item 1 Business / Raw Materials; Notes 1-27); stem sweep over the full text",
+   "state": "INACTIVE",
+   "evidence_document": "ex13"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read with stem sweep: no credit default swap, credit derivative, credit-linked instrument or credit-contingent payout is stated anywhere in the document set. The credit surface is counterparty non-performance risk management over the Company's own forward/option/swap counterparties (Note 17: minimum credit standards, diversification, monitoring) and Note 21's generic statement that the Company 'has issued or is a party to various direct and indirect guarantees, bank letters of credit and customer guarantees' with no material adverse effect expected - ordinary guarantee/letter-of-credit context with no payout contingent on a third party's credit event in derivative form, so R-B15 is not engaged. 'Default' hits are government-contract termination-for-default and Credit Agreement events-of-default boilerplate only. INACTIVE on the whole read.",
+   "location": "Whole document set read entire (Note 17 counterparty credit risk passage; Note 21 Commitments and Contingencies); stem sweep over the full text",
+   "state": "INACTIVE",
+   "evidence_document": "ex13"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read with stem sweep: no equity swap, equity forward, purchased equity option, held warrant or own-share forward contract is stated anywhere in the document set. The equity surface is issuer and compensation apparatus only: employee stock option plans and SARs (Note 19 - 49,682,155 options outstanding at December 31, 1997 under the 1993 and 1985 Stock Plans, plus the Directors' Plan) are compensation, not contracts the firm entered for equity exposure; open-market repurchases of 21.0 million shares in 1997 are executed purchases under a repurchase authorization, not forwards; Note 18 states common shareowners have no preemptive or conversion rights, and no warrant or convertible instrument issued by the Company is disclosed in the set, so no eq.issuer specimen stands to record. INACTIVE on the whole read.",
+   "location": "Whole document set read entire (Note 18 Capital Stock; Note 19 Stock Options and Awards); stem sweep over the full text",
+   "state": "INACTIVE",
+   "evidence_document": "ex13"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1997,
+ "reader": "lane14",
+ "source": "expansion tranche t2 (lane 13 commission; lane 02 capture derivative-capture-expansion-t2-20261203T061054Z), primary verified against the packet face (accession 0000950117-98-000419, sha256 9820a135); cover/designation check first: Form 10-K 'For the fiscal year ended December 31, 1997', AlliedSignal Inc. (conformed period of report 19971231) - designation matches the key year; the packet primary carries the full document set including Exhibit 13 (1997 Annual Report to Shareowners pp.18-40) filed inside it, and the financial-statement substance delegated to it by the 10-K body was read there in place; read whole from the staged packet (Part III Items 10-14 and signature block excluded per protocol) plus over-broad stem sweep",
+ "supersede": true
+}
