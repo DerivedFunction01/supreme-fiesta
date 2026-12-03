@@ -267,6 +267,52 @@ Adoption reads the strata, not the pooled price: a stratum
 that prices as boilerplate is excluded from the SynergyRule's
 firing condition rather than diluting it.
 
+## The standing corrective for clique residue — guard legs (owner, 2026-12-02)
+
+Where the clique's false positives or false negatives do not
+separate cleanly on the strata, the corrective instrument is
+**another NEAR statement, not a threshold move** — a guard
+leg priced as part of the combination. This is the
+anti-bleed pattern in NEAR form, and it is the family's
+standing corrective: residue is never answered by moving a
+stratum cut or a sub-clique size.
+
+Two forms, both priced on the unseparated specimens the
+scoring returns:
+
+1. **Positive guard.** The incorrectly-pairing clique must
+   ALSO stand near a discriminating context term — the
+   pairing is wrong when the pair fires without its context.
+   Leaf form: the clique's conjunction plus
+   `<context term> NEAR(k)` over the filing, k at the
+   construction's own widths (5–6) unless the specimen's
+   geometry prices wider. Context terms are named per class
+   from the residue specimens: position context (outstanding,
+   aggregate, carrying amount) on the earning side;
+   valuation-model or definitional context on the
+   false-friend side.
+2. **Negative pairing.** The pair is discounted when it pairs
+   with a named false-friend term instead — the incorrect
+   pairing made explicit as its own NEAR leaf, subtracted in
+   the conjunction. Leaf form: `<pair operand> NEAR(k)
+   <false-friend term>`, the false-friend named per class
+   from the FP specimens (the term the incorrect pairing
+   actually stands near), and the conjunction reads
+   clique ∧ ¬(negative-pairing leaf).
+
+**Pricing protocol.** Guards are stated per class, from the
+FP/FN specimens the scoring returns — never in advance of
+the residue they address. Each guard's statement names: the
+unseparated residue it addresses (the specimens, by class
+and stratum), the leg's own leaf form (bounded, per the
+checklist's item 6 — both operands named in the leaf), and
+its price as an amendment to the clique's conjunction.
+**Adoption bar:** a guard is adopted only where it separates
+what the strata could not — it prices on the residue subset,
+and it must separate there without cutting the strata that
+already separated. A guard that merely re-prices the pooled
+set is a threshold move in costume and is not adopted.
+
 ## Body-side sizing — landed (2026-12-02)
 
 The sizing pass over the held stores (`pricing/menu_sizing_
