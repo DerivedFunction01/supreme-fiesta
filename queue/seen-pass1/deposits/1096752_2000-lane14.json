@@ -2,40 +2,47 @@
  "accession": "0001096752-00-000048",
  "cik": 1096752,
  "classes": {
-  "ir": {
-   "dedesignated": false,
-   "evidence": "primary delegates this class's evidence carrier to Exhibit 13 (Energizer Holdings, Inc. Year 2000 Annual Report to Shareholders, pages 10-48), which is absent from the packet; the look routes to the exhibit under the document-set rule and the row stands UNRESOLVED naming the missing carrier; Item 7A market-risk disclosure and the financial-instrument notes sit in the absent exhibit, so no ir position can be attested from the staged primary (stem sweep over the primary: swap/hedg/deriv/notional all zero hits).",
-   "location": "primary, Items 6/7/7A/8 incorporation-by-reference text and Item 14 exhibit index (Exhibit 13 listed as filed herewith but not present in the packet)",
-   "state": "UNRESOLVED"
-  },
   "fx": {
    "dedesignated": false,
-   "evidence": "primary delegates this class's evidence carrier to Exhibit 13 (Energizer Holdings, Inc. Year 2000 Annual Report to Shareholders, pages 10-48), which is absent from the packet; the look routes to the exhibit under the document-set rule and the row stands UNRESOLVED naming the missing carrier; Item 7A 'Market Risk Sensitive Instruments and Positions' (Annual Report pp.17-18) is the fx evidence carrier and is in the absent exhibit; the primary itself carries no currency-contract text.",
-   "location": "primary, Items 6/7/7A/8 incorporation-by-reference text and Item 14 exhibit index (Exhibit 13 listed as filed herewith but not present in the packet)",
-   "state": "UNRESOLVED"
+   "evidence": "EX-13 Note 15 year-end table states contractual amounts outstanding at September 30, 2000: forward exchange contracts $122.5 and purchased currency options $25.0 (by currency: Swiss franc $117.2, Canadian dollar $25.0, other currencies $5.3), contracts generally one year or less, and a net $2.4 payment to terminate the outstanding foreign currency contracts at September 30, 2000; Item 7A states the market risk of Energizer's foreign currency derivatives at September 30, 2000 is $2.6 on outstanding foreign currency contracts at fiscal year end, excluding further contracts that hedge balance sheet exposures; Note 2 details the instruments (currency forwards, purchased options, zero-cost option collars, terms generally 12 months or less) hedging anticipated intercompany purchase transactions and intercompany borrowings - a year-end-dated position table and contracts stated outstanding at the anchor, present_use (R-D1). No cross-currency swap anywhere in the set (cross-currency stems zero hits), so R-B1 is not engaged.",
+   "location": "EX-13, Note 15 'Financial Instruments and Risk Management - Foreign Currency Contracts' and 'Fair Value of Financial Instruments' (Annual Report pp.39-40); MD&A 'Market Risk Sensitive Instruments and Positions' (pp.17-18); Note 2 'Financial Instruments' (p.26)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "foreign exchange forward contracts outstanding at September 30, 2000, contractual amount $122.5 (predominantly Swiss franc), terms generally one year or less, hedging anticipated intercompany purchases and intercompany borrowings (EX-13 Note 15 year-end table)",
+    "fx.option": "purchased currency options outstanding at September 30, 2000, contractual amount $25.0 (Canadian dollar), with zero-cost option collars also named among the F/X instruments entered into (EX-13 Notes 15 and 2)"
+   }
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "whole read of the completed set: no interest rate derivative position is stated anywhere - no swap notional, fair value, or contract stated outstanding at September 30, 2000. The only rate-derivative mentions are two generic sentences: Note 2's policy preamble ('uses financial derivatives in the management of foreign currency and interest-rate risks'), whose instrument detail that follows covers F/X instruments only, and Note 15's fair-value scope sentence listing 'interest rate swap agreements' among the firm's financial instruments, whose valuation discussion then values only long-term debt and foreign currency contracts (that sentence is the set's single 'swap' stem hit, eyeballed in the sweep). Item 7A's Interest Rates section quantifies only variable-rate debt ($330.0 at September 30, 2000) with a sensitivity on the debt itself and names no rate contract; Note 11 debt is plain fixed- and variable-rate borrowings. Generic capability and methodology language with no named position, amount, or date (R-D3/R-B8); no in-year rate-derivative use is stated either, so not EXITED (R-B5).",
+   "location": "EX-13, MD&A 'Market Risk Sensitive Instruments and Positions - Interest Rates' (p.17); Note 2 (p.26); Note 15 (pp.39-40); Note 11 'Debt' (p.38); primary read whole in the same pass",
+   "state": "INACTIVE"
   },
   "cp": {
    "dedesignated": false,
-   "evidence": "primary delegates this class's evidence carrier to Exhibit 13 (Energizer Holdings, Inc. Year 2000 Annual Report to Shareholders, pages 10-48), which is absent from the packet; the look routes to the exhibit under the document-set rule and the row stands UNRESOLVED naming the missing carrier; the primary's Item 1 states only practice language ('From time to time, management has taken positions in various ingredients to assure supply and to protect margins on anticipated sales volume') - R-B8 stated-practice form with no anchor position stated - while any position evidence sits in the absent exhibit's Item 7A/notes, so the row cannot be attested INACTIVE on a partial read (R-B3).",
-   "location": "primary, Items 6/7/7A/8 incorporation-by-reference text and Item 14 exhibit index (Exhibit 13 listed as filed herewith but not present in the packet)",
-   "state": "UNRESOLVED"
+   "evidence": "the primary's Item 1 sentence ('From time to time, management has taken positions in various ingredients to assure supply and to protect margins on anticipated sales volume') is R-B8 stated-practice language, and the completed set states no commodity position against it: Item 7A's market-risk disclosure covers interest rates and foreign currency only, and no commodity contract, futures position, notional, or carrying value appears anywhere in the EX-13 MD&A or Notes 1-23 (no futures mention in the set at all, so no filer party stance arises under R-B11; no NPNS election is stated, R-B9 not engaged). Practice language with no position at the September 30, 2000 anchor and no in-year position stated is INACTIVE (R-B5/R-B8), not EXITED.",
+   "location": "primary, Item 1 'Sources and Availability of Raw Materials'; EX-13, MD&A 'Market Risk Sensitive Instruments and Positions' (pp.17-18) and Notes 1-23, read whole",
+   "state": "INACTIVE"
   },
   "cr": {
    "dedesignated": false,
-   "evidence": "primary delegates this class's evidence carrier to Exhibit 13 (Energizer Holdings, Inc. Year 2000 Annual Report to Shareholders, pages 10-48), which is absent from the packet; the look routes to the exhibit under the document-set rule and the row stands UNRESOLVED naming the missing carrier; no credit-derivative text appears in the primary (credit hits are the exhibit-index credit agreements only), but the financial-statements notes that could carry a cr position are in the absent exhibit.",
-   "location": "primary, Items 6/7/7A/8 incorporation-by-reference text and Item 14 exhibit index (Exhibit 13 listed as filed herewith but not present in the packet)",
-   "state": "UNRESOLVED"
+   "evidence": "whole read of the completed set: no credit derivative and no credit-contingent payout instrument anywhere (R-B15 not engaged; the 'default' stem has zero hits in the set). The credit surface is counterparty concentration of credit risk on the foreign currency contracts and ongoing customer creditworthiness evaluations (EX-13 Note 15), the 364-day and 5-year credit agreements and revolving credit facilities (borrowings, Note 11), and tax credits - none of it a cr position.",
+   "location": "EX-13, Note 15 'Concentration of Credit Risk' (p.39); Note 11 (p.38); primary Item 14 exhibit index (credit agreements listed as exhibits only)",
+   "state": "INACTIVE"
   },
   "eq": {
    "dedesignated": false,
-   "evidence": "primary delegates this class's evidence carrier to Exhibit 13 (Energizer Holdings, Inc. Year 2000 Annual Report to Shareholders, pages 10-48), which is absent from the packet; the look routes to the exhibit under the document-set rule and the row stands UNRESOLVED naming the missing carrier; the cover registers 'Common Stock Purchase Rights' and Item 14 lists a Rights Agreement (Exhibit 4, incorporated by reference to the Form 10) - an issuer-side form that would record under eq.issuer - but the agreement and the statements are outside the packet, and the missing exhibit caps the row at UNRESOLVED.",
-   "location": "primary, Items 6/7/7A/8 incorporation-by-reference text and Item 14 exhibit index (Exhibit 13 listed as filed herewith but not present in the packet)",
-   "state": "UNRESOLVED"
+   "evidence": "whole read of the completed set: no equity-derivative contract entered - no equity swap, forward, or purchased option, and no warrant held on another firm's stock (the set's single 'warrant' stem hit is the verb in the long-lived-asset impairment policy). Issuer instruments stand under eq.issuer per R-B2 and never set the state: the share purchase rights declared March 16, 2000 are outstanding at the anchor. Employee stock options and restricted stock equivalents (Note 8) are compensation apparatus; the September 2000 share repurchase authorization (up to 5 million shares; approximately 1,150,000 shares repurchased after year-end through November 10, 2000) is programme and executed-purchase form, not an own-share forward (R-B10); preferred stock is authorized with none outstanding (Note 13).",
+   "location": "EX-13, Note 14 'Shareholders Equity' (p.38); primary cover (Common Stock Purchase Rights registered) and Item 14 exhibit index (Exhibit 4, Rights Agreement); EX-13 Note 8 (pp.34-35)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Rights Agreement (share purchase rights plan): on March 16, 2000 the Board declared a dividend of one share purchase right for each outstanding share of ENR common stock; each Right entitles the holder to purchase an additional share of ENR stock at an exercise price of $150, subject to antidilution adjustments, exercisable only if a person or group acquires or tenders for 20% or more of the outstanding stock (Permitted Offer exception), redeemable at $.01 per Right before such acquisition, expiring April 1, 2010 - outstanding at September 30, 2000 (EX-13 Note 14); the primary's cover registers 'Common Stock Purchase Rights'. Equity-classified issuer instrument recorded per R-B2; sub-state: outstanding at year end."
+   }
   }
  },
- "coverage": "partial",
+ "coverage": "whole",
  "fiscal_year": 2000,
  "reader": "lane14",
- "source": "expansion tranche t3 (lane 13 commission; lane 02 capture derivative-capture-expansion-t3-20261203T064220Z per the packet face), primary verified against the packet face (accession 0001096752-00-000048, sha256 c664d6d4); cover/designation check first: Form 10-K cover designates 'For the fiscal year ended September 30, 2000', Energizer Holdings, Inc. - designation matches the key year; the staged primary was read whole, but it is a delegating primary: Items 6, 7, 7A and 8 are incorporated by reference to Exhibit 13 (Energizer Holdings, Inc. Year 2000 Annual Report to Shareholders, pages 10-48), which is absent from the packet, so coverage is partial and all five rows stand UNRESOLVED naming the missing carrier",
+ "source": "EX-13 completion read (lane 13 re-issuance of the catch-up 726 shell; lane 02 capture landed at store/ex13/1096752-fy2000/caps/1096752_2000/): primary doc-1 sha256 c664d6d4 byte-identical to the staged packet primary; EX-13 doc-2 sha256 9ba7662c read whole with the primary; cover/designation check first: Form 10-K cover designates 'For the fiscal year ended September 30, 2000', Energizer Holdings, Inc., and the exhibit is the Energizer Holdings, Inc. Year 2000 Annual Report to Shareholders for the same fiscal year ended September 30, 2000 - designation matches the key year; read whole on the completed set, superseding the UNRESOLVED shell deposit",
  "supersede": true
 }
