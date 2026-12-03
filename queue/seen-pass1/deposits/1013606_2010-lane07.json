@@ -1,0 +1,63 @@
+[
+ {
+  "accession": "0001445305-11-000433",
+  "cik": "1013606",
+  "fiscal_year": "2010",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Expansion tranche t7 first read on the staged primary (store/captures/expansion-t1/caps/1013606_2010/), claimed for lane 07. GUARD DISPOSITION: the packet face's partial-part BLOCKED verdict ('Part II absent') is a FALSE POSITIVE on the staged body \u2014 the body is the complete Form 10-K: Part II is present entire (Item 5 market/issuer purchases, Item 6 selected financial data, Item 7 MD&A, Item 7A market risk, Item 8 pointing to the financial statements carried inline in this same document, Items 9/9A/9B), together with Part I (Items 1-4), Part III incorporation-by-reference stubs (the known-empty exclusion), Part IV Item 15, signatures, and the full audited consolidated financial statements and notes (F-1 through F-20) with Schedule II and the exhibit index. No EX-13 is designated anywhere in the Item 15 index and nothing is delegated \u2014 the document set is complete in the primary, so the filing was read whole (full read plus post-read stem sweep, every hit eyeballed) and coverage is 'whole'. Cover confirms Endologix, Inc., Form 10-K for the fiscal year ended December 31, 2010 \u2014 fiscal_year '2010' as keyed, no +/-1 gap.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. Item 7A states: 'We do not believe that we currently have material exposure to interest rate, foreign currency exchange rate or other relevant market risks,' and the only interest-rate exposure named is the Wells Fargo revolving credit facility itself (variable rate equal to the greater of 90-day LIBOR, the federal funds rate, or the lender's prime rate, plus 1.25%), with NO amounts outstanding under it at December 31, 2010 (MD&A Liquidity; Note 7) \u2014 borrowing terms of an undrawn facility, not a derivative position. Item 7A adds the express statement: 'We do not use derivative financial instruments in our investment portfolio.' Sweep: swap- 0, hedg- 0, notional 0, collar 0, designat-/dedesignat- 0; the remaining 'interest rate' hits are the facility pricing, the Item 7A passage, and the Black-Scholes risk-free-rate assumption for compensation options. No interest rate contract was entered in 2010 or held at the anchor, so INACTIVE rather than EXITED_YE (R-B5). No CCIRS named \u2014 no R-B1 question.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' \u2014 Interest Rate and Market Risk paragraph; Item 7 MD&A, Liquidity and Capital Resources (revolving credit facility); Note 7 'Long Term Liabilities'",
+    "features": {
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. Item 7A's Foreign Currency Transaction Risk paragraph: 'We do not currently have material foreign currency exposure as the majority of our assets are denominated in U.S. currency and our foreign-currency based transaction exchange risk is not material,' and it records foreign currency transaction gains (losses) of $0 (2010), ($49,000) (2009) and $194,000 (2008) \u2014 remeasurement of foreign-currency-denominated transactions of the foreign subsidiaries (Note 1 'Foreign Currency' policy), not contracts. No forward, option, swap or any other FX contract appears anywhere in the read or the sweep (swap- 0, hedg- 0, notional 0; 'forward' hits are forward-looking-statement senses only); Item 1A's international-operations risk prose names no instrument. No CCIRS named or described \u2014 no fx.ccirs flag and no R-B1 question.",
+    "location": "Item 7A \u2014 Foreign Currency Transaction Risk paragraph; Note 1 'Foreign Currency' accounting policy (F-8)",
+    "features": {
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, or commodity exposure of any kind appears (sweep: commodit- 0 hits in the entire body; the 'future' hits are future-period prose senses). The registrant is a medical-device manufacturer (aortic stent grafts) whose inputs are manufactured components and ePTFE graft material; no purchase contract is stated to carry an NPNS election (R-B9 not engaged \u2014 'normal purchase' 0, 'npns' 0) and no contract is carried at fair value as a derivative. No party stance toward any commodity instrument (R-B11 not engaged).",
+    "location": "Whole document read plus stem sweep; no commodity text exists in the filing",
+    "features": {
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0). No instrument in the filing pays on a credit event, default, or spread widening, so R-B15 is not engaged. The credit content is the allowance for doubtful accounts on trade receivables (Note 1; Schedule II), Note 1's concentration-of-credit-risk policy for cash deposits and customers, and Item 7A's investment-policy prose about limiting credit exposure to any one issuer \u2014 none of it an entered credit position of the firm.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentrations of Credit Risk and Significant Customers' (F-7) and the Item 7A investment-policy paragraph",
+    "features": {
+     "read.coverage": "whole",
+     "evidence_document": "primary"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, or held warrant on another firm's stock appears anywhere (sweep: every 'warrant' hit is the product-warranty sense; 'option' hits are the compensation plans). All option content is the 1996/1997/2006 stock plans, restricted stock, and the ESPP \u2014 compensation, false_friend for this class (R-D5). Issuer side: preferred stock (5,000,000 shares authorized) \u2014 none issued and outstanding at December 31, 2010; no warrants or convertible instruments issued or outstanding, so eq.issuer is found-absent. Considered and not classed: the Nellix contingent acquisition consideration payable (fair value $28.2 million at the anchor, Note 2 / Note 7), payable in shares of the Company's common stock on regulatory/revenue milestones with share-price floors ($3.50 OUS / $4.50 PMA) and a $7.50 ceiling \u2014 acquisition contingent consideration recorded as a liability, not an equity derivative contract the firm entered, and it grounds no eq state.",
+    "location": "Whole document read plus stem sweep; Note 9 'Stockholders' Equity' (F-12 to F-15); Item 12 equity compensation plan table; Note 2 'Acquisitions' contingent consideration (F-9)",
+    "features": {
+     "read.coverage": "whole",
+     "evidence_document": "primary",
+     "eq.issuer": "found-absent"
+    }
+   }
+  }
+ }
+]
