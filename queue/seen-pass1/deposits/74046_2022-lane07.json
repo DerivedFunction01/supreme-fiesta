@@ -1,0 +1,59 @@
+[
+ {
+  "accession": "0000074046-22-000072",
+  "cik": "74046",
+  "fiscal_year": "2022",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 74046_2022 (primary 10-K odc-20220731.htm only, read whole). GUARD DISPOSITION: the packet face carries a partial-part BLOCKED verdict ('Part II absent'); the staged body itself is the complete Form 10-K - Part I Items 1-4, Part II Items 5, 7, 8 (full audited consolidated financial statements with Notes 1-14), 9, 9A, 9B, Part III Items 10-14 (incorporated by reference to the proxy statement, known-empty), Part IV Item 15 with signatures, Schedule II and the filed exhibits - so the verdict does not survive the body and is recorded as a false positive; coverage is whole. The financial statements are contained in Item 8 of the primary; there is no EX-13 or other exhibit delegation. Cover confirms the fiscal year ended July 31, 2022, matching the key (no +/-1 gap).",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate derivative of any form appears anywhere in the filing (stem sweep: 'swap' 0 outside pension-plan fund prose, 'notional' 0, 'collar' 0, 'dedesignat-' 0). Note 1 states expressly: 'Non-derivative financial instruments included in the Consolidated Balance Sheets are cash and cash equivalents and notes payable.' Debt is fixed-rate senior notes (3.95% Series B due 2030; 3.25% Series C due 2031) plus the BMO Harris revolving credit agreement, under which there were no outstanding borrowings at July 31, 2022 or 2021; the prime/LIBOR rate election is a term of the borrowing itself, not a position. The only 'hedg-' hits are ASC 848 reference-rate-reform pronouncement boilerplate in Note 1/MD&A; AOCI (Note 6) holds only pension/postretirement and cumulative translation components - no hedge component or residue. No CCIRS exists, so no ccirs question arises.",
+    "location": "Note 1 'Fair Value of Financial Instruments'; Note 3 Debt; Note 4 Financial Instruments; Note 6 AOCI; whole read plus stem sweep",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No FX contract, forward, swap, or hedge is named anywhere (stem sweep: 'cross-currency' 0; no currency instrument of any kind). The filer has foreign subsidiaries (Canada, UK, China, Switzerland, Mexico, Indonesia) and translates their accounts, producing a cumulative translation adjustment of $59 in AOCI (Note 6) and a $303 thousand foreign exchange transaction loss in operations - balance translation and remeasurement, not positions. Item 1 names currency fluctuations only as a general risk of foreign operations. Exposure without an instrument prices no fx position; no in-year FX contract use is stated, so EXITED_YE's test also fails.",
+    "location": "Item 1 'Foreign Operations'; Note 1 'Translation of Foreign Currencies'; Note 2 geographic information; Note 6 AOCI; Consolidated Statements of Operations",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "The only commodity surface is natural gas kiln fuel. Item 1 (Energy): 'We monitor gas market trends and we may contract for a portion of our anticipated fuel needs using forward purchase contracts to mitigate the volatility of our kiln fuel prices. We do not have any forward purchase contracts as of the fiscal year ended July 31, 2022.' Item 1A: 'From time to time, we may use forward purchase contracts or financial instruments to moderate the volatility of a portion of our energy costs.' Both passages are permission/practice language: no contract, quantity, price, or in-year transaction is stated anywhere, no gain/loss on any such contract appears in the statements, and none was held at the anchor - so the row prices INACTIVE, not EXITED_YE. No NPNS or normal-purchase election is stated anywhere (stem sweep: 'normal purchase' 0, 'NPNS' 0); with no forward book in evidence there is nothing for an election to exclude. The commodity futures funds in Note 8(e) and the strategy funds in Note 8(j) are pension-plan trust assets, not positions of the registrant.",
+    "location": "Item 1 'Energy'; Item 1A risk factor 'Increases in energy, commodity, transportation, labor and other costs'; Note 8 pension plan assets (considered and not classed)",
+    "features": {
+     "read.coverage": "whole",
+     "cp.forward_purchase_contracts": "permission/practice language only; none held at the July 31, 2022 anchor; no in-year use stated; no NPNS/normal-purchase election stated"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit default swap, credit-contingent payout, or credit derivative appears anywhere (stem sweep: 'credit default' 0). Note 4's 'Concentration of Credit Risk' is exposure prose over cash and trade receivables, not a position. Subsidiary guarantees run to the filer's own Amended Note Agreement and Credit Agreement - credit support of the filer's own debt, not carried as a derivative - and the MD&A off-balance-sheet section states the Company has no off-balance sheet arrangements, including guarantee or derivative obligations to unconsolidated entities. R-B15 is not engaged.",
+    "location": "Note 4 'Concentration of Credit Risk'; Note 3 Debt (subsidiary guarantees); Item 7 'Off Balance Sheet Arrangements'; whole read plus stem sweep",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No warrants are issued or held (stem sweep hits are the word senses 'warranties'/'warranted' and pension-plan fund prose in Note 8(j)); no convertible debt exists; no held warrants on another firm's stock. Item 12 states: 'There are no outstanding stock options as of July 31, 2022.' Equity compensation is restricted stock under the 2006 Long Term Incentive Plan (Note 7). Issuer side only (eq.issuer, no position): the Class B Stock is a convertible class of the filer's own common stock, and the Series B/C senior notes are straight fixed-rate debt with no conversion feature; no own-share instrument is liability-classified and no bifurcated embedded derivative appears (stem sweep: 'bifurcat-' 0).",
+    "location": "Item 12 Equity Compensation Plan Information; Note 7 Stock-Based Compensation; Consolidated Balance Sheets capital stock captions; Note 3 Debt",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "Class B Stock is a convertible class of the filer's own common stock (issuer-side, non-usage); restricted stock under the 2006 Plan; no outstanding options or warrants at the anchor"
+    }
+   }
+  }
+ }
+]
