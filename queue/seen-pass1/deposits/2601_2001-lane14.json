@@ -1,0 +1,47 @@
+{
+ "accession": "0000950117-01-501307",
+ "cik": "2601",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swap agreement over the Plainview mortgage balance at approximately 7.6% stands outstanding at the June 30, 2001 anchor with a stated fair value at the anchor: Note 7(a) - 'The Company has entered into an interest rate swap agreement for the outstanding amount under the mortgage agreement at approximately 7.6% in order to reduce the interest rate risk associated with these borrowings. The fair market value of the interest rate swap agreement was $66,000 as of June 30, 2001 in favor of the banks.' SFAS 133 adopted July 1, 2000 (Note 1): the $132,000 net-of-tax cumulative-effect credit 'represented the net of tax fair value of certain interest rate swap agreements at July 1, 2000'; MD&A other income for fiscal 2001 includes 'a $229,000 decrease in the fair value of our interest rate swap agreements'; Note 9 carries an unrealized loss on the interest rate swap agreement of $(43) thousand, net of tax, in fiscal 2001 comprehensive income; MD&A Market Risk states the variable-rate debt carries 'an interest rate swap agreement which effectively converts the variable rate debt into fixed rate debt' as of June 30, 2001. No dedesignation event is stated anywhere in the filing.",
+   "location": "Note 7(a) Long-Term Debt and Credit Arrangements (S-15); Note 1 SFAS 133 adoption (S-8/S-9); MD&A Other Expense (Income) and Market Risk (pp. 18, 21)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "interest rate swap agreement over the outstanding Plainview mortgage balance at approximately 7.6%, entered to reduce interest rate risk on the variable-rate mortgage borrowings; fair value $66,000 in favor of the banks at June 30, 2001; SFAS 133 adopted July 1, 2000 with a $132,000 net-of-tax cumulative-effect credit for the swaps' adoption-date fair value; fiscal 2001 fair-value decrease of $229,000 through other income and a $(43) thousand net-of-tax unrealized loss in comprehensive income"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward, option or hedge instrument is stated anywhere in the filing. The only foreign-currency surface is the French subsidiary Europtest, S.A.: Note 1 translates its local-currency statements with the translation adjustment accumulated in other comprehensive income (a $(69) thousand foreign currency translation adjustment in Note 9 for fiscal 2001), and MD&A Market Risk states the Company is exposed to foreign currency exchange rates only 'to an immaterial extent.' Exposure and translation accounting without any FX instrument is non-usage; no cross-currency swap is named, so no R-B1 double-grounding arises.",
+   "location": "Note 1 Foreign Currency Translations (S-8); Note 9 Comprehensive Income (S-20); MD&A Market Risk (p. 21)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, futures or forward position, and no physical-delivery contract with an NPNS election is stated anywhere in the filing. Item 1 lists the principal materials used in manufacturing (ceramic, magnetic materials, gold, steel, aluminum, rubber, iron, copper) and states they 'are or can be purchased from time to time in the open market. We have no long-term commitments for their purchase' - spot purchasing of production inputs, not a commodity position.",
+   "location": "Item 1 Business - Manufacturing (p. 8); whole-document stem sweep (no futures/forward/NPNS surface)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, or credit-contingent payout instrument is stated anywhere in the filing (R-B15 not engaged). The only credit-adjacent items are the bank revolving credit, term loan and mortgage facility itself and a $2.0 million letter of credit issued in connection with the purchase of manufacturing materials (Note 7(a)) - a trade letter of credit supporting the Company's own purchases, not a credit position or a payout contingent on a third party's credit event.",
+   "location": "Note 7 Long-Term Debt and Credit Arrangements (S-15); whole-document stem sweep (no credit-derivative surface)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no entered equity contract, own-share forward, or held equity derivative is stated. The own-share instruments are issuer-side under R-B2 and recorded in the eq.issuer payload: warrants to purchase 132,000 shares outstanding at June 30, 2000, all exercised or expired during fiscal 2001, and the 1998 Shareholders' Rights Plan. Neither is liability-classified or carried as a derivative liability, so neither grounds the eq row under the R-B2 classification split. Employee and director stock option plans (Note 8) are compensation apparatus. Tail form considered and not classed: the Europtest purchase agreement obliges the Company to purchase the remaining 10% minority interest pro rata over three years at prices based on Europtest net sales (3.4% purchased in each of October 1999 and March 2001, Note 2) - an acquisition commitment over a consolidated subsidiary's minority shares, not a forward on the Company's own shares under R-B10 and not a market-equity derivative position.",
+   "location": "Note 8 Stockholders' Equity - Stock Options and Warrants and Shareholders' Rights Plan (S-16 to S-19); Note 2 Europtest (S-13)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "warrants to purchase 132,000 shares of Common Stock at $2.70-$3.00 per share outstanding at June 30, 2000, all exercised or expired during fiscal 2001 (Note 8), equity-classified with no derivative-liability carrying; Shareholders' Rights Plan approved August 13, 1998 - one right per common share, exercisable only if a person or group accumulates or offers for 15% or more of the Common Stock, each right buying 1/2500 of a share of Series A Junior Participating Preferred Stock at $65, rights expire August 31, 2008, redeemable at $.01 per right before an acquiring-person event (Note 8)"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2001,
+ "reader": "lane14",
+ "source": "expansion tranche t3 (lane 13 commission; lane 02 capture derivative-capture-expansion-t3-bundle-20261203T064637Z), primary verified against the packet face (accession 0000950117-01-501307, sha256 b60a4cce); guard partial-part BLOCKED verdict evaluated on the body: the verdict does not hold - the staged body carries the complete filing unit: PART II stands at page 11 with Item 5 market data, Item 6 selected financial data, Item 7 MD&A in full, and Item 8's financial statements attached entire (audited consolidated balance sheets, statements of earnings, stockholders' equity and comprehensive income, cash flows, Notes 1-14, quarterly data and Schedule II), so the body proves whole and is read whole; cover/designation check: Form 10-K cover designates 'For the fiscal year ended June 30, 2001' (Aeroflex Incorporated, Commission File No. 000-02324) - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
