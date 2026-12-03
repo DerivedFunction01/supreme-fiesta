@@ -388,3 +388,40 @@ form, the delta recorded as a price. The DOUBLE_BASE signal
 joins the scoring as a body-side context feature on held
 bodies — two conjoined bases in one sentence — and carries
 no leaf.
+
+## Beacon-anchored chains — the pricing protocol (owner's extension, 2026-12-02)
+
+Lane 11 is re-stating the termination / nonuse / potential-use
+families as **beacon-anchored chains with OR junctions**:
+semantic forks stand as branches at a node, priced per branch.
+When that register reaches this seat, the pricing runs over
+this seat's hit-set machinery under the following protocol,
+recorded now so the account stands before the register lands:
+
+- **Successive intersections, enumerated link by link.** The
+  chain fires as successive intersections over the hit sets —
+  anchor set first, then one intersection per link, in chain
+  order — and the account reports the set size at each link.
+  The closing-in curve is itself evidence: a chain whose set
+  collapses at one link is carried by that link (the link is
+  the discriminating member and is priced as such); a chain
+  that stays wide to the end is document-level noise wearing
+  chain dress, and is priced as a population form, not a
+  chain.
+- **OR junctions price per branch, never pooled.** At each
+  junction the branches are enumerated and priced separately
+  from the junction node onward; no price is ever quoted
+  across a fork. A branch that earns and a branch that does
+  not are two prices, and the junction's account names both.
+- **The beacon combination keeps two prices.** In the beacon
+  combination the beacon node is fixed — it carries class
+  certainty — and the chain links carry state semantics
+  (termination / nonuse / potential-use). The class price and
+  the state price are kept separate in the account: the
+  beacon's certainty is never spent on the state question,
+  and a link's state price never borrows the beacon's class
+  precision. Adoption reads the pair of prices, not a merged
+  figure.
+
+The protocol binds the pricing, not the authoring: lane 11's
+register is priced as it arrives, junctions as authored.
