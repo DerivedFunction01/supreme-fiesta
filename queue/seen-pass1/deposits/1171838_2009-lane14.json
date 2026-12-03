@@ -1,0 +1,44 @@
+{
+ "accession": "0001023175-09-000197",
+ "cik": 1171838,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no interest rate contract of any kind; Item 7A states 'Not applicable'; the March 31, 2009 balance sheet carries cash of $11,156 as the sole asset and $54 of accounts payable, with no debt outstanding; swap-/hedg-/notional stems return zero hits in the body. The only interest in the filing is 6% stated/imputed interest on the pre-year convertible notes, which is debt interest, not a rate position.",
+   "location": "Item 7A (p.20); Item 8 Balance Sheets (p.22); Item 7 'Funding Through Convertible Notes'",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no foreign currency contract, exposure or operation anywhere; the 'currency' stem returns zero hits in the body; no cross-currency swap, so R-B1 is not engaged; Item 7A states 'Not applicable'.",
+   "location": "Item 7A (p.20); whole body (stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no commodity contract, no futures position and no NPNS election; the sole 'commodit-' hit in the body names the Commodity Futures Trading Commission inside Item 10 director-eligibility boilerplate \u2014 the regulatory frame, with no stance as a party to any instrument (R-B11 not engaged). The registrant is a non-operating shell with no purchases of any kind.",
+   "location": "Item 10 (CFTC boilerplate); Item 1 Business; whole body (stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no credit-contingent payout instrument of any kind (R-B15 not engaged); Note 2 states 'There are no financial instruments that potentially subject the Company to significant concentration of credit risks'; the registrant has no operations, no customers and no counterparties; credit-default stems return zero hits.",
+   "location": "Item 8, Note 2 'Concentration of Credit Risk' (p.28); whole body (stem sweep)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the read; Item 11 states 'We have no outstanding options or stock appreciation rights' and Item 5 states no securities are authorized for issuance under equity compensation plans. Issuer instruments are recorded under eq.issuer and price no eq position (R-B2; embedded conversion features in own-issued debt stay under the R-B7 carve-out): the convertible notes were all converted or paid on March 11, 2008, before FY2009 began, and none was outstanding at the March 31, 2009 anchor.",
+   "location": "Item 5; Item 11; Item 7 'Funding Through Convertible Notes'; Item 8 Balance Sheets and Statement of Stockholders' Equity",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Convertible notes issued as financing, all settled before FY2009: Shannon Kirch note $143,700 and Kelly Trimble notes aggregating $44,784 converted into common stock on March 11, 2008 at a compromised $0.05/share; John Chris Kirch $5,458 convertible note paid March 11, 2008. Conversion features embedded in own-issued debt, not bifurcated, no derivative liability carried; none outstanding at the March 31, 2009 anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "expansion tranche t7 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t7-20261203T083804Z), primary verified against the packet face (accession 0001023175-09-000197, sha256 f3b2e7dc); guard partial-part BLOCKED verdict evaluated on the body: does not hold \u2014 Part II stands entire in the staged document (Item 5 market/stockholder matters, Item 6 selected financial data, Item 7 MD&A in full, Item 7A, Item 8 audited financial statements with Notes 1-3), so the body proves whole and was read whole; cover/designation check: Form 10-K cover designates Java Express, Inc., 'For the fiscal year ended MARCH 31, 2009' (Commission File No. 000-50547) \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
