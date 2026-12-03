@@ -4,7 +4,7 @@ Stages primary.bin (+ exhibit.bin) from lane 02's clone store, verifies
 sha against the index-manifest, sweeps stale packet docs, runs the guard,
 appends the COMPLETED SET block to the face (or authors a fresh face for
 rowless keys). Prints key -> guard blocks."""
-import json, os, sys, hashlib, glob
+import json, os, re, sys, hashlib, glob
 sys.path.insert(0, 'scratch/stream/stage-store')
 sys.path.insert(0, 'mining')
 from packet_guard import check as guard_check
@@ -59,6 +59,9 @@ for key in sys.argv[2:]:
     if os.path.exists(facep):
         face = open(facep).read()
         if '## COMPLETED SET' in face: face = face.split('## COMPLETED SET')[0].rstrip() + '\n'
+        # the staged set's accession governs the face: rewrite a stale
+        # accession line from the superseded packet (850429/1383084 cure)
+        face = re.sub(r'^accession: \S+', f'accession: {acc}', face, count=1, flags=re.M)
         open(facep, 'w').write(face + '\n'.join(block))
     else:
         open(facep, 'w').write(f'# Packet {key}\n\naccession: {acc}\n' + '\n'.join(block))
