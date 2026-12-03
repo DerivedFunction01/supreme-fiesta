@@ -1,0 +1,49 @@
+{
+ "accession": "0000950131-96-002553",
+ "cik": 6845,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swap held at the March 2, 1996 anchor. Note 6 (Long-Term Debt): 'In 1996, we entered into an interest rate swap agreement that effectively converted $20 million of our variable rate borrowings into a fixed rate obligation. The agreement expires in fiscal 1999, we receive payments at variable rates while we make payments at 6.3%.' Note 16 (Fair Value Disclosures) tables the swap at the anchor: 'Interest rate swap agreement in a net payable position' with estimated fair value $397 (thousand) at March 2, 1996, fair value measured as the difference between the present value of the fixed-rate obligation and the counterparty's floating-rate obligation. Prior-era form recorded, no exit: the three 1992 swaps ($250 million, fixed-to-variable) were closed before the anchor \u2014 two sold during 1993 at net gains being amortized as reductions of interest expense, the third expired in 1995 \u2014 while the 1996 swap stands open at year-end, so the class is ACTIVE_YE, not EXITED_YE. No cross-currency swap is named anywhere in the filing (stem sweep: 5 swap hits, all this note pair), so no R-B1 ccirs payload arises.",
+   "location": "primary: Note 6 \u2014 Long-Term Debt; Note 16 \u2014 Fair Value Disclosures",
+   "state": "ACTIVE_YE",
+   "evidence_document": "primary"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Forward currency exchange contracts outstanding at the March 2, 1996 anchor. Note 1 (Foreign Operations): 'We periodically enter into forward currency exchange contracts to manage specific foreign currency exposures related to foreign construction contracts and receivables denominated in foreign currencies. As of March 2, 1996 we had forward contracts maturing in 1997 with a value of approximately $32 million.' Gains and losses on contracts related to receivables are recognized currently; gains and losses on contracts related to construction contracts are deferred into the contract cost. No cross-currency interest rate swap is named anywhere in the filing, so no R-B1 ccirs payload arises; the multicurrency facility in Exhibit 10J is a borrowing facility (loans denominated in alternative currencies), not a swap.",
+   "location": "primary: Note 1 \u2014 Summary of Significant Accounting Policies (Foreign Operations)",
+   "state": "ACTIVE_YE",
+   "evidence_document": "primary"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative, commodity contract, or commodity position anywhere in the filing, read whole with an over-broad stem sweep over the full text. The commodity surface is physical only: glass and aluminum raw-material purchasing, MD&A raw-material price-volatility prose, and production capacity discussion \u2014 exposure without an instrument, and no physical contract carries an NPNS or derivative surface (R-B9 not engaged). Coverage whole supports INACTIVE.",
+   "location": "whole staged primary (read entire; stem sweep)",
+   "state": "INACTIVE",
+   "evidence_document": "primary"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit default swap, credit-linked note, total return swap, or other credit-contingent payout instrument anywhere in the filing (stem sweep over the full text: every credit/default hit accounted for). The credit surface is context only: Note 2 concentration-of-credit-risk prose (customer diversity, allowances for potential credit losses within expectations), Note 15 letters of credit of approximately $54,320,000 outstanding at March 2, 1996 related to risk management programs, construction contracts and industrial development bonds (surety-type support, not a reference-credit payout under R-B15), the filer's own revolving credit facilities (Note 6), and Events of Default / Default Rate boilerplate inside the Exhibit 10J credit agreement \u2014 own-debt triggers, not a credit position. Coverage whole supports INACTIVE.",
+   "location": "whole staged primary (read entire; stem sweep); Note 2; Note 15 \u2014 Commitments and Contingent Liabilities",
+   "state": "INACTIVE",
+   "evidence_document": "primary"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No entered equity contract held at March 2, 1996 and none entered during fiscal 1996. The 1987 Stock Option Plan and Partnership Plan (Note 11) are compensation apparatus, not entered contracts or payload; Exhibit 11's common share equivalents are EPS arithmetic over those options. The Marcon/Viratec joint-venture buyout is a court-ordered appraisal remedy in litigation (Item 3; Note 10) \u2014 the JV partner's 50% interest to be purchased at a court-determined fair value \u2014 not a written or purchased equity instrument of the filer. No warrant, convertible, or freestanding own-share instrument stands at the anchor (R-B2 not triggered). Issuer instruments outstanding at the anchor are recorded under the eq.issuer payload.",
+   "location": "primary: Note 7 \u2014 Shareholders' Rights Plan; Note 11 \u2014 Employee Benefit and Stock Option Plans",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Shareholders' Rights Plan (Note 7): each outstanding common share carries one preferred share purchase right, exercisable if a person or group acquires 10% or more of the common stock, entitling the holder to purchase common stock at approximately a 50% discount to market (flip-in form); rights expire in 1998 unless redeemed earlier by the Board. An issuer-side instrument of the filer \u2014 no entered equity contract."
+   },
+   "evidence_document": "primary"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1996,
+ "reader": "lane14",
+ "source": "expansion tranche t1 (lane 13 commission; lane 02 capture derivative-capture-expansion-t1-bundle-20261203T060402Z), primary verified against the packet face (accession 0000950131-96-002553, sha256 94763e25); cover/designation check first: Form 10-K 'For the fiscal year ended March 2, 1996', Apogee Enterprises, Inc. (Minnesota; Commission File 0-6365) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
