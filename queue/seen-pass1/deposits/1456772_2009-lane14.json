@@ -1,0 +1,47 @@
+{
+ "accession": "0001047469-10-001094",
+ "cik": 1456772,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express anchor-dated non-use: MD&A states 'We have no commercial paper, swaps, hedges, joint ventures or off balance sheet arrangements as of December 31, 2009' (R-D5 explicit non-use), and the only forward hedge language is permission without intention \u2014 'we may enter into interest rate hedge arrangements in the future, but we have no present intention to do so' (R-B8). The sole rate feature in the filing is the LIBOR floor on the firm's own $250M secured revolving credit facility (Note 8 / Item 7A: borrowings at LIBOR 'subject to a floor'; floor 2.00% vs one-month LIBOR 0.23% at December 31, 2009) \u2014 a pricing term of the firm's own debt, never bifurcated or carried as a derivative, so non-usage under R-B7's not-bifurcated limb. No swap, cap or collar position is stated in-year or at the anchor, and no in-year use is stated, so no EXITED_YE leg arises (R-B5). Whole read plus stem sweep: swap stem has exactly one hit (the non-use sentence), notional/collar/dedesignat- stems zero hits.",
+   "location": "MD&A \u2014 Liquidity and Capital Resources; MD&A \u2014 Impact of Inflation; Note 8 (Indebtedness); Item 7A",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "MD&A express statement of no swaps or hedges as of December 31, 2009; future interest-rate hedge arrangements named only as a possibility with no present intention; LIBOR floor is a term of the firm's own revolving credit facility debt, not a derivative position."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, position or exposure is stated anywhere in the document set: the registrant owns only U.S. properties, borrows in U.S. dollars (Item 7A), and the currency stem's only hits are the REIT tax-summary's generic 'clearly identified hedging transactions ... to manage risk of currency fluctuations' income-test exclusions (IRC section 856 boilerplate over no stated transaction) and investor-category functional-currency text. No CCIRS is named or described, so R-B1 is not engaged. Whole read plus stem sweep: no FX instrument of any class context (R-B12).",
+   "location": "Item 1 \u2014 Federal Income Tax Considerations (Income Tests); Item 7A; whole-document sweep",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or physical-delivery contract is stated anywhere in the document set; the registrant is a real estate investment trust owning office properties leased to government tenants. Commodit- stem has zero hits and no futures mention carries the filer as a party to any instrument (R-B11 looked-and-absent); no NPNS election is stated (R-B9 not engaged). Whole read plus stem sweep.",
+   "location": "Whole document \u2014 looked-and-absent (Item 1 Business; Notes 1-13; stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument is stated: no credit default swap (credit-default/CDS stems zero hits), no purchased or written credit protection, and no guarantee whose payout is triggered by a reference credit event (R-B15 not engaged). The credit stem's hits are the secured revolving credit facility itself, tenant creditworthiness and covenant/event-of-default language \u2014 the firm's own borrowing and lease exposure, not credit derivatives. The 14.29% equity-method investment in Affiliates Insurance Company (Note 7) is a shareholding in an affiliated insurer, not a credit-contingent contract of the registrant. Whole read plus stem sweep.",
+   "location": "Note 7 (Investment in Affiliates Insurance Company); Note 8; whole-document sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract the firm enters stands as an eq position: no equity swap, forward, purchased option or held warrant is stated anywhere (R-D6 / R-B10 looked-and-absent), and Item 12's equity compensation table shows no outstanding options, warrants or rights at December 31, 2009; Note 10 states 'We have no dilutive securities.' The only own-share instruments are share awards under the 2009 Incentive Share Award Plan \u2014 issuer-side, recorded under the eq.issuer payload per R-B2 \u2014 and the underwriters' over-allotment options are offering mechanics of the IPO/January 2010 offering, not positions of the firm.",
+   "location": "Item 12 (Equity Compensation Plan Information); Note 10 (Shareholders' Equity)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "2009 Incentive Share Award Plan: 31,350 Shares granted in 2009 (25,100 to officers/RMR employees vesting over five years; 1,250 per trustee vesting immediately), 1,968,650 Shares remaining available at December 31, 2009; share awards only \u2014 no options or warrants issued or outstanding."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001047469-10-001094, sha256 aa2924d8); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE on the body \u2014 Part II (Items 5-9B) stands in full in the primary and Item 8 routes to the audited consolidated financial statements and Notes 1-13 at Item 15 within the same document, all read entire; cover/designation check first: Form 10-K cover designates Government Properties Income Trust, 'For the fiscal year ended December 31, 2009' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
