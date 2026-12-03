@@ -1,0 +1,44 @@
+{
+ "accession": "0000950170-24-021473",
+ "cik": 1070494,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap stem returns zero hits in the entire body and no rate instrument is named in any note. Item 7A carries Interest Rate Risk only, over the investment portfolio (money market funds, U.S. Treasury notes, high-quality corporate and GSE debt, maturities generally under one year), stating a 10% rate change at December 31, 2023 and 2022 'would not have had a material effect' - sensitivity prose over held securities, not a position. The balance sheet carries no debt at all at the anchor (accounts payable, accrued liabilities, operating lease liabilities, other long-term liabilities only) and Note 4's recurring fair-value table holds no derivative asset or liability at either year-end. No in-year use, so INACTIVE not EXITED_YE (R-B5). No dedesignation language anywhere (R-B6).",
+   "location": "Part II, Item 7A (Interest Rate Risk); Item 8, Note 4 (Fair Value Measurements) and consolidated balance sheet",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract anywhere in the whole read: every 'forward' hit is forward-looking-statements prose, no forward, swap or option on currency is named in any note, and Note 4's fair-value table holds no FX instrument at either year-end. The foreign surface is operating, not contractual: a Swiss subsidiary, foreign net operating loss carryforwards, GILTI tax treatment, and foreign currency translation adjustments inside other comprehensive loss - non-derivative AOCI under R-D2, which never grounds a class. No cross-currency swap is named, so no CCIRS double-grounding arises (R-B1 not engaged). No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part II, Item 8, Notes 2 and 8 (foreign operations, translation adjustments, GILTI); whole-read stem sweep",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: no commodity instrument is named in any note, Note 4's fair-value table holds no commodity position, and the 'future'/'cap' stems return only clinical, regulatory and capitalization prose - no instance of the filer as a party to a commodity instrument (R-B11 stance test; R-B9 not engaged). No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole-read stem sweep; Part II, Item 8, Note 4 (Fair Value Measurements)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (credit-default and credit-derivative surfaces zero; R-B15 not engaged). The credit surface is Note 2's concentration-of-credit-risk policy over cash, cash equivalents, investments, accounts receivable and restricted cash - risk borne on held assets, policy language only (R-D3) - and Note 3's determination that credit losses on available-for-sale securities were immaterial at the anchor. The three letters of credit (Note 9: $2.0M corporate credit card programme, $0.4M fleet programme; Note 10: $3.1M lease) are bank-issued and fully secured by the Company's own restricted cash - the filer is applicant, not a writer of credit protection, and no guarantee of any third party's obligation is given anywhere. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part II, Item 8, Note 2 (Concentration of Risk), Note 3 (Investments) and Note 9/Note 10 (letters of credit)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant position at the anchor in the whole read. The issuer surface is carried on the eq.issuer payload: the exhibit index carries the Form of Amended and Restated Warrant to Purchase Common Stock (Exhibit 4.2) and Item 1A's registration-rights narrative records 489,269 shares issuable upon exercise of warrants owned by the Baker Entities as of May 16, 2022 - the filer's own issued warrants sit under eq.issuer (R-B2), and neither Note 6 nor the Note 2 EPS antidilutive population (stock options, ESPP purchase rights, RSUs and PSUs only, all three years) carries any warrant outstanding at December 31, 2023, nor is any warrant liability recorded, so no freestanding liability-classified own-share instrument grounds an eq position (R-B2 v2 not engaged). The only stock-price-linked liability is the contingent cash awards plan (Note 6), classified by the filer as a liability under ASC 718 and Monte Carlo valued - employee compensation apparatus, not a derivative instrument. The strategic investment was a held equity security (Neuren shares subscribed in 2018, sold in 2023 for $12.3M; Note 4 equity securities), an investment holding, not a derivative contract. No convertibles exist (convertible stem zero hits; no debt outstanding). No in-year contract use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part I, Item 1A (registration rights / Baker Entities warrants); Part IV, Item 15 exhibit index (Exhibit 4.2); Part II, Item 8, Note 2 (EPS), Note 4 (equity securities) and Note 6 (Stockholders' Equity)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer warrants to purchase common stock: Exhibit 4.2 carries the Form of Amended and Restated Warrant to Purchase Common Stock (incorporated by reference to the FY2019 Form 10-K) and Item 1A records 489,269 shares of common stock issuable upon exercise of warrants owned by the Baker Entities as of May 16, 2022 under the 2016 registration rights agreement; Note 6 (Stockholders' Equity) and the Note 2 EPS antidilutive population carry no warrant outstanding at December 31, 2023 and no warrant liability is recorded - issuer apparatus only, equity-side, no freestanding liability-classified own-share instrument"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "source": "expansion tranche t13 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t13-20261203T115241Z), primary verified against the packet face (accession 0000950170-24-021473, sha256 c558c038); guard partial-part BLOCKED verdict evaluated on the body: FALSE - the staged body is the complete filing unit (cover, Part I entire, Part II entire: Item 5, Item 6 [Reserved], Item 7 MD&A in full, Item 7A, Item 8 directing to the audited consolidated financial statements and Notes 1-11 plus Schedule II presented in-body under Item 15 from page F-1 - an intra-document presentation, not an Exhibit 13 delegation; Items 9-9C; Part IV Item 15 and signatures); the only incorporation by reference is Part III Items 10-14 to the proxy statement, the known-empty exclusion; no Exhibit 13 delegation anywhere; cover/designation check: Form 10-K cover designates ACADIA Pharmaceuticals Inc., 'For the fiscal year ended December 31, 2023' - designation matches the key year, anchor December 31, 2023; read whole from the staged packet",
+ "supersede": true
+}
