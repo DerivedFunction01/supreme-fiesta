@@ -1,0 +1,44 @@
+{
+ "accession": "0000950123-10-025337",
+ "cik": 1462418,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set (swap / notional / collar stems zero hits over the whole read and sweep). The firm's only borrowings are capital lease obligations ($664K at the anchor) and NCI's revolving secured credit facility (Note 10), repaid in full in January 2009 and terminated June 23, 2009 \u2014 a plain credit agreement, not a derivative position, and its repayment/termination is not in-year derivative use, so INACTIVE not EXITED_YE (R-B5). Interest expense is substantially an Ocwen allocation for pre-Separation periods (Note 17). No rate position in-year and none at the anchor.",
+   "location": "Whole filing \u2014 Note 10 (Line of Credit and Other Secured Borrowings); Note 17 (looked-and-absent over the whole read)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A states the firm's financial market risk 'consists primarily of foreign currency exchange risk' on its investment in non-U.S. dollar functional currency operations, 'which are very limited, to the extent that our foreign exchange positions remain un-hedged' \u2014 exposure language with no FX contract of any kind stated anywhere in the document set (no forward, swap, option or CCIRS; R-B1 not engaged). Note 2 carries translation mechanics only (monetary items at balance-sheet-date rates; translation gains/losses in net income). Exposure without an instrument is not present use at the anchor (R-B8).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Note 2 \u2014 Foreign Currency Translation and Transactions",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and the stem sweep (futures / commodity stems zero hits): no commodity contract, no futures stance as a party (R-B11), no NPNS election (R-B9 not engaged). The registrant is a mortgage-services / asset-recovery / technology provider with no commodity surface.",
+   "location": "Whole filing \u2014 Items 1-8 and Notes (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the document set (R-B15 not engaged; credit-default stems zero hits). The firm performs contingency debt collection for clients as agent (Financial Services segment) \u2014 a service business over clients' receivables, not a credit position of the firm; no CDS, no written or purchased credit protection, no guarantee book carried as a derivative.",
+   "location": "Whole filing \u2014 Item 1 (Business) and Notes (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant, ASR, or freestanding liability-classified own-share instrument anywhere in the document set. The issuer complex is compensation apparatus only: stock options and restricted shares under the 2009 Equity Incentive Plan (Note 13; 3,190,639 options outstanding at the anchor, equity-carried under ASC 718) \u2014 employee equity awards, not an eq position and not issuer financing under the eq.issuer boundary. Two tail forms recorded: (i) the put option agreements entered in February 2010 in connection with the MPA acquisition (Note 20, subsequent events) \u2014 written puts over an aggregate of 0.5 million of the firm's own shares at $16.84, entered AFTER the December 31, 2009 anchor, so no position at the anchor and no state set; issuer-side form under R-B2/R-B10, carried on the eq.issuer payload; (ii) the contemplated share repurchase programme (MD&A Section 4 \u2014 shareholder approval to be requested at the May 19, 2010 AGM) is programme language with no contract entered, INACTIVE under R-B5/R-B8.",
+   "location": "Note 13 (Stockholders' Equity and Equity-Based Compensation); Note 20 (Subsequent Events); MD&A Section 4 \u2014 Liquidity",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Put option agreements entered in February 2010 with certain sellers in the acquisition of The Mortgage Partnership of America, L.L.C. (Note 20, subsequent events): each seller may put up to 25% per year of eligible shares, an aggregate of 0.5 million shares of Altisource common stock, at $16.84 per share. Written puts over the firm's own shares entered after the December 31, 2009 anchor \u2014 recorded as an issuer-side tail form; not a position at the anchor and sets no state."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0000950123-10-025337, sha256 3eb5fd6d); cover/designation check first: Form 10-K cover designates Altisource Portfolio Solutions S.A., 'FOR THE FISCAL YEAR ENDED DECEMBER 31, 2009' (Commission File Number 001-34354) \u2014 designation matches the key year; anchor December 31, 2009; financial statements and notes stand in-body in the primary (Item 8) \u2014 no exhibit delegation, no shell; read whole from the staged packet (Part III Items 10-14 proxy-incorporated stubs and the signature block excluded per protocol), stem sweep after the read: swap/notional/futures/collar/credit-default stems zero hits, deriv- mass is 'derived' prose, hedg- mass is a customer-class 'hedge funds' mention and Item 7A's 'un-hedged' exposure sentence",
+ "supersede": true
+}
