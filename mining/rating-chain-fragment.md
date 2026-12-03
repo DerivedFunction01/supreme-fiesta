@@ -1,46 +1,62 @@
-# Rated-feature register fragment — family: chain (lane 03, ML strand)
+# Rated-feature register fragment — family: chain (lane 03, ML strand) — CORRECTED
 
 For lane 14 successor (cascade strata design) and the
 coordinator. Ratings are a selection stratum for cascade
 design; they never label. Gold entry stays blind-read.
 
+**Correction notice.** This fragment supersedes the version
+landed at fb667b91 in full. That version's figures rested on
+a defective join in the rating instrument: `knowns.csv`
+accessions are mixed-format (249 dashed of 6,112 distinct;
+the rest dashless) while every hit adsh is dashed, and the
+instrument joined verbatim — so it fired only on the dashed
+minority (ir anchor support read 64 against a true 1,313).
+Lane 14's verification (2026-12-03) established the defect
+from split fingerprints; the cure is dash normalization on
+both sides of the join in `mining/feature_rating.py`
+(empty-accession rows dropped), and every figure below is
+re-derived on the cured join. The earlier winner pattern
+and inversions do not survive and are replaced, not
+annotated.
+
 **Basis.** Feature = leaf fires for a register cell iff a
-hit row's adsh equals the cell's accession (accession-exact
-join). Register: `knowns.csv` at fire time, 30,360 decided
-cells (6,072 accessions × 5 classes). Hit sets: lane 02
-chain-a (hits sha256 82e50970…) + chain-b (290e0ed0…),
-banked complete. Instrument `mining/feature_rating.py`;
-full machine output deposited as `mining/rating-chain.json`
-(sha256 ad8ed069…). Run of record
-`derivative-mining-rating-chain-20261203T181253Z` on
-azure-oasis-52, ran-green. (First run `…T180216Z` was
-discarded at this seat before landing: its register loader
-keyed cells by accession alone and collapsed the five class
-cells per accession into one; the re-fire's loader keys by
-(accession, class).)
+hit row's adsh equals the cell's accession, dashes
+normalized away on both sides. Register: `knowns.csv` at
+fire time, 30,030 decided cells. Hit sets: lane 02 chain-a
+(hits sha256 82e50970…) + chain-b (290e0ed0…), banked
+complete. Instrument `mining/feature_rating.py`; machine
+output deposited as `mining/rating-chain.json` (sha256
+ecf4f1f6…). Run of record
+`derivative-mining-rating-chain-20261203T183512Z` on
+azure-oasis-52, ran-green.
 
 **Rating form.** Per leaf × class: global (eras pooled),
 era-level (pre2001 / fas133 / fas161 / offsetting / asu
 bands), and shrunk mixtures w·era + (1−w)·global with
 w = n_e/(n_e + k), k ∈ {25, 100, 400}. Separation =
 recall on ACTIVE_YE − hit rate on INACTIVE. Support floor
-5 hits for winner scoring.
+5 hits for winner scoring. A leaf's hit count is
+class-independent (each accession carries all five class
+cells); precision/recall/separation vary by class gold.
 
-## Per-leaf global ratings (own class first)
+## Per-leaf global ratings
 
-| leaf | class | hits on register | precision (ACTIVE_YE) | recall | separation |
+| leaf | register hits | own class | precision | recall | separation |
 |---|---|---|---|---|---|
-| menu.chain_ir_anchor | ir | 64 | .703 | .029 | .025 |
-| menu.chain_fx_anchor | fx | 3 | 1.000 | .002 | .002 |
-| menu.chain_cp_anchor | cp | 9 | .556 | .006 | .005 |
-| menu.chain_cr_anchor | cr | 4 | .750 | .010 | .010 |
-| menu.chain_eq_anchor | eq | 6 | .500 | .004 | .004 |
+| menu.chain_ir_anchor | 1,313 | ir | .654 | .552 | .469 |
+| menu.chain_fx_anchor | 114 | fx | .877 | .076 | .074 |
+| menu.chain_cp_anchor | 123 | cp | .512 | .079 | .068 |
+| menu.chain_cr_anchor | 344 | cr | .584 | .679 | .657 |
+| menu.chain_eq_anchor | 108 | eq | .435 | .065 | .054 |
 
-Cross-class, the ir anchor is the family's only leaf with
-register support above the floor in every class (64 hits;
-separation .013 fx, .003 cp, .017 cr, .007 eq). The other
-four anchors rest on 3–9 register hits each — their ratings
-are thin and are carried as such, not smoothed.
+Cross-class, the anchors are broad: the ir anchor carries
+separation .227 (fx), .172 (cp), .569 (cr), .141 (eq) —
+its cr separation exceeds every leaf's except the cr
+anchor's own .657; the cr anchor separates .132 (ir),
+.123 (fx), .095 (cp), .210 (eq) besides its own class.
+These are real features on the cured basis, not merely
+population anchors; the superseded fragment's contrary
+reading was the join artifact.
 
 ## Weighting test — winner per class
 
@@ -48,38 +64,39 @@ Mean separation across the family's leaves, per variant:
 
 | class | global | era | shrunk25 | shrunk100 | shrunk400 | winner |
 |---|---|---|---|---|---|---|
-| ir | .0097 | .0334 | .0075 | .0075 | .0074 | era |
-| fx | .0053 | .0161 | .0049 | .0049 | .0048 | era |
-| cp | .0029 | .0052 | .0023 | .0022 | .0022 | era |
-| cr | .0095 | .0450 | .0238 | .0230 | .0205 | era |
-| eq | .0044 | .0044 | .0036 | .0036 | .0037 | global |
+| ir | .1405 | .1574 | .1463 | .1457 | .1441 | era |
+| fx | .0953 | .1064 | .0954 | .0952 | .0946 | era |
+| cp | .0768 | .1171 | .1057 | .1039 | .0984 | era |
+| cr | .3048 | .2591 | .2390 | .2426 | .2536 | global |
+| eq | .1007 | .0946 | .0798 | .0807 | .0836 | global |
 
-Era-level wins ir/fx/cp/cr; no shrunk mixture wins any
-class (the mixtures sit between global and era, closer to
-global — with era strata this thin, shrinkage mostly
-dilutes). All scores are small in absolute terms: on the
-accession-exact basis the chain anchors are population
-anchors, not discriminators — their separation is an order
-below a working cascade leaf's, and lane 14 should consume
-them as strata anchors, not as scored features.
+Era-level wins ir/fx/cp; global wins cr/eq; no shrunk
+mixture wins any class. (Against the superseded fragment:
+cr flips from era to global; the rest of the winner pattern
+holds, at separations an order of magnitude larger.)
 
 ## Inversions (era rating inverts global, named individually)
 
-All four are the ir anchor read cross-class:
+Five, all in the late eras:
 
-- chain_ir_anchor × cp, fas133: global +.0032, era −.0077
-- chain_ir_anchor × cp, asu: global +.0032, era −.0140
-- chain_ir_anchor × cr, fas133: global +.0171, era −.0248
-- chain_ir_anchor × eq, fas133: global +.0068, era −.0052
+- chain_cp_anchor × cr, offsetting: global +.0243, era −.0133
+- chain_cp_anchor × cr, asu: global +.0243, era −.0229
+- chain_fx_anchor × cr, asu: global +.1756, era −.0124
+- chain_fx_anchor × eq, asu: global +.0718, era −.0041
+- chain_ir_anchor × eq, asu: global +.1405, era −.0541
+
+The asu-era cross-class readings of these anchors run
+against their pooled sign — lane 14's strata design should
+not carry a cross-class anchor leg into the asu era on its
+global rating.
 
 ## Clusters
 
 Co-hit Jaccard over decided accessions, single-linkage at
 ≥ 0.5: **no pair clusters** — all five anchors stand as
-singleton clusters, each carrying its own row in the machine
-output. Nearest pair: chain_cr_anchor ~ chain_fx_anchor at
-0.40. Union separations per cluster equal the per-leaf
-figures above (singletons).
+singleton clusters (no pair reaches even 0.2 on the cured
+basis). Union separations per cluster equal the per-leaf
+figures in the machine output.
 
 ## Guard-feature test
 

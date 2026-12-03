@@ -37,13 +37,24 @@ SUPPORT_FLOOR = 5
 JACCARD_CLUSTER = 0.5
 
 
+def norm_accession(a):
+    # register accessions are mixed-format (mostly dashless);
+    # hit adsh are dashed. The join normalizes dashes away on
+    # both sides — a verbatim join fires only on the dashed
+    # minority (lane 14 verification, 2026-12-03).
+    return a.replace("-", "").strip()
+
+
 def load_register(path):
     # one register row per (accession, risk_class) cell — the
     # same accession carries up to five class cells, so the
     # cell key is the pair, never the accession alone.
     cells = {}
     for r in csv.DictReader(open(path)):
-        cells[(r["accession"], r["risk_class"])] = {
+        acc = norm_accession(r["accession"])
+        if not acc:
+            continue
+        cells[(acc, r["risk_class"])] = {
             "cik": r["cik"], "fy": int(r["fiscal_year"]),
             "class": r["risk_class"], "state": r["state"],
             "era": era_of(int(r["fiscal_year"])),
@@ -59,8 +70,8 @@ def load_hits(paths):
             if not line.strip():
                 continue
             h = json.loads(line)
-            leaf_acc[h["leaf"]].add(h["adsh"])
-            leaf_all_acc[h["leaf"]].add(h["adsh"])
+            leaf_acc[h["leaf"]].add(norm_accession(h["adsh"]))
+            leaf_all_acc[h["leaf"]].add(norm_accession(h["adsh"]))
     return leaf_acc
 
 
@@ -103,7 +114,8 @@ def main():
     out = {"family": args.family,
            "feature_basis": "accession-exact: leaf fires for a "
                             "register cell iff a hit row's adsh "
-                            "equals the cell accession",
+                            "equals the cell accession, dashes "
+                            "normalized away on both sides",
            "register_cells": len(cells),
            "leaves": {}}
     winners = {}
