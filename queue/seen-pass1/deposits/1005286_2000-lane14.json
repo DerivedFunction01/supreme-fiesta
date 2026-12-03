@@ -1,0 +1,47 @@
+{
+ "accession": "0000912057-01-002882",
+ "cik": 1005286,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swap agreement with a bank entered February 2, 2000, expiring October 30, 2002 (after the October 29, 2000 anchor): notional amount $5,250,000 at October 29, 2000 and fair value approximately $25,000 at October 29, 2000; Item 7A tables the swap pay fixed (avg. pay rate 7.02%) / receive variable (avg. receive rate 6.71%) with $5,250K notional in the 2001 maturity column and fair value $25K - a position held at year-end, maturity after the anchor, no termination stated (R-D1). Pre-SFAS 133 accrual treatment (differential accrued as an adjustment to interest expense); no designation or dedesignation event stated, dedesignated false (R-B6). Item 7A and Note 1 cross-refer to 'Note 10' for the swap; the agreement text stands in Note 9.",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk), interest rate derivative financial instruments table; Note 9 (Debt), interest rate swap paragraph",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap.pay_fixed": "single-currency interest rate swap, pay fixed 7.02% / receive variable 6.71%, notional $5,250,000 at October 29, 2000, entered February 2, 2000, expiring October 30, 2002, limiting the effective rate on a portion of long-term debt to a maximum of 9.52%; fair value approximately $25,000 at the anchor (Note 9; Item 7A)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no foreign-exchange contract, forward, option or currency swap anywhere in the document set (currency-swap and cross-currency stems zero hits). Foreign surface is operating exposure only - export product sales of $35.6M in fiscal 2000 (Note 13) and the Euro / international-operations risk-factor discussion, with foreign sales priced in U.S. dollars; no FX position stated at the October 29, 2000 anchor or in-year.",
+   "location": "whole document (read entire + stem sweep); Item 7 risk factors (international operations; the Euro currency) and Note 13 (export sales) - exposure prose only",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no commodity contract, no futures position with the filer as a party, no forward purchase contract and no NPNS election anywhere (futures-contract, NPNS and normal-purchase stems zero hits). The sole 'commodity' occurrence is weather/commodity-price exposure prose in the risk factors; Apio's percentage interests in crops ('Investment in farming activities', Note 1) are physical crop-proceeds participations, not derivative contracts, and no NPNS election is stated for them (R-B9 not engaged).",
+   "location": "whole document (read entire + stem sweep); Item 7 risk factors (adverse weather conditions / commodity prices); Note 1 (Investment in farming activities)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no credit derivative, credit-default instrument or credit-contingent payout anywhere (credit-default and credit-derivative stems zero hits; R-B15 not engaged). The credit surface is context only - Note 1 concentrations-of-credit-risk policy prose over cash, receivables and grower advances, and the allowance for doubtful accounts (Schedule II); no guarantee or letter of credit is stated (guarantee stem's only hit is U.S.-government-guaranteed securities in the policy sentence).",
+   "location": "whole document (read entire + stem sweep); Note 1 (Concentrations of credit risk); Schedule II",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no equity swap, forward, purchased option or held warrant entered, and no freestanding own-share instrument the filing liability-classifies, so the R-B2 v2/v3 classification split does not engage; issuer instruments stand in the eq.issuer payload and do not set the state. Tail form recorded: the Apio purchase agreement's contingent payment of up to $1.25 million to the sellers if Landec's common stock trades at an average price below $6.00 per share during the last twenty trading days of June 2001 (Note 2) - an equity-price-contingent purchase-price term embedded in the acquisition agreement, not freestanding, priced non-class.",
+   "location": "whole document (read entire + stem sweep); Note 7 (Warrants); Note 8 (Convertible Preferred Stock); Note 2 (contingent stock-price payment)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Series D warrants issued July 1993 in connection with the sale of Series D Preferred Stock: warrants to purchase 186,349 shares of Common Stock at $4.31 per share for $5,357 in cash; in a cashless exercise during fiscal year 1998, 46,587 shares were issued in exchange for the warrants (Note 7; Item 5); no expiry or cancellation of any remaining balance stated and no liability classification stated - sub-state: issued 1993, partially exercised fiscal 1998. Series A-1 / Series A-2 Convertible Preferred Stock issued November 19, 1999 under the Series A Preferred Stock Purchase Agreement: 166,667 shares issued and outstanding at October 29, 2000 ($9,149K), each share convertible at the holder's option into ten shares of Common Stock, with automatic conversion on November 29, 2003 (Note 8) - sub-state: outstanding at year end. Employee, director and subsidiary stock option plans and the employee stock purchase plan are compensation apparatus, not issuer financing instruments, and are not recorded here."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2000,
+ "reader": "lane14",
+ "source": "expansion tranche t3 (lane 13 commission; lane 02 capture derivative-capture-expansion-t3-bundle-20261203T064220Z per the packet face), primary verified against the packet face (accession 0000912057-01-002882, sha256 edb0ed50); cover/designation check first: Form 10-K cover designates Landec Corporation, 'FOR THE FISCAL YEAR ENDED OCTOBER 29, 2000' - designation matches the key year; read whole from the staged packet (entire primary read in order, Part III Items 10-14 proxy-incorporation stubs and the signature block excepted, plus the over-broad stem sweep as completeness check)",
+ "supersede": true
+}
