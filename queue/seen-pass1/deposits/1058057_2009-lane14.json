@@ -1,0 +1,50 @@
+{
+ "accession": "0001193125-09-070629",
+ "cik": 1058057,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: zero swap hits in the body; Item 7A's Interest Rate Risk section covers only the cash/investment portfolio (holdings exposure, not a rate position); the $400.0M term loan was fully repaid in Q4 FY2009 with no hedge stated at any point (Note 8); AOCI is unrealized gains/losses on available-for-sale securities only (Note 1) \u2014 non-derivative AOCI (R-D2). No in-year use stated, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part II, Item 7A (Interest Rate Risk); Note 8 \u2014 Term Loans; Note 1 (Comprehensive Income)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.note": "Non-class position recorded for whole-document completeness: the UBS auction-rate-securities settlement put \u2014 a put option the firm received in Q4 FY2009 and holds at the anchor over its own $5.0M par ARS holding, carried in long-term investments at fair value under an SFAS 159 election (Note 3; Item 7A). Its underlying is a student-loan-backed debt security the firm holds \u2014 not a rate contract, not own shares, not another firm's equity, and not credit-contingent \u2014 so it grounds no class state (R-B7 non-class-underlying treatment)."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "The filing's only FX-derivative text is Item 7A's stated-practice sentence: 'Occasionally, we will enter into short-term forward exchange contracts to hedge exposures for purchases denominated in foreign currencies such as the Singapore Dollar and the New Israeli Shekel. We do not enter into any other derivative financial instruments for trading or speculative purposes.' No position, notional, or fair value at the January 31, 2009 anchor and no in-year transaction is stated anywhere in the document set, so the sentence prices INACTIVE under R-B8's stated-practice form and the R-D1 anchor test \u2014 not EXITED_YE, no in-year use being stated either (R-B5). No CCIRS, so R-B1 is not engaged.",
+   "location": "Part II, Item 7A (Foreign Currency Exchange Risk)",
+   "state": "INACTIVE",
+   "features": {
+    "no_trading": "Item 7A states the firm does not enter into any other derivative financial instruments for trading or speculative purposes, in the same passage as the FX forward practice sentence."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance as a party (R-B11), or NPNS election (R-B9 not engaged) anywhere in the whole read \u2014 a fabless semiconductor registrant; its purchase commitments are foundry manufacturing orders, not commodity derivatives. Looked-and-absent over the whole body and sweep.",
+   "location": "whole filing (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere (R-B15 not engaged; credit-default stems zero hits). The credit surface is Note 1's concentration-of-credit-risk disclosure over cash, investments and trade receivables, and Note 12's ordinary-course intellectual-property indemnities and guarantees, for which no liability is recorded \u2014 none is a credit derivative position.",
+   "location": "Note 1 (Concentration of Credit Risk); Note 12 (Indemnities, Commitments and Guarantees)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read. The only equity-linked instruments are issuer-side: the June 2003 acquisition warrants under eq.issuer; employee/director stock options and the ESPP are compensation apparatus; preferred shares are authorized with none issued, so no conversion feature stands.",
+   "location": "Note 9 \u2014 Shareholders' Equity (Warrants); Consolidated Statements of Shareholders' Equity",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrants issued June 2003 as acquisition consideration: 2,172,732 warrants at $4.61/share, five-year life, value recorded in purchase accounting (equity-classified; no derivative liability carried at any point). Approximately 2,170,839 had been exercised by January 31, 2009 (1,730,434 shares net-issued; fiscal 2009 exercises issued 1,680K shares), the small residue expiring with the five-year term in June 2008, inside FY2009; Note 9 states expressly that as of January 31, 2009 there were no warrants outstanding. Issuer instrument under R-B2 \u2014 sub-state: none outstanding at the anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "expansion tranche t7 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t7-20261203T083804Z), primary verified against the packet face (accession 0001193125-09-070629, sha256 4a2da253); guard partial-part BLOCKED verdict evaluated on the body: does not hold \u2014 the staged body is the complete filing unit (cover, Parts I, II and IV entire, Item 8 audited financial statements with Notes 1-15 bound in; Part II present in full) and was read whole; cover/designation check: Form 10-K cover designates Marvell Technology Group Ltd., 'For the fiscal year ended January 31, 2009' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
