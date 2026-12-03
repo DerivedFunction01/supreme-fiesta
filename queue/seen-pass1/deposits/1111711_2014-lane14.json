@@ -1,0 +1,58 @@
+{
+ "accession": "0001111711-15-000008",
+ "cik": 1111711,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 16-A and Note 14: $500.0 million of fixed-to-floating interest rate swaps, designated as fair value hedges of the $500.0 million 5.40% senior notes, stood at December 31, 2013 (Level 2 price risk management asset of $21.1 million) and expired on July 15, 2014 contemporaneous with redemption of the notes at maturity (receive fixed 5.40%, pay 6-month BBA LIBOR plus 0.78%). The December 31, 2014 recurring fair value table carries no interest rate line, and Note 1-U states there were no material derivative instruments as of December 31, 2014 \u2014 in-year use with none held at the anchor prices EXITED_YE. Expiry at maturity is not a dedesignation event, so no R-B6 flag. Considered and excluded under R-B13: the three interest rate swaps (notional $420.0 million) of Millennium Pipeline, an equity-method investee, terminated and cash-settled in August 2010, whose residual unrecognized cash-flow-hedge loss ($16.6 million at the anchor) amortizes through NiSource's share of Millennium's OCI \u2014 the affiliate's positions do not flow down to the consolidating parent's row.",
+   "location": "Note 16-A (Fair Value Measurements) and Note 14 (Long-Term Debt); Note 19 (Millennium equity-method OCI)",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.exited_fair_value_hedge_swaps": "$500.0 million fixed-to-floating interest rate swaps designated as fair value hedges expired July 15, 2014 with the redemption of the hedged 5.40% senior notes; none held at December 31, 2014",
+    "ir.note": "Millennium Pipeline (equity-method investee) interest rate swaps, notional $420.0 million, terminated August 2010; residual AOCI loss amortization is an equity-method pickup excluded under R-B13, not a NiSource position"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency instrument appears anywhere in the filing: the stem sweep returns zero hits for currency, euro, yen and cross-currency over the whole body; operations are domestic (gas distribution, pipeline, Indiana electric), and the Note 16 fair value tables carry no foreign currency line at either anchor. No cross-currency swap exists, so no ccirs payload arises.",
+   "location": "Whole filing (stem sweep); Note 16-A fair value tables",
+   "state": "INACTIVE",
+   "features": {
+    "fx.absent": "No foreign exchange contract, cross-currency swap or foreign-currency exposure is stated anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Note 16-A recurring fair value table at December 31, 2014 carries Price risk management assets of $0.1 million and liabilities of $14.3 million under Commodity financial price risk programs, comprising commodity exchange-traded and non-exchange-based derivative contracts (the note names swaps, forwards and options as the non-exchange-based forms). Note 1-C records restricted cash rising to $24.9 million primarily on higher margin requirements due to open derivative contracts, and the cash flow statement carries net changes in price risk management assets and liabilities in each year \u2014 commodity derivative contracts stand open at the anchor. Item 7's statement that there are no material commodity price risk assets or liabilities is a fair-value materiality statement over a book whose gross liability is $14.3 million, not a statement of non-use (R-B3). Note 1-U mentions the normal purchase normal sale exemption only as generic ASC 815 policy; no contract is identified as NPNS-elected, and the anchor book is carried at fair value.",
+   "location": "Note 16-A (Fair Value Measurements); Note 1-C and Note 1-U; Item 7 Market Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.commodity_price_risk_programs": "Commodity financial price risk programs at fair value at December 31, 2014: assets $0.1 million, liabilities $14.3 million \u2014 exchange-traded and non-exchange-based contracts (swaps, forwards, options) for natural gas and power price risk, open at the anchor"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative position is held or written. The only credit default swap references in the filing are to CDS pricing levels used as a market-based metric for evaluating the financial status of banking partners and counterparties (Item 1A and MD&A Credit Risk) \u2014 a monitoring input, not a position. Note 18-A guarantees are subsidiary-debt guarantees ($7,960.5 million), securitization and letter-of-credit support, and $25.6 million of purchase and sale agreement performance guarantees \u2014 own-obligation support forms with no credit-contingent payout on a third party's credit event (R-B15 not engaged); the $16.2 million Millennium debt service reserve letter of credit is affiliate debt support of the same form.",
+   "location": "Item 1A Risk Factors; MD&A Credit Risk; Note 18-A (Guarantees and Indemnities)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.absent": "Credit default swaps appear only as a pricing metric for monitoring counterparty creditworthiness; no credit derivative position, protection sale or credit-contingent payout contract is stated"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position is held at the anchor: no equity swap, held warrant or own-share contract appears in the filing. The issuer-side specimen is the Forward Agreements of September 14, 2010 \u2014 forward sale agreements with a Credit Suisse affiliate over 24,265,000 shares of NiSource common stock, settled September 10, 2012 by physical delivery of the shares for $339.1 million cash \u2014 an own-share forward that closed two years before FY2014, carried under the eq.issuer payload as a historical form, not an FY2014 position and not an EXITED state. Series A Junior Participating Preferred Shares (4,000,000 designated of the authorized preferred) are rights-plan apparatus with no shares outstanding. Employee stock options and share awards under the Omnibus Plan are compensation apparatus, not equity derivative positions.",
+   "location": "Note 12 (Common Stock \u2014 Forward Agreements); Note 11 (Preferred Stock); Note 13 (Share-Based Compensation)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Forward sale agreements over 24,265,000 shares of NiSource common stock entered September 14, 2010 with a Credit Suisse affiliate and physically settled September 10, 2012 for $339.1 million \u2014 own-share forward closed pre-year; 4,000,000 Series A Junior Participating Preferred Shares designated (rights plan), none outstanding",
+    "eq.absent": "No equity swap, held warrant, or open own-share forward stands at December 31, 2014"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001111711-15-000008, sha256 c2475a12); cover/designation check first: Form 10-K cover designates NiSource Inc., fiscal year ended December 31, 2014 \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
