@@ -1,0 +1,44 @@
+{
+ "accession": "0000936392-03-000382",
+ "cik": "46267",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative anywhere in the document set: swap, hedg-, notional and collar stems return zero hits on the whole read plus sweep. Item 7A manages interest rate risk by NPV simulation of the balance sheet and by contractual caps and floors written into the Bank's own adjustable-rate loans - terms of loans the Bank holds as lender, not derivative contracts. Note 16's SFAS 107 fair-value table carries no derivative line item. No in-year derivative use is stated either, so the row is INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A; MD&A Interest Rate Risk Management; Note 16",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure or instrument anywhere in the document set: the only currenc- hits are the false friends 'occurrence' and 'concurrence', foreign- stem zero hits; the Company is a domestic USD thrift lender with no FX programme or position stated.",
+   "location": "whole document set (read + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "commodit- stem zero hits across the whole document set; no commodity contract, no futures stance as a party (R-B11), and no NPNS election stated (R-B9 not engaged).",
+   "location": "whole document set (read + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout (R-B15 not engaged). Note 15's credit-related off-balance-sheet instruments are letters of credit, and the filing states there were no outstanding letters of credit issued by the Bank at December 31, 2002 and 2001; the six FHLB-issued letters of credit ($193.5 million) run in the Bank's favour as collateral for State of California deposits. Lending commitments ($76.2M construction and land, $5.1M income property and estate, $9.3M lines of credit, $70.5M approved loans) are ordinary loan commitments, and Note 14's indemnifications (real-estate leases; officers/directors) carry no recorded liability and are not credit-contingent payout instruments.",
+   "location": "Note 15 - Off-Balance Sheet Activity; Note 14 - Commitments and Contingencies; MD&A liquidity section",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered: no own-share forward or ASR (R-B10), no equity swap, no purchased option and no held warrant (R-D6) anywhere in the document set. The own-share surface is issuer-side only - the December 1995 issued warrants recorded in the eq.issuer payload, and employee/director stock option plans under Note 11 (compensation apparatus). Share repurchases under the $5.0M authorization are executed purchases of treasury stock, not contracts.",
+   "location": "Note 11 - Stockholders' Equity; EPS note; Note 12 - Capital and Debt Offerings",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrants issued by the Company in December 1995, currently exercisable, expiring December 11, 2005; exercise price reduced to $2.128 and shares purchasable increased to 2,512,188 on the July 1998 common stock offering (EPS note; Exhibit 4.2 form of warrants). Exercises in 2001 and 2002 were recorded in common stock and capital in excess of par value in the statements of stockholders' equity, with no liability carrying at any date - equity-classified issued warrants, recorded under eq.issuer per R-B2 and not an eq position. Also issuer-side: the Capital Securities (Note 12) call options and coupon rate caps (11.00%/12.00%) are terms of the Company's own issued junior subordinated debentures, not bifurcated (R-B7 carve-out)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2002,
+ "reader": "lane14",
+ "source": "expansion tranche t3 (lane 13 commission; lane 02 capture derivative-capture-expansion-t3-20261203T064220Z per the packet face), primary verified against the packet face (accession 0000936392-03-000382, sha256 ebf435cd); cover/designation check first: Form 10-K cover designates 'For the fiscal year ended December 31, 2002', Hawthorne Financial Corporation, Commission file number 0-1100 - designation matches the key year; Item 8 incorporates the financial statements at pages A-1 through A-42 of the same primary, so no exhibit is absent; read whole from the staged packet",
+ "supersede": true
+}
