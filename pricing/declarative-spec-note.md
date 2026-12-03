@@ -61,6 +61,18 @@ build is commissioned by this note.
   wide-window list leaf on the same gold specimens — and
   the form enters the registry vocabulary now, ahead of
   that price, so the build has it from the start.
+  Lane 14's construction parameters (its priced account
+  stands at pricing/instrument-menu-family.md: 112
+  leaves, 5,600 cells): instrument–instrument adjacency
+  pairs at NEAR(5), instrument–position pairs (to
+  notional / fair value) at NEAR(6); a filing is a clique
+  hit when ≥1 instrument–position pair fires and the
+  instrument–instrument pairs connect ≥2 instruments,
+  scored by sub-clique size (2 / 3 / 4+). Singly the
+  pairs are weak co-occurrences whose single prices read
+  as rejections — provisional and revivable in
+  combination under the seeding rule, as the synergy form
+  provides.
 - **GroupQuota is the standing answer to correlated
   evidence.** OR packs and twin families are one evidence
   group, not independent votes — the twin family's
