@@ -1,0 +1,44 @@
+{
+ "accession": "0000950123-96-001510",
+ "cik": 95029,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set (swap/hedg/notional stems zero hits over the whole submission). The balance sheet carries no borrowings at all at December 31, 1995 or 1994 (no debt line; EX-27 FDS BONDS 0, INTEREST-EXPENSE 0) and MD&A states the Company has historically not required external financing and does not anticipate any need through 1996. The only rate content is interest income on Treasury Bill holdings (Other income-net) and the Supplemental Executive Retirement Plan's discount-rate definition in EX-10.5 - terms of holdings and of a compensation plan, not positions. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "EX-13.1 consolidated balance sheets and MD&A (Financial Condition); 10-K Items 1-9 entire; EX-27 FDS",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract, forward, or cross-currency swap anywhere (currenc- hits are all 'occurrence' in the EX-10.6 operating agreement). Note 1 (EX-13.1): 'Substantially all sales are domestic'; Note 7: 'export sales are not significant'; Item 1 states foreign sales were less than 10% of consolidated net sales in each of the past three years - exposure without an instrument is not use (R-B8). No CCIRS named, so R-B1 double-grounding is not engaged.",
+   "location": "EX-13.1 Notes 1 and 7; 10-K Item 1 (Marketing and Distribution)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance as a party (R-B11), or NPNS election (R-B9 not engaged) anywhere in the set. Titanium metal alloys and other raw materials are bought under ordinary-course purchasing arrangements (a short-term, approximately one-year arrangement with one titanium supplier, Item 1 / MD&A) - physical procurement for the Company's own casting production, no election stated and no contract carried as a derivative. The sole 'cap' hit is the 'Cap & Ball' revolver model name.",
+   "location": "10-K Item 1 (Manufacturing; Products--Investment Castings); EX-13.1 MD&A (Financial Condition)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout or credit derivative anywhere (R-B15 not engaged; credit-default stem zero hits). The credit surface is exposure borne on the Company's own trade receivables: Note 7's concentration of credit risk (five firearm distributors aggregating $8.1M; one casting customer $5.1M at December 31, 1995) with periodic credit evaluations and no collateral required - risk on held assets, not a written credit position. The EX-10.6 operating agreement's member-committee consent threshold for guarantees over $500,000 is a governance consent item; no guarantee issued by the Company is stated anywhere.",
+   "location": "EX-13.1 Note 7 (Industry Segment Data and Concentrations of Credit Risk); EX-10.6 operating agreement consent provisions",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant, and no freestanding liability-classified own-share instrument anywhere in the set (warrant hits are breach-of-warranty litigation prose and representations-and-warranties boilerplate). The issuer complex stands under the eq.issuer payload: the Stock Bonus Plan (Note 5, EX-13.1) - 3,000 shares issued in 1995 and 251,000 shares reserved for future awards at December 31, 1995 - equity-carried compensation awards under R-B2. No warrants or convertibles issued; non-voting common authorized, none issued.",
+   "location": "EX-13.1 Note 5 (Stock Bonus Plan) and consolidated statements of stockholders' equity; 10-K Item 1 / balance sheet equity section",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Stock Bonus Plan: awards of the Company's own Common Stock to key employees - 3,000 shares issued in 1995 (equity statement), 251,000 shares reserved for future awards at December 31, 1995; issuer-side compensation instrument under R-B2, not an eq position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t18 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t18-redrive-20261203T140418Z), primary verified against the packet face (accession 0000950123-96-001510, sha256 29bf2d1e); cover/designation check first: Form 10-K405 cover designates Sturm, Ruger & Company, Inc. 'FOR THE FISCAL YEAR ENDED DECEMBER 31, 1995' (conformed period of report 19951231) - designation matches the key year; read whole from the staged packet under the pre-2001 form. The 10-K delegates Items 5-8 to the 1995 Annual Report to Stockholders, which stands inside the packet as EX-13.1 (sequence 5) and was read in full as part of the document set under R-B4 - no shell; the financial-statement evidence for all five rows stands in EX-13.1.",
+ "supersede": true
+}
