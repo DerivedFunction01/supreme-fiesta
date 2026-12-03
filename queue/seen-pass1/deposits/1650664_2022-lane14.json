@@ -1,0 +1,44 @@
+{
+ "accession": "0001558370-23-001764",
+ "cik": 1650664,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: swap and notional stems return zero hits over the entire body; Item 7A's rate exposure is investment-portfolio sensitivity only (cash and marketable securities in U.S. government-backed securities; a 100bp move stated immaterial) with no hedging instrument named; Note 2 states expressly the Company has no financial instruments with off-balance sheet risk such as foreign exchange contracts, option contracts, or other foreign hedging arrangements; the balance sheet carries no debt and no derivative line at either year-end; AOCI is unrealized loss on marketable debt securities only, never derivative evidence (R-D2). No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A; Note 2 (Concentrations of Credit Risk and Off-Balance Sheet Risk); Consolidated Balance Sheets",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Note 2: the Company has no financial instruments with off-balance sheet risk such as foreign exchange contracts, option contracts, or other foreign hedging arrangements (R-D5 explicit non-use). Item 7A adds that substantially all liabilities at December 31, 2022 were U.S. dollar denominated and the Company does not have any material exposure to foreign currency exchange rate risk. No FX contract, forward or option anywhere; no cross-currency swap named, so R-B1 is not engaged and no ccirs payload attaches.",
+   "location": "Note 2 (Concentrations of Credit Risk and Off-Balance Sheet Risk); Item 7A",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: commodity and futures stems return zero hits in the entire body; no commodity contract, no futures stance as a party (R-B11), and no normal-purchases/normal-sales election (R-B9 not engaged). The registrant is a clinical-stage genome editing company whose business text carries no commodity surface of any kind.",
+   "location": "Whole read \u2014 Items 1-9C and Notes 1-16 (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere (credit-default and CDS stems zero; R-B15 not engaged). The credit surface is Note 2's concentration-of-credit-risk policy over cash, marketable securities and collaboration receivables (no write-offs, no allowance at either year-end) \u2014 exposure borne, not a position. The two letters of credit ($1.6M and $0.8M) are lease security deposits issued by the Company and collateralized by it \u2014 own-obligation support, not a written credit position. Considered and excluded on this row: the filing's sole derivative-accounting sentence \u2014 the contingent milestone and royalty payments associated with EDIT-101 under the Allergan agreement (terminated August 2020) 'qualify for scope exceptions from derivative accounting' \u2014 a scope-exceptioned contingent-payment right on a non-class (product milestone/royalty) underlying, recorded as a non-class form under R-B7, grounding no class.",
+   "location": "Note 2 (Concentrations of Credit Risk); leases note (letters of credit); collaboration agreements note (Allergan / EDIT-101)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract of any kind: no equity swap, forward, purchased option, or held warrant \u2014 the body's sole 'warrant' hit is the prose phrase 'as warranted', and no warrant instrument exists in the filing. No freestanding liability-classified own-share instrument (R-B2 v3 not engaged): no warrants or convertibles outstanding, preferred stock authorized at 5,000,000 shares with no shares issued or outstanding (Note 10), and no derivative liability on either balance sheet. Item 5 records no issuer purchases in Q4 2022 and no unregistered sales. Stock options/RSUs under the 2013/2021 plans are ASC 718 compensation apparatus (the 'derived service period' text is award accounting). Issuer-side specimens are carried on the eq.issuer payload.",
+   "location": "Item 5; Note 10 (Preferred Stock); Note 11 (Common Stock); Consolidated Balance Sheets",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex, all equity-side and none outstanding as an instrument at the anchor: (i) the May 2021 Cowen at-the-market sales agreement (ATM Facility, up to $300.0M of common stock) under which no shares had been sold as of the report date \u2014 an undrawn distribution facility, not a position; (ii) 5,000,000 shares of authorized undesignated preferred stock, none issued or outstanding at December 31, 2022 (Note 10); the pre-IPO redeemable convertible preferred survives only as a dividend-priority reference in Note 11; (iii) employee/non-employee stock options, RSUs and market/performance awards under the 2013 and 2021 stock incentive plans (ASC 718)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2022,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0001558370-23-001764, sha256 9fbbebaa); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 the staged body is the complete filing unit (cover, Part I Items 1-4, Part II Items 5-9C entire with MD&A at Item 7, market risk at Item 7A, and the audited consolidated financial statements with Notes 1-16 bound in-body at Item 8, Part III proxy-incorporation stubs, Part IV Items 15-16, signatures); the Part II headings render in mixed case ('Item 7.'), which the guard's structure test missed; no Exhibit 13 delegation anywhere; cover/designation check: Form 10-K cover designates Editas Medicine, Inc., 'For the fiscal year ended December 31, 2022' (Commission File Number 001-37687) \u2014 designation matches the key year; anchor December 31, 2022; read whole from the staged packet",
+ "supersede": true
+}
