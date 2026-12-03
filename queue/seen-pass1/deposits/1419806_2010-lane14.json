@@ -1,0 +1,50 @@
+{
+ "accession": "0001052918-10-000372",
+ "cik": 1419806,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole 20-F read entire plus the post-read stem sweep: no interest-rate contract is stated anywhere in the filing - zero swap/notional/cap/floor/collar hits in the sweep. The Company has no debt (balance sheet at June 30, 2010 carries only accounts payable and due to related parties; long-term financial liabilities $0 in Item 3.A selected data for all five years). Note 12(c) states expressly: 'The Company does not enter into derivative contracts to manage this risk, and the Company's exposure to interest rate is very low'; Item 11(b) carries interest rate risk only as exposure on cash and guaranteed investment certificates earning variable rates, managed by an investment policy of capital preservation. No hedge designation exists anywhere in the filing, so no dedesignation event (flag false).",
+   "location": "Item 17 financial statements, Note 12(c) Financial Instruments and Related Risks - interest rate risk; Item 11(b); Consolidated Balance Sheets at June 30, 2010; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "found - express statements-level non-use of derivative contracts for interest rate risk (Note 12(c)); residual surface is variable-rate cash/GIC interest income exposure only, and the Company carries no debt at the anchor"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole 20-F read entire plus the post-read stem sweep: Item 11(c) states expressly 'The Company has not entered into any foreign currency contracts to mitigate this risk', Item 3.D's foreign-currency risk factor states the same ('Management has not entered into any foreign currency contracts to mitigate this risk'), and Note 12(d) adds 'The Company does not invest in derivatives to mitigate these risks'. The residual fx surface is translation/transaction exposure borne on Canadian-dollar cash balances (foreign exchange losses of $56,495 in FY2010 and $292,358 in FY2009 recognized in income on conversion) - exposure, not a derivative position. No cross-currency swap is named anywhere (zero swap hits), so R-B1 is not engaged. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Item 11(c) Quantitative and Qualitative Disclosures About Market Risk - foreign currency risk; Item 3.D Risk Factors - foreign currency fluctuations; Item 17 financial statements, Note 12(d) currency risk",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "found - express non-use of foreign currency contracts stated in Item 11(c) and Item 3.D, and of derivatives for currency risk in Note 12(d); residual surface is CDN-dollar cash translation exposure recorded in income"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole 20-F read entire plus the post-read stem sweep: no commodity contract of any form is stated anywhere in the filing. The Company is an exploration-stage miner with zero revenue in all years presented and no production or sales; its commodity surface is rare-earth and gold price exposure borne as business/market risk (Item 4.B Business Overview; Item 3.D market-forces risk factor), with no futures stance read with the filer as a party (R-B11 - the sweep returns no futures contract language at all) and no NPNS election stated (R-B9 not engaged). Zero swap/notional hits across the body; the only floor/collar hits are geological (valley floor, drill-hole collars).",
+   "location": "Whole body - Item 4.B Business Overview; Item 3.D Risk Factors (mineral market forces); Item 17 financial statements, Note 11 (single exploration segment, no revenue); stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole 20-F read entire plus the post-read stem sweep: no credit derivative or credit-contingent payout is stated anywhere in the filing (R-B15 not engaged - zero 'credit default' hits). Note 12(a) carries credit risk as counterparty/receivable exposure borne by the firm, and its derivative sub-section states expressly: 'As at June 30, 2010, the Company has no derivative financial instruments.' The Company is pre-production with no sales, so trade credit risk is stated to be insignificant. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Item 17 financial statements, Note 12(a) Financial Instruments and Related Risks - credit risk, incl. (a)(iii) Derivative financial instruments; stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole 20-F read entire plus the post-read stem sweep: no entered equity contract is stated - no equity swap, forward, purchased option, held warrant or own-share forward (R-B10 not engaged); every warrant/option context in the filing is an instrument the Company issues. The issued warrant complex is equity-classified on the filing's own presentation: the June 30, 2010 balance sheet carries WARRANTS of $3,983,064 inside shareholders' equity (not as a liability), and Note 12's fair-value hierarchy table carries no derivative assets or liabilities - so no freestanding liability-classified own-share instrument grounds the eq row under R-B2 v2/v3, and the complex stays issuer-side on the eq.issuer payload. The Newmont/Medallion property options are mineral-property earn-in agreements, not equity contracts. No dedesignation event (flag false).",
+   "location": "Item 17 financial statements, Note 6(b)(c) Share Capital - warrants; Consolidated Balance Sheets (WARRANTS within shareholders' equity); Note 12 fair-value hierarchy table; Item 4.A Financings",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found - issued warrants outstanding at the June 30, 2010 anchor: 3,721,251 warrants, weighted average exercise price CDN$3.32 (860,000 at CDN$1.00 expiring Nov 27, 2010; 595,500 at CDN$2.10 expiring Jan 24, 2011; 1,000,000 at CDN$4.25 expiring Mar 21, 2011; 1,265,751 at CDN$4.75 expiring Apr 13, 2012 - Note 6(c)), all issued in private-placement/prospectus units and EQUITY-CLASSIFIED, carried in shareholders' equity at $3,983,064 on the anchor balance sheet, never as a derivative liability; plus 151,890 agents' options at CDN$3.50 expiring Apr 13, 2012 issued in the April 2010 prospectus offering (fair value $310,988 carried in contributed surplus reserves, Note 6(e)). Employee/director stock options (3,236,000 outstanding, Note 6(d)) are equity-compensation apparatus, outside this payload per the FEATURES.md boundary. Nothing grounds eq under R-B2 v2/v3; all issuer-side under R-B2."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Staged packet read (bulk shard B exception re-drive, run derivative-capture-bulk-bpin3-20261203T144819Z): queue/seen-pass1/packets/1419806_2010 primary.bin (20-F rer20foct2910.htm, 1,087,054 B, sha256 d09daf2c per PACKET.md, verified against the capture's index-manifest.json at issuance); cover/designation check: Form 20-F cover designates Rare Element Resources Ltd., annual report 'FOR THE FISCAL YEAR ENDED JUNE 30, 2010' (Commission File Number 000-53834) - designation matches the key year, anchor June 30, 2010; guard disposition: the packet's venue-guard BLOCKED verdict (partial-part shell, 'Part II absent') is FALSE on the body - judged on its own 20-F form, the body is the complete filing unit: Items 1-19 all present in order, including Item 5 Operating and Financial Review, Item 11 market risk, the document's own Part II heading at Item 13, and Item 17's full audited consolidated financial statements (Notes 1-15) through the signature page; the verdict is framed in 10-K part terms against a 20-F body; read whole entire and in order plus the post-read over-broad stem sweep",
+ "supersede": true
+}
