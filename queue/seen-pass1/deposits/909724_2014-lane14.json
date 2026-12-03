@@ -1,0 +1,53 @@
+{
+ "accession": "0000909724-15-000006",
+ "cik": 909724,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Item 7A: 'We do not use or invest in market risk sensitive instruments to hedge any of these risks or for any other purpose.' Debt at the anchor is a fixed-rate 7.10% JPMorgan Chase term note ($2,143,125) and a LIBOR+2.0% revolving line ($3,500,000 drawn) \u2014 plain borrowings, stated unhedged; swap-/cap/floor/collar/notional stems return zero hits over the whole read and sweep. No in-year use stated, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A Interest Rate Risk; Note 5 Notes Payable and Long-Term Debt; whole body (stem sweep)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Item 7A blanket non-use statement: the firm does not use or invest in market risk sensitive instruments to hedge interest rate or any other risk, or for any other purpose"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use in Item 7A (same blanket sentence as the ir row). Foreign currency exposure is translation/transaction exposure of the UK/Australia/Spain and Canadian subsidiaries only \u2014 foreign currency transaction gains of $14,000 in 2014 in other income, and accumulated other comprehensive income is foreign currency translation adjustments only (a $(776,307) adjustment in 2014), which is non-derivative AOCI (R-D2). No FX contract of any kind; no cross-currency swap, so R-B1 is not engaged.",
+   "location": "Item 7A Foreign Currency Exchange Rate Risk; Note 2 Foreign currency translation; Consolidated Statements of Comprehensive Income",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Item 7A blanket non-use statement covering foreign currency exchange rate risk; exposure carried unhedged as translation/transaction exposure only"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Express non-hedging statement in Item 1: 'Aside from increasing purchases when we anticipate price increases (or possibly delaying purchases if we foresee price declines), we do not attempt to hedge our inventory costs.' Leather and metal price exposure is managed by purchase timing only. No commodity contract anywhere; commodit-/futures stems return zero hits, no stance as a party to any futures instrument (R-B11), and no NPNS election (R-B9 not engaged).",
+   "location": "Item 1 Business \u2014 Suppliers; Item 1A Risk Factors (leather price risk); whole body (stem sweep)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "Item 1 express statement that the firm does not attempt to hedge its inventory (leather/metal input) costs; exposure managed by purchase timing alone"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and sweep: no credit-contingent payout of any kind (R-B15 not engaged); credit-default/credit-derivative stems return zero hits. The credit surface is trade-receivable credit risk over a dispersed customer base (Note 9 Credit Risk) and cash held in bank deposit accounts \u2014 counterparty/customer credit exposure, not a credit position. No guarantees, letters of credit, or credit support instruments appear.",
+   "location": "Note 9 Significant Business Concentrations and Risk \u2014 Credit Risk; whole body (stem sweep)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent for contracts over the whole read and sweep: no equity swap, own-share forward, purchased option, or held warrant; no repurchases in 2014, 2013 or 2012, so no entered own-share contract (R-B10). The Item 5 equity compensation table (107,001 securities) and Note 10 stock options (72,400 outstanding, director/employee plans) and the 2013 restricted stock plan are compensation apparatus. Preferred stock is authorized with none issued or outstanding; no convertibles. The sole issuer specimen is the rights plan recorded under eq.issuer. The Note 7 deferred-tax caption 'Warrants and stock-based compensation' is a tax-effect line for the compensation plans \u2014 no warrants are issued or outstanding anywhere in the filing.",
+   "location": "Item 5 equity compensation plan table; Note 10 Stockholders' Equity; Note 7 Income Taxes (deferred tax caption); whole body (stem sweep)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Stockholder Rights Plan adopted June 6, 2013 (Note 10(c)): one preferred share purchase right per outstanding common share, each Right exercisable for one one-thousandth of a share of Series A Junior Participating Preferred Stock at $30.00 per Right on a 20% acquisition trigger; Rights expire June 6, 2016 \u2014 outstanding and untriggered at the December 31, 2014 anchor; registered on the cover as 'Preferred Share Purchase Rights'"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "expansion tranche t9 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t9-20261203T101135Z), primary verified against the packet face (accession 0000909724-15-000006, sha256 1617395b); cover/designation check first: Form 10-K cover designates Tandy Leather Factory, Inc., 'For the fiscal year ended December 31, 2014' (Commission File Number 1-12368) \u2014 designation matches the key year; anchor December 31, 2014; financial statements stand inside the primary at Item 8 (Notes 1-13) with no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
