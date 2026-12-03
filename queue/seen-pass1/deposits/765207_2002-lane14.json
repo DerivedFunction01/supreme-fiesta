@@ -1,0 +1,44 @@
+{
+ "accession": "0000765207-03-000025",
+ "cik": 765207,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use at the anchor: Item 7A states that a variety of instruments 'may include the securities in the investment portfolio, interest rate swaps, and interest rate caps and floors' (a permission menu, R-B8) and then states 'As of December 31, 2002, the Company was not using any derivative instruments for interest rate risk management.' No rate contract is named anywhere on the whole read - the only swap/cap/floor hits in the filing are that Item 7A passage itself; notional stem zero hits. AOCI is securities-only (net unrealized gain on securities available for sale, $2,170,000), not derivative AOCI (R-D2). No in-year rate position is stated either, so the row is INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Item 7A. Quantitative and Qualitative Disclosures about Market Risk, 'Interest Rate Risk Management' (p. 31); Consolidated Balance Sheets, accumulated other comprehensive income line",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "In-year holding with none held at the anchor. Note 13's off-balance-sheet table carries the line 'Unused portion of foreign exchange forward contract, US$ equivalent' at $319,000 at December 31, 2001 and nil (dashed) at December 31, 2002: a foreign exchange forward contract was outstanding entering fiscal 2002 and had closed or matured within the year, with no FX contract held at the December 31, 2002 anchor (R-D1 anchor test; R-B5's EXITED_YE form). The instrument appears nowhere else in the filing - no narrative, notional beyond the unused portion, or hedge designation is stated - so no dedesignation event arises (R-B6). No other FX contract of any kind appears on the whole read.",
+   "location": "Item 8, Note 13. Off-Balance Sheet Financial Instruments and Concentrations of Credit Risk (p. 59), contract-amount table",
+   "state": "EXITED_YE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity instrument of any kind appears on the whole read: no commodity contract, futures position, or NPNS statement anywhere (commodity/futures/NPNS stems zero hits on the sweep). The registrant is a Maine community bank holding company whose business is retail banking and trust/investment management; looked-and-absent over the whole document set.",
+   "location": "Whole document (Items 1-9A and Notes 1-18 read entire; stem sweep over the full text)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument appears on the whole read (R-B15 not engaged; credit-default stems zero hits). The filing's credit surface is the lending business itself: the allowance for loan losses (Notes 1 and 5) and Note 13's ordinary off-balance-sheet lending instruments - commitments to extend credit ($11,253,000), unused lines of credit, and standby letters of credit ($50,000) - which are loan commitments and conditional lending obligations, not credit derivatives.",
+   "location": "Item 8, Note 13. Off-Balance Sheet Financial Instruments and Concentrations of Credit Risk; Note 1 / Note 5 allowance for loan losses",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract appears on the whole read: no equity swap, forward, purchased option, or held warrant anywhere. Item 5 states expressly: 'There are no warrants outstanding with respect to the Company's common stock, and the Company has no securities outstanding which are convertible into common equity.' The 1995 employee Stock Option Plan (Notes 1 and 12; 104,800 options outstanding at year-end) is equity-compensation apparatus, not an issuer financing instrument and not an eq position (R-D5, R-B2). Treasury-stock purchases and sales are executed buybacks, not own-share forwards (R-B10).",
+   "location": "Item 5. Market for Registrant's Common Equity (p. 8); Item 8, Note 1 'Stock Options' and Note 12. Shareholders' Equity",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: Item 5 states there are no warrants outstanding with respect to the Company's common stock and no securities outstanding convertible into common equity - no issuer warrant or conversion feature stands to record; the 1995 employee stock option plan is compensation apparatus, outside this payload per the eq.issuer definition"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2002,
+ "reader": "lane14",
+ "source": "expansion tranche t4 (lane 13 commission; lane 02 capture derivative-capture-expansion-t4-20261203T065240Z), primary verified against the packet face (accession 0000765207-03-000025, sha256 5dc1bc04); cover/designation check first: Form 10-K cover designates First National Lincoln Corporation 'For the Fiscal Year ended December 31, 2002' - designation matches the key year; financial statements stand inside the primary (Item 8, Notes 1-18), no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
