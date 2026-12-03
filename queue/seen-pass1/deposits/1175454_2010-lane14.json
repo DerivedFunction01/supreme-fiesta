@@ -1,0 +1,66 @@
+{
+ "accession": "0001193125-11-078175",
+ "cik": 1175454,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "In-year use with none held at the December 31, 2010 anchor. The interest rate swap entered in November 2007 ($175 million notional, designated as a cash flow hedge, converting variable-rate debt exposure to fixed) was live through FY2010 and matured in November 2010: Note 10 records that the net difference between interest paid and received on the interest rate agreements increased interest expense by $6 million in 2010, MD&A's average rate on the 2005 Credit Facility for 2010 is stated 'including the effect of interest rate derivatives' (5.48%), and the 2010 statement of stockholders' equity carries a fair-value-of-interest-rate-swaps OCI movement of $3,957 thousand net of tax. At the anchor nothing stood: Note 2 and Note 3 both state 'At December 31, 2010, all interest rate swaps had matured'; Note 9's accrued interest rate swap liability is $6,383 thousand at December 31, 2009 and nil at December 31, 2010; Note 3's December 31, 2010 fair-value table carries no derivative instrument; and the AOCI composition note lists an unrealized loss on interest rate swaps for 2009 and 2008 only, none for 2010. In-year use with none held at year-end is EXITED_YE. The interest rate collar ($45 million notional, entered 2005) matured in October 2008 - prior-period only, not a leg of this verdict.",
+   "location": "Note 10 - Debt (interest rate swap and collar paragraph); Note 2 - Derivative Financial Instruments; Note 3 - Fair Value Measurements; Note 9 - Accrued Expenses; Item 7A (Interest Rate Risk); MD&A (Interest expense, net)",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.swaps": "Interest rate swap, $175 million notional, entered November 2007, designated as a cash flow hedge of variable-rate debt under the 2005 Credit Facility; matured November 2010, so used in FY2010 and not held at the December 31, 2010 anchor (fair value liability $6.4 million at December 31, 2009 per Note 3; accrued swap liability $6,383 thousand at December 31, 2009 per Note 9, nil at December 31, 2010).",
+    "ir.note": "No dedesignation event is stated anywhere in the filing: the swap ran to its stated maturity, and maturity is not a dedesignation event under R-B6, so the dedesignated flag stays false. The 2005 interest rate collar ($45 million notional) matured in October 2008 and is recorded here as prior-period context only.",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract of any form was used in-year or stood at the anchor on the whole read. Item 7A's foreign currency section is translation-exposure sensitivity only (a hypothetical 10% exchange-rate change against the December 31, 2010 currency positions moves pretax income by ~$6.8 million); the foreign exchange gains recognized in other income ($0.5 million in 2010) arise on foreign subsidiaries' transactions and translation, not on contracts; the multicurrency revolver tranches of the 2005 Credit Facility are borrowing capacity, undrawn at the anchor, not FX positions. Cross-currency stems: zero hits in the whole body - no CCIRS arises, so no R-B1 double-grounding. Looked-and-absent over the whole read in a filing that discloses its one derivative family (interest rate) in detail.",
+   "location": "Item 7A (Foreign Currency Risk); Note 2 (Foreign Currency Translation); whole filing (census)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.evidence": "Looked-and-absent: FX exposure is borne as translation and transaction exposure on foreign operations (33.7% of 2010 revenue non-USD); no forward, swap, option or other FX contract is named anywhere in the whole read.",
+    "fx.ccirs": "found-absent - no cross-currency swap of any form is named in the whole read (cross-currency stems: zero hits); no CCIRS double-grounding arises under R-B1.",
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 7A's Fuel Price Risk section states 'We do not enter into any fuel price derivative instruments.' The fuel-price spread the filing discusses at length is a merchant pricing margin (price charged to the fleet customer less the merchant's wholesale cost plus markup), not a contract position; no commodity future, forward, swap or option is named anywhere in the whole read, the filer takes no futures stance as a party (R-B11), and no NPNS election is stated (R-B9 not engaged). The row rests on the express statement, not on a filer-stated zero (R-B3).",
+   "location": "Item 7A (Fuel Price Risk; Fuel-Price Spread Risk); whole filing (census)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.evidence": "Express non-use statement in Item 7A ('We do not enter into any fuel price derivative instruments'); the filer's fuel exposure is revenue-side price/spread exposure on customer transactions, borne unhedged.",
+    "cp.nonuse": "NU-1 express non-use (priced home: pricing/nonuse-pass1.md) - Item 7A Fuel Price Risk: 'We do not enter into any fuel price derivative instruments.'",
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap or credit-contingent payout instrument is named anywhere in the whole read (credit default / CDS stems: zero hits; R-B15 not engaged). The credit surface is exposure borne, not a position: customer credit risk on the Company's own receivables (allowance for doubtful accounts $14,256 thousand at the anchor), the retained residual interest in the Company's own receivables under its securitization facility (credit enhancement of its own transfers), and the Performance Guaranty of FleetCor's own obligations as servicer/originator under that same facility - own-obligation support of the group's own financing, not a payout contingent on a reference credit. Counterparty/own-credit language in the debt and securitization covenants grounds nothing.",
+   "location": "Whole filing (census); Note 2 (Credit Risk and Reserve for Losses on Receivables; Accounts Receivable - securitization); Item 15 Ex. 10.30-10.32 (Performance Guaranty)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.evidence": "Looked-and-absent: no credit-contingent payout exists in the filing; credit content is receivable credit risk borne by the firm and credit enhancement retained on its own securitized receivables.",
+    "cr.note": "The Performance Guaranty (Exhibits 10.30-10.32) guarantees FleetCor's own performance under its own receivables purchase agreement - own-obligation support, priced as no cr position under R-B15's trigger-substance test.",
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant or other entered equity contract was used in-year or stood at the anchor on the whole read, and no own-share forward or repurchase contract was entered (Item 5: no issuer repurchases in Q4 2010). No freestanding own-share instrument is liability-classified: the only derivative-adjacent equity items are the issuer instruments carried in the eq.issuer payload, and warrants appear only as a 317 thousand-share dilutive-securities line in the 2008 EPS denominator, with none in 2009 or 2010 (Note 15). Employee stock options and restricted stock (Note 5) are compensation apparatus, not positions. The eq state therefore prices no contract.",
+   "location": "Whole filing (census); Note 15 - Earnings Per Share (warrants line); Item 5 (issuer purchases)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.evidence": "Looked-and-absent: no entered equity contract of any form; the filing's equity-derivative-adjacent content is entirely its own issued convertible preferred complex, recorded under eq.issuer.",
+    "eq.issuer": "Convertible preferred stock issued by the firm as financing, all converted before the anchor: Series D-1 through D-4 and Series E convertible preferred (aggregate liquidation preference $400,634 thousand; $330,654 thousand carrying amount at December 31, 2009), converted in full into 43,575,148 shares of common stock in connection with the December 2010 initial public offering, so none stood outstanding at December 31, 2010 - sub-state: converted before year end. The series were carried in stockholders' equity with no liability or derivative classification stated, and the Series E conversion-ratio adjustment feature (additional shares if the offering price fell below a stated minimum) is an embedded feature in an own-issued instrument under the R-B2/R-B7 carve-out, unbifurcated. Warrants: none described as instruments anywhere in the filing; a warrants line appears only in the Note 15 diluted EPS denominator for 2008 (317 thousand shares), with none for 2009 or 2010 - recorded as an expired/converted-before-period issuer residue, not a position.",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission 2026-12-03 12:34 EST, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b4-20261203T141013Z), primary verified against the packet face (accession 0001193125-11-078175, sha256 6e93c066); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE on the body - the staged primary is the complete Form 10-K (Parts I, II, III and IV all present; Item 5, Item 6, Item 7 MD&A, Item 7A and the Item 8 financial statements with Notes 1-17 read in full), so the read proceeded on coverage whole; cover/designation check first: Form 10-K cover designates FleetCor Technologies, Inc., 'For the Fiscal Year Ended December 31, 2010', Commission File Number 001-35004 - designation matches the key year; read from the staged packet",
+ "supersede": true
+}
