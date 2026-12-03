@@ -1,0 +1,60 @@
+{
+ "accession": "0001464343-10-000009",
+ "cik": 1464343,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: zero hits on swap / notional / collar stems anywhere in the filing. The rate surface is the pricing terms of the firm's own borrowings only - securitization and structured-financing facilities at spreads above LIBOR (weighted-average borrowing rate 2.0% at December 31, 2009) and the convertible senior notes' stated coupons - terms of its own debt, not positions. Item 7A market-risk disclosure is not provided (smaller reporting company) and Note 2 carries no derivative or hedge accounting policy. No in-year use attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "MD&A Securitization Facilities; Note 13 debt; whole-read + sweep attestation",
+   "state": "INACTIVE",
+   "features": {
+    "ir.swaps": "found-absent: no interest rate swap, cap, collar or other rate contract named or described anywhere in the document set",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract, forward, or cross-currency swap anywhere in the filing (R-B1 not engaged - no contract is named or described as a CCIRS). The foreign surface is the U.K. credit card portfolio and its sterling-denominated securitization facility plus translation of foreign subsidiaries under Note 2: translation adjustments carried in accumulated other comprehensive income, with a $26.1 million accumulated translation loss reclassified into the 2009 statement of operations on the U.K. retained interest - translation accounting, not a derivative position; current-period foreign currency transaction gains and losses are taken to operations with no instrument stated.",
+   "location": "Note 2 Foreign Currency Translation; MD&A Securitization Facilities (U.K. facility)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency swap of any form; R-B1 double-grounding not engaged",
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures stance as a party (R-B11), or NPNS election (R-B9 not engaged). The registrant is a consumer-finance / credit-card lender with no commodity surface; the sole 'futures' hit is 'future sales' prose in the Encore forward-flow settlement discussion.",
+   "location": "whole-read + sweep attestation",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument (R-B15 not engaged): zero 'credit default' hits, no CDS or credit derivative named or described, and nothing the filer classes as a credit derivative. Considered and excluded on this row: Note 14's guarantee and note purchase agreements (maximum aggregate $72.0 million at December 31, 2009, no liability recorded, fair value stated not material) commit CompuCredit Corporation to purchase additional interests in credit card receivable portfolios held by trusts of its subsidiaries and equity-method investees on portfolio-growth or collections-availability triggers - purchase commitments supporting the firm's own securitization complex, not payouts contingent on a reference credit's default or spread; the $4.0 million guarantee of subsidiary obligations to a European payment system and the servicer-subsidiary performance guarantees are own-obligation / performance support of the same character. The credit surface otherwise is risk borne on the firm's own receivables (allowances, retained-interest exposure), not written protection.",
+   "location": "Note 14 Commitments and Contingencies (Guarantees); Note 10 Securitizations",
+   "state": "INACTIVE",
+   "features": {
+    "cr.guarantees_considered": "Note 14 guarantee/note-purchase complex ($72.0M maximum) and U.K. payment-system / servicer performance guarantees considered and excluded as own-complex purchase commitments and performance support, not credit-contingent payouts under R-B15",
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, or purchased option entered as a party, and no liability-classified freestanding own-share instrument: the balance sheet carries no warrant or derivative liability and the filing nowhere liability-classifies an issued instrument. The equity surface is issuer-side throughout and is recorded on the eq.issuer payload: the 3.625% convertible senior notes due 2035 ($230.5 million face at the anchor) and 5.875% convertible senior notes due 2035 ($156.0 million face), whose embedded conversion features the filer expressly does not bifurcate (conclusion re-affirmed under the EITF equity-indexed guidance) - embedded features in own-issued instruments stay issuer-side under the R-B7 carve-out; the thirty-year share lending agreement with Bear, Stearns International Limited over 5,677,950 lent shares, which the filer analogizes to a prepaid forward contract but determines is not a derivative in its entirety with no embedded derivative requiring separate accounting, carried within equity and excluded from EPS - an own-share arrangement ancillary to the firm's own convertible financing under which the firm takes no equity exposure, not an entered eq position under R-B10; issued warrants appearing only in the diluted EPS share count (47 thousand shares) with no liability classification stated; and the stock option plans, ESPP and restricted stock apparatus.",
+   "location": "Note 13 Convertible Senior Notes / share lending agreement; EPS note; Note 17 share-based compensation",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "3.625% convertible senior notes due 2035 ($230.5M face at anchor) and 5.875% convertible senior notes due 2035 ($156.0M face) - embedded conversion features expressly not bifurcated, issuer-side under R-B2 / R-B7 carve-out; thirty-year share lending agreement with BSIL over 5,677,950 lent shares (filer analogizes to a prepaid forward contract; determined not a derivative in its entirety, no embedded derivative separately accounted, carried in equity, excluded from EPS); issued warrants carried only in the diluted EPS share count (47K shares), no liability classification stated; employee/director stock option plans, ESPP and restricted stock awards as compensation apparatus",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001464343-10-000009, sha256 dcb105aa); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE - the staged primary is the complete Form 10-K of CompuCredit Holdings Corporation with Part II entire (Items 5-9B, Item 7A not-required statement, Item 8 index), the full financial statements with two auditor reports (F-1) and Notes 1-19 through F-48, and signatures; Part II is present in the body, so coverage is whole; cover/designation check first: Form 10-K cover designates the fiscal year ended December 31, 2009 - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
