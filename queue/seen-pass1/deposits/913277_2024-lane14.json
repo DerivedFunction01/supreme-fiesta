@@ -1,0 +1,47 @@
+{
+ "accession": "0001558370-25-002405",
+ "cik": 913277,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate derivative is named anywhere in the filing: the stem sweep returns zero 'swap' hits, Note 9 confines the derivative population to foreign exchange contracts, and Item 7A's interest-rate risk is exposure-only \u2014 variable-rate borrowings under the Restated Credit Agreement, which was terminated and all outstanding borrowings settled on February 29, 2024 on the Precision Sport sale; the Company ended the year debt-free as to credit facilities. No rate position in-year or at the anchor.",
+   "location": "Item 7A (Interest Rate Risks); Note 8; Note 9; whole-text stem sweep",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Designated cash flow hedge foreign exchange forwards held at December 31, 2024: Euro contracts EUR 6,711K notional (latest maturity August 2025) and Canadian dollar contracts CAD $1,379K (February 2025), carried at a $600K fair value asset in prepaid and other current assets; AOCI unrealized gains on cash flow hedges $326K net of tax at the anchor and $573K of gains reclassified to sales during FY2024. MD&A also records mark-to-market gains on non-hedged foreign currency contracts in Other, net. Note 1 names forwards, option contracts and non-deliverable forwards as the instruments used against forecasted foreign currency exposure; the held-at-anchor table is forwards. No dedesignation event is stated \u2014 Note 1's hedge-discontinuation passage is policy language only (R-B6).",
+   "location": "Note 9 (contracts held table; balance-sheet classification table); Note 10 (AOCI); Item 7A (Foreign Currency Risks); Item 7 MD&A (Other, net)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "Designated cash flow hedge forwards over EUR and CAD denominated sales exposure, held at the anchor: EUR 6,711K and CAD $1,379K notional, $600K fair value asset; undesignated foreign currency contracts also ran in-year with mark-to-market gains through Other, net"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Express non-use in the filer's own words: Item 1A states 'We currently do not hedge against our exposure to changing raw material prices', MD&A's off-balance-sheet passage states 'We also do not engage in energy, weather or other commodity-based contracts', and Item 7A states the Company does not hold derivative commodity investments. No commodity contract, position or programme appears anywhere in the filing.",
+   "location": "Item 1A (raw materials risk factor); Item 7 (Off-Balance Sheet Arrangements); Item 7A",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap or credit-contingent payout contract appears anywhere in the filing (zero hits for 'credit default', 'credit deriv', 'swap'). Note 9's counterparty passage is exposure language on the FX forwards \u2014 aggregate unrealized gain $600K at the anchor, no collateral \u2014 which is counterparty credit exposure on an fx position, not a credit-class position (R-B12). No financial guarantee of another party's obligation is issued; the only guarantee language is colloquial and an express absence of material residual value guarantees in leases.",
+   "location": "Note 9 (counterparty credit risk passage); Note 19 (leases); whole-text stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-class position: no freestanding liability-classified own-share instrument, no issuer warrants or convertible instruments outstanding, and the Item 5 repurchases are open-market purchases under the $50M programme (no ASR or own-share forward, R-B10 not engaged). Compensation options and restricted stock under the 2005/2015 plans are share-based compensation apparatus, not an eq position. The Section 16(b) suits (HAP Trading; Caption Management) concern third parties' trades in the Company's stock, with the Company as plaintiff, not a party to any derivative contract (R-B11). The NOL-protective rights plan is carried on the eq.issuer payload.",
+   "location": "Item 5; Note 14; Note 16 (Section 16(b) suits); Item 1A (rights agreement)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "NOL-protective rights agreement dated February 7, 2008 (Series A Junior Participating Preferred Stock rights; Rights Agreement dated February 12, 2008), amended by Amendment No. 1 dated September 5, 2024 \u2014 an issued poison-pill instrument, issuer-side under R-B2 and never an eq position; no issuer warrants or convertibles outstanding"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "source": "expansion tranche t13 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t13-20261203T115241Z), primary verified against the packet face (accession 0001558370-25-002405, sha256 25684657); cover/designation check first: Form 10-K cover designates Clarus Corporation, 'For the fiscal year ended December 31, 2024' \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
