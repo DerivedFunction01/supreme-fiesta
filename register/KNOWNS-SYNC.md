@@ -21,6 +21,25 @@ the owner 2026-12-02):
    register's state, and the first pass in any hour whose
    live hash differs from the copy's performs the carry.
    No new cron.
+3. THE SYNC IS NOT DONE UNTIL IT IS ON ORIGIN (owner's
+   finding, 2026-12-02 ~19:23 EST: Gemini still could not
+   see the 4,000+ rows in origin/main after two "syncs").
+   The Gemini side reads the file from origin's default
+   branch (master on supreme-fiesta), not from any local
+   checkout. A sync therefore lands as a commit ON
+   origin/master carrying the current knowns.csv, pushed,
+   and verified by reading origin/master:register/knowns.csv
+   back (line count and sha256 against the live register).
+   A commit in a local transport-fiesta checkout — on
+   whatever branch it happens to sit — is not a sync; the
+   first two carries (e83ddfd, abd0048, on the local
+   lane-09-payload branch, never pushed) are the standing
+   counterexample. Landing form on a moving master: build
+   the single-file commit on the current origin/master tip
+   (plumbing form, no worktree), push, rebase-and-retry on
+   a non-fast-forward rejection. First origin landing:
+   0d4d473b (28,159 events, 4,520 decided, verified from
+   origin).
 2. INTAKE HASH-CHECK (unchanged) — no delta intake is
    analyzed at lane 13 against a transport-fiesta copy
    older than the register state the intake claims: the
