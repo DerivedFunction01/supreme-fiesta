@@ -1,0 +1,44 @@
+{
+ "accession": "0001060830-01-500010",
+ "cik": 83350,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the document set: the balance sheet carries no borrowings at all (liabilities are accounts payable, income taxes payable, dividends payable and a gas balancing commitment only); interest received ($267,639) is on cash and available-for-sale securities and interest paid ($7,838) is incidental. The investee-level mortgages (Broadway Sixty-Eight's prime-rate mortgage, Note 7; JAR Investment LLC's 8.5% variable-rate mortgage) are terms of the investees' own borrowings, not positions of the registrant, and in any case a borrowing's own rate term is not a derivative position. Stem sweep: swap/hedg-/notional/collar stems all zero hits. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole document set; Balance Sheets (Dec 31, 2000 and 1999); Note 7 (investee mortgages)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, or position anywhere; Note 8 states all of the Company's oil and gas operations are within the continental United States, and no FX exposure or hedging instrument is stated in any note or in MD&A. No CCIRS named or described (R-B1 not engaged); cross-currency stem zero hits.",
+   "location": "Whole document set; Note 8 - Costs Incurred in Oil and Gas Activities",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative: the Company sells its oil and gas on the spot market or under contracts based on the spot market price, with 'a very minor amount of oil and gas sales made under fixed price contracts having terms of more than one year' (Item 1, Customers) \u2014 ordinary-course physical sales of the Company's own production, with no NPNS/normal-purchase election stated (R-B9 not engaged) and no futures stance as a party anywhere (R-B11 looked-and-absent; futures stem zero hits in the instrument sense \u2014 every 'future' hit is future-cash-flow prose). The gas balancing commitment ($35,111) is an imbalance settlement liability on its own production, not a contract position.",
+   "location": "Item 1 - Customers; Balance Sheets (Gas Balancing Commitment); Supplemental Schedules 1-3",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument (R-B15 not engaged; 'credit default' stem zero hits). The credit surface is exposure borne: Note 2's concentration of credit risk over oil and gas trade receivables and bank deposits. Considered and excluded on the row: the guaranty the Company signed limited to 25% of the outstanding principal and interest on JAR Investment LLC's mortgage loan (Note 7), and the indemnity agreement to reimburse the general partner of Broadway Sixty-Eight, Ltd. for partnership operating losses (Note 7) \u2014 guarantee-form support of the registrant's own equity investees' obligations, not a written credit-derivative position.",
+   "location": "Note 2 - Concentrations of Credit Risk and Major Customers; Note 7 - Investments and Related Commitments and Contingent Liabilities",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant, or freestanding liability-classified own-share instrument anywhere in the document set (warrant stem fires only on 'as warranted' in the reserve-estimate note; no stock option plan, convertible security, or rights plan is stated). Treasury stock purchases ($3,740 in 2000; $2,080 in 1999) are executed open-market programme purchases, not entered own-share forwards (R-B10 programme limb). The trading securities held at year end ($400,371) are exchange-traded equity securities held as investments \u2014 holdings, not equity-derivative contracts.",
+   "location": "Whole document set; Statement of Stockholders' Equity; Note 4 - Common Stock; Note 2 - Trading Securities",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent \u2014 no warrants, conversion features, options, or rights plan issued by the firm appear anywhere in the document set on the whole read; the only equity instruments are the common stock itself ($.50 par, 400,000 shares authorized) and treasury shares repurchased in the open market."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2000,
+ "reader": "lane14",
+ "source": "expansion tranche t18 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t18-20261203T135515Z), primary verified against the packet face (accession 0001060830-01-500010, sha256 611448d8); cover/designation check first: the Form 10-KSB cover designates The Reserve Petroleum Company, 'For the fiscal year ended December 31, 2000' (Commission file number 0-8157) \u2014 designation matches the key year; anchor December 31, 2000. Read whole from the staged packet under the pre-2001 form (Part III Items 9-12 are proxy-incorporated stubs, the known-empty exclusion; signature block excluded; the bound Exhibit 3.2 bylaws read as part of the document set). Financial statements stand in-body at Item 7 \u2014 no exhibit delegation, no shell.",
+ "supersede": true
+}
