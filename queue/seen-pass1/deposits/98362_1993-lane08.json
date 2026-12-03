@@ -1,0 +1,43 @@
+[
+  {
+    "accession": "0000098362-94-000002",
+    "cik": "98362",
+    "classes": {
+      "cp": {
+        "dedesignated": false,
+        "evidence": "Whole read plus post-read stem sweep: no commodity derivative contract, position or hedging programme is named anywhere in the filing; the 'commodit-', 'futures' and 'collar' stems are zero file-wide. Raw materials (scrap metal, nickel and other alloys, purchased strip steel) are bought physically (Item 1, Raw Materials), and the only derivative instruments disclosed in the document set are the interest rate swap (Note 4) and the foreign exchange contracts (Note 1).",
+        "location": "Whole-document read and stem sweep; Item 1, Raw Materials (primary); Notes 1 and 4 (Exhibit 13)",
+        "state": "INACTIVE"
+      },
+      "cr": {
+        "dedesignated": false,
+        "evidence": "Whole read plus post-read stem sweep: 'credit default' and 'total return' stems are zero file-wide; no credit default swap, total return swap, credit-linked note or other credit derivative is named anywhere in the filing. Credit content is confined to trade receivables and their allowances (Schedule VIII), ordinary bank borrowings and the revolving credit agreement (Note 4).",
+        "location": "Whole-document read and stem sweep; Schedule VIII; Note 4, Financing Arrangements (Exhibit 13)",
+        "state": "INACTIVE"
+      },
+      "eq": {
+        "dedesignated": false,
+        "evidence": "No equity swap, equity forward or purchased equity option is named anywhere in the whole read; the 'warrant' and 'convertib-' stems are zero file-wide. eq.issuer payload only: the cover registers Rights to Purchase Common Stock without par value under the Rights Agreement dated December 18, 1986, as amended and restated February 1, 1991 (Exhibit 4.2, shareholder rights plan); Note 5 discloses employee stock options and stock appreciation rights under the Long-term Incentive Plan and the 1985 Incentive Plan (1,232,053 options outstanding at December 31, 1993); Class I and II Serial Preferred Stock is authorized with none issued, and Note 4's debt stack contains no convertible instrument. All are issuer instruments, not held equity derivative positions and not eq usage.",
+        "location": "Whole-document read and stem sweep; Form 10-K cover and Exhibit Index (Exhibit 4.2); Note 5, Stock Compensation Plans (Exhibit 13)",
+        "state": "INACTIVE"
+      },
+      "fx": {
+        "dedesignated": false,
+        "evidence": "Foreign exchange contracts outstanding at the December 31, 1993 anchor: Note 1 states 'The company enters into foreign exchange contracts to manage exposure to currency rate fluctuations primarily related to the purchase of inventory and equipment. As these exchange contracts qualify for accounting as designated hedges, the realized and unrealized gains and losses are deferred and included as a component of the related transaction. At December 31, 1993, the company had outstanding foreign exchange contracts totalling $29,038,000, which approximates their fair value.' The contracts are designated hedges and no dedesignation is stated, so the flag is false. No cross-currency swap is named anywhere in the set (the 'cross-currency' stem is zero), so no fx.ccirs flag arises.",
+        "location": "Note 1, Significant Accounting Policies - Foreign Exchange Contracts (Exhibit 13, Annual Report p.25)",
+        "state": "ACTIVE_YE"
+      },
+      "ir": {
+        "dedesignated": false,
+        "evidence": "Interest rate swap outstanding at the December 31, 1993 anchor: Note 4 states 'The company entered into an interest rate swap agreement to reduce the impact of changes in interest rates on its short-term borrowings. This agreement covers $50,000,000 of short-term borrowings and expires November 15, 1994. The differential between the variable rates on the related short-term borrowings and the fixed rate provided by the agreement is accrued to enable the company to recognize the interest expense at the fixed rate.' Expiry falls after the anchor, so the position stood at year-end. The swap is a single-currency U.S. dollar rate swap - no cross-currency interest rate swap is named anywhere in the set, so no ir.ccirs flag arises. No dedesignation statement appears, so the flag is false.",
+        "location": "Note 4, Financing Arrangements (Exhibit 13, Annual Report p.26)",
+        "state": "ACTIVE_YE"
+      }
+    },
+    "coverage": "whole",
+    "fiscal_year": 1993,
+    "reader": "lane08",
+    "source": "packet",
+    "supersede": true
+  }
+]
