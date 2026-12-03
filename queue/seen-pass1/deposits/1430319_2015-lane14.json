@@ -1,0 +1,44 @@
+{
+ "accession": "0001477932-16-009219",
+ "cik": 1430319,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read with stem sweep: no interest rate contract, swap, cap, collar or hedge anywhere in the filing; the firm's only debt is non-collateralized demand loans bearing fixed 8% interest (Note 5); deriv-/hedg-/swap-/notional stems return zero hits over the whole body.",
+   "location": "Item 8, Note 5 - Loans Payable; whole-document read and stem sweep",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, exposure or translation item anywhere in the filing; the sole 'currency' occurrence is Item 1A hypothetical risk prose about a possible future foreign acquisition (currency fluctuations listed among risks if a foreign target were acquired) - hypothetical language, not use (R-B8); no cross-currency swap, so R-B1 is not engaged.",
+   "location": "Item 1A, Risk Factors; whole-document read and stem sweep",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS election anywhere; the sole 'commodit' occurrence names the Commodity Futures Trading Commission in Item 10 legal-proceedings boilerplate - the CFTC frame, not the filer as a party to any instrument (R-B11).",
+   "location": "Item 10, Involvement in Legal Proceedings (boilerplate); whole-document read and stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout anywhere in the filing (R-B15 not engaged); the entire credit surface is Note 1(e) concentration of credit risk over bank cash balances, which are within federally insured limits.",
+   "location": "Item 8, Note 1(e) - Concentration of Credit Risk; whole-document read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant; Item 5 states expressly: 'We do not have any outstanding options or warrants to purchase our securities or securities convertible into our common stock'; Note 4 records only plain common-stock issuances for cash and services, so no issuer warrant or conversion specimen exists.",
+   "location": "Part II, Item 5 - Market for Registrant's Common Equity; Item 8, Note 4 - Common Stock Transactions",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: Item 5 states no outstanding options or warrants to purchase the company's securities and no securities convertible into common stock; Note 4 records only plain common-stock issuances for cash and services"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t11 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t11-20261203T110808Z), primary verified against the packet face (accession 0001477932-16-009219, sha256 32ff5947); cover/designation check first: Form 10-K cover designates C & C Tours, Inc., 'For the fiscal year ended December 31, 2015' - designation matches the key year; financial statements stand inside the primary at Item 8 (no delegation to an absent exhibit); read whole from the staged packet",
+ "supersede": true
+}
