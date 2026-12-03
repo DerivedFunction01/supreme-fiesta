@@ -1,0 +1,44 @@
+{
+ "accession": "0001759655-26-000010",
+ "cik": 1759655,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap, hedge, notional, collar and interest-rate-swap stems all return zero hits over the entire body, and neither balance sheet carries a derivative asset or liability line or any AOCI component (equity is common stock, additional paid-in capital, accumulated deficit and noncontrolling interests only). Item 7A states the Company's market risk is interest rates and inflation and that 'We do not hold financial instruments for trading purposes'; the sole rate surface is the undrawn $125.0 million Revolving Credit Facility (Note 9) priced at base rate plus 0.25%-0.75% or SOFR plus 0.10% plus a 1.25%-1.75% margin, with no amounts outstanding at December 31, 2025 \u2014 a pricing term of the firm's own potential borrowing, not a rate position. Item 1A's rate content is exposure prose ('Fluctuations in interest rates could also increase borrowing costs'). No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A; Note 9 (Debt); Note 2 (Fair Value of Financial Instruments)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option, or cross-currency swap anywhere in the whole read (cross-currency stems zero hits; no CCIRS, so R-B1 is not engaged). The business is US-only: Note 16 states all of the Company's long-lived assets were located in the United States as of December 31, 2025 and 2024, and the Fair Value of Financial Instruments note lists only cash, accounts receivable, other receivables/assets, accounts payable and debt, all Level 1. Item 7A names no currency risk at all. No FX position in-year or at the anchor.",
+   "location": "Note 16 (Segment Financial Information); Note 2; Item 7A",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read (futures and NPNS stems zero hits; the filer is never a party to a commodity instrument, so R-B11's stance test finds nothing and R-B9 is not engaged). The 'cap' mass is capitation \u2014 at-risk capitated revenue and provider-cost arrangements under healthcare payer contracts (Items 1/1A, Note 2) \u2014 operating service contracts carrying medical-cost risk, not commodity derivatives. Item 7A names no commodity price risk.",
+   "location": "Items 1/1A; Note 2 (Revenue Recognition); whole read",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (credit-default and CDS stems zero hits; R-B15 not engaged). The credit surface is Note 14 (Concentrations of Credit Risk): credit risk borne on cash, cash equivalents and accounts receivable concentrated with payers \u2014 risk borne on the firm's own assets, not a credit position taken or protection written. The 'default' hits are the Revolving Credit Agreement's customary events-of-default clauses (Note 9 / Item 1A), and the at-risk capitation book is medical-cost risk under payer service contracts, not a credit-contingent payout instrument. Stop-loss insurance coverage (Item 1A) is case-by-case insurance mitigation language, an insurance contract with no stated derivative position.",
+   "location": "Note 14 (Concentrations of Credit Risk); Note 9; Item 1A",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, accelerated share repurchase, or held warrant anywhere in the whole read (R-D6 and R-B10 not engaged), and no freestanding liability-classified own-share instrument: the sole 'warrant' hit is 'warranties' in open-source prose, and there is no convertible debt or warrant liability on either balance sheet \u2014 so under R-B2 nothing issued grounds an eq position and the issuer complex is recorded under eq.issuer. Considered and grounding no class state: the Evolent acquisition contingent consideration (acquisition-date fair value $2.9 million recognized as a Level 3 liability, remeasured quarterly, Note 3) and the PMG AZ seller earn-outs (up to $25.0 million, accounted for as post-combination expense) are ASC 805 acquisition consideration on a non-class underlying, recorded here as a row note under the R-B7 non-class limb.",
+   "location": "Note 11 (Stockholders' Equity); Note 3 (Acquisitions); whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer instruments, all equity-classified compensation or contingent share-issuance arrangements, none grounding an eq position: (i) stock options, RSUs and PSUs under the 2021 Omnibus Incentive Plan (Note 11) \u2014 7,534,665 stock options outstanding at December 31, 2025 (weighted-average exercise price $10.26), 3,847,183 RSUs and 2,443,331 PSUs unvested and outstanding, ASC 718 compensation apparatus; (ii) the 2021 Employee Stock Purchase Plan, under which no shares had been issued as of December 31, 2025; (iii) the Novant Health Equity Alignment Agreement (March 2, 2023), obligating contingent issuances of common stock to Novant Sub on provider-implementation and new-state milestones, capped at 19.9% of shares outstanding, with no shares issued under it as of December 31, 2025 \u2014 a contingent issuer-side share arrangement, not a held or written equity derivative position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0001759655-26-000010, sha256 cbac36f7); cover/designation check first: Form 10-K cover designates Privia Health Group, Inc., 'For the year ended December 31, 2025' (Commission file number 001-40744) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
