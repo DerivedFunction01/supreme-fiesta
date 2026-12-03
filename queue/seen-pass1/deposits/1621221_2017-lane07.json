@@ -1,0 +1,45 @@
+[
+    {
+        "accession": "0001640334-17-002551",
+        "cik": "1621221",
+        "fiscal_year": "2017",
+        "coverage": "whole",
+        "reader": "lane07",
+        "source": "seen-pass1 packet 1621221_2017 (primary.bin: artl_10k.htm, Artelo Biosciences, Inc. Form 10-K for the fiscal year ended August 31, 2017, accession 0001640334-17-002551, document cover verified first), claimed via reg.py claim for lane 07 before the read. Form note: the PACKET.md face carries a completion-read / 'supersede: true' instruction conflicting with the commissioning brief; the brief governs \u2014 ordinary first read, no supersede field \u2014 and the discrepancy is recorded here. Guard over the staged set was clean (blocks=[] alarms=[]), concordant with the read: the single staged primary is the complete 10-K (Documents Incorporated by Reference: None; Part III read in the body as filed, not excepted in fact).",
+        "classes": {
+            "ir": {
+                "state": "INACTIVE",
+                "dedesignated": false,
+                "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, floor, collar or any rate contract is stated anywhere (stem sweep: 'swap' 0 hits, 'interest rate' 0 hits, 'hedg-' 0 hits, 'notional' 0 hits). The filing's only interest-bearing instrument is a plain promissory note \u2014 Note 5: $30,000 note issued November 18, 2016 at 10% per annum, due November 18, 2017, repaid during FY2017 with $2,100 interest expense \u2014 a term of issued debt, not a derivative contract, and no conversion or embedded feature is stated for it. The related-party borrowings are non-interest-bearing demand loans (Note 4: $4,450 FY2016 shareholder loan; $12,406 additional Shareholder Loan forgiven in full, $16,856, on November 18, 2016; $862 due to related party at August 31, 2017). The August 31, 2017 balance sheet carries total liabilities of $29,438 (accounts payable $28,576 + due to related party $862) with no derivative line. No rate position in-year or at the anchor, so INACTIVE, not EXITED.",
+                "location": "Note 5 'Promissory Note Payable'; Note 4 'Related Party Transactions'; Consolidated Balance Sheets (August 31, 2017); whole document read plus stem sweep"
+            },
+            "fx": {
+                "state": "INACTIVE",
+                "dedesignated": false,
+                "evidence": "Express non-use statement decides the row: Note 2, 'Foreign Currency Transactions' \u2014 'Some of the Company's planned operations are outside of the United States, which results in exposure to market risks from changes in foreign currency rates... Currently the Company does not use derivative instruments to reduce its exposure to foreign currency risk.' No foreign currency contract, currency swap, cross-currency swap or FX forward is stated anywhere (sweep: 'swap' 0 hits; 'currency' 5 hits, all this passage, the translation mechanics that follow it, and the translation-adjustment line). The only foreign-currency amount is a $657 foreign currency translation adjustment in other comprehensive income for FY2017 \u2014 a translation of the UK subsidiaries' (Trinity Reliant Ventures Limited / Trinity Research & Development Limited, registered May 2017) statements, not a derivative position. No CCIRS exists, so no R-B1 double-grounding arises. Item 7A market-risk disclosure is omitted under the smaller-reporting-company exemption and carries no position.",
+                "location": "Note 2 'Summary of Significant Accounting Policies \u2014 Foreign Currency Transactions'; Consolidated Statements of Operations and Comprehensive Income (foreign currency translation adjustments $657); Note 1 (UK subsidiaries)"
+            },
+            "cp": {
+                "state": "INACTIVE",
+                "dedesignated": false,
+                "evidence": "Looked-and-absent on a whole read: no commodity contract, future, forward purchase, or NPNS/normal-purchase text appears anywhere (sweep: 'commodity/commodities' hits are confined to the Item 10 director-eligibility questionnaire's CFTC/Commodity Exchange Act boilerplate \u2014 'futures' 2 hits, both in that legal frame, zero filer stance as a party under R-B11; 'forward' hits are forward-looking-statement boilerplate and NOL carryforwards). The Company's business is licensing cannabinoid therapeutics (Note 1; Note 8 license agreement with Analog Biosciences, Inc., July 31, 2017, 1% royalty on Net Sales, no accrual at August 31, 2017) \u2014 operations prose, not a commodity position. No position in-year or at the anchor.",
+                "location": "Whole document read plus stem sweep; nearest text Item 10 (director questionnaire CFTC boilerplate) and Note 8 'Commitments and Contingencies' (Analog license)"
+            },
+            "cr": {
+                "state": "INACTIVE",
+                "dedesignated": false,
+                "evidence": "Looked-and-absent on a whole read: no credit default swap, credit protection, guarantee of another party's credit, or any credit-contingent instrument is stated anywhere (sweep: 'credit default' 0 hits; the only credit text is Note 2 'Concentrations of Credit Risk' \u2014 the Company's own cash and cash equivalents placed with high-credit-worthiness institutions, management's assessment of parties 'to which it extends funds' \u2014 a counterparty-risk policy statement about its own cash, not a credit derivative position). Balance sheet at August 31, 2017: total assets $574,275, all cash ($572,775) and prepaid expenses ($1,500); no derivative asset or liability line in either year. No position in-year or at the anchor.",
+                "location": "Note 2 'Concentrations of Credit Risk'; Consolidated Balance Sheets (August 31, 2017 and 2016); whole document read plus stem sweep"
+            },
+            "eq": {
+                "state": "INACTIVE",
+                "dedesignated": false,
+                "evidence": "Looked-and-absent for eq contracts on a whole read: no equity swap, equity forward, ASR, purchased option over another firm's shares, or held warrant appears anywhere. All warrant content is issuer-side and is recorded in the eq.issuer payload: the Series A Common Stock Purchase Warrants the Company issued to its own subscription investors (Note 6). No liability classification is stated for them \u2014 they were issued as units with the June 30, 2017 subscription shares, the $770,921 received is recorded as issued common stock, and the August 31, 2017 balance sheet carries no warrant or derivative liability (total liabilities $29,438) \u2014 so under R-B2 they stay under eq.issuer and do not ground the eq row. Remaining equity content is compensation and capital-raising: $3,332 share-based expense for two directors in FY2017, restricted stock awards, and possible future discretionary option grants (Part III) \u2014 no outstanding employee option position is stated. The subscription agreement's below-$0.40 anti-dilution true-up (Note 6) is a term of the Company's own issuance, not an entered eq contract.",
+                "location": "Note 6 'Equity \u2014 Warrants' and 'Common Stock related to Subscription Agreement'; Note 4 (related-party subscription warrants); Consolidated Balance Sheets; whole document read plus stem sweep (warrant 12 hits, all issuer-side or word senses)",
+                "features": {
+                    "eq.issuer": "Series A Common Stock Purchase Warrants issued by the Company to subscription investors: 1,927,303 warrants outstanding at August 31, 2017, one per share purchased under the June 30, 2017 subscription agreement, exercise price $1.00 per share, five-year term from June 30, 2017, weighted average remaining life 4.83 years (Note 6; EPS note counts 1,927,302 potentially dilutive warrants, anti-dilutive and excluded). No liability/derivative classification stated; recorded within the equity subscription, no balance-sheet derivative liability. Also: related-party subscriptions of $150,000 to be settled after year-end with 375,000 common shares at $0.40 plus 375,000 warrants at $1.00, five-year expiry (Note 4); individual holders' warrants in Part III beneficial-ownership footnotes (125,000 and 250,000 shares) are the same issuer complex."
+                }
+            }
+        }
+    }
+]
