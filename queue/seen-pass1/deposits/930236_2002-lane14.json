@@ -1,0 +1,49 @@
+{
+ "accession": "0000950149-03-000744",
+ "cik": "930236",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 5 and the Item 7A table state interest rate agreement positions held at the December 31, 2002 anchor. Cash flow hedges designated in the fourth quarter of 2002 under SFAS No. 133 (Note 5, F-22/F-23): six interest rate swap agreements with third party financial institutions under which Redwood pays a fixed rate and receives three-month LIBOR, notional amounts totaling $148 million, maturities ranging from two to ten years; one purchased interest rate cap corridor, notional balance $1.1 billion ($1,096,899 thousand), strikes 11.175% buy / 12.05% sold on one-month LIBOR, amortizing over five years; and 1,000 sold three-month Eurodollar futures contracts, gross notional $1.0 billion, expirations in 2003 - with the net unrealized loss on cash flow hedges of $(3,082) thousand carried in Accumulated Other Comprehensive Income at the anchor (Consolidated Statements of Comprehensive Income, F-5), the live-hedge AOCI form. Trading (non-designated) instruments also held at the anchor (Note 5, F-21/F-22): one purchased interest rate cap, $5 million notional, 7.00% one-month LIBOR strike, expiring in 2003; a pair of generally offsetting interest rate swaps between Redwood Trust, Sequoia, and a third party financial institution, gross notional $378 million; and twelve sold 5-year Treasury futures contracts, gross notional $1.2 million, expirations in 2003. Aggregate fair value of Interest Rate Agreements at December 31, 2002 was negative $3.8 million (Note 5; Note 9 table: $(3,770) thousand), included in Accrued Expenses and Other Liabilities. No dedesignation event is stated anywhere: Note 5 states the Company did not have any cash flow hedges that expired or matured during 2002, and the discontinuation text in Note 2 is prospective hedge-accounting policy mechanics, not an event (R-B6).",
+   "location": "Note 5 Interest Rate Agreements (F-21 to F-23); Item 7A Quantitative Information on Market Risk - Interest Rate Agreements table at December 31, 2002 (p. 71); MD&A Interest Rate Agreements (pp. 55-56); Note 2 Interest Rate Agreements policy (F-10 to F-11); Note 9 Fair Value of Financial Instruments (F-28)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "six pay-fixed / receive three-month LIBOR interest rate swaps with third party financial institutions, $148 million aggregate notional at December 31, 2002, maturities two to ten years, designated as SFAS 133 cash flow hedges in Q4 2002; plus a pair of generally offsetting (mirroring) swaps between Redwood Trust, Sequoia and a third party financial institution, gross notional $378 million, held as trading instruments; aggregate swap notional $525,971 thousand per the Note 5 table",
+    "ir.cap": "one purchased interest rate cap held as a trading instrument at December 31, 2002, $5 million notional, 7.00% strike on one-month LIBOR, expiring 2003; and one purchased interest rate cap corridor designated as a cash flow hedge, notional $1,096,899 thousand at the anchor, buy strike 11.175% / sold strike 12.05% on one-month LIBOR, amortizing over a five-year term",
+    "ir.futures": "sold futures held at December 31, 2002: 1,000 three-month Eurodollar futures contracts, gross notional $1.0 billion, expirations in 2003 (carried in the cash flow hedge book per Note 5), and twelve sold 5-year Treasury futures contracts, gross notional $1.2 million, expirations in 2003 (trading book)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward, option, or cross-currency swap is stated anywhere in the filing; the post-read stem sweep returns zero hits for cross-currency, currency swap, and foreign currency. The balance sheet is entirely U.S. real estate loans and securities funded with USD debt; the only currency-adjacent surface is LIBOR-indexed USD instruments. No CCIRS is named, so no R-B1 double-grounding arises.",
+   "location": "Whole-document read and stem sweep (no FX instrument surface anywhere in the document set)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, futures or forward position, and no physical-delivery contract or NPNS election is stated anywhere in the filing; the stem sweep returns zero hits for the commodity stem. The registrant is a real estate loan investor; its futures are interest rate futures (Eurodollar and Treasury), which class ir under R-D8, not cp.",
+   "location": "Whole-document read and stem sweep (no commodity surface anywhere in the document set)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, or instrument whose payout is credit-contingent is stated anywhere in the filing (R-B15 not engaged); the stem sweep returns zero hits for credit default and credit derivative. Note 2 records the FIN 45 determination: 'The Company has determined that it does not have guarantees within the meaning of FIN 45.' The residential credit-enhancement securities are held subordinated securities of third-party securitizations (Note 3) - the Company bears the underlying pools' credit risk as a security holder, with losses absorbed through the securities' carrying value and credit reserves, not through any contract that pays on a credit event. The $7,495 thousand credit exposure in Note 5's table is counterparty exposure on the interest rate agreements, not a credit position.",
+   "location": "Note 2 Recent Accounting Pronouncements - FIN 45 paragraph (F-14); Note 3 Residential Loan Credit-Enhancement Securities (F-17); Note 5 notional/credit-exposure table (F-23); whole-document stem sweep (no credit-derivative surface)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no entered equity contract - no equity swap, own-share forward, purchased option, or held warrant - is stated anywhere in the filing; the warrant stem's only hits are representations-and-warranties prose over loan purchases and sales. The issuer-side instrument is recorded in the eq.issuer payload: the Class B 9.74% Cumulative Convertible Preferred Stock, an issued conversion feature under R-B2, equity-carried and not liability-classified, so it does not ground the eq row. The Incentive Stock Plan options, dividend equivalent rights, and the Employee Stock Purchase Plan are compensation apparatus, not issuer financing instruments and not eq positions. The Board's common stock repurchase authorization (1,000,000 shares remaining at the anchor, no repurchases in 2000-2002, Note 10) is programme language with no forward contract outstanding (R-B10 / R-B5).",
+   "location": "Note 10 Stockholders' Equity - Class B Preferred Stock and Common Stock Repurchases (F-28, F-31); Item 5 Equity Compensation Plan Information (p. 31); whole-document stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Class B 9.74% Cumulative Convertible Preferred Stock issued August 8, 1996: 902,068 shares authorized, issued and outstanding at December 31, 2002 ($28,645 thousand aggregate liquidation preference; carried at $26,517 thousand in stockholders' equity), each share convertible at the holder's option at any time into one share of Common Stock, redeemable by the Company for common stock or $31.00 cash per share once the $31.00 conversion-price condition is met; 96,732 shares converted into common through the anchor (Note 10, F-28) - an equity-classified issued conversion feature, sub-state outstanding at year end"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2002,
+ "reader": "lane14",
+ "source": "expansion tranche t4 (lane 13 commission; lane 02 capture derivative-capture-expansion-t4-20261203T065240Z), primary verified against the packet face (accession 0000950149-03-000744, sha256 9250846e); guard partial-part BLOCKED verdict evaluated on the body: the verdict does not hold - the staged body carries the complete filing unit: Part II stands entire in the document (Item 5 market and equity compensation data, Item 6 selected financial data, Item 7 MD&A in full, Item 7A market risk carrying the December 31, 2002 interest rate agreements notional table), and the Item 8 consolidated financial statements stand at pages F-1 to F-34 of the same document (consolidated balance sheets, statements of operations, comprehensive income, stockholders' equity and cash flows, Notes 1-13, quarterly financial data, and the Report of Independent Accountants), so the body proves whole and was read whole; cover/designation check: Form 10-K cover designates Redwood Trust, Inc., 'For the fiscal year ended: December 31, 2002' (Commission file number: 1-13759) - designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
