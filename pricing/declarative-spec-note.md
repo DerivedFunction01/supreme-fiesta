@@ -106,6 +106,21 @@ build is commissioned by this note.
   step, so the chain's reach closes in on the beacon's
   neighbourhood link by link rather than asserting
   document-wide co-presence at once.
+  First worked form: lane 11's nonuse chains
+  (pricing/nonuse-chains-beacon-2026-12-02.md, its local
+  master 70f987ed) — termination / nonuse / potential-use
+  as beacon-anchored chains with junctions J-T1..T3,
+  J-N1, J-P1 and cross-chain gates J-X1/J-X2. Junction
+  form, as stated there: a chain is its spine plus its
+  named junctions; a branch's price is stated on its own
+  basis (evidence-string / body / read) and never pooled
+  across bases; a cross-chain gate is part of both
+  chains' forms; eliminated branches are carried as
+  CLOSED branches, not gaps. One junction stands open in
+  the register: at J-N1 the physical-contract family
+  (from lane 14's instrument reconciliation) is a named
+  unpriced sibling branch to the NPNS election branch,
+  pricing when lane 14's split lands.
 - **GroupQuota is the standing answer to correlated
   evidence.** OR packs and twin families are one evidence
   group, not independent votes — the twin family's
