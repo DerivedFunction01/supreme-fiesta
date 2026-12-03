@@ -1,0 +1,44 @@
+{
+ "accession": "0001144204-10-029918",
+ "cik": 1433309,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the document set (swap stem's only hit is a PRC share-transfer regulation; notional stem zero hits over the whole read and sweep). Item 11 names interest-rate exposure only through the Trust Account's permitted investments \u2014 United States government securities with maturity of 180 days or less and Rule 2a-7 money market funds \u2014 which are holdings, not derivatives, and the Trust Account was funded only at the November 25, 2009 IPO closing, after the anchor. The only debt at the anchor is the $125,000 non-interest-bearing related-party note (Note 5), a plain loan repaid from the Offering proceeds; the 8% / 13% default-rate demand note arises only if the letter of credit is drawn after a Business Combination \u2014 a prospective post-anchor contingency, not a position. No in-year rate-derivative use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 11. Quantitative and Qualitative Disclosures About Market Risk; Note 5 \u2014 Related Party Transactions; Note 1",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, forward, option, or cross-currency swap anywhere in the document set (R-B1 not engaged; the forward stem's only non-boilerplate hit is net operating loss carry forwards). Foreign-exchange language is prospective only \u2014 Item 11 and the Item 3.D risk factors frame currency exposure as arising after a Business Combination with a China-based target \u2014 exposure without an instrument (R-B8). The one 'cap' hit is the SAFE foreign-exchange retention cap in the PRC regulation discussion, not an interest-rate cap.",
+   "location": "Whole filing \u2014 Item 11; Item 3.D Risk Factors (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance as a party (R-B11), or NPNS election (R-B9 not engaged) anywhere in the document set; collar stem zero hits. Commodity prices appear only inside Item 11's generic definition of market risk. The Company had not commenced operations at the anchor and held no physical or paper commodity position of any kind.",
+   "location": "Whole filing \u2014 Item 11 (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout instrument of the filer anywhere in the document set (R-B15 not engaged; the default stem's hits are Item 13's no-default statement, willful-default indemnity language, and the letter-of-credit note rate). Considered and excluded on this row: the Note 8 letter of credit \u2014 issued by Cohen & Company Securities, LLC's bank TO the Company upon the closing of the Offering on November 25, 2009 (after the anchor), in an amount equal to $0.30 per share sold, drawable by the Company solely to pay converting Public Shareholders on a Business Combination or liquidation; the Company is the beneficiary of a third party's credit support, not a protection buyer or seller, and the instrument did not exist at the anchor.",
+   "location": "Note 8 \u2013 Letter of Credit; whole filing (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity position at the anchor and no in-year equity-derivative use: at October 31, 2009 the Company had issued only the founders' 1,380,000 ordinary shares (March 2008, $25,000), and Note 2 states expressly 'There are no potentially dilutive securities as of October 31, 2009 and 2008 respectively.' The entire warrant and unit-purchase-option complex was issued on November 25, 2009 at the IPO closing \u2014 after the anchor \u2014 and is carried on the eq.issuer payload as a post-anchor subsequent event (Notes 1, 3, 7); under R-B2 issued warrants are issuer instruments and never set the eq state in any case. The September 2009 share dividend of approximately 0.067 shares per outstanding ordinary share (Note 6) is a stock dividend on the founder shares, not a derivative. No held warrant (R-D6), no own-share forward (R-B10), no equity swap anywhere in the document set.",
+   "location": "Note 2 \u2014 Significant Accounting Policies (Earnings per Share); Balance Sheets F-2; Note 3; Note 7",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Post-anchor issuer complex, all issued November 25, 2009 at the consummation of the Offering, after the October 31, 2009 anchor (Notes 1, 3, 7): (i) 3,600,000 Redeemable Purchase Warrants sold in the Offering, one per $10.00 Unit, each exercisable for one ordinary share at $11.50 commencing upon completion of a Business Combination and expiring November 18, 2014, redeemable by the Company at $0.01 per Warrant on the stated $17.50 trading-price condition, with no obligation on the Company to net cash settle exercise; (ii) 3,600,000 Insider Warrants purchased privately by the Initial Shareholders and/or designees at $0.50 per Warrant ($1,800,000 aggregate, proceeds placed in the Trust Account), identical to the Offering warrants except exercisable for cash or on a cashless basis and not redeemable by the Company while held by the Initial Shareholders or their affiliates; (iii) a unit purchase option issued to Cohen & Company Securities, LLC, the underwriters' representative, for $100, to purchase 360,000 Units at $15.00 per Unit, exercisable from the later of a Business Combination and November 19, 2010 to November 18, 2014, fair value approximately $2.14 per unit (Black-Scholes) charged directly to shareholders' equity as an expense of the Offering. None of these instruments existed at the anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B exception re-drive (actuator commission; lane 02 capture derivative-capture-bulk-bpin3-20261203T144819Z), primary verified against the packet face (accession 0001144204-10-029918, sha256 fd4ce365); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE \u2014 the staged primary is a complete Form 20-F on its own form (Items 1\u201319 with table of contents; Item 5 Operating and Financial Review; Item 11 market risk; Item 18 financial statements in-body at F-1\u2013F-12 \u2014 auditor's report, balance sheets, statements of operations, changes in shareholders' equity, cash flows and Notes 1\u20138); the verdict rests on 10-K part headings a 20-F does not carry \u2014 the filing unit is whole and no carrier is missing; cover/designation check first: Form 20-F TRANSITION REPORT cover designates GSME Acquisition Partners I, 'For the transition period from January 1, 2009 to October 31, 2009' \u2014 designation matches the key year; anchor October 31, 2009; read whole from the staged packet (Part III-equivalent governance items and the signature block excluded per protocol; no exhibit delegation \u2014 the statements stand in-body under Item 18)",
+ "supersede": true
+}
