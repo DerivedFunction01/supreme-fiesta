@@ -1,0 +1,47 @@
+{
+ "accession": "0000042888-21-000011",
+ "cik": 42888,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the filing: the swap stem's only hit in the whole body is the inline-XBRL header member name FederalFundsEffectiveSwapRateMember (a rate index in the revolver's pricing grid, Note F), and there is no rate swap, cap, floor, collar or cross-currency swap named in any note. Note A's Derivative Instruments and Hedging Activities section carries a derivative population of foreign currency contracts only. Item 7A's 'The Company may use a variety of financial and derivative instruments to manage foreign currency and interest rate risks' is permission language with no rate position stated (R-B8). The firm's debt is fixed-rate private placement notes (Series B 5.01% due March 2023; Series D 5.35% due July 2026) and LIBOR-based revolving borrowings -- the debt's own pricing terms, unhedged. No in-year rate-contract use either, so INACTIVE not EXITED_YE (R-B5). No CCIRS is named, so R-B1 is not engaged.",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Note A (Derivative Instruments and Hedging Activities); Note F (Debt)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note A (Derivative Instruments and Hedging Activities): the Company enters into forward contracts or options, or borrows in various currencies, to hedge its net monetary asset and liability positions denominated in foreign currencies, recorded at fair value with gains and losses in other expense, net; 'The notional amounts of contracts outstanding as of December 25, 2020, totaled $38 million.' The anchor-dated fair value table in the same section carries Foreign Currency Contracts at December 25, 2020: assets $114K, liabilities $(98)K, net assets $16K (2019: net liabilities $(87)K), and Note A's recurring fair value table carries forward exchange contracts as a Level 2 asset of $16K at the anchor -- contracts outstanding at the fiscal year-end anchor (R-D1; size never decides, R-D7). The contracts are undesignated economic hedges run through earnings, so no designation and no dedesignation event (R-B6). No cross-currency interest rate swap is named anywhere, so R-B1 is not engaged.",
+   "location": "Note A (Derivative Instruments and Hedging Activities; Fair Value Measurements)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "Forward exchange contracts (and options) hedging net monetary positions denominated in foreign currencies, outstanding at December 25, 2020 with aggregate notional of $38 million; undesignated, recorded at fair value through other expense, net; anchor carrying: assets $114K, liabilities $(98)K, net $16K (Level 2); net derivative assets reported in accounts receivable, net derivative liabilities in other current liabilities"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract and no futures stance as a party anywhere in the filing (R-B11). Note A states the whole physical-contract surface in NPNS form: 'All other contracts that contain provisions meeting the definition of a derivative also meet the requirements of, and have been designated as, normal purchases or sales. The Company's policy is to not enter into contracts with terms that cannot be designated as normal purchases or sales.' NPNS-designated contracts are non-usage for their class (R-B9). The purchase obligations in MD&A and Note K are open purchase orders and minimum-quantity supplier commitments in the normal course, expressly not in excess of normal usage or amounts usable within one year. Raw-material price and tariff pressure in Item 1/MD&A is cost prose, not an instrument.",
+   "location": "Note A (Derivative Instruments and Hedging Activities); Note K (Commitments and Contingencies); MD&A (Off-Balance Sheet Arrangements and Contractual Obligations)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout anywhere in the filing (R-B15 not engaged; credit-default and CDS stems return zero hits over the whole body). The credit surface is counterparty credit risk borne on the FX forward book (Note A: 'The Company believes it uses strong financial counterparties in these transactions and that the resulting credit risk under these hedging strategies is not significant' -- risk borne, not protection bought or sold), the CECL allowance for credit losses on trade receivables (Note A), and own-obligation support: standby letters of credit totaling $3 million and a guarantee of subsidiary debt up to $4 million, all subsidiary debt reflected in the consolidated balance sheets (MD&A; Note K).",
+   "location": "Whole primary (Note A; MD&A Off-Balance Sheet Arrangements; Note K)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, held warrant or own-share forward contract anywhere in the filing, and no freestanding liability-classified own-share instrument. Share repurchases in 2020 were executed open-market purchases (2.3 million shares repurchased and retired; Item 5 records no purchases in the fourth quarter) under the Board's 2015/2018 authorizations -- executed purchases, not a contract outstanding at the anchor; the MD&A's 'may continue to make opportunistic share repurchases in 2021 via open market transactions or short-dated accelerated share repurchase (ASR) programs' is forward programme language with no ASR entered or outstanding at the anchor (R-B10 programme limb; R-B5/R-B8). Preferred stock is authorized but none issued; no warrants or convertible instruments were issued (every 'warrant' hit in the body is product-warranty prose). Employee stock options, restricted shares, the stock appreciation plan and the ESPP (Note H) are compensation apparatus, not issuer financing instruments or class positions.",
+   "location": "Whole primary (Item 5 issuer purchases table; MD&A Cash Flows From Financing Activities; Notes G and H)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no issued warrants, convertible instruments or rights plan anywhere in the filing; preferred stock authorized but none issued (Note G); the only own-share instruments are employee stock options, restricted shares and ESPP purchase rights under the stock incentive plans (Note H), which are compensation apparatus"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2020,
+ "reader": "lane14",
+ "source": "expansion tranche t12 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t12-20261203T112325Z), primary verified against the packet face (accession 0000042888-21-000011, sha256 8aa7de64); cover/designation check first: Form 10-K cover designates Graco Inc., 'for the fiscal year ended December 25, 2020' (Commission File No. 001-09249) -- designation matches the key year; anchor December 25, 2020; read whole from the staged packet -- primary read entire in order (Part III Items 10-14 and the signature block excluded per protocol), plus the over-broad stem sweep with every hit context eyeballed (swap stem's sole hit is the inline-XBRL header member name FederalFundsEffectiveSwapRateMember; credit-default/CDS/cross-currency/collar/bifurcat- stems zero; deriv-/hedg- mass is the Item 7A permission language and Note A's FX forward complex; 'warrant' mass is product-warranty prose; 'option' mass is employee stock options, the ESPP and at-the-Company's-option debt language; the sole ASR hit is 2021 programme language in MD&A)",
+ "supersede": true
+}
