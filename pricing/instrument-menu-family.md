@@ -185,17 +185,32 @@ firing is stratified by:
   the frame source being **lane 03's definitional pricing —
   `refer.py` DEFINITION_INDICATORS** (defs layer). This seat
   consumes lane 03's detector output; no second detector is
-  built. **Form as confirmed by lane 03 (2026-12-02):** its
-  form (2) detector run emits filing-level flags per
-  (accession, class) — instrument-sentence count,
-  definitional-sentence count, definitional share, and the
-  definition_only flag — at by-product cost, and the emit
-  schema is added to lane 03's pricing spec so lane 13's
-  pricing run produces the join file in that shape. The
-  stratum is the **definition_only flag as emitted** (the
-  per-(accession, class) grain matches the clique scoring's
-  grain); definitional share is reported alongside as a
-  covariate, so a threshold variant prices from the same run.
+  built. **Detector identity, for citation:** acct-cik
+  `database_filter/defs/refer.py`, `build_definition_regex`,
+  compiled as DEFINITION_INDICATORS, run unmodified in form
+  (2); form (1)'s EFTS counts are its projection (tokens
+  {defined, definition, means, represents, refers} at NEAR(6)
+  from a class term; lane 02's fire, run
+  derivative-efts-counts-defprice-20261202T211706Z).
+  **Emit form as confirmed by lane 03 (2026-12-02,
+  definitional pricing spec addendum, its local master
+  ce33cb8a): span-level** — one row per instrument sentence:
+  accession, risk_class, sent_start/sent_end (character
+  offsets into the fixture-store body_text), is_definitional,
+  instrument_term; the accession-level roll-up (counts,
+  definitional share, definition_only) rides in the same file
+  set. The stratum's **PRESENT test**: a definitional
+  sentence's span intersects a menu window. A definitional
+  hit is an instrument-anchored definitional sentence — the
+  frame measures the prose manner inside the window, not the
+  pair's own term — which is the boilerplate gradient's
+  intent. **Text basis:** this seat's body-side menu windows
+  are computed as character spans over the same store
+  body_text the offsets index (the detector's basis, adopted
+  at this seat), so the intersection is exact; the
+  accession-level roll-up is the (b) form wherever only
+  accession-level data exists (the EFTS hit-set scoring),
+  named as the coarser stratum there.
   **Population, named at this seat (2026-12-02): all
   fixture-held bodies (914 accessions)** — a separate detector
   run over the stores at lane 03's seat under commission, same
