@@ -1,0 +1,44 @@
+{
+ "accession": "0000033002-95-000006",
+ "cik": 33002,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract of any kind in the whole read: no swap, cap, collar, or rate forward named anywhere (swap/notional/hedg- stems zero hits). The firm's debt is de minimis and plain \u2014 long-term debt $360K at February 28, 1995 (less than 1% of equity), interest expense $87K for fiscal 1995 and declining on scheduled reductions; the only 'interest rate' hits are MD&A prose on the rate environment raising investment income. No position in-year and none at the anchor, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "EX-13 (1995 Annual Report): Consolidated Balance Sheets; MD&A, Results of Operations; 10-K body entire",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign exchange contract, forward, or currency swap in the whole read (foreign-exchange stem zero hits; no CCIRS, so R-B1 not engaged). The entire currency surface is translation of the consolidated 70%-owned Mexican subsidiary (functional currency local): cumulative foreign currency translation adjustment of $(125)K in equity at February 28, 1995, effect of exchange rate changes on cash of $(8)K, and Note 1's statement that foreign currency transaction gains and losses were not material in any year presented. Translation adjustments are not derivative evidence (R-D2); exposure and translation without an instrument is not use (R-B8).",
+   "location": "EX-13: Consolidated Balance Sheets (equity section); Consolidated Statements of Cash Flows; Notes, Note 1 (Foreign Currency Translation Adjustments)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS-elected purchase in the whole read (futures hits are 'in the near future' prose only; no filer stance as a party to any commodity instrument, R-B11). Raw materials (paper for business forms; metals and components for tools and dies) are bought from major suppliers at prevailing market prices as ordinary-course purchases; seasonal cotton-forms demand is a sales pattern, not a position. No commodity instrument is named anywhere in the document set.",
+   "location": "10-K Part I, Item 1 (Description of Business incorporated from EX-13 pp. 8/16: raw materials); EX-13 Description of Business; whole-read stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout in the whole read (default/guarantee/letter-of-credit stems zero hits; R-B15 not engaged). The only credit content is Note 1's Credit Risk policy paragraph: the financial instruments exposed to credit risk are trade receivables and short-term investments (U.S. Treasury debt securities, investment-grade commercial paper, Eurodollar deposits, U.S. Government obligations) \u2014 exposure borne on held assets, not a credit position written or purchased.",
+   "location": "EX-13: Notes to Consolidated Financial Statements, Note 1 (Credit Risk); whole-read stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant at the anchor in the whole read (warrant stem zero hits; R-D6 not engaged). The own-share complex is issuer-side only and recorded under eq.issuer: the incentive stock option plan (256,208 options outstanding at February 28, 1995, exercise prices $10.17 to $19.25, Note 4) is compensation apparatus, and the treasury stock programme is open-market purchases (suspended by the Board in September 1993; only 1,037 shares bought in fiscal 1995) \u2014 executed programme purchases, not an entered own-share forward or ASR (R-B10 programme limb). Preferred stock authorized 1,000,000 shares, none issued.",
+   "location": "EX-13: Notes, Note 4 (Stock Options) and Note 3 (Stockholders' Equity); Management's Report (Treasury Stock Purchases); Consolidated Balance Sheets",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side equity complex, no derivative position: incentive stock option plan for officers and supervisory employees \u2014 256,208 qualified/incentive options outstanding at February 28, 1995 (189,763 exercisable), exercise prices $10.17-$19.25, 378,958 shares reserved (Note 4); treasury stock repurchase programme \u2014 open-market purchases over many years (4,809,829 shares held in treasury at cost $91,802K at the anchor), temporarily suspended September 1993 to accumulate cash for acquisitions, 1,037 shares purchased in fiscal 1995 (Note 3; Management's Report). Preferred stock $10 par, 1,000,000 authorized, none issued. No warrants, convertibles, or entered own-share forwards."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t16 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t16-20261203T133117Z), primary verified against the packet face (accession 0000033002-95-000006, sha256 b4204c26); cover/designation check first: Form 10-K405 cover designates Ennis Business Forms, Inc., 'For the fiscal year ending February 28, 1995' \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form. The 10-K body delegates Items 6/7/8 to the 1995 Annual Report (Exhibit 13); the full document set stands inside primary.bin (seq 1 10-K405, seq 2 EX-13 carrying the MD&A and the audited consolidated financial statements and notes, seq 3 EX-21, seq 4 EX-23), so the state is read in the exhibit per R-B4 and coverage is whole. Stem sweep over the whole set: deriv-/hedg-/swap-/notional/warrant/default/collar hits all zero; every remaining hit eyeballed (stock options = compensation plan, currency = subsidiary translation, credit = Note 1 exposure policy, fair value = SFAS 115 / pension plan assets).",
+ "supersede": true
+}
