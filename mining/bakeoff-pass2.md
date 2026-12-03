@@ -292,3 +292,33 @@ Readiness statement: the pipeline runs whole on the optimized
 path, every leg emitting under the shared harness, on today's
 bases. What it waits on is bodies: post-2001 bases and the
 tagging slice, both lane 02's routes.
+
+## Addendum — readiness re-fire on azure (2026-12-03, lane 03 successor 2)
+
+The smoke-test addendum owed on this pass is discharged by
+re-fire `derivative-mining-pipeline-azure-20261203T140125Z`
+on the Colab session azure-oasis-52
+(azure-oasis-52-r1796296669, cpu-highram), caller
+derivative-user:lane-03: complete, ran-green, finished
+2026-12-03T14:27:07Z. Output deposited as
+`mining/pipeline-smoke-azure.json` (629,047 B, sha256
+a5d1a294845e20de42bc649e1759a06f30fe1d668a303a572718f8f3dd24f49e;
+pulled hash matches the run record).
+
+Results, from the output's own sections: the pipeline ran
+whole — census activation read from the current register
+(knowns.csv at 2026-12-03T13:30Z; A-basis cells state their
+register_active counts with held_active 0 on this fire's
+pre-2001-only store, pricing_active false, as the census
+form states them), seven bases built (A-fx 76 units, A-cp 77,
+B-ir 76, B-fx 76, B-cp 77, B-cr 76, B-eq 76), and every leg
+emitted (ranking, kmeans, combinations, window sweep, PMI,
+subject forms, nonuse leg). The tagging-corpus stage ran in
+its named-gap form — no capture slice rode this fire; the
+expected schema is carried in the output — so the
+tagging-corpus first slice remains owed on lane 02's capture
+route, unchanged. The reconciliation line checked against
+lane 02's 2026-11-29 inventory edition and carries its gaps
+on its face. Placement note: this fire is the lane's first
+on azure under the owner's idle-venue ruling (2026-12-03);
+azure stands as the lane's second venue beside local-main.
