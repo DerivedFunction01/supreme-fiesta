@@ -1,0 +1,57 @@
+{
+ "accession": "0001193125-11-061029",
+ "cik": 1413447,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express anchor-dated non-use: Item 11 (Interest Rate Risk) states 'we have no interest rate risk hedging transactions in place'; Note 38's interest-rate-risk section discusses the outstanding notes only (fixed/floating mix, 1% sensitivity of $16M on the net debt position) and names no interest rate contract. The only 'swap' hit in the whole body and sweep is the generic Item 11 instrument menu ('from time to time, we may employ derivative financial instruments such as swaps, collars, forwards, options or other instruments') \u2014 permission/menu language with no in-year position (R-B8/R-B12); Note 2's policy states derivatives are used 'principally in the management of its foreign currency risks'. No swap, cap, floor or collar position is stated at the anchor or in-year; the LIBOR floor in Note 39 is a pricing term of the March 2011 Term Loan, a post-anchor subsequent event and a term of debt the Company borrows under, not an interest rate derivative position.",
+   "location": "Item 11 (Interest Rate Risk); Note 38 (Interest rate risk); Note 2 (derivative policy); Note 39 (Subsequent events \u2014 Term Loan)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "express statement at Item 11 that no interest rate risk hedging transactions are in place at the anchor; no interest rate contract named anywhere in the whole read or sweep"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency forward contracts outstanding at December 31, 2010 (Item 11 and Note 38 table, USD-equivalent aggregate contract amounts): Euro/USD (163), EUR/JPY (10), GBP/USD (18), EUR/GBP (2), USD/SGD (12), USD/CNY (2), EUR/SGD (9), weighted average tenor 1-2 months, per-pair fair values stated; committed foreign currency exposures are required to be fully hedged using forward contracts and anticipated-transaction exposures are hedged with forwards up to 12 months. Balance-sheet corroboration at the anchor: derivative instrument assets $4M (Note 16/Note 37; 2009: $2M) and derivative instrument liabilities $6M (Note 22/Note 37; 2009: $9M); Note 8 records a gain on foreign currency contracts of $2M in 2010. Note 38 states the derivative instruments relate to hedged balance sheet items and hedged anticipated currency exposures; cash flow hedge accounting 'seldom occurs' from December 2007 and the AOCI cash-flow-hedge column is zero in every year presented, so the forwards stand undesignated in substance. No cross-currency swap is named or described anywhere (cross-currency 0 hits; the body's only 'swap' hit is the generic Item 11 menu) \u2014 R-B1 not engaged, no ccirs payload.",
+   "location": "Item 11 (Foreign Exchange Risk Management; outstanding forwards table); Note 38 (Other financial instruments, derivatives and currency risk); Note 16; Note 22; Note 37; Note 8",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "FX forwards outstanding at Dec 31, 2010 across seven currency pairs, USD-equivalent aggregate contract amounts totalling $216M sold-side, derivative assets $4M / liabilities $6M at the anchor, undesignated in substance (cash flow hedge accounting seldom applied from Dec 2007)",
+    "fx.ccirs": "found-absent: no cross-currency swap named or described in the whole read or sweep; no interest-exchange leg stated on any currency contract (R-B1 not engaged)"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Express non-use: the Item 1A financial-risks passage states 'Currently, we do not use financial derivative instruments to manage exposure to fluctuations in commodity prices', while naming the borne exposure (purchaser of base metals, precious metals and energy). No commodity contract of any form appears in the whole read or sweep; Item 11's 'commodity spot and forward rates' is a valuation-model input in the generic counterparty-risk paragraph, not a position (R-B12), and 'commodity SIM' is a product-market description.",
+   "location": "Item 1A (financial risks passage); Item 11 (counterparty credit risk paragraph)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "express statement that the Company does not use financial derivative instruments to manage commodity price exposure; commodity price risk borne unhedged"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative of any form in the whole read or sweep ('credit default' 0 hits, 'credit deriv' 0 hits, no CDS named or described). Credit content is exposure borne only: counterparty credit risk on the FX forwards and on cash invested with financial institutions, trade-receivable credit risk managed by credit evaluations and limits, and the allowance for doubtful accounts \u2014 no credit-contingent payout contract the Company is party to (R-B13/R-B15 not engaged). Item 10 'Defaults, Dividend Arrearages and Delinquencies' is the standard none-item; debt default passages are covenant/acceleration risk language, not credit contracts.",
+   "location": "Whole read; Item 1A (credit risk passage); Note 38 (counterparty risk); Note 8 (allowance for doubtful accounts)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative instrument named or described anywhere in the whole read or sweep; credit risk carried as counterparty and receivable exposure only"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "In-year use with none held at the anchor: in November 2009 the Company obtained shares and options upon completion of the strategic alliance with Virage Logic Corporation ($15M combined, Note 36) \u2014 options on a third party's shares received as alliance consideration and carried within other non-current financial assets; Note 17 records that 2010 sales and repayments of other non-current financial assets 'mainly relate to the sale of shares and options of the strategic alliance with Virage Logic Corporation' (sale September 2010, into the Synopsys acquisition), so the option position was held through most of FY2010 and disposed in-year, with none held at December 31, 2010 \u2014 the EXITED_YE form. Specification limit recorded on the row: the filing does not state the options' strike, expiry or separate carrying amount, and they are not part of the Note 38 derivative population (which is FX forwards only). No equity swap, held warrant, or liability-classified freestanding own-share instrument stands at the anchor. Considered and not counted: (i) the put option received in connection with a partial sale of software activities, on which a $13M impairment was recorded in 2008 (Note 8) \u2014 a pre-FY2010 matter with no carrying amount or position stated at the FY2010 anchor (Note 17's anchor composition of other non-current financial assets names blocked liquid assets and guarantee deposits only); (ii) STMicroelectronics' call option on the Company's ST-NXP Wireless stake \u2014 the counterparty's option, exercised February 2009, pre-year, and not a position of the Company (R-B11). Issuer instruments stand under the eq.issuer payload only.",
+   "location": "Note 36 (Assets received in lieu of cash from the sale of businesses); Note 17 (Other non-current financial assets); Note 8 (put option impairment, 2008); Note 10 (ST-NXP Wireless)",
+   "state": "EXITED_YE",
+   "features": {
+    "eq.issuer": "no warrants or convertible instruments issued. Share-based compensation apparatus only: Pre-IPO Plans \u2014 18,050,123 employee stock options outstanding at Dec 31, 2010 (exercise prices EUR 2.00-50.00 after the 1-for-20 reverse split) and 472,742 equity rights; Post-IPO Plans (Nov 2010) \u2014 3,749,932 options granted at $13.27, 846,819 performance share units, 1,283,395 restricted share units; management purchased approximately 550,000 rights to common shares since October 2006 (Note 33); preferred shares authorized but unissued. All equity-classified compensation instruments, issuer-side under R-B2."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1413447_2010/ (expansion draw bulk supply, bulk shard B exception re-drive; lane 02 capture derivative-capture-bulk-bpin3-20261203T144819Z), primary verified against the packet face (accession 0001193125-11-061029, 20-F d20f.htm, 3,089,938 B, sha256 a5a28692); guard BLOCKED partial-part verdict ('Part III/IV structure present, Part II absent') evaluated on the staged body: FALSE \u2014 the verdict applies 10-K part terms to a Form 20-F; the staged primary is the complete 20-F on its own form (Part I Items 1-19 narrative including Item 11 market risk, full consolidated financial statements F-1-F-74 with Notes 1-39 including Note 38 Other financial instruments, derivatives and currency risk); no carrier missing; cover/designation check first: Form 20-F cover designates NXP Semiconductors N.V. annual report for the fiscal year ended December 31, 2010 \u2014 designation matches the key year; read from the staged packet only",
+ "supersede": true
+}
