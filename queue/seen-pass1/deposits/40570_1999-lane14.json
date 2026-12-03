@@ -1,0 +1,44 @@
+{
+ "accession": "0000040570-99-000009",
+ "cik": 40570,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the whole read. Item 7A addresses only the investment portfolio's exposure to interest-rate fluctuations, managed by holding high-quality fixed-rate securities to maturity (maturities of two years or less when purchased); MD&A states 'As of September 30, 1999, the Company had no debt outstanding' and the only borrowing facility is an undrawn $1,000,000 prime-rate line of credit (Notes, Line of Credit: no borrowings outstanding at September 30, 1999 and 1998). Stem sweep: swap, notional, collar, floor all zero hits. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A; Item 7 MD&A (Financial Condition); Notes to Consolidated Financial Statements (Line of Credit; Cash and Short-term Investments)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract, position or exposure anywhere in the whole read: the business is domestic U.S. staffing; stem sweep currency and foreign stems both zero hits; no cross-currency instrument named, so R-B1 is not engaged.",
+   "location": "Whole document (looked-and-absent over the full read and stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS-elected physical contract anywhere in the whole read; stem sweep commodity stem zero hits and every 'future' hit is lease-payment or forward-looking prose.",
+   "location": "Whole document (looked-and-absent over the full read and stem sweep)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap or credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default stems zero hits). The body's only 'guarantee' is the placement-fee refund guarantee on the Company's own services \u2014 the fee is refundable if a placed applicant does not remain employed during a guarantee period (Item 1, Billing Practices; Notes, Revenues from Services) \u2014 a service-performance refund obligation, not a credit position. The Year 2000 section names customers' potential inability to pay as a credit risk borne, not an instrument.",
+   "location": "Item 1 (Billing Practices); Item 7 (Year 2000 Issues); Notes to Consolidated Financial Statements (Revenues from Services)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant anywhere in the whole read, and no freestanding liability-classified own-share instrument; the own-share complex is issuer-side throughout and is carried on the eq.issuer payload. Stem sweep: warrant stem zero hits.",
+   "location": "Notes to Consolidated Financial Statements (Preferred Stock; Share Purchase Rights Plan; Stock Options)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Share Purchase Rights Plan adopted 1990: dividend of one Preferred Share Purchase Right per outstanding common share, each Right exercisable for one one-hundredth of a share of Series A Junior Participating Preferred Stock at $12, Rights expiring February 22, 2000 and redeemable at $0.01; 50,000 Series A shares designated and reserved for issuance under the plan, none of the preferred shares issued at September 30, 1999 \u2014 an issued poison-pill instrument, issuer-side under R-B2, never an eq position. Stock option plans (1992, 1995, 1997, 1999): 721,000 options outstanding at September 30, 1999 (650,000 exercisable), accounted for under APB Opinion No. 25 with no compensation expense \u2014 compensation apparatus on the same payload."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1999,
+ "reader": "lane14",
+ "source": "expansion tranche t16 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t16-20261203T133117Z), primary verified against the packet face (accession 0000040570-99-000009, sha256 1f1c206b); cover/designation check first: Form 10-K cover designates the fiscal year ended September 30, 1999 (General Employment Enterprises, Inc.; SEC header conformed period of report 19990930, fiscal year end 0930) \u2014 designation matches the key year; read whole from the staged packet under the pre-2001 form",
+ "supersede": true
+}
