@@ -1,0 +1,45 @@
+{
+ "accession": "0001014897-16-000552",
+ "cik": 1138724,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no interest rate contract of any kind. The firm's debt is fixed-rate convertible and promissory notes (8%/12% stated coupons, Note 8); every 'interest rate' hit in the body is a stated coupon or a Black-Scholes risk-free-rate input. The only derivative liability in the filing is own-share-price-linked (Note 5 warrants), which grounds no rate class. No swap text exists in the body (stem count zero).",
+   "location": "Whole read \u2014 Item 7 MD&A, Item 8 Notes 2, 5, 8; stem sweep",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: the stems 'currenc' and 'foreign' return zero hits in the entire body \u2014 no FX contract, exposure, or foreign operation is stated anywhere. No cross-currency swap exists, so R-B1 is not engaged.",
+   "location": "Whole read \u2014 stem sweep over the full body",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity position. The entire commodity/futures mass is Global Arena Commodities Corporation (GACOM), the discontinued introducing-broker subsidiary: an NFA member that cleared client trades through Interactive Brokers on a fully-disclosed basis, held no customer funds or securities, and ceased all operations in 2014. That is the CFTC/NFA regulatory and brokerage-business frame, not the filer standing as a party to a futures position (R-B11); no NPNS election is stated (R-B9 not engaged).",
+   "location": "Item 1 Business (Discontinued Operations \u2014 GACOM); Item 3 Legal Proceedings (NFA/CFTC fine); Note 1 Organization",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout (R-B15 not engaged): 'credit default' and CDS stems return zero hits; no credit derivative, sold protection, or credit-linked instrument is stated. The credit surface is the default status of the firm's own convertible notes and ordinary legal contingencies \u2014 the firm's own obligations, not a credit position.",
+   "location": "Whole read \u2014 Note 8 (notes in default), Note 15 Commitments and Contingencies; stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Freestanding warrants the firm issued are liability-classified and carried as a derivative liability at fair value through earnings at the anchor \u2014 the R-B2 v2/v3 grounding class. (1) The December 2012 warrant (issued on extension of convertible notes) whose anti-dilution/price-protection feature the filing determines to be a derivative instrument under ASC 815, remeasured at each balance-sheet date: the holder was entitled to purchase 12,451,937 shares at December 31, 2015 (5,399,742 at December 31, 2014) and the warrant was extended to March 31, 2016, so it is outstanding at the anchor; FY2015 fair-value change $178,800 recognized in operations. (2) Warrants issued with the December 11, 2015 units: because authorized shares were insufficient, they were required to be shown as a derivative liability when issued and stand at $410,208 at December 31, 2015, remeasured at each balance-sheet date. The balance sheet carries a Derivative liability of $1,020,408 at December 31, 2015 (Note 6's Level 3 table carries derivative financial instruments at $611,200), and the FY2015 equity statement records a $319,808 reclassification of warrants to liabilities.",
+   "location": "Note 5 Derivative Financial Instruments; Note 6 Fair Value Measurements; Consolidated Balance Sheets (Derivative liability); Note 11 Sale of Units",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.warrant_liability": "Liability-classified freestanding issued warrants carried as a derivative liability at fair value through earnings at Dec 31, 2015: the Dec 2012 anti-dilution warrant (12,451,937 shares purchasable, extended to Mar 31, 2016) and the Dec 11, 2015 unit warrants ($410,208 at the anchor) \u2014 grounds the eq row under R-B2 v2/v3.",
+    "eq.issuer": "Remainder of the issuer complex, recorded not grounding: the equity-classified warrant population (64,586,931 warrants outstanding at Dec 31, 2015, incl. 5,583,332 A warrants at $0.10 and 5,583,332 B warrants at $0.12 from the Dec 2015 units, consultant and lender warrants, and 1,993,911 warrants issued for the BTC share purchase); the convertible promissory notes' conversion features and beneficial conversion features (embedded in own-issued instruments, R-B7 carve-out; allocated values credited to APIC as debt discount); and the FireRock variable embedded conversion option, a derivative liability extinguished in January 2014 with $0 fair-value change in FY2015 (pre-year, historical only). Employee/director stock options under the 2011 Stock Awards Plan are compensation apparatus."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001014897-16-000552, sha256 faf11645); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 the staged body is the complete filing unit (Parts I, II, III and IV entire; Item 5, Item 6 n/a, Item 7 MD&A in full, Item 7A not applicable to a smaller reporting company, Item 8 with the audited consolidated financial statements and Notes 1-16, Items 9/9A/9B, Item 15 and signatures; nothing is delegated to an absent exhibit); cover/designation check: Form 10-K cover designates Global Arena Holding, Inc., 'For the fiscal year ended: December 31, 2015' (Commission file number 000-49819) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
