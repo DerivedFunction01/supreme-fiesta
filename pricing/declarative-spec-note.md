@@ -89,6 +89,23 @@ build is commissioned by this note.
   currency swaps" prices both classes from the one
   modifier). Lane 14 prices chain vs clique vs the
   incumbent construction per class on the same specimens.
+  The chain's structure (owner's extension, 2026-12-02):
+  an AND spine carrying OR-JUNCTION nodes — points where
+  the semantics fork (termination vs nonuse vs
+  potential-use realizations) become branches at one
+  node, priced per branch, instead of separate families.
+  A named variant is the BEACON-ANCHORED chain: a beacon
+  node (the class's strong indicator, carrying class
+  certainty) with the chain walking outward through its
+  junctions carrying state semantics. Lane 11 re-states
+  its three families in this form; lane 14 prices the
+  enumeration link-by-link, the closing-in curve
+  reported as evidence. The form localizes despite its
+  document-level links because of the enumeration
+  property: each link is a narrow, separately priced
+  step, so the chain's reach closes in on the beacon's
+  neighbourhood link by link rather than asserting
+  document-wide co-presence at once.
 - **GroupQuota is the standing answer to correlated
   evidence.** OR packs and twin families are one evidence
   group, not independent votes — the twin family's
@@ -107,6 +124,66 @@ build is commissioned by this note.
   ordered rule set with named precedence; the spec's cascade
   opens with them as hard rules, and the feature tiers score
   only what the rules leave open.
+
+## 2a. Beacon-anchored chains — the junction form
+(lane 11's chains, landed at commit 70f987ed; account of
+record `pricing/nonuse-chains-beacon-2026-12-02.md`,
+carried here per lane 11's stated spec-note form)
+
+A chain is its spine plus its named junctions. The spine
+is AND, in order: **L0 beacon** (the class's strong
+indicator term — the beacon carries class certainty, the
+chain carries state) → **L1 class context** (a priced
+anchor companion within its priced width) → **L2 state
+realization** (the chain's junction) → **L3 anchor-date**
+(every date read relative to the fiscal year-end, R-A1)
+→ **L4 attestation** (whole read, R-B3 — no chain closes
+on hit sets alone).
+
+- A junction is an OR node: its branches are alternative
+  realizations at that one node, each priced per branch,
+  and no branch competes with another family's chain.
+  Termination: **J-T1** closure realization (branches
+  T1a–T1f; eliminated at the node: dated closure,
+  rights-settled as a form), **J-T2** the anchor leg
+  (none-at-anchor by NU-2 surface, comparative zero, or
+  the whole read's attestation — branch (iii) carries,
+  and no hit-set realization of J-T2 stages as a verdict
+  leg), **J-T3** the dedesignation fork (exits the state
+  chain; the flag is orthogonal to state). Non-use:
+  **J-N1** absence realization (N1a express denial, N1b
+  none-outstanding, N1c NPNS election — with its named,
+  unpriced physical-contract sibling branch pending lane
+  14's split — N1d strategic alternative as a compound
+  leg only, N1e looked-and-absent; the ZERO branch is
+  carried as eliminated, R-B3 v2). Potential-use:
+  **J-P1** potential realization (P1a potential-only
+  compound, P1b stated programme with specificity, P1c
+  boilerplate exits to false_friend, P1d practice /
+  permission without specificity; the temporal /
+  discretion population anchors carry no branch).
+- A cross-chain gate is part of both chains' forms.
+  **J-X1** (at J-N1's N1b node): none-outstanding ∧ an
+  in-year transaction realization for the same class
+  exits the non-use chain and enters Chain 1 at J-T1 —
+  NU-2 alone does not separate INACTIVE from EXITED_YE.
+  **J-X2** (Chain 3's terminal node): potential-only ∧
+  no anchor position anywhere in the document set,
+  attested at a whole read, converts to INACTIVE
+  (NU-5 / R-B5 / R-B8); without the whole-read leg the
+  chain's output stays the span verdict potential_only,
+  a routing verdict, not a filing state.
+- A branch's price is stated on its own basis
+  (evidence-string / body / read) and never pooled
+  across bases. The standing example is J-T1's own
+  divergence: the combination of record prices 12/15
+  EXITED at 0/73 NU-2 false on the evidence basis, and
+  8/13 EXITED on the body basis (eliminated body legs
+  removed) — one construction, two bases, both carried.
+- Eliminated branches are not fired: ZERO, dated
+  closure, dedesignation-as-detector, and the J-P1
+  population anchors stand named in the account of
+  record and carry no realization in the compiler.
 
 ## 2b. Compiler requirements (owner, via the coordinator,
 2026-12-02) — binding on the finalized query compiler
