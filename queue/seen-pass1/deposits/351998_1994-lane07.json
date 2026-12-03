@@ -1,0 +1,68 @@
+[
+ {
+  "accession": "0000912057-95-001771",
+  "cik": "351998",
+  "fiscal_year": "1994",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 351998_1994, first read, whole: the full submission text (Form 10-K405 primary plus EX-11, EX-22, EX-24, EX-10.16-10.21, EX-27) read in place; Part III Items 10-14 are proxy-incorporated stubs and the signature block excepted as known-empty; no EX-13 delegation - the financial statements and Notes 1-12 ride in the primary itself; post-read stem sweep over the whole submission with every hit eyeballed. CIK-segment finding: the header COMPANY DATA names the registrant DATA I/O CORP with CENTRAL INDEX KEY 0000351998, matching the key CIK; the accession's first segment (0000912057) is the filing agent's CIK, not the registrant's. Fiscal year verified from the cover: 52-week fiscal year ended December 29, 1994 - FY1994 as keyed, no +/-1 discrepancy.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero hits for swap, notional, collar or floor in the entire submission. All debt is plain borrowing (Note 7): an $8.0M U.S. revolving line undrawn at the anchor priced at Prime or LIBOR plus 150bp, a $1.5M foreign revolving line at variable 3.0%-4.1% with $440K drawn, and the CAD/CAM purchase note at the one-year T-Bill rate (7.15%). Named call: EX-10.18 and EX-10.19 amend 'EXHIBIT C - INTEREST RATE OPTION' (Option #2, then Option #4) under the February 28, 1994 Business Loan Agreement - priced a rate-basis election inside the registrant's own loan agreement (choice of Prime vs LIBOR pricing for new advances), not a freestanding interest-rate position. Counter-reading - an embedded interest-rate option in the credit facility classed ir - not taken: no separate instrument, no notional, no counterparty exchange, and the facility was undrawn at December 29, 1994.",
+    "location": "Note 7 (Notes Payable and Long-Term Debt); EX-10.18; EX-10.19; whole-submission stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "ir.swap": "absent",
+     "ir.loan_rate_election": "considered_not_classed"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 1 (Foreign Currency Translation): 'the Company hedges certain portions of its foreign currency exposure through the use of forward exchange contracts. At December 29, 1994, the Company had approximately $2.3 million in foreign exchange contracts outstanding with the contract exchange rate being approximately equal to the market exchange rate. These contracts range from sixty days to one year.' An anchor-dated outstanding forward book; MD&A corroborates ('the Company hedges its foreign currency exposure on the sales of inventory and certain loans, to its foreign subsidiaries through the use of foreign exchange contracts'), as does Item 1 ('The Company does hedge against certain currency exposures'). The instruments are outright forward exchange contracts, not cross-currency swaps - no swap exists anywhere in the filing - so no fx.ccirs flag attaches. Counter-reading - the passage sits in an accounting-policy note and could be read as practice language - not taken: it carries an itemized amount outstanding at the anchor date itself, which is an anchor position, not programme language. No discontinuation of hedge accounting is disclosed, so the dedesignated flag stays false.",
+    "location": "Note 1 - Summary of Significant Accounting Policies (Foreign Currency Translation); Item 7 MD&A (Inflation and Changes in Foreign Currency Exchange Rates); Item 1 (Foreign Sales)",
+    "features": {
+     "read.coverage": "whole",
+     "fx.forward_exchange_contracts": "outstanding_2.3m_at_anchor",
+     "fx.ccirs": "absent"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: zero hits for commodity, futures, NPNS or 'normal purchase' in the entire submission. The Company manufactures IC programming systems and EDA software from standard components bought from multiple suppliers; no commodity contract, futures book or forward purchase programme is named anywhere, and no NPNS election is stated - none is needed, as no commodity forward book exists for one to attach to.",
+    "location": "Whole submission read plus stem sweep; Item 1 (Manufacturing and Backlog)",
+    "features": {
+     "read.coverage": "whole",
+     "cp.futures": "absent",
+     "cp.npns_election": "not_stated_no_book"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative or credit-contingent payout contract appears anywhere ('credit default' stem zero). Note 1's Diversification of Credit Risk passage concerns trade-receivable concentrations; the letters of credit and bank guarantees named there are collateral the Company requires FROM its customers 'whenever deemed necessary' - credit support received, not protection sold or a credit position of the registrant. Note 8 commitments are operating leases only. No guarantee issued by the registrant is disclosed, so R-B15 is not engaged.",
+    "location": "Note 1 (Diversification of Credit Risk); Note 8 (Commitments); whole-submission stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "cr.credit_derivative": "absent",
+     "cr.guarantees_issued": "absent"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer side only (eq.issuer, no position): employee stock option plans with 816,000 options outstanding at December 29, 1994 (Note 9), the Employee Stock Purchase Plan, the Stock Appreciation Rights Plan (cash-settled SARs tandem to the same employee options, exercisable only after a tender/exchange offer or a >50% conversion transaction; no such event occurred and no expense recorded), and the Series A Junior Participating Preferred Stock / 1988 Rights Agreement (Exhibit 4.1) - preferred authorized, none issued. The balance sheet carries no mezzanine or temporary-equity caption and no liability-classified freestanding own-share instrument; 'warrant' hits are product-warranty and representations senses only, and there are zero convertible instruments. Held side, named calls: (1) the options to acquire Quality Automation's products and assets, obtained September 25, 1990 and exercised September 25, 1992 - a pre-period closure relative to FY1994, recorded historical_only, not EXITED_YE (no in-year use) and nothing held at the anchor; counter-reading (an EXITED for the exercise year) does not attach to the FY1994 key. (2) The two option agreements to sell the Redmond land (Note 4; cf. Exhibit 10.12, Restated Option to Purchase Real Property with the Quadrant Corporation, incorporated from the 1993 10-K), both allowed to expire - the underlying is real property, not an equity security, so the eq class is not engaged. (3) Lease renewal options are operating terms, not positions. All subsidiaries are wholly owned and consolidated (EX-22), so no investee scope-out arises.",
+    "location": "Note 9 (Stock Option Plans; ESPP; SAR Plan); Note 4 and Note 6 (land options; Quality Automation options); Exhibit 4.1 index entry (Rights Agreement); Consolidated Balance Sheets (equity section)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "option_plans_espp_sar_rights_plan",
+     "eq.held_warrants": "absent",
+     "eq.quality_automation_options": "historical_only_exercised_1992"
+    }
+   }
+  }
+ }
+]
