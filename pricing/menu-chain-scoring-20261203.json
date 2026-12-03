@@ -1,0 +1,1182 @@
+{
+ "fragment": "menu-chain scoring, lane 14, 2026-12-03",
+ "register_scored": "pricing/tuning-menu-chain.json (5 anchor leaves, 250 cells)",
+ "protocol": "pricing/instrument-menu-family.md \u2014 chain form + beacon-chain pricing protocol (successive intersections, two prices kept separate)",
+ "verification": {
+  "chain_a_counts_sha256": "b21c232fc15cf8aa9f753e635c43b5bec49b37ccf04b39162dffc62e271a3534",
+  "chain_b_counts_sha256": "57368aa86112ce45f13a90768539730e10f25da697cf94cddcbf5817048caf13",
+  "chain_a_hits_lines": 157814,
+  "chain_b_hits_lines": 17624,
+  "shard_paths": [
+   "supreme-octo-robot/pipeline/venue/results/derivative-efts-counts-chain-a-20261203T151817Z",
+   "supreme-octo-robot/pipeline/venue/results/derivative-efts-counts-chain-b-20261203T151809Z"
+  ],
+  "clique_hits_path": "supreme-octo-robot/pipeline/venue/results/derivative-efts-counts-menu-local-20261203T021859Z/hits.jsonl",
+  "verdict": "both counts shas and both hits line counts match the delivery record exactly; scoring proceeded"
+ },
+ "specimen_frame": "register current_state heads, decided states only (ACTIVE_YE / EXITED_YE / INACTIVE), accession filing-year 2001-2025 (the fired cells' universe: 10-K + 10-Q x 2001-2025); hits joined to gold by accession (dashless). UNRESOLVED and pre-2001 gold rows are outside the frame by construction.",
+ "gold_frame": {
+  "ir": {
+   "usage": 1268,
+   "ACTIVE_YE": 1146,
+   "EXITED_YE": 122,
+   "INACTIVE": 3300,
+   "total": 4568
+  },
+  "fx": {
+   "usage": 1067,
+   "ACTIVE_YE": 969,
+   "EXITED_YE": 98,
+   "INACTIVE": 3501,
+   "total": 4568
+  },
+  "cp": {
+   "usage": 557,
+   "ACTIVE_YE": 522,
+   "EXITED_YE": 35,
+   "INACTIVE": 4010,
+   "total": 4567
+  },
+  "eq": {
+   "usage": 714,
+   "ACTIVE_YE": 630,
+   "EXITED_YE": 84,
+   "INACTIVE": 3854,
+   "total": 4568
+  },
+  "cr": {
+   "usage": 289,
+   "ACTIVE_YE": 272,
+   "EXITED_YE": 17,
+   "INACTIVE": 4279,
+   "total": 4568
+  }
+ },
+ "inventory": {
+  "anchors": "all 5 anchor hit sets banked (chain-a: ir/fx/cp; chain-b: eq/cr); universe accessions per class in anchor_universe",
+  "clique_links": {
+   "ir": {
+    "adj_leaves_banked": 28,
+    "pos_leaves_banked": 16,
+    "adj_leaves_total": 28,
+    "pos_leaves_total": 16,
+    "path_edges_banked": 7,
+    "path_edges_total": 7
+   },
+   "fx": {
+    "adj_leaves_banked": 2,
+    "pos_leaves_banked": 2,
+    "adj_leaves_total": 10,
+    "pos_leaves_total": 10,
+    "path_edges_banked": 0,
+    "path_edges_total": 4
+   },
+   "cp": {
+    "adj_leaves_banked": 0,
+    "pos_leaves_banked": 0,
+    "adj_leaves_total": 10,
+    "pos_leaves_total": 10,
+    "path_edges_banked": 0,
+    "path_edges_total": 4
+   },
+   "eq": {
+    "adj_leaves_banked": 0,
+    "pos_leaves_banked": 0,
+    "adj_leaves_total": 6,
+    "pos_leaves_total": 8,
+    "path_edges_banked": 0,
+    "path_edges_total": 3
+   },
+   "cr": {
+    "adj_leaves_banked": 0,
+    "pos_leaves_banked": 0,
+    "adj_leaves_total": 6,
+    "pos_leaves_total": 8,
+    "path_edges_banked": 0,
+    "path_edges_total": 3
+   }
+  },
+  "clique_source": "one banked clique hit store (menu-local T021859Z): ir complete (44/44 leaves), fx partial (4/20 leaves: fx_forwards_collars, fx_forwards_futures, fx_collars_notional, fx_collars_fv), cp/eq/cr zero leaves. counts.json for all 112 clique leaves stands in the same run and in menu-local T010208Z, but counts cannot intersect and price nothing here.",
+  "incumbent": "no accession-level hit set for any class's wide-window NEAR(15) incumbent exists in the venue results root (1,526 run dirs searched) or the repo store/efts; cp's named incumbent (cp.commodity_near_instruments15, 'commodity NEAR(15) instruments') carries only its standing document-side price in the instruments account (P .667 / R .194, per pricing/instrument-menu-family.md); ir/fx/eq/cr incumbents stand only as body-side account prices over non-identical specimen frames"
+ },
+ "anchor_universe": {
+  "ir": {
+   "accessions": 134795,
+   "doc_rows": 142045
+  },
+  "fx": {
+   "accessions": 4712,
+   "doc_rows": 4903
+  },
+  "cp": {
+   "accessions": 10144,
+   "doc_rows": 10866
+  },
+  "eq": {
+   "accessions": 4470,
+   "doc_rows": 4598
+  },
+  "cr": {
+   "accessions": 12358,
+   "doc_rows": 13026
+  }
+ },
+ "classes": {
+  "ir": {
+   "curve_universe": {
+    "L0_anchor": 134795,
+    "L1_anchor_and_any_path_edge": 37601,
+    "L2_anchor_and_path_component_ge3": 17226,
+    "L3_anchor_and_path_component_ge4": 4183,
+    "L4_chain_hit_component_ge2_with_position": 22802
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 1213,
+    "ACTIVE_YE": 821,
+    "EXITED_YE": 65,
+    "INACTIVE": 327,
+    "precision": 0.7304,
+    "recall": 0.6987,
+    "active_share_of_usage_hits": 0.9266
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 349,
+     "ACTIVE_YE": 309,
+     "EXITED_YE": 10,
+     "INACTIVE": 30,
+     "precision": 0.914,
+     "recall": 0.2516,
+     "active_share_of_usage_hits": 0.9687
+    },
+    "ge3": {
+     "specimens_hit": 238,
+     "ACTIVE_YE": 216,
+     "EXITED_YE": 5,
+     "INACTIVE": 17,
+     "precision": 0.9286,
+     "recall": 0.1743,
+     "active_share_of_usage_hits": 0.9774
+    },
+    "ge4": {
+     "specimens_hit": 70,
+     "ACTIVE_YE": 65,
+     "EXITED_YE": 2,
+     "INACTIVE": 3,
+     "precision": 0.9571,
+     "recall": 0.0528,
+     "active_share_of_usage_hits": 0.9701
+    },
+    "pooled": {
+     "specimens_hit": 349,
+     "ACTIVE_YE": 309,
+     "EXITED_YE": 10,
+     "INACTIVE": 30,
+     "precision": 0.914,
+     "recall": 0.2516,
+     "active_share_of_usage_hits": 0.9687
+    }
+   },
+   "chain_menu_only": {
+    "ge2": {
+     "specimens_hit": 497,
+     "ACTIVE_YE": 391,
+     "EXITED_YE": 14,
+     "INACTIVE": 92,
+     "precision": 0.8149,
+     "recall": 0.3194,
+     "active_share_of_usage_hits": 0.9654
+    },
+    "ge3": {
+     "specimens_hit": 310,
+     "ACTIVE_YE": 251,
+     "EXITED_YE": 9,
+     "INACTIVE": 50,
+     "precision": 0.8387,
+     "recall": 0.205,
+     "active_share_of_usage_hits": 0.9654
+    },
+    "ge4": {
+     "specimens_hit": 95,
+     "ACTIVE_YE": 74,
+     "EXITED_YE": 5,
+     "INACTIVE": 16,
+     "precision": 0.8316,
+     "recall": 0.0623,
+     "active_share_of_usage_hits": 0.9367
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 876,
+     "ACTIVE_YE": 532,
+     "EXITED_YE": 27,
+     "INACTIVE": 317,
+     "precision": 0.6381,
+     "recall": 0.4409,
+     "active_share_of_usage_hits": 0.9517
+    },
+    "ge3": {
+     "specimens_hit": 590,
+     "ACTIVE_YE": 405,
+     "EXITED_YE": 16,
+     "INACTIVE": 169,
+     "precision": 0.7136,
+     "recall": 0.332,
+     "active_share_of_usage_hits": 0.962
+    },
+    "ge4": {
+     "specimens_hit": 411,
+     "ACTIVE_YE": 304,
+     "EXITED_YE": 11,
+     "INACTIVE": 96,
+     "precision": 0.7664,
+     "recall": 0.2484,
+     "active_share_of_usage_hits": 0.9651
+    },
+    "pooled": {
+     "specimens_hit": 876,
+     "ACTIVE_YE": 532,
+     "EXITED_YE": 27,
+     "INACTIVE": 317,
+     "precision": 0.6381,
+     "recall": 0.4409,
+     "active_share_of_usage_hits": 0.9517
+    }
+   },
+   "clique_menu_only_pooled": {
+    "specimens_hit": 1180,
+    "ACTIVE_YE": 611,
+    "EXITED_YE": 37,
+    "INACTIVE": 532,
+    "precision": 0.5492,
+    "recall": 0.511,
+    "active_share_of_usage_hits": 0.9429
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 527,
+     "ACTIVE_YE": 223,
+     "EXITED_YE": 17,
+     "INACTIVE": 287
+    },
+    "both": {
+     "n": 349,
+     "ACTIVE_YE": 309,
+     "EXITED_YE": 10,
+     "INACTIVE": 30
+    }
+   }
+  },
+  "fx": {
+   "curve_universe": {
+    "L0_anchor": 4712,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 109,
+    "ACTIVE_YE": 98,
+    "EXITED_YE": 2,
+    "INACTIVE": 9,
+    "precision": 0.9174,
+    "recall": 0.0937,
+    "active_share_of_usage_hits": 0.98
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_menu_only": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 4,
+     "ACTIVE_YE": 3,
+     "EXITED_YE": 1,
+     "INACTIVE": 0,
+     "precision": 1.0,
+     "recall": 0.0037,
+     "active_share_of_usage_hits": 0.75
+    },
+    "ge3": {
+     "specimens_hit": 2,
+     "ACTIVE_YE": 2,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": 1.0,
+     "recall": 0.0019,
+     "active_share_of_usage_hits": 1.0
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 4,
+     "ACTIVE_YE": 3,
+     "EXITED_YE": 1,
+     "INACTIVE": 0,
+     "precision": 1.0,
+     "recall": 0.0037,
+     "active_share_of_usage_hits": 0.75
+    }
+   },
+   "clique_menu_only_pooled": {
+    "specimens_hit": 300,
+    "ACTIVE_YE": 182,
+    "EXITED_YE": 8,
+    "INACTIVE": 110,
+    "precision": 0.6333,
+    "recall": 0.1781,
+    "active_share_of_usage_hits": 0.9579
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 4,
+     "ACTIVE_YE": 3,
+     "EXITED_YE": 1,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   }
+  },
+  "cp": {
+   "curve_universe": {
+    "L0_anchor": 10144,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 114,
+    "ACTIVE_YE": 59,
+    "EXITED_YE": 4,
+    "INACTIVE": 51,
+    "precision": 0.5526,
+    "recall": 0.1131,
+    "active_share_of_usage_hits": 0.9365
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_menu_only": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique_menu_only_pooled": {
+    "specimens_hit": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "precision": null,
+    "recall": 0.0,
+    "active_share_of_usage_hits": null
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   }
+  },
+  "eq": {
+   "curve_universe": {
+    "L0_anchor": 4470,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 100,
+    "ACTIVE_YE": 44,
+    "EXITED_YE": 5,
+    "INACTIVE": 51,
+    "precision": 0.49,
+    "recall": 0.0686,
+    "active_share_of_usage_hits": 0.898
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_menu_only": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique_menu_only_pooled": {
+    "specimens_hit": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "precision": null,
+    "recall": 0.0,
+    "active_share_of_usage_hits": null
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   }
+  },
+  "cr": {
+   "curve_universe": {
+    "L0_anchor": 12358,
+    "L1_anchor_and_any_path_edge": 0,
+    "L2_anchor_and_path_component_ge3": 0,
+    "L3_anchor_and_path_component_ge4": 0,
+    "L4_chain_hit_component_ge2_with_position": 0
+   },
+   "anchor_node_class_price": {
+    "specimens_hit": 332,
+    "ACTIVE_YE": 199,
+    "EXITED_YE": 12,
+    "INACTIVE": 121,
+    "precision": 0.6355,
+    "recall": 0.7301,
+    "active_share_of_usage_hits": 0.9431
+   },
+   "chain": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "chain_menu_only": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique": {
+    "ge2": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge3": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "ge4": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    },
+    "pooled": {
+     "specimens_hit": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0,
+     "active_share_of_usage_hits": null
+    }
+   },
+   "clique_menu_only_pooled": {
+    "specimens_hit": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "precision": null,
+    "recall": 0.0,
+    "active_share_of_usage_hits": null
+   },
+   "chain_vs_clique_specimens": {
+    "chain_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "clique_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    },
+    "both": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0
+    }
+   }
+  }
+ },
+ "stratum_b_rollup": {
+  "ir": {
+   "subpopulation": 368,
+   "usage_in_sub": 124,
+   "chain": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 26,
+     "ACTIVE_YE": 23,
+     "EXITED_YE": 0,
+     "INACTIVE": 3,
+     "precision": 0.8846,
+     "recall": 0.1855
+    },
+    "pooled": {
+     "n": 26,
+     "ACTIVE_YE": 23,
+     "EXITED_YE": 0,
+     "INACTIVE": 3,
+     "precision": 0.8846,
+     "recall": 0.1855
+    }
+   },
+   "clique": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 75,
+     "ACTIVE_YE": 49,
+     "EXITED_YE": 3,
+     "INACTIVE": 23,
+     "precision": 0.6933,
+     "recall": 0.4194
+    },
+    "pooled": {
+     "n": 75,
+     "ACTIVE_YE": 49,
+     "EXITED_YE": 3,
+     "INACTIVE": 23,
+     "precision": 0.6933,
+     "recall": 0.4194
+    }
+   }
+  },
+  "fx": {
+   "subpopulation": 368,
+   "usage_in_sub": 107,
+   "chain": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   },
+   "clique": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  },
+  "cp": {
+   "subpopulation": 367,
+   "usage_in_sub": 70,
+   "chain": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   },
+   "clique": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  },
+  "eq": {
+   "subpopulation": 368,
+   "usage_in_sub": 33,
+   "chain": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   },
+   "clique": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  },
+  "cr": {
+   "subpopulation": 368,
+   "usage_in_sub": 12,
+   "chain": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   },
+   "clique": {
+    "frame_present_definition_only": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "frame_absent": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "pooled": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "precision": null,
+     "recall": 0.0
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "ir": "ADOPT the chain form at component >=2 with position pair (P .914 / R .252). It strictly dominates the clique's best-precision stratum (clique >=4: P .766 / R .248) and the clique-only residue prices P .455 (240 usage against 287 INACTIVE over 527 specimens), so the complete graph's extra pairs are recorded as a delta price, not adopted. Incumbent leg of the verdict rests on the named incumbent gap.",
+  "fx": "HOLD. Chain not computable: 0 of 4 path edges banked. Anchor node class price stands (P .917 / R .094). The truncated clique over the 4 banked leaves (4 specimens, P 1.0) is a coverage artefact, not a family price.",
+  "cp": "HOLD. No link hit sets banked (0/20 clique leaves); chain and clique both unpriced. Anchor node class price stands (P .553 / R .113).",
+  "eq": "HOLD. No link hit sets banked (0/14 clique leaves); chain and clique both unpriced. Anchor node class price stands (P .490 / R .069) \u2014 the weakest node of the five.",
+  "cr": "HOLD. No link hit sets banked (0/14 clique leaves); chain and clique both unpriced. Anchor node class price stands (P .636 / R .730) \u2014 the highest-recall node of the five."
+ },
+ "gaps": [
+  "GAP-CLIQUE-FX: fx clique hit sets partial (4/20 leaves; 0/4 chain path edges) \u2014 fx chain unpriced, fx clique priced only in truncated form. Affected: fx chain verdict, fx clique price.",
+  "GAP-CLIQUE-CP: no cp clique hit sets banked (0/20 leaves; counts only). Affected: cp chain and clique prices, cp verdict.",
+  "GAP-CLIQUE-EQ: no eq clique hit sets banked (0/14 leaves; counts only). Affected: eq chain and clique prices, eq verdict.",
+  "GAP-CLIQUE-CR: no cr clique hit sets banked (0/14 leaves; counts only). Affected: cr chain and clique prices, cr verdict.",
+  "GAP-INCUMBENT: no accession-level hit sets for the wide-window NEAR(15) incumbents in any class; the chain-vs-incumbent leg of every verdict rests on the accounts' standing document-side/body-side prices over different specimen frames, not on a same-specimen re-score. Affected: all five classes' incumbent comparisons."
+ ]
+}
