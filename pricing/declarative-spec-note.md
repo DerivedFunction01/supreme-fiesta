@@ -125,6 +125,19 @@ build is commissioned by this note.
    anchorlessness is a defect; registered exemption with
    a reason is a decision.
 
+   Seed population: `pricing/anchor-exemption-seed.json`
+   (lane 14's census of its 17 authored registers, 1,167
+   leaves, landed 2026-12-02) — gen context-bound forms
+   (34), definitionally-anchored discontinued-hedge-
+   accounting forms (3), form-is-the-anchor forms (6),
+   and a defensive registration of the menu guarantee
+   members (7). The seed also records the coordinator's
+   ruled decision that the ASR forms are ANCHORED (the
+   phrase names the equity instrument itself) and take
+   no exemption. Registers authored from here carry the
+   exemption on the leaf's face, so the registry
+   populates from the registers.
+
 ## 3. The decision stage's place
 
 The LLM stage (Jev / d1.2 under MODELS.md's bars) becomes
