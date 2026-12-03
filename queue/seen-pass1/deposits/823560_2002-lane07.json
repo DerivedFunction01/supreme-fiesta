@@ -1,0 +1,45 @@
+[
+ {
+  "accession": "0000823560-02-000004",
+  "cik": "823560",
+  "fiscal_year": "2002",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet queue/seen-pass1/packets/823560_2002/ \u2014 primary e10k33102.txt (172,827 bytes), staged from lane 02 capture set round2-unseen-t04; Medical Technology Systems, Inc. Form 10-K for the fiscal year ended March 31, 2002 (cover verified first). Key claimed for lane 07 before the read. Whole read of the primary entire (Part III Items 10-14 proxy-incorporated and signatures excepted as known-empty) plus post-read stem sweep. PACKET.md carries a 'COMPLETION READ / supersede: true' face that conflicts with the commissioning brief for this tranche \u2014 the brief governs: ordinary first read, no supersede field in this deposit.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep (swap 0, hedg- 0, notional 0, cap/floor/collar 0 hits in the entire filing). Item 7A states in full: 'The Company does not have any material market risk sensitive financial instruments.' The only interest-bearing obligations are plain debt \u2014 a bank term loan of $11,449k at a fixed 7.5% (Note 8) and small unsecured notes at 13% and 3% \u2014 with no rate contract of any kind in-year or at the March 31, 2002 anchor; the two 'interest rate' sweep hits are the Note 2 fair-value-of-debt policy sentence and the risk-free rates inside the SFAS 123 option-pricing assumptions. No position in-year and none at year-end, so INACTIVE rather than EXITED_YE (R-B5).",
+    "location": "Item 7A (p.11); Note 8 \u2014 Long-Term Debt; whole document read plus stem sweep"
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: 'currenc' 1 hit, the substring in 'occurrence' in the forward-looking-statements disclaimer; deriv- 0, swap- 0, cross-currency 0. Item 1 states sales to countries outside the U.S. represent less than ten percent of total revenue and MD&A notes slower payments from new accounts in the United Kingdom, but no foreign currency contract, hedge or position of any kind is stated anywhere; Item 7A's statement that the Company has no material market risk sensitive financial instruments covers the class. No CCIRS exists, so no R-B1 double-grounding question arises.",
+    "location": "Item 7A (p.11); Item 1 \u2014 Markets and Customers; whole document read plus stem sweep (currenc 1 hit, word-sense only)"
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: 'commodit' 0 hits, NPNS 0, 'normal purchase' 0, futures 0. No commodity contract, position or programme is stated anywhere in the filing; the MD&A's raw-material cost prose (Item 7, Cost of Sales) names no instrument and states no hedge.",
+    "location": "Whole document read plus stem sweep (commodit 0, futures 0 hits)"
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: 'credit default' 0 hits; no credit default swap or other credit-contingent payout instrument anywhere (R-B15 not engaged). The only credit-adjacent content is guarantee/contingency disclosure: the Company remains guarantor of a discontinued-operations buyer's long-term obligation of approximately $120,000 secured by equipment and a contract receivable (Note 16), and approximately $140,000 of MTL's liabilities at March 31, 2001 were guaranteed by the Company (Note 20) \u2014 corporate guarantees of specific obligations, not entered credit derivatives; remaining credit text is trade-receivable allowance and bank-collateral prose.",
+    "location": "Whole document read plus stem sweep (credit default 0 hits); nearest text Note 16 \u2014 Contingencies and Note 20 \u2014 Discontinued Operations"
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read plus stem sweep (warrant 59, convertib 19, option 34 hits \u2014 every hit issuer-side or compensation): no equity swap, forward, purchased option, own-share forward (R-B10) or warrant held on another firm's stock (R-D6) anywhere in the filing. Issuer instruments outstanding at the anchor (Note 14): warrants issued by the Company over 129,600 shares at a $1.60 weighted-average exercise price, expiring September 2002 through August 2009, 100% vested, equity-carried with no liability classification stated anywhere \u2014 equity-classified issued warrants stay under eq.issuer under R-B2 v2 and do not ground the row. Remaining option content is compensation: 1,449,806 employee/director stock options outstanding at March 31, 2002 (Note 14, APB 25/SFAS 123) and the 1995 stock appreciation rights agreement with the CEO (Note 14; $143,000 expense in fiscal 2002). Post-anchor issuer instruments from the June 26, 2002 refinancing are recorded in the features payload.",
+    "location": "Note 14 \u2014 Stockholders' Equity (Deficit), Warrants and Stock Options sections; whole document read plus stem sweep",
+    "features": {
+     "eq.issuer": "At the anchor (Note 14): issued warrants over 129,600 shares @ $1.60 WAEP, expiring Sept 2002-Aug 2009, 100% vested, equity-classified (no liability classification stated). Post-anchor (Note 19 \u2014 Subsequent Event, June 26, 2002 refinancing): 566,517 warrants @ $0.01, 10-year term, issued to the subordinated note holders; 2,000 shares of convertible preferred stock issued at $1,000/share, 11% cumulative dividends, convertible into 846,000 common shares @ $2.36; 125,000 warrants @ $1.50, 5-year term, issued to financial advisors as a success fee. The Note 19 proforma balance sheet carries Warrants $1,545k and Convertible Preferred Stock $2,000k inside stockholders' equity. The warrant agreement / convertible preferred make-whole provision is an embedded feature in the Company's own issued instruments \u2014 R-B7 carve-out, stays eq.issuer, not classed by underlying."
+    }
+   }
+  }
+ }
+]
