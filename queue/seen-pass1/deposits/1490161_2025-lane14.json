@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-26-133385",
+ "cik": 1490161,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap stem returns zero hits over the entire body, and there is no notional table, derivative balance-sheet line, or AOCI component (the equity statement carries additional paid-in capital and accumulated deficit only). Item 7A (Interest Rate Risk) states expressly: 'We are not a party to agreements that subject us to floating rates of interest and do not anticipate entering into any transactions that would expose us to any direct interest rate risk.' The debt stack is fixed-rate paper \u2014 related-party convertible notes at 6-8% (Notes 10-11) and a $150,000 EIDL note. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A (Interest Rate Risk); Notes 10-11",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option, or cross-currency swap anywhere in the whole read (cross-currency stems zero hits; no CCIRS, so R-B1 is not engaged). Item 7A (Foreign Currency Risk) states the Company 'did not hold any significant cash balances in foreign jurisdictions as of December 31, 2025' and speaks only of possible future exposure as foreign operations grow \u2014 permission/anticipation language with no position in-year or at the anchor (R-B8). The remaining foreign surface is operating prose: two Middle East distributors (Item 7) and imported raw-material suppliers (Item 1).",
+   "location": "Item 7A (Foreign Currency Risk); Item 7",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read (futures, NPNS and normal-purchase stems all zero hits; the filer is never a party to a commodity instrument, so R-B11's stance test finds nothing). Item 7A (Commodity Price Risk) states only: 'We do not expect any significant effects from commodity price risk outside of inherent inflationary risks.' Item 1A's ingredient, transportation and packaging cost-fluctuation discussion is input-price exposure prose over negotiated spot purchases of candy and materials, not a contract or hedge programme.",
+   "location": "Item 7A (Commodity Price Risk); Item 1A",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (credit-default, credit-protection and CDS stems zero hits; R-B15 not engaged). The credit surface is own-bookkeeping content: trade receivable collectability and expected-credit-loss estimation (Note 2), and the ASC 606 agency analysis stating the Company does not bear inventory or credit risk under the Distribution Agreement (Note 2) \u2014 neither is a credit position taken or protection written.",
+   "location": "Notes 2 and 5; whole read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, accelerated share repurchase, or held warrant anywhere in the whole read (R-D6 and R-B10 not engaged), and no freestanding liability-classified own-share instrument: Note 6 determines the detachable warrants issued with the notes payable 'qualified for treatment as permanent equity' (equity-classified, recorded at issuance-date fair value, not remeasured), and neither balance sheet carries a warrant or derivative liability \u2014 so under R-B2 v2 the issued warrants stay issuer-side and ground no eq position. The full issuer complex is recorded under eq.issuer.",
+   "location": "Notes 6, 10, 12, 14; Item 5",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer instruments, all equity-classified or embedded in own-issued paper, none grounding an eq position: (i) detachable common stock warrants issued with promissory notes Dec 2021-May 2023, determined by the Company to be freestanding instruments qualifying as permanent equity (Note 6), 2,186,250 exercised April 15, 2024 at $2.21-$2.60 (pre-year); (ii) Representative's Warrants from the May 2024 underwritten public offering (138,000 shares at $12.00, FINRA compensation) within the 190,500 warrants outstanding at Dec 31, 2025 at a $9.80 weighted average strike (Note 14), carried through APIC; (iii) senior convertible notes issued April 28, 2025 in the related-party debt exchange ($2,803,818, holder conversion at $0.62-$0.63, Goldfarb backstop notes amended to $0.35 on Dec 31, 2025) \u2014 embedded conversion feature in own-issued debt, eq.issuer under the R-B2/R-B7 carve-out; (iv) Series AA Convertible Non-Redeemable Preferred Stock issued Dec 31, 2025 (1,500,000 shares, $3,000,000, each convertible into 14 common shares). Employee and director stock options under the 2016/2020/2024 plans are ASC 718 compensation, not instruments of this payload."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "source": "expansion tranche t14 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t14-20261203T122222Z), primary verified against the packet face (accession 0001193125-26-133385, sha256 c0363bc0); cover/designation check first: Form 10-K cover designates Sow Good Inc., 'For the fiscal year ended December 31, 2025' (Commission file number 001-42037) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
