@@ -1,0 +1,44 @@
+{
+ "accession": "0001493152-22-010050",
+ "cik": 1657214,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the filing (whole read + sweep: swap / interest-rate-swap / notional / collar stems zero hits; the single 'hedg-' hit is the ASU 2020-06 pronouncement title in Note 2). Debt is plain fixed-rate promissory and mortgage notes (Note 6: Redwood Trust refinancing $1,787,000 at 12% due Feb 2023; related-party notes Note 7) \u2014 pricing terms of the firm's own borrowings, not positions. No derivative line on either balance sheet and no AOCI at all (accumulated deficit only), so no R-D2 residue. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Notes 6 and 7 to Financial Statements; Consolidated Balance Sheets (F-3)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option or cross-currency swap anywhere in the filing (whole read + sweep: cross-currency / currency-swap stems zero hits; every 'forward' hit is forward-looking-statements boilerplate). The Mexican operations surface is exposure prose only \u2014 Item 1A's risk factor on the USD/Mexican-peso exchange rate and the fideicomiso title mechanism in Item 1 \u2014 with no instrument and no position at the anchor (R-B8). No CCIRS, so R-B1 is not engaged.",
+   "location": "Item 1A Risk Factors (Mexican Operations); Item 1 Business",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS election anywhere in the filing (whole read + sweep: NPNS / normal-purchase stems zero hits; no futures stance \u2014 the firm is not a party to any commodity instrument, R-B11 not engaged). The A&F Agriculture industrial-hemp venture was a land lease under which the Company 'was never in the hemp business and acted strictly as a lessor', rescinded December 14, 2021 (Item 1 / Note 1) \u2014 a lease of the firm's own land, not a commodity position.",
+   "location": "Item 1 Business; Note 1 to Financial Statements",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap or credit-contingent payout anywhere in the filing (whole read + sweep: credit-default stems zero hits), so R-B15 is not engaged. The credit surface is Note 2's Concentration of Credit Risk policy (cash in bank deposits; all accounts receivable concentrated with one customer) \u2014 exposure borne on the firm's own receivables, not a credit position (R-D5).",
+   "location": "Note 2 to Financial Statements (Concentration of Credit Risk)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant at the anchor in the whole read (R-D6 not engaged), and no freestanding liability-classified own-share instrument: neither balance sheet carries a warrant or derivative liability, and no issued warrant is liability-classified in the filing, so the R-B2 v2/v3 split grounds no eq position. The own-share complex is issuer-side and carried on the eq.issuer payload. MD&A's critical-policy sentence ('Some instruments carry embedded features that require bifurcation from host instrument and accounting as derivative liability') is generic policy language (R-D3): no bifurcated derivative liability is in fact carried anywhere in the statements, and the filing's one convertible instrument is the Labrys note on the payload. Tail form: the three post-anchor securities purchase agreements (Note 12 / Item 1 Recent Developments \u2014 $616,200 of notes, two convertible only upon an event of default, plus 687,500 warrants at $0.80) were executed subsequent to December 31, 2021 and are not FY2021 positions.",
+   "location": "Note 10 to Financial Statements (Stockholders' Equity); Note 6 (Convertible Notes); Note 12 (Subsequent Events)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issued warrants outstanding at the anchor: 3,180,000 at a $0.69 weighted-average strike (Note 10 warrant rollforward: 460,000 at Dec 31, 2020; 3,180,000 granted in 2021 including 3,000,000 warrants at $0.68 issued with the July 26, 2021 registered offering; 160,000 exercised; 300,000 forfeited) \u2014 none liability-classified in the filing, carried in equity. Labrys Fund LP convertible promissory note (Note 6): $500,000 borrowed Feb 25, 2021, 12%, convertible on an event of default at a fixed $1.00, with 85,000 commitment shares issued (plus 250,000 returnable shares); repaid in full in-year, balance $0 at Dec 31, 2021 \u2014 the conversion feature is an embedded feature of the firm's own issued debt, issuer-side under the R-B7 carve-out. Series B convertible preferred (Note 10): 1,000 shares issued Nov 6, 2019 to CleanSpark Inc., carried at $293,500 in temporary equity as contingently redeemable, convertible at a 35% discount to market with a 12% in-kind accrual; the contingent beneficial conversion feature was recognized in 2020 and treated as a deemed dividend \u2014 issuer-side. Compensation options under the 2019 and 2020 equity plans (3,850,000 outstanding at the anchor, Item 5 / Note 10) are ASC 718 apparatus."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2021,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0001493152-22-010050, sha256 40dd3bf1); cover/designation check first: Form 10-K cover designates International Land Alliance, Inc., 'For the fiscal year ended December 31, 2021' \u2014 designation matches the key year; anchor December 31, 2021; read whole from the staged packet (full read in order, Part III Items 10-14 and signature block excluded per protocol, plus the over-broad stem sweep with every hit context eyeballed)",
+ "supersede": true
+}
