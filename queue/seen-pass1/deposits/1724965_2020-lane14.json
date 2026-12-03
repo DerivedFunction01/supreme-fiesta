@@ -1,0 +1,48 @@
+{
+ "accession": "0001564590-21-012130",
+ "cik": 1724965,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no interest rate swap, cap, floor, collar or other rate contract anywhere in the document set. The sole 'interest rate swap' occurrence is the Dodd-Frank risk factor's statement that the CFTC has designated certain interest rate swaps and credit default swaps for mandatory clearing \u2014 regulatory frame text, no position. Item 7A addresses rate risk only through the fixed/variable mix of the firm's own debt ($353.3M fixed-rate 11.00%/7.50% Notes; $640.0M variable-rate Bank Credit Facility at 3.65% at the anchor); the facility is the firm's own borrowing, not a derivative position. Note 2's only derivative accounting policy is Price Risk Management Activities for commodity derivatives.",
+   "location": "Part II Item 7A (Variable Interest Rate Risks); Part I Item 1A (derivatives legislation risk factor); Part IV Note 2",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option or cross-currency swap anywhere in the read or the sweep (cross-currency stem: zero hits). No CCIRS is named, so R-B1 double-grounding is not engaged. The document's only 'currency' occurrence is political-risk prose on foreign exchange restrictions and currency fluctuations in the countries of operation (Mexico PSCs); revenues are USD-denominated oil, natural gas and NGL sales.",
+   "location": "Whole document (looked-and-absent); Part I Item 1A (political and economic circumstances risk factor)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Note 6 table of contracts outstanding at December 31, 2020: crude oil WTI swaps 22,948 Bbl/d Jan-Dec 2021 at $43.20 and 10,616 Bbl/d Jan-Dec 2022 at $44.45; WTI costless collars 1,000 Bbl/d 2021 (put $30.00 / call $40.00); LLS swaps 3,000 Bbl/d 2021 at $38.83; natural gas Henry Hub swaps 58,907 MMBtu/d 2021 at $2.56, collars 5,000 MMBtu/d 2021 (put $2.50 / call $3.10), swaps 29,649 MMBtu/d 2022 at $2.60 and 5,000 MMBtu/d Jan-Jun 2023 at $2.61. Fair value at the anchor: derivative assets $7,821K and liabilities $75,635K, a net liability of $67,814K carried in the balance-sheet price risk management lines; Item 7A states instruments in place on future production of 13,711 MBbls of crude oil and 35,053 MMBtu of natural gas at December 31, 2020. Contracts run past the anchor (through June 2023) with no termination, settlement or expiry stated \u2014 held at year-end. The Company elected not to designate any of its derivative contracts for hedge accounting, so the book is never-designated, not dedesignated (R-B6). In-year use corroborated by $143,905K net cash received on settled derivative instruments in 2020.",
+   "location": "Part IV Note 6 \u2014 Financial Instruments (Oil and Natural Gas Derivatives); Part II Item 7A (Price Risk Management Activities)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.swaps": "Oil (WTI and LLS) and natural gas (NYMEX Henry Hub) fixed-for-floating swaps outstanding at Dec 31, 2020 over production periods Jan 2021 through Jun 2023; weighted average swap prices $43.20 and $44.45 (WTI), $38.83 (LLS), $2.56-$2.61 (natural gas)",
+    "cp.collars": "Costless collars (purchased put and sold call, no net premium) outstanding at Dec 31, 2020: WTI 1,000 Bbl/d for 2021 at put $30.00 / call $40.00; Henry Hub 5,000 MMBtu/d for 2021 at put $2.50 / call $3.10"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit default swap, credit derivative or credit-contingent payout position anywhere in the read or the sweep. The sole 'credit default swap' occurrence is the Dodd-Frank risk factor's CFTC mandatory-clearing frame sentence. Note 6's Credit Risk paragraph addresses counterparty nonperformance risk on the firm's own commodity derivative assets \u2014 credit risk borne, not a written credit position, so R-B15 is not engaged. Subsidiary guarantees of the firm's own 11.00% Notes are own-obligation support, classing nothing.",
+   "location": "Part I Item 1A (derivatives legislation risk factor); Part IV Note 6 (Credit Risk)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant position: the firm holds no warrants on another firm's stock (R-D6 not engaged), and no freestanding own-share instrument is liability-classified (R-B2 v2/v3). The entire eq surface is issuer instruments, recorded under the eq.issuer payload. RSUs and PSUs under the LTIP are ASC 718 compensation awards, not derivative positions.",
+   "location": "Part IV Note 10 \u2014 Income (Loss) Per Share; Note 3 \u2014 Acquisitions (Stone Combination); Note 8 \u2014 Share-Based Compensation",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "3.5 million Stone Energy common stock warrants outstanding at December 31, 2020 (assumed in the May 10, 2018 Stone Combination; $20.8M of the $732.0M purchase price at $5.90 per warrant), named in Note 10's anti-dilutive securities table; they expired February 28, 2021, after the anchor. No liability classification or fair-value remeasurement is stated and no warrant liability stands on the balance sheet, so the warrants are equity-classified issuer instruments under R-B2 v2 and ground no eq position. Also issuer-side: 110,000 Series A Convertible Preferred shares issued February 28, 2020 in the ILX and Castex Acquisition, converted into 11.0 million common shares on March 30, 2020."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2020,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0001564590-21-012130, sha256 0ac15146); cover/designation check first: the Form 10-K cover designates Talos Energy Inc. for the fiscal year ended December 31, 2020 \u2014 designation matches the key year; the financial statements stand in the primary itself at Part IV Item 15 (F-1 to F-43), no exhibit delegation and no missing carrier; read whole from the staged packet",
+ "supersede": true
+}
