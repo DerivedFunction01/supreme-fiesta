@@ -183,13 +183,24 @@ firing is stratified by:
   no instrument–position pair in the filing).
 - **(b) Frame stratum:** definitional frame present vs absent,
   the frame source being **lane 03's definitional pricing —
-  `refer.py` DEFINITION_INDICATORS** (defs layer, in flight at
-  lane 03). This seat consumes lane 03's detector output over
-  the same accession set; no second detector is built. The
-  stratum definition is coordinated with lane 03 (note sent
-  2026-12-02): per accession, the frame is present when the
-  filing's menu windows carry a definition-indicator hit in
-  lane 03's output form.
+  `refer.py` DEFINITION_INDICATORS** (defs layer). This seat
+  consumes lane 03's detector output; no second detector is
+  built. **Form as confirmed by lane 03 (2026-12-02):** its
+  form (2) detector run emits filing-level flags per
+  (accession, class) — instrument-sentence count,
+  definitional-sentence count, definitional share, and the
+  definition_only flag — at by-product cost, and the emit
+  schema is added to lane 03's pricing spec so lane 13's
+  pricing run produces the join file in that shape. The
+  stratum is the **definition_only flag as emitted** (the
+  per-(accession, class) grain matches the clique scoring's
+  grain); definitional share is reported alongside as a
+  covariate, so a threshold variant prices from the same run.
+  The flags cover the fixture-held gold population, so the
+  (b)-stratified prices are sub-population prices and are
+  named as such wherever they report; the (a) stratum and the
+  pooled prices run over the full gold. One detector, one
+  run, both consumers.
 
 Prices report per class × sub-clique size × (a) × (b). The
 owner's expectation, stated as the hypothesis the scoring
