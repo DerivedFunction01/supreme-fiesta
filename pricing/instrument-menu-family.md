@@ -170,6 +170,25 @@ Each candidate fires only on the coordinator's word, in this
 order of expected value: C1, C2, C4, C3 (C3 last because its
 evidence is scoring-side only).
 
+**Priced-vs-authored delta (recorded 2026-12-02, the tuning
+pass's correction form):** the candidate prices above were
+computed on a member census of 31; the true per-class member
+census (base sets + extension bases, counted per class since
+the class rides the member's set) is **37** (ir 10, fx 7,
+cp 8, eq 7, cr 5), and C4's verb set {use, uses, used} is
+three distinct EFTS tokens where the price assumed two
+frames. On the coordinator's word for the corrected total,
+C1/C2/C4 were authored and fired at: C1 **74 leaves**
+(priced 62), C2 **37** (priced 31), C4 **148** (priced 62) —
+**259 leaves = 12,950 cells against the priced ≈155 /
+≈7,750**. The trim (dropping "used") was declined by the
+coordinator on the merits: the past-tense programme form is
+substantively the tense the EXITED side of the family reads.
+Registers: `pricing/tuning-menu-c1.json`,
+`pricing/tuning-menu-c2.json`, `pricing/tuning-menu-c4.json`.
+C3 stands as designed (no fire; a scoring restriction on the
+fired sets).
+
 ## The boilerplate gradient — strata of the scoring
 
 A bare list of derivative bases is disproportionately
