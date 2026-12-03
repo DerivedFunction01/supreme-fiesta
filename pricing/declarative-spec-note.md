@@ -167,11 +167,19 @@ on hit sets alone).
   leg), **J-T3** the dedesignation fork (exits the state
   chain; the flag is orthogonal to state). Non-use:
   **J-N1** absence realization (N1a express denial, N1b
-  none-outstanding, N1c NPNS election — with its named,
-  unpriced physical-contract sibling branch pending lane
-  14's split — N1d strategic alternative as a compound
-  leg only, N1e looked-and-absent; the ZERO branch is
-  carried as eliminated, R-B3 v2). Potential-use:
+  none-outstanding, N1c NPNS election — the
+  physical-contract family is NOT a sibling realization
+  at this junction: on lane 14's split and lane 11's
+  priced verdict (`pricing/nonuse-n1c-physical.md`) it
+  stands as a routing branch only, carrying no state
+  weight in either direction (leg A on gold: 8 INACTIVE
+  / 15 ACTIVE_YE; leg A ∧ an NPNS realization grounds 0
+  true election-grounded INACTIVE rows — an election
+  retires the elected contracts, never the class row,
+  and INACTIVE closes only at L4) — N1d strategic
+  alternative as a compound leg only, N1e
+  looked-and-absent; the ZERO branch is carried as
+  eliminated, R-B3 v2). Potential-use:
   **J-P1** potential realization (P1a potential-only
   compound, P1b stated programme with specificity, P1c
   boilerplate exits to false_friend, P1d practice /
@@ -199,6 +207,41 @@ on hit sets alone).
   closure, dedesignation-as-detector, and the J-P1
   population anchors stand named in the account of
   record and carry no realization in the compiler.
+- **The fourth family — the boilerplate chain — is the
+  genre chain** (lane 11's account,
+  `pricing/nonuse-chains-boilerplate-2026-12-02.md`,
+  commit daa2c662, in the same form). It realizes no
+  state: its terminal output is a genre verdict on a
+  span or surface, and every state it appears to carry
+  is decided by another chain. Spine: L0 beacon → L1
+  boilerplate surface (a boil.* form within its priced
+  window of the beacon) → L2 genre realization → L3
+  position-surface test → L4 attestation. Junctions:
+  **J-B1** genre realization (branches: definitional
+  naming, policy exposition with its valuation-
+  methodology sub-branch, standards reference with its
+  adoption/transition sub-branch, and attestation —
+  which is not a genre and exits at J-X3); **J-B2**
+  the position-surface fork (pure stays in this chain
+  and feeds the L4 share computation; mixed/anchored
+  exits to the position side, where the anchor is what
+  the ACTIVE-side chains price). Cross-chain gate
+  **J-X3**, the attestation exit, is part of all three
+  chains' forms beside J-X1/J-X2: a boilerplate-genre
+  span carrying an express non-use attestation enters
+  the non-use chain at J-N1 and prices as that chain's
+  branch; an express use/position attestation exits to
+  the ACTIVE side; with no attestation the span stays a
+  genre verdict and yields no filing state. The chain's
+  only filing-level act is a routing act, the strip
+  combination (scored-noise share ≥ t ∧ zero
+  position-anchored windows; candidate of record A1 ×
+  t = 0.90), which grounds no row. Branch prices are
+  stated per basis (body / span / register-evidence)
+  and never pooled; eliminated at J-B1 and not fired:
+  the SFAS 133 transition form as a NOT-context, the
+  NPNS occurrence re-form as a strip leg, and AOCI
+  phrase forms as separators.
 
 ## 2b. Compiler requirements (owner, via the coordinator,
 2026-12-02) — binding on the finalized query compiler
