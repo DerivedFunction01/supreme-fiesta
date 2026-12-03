@@ -1,0 +1,64 @@
+[
+ {
+  "accession": "0000950123-94-000687",
+  "cik": "200406",
+  "classes": {
+   "cp": {
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures or forward purchase book, and no NPNS election anywhere in the submission (stem sweep: futures 0, NPNS 0, 'normal purchase' 0; the single 'forward' hit is tax carryforwards in Note 6). Item 1 (Raw Materials) states only that raw materials 'are generally readily available from multiple sources' \u2014 procurement availability, not a contract position. The registrant's agricultural operation (Tasmanian Alkaloids Pty. Ltd., EX-21) discloses no commodity derivative. No counter-reading arises: there is no forward book for an unstated NPNS election to attach to.",
+    "features": {
+     "cp.npns": "no election stated; no commodity forward book exists",
+     "read.coverage": "whole"
+    },
+    "location": "Item 1 'Raw Materials' (10-K p. 3); stem sweep over the whole submission",
+    "state": "INACTIVE"
+   },
+   "cr": {
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout contract anywhere in the submission ('credit default' stem 0 hits; no credit default swaps, no credit-linked instruments, no guarantees issued \u2014 'guarantee' stem 0 hits), so R-B15 is not engaged. Note 17's concentration-of-credit-risk passage and the policy of contracting only with counterparties rated at least 'A' are exposure management over the registrant's own hedge book and investment portfolio, not credit protection bought or sold. Note 19's product-liability self-insurance programme is insurance reserving, not a credit derivative. Counter-reading recorded and not taken: counterparty-credit exposure on the swap book is a risk of holding ir/fx positions, not a cr-class position of the registrant.",
+    "features": {
+     "cr.credit_support": "none; no guarantees issued, no credit-contingent payouts",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13 Note 17 'Concentration of Credit Risk' (AR p. 54); Note 19 (AR p. 55); stem sweep over the whole submission",
+    "state": "INACTIVE"
+   },
+   "eq": {
+    "dedesignated": false,
+    "evidence": "Issuer-side only, recorded under eq.issuer: employee stock option plans (Note 10 \u2014 34,995 thousand options held at end of 1993), stock compensation agreements (298 thousand shares deliverable), the ESOP note receivable, and authorized-but-unissued preferred stock (2,000,000 shares, none issued). The one 'warrant' hit in the whole submission is Note 5's shelf sentence: the 1992 shelf/MTN programme is for 'unsecured debt securities and warrants to purchase debt securities' \u2014 unissued shelf capacity, and warrants to purchase the registrant's own debt would in any event be issuer paper, not a freestanding own-share instrument; no warrants are outstanding at the anchor. Held side: no warrants or options over another firm's stock are disclosed; marketable securities and long-term investments (Note 17 fair-value table) are plain portfolios carried at cost; no convertible securities are issued or held ('convertib-' stem 0 hits); the balance sheet carries no mezzanine or temporary-equity caption and no liability-classified freestanding own-share instrument exists. Counter-reading recorded and not taken: the shelf warrant authorization is a capacity to issue, not a position held or outstanding at the anchor (the post-anchor/unissued form).",
+    "features": {
+     "eq.issuer": "employee stock option and stock compensation plans; ESOP note; authorized unissued preferred; unissued shelf authorization for warrants to purchase debt securities",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13 Note 10 (AR p. 48), Note 5 (AR pp. 44-45), Note 14 (AR p. 52); consolidated balance sheet (AR p. 38)",
+    "state": "INACTIVE"
+   },
+   "fx": {
+    "dedesignated": false,
+    "evidence": "Note 17 (Financial Instruments \u2014 Off-Balance Sheet Risk): 'As of January 2, 1994, the Company had approximately $2.6 billion of currency contracts outstanding in various currencies, principally U.S. Dollars, Japanese Yen and European currencies... These contracts generally mature within twelve months.' The fair-value table in the same note carries 'Foreign currency and interest rate contracts receivable, net' at a fair value of $57 million at the 1993 year-end ($40 million at 1992). In addition, the Note 5 interest rate and currency swap agreements convert the registrant's foreign-currency debt issues into U.S. dollar liabilities, with unrealized gains (losses) on the currency swaps classified in the balance sheet as other assets (liabilities) \u2014 cross-currency swaps grounding fx with the fx.ccirs flag. No dedesignation event: gains, unrealized non-permanent losses, premiums and discounts are deferred and included in the cost of the related transactions, with no discontinuation of hedge accounting disclosed (dedesignat- stem 0 hits). Named call \u2014 CCIRS flags: counter-reading (the no-rate-stated exception) recorded and not taken, for the reasons stated on the ir row.",
+    "features": {
+     "fx.ccirs": "true",
+     "fx.currency_contracts": "approximately $2.6 billion of currency contracts outstanding at January 2, 1994, principally USD, Japanese Yen and European currencies, generally maturing within twelve months; net fair value of foreign currency and interest rate contracts receivable $57 million",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13 Note 17 (AR pp. 53-54); Note 5 (AR p. 45)",
+    "state": "ACTIVE_YE"
+   },
+   "ir": {
+    "dedesignated": false,
+    "evidence": "Note 17 (Financial Instruments \u2014 Off-Balance Sheet Risk): 'The Company also has interest rate contracts on a notional principal amount of approximately $460 million. These contracts generally mature within twelve months.' In addition, Note 5 states of the foreign-currency debt issues flagged (1) in the long-term debt table (9% and 10% European Currency Unit Notes, 7% Swiss Franc Notes, 8.82% Italian Lire Notes, 4 1/2% Currency Indexed Notes): 'These debt issues were converted to fixed or floating rate U.S. dollar liabilities via interest rate and currency swaps. Unrealized gains (losses) on the currency swaps are classified in the balance sheet as other assets (liabilities).' Note 17 confirms 'interest rate and currency swap agreements which hedge third party debt issues are described in Note 5. Interest expense under these agreements, and the respective debt instruments that they hedge, are recorded at the net effective interest rate of the hedged transactions,' and the fair-value table carries 'Long-term debt and related interest rate and currency swap agreements' together (carrying $1,846 million, fair value $1,937 million). These are cross-currency interest rate swaps grounding ir with the ir.ccirs flag. No dedesignation event: no termination or discontinuation of hedge accounting is disclosed anywhere (dedesignat- stem 0 hits). Named call \u2014 CCIRS flags attach: counter-reading (the no-rate-stated / TJX exception strips the flags) recorded and not taken: the swaps are expressly named 'interest rate and currency swap agreements' (interest-rate framing present, so the fixed-to-fixed-without-framing exception fails), the hedged legs' coupons are stated in the Note 5 table, and the conversion runs to 'fixed or floating rate' U.S. dollar liabilities, so a floating leg exists and the book is not fixed-to-fixed. The generic 'interest rate contracts' label on the $460 million book is classed ir by underlying on the era-label form, every such form being an ir position at the anchor.",
+    "features": {
+     "ir.ccirs": "true",
+     "ir.notional": "interest rate contracts on a notional principal amount of approximately $460 million at January 2, 1994, generally maturing within twelve months; plus interest rate and currency swaps converting the ECU, Swiss franc, Italian lire and currency-indexed debt issues to fixed or floating rate U.S. dollar liabilities",
+     "read.coverage": "whole"
+    },
+    "location": "EX-13 Note 17 (AR pp. 53-54); Note 5 (AR pp. 44-45)",
+    "state": "ACTIVE_YE"
+   }
+  },
+  "coverage": "whole",
+  "fiscal_year": "1993",
+  "reader": "lane07",
+  "source": "Packet 200406_1994 (expansion draw bulk supply, bulk shard A (local-main)): primary submission 0000950123-94-000687 read whole in place \u2014 Form 10-K Parts I, II and IV with Schedules V/VI/VIII/IX/X in the primary, EX-11 and EX-12 computations, EX-13 (Annual Report to Stockholders for fiscal year 1993) read in place including the consolidated financial statements and Notes 1-20 and MD&A riding after the signature block, and EX-21 subsidiaries; Part III Items 10-14 (proxy-incorporated) and the signature block excepted per the read form. Guard-clean face sustained on the body \u2014 the EX-13 carrier the primary delegates to rides inside the submission, so no carrier is missing. Registrant identity verified from the submission header: FILER COMPANY DATA names JOHNSON & JOHNSON with CENTRAL INDEX KEY 0000200406, matching the key CIK 200406; the accession's first segment 0000950123 is the filing agent's CIK, not the registrant's, so there is no registrant-identity discrepancy. FISCAL-YEAR RE-KEY (+/-1): the packet is keyed 1994, but the filing is the registrant's fiscal 1993 report \u2014 cover 'For the fiscal year ended January 2, 1994', EX-13 titled 'Annual Report to Stockholders for Fiscal Year 1993', statements captioned for 1993/1992/1991, and Note 1 states the fiscal year ends on the Sunday nearest December 31 (fiscal 1993 = 52 weeks ended January 2, 1994; fiscal 1992 was the 53-week year ended January 3, 1993). Counter-reading recorded and not taken: the conformed period of report 19940102 points at calendar 1994; the filer's own designation governs, so the deposit carries fiscal_year '1993' (the 104889 re-key form). Post-read stem sweep over the whole submission with every hit eyeballed (swap 7, currency swap 6, hedg- 9, notional 1, warrant 1 \u2014 all resolved in the class rows; collar/cross-currency/'credit default'/bifurcat-/embedded/NPNS/'normal purchase'/dedesignat-/convertib-/derivative/futures/guarantee all zero; 'cap' hits are capital/caption senses, the single 'floor' hit is floor space, 'forward' is tax carryforwards, 'option' hits are the employee stock option plans and EPS computation)."
+ }
+]
