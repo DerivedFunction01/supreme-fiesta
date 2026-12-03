@@ -1,0 +1,57 @@
+{
+ "accession": "0001144204-16-075496",
+ "cik": 1122063,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no interest rate contract of any kind \u2014 swap/collar/floor/cross-currency stems zero hits and no notional anywhere; the debt stack is plain stated-rate notes payable (Senior Secured Notes at 15%, vendor and equipment notes at stated rates of 0%-41%), recourse factoring lines of credit and capital leases, none hedged or stated to be hedged. No in-year rate-contract use either, so INACTIVE not EXITED_YE (R-B5). No designation or dedesignation language of any kind in the filing (R-B6).",
+   "location": "Whole filing; Item 8, Note 6 (Notes Payable) and Note 5 (Factoring Agreement); Item 7A not provided (smaller reporting company)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.note": "Interest surface is stated coupon/default rates on the firm's own borrowings only \u2014 an exposure carried unhedged, not a rate position; 'interest rate' hits are the effective-interest amortization method and stated note rates. Item 7A market-risk disclosure is omitted under the smaller-reporting-company exemption, so no Item 7A rate statement exists either way"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: the stems 'currency' and 'foreign' return zero hits in the entire body \u2014 no FX contract, exposure, or foreign-currency operation is stated anywhere (the only non-U.S. fact is a leased office location in Ireland in Item 2). No CCIRS, so R-B1 is not engaged.",
+   "location": "Whole filing (stem sweep over the full extracted body); Item 2 (Properties)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.note": "No FX surface of any kind: no forward, option, or swap, no translation adjustment (the equity statement carries no accumulated other comprehensive income component at all), and no foreign-currency-denominated balance"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, no futures stance as a party (R-B11), no NPNS election stated (R-B9 not engaged); futures/commodity stems zero hits. The firm's commodity surface is raw-material and labor cost inputs to fixed-price construction contracts, managed through contract pricing, not instruments.",
+   "location": "Whole filing; Item 1 (Business \u2014 project estimating) and Item 7 (MD&A, revenue/cost recognition)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.note": "No physical-delivery contract is stated to be NPNS-elected and none is carried at fair value; changes in raw materials costs are named in MD&A only as a driver of contract-estimate revisions"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default / credit-derivative stems zero hits). The credit surface is trade-receivable credit risk (allowance for doubtful accounts of $89,000 at the anchor; Note 2 concentration-of-credit-risk policy over cash and receivables) and guarantees running the other way: the CEO's and officers' personal guarantees of the Company's own obligations and equipment financings (Note 9) and officer guarantees supporting the factoring lines (Note 5) \u2014 own-obligation support, not a credit position.",
+   "location": "Item 8, Note 2 (Concentration of Credit Risk), Note 5 (Factoring Agreement), Note 9 (Commitments and Contingencies \u2014 Guarantees)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "Recourse factoring of receivables (AmeriFactors: $706,534 factored, $600,554 liability at the anchor) is a secured borrowing against the firm's own receivables, recorded as a liability \u2014 a financing arrangement, not a credit derivative or sold protection"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No eq class contract at the anchor over the whole read: no equity swap, no forward purchase entered as a party (R-B10 not engaged \u2014 Item 5 records no issuer purchases of equity securities in the fourth quarter and no ASR), no purchased option and no held warrant over another firm's shares (R-D6). The entire own-share complex is issuer-side and equity-classified, recorded under eq.issuer: the balance sheet carries no warrant or derivative liability, and Note 2 states the Company applies ASC 815 classification principles to its preferred issuances and evaluates convertible preferred at each reporting date.",
+   "location": "Item 8, Note 11 (Stockholders' Equity \u2014 Warrants; Preferred Stock), Note 2 (Summary of Significant Policies \u2014 Equity); Item 5 (Issuer Purchases of Equity Securities)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issued instruments, all equity-classified in the filing's presentation (no liability classification, no fair-value remeasurement through earnings \u2014 R-B2 v2 equity-classified leg, staying issuer-side): (1) common stock warrants \u2014 none issued in FY2015 or FY2014; 744,999 outstanding and exercisable at September 30, 2015 (weighted average exercise $0.58, 0.3 years remaining life, zero aggregate intrinsic value), after 2,173,255 expired during FY2015 \u2014 the in-year expiries are recorded on this payload's face, not as an eq EXITED_YE, issuer instruments not being class contracts; (2) warrants to purchase 98,492 shares of Series D convertible preferred stock at $4.00, issued to a placement agent in FY2015 (the FY2014 anti-dilutive table also carries 39,396,800 preferred stock warrants); (3) convertible preferred stock \u2014 Series A (500 shares) and Series A-1 (295 shares) outstanding with 10% cumulative dividends and liquidation/change-of-control redemption fees, and Series D (1,830,759 shares) mandatorily convertible into common at 400 pre-split shares per share upon an authorized-share increase and the 1-for-20 reverse split; (4) a $100,000 bridge note convertible into common stock (Note 6). The 2008 Long Term Incentive Plan options all expired in FY2013 and are compensation apparatus in any case",
+    "eq.note": "The filing's only ASC 815 sentence is Note 2's Equity policy \u2014 the Company applies ASC 815 'Derivatives and Hedging' classification and measurement principles to its issuances of preferred stock \u2014 i.e. the issuer complex is the filing's entire derivative vocabulary; no freestanding liability-classified own-share instrument appears, so the R-B2 v3 grounding leg is not engaged"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "expansion tranche t10 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t10-20261203T103831Z), primary verified against the packet face (accession 0001144204-16-075496, sha256 81e19f13); cover/designation check first: Form 10-K cover designates FTE Networks, Inc., 'FOR THE FISCAL YEAR ENDED SEPTEMBER 30, 2015' (Commission file number 000-31355) \u2014 designation matches the key year; anchor September 30, 2015. The financial statements stand inside the primary (Item 8 answered by the F-pages bound in after the signature page, F-1 to F-34) \u2014 no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
