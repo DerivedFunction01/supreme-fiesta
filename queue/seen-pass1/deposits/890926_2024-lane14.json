@@ -1,0 +1,59 @@
+{
+ "accession": "0000950170-25-021241",
+ "cik": 890926,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Outstanding at the December 31, 2024 anchor in Note 7's derivative table: forward RMBS purchase contracts, notional $394,000K, derivative assets $2,492K and liabilities $40K; interest rate swap futures contracts, notional $58,500K, derivative assets $1,717K; and forward mortgage loan purchase commitments, notional $51,732K, derivative assets $65K (commitments on $52M of loans to be purchased, treated as derivatives, their fair value driven by mortgage interest rates between commitment and sale). Note 7 footnote (2) states all of the derivatives used for hedging purposes are interest rate derivatives, held as economic hedges under master netting agreements; Note 2 states the instruments are not designated as accounting hedging instruments, so no dedesignation event arises (R-B6: 'not designated' is never 'dedesignated'). Note 5's recurring fair-value table corroborates the anchor carrying: derivative assets $4,274K (Level II) and derivative liabilities $40K (Level II) for these instruments. A second, bifurcated position is recorded under ir.embedded. No cross-currency swap is named anywhere (R-B1 not engaged).",
+   "location": "Note 7 (Residential Mortgage Loans \u2014 derivative instruments table and n.2); Note 2 (Significant Accounting Policies \u2014 Derivative Assets and Liabilities); Note 5 (Fair Value Measurements \u2014 recurring fair value table, December 31, 2024); Item 7A (Mortgage Conduit market risk)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.evidence": "interest rate swap futures contracts (notional $58.5M, FV asset $1,717K) and forward RMBS purchase contracts (notional $394.0M, FV assets $2,492K / liabilities $40K) held at December 31, 2024 as undesignated economic hedges of the interest rate risk on residential mortgage loans held for sale, plus forward mortgage loan purchase commitments (notional $51,732K, FV asset $65K) treated as derivatives",
+    "ir.embedded": "bifurcated embedded derivatives in the Eagle Re excess-of-loss (XOL Program) reinsurance agreements (Note 8): the reinsurance premium varies with one-month SOFR plus a contractual risk margin less investment income on the reinsurance trust assets, so the bifurcated feature's underlying is interest rates; accounted for separately as freestanding derivatives and carried in the Level III derivative liabilities of $1,249K within total derivative liabilities of $1,289K at December 31, 2024 (Notes 5 and 8) \u2014 classed ir by underlying under R-B7"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and the stem sweep: no foreign currency contract, forward, option or cross-currency swap appears anywhere (zero 'cross-currency' hits; the single 'foreign currency' hit is Item 7A's generic enumeration of market-risk examples). Note 7's derivative population is confined to interest rate instruments and Note 2's derivative policy names only the mortgage-loan commitments, the interest rate hedging instruments and the XOL embedded derivatives. No CCIRS is named (R-B1 not engaged). A filing of this size and disclosure density would have disclosed an FX position in its derivative note had one existed.",
+   "location": "whole filing (Items 1-9A, Notes 1-19); Note 7 (derivative instruments table \u2014 population); Item 7A (Quantitative and Qualitative Disclosures About Market Risk)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.evidence": "no foreign currency derivative position, programme or exposure contract anywhere in the filing; foreign currency exchange rates are named only as a generic example of market risk in Item 7A"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and the stem sweep: the 'commodit-' stem returns zero hits in the entire body; no commodity contract, NPNS election (R-B9 not engaged) and no commodity futures position appears. The only futures in the filing are the interest rate swap futures of Note 7, classed ir; the firm takes no commodity stance as a party (R-B11).",
+   "location": "whole filing (Items 1-9A, Notes 1-19); Note 7 (derivative instruments table \u2014 population)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.evidence": "no commodity surface of any kind in the filing \u2014 zero commodity-stem hits over the whole body; the sole futures contracts are interest rate swap futures hedging mortgage loans held for sale"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and the stem sweep: no credit default swap, credit-linked note, sold or purchased credit protection, or any instrument whose payout is contingent on a third party's credit event (zero 'credit default' and 'credit deriv' hits; R-B15 not engaged on any freestanding instrument). The firm's credit-risk transfer runs through insurance and reinsurance contracts \u2014 the QSR quota-share programme and the XOL excess-of-loss programme (Note 8) \u2014 which are insurance contracts, not derivative positions; the single bifurcated derivative inside the Eagle Re reinsurance agreements is driven by the SOFR-linked premium formula, a rate underlying, and is classed ir under R-B7 (its trigger is not credit-contingent, so R-B15 does not move it). The $45M of Eagle Re 2021-1 mortgage insurance-linked notes Radian Group purchased are held as available for sale securities (Notes 5 and 6), an investment, not a derivative position. Remaining credit content is the mortgage insurance loss reserves themselves (Note 11) and counterparty/credit-spread risk prose \u2014 the firm's own insurance book, not a credit derivative.",
+   "location": "whole filing (Items 1-9A, Notes 1-19); Note 8 (Reinsurance \u2014 QSR and XOL Programmes); Notes 5 and 6 (mortgage insurance-linked notes held as AFS securities)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.evidence": "no credit-contingent payout instrument anywhere in the filing; credit risk is transferred only through QSR and XOL reinsurance contracts (insurance form), and the one bifurcated derivative in the XOL agreements pays on a SOFR premium formula, not on a credit event",
+    "cr.note": "the XOL reinsurance coverage pays on aggregate mortgage insurance losses, but as an insurance/reinsurance contract it is not a derivative position of the firm; only its premium-variation feature was bifurcated, and that feature's underlying is interest rates (recorded on the ir row under ir.embedded)"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and the stem sweep: no equity swap, equity forward, purchased option over another firm's shares, or held warrant appears; no accelerated share repurchase or own-share forward contract was entered (zero 'accelerated share' and 'forward purchase' hits; repurchases are executed open-market purchases under the share repurchase programme). No warrants or convertible instruments were issued: the 'convertib-' stem returns zero hits in the whole body, the senior notes (due 2027/2029) are plain debt, and every 'warrant' hit is representations-and-warranties prose or the Item 12 equity-compensation-plan table header. Employee stock options, RSUs and the ESPP are compensation apparatus, not issuer financing instruments.",
+   "location": "whole filing (Items 1-9A, Notes 1-19); Item 12 (equity compensation plan table); Note 12 (senior notes and secured borrowings)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.evidence": "no equity-derivative contract of any kind \u2014 no equity swap, forward, purchased option, held warrant or ASR \u2014 and no issued warrant or convertible instrument in the filing",
+    "eq.issuer": "found-absent: no warrants, conversion features or other issuer financing instruments stand anywhere in the filing (zero 'convertib-' hits; senior notes are plain fixed-rate debt); employee stock options, RSUs and the employee stock purchase plan are compensation arrangements only"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "source": "expansion tranche t13 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t13-20261203T115241Z), primary verified against the packet face (accession 0000950170-25-021241, sha256 e8462aa1); cover/designation check first: Form 10-K cover designates Radian Group Inc., 'For the fiscal year ended December 31, 2024' (Commission file number 1-11356) \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
