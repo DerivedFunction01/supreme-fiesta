@@ -416,3 +416,29 @@ an adopted leaf:
 3. Class lanes (04/05/06/14/15): price your pre-133 cascade
    passes against `mining/pre2001-pass1.json` per-fiscal-year
    splits, not the pooled era, for FY1996–97.
+
+## Update — pass 3 figures (2026-12-03, lane 03 successor 2)
+
+The figures above are pass 1's, over the superseded store
+(`306e5868…`). The chain-head re-run over the corrected
+store (`f2ce82b5…`, the store pass 2 introduced) is now
+priced against the current register in pass 3
+(`mining/pre2001-pass3.md`; run
+`derivative-mining-pre2001-pass3-20261203T163647Z`,
+local-main, ran-green). Updated figures: 487 docs, 0
+failures, 26,446,727 tokens; FY split {1996: 100, 1997: 98,
+1998: 98, 1999: 98, 2000: 93}; panel user split 218/269.
+Carrier docs / panel agreement, pass 1 → pass 3 basis (the
+corrected store): `ir.near_ir_swap` 202 / .733, `ir.irs_pl`
+167 / .778, `ir.near_swap_notional` 140 / .750,
+`fx.near_currency_forward` 168 / .661, `fx.currency_swaps`
+70 / .829, `fx.cross_currency` 10 / 1.00, `cp.near_comm_fv`
+145 / .855, `cp.commodity_derivatives` 47 / 1.00,
+`cp.near_comm_notional` 59 / .915, `cp.commodity_futures`
+101 / .842, `gen.hedging` (user) 368 / .535, `gen.notional`
+(user) 242 / .715 — identical to pass 2's table, as an
+unchanged store requires; the era readings in the body
+above stand. What pass 3 adds over pass 2 is register-side:
+211 leaves priced against the current register (35,520-line
+census; 1,662 single-active register cells), per-leaf states
+in `mining/pre2001-pass3.json`.
