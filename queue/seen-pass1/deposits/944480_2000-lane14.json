@@ -1,0 +1,47 @@
+{
+ "accession": "0000944480-01-500009",
+ "cik": 944480,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no interest rate swap, cap, floor, collar or other rate contract anywhere in the filing. The only 'swaps' text is Note 2's foreign-exchange-contracts paragraph, where swaps are named as hedges against foreign currency commitments (fx class context, R-B12). Debt is a bank line of credit at prime-based floating rates and notes payable (Note 11); Item 7A states $10.8 million of debt subject to variable rates with a 100bp sensitivity of approximately $78,000 \u2014 exposure disclosure, no rate position. FAS 133/138 adoption is effective January 1, 2001, a subsequent fiscal year, and is context only for FY2000.",
+   "location": "Note 2 (Off balance sheet risk and foreign exchange contracts); Item 7A; Note 11 \u2014 looked, no evidence",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Stated-practice language only, no position at the anchor: Note 2 \u2014 'When necessary, the Company enters into forward exchange contracts, options and swaps as hedges against certain foreign currency commitments', with recognition mechanics for gains and losses on such contracts; MD&A 'Foreign Exchange' repeats the practice ('manages its foreign currency exposure primarily by entering into foreign currency exchange agreements and purchasing foreign currency options'). No contract, notional, fair value or outstanding position at December 31, 2000 is stated anywhere in the document set; no derivative asset or liability on the balance sheet; accumulated other comprehensive loss is foreign currency translation only, not derivative AOCI. No in-year transaction is stated either, so under R-B5/R-B8 the row is INACTIVE, not EXITED_YE. The same paragraph states: 'The Company does not hold any derivative financial instruments for trading purposes.'",
+   "location": "Note 2, Summary of significant accounting policies \u2014 'Off balance sheet risk and foreign exchange contracts'; MD&A, 'Foreign Exchange'",
+   "state": "INACTIVE",
+   "features": {
+    "no_trading": "express no-trading statement at Note 2, 'Off balance sheet risk and foreign exchange contracts': 'The Company does not hold any derivative financial instruments for trading purposes'"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity contract, futures position, forward purchase or NPNS/normal-purchases statement anywhere in the filing. The Company sells process-control and simulation products and services to energy and process industries but states no commodity position of its own.",
+   "location": "Whole filing (Items 1-9, Notes 1-21) \u2014 looked, no evidence",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit default swap, credit-linked note or other credit-contingent payout instrument (R-B15 not engaged). The credit surface is concentration of credit risk on contract receivables (Note 2), the bank credit facility, and guarantees running TO the Company \u2014 ManTech International Corp. and GP Strategies Corp. guarantees and standby letters of credit supporting the Company's own credit facility (Notes 11 and 13); the Company's own five letters of credit totaling $533,000 (Note 15) are payment bonds on its own contracts, secured by restricted cash. None is a credit derivative position of the Company.",
+   "location": "Note 2 (Concentration of credit risk); Notes 11, 13, 15 \u2014 looked, no evidence",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, forward, purchased option or held warrant. Issuer instruments are recorded in the eq.issuer payload and do not set the state (R-B2): warrants issued in 1998 to ManTech and GP Strategies, and the conversion feature of the ManTech promissory note. Neither instrument is liability-classified as a derivative in the filing. Employee stock options under the 1995 Long-Term Incentive Plan (Note 14) are compensation, not issuer financing instruments.",
+   "location": "Note 13 (Capital stock); Note 16 (Related party transactions); Note 14 (Stock options)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrants issued 1998 to ManTech International Corporation and GP Strategies Corporation, each to purchase 150,000 shares of common stock at $2.375 per share, granted in consideration of guarantees those companies provided for GSE's then-existing credit facility (Note 13; $300,000 estimated fair value recorded in 1998 and amortized over the initial guarantee, which expired June 1999; no exercise or expiry of the warrants themselves stated \u2014 outstanding status at December 31, 2000 not expressly stated). Conversion feature: ManTech promissory note (Note 16) \u2014 the replacement note permits ManTech to convert principal into GSE convertible preferred stock at $100 per share, pending shareholder approval."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2000,
+ "reader": "lane14",
+ "source": "expansion tranche t3 (lane 13 commission; lane 02 capture derivative-capture-expansion-t3-bundle-20261203T064637Z), primary verified against the packet face (accession 0000944480-01-500009, sha256 ea845392); cover/designation check first: Form 10-K cover designates GSE Systems, Inc., 'For the fiscal year ended December 31, 2000', Commission File Number 0-26494 \u2014 designation matches the key year; read whole from the staged packet",
+ "supersede": true
+}
