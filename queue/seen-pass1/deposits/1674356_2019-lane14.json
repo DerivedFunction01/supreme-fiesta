@@ -1,0 +1,44 @@
+{
+ "accession": "0001674356-20-000005",
+ "cik": 1674356,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use for the class: Item 7A states 'We may hedge against interest rate fluctuations by using standard hedging instruments, such as futures, options and forward contracts, subject to the requirements of the 1940 Act' and, in the same passage, 'For the years ended December 31, 2019 and 2018, we did not engage in interest rate hedging activities.' The permission sentence is R-B8 language; the non-use statement is express for both years (R-D5). MD&A's Interest Rate Risk passage speaks of swaps only conditionally ('to the extent we enter into interest rate swap agreements as part of our hedging strategy'), and the Item 1A financing-and-hedging risk factors are hypothetical ('part of our strategy may involve entering into hedging transactions'; a termination amount 'equal to the unrealized loss of the open swap positions' in a circumstance never stated to exist). No swap, cap or collar position, no notional (stem zero), no derivative asset or liability line on either balance sheet, no ASC 815 policy in Note 2, and no AOCI component in equity (preferred, common, APIC, accumulated deficit only). LIBOR floors in the loan and borrowing tables are pricing terms of the firm's own loans and debt, not positions. No in-year use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part II Item 7A (interest rate hedging passage); Part II Item 7 MD&A (Interest Rate Risk); Part I Item 1A (Risks Related to Financing and Hedging)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option or cross-currency swap anywhere in the whole read (cross-currency stem zero; R-B1 not engaged). The only currency content is REIT tax mechanics: the gross income tests' exclusion of 'certain hedging and foreign currency transactions' and the Code's limits on instruments hedging 'interest rate risk or foreign currency exposure' (Item 1A) \u2014 tax/policy text under R-D3 naming no instrument or position. Item 7A's market-risk surface is interest rate only, and the portfolio is entirely U.S. collateral (Schedule IV: every collateral location US). Looked-and-absent over the whole read.",
+   "location": "Whole read; Part I Item 1A (REIT gross income tests; Complying with REIT requirements may limit our ability to hedge effectively); Schedule IV",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance, or NPNS election anywhere in the whole read: the commodit- stem returns zero hits over the entire body, and the NPNS / normal-purchase stems are zero. The only futures mention is the generic instrument list inside Item 7A's interest-rate hedging permission sentence, closed by the same passage's express statement that the firm did not engage in interest rate hedging activities in 2019 or 2018; no filer stance as a party to any futures contract (R-B11). Looked-and-absent over the whole read.",
+   "location": "Whole read; Part II Item 7A (hedging instrument list)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default and CDS stems zero). The credit surface is credit risk borne on the firm's own loan book: MD&A Credit Risk and Concentration Risk passages, the Note 2 / Note 3 allowance-for-loan-losses and risk-rating apparatus, borrower default and foreclosure risk factors, and ratings on loan and CMBS assets \u2014 exposure borne, not a written or purchased credit position. The participation agreements transfer pro rata interests in the firm's own loans and are accounted for as secured borrowings under ASC 860 (Notes 2, 6, 7), not credit protection.",
+   "location": "Part II Item 7 MD&A (Credit Risk; Concentration Risk); Notes 2 and 3 (allowance and risk ratings); Notes 6 and 7 (participation agreements)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, ASR, or held warrant anywhere in the whole read. Item 5 states expressly: 'As of December 31, 2019, there were no outstanding options, warrants to purchase our common stock or securities convertible into our shares of common stock.' Item 1's Equity Participations passage permits equity upside in loans (additional interest, exit fees, warrants in the borrower, a conversion feature) but states 'As of December 31, 2019, we did not own any equity participations' \u2014 permission language under R-B8 with the held population expressly empty, so no held warrant arises under R-D6. No liability-classified freestanding own-share instrument (R-B2 v2/v3 not engaged); equity on the balance sheet is common stock, APIC, accumulated deficit and the Series A preferred only.",
+   "location": "Part II Item 5 (Market Information); Part I Item 1 (Equity Participations); Note 9 (Equity)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent for warrants and convertibles: Item 5 states no outstanding options, warrants to purchase common stock, or securities convertible into common stock at December 31, 2019. Issuer instrument of record: 12.5% Series A Cumulative Redeemable Preferred Stock, 125 shares sold December 2016 at $1,000 per share and outstanding at the anchor (Note 9; carried at $125,000 liquidation preference on the balance sheet) \u2014 plain redeemable preferred, no conversion feature."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2019,
+ "reader": "lane14",
+ "source": "expansion tranche t15 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t15-20261203T125538Z), primary verified against the packet face (accession 0001674356-20-000005, sha256 91635c2a); cover/designation check first: Form 10-K cover designates Terra Property Trust, Inc., 'For the Fiscal Year Ended December 31, 2019' (Commission File Number 000-56117) \u2014 designation matches the key year; anchor December 31, 2019; read whole from the staged packet (Part III Items 10-14 and signature block excluded per protocol) plus the over-broad stem sweep with every uncovered hit context eyeballed",
+ "supersede": true
+}
