@@ -1,0 +1,1131 @@
+{
+ "fragment": "beacon-chain-scoring-20261203",
+ "register_scored": "pricing/beacon-chain-firing.json (62 leaves / 3,100 cells)",
+ "hit_store": "derivative-efts-counts-beacon-a-20261203T151817Z (shard A): counts.json 31 leaves, hits.jsonl 167,836 rows / 24 leaves",
+ "spine_stores": [
+  "derivative-efts-counts-chain-a-20261203T151817Z + chain-b (menu anchors, L0)",
+  "derivative-efts-counts-t08-20261130T185508Z (L1 t08.n1_* companions)"
+ ],
+ "frame": "register current heads, decided states only (ACTIVE_YE/EXITED_YE/INACTIVE), accession filing-year 2001-2025; join accession-exact with dash normalization on both sides (hit adsh and register accession stripped of dashes); accessions registered under two keys with divergent states dropped per class (ir 3, fx 4, cp 2)",
+ "frame_totals": {
+  "ir": {
+   "n": 4724,
+   "ACTIVE_YE": 1197,
+   "EXITED_YE": 125,
+   "INACTIVE": 3402,
+   "usage": 1322,
+   "conflicts_dropped": 3
+  },
+  "fx": {
+   "n": 4723,
+   "ACTIVE_YE": 1004,
+   "EXITED_YE": 102,
+   "INACTIVE": 3617,
+   "usage": 1106,
+   "conflicts_dropped": 4
+  },
+  "cp": {
+   "n": 4724,
+   "ACTIVE_YE": 542,
+   "EXITED_YE": 35,
+   "INACTIVE": 4147,
+   "usage": 577,
+   "conflicts_dropped": 2
+  },
+  "eq": {
+   "n": 4727,
+   "ACTIVE_YE": 650,
+   "EXITED_YE": 86,
+   "INACTIVE": 3991,
+   "usage": 736,
+   "conflicts_dropped": 0
+  },
+  "cr": {
+   "n": 4727,
+   "ACTIVE_YE": 280,
+   "EXITED_YE": 17,
+   "INACTIVE": 4430,
+   "usage": 297,
+   "conflicts_dropped": 0
+  }
+ },
+ "class_price_anchor_node": {
+  "ir": {
+   "universe": 134795,
+   "hits": 1261,
+   "ACTIVE_YE": 859,
+   "EXITED_YE": 66,
+   "INACTIVE": 336,
+   "P": 0.734,
+   "R": 0.7,
+   "target": "USAGE"
+  },
+  "fx": {
+   "universe": 4712,
+   "hits": 111,
+   "ACTIVE_YE": 100,
+   "EXITED_YE": 2,
+   "INACTIVE": 9,
+   "P": 0.919,
+   "R": 0.092,
+   "target": "USAGE"
+  },
+  "cp": {
+   "universe": 10144,
+   "hits": 120,
+   "ACTIVE_YE": 63,
+   "EXITED_YE": 4,
+   "INACTIVE": 53,
+   "P": 0.558,
+   "R": 0.116,
+   "target": "USAGE"
+  },
+  "eq": {
+   "universe": 4470,
+   "hits": 106,
+   "ACTIVE_YE": 47,
+   "EXITED_YE": 6,
+   "INACTIVE": 53,
+   "P": 0.5,
+   "R": 0.072,
+   "target": "USAGE"
+  },
+  "cr": {
+   "universe": 12358,
+   "hits": 334,
+   "ACTIVE_YE": 201,
+   "EXITED_YE": 12,
+   "INACTIVE": 121,
+   "P": 0.638,
+   "R": 0.717,
+   "target": "USAGE"
+  }
+ },
+ "leaf_state_prices": {
+  "bch.n1a_cr_did_not_enter": {
+   "class": "cr",
+   "universe": 422,
+   "hits": 10,
+   "ACTIVE_YE": 4,
+   "EXITED_YE": 1,
+   "INACTIVE": 5,
+   "P": 0.5,
+   "R": 0.001,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_cr_does_not_use": {
+   "class": "cr",
+   "universe": 1184,
+   "hits": 34,
+   "ACTIVE_YE": 17,
+   "EXITED_YE": 1,
+   "INACTIVE": 16,
+   "P": 0.471,
+   "R": 0.004,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_eq_did_not_enter": {
+   "class": "eq",
+   "universe": 125,
+   "hits": 5,
+   "ACTIVE_YE": 4,
+   "EXITED_YE": 0,
+   "INACTIVE": 1,
+   "P": 0.2,
+   "R": 0.0,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_eq_does_not_use": {
+   "class": "eq",
+   "universe": 160,
+   "hits": 5,
+   "ACTIVE_YE": 4,
+   "EXITED_YE": 0,
+   "INACTIVE": 1,
+   "P": 0.2,
+   "R": 0.0,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_fx_did_not_enter": {
+   "class": "fx",
+   "universe": 119,
+   "hits": 3,
+   "ACTIVE_YE": 2,
+   "EXITED_YE": 0,
+   "INACTIVE": 1,
+   "P": 0.333,
+   "R": 0.0,
+   "target": "INACTIVE"
+  },
+  "bch.n1a_ir_does_not_use": {
+   "class": "ir",
+   "universe": 12236,
+   "hits": 162,
+   "ACTIVE_YE": 115,
+   "EXITED_YE": 11,
+   "INACTIVE": 36,
+   "P": 0.222,
+   "R": 0.011,
+   "target": "INACTIVE"
+  },
+  "bch.t1a_cp_settled": {
+   "class": "cp",
+   "universe": 27042,
+   "hits": 339,
+   "ACTIVE_YE": 198,
+   "EXITED_YE": 3,
+   "INACTIVE": 138,
+   "P": 0.009,
+   "R": 0.086,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_cp_terminated": {
+   "class": "cp",
+   "universe": 14387,
+   "hits": 306,
+   "ACTIVE_YE": 85,
+   "EXITED_YE": 5,
+   "INACTIVE": 216,
+   "P": 0.016,
+   "R": 0.143,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_cp_unwound": {
+   "class": "cp",
+   "universe": 272,
+   "hits": 1,
+   "ACTIVE_YE": 0,
+   "EXITED_YE": 0,
+   "INACTIVE": 1,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_cr_settled": {
+   "class": "cr",
+   "universe": 9760,
+   "hits": 123,
+   "ACTIVE_YE": 18,
+   "EXITED_YE": 2,
+   "INACTIVE": 103,
+   "P": 0.016,
+   "R": 0.118,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_cr_terminated": {
+   "class": "cr",
+   "universe": 13483,
+   "hits": 143,
+   "ACTIVE_YE": 25,
+   "EXITED_YE": 2,
+   "INACTIVE": 116,
+   "P": 0.014,
+   "R": 0.118,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_cr_unwound": {
+   "class": "cr",
+   "universe": 645,
+   "hits": 8,
+   "ACTIVE_YE": 2,
+   "EXITED_YE": 0,
+   "INACTIVE": 6,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_eq_settled": {
+   "class": "eq",
+   "universe": 9816,
+   "hits": 123,
+   "ACTIVE_YE": 27,
+   "EXITED_YE": 1,
+   "INACTIVE": 95,
+   "P": 0.008,
+   "R": 0.012,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_eq_terminated": {
+   "class": "eq",
+   "universe": 13474,
+   "hits": 143,
+   "ACTIVE_YE": 24,
+   "EXITED_YE": 5,
+   "INACTIVE": 114,
+   "P": 0.035,
+   "R": 0.058,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_eq_unwound": {
+   "class": "eq",
+   "universe": 637,
+   "hits": 8,
+   "ACTIVE_YE": 1,
+   "EXITED_YE": 0,
+   "INACTIVE": 7,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_fx_settled": {
+   "class": "fx",
+   "universe": 5902,
+   "hits": 83,
+   "ACTIVE_YE": 43,
+   "EXITED_YE": 3,
+   "INACTIVE": 37,
+   "P": 0.036,
+   "R": 0.029,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_fx_terminated": {
+   "class": "fx",
+   "universe": 8874,
+   "hits": 110,
+   "ACTIVE_YE": 65,
+   "EXITED_YE": 2,
+   "INACTIVE": 43,
+   "P": 0.018,
+   "R": 0.02,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_fx_unwound": {
+   "class": "fx",
+   "universe": 389,
+   "hits": 5,
+   "ACTIVE_YE": 2,
+   "EXITED_YE": 0,
+   "INACTIVE": 3,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_ir_settled": {
+   "class": "ir",
+   "universe": 9650,
+   "hits": 121,
+   "ACTIVE_YE": 73,
+   "EXITED_YE": 12,
+   "INACTIVE": 36,
+   "P": 0.099,
+   "R": 0.096,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_ir_terminated": {
+   "class": "ir",
+   "universe": 13480,
+   "hits": 142,
+   "ACTIVE_YE": 100,
+   "EXITED_YE": 10,
+   "INACTIVE": 32,
+   "P": 0.07,
+   "R": 0.08,
+   "target": "EXITED_YE"
+  },
+  "bch.t1a_ir_unwound": {
+   "class": "ir",
+   "universe": 645,
+   "hits": 8,
+   "ACTIVE_YE": 4,
+   "EXITED_YE": 0,
+   "INACTIVE": 4,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "bch.t1b_fx_completed": {
+   "class": "fx",
+   "universe": 611,
+   "hits": 7,
+   "ACTIVE_YE": 3,
+   "EXITED_YE": 0,
+   "INACTIVE": 4,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "bch.t1b_ir_completed": {
+   "class": "ir",
+   "universe": 1129,
+   "hits": 13,
+   "ACTIVE_YE": 5,
+   "EXITED_YE": 1,
+   "INACTIVE": 7,
+   "P": 0.077,
+   "R": 0.008,
+   "target": "EXITED_YE"
+  },
+  "bch.t1c_ir_terminated_repaid": {
+   "class": "ir",
+   "universe": 16390,
+   "hits": 154,
+   "ACTIVE_YE": 51,
+   "EXITED_YE": 6,
+   "INACTIVE": 97,
+   "P": 0.039,
+   "R": 0.048,
+   "target": "EXITED_YE"
+  }
+ },
+ "branch_state_prices": {
+  "t1a_ir": {
+   "class": "ir",
+   "universe": 21998,
+   "hits": 246,
+   "ACTIVE_YE": 161,
+   "EXITED_YE": 21,
+   "INACTIVE": 64,
+   "P": 0.085,
+   "R": 0.168,
+   "target": "EXITED_YE"
+  },
+  "n1a_ir": {
+   "class": "ir",
+   "universe": 12236,
+   "hits": 162,
+   "ACTIVE_YE": 115,
+   "EXITED_YE": 11,
+   "INACTIVE": 36,
+   "P": 0.222,
+   "R": 0.011,
+   "target": "INACTIVE"
+  },
+  "t1a_fx": {
+   "class": "fx",
+   "universe": 13984,
+   "hits": 180,
+   "ACTIVE_YE": 100,
+   "EXITED_YE": 4,
+   "INACTIVE": 76,
+   "P": 0.022,
+   "R": 0.039,
+   "target": "EXITED_YE"
+  },
+  "n1a_fx": {
+   "class": "fx",
+   "universe": 119,
+   "hits": 3,
+   "ACTIVE_YE": 2,
+   "EXITED_YE": 0,
+   "INACTIVE": 1,
+   "P": 0.333,
+   "R": 0.0,
+   "target": "INACTIVE"
+  },
+  "t1a_cp": {
+   "class": "cp",
+   "universe": 38030,
+   "hits": 560,
+   "ACTIVE_YE": 236,
+   "EXITED_YE": 7,
+   "INACTIVE": 317,
+   "P": 0.013,
+   "R": 0.2,
+   "target": "EXITED_YE"
+  },
+  "n1a_cp": {
+   "class": "cp",
+   "universe": 0,
+   "hits": 0,
+   "ACTIVE_YE": 0,
+   "EXITED_YE": 0,
+   "INACTIVE": 0,
+   "P": null,
+   "R": 0.0,
+   "target": "INACTIVE"
+  },
+  "t1a_eq": {
+   "class": "eq",
+   "universe": 22153,
+   "hits": 249,
+   "ACTIVE_YE": 48,
+   "EXITED_YE": 5,
+   "INACTIVE": 196,
+   "P": 0.02,
+   "R": 0.058,
+   "target": "EXITED_YE"
+  },
+  "n1a_eq": {
+   "class": "eq",
+   "universe": 279,
+   "hits": 10,
+   "ACTIVE_YE": 8,
+   "EXITED_YE": 0,
+   "INACTIVE": 2,
+   "P": 0.2,
+   "R": 0.001,
+   "target": "INACTIVE"
+  },
+  "t1a_cr": {
+   "class": "cr",
+   "universe": 22112,
+   "hits": 249,
+   "ACTIVE_YE": 41,
+   "EXITED_YE": 4,
+   "INACTIVE": 204,
+   "P": 0.016,
+   "R": 0.235,
+   "target": "EXITED_YE"
+  },
+  "n1a_cr": {
+   "class": "cr",
+   "universe": 1543,
+   "hits": 43,
+   "ACTIVE_YE": 20,
+   "EXITED_YE": 2,
+   "INACTIVE": 21,
+   "P": 0.488,
+   "R": 0.005,
+   "target": "INACTIVE"
+  },
+  "t1b_ir": {
+   "class": "ir",
+   "universe": 1129,
+   "hits": 13,
+   "ACTIVE_YE": 5,
+   "EXITED_YE": 1,
+   "INACTIVE": 7,
+   "P": 0.077,
+   "R": 0.008,
+   "target": "EXITED_YE"
+  },
+  "t1b_fx": {
+   "class": "fx",
+   "universe": 611,
+   "hits": 7,
+   "ACTIVE_YE": 3,
+   "EXITED_YE": 0,
+   "INACTIVE": 4,
+   "P": 0.0,
+   "R": 0.0,
+   "target": "EXITED_YE"
+  },
+  "t1c_ir": {
+   "class": "ir",
+   "universe": 16390,
+   "hits": 154,
+   "ACTIVE_YE": 51,
+   "EXITED_YE": 6,
+   "INACTIVE": 97,
+   "P": 0.039,
+   "R": 0.048,
+   "target": "EXITED_YE"
+  }
+ },
+ "chain_curves": {
+  "chain1_t1a_ir": {
+   "class": "ir",
+   "target": "EXITED_YE",
+   "L1_status": "partial \u2014 ir.near_swap_outstanding not banked in any delivered store",
+   "L1_companions": [
+    "t08.n1_ir_notional"
+   ],
+   "L0_universe": 134795,
+   "L2_universe": 21998,
+   "L0xL2_universe": 19511,
+   "anchor_only": {
+    "hits": 1261,
+    "ACTIVE_YE": 859,
+    "EXITED_YE": 66,
+    "INACTIVE": 336,
+    "P": 0.052,
+    "R": 0.528,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 218,
+    "ACTIVE_YE": 155,
+    "EXITED_YE": 21,
+    "INACTIVE": 42,
+    "P": 0.096,
+    "R": 0.168,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 58052,
+   "L0xL1xL2_universe": 9913,
+   "anchor_x_L1_x_branch": {
+    "hits": 109,
+    "ACTIVE_YE": 86,
+    "EXITED_YE": 9,
+    "INACTIVE": 14,
+    "P": 0.083,
+    "R": 0.072,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1": {
+    "hits": 526,
+    "ACTIVE_YE": 453,
+    "EXITED_YE": 30,
+    "INACTIVE": 43,
+    "P": 0.057,
+    "R": 0.24,
+    "target": "EXITED_YE"
+   }
+  },
+  "chain2_n1a_ir": {
+   "class": "ir",
+   "target": "INACTIVE",
+   "L1_status": "partial \u2014 ir.near_swap_outstanding not banked in any delivered store",
+   "L1_companions": [
+    "t08.n1_ir_notional"
+   ],
+   "L0_universe": 134795,
+   "L2_universe": 12236,
+   "L0xL2_universe": 12228,
+   "anchor_only": {
+    "hits": 1261,
+    "ACTIVE_YE": 859,
+    "EXITED_YE": 66,
+    "INACTIVE": 336,
+    "P": 0.266,
+    "R": 0.099,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "hits": 162,
+    "ACTIVE_YE": 115,
+    "EXITED_YE": 11,
+    "INACTIVE": 36,
+    "P": 0.222,
+    "R": 0.011,
+    "target": "INACTIVE"
+   },
+   "L0xL1_universe": 58052,
+   "L0xL1xL2_universe": 6014,
+   "anchor_x_L1_x_branch": {
+    "hits": 69,
+    "ACTIVE_YE": 56,
+    "EXITED_YE": 7,
+    "INACTIVE": 6,
+    "P": 0.087,
+    "R": 0.002,
+    "target": "INACTIVE"
+   },
+   "anchor_x_L1": {
+    "hits": 526,
+    "ACTIVE_YE": 453,
+    "EXITED_YE": 30,
+    "INACTIVE": 43,
+    "P": 0.082,
+    "R": 0.013,
+    "target": "INACTIVE"
+   }
+  },
+  "chain1_t1a_fx": {
+   "class": "fx",
+   "target": "EXITED_YE",
+   "L1_status": "partial \u2014 bch.l1_fx_outstanding in shard B",
+   "L1_companions": [
+    "t08.n1_fx_notional"
+   ],
+   "L0_universe": 4712,
+   "L2_universe": 13984,
+   "L0xL2_universe": 679,
+   "anchor_only": {
+    "hits": 111,
+    "ACTIVE_YE": 100,
+    "EXITED_YE": 2,
+    "INACTIVE": 9,
+    "P": 0.018,
+    "R": 0.02,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 13,
+    "ACTIVE_YE": 12,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 2192,
+   "L0xL1xL2_universe": 322,
+   "anchor_x_L1_x_branch": {
+    "hits": 10,
+    "ACTIVE_YE": 10,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1": {
+    "hits": 64,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   }
+  },
+  "chain2_n1a_fx": {
+   "class": "fx",
+   "target": "INACTIVE",
+   "L1_status": "partial \u2014 bch.l1_fx_outstanding in shard B",
+   "L1_companions": [
+    "t08.n1_fx_notional"
+   ],
+   "L0_universe": 4712,
+   "L2_universe": 119,
+   "L0xL2_universe": 119,
+   "anchor_only": {
+    "hits": 111,
+    "ACTIVE_YE": 100,
+    "EXITED_YE": 2,
+    "INACTIVE": 9,
+    "P": 0.081,
+    "R": 0.002,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "hits": 3,
+    "ACTIVE_YE": 2,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.333,
+    "R": 0.0,
+    "target": "INACTIVE"
+   },
+   "L0xL1_universe": 2192,
+   "L0xL1xL2_universe": 45,
+   "anchor_x_L1_x_branch": {
+    "hits": 2,
+    "ACTIVE_YE": 2,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "INACTIVE"
+   },
+   "anchor_x_L1": {
+    "hits": 64,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.016,
+    "R": 0.0,
+    "target": "INACTIVE"
+   }
+  },
+  "chain1_t1a_cp": {
+   "class": "cp",
+   "target": "EXITED_YE",
+   "L1_status": "full",
+   "L1_companions": [
+    "t08.n1_cp_notional",
+    "t08.n1_cp_swap_notional"
+   ],
+   "L0_universe": 10144,
+   "L2_universe": 38030,
+   "L0xL2_universe": 3390,
+   "anchor_only": {
+    "hits": 120,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 4,
+    "INACTIVE": 53,
+    "P": 0.033,
+    "R": 0.114,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 54,
+    "ACTIVE_YE": 38,
+    "EXITED_YE": 3,
+    "INACTIVE": 13,
+    "P": 0.056,
+    "R": 0.086,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 3016,
+   "L0xL1xL2_universe": 1339,
+   "anchor_x_L1_x_branch": {
+    "hits": 29,
+    "ACTIVE_YE": 18,
+    "EXITED_YE": 2,
+    "INACTIVE": 9,
+    "P": 0.069,
+    "R": 0.057,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1": {
+    "hits": 43,
+    "ACTIVE_YE": 29,
+    "EXITED_YE": 2,
+    "INACTIVE": 12,
+    "P": 0.047,
+    "R": 0.057,
+    "target": "EXITED_YE"
+   }
+  },
+  "chain2_n1a_cp": {
+   "class": "cp",
+   "target": "INACTIVE",
+   "L1_status": "full",
+   "L1_companions": [
+    "t08.n1_cp_notional",
+    "t08.n1_cp_swap_notional"
+   ],
+   "L0_universe": 10144,
+   "L2_universe": 0,
+   "L0xL2_universe": 0,
+   "anchor_only": {
+    "hits": 120,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 4,
+    "INACTIVE": 53,
+    "P": 0.442,
+    "R": 0.013,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "hits": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P": null,
+    "R": 0.0,
+    "target": "INACTIVE"
+   },
+   "L0xL1_universe": 3016,
+   "L0xL1xL2_universe": 0,
+   "anchor_x_L1_x_branch": {
+    "hits": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P": null,
+    "R": 0.0,
+    "target": "INACTIVE"
+   },
+   "anchor_x_L1": {
+    "hits": 43,
+    "ACTIVE_YE": 29,
+    "EXITED_YE": 2,
+    "INACTIVE": 12,
+    "P": 0.279,
+    "R": 0.003,
+    "target": "INACTIVE"
+   }
+  },
+  "chain1_t1a_eq": {
+   "class": "eq",
+   "target": "EXITED_YE",
+   "L1_status": "gap \u2014 bch.l1_eq_notional in shard B; lane-15 prefixed usage-verb anchors not in this delivery",
+   "L1_companions": [],
+   "L0_universe": 4470,
+   "L2_universe": 22153,
+   "L0xL2_universe": 398,
+   "anchor_only": {
+    "hits": 106,
+    "ACTIVE_YE": 47,
+    "EXITED_YE": 6,
+    "INACTIVE": 53,
+    "P": 0.057,
+    "R": 0.07,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 14,
+    "ACTIVE_YE": 9,
+    "EXITED_YE": 1,
+    "INACTIVE": 4,
+    "P": 0.071,
+    "R": 0.012,
+    "target": "EXITED_YE"
+   }
+  },
+  "chain2_n1a_eq": {
+   "class": "eq",
+   "target": "INACTIVE",
+   "L1_status": "gap \u2014 bch.l1_eq_notional in shard B; lane-15 prefixed usage-verb anchors not in this delivery",
+   "L1_companions": [],
+   "L0_universe": 4470,
+   "L2_universe": 279,
+   "L0xL2_universe": 172,
+   "anchor_only": {
+    "hits": 106,
+    "ACTIVE_YE": 47,
+    "EXITED_YE": 6,
+    "INACTIVE": 53,
+    "P": 0.5,
+    "R": 0.013,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "hits": 5,
+    "ACTIVE_YE": 4,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.2,
+    "R": 0.0,
+    "target": "INACTIVE"
+   }
+  },
+  "chain1_t1a_cr": {
+   "class": "cr",
+   "target": "EXITED_YE",
+   "L1_status": "gap \u2014 cr.ndx_cds_pl_near_notional not banked in any delivered store; bch.l1_cr_outstanding in shard B",
+   "L1_companions": [],
+   "L0_universe": 12358,
+   "L2_universe": 22112,
+   "L0xL2_universe": 1796,
+   "anchor_only": {
+    "hits": 334,
+    "ACTIVE_YE": 201,
+    "EXITED_YE": 12,
+    "INACTIVE": 121,
+    "P": 0.036,
+    "R": 0.706,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 53,
+    "ACTIVE_YE": 33,
+    "EXITED_YE": 3,
+    "INACTIVE": 17,
+    "P": 0.057,
+    "R": 0.176,
+    "target": "EXITED_YE"
+   }
+  },
+  "chain2_n1a_cr": {
+   "class": "cr",
+   "target": "INACTIVE",
+   "L1_status": "gap \u2014 cr.ndx_cds_pl_near_notional not banked in any delivered store; bch.l1_cr_outstanding in shard B",
+   "L1_companions": [],
+   "L0_universe": 12358,
+   "L2_universe": 1543,
+   "L0xL2_universe": 1543,
+   "anchor_only": {
+    "hits": 334,
+    "ACTIVE_YE": 201,
+    "EXITED_YE": 12,
+    "INACTIVE": 121,
+    "P": 0.362,
+    "R": 0.027,
+    "target": "INACTIVE"
+   },
+   "anchor_x_branch": {
+    "hits": 43,
+    "ACTIVE_YE": 20,
+    "EXITED_YE": 2,
+    "INACTIVE": 21,
+    "P": 0.488,
+    "R": 0.005,
+    "target": "INACTIVE"
+   }
+  },
+  "chain1_t1b_ir": {
+   "class": "ir",
+   "target": "EXITED_YE",
+   "L1_status": "partial \u2014 ir.near_swap_outstanding not banked in any delivered store",
+   "L1_companions": [
+    "t08.n1_ir_notional"
+   ],
+   "L0_universe": 134795,
+   "L2_universe": 1129,
+   "L0xL2_universe": 1011,
+   "anchor_only": {
+    "hits": 1261,
+    "ACTIVE_YE": 859,
+    "EXITED_YE": 66,
+    "INACTIVE": 336,
+    "P": 0.052,
+    "R": 0.528,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 9,
+    "ACTIVE_YE": 5,
+    "EXITED_YE": 1,
+    "INACTIVE": 3,
+    "P": 0.111,
+    "R": 0.008,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 58052,
+   "L0xL1xL2_universe": 501,
+   "anchor_x_L1_x_branch": {
+    "hits": 5,
+    "ACTIVE_YE": 4,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1": {
+    "hits": 526,
+    "ACTIVE_YE": 453,
+    "EXITED_YE": 30,
+    "INACTIVE": 43,
+    "P": 0.057,
+    "R": 0.24,
+    "target": "EXITED_YE"
+   }
+  },
+  "chain1_t1b_fx": {
+   "class": "fx",
+   "target": "EXITED_YE",
+   "L1_status": "partial \u2014 bch.l1_fx_outstanding in shard B",
+   "L1_companions": [
+    "t08.n1_fx_notional"
+   ],
+   "L0_universe": 4712,
+   "L2_universe": 611,
+   "L0xL2_universe": 33,
+   "anchor_only": {
+    "hits": 111,
+    "ACTIVE_YE": 100,
+    "EXITED_YE": 2,
+    "INACTIVE": 9,
+    "P": 0.018,
+    "R": 0.02,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 1,
+    "ACTIVE_YE": 1,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 2192,
+   "L0xL1xL2_universe": 25,
+   "anchor_x_L1_x_branch": {
+    "hits": 1,
+    "ACTIVE_YE": 1,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1": {
+    "hits": 64,
+    "ACTIVE_YE": 63,
+    "EXITED_YE": 0,
+    "INACTIVE": 1,
+    "P": 0.0,
+    "R": 0.0,
+    "target": "EXITED_YE"
+   }
+  },
+  "chain1_t1c_ir": {
+   "class": "ir",
+   "target": "EXITED_YE",
+   "L1_status": "partial \u2014 ir.near_swap_outstanding not banked in any delivered store",
+   "L1_companions": [
+    "t08.n1_ir_notional"
+   ],
+   "L0_universe": 134795,
+   "L2_universe": 16390,
+   "L0xL2_universe": 5914,
+   "anchor_only": {
+    "hits": 1261,
+    "ACTIVE_YE": 859,
+    "EXITED_YE": 66,
+    "INACTIVE": 336,
+    "P": 0.052,
+    "R": 0.528,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_branch": {
+    "hits": 66,
+    "ACTIVE_YE": 44,
+    "EXITED_YE": 4,
+    "INACTIVE": 18,
+    "P": 0.061,
+    "R": 0.032,
+    "target": "EXITED_YE"
+   },
+   "L0xL1_universe": 58052,
+   "L0xL1xL2_universe": 2745,
+   "anchor_x_L1_x_branch": {
+    "hits": 31,
+    "ACTIVE_YE": 27,
+    "EXITED_YE": 2,
+    "INACTIVE": 2,
+    "P": 0.065,
+    "R": 0.016,
+    "target": "EXITED_YE"
+   },
+   "anchor_x_L1": {
+    "hits": 526,
+    "ACTIVE_YE": 453,
+    "EXITED_YE": 30,
+    "INACTIVE": 43,
+    "P": 0.057,
+    "R": 0.24,
+    "target": "EXITED_YE"
+   }
+  }
+ },
+ "verdicts": {
+  "chain1_t1a_all_classes": "REJECT the hit-set realization as an EXITED_YE detector (branch P .013-.085; ACTIVE bleed dominates; spine intersections do not cure). Lane 11 evidence-basis prices stand on their own basis, not restated.",
+  "chain1_t1b_ir_fx": "REJECT at hit-set level (on-frame n=13/7, EXITED yield 1/0 \u2014 no measurable state price).",
+  "chain1_t1b_cp_cr": "HOLD-BY-GAP (counts-only within shard A).",
+  "chain1_t1c_ir": "REJECT for the banked realization (terminated_repaid P .039 leaf / .061 chain); branch incomplete \u2014 cancelled_repayment counts-only.",
+  "chain2_n1a_ir": "REJECT as an INACTIVE detector (P .222; 126 of 162 on-frame hits are usage states).",
+  "chain2_n1a_cr": "REJECT as an INACTIVE detector (P .488 at R .005; half the hits ACTIVE).",
+  "chain2_n1a_eq": "REJECT as an INACTIVE detector (P .200, n=10, 8 usage hits).",
+  "chain2_n1a_fx": "HOLD-BY-GAP (branch partial: does_not_use counts-only; banked realization n=3 on frame).",
+  "chain2_n1a_cp": "HOLD-BY-GAP (both realizations counts-only within shard A).",
+  "chain2_n1b_n1c_all": "HOLD-BY-GAP (shard B).",
+  "chain3_p1a_all": "HOLD-BY-GAP (shard B); potential-only by checklist item 1 in any case \u2014 converts only via J-X2 at a whole read.",
+  "gen_branches": "HOLD-BY-GAP (shard B)."
+ },
+ "v27_guard_intersection": "EMPTY \u2014 candidate set ids (68 leaves in pricing/v27-candidate-firing.json + supplement guards ir_gl_zero_swap_or_v27, cr_gl_cds_term_v27) are all *_v27; shard A leaf ids are all bch.*; verified mechanically, no shared id, nothing priced under work item 3.",
+ "gaps": {
+  "shard_B_leaves_no_hit_sets": [
+   "bch.l1_cr_outstanding",
+   "bch.l1_eq_notional",
+   "bch.l1_fx_outstanding",
+   "bch.l1_gen_notional",
+   "bch.n1a_gen_did_not_enter",
+   "bch.n1a_gen_does_not_use",
+   "bch.n1a_gen_no_derivative_financial_instruments",
+   "bch.n1b_cp_none_outstanding",
+   "bch.n1b_cp_not_outstanding",
+   "bch.n1b_cr_none_outstanding",
+   "bch.n1b_cr_not_outstanding",
+   "bch.n1b_eq_none_outstanding",
+   "bch.n1b_eq_not_outstanding",
+   "bch.n1b_fx_none_outstanding",
+   "bch.n1b_fx_not_outstanding",
+   "bch.n1b_ir_none_outstanding",
+   "bch.n1b_ir_not_outstanding",
+   "bch.n1c_npns_exception",
+   "bch.n1c_npns_phrase",
+   "bch.p1a_cp_may_enter_into",
+   "bch.p1a_cp_may_use",
+   "bch.p1a_cr_may_enter_into",
+   "bch.p1a_cr_may_use",
+   "bch.p1a_eq_may_enter_into",
+   "bch.p1a_eq_may_use",
+   "bch.p1a_fx_may_enter_into",
+   "bch.p1a_fx_may_use",
+   "bch.p1a_gen_may_enter_into",
+   "bch.p1a_gen_may_use",
+   "bch.p1a_ir_may_enter_into",
+   "bch.p1a_ir_may_use"
+  ],
+  "shard_A_leaves_counts_only": {
+   "bch.n1a_cp_did_not_enter": 216,
+   "bch.n1a_cp_does_not_use": 911,
+   "bch.n1a_fx_does_not_use": 453,
+   "bch.n1a_ir_did_not_enter": 2352,
+   "bch.t1b_cp_completed": 12693,
+   "bch.t1b_cr_completed": 1161,
+   "bch.t1c_ir_cancelled_repayment": 1074
+  },
+  "L1_companions_not_banked": [
+   "ir.near_swap_outstanding (no counts in any delivered efts-counts store)",
+   "cr.ndx_cds_pl_near_notional (no counts in any delivered efts-counts store)"
+  ]
+ }
+}
