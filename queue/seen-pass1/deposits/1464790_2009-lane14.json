@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-10-071733",
+ "cik": 1464790,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the document set (swap / notional / collar stems zero hits over the whole read and sweep). Item 7A states the primary market-risk exposure is interest rates and that the Company 'has not used derivative financial instruments for speculation or trading purposes'; the exposure is borne on the firm's own floating-rate borrowings under its credit facilities (30-day LIBOR plus 2.25% to 3.25%, Note 10) \u2014 pricing terms of its own debt, not positions. No in-year rate-derivative use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A. Quantitative and Qualitative Disclosures About Market Risk; Note 10\u2014Credit Facilities",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, forward, or cross-currency swap anywhere in the document set (currency / cross-currency stems zero hits over the whole read and sweep); R-B1 not engaged. The only foreign element is operating presence \u2014 a London appraisal office opened April 2009 and services provided in the United States and Canada \u2014 exposure without an instrument (R-B8).",
+   "location": "Whole filing \u2014 Item 1. Business; Item 7A (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, no futures stance as a party (R-B11), and no NPNS election stated (R-B9 not engaged) anywhere in the document set. The firm's goods activity is physical: it sells clients' merchandise as agent and holds purchased inventory as goods held for sale or auction (Note 6, $15,014 at the anchor) \u2014 inventory holdings, not commodity derivative positions.",
+   "location": "Whole filing \u2014 Note 3(m) and Note 6\u2014Goods Held for Sale or Auction (looked-and-absent)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere in the document set (R-B15 not engaged; credit-default stems zero hits). Considered and excluded on this row: Note 13(b) guarantees of a minimum level of proceeds on liquidation contracts in progress \u2014 $0 outstanding at December 31, 2009 ($7,555 at December 31, 2008) \u2014 the firm's own service-contract performance guarantees, whose payout is not contingent on any reference credit event; GAG, LLC's $1,200 guaranty of consolidated subsidiary GAGEE's note payable (Note 12), satisfied October 9, 2009 \u2014 intra-group support of consolidated debt, eliminated on consolidation; letters of credit outstanding $0 at the anchor (Note 13(a)).",
+   "location": "Note 13\u2014Commitments and Contingencies; Note 12\u2014Note Payable",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, no held warrant (R-D6), and no entered own-share forward (R-B10) anywhere in the document set; the Dec 31, 2009 balance sheet carries no derivative or warrant liability line. The issuer complex is carried on the eq.issuer payload: the 46,025,000 AAMAC warrants exchanged 1:1 for Company warrants at the July 31, 2009 Acquisition were carried as a fixed warrant redemption liability of $23,013 (the Warrant Amendment's $0.50-per-warrant redemption amount) recorded through additional paid-in capital in the equity statement \u2014 not remeasured at fair value through earnings and not presented as a derivative liability (the Note 3(q) recurring fair-value table carries only mandatorily redeemable noncontrolling interests) \u2014 and all were redeemed for cash on October 29, 2009, none outstanding at the anchor; under R-B2 and the FEATURES.md eq.issuer boundary, issued warrants the filing does not liability-classify as derivatives are issuer instruments and never set the eq state. Also issuer-side: 6,000,000 shares of Contingent Stock Consideration on Adjusted EBITDA targets (the FY2009 target was not achieved) and the 1,440,000 non-vested shares granted to the Phantom Equityholders (Note 17(b)). Considered and excluded as a non-class item: Note 16(b) mandatorily redeemable noncontrolling interests \u2014 subsidiary members' ownership interests liability-classified under the mandatory-redemption guidance and carried at fair value \u2014 subsidiary equity interests, not freestanding own-share instruments of the registrant under R-B2 v3.",
+   "location": "Note 2\u2014Completed Merger; Consolidated Statements of Stockholder's Equity (Deficit); Note 16(b)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "46,025,000 warrants issued by AAMAC (the predecessor shell) and exchanged 1:1 for warrants of the Company at the July 31, 2009 Acquisition; under Amendment No. 1 to the Warrant Agreement all outstanding warrants were redeemable at $0.50 per warrant \u2014 carried as a fixed warrant redemption liability of $23,013 recorded through additional paid-in capital, not as a derivative liability at fair value through earnings \u2014 and all were redeemed for cash on October 29, 2009; none outstanding at December 31, 2009 (sub-state: redeemed before year end). Also issuer-side: 6,000,000 shares of Contingent Stock Consideration issuable to the Contribution Consideration Recipients on Adjusted EBITDA targets (FY2009 target not achieved) and 1,440,000 non-vested shares granted to the Phantom Equityholders under the Purchase Agreement."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001193125-10-071733, sha256 c457268a); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE \u2014 the body carries Part II entire (Item 5 Market for Registrant's Common Equity, Item 6 Selected Financial Data, Item 7 MD&A, Item 7A Market Risk, Item 8 referring to the consolidated financial statements filed in-body at F-1\u2013F-36 with Notes 1\u201321); only the 'PART II' banner line itself does not render in the body text \u2014 the filing unit is whole and no carrier is missing; cover/designation check first: Form 10-K cover designates Great American Group, Inc., 'For the fiscal year ended December 31, 2009' \u2014 designation matches the key year; anchor December 31, 2009; read whole from the staged packet (Part III Items 10\u201314 incorporated by reference to the proxy statement / Form 10-K/A and the signature block excluded per protocol; the exhibit index is a list and was not read; no EX-13 delegation \u2014 the statements stand in-body)",
+ "supersede": true
+}
