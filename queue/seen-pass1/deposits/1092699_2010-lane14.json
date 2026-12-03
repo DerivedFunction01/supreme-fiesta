@@ -1,0 +1,44 @@
+{
+ "accession": "0000950123-11-021730",
+ "cik": 1092699,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence on a whole read plus stem sweep (swap / notional / collar / floor stems zero hits): no interest rate contract of any form entered or held. Item 7A states all outstanding debt as of December 31, 2009 and 2010 had a fixed rate and the company has no material interest rate fluctuation risk; MD&A states 'we are not a party to any derivative contracts or synthetic leases.' The BlueCrest credit facility was terminated effective March 31, 2010 with all related indebtedness repaid during the quarter ended June 30, 2010 (Note D), and at the anchor the only debt is $122K of capital lease obligations at a fixed 10.75% (Note E); the equipment loans' Treasury-yield pricing terms were advance-date rate terms of the loans themselves, all repaid before year-end, not derivative positions. No in-year rate-contract use is attested, so INACTIVE not EXITED_YE (R-B5). No CCIRS, so R-B1 is not engaged.",
+   "location": "Item 7A \u2014 Interest Rate Sensitivity Risk; Item 7 MD&A \u2014 Off-Balance Sheet Arrangements; Note D \u2014 Debt; Note E \u2014 Capital Leases",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence on a whole read plus stem sweep: no foreign currency contract, forward, option or cross-currency swap of any form. Item 7A states results of operations and cash flows are not materially affected by fluctuations in foreign currency exchange rates; customers outside North America accounted for 2% of revenues (Item 1A's international-operations risk factor is exposure narrative only, R-B8), and the Hong Kong subsidiary is consolidated with no FX instrument stated (Note A). The express not-a-party-to-any-derivative-contracts statement (MD&A) covers the class. No CCIRS, so R-B1 is not engaged.",
+   "location": "Item 7A \u2014 Foreign Currency Exchange Risk; Item 7 MD&A \u2014 Off-Balance Sheet Arrangements; Note A \u2014 Basis of Presentation",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence on a whole read plus stem sweep: an on-demand software (SaaS) supply chain business with no physical-delivery operations; no commodity contract of any form, no futures stance as a party (R-B11 not engaged), and no NPNS election (R-B9 not engaged). The futures / option sweep mass is ordinary-language usage and employee stock-compensation text only.",
+   "location": "Item 1 \u2014 Business (whole read); stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence on a whole read plus stem sweep: no credit derivative, credit default swap, or credit-contingent payout instrument anywhere (R-B15 not engaged). The credit surface is concentration of credit risk in temporary cash investments and trade accounts receivable (Note A policy) and Note K's service level agreement guarantees, which obligate the company's own service performance measured monthly \u2014 own-performance undertakings, not credit-contingent payouts.",
+   "location": "Note A \u2014 Concentration of Credit Risk; Note K \u2014 Guarantees",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, no held warrant on another firm's stock (R-D6), and no entered own-share forward (R-B10) anywhere in the document set. No liability-classified freestanding own-share instrument stands at the anchor: the December 31, 2010 balance sheet carries the convertible preferred stock warrant liability at $\u2014 (against $569K at December 31, 2009) and Note C's Level 3 reconciliation of the preferred stock warrants ends at a $0 balance at December 31, 2010, the approximately $596,000 liability having been transferred to additional paid-in capital on the warrants' conversion at the April 2010 IPO. The surviving common stock warrants are equity-classified from conversion (MD&A: no further income or expense related to these warrants after conversion), so under R-B2 v2/v3 they stand on the eq.issuer payload and do not set the eq state; the mid-year conversion is a reclassification of a continuing issuer instrument, not a closure, so no EXITED_YE leg arises.",
+   "location": "Note C \u2014 Fair Value of Financial Instruments; Note F \u2014 Initial Public Offering / Preferred Stock Warrants; Consolidated Balance Sheets at December 31, 2010",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrants to purchase 68,201 shares of Series B redeemable convertible preferred stock (exercise price $3.67 per share, expiration dates May 2011 to February 2016), issued in February 2006 in connection with the loan and security agreement (fair value $160,000 recorded as a debt discount, Note D): liability-classified and remeasured at fair value through earnings while preferred warrants ($569,000 warrant liability at December 31, 2009; $27,000, $381,000 and $45,000 of expense in 2010, 2009 and 2008) \u2014 converted at the April 2010 initial public offering close into warrants to purchase 68,201 shares of common stock and the related liability of approximately $596,000 transferred to additional paid-in capital (Notes C and F); from conversion the warrants are equity-classified with no further fair-value remeasurement, and they stand outstanding at December 31, 2010 in issuer form (sub-state: outstanding at year end, equity-classified). The conversion features of the Series A, B and C redeemable convertible preferred stock (all converted into 8,093,826 shares of common stock at the IPO; none outstanding at the anchor) are embedded features in own-issued instruments under the R-B2 / R-B7 carve-out. Employee and director stock options (1,549,344 outstanding at December 31, 2010, Note G) are equity-compensation apparatus and are excluded from this payload per the FEATURES.md eq.issuer boundary."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission, next claimed twelve in claim order; lane 02 capture derivative-capture-bulk-b4-20261203T141013Z), primary verified against the packet face (accession 0000950123-11-021730, sha256 17d48369); guard-clean; cover/designation check first: Form 10-K cover of SPS Commerce, Inc. designates 'For the Fiscal Year Ended: December 31, 2010' (Commission file number 001-34702) \u2014 designation matches the key year; read from the staged packet",
+ "supersede": true
+}
