@@ -1,0 +1,44 @@
+{
+ "accession": "0001165527-09-000986",
+ "cik": 1452804,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap, notional, collar and interest-rate stems return zero hits over the entire body. The balance sheet at the September 30, 2009 anchor carries no debt at all (sole liability: accounts payable and accrued liabilities of $3,354), and Note 3 (Significant Accounting Policies \u2014 Financial Instruments) states management's opinion that the Company 'is not exposed to significant interest, currency or credit risks arising from its other financial instruments'. Item 7A is 'Not applicable'. No rate contract use in-year, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 8, Balance Sheet and Note 3 (Financial Instruments); Part II, Item 7A \u2014 whole read",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract anywhere in the whole read: the sole currency-stem hit in the entire body is the Note 3 non-exposure sentence ('not exposed to significant interest, currency or credit risks'), and the cross-currency stems return zero hits. The firm is a domestic development-stage company whose financial statements are stated in United States dollars with no foreign operations; no FX forward, option or cross-currency swap is named, so no CCIRS double-grounding arises (R-B1 not engaged). Looked, no evidence \u2014 INACTIVE on the whole read.",
+   "location": "Item 8, Note 3 (Financial Instruments); Item 1 (Business) \u2014 whole read",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: the commodity, collar, floor and NPNS stems return zero hits over the entire body, and every 'future' hit is forward-looking-statement boilerplate. The registrant is a development-stage online video-store software company with no physical-delivery business and no stance as a party to any commodity instrument (R-B11 not engaged). Looked, no evidence \u2014 INACTIVE on the whole read.",
+   "location": "Whole read \u2014 sweep stems (commodit-, NPNS, collar, floor) zero over the entire body",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged): the credit-default stem returns zero hits, and the only credit-risk content is Note 3's statement that the Company is not exposed to significant credit risks arising from its financial instruments and the FDIC cash-concentration note. The firm has issued no guarantee and bought or sold no credit protection; its sole liability is $3,354 of accounts payable. Looked, no evidence \u2014 INACTIVE on the whole read.",
+   "location": "Item 8, Note 3 (Financial Instruments; Concentration of Risk) \u2014 whole read",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read. Item 5 states expressly: 'There are no outstanding options or warrants or securities that are convertible into shares of common stock', and that as of September 30, 2009 the Company 'had not adopted an equity compensation plan and had not granted any stock options'; Item 12 repeats that there are no outstanding options, warrants or other securities exercisable for or convertible into common stock, and the equity compensation plan table is empty throughout. No issuer repurchases in the fourth quarter (Item 5) \u2014 no entered own-share forward (R-B10 not engaged). The eq.issuer payload is found-absent: no warrants, conversion features or other issuer instruments exist to record.",
+   "location": "Part II, Item 5 (Market for Registrant's Common Equity); Part III, Item 12 \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no issuer instruments \u2014 Item 5 states there are no outstanding options or warrants or securities convertible into common stock, no equity compensation plan had been adopted and no stock options granted as of September 30, 2009; Item 12 confirms no outstanding options, warrants or other securities exercisable for or convertible into shares of common stock."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "bulk supply shard B (actuator commission; lane 02 capture derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (accession 0001165527-09-000986, sha256 f4e93624); cover/designation check first: Form 10-K cover designates Surf A Movie Solutions Inc., 'For the fiscal year ended September 30, 2009' (Commission file number 333-156480) \u2014 designation matches the key year; anchor September 30, 2009; the financial statements stand inside the primary at Item 8 (Notes 1-3), no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
