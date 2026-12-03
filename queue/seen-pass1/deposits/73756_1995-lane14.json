@@ -1,0 +1,47 @@
+{
+ "accession": "0000073756-95-000007",
+ "cik": 73756,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 3 (Debt) states: 'Effective October 1, 1991, the Company entered into an interest rate swap agreement to reduce the impact of changes in interest rates under a previous term loan facility. The notional amount declines by $1,500,000 on the first business day of each calendar quarter and was $10,500,000 at March 31, 1995. The fixed rate in the swap is 7.9% and the floating rate is the three-month LIBOR. The differential to be paid or received is recognized as interest expense or income on a current basis.' A stated notional outstanding at the fiscal year-end anchor grounds ACTIVE_YE under R-D1; no termination, settlement or expiry is stated. Pre-FAS 133 era filing: no designation apparatus exists in the filing and no dedesignation event is attested in its own terms, so the flag stays false (R-B6).",
+   "location": "Notes to Consolidated Financial Statements, Note 3 (Debt), interest rate swap paragraph",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "Single-currency (USD) interest rate swap entered October 1, 1991 under a previous term loan facility; pay fixed 7.9%, receive three-month LIBOR; notional amortizes $1,500,000 per calendar quarter and stood at $10,500,000 at March 31, 1995; swap differential recognized in interest expense/income currently. No other rate contract in the filing."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract is stated anywhere in the read or the stem sweep. The only candidate is the exhibit-index title of previously filed Exhibit 4.02, 'Interest Rate and Currency Exchange Agreement dated July 29, 1991' (filed with the September 1991 10-Q, incorporated by reference, not part of this packet's document set): a title alone states no position, and the filing's own Note 3 characterizes the outstanding 1991-vintage contract as an interest rate swap over a USD term loan facility (fixed 7.9% against three-month LIBOR) with no currency leg, principal exchange, or foreign-currency notional stated \u2014 so no swap is named or described as a cross-currency interest rate swap and R-B1 double-grounding is not engaged. MD&A states the Company minimizes currency risk 'primarily through matching, to the extent possible, revenues and expenses in the various currencies in which it operates' \u2014 natural matching, no FX instrument; the cumulative translation adjustment ($(7,267)K at the anchor) is translation AOCI, never derivative evidence (R-D2).",
+   "location": "Item 7 (MD&A), Liquidity and Capital Resources; Notes, Note 1 (Foreign Currency Translation); Item 14 exhibit index, Ex. 4.02 title",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read and stem sweep: no commodity contract, no futures position or stance as a party (futures stem zero hits; R-B11), and no normal-purchase/normal-sale election (R-B9 not engaged). The only commodity-instrument strings in the document set sit inside the April 12, 1995 bank credit agreement's 'Derivatives Obligations' definition (EX-4.04, Section 1.01) \u2014 definitional boilerplate in a post-anchor loan agreement, which is false-friend definition text under R-D3 and generic-term mass under R-B12, stating no position. The registrant is an oil and gas field services company; its commodity exposure is its customers' business, not a contract of its own.",
+   "location": "Whole read: 10-K Items 1-9 and 14, Notes 1-7, EX-4.04/10.08/10.16/10.17 entire",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout anywhere in the read or sweep (credit-default stem zero hits; R-B15 not engaged). Considered and excluded on this row: letters of credit of $7,600,000 outstanding at March 31, 1995 (Note 5), issued 'as guarantees in force for various performance and bid bonds' \u2014 guarantee-form support of the Company's own contract performance, not written credit protection on a third party's credit; Note 5's Financial Instruments and Risk Concentration passage is exposure disclosure over cash, borrowings and receivables (risk borne, not a position), and the credit agreement's 'Derivatives Obligations'/'Material Financial Obligations' definitions and cross-default clauses are loan-document boilerplate stating no credit position.",
+   "location": "Notes to Consolidated Financial Statements, Note 5 (Commitments and Contingencies \u2014 Letters of Credit; Financial Instruments and Risk Concentration)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the read or sweep, and no freestanding liability-classified own-share instrument (no derivative or warrant liability on either balance sheet). The own-share complex is issuer-side throughout and is carried on the eq.issuer payload: the Shareholder Rights Agreement dated November 20, 1992 (Ex. 4.03, previously filed) \u2014 an issued poison-pill rights plan under R-B2; and issuer warrants exercised in fiscal 1993 (Consolidated Statements of Shareholders' Equity: 'Stock options and warrants exercised', 238K shares, $1,404K), pre-year and closed before the key year. The fiscal 1995 purchase of 1,000,000 treasury shares was executed under the June 1994 board-approved repurchase plan (up to 2,000,000 shares / $20,000,000) \u2014 executed programme purchases, not an entered own-share forward under R-B10's programme limb. Employee/director stock option plans (1,422,080 options outstanding at March 31, 1995) and the restricted stock grants are compensation apparatus, not issuer financing instruments (FEATURES.md eq.issuer boundary), and are recorded here on the row's face only.",
+   "location": "Consolidated Statements of Shareholders' Equity (FY1993 warrants line); Item 14 exhibit index, Ex. 4.03; Notes, Note 4 (Incentive and Stock Option Plans); Item 7 (MD&A) treasury purchase passage",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Shareholder Rights Agreement dated November 20, 1992 (poison-pill rights plan, previously filed as Ex. 4.03 to the November 1992 8-K) \u2014 issued rights outstanding in form at the anchor, issuer-side under R-B2; issuer warrants exercised in fiscal 1993 (238K shares issued on exercise of stock options and warrants, $1,404K, per the FY1993 equity statement) \u2014 expired/converted before the key year on the payload's own sub-state. No warrants or conversion features outstanding as financing instruments at March 31, 1995."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 1995,
+ "reader": "lane14",
+ "source": "expansion tranche t17 (lane 13 successor 2 commission; lane 02 capture derivative-capture-expansion-t17-20261203T134259Z), primary verified against the packet face (accession 0000073756-95-000007, sha256 c42a5a21); cover/designation check first: the Form 10-K405 cover designates Oceaneering International, Inc. 'For the fiscal year ended March 31, 1995' and the submission header carries conformed period of report 19950331 with fiscal year end 0331 \u2014 designation matches the key year; the financial statements stand inside the primary itself at Part IV, Item 14 (no EX-13 delegation; Item 8 incorporates them from Item 14 of the same document), so no exhibit carrier is missing; read whole from the staged packet under the pre-2001 form: the 10-K body entire (Part III Items 10-13 are proxy-incorporation stubs, the signature block excluded) plus the exhibits bound in the same primary (EX-4.04 bank credit agreement, EX-10.08 executive retirement plan, EX-10.16 uncommitted credit line agreement, EX-10.17 bonus award plan, EX-21/23/24/27); over-broad stem sweep run after the read with every hit context eyeballed (hedg-/futures/bifurcat-/embedded/NPNS stems zero hits)",
+ "supersede": true
+}
