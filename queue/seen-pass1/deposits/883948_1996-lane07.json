@@ -1,0 +1,79 @@
+[
+ {
+  "accession": "0000916641-97-000325",
+  "cik": "883948",
+  "coverage": "whole",
+  "fiscal_year": "1996",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/883948_1996 (PACKET.md + primary.bin = 10-K 0000916641-97-000325.txt, guard-clean); EX-13 (1996 Annual Report to Shareholders, sequence 3) rides inside the submission and was read in place, carrying Items 6-8; EX-10, EX-22, EX-27 also read. Accession first segment 916641 is the filing agent's CIK - SEC header COMPANY DATA confirms registrant UNION BANKSHARES CORP, CIK 0000883948, so deposited under the key CIK. Cover and header designate the fiscal year ended December 31, 1996 (FYE 1231), matching the key - no +/-1 re-key.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus stem sweep: 'swap', 'notional', 'collar', 'floor', 'derivative', 'futures' all 0 hits; the sole 'hedg-' hit is MD&A gap prose ('Matching the amounts of assets and liabilities maturing in the same time interval helps to hedge interest rate risk'), i.e. balance-sheet repricing management with no contract. Note 9 itemizes the Company's entire off-balance-sheet instrument population as commitments to extend credit (~$36,592,000) and standby letters of credit (~$6,772,000), and Note 12's fair-value table lists no derivative instrument. NAMED CALL 1 (Note 9 preamble): the note says the instruments are held 'to meet the financing needs of its customers and to reduce its own exposure to fluctuations in interest rates' and that they 'include' the two itemized classes - counter-reading: non-exhaustive 'include' language plus a rate-risk purpose implies unlisted rate contracts (swaps). Not taken: the itemization that follows confines the population to commitments and standby LCs, the note itself attributes the interest-rate-risk element to those instruments, and no rate contract, notional or rate position is disclosed anywhere in the filing; the itemization governs. NAMED CALL 2 (mortgage pipeline): MD&A states the Company 'sells a portion of conforming first mortgage residential real estate loans to the secondary market as they are originated' (gains on sales of loans only $47,000 in 1996; Union Mortgage Company, LLC began operations January 1, 1997, post-anchor) - counter-reading: a mortgage-pipeline commitments-to-sell book classes ir. Not taken: no commitments-to-sell book at stated fixed rates is itemized anywhere; sales are of loans as originated, so the mortgage-pipeline form is not met. NAMED CALL 3 (Note 6): the $10,000,000 FHLB advance due June 1, 2001 carries 'a one year call provision at June 1, 1997' - counter-reading: an embedded option. Not taken: the call is the lender's provision inside the registrant's own borrowing, a term of its own debt, not a registrant-held freestanding option. Borrowings otherwise are plain: fed funds purchased, repos, FHLB advances at fixed 6.17%/5.60%; no borrower rate-basis election menu is disclosed.",
+    "location": "Note 9 'Financial Instruments with Off-Balance Sheet Risk' (pp. 29-30); Note 12 'Disclosure about Fair Value of Financial Instruments' (pp. 31-32); Note 6 'Other Borrowings' (p. 27); MD&A 'Interest Sensitivity' (p. 8) and 'Loan Portfolio' (p. 11) of EX-13",
+    "features": {
+     "read.coverage": "whole",
+     "sweep.swap": "0 hits",
+     "sweep.notional": "0 hits",
+     "sweep.collar": "0 hits",
+     "sweep.floor": "0 hits",
+     "sweep.derivative": "0 hits",
+     "note9.population": "commitments to extend credit and standby letters of credit only",
+     "named_call.note9_preamble": "rate-risk purpose sentence priced programme prose; itemization governs",
+     "named_call.mortgage_pipeline": "no itemized commitments-to-sell book; form not met",
+     "named_call.fhlb_call": "lender call provision inside own borrowing, not a held option"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus sweep: 'cross-currency' 0 hits and 'currency' appears only in 'Office of the Comptroller of the Currency' (twice). The Company is a wholly domestic Virginia community-bank holding company; MD&A states it 'maintains a policy not to originate or purchase loans to foreign entities'. No currency contract, currency exposure passage, or FX hedging language exists anywhere, and no currency swap arises, so no CCIRS question and no ccirs flags.",
+    "location": "Whole filing; MD&A 'Loan Portfolio' (EX-13 p. 11); Item 1 'Business' (10-K pp. 1-2)",
+    "features": {
+     "read.coverage": "whole",
+     "sweep.cross_currency": "0 hits",
+     "sweep.currency": "2 hits, both 'Comptroller of the Currency'",
+     "fx.ccirs": "not applicable - no currency swap"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read plus sweep: 'futures', 'NPNS' and 'normal purchase' all 0 hits; no commodity contract, forward book or futures position is disclosed anywhere. Loans to finance agriculture production and other loans to farmers ($3,080,000 at December 31, 1996) are lending exposures of the subsidiary banks, not commodity positions, and there is no derivative forward book on which an NPNS election could attach or whose absence could be decisive.",
+    "location": "Whole filing; MD&A 'Loan Portfolio' table (EX-13 p. 10); Note 3 'Loans' (p. 26)",
+    "features": {
+     "read.coverage": "whole",
+     "sweep.futures": "0 hits",
+     "sweep.npns": "0 hits",
+     "sweep.normal_purchase": "0 hits"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout contract appears anywhere ('credit default' 0 hits). NAMED CALL (standby letters of credit): Note 9 discloses standby letters of credit written of approximately $6,772,000 at December 31, 1996 ($3,206,000 at 1995), 'conditional commitments issued by the Company to guarantee the performance of a customer to a third party' - counter-reading: a payout triggered by customer nonperformance classes cr by underlying risk. Not taken: these are ordinary-course bank standby LCs issued under the same credit policies as on-balance-sheet lending - stand-ready support, not a fee-earned, loss-reserved guarantee programme running to third-party holders, so the financial-guarantee form is not met; Note 12 states the carrying amount and fair value of the standby LCs were immaterial. The Item 1 'cross-guarantee' discussion is the statutory FDIC cross-guarantee regime among commonly controlled insured depository institutions (here, the registrant's own consolidated subsidiary banks), a regulatory regime rather than an entered guarantee contract. Commitments to extend credit are ordinary lending commitments evaluated under the same credit policies, not protection written.",
+    "location": "Note 9 (pp. 29-30); Note 12 (pp. 31-32); Item 1 'Supervision and Regulation' (10-K pp. 3-4)",
+    "features": {
+     "read.coverage": "whole",
+     "sweep.credit_default": "0 hits",
+     "standby_lc.written": "$6,772,000 at December 31, 1996",
+     "named_call.standby_lc": "stand-ready ordinary-course bank LCs; financial-guarantee form not met",
+     "named_call.cross_guarantee": "statutory FDIC regime among own consolidated banks, not an entered contract"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Held side empty on a whole read plus sweep: 'warrant' and 'convertib-' 0 hits; no held warrant, option or convertible over another firm's stock is disclosed anywhere. The securities portfolio (Note 2) is debt securities (U.S. government/agency, municipals, corporate bonds, mortgage-backed securities carried whole as held securities, non-bifurcated) plus Federal Reserve Bank and FHLB membership stock - none is an option or warrant. Issuer side (eq.issuer, non-usage under the anchor-classification test): Note 8 discloses the 1993 incentive stock plan reserving up to 200,000 shares of the Company's own common stock, approximately 45,000 shares granted at prevailing market prices (exercise prices $7.46 to $25.00), no options exercised during 1996 and 13,440 shares exercised in 1995, all equity-carried with no liability or mezzanine caption. The King George pooling (5.5 own shares per King George share, Note 13) is a completed acquisition for control, not a held option. EX-10 is a change-in-control employment agreement containing no equity instrument held by the registrant.",
+    "location": "Note 8 'Employee Benefits' (p. 29); Note 2 (pp. 24-26); Note 13 'Merger' (p. 32)",
+    "features": {
+     "read.coverage": "whole",
+     "sweep.warrant": "0 hits",
+     "sweep.convertib": "0 hits",
+     "eq.issuer": "1993 incentive stock plan over own shares, equity-carried; ~45,000 granted, none exercised in 1996"
+    }
+   }
+  }
+ }
+]
