@@ -112,6 +112,22 @@ class StoreTest(unittest.TestCase):
         rows = cache.fetch_postings("a", "efts", SNAP, {"file_type": ["txt", "xml"]})
         self.assertEqual([r["doc_id"] for r in rows], ["doc-3"])
 
+    def test_harvested_at_is_typed_timestamp(self) -> None:
+        from datetime import datetime
+
+        cache = efts_cache()
+        info = cache.leaf_info("a", "efts", SNAP)
+        self.assertIsNotNone(info)
+        stamp = info["harvested_at"]
+        self.assertIsInstance(stamp, datetime)
+        self.assertEqual(stamp.replace(tzinfo=None), datetime(2026, 1, 1))
+        self.assertEqual(info["hit_count"], 3)
+        self.assertIsNone(cache.leaf_info("nope", "efts", SNAP))
+        # A datetime object is accepted directly, too.
+        cache.register_leaf("b", "expr", "efts", SNAP, datetime(2026, 2, 3, 4, 5, 6), 7)
+        info_b = cache.leaf_info("b", "efts", SNAP)
+        self.assertEqual(info_b["harvested_at"], datetime(2026, 2, 3, 4, 5, 6))
+
     def test_spans_refuse_efts(self) -> None:
         cache = HitCache(":memory:")
         with self.assertRaises(ValueError):

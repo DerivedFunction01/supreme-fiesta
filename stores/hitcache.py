@@ -21,6 +21,7 @@ NOT complements against.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -66,7 +67,7 @@ CREATE TABLE IF NOT EXISTS leaves (
     expression VARCHAR NOT NULL,
     source VARCHAR NOT NULL,
     snapshot_id VARCHAR NOT NULL,
-    harvested_at VARCHAR NOT NULL,
+    harvested_at TIMESTAMP NOT NULL,
     hit_count BIGINT NOT NULL,
     PRIMARY KEY (leaf_id, source, snapshot_id)
 );
@@ -81,6 +82,15 @@ CREATE TABLE IF NOT EXISTS universe (
 def _check_source(source: str) -> None:
     if source not in SOURCES:
         raise ValueError(f"unknown source: {source!r} (expected one of {SOURCES})")
+
+
+def _as_timestamp(value: str | datetime) -> datetime:
+    """Coerce a harvest stamp to a datetime: a datetime passes
+    through; an ISO-8601 string is parsed. Anything else is a
+    ValueError from the parser — a stamp is never stored untyped."""
+    if isinstance(value, datetime):
+        return value
+    return datetime.fromisoformat(value)
 
 
 def _posting_row(row: Mapping[str, Any] | Sequence[Any]) -> tuple[Any, ...]:
@@ -130,11 +140,14 @@ class HitCache:
         expression: str,
         source: str,
         snapshot_id: str,
-        harvested_at: str,
+        harvested_at: str | datetime,
         hit_count: int,
     ) -> None:
-        """Record (or refresh) one harvested leaf set."""
+        """Record (or refresh) one harvested leaf set. The stamp is
+        stored as a typed TIMESTAMP; pass a datetime or an ISO-8601
+        string."""
         _check_source(source)
+        stamp = _as_timestamp(harvested_at)
         self._con.execute(
             """
             INSERT INTO leaves VALUES (?, ?, ?, ?, ?, ?)
@@ -143,7 +156,7 @@ class HitCache:
                 harvested_at = excluded.harvested_at,
                 hit_count = excluded.hit_count
             """,
-            [leaf_id, expression, source, snapshot_id, harvested_at, hit_count],
+            [leaf_id, expression, source, snapshot_id, stamp, hit_count],
         )
 
     def add_postings(self, rows: Iterable[Mapping[str, Any] | Sequence[Any]]) -> None:
@@ -199,6 +212,28 @@ class HitCache:
             [leaf_id, snapshot_id],
         ).fetchall()
         return tuple(str(row[0]) for row in rows)
+
+    def leaf_info(
+        self, leaf_id: str, source: str, snapshot_id: str
+    ) -> dict[str, Any] | None:
+        """The leaf's registration row (expression, harvested_at as
+        a datetime, hit_count), or None if the leaf is not in the
+        cache for that source and snapshot."""
+        row = self._con.execute(
+            "SELECT expression, harvested_at, hit_count FROM leaves "
+            "WHERE leaf_id = ? AND source = ? AND snapshot_id = ?",
+            [leaf_id, source, snapshot_id],
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "leaf_id": leaf_id,
+            "source": source,
+            "snapshot_id": snapshot_id,
+            "expression": str(row[0]),
+            "harvested_at": row[1],
+            "hit_count": int(row[2]),
+        }
 
     def fetch_postings(
         self,

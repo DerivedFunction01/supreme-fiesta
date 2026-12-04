@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Callable, Iterable, Mapping
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -99,7 +100,7 @@ def ingest_efts_shard(
     *,
     leaf_id: str,
     snapshot_id: str,
-    harvested_at: str,
+    harvested_at: str | datetime,
     expression: str | None = None,
 ) -> int:
     """Load one harvested EFTS shard into the cache.
@@ -154,7 +155,7 @@ def ingest_regex_leaf(
     bodies: Iterable[tuple[str, str]],
     *,
     snapshot_id: str,
-    harvested_at: str,
+    harvested_at: str | datetime,
     text_form: str = TEXT_FORM,
 ) -> int:
     """Scan one leaf's regex over held bodies into the cache.
