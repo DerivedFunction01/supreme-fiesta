@@ -1,0 +1,50 @@
+{
+ "accession": "0001445305-12-000922",
+ "cik": 1490281,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap-, hedg-, deriv- and notional stems return zero hits over the entire body. Item 7A states the Company currently has no investments of any type and does not have any long-term borrowings; the only interest-bearing obligations are plain related-party loans (Note 15 CityDeal term facility at 5%, fully repaid March 2011; due to related parties $246K at the anchor) \u2014 plain loans, not rate contracts. The December 31, 2011 balance sheet carries no derivative asset or liability line. No rate position in-year or at the anchor, so INACTIVE (no in-year use, R-B5 not engaged); no CCIRS (R-B1 not engaged); no mortgage pipeline.",
+   "location": "Part II, Item 7A; Item 8 balance sheet and Notes 2 and 15; sweep stems zero",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "Found absent: no cross-currency interest rate swap is named or described anywhere in the filing; no swap of any kind appears (swap stem zero hits over the whole body), and Item 7A states no hedging programme \u2014 R-B1 not engaged."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract anywhere in the whole read: the swap-, hedg-, forward-contract and deriv- stems return zero hits over the entire body. Item 7A frames foreign currency exposure solely as translation/transaction exposure over foreign-currency-denominated monetary assets and liabilities (working capital deficit subject to translation risk $328.1M at December 31, 2011; hypothetical 10% move $32.8M) \u2014 exposure over balances, with no FX instrument stated. Note 2 records foreign currency transaction gains of $1.8M in 2011 (transaction gains, not derivative positions), and accumulated other comprehensive income of $12,928K is foreign currency translation only (R-D2 \u2014 translation AOCI is never derivative evidence). fx.ccirs found-absent (R-B1 not engaged).",
+   "location": "Part II, Item 7A; Item 8, Note 2 and consolidated statements of comprehensive loss; sweep stems zero",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "Found absent: no cross-currency swap is named or described anywhere in the filing; no swap of any kind appears (swap stem zero hits over the whole body), and Item 7A states no hedging programme and no FX contract \u2014 R-B1 not engaged."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance, or NPNS election anywhere in the whole read: the commodit-, futures-contract and NPNS stems return zero hits over the entire body (the 'future' hits are forward-looking-statement and future-plans prose). The business is an online daily-deals platform with no physical commodity surface; Note 8 purchase obligations are non-cancelable sales-force and information-technology service contracts ($28,473K) \u2014 service contracts, not commodity positions; the filer takes no stance as a party to any commodity instrument (R-B11/R-B9 not engaged).",
+   "location": "Whole read \u2014 Part I, Item 1 (Business); Item 8, Note 8; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default and CDS stems zero \u2014 the 'credit' hits are credit/debit card processing, the CARD Act and consumer payment prose). Note 8 indemnifications are ordinary-course lessor and merchant hold-harmless agreements with historically immaterial payments \u2014 not credit positions; the remaining credit surface is the Company's own payables, accrued merchant payable and accruals, obligations borne, not a credit position (R-B13).",
+   "location": "Whole read \u2014 Item 8, Note 8 and balance sheet; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option over market equity, or held warrant anywhere in the whole read (warrant stem zero hits), and no freestanding liability-classified own-share instrument. The equity surface is issuer-side entire (R-B2, eq.issuer payload): the Series B/D/E/F/G convertible preferred all converted on October 31, 2011 at the IPO; plan stock options, RSUs and PSUs; an ESPP adopted December 2011 with no shares issued at the anchor; executed spot repurchases of common and preferred stock in 2010-2011 (no forward repurchase contract, R-B10). The Note 3 / Note 10 put and call rights run over shares of consolidated subsidiaries inside acquisition and share-based-payment arrangements (Qpod call rights up to 100% and noncontrolling holders' put rights; subsidiary awards liability-classified as share-based payment because of those put rights): purchases of additional interests are accounted for as equity transactions (Note 3), the rights are carried nowhere as derivative positions, and Note 12's recurring fair-value population is cash equivalents and acquisition contingent consideration only \u2014 no eq position grounds.",
+   "location": "Item 8, Notes 3, 9, 10 and 12; Part II, Item 5; sweep stems zero",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer surface entire: Series B (199,998 shares), Series D (6,560,174), Series E (4,406,160), Series F (4,202,658) and Series G (30,075,690) convertible preferred issued 2007-2011, all converted October 31, 2011 into Class A common (x12 for B/D/E/F; x4 for G) and Class B common at the November 2011 IPO (40,250,000 Class A shares issued for approximately $744.2M net); 2008/2010/2011 plan options (17,870,713 outstanding at December 31, 2011, WAEP $1.12), RSUs (11,944,844 unvested) and Mobly PSUs; ESPP established December 2011, no shares issued at the anchor; executed spot repurchases ($503.2M common and $55.0M preferred in 2010; $353.8M and $35.0M in 2011) and treasury stock cancelled October 31, 2011. Subsidiary-award put rights held by selling shareholders and Company call rights over consolidated-subsidiary shares (Notes 3 and 10) are acquisition and share-based-payment arrangements over noncontrolling-interest equity, accounted for as equity transactions and compensation, not derivative positions."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "expansion draw bulk supply (bulk shard B (azure), lane 02 capture derivative-capture-bulk-b6-20261203T141013Z), primary verified against the packet face (accession 0001445305-12-000922, 10-K groupon10-k.htm, 2,617,191 B, sha256 67df831727ce101e9d770ddd075ef1848f20d7e5a45b39695f3b46ab87deb7c5); cover/designation check first: Form 10-K cover designates Groupon, Inc., for the fiscal year ended December 31, 2011 \u2014 designation matches the key year; anchor December 31, 2011; the packet carries no guard block (guard-clean on its face) and the staged body proves whole on its own form \u2014 Parts I, II (Items 5, 6, 7 MD&A, 7A, 8 with the audited financial statements and Notes 1-17), III (incorporation-by-reference stubs) and IV with Schedule II and the exhibit index all stand in the primary, no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
