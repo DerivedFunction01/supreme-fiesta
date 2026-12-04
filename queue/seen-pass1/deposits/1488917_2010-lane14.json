@@ -1,0 +1,56 @@
+{
+ "accession": "0000897101-10-001878",
+ "cik": 1488917,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate derivative position in-year or at the anchor on the whole read plus stem sweep: zero deriv-/hedg-/swap-/notional hits in the body. The filer's debt is the U.S. Bank credit facility (Note 5) - a $3,500,000 revolving line of credit at LIBOR plus 2.75% (floating-rate borrowing, not a derivative position), Term Loan A at 5.79% fixed, Term Loan B at 4.28% fixed, a 5.79% mortgage note, and capital lease obligations; interest expense is plain note interest. No interest rate swap, cap, floor, collar or rate lock is named anywhere, no CCIRS is named (R-B1 not engaged), and the filer is a medical-device manufacturer with no mortgage pipeline (no IRLC / loans-held-for-sale surface). No hedge designation exists anywhere in the filing, so no dedesignation event arises and the flag stands false under R-B6.",
+   "location": "Note 5 (Financing Arrangements); MD&A Liquidity and Capital Resources; Consolidated Balance Sheets at June 30, 2010; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "No interest rate swap, cap, floor, collar, rate lock, or cross-currency swap held, entered, or outstanding in FY2010; borrowings are a floating-rate revolver and fixed-rate term/mortgage debt only."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency derivative position in-year or at the anchor on the whole read plus stem sweep: zero currency-contract / cross-currency hits in the body. The filer sells internationally through distributors (approximately 4.5% of FY2010 net revenue; Greece, Spain, Japan, Italy) with payment made directly by the distributor; no FX forward, swap or option is named anywhere and no CCIRS is named, so R-B1 is not engaged. Item 7A is not provided (smaller reporting company) and no market-risk FX disclosure stands anywhere in the body.",
+   "location": "Item 1 Business (International Marketing); Note 1 (Nature of Business); Item 7A not provided; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "No foreign-exchange forward, swap, or option held, entered, or outstanding in FY2010; no cross-currency swap named anywhere in the filing."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position in-year or at the anchor on the whole read plus stem sweep: zero commodity / futures-as-party hits in the body. The filer manufactures and sells HFCWO airway-clearance devices; it states no futures stance as a party (R-B11 not engaged) and no NPNS election (R-B9 not engaged).",
+   "location": "Whole body; Item 1 Business; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "No commodity contract, futures position, or NPNS-elected physical contract in FY2010."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout position in-year or at the anchor on the whole read plus stem sweep: zero credit-default / credit-derivative hits in the body (R-B15 not engaged). The credit surface is exposure borne only - accounts receivable from individuals, institutions and distributors collected through third-party payers (Medicare, Medicaid, private insurers), with an allowance for doubtful accounts of $45,000; no CDS, credit-linked instrument, or credit-contingent payout is named anywhere.",
+   "location": "Note 1 (Accounts receivable policy); Consolidated Balance Sheets; Note 9 (Commitments and Contingencies); stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "No credit default swap, credit-linked instrument, or other credit-contingent payout held, written, or entered in FY2010."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract entered in-year or at the anchor on the whole read plus stem sweep: no equity swap, forward, purchased option, own-share forward, or held warrant is stated anywhere. Every warrant in the filing is an instrument the filer issues - employee share-based-payment warrants, non-employee service warrants, and warrants issued with pre-FY2009 convertible notes - all equity-classified (Black-Scholes expense through additional paid-in capital), with no derivative or warrant liability on the June 30, 2010 balance sheet, so nothing grounds eq under R-B2 v2/v3 and the complex stands under eq.issuer. The convertible notes themselves stand nowhere on the anchor balance sheet (Note 5's debt table carries mortgage, term notes and capital leases only). The underwriter warrants (up to 190,000 shares at $4.80) were granted in connection with the IPO, which closed August 13, 2010 - a post-anchor subsequent event (Note 11), recorded on the eq.issuer payload for completeness.",
+   "location": "Note 7 (Share-Based Payments); Note 6 (Common Stock); Item 5 (Recent Sales of Unregistered Equity Securities); Item 12 equity compensation table; Note 11 (Subsequent Events); stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer warrants outstanding at June 30, 2010, all equity-classified share-based payments with no liability classification: employee warrants 391,800 shares (weighted-average exercise price $3.47, Note 7), non-employee service warrants 20,000 shares at $3.00 expiring through January 3, 2011, and approximately 83,000 warrants issued with pre-FY2009 convertible notes at $3.00 expiring September 2012 / September 2015 (the notes themselves are not outstanding on the anchor balance sheet). Post-anchor: underwriter warrants to purchase up to 190,000 shares at $4.80 granted in connection with the August 2010 IPO (Note 11)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Blind whole read of the staged packet only (queue/seen-pass1/packets/1488917_2010: PACKET.md + primary.bin, 10-K elmd104786_10k.htm, 599,382 B, sha256 9b129027630a776b6decd9eaf52509f951c5fcefe94490a46ae2ef8dcc096faa, verified against PACKET.md); cover/designation check: Form 10-K cover designates Electromed, Inc., fiscal year ended June 30, 2010 - designation matches the key year and accession 0000897101-10-001878 is the FY2010 annual report's own; anchor June 30, 2010. Venue guard: the packet is guard-clean (no BLOCKED verdict issued), so no guard disposition arises; the staged body proves whole on its own form - complete 10-K, Part I Items 1-4, Part II Items 5-9B entire, Item 8 financial statements F-1-F-17 with Notes 1-11 inside the primary, Item 15 exhibit index; Part III Items 10-14 (incorporated by reference to the proxy statement) and the signature block are the known-empty exclusion. Read entire and in order plus the over-broad stem sweep, every hit context eyeballed.",
+ "supersede": true
+}
