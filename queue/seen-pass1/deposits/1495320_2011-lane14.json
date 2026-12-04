@@ -1,0 +1,57 @@
+{
+ "accession": "0001193125-11-086990",
+ "cik": 1495320,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 2 (Derivative Instruments): the Company entered into two interest rate swap agreements in the fiscal year ended January 30, 2010, swapping variable LIBOR-based interest on its line of credit for fixed rates of 0.79%-1.20%, total notional $20 million; of these, $10 million expired on February 2, 2010 and $10 million was terminated on November 8, 2010, both dates inside fiscal 2011, with insignificant losses recognized on expiration and termination in the fiscal year ended January 29, 2011. Item 7A states 'We had no open derivative instruments at January 29, 2011.' In-year use with none held at the anchor is EXITED_YE. The swaps were never designated (hedge accounting not elected, marked to market), so no dedesignation event exists and the flag is unset (R-B6). Item 7A's 'from time to time, we utilize interest rate swaps' is practice language; the state rests on the Note 2 in-year positions, not the programme language (R-B5).",
+   "location": "Part II Item 8, Note 2 'Derivative Instruments'; Part II Item 7A 'Interest Rate Risk'",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.swaps": "two interest rate swaps on the line of credit, $20M aggregate notional, fixed 0.79%-1.20% vs LIBOR, undesignated and marked to market; $10M expired 2010-02-02 and $10M terminated 2010-11-08, both within fiscal 2011; none open at the January 29, 2011 anchor"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A (Foreign Exchange Rate Risk): purchases and sales involving foreign persons are substantially all denominated in U.S. dollars 'and therefore we do not hedge using any derivative instruments' - an express non-use statement for the class; no FX contract, CCIRS, or currency position is stated anywhere in the whole read or the stem sweep (cross-currency stems zero hits).",
+   "location": "Part II Item 7A 'Foreign Exchange Rate Risk'",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "express Item 7A statement that the Company does not hedge using any derivative instruments because foreign purchases and sales are substantially all USD-denominated",
+    "fx.ccirs": "found-absent: no cross-currency swap named anywhere in the filing; R-B1 double-grounding does not arise"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity contract of any form is stated. Cotton and oil appear only as raw-material cost exposure prose in Item 1A risk factors (fluctuating commodity prices; petroleum-based quilted components) - exposure borne, not a position; no futures stance as a party (R-B11), no NPNS election (R-B9), no class-specific instrument named (R-B12).",
+   "location": "Part II Item 8 Notes 1-15 and Item 7A read whole; stem sweep over the full body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "looked and absent over the whole read: commodity stems return only Item 1A cost-exposure prose (cotton, oil), no contract, futures position, or NPNS-elected physical contract"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit derivative and no credit-contingent payout instrument is stated ('credit default' and 'credit deriv' stems zero hits). The credit surface is the Company's own trade receivables and single-institution cash concentration (Note 2, Concentration of Credit Risk) - exposure borne, not a position (R-B13) - and the parent's guarantee of its own subsidiary's borrowings under its own credit agreement, which is not a credit-contingent payout on a reference credit (R-B15 not engaged).",
+   "location": "Part II Item 8, Note 2 'Concentration of Credit Risk'; Note 5 'Debt'",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "looked and absent over the whole read: no CDS, credit-linked, or credit-contingent payout instrument; credit mentions are own-receivable/cash concentration and the parent guaranty of the Company's own credit agreement"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, forward, purchased option, or held warrant is stated, and no freestanding liability-classified own-share instrument exists - the balance sheet carries no warrant or derivative liability. The issuer complex stands on the eq.issuer payload: 1,095,004 restricted-stock awards granted July 2010 under the 2010 Restricted Stock Plan (vested in full at the October 2010 IPO) and 56,675 restricted-stock units granted under the 2010 Equity and Incentive Plan (54,225 nonvested at the anchor); the 2010 Plan's permission to grant options and SARs is unexercised permission language (R-B8) with no options granted; the August 2010 repurchase of 28,881 restricted shares to fund recipients' tax payments is an executed spot repurchase, not an own-share forward (R-B10 not engaged). No warrants or convertible instruments were issued.",
+   "location": "Part II Item 8, Notes 8 and 9; Part II Item 5",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "issuer complex only: restricted-stock awards under the 2010 Restricted Stock Plan (1,095,004 granted July 2010, all vested at the October 2010 IPO) and restricted-stock units under the 2010 Equity and Incentive Plan (56,675 granted, 54,225 nonvested at January 29, 2011); no warrants, convertibles, or liability-classified freestanding own-share instruments issued"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1495320_2011 (10-K d10k.htm, 1216780 B, sha256 401be080...), bulk capture run derivative-capture-bulk-b6-20261203T141013Z; whole read of the primary entire and in order (Part III Items 10-14 and signature block excluded as known-empty) plus over-broad stem sweep; guard BLOCKED partial-part verdict evaluated on the body and found false - the body carries Part II entire (Items 5-9B)",
+ "supersede": true
+}
