@@ -1,0 +1,47 @@
+{
+ "accession": "0000950123-11-024114",
+ "cik": 1486159,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative held or used in FY2010: Item 7A's interest rate risk section states no indebtedness was outstanding under the revolving credit facility at December 31, 2010 and offers only permission language ('We may utilize interest rate derivatives...') with no contract, notional or position anywhere in the filing; Note 8 confirms no borrowings under the Amended Credit Facility at the anchor. Permission language with no in-year position prices INACTIVE under R-B5/R-B8.",
+   "location": "Item 7A (Interest rate risk); Note 8 - Long-Term Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency derivative or FX exposure anywhere in the filing: operations are domestic Williston Basin oil and gas in USD, the currency/foreign-currency stems return zero hits on the sweep, and no FX contract, notional or exposure is named in any note or in Item 7A.",
+   "location": "Whole filing; Item 7A; Notes 1-18",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Commodity derivative book held at the anchor: Note 4 tables the outstanding contracts at December 31, 2010 - two-way collar options (purchased put / sold call) and three-way collar options (sold call, purchased put, sold put) settling monthly on the NYMEX-WTI crude oil index, 2,655,162 bbl in total across the 2011-2013 settlement periods, aggregate fair value liability $(10,486)K; the balance sheet carries derivative instruments liabilities of $6,543K current and $3,943K noncurrent at the anchor, and Note 3 carries the collars as Level 3 recurring fair value measurements of $(10,486)K. FY2010 realized loss on derivative instruments $(120)K and unrealized loss $(7,533)K. The derivatives are expressly not designated as hedges for accounting purposes, so no dedesignation event is possible and the flag stays false. The MD&A's 2011 collar entries (Note 15 subsequent events) are post-anchor and excluded; the $26K crude oil swap liability standing at December 31, 2009 is absent at the 2010 anchor and the anchor book is collars only.",
+   "location": "Note 4 - Derivative Instruments; Note 3 - Fair Value Measurements; Item 7A; Consolidated Balance Sheets",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.collars": "Two-way and three-way WTI crude oil collar options outstanding at December 31, 2010 (2,655,162 bbl across 2011-2013 monthly settlements), fair value liability $(10,486)K, undesignated; grounds cp ACTIVE_YE by underlying under R-D8."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout: counterparty credit default swap values appear only in Note 3 as a valuation input for the nonperformance credit adjustment on the commodity collars (a measurement input, not a held instrument), and the ISDA cross-default / credit support terms in Note 2 are contract provisions of the commodity book, not a payout triggered by a reference credit - R-B15 is not engaged. Customer and joint-interest counterparty credit risk (Note 13) is exposure borne, not an instrument.",
+   "location": "Note 3 - Fair Value Measurements; Note 2 - Risk Management policy; Note 13 - Significant Concentrations",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position: no warrants, options on the registrant's shares, forwards or convertibles stand anywhere in the filing (the sweep's warrant hits are the verb 'warrant' only). The equity surface is issuer-side compensation only, carried on the eq.issuer payload; no freestanding liability-classified own-share instrument exists, so nothing grounds eq under R-B2.",
+   "location": "Note 10 - Stock-Based Compensation; Note 12 - Earnings (Loss) Per Share; whole filing",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "No issuer warrants or convertibles outstanding. Issuer-side surface: restricted stock awards under the 2010 Long-Term Incentive Plan (240,345 non-vested shares at December 31, 2010, grant-date fair value $16.16); OPM Class C Common Unit interests granted to employees in March 2010 (1.0 million units, $5.2M charge, equity-type award in the parent management vehicle, not an instrument of the registrant); Q4 2010 discretionary stock awards ($3.5M charge). All equity-classified compensation; no liability-classified own-share instrument."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Blind whole read of the staged packet only (queue/seen-pass1/packets/1486159_2010: PACKET.md + primary.bin, 10-K h80310e10vk.htm, 1,602,840 B, sha256 7d86410feccc1c87d4f5fa64edd9ad033661e525151e3ad5c21979cc7ecea238, verified against PACKET.md); cover/designation check: Form 10-K cover designates Oasis Petroleum Inc., fiscal year ended December 31, 2010 - designation matches the key year and accession 0000950123-11-024114 is the FY2010 annual report's own; anchor December 31, 2010. Venue guard: the packet is guard-clean (no BLOCKED verdict issued), so no guard disposition arises; the staged body proves whole on its own form - complete 10-K, Part I Items 1-4, Part II Items 5-9B entire, Item 8 financial statements with Notes 1-18, Part IV Item 15 exhibit index and glossary; Part III Items 10-14 (incorporated by reference to the proxy statement) and the signature block are the known-empty exclusion. Read entire and in order plus the over-broad stem sweep, every hit context eyeballed.",
+ "supersede": true
+}
