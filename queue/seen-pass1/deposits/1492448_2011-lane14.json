@@ -1,0 +1,50 @@
+{
+ "accession": "0001078782-11-002119",
+ "cik": 1492448,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract anywhere in the whole read: the swap, notional and 'interest rate' stems return zero hits over the entire body. The firm's only borrowing is a plain note payable of $65,416 at April 30, 2011 (2010: $9,928), unsecured, bearing interest at a fixed 10% per annum and due on demand (Note 3), plus a $100 non-interest-bearing related-party amount (Note 4) \u2014 own fixed-rate debt, not a rate position. Item 7A is not required (smaller reporting company). No mortgage-banking IRLC / loans-held-for-sale pipeline (development-stage wireless-phone reseller, pre-revenue). No in-year rate-contract use, so INACTIVE, not EXITED_YE (R-B5).",
+   "location": "Part II, Item 7A; Item 8, Notes 3 and 4 \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent \u2014 no cross-currency swap or currency swap named anywhere in the whole read; no CCIRS double-grounding arises (R-B1 not engaged)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, exposure position, or cross-currency swap anywhere in the whole read: the currency stem returns a single hit, the cover-page definition of USD as the legal currency of the United States. The financial statements are expressed in U.S. dollars, operations are a planned Michigan wireless resale business, and there is no foreign operation, translation adjustment, or AOCI (Note 2(g): no comprehensive-loss items). No CCIRS named, so no double-grounding (R-B1 not engaged).",
+   "location": "Whole read \u2014 cover (Use of Term); Item 8, Note 2(a)/(g); sweep stem single boilerplate hit",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent \u2014 no cross-currency interest rate swap named or described anywhere in the filing; the fx row rests on looked-and-absent over the whole read"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read. The commodity/futures hits are the Part III Item 10 legal-proceedings boilerplate enumerating CFTC-regulated roles (futures commission merchant, commodity pool operator, floor broker) in the standard 'involvement in certain legal proceedings' list \u2014 the CFTC frame with no filer stance as a party to any instrument (R-B11); the firm is a pre-revenue wireless-telephone reseller with no inventory yet purchased. No NPNS-elected physical contract is stated (R-B9 not engaged).",
+   "location": "Whole read \u2014 Part III, Item 10 boilerplate only; Item 1 (planned business); sweep stems otherwise zero",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; 'credit default' and credit-derivative stems zero). The credit surface is the firm's own obligations \u2014 accounts payable $31,705, accrued liabilities $5,258, the Note 3 note payable and the $100 due to the CEO (Notes 3-4) \u2014 and MD&A states there are no significant off-balance sheet arrangements; own obligations borne, not a credit position (R-B13).",
+   "location": "Whole read \u2014 Part II, Item 7 (Off-Balance Sheet Arrangements); Item 8, Notes 3 and 4",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant at the April 30, 2011 anchor in the whole read. Item 5 states 'Securities Authorized for Issuance Under Equity Compensation Plans: None'; Note 2(d) states there were no potentially dilutive items at April 30, 2011 or 2010; Item 11 states no executive officer holds exercisable or unexercisable options at fiscal year-end. The January 24, 2011 15-for-1 forward stock split is a stock split, not a forward contract (R-B10 not engaged). Issuer instruments are recorded under eq.issuer.",
+   "location": "Part II, Item 5; Item 8, Note 2(d) and Note 5; Part III, Item 11 \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side equity complex, no derivative position: 75,000,000 founders shares issued April 29, 2010 at $0.001 (Note 5(a)); 22,500,000 common shares issued for cash proceeds of $75,000 on December 8, 2010 (Note 5(b)); 15-for-1 forward stock split effected January 24, 2011 (97,500,000 shares outstanding after). No warrants, options, or convertible instruments issued or outstanding \u2014 equity compensation plans: none (Item 5); the Management Agreement (Item 11) lets the CEO's accrued monthly fee be converted into common shares at a rate to be determined between the parties \u2014 an issuer-side compensation term with no instrument outstanding at the anchor. Preferred stock authorized 10,000,000 shares, none issued."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "expansion draw bulk supply, bulk shard B (azure), capture run derivative-capture-bulk-b6-20261203T141013Z; staged packet queue/seen-pass1/packets/1492448_2011 (PACKET.md + primary.bin, 270,059 B, sha256 9bb615dc verified against the capture's index-manifest at issuance); cover/designation check first: Form 10-K cover designates Norman Cay Development, Inc., 'For the Fiscal Year Ended April 30, 2011' (Commission File Number 333-167284) \u2014 designation matches the key; anchor April 30, 2011. Guard verdict disposition: FALSE \u2014 the packet guard's BLOCKED 'Part II absent' verdict does not hold on the staged body: Part II stands entire in the primary (Item 5, Item 6 SRC-exempt, Item 7 MD&A, Item 7A SRC-exempt, Item 8 financial statements with Notes 1-6 at F-1-F-10, Items 9/9A/9B), alongside Part I (Items 1-4), Part III (Items 10-14) and Part IV (Item 15), with no delegation to an absent exhibit; read whole from the staged packet plus over-broad stem sweep (swap/hedg-/notional/collar/lock/embedded/bifurcat-/dedesignat-/'credit default' stems all zero filing-wide)",
+ "supersede": true
+}
