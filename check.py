@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PY_PATHS = ["check.py", "tools", "tests"]
+PY_PATHS = ["check.py", "paths.py", "tools", "tests"]
 for _pkg in ("src", "llm", "register", "spec", "stores", "families"):
     _dir = ROOT / _pkg
     if _dir.is_dir() and any(_dir.rglob("*.py")):
