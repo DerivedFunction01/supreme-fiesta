@@ -1,0 +1,54 @@
+{
+ "accession": "0001529377-17-000004",
+ "cik": 1529377,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "EXITED_YE on the mortgage-banking pipeline complex of ACRE Capital LLC, the Company's wholly owned mortgage banking subsidiary until its sale on September 30, 2016 (Note 13, Derivatives - Non-designated Hedges): ACRE Capital entered into loan commitments with borrowers (interest rate locked prior to funding) and simultaneously into forward sale commitments with investors, and the filing states 'Loan commitments and forward sale commitments were considered undesignated derivative instruments... recorded at fair value, with changes in fair value recorded in earnings' - the filer itself classes its rate locks as derivatives. In-year use is counted on the face: 'For the year ended December 31, 2016, ACRE Capital entered into 49 loan commitments and 49 forward sale commitments' (87 and 87 in FY2015; at December 31, 2015, 16 loan commitments of $207.6M notional and 24 forward sale commitments of $237.4M notional outstanding). The Level 3 rollforward for derivative assets and liabilities related to mortgage banking activities shows FY2016 settlements of $(35,680)K, realized gains of $28,743K and unrealized gains of $6,618K, with the remaining $6,618K of derivative assets and liabilities transferred out in the ACRE Capital Sale and a balance at December 31, 2016 of $0 - in-year use with none held at the anchor, EXITED_YE. The same note carries an MSR purchase commitment ($330K derivative asset at December 31, 2015) in the same complex. The continuing parent holds no derivatives: its fair value note states that as of both December 31, 2016 and 2015 the Company had no assets or liabilities required to be recorded at fair value on a recurring or nonrecurring basis, the balance sheet carries no derivative lines, and Item 7A / MD&A interest-rate-swap language is hypothetical sensitivity and programme prose ('to the extent we enter into interest rate swap agreements as part of our hedging strategy...'), R-B5/R-B8. Never designated - the note's own heading is 'Derivatives not designated as hedges' - so no dedesignation event and dedesignated is false (R-B6). Subsidiary positions flow up to the consolidating parent for the period of ownership (R-B13).",
+   "location": "Note 13 (Discontinued Operations - ACRE Capital), Derivatives / Non-designated Hedges, pp. F-37/F-38; Level 3 derivative rollforward p. F-40",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.fwd": "ACRE Capital's forward sale commitments with investors, entered simultaneously with rate-locked loan commitments to hedge the pipeline's interest rate exposure; undesignated derivatives at fair value; 49 entered in FY2016, none held at December 31, 2016 after the September 30, 2016 sale of ACRE Capital",
+    "ir.pipeline": "Mortgage bank IRLC / loans-held-for-sale pipeline: the filer itself states its loan commitments (rate determined prior to funding) are derivative instruments recorded at fair value - the bank-pipeline ground is met for in-year use; the pipeline and its derivative balances left with the sold subsidiary, so the row is EXITED_YE, not ACTIVE_YE"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No FX contract of any form anywhere in the whole read: the stem sweep returns zero hits for cross-currency, currency swap and foreign currency; the only currency language is the risk factors' may-use hedging prose ('reduce or mitigate risks associated with... currency fluctuations', R-B8) and the REIT gross-income hedging discussion. No CCIRS named, so no fx.ccirs double-grounding arises (R-B1 not engaged). Domestic USD commercial real estate lender; looked and absent on a whole read.",
+   "location": "Whole filing (stem sweep: cross-currency / currency swap / foreign currency - zero hits); Item 1A hedging risk factors",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap is named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract or position of any form. Every futures/commodity hit is the CFTC regulatory frame: the Dodd-Frank position-limit rulemaking discussion and the commodity pool operator exemption discussion ('We do not currently invest in any instruments that meet the definition of \"swap\"... we do not currently expect to engage in any speculative derivatives activities or other non-hedging transactions using swaps, futures or options on futures') - regulatory frame with no filer stance as a party to any commodity instrument (R-B11). No NPNS election is stated for any contract (R-B9 not engaged). Looked and absent on a whole read.",
+   "location": "Item 1A, Dodd-Frank / CPO risk factors; whole filing stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout contract: the sweep returns zero hits for credit default, CDS, credit-linked and total return swap, and no instrument's payout is credit-contingent (R-B15 not engaged). The one credit-support obligation, ACRE Capital's Fannie Mae DUS loss sharing (allowance $8,969K at December 31, 2015; maximum quantifiable exposure $1.1B over a $3.2B at-risk pool), is a guarantee-accounting obligation to absorb losses on loans ACRE Capital itself originated and sold - credit risk retained in its own servicing business, not a credit derivative position entered to take credit exposure - and it was transferred in the ACRE Capital Sale (allowance balance $0 at December 31, 2016); named here on the row's face under the guarantee form. All other credit surface is exposure borne on the CRE loan book (Item 7A Credit Risk; MD&A Credit Risk).",
+   "location": "Note 13, Allowance for Loss Sharing, pp. F-36/F-37; Item 7A Credit Risk",
+   "state": "INACTIVE",
+   "features": {
+    "cr.note": "Fannie Mae DUS loss-sharing obligation of the sold mortgage banking subsidiary recorded on this row as a guarantee-accounting obligation on its own originated loans, not an R-B15 credit-derivative position; transferred in the ACRE Capital Sale, $0 at the anchor"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered: no equity swap, forward, purchased option or held warrant anywhere in the whole read; Item 5's equity compensation table shows zero securities to be issued upon exercise of outstanding options, warrants and rights at December 31, 2016, and the 2012 Equity Incentive Plan has granted restricted shares only (222,847 granted, no options). The March 2016 Rule 10b5-1 plan and the Stock Buyback Program are a repurchase programme executed as open-market purchases (129,916 shares in FY2016), not an own-share forward contract with a counterparty (R-B10 not engaged; programme form under R-B5/R-B8). Nothing liability-classified freestanding exists, so nothing grounds eq under R-B2 v2/v3.",
+   "location": "Item 5 (Stock Buyback Program; Securities Authorized for Issuance Under Equity Compensation Plans); whole filing stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "2015 Convertible Notes: $69.0M aggregate principal of unsecured 7.00% Convertible Senior Notes due 2015, issued December 2012 (Note 4) - an issuer conversion feature carried issuer-side; the notes matured on December 15, 2015 and were fully repaid at par, so no issuer instrument was outstanding at any point in FY2016 or at the anchor. No warrants issued or outstanding; the Form S-3 shelf (June 2016) merely registers warrants among the securities that may be offered in the future"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2016,
+ "reader": "lane14",
+ "source": "queue/seen-pass1/packets/1529377_2016/primary.bin (10-K acreq4-1610k.htm, sha256 10941a83573c71c849382e2827da2626f2ef02b1183cf85d8a2ce2fb139a80df) - whole read entire and in order plus over-broad stem sweep; guard-clean packet, no BLOCKED verdict issued",
+ "supersede": true
+}
