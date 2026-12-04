@@ -1,0 +1,61 @@
+{
+ "accession": "0001477932-12-001295",
+ "cik": 1289223,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form. Note 4 states the Company 'is not exposed to interest rate risk as the Company has no interest bearing financial instruments'; the Dec 31, 2011 balance sheet carries no derivative asset or liability; borrowings are non-interest-bearing shareholder/related-party loans (Notes 7-8). The only swap mentions in the filing are fair-value hierarchy Level 2 boilerplate examples ('interest rate and currency swaps') in the accounting-policy text (R-D3), not positions. No CCIRS named, so R-B1 not engaged.",
+   "location": "Notes to Consolidated Financial Statements, Note 4 - Financial Instruments (Interest Rate Risk); Consolidated Balance Sheets (F-4)",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "ir.nonuse": "Express statement in Note 4 that the Company has no interest bearing financial instruments and is not exposed to interest rate risk; no rate contract named anywhere in the whole read."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no FX contract, forward, or currency swap named anywhere. Operations are conducted in Canada with the Canadian dollar as functional currency; the accumulated other comprehensive income of $148,750 is entirely the foreign currency translation adjustment (Statements of Operations and Comprehensive Loss), which is translation AOCI and never derivative evidence (R-D2). Note 4's currency risk passage is exposure language only (expenditures not denominated in the functional currency), with no contract. No CCIRS, so no fx.ccirs payload (R-B1 not engaged).",
+   "location": "Note 3 - Foreign Currency Translation; Note 4 - Financial Instruments (Currency Risk); Consolidated Statements of Operations and Comprehensive Loss (F-5)",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "fx.nonuse": "No FX hedging or contract statement and no FX instrument named in the whole read; foreign currency content is functional-currency translation only."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, futures position, or NPNS-elected contract anywhere. The Company is a pre-exploration stage gold miner; its mineral claims are held as tangible assets (Note 3 policy; Note 5) and gold/mineral price discussion is business and market risk prose only, with no stance as a party to any futures or commodity contract (R-B11) and no NPNS election stated (R-B9 not engaged).",
+   "location": "Item 1 - Business; Note 5 - Mineral Interests; whole filing",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "cp.nonuse": "No commodity instrument named in the whole read; mineral property interests are tangible-asset holdings, not derivative positions."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout anywhere (R-B15 not engaged); 'credit default' and 'credit derivative' stems return zero hits. Note 4's credit risk passage covers only cash placed with major financial institutions - exposure borne, not a credit position (R-B13).",
+   "location": "Note 4 - Financial Instruments (Credit Risk); whole filing",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "cr.nonuse": "No credit-contingent instrument named in the whole read; credit surface is cash-placement exposure only."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity swap, forward, purchased option, or held warrant, and no freestanding liability-classified own-share instrument. The only own-share instruments are the warrants the Company issued in the Q3 2011 unit placement, which are equity-classified (see eq.issuer payload) and therefore issuer-side under R-B2 v2, not an eq position. The mineral property option agreements (Burnt Basin, Inner Mongolia, Mac) are property acquisition agreements over mineral claims, not equity contracts. Note 3 states there were no potentially dilutive common shares outstanding during the period beyond the issued warrant complex recorded in equity.",
+   "location": "Item 5 - Recent Sales of Unregistered Securities; Note 8 - Common Stock and Warrants; Consolidated Balance Sheets (F-4)",
+   "state": "INACTIVE",
+   "features": {
+    "read.coverage": "whole",
+    "eq.issuer": "2,000,000 common stock purchase warrants issued in the quarter ended September 30, 2011 as part of the private-placement units (one warrant per unit, exercise price $0.10, expiring two years from issuance), outstanding at the December 31, 2011 anchor. Equity-classified: the $200,000 unit proceeds, net of $13,910 offering expenses charged to paid-in capital, were carried entirely to common stock and additional paid-in capital (Statements of Changes in Stockholders' Equity), and no warrant or derivative liability stands on the balance sheet - issuer-side under R-B2 v2, grounding no eq position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1289223_2011/ (primary.bin = 10-K nwpg_10k.htm, Newport Gold, Inc., FY ended December 31, 2011)",
+ "supersede": true
+}
