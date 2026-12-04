@@ -1,0 +1,1020 @@
+{
+ "fragment": "beacon-chain-scoring-ir-l1-supplement-20261204",
+ "completes": "the ir L1 link left partial in beacon-chain-scoring-20261203 (47e1c3ac), beacon-chain-scoring-completion-20261203 (c82b5538), beacon-chain-scoring-supplement-20261203 (2bd5f419) and beacon-chain-scoring-bseven-20261203 (e2be8d0e)",
+ "register_scored": "pricing/beacon-chain-firing.json (spine composition by reference)",
+ "hit_store": "derivative-efts-hits-c22l-20261130T185623Z",
+ "delivery": {
+  "counts_by_form": {
+   "10-K": 19140,
+   "10-Q": 37096,
+   "EX-13": 0,
+   "splits": 0
+  },
+  "counts_total": 56236,
+  "hits_rows_leaf": 56236,
+  "hits_distinct_pairs_leaf": 53799,
+  "hits_duplicate_rows_removed_leaf": 2437,
+  "counts_equal_hits_rows": true,
+  "store_rows_total_all_leaves": 367606,
+  "store_distinct_pairs_all_leaves": 350770
+ },
+ "frame": "register current heads, decided only, accession filing-year 2001-2025, dash normalization both sides",
+ "frame_totals": {
+  "ir": {
+   "n": 5251,
+   "ACTIVE_YE": 1316,
+   "EXITED_YE": 146,
+   "INACTIVE": 3789,
+   "usage": 1462,
+   "conflicts_dropped": 6
+  },
+  "fx": {
+   "n": 5250,
+   "ACTIVE_YE": 1105,
+   "EXITED_YE": 107,
+   "INACTIVE": 4038,
+   "usage": 1212,
+   "conflicts_dropped": 6
+  },
+  "cp": {
+   "n": 5251,
+   "ACTIVE_YE": 605,
+   "EXITED_YE": 43,
+   "INACTIVE": 4603,
+   "usage": 648,
+   "conflicts_dropped": 4
+  },
+  "eq": {
+   "n": 5255,
+   "ACTIVE_YE": 711,
+   "EXITED_YE": 100,
+   "INACTIVE": 4444,
+   "usage": 811,
+   "conflicts_dropped": 0
+  },
+  "cr": {
+   "n": 5252,
+   "ACTIVE_YE": 313,
+   "EXITED_YE": 18,
+   "INACTIVE": 4921,
+   "usage": 331,
+   "conflicts_dropped": 0
+  }
+ },
+ "loader_validation": {
+  "rd1_dedupe": {
+   "mine": {
+    "rows": 224613,
+    "duplicate_rows_removed": 7064,
+    "distinct_pairs": 217549
+   },
+   "published": {
+    "rows": 224613,
+    "duplicate_rows_removed": 7064,
+    "distinct_pairs": 217549
+   },
+   "match": true
+  },
+  "supp_dedupe": {
+   "mine": {
+    "rows": 24511,
+    "duplicate_rows_removed": 598,
+    "distinct_pairs": 23913
+   },
+   "published": {
+    "rows": 24511,
+    "duplicate_rows_removed": 598,
+    "distinct_pairs": 23913
+   },
+   "match": true
+  },
+  "anchor_universes": {
+   "menu.chain_ir_anchor": {
+    "mine": 134795,
+    "published": 134795,
+    "match": true
+   },
+   "menu.chain_fx_anchor": {
+    "mine": 4712,
+    "published": 4712,
+    "match": true
+   },
+   "menu.chain_cp_anchor": {
+    "mine": 10144,
+    "published": 10144,
+    "match": true
+   },
+   "menu.chain_eq_anchor": {
+    "mine": 4470,
+    "published": 4470,
+    "match": true
+   },
+   "menu.chain_cr_anchor": {
+    "mine": 12358,
+    "published": 12358,
+    "match": true
+   }
+  },
+  "cp_L1_stage": {
+   "mine": 3016,
+   "published": 3016
+  },
+  "ir_L1_stage": {
+   "mine": 58052,
+   "published": 58052
+  },
+  "cr_L1_partial_stage": {
+   "mine": 1597,
+   "published": 1597,
+   "match": true
+  },
+  "gen_contracts_universe": {
+   "mine": 24746,
+   "published": 24746
+  }
+ },
+ "class_price_anchor_node": {
+  "ir": {
+   "universe": 134795,
+   "hits": 1341,
+   "ACTIVE_YE": 899,
+   "EXITED_YE": 78,
+   "INACTIVE": 364,
+   "P": 0.729,
+   "R": 0.668,
+   "target": "ACTIVE_YE+EXITED_YE"
+  }
+ },
+ "leaf_state_prices": {
+  "ir.near_swap_outstanding": {
+   "leaf": "ir.near_swap_outstanding",
+   "composition_usage": {
+    "universe": 53799,
+    "hits": 523,
+    "ACTIVE_YE": 334,
+    "EXITED_YE": 40,
+    "INACTIVE": 149,
+    "P": 0.715,
+    "R": 0.256,
+    "target": "ACTIVE_YE+EXITED_YE"
+   },
+   "vs_EXITED_YE": {
+    "universe": 53799,
+    "hits": 523,
+    "ACTIVE_YE": 334,
+    "EXITED_YE": 40,
+    "INACTIVE": 149,
+    "P": 0.076,
+    "R": 0.274,
+    "target": "EXITED_YE"
+   },
+   "vs_INACTIVE": {
+    "universe": 53799,
+    "hits": 523,
+    "ACTIVE_YE": 334,
+    "EXITED_YE": 40,
+    "INACTIVE": 149,
+    "P": 0.285,
+    "R": 0.039,
+    "target": "INACTIVE"
+   },
+   "partner_t08_n1_ir_notional": {
+    "composition_usage": {
+     "universe": 75545,
+     "hits": 672,
+     "ACTIVE_YE": 552,
+     "EXITED_YE": 49,
+     "INACTIVE": 71,
+     "P": 0.894,
+     "R": 0.411,
+     "target": "ACTIVE_YE+EXITED_YE"
+    }
+   },
+   "overlap_with_partner": 31586,
+   "leaf_inside_anchor": 34947,
+   "leaf_universe": 53799
+  }
+ },
+ "ir_L1_stage": {
+  "partial_companions": [
+   "t08.n1_ir_notional"
+  ],
+  "full_companions": [
+   "t08.n1_ir_notional",
+   "ir.near_swap_outstanding"
+  ],
+  "partial_universe": 75545,
+  "full_universe": 97758,
+  "anchor_x_L1_partial_universe": 58052,
+  "anchor_x_L1_full_universe": 68688,
+  "anchor_x_L1_partial_vs_usage": {
+   "universe": 58052,
+   "hits": 556,
+   "ACTIVE_YE": 475,
+   "EXITED_YE": 37,
+   "INACTIVE": 44,
+   "P": 0.921,
+   "R": 0.35,
+   "target": "ACTIVE_YE+EXITED_YE"
+  },
+  "anchor_x_L1_full_vs_usage": {
+   "universe": 68688,
+   "hits": 677,
+   "ACTIVE_YE": 550,
+   "EXITED_YE": 51,
+   "INACTIVE": 76,
+   "P": 0.888,
+   "R": 0.411,
+   "target": "ACTIVE_YE+EXITED_YE"
+  }
+ },
+ "branch_leaf_stores": {
+  "bch.t1a_ir_terminated": "beacon_a",
+  "bch.t1a_ir_settled": "beacon_a",
+  "bch.t1a_ir_unwound": "beacon_a",
+  "bch.t1b_ir_completed": "beacon_a",
+  "bch.t1c_ir_terminated_repaid": "beacon_a",
+  "bch.t1c_ir_cancelled_repayment": "beacon_a_supp",
+  "bch.n1a_ir_does_not_use": "beacon_a",
+  "bch.n1a_ir_did_not_enter": "beacon_a_supp",
+  "bch.n1b_ir_none_outstanding": "beacon_b_rd1",
+  "bch.n1b_ir_not_outstanding": "beacon_b_rd1",
+  "bch.p1a_ir_may_enter_into": "beacon7b",
+  "bch.p1a_ir_may_use": "beacon7b"
+ },
+ "chain_curves": {
+  "chain1_t1a_ir": {
+   "partial_L1": {
+    "class": "ir",
+    "target": "EXITED_YE",
+    "L0_universe": 134795,
+    "L2_universe": 21998,
+    "L0xL2_universe": 19511,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.058,
+     "R": 0.534,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_branch": {
+     "universe": 19511,
+     "hits": 232,
+     "ACTIVE_YE": 163,
+     "EXITED_YE": 25,
+     "INACTIVE": 44,
+     "P": 0.108,
+     "R": 0.171,
+     "target": "EXITED_YE"
+    },
+    "L0xL1_universe": 58052,
+    "L0xL1xL2_universe": 9913,
+    "anchor_x_L1": {
+     "universe": 58052,
+     "hits": 556,
+     "ACTIVE_YE": 475,
+     "EXITED_YE": 37,
+     "INACTIVE": 44,
+     "P": 0.067,
+     "R": 0.253,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 9913,
+     "hits": 118,
+     "ACTIVE_YE": 92,
+     "EXITED_YE": 11,
+     "INACTIVE": 15,
+     "P": 0.093,
+     "R": 0.075,
+     "target": "EXITED_YE"
+    },
+    "L1_status": "partial (restated on current frame) \u2014 t08.n1_ir_notional only",
+    "L1_companions": [
+     "t08.n1_ir_notional"
+    ]
+   },
+   "full_L1": {
+    "class": "ir",
+    "target": "EXITED_YE",
+    "L0_universe": 134795,
+    "L2_universe": 21998,
+    "L0xL2_universe": 19511,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.058,
+     "R": 0.534,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_branch": {
+     "universe": 19511,
+     "hits": 232,
+     "ACTIVE_YE": 163,
+     "EXITED_YE": 25,
+     "INACTIVE": 44,
+     "P": 0.108,
+     "R": 0.171,
+     "target": "EXITED_YE"
+    },
+    "L0xL1_universe": 68688,
+    "L0xL1xL2_universe": 11769,
+    "anchor_x_L1": {
+     "universe": 68688,
+     "hits": 677,
+     "ACTIVE_YE": 550,
+     "EXITED_YE": 51,
+     "INACTIVE": 76,
+     "P": 0.075,
+     "R": 0.349,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 11769,
+     "hits": 141,
+     "ACTIVE_YE": 103,
+     "EXITED_YE": 16,
+     "INACTIVE": 22,
+     "P": 0.113,
+     "R": 0.11,
+     "target": "EXITED_YE"
+    },
+    "L1_status": "full \u2014 t08.n1_ir_notional + ir.near_swap_outstanding (c22l store)",
+    "L1_companions": [
+     "t08.n1_ir_notional",
+     "ir.near_swap_outstanding"
+    ]
+   }
+  },
+  "chain1_t1b_ir": {
+   "partial_L1": {
+    "class": "ir",
+    "target": "EXITED_YE",
+    "L0_universe": 134795,
+    "L2_universe": 1129,
+    "L0xL2_universe": 1011,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.058,
+     "R": 0.534,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_branch": {
+     "universe": 1011,
+     "hits": 10,
+     "ACTIVE_YE": 6,
+     "EXITED_YE": 1,
+     "INACTIVE": 3,
+     "P": 0.1,
+     "R": 0.007,
+     "target": "EXITED_YE"
+    },
+    "L0xL1_universe": 58052,
+    "L0xL1xL2_universe": 501,
+    "anchor_x_L1": {
+     "universe": 58052,
+     "hits": 556,
+     "ACTIVE_YE": 475,
+     "EXITED_YE": 37,
+     "INACTIVE": 44,
+     "P": 0.067,
+     "R": 0.253,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 501,
+     "hits": 6,
+     "ACTIVE_YE": 5,
+     "EXITED_YE": 0,
+     "INACTIVE": 1,
+     "P": 0.0,
+     "R": 0.0,
+     "target": "EXITED_YE"
+    },
+    "L1_status": "partial (restated on current frame) \u2014 t08.n1_ir_notional only",
+    "L1_companions": [
+     "t08.n1_ir_notional"
+    ]
+   },
+   "full_L1": {
+    "class": "ir",
+    "target": "EXITED_YE",
+    "L0_universe": 134795,
+    "L2_universe": 1129,
+    "L0xL2_universe": 1011,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.058,
+     "R": 0.534,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_branch": {
+     "universe": 1011,
+     "hits": 10,
+     "ACTIVE_YE": 6,
+     "EXITED_YE": 1,
+     "INACTIVE": 3,
+     "P": 0.1,
+     "R": 0.007,
+     "target": "EXITED_YE"
+    },
+    "L0xL1_universe": 68688,
+    "L0xL1xL2_universe": 636,
+    "anchor_x_L1": {
+     "universe": 68688,
+     "hits": 677,
+     "ACTIVE_YE": 550,
+     "EXITED_YE": 51,
+     "INACTIVE": 76,
+     "P": 0.075,
+     "R": 0.349,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 636,
+     "hits": 8,
+     "ACTIVE_YE": 5,
+     "EXITED_YE": 0,
+     "INACTIVE": 3,
+     "P": 0.0,
+     "R": 0.0,
+     "target": "EXITED_YE"
+    },
+    "L1_status": "full \u2014 t08.n1_ir_notional + ir.near_swap_outstanding (c22l store)",
+    "L1_companions": [
+     "t08.n1_ir_notional",
+     "ir.near_swap_outstanding"
+    ]
+   }
+  },
+  "chain1_t1c_ir": {
+   "partial_L1": {
+    "class": "ir",
+    "target": "EXITED_YE",
+    "L0_universe": 134795,
+    "L2_universe": 17686,
+    "L0xL2_universe": 6233,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.058,
+     "R": 0.534,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_branch": {
+     "universe": 6233,
+     "hits": 84,
+     "ACTIVE_YE": 50,
+     "EXITED_YE": 10,
+     "INACTIVE": 24,
+     "P": 0.119,
+     "R": 0.068,
+     "target": "EXITED_YE"
+    },
+    "L0xL1_universe": 58052,
+    "L0xL1xL2_universe": 2894,
+    "anchor_x_L1": {
+     "universe": 58052,
+     "hits": 556,
+     "ACTIVE_YE": 475,
+     "EXITED_YE": 37,
+     "INACTIVE": 44,
+     "P": 0.067,
+     "R": 0.253,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 2894,
+     "hits": 38,
+     "ACTIVE_YE": 30,
+     "EXITED_YE": 5,
+     "INACTIVE": 3,
+     "P": 0.132,
+     "R": 0.034,
+     "target": "EXITED_YE"
+    },
+    "L1_status": "partial (restated on current frame) \u2014 t08.n1_ir_notional only",
+    "L1_companions": [
+     "t08.n1_ir_notional"
+    ]
+   },
+   "full_L1": {
+    "class": "ir",
+    "target": "EXITED_YE",
+    "L0_universe": 134795,
+    "L2_universe": 17686,
+    "L0xL2_universe": 6233,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.058,
+     "R": 0.534,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_branch": {
+     "universe": 6233,
+     "hits": 84,
+     "ACTIVE_YE": 50,
+     "EXITED_YE": 10,
+     "INACTIVE": 24,
+     "P": 0.119,
+     "R": 0.068,
+     "target": "EXITED_YE"
+    },
+    "L0xL1_universe": 68688,
+    "L0xL1xL2_universe": 3563,
+    "anchor_x_L1": {
+     "universe": 68688,
+     "hits": 677,
+     "ACTIVE_YE": 550,
+     "EXITED_YE": 51,
+     "INACTIVE": 76,
+     "P": 0.075,
+     "R": 0.349,
+     "target": "EXITED_YE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 3563,
+     "hits": 49,
+     "ACTIVE_YE": 36,
+     "EXITED_YE": 6,
+     "INACTIVE": 7,
+     "P": 0.122,
+     "R": 0.041,
+     "target": "EXITED_YE"
+    },
+    "L1_status": "full \u2014 t08.n1_ir_notional + ir.near_swap_outstanding (c22l store)",
+    "L1_companions": [
+     "t08.n1_ir_notional",
+     "ir.near_swap_outstanding"
+    ]
+   }
+  },
+  "chain2_n1a_ir": {
+   "partial_L1": {
+    "class": "ir",
+    "target": "INACTIVE",
+    "L0_universe": 134795,
+    "L2_universe": 15232,
+    "L0xL2_universe": 15223,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.271,
+     "R": 0.096,
+     "target": "INACTIVE"
+    },
+    "anchor_x_branch": {
+     "universe": 15223,
+     "hits": 203,
+     "ACTIVE_YE": 139,
+     "EXITED_YE": 16,
+     "INACTIVE": 48,
+     "P": 0.236,
+     "R": 0.013,
+     "target": "INACTIVE"
+    },
+    "L0xL1_universe": 58052,
+    "L0xL1xL2_universe": 7316,
+    "anchor_x_L1": {
+     "universe": 58052,
+     "hits": 556,
+     "ACTIVE_YE": 475,
+     "EXITED_YE": 37,
+     "INACTIVE": 44,
+     "P": 0.079,
+     "R": 0.012,
+     "target": "INACTIVE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 7316,
+     "hits": 85,
+     "ACTIVE_YE": 70,
+     "EXITED_YE": 9,
+     "INACTIVE": 6,
+     "P": 0.071,
+     "R": 0.002,
+     "target": "INACTIVE"
+    },
+    "L1_status": "partial (restated on current frame) \u2014 t08.n1_ir_notional only",
+    "L1_companions": [
+     "t08.n1_ir_notional"
+    ]
+   },
+   "full_L1": {
+    "class": "ir",
+    "target": "INACTIVE",
+    "L0_universe": 134795,
+    "L2_universe": 15232,
+    "L0xL2_universe": 15223,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.271,
+     "R": 0.096,
+     "target": "INACTIVE"
+    },
+    "anchor_x_branch": {
+     "universe": 15223,
+     "hits": 203,
+     "ACTIVE_YE": 139,
+     "EXITED_YE": 16,
+     "INACTIVE": 48,
+     "P": 0.236,
+     "R": 0.013,
+     "target": "INACTIVE"
+    },
+    "L0xL1_universe": 68688,
+    "L0xL1xL2_universe": 8551,
+    "anchor_x_L1": {
+     "universe": 68688,
+     "hits": 677,
+     "ACTIVE_YE": 550,
+     "EXITED_YE": 51,
+     "INACTIVE": 76,
+     "P": 0.112,
+     "R": 0.02,
+     "target": "INACTIVE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 8551,
+     "hits": 99,
+     "ACTIVE_YE": 78,
+     "EXITED_YE": 11,
+     "INACTIVE": 10,
+     "P": 0.101,
+     "R": 0.003,
+     "target": "INACTIVE"
+    },
+    "L1_status": "full \u2014 t08.n1_ir_notional + ir.near_swap_outstanding (c22l store)",
+    "L1_companions": [
+     "t08.n1_ir_notional",
+     "ir.near_swap_outstanding"
+    ]
+   }
+  },
+  "chain2_n1b_ir": {
+   "partial_L1": {
+    "class": "ir",
+    "target": "INACTIVE",
+    "L0_universe": 134795,
+    "L2_universe": 65549,
+    "L0xL2_universe": 65508,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.271,
+     "R": 0.096,
+     "target": "INACTIVE"
+    },
+    "anchor_x_branch": {
+     "universe": 65508,
+     "hits": 903,
+     "ACTIVE_YE": 596,
+     "EXITED_YE": 52,
+     "INACTIVE": 255,
+     "P": 0.282,
+     "R": 0.067,
+     "target": "INACTIVE"
+    },
+    "L0xL1_universe": 58052,
+    "L0xL1xL2_universe": 28807,
+    "anchor_x_L1": {
+     "universe": 58052,
+     "hits": 556,
+     "ACTIVE_YE": 475,
+     "EXITED_YE": 37,
+     "INACTIVE": 44,
+     "P": 0.079,
+     "R": 0.012,
+     "target": "INACTIVE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 28807,
+     "hits": 368,
+     "ACTIVE_YE": 308,
+     "EXITED_YE": 26,
+     "INACTIVE": 34,
+     "P": 0.092,
+     "R": 0.009,
+     "target": "INACTIVE"
+    },
+    "L1_status": "partial (restated on current frame) \u2014 t08.n1_ir_notional only",
+    "L1_companions": [
+     "t08.n1_ir_notional"
+    ]
+   },
+   "full_L1": {
+    "class": "ir",
+    "target": "INACTIVE",
+    "L0_universe": 134795,
+    "L2_universe": 65549,
+    "L0xL2_universe": 65508,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.271,
+     "R": 0.096,
+     "target": "INACTIVE"
+    },
+    "anchor_x_branch": {
+     "universe": 65508,
+     "hits": 903,
+     "ACTIVE_YE": 596,
+     "EXITED_YE": 52,
+     "INACTIVE": 255,
+     "P": 0.282,
+     "R": 0.067,
+     "target": "INACTIVE"
+    },
+    "L0xL1_universe": 68688,
+    "L0xL1xL2_universe": 34455,
+    "anchor_x_L1": {
+     "universe": 68688,
+     "hits": 677,
+     "ACTIVE_YE": 550,
+     "EXITED_YE": 51,
+     "INACTIVE": 76,
+     "P": 0.112,
+     "R": 0.02,
+     "target": "INACTIVE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 34455,
+     "hits": 456,
+     "ACTIVE_YE": 359,
+     "EXITED_YE": 37,
+     "INACTIVE": 60,
+     "P": 0.132,
+     "R": 0.016,
+     "target": "INACTIVE"
+    },
+    "L1_status": "full \u2014 t08.n1_ir_notional + ir.near_swap_outstanding (c22l store)",
+    "L1_companions": [
+     "t08.n1_ir_notional",
+     "ir.near_swap_outstanding"
+    ]
+   }
+  },
+  "chain3_p1a_ir": {
+   "partial_L1": {
+    "class": "ir",
+    "target": "INACTIVE",
+    "L0_universe": 134795,
+    "L2_universe": 54677,
+    "L0xL2_universe": 54647,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.271,
+     "R": 0.096,
+     "target": "INACTIVE"
+    },
+    "anchor_x_branch": {
+     "universe": 54647,
+     "hits": 796,
+     "ACTIVE_YE": 538,
+     "EXITED_YE": 51,
+     "INACTIVE": 207,
+     "P": 0.26,
+     "R": 0.055,
+     "target": "INACTIVE"
+    },
+    "L0xL1_universe": 58052,
+    "L0xL1xL2_universe": 24357,
+    "anchor_x_L1": {
+     "universe": 58052,
+     "hits": 556,
+     "ACTIVE_YE": 475,
+     "EXITED_YE": 37,
+     "INACTIVE": 44,
+     "P": 0.079,
+     "R": 0.012,
+     "target": "INACTIVE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 24357,
+     "hits": 329,
+     "ACTIVE_YE": 287,
+     "EXITED_YE": 20,
+     "INACTIVE": 22,
+     "P": 0.067,
+     "R": 0.006,
+     "target": "INACTIVE"
+    },
+    "L1_status": "partial (restated on current frame) \u2014 t08.n1_ir_notional only",
+    "L1_companions": [
+     "t08.n1_ir_notional"
+    ]
+   },
+   "full_L1": {
+    "class": "ir",
+    "target": "INACTIVE",
+    "L0_universe": 134795,
+    "L2_universe": 54677,
+    "L0xL2_universe": 54647,
+    "anchor_only": {
+     "universe": 134795,
+     "hits": 1341,
+     "ACTIVE_YE": 899,
+     "EXITED_YE": 78,
+     "INACTIVE": 364,
+     "P": 0.271,
+     "R": 0.096,
+     "target": "INACTIVE"
+    },
+    "anchor_x_branch": {
+     "universe": 54647,
+     "hits": 796,
+     "ACTIVE_YE": 538,
+     "EXITED_YE": 51,
+     "INACTIVE": 207,
+     "P": 0.26,
+     "R": 0.055,
+     "target": "INACTIVE"
+    },
+    "L0xL1_universe": 68688,
+    "L0xL1xL2_universe": 28686,
+    "anchor_x_L1": {
+     "universe": 68688,
+     "hits": 677,
+     "ACTIVE_YE": 550,
+     "EXITED_YE": 51,
+     "INACTIVE": 76,
+     "P": 0.112,
+     "R": 0.02,
+     "target": "INACTIVE"
+    },
+    "anchor_x_L1_x_branch": {
+     "universe": 28686,
+     "hits": 401,
+     "ACTIVE_YE": 336,
+     "EXITED_YE": 28,
+     "INACTIVE": 37,
+     "P": 0.092,
+     "R": 0.01,
+     "target": "INACTIVE"
+    },
+    "L1_status": "full \u2014 t08.n1_ir_notional + ir.near_swap_outstanding (c22l store)",
+    "L1_companions": [
+     "t08.n1_ir_notional",
+     "ir.near_swap_outstanding"
+    ]
+   }
+  }
+ },
+ "byref_census": {
+  "basis": "hits census by exact leaf id over every hits.jsonl in the venue results root; counts census over every counts.json; scanned 2026-12-04",
+  "owed_no_hit_set_anywhere": {
+   "gen.deriv_instruments": {
+    "counts_in": [
+     "derivative-efts-harvest-20261129T045841Z",
+     "derivative-efts-hits-c07-20261129T123907Z"
+    ],
+    "counts_total_harvest_store": 312630,
+    "note": "gen beacon second leg; five-leaf main walk in flight at the runner seat"
+   },
+   "ir.irs_pl": {
+    "counts_in": [
+     "derivative-efts-harvest-20261129T045841Z",
+     "derivative-efts-hits-c21-20261129T180034Z"
+    ],
+    "note": "ir beacon second leg (menu.chain_ir_anchor / ir.irs_pl)"
+   },
+   "cr.cds_pl": {
+    "counts_in": [
+     "derivative-efts-harvest-20261129T045841Z"
+    ],
+    "note": "cr beacon second leg (menu.chain_cr_anchor / cr.cds_pl)"
+   },
+   "eq.gq_asr_completed": {
+    "counts_in": [],
+    "note": "no counts and no hit set in any delivered store; T1b eq rides it by reference"
+   }
+  },
+  "banked_but_never_priced": {},
+  "banked_and_priced": {
+   "cr.ndx_cds_pl_near_notional": {
+    "hits_in": [
+     "derivative-efts-hits-byref-supp-20261204T055822Z"
+    ],
+    "note": "priced in this fragment"
+   },
+   "gen.deriv_contracts": {
+    "hits_in": [
+     "derivative-efts-hits-c07-20261129T123907Z"
+    ],
+    "note": "gen beacon contracts leg, priced throughout the family"
+   },
+   "ir.near_swap_outstanding": {
+    "hits_in": [
+     "derivative-efts-hits-c22l-20261130T185623Z"
+    ],
+    "hit_rows": 56236,
+    "counts_total": 56236,
+    "note": "banked since 2026-11-30 in the c22l run; carried as unbanked by every prior fragment because their loaded store set never included that run \u2014 a store-set census defect, not a harvest gap; priced in this fragment, closing the ir L1 link"
+   }
+  },
+  "unnamed_set": "the lane-15 prefixed usage-verb anchors (eq L1 second leg) are an unnamed set in the firing register note, not leaf ids; not censusable by id; eq L1 stays partial on them as filed"
+ },
+ "verdicts": {
+  "verdict_movement": "none \u2014 every ir branch verdict stands (T1a/T1b/T1c/N1a/N1b REJECT entire; P1a stratum, no adoption); no completed final stage carries its state",
+  "filed_vs_closed_final_stages": {
+   "chain1_t1a_ir": "filed partial P .083 (shard A frame) -> restated partial P .093 -> closed P .113",
+   "chain1_t1b_ir": "filed partial: no measurable state price (n=13, EXITED yield 1, branch form) -> closed final stage P .000 (n=8, EXITED 0)",
+   "chain1_t1c_ir": "filed partial: banked-realization chain P .061; completed-branch chain P .125 (supplement) -> restated partial P .132 -> closed P .122",
+   "chain2_n1a_ir": "restated partial final stage P .071 -> closed P .101",
+   "chain2_n1b_ir": "filed partial P .095 (completion fragment) -> restated partial P .092 -> closed P .132",
+   "chain3_p1a_ir": "filed partial P .067 (B-seven, n=326) -> restated partial P .067 (n=329) -> closed P .092 (n=401)"
+  }
+ },
+ "gaps": {
+  "basis": "hits census by exact leaf id over every hits.jsonl in the venue results root; counts census over every counts.json; scanned 2026-12-04",
+  "owed_no_hit_set_anywhere": {
+   "gen.deriv_instruments": {
+    "counts_in": [
+     "derivative-efts-harvest-20261129T045841Z",
+     "derivative-efts-hits-c07-20261129T123907Z"
+    ],
+    "counts_total_harvest_store": 312630,
+    "note": "gen beacon second leg; five-leaf main walk in flight at the runner seat"
+   },
+   "ir.irs_pl": {
+    "counts_in": [
+     "derivative-efts-harvest-20261129T045841Z",
+     "derivative-efts-hits-c21-20261129T180034Z"
+    ],
+    "note": "ir beacon second leg (menu.chain_ir_anchor / ir.irs_pl)"
+   },
+   "cr.cds_pl": {
+    "counts_in": [
+     "derivative-efts-harvest-20261129T045841Z"
+    ],
+    "note": "cr beacon second leg (menu.chain_cr_anchor / cr.cds_pl)"
+   },
+   "eq.gq_asr_completed": {
+    "counts_in": [],
+    "note": "no counts and no hit set in any delivered store; T1b eq rides it by reference"
+   }
+  },
+  "banked_but_never_priced": {},
+  "banked_and_priced": {
+   "cr.ndx_cds_pl_near_notional": {
+    "hits_in": [
+     "derivative-efts-hits-byref-supp-20261204T055822Z"
+    ],
+    "note": "priced in this fragment"
+   },
+   "gen.deriv_contracts": {
+    "hits_in": [
+     "derivative-efts-hits-c07-20261129T123907Z"
+    ],
+    "note": "gen beacon contracts leg, priced throughout the family"
+   },
+   "ir.near_swap_outstanding": {
+    "hits_in": [
+     "derivative-efts-hits-c22l-20261130T185623Z"
+    ],
+    "hit_rows": 56236,
+    "counts_total": 56236,
+    "note": "banked since 2026-11-30 in the c22l run; carried as unbanked by every prior fragment because their loaded store set never included that run \u2014 a store-set census defect, not a harvest gap; priced in this fragment, closing the ir L1 link"
+   }
+  },
+  "unnamed_set": "the lane-15 prefixed usage-verb anchors (eq L1 second leg) are an unnamed set in the firing register note, not leaf ids; not censusable by id; eq L1 stays partial on them as filed"
+ }
+}
