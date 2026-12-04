@@ -1,0 +1,51 @@
+{
+ "accession": "0001178913-12-000763",
+ "cik": 1498403,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the filing. Item 11: 'We do not use derivative financial instruments for trading purposes' and 'To date, we have not engaged in hedging transactions'. Note 3a(2): as of December 31, 2011 'the financial instruments of the Company consist of non-derivative assets and liabilities'; Note 3d: financial instruments 'consisted solely of loans and receivables'. Note 3a(4): interest-rate risk runs on deposits and short-term government bonds and management does not consider it material. The only borrowings are plain debt: the CPI-linked NIS bank loan at 2.4% (Note 8) and OCS forgivable loans/grants under IAS 20 (Notes 2r, 12a) - neither is a derivative position.",
+   "location": "Item 11; Note 3a(2), 3a(4), 3d; Note 8; Note 12a",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Express non-use of hedging transactions (Items 3 and 11) plus the statements' own non-derivative/loans-and-receivables characterisation of the whole instrument book (Note 3a(2), 3d); no rate position in year or at the December 31, 2011 anchor."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Currency exposure is borne, never contracted. Note 3a(1) sensitivity tables run on dollar-linked balance-sheet balances only (cash, deposits, payables); Items 3 and 11 state 'To date, we have not engaged in hedging transactions', and the future currency-hedging language is permission form only (R-B8). Item 5 Off-Balance Sheet Arrangements: since inception the Company has not entered into arrangements involving derivative instruments with unconsolidated entities. No FX forward, option or swap is named anywhere in the filing (stem sweep: 'currency swap' and 'cross currency' zero hits).",
+   "location": "Item 3 (Currency Fluctuations risk factor); Item 5 (Off-Balance Sheet Arrangements); Item 11; Note 3a(1)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Express anchor-dated non-engagement in hedging transactions with the exposure (NIS functional vs USD/EUR revenues and expenses) carried unhedged on balance-sheet balances; future hedging is permission language under R-B8.",
+    "fx.ccirs": "Found absent: no cross-currency or currency swap is named anywhere in the filing, so nothing double-grounds ir under R-B1; the silence side is priced on both rows."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity surface anywhere in the filing: a development-stage biopharmaceutical (drug candidates, incubator projects); no commodity forward, future, swap, option or programme in the statements, notes, MD&A or risk factors (stem sweep zero hits for futures/collar and no commodity contract context).",
+   "location": "Whole filing (Items 1-19; Notes 1-17)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere. Note 3b: credit risk is borne on cash, bank deposits and other receivables and is opined remote. The Note 12b(1) bank guarantee (NIS 2.7M at the anchor, CPI-linked, in favour of the Ministry of Finance, secured by the Company's own pledged deposit of NIS 2,125K) is a bank-issued instrument securing the filer's own OCS/incubator obligations - the filer stands as account party under R-B13 and no reference-credit payout is engaged (R-B15 finds nothing). No CDS or credit-linked instrument is named (stem sweep zero hits).",
+   "location": "Note 3b; Note 12a(1)(h); Note 12b(1)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract and no freestanding liability-classified own-share instrument at the anchor: the December 31, 2011 balance sheet carries no derivative or warrant liability and the equity Warrants column runs NIS 6,549K (Dec 31, 2010) to nil (Dec 31, 2011) on the Series 2 expiry. Series 1 warrants (February 2007 TASE IPO, 14,345,000) were liability-classified only while their exercise price was CPI-linked (fair-value changes through operations: 'Gain on adjusting warrants to fair value' in 2007/2008 and NIS 98K in 2009), were reclassified to shareholders' equity in July 2008 when the linkage lapsed, and expired in February 2009 - an own-issued instrument, issuer-side under the R-B2 carve-out, extinguished before FY2011. Series 2 warrants (December 2009, 7,528,946 at a fixed NIS 6.08 exercise price, equity-classified) all expired in December 2011 without exercise - an issuer instrument's expiry, carried on this payload, not an EXITED_YE state. The 2003 Share Option Plan options (6,100,467 shares issuable at the anchor; November 2011 repricing of ~3,700,000 underwater options) are issuer-side compensation apparatus. The Pan Atlantic convertible bridge loan converted pre-IPO in 2007 (history only). The February 2012 private-placement warrants (2,622,157 ADSs at $3.57) are a post-anchor subsequent event (Note 17).",
+   "location": "Item 5 (Critical Accounting Policies - Warrants); statements of changes in equity; Note 2l; Note 9c(1), 9c(3), 9d; Note 17",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side own-share complex only: Series 1 warrants (liability-classified while CPI-linked, equity from July 2008, expired February 2009), Series 2 warrants (fixed-price, equity-classified, expired December 2011), 2003 Share Option Plan options outstanding at the anchor, and the post-anchor February 2012 placement warrants; nothing held and nothing liability-classified at the December 31, 2011 anchor, so eq does not ground under R-B2."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Staged packet queue/seen-pass1/packets/1498403_2011/ (PACKET.md + primary.bin, 20-F zk1211168.htm, 3,558,796 B, sha256 794f5753b9af166cbf31331fca763f0664570dbd3bac6b4843020019be72699e): BioLineRx Ltd. Form 20-F for the fiscal year ended December 31, 2011 (anchor December 31, 2011); accession 0001178913-12-000763 from PACKET.md matches the key. Venue guard BLOCKED verdict (partial-part shell, Part II absent, framed in 10-K part terms) evaluated FALSE on the body: the staged primary carries the complete 20-F on its own form - Part I Items 1-12, Part II Items 13-16G, Part III Items 17-19, signatures, and the audited financial statements (F-1 through F-50) bound inside the primary under Item 18. Whole body read entire and in order; stem sweep (deriv-, hedg-, swap-, credit, default, notional, fair value, warrant, forward, future, option, cap, floor, collar, lock) run as completeness check, every hit eyeballed.",
+ "supersede": true
+}
