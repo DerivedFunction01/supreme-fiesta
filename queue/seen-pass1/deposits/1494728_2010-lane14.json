@@ -1,0 +1,56 @@
+{
+ "accession": "0000919574-11-003945",
+ "cik": 1494728,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use on a whole read: Item 11 and Note 10 state 'The Trust does not hedge its exposure to interest rate risk as that risk is minimal'; the Investment and Operating Restrictions (Item 4) bar the Trust from purchasing, selling or holding derivatives at all; the anchor balance sheet carries only silver bullion and cash; zero swap / notional / 'interest rate swap' hits filing-wide; no hedge designation exists, so no dedesignation event (dedesignat- stem zero hits).",
+   "location": "Item 11 (Quantitative and Qualitative Disclosures About Market Risk); Item 18 Note 10 (Financial Risk); Item 4 Investment and Operating Restrictions (e); Item 3.A / Item 18 F-3 statement of financial position",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "express statement that the Trust does not hedge its interest rate risk exposure, plus the trust-agreement restriction that the Trust will not purchase, sell or hold derivatives"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use on a whole read: Item 11 and Note 10 state 'The Trust does not enter into currency hedging transactions'; the only FX surface is ~$371,000 of Canadian-dollar-denominated liabilities at the anchor, exposure borne and not a position (R-B13); no FX contract of any form and no CCIRS named (fx.ccirs found-absent, R-B1 not engaged).",
+   "location": "Item 11 (Currency risk); Item 18 Note 10 (Currency risk); whole-body stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "express statement that the Trust does not enter into currency hedging transactions"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus sweep: the Trust holds physical silver bullion only \u2014 an asset holding, not a derivative position (R-B14 line); Item 3.D risk factors state 'The Trust does not and will not hold or trade in commodity futures contracts'; the Investment and Operating Restrictions bar derivatives entirely; every futures mention is silver-market description or the CFTC regulatory frame with no filer stance as a party (R-B11); no NPNS election (R-B9 not engaged).",
+   "location": "Item 3.D Risk Factors; Item 4 Investment and Operating Restrictions (e); Item 4 'The Silver Industry' market description; whole-body stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "express statement that the Trust does not and will not hold or trade in commodity futures contracts, plus the trust-agreement bar on holding derivatives; physical bullion held is an asset holding, not derivative use"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus sweep: no credit derivative and no credit-contingent payout anywhere \u2014 zero 'credit default' / 'credit deriv' hits; Note 10's credit risk is counterparty exposure on bullion purchase settlement, borne and not transferred (R-B13); R-B15 not engaged.",
+   "location": "Item 18 Note 10 (Credit risk); whole body; stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout in the whole read; credit surface is settlement counterparty exposure borne"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus sweep: no equity contract entered or held \u2014 no equity swap, forward, purchased option or held warrant (R-D6 / R-B10 not engaged); the Trustee's boilerplate power to deal in options/futures (trust agreement summary) is permission language with no position (R-B8) and is overridden for the Trust by the express derivatives bar. Issuer side: the Trust's own redeemable units only, equity-classified; Note 9 states the Trust 'has not issued any instrument with dilutive potential' \u2014 no warrants, options or convertibles issued or outstanding, so no freestanding liability-classified own-share instrument (R-B2 not engaged).",
+   "location": "Item 18 Note 8 (Unitholders' Capital) and Note 9 (Earnings Per Unit); Item 10.B trust agreement summary; whole-body stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "57,500,000 redeemable trust units issued in the October/November 2010 initial public offering at $10.00 per unit, equity-classified under Note 2.1(vi); no warrants, options or convertible instruments issued (Note 9: no instrument with dilutive potential)"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1494728_2010 (primary.bin 20-F d1206983_20-f.htm, 1,163,624 B, sha256 4824a14c verified against PACKET.md); guard BLOCKED verdict FALSE \u2014 framed in 10-K part terms ('Part II absent') against a 20-F body that carries Part I (Items 1-12), Part II (Items 13-16G) and Part III (Items 17-19, Item 18 financial statements F-1-F-14) entire; whole primary read entire and in order plus over-broad stem sweep with every hit eyeballed",
+ "supersede": true
+}
