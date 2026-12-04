@@ -10,13 +10,26 @@ from __future__ import annotations
 from pathlib import Path
 
 from tools.scanners import (
+    csv_loader,
     denylist_literals,
+    in_place_binary,
     infra_paths,
     live_specifics,
+    one_home,
     scratch_residue,
+    whole_store_read,
 )
 
-SCANNERS = [infra_paths, denylist_literals, live_specifics, scratch_residue]
+SCANNERS = [
+    infra_paths,
+    denylist_literals,
+    live_specifics,
+    scratch_residue,
+    csv_loader,
+    whole_store_read,
+    one_home,
+    in_place_binary,
+]
 
 
 def run_all(root: Path) -> int:
