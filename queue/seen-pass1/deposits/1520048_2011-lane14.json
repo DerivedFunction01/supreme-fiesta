@@ -1,0 +1,56 @@
+{
+ "accession": "0001193125-12-143736",
+ "cik": 1520048,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate contract of any form is named anywhere in the filing (interest-rate stem zero hits on the whole-body sweep; no swap, cap, floor, collar or rate lock of the Trust's). The Trust is a passive net profits interest trust: its December 31, 2011 balance sheet carries only cash ($112,756) and the Net Profits Interest ($713,611,079) and no liabilities at all, and the Trust Agreement limits its activities to owning the Net Profits Interest. The only interest-bearing items are the permitted investments of cash held for distribution (U.S. government obligations, government money market funds, repos, bank CDs - investments, not derivative positions) and Enduro's undrawn $1.0 million letter of credit provided for Trust administrative expenses (Note 1). No CCIRS is named anywhere (R-B1 not engaged). No mortgage pipeline - the registrant is not a lender.",
+   "location": "Item 8, Statement of Assets, Liabilities and Trust Corpus (p.51); Note 1 Organization of the Trust; Item 1 Business (Trustee duties / permitted cash investments); whole-body stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent: no cross-currency or currency swap is named anywhere in the filing"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, position or exposure of the Trust is named anywhere in the filing. All Underlying Properties, production and sales are domestic (Texas, Louisiana, New Mexico) and U.S. dollar denominated; the currency stem returns a single hit (functional-currency prose in the tax discussion). No currency swap or cross-currency swap is named, so no CCIRS double-grounding arises (R-B1 priced from the silence side on both rows).",
+   "location": "Whole body read; Item 2 Properties (all properties in TX/LA/NM); Item 8 financial statements; whole-body stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency or currency swap is named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "The Trust itself holds no commodity derivative position and is a party to no hedge contract. The commodity derivative book disclosed in the filing is Enduro's, not the registrant's: Note 4 is captioned as Enduro's contracts throughout ('Enduro entered into hedge contracts... These hedge contracts include a combination of fixed price swaps, collars and floors'; tables captioned 'Enduro's natural gas commodity derivative contracts' and 'Enduro's oil commodity derivative contracts' as of December 31, 2011 - gas puts 9,000/8,000 Mcf per day and swaps 5,000/4,000 Mcf per day for 2012/2013; oil puts, three-way collars (sub-floor $67.50 / floor $90.00 / cap $110.00) and swaps ~510-520 Bbls per day for 2012/2013; counterparties Merrill Lynch Commodities, Inc. and BNP Paribas per Note 2). The Trust's own balance sheet carries no derivative asset or liability, the Trust Agreement limits the Trust to owning the Net Profits Interest with no management control over the Underlying Properties, and the Conveyance prohibits Enduro from entering new hedging arrangements burdening the Trust. Hedge settlements reach the Trust only as a computation item of the Net Profits Interest (settlement of hedge contracts $732,278 deducted as a cost in the July-September 2011 net profits computation; hedge payments received are offset amounts) - an economic exposure borne through the interest, not a position the registrant stands on as a party (attribution boundary, R-B13 form; filer-as-party stance, R-B11 form). No NPNS election by the Trust is stated (R-B9 not engaged).",
+   "location": "Note 4 Commodity Hedges (p.57); Item 7A Quantitative and Qualitative Disclosures About Market Risk - Hedge Contracts (p.49); Item 1 Computation of Net Profits / Commodity Hedges (pp.10-12); Item 7 net profits computation table (settlement of hedge contracts $732,278); Note 2 Concentration of Credit Risk (hedge counterparties)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.note": "sponsor-level hedge book recorded, not classed: Enduro (grantor/operator, a separate non-consolidated entity) holds fixed price swaps, collars, floors and puts over 2012-2013 oil and natural gas production attributable to the Underlying Properties, outstanding at December 31, 2011; settlements flow through the Conveyance's net profits computation as costs/offset amounts; the Trust is not a counterparty to any of these contracts and carries no derivative asset or liability"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout is named anywhere in the filing (credit default / credit derivative stems zero hits); R-B15 is not engaged. The credit surface is exposure borne only: purchaser concentration (ConocoPhillips ~35% and Occidental Petroleum ~18% of sales included in the net profits calculation, Note 2) and the risk that Enduro's hedge counterparties default on payments owed to Enduro (Item 1A) - neither is a credit position of the Trust (R-B13). The Trust has guaranteed no party's debt (Item 7, Off-Balance Sheet Arrangements: 'The Trust has not guaranteed the debt of any other party'); Enduro's $1.0 million letter of credit runs in the Trust's favour for administrative expenses and was undrawn at the anchor.",
+   "location": "Note 2 Concentration of Credit Risk; Item 7 Off-Balance Sheet Arrangements; Item 1A Risk Factors (hedge counterparty default); whole-body stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative, credit default swap or credit-contingent payout named anywhere in the filing; no guarantee given by the Trust"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract is held or entered by the Trust and no freestanding liability-classified own-share instrument exists: the Trust's only security is its units of beneficial interest (33,000,000 outstanding at December 31, 2011), its balance sheet carries no derivative or warrant liability, and it made no purchases of its own units in the fourth quarter of 2011 (Item 5), so no own-share forward or repurchase contract stands (R-B10 not engaged). Item 5 states expressly: 'The Trust does not have any employees and does not maintain any equity compensation plans.' The warrant stem's only hits are 'when warranted' prose and Enduro's special warranty of title to the Net Profits Interest.",
+   "location": "Item 5 Market for the Registrant's Trust Units (Equity Compensation Plans; Purchases of Equity Securities); Item 8 Statement of Assets, Liabilities and Trust Corpus; whole-body stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, options, rights or convertible instruments issued by the Trust in derivative form; the Trust maintains no equity compensation plans (Item 5 express statement); the only equity is 33,000,000 units of beneficial interest, of which Enduro held 19,800,000 (60%) at the anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1520048_2011 (PACKET.md + primary.bin = Form 10-K d325678d10k.htm, 768,632 B, sha256 b1a4ea79dcc708c76d117471b24cd8004a6eb1cdb971c442eb4993fbba33bb3c verified against PACKET.md); whole read entire and in order plus over-broad stem sweep; venue guard partial-part BLOCKED verdict (Part II absent) FALSE on the body - the staged primary is the complete Form 10-K (cover designates the fiscal year ended December 31, 2011, matching the FY2011 key; Part II entire: Item 5, Item 6, Item 7 MD&A, Item 7A, Item 8 audited financial statements with Notes 1-10, Items 9/9A/9B, alongside Parts I, III, IV, signatures and the Appendix A reserve report)",
+ "supersede": true
+}
