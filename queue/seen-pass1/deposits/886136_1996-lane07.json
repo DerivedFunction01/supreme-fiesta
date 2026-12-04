@@ -1,0 +1,76 @@
+[
+ {
+  "accession": "0000950135-97-001451",
+  "cik": "886136",
+  "fiscal_year": "1996",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 expansion draw bulk supply (bulk shard A, local-main), packet queue/seen-pass1/packets/886136_1996; packet guard-clean, guard verdict not relied on \u2014 body evaluated directly. Primary 10-K read whole (Parts I, II, IV and Item 8 statements/notes; Part III Items 10-14 proxy-incorporated and signature block excepted), plus EX-23 and EX-27 read in place; no EX-13 exhibit in the submission \u2014 statements ride inside the primary. Accession first segment 950135 is the filing agent's CIK; header COMPANY DATA names SAGA COMMUNICATIONS INC with CENTRAL INDEX KEY 0000886136, matching the key.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Interest rate swap agreement outstanding at the December 31, 1996 anchor: total notional $32,000,000, agreement dated November 21, 1995, the Company pays 6.15% fixed and receives LIBOR (5.5% at December 31, 1996) on the same notional, converting the variable Eurodollar rate on a portion of its bank borrowings to fixed; net payments recognized as an adjustment to interest expense; expires December 1999; fair value at December 31, 1996 was ($1,589,809). Approximately $193,000 of additional interest expense was recognized under the swap in 1996 (in-year use). Note 1 states expressly: 'The Company also has an interest rate swap agreement which is its only derivative.' No termination, discontinuation or dedesignation is stated anywhere \u2014 flag false. Named call: an itemized executed fixing (stated notional, stated pay rate, stated receive leg, stated term) is an anchor position, not programme form. Counter-reading \u2014 the swap hedges the Company's own borrowings and might be priced a borrowing term: not taken, it is a freestanding agreement with a bank counterparty, separately fair-valued and itemized, and the filer itself classifies it as a derivative. The LIBOR-plus-margin / prime-plus-margin alternatives under the Facilities are borrower rate-basis elections inside the Company's own loan facilities and are not the ground (recorded non-grounding).",
+    "location": "MD&A 'Liquidity and Capital Resources' (p. 24); Note 3 'Long-Term Debt' (p. 34); Note 1 'Financial Instruments' (p. 32)",
+    "features": {
+     "ir.swap": "pay-fixed / receive-LIBOR interest rate swap converting variable Eurodollar borrowings to fixed",
+     "notional": "$32,000,000",
+     "pay_leg": "6.15% fixed on $32,000,000 notional",
+     "receive_leg": "LIBOR (5.5% at December 31, 1996) on $32,000,000 notional",
+     "agreement_date": "November 21, 1995",
+     "expiry": "December 1999",
+     "fair_value_anchor": "($1,589,809) at December 31, 1996",
+     "in_year_use": "approximately $193,000 additional interest expense recognized under the swap in 1996; net payments recognized as adjustment to interest expense",
+     "filer_classification": "Note 1: the swap 'is its only derivative'",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, or currency swap anywhere; operations are exclusively U.S. domestic broadcasting. The swap is single-currency U.S. dollar \u2014 'Eurodollar' names the USD LIBOR rate basis of the bank borrowings, not a currency leg \u2014 so no CCIRS question arises and no ccirs flags attach. Stem sweep: 'currency' 1 hit (the EX-27 <CURRENCY> U.S. DOLLARS tag), 'cross-currency' 0. Counter-reading \u2014 the Eurodollar denomination of the hedged borrowings grounds fx: not taken, Eurodollar deposits are U.S. dollar instruments and both swap legs are USD.",
+    "location": "Whole filing (Notes 1 and 3; MD&A); EX-27 financial data schedule",
+    "features": {
+     "fx.presence": "none \u2014 no currency contract or exposure disclosed",
+     "ccirs": "not present \u2014 the interest rate swap is single-currency USD; Eurodollar is a USD rate basis, not a currency leg",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: the registrant is a radio/television broadcaster; no commodity futures, forwards, swaps or options, and no NPNS election stated and no commodity forward book for one to attach to. Barter transactions (air time traded for goods and services, recorded at fair value) are operating trades of the Company's own advertising inventory, not a commodity derivative book. Stem sweep: 'futures' 0, 'NPNS' 0, 'normal purchase' 0, 'collar' 0.",
+    "location": "Whole filing; Note 1 'Barter Transactions' (p. 32)",
+    "features": {
+     "cp.presence": "none \u2014 no commodity book of any form",
+     "barter": "air-time-for-goods/services operating trades, not commodity contracts",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or written credit-contingent payout; no fee-earned, loss-reserved guarantee programme running to third-party holders. The only guarantees in the filing are the subsidiaries' guarantees of the Company's own consolidated bank facilities \u2014 stand-ready support of the group's own obligations, intragroup, not cr. The $5,000,000 working-capital tranche of the Revolving Loan 'may be used for ... stand-by letters of credit' \u2014 that is unused facility capacity for bank-issued LCs on the Company's own account (registrant as applicant), no LC stated outstanding, and not a written credit position in any event. Note 8 'Concentration of Credit Risk' concerns the Company's own advertising receivables (exposure as holder, allowance for doubtful accounts), not protection written. Stem sweep: 'credit default' 0; all 'guarantee' hits resolve to the subsidiary guarantees of own debt and a covenant list.",
+    "location": "Note 3 'Long-Term Debt' (pp. 33-34); Note 8 'Concentration of Credit Risk' (p. 38); MD&A 'Liquidity and Capital Resources' (p. 23)",
+    "features": {
+     "cr.presence": "none \u2014 no credit-contingent payout written",
+     "guarantees": "subsidiary guarantees of the registrant's own consolidated bank debt \u2014 stand-ready intragroup support, not cr",
+     "standby_lc": "facility capacity only ($5M tranche usable for stand-by letters of credit); no LC outstanding stated; registrant would be applicant, not writer",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held warrant, option or convertible over another firm's stock anywhere in the filing; the held side is empty. All equity instruments are issuer-side (eq.issuer): the 1992 Stock Option Plan (527,595 employee options outstanding at December 31, 1996, equity-carried); Class B Common Stock convertible at the holder's option into Class A \u2014 an own-share class conversion feature; and the December 1992 IPO warrants over the Company's own Class A shares at $7.68, which expired/were exercised by June 18, 1995. Named call: at the IPO closing the Company itself acquired warrants identical to the public warrants from a stockholder for $669,600 and on June 16, 1995 exercised 1,589,164 of them. Counter-reading \u2014 warrants held by the registrant ground eq under the holding test: not taken, the underlying is the registrant's own Class A shares, so the position is eq.issuer in character, and the exercise closed in June 1995, before FY1996 in any event (pre-period). The pending station purchase agreements (Springfield IL, Des Moines) are executory acquisition agreements for control, not held options; the March 4, 1997 Milwaukee letter of intent is post-anchor.",
+    "location": "Note 6 'Stock Option Plan' (pp. 35-37); Note 10 'Warrants Exercised' (p. 38); Note 11 'Common Stock' (p. 39); Item 5 (p. 16)",
+    "features": {
+     "eq.issuer": "1992 Stock Option Plan options over own shares (527,595 outstanding at the anchor); Class B convertible into Class A at holder's option (own-share class conversion); 1992 IPO warrants over own Class A shares, expired/exercised June 1995",
+     "eq.held_warrants_own_shares": "Company acquired IPO-identical warrants from a stockholder for $669,600 and exercised 1,589,164 on June 16, 1995 \u2014 own-share underlying (eq.issuer) and pre-period; counter-reading recorded in evidence",
+     "eq.held": "none \u2014 no held option or warrant over another firm's stock",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]
