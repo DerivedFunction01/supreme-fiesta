@@ -198,10 +198,17 @@ def cmd_release(args):
 
 def load_panel():
     panel = {}
-    path = os.path.join(REPO, "data", "oracle", "derivatives_data.csv")
-    for r in csv.DictReader(open(path)):
-        panel[(r["cik"], r["year"])] = "user=%s fx=%s ir=%s cp=%s" % (
-            r["user"], r["fx_user"], r["ir_user"], r["cp_user"])
+    path = os.path.join(REPO, "data", "oracle", "derivatives_data.parquet")
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from tools.convert_oracle import load_table
+
+    def fmt(value):
+        return "" if value is None else str(value)
+
+    for r in load_table(path).to_pylist():
+        panel[(fmt(r["cik"]), fmt(r["year"]))] = "user=%s fx=%s ir=%s cp=%s" % (
+            fmt(r["user"]), fmt(r["fx_user"]), fmt(r["ir_user"]), fmt(r["cp_user"]))
     return panel
 
 
