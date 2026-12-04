@@ -1,0 +1,58 @@
+{
+ "accession": "0001193125-12-167992",
+ "cik": 1508475,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form. Item 11 (Quantitative and Qualitative Disclosures About Market Risk) states expressly, at the December 31, 2011 anchor, 'We have not used derivative financial instruments in our investment portfolio'; the rate exposure named is plain short-term bank borrowings of RMB100,000K at a weighted-average fixed rate of 6.76% (Note 12) and capital lease obligations at a weighted average 7.56% (Note 14), plus interest income on deposits and fixed-rate time deposits (Note 6). The swap, notional, collar and rate-lock stems return zero hits over the entire body; no CCIRS is named, so no R-B1 double-grounding; no derivative asset or liability line appears on the consolidated balance sheet at either December 31, 2010 or 2011; the filer is an internet data center operator, not a mortgage bank, so no IRLC pipeline form arises.",
+   "location": "Item 11 (Interest Rate Risk); Notes 6, 12 and 14; consolidated balance sheets F-3/F-4; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "express anchor-dated non-use statement in Item 11 ('We have not used derivative financial instruments in our investment portfolio'); fixed-rate bank borrowings and capital leases only"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract or position. Item 11 states expressly 'We do not believe that we currently have any significant direct foreign exchange risk and have not used any derivative financial instruments to hedge our exposure to such risk'; all revenues and most expenses are RMB-denominated. The FY2011 foreign exchange gain of RMB32,747K on the statements of operations is a transaction and remeasurement gain on foreign-currency balances (Note 2(d)), not a derivative result, and accumulated other comprehensive loss of RMB(54,779)K is foreign currency translation adjustment only (statements of changes in equity; Note 2(z)) - translation residue, not use (R-D2). No forward, swap or option on currency is named anywhere; no CCIRS.",
+   "location": "Item 11 (Foreign Exchange Risk); Note 2(d) and 2(z); consolidated statements of operations F-5; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "fx.nonuse": "express anchor-dated non-use statement in Item 11; RMB functional/reporting operations with translation adjustment carried in other comprehensive loss only"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, futures or forward position of any form. The forward stem hits are ordinary prose only (message storage and forwarding as a service description; a roll-forward of unrecognized tax benefits) and the futures stem returns no contract hit. The filer's purchase commitments are physical and service commitments - capital commitments of RMB211,279K for computer and network equipment and construction (Note 28) and bandwidth and cabinet capacity purchase commitments of RMB419,426K (Note 28) - executory purchase arrangements for its own data center operations with no derivative carrying and no NPNS election stated; capital leases of computer equipment and fiber optic cables (Notes 8, 9, 14) are lease arrangements, not commodity positions.",
+   "location": "Note 28 (Commitments and Contingencies); Notes 8, 9 and 14; Item 5F tabular contractual obligations; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity hedge, futures, forward or swap position stated anywhere in the filing; bandwidth, cabinet and equipment commitments are physical purchase commitments for own operations"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument (R-B15 not engaged; the credit-default stem returns zero hits). Item 5E states expressly 'We have not entered into any financial guarantees or other commitments to guarantee the payment obligations of any third parties.' The guarantees in the filing run the other way: the short-term bank borrowings are guaranteed by a third party guarantor and personally by Mr. Chen Sheng and Mr. Zhang Jun (Note 12) - guarantees received on the filer's own borrowings, not a credit position written or held by the filer (R-B13). Note 3's credit risk disclosure is concentration of cash and receivables exposure borne, not a position. The HK$150 million performance bond in Note 29 is a post-anchor subsequent event (February 2012 spectrum bid) and in any case a compliance bond for the filer's own rollout obligations, not a credit instrument held in FY2011.",
+   "location": "Item 5E (Off-Balance Sheet Arrangements); Note 12; Note 3 (concentration of credit risk); Note 29 (subsequent events); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "express statement in Item 5E that the filer has not entered into financial guarantees of third parties' payment obligations; guarantees in the filing are received on the filer's own bank borrowings"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "One freestanding own-share instrument grounds the row and it exited in-year. Note 4(b)(ii): as part of the September 30, 2010 consideration for the Managed Network Entities, the Company issued the Seller an option to acquire RMB25,000,000 of its ordinary shares at a fixed exercise price of US$8.61 per share, exercisable at any time through June 2012 (fair value at issuance RMB15,174,000). The filing states the option 'is indexed to the RMB:USD currency index in addition to its own shares, it is liability-classified and is remeasured at the end of each reporting period with an adjustment to fair value recorded to the results of operations', carried in amounts due to related parties (Note 23). A freestanding liability-classified own-share instrument grounds eq under the R-B2 exception (it is not an embedded feature of an issued host instrument). The instrument was outstanding through FY2011 and was removed in-year: the supplementary agreements of October 31 and December 15, 2011 'Removed the option to acquire the Company's ordinary shares' and 'Remeasurement of contingent share consideration for the option to acquire the Company's ordinary shares is no longer required pursuant to the removal of the option' (Note 4(b)). At the December 31, 2011 anchor no own-share liability instrument stands: the balance sheet carries no derivative liability and Note 27's recurring fair value table at December 31, 2011 lists only contingent consideration. In-year use with none held at the anchor is EXITED_YE. Considered and not grounding: (i) the call option the Company held to purchase the remaining 49% of the Managed Network Entities (fair value RMB6,765,000) is an embedded feature in those shares which the filing states 'does not qualify for bifurcation accounting' (Notes 2(n) and 4(b)) - non-bifurcated embedded is non-usage under R-B7; it was exercised December 15, 2011; (ii) the contingent consideration in shares for the Managed Network Entities and Gehua acquisitions is an earn-out whose settlement amount is determined by the acquirees' revenue and net profit targets (Note 4(b)), liability-classified and remeasured through earnings (FY2011 fair value change RMB63,185,000), with RMB214,427,000 of contingent consideration payable standing at the anchor (Note 27) - its underlying is acquiree operating performance, not an own-share or market position, so it grounds no class (R-B12); (iii) the VIE exclusive option agreement (Note 1(c)) is consolidation mechanics over the equity of the Company's own consolidated VIE held by nominee shareholders, not a market equity position.",
+   "location": "Note 4(b)(ii) and the supplementary agreements at Note 4(b); Notes 2(n), 23 and 27; consolidated balance sheet F-3/F-4",
+   "state": "EXITED_YE",
+   "features": {
+    "eq.issuer": "Issuer complex, all issuer-side under R-B2 and none grounding a position: (i) Series A, Series B and Series C1 contingently redeemable convertible preferred shares (mezzanine RMB991,110K at December 31, 2010; Series C1 issued January/February 2011 for US$35,000,020 with a beneficial conversion feature of RMB77,170K) - Note 16 states the embedded conversion options and contingent redemption options 'do not qualify for bifurcation accounting' and 'There are no other embedded derivatives that are required to be bifurcated'; all preferred shares converted automatically into Class B ordinary shares on the April 21, 2011 IPO, so the mezzanine balance is nil at the anchor; (ii) the 2010 share incentive plan - options to purchase 18,180,898 ordinary shares outstanding at December 31, 2011, equity-classified share-based compensation under ASC 718 (Note 20); (iii) 24,826,090 fully vested ordinary shares issued to Sunrise Corporate Holding Ltd. for the CEO's past services (Note 20(b)); (iv) Item 12B: 'Warrants and Rights - Not applicable' - no warrants issued; (v) the board-authorized ADS repurchase programme (September 14, 2011, up to US$30 million) was executed as open-market spot repurchases of 3,022,532 ADSs carried as treasury stock at cost (Notes 2(y) and 17) - executed spot purchases, not an own-share forward contract (R-B10 not engaged)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1508475_2011 (primary.bin = 20-F d314052d20f.htm, 2,810,428 B, sha256 c95d7803 verified against PACKET.md); whole read entire and in order plus over-broad stem sweep",
+ "supersede": true
+}
