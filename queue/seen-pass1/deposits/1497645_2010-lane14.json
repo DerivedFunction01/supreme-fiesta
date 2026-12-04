@@ -1,0 +1,47 @@
+{
+ "accession": "0001157523-11-001843",
+ "cik": 1497645,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 7A states 'We do not use any hedge or other instruments to manage interest rate risk'; Item 1A states the filer has not entered into any hedging arrangements and only may, from time to time, enter into interest rate swaps, caps, floors and other interest rate hedging contracts (permission language, R-B5/R-B8). Debt book (Note 11) is plain fixed-rate and LIBOR/Prime-variable mortgage loans; interest-rate floors are loan terms inside the borrowings, not freestanding derivatives. No swap, cap, floor or collar position anywhere in the statements; no mortgage-banking/IRLC pipeline (hotel REIT).",
+   "location": "Item 7A; Item 1A (Interest Rate Risk); Note 11 (Indebtedness)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Express anchor-dated non-use of hedging instruments plus may-use permission language; no interest-rate derivative position in year or at the December 31, 2010 anchor."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency surface anywhere in the filing: all-US hotel operations (65 hotels, 19 states); no FX forward, swap, option or translation exposure in the statements, notes or MD&A; Note 1 fair-value section lists financial instruments as cash, receivables, payables and debt only.",
+   "location": "Whole filing (Items 1-15; Notes 1-19)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity surface anywhere in the filing: hotel operations only; no commodity forward, future, swap or option position or programme in the statements, notes or MD&A.",
+   "location": "Whole filing (Items 1-15; Notes 1-19)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-derivative surface anywhere in the filing: no credit default swap, credit-linked note or credit-contingent payout; 'default' hits are mortgage-loan default/covenant contexts in the filer's own borrowings, not credit contracts (R-B15 finds nothing).",
+   "location": "Whole filing (Items 1-15; Notes 1-19)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract and no freestanding liability-classified own-share instrument: no warrants, converts, forwards or total-return positions in the statements or notes. The 2011 Equity Incentive Plan options (940,000 granted February 14, 2011, post-anchor, at the $9.75 IPO price) are issuer-side compensation apparatus, not an eq position.",
+   "location": "Whole filing (Items 1-15; Notes 1-19); Part III / Exhibit 10.13 (2011 Equity Incentive Plan)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side equity apparatus only: 2011 Equity Incentive Plan option grants made post-anchor in the February 14, 2011 formation transactions; nothing held and nothing liability-classified at the anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Staged packet queue/seen-pass1/packets/1497645_2010/ (PACKET.md + primary.bin, 10-K a6662738.htm, sha256 aa8ee413dd67e5aa21c1ef46ffb4061367a60de2197894928dbfd054584f3777): combined Form 10-K of Summit Hotel Properties, Inc. and Summit Hotel OP, LP for FY ended December 31, 2010; FY2010 financials are the predecessor's (Summit Hotel Properties, LLC). CIK 1497645 is Summit REIT, the consolidating parent (sole member of the GP, consolidates Summit OP), so consolidated positions attribute to it under R-B13. Whole body read entire and in order; stem sweep (deriv-, hedg-, swap-, credit, default, notional, fair value, warrant, forward, future, option, cap, floor, collar, lock) run as completeness check, every hit eyeballed.",
+ "supersede": true
+}
