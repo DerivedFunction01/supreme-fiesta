@@ -1,0 +1,67 @@
+[
+ {
+  "accession": "0000889331-97-000003",
+  "cik": "889331",
+  "fiscal_year": "1996",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet queue/seen-pass1/packets/889331_1996 (PACKET.md + primary.bin), guard-clean; blind first read for lane 07. Full 10-document submission read whole: 10-K primary, EX-10.3, EX-10.10, EX-10.11, EX-10.12, EX-11.1, EX-13.1 (read in place; carries Items 5-8 incl. MD&A, audited consolidated financial statements and Notes 1-9), EX-22.1, EX-23.1, EX-27; Part III Items 10-14 (proxy-incorporated) and the signature block excepted. Cover/header: Littelfuse, Inc. Form 10-K for the fiscal year ended December 28, 1996; Item 1 designates the year ended December 28, 1996 as 'fiscal 1996' (52-53-week year ending the Saturday nearest December 31, adopted effective January 1, 1996); header conformed period 19961228; accession first segment 889331 is the registrant's own CIK per the header COMPANY DATA block. No +/-1 re-key.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: swap, notional, collar, floor, bifurcat- and dedesignat- all return zero hits. The entire rate surface is the registrant's own debt (Note 4): $36.0M Senior Notes at a fixed 6.31% and a $65M bank revolver priced at LIBOR plus a Eurodollar margin of 0.5% at year-end - pricing terms inside the registrant's own loan facility, not freestanding rate contracts or borrower elections itemized as positions. No cap, floor, swap or rate option is itemized in the notes, MD&A or exhibits.",
+    "location": "Note 4 'Long-Term Debt'; MD&A 'Liquidity and Capital Resources' (EX-13.1)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.swap": "none - no swap, cap, floor or collar anywhere in the submission",
+     "debt.pricing": "Senior Notes fixed 6.31%; revolver LIBOR + 0.5% Eurodollar margin - own-facility pricing terms, not freestanding options"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express anchor-dated non-use statement in MD&A: 'The company did not have any foreign exchange derivative positions at year end 1996,' preceded by the natural-hedge rationale - approximately 80% of sales are USD-denominated, the balance primarily Dutch guilders and British pounds, and over 70% of European costs are in European currencies, so 'there is little need to hedge the company's monetary assets, liabilities or commitments.' Sweep: cross-currency zero hits; no FX forward, swap or option itemized anywhere; every currenc- hit is denomination or SFAS 52 translation (cumulative translation adjustment in equity). Counter-reading: the sentence speaks to year-end only, so an in-year position closed before the anchor is not excluded by it alone; not taken as leaving the row open - the completed whole read shows no FX contract, notional, hedge-accounting or derivative disclosure for any period presented, and MD&A frames non-use as the standing posture.",
+    "location": "MD&A 'Liquidity and Capital Resources' (EX-13.1); Note 1 'Foreign Currency Translation'",
+    "features": {
+     "read.coverage": "whole",
+     "fx.statement": "no foreign exchange derivative positions at year end 1996 (MD&A, anchor-dated)",
+     "fx.exposure": "European sales in Dutch guilders / British pounds; SFAS 52 translation only - exposure, not an instrument"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: futures zero hits, NPNS zero, 'normal purchase' zero; no commodity forward, futures or swap book is itemized. Raw materials (copper and copper alloys, zinc, silver, solder, heat-resistant plastics, glass, melamine) are purchased from a number of outside sources for the company's own fabrication and assembly - physical procurement for own supply, never market-carried or net-settled, so no derivative forward book exists for an NPNS question to attach to.",
+    "location": "Item 1 'Manufacturing'; Note 3 'Inventories'",
+    "features": {
+     "read.coverage": "whole",
+     "cp.book": "none - physical raw-material procurement for own manufacture only",
+     "cp.npns": "no election stated and no derivative forward book to elect on"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout written: 'credit default' zero hits and no guarantee programme anywhere. The only letters of credit are $1.8M outstanding under the company's own Credit Agreement (Note 4), bank-issued with the company as applicant supporting its own obligations (the company pays the 0.625% issuance fee) - not cr. The Pacific Engineering license (EX-10.3 Art. VI) carries mutual indemnities for each party's own manufacture, sale or use - own-conduct indemnities, not credit protection; the 'guarantee of performance' hits in the change-of-control employment agreements (EX-10.11/10.12) are a legal-fees clause. No fee-earned, loss-reserved guarantee programme running to third-party holders.",
+    "location": "Note 4 'Long-Term Debt' (letters of credit); EX-10.3 Article VI; EX-10.11/EX-10.12 Section 8",
+    "features": {
+     "read.coverage": "whole",
+     "cr.guarantee_programme": "none - no fee-earned, loss-reserved third-party guarantee programme",
+     "cr.letters_of_credit": "$1.8M bank-issued under own revolver; registrant is applicant for its own obligations - stand-ready in its favour, not written protection"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "The only equity-linked instruments are the registrant's OWN issued securities, all equity-carried and therefore eq.issuer non-usage under the anchor-classification test: warrants to purchase 2,086,222 common shares at $8.36, issued in the December 27, 1991 reorganization, exercisable to December 27, 2001 and not callable (Note 6); employee/director stock options (628,690 outstanding at year-end, APB 25 plans); and the December 1995 Rights Plan (preferred share purchase rights; 200,000 preferred shares reserved, none issued). The company holds no warrant or option over another firm's stock. Named call: the 1996 redemption of 671,060 of its own warrants (charged to additional paid-in capital, ~$16.9M of the $26.8M warrant/share repurchase) - counter-reading eq EXITED_YE; not taken: repurchase of the registrant's own issued warrants is an issuer-side capital transaction, not the exit of a held or written derivative position, and 2,086,222 warrants remained outstanding at year-end in any event. Further named calls: the Sam Hwa purchases (51% October 1995, +14% October 1996; 65% owned and consolidated, EX-22.1) are completed acquisitions for control with no call/put over the remaining minority disclosed - not held options; the Watseka facility lease purchase option runs over real property, not equity securities.",
+    "location": "Note 6 'Shareholders' Equity' (Stock Purchase Warrants; Stock Options; Rights Plan); Consolidated Statements of Shareholders' Equity; Note 2 'Acquisition of Business'; Item 2 facilities table",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "own warrants 2,086,222 shares at $8.36, exercisable to December 27, 2001, equity-carried; employee/director options 628,690 outstanding; December 1995 rights plan (preferred reserved, none issued)",
+     "eq.held": "none - no held warrant/option over another firm's stock"
+    }
+   }
+  }
+ }
+]
