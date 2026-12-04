@@ -1,0 +1,48 @@
+{
+ "accession": "0001171200-10-000880",
+ "cik": 1478454,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "ACTIVE on two grounds. (1) Forward delivery commitments held at the anchor: Note 1 (Financial Instruments) states 'At June 30, 2010 and 2009, the Company was holding forward delivery commitments that qualify as derivative financial instruments'; Note 17 quantifies mandatory sell forward delivery commitments to deliver approximately $7,437,000 in loans to investors outstanding at June 30, 2010 (fixed rates 2.75%-7.125%), used as cash flow hedges against interest-rate risk from rate locked loan origination commitments on mortgage loans held-for-sale, with approximately $340,000 of deferred gains; Note 12 carries forward delivery commitments in other comprehensive income ($191K net of tax in FY2010) and Note 14's Tier I reconciliation carries an unrealized gain on forward delivery commitments of $238K at June 30, 2010 - the filer itself classes its rate-lock / held-for-sale pipeline instruments as derivatives designated as cash flow hedges, grounding ir at the anchor. (2) Item 1 (Loans to One Borrower) states the Bank entered into an interest rate swap with a third party to change the underlying cash flows of the detention-facility loan complex to a variable market rate tied to one-month LIBOR. Note 3's express statement is scoped to investment securities only ('The Company has not entered into any interest rate swaps, options, or futures contracts relating to investment securities') and does not reach the loan-pipeline or loan-level instruments. No dedesignation event: Note 17 states the Company had no gains or losses reclassified into earnings as a result of the discontinuance of cash flow hedges as of June 30, 2010, so dedesignated is false (R-B6).",
+   "location": "Note 17 (Financial Instruments and Off-Balance-Sheet Activities - Forward delivery commitments); Note 1 (Financial Instruments); Note 12 (Comprehensive Income); Note 14 (Tier I reconciliation); Item 1, Loans to One Borrower (interest rate swap); Item 7 MD&A, Off-Balance Sheet Arrangements",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.forward_sale_commitments": "mandatory sell forward delivery commitments to sell whole loans to the secondary market, approximately $7,437,000 of loans to be delivered at June 30, 2010 at fixed rates 2.75%-7.125%, designated as cash flow hedges of rate locked loan origination commitments on mortgage loans held-for-sale; approximately $340,000 of gains deferred at the anchor (Note 17); the filer classes them as derivative financial instruments held at June 30, 2010 (Note 1)",
+    "ir.swap": "interest rate swap with a third party converting the cash flows of the detention-facility commercial real estate / construction loan complex to a variable market rate tied to one-month LIBOR (Item 1, Loans to One Borrower)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no foreign-exchange contract, forward, option, currency swap or cross-currency instrument anywhere in the document set (cross-currency stem zero hits; the only 'currency' occurrences are the name of the Office of the Comptroller of the Currency in the Dodd-Frank discussion). Eagle is a domestic Montana thrift with no foreign operations or FX exposure stated; no CCIRS is named, so R-B1 is not engaged. No FX position at the June 30, 2010 anchor or in-year.",
+   "location": "whole document (read entire + stem sweep); Item 1 (domestic market area only)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no commodity contract, futures position with the filer as a party (R-B11), forward purchase contract or NPNS election anywhere. The only 'commodity' occurrences are market-area economics prose (ranching/agriculture vulnerability to commodity prices; Butte's mining economy and metal/mineral commodity price fluctuations) - class-unspecified exposure prose, not a position (R-B12). No commodity position at the June 30, 2010 anchor or in-year.",
+   "location": "whole document (read entire + stem sweep); Item 1, Market Area (commodity-price prose only)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no credit derivative, credit default swap or credit-contingent payout anywhere (credit-default and credit-derivative stems zero hits), so R-B15 is not engaged. The credit surface is ordinary lending exposure only - loan commitments of $9,029,000 notional, undrawn lines of credit, credit cards and letters of credit of $2,432,000 (Note 17) - commitments to lend, not credit derivatives. No cr position at the June 30, 2010 anchor or in-year.",
+   "location": "whole document (read entire + stem sweep); Note 17 (commitments to extend credit; letters of credit)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no held equity derivative, no warrants (both 'warrant' hits are the ordinary word 'warranted'), no purchased options, no own-share forward contract entered as a party (R-B10), and no freestanding liability-classified own-share instrument (R-B2 v2/v3). The issuer complex stands under eq.issuer: the 2000 Stock Incentive Plan (Note 16 states there were no stock options granted under the Plan as of June 30, 2010; 23,000 restricted shares were granted in fiscal 2001), the ESOP, treasury stock repurchases under the January 2008 repurchase programme (805 shares purchased in FY2010; the programme expired April 5, 2010 on the second-step conversion), and the subordinated debentures issued to Eagle Bancorp Statutory Trust I against its trust preferred securities (Note 9). Nothing grounds an eq position at the June 30, 2010 anchor.",
+   "location": "Note 16 (Stock Incentive Plan; ESOP); Item 5 (issuer purchases of equity securities); Note 9 (Subordinated Debentures); whole document (read entire + stem sweep)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "issuer complex only: 2000 Stock Incentive Plan with no stock options granted as of June 30, 2010 (23,000 restricted shares granted fiscal 2001, five-year vesting); ESOP holding unallocated shares at the anchor; treasury stock repurchases under the 2008 repurchase programme (805 shares in FY2010, programme expired April 5, 2010 at the second-step conversion); $5,155,000 subordinated debentures issued to Eagle Bancorp Statutory Trust I against trust preferred securities (fixed 6.02% to December 15, 2010, then 3-month LIBOR + 1.42%). No warrants issued, no liability-classified freestanding own-share instruments, no own-share forwards entered"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Expansion draw bulk supply (bulk shard B (azure)), run derivative-capture-bulk-b5-20261203T141012Z; packet queue/seen-pass1/packets/1478454_2010/ (PACKET.md + primary.bin, 1,639,927 B, sha256 2f5771af verified against the packet face), guard-clean packet, no BLOCKED verdict issued; cover/designation check: Form 10-K 'For the fiscal year ended June 30, 2010' matches the key year, anchor June 30, 2010; Eagle Bancorp Montana, Inc.; whole primary read entire and in order (Parts I-III and financial statements Notes 1-20; Part III Items 10-14 incorporated by reference to the proxy statement) plus over-broad stem sweep with every hit context eyeballed, read from the staged packet only",
+ "supersede": true
+}
