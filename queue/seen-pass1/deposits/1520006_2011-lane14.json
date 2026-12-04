@@ -1,0 +1,47 @@
+{
+ "accession": "0001193125-12-145249",
+ "cik": 1520006,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use at the anchor: Item 7A (Interest rate risk) states 'We do not use interest rate derivatives to alter interest rate exposure in an attempt to reduce interest rate expense on existing debt', against $113.0M of revolving borrowings outstanding at December 31, 2011 at approximately 5.3% per annum; the only forward language is permission ('If we incur additional indebtedness in the future and at higher interest rates, we may use interest rate derivatives') \u2014 R-B8 permission, not use. The swap stem returns zero hits over the whole body; the debt surface is the plain floating-rate Comerica credit agreement (base-rate / Eurodollar elections, Note 6) and the May 2011 $25.0M term loan refinanced into the revolver in December 2011 \u2014 no rate contract in-year or at the anchor, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Part II, Item 7A (Interest rate risk); Item 8, Note 6 (Revolving Credit Agreement) \u2014 whole read, swap stem zero",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange instrument, foreign-currency exposure hedge, or cross-currency contract anywhere in the whole read. The foreign hits are commodity-market factor boilerplate (domestic and foreign supply/demand of oil and natural gas, price of foreign imports, OPEC) in the business and risk-factor prose, and 'Eurocurrency Liabilities' is the Regulation D reserve definition inside the Eurodollar loan pricing formula (Note 6) \u2014 a loan-pricing term, not a currency position. Operations are exclusively in the United States (Note 2, full-cost cost center). No CCIRS named, so R-B1 not engaged.",
+   "location": "Whole read \u2014 Part I, Item 1/1A (market-factor prose); Item 8, Note 6 (Eurodollar pricing formula)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Anchor-dated open book (R-D1): Note 10 states at December 31, 2011 the Company had three costless collar contracts open for natural gas (calculation periods 07/01/2011\u201312/31/2012, 07/01/2011\u201307/31/2013, 01/01/2012\u201312/31/2012; floors $4.50/$4.50/$4.25, ceilings $5.60/$5.75/$6.17 per MMBtu; aggregate fair value of asset $9,836,034) and three costless collar contracts open for oil (first entered November\u2013December 2011; periods 12/01/2011\u201312/31/2012, 01/01/2012\u201312/31/2012, 01/01/2013\u201312/31/2013; net fair value of liability $554,100) \u2014 total open costless collar contracts $9,281,934 net asset at the anchor. Balance sheet carries derivative instruments of $8,988,767 (current assets) and $847,267 (other assets) against $171,252 (current) and $382,848 (long-term) derivative liabilities at December 31, 2011; realized gain on derivatives $7,106,260 and unrealized gain $5,137,522 in 2011. The collars are expressly not designated as hedging instruments (hedge accounting not elected), so no dedesignation event (R-B6). Single counterparty Comerica Bank.",
+   "location": "Part II, Item 7A (Commodity price exposure); Item 8, Note 10 (Derivative Financial Instruments) and Consolidated Balance Sheets at December 31, 2011",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.collar": "Costless (zero-cost) collars \u2014 purchased put financed by a sold call \u2014 on natural gas (NYMEX Henry Hub settlement) and, first entered November 2011, on oil (NYMEX WTI settlement), all with Comerica Bank as single counterparty; open at December 31, 2011: three natural gas collars (300,000 / 150,000 / 150,000 MMBtu per month; floors $4.50 / $4.50 / $4.25, ceilings $5.60 / $5.75 / $6.17; fair value of asset $9,836,034) and three oil collars (20,000 / 10,000 / 20,000 Bbl per month; net fair value of liability $554,100); not designated as hedging instruments, fair-value changes recognized currently in revenues"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, or credit-contingent payout class anywhere in the whole read (R-B15 not engaged; credit-default and credit-derivative stems zero). The credit surface is exposure borne and own obligations: counterparty credit risk on the Comerica collar book and customer / joint-interest receivable credit risk (Item 7A, Note 2 Credit Risk), parent and subsidiary guarantees of the firm's own Credit Agreement borrowings (Note 6), and the Employee Option Exercise Loan Program guaranty ($1,326,000 of employee loans secured at December 31, 2011, fair value considered minimal, no liability recorded; programme terminated April 2011) \u2014 none is a credit position or a payout contingent on a third party's credit.",
+   "location": "Whole read \u2014 Part II, Item 7A (Counterparty and customer credit risk); Item 8, Notes 2, 6 and 8",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, own-share forward, purchased option, or held warrant in the whole read, and no convertible instrument (the only debt is the Credit Agreement revolver and the refinanced term loan, Note 6). The Item 5 equity-compensation table's 1,024,500 'options, warrants or rights' are the 2003 Stock and Incentive Plan stock options of Note 8's rollforward \u2014 1,024,500 options outstanding at December 31, 2011 at a $9.75 weighted average exercise price, no warrants outstanding. The options were reclassified from equity to liability instruments on November 22, 2010 under ASC 718 and are carried inside accrued liabilities as accrued stock-based compensation ($2,859,527 at December 31, 2011, Note 14) \u2014 employee compensation apparatus, not an ASC 815-40 derivative liability and not a freestanding issued warrant, written put or written call of R-B2 v3's scope; recorded under eq.issuer. Share repurchases were executed purchases (none in 2011; the Employee Share Repurchase Program was terminated in April 2011) \u2014 no forward or ASR, R-B10 not engaged.",
+   "location": "Part II, Item 5 (Equity Compensation Plan Information); Item 8, Notes 8, 9 and 14 \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side equity complex, no derivative position: 2003 Stock and Incentive Plan stock options \u2014 1,024,500 outstanding at December 31, 2011 (weighted average exercise price $9.75, aggregate intrinsic value $2,303,435), reclassified from equity to liability instruments on November 22, 2010 and measured at fair value as a compensation liability within accrued liabilities ($2,859,527 accrued stock-based compensation at December 31, 2011); restricted stock grants under the same plan; treasury stock of 1,179,175 Class A shares at cost; Employee Share Repurchase Program and Employee Option Exercise Loan Program both terminated April 2011. No warrants or convertible instruments issued."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "expansion draw bulk supply (bulk shard B (azure); lane 13 catch-up commission, ten-key FY2011 batch #3), capture run derivative-capture-bulk-b6-20261203T141013Z, primary verified against the packet face (accession 0001193125-12-145249, sha256 24817cc8fd73b794f0cf8a82ae7282e092805b13d10857d3622ac2750052c54d); cover/designation check first: Form 10-K cover designates Matador Resources Company, fiscal year ended December 31, 2011 \u2014 designation matches the key year; venue guard verdict BLOCKED ('Part II absent') is FALSE on the staged body: Part II (Items 5\u20139B) is present entire in the primary \u2014 the item headings are letter-spaced in the source HTML, which defeated the guard's part detection \u2014 so the body reads whole; the financial statements stand inside the primary at Part IV (Notes F-1\u2013F-51), no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
