@@ -78,6 +78,15 @@ is a morphology slot.** Verb NEAR(6) any class core:
   utilize 0.163, engage in 0.102 — the bare/infinitive forms
   collapse: they live in capability and policy prose ("may
   use", "to purchase commitments", "does not engage in").
+  **Correction (2026-12-04, lane 14's rev2 shard-A body
+  pricing, pricing/gentemplate-rev2-scoring-20261204.md):**
+  this dimension priced the verb in NEAR-window form. In
+  contiguous exact form on bodies, use/uses both carry
+  (pooled .863/.923; the five shard-A adoptions are all
+  use/uses forms) — the bare-use collapse is a property of
+  the window form, not the lexeme. The collapse stands for
+  hold/holds/purchase/maintain, which are near-absent from
+  bodies as exact phrases (on-frame n ≤ 25 each).
 - maintain ~0.00 in window form (sub-floor), employ ~0.00,
   sell 0.531 / sells 0.600 (thin), carries 0.506
   (contaminated both sides, as flagged).
