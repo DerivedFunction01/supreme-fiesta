@@ -1,0 +1,1458 @@
+{
+ "fragment": "v2.7 delta candidate pricing \u2014 shard B completion leg (lane 14, 2026-12-03). Completes pricing/v27-scoring-20261203.json (shard A leg, 725e5412).",
+ "register_scored": "pricing/v27-candidate-firing.json \u2014 70 leaves (68 register + 2 supplement at 81967ea2); this leg prices shard B = the 35 leaves whose counts stand in the v27-b counts",
+ "hit_store": {
+  "run": "derivative-efts-counts-v27-b-rd3-20261204T010924Z",
+  "venue": "azure, COMPLETE, exit 0, collected out-of-band and hash-verified against the session",
+  "hits_jsonl_bytes": 137129915,
+  "hits_jsonl_sha256": "cf3859638079ed81413e4deb9aeb46825af790f2c2c8971fa5c28fdc1eb43225",
+  "counts_json_sha256": "1681fc23432684664cdb6b52f9318d96a65f5a3c791cce280559df1e8b325692",
+  "counts_note": "counts sha byte-identical to the rd2 terminal counts (1681fc23) \u2014 the rd3 re-drive re-walked hits on the rd2 counts face; counts carry three forms (10-K / 10-Q / EX-13 x 2001-2025 = 75 cells per leaf) while the hits walk harvests the 10-K / 10-Q cells only (1,339 cells), identical in form to shard A",
+  "hits_stored": 410704,
+  "hit_errors": 0,
+  "walk_completeness": "per leaf, hit rows equal the counts summed over walked cells exactly (no mismatches); the only leaves with counted-but-unwalked nonzero cells are the seven query_error leaves",
+  "dedupe": "hit rows deduped on (leaf, accession) before any intersection: 410,704 rows -> 400,190 distinct pairs (10,514 duplicates removed)"
+ },
+ "frame": "register current heads (register/knowns.csv), decided states only, accession filing-year 2001-2025 \u2014 the menu/beacon frame, rebuilt on the grown register. Join: accession-exact, dash normalization on both sides. Frame construction: accession-level per class; an accession carrying divergent states for a class is dropped for that class.",
+ "frame_totals": {
+  "ir": {
+   "total": 5137,
+   "ACTIVE_YE": 1272,
+   "EXITED_YE": 138,
+   "INACTIVE": 3727,
+   "usage": 1410,
+   "divergent_accessions_dropped": 28
+  },
+  "fx": {
+   "total": 5145,
+   "ACTIVE_YE": 1071,
+   "EXITED_YE": 96,
+   "INACTIVE": 3978,
+   "usage": 1167,
+   "divergent_accessions_dropped": 20
+  },
+  "cp": {
+   "total": 5155,
+   "ACTIVE_YE": 583,
+   "EXITED_YE": 40,
+   "INACTIVE": 4532,
+   "usage": 623,
+   "divergent_accessions_dropped": 9
+  },
+  "eq": {
+   "total": 5129,
+   "ACTIVE_YE": 674,
+   "EXITED_YE": 96,
+   "INACTIVE": 4359,
+   "usage": 770,
+   "divergent_accessions_dropped": 36
+  },
+  "cr": {
+   "total": 5161,
+   "ACTIVE_YE": 304,
+   "EXITED_YE": 18,
+   "INACTIVE": 4839,
+   "usage": 322,
+   "divergent_accessions_dropped": 4
+  }
+ },
+ "frame_drift_vs_shard_a": "shard A frame was ~4,950 per class on the then-current register; this leg's frame is 5,129-5,161 per class (register growth to 6,587 decided keys plus the stricter accession-level divergence drop: 28/20/9/36/4 dropped vs shard A's 6/6/5/0/0). No shard-A verdict rested on a margin this drift crosses; the anchor pairs are recomputed below.",
+ "anchor_pairs_recomputed": {
+  "ir": {
+   "n": 1316,
+   "A": 889,
+   "E": 74,
+   "I": 353,
+   "P": 0.676,
+   "R": 0.699,
+   "filed_P": 0.73,
+   "filed_R": 0.699,
+   "filed_n": 1213
+  },
+  "fx": {
+   "n": 117,
+   "A": 105,
+   "E": 2,
+   "I": 10,
+   "P": 0.897,
+   "R": 0.098,
+   "filed_P": 0.917,
+   "filed_R": 0.094,
+   "filed_n": 109
+  },
+  "cp": {
+   "n": 125,
+   "A": 66,
+   "E": 5,
+   "I": 54,
+   "P": 0.528,
+   "R": 0.113,
+   "filed_P": 0.553,
+   "filed_R": 0.113,
+   "filed_n": 114
+  },
+  "eq": {
+   "n": 106,
+   "A": 47,
+   "E": 6,
+   "I": 53,
+   "P": 0.443,
+   "R": 0.07,
+   "filed_P": 0.49,
+   "filed_R": 0.069,
+   "filed_n": 100
+  },
+  "cr": {
+   "n": 336,
+   "A": 203,
+   "E": 12,
+   "I": 121,
+   "P": 0.604,
+   "R": 0.668,
+   "filed_P": 0.636,
+   "filed_R": 0.73,
+   "filed_n": 332
+  }
+ },
+ "anchor_pairs_note": "class anchor nodes (menu.chain_<class>_anchor, banked chain-a/chain-b hit sets) re-priced on this leg's frame: P moves -.020 to -.054 and R within .062 of the filed pairs (menu-chain-scoring-20261203); no filed verdict rests on an anchor node alone at these margins \u2014 no verdict moves.",
+ "guard_anchor_intersections": {
+  "ir_gl_zero_swap_or_v27 ^ ir anchor": {
+   "n": 50,
+   "ACTIVE_YE": 20,
+   "EXITED_YE": 9,
+   "INACTIVE": 21
+  },
+  "ir_gl_no_irs_agrmt_or_v27 ^ ir anchor": {
+   "n": 18,
+   "ACTIVE_YE": 7,
+   "EXITED_YE": 6,
+   "INACTIVE": 5
+  },
+  "ir_nu1_no_irs_v27 ^ ir anchor": {
+   "n": 14,
+   "ACTIVE_YE": 8,
+   "EXITED_YE": 4,
+   "INACTIVE": 2
+  },
+  "cr_gl_cds_term_v27 ^ cr anchor": {
+   "n": 22,
+   "ACTIVE_YE": 16,
+   "EXITED_YE": 2,
+   "INACTIVE": 4
+  },
+  "sh_gl_not_curr_have_or_v27 ^ anchors": {
+   "ir": {
+    "n": 64,
+    "ACTIVE_YE": 24,
+    "EXITED_YE": 1,
+    "INACTIVE": 39
+   },
+   "fx": {
+    "n": 3,
+    "ACTIVE_YE": 3,
+    "EXITED_YE": 0,
+    "INACTIVE": 0
+   },
+   "cp": {
+    "n": 4,
+    "ACTIVE_YE": 1,
+    "EXITED_YE": 0,
+    "INACTIVE": 3
+   },
+   "eq": {
+    "n": 9,
+    "ACTIVE_YE": 1,
+    "EXITED_YE": 0,
+    "INACTIVE": 8
+   },
+   "cr": {
+    "n": 18,
+    "ACTIVE_YE": 2,
+    "EXITED_YE": 0,
+    "INACTIVE": 16
+   }
+  },
+  "sh_dr_nonuse_exact_v27 ^ anchors": {
+   "ir": {
+    "n": 9,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 1,
+    "INACTIVE": 8
+   },
+   "fx": {
+    "n": 0
+   },
+   "cp": {
+    "n": 2,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 2
+   },
+   "eq": {
+    "n": 0
+   },
+   "cr": {
+    "n": 2,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 2
+   }
+  },
+  "sh_nu1_no_deriv_v27 ^ ir anchor": {
+   "n": 117,
+   "ACTIVE_YE": 72,
+   "EXITED_YE": 9,
+   "INACTIVE": 36
+  },
+  "sh_nu1_no_hedge_v27 ^ ir anchor": {
+   "n": 111,
+   "ACTIVE_YE": 78,
+   "EXITED_YE": 7,
+   "INACTIVE": 26
+  }
+ },
+ "leaf_prices": {
+  "cp_natgas_swap_v27": {
+   "class": "cp",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"natural gas swap\" OR \"natural gas swaps\" OR \"natural gas collar\" OR \"natural gas collars\" OR \"gas price swaps\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 7755,
+   "verdict": "adopt",
+   "verdict_note": "stratum/feature: P(ACTIVE) .917 / P(usage) .972 on n=72",
+   "own_class_price": {
+    "n": 72,
+    "ACTIVE_YE": 66,
+    "EXITED_YE": 4,
+    "INACTIVE": 2,
+    "P_target": 0.917,
+    "R_target": 0.113
+   }
+  },
+  "cr_cds_bought_sold_v27": {
+   "class": "cr",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"credit protection bought\" OR \"credit protection sold\" OR \"credit default swap protection\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 530,
+   "verdict": "adopt",
+   "verdict_note": "stratum/feature, thin: 12 ACTIVE / 1 EXITED / 0 INACTIVE on n=13",
+   "own_class_price": {
+    "n": 13,
+    "ACTIVE_YE": 12,
+    "EXITED_YE": 1,
+    "INACTIVE": 0,
+    "P_target": 0.923,
+    "R_target": 0.039
+   }
+  },
+  "cr_def_cds_is_v27": {
+   "class": "cr",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"credit default swap is\" OR \"credit default swaps are\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 2156,
+   "verdict": "reject",
+   "verdict_note": "definitional burden inverted: P(INACTIVE) .143, 70 of 84 hits ACTIVE",
+   "own_class_price": {
+    "n": 84,
+    "ACTIVE_YE": 70,
+    "EXITED_YE": 2,
+    "INACTIVE": 12,
+    "P_target": 0.143,
+    "R_target": 0.002
+   }
+  },
+  "cr_gl_cds_term_v27": {
+   "class": "cr",
+   "kind": "near",
+   "role": "exit",
+   "query": "credit NEAR(2) default NEAR(2) swaps NEAR(8) terminated",
+   "target": "EXITED_YE",
+   "distinct_accessions_all_forms": 822,
+   "verdict": "reject",
+   "verdict_note": "EXITED-enrichment mass member fails locally: P(EXITED) .091, 16 of 22 hits ACTIVE; as a guard on the cr anchor it kills the same 16 ACTIVE (anchor intersection = the full hit set)",
+   "own_class_price": {
+    "n": 22,
+    "ACTIVE_YE": 16,
+    "EXITED_YE": 2,
+    "INACTIVE": 4,
+    "P_target": 0.091,
+    "R_target": 0.111
+   }
+  },
+  "cr_linked_v27": {
+   "class": "cr",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"credit-linked notes\" OR \"credit-linked note\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 2006,
+   "verdict": "adopt",
+   "verdict_note": "stratum/feature: P(ACTIVE) .823 on n=62",
+   "own_class_price": {
+    "n": 62,
+    "ACTIVE_YE": 51,
+    "EXITED_YE": 0,
+    "INACTIVE": 11,
+    "P_target": 0.823,
+    "R_target": 0.168
+   }
+  },
+  "cr_part_guar_v27": {
+   "class": "cr",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"swap participation\" OR \"swap participations\" OR \"swap guarantee\" OR \"first-to-default\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 0,
+   "verdict": "hold-by-error-gap",
+   "verdict_note": "seeded legacy query_error (HTTP 500 on the counts face), zero cells walked",
+   "own_class_price": {
+    "n": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P_target": null,
+    "R_target": null
+   }
+  },
+  "eq_def_warr_is_v27": {
+   "class": "eq",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"equity swap is\" OR \"total return swap is\" OR \"warrant is a\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 1172,
+   "verdict": "reject",
+   "verdict_note": "definitional burden inverted: P(INACTIVE) .353 on n=17",
+   "own_class_price": {
+    "n": 17,
+    "ACTIVE_YE": 9,
+    "EXITED_YE": 2,
+    "INACTIVE": 6,
+    "P_target": 0.353,
+    "R_target": 0.001
+   }
+  },
+  "eq_index_fut_v27": {
+   "class": "eq",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"stock index futures\" OR \"equity index swap\" OR \"equity index options\" OR \"stock index options\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 4864,
+   "verdict": "hold",
+   "verdict_note": "P(ACTIVE) .608 / P(usage) .646 on n=79 \u2014 stratum-weak",
+   "own_class_price": {
+    "n": 79,
+    "ACTIVE_YE": 48,
+    "EXITED_YE": 3,
+    "INACTIVE": 28,
+    "P_target": 0.608,
+    "R_target": 0.071
+   }
+  },
+  "eq_prefixed_use_v27": {
+   "class": "eq",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"entered into equity\" OR \"entered into capped call\" OR \"entered into accelerated share\" OR \"entered into total return\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 4471,
+   "verdict": "reject",
+   "verdict_note": "P(ACTIVE) .264, P(INACTIVE) .642 \u2014 the prefixed entry forms land on issuer-side prose",
+   "own_class_price": {
+    "n": 53,
+    "ACTIVE_YE": 14,
+    "EXITED_YE": 5,
+    "INACTIVE": 34,
+    "P_target": 0.264,
+    "R_target": 0.021
+   }
+  },
+  "eq_swap_deriv_v27": {
+   "class": "eq",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"equity swap\" OR \"equity swaps\" OR \"equity contracts\" OR \"equity derivatives\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 14961,
+   "verdict": "hold",
+   "verdict_note": "P(ACTIVE) .556 on n=250 \u2014 the generic form dilutes",
+   "own_class_price": {
+    "n": 250,
+    "ACTIVE_YE": 139,
+    "EXITED_YE": 9,
+    "INACTIVE": 102,
+    "P_target": 0.556,
+    "R_target": 0.206
+   }
+  },
+  "eq_warr_liab_v27": {
+   "class": "eq",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"warrant liability\" OR \"warrant liabilities\" OR \"derivative warrant\" OR \"warrant derivative\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 40202,
+   "verdict": "hold",
+   "verdict_note": "P(ACTIVE) .554 / P(EXITED) .105 on n=287 \u2014 splits between the liability-classified ACTIVE population and descriptive prose",
+   "own_class_price": {
+    "n": 287,
+    "ACTIVE_YE": 159,
+    "EXITED_YE": 30,
+    "INACTIVE": 98,
+    "P_target": 0.554,
+    "R_target": 0.236
+   }
+  },
+  "fx_def_curr_is_v27": {
+   "class": "fx",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"currency swap is\" OR \"forward contract is\" OR \"foreign currency forward contract is\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 4031,
+   "verdict": "reject",
+   "verdict_note": "definitional burden inverted: P(INACTIVE) .314",
+   "own_class_price": {
+    "n": 51,
+    "ACTIVE_YE": 35,
+    "EXITED_YE": 0,
+    "INACTIVE": 16,
+    "P_target": 0.314,
+    "R_target": 0.004
+   }
+  },
+  "fx_nu1_no_fx_v27": {
+   "class": "fx",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"no forward exchange\" OR \"no foreign exchange contracts\" OR \"no foreign currency contracts\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 2617,
+   "verdict": "hold",
+   "verdict_note": "nonuse direction holds at stratum grade: P(INACTIVE) .794 on n=34, but 2 ACTIVE + 5 EXITED ride it and recall is .007 \u2014 short of guard grade",
+   "own_class_price": {
+    "n": 34,
+    "ACTIVE_YE": 2,
+    "EXITED_YE": 5,
+    "INACTIVE": 27,
+    "P_target": 0.794,
+    "R_target": 0.007
+   }
+  },
+  "ir_def_swap_agree_v27": {
+   "class": "ir",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"interest rate swap is a\" OR \"interest rate swap is an\" OR \"interest rate swaps are agreements\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 2448,
+   "verdict": "reject",
+   "verdict_note": "definitional burden inverted: P(INACTIVE) .054, 35 of 37 hits ACTIVE",
+   "own_class_price": {
+    "n": 37,
+    "ACTIVE_YE": 35,
+    "EXITED_YE": 0,
+    "INACTIVE": 2,
+    "P_target": 0.054,
+    "R_target": 0.001
+   }
+  },
+  "ir_gl_no_irs_agrmt_or_v27": {
+   "class": "ir",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"no interest rate swap agreements\" OR \"not a party to any interest rate swap\" OR \"no interest rate swaps outstanding\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 2071,
+   "verdict": "reject",
+   "verdict_note": "as a guard: P(INACTIVE) .409 on n=22 and its ir-anchor intersection kills 7 ACTIVE of 18; the delta's guard direction does not carry",
+   "own_class_price": {
+    "n": 22,
+    "ACTIVE_YE": 7,
+    "EXITED_YE": 6,
+    "INACTIVE": 9,
+    "P_target": 0.409,
+    "R_target": 0.002
+   }
+  },
+  "ir_gl_zero_swap_or_v27": {
+   "class": "ir",
+   "kind": "combination",
+   "role": "exit",
+   "query": "\"no interest rate swap\" OR \"no interest rate swaps\" OR \"no interest rate derivative\" OR \"no interest rate hedge\" OR \"held no interest rate\"",
+   "target": "EXITED_YE",
+   "distinct_accessions_all_forms": 4979,
+   "verdict": "reject",
+   "verdict_note": "EXITED-enrichment member fails locally in both uses: as an EXITED stratum P(EXITED) .153 with ACTIVE yield 2.2x EXITED (20/9); as a guard on the ir anchor it kills 20 ACTIVE to catch 9 EXITED + 21 INACTIVE of 50",
+   "own_class_price": {
+    "n": 59,
+    "ACTIVE_YE": 20,
+    "EXITED_YE": 9,
+    "INACTIVE": 30,
+    "P_target": 0.153,
+    "R_target": 0.065
+   }
+  },
+  "ir_nu1_no_irs_v27": {
+   "class": "ir",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"no interest rate swap agreements\" OR \"not a party to any swaps\" OR \"no such swaps outstanding\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 1269,
+   "verdict": "reject",
+   "verdict_note": "nonuse form inverted: P(ACTIVE) .471 > P(INACTIVE) .294 on n=17",
+   "own_class_price": {
+    "n": 17,
+    "ACTIVE_YE": 8,
+    "EXITED_YE": 4,
+    "INACTIVE": 5,
+    "P_target": 0.294,
+    "R_target": 0.001
+   }
+  },
+  "ir_pre133_agree_v27": {
+   "class": "ir",
+   "kind": "combination",
+   "role": "inst",
+   "query": "\"interest rate exchange agreement\" OR \"interest rate exchange agreements\" OR \"interest rate protection agreement\" OR \"interest rate cap agreement\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 0,
+   "verdict": "hold-by-error-gap",
+   "verdict_note": "seeded legacy query_error (HTTP 500 on the counts face), zero cells walked",
+   "own_class_price": {
+    "n": 0,
+    "ACTIVE_YE": 0,
+    "EXITED_YE": 0,
+    "INACTIVE": 0,
+    "P_target": null,
+    "R_target": null
+   }
+  },
+  "sh_boil_legal_deriv_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "era_boil",
+   "query": "\"shareholder derivative\" OR \"derivative action\" OR \"derivative lawsuit\" OR \"derivative litigation\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 0,
+   "verdict": "hold-by-error-gap",
+   "verdict_note": "seeded legacy query_error (HTTP 500 on the counts face), zero cells walked",
+   "per_class": {
+    "ir": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "fx": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cp": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "eq": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cr": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    }
+   }
+  },
+  "sh_boil_trans133_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "era_boil",
+   "query": "\"transition adjustment\" OR \"cumulative effect adjustment\" OR \"adoption of SFAS 133\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 87167,
+   "verdict": "hold",
+   "verdict_note": "era stratum: P(INACTIVE) .590 ir / .683 fx / .867 cp / .798 eq / .860 cr on n~890 \u2014 era conditioning only, no class burden use",
+   "per_class": {
+    "ir": {
+     "n": 887,
+     "ACTIVE_YE": 347,
+     "EXITED_YE": 17,
+     "INACTIVE": 523,
+     "P_target": 0.59,
+     "R_target": 0.14
+    },
+    "fx": {
+     "n": 888,
+     "ACTIVE_YE": 260,
+     "EXITED_YE": 21,
+     "INACTIVE": 607,
+     "P_target": 0.684,
+     "R_target": 0.153
+    },
+    "cp": {
+     "n": 889,
+     "ACTIVE_YE": 112,
+     "EXITED_YE": 6,
+     "INACTIVE": 771,
+     "P_target": 0.867,
+     "R_target": 0.17
+    },
+    "eq": {
+     "n": 887,
+     "ACTIVE_YE": 158,
+     "EXITED_YE": 21,
+     "INACTIVE": 708,
+     "P_target": 0.798,
+     "R_target": 0.162
+    },
+    "cr": {
+     "n": 891,
+     "ACTIVE_YE": 119,
+     "EXITED_YE": 6,
+     "INACTIVE": 766,
+     "P_target": 0.86,
+     "R_target": 0.158
+    }
+   }
+  },
+  "sh_def_deriv_glossary_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"a derivative instrument is\" OR \"derivatives are financial instruments\" OR \"derivatives are contracts\" OR \"legal contract between two parties\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 4371,
+   "verdict": "reject",
+   "verdict_note": "definitional burden inverted-to-weak: P(INACTIVE) .250 ir / .397 fx / .571 cp / .577 eq / .551 cr",
+   "per_class": {
+    "ir": {
+     "n": 76,
+     "ACTIVE_YE": 55,
+     "EXITED_YE": 2,
+     "INACTIVE": 19,
+     "P_target": 0.25,
+     "R_target": 0.005
+    },
+    "fx": {
+     "n": 78,
+     "ACTIVE_YE": 47,
+     "EXITED_YE": 0,
+     "INACTIVE": 31,
+     "P_target": 0.397,
+     "R_target": 0.008
+    },
+    "cp": {
+     "n": 77,
+     "ACTIVE_YE": 31,
+     "EXITED_YE": 2,
+     "INACTIVE": 44,
+     "P_target": 0.571,
+     "R_target": 0.01
+    },
+    "eq": {
+     "n": 78,
+     "ACTIVE_YE": 30,
+     "EXITED_YE": 3,
+     "INACTIVE": 45,
+     "P_target": 0.577,
+     "R_target": 0.01
+    },
+    "cr": {
+     "n": 78,
+     "ACTIVE_YE": 34,
+     "EXITED_YE": 1,
+     "INACTIVE": 43,
+     "P_target": 0.551,
+     "R_target": 0.009
+    }
+   }
+  },
+  "sh_def_non_deriv_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"does not meet the definition of a derivative\" OR \"no bifurcation\" OR \"exception from derivative accounting\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 0,
+   "verdict": "hold-by-error-gap",
+   "verdict_note": "seeded legacy query_error (HTTP 500 on the counts face), zero cells walked",
+   "per_class": {
+    "ir": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "fx": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cp": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "eq": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cr": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    }
+   }
+  },
+  "sh_def_notional_is_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"notional amount is not exchanged\" OR \"notional value represents\" OR \"notional amount is\" OR \"notional value is\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 0,
+   "verdict": "hold-by-error-gap",
+   "verdict_note": "seeded legacy query_error (HTTP 500 on the counts face), zero cells walked",
+   "per_class": {
+    "ir": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "fx": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cp": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "eq": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cr": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    }
+   }
+  },
+  "sh_def_scope_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "def_burden",
+   "query": "\"meets the definition of a derivative\" OR \"definition of a derivative instrument\" OR \"an underlying and a notional amount\" OR \"no initial net investment\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 6589,
+   "verdict": "reject",
+   "verdict_note": "definitional burden inverted-to-weak: P(INACTIVE) .353 ir / .471 fx / .612 cp / .561 eq / .682 cr \u2014 'meets the definition' prose is position-carrying prose",
+   "per_class": {
+    "ir": {
+     "n": 85,
+     "ACTIVE_YE": 54,
+     "EXITED_YE": 1,
+     "INACTIVE": 30,
+     "P_target": 0.353,
+     "R_target": 0.008
+    },
+    "fx": {
+     "n": 85,
+     "ACTIVE_YE": 44,
+     "EXITED_YE": 1,
+     "INACTIVE": 40,
+     "P_target": 0.471,
+     "R_target": 0.01
+    },
+    "cp": {
+     "n": 85,
+     "ACTIVE_YE": 32,
+     "EXITED_YE": 1,
+     "INACTIVE": 52,
+     "P_target": 0.612,
+     "R_target": 0.011
+    },
+    "eq": {
+     "n": 82,
+     "ACTIVE_YE": 31,
+     "EXITED_YE": 5,
+     "INACTIVE": 46,
+     "P_target": 0.561,
+     "R_target": 0.011
+    },
+    "cr": {
+     "n": 85,
+     "ACTIVE_YE": 25,
+     "EXITED_YE": 2,
+     "INACTIVE": 58,
+     "P_target": 0.682,
+     "R_target": 0.012
+    }
+   }
+  },
+  "sh_dr_ineff_aoci_phr_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "beacon",
+   "query": "\"ineffective portion of the gain\" OR \"ineffective portion of the loss\" OR \"hedge ineffectiveness recognized\" OR \"reclassified from aoci\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 0,
+   "verdict": "hold-by-error-gap",
+   "verdict_note": "seeded legacy query_error (HTTP 500 on the counts face), zero cells walked",
+   "per_class": {
+    "ir": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "fx": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cp": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "eq": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cr": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    }
+   }
+  },
+  "sh_dr_nonuse_exact_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"currently have no derivative\" OR \"held no derivative\" OR \"no open derivative\" OR \"did not hold derivative\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 1688,
+   "verdict": "adopt",
+   "verdict_note": "stratum/feature, thin: P(INACTIVE) .90 ir / .95 fx / .70 cp / .95 eq / .95 cr on n=20 per class; its anchor intersections kill zero ACTIVE specimens",
+   "per_class": {
+    "ir": {
+     "n": 20,
+     "ACTIVE_YE": 1,
+     "EXITED_YE": 1,
+     "INACTIVE": 18,
+     "P_target": 0.9,
+     "R_target": 0.005
+    },
+    "fx": {
+     "n": 20,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 1,
+     "INACTIVE": 19,
+     "P_target": 0.95,
+     "R_target": 0.005
+    },
+    "cp": {
+     "n": 20,
+     "ACTIVE_YE": 4,
+     "EXITED_YE": 2,
+     "INACTIVE": 14,
+     "P_target": 0.7,
+     "R_target": 0.003
+    },
+    "eq": {
+     "n": 20,
+     "ACTIVE_YE": 1,
+     "EXITED_YE": 0,
+     "INACTIVE": 19,
+     "P_target": 0.95,
+     "R_target": 0.004
+    },
+    "cr": {
+     "n": 20,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 1,
+     "INACTIVE": 19,
+     "P_target": 0.95,
+     "R_target": 0.004
+    }
+   }
+  },
+  "sh_era_asu2017_12_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "era_boil",
+   "query": "\"ASU 2017-12\" OR \"Targeted Improvements to Accounting for Hedging\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 10902,
+   "verdict": "hold",
+   "verdict_note": "era stratum: post-2017 habitat marker, P(ACTIVE) ir .636 on n~132 \u2014 era conditioning only",
+   "per_class": {
+    "ir": {
+     "n": 132,
+     "ACTIVE_YE": 84,
+     "EXITED_YE": 1,
+     "INACTIVE": 47,
+     "P_target": 0.356,
+     "R_target": 0.013
+    },
+    "fx": {
+     "n": 133,
+     "ACTIVE_YE": 57,
+     "EXITED_YE": 3,
+     "INACTIVE": 73,
+     "P_target": 0.549,
+     "R_target": 0.018
+    },
+    "cp": {
+     "n": 132,
+     "ACTIVE_YE": 26,
+     "EXITED_YE": 1,
+     "INACTIVE": 105,
+     "P_target": 0.795,
+     "R_target": 0.023
+    },
+    "eq": {
+     "n": 133,
+     "ACTIVE_YE": 16,
+     "EXITED_YE": 0,
+     "INACTIVE": 117,
+     "P_target": 0.88,
+     "R_target": 0.027
+    },
+    "cr": {
+     "n": 133,
+     "ACTIVE_YE": 11,
+     "EXITED_YE": 1,
+     "INACTIVE": 121,
+     "P_target": 0.91,
+     "R_target": 0.025
+    }
+   }
+  },
+  "sh_era_sfas119_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "era_boil",
+   "query": "\"SFAS 119\" OR \"Statement No. 119\" OR \"SFAS No. 119\" OR \"Statement 119\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 0,
+   "verdict": "hold-by-error-gap",
+   "verdict_note": "seeded legacy query_error (HTTP 500 on the counts face), zero cells walked",
+   "per_class": {
+    "ir": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "fx": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cp": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "eq": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    },
+    "cr": {
+     "n": 0,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 0,
+     "P_target": null,
+     "R_target": null
+    }
+   }
+  },
+  "sh_gl_not_curr_have_or_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"do not currently have any\" OR \"do not currently hold any\" OR \"did not have any derivative\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 33360,
+   "verdict": "adopt",
+   "verdict_note": "stratum/feature: P(INACTIVE) .898 ir / .921 fx / .929 cp / .818 eq / .976 cr \u2014 the strongest nonuse form in either shard; REJECT as a hard guard/lock: its ir-anchor intersection still carries 24 ACTIVE of 64",
+   "per_class": {
+    "ir": {
+     "n": 382,
+     "ACTIVE_YE": 36,
+     "EXITED_YE": 3,
+     "INACTIVE": 343,
+     "P_target": 0.898,
+     "R_target": 0.092
+    },
+    "fx": {
+     "n": 382,
+     "ACTIVE_YE": 26,
+     "EXITED_YE": 4,
+     "INACTIVE": 352,
+     "P_target": 0.921,
+     "R_target": 0.088
+    },
+    "cp": {
+     "n": 382,
+     "ACTIVE_YE": 26,
+     "EXITED_YE": 1,
+     "INACTIVE": 355,
+     "P_target": 0.929,
+     "R_target": 0.078
+    },
+    "eq": {
+     "n": 379,
+     "ACTIVE_YE": 57,
+     "EXITED_YE": 12,
+     "INACTIVE": 310,
+     "P_target": 0.818,
+     "R_target": 0.071
+    },
+    "cr": {
+     "n": 381,
+     "ACTIVE_YE": 8,
+     "EXITED_YE": 1,
+     "INACTIVE": 372,
+     "P_target": 0.976,
+     "R_target": 0.077
+    }
+   }
+  },
+  "sh_nu1_no_deriv_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"did not hold any derivative\" OR \"did not enter into any derivative\" OR \"does not use derivative\" OR \"do not use derivative\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 44100,
+   "verdict": "hold",
+   "verdict_note": "stratum in cp/eq/cr only (P(INACTIVE) .898/.898/.986); as a guard its ir-anchor intersection kills 72 ACTIVE of 117 \u2014 guard use rejected",
+   "per_class": {
+    "ir": {
+     "n": 422,
+     "ACTIVE_YE": 92,
+     "EXITED_YE": 17,
+     "INACTIVE": 313,
+     "P_target": 0.742,
+     "R_target": 0.084
+    },
+    "fx": {
+     "n": 418,
+     "ACTIVE_YE": 116,
+     "EXITED_YE": 17,
+     "INACTIVE": 285,
+     "P_target": 0.682,
+     "R_target": 0.072
+    },
+    "cp": {
+     "n": 422,
+     "ACTIVE_YE": 37,
+     "EXITED_YE": 6,
+     "INACTIVE": 379,
+     "P_target": 0.898,
+     "R_target": 0.084
+    },
+    "eq": {
+     "n": 420,
+     "ACTIVE_YE": 35,
+     "EXITED_YE": 8,
+     "INACTIVE": 377,
+     "P_target": 0.898,
+     "R_target": 0.086
+    },
+    "cr": {
+     "n": 422,
+     "ACTIVE_YE": 6,
+     "EXITED_YE": 0,
+     "INACTIVE": 416,
+     "P_target": 0.986,
+     "R_target": 0.086
+    }
+   }
+  },
+  "sh_nu1_no_hedge_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"does not hedge\" OR \"do not hedge\" OR \"did not hedge\" OR \"no hedging activities\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 23205,
+   "verdict": "hold",
+   "verdict_note": "weak stratum cp/eq/cr (P(INACTIVE) .796/.815/.892); ir/fx at .595/.653 with ACTIVE-heavy anchor intersections \u2014 guard use rejected",
+   "per_class": {
+    "ir": {
+     "n": 247,
+     "ACTIVE_YE": 92,
+     "EXITED_YE": 8,
+     "INACTIVE": 147,
+     "P_target": 0.595,
+     "R_target": 0.039
+    },
+    "fx": {
+     "n": 248,
+     "ACTIVE_YE": 79,
+     "EXITED_YE": 7,
+     "INACTIVE": 162,
+     "P_target": 0.653,
+     "R_target": 0.041
+    },
+    "cp": {
+     "n": 250,
+     "ACTIVE_YE": 49,
+     "EXITED_YE": 2,
+     "INACTIVE": 199,
+     "P_target": 0.796,
+     "R_target": 0.044
+    },
+    "eq": {
+     "n": 249,
+     "ACTIVE_YE": 41,
+     "EXITED_YE": 5,
+     "INACTIVE": 203,
+     "P_target": 0.815,
+     "R_target": 0.047
+    },
+    "cr": {
+     "n": 250,
+     "ACTIVE_YE": 26,
+     "EXITED_YE": 1,
+     "INACTIVE": 223,
+     "P_target": 0.892,
+     "R_target": 0.046
+    }
+   }
+  },
+  "sh_tbl_fv_al_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "table_struct",
+   "query": "\"asset fair value\" OR \"liability fair value\" OR \"total notional amount\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 36015,
+   "verdict": "hold",
+   "verdict_note": "table-structure stratum, weak: P(ACTIVE) ir .603, below stratum grade elsewhere",
+   "per_class": {
+    "ir": {
+     "n": 385,
+     "ACTIVE_YE": 232,
+     "EXITED_YE": 14,
+     "INACTIVE": 139,
+     "P_target": 0.603,
+     "R_target": 0.182
+    },
+    "fx": {
+     "n": 388,
+     "ACTIVE_YE": 162,
+     "EXITED_YE": 7,
+     "INACTIVE": 219,
+     "P_target": 0.418,
+     "R_target": 0.151
+    },
+    "cp": {
+     "n": 388,
+     "ACTIVE_YE": 67,
+     "EXITED_YE": 3,
+     "INACTIVE": 318,
+     "P_target": 0.173,
+     "R_target": 0.115
+    },
+    "eq": {
+     "n": 387,
+     "ACTIVE_YE": 97,
+     "EXITED_YE": 17,
+     "INACTIVE": 273,
+     "P_target": 0.251,
+     "R_target": 0.144
+    },
+    "cr": {
+     "n": 388,
+     "ACTIVE_YE": 77,
+     "EXITED_YE": 3,
+     "INACTIVE": 308,
+     "P_target": 0.198,
+     "R_target": 0.253
+    }
+   }
+  },
+  "sh_tbl_gross_net_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "table_struct",
+   "query": "\"gross amounts recognized\" OR \"net amounts presented\" OR \"gross amounts not offset\" OR \"net derivative positions\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 16130,
+   "verdict": "adopt",
+   "verdict_note": "ir stratum: P(ACTIVE) .718 on n=142; hold in fx/cp/eq/cr (.497/.434/.273/.176)",
+   "per_class": {
+    "ir": {
+     "n": 142,
+     "ACTIVE_YE": 102,
+     "EXITED_YE": 3,
+     "INACTIVE": 37,
+     "P_target": 0.718,
+     "R_target": 0.08
+    },
+    "fx": {
+     "n": 143,
+     "ACTIVE_YE": 71,
+     "EXITED_YE": 4,
+     "INACTIVE": 68,
+     "P_target": 0.497,
+     "R_target": 0.066
+    },
+    "cp": {
+     "n": 143,
+     "ACTIVE_YE": 62,
+     "EXITED_YE": 2,
+     "INACTIVE": 79,
+     "P_target": 0.434,
+     "R_target": 0.106
+    },
+    "eq": {
+     "n": 143,
+     "ACTIVE_YE": 39,
+     "EXITED_YE": 5,
+     "INACTIVE": 99,
+     "P_target": 0.273,
+     "R_target": 0.058
+    },
+    "cr": {
+     "n": 142,
+     "ACTIVE_YE": 25,
+     "EXITED_YE": 3,
+     "INACTIVE": 114,
+     "P_target": 0.176,
+     "R_target": 0.082
+    }
+   }
+  },
+  "sh_tbl_loc_bs_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "table_struct",
+   "query": "\"location in statement of financial position\" OR \"balance sheet location\" OR \"location of derivative\"",
+   "target": "ACTIVE_YE",
+   "distinct_accessions_all_forms": 37710,
+   "verdict": "hold",
+   "verdict_note": "table-structure stratum, weak: P(ACTIVE) ir .577 / fx .460 on n~308",
+   "per_class": {
+    "ir": {
+     "n": 307,
+     "ACTIVE_YE": 177,
+     "EXITED_YE": 20,
+     "INACTIVE": 110,
+     "P_target": 0.577,
+     "R_target": 0.139
+    },
+    "fx": {
+     "n": 309,
+     "ACTIVE_YE": 142,
+     "EXITED_YE": 5,
+     "INACTIVE": 162,
+     "P_target": 0.46,
+     "R_target": 0.133
+    },
+    "cp": {
+     "n": 307,
+     "ACTIVE_YE": 100,
+     "EXITED_YE": 5,
+     "INACTIVE": 202,
+     "P_target": 0.326,
+     "R_target": 0.172
+    },
+    "eq": {
+     "n": 308,
+     "ACTIVE_YE": 41,
+     "EXITED_YE": 8,
+     "INACTIVE": 259,
+     "P_target": 0.133,
+     "R_target": 0.061
+    },
+    "cr": {
+     "n": 309,
+     "ACTIVE_YE": 16,
+     "EXITED_YE": 2,
+     "INACTIVE": 291,
+     "P_target": 0.052,
+     "R_target": 0.053
+    }
+   }
+  },
+  "sh_zone_7a_nonuse_v27": {
+   "class": "sh",
+   "kind": "combination",
+   "role": "nonuse_nu1",
+   "query": "\"no material market risk\" OR \"not exposed to material\"",
+   "target": "INACTIVE",
+   "distinct_accessions_all_forms": 2599,
+   "verdict": "hold",
+   "verdict_note": "thin: P(INACTIVE) .75-1.0 on n=12 per class, and its ir-anchor intersection is 3/3 ACTIVE",
+   "per_class": {
+    "ir": {
+     "n": 12,
+     "ACTIVE_YE": 3,
+     "EXITED_YE": 0,
+     "INACTIVE": 9,
+     "P_target": 0.75,
+     "R_target": 0.002
+    },
+    "fx": {
+     "n": 12,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 12,
+     "P_target": 1.0,
+     "R_target": 0.003
+    },
+    "cp": {
+     "n": 12,
+     "ACTIVE_YE": 0,
+     "EXITED_YE": 0,
+     "INACTIVE": 12,
+     "P_target": 1.0,
+     "R_target": 0.003
+    },
+    "eq": {
+     "n": 12,
+     "ACTIVE_YE": 3,
+     "EXITED_YE": 0,
+     "INACTIVE": 9,
+     "P_target": 0.75,
+     "R_target": 0.002
+    },
+    "cr": {
+     "n": 12,
+     "ACTIVE_YE": 2,
+     "EXITED_YE": 1,
+     "INACTIVE": 9,
+     "P_target": 0.75,
+     "R_target": 0.002
+    }
+   }
+  }
+ },
+ "conjunctions_recheck": {
+  "source": "shard A companion (pricing/v27-scoring-20261203.json) \u2014 57 pairs not priced, blocking leg named per pair",
+  "rechecked": "every blocked pair's named leg re-checked against the landed shard-B set",
+  "result": "no pair newly stands. The only pairs whose blocking text names shard-B material are the 12 cr pairs, all blocked on f1 v27_boil_no_anc = boilerplate-hit AND NOT (sh_notional_rc OR ch_pos_mat). Shard B's landing does not cure them: (a) the fifth boilerplate leaf, sh_boil_cap_ftt_v27, stands shard-A-unharvested and has never landed in either shard's walked set; (b) one landed boilerplate leaf, sh_boil_legal_deriv_v27, is itself error-gap (counted cells un-walked); (c) the NOT-anchor leg is a full-store composite (sh_notional_rc / ch_pos_mat are cascade features, not leaves of this register) and stands in no shard of this fire. Pairs cr 1 and cr 2 additionally carry never-fired f2 legs (v27_nu2_zero, v27_aoci_roll \u2014 delta leaves absent from the firing register). All other 45 blocked pairs name cascade-internal or prior-store composites untouched by this landing.",
+  "priced_pairs_total": "3 of 60 (all from shard A: eq pair 2 adopted, cp pairs 4/5 held); cr 12 stay hold-by-gap with legs named"
+ },
+ "gaps": {
+  "error_gap_seven": [
+   "cr_part_guar_v27",
+   "ir_pre133_agree_v27",
+   "sh_boil_legal_deriv_v27",
+   "sh_def_non_deriv_v27",
+   "sh_def_notional_is_v27",
+   "sh_dr_ineff_aoci_phr_v27",
+   "sh_era_sfas119_v27"
+  ],
+  "error_gap_note": "the rd3 clone predates the leaf-flag cure: each carries a seeded legacy query_error flag (HTTP 500 on its counts face) with zero errored cells, its counted cells un-walked, and tranche_complete held false on the run's face for exactly this tail. Their recorded counts are flag-poisoned partial-form reads (28-72 of 75 cells counted), never zeros. Closing act: the rd4 resume already fired at lane 02's runner seat (cured canonical harvester, seeded with rd3's banked counts + progress; drops the legacy flags on entry, re-counts the missing cells, walks the seven entire). The seven price on rd4's landing; nothing else in this fragment waits on rd4.",
+  "still_open_from_shard_a": "shard A unharvested 6 (cp_jet_diesel_v27, sh_boil_cap_ftt_v27, sh_dr_7a_no_enter_v27, sh_lc_no_longer_prob_v27, sh_not_caps_near10_v27, sh_not_floors_near10_v27), shard A error-gap 4 (ir_dr_bps_7a_swap_v27, sh_dr_curr_no_deriv_v27, sh_dr_fwd_opt_not_v27, sh_dr_opt_grant_stk_v27), shard A partial 1 unresolved (sh_gl_had_no_deriv_v27 full-frame price) \u2014 all ride the v27-a rd3 landing, not this one",
+  "cp_corn_fut_near3_v27": "confirmed absent from the firing register's 70 leaves (68 + supplement + held-out slop leaf checked) \u2014 never fired, no price owed, as the shard-A fragment recorded"
+ },
+ "verdict_census_shard_b": {
+  "adopt": 6,
+  "reject": 11,
+  "hold-by-error-gap": 7,
+  "hold": 11
+ },
+ "verdict_census_register_total": {
+  "adopt": 14,
+  "reject": 16,
+  "hold": 22,
+  "hold-by-gap": 7,
+  "hold-by-error-gap": 11,
+  "note": "arithmetic over this leg (adopt 6 / reject 11 / hold 11 / hold-by-error-gap 7) and the shard-A fragment's filed census (adopt 8 / reject 5 / hold 11 / hold-by-gap 7 / error-gap 4); the register's 70 leaves are now all priced or gapped with the gap named"
+ }
+}
