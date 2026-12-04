@@ -1,0 +1,51 @@
+{
+ "accession": "0001137789-24-000068",
+ "cik": 1137789,
+ "classes": {
+  "ir": {
+   "dedesignated": true,
+   "evidence": "Note 8: interest rate swaps designated as cash flow hedges converting the Term Loans A1/A2/A3 variable rate to fixed were terminated on September 13, 2023, when the term loans were repaid from the 2028 Notes proceeds - the Company received $25 million cash from the counterparty, discontinued the related hedge accounting prospectively, and recognized the $104 million net gain deferred in AOCI in fiscal 2024 earnings because the hedged interest payments would not occur; Note 8 states expressly 'As of June 28, 2024, the Company does not have any interest rate swap contracts' and the AOCI cash-flow-hedge balance is $0 at the anchor. In-year use with none held at the anchor: EXITED_YE. Dedesignated=true on the termination form: the filer frames the anchor-year event as a discontinuance of designated hedge relationships (R-B6 - the filer's discontinuation framing sets the flag, FSA specimen boundary); the contracts were extinguished by the termination rather than surviving as stand-alone derivatives.",
+   "location": "Note 8 (Derivative Instruments and Hedging Activities); Item 7A; AOCI rollforward in Note 2 / statements of comprehensive income",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.swaps": "Designated cash-flow-hedge interest rate swaps on Term Loans A1/A2/A3 (variable-to-fixed), terminated September 13, 2023 in-year on repayment of the term loans; $25M cash received, $104M deferred AOCI gain recognized in FY2024; expressly none outstanding at June 28, 2024."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 8 gross-notional table at June 28, 2024: foreign currency forward exchange contracts outstanding in both forms - designated cash flow hedges $35 million notional (fair value liability $(1) million in Accrued expenses) hedging forecasted foreign-currency expenditures, and nondesignated forwards $165 million notional (fair value asset $1 million) hedging balance-sheet monetary positions; Item 7A totals $200 million notional (SGD $141M, CNY $29M, THB $21M, GBP $9M), all maturing within 12 months. Held at the anchor: ACTIVE_YE. No cross-currency swap is named anywhere in the filing (stem sweep: 'cross currency'/'cross-currency' zero hits), so R-B1 is not engaged.",
+   "location": "Note 8 (Derivative Instruments and Hedging Activities); Item 7A quantitative table",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "FX forward exchange contracts held at June 28, 2024: $35M notional designated as cash flow hedges of forecasted foreign-currency expenditures and $165M notional nondesignated hedging balance-sheet monetary positions; total $200M across SGD/CNY/THB/GBP, maturities within 12 months."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity derivative, no futures stance as a party (R-B11), and no NPNS election (R-B9 not engaged) anywhere in the filing; the sole commodity surface is the 'Commodity and Other Manufacturing Costs' risk-factor prose on input costs (rare earth elements, components, freight), which is cost exposure borne, not a position (R-B12). Note 15 purchase obligations ($56M inventory components, $62M equipment) are executory purchase commitments, not derivatives.",
+   "location": "Whole filing (Part I risk factors; Note 15 Commitments)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit default swap ('credit default' zero hits) and no credit-contingent payout, so R-B15 is not engaged. Note 12 Guarantees carries officer/director indemnifications, ordinary-course indemnification obligations and the product warranty reserve ($149M) - none is a credit derivative. Counterparty-default and debt cross-default language is risk/indenture prose, exposure borne rather than a position held (R-B13).",
+   "location": "Whole filing (Note 12 Guarantees; Part I risk factors)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Note 8: a Total Return Swap is outstanding at the anchor - notional $112 million at June 28, 2024 ($108 million at June 30, 2023), nondesignated, settles monthly, matures June 2025, entered to manage equity market risk on the Seagate Deferred Compensation Plan (SDCP) non-qualified deferred compensation liabilities, with a $10 million gain recognized in fiscal 2024 Operating expenses; an equity swap the firm entered and holds at year-end grounds eq ACTIVE_YE. Corroborating: the privately negotiated purchased capped call transactions on the Company's own shares (cap price $107.848 per share, $95 million cost charged to APIC, equity-classified and not accounted for as derivatives) remain outstanding to the 2028 Notes' expiry - purchased options while outstanding are eq positions under the FEATURES.md eq boundary.",
+   "location": "Note 8 (Derivative Instruments and Hedging Activities - Total Return Swap; Capped Call Transactions)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.evidence": "Total return swap (equity swap) held at June 28, 2024: $112M notional, nondesignated, monthly settlement, matures June 2025, hedging SDCP deferred-compensation equity exposure; FY2024 gain $10M. Purchased capped calls on own shares (cap $107.848, cost $95M to APIC) outstanding to 2028.",
+    "eq.issuer": "2028 Exchangeable Senior Notes, $1.5 billion 3.50% issued September 13, 2023 by Seagate HDD Cayman, exchange rate 12.1253 ordinary shares per $1,000, not exchangeable at the anchor; conversion feature equity-classified/unbifurcated, outstanding at year end - issuer instrument under R-B2, does not set the eq state. Share-based compensation (2022 EIP RSUs/PSUs/options, ESPP) is compensation, not the payload."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "source": "Blind whole read of the staged packet only (queue/seen-pass1/packets/1137789_2024: PACKET.md + primary.bin, 10-K stx-20240628.htm, 2,589,015 B, sha256 5d47e9fd78bf825ee64d4646c9096153e61db79c1a7a16dbec8a62b78a8fb3e7, verified against PACKET.md); cover/designation check: Form 10-K cover designates Seagate Technology Holdings plc, fiscal year ended June 28, 2024 - designation matches the key year and accession 0001137789-24-000068 is the FY2024 annual report's own; anchor June 28, 2024. Venue guard: the packet is guard-clean (no BLOCKED verdict issued), so no guard disposition arises; the staged body proves whole on its own form - complete 10-K, Part I Items 1-4, Part II Items 5-9C entire, Item 8 financial statements with Notes 1-19, Part IV Item 15 exhibit index; Part III Items 10-14 (incorporated by reference to the proxy statement) and the signature block are the known-empty exclusion. Read entire and in order plus the over-broad stem sweep, every hit context eyeballed.",
+ "supersede": true
+}
