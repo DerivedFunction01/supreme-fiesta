@@ -1,0 +1,53 @@
+{
+ "accession": "0001144204-11-017498",
+ "cik": 1499780,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Two interest rate swap agreements entered November 2008, $25 million total notional, held at the December 31, 2010 anchor at a combined fair-value liability of $1,800K (Note 18): a $10,000K-notional swap effective November 28, 2008 to November 29, 2013 (6-month LIBOR exchanged for fixed 2.40% to November 23, 2010, thereafter fixed 3.60% on the counterparty's November 23, 2010 option selection; FV $715K) and a $15,000K-notional swap effective November 28, 2008 to November 28, 2013 (3-month LIBOR for fixed 2.45% to November 29, 2010, thereafter fixed 3.64% on the counterparty's option selection; FV $1,085K); the counterparty-held rate-basis options are terms of the swaps themselves, classed with the swaps. Item 11: 'We entered into two interest rate swap agreements as of December 31, 2010 and 2009'; Item 5.B: the swaps 'remain in place on the date of this annual report'; balance sheet carries 'Derivative financial instruments' $1,800K (Note 24 fair-value hierarchy, Level 2). The swaps were never designated: Note 2.28 states the Company's derivative financial instruments have not qualified for hedge accounting and Item 5.B states expressly 'we did not use and have not used any financial instruments designated in our financial statements as those with hedging purposes' - no designation, so no dedesignation event exists (R-B6 not engaged; dedesignat- stem zero hits filing-wide); the rate-fixing is an anchor-dated carrying assertion under R-D1.",
+   "location": "Note 18 - Derivative financial instruments; Item 11 - Interest Rates; Item 5.B - Financial Instruments; Note 2.28; Note 23 - Interest rate risk; Note 24 - Financial Instruments; consolidated statement of financial position (F-3)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "two pay-fixed interest rate swaps, $25M aggregate notional ($10M to Nov 2013, $15M to Nov 2013), undesignated, FV liability $1,800K at the anchor, hedging the Credit Suisse / Deutsche Schiffsbank floating-rate facilities"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign exchange forward contracts stood at a $10K fair-value liability at December 31, 2009 and at nil at December 31, 2010 (Note 18 derivative census; Note 24 fair-value hierarchy carries the same pair) - a forward position live at the opening of FY2010 and exited in-year, none held at the anchor. No other FX derivative in FY2010: Item 11 states the Company 'historically have not mitigated the risk associated with exchange rate fluctuations through the use of financial derivatives' beyond this, and the reported FX losses ($(870)K in 2010) arise from Euro cash deposits held for expense payments and currency exchanges (Item 5 MD&A) - transaction surface, not a position. No currency swap and no cross-currency swap is named anywhere, so fx.ccirs is found-absent and R-B1 is not engaged.",
+   "location": "Note 18 - Derivative financial instruments; Note 24 - Financial Instruments; Item 11 - Currency and Exchange Rates; Item 5 - Operating and Financial Review (MD&A)",
+   "state": "EXITED_YE",
+   "features": {
+    "fx.forwards": "foreign exchange forward contracts carried at a $10K fair-value liability at December 31, 2009 and nil at December 31, 2010 (Notes 18 and 24) - position live at the opening of FY2010, exited in-year, none held at the anchor"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position in-year or at the anchor. Note 18's census of the Company's derivative financial instruments carries only interest rate swaps and foreign exchange forward contracts - no forward freight agreement, fuel swap or other commodity instrument. The only freight-derivative surface is the Item 3.D risk factor: 'From time to time, we may take positions in derivative instruments including forward freight agreements, or FFAs' - permission/possibility language with no position stated (R-B5/R-B8), so INACTIVE not EXITED_YE. Item 11 (Commodity Risk Exposure): 'Because we do not intend to hedge our fuel costs' - bunker/fuel exposure borne, and under time charters the charterers bear bunker cost in any event.",
+   "location": "Note 18 - Derivative financial instruments; Item 3.D - Risk Factors (FFA risk factor); Item 11 - Commodity Risk Exposure",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "express non-hedging of fuel costs (Item 11) and a derivative census (Note 18) carrying no commodity instrument; FFA surface is risk-factor permission language only"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout anywhere in the filing (R-B15 not engaged; 'credit default' and 'default swap' stems zero hits). The credit surface is borne counterparty risk: charterer creditworthiness and bank-deposit counterparty risk (Item 3.D; Note 23 Credit risk) - exposure borne by the filer, not a credit position (R-B13). Loan covenant cross-default language (Item 5, credit facility events of default) is a term of the filer's own borrowings, not a credit-contingent payout contract.",
+   "location": "Note 23 - Credit risk; Item 3.D - Risk Factors; Note 18 - Derivative financial instruments (census); stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position and no liability-classified own-share instrument. The issuer surface is plain common shares only: 7,289,688 shares outstanding at December 31, 2010 (Note 10); Class B common shares and preferred shares are authorized but 'no Class B shares or preferred shares have been issued' at the anchor, and the planned 2011 Class B stock dividend was not issued in FY2010. The Long Term Incentive Plan is an equity-settled share-award compensation plan (Note 13; Note 2.25) - compensation apparatus, issuer-side, not an eq position; diluted EPS treats unvested LTIP awards as options for computation only (Note 11). No warrants (warrant- stem hits are vessel purchase warranties and a loan representation-and-warranty covenant), no convertible instruments, no own-share forwards or repurchase contracts (R-B2 issuer form; R-B10 not engaged).",
+   "location": "Note 10 - Share Capital and Share Premium; Note 13 - Share Based Payment; Note 11 - Earnings per Share; Item 12; stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "issuer instruments examined: common shares outstanding only; Class B and preferred authorized but unissued at the anchor; LTIP equity-settled share awards are compensation apparatus; no warrants, converts or liability-classified own-share instruments"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion draw bulk supply (bulk shard B (azure), exception re-drive; lane 02 capture derivative-capture-bulk-bpin3-20261203T144819Z), primary verified against the packet face (accession 0001144204-11-017498, 20-F v216015_20f.htm, 2700816 B, sha256 8943ce88224b2c8fb7a1dec3db0141290de3b93338ae681520c55646294b2baf); packet carries a venue guard BLOCKED verdict ('partial-part shell: Part III/IV structure present, Part II absent') - FALSE on the body: the staged primary proves whole on its own 20-F form - Part I entire (Items 1-10 incl. Item 5 MD&A and Item 10), Item 11 Quantitative and Qualitative Disclosures About Market Risk, Item 12, Part II entire (Items 13, 14, 15, 16A-16G), Part III (Items 17, 18, 19), signatures, and the Item 18 consolidated financial statements with Notes 1-25 (F-1 to F-37) bound inside the primary - no delegation to an absent exhibit; the guard verdict is framed in 10-K part terms against a 20-F body; cover/designation check first: Form 20-F cover of Globus Maritime Limited designates the fiscal year ended December 31, 2010 - designation matches the key year, anchor December 31, 2010; read from the staged packet",
+ "supersede": true
+}
