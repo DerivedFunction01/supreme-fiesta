@@ -1,0 +1,58 @@
+{
+ "accession": "0001193125-12-143524",
+ "cik": 1383395,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest-rate contract of any form. Swap stem zero hits filing-wide; Item 11 interest-rate risk is confined to cash and money-market funds; Note 18.1/18.2 financial-instrument census carries no rate derivative (borrowings were Euribor-based convertible notes, all converted or repaid by October 2011 - plain debt, no rate contract). No CCIRS (cross-currency stems zero hits), so no ir.ccirs double-grounding arises under R-B1; no mortgage pipeline (fabless semiconductor filer).",
+   "location": "Item 11 (Interest Rate Risk); Note 18.1/18.2 to the Consolidated Financial Statements",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "no interest-rate derivative position or programme stated anywhere in the filing; rate exposure is cash balances only"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 18.2 anchor-dated derivative table at December 31, 2011: forward contracts (buy euros, sell U.S. dollars) EUR 7,500K notional, fair value $(379)K, and options (buy euros, sell U.S. dollars) EUR 6,500K notional, fair value $(681)K - total EUR 14,000K notional, $(1,060)K fair value liability carried in Other current financial liabilities, designated as cash flow hedges of euro-denominated operating-expense cash flows (2011 effective-portion loss of $706K in OCI; $132K ineffectiveness loss in profit and loss). Positions held at the anchor. No cross-currency swap named anywhere (cross-currency stems zero hits), so no CCIRS double-grounding; fx.ccirs found-absent.",
+   "location": "Note 18.2 to the Consolidated Financial Statements (derivative fair-value table at December 31, 2011); Item 11 (Foreign Currency Risk)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "foreign currency forward contracts, buy euros / sell U.S. dollars, EUR 7,500K notional at December 31, 2011, fair value $(379)K, designated cash flow hedges",
+    "fx.options": "foreign currency options, buy euros / sell U.S. dollars, EUR 6,500K notional at December 31, 2011, fair value $(681)K, designated cash flow hedges",
+    "fx.ccirs": "found-absent - no cross-currency interest rate swap named or described anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity position of any form. The sole commodity-stem hit is the PFIC passive-income definition ('gains from commodities') in Item 10.E tax prose - not a position (R-B12). No futures stance as a party (R-B11 not engaged), no NPNS election (NPNS stems zero hits); the Note 18 instrument census carries FX derivatives only.",
+   "location": "Item 10.E (PFIC tax prose); Note 18.1/18.2 to the Consolidated Financial Statements",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract, futures position, or NPNS-elected physical contract anywhere in the filing"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative or credit-contingent payout (credit-default stems zero hits; R-B15 not engaged). Credit surface is counterparty/customer exposure borne and a credit insurance policy (Note 18.3, R-B13), plus the Company's own bank guarantee of its Paris office lease payments (Note 19) - an own-obligation guarantee, not a credit position.",
+   "location": "Note 18.3 (Credit risk) and Note 19 (Bank guarantee) to the Consolidated Financial Statements",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout instrument anywhere in the filing"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no held equity contract - no equity swap, forward, purchased option, or held warrant over another firm's shares; available-for-sale long-term investments are debt-based mutual funds pledged for a bank guarantee and hedging credit line, not equity derivatives. All own-share instruments are issuer-side and recorded on eq.issuer: the option components of the Category E convertible notes (recorded as a derivative at fair value under IAS 39 AG 28; notes fully converted by December 30, 2010) and of the Natixis bank convertible notes (derivative liability at December 31, 2010 measured at nil fair value; conversion option expired unexercised October 2011 and the notes were repaid) are embedded features in the firm's own issued instruments and stay under eq.issuer per the R-B7 carve-out (R-B2 v3 freestanding/embedded line); equity-classified stock options, founders warrants and BSA warrants outstanding at the anchor (4,110,098 at WAEP $5.79) are compensation instruments; anti-dilution warrants attached to the preference categories were terminated April 2011.",
+   "location": "Notes 13, 14.1 and 14.2 to the Consolidated Financial Statements; Item 6.B (Equity Plans)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "issued warrants/conversion features: Category E convertible notes' option component carried as a derivative at fair value under IAS 39 AG 28 until conversion of all notes by December 30, 2010; Natixis bank convertible notes' conversion option carried as a derivative liability at December 31, 2010 at nil fair value, expired unexercised October 2011 with the notes repaid; stock options, founders warrants and BSA (consultant) warrants outstanding at December 31, 2011 totalling 4,110,098 at WAEP $5.79 under the equity plans; anti-dilution warrants attached to Categories C/D/E preference shares terminated April 12, 2011"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1383395_2011 (primary.bin = 20-F d322076d20f.htm, bulk shard B exception re-drive)",
+ "supersede": true
+}
