@@ -81,17 +81,21 @@ not in S8's four, and any per-lane store readers the family lanes
 found. Phase B extends until the re-census list is exhausted or
 every remainder is named with its reason.
 
-EFTS is case insensitive (owner fact, 2026-12-04). Consequences for
-the shared systems: case is not a retrieval distinction anywhere
-the cascade or the shared query machinery touches EFTS — query and
-phrase forms are normalized canonically in the homes (the llm/
-assembly and the families seams), and case variants of a leaf are
-one leaf. For the battery seam specifically: battery_phrases'
-lowercasing is correct for EFTS purposes, and the dead OR / NEAR
-split — when its cure is priced as the separate behaviour change
-already named — is specified case-insensitively (split before
-normalization, or with a case-insensitive pattern), so the cured
-form is the form EFTS itself would honour.
+EFTS is case insensitive (owner fact, 2026-12-04). Consequences,
+scoped: case variants of a leaf are one leaf for EFTS retrieval and
+hit counting — that is a property of EFTS query forms, and it
+licenses nothing else. Text bound for an LLM is never uncased
+(owner ruling, 2026-12-04, and the MODELS.md input contract: the
+decision stage's input is raw linearized text, tag strip and entity
+decode only — case carries signal, and every stage price was earned
+on unnormalized spans); llm/ assembly and span construction carry
+no case normalization in any form. For the battery seam:
+battery_phrases' lowercasing is the counting materialization, was
+the original's behaviour, and never fed an LLM prompt; the dead
+OR / NEAR split — when its cure is priced as the separate behaviour
+change already named — is specified case-insensitively (split
+before normalization, or with a case-insensitive pattern), the form
+EFTS itself would honour.
 
 ## Done when
 
