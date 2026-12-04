@@ -140,7 +140,7 @@ ALIAS = {'ir': [('interest rate swaps', 'the swaps'), ('interest rate swap agree
          'eq': [('equity warrants', 'the warrants'), ('total return swaps', 'the swaps')]}
 for cls, pairs in ALIAS.items():
     for intro, alias in pairs:
-        leaves.append(L(f"gt2_alias_{cls}_{alias.replace(' ', '_')}", cls, f'"{intro}" AND "{alias}"', 'positive', 'gt2_alias', 'and', 'alias'))
+        leaves.append(L(f"gt2_alias_{cls}_{intro.replace(' ', '_')}__{alias.replace(' ', '_')}", cls, f'"{intro}" AND "{alias}"', 'positive', 'gt2_alias', 'and', 'alias'))
 
 # ---------- attestation + evidence pricing (exact forms, one alternation pass) ----------
 exact = [(i, l['query'].strip('"')) for i, l in enumerate(leaves) if l['form'] == 'exact']

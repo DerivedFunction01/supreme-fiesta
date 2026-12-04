@@ -61,7 +61,18 @@ precision here is unmeasured until lane 14 prices them):
 **(4) Alias leaves (R-03).** 9 leaves in generator2's
 alias-binding form: introduction phrase AND alias phrase
 (document-level binding: "interest rate swaps" AND "the
-swaps"). Evidence attestation is near-absent by construction —
+swaps"). Correction (2026-12-04, on lane 02's full-collection
+report): the two cp pairs initially shared one leaf_id
+(gt2_alias_cp_the_contracts) because the id carried the alias
+only, so their counts merged on the first form (4,206) and
+the second form was never separately counted. Leaf ids now
+carry the introduction form as well (253 unique ids over 253
+leaves), the queue is re-filed with the full schema on every
+leaf (year_lock_scope and slice_id were missing from the
+queue JSON as first filed), and the renamed second cp form
+(gt2_alias_cp_commodity_contracts__the_contracts) goes to
+lane 02 for its own counts fire — the alias axis is priced
+from body counts alone, so no count may stand for two forms. Evidence attestation is near-absent by construction —
 adjudicators quote position sentences, not definitions (2
 attested introduction shapes in evidence: (the "swaps") 1
 ACTIVE FY1999 ir, (the "agreements") 1 ACTIVE FY1999 ir) — so
