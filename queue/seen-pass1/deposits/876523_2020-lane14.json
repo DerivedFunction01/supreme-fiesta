@@ -1,0 +1,47 @@
+{
+ "accession": "0000876523-20-000059",
+ "cik": 876523,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative anywhere in the filing: the whole-body stem sweep returns zero hits for swap, notional, collar and rate lock. Debt at the September 30, 2020 anchor is the fixed-rate 2.875% Convertible Senior Notes due 2024, the fixed-rate 2.375% Convertible Senior Notes due 2025, an 8.5% unsecured note ($872K, translated from Guatemalan quetzals) and the CASHMAX secured borrowing facility (a receivables securitization borrowing, terminated September 2020) - plain borrowings, none classed as derivatives by the filer (Notes 6 and 9). No hedge designation exists, so no dedesignation event.",
+   "location": "Notes 6 and 9; Part II Item 7A; whole-body stem sweep",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A states the market risks as gold values and foreign currency translation only; the operative sentence - 'While we generally do not seek to hedge amounts in foreign currencies, we consider hedging strategies from time to time to mitigate certain discrete risks of exposure via short term arrangements' - is consideration language with no position stated (R-B8). No currency swap, forward or option appears anywhere (swap stem zero hits filing-wide); accumulated other comprehensive loss is foreign currency translation only (R-D2 residue, not use).",
+   "location": "Part II Item 7A; Item 8 statements and Note 1 (AOCI)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Item 7A consideration language only - no FX hedging position stated or held at the September 30, 2020 anchor"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Gold exposure is physical only - pawn collateral and merchandise inventory values (Item 1A risk factor; Item 7A gold-value market risk). No commodity derivative, futures contract or commodity hedge is named anywhere in the filing (futures stem returns no contract hits; collar zero hits).",
+   "location": "Part I Item 1A; Part II Item 7A; whole-body stem sweep",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere: 'credit default' and 'default swap' stems return zero hits filing-wide. The CASHMAX facility's limited guaranty obligations run to the filer's own securitized receivables borrowing (Note 9) - support on its own obligations, not a reference-credit payout under R-B15.",
+   "location": "Note 9 (CASHMAX facility); whole-body stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position held: no own-share forward contract, no held warrant or option on another firm's shares; the September 30, 2020 balance sheet carries no derivative asset or liability line and Note 6's fair value tables list no derivative instruments. All own-share instruments are issuer-side (eq.issuer).",
+   "location": "Note 9; Note 10; Note 6; Part II Item 5",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "2.375% Convertible Senior Notes due 2025 ($172.5M, issued May 2018) outstanding at the anchor; conversion feature accounted as a separate equity-classified instrument ('2025 Convertible Notes Embedded Derivative'), $39.1M net of tax in APIC, expected to remain in equity while equity-classification criteria hold; none converted at September 30, 2020. 2.875% Convertible Senior Notes due 2024 ($143.75M, issued July 2017) outstanding at the anchor; conversion feature likewise equity-classified ('2024 Convertible Notes Embedded Derivative'), $25.3M net carrying amount in APIC at the anchor; none converted. Embedded features in own-issued instruments stay issuer-side under the R-B7 carve-out; neither feature is bifurcated as a derivative liability. 2019 Convertible Notes Warrants: net-share-settled warrants sold by the company alongside the 2.125% Cash Convertible Senior Notes due 2019 (matured June 15, 2019, before FY2020), covering up to approximately 14.3M shares at a $20.83 strike; the last unexpired warrants expired in May 2020 (inside FY2020), none outstanding at the anchor and no shares ever issued on them - expiry of an issued instrument carried on this payload's face, not an eq EXITED state. LTI Plan compensatory restricted stock awards (1,108,920 shares outstanding at the anchor). $60M share repurchase programme authorized December 2019: 943,149 shares repurchased and retired in FY2020 for $5.2M, programme suspended March 2020 - open-market programme repurchases, no own-share forward contract (R-B10)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2020,
+ "reader": "lane14",
+ "source": "queue/seen-pass1/packets/876523_2020/primary.bin",
+ "supersede": true
+}
