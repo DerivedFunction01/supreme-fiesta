@@ -1,0 +1,58 @@
+{
+ "accession": "0000950103-12-002000",
+ "cik": 1508478,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Express anchor-dated non-use: Item 11 Commodity Price Risk states 'We do not enter into futures or options contracts to protect ourselves against changes in commodity prices, although we may do so in the future' - the present-tense limb is an express non-use attestation at the anchor and the future limb is permission language priced INACTIVE under R-B8. The whole read and the stem sweep find no commodity derivative of any form: Note 12's derivative population is the swap and forward book only; no commodity swap, future, forward or option is named anywhere (commodity positions zero on the sweep). Supplier pricing arrangements are ordinary purchase arrangements with no derivative carrying and no NPNS election is stated - the non-use rests on the express statement and the whole-read absence (filer stance: none, R-B11).",
+   "features": {
+    "cp.nonuse": "express Item 11 statement: 'We do not enter into futures or options contracts to protect ourselves against changes in commodity prices' (future permission limb priced under R-B8)"
+   },
+   "location": "Item 11 Commodity Price Risk; Note 12 (derivative population); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, or credit-contingent payout instrument anywhere in the filing; R-B15 is not engaged. The only 'credit default' stem hit is Item 4 risk-factor prose about suppliers possibly experiencing 'credit defaults or other financial hardships' - third-party hardship exposure, not a position. Note 12's counterparty-risk passage ('the Company is exposed to credit losses in the event of nonperformance by the counterparties') and Note 19's concentrations discussion are credit exposure borne on the swap/forward book and on receivables, priced as exposure under R-B13, not a cr position. No guarantee given by the filer over another entity's derivative or credit obligation is stated.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere in the filing; counterparty and supplier credit surfaces are exposure borne (R-B13)"
+   },
+   "location": "Note 12 (counterparty risk passage); Note 19 Certain risks and concentrations; Item 4 risk factors; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held by the filer - no equity swap, total return swap, own-share forward or purchased option, and no freestanding liability-classified own-share instrument: Item 12B Warrants and Rights is 'Not applicable', the warrant stem returns no instrument anywhere in the filing, and the only derivative liabilities on the December 31, 2011 balance sheet are the Note 12 swaps and forwards. Nothing grounds eq under R-B2 v2/v3. The issuer complex is carried on the eq.issuer payload. McDonald's Corporation's Call Option under the Master Franchise Agreements (over the non-public shares on a change of control) is a third party's contractual right against the shareholders, not a position the registrant holds or carries, and is recorded on the payload's face only.",
+   "features": {
+    "eq.issuer": "Issuer complex at the anchor, all issuer-side: (i) 2011 Equity Incentive Plan (adopted March 2011) - 1,879,847 stock options granted April 14, 2011 at a $21.20 exercise price (833,388 annual grants + 1,046,459 special IPO grants) and 1,013,592 restricted share units (231,455 + 782,137), equity-classified share-based awards (Note 16); (ii) the 2008 ADBV Long-Term Incentive Plan 'CADs' - cash-settled phantom equity units granted 2008-2010 entitling employees on vesting to a cash payment equal to the appreciation in the Company's fair value, liability-classified share-based awards under ASC 718 remeasured at fair value (long-term incentive plan liability $33,369 in the recurring fair value table at December 31, 2011) - compensation awards, not ASC 815 derivative instruments, so they stay issuer-side and do not ground eq; (iii) Class B shares convertible into Class A shares at the holder's option (issued share-class term); (iv) McDonald's Corporation's MFA Call Option over the non-public shares on a change of control - a third party's right, not carried by the registrant. No warrants issued; no warrant or other derivative liability outside Note 12."
+   },
+   "location": "Item 12B Warrants and Rights (Not applicable); Item 10.A share capital; Note 12 (derivative liabilities); Note 16 share-based compensation; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Two held positions at the December 31, 2011 anchor. (i) The coupon-only bond swaps are cross-currency interest rate swaps by the filing's own name (USD/BRL coupon conversion on $200M notional, FV $2,583 payable) and ground fx with the ccirs payload under R-B1. (ii) Designated cash flow hedge import forward contracts are outstanding at the anchor: forwards entered November 2011 to purchase $3,600 for forecasted imports of Peru maturing in 2012, and the designated forward book stands at a net fair value of $48 payable at December 31, 2011 (Note 12: 'the outstanding designated derivative instruments related to forward contracts at December 31, 2011 amounted to a total net payable of $48'; fair value hierarchy table: Forward contracts $48 Level 2). Exited legs inside the ACTIVE class, FY2011: the original CCIRS settled July 19-20, 2011; the mirror swaps settled July 19, 2011; the two forwards entered to amortize the CCIRS notional settled May 10, 2011 ($1,544 paid, $20M purchased) and August 10, 2011 ($35 paid, $40M purchased); designated Chile import forwards for 2011 purchases ($11,878 purchased during 2011) settled in-year. Post-anchor only: the January/February 2012 Colombia and Chile forwards in Note 27 are subsequent events, not FY2011 positions. Translation AOCI balances elsewhere are R-D2 residue, not positions. No dedesignation event attested (dedesignat- stem zero hits).",
+   "features": {
+    "fx.ccirs": "coupon-only cross-currency interest rate swaps held at the anchor (see ir.ccirs) - the currency leg converts USD coupons to BRL on $200M notional; R-B1 double-grounding stands on the filing's own CCIRS naming and stated leg rates",
+    "fx.forward": "designated cash flow hedge import forwards outstanding at December 31, 2011 at a net payable fair value of $48, including November 2011 Peru forwards ($3,600 notional) maturing in 2012"
+   },
+   "location": "Note 12 Derivative instruments; Item 11 Foreign Currency Exchange Rate Risk; Item 5 Foreign exchange rates / derivative narrative; Note 27 Subsequent events (post-anchor forwards excluded)",
+   "state": "ACTIVE_YE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Held at the December 31, 2011 anchor: the coupon-only bond swaps - two cross-currency interest rate swap agreements entered December 2009 with JPMorgan Chase Bank, N.A. and Morgan Stanley Capital Services Inc. converting the coupons on the 2019 Notes from USD fixed 7.50% to BRL fixed 9.08% per year on $200M notional, no exchange of principal, maturing October 1, 2014, fair value $2,583 payable at December 31, 2011 (Note 12 fair value table; Item 11: 'We continue to hold our coupon-only bond swaps'). The filing names them 'cross-currency interest rate swaps' and states both legs' rates, so under R-B1 v2/v3 the CCIRS double-grounds ir with fx: the fixed-to-fixed form grounds ir because the filing frames the instrument in interest-rate terms (its name and the stated rate exchange on the swapped legs), the Genworth stated-rate line - not the silence side. Exited legs inside the ACTIVE class, FY2011: the original cross-currency interest rate swaps (Santander / Bank of Nova Scotia, $200M, USD LIBOR to BRL fixed 11.66%, never designated) were settled July 19-20, 2011 ahead of the July 2013 maturity (fair value $90,513 payable at December 31, 2010), and the opposing mirror swaps were settled July 19, 2011. Historical only, not FY2011 use: the designated $140M interest rate swap (Santander, cash flow hedge of the A&R Credit Agreement) was settled in October 2009 on repayment of that facility. Item 11's statement that the Company is 'not currently exposed to significant interest rate risk because most of our long-term debt is at fixed rates' is an exposure characterisation and does not defeat the held swap book. No dedesignation event is attested anywhere in the filing (dedesignat- stem zero hits); the bond swaps and mirror swaps were never designated, and the designated forwards remain designated.",
+   "features": {
+    "ir.ccirs": "two coupon-only cross-currency interest rate swaps (JPMorgan / Morgan Stanley, Dec 2009) held at the anchor: USD fixed 7.50% coupons on the 2019 Notes converted to BRL fixed 9.08% on $200M notional, no principal exchange, maturing October 1, 2014, FV liability $2,583 at December 31, 2011; filing names them cross-currency interest rate swaps with both leg rates stated - R-B1 double-grounding stands, v3 fixed-to-fixed interest-rate framing satisfied",
+    "ir.swaps": "in-year exited leg recorded on the row: the original $200M CCIRS (USD LIBOR to BRL fixed 11.66%) settled July 19-20, 2011; the designated $140M interest rate swap was settled October 2009 (prior period, not FY2011 use)"
+   },
+   "location": "Note 12 Derivative instruments (F-18 to F-22), incl. fair value table at December 31, 2011; Item 11 Interest Rate Risk; Item 5 Interest rate swap narrative",
+   "state": "ACTIVE_YE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1508478_2011 (PACKET.md + primary.bin = Form 20-F arcosdoradosholdingsinc.htm, 2,012,715 B, sha256 98abac46 verified against PACKET.md); whole read entire and in order plus over-broad stem sweep; venue guard partial-part BLOCKED verdict (Part II absent) FALSE on the body - the staged primary is a complete Form 20-F on its own form (Part I Items 1-12, Part II Items 13-16H, Part III Items 17-19, signatures, audited financial statements F-1 to F-43 with Notes 1-27 all present with content)",
+ "supersede": true
+}
