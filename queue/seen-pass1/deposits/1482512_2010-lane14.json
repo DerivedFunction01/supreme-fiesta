@@ -1,0 +1,57 @@
+{
+ "accession": "0001445305-11-000462",
+ "cik": 1482512,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swap held at the anchor: as a requirement of the $37.0M Sunset Bronson mortgage loan, a secured interest rate contract went effective June 29, 2010 swapping one-month LIBOR to a fixed rate of 0.75% through April 30, 2011 (maturity after the anchor, no termination stated - held at year-end under R-D1); the filing designates it as a cash flow hedge, Note 2 states the Company held one interest rate swap at December 31, 2010, and it is carried on the balance sheet as an 'Interest rate contracts' liability of $71 thousand at December 31, 2010 (Note 6; Note 8 fair value table). Item 7A confirms the agreement in effect as of December 31, 2010, producing an effective 4.40% fixed rate on the loan. In-year historical members: the $37.0M interest rate collar (cap 3.87% / floor 2.55%, never designated) expired June 1, 2010, and a Sunset Gower interest rate cap at 4.75% ran September 15, 2009 to March 15, 2010; the $347 thousand FY2010 unrealized gain on interest rate contracts runs through earnings on the undesignated members. No dedesignation event is stated anywhere - the swap was designated at inception and remains designated, so the flag stands false under R-B6 (the recurring cash-flow-hedge AOCI adjustment of $7 thousand is the live hedge's deferral, not a discontinuance). The interest rate cap purchased March 16, 2011 is a post-anchor subsequent event, not FY2010 use.",
+   "location": "Note 6 (Notes Payable) and Note 2 (Derivative Financial Instruments policy), Item 7A, Consolidated Balance Sheet at December 31, 2010",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "Interest rate swap on the $37.0M Sunset Bronson mortgage loan, effective June 29, 2010, swapping one-month LIBOR to a fixed 0.75% through April 30, 2011, designated as a cash flow hedge, carried as a $71 thousand liability at December 31, 2010.",
+    "ir.caps": "Historical only: $37.0M interest rate collar (cap 3.87% / floor 2.55%, not designated) expired June 1, 2010, and a Sunset Gower interest rate cap at 4.75% expired March 15, 2010; the cap purchased March 16, 2011 on the February 2011 term loan is a post-anchor subsequent event."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency derivative position in-year or at the anchor on the whole read plus stem sweep: zero cross-currency / currency-swap / foreign-exchange hits in the body; all properties, tenants and borrowings are domestic U.S. dollar (California portfolio, USD debt), and no FX forward, swap or option is named anywhere. No CCIRS is named, so R-B1 is not engaged.",
+   "location": "Whole body; Item 7A (interest rate risk only); Note 6 debt table; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "No foreign-exchange derivative held, entered, or outstanding in FY2010; no cross-currency swap named anywhere in the filing."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position in-year or at the anchor: zero commodity / futures-as-party hits on the whole read plus stem sweep. The filer is a California office and media-and-entertainment REIT; it states no futures stance as a party (R-B11 not engaged) and no NPNS election (R-B9 not engaged).",
+   "location": "Whole body; Item 1 Business; Item 7A; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "No commodity contract, futures position, or NPNS-elected physical contract in FY2010."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout position in-year or at the anchor: zero credit-default / credit-derivative hits on the whole read plus stem sweep (R-B15 not engaged). The credit surface is exposure borne only - tenant credit concentration (Bank of America 14.8% of annualized base rent), supplier credit risk as primary obligor on tenant recoveries, and the tax protection agreements' opportunity for contributing unit holders to guarantee the operating partnership's own debt against a tax indemnity - none of which is a credit derivative position of the filer.",
+   "location": "Item 1A Risk Factors (tenant concentration; tax protection agreements); Note 2 (accounts receivable policy); Note 9 Concentrations; stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "No credit default swap, credit-linked instrument, or other credit-contingent payout held, written, or entered in FY2010."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity-derivative contract entered in-year or at the anchor: no equity swap, forward, purchased option, or own-share forward is stated anywhere on the whole read plus stem sweep; the only 'warrant' hits are the exhibit-index titles of the Representation, Warranty and Indemnity Agreements. Issuer instruments stand under eq.issuer. Considered and not counted: the call right (and Beacon's put right) over the remaining 49% interest in the Rincon Center joint venture, exercised February 24, 2011 - a real-estate acquisition arrangement over the filer's own consolidated joint venture interest, not an entered equity-derivative contract; and the restricted stock grants under the 2010 Incentive Award Plan, which are equity compensation, not issuer financing instruments.",
+   "location": "Note 12 (Equity); Item 5; Note 3 (Rincon Center joint venture put/call); stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent in derivative form: no warrants or conversion features issued in FY2010. Issuer capital instruments of record: 499,014 series A preferred units of the operating partnership ($12.5 million aggregate liquidation preference, 6.25% cumulative) issued in the formation transactions, and 3,500,000 shares of 8.375% Series B cumulative redeemable preferred stock issued December 10, 2010 - neither is convertible into common stock."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Blind whole read of the staged packet only (queue/seen-pass1/packets/1482512_2010: PACKET.md + primary.bin, 10-K hpp1231201010k.htm, 2,260,959 B, sha256 07b68531bb9349f5a02e72bd6d959a6b64ace731f793a17610a85a5a159f82d4, verified against PACKET.md); cover/designation check: Form 10-K cover designates Hudson Pacific Properties, Inc., fiscal year ended December 31, 2010 - designation matches the key year and accession 0001445305-11-000462 is the FY2010 annual report's own; anchor December 31, 2010. Venue guard: the packet is guard-clean (no BLOCKED verdict issued), so no guard disposition arises; the staged body proves whole on its own form - complete 10-K, Part I Items 1-4, Part II Items 5-9B entire, Item 8 financial statements with Notes 1-14 and Schedule III, Part IV Item 15 exhibit index; Part III Items 10-14 (incorporated by reference to the proxy statement) and the signature block are the known-empty exclusion. Read entire and in order plus the over-broad stem sweep, every hit context eyeballed.",
+ "supersede": true
+}
