@@ -1,0 +1,51 @@
+{
+ "accession": "0001193125-12-104127",
+ "cik": 1513363,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form named filing-wide (swap stem zero hits on the sweep). Item 7A: as of December 31, 2011 all of the filer's debt investments bore interest at fixed rates and all pooled SBA debentures bore interest at fixed rates; Note 6 borrowings are plain fixed-rate SBA debentures ($104.0M outstanding, weighted average 5.1%) plus a $5.0M unsecured line repaid and terminated June 27, 2011. The Item 1 statement that the filer 'may enter into hedging transactions to manage the risks associated with interest rate fluctuations' is intention/permission language with no position behind it (R-B5/R-B8). No cross-currency swap named, so no CCIRS double-grounding (R-B1 priced from the silence side). No mortgage pipeline: the filer is a BDC lender whose loans are portfolio investments, never classed by the filer as derivatives.",
+   "location": "Item 7A; Note 6 (Debt); Item 1, Regulation",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no currency swap of any form is named anywhere in the filing"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract or position named anywhere in the filing. Note 3 states all investments as of December 31, 2011 and 2010 were made in portfolio companies located in the United States. The currency hits on the sweep are RIC 90%-income-test boilerplate and IRC Section 988 tax-treatment boilerplate (gain/loss on foreign currency forward contracts described as a Code rule, with no filer position stated) - no filer stance as a party to any FX instrument.",
+   "location": "Note 3; Item 1, Taxation as a RIC (Section 988 passage)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no currency swap named filing-wide; no double-grounding under R-B1 v2/v3"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity surface of any kind in the filing: futures stem zero hits filing-wide, no commodity contract, no filer stance as a party to any futures contract (R-B11 not engaged), and no NPNS election (R-B9 not engaged). The portfolio is mezzanine debt and equity of U.S. lower middle-market companies.",
+   "location": "Whole filing (Consolidated Schedule of Investments; Notes 1-13)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout named anywhere (R-B15 not engaged; 'credit default' and 'credit deriv' stems zero hits). The credit surface is the filer's own portfolio loan book - borrower default risk borne as lender (R-B13). Guarantees in the filing run the other way: the SBA guarantees the Fund's own debentures, and the filer may obtain guarantees from portfolio companies' subsidiaries or affiliates supporting its own loans - neither is a payout the filer owes on a reference credit.",
+   "location": "Item 1A (credit-loss risk factors); Note 7 (Commitments and Contingencies)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Warrants over portfolio companies' shares and units HELD at the December 31, 2011 anchor on the Consolidated Schedule of Investments - warrants cost $4,563,940 / fair value $13,802,735 at the anchor (Note 3 investments-by-type table; Note 4 Level 3 rollforward, warrants column closing at $13,802,735). Specimens: Worldwide Express Operations warrant (213,381 units, FV $7,386,100), Goodrich Quality Theaters warrant (71 shares, FV $2,080,300), Medsurant Holdings warrant (166,970 units, FV $1,989,900), Brook & Whittle warrant (1,051 shares, FV $550,200), Brook Furniture Rental warrants (2.5%, FV $485,188), Tulsa Inspection Resources warrant (6 shares, FV $419,000), Simplex Manufacturing warrant (24 shares, FV $406,900), TBG Anesthesia warrant (263 shares, FV $290,600), Restoration Holdco warrant (9.5 units, FV $127,139), Jacob Ash warrant (129,630 shares, FV $67,408). Holding, not balance-sheet carrying, grounds the row (R-D6 v2); the warrants are over other firms' shares, so the R-B2 v4 purchased-side carve-out does not reach them. FY2011 purchases of warrants totaled $2,349,435 (Note 4 rollforward) and the book stands open at the anchor - ACTIVE_YE, not EXITED.",
+   "location": "Consolidated Schedule of Investments, December 31, 2011; Note 3; Note 4",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.evidence": "held warrants over other firms' shares/units at the Dec 31, 2011 anchor, aggregate fair value $13,802,735 (6.7% of total investments at fair value), per the schedule of investments and Note 3/Note 4",
+    "eq.issuer": "found-absent in derivative form - the issuer complex is plain common stock only: 4,056,521 formation shares, 4,670,000 IPO shares and 700,500 overallotment shares (9,427,021 outstanding at the anchor); no warrants, options, rights or convertibles issued by the filer; the DRIP was satisfied by open-market purchases of 101,584 shares (executed spot purchases, not an own-share forward - R-B10 not engaged). Post-anchor specimen recorded, not counted toward the anchor: March 5, 2012 senior debt with warrants in United Biologics, LLC (Note 13, subsequent event)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "queue/seen-pass1/packets/1513363_2011/primary.bin (10-K d309911d10k.htm) - staged packet read entire and in order; PACKET.md guard BLOCKED verdict (partial-part shell, Part II absent) evaluated FALSE on the staged body: Part II stands entire (Items 5, 6, 7, 7A, 8 with audited statements and Notes 1-13, 9, 9A, 9B)",
+ "supersede": true
+}
