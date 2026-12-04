@@ -32,7 +32,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import bakeoff_pass2 as bp  # noqa: E402
+
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 
 def grouped_split(units, target):
@@ -137,7 +140,7 @@ def main():
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
-    battery = bp.load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
     units, _cache = bp.load_units(args.knowns, args.db_pre)
     bases = bp.make_bases(units)
     result = {"form": "CIK-grouped split variant vs standing split; "

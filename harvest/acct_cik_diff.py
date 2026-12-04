@@ -18,6 +18,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
+sys.path.insert(0, str(REPO))
+from families.battery import load_phrase_extract  # noqa: E402
+
 DEFS = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "workspace/acct-cik-scout2/main/database_filter/defs"
 
 # Lane 02's relevant set (scoping pass, 2026-11-29) - module file names.
@@ -105,7 +108,7 @@ def generator_pool_gaps(leaf_q):
                     pools[t.id] = vals
     battery_text = ""
     for bp in _glob.glob(str(REPO / "battery" / "*.json")):
-        battery_text += Path(bp).read_text(errors="ignore").lower()
+        battery_text += json.dumps(load_phrase_extract(bp).data).lower()
     drawn = leaf_q + " " + battery_text
     out = []
     for pool, vals in sorted(pools.items()):

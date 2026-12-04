@@ -24,11 +24,13 @@ skipped and reported. G1 is class gen by the owner's direction
 refuser/context families; G6 misc underlyings map to no single
 class; the pool compounds are unclassed instrument forms.
 """
-import importlib.util
 import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from families.battery import load_leaves  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "growth-leaves.json"
 SRC = "growth-queue 2026-11-30 (acct-cik defs snapshot 2026-11-29)"
@@ -225,10 +227,7 @@ for pre in ("hedging", "trading", "option", "forward",
 
 def main():
     repo = Path(__file__).resolve().parent.parent
-    spec = importlib.util.spec_from_file_location(
-        "build_leaves", repo / "harvest" / "build_leaves.py")
-    bl = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(bl)
+    bl = load_leaves(repo / "harvest" / "build_leaves.py").module
     battery_q = {l["query"] for l in bl.LEAVES}
     seen, kept, skipped = set(), [], []
     for l in leaves:

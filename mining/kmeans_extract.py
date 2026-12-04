@@ -43,7 +43,10 @@ import numpy as np
 import zstandard
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mine_full import INSTR_TOKEN2LEMMA, STOPWORDS, SUBJECT_RE, TOKEN_RE, html_to_text  # noqa: E402
+
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 RESOLVED = ("ACTIVE_YE", "INACTIVE", "EXITED_YE")
 ABSENCE_MARKERS = {"not", "no", "none", "never", "without", "neither", "nor", "absence"}
@@ -527,34 +530,6 @@ def cluster_basis(X, vocab, k_grid, restarts=20, seed0=20261129):
 # Bases + inventory
 # ---------------------------------------------------------------------------
 
-def load_battery_phrases(leaves_py: str) -> set:
-    """Battery surface forms from build_leaves' L list, imported as data
-    (a regex over the source mis-pairs quotes and silently under-reads
-    the battery — priced on pass 1's first run and cured here)."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("build_leaves", leaves_py)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    phrases = set()
-    for (_id, _cls, _kind, query, _src, _role) in mod.L:
-        q = " ".join(query.lower().split())
-        phrases.add(q.strip('"'))
-        # Split on the RAW query, case-insensitively, before
-        # normalization (priced cure, mining/battery-split-
-        # pricing.md): EFTS is case-insensitive, so the cured
-        # form is the form EFTS itself would honour; splitting
-        # the lowercased text with the uppercase patterns
-        # never fired. A part with no letter (the zero-value
-        # leaves' "0" operand) is dropped by name in the
-        # pricing — it is not a phrase.
-        for part in re.split(r"\s+OR\s+|\s+NEAR\(\d+\)\s+", query,
-                             flags=re.IGNORECASE):
-            part = " ".join(part.lower().split()).strip().strip('"')
-            if part and any(c.isalpha() for c in part):
-                phrases.add(part)
-    return phrases
-
-
 def run_basis(name, units, min_df, kmax, battery, kind, prebuilt=None):
     clustered = [u for u in units if u["windows"]]
     dropped = [u for u in units if not u["windows"]]
@@ -636,7 +611,7 @@ def main():
 
     rows = list(csv.DictReader(open(args.knowns)))
     rows = [r for r in rows if r["state"] in RESOLVED]
-    battery = load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
 
     caches = {"pre": {}, "post": {}}
     unit_cache = {}

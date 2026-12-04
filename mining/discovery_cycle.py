@@ -37,9 +37,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import mine_pre2001 as mp  # noqa: E402
-from prose_legs import load_module, stream_of  # noqa: E402
+from families.battery import load_leaves  # noqa: E402
+from prose_legs import stream_of  # noqa: E402
 import sqlite3  # noqa: E402
 
 WIDTHS = (6, 10, 15, 20)
@@ -97,7 +99,7 @@ def main():
             "growth_total": sum(growth.values()),
             "growth_max_cell": max(growth.values()) if growth else 0}
 
-    leaves_mod = load_module(args.leaves_py, "build_leaves")
+    leaves_mod = load_leaves(args.leaves_py).module
     simple_by_class = defaultdict(list)
     anchor_tokens = defaultdict(set)
     for row in leaves_mod.L:
