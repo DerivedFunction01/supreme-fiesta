@@ -1,0 +1,56 @@
+{
+ "accession": "0001193125-12-121710",
+ "cik": 1514281,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Held at the December 31, 2011 anchor: pay-fixed, receive-variable (one- and three-month LIBOR) interest rate swap agreements, notional $793,025,000, fair value liability $7,396,590 at December 31, 2011, maturities February 2012 to December 2018 (weighted average 2.72 years) - Note 6 derivative fair-value table and swap maturity table, corroborated by the MD&A swap table and the balance sheet (Derivative liabilities $7,908,308 = swaps $7,396,590 + TBA liability $511,718). In-year use is attested by the realized loss on periodic interest settlements of interest rate swaps, net $(2,162,290). The same rate complex carries TBA forward contracts on Agency RMBS at the anchor (net notional $100,000,000; derivative asset $1,428,595 / liability $511,718) and linked-transaction forward commitments to purchase assets (net fair value $8,787,180, Note 6). Interest rate caps are named only in may-use / programme language (MD&A, Item 7A, Note 2) and no cap position stands in Note 6's anchor population. No CCIRS is named anywhere (see fx row). Dedesignated flag false: the filing states the derivatives have NOT been designated as hedging instruments (Note 6: 'Derivatives have not been designated as hedging instruments'; Note 2: 'As of December 31, 2011 none of our interest rate derivatives have been designated as hedges') - never-designated language, not a dedesignation event (R-B6); dedesignat- stem zero hits filing-wide.",
+   "location": "Note 6 Derivatives (fair value and notional tables, swap maturity table); Note 2 Accounting for derivative financial instruments; Item 7 MD&A swap table; Consolidated Balance Sheets",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "pay-fixed / receive-LIBOR interest rate swaps outstanding at December 31, 2011: notional $793,025,000, FV liability $7,396,590, maturities 2012-2018; never designated as hedges; TBA forward contracts ($100M net notional) and linked-transaction forward commitments ($54,035,772 face) stand in the same derivative population at the anchor"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no foreign-currency contract of any form - the stems 'cross-currency', 'currency swap' and 'foreign currency' return zero hits filing-wide; no FX forward, option or swap is named anywhere; the portfolio and financings are USD Agency/non-Agency RMBS and USD repurchase agreements throughout. No CCIRS is named, so R-B1 double-grounding is not engaged and fx.ccirs is found-absent, priced from the silence side on the whole read.",
+   "location": "Whole body read; stem sweep over the whole body (currency stems zero hits); Note 6 Derivatives (population is swaps, TBAs, linked transactions, credit derivatives only)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap named anywhere in the filing (zero sweep hits); no double-grounding arises under R-B1"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no commodity derivative of any form - no commodity swap, future, forward or option is named. The sole 'commodit-' hit is regulatory-frame prose in a hedging risk factor ('compliance with applicable statutory, commodity and other regulatory requirements') with no filer stance as a party to any commodity instrument (R-B11); the sole 'futures' hit is the Note 2 definition of a TBA, an interest-rate instrument. No NPNS election is stated (R-B9 not engaged).",
+   "location": "Item 1A risk factors (hedging instruments passage); Note 2 (TBA definition); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity instrument named anywhere in the filing; sole commodity stem hit is regulatory-frame prose with no filer stance as a party (R-B11); no NPNS election stated"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "In-year use with none held at the anchor. Note 6: 'The Company also utilized credit derivatives during the period, which were settled for a net realized loss of $2.3 million'; the derivative gains table records Credit derivatives - Net realized gain $(2,290,560); the cash flow statement records Purchase of credit derivatives $204,133 and Net settlement of credit derivatives $(2,494,693). No credit derivative stands in Note 6's December 31, 2011 fair-value table (interest rate swaps, TBAs and linked transactions only), and MD&A states expressly: 'As of December 31, 2011, we did not employ any credit derivatives.' The MD&A describes the form as credit derivatives 'such as credit default swaps, to provide credit event protection... we agree to make a payment to compensate the counterparty for losses upon the occurrence of a specified credit event' - a credit-contingent payout, which classes cr by its underlying risk under R-B15. In-year use, settled in-year, none at year-end: EXITED_YE (not the R-B5/R-B8 programme-language INACTIVE form - the cash flow statement and Note 6 attest actual transactions, against the MD&A's may-utilize permission language).",
+   "location": "Note 6 Derivatives (utilization sentence and gains/losses table); Consolidated Statement of Cash Flows (investing activities); Item 7 MD&A Off-balance sheet arrangements (credit derivatives passage and anchor non-employment statement)",
+   "state": "EXITED_YE",
+   "features": {
+    "cr.credit_derivatives": "credit derivatives utilized and settled during FY2011 (net realized loss $2,290,560, Note 6; purchased $204,133 and net-settled $(2,494,693) per the cash flow statement); MD&A form: credit default swaps paying on a specified credit event (R-B15); none held at December 31, 2011 per Note 6's anchor table and MD&A's express statement"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held by the filer - no equity swap, total return swap, own-share forward, purchased option or held warrant (the 'total return' hits are the Item 5 performance graph only). No freestanding liability-classified own-share instrument: Note 6's derivative population is swaps, TBAs, linked transactions and the settled credit derivatives, and the balance sheet's derivative liabilities ($7,908,308) are exactly the swap and TBA liabilities, so the issued private placement warrants carry no derivative-liability classification and stay issuer-side under R-B2 v2/v3. The issuer complex is carried on the eq.issuer payload.",
+   "location": "Note 6 Derivatives; Note 7 Equity and Earnings per Share; Note 11 Private Placement; Consolidated Balance Sheets; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex at the anchor, all issuer-side: 1,602,500 private placement warrants outstanding at December 31, 2011 (Note 7), issued July 6, 2011 with the 3,205,000 private placement units (Note 11) - each warrant purchases 0.5 of a share of common stock at an exercise price of $20.50 per share; equity-carried (no warrant liability on the balance sheet; absent from Note 6's derivative population), so no eq grounding under the R-B2 classification split. Restricted stock grants under the equity incentive plans: 40,250 shares to the Manager and 7,604 shares to independent directors (47,854 granted, 42,896 unvested at the anchor). No convertible instruments issued."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1514281_2011 (PACKET.md + primary.bin = Form 10-K d276752d10k.htm, 1,099,937 B, sha256 c95d2309b9a03fc0e21701b98e538fd04e212277a646766027bc5ba2b1e88f26); AG Mortgage Investment Trust, Inc., FY ended December 31, 2011, anchor December 31, 2011; whole read entire and in order plus over-broad stem sweep; venue guard partial-part BLOCKED verdict (Part II absent) FALSE on the body - the staged primary is the complete Form 10-K on its own form (Part I Items 1-4, Part II Items 5-9B with MD&A, Item 7A and Item 8 audited financial statements with Notes 1-14, Part III Items 10-14 proxy-incorporated, Part IV Item 15 and signatures all present with content)",
+ "supersede": true
+}
