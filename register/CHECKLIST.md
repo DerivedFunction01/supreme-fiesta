@@ -30,6 +30,19 @@ evidence revives it short of a mechanism change.
 Intent: usage realization / state detection, all classes, all eras
 unless tagged.
 
+- Derivation is by STACKING per risk class per era (owner
+  direction 2026-12-04, SPEC.md §7 at 5f085cd21): multiple
+  different features and evidence, and reporting prose,
+  stack up per class × era; the COMBINATION is the priced
+  unit, its arity evidence-determined (5 or 15 alike), and
+  no cell is priced singly where the stack is the
+  derivation. Checklist criterion for this register: a
+  hand-back or checklist entry carrying a verdict on a
+  SINGLE feature is incomplete on its face — the entry
+  names the combination and its per-class × era cell.
+  Worked instance of record: the entryverb ruling
+  f148d1f64 (EV-A-6/EV-A-7 are combination prices).
+
 - Verb morphology carries: inflected forms (enters into, uses)
   price as usage; the same lexemes bare collapse into capability
   prose. A generator crossing lexemes without attested inflection
@@ -250,6 +263,35 @@ Intent and era tags per line; state as filed.
   specimens read in full carry zero eliminated-true-usage);
   V29-8 the s1 trigger-combo forensics (155 combos) folded
   into the A2 re-audit population.
+- v2.9 grammar chains (lane 14 pricing `2486e272`, lines
+  V29-9…V29-20; union discipline exact — 610,941 − 3,100
+  superseded + 4,004 datesplit = 611,845, the counts grand
+  total; frame cross-checked 0 disagreements): census
+  adopt 6 / reject 8 / hold 16 of 30. ADOPTED: the fx
+  curr_hedg_fair pair (P(ACTIVE) .840/.831) and the four
+  cp crude/natgas chains (.874–.927 — the guard-fixes form
+  census reproduced on hit sets; the V29-7 s0_rescue rule
+  rejection stands undisturbed on its own population).
+  ONE SUPERSESSION, stated plainly (V29-11): the
+  no_swaps_outst pair is REJECTED as the v29_ir_s1_demote
+  trigger — the chains price ir P(nonuse) .600/.640 with
+  P(ACTIVE) .350/.440 on hit sets against the form
+  census's INACTIVE .919 — so V29-1's leaf-price basis
+  does not survive its own supersession term; the §2 fold
+  of V29-1 above stands as the form census's record, its
+  trigger basis superseded; the pair is held only as
+  EXITED-enriched strata (P(EXITED) .250/.200). Also
+  REJECTED: the swaps_term and fx fwd_contr_sett pairs as
+  exited signals (both invert), gc2_eq_nolong_recl_eq
+  (coin flip), gc2_eq_emb_conv_bif (issuer-side prose,
+  R-B7). Two combination inversions recorded for the §7
+  stacking account: STACK_ir_exit_nonuse prices worse
+  than its no-swaps leg alone, and
+  STACK_eq_warrant_liability prices below its precision
+  legs (the diffuse deriv_liab_fv caption dilutes the
+  union to a recall instrument). In all 8 tight/medium
+  pairs T∩M = T on-frame — the medium tier is each pair's
+  earning form.
 - v2.7 delta leaves, both shards — adopt 14 / reject 16 / hold 22
   / hold-by-gap 7 / hold-by-error-gap 11; all 70 leaves priced or
   gapped (`725e5412`, `cdf65c17`). The EXITED-enrichment pair
@@ -702,16 +744,27 @@ standing conditions (items 4–6) survive the discharge.
   prob REJECT as EXITED detector (pooled P(EXITED) .022 —
   FAS 133 discontinuation boilerplate, programme-presence
   not exit); sh_boil_cap_ftt HOLD as boilerplate stratum
-  priced on PARTIAL coverage (P(INACTIVE) .672–.923 by
-  class; its residual 10-Q walk, ≈217,401 splits-counted
-  rows, stands commissioned to lane 02, price subject to
-  restatement). Shard-A census FINAL: 31 priced / 0
-  hold-by-gap / 4 hold-by-error-gap; register-wide v27:
-  adopt 17 / reject 19 / hold 30 / hold-by-gap 0 /
-  hold-by-error-gap 4 (70 leaves). Remaining v27 items:
-  the 4 shard-A error-gap leaves (leaf-form decision per
-  725e5412) and the boil_cap residual walk. The rd4
-  closure (7a27a79a) and the shard-B lines stand as filed.
+  — its price RESTATED on complete coverage (lane 14's
+  restatement aa171ca4, lines V27-PC-11…13: the residual
+  10-Q walk completed and union-verified, 434,429 rows /
+  390,188 deduped pairs, frame cross-checked against the
+  store with 0 disagreements): P(INACTIVE) ir .675 /
+  fx .735 / cp .860 / eq .816 / cr .924 (n ≈ 3,744 per
+  class); movement against the partial-coverage price at
+  most .003 in every class and measure, so V27-PC-2's
+  partial-coverage caveat is discharged by measurement;
+  the caption still state-blind (R(INACTIVE) .638–.684
+  against R(ACTIVE) .814–.847), not guard-grade; the A2
+  conjunct form restates to P(usage) ir .325 / fx .265 /
+  cp .140 / eq .184 / cr .076 over the 16 combos, no
+  combo's standing disturbed. Shard-A census FINAL: 31
+  priced / 0 hold-by-gap / 4 hold-by-error-gap;
+  register-wide v27: adopt 17 / reject 19 / hold 30 /
+  hold-by-gap 0 / hold-by-error-gap 4 (70 leaves).
+  Remaining v27 items: the 4 shard-A error-gap leaves
+  (leaf-form decision per 725e5412) — the family's only
+  open items. The rd4 closure (7a27a79a) and the shard-B
+  lines stand as filed.
 - Gentemplate rev1 shard B — SCORED (lane 14,
   pricing/gentemplate-rev1-shardb-scoring-20261204.md at
   b7119162; lines GT1B-1…GT1B-13 folded here): census over
