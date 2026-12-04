@@ -928,6 +928,24 @@ standing conditions (items 4–6) survive the discharge.
   the per-class pipeline claim stands unpriced against the
   A6 pooled-model line. The guard-fix legs are priced in
   section 2 (V29-1…V29-8, lane 14's fragment c4b06ca4).
+- v2.9 five-class comparison (lane 03 account
+  `mining/v29-compare-account-20261204.md`; split-half AUC,
+  ACTIVE_YE vs INACTIVE, current register; pooled / per-era
+  / gbdt_full / gbdt_scoped): ir (6,696; pos 1,762)
+  .8069/.8075/.8039/.8013 · fx (6,734; 1,473)
+  .7172/.7126/.7109/.6946 · cp (6,803; 883)
+  .7831/.7800/.7957/.7779 · cr (6,840; 338)
+  .8837/.8704/.8633/.8588 · eq (6,745; 833)
+  .6478/.6526/.6352/.6107. VERDICTS: A6's one pooled model
+  with era features STANDS in four of five classes (wins
+  fx + cr, ties ir at Δ.0006; eq's per-era edge +.005).
+  NAMED DIVERGENCE — cp: gbdt_full leads the pooled
+  logistic by +.013, the only class where the full-feature
+  tree clearly wins; cp is the candidate exception if any
+  class leaves the pooled form. The delta's residual-only
+  training does not transfer in ANY class: resid-trained
+  ties scoped exactly on the residual stratum in all five
+  and collapses on all cells (.56–.59).
 
 ## 5. Methods & instruments
 
