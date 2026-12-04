@@ -76,14 +76,18 @@ govern; every figure below is computed on the 6,164.
 The headline remains an upper bound while any of these stands
 open, each as named in the evidence account: the v27-a and
 v27-b re-drives (rd2) and the entryverb-a re-drive (rd2) in
-flight, with the v27-b re-fire named alongside; the beacon
-family's shard-B seven counts-only leaves (shard A's seven
-discharged by the beacon-a-supp supplement, banked and in this
-run's battery); the gen spine's hit set (gen.deriv_instruments,
+flight, with the v27-b re-fire named alongside; the gen
+spine's hit set (gen.deriv_instruments,
 owed via lane 02's by-reference census); the twins2b hits.jsonl
 shortfall; the r3 leaves under the collector (the
 commodity-names register's leaves dominate the uncovered set);
 the ev_fence_* terms (fired from constructed uncommitted
 forms — uncovered by the settlement's own term-set rule); and
-the newly committed registers' unfired leaves. On the tail's
+the newly committed registers' unfired leaves. Cleared
+since: the beacon family's shard-B seven counts-only leaves
+— lane 02's verify verdict (the banked counts carry exactly
+the seven leaves, 525 cells, zero error cells, grand total
+267,081; the beacon7b2 resume banked the one errored cell)
+and lane 14's re-issuance (6f436840) stand as the evidence;
+the seven are in the battery on that pair. On the tail's
 terminals the join re-runs and this account re-issues.
