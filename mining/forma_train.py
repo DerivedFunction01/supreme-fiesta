@@ -38,7 +38,8 @@ import pickle
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 import numpy as np  # noqa: E402
 
 import bakeoff_pass2 as bp  # noqa: E402

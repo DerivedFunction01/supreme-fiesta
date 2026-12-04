@@ -19,7 +19,8 @@ import sqlite3
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 import fx_pass1 as base  # noqa: E402
 import zstandard  # noqa: E402
 

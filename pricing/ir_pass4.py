@@ -18,7 +18,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import zstandard
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 import ir_pass3 as p3  # form tables + helpers, pass 1 definitions
 
 SCRIPT_DIR = Path(__file__).resolve().parent

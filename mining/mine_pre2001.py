@@ -55,7 +55,8 @@ from collections import Counter, defaultdict
 from multiprocessing import Pool
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 from mine_full import (  # noqa: E402
     ANCHORS, CAND_BY_LEN, CURATED, FF_BASES, GEN_CLASS_RISK, GEN_RISK_TERMS,
     GEN_VERBS, INSTR_TOKEN2LEMMA, SECTION_ORDER, SIGNATURES, STOPWORDS,

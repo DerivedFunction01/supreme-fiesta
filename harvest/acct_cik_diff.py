@@ -133,7 +133,8 @@ def main():
     eq_text = module_text("eq_regex.py").lower()
     subj_text = module_text("shared_context.py").lower()
 
-    sys.path.insert(0, str(HERE))
+    from families.bootstrap import ensure_sibling_on_path
+    ensure_sibling_on_path(__file__)
     from build_leaves import LEAVES
     leaf_q = " ".join(l["query"].lower() for l in LEAVES)
 

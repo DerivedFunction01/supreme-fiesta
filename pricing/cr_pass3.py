@@ -55,7 +55,8 @@ import sys
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 import cr_pass2 as p2  # noqa: E402
 import zstandard  # noqa: E402
 

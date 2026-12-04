@@ -42,7 +42,8 @@ from pathlib import Path
 import numpy as np
 import zstandard
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 from mine_full import INSTR_TOKEN2LEMMA, STOPWORDS, SUBJECT_RE, TOKEN_RE, html_to_text  # noqa: E402
 
 RESOLVED = ("ACTIVE_YE", "INACTIVE", "EXITED_YE")

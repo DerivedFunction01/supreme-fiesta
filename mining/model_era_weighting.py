@@ -37,7 +37,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 from kmeans_extract import era_of  # noqa: E402
 
 CLASSES = ("ir", "fx", "cp", "cr", "eq")

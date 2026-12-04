@@ -56,7 +56,8 @@ import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 
 UA = {"User-Agent": "lane-03 mining research contact@example.com",
       "Accept-Encoding": "gzip"}

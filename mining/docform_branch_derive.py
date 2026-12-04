@@ -46,7 +46,8 @@ from pathlib import Path
 
 import zstandard
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 from mine_full import html_to_text  # noqa: E402
 
 FILER_CIK = re.compile(r"CENTRAL INDEX KEY:\s*(\d+)", re.I)

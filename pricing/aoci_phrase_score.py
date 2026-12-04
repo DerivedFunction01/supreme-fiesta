@@ -29,7 +29,8 @@ from pathlib import Path
 import zstandard
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 from boil_pass1 import FORMS, html_to_text  # noqa: E402
 from boil_pass2 import ANCHORS, frame_stats  # noqa: E402
 from aoci_table_score import PANEL, SPECIMENS  # noqa: E402

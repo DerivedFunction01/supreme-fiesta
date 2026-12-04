@@ -48,7 +48,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 import aoci_table_score as A  # noqa: E402
 import table_vocab_score as T  # noqa: E402
 

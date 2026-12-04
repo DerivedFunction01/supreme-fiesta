@@ -22,7 +22,8 @@ from pathlib import Path
 import zstandard
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 from boil_pass1 import FORMS, NEARS, html_to_text, era_of  # noqa: E402
 
 CLASSES = ["ir", "fx", "cp", "cr", "eq"]

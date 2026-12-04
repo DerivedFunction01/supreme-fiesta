@@ -42,7 +42,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from families.bootstrap import ensure_sibling_on_path  # noqa: E402
+ensure_sibling_on_path(__file__)
 
 import bakeoff_pass2 as bp  # noqa: E402
 import kmeans_extract as km  # noqa: E402
