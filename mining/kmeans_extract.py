@@ -539,8 +539,19 @@ def load_battery_phrases(leaves_py: str) -> set:
     for (_id, _cls, _kind, query, _src, _role) in mod.L:
         q = " ".join(query.lower().split())
         phrases.add(q.strip('"'))
-        for part in re.split(r"\s+OR\s+|\s+NEAR\(\d+\)\s+", q):
-            phrases.add(part.strip().strip('"'))
+        # Split on the RAW query, case-insensitively, before
+        # normalization (priced cure, mining/battery-split-
+        # pricing.md): EFTS is case-insensitive, so the cured
+        # form is the form EFTS itself would honour; splitting
+        # the lowercased text with the uppercase patterns
+        # never fired. A part with no letter (the zero-value
+        # leaves' "0" operand) is dropped by name in the
+        # pricing — it is not a phrase.
+        for part in re.split(r"\s+OR\s+|\s+NEAR\(\d+\)\s+", query,
+                             flags=re.IGNORECASE):
+            part = " ".join(part.lower().split()).strip().strip('"')
+            if part and any(c.isalpha() for c in part):
+                phrases.add(part)
     return phrases
 
 
