@@ -17,7 +17,7 @@ from families.battery import (
     load_phrase_extract,
     run_battery,
 )
-from families.bodyread import spans_for
+from families.bodyread import html_to_text, spans_for
 from families.bootstrap import ensure_on_path, ensure_sibling_on_path, package_root
 from families.claim import ClaimRunner
 from families.deposit import deposit_results
@@ -82,6 +82,31 @@ class ClaimFamilyTest(unittest.TestCase):
         self.assertEqual(store.get_state(keys[0]), "decided")
         self.assertEqual(store.pending(), [])
         store.close()
+
+
+class HtmlToTextTest(unittest.TestCase):
+    HTML = (
+        "<html><head><style>.x { color: red; }</style>"
+        "<script>var a = 1;</script></head><body>"
+        "<h1>Title</h1><p>First &amp; foremost.</p>"
+        "<p>Second<br>line.</p></body></html>"
+    )
+
+    def test_canonical_collapsed_form(self) -> None:
+        out = html_to_text(self.HTML)
+        self.assertEqual(out, "Title First & foremost. Second line.")
+        self.assertNotIn("color", out)
+        self.assertNotIn("var a", out)
+        self.assertNotIn("\n", out)
+
+    def test_uncollapsed_variant_form(self) -> None:
+        out = html_to_text(self.HTML, collapse=False)
+        self.assertIn("\nFirst & foremost.", out)
+        self.assertIn("\nSecond\nline.", out)
+
+    def test_bytes_decode_replace(self) -> None:
+        out = html_to_text(b"<p>caf\xe9</p>")
+        self.assertIn("caf�", out)
 
 
 class DepositBodyReadTest(unittest.TestCase):
