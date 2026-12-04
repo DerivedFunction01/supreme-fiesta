@@ -1,0 +1,51 @@
+{
+ "accession": "0000930413-11-002161",
+ "cik": 1503584,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 11 and Note 14: 11 interest rate swap agreements outstanding at December 31, 2010 - 10 designated cash flow hedges (aggregate notional $1,305,000K, aggregate FV liability $(94,955)K; nine pay-fixed/receive USD LIBOR swaps plus the RBS $85,000K zero-cost collar 2.23%-6.00%) and 1 undesignated $100,000K zero-cost collar (1.37%-6.00%, FV liability $(12,987)K); aggregate swap FV liability $107,942K on the balance sheet (Note 15(c)). All swaps are plain USD fixed-for-floating LIBOR exchanges; no currency leg and no cross-currency swap is named anywhere in the filing, so no ccirs payload arises (R-B1). No FY2010 dedesignation event: the swaps have qualified for hedge accounting continuously since January 1, 2008 (Item 11), and the only 'discontinue hedge accounting prospectively' language is the generic ASC 815 policy text in Item 5 / Note 2(u) - no narrative discontinuation, termination or dedesignation in the anchor year, so the dedesignated flag is false (R-B6).",
+   "location": "Item 11 Interest Rate Swaps table; Note 14(a)-(b); Note 15(c)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "10 designated cash flow hedges at Dec 31, 2010: nine pay-fixed (3.57%-4.09%) / receive USD LIBOR 3M/6M swaps, aggregate notional $1,305,000K including the RBS collar leg, aggregate FV liability $(94,955)K, maturities 2013-2017",
+    "ir.collars": "Two zero-cost collars held at the anchor: RBS $85,000K amortizing collar (2.23%-6.00%, knock-in floor sold at 2.23%) designated inside the hedge-accounting table, and the undesignated $100,000K collar (1.37%-6.00%) assumed from Costamare Shipping in September 2008, FV liability $(12,987)K at Dec 31, 2010"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 11 and Note 14(c): 16 Euro/U.S. dollar forward contracts totaling $36,000K at an average forward rate of 1.3269 outstanding at December 31, 2010, expiring in monthly intervals in 2011; the forwards do not qualify as hedging instruments and FV changes run through earnings (FV asset $458K at the anchor, Note 15(c)). No cross-currency swap is named anywhere in the filing - the interest rate swaps are single-currency USD LIBOR exchanges - so fx.ccirs is found-absent (R-B1 v2/v3).",
+   "location": "Item 11 Foreign Currency Exchange Risk; Note 14(c); Note 15(c)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "16 Euro/U.S. dollar forward contracts totaling $36,000K at average forward rate 1.3269 outstanding at Dec 31, 2010, expiring monthly through 2011, undesignated, FV asset $458K"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked for and absent: no commodity derivative position, hedge or contract is stated anywhere in the filing. Bunker/fuel appears only operationally - under the filer's time charter arrangements charterers bear voyage expenses including bunkers (Item 5, Note 2(s)), and bunkers stand in inventories (Note 5); no fuel or commodity swap, future, option or forward is held at the anchor or used in FY2010.",
+   "location": "Whole filing; Item 5 voyage expenses; Note 2(s); Note 5",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked for and absent: no credit derivative, credit default swap, credit-linked or credit-contingent payout position is stated anywhere in the filing. Credit language is counterparty credit-risk exposure borne on cash, receivables and the derivative contracts themselves (Note 2(q), Note 15(b)) - exposure, not a position. The corporate guarantees in the credit facilities secure the filer's own consolidated borrowings (own-obligation support, R-B13), not a reference-credit payout (R-B15).",
+   "location": "Whole filing; Note 2(q); Note 15(b); Note 8 facility guarantees",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Looked for and absent: no equity derivative position is held at the anchor or used in FY2010 - no held warrants, no equity swaps/forwards/options, no own-share forward or repurchase contract (R-B10); Note 2(v) states the Company had no dilutive securities outstanding during the three years ended December 31, 2010. Issuer-side only: the stockholder rights plan adopted October 19, 2010 (Series A Participating Preferred share rights, exercise price $25.00 per unit, 10-year term) is an issued poison-pill instrument carried on eq.issuer under R-B2, not an eq position; no warrants or convertible instruments are outstanding.",
+   "location": "Whole filing; Note 2(v); Item 10 Stockholder Rights Plan; Item 14",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Stockholder rights plan adopted October 19, 2010: Series A Participating Preferred share rights issued to existing stockholders, exercise price $25.00 per one one-hundredth of a share, 10-year expiry; no warrants or convertible instruments outstanding at the anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Staged packet queue/seen-pass1/packets/1503584_2010/ (PACKET.md + primary.bin), Costamare Inc. Form 20-F for FY2010, accession 0000930413-11-002161, read whole and in order; guard BLOCKED verdict evaluated false on the body (complete 20-F, Part II Items 13-19 and Item 18 financial statements inside the primary).",
+ "supersede": true
+}
