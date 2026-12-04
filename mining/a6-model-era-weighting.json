@@ -1,0 +1,102 @@
+{
+ "basis": "Model-level era weighting grid (A6): per class, L2 logistic over the banked leaf hit matrix; ACTIVE_YE vs INACTIVE (EXITED_YE excluded); sha1-parity split halves both directions, AUC averaged; pooled carries era one-hots, per-era branches do not; shrunk mixtures blend predictions with w = n_e/(n_e+k).",
+ "shards": {
+  "derivative-mining-a6-local-20261204T031349Z": {
+   "ir": {
+    "support": 6220,
+    "positives": 1668,
+    "auc": {
+     "pooled": 0.8168,
+     "per_era": 0.8149,
+     "shrunk25": 0.8151,
+     "shrunk100": 0.8154,
+     "shrunk400": 0.8158
+    },
+    "winner": "pooled"
+   },
+   "fx": {
+    "support": 6257,
+    "positives": 1395,
+    "auc": {
+     "pooled": 0.7236,
+     "per_era": 0.722,
+     "shrunk25": 0.7227,
+     "shrunk100": 0.7227,
+     "shrunk400": 0.7237
+    },
+    "winner": "shrunk400"
+   },
+   "cp": {
+    "support": 6325,
+    "positives": 838,
+    "auc": {
+     "pooled": 0.7912,
+     "per_era": 0.7826,
+     "shrunk25": 0.7825,
+     "shrunk100": 0.7841,
+     "shrunk400": 0.7859
+    },
+    "winner": "pooled"
+   }
+  },
+  "derivative-mining-a6-azure-20261204T031352Z": {
+   "cr": {
+    "support": 6363,
+    "positives": 319,
+    "auc": {
+     "pooled": 0.8941,
+     "per_era": 0.891,
+     "shrunk25": 0.8917,
+     "shrunk100": 0.8937,
+     "shrunk400": 0.8942
+    },
+    "winner": "shrunk400"
+   },
+   "eq": {
+    "support": 6270,
+    "positives": 781,
+    "auc": {
+     "pooled": 0.6581,
+     "per_era": 0.6591,
+     "shrunk25": 0.6596,
+     "shrunk100": 0.6613,
+     "shrunk400": 0.6646
+    },
+    "winner": "shrunk400"
+   }
+  }
+ },
+ "leaves": [
+  "bch.l1_cr_outstanding",
+  "bch.l1_eq_notional",
+  "bch.l1_fx_outstanding",
+  "bch.n1a_gen_did_not_enter",
+  "bch.n1a_gen_does_not_use",
+  "bch.n1a_gen_no_derivative_financial_instruments",
+  "bch.n1b_cp_none_outstanding",
+  "bch.n1b_cp_not_outstanding",
+  "bch.n1b_cr_none_outstanding",
+  "bch.n1b_cr_not_outstanding",
+  "bch.n1b_eq_none_outstanding",
+  "bch.n1b_eq_not_outstanding",
+  "bch.n1b_fx_none_outstanding",
+  "bch.n1b_fx_not_outstanding",
+  "bch.n1b_ir_none_outstanding",
+  "bch.n1b_ir_not_outstanding",
+  "bch.n1c_npns_phrase",
+  "bch.p1a_cp_may_enter_into",
+  "bch.p1a_cp_may_use",
+  "bch.p1a_cr_may_enter_into",
+  "bch.p1a_cr_may_use",
+  "bch.p1a_eq_may_use",
+  "bch.p1a_fx_may_enter_into",
+  "bch.p1a_fx_may_use",
+  "ev_fence_force",
+  "menu.chain_cp_anchor",
+  "menu.chain_cr_anchor",
+  "menu.chain_eq_anchor",
+  "menu.chain_fx_anchor",
+  "menu.chain_ir_anchor"
+ ],
+ "leaf_count": 30
+}
