@@ -1,0 +1,54 @@
+{
+ "accession": "0001193125-12-088690",
+ "cik": 1510295,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Interest rate swaps entered in 2011 and held at the anchor: Item 7A states as of December 31, 2011 the company had interest rate swap agreements with a notional amount of $500 million at a weighted average LIBOR-based floating rate of 2.02 percent, designated as fair value hedges converting fixed-rate obligations to floating; Note 17 confirms the swaps hedge the 3.50 percent senior notes due March 1, 2016 with no hedge ineffectiveness, and Note 16 carries interest rate derivative instruments as a $19 million asset at December 31, 2011. Designated and held at the anchor, so no dedesignation event and the flag is false.",
+   "location": "Item 7A Interest Rate Risk; Note 17 Derivatives (fair value hedge table); Note 16 Fair Value Measurements",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swap": "pay-floating / receive-fixed interest rate swaps, $500M notional at Dec 31, 2011, designated fair value hedges of the 3.50% senior notes due 2016, fair value asset $19M"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express anchor-year non-use: Item 7A Foreign Currency Exchange Rate Risk states the company did not utilize derivatives to manage its market risk exposure to foreign exchange rate fluctuations in 2011; the Canadian-dollar crude purchase exposure is borne unhedged and the $12 million net foreign currency gain (Note 9) is transaction gain, not a derivative position. No currency swap is named anywhere in the filing, so no CCIRS arises and fx.ccirs is found-absent, priced on this row and the ir row.",
+   "location": "Item 7A Foreign Currency Exchange Rate Risk; Note 9 Other Items",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Item 7A express statement that no derivatives were used to manage FX exposure in 2011",
+    "fx.ccirs": "found-absent: no cross-currency or currency swap named filing-wide, so no R-B1 double-grounding"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Open commodity derivative contracts at the December 31, 2011 anchor, with the filer as a party (R-B11 stance: its own positions, margin and gains/losses): Item 7A's open-positions table and Note 17's open-contracts table show exchange-traded crude oil long 7,653 / short 19,382 thousand barrels and refined products long 1,711 / short 3,413 (thousand barrels / gallon-priced), substantially all expiring Q1 2012; Note 16 carries commodity derivative instruments at $134 million assets / $46 million liabilities at December 31, 2011, and Note 17 records a $149 million 2011 gain on commodity derivatives. The contracts are expressly not designated as hedges for accounting purposes.",
+   "location": "Item 7A Commodity Price Risk (open derivative positions table); Note 17 Derivatives; Note 16 Fair Value Measurements",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.futures": "exchange-traded crude oil and refined product futures/forwards open at Dec 31, 2011 (crude net short 11,729 thousand bbl), undesignated, marked to market through earnings"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' and 'credit deriv' stems zero hits filing-wide). The credit surface is counterparty nonperformance exposure borne on the filer's own derivative and trade positions (Note 2 concentrations of credit risk; Item 7A counterparty risk) and the Note 23 guarantees of equity method investees' own indebtedness (LOOP/LOCAP throughput-and-deficiency agreements, Centennial shelf guarantee, TAME bond letter-of-credit participation) - support given on investees' obligations, not a held credit position or reference-credit payout (R-B13).",
+   "location": "Note 2 Concentrations of credit risk; Note 23 Guarantees; Item 7A Counterparty Risk",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract, no equity swap/forward/purchased option, and no freestanding liability-classified own-share instrument at the anchor; the balance sheet carries no warrant or derivative liability. The issuer complex stands on the eq.issuer payload: MPC 2011 Plan awards only - 9,372,370 employee stock options outstanding at December 31, 2011, legacy stock appreciation rights, 348,691 restricted shares and 319,944 restricted stock units, and cash-settled performance units - all equity-classified compensation instruments, issuer-side under R-B2. The $850 million accelerated share repurchase was entered February 3, 2012 (Note 24 subsequent event), post-anchor, and is recorded on the payload's face, not as an FY2011 position.",
+   "location": "Note 21 Stock-Based Compensation Plans; Item 12 equity compensation table; Note 24 Subsequent Events",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "MPC 2011 Plan complex at Dec 31, 2011: 9,372,370 stock options outstanding, legacy SARs, 348,691 restricted shares, 319,944 RSUs, cash-paid performance units; no warrants or convertibles issued; the Feb 3, 2012 $850M ASR is a post-anchor subsequent event (Note 24)"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1510295_2011 (PACKET.md + primary.bin), read whole entire and in order plus stem sweep",
+ "supersede": true
+}
