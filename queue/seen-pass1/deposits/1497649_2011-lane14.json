@@ -1,0 +1,54 @@
+{
+ "accession": "0001354488-11-005245",
+ "cik": 1497649,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form. The only debt is fixed-rate paper - the $3,400,000 Convertible Promissory Notes at 8% (Note 5) and the 8% acquisition promissory notes repaid December 2010 (Item 1 / Note 3). No swap, cap, floor or collar is named anywhere in the filing (swap stem zero hits on the sweep); no CCIRS, so no R-B1 double-grounding; the filer is an oil E&P company, not a mortgage bank, so no IRLC pipeline form arises.",
+   "location": "Notes 5 and 3; Item 7A not applicable; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "ir.nonuse": "no rate instrument of any class named; fixed-rate debt only"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract or exposure position. All operations are onshore Texas oil properties, revenues are USD oil sales to one domestic purchaser (Item 1 / Note 2 concentration note); no forward, swap or option on currency is named anywhere; no CCIRS.",
+   "location": "Item 1 Business; Note 2 (concentration of credit risk); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap of any form is named in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: the filer produces and sells crude oil at posted/market prices on a month-to-month sales arrangement (Item 1, Competition and Marketing) and states no hedging programme, futures, forwards or swaps - no commodity derivative position is held at the September 30, 2011 anchor and none was used in-year. The Exxon/Mobil farmout purchase right is a physical marketing arrangement over the filer's own production, with no NPNS election stated and no derivative carrying. The 20% net profits interest granted to the convertible note holders (participation liability $1,172,315, Note 5) is a financing-side interest the filer granted and carries as a liability - it is not a commodity position the filer holds or entered to take or hedge commodity exposure.",
+   "location": "Item 1 Business and Competition and Marketing; Note 5 (participation liability); Note 12 supplemental oil and gas",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity hedge, futures, forward or swap position stated anywhere in the filing; production sold at market/posted prices"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument (R-B15 not engaged; 'credit default' stem zero hits). The only credit surface is the concentration of oil receivable credit risk with a single purchaser, which is exposure borne, not a position (Note 2, R-B13). No guarantee given by the filer is stated.",
+   "location": "Note 2 (concentration of credit risk); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Freestanding warrants the filer ISSUED are liability-classified by the filing itself and ground the eq row under R-B2 v2/v3: Note 5 states, pursuant to FASB ASC 815, that the original fair values of the warrants issued to the note holders (1,700,000 Series A warrants at $4.00, expiring October 31, 2014) and to the placement agent (Series B warrants - 340,000 at $1.20 and 170,000 at $4.00, expiring October 31, 2014) 'have been recorded as warrant liabilities' and 'are also marked to market at each balance sheet date'; the balance sheet carries Warrant liabilities of $400,319 at September 30, 2011 (Notes 5 and 10, Level 3, remeasured through earnings - 'Change in fair value of warrant and conversion feature liabilities' in the statement of operations). The warrants carry exercise-price adjustment provisions of the same form as the notes' down-round conversion price, the filing's own basis for liability carrying.",
+   "location": "Note 5 Long-Term Debt; Consolidated Balance Sheet at September 30, 2011; Note 10 fair value Level 3 reconciliation; Note 7 warrant table",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.issuer": "Issuer complex at the anchor: (i) the embedded conversion feature of the filer's own $3,400,000 convertible notes (convertible at $1.00 after April 30, 2011, down-round price protection) is bifurcated under ASC 815 and carried as a conversion feature liability of $720,593 at September 30, 2011 - an embedded feature in the filer's OWN issued instrument, so it stays issuer-side under the R-B7 carve-out and does not ground eq; (ii) Series C warrants, 1,500,000 at $2.00 expiring February 28, 2016, issued with the February/March 2011 common stock units, and Series D placement-agent warrants, 150,000 at $1.20 expiring February 28, 2016, outstanding at the anchor (Note 7); (iii) 850,000 Non-Qualified Stock Plan options at $1.00 granted January 10, 2011, fully vested, none exercised (Note 8); (iv) post-anchor: the December 2, 2011 IPO issued 4,800,000 Class A warrants at $1.50 (Note 14 subsequent events) - after the anchor, recorded here for completeness only."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1497649_2011 (primary.bin = 10-K vnge_10k.htm, 1,206,687 B, sha256 89ce1c9e verified against PACKET.md); whole read entire and in order plus over-broad stem sweep",
+ "supersede": true
+}
