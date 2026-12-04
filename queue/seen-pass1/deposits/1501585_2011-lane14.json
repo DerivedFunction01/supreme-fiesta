@@ -1,0 +1,56 @@
+{
+ "accession": "0001193125-12-138529",
+ "cik": 1501585,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A (Interest Rates) carries floating-rate exposure only: the Credit Facility term loan ($554 million outstanding at the anchor, LIBOR plus 2.75%) and the undrawn $650 million revolver, with a 1% rate sensitivity of approximately $6 million; Note 13's remaining debt is fixed-rate (6.875% and 7.125% senior notes, 7.81% Mississippi bonds, 4.55% GO Zone bonds). No interest rate swap, cap, floor, or collar is named anywhere in the whole read or the stem sweep; Note 2 carries no derivatives accounting policy and the balance sheet carries no derivative line; no hedge designation exists, so no dedesignation event arises and the flag is unset (R-B6). The only swap surface in the filing is Note 18's pension master-trust disclosure - external managers of plan assets are permitted to use interest rate swaps and the Plan's derivatives fair value was $2 million at the anchor - assets of the pension plans held in trust, not positions of the registrant (R-B13 attribution boundary); they do not ground the sponsor's ir class.",
+   "location": "Part II Item 7A 'Interest Rates'; Part II Item 8, Notes 2, 13 and 18",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "looked and absent over the whole read: interest-rate exposure is floating-rate Credit Facility borrowings only; no swap, cap, floor, collar, or designated hedge is named; Note 18's swap/futures/options surface is pension master-trust plan assets under external managers (Plan derivatives FV $2M at Dec 31, 2011), not registrant positions (R-B13)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 7A (Foreign Currency): 'We currently have, and in the future may enter into, foreign currency forward contracts to manage foreign currency exchange rate risk related to payments to suppliers denominated in foreign currencies. At December 31, 2011, the amount of foreign currency forward contracts outstanding was not significant.' The second sentence is an anchor-dated statement of contracts outstanding: a position at the anchor is stated, and a position stated at the anchor decides regardless of the practice language around it (R-D1; the R-B8 family boundary). The R-B8 stated-practice form does not control, because that form requires that no position at the anchor be stated anywhere in the document set; here the outstanding amount at the anchor is stated in Item 7A itself. The qualifier 'not significant' is a size statement and size never decides (R-D7): it quantifies the outstanding amount rather than stating zero or absence (and under R-B3 even a stated zero would not be INACTIVE evidence). No notional, fair value, or balance-sheet carrying line is disclosed and no hedge designation is claimed, so no dedesignation event exists and the flag is unset (R-B6).",
+   "location": "Part II Item 7A 'Foreign Currency'",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "foreign currency forward contracts outstanding at December 31, 2011 in an amount the filer states was 'not significant', held to manage foreign currency exchange rate risk on payments to suppliers denominated in foreign currencies; no notional or fair value disclosed; undesignated"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no commodity contract of any form is stated. The only futures/swaps/options hits in the body are inside Note 18's pension plan-asset tables (futures, swaps, options, swaptions held as plan assets in the master trust) - plan assets, not registrant positions (R-B13). Shipbuilding material and fuel costs appear only as contract-cost and market-risk prose; no futures stance as a party (R-B11), no NPNS election (R-B9), and no class-specific commodity instrument is named (R-B12).",
+   "location": "Part II Item 8, Notes 1-23 and Item 7A read whole; stem sweep over the full body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "looked and absent over the whole read: no commodity future, forward, swap, or NPNS-elected physical contract; the only futures mentions are pension master-trust plan assets (Note 18), not registrant positions"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no credit derivative and no credit-contingent payout instrument is stated ('credit default' and 'credit deriv' stems zero hits), so R-B15 is not engaged. The credit surface is own-obligation instruments: $121 million of standby letters of credit issued but undrawn and $297 million of surety bonds outstanding, used principally to support the Company's self-insured workers' compensation plans (Notes 2 and 15; Item 7 Financial Arrangements) - bank and insurance instruments on the filer's own obligations, not payouts contingent on a reference credit. Note 15's guarantees of joint-venture/teaming performance obligations carry cross-indemnification and no event of default at the anchor; Note 13's Northrop Grumman guarantee runs to the Company's own Mississippi revenue bonds, with the Company indemnifying its own obligation. Item 1A's generic counterparty 'derivative exposure due to us' phrase is class-unspecified and grounds nothing (R-B12).",
+   "location": "Part II Item 8, Notes 13 and 15; Part II Item 7 'Financial Arrangements'; Part I Item 1A",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "looked and absent over the whole read: no CDS, credit-linked, or credit-contingent payout instrument; credit surface is $121M standby letters of credit and $297M surety bonds supporting the Company's own workers' compensation self-insurance, plus guarantees of its own joint-venture performance obligations - own-obligation instruments, not reference-credit payouts"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep: no equity swap, forward, purchased option, or held warrant is stated, and no freestanding liability-classified own-share instrument exists - no warrants or convertible instruments were issued and the balance sheet carries no warrant or derivative liability. The issuer complex stands on the eq.issuer payload (Note 19): converted Northrop Grumman stock options under the 2011 Long-Term Incentive Stock Plan (1,583 thousand outstanding at the anchor; none granted during 2011), 0.5 million restricted performance stock rights and 0.7 million restricted stock rights granted March 31, 2011, and non-employee director stock rights. The Credit Facility and senior-note covenant limiting dividends and stock buy-backs to $40 million at the anchor is a covenant limitation, not an own-share forward or repurchase position (R-B10 not engaged).",
+   "location": "Part II Item 8, Note 19; Note 13 (covenant limits)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "issuer complex only: employee and director equity awards under the 2011 Long-Term Incentive Stock Plan (1,583 thousand converted stock options outstanding at Dec 31, 2011, none granted during 2011; 0.5M RPSRs and 0.7M RSRs granted March 31, 2011; director stock rights); no warrants, convertibles, or liability-classified freestanding own-share instruments issued"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1501585_2011 (10-K d281994d10k.htm, 1720534 B, sha256 f5a70447...), bulk shard B (azure) capture run derivative-capture-bulk-b6-20261203T141013Z; whole read of the primary entire and in order (Part III Items 10-14 incorporated by reference to the proxy statement, and the signature block, excluded as known-empty) plus over-broad stem sweep; guard BLOCKED partial-part verdict ('Part II absent') evaluated on the body and found false - the body carries Part II entire (Items 5-9B; Item 8 Notes 1-23)",
+ "supersede": true
+}
