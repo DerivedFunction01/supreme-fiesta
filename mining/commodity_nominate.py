@@ -33,7 +33,8 @@ import sys
 import time
 from collections import defaultdict
 
-sys.path.insert(0, ".")
+from families.bootstrap import ensure_cwd_on_path  # noqa: E402
+ensure_cwd_on_path()
 from kmeans_extract import body_text  # noqa: E402
 import sqlite3  # noqa: E402
 

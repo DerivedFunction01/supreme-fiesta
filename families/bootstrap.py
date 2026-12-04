@@ -1,14 +1,19 @@
 """The shared bootstrap: one home for the sys.path setup.
 
 Dozens of scripts each carried a private copy of the same setup.
-The copies come in two behaviours, and the home carries both,
-exactly:
+The copies come in three behaviours, and the home carries all
+three, exactly:
 
 - the root form: find the tree root, put it on sys.path;
 - the sibling form: put the consumer's own directory on sys.path —
-  the sibling-import guarantee most lane scripts actually rely on.
+  the sibling-import guarantee most lane scripts actually rely on;
+- the cwd form: put the literal "." entry on sys.path — resolved by
+  Python against the invocation cwd at import time, which is what
+  scripts fired from inside their own directory rely on. The entry
+  is inserted literally, never resolved: resolving it would change
+  which directory a later chdir leaves behind.
 
-Both inserts are idempotent; an unconditional insert that duplicates
+Every insert is idempotent; an unconditional insert that duplicates
 an entry already present is the same behaviour with noise, and the
 idempotent form is canonical. The tree root is the nearest ancestor
 holding pyproject.toml; no other marker is required — a tree is not
@@ -57,3 +62,12 @@ def ensure_sibling_on_path(file: Path | str) -> Path:
     directory = sibling_dir(file)
     _insert(str(directory))
     return directory
+
+
+def ensure_cwd_on_path() -> str:
+    """Put the literal "." entry on sys.path if absent; return it.
+    The entry stays literal — Python resolves it against the
+    invocation cwd at import time, exactly as the private
+    sys.path.insert(0, ".") copies behaved."""
+    _insert(".")
+    return "."
