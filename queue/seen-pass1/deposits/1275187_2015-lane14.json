@@ -1,0 +1,51 @@
+{
+ "accession": "0001275187-16-000034",
+ "cik": 1275187,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "The filer's only interest rate derivative \u2014 the June 2012 interest rate swap (initial notional $100 million, pay fixed 3.26% exchanging floating for fixed on the outstanding loan balance, designated and qualifying for hedge accounting as a cash flow hedge) \u2014 was outstanding at the prior anchor (interest rate swap liability $257K at May 31, 2015, Note J and the Note C fair value table) and in use in-year (FY2016 statement of comprehensive income carries a $257K unrealized gain on the interest rate swap as the liability ran off), and it matured in May 2016: Item 7A and Note K both state 'The Swap matured in May 2016', Note J carries the interest rate swap liability at nil at May 31, 2016, and the May 31, 2016 fair value table has no swap line. In-year use with none held at the May 31, 2016 anchor is EXITED_YE. No dedesignation event: the dedesignat- stem has zero hits filing-wide and the swap ran to its stated maturity while designated, so dedesignated is false (R-B6). No other rate contract (no cap/floor/collar \u2014 the floor stem's only hit is a street address) and no IRLC / loans-held-for-sale pipeline (the filer is a medical-device manufacturer, not a mortgage bank).",
+   "location": "Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Note K (Long-Term Debt \u2014 Swap Agreement); Note J (Accrued Liabilities); Note C (Fair Value \u2014 May 31, 2016 and 2015 tables); Consolidated Statements of Comprehensive Income (FY2016 unrealized gain on interest rate swap)",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.swaps": "floating-to-fixed interest rate swap entered June 2012, initial notional $100 million, pay fixed 3.26% on the outstanding balance of the loan, designated cash flow hedge; outstanding at May 31, 2015 (fair value liability $257K, accrued liabilities); matured May 2016, nil at the May 31, 2016 anchor \u2014 in-year use, none held at year-end"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no foreign-exchange contract of any kind \u2014 no forward, option, currency swap or cross-currency instrument (cross-currency stem zero hits; no swap in the filing other than the interest rate swap). Item 7A states the exposure only: approximately 7% of fiscal 2016 sales denominated in foreign currencies (Euro, British pound, Canadian dollar), assets and liabilities in non-functional currencies remeasured each period through Other Income (Expenses), including a Euro-denominated contingent liability and international accounts receivable \u2014 exposure borne and translation/remeasurement mechanics (R-D2), not a position. Item 7A closes the hedging surface: apart from the interest rate swap, 'We do not currently engage in any other hedging or market risk management tools.' No CCIRS is named, so R-B1 is not engaged (fx.ccirs found-absent). No FX position at the May 31, 2016 anchor or in-year.",
+   "location": "Item 7A (currency exposure and non-use of other hedging tools); Note C (Euro-denominated contingent consideration remeasurement); whole document (read entire + stem sweep)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency swap or currency swap named anywhere in the filing; the only swap is the domestic interest rate swap under the Credit Agreement"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no commodity contract, futures position (the 'futures' stem has zero hits filing-wide), forward purchase position or NPNS election anywhere. The filer is a medical-device manufacturer; its product sales and raw-material/inventory purchases are ordinary-course physical business never classed by the filer as a commodity or derivative position, so neither R-B9 limb nor the R-B11 party-stance form arises. No commodity position at the May 31, 2016 anchor or in-year.",
+   "location": "whole document (read entire + stem sweep); Item 1 (Business \u2014 physical product sales only)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus over-broad stem sweep: no credit derivative, credit default swap or credit-contingent payout anywhere ('credit default' stem zero hits), so R-B15 is not engaged. The contingent surface is acquisition contingent consideration (earn-outs on the Vortex, Microsulis and Clinical Devices acquisitions, $38,275K at fair value at May 31, 2016, Note C) payable on revenue levels and product-development/regulatory milestones \u2014 performance triggers on the filer's own acquisitions, not credit events and not a credit position. Subsidiary guarantees run to the filer's own Credit Agreement obligations (Note K \u2014 the Guarantors guarantee the filer's own borrowings), facility support under R-B13, not a written credit position. No cr position at the May 31, 2016 anchor or in-year.",
+   "location": "Note C (Contingent Liability for Acquisition Earn Outs \u2014 milestone/revenue triggers); Note K (Guarantors of the filer's own Facilities); whole document (read entire + stem sweep)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "ACTIVE on a held warrant under R-D6 v2. Note B (Other Assets): on December 7, 2015 the Company made an initial $2.0 million purchase of non-transferable warrants in a subsidiary of EmboMedics Inc. (a privately held third party), which become exercisable upon a change of control of EmboMedics, termination of the agreement, or delivery of an offer notice. The warrants are held at the May 31, 2016 balance sheet date \u2014 unexercised and unexpired, rights intact ('The warrants are not exercisable at the original issue date or the balance sheet date'), and the investment is recorded at cost in other assets with impairment review at each balance sheet date. A warrant the firm holds on another firm's stock at year-end is eq present_use whether or not it is carried as a derivative asset; here it is carried at cost. The further $5.0 million warrant purchase is contingent on development activities and is not yet made, and the exclusive option to acquire the subsidiary is a future election ('could execute'), so neither adds a second position. No dedesignation question arises (no hedge designation on the position).",
+   "location": "Note B (Other Assets \u2014 EmboMedics warrants, purchased December 7, 2015, held at the balance sheet date)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.evidence": "held warrants: $2.0 million purchase (December 7, 2015) of non-transferable warrants in a subsidiary of EmboMedics Inc., held unexercised and unexpired at May 31, 2016, exercisable upon a change of control of EmboMedics, termination of the agreement or delivery of an offer notice; recorded at cost in other assets (Note B) \u2014 held on another firm's equity at the anchor under R-D6 v2",
+    "eq.issuer": "issuer complex only, no eq position: employee stock options under the 1997 and 2004 stock plans (2,281,618 options outstanding at May 31, 2016, equity-classified share-based compensation), the ESPP, TSR performance share/unit programmes, and the April 2016 CEO award (250,000 performance shares, 200,000 options, 50,000 RSUs). No warrants or conversion features issued as financing, and no freestanding liability-classified own-share instrument (R-B2 v2/v3)"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "Tranche t19 staged packet queue/seen-pass1/packets/1275187_2015/ (PACKET.md + primary.bin, 2,933,625 B, sha256 23bad8b2 verified against the packet face), guard-clean packet, no BLOCKED verdict issued. Cover/designation check: Form 10-K of AngioDynamics, Inc. 'For the fiscal year ended May 31, 2016', accession 0001275187-16-000034 \u2014 the accession of record for this key in the register's draw (register/draw-queue.csv row 103 binds CIK 1275187 FY2015 to accession 0001275187-16-000034, report date 2016-05-31), so the packet is the document of record for the key and the anchor is May 31, 2016. Whole primary read entire and in order (Part I, Part II Items 5-9B, Item 8 financial statements with Notes A-S and Schedule II; Part III Items 10-14 incorporated by reference to the proxy statement, the known-empty exclusion) plus over-broad stem sweep with every hit context eyeballed, read from the staged packet only.",
+ "supersede": true
+}
