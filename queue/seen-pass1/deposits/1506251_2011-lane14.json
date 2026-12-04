@@ -1,0 +1,57 @@
+{
+ "accession": "0001185185-12-000067",
+ "cik": "1506251",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form is named anywhere in the whole read or sweep (swap-, hedg-, notional and dedesignat- stems all zero hits filing-wide). The filer's only borrowing is plain paper: unsecured promissory notes to the founder/CEO of $18,493 at a fixed 8% rate, due on demand (Notes 3 and 4), with $704 of interest expense in FY2011 \u2014 a related-party loan, not a derivative. No CCIRS is named (R-B1 not engaged); the filer is a development-stage license-plate-tag company, not a lender, so no IRLC/loans-held-for-sale pipeline arises.",
+   "location": "Notes 3 and 4 (related-party / officer loans); Item 7 MD&A (Interest Expense; Liquidity and Capital Resources); Balance Sheet F-2; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Looked and absent over the whole read: no swap, cap, floor, collar, or rate contract of any form; the sole rate-bearing instrument is the fixed 8% related-party demand note, carried as a plain liability."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure, or position of any form is named anywhere in the filing (the currency stem returns zero hits filing-wide). Operations are domestic (Salt Lake City, Utah) and all amounts are USD; no forward, option, or cross-currency swap is named and no CCIRS arises, so no fx.ccirs payload (R-B1 not engaged).",
+   "location": "Whole-filing read and stem sweep (no fx surface); Item 1 Description of Business",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "No FX instrument or foreign-currency exposure is stated anywhere in the filing; the business is a domestic development-stage operation reporting in USD.",
+    "fx.ccirs": "found-absent \u2014 no cross-currency swap of any form is named in the filing."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures stance, or position of this class is named anywhere in the whole read or sweep. The only commodity-adjacent content is the business plan itself: the intended product is an aluminum license plate tag, manufacturing not yet commenced and sub-contracted, with an estimated $9,000 of aluminum to be acquired in a future financing plan (Item 1A) \u2014 a planned purchase of raw material for a product not yet produced, not a commodity position; no futures stance as a party (R-B11 not engaged) and no NPNS election is stated (R-B9 not engaged).",
+   "location": "Item 1 Description of Business; Item 1A Risk Factors (capital requirements); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "No commodity instrument, programme, or exposure of the filer's own is stated anywhere in the filing; aluminum appears only as the planned raw material of a product that has not yet been manufactured or sold."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument is named (R-B15 not engaged): the 'credit default' stem returns zero hits filing-wide and no CDS, protection, or credit-linked contract appears. The credit surface is the company's own obligations \u2014 accounts payable of $906, accrued expenses of $3,950, and the related-party note \u2014 credit exposure of the filer's own paper, borne by its counterparties, not a credit position of the filer (R-B13).",
+   "location": "Balance Sheet F-2; Notes 3 and 4; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "No credit derivative, credit-linked payout, or guarantee of another entity's obligations is stated; the only credit content is the filer's own payables and related-party borrowing."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract is held or entered: no equity swap, own-share forward, purchased option, or held warrant is stated (R-D6 / R-B10 not engaged), and no freestanding liability-classified own-share instrument exists \u2014 the balance sheet carries no warrant or derivative liability. The issuer surface stands on the eq.issuer payload. The sweep's warrant/convertible hits are hypothetical future-financing risk-factor language ('may become necessary to issue convertible securities', 'there can be no assurance that we will not be required to issue additional shares, warrants or other convertible securities in the future') \u2014 future permission form with no instrument issued (R-B8).",
+   "location": "Item 5 Market for Registrant's Common Equity; Note 5 Stockholder's Equity; Note 1 (Basic and Diluted Loss Per Share; Stock-Based Compensation); Item 11 Executive Compensation; Item 1A Risk Factors; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex found-absent of instruments at the anchor: 18,000,000 founder shares of common stock issued September 13, 2010 at $0.001 par for $18,000 (Notes 3 and 5) are the only shares outstanding; preferred stock is authorized (10,000,000 shares) with none issued. Item 5 states the common stock carries no preemptive, subscription or conversion rights; Note 1 states there were no outstanding potential common stock equivalents and no share-based payments were issued; Item 5(d) states no equity compensation plans exist and Item 11 states no stock incentive plan is in place and no options have been granted. No warrants, options, or convertible securities are outstanding at September 30, 2011."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Actuator commission 2026-12-04 ~02:49 EST pass (next claimed keys in claim order); packet queue/seen-pass1/packets/1506251_2011/ (PACKET.md + primary.bin, 10-K trailone10k093011.htm, 616,774 B, sha256 4d2ce9e4c2ba373d754575ae5efede3b46c36577a48194a10bb09415856ad415), accession 0001185185-12-000067, bulk capture run derivative-capture-bulk-b6-20261203T141013Z (bulk shard B, azure); cover designates the fiscal year ended September 30, 2011 \u2014 anchor September 30, 2011, Trail One, Inc. Guard BLOCKED verdict (partial-part shell, Part II absent) is FALSE on the staged body: the primary carries Part II entire \u2014 Item 5, Item 6, Item 7 (MD&A), Item 7A, Item 8 (audited financial statements with Notes 1-7 inside the primary), Items 9, 9A, 9B \u2014 alongside Parts I, III and IV and signatures, with no delegation to an absent exhibit, so the body proves whole on its own form; read whole in order (Part III Items 10-14 and signature block excluded as known-empty) plus the over-broad stem sweep, every hit eyeballed.",
+ "supersede": true
+}
