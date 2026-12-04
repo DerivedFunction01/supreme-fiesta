@@ -10,7 +10,13 @@ from pathlib import Path
 
 import pyarrow as pa
 
-from families.battery import load_battery, run_battery
+from families.battery import (
+    battery_phrases,
+    load_battery,
+    load_leaves,
+    load_phrase_extract,
+    run_battery,
+)
 from families.bodyread import spans_for
 from families.bootstrap import ensure_on_path, package_root
 from families.claim import ClaimRunner
@@ -124,6 +130,52 @@ class BatteryTest(unittest.TestCase):
             cases = load_battery(path)
             results = run_battery(cases, lambda x: x * x)
             self.assertTrue(all(r.passed for r in results))
+
+
+class BatteryLeavesTest(unittest.TestCase):
+    def test_load_leaves_and_phrases(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "build_leaves.py"
+            path.write_text(
+                "L = [\n"
+                "    ('l1', 'ir', 'phrase',\n"
+                "     '\"Interest Rate\" OR \"fixed rate\"', 's', 'r'),\n"
+                "    ('l2', 'fx', 'near',\n"
+                "     '\"foreign exchange\" NEAR(3) \"hedge\"', 's', 'r'),\n"
+                "]\n"
+                "LEAVES = [row[3] for row in L]\n"
+                "EXTRA = 41\n",
+                encoding="utf-8",
+            )
+            leaves = load_leaves(path)
+            self.assertEqual(len(leaves.entries), 2)
+            self.assertEqual(leaves.entries[0].cls, "ir")
+            self.assertEqual(leaves.entries[1].query.startswith('"foreign'), True)
+            self.assertEqual(len(leaves.leaves), 2)
+            self.assertEqual(leaves.module.EXTRA, 41)
+            phrases = battery_phrases(leaves)
+            self.assertIn("interest rate", phrases)
+            self.assertIn("fixed rate", phrases)
+            self.assertIn("foreign exchange", phrases)
+            self.assertIn("hedge", phrases)
+
+    def test_phrase_extract_string_lists(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "eq.json"
+            path.write_text(
+                json.dumps(
+                    {
+                        "eq": {"regex": ["alpha", "beta"], "n": 2},
+                        "top": ["gamma"],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            extract = load_phrase_extract(path)
+            lists = extract.string_lists()
+            self.assertEqual(lists["eq.regex"], ["alpha", "beta"])
+            self.assertEqual(lists["top"], ["gamma"])
+            self.assertEqual(extract.data["eq"]["n"], 2)
 
 
 class HarvestTest(unittest.TestCase):
