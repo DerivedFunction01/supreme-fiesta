@@ -31,7 +31,7 @@ class RootPaths:
     root: Path
 
     @classmethod
-    def discover(cls, start: Path | None = None) -> "RootPaths":
+    def discover(cls, start: Path | None = None) -> RootPaths:
         return cls(root=find_root(start))
 
     @property
