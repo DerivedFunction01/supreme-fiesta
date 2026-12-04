@@ -1,0 +1,57 @@
+{
+ "accession": "0000950123-11-029995",
+ "cik": 1499494,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 11 (Interest Rate Risk) \u2014 'We have not used, and do not expect to use in the future, any derivative financial instruments to hedge our interest risk exposure'; Note 16 to the financial statements \u2014 the Group 'has not used any derivatives or other instruments for hedging purposes' and 'does not hold or issue derivative financial instruments for trading purposes'. No borrowing of any kind in 2008-2010 (Item 5.F); interest-rate exposure is bank deposits only (Note 16(a)). Whole read + stem sweep: swap-/notional/dedesignat- stems zero hits.",
+   "location": "Item 11; Item 18 financial statements, Note 16(a)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "express anchor-dated non-use statement in Item 11 and Note 16; no interest-rate contract named anywhere in the filing"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Item 11 (Foreign Exchange Risk) is exposure narrative only \u2014 RMB/USD conversion exposure on dividends from the PRC subsidiary, no FX contract of any form named; Note 16(b) limits FX exposure to US dollar bank balances held to pay USD fees. No forward, option or swap named anywhere; no CCIRS (R-B1 not engaged). PRC SAFE 'derivative products' passages (Item 4) are the regulatory frame for residents' overseas investment, not filer positions. Whole read + sweep: currency-swap / cross-currency stems zero hits.",
+   "location": "Item 11; Item 18 financial statements, Note 16(b)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "no FX contract named in the whole read; exposure confined to USD bank balances and RMB translation (Note 16(b), Item 11)",
+    "fx.ccirs": "found-absent \u2014 no cross-currency interest rate swap or currency swap named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 11 (Commodity Price Risk) \u2014 'We historically have not entered into any commodity derivative instruments to hedge the potential commodity price changes.' Raw-material (cotton/fabric) exposure is borne unhedged; purchase commitments are ordinary-course physical purchase orders with contract manufacturers (RMB23.2M, Item 5.F / Note 15), no derivative contract and no NPNS election stated. No futures stance as a party (R-B11). Whole read + sweep: collar- stem zero hits.",
+   "location": "Item 11; Item 5.F; Item 18 financial statements, Note 15",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "express non-use statement in Item 11; physical purchase orders only, no commodity derivative contract named"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged): 'credit default' stem zero hits. Item 5.E states the company has not entered into any financial guarantees or commitments to guarantee third parties' payment obligations and has no off-balance sheet arrangements; Note 16(c) credit risk is trade-receivable concentration borne, not transferred (R-B13).",
+   "location": "Item 5.E; Item 18 financial statements, Note 16(c)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit-contingent instrument named; Item 5.E negates guarantees of third-party obligations; Note 16 general non-use of derivatives"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract held or entered: no equity swap, forward, or purchased option anywhere in the whole read; Item 5.E negates any derivative contracts indexed to the company's own equity. Share capital is plain ordinary shares only (Note 11); Item 12.B (Warrants and Rights) is 'Not applicable'. The 2010 Equity Incentive Plan was established in December 2010 with no awards made during 2010 (Note 2(o)) \u2014 compensation apparatus with no instrument outstanding; shares granted to employees in 2010 were granted by the controlling shareholder from his own holdings (Note 18), not issued by the company.",
+   "location": "Item 12.B; Item 5.E; Item 18 financial statements, Notes 2(o), 11, 18",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent \u2014 no warrants, rights or conversion features issued or outstanding at December 31, 2010; 2010 Equity Incentive Plan carried no awards at the anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1499494_2010 (20-F primary h04921e20vf.htm, China Xiniya Fashion Limited, FY ended Dec 31, 2010); guard BLOCKED partial-part verdict evaluated on the body and found FALSE \u2014 the staged body is a complete 20-F (Parts I/II/III entire, Items 1-19, Item 18 audited financial statements F-1-F-22 inside the primary); the guard's 'Part II absent' framing is a 10-K-part test against a 20-F whose own Part II (Items 13-16G) stands entire",
+ "supersede": true
+}
