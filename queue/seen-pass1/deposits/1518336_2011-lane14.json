@@ -1,0 +1,58 @@
+{
+ "accession": "0001493152-15-001702",
+ "cik": 1518336,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form. The filer's only borrowing at the December 31, 2011 anchor is the officer loan payable of $3,036 - non-interest-bearing cash advances from the president, due on demand (Note 4; balance sheet). Note 1's fair-value passage states the filer's financial instruments consist of cash and cash equivalents and accounts payable only. Swap-/notional/collar/floor/'interest rate' stems all zero hits filing-wide on the sweep; no CCIRS, so R-B1 is not engaged; the filer is a development-stage online education company, not a lender, so no IRLC / loans-held-for-sale pipeline form arises. Item 7A is not required (smaller reporting company) and carries no position.",
+   "location": "Note 4 (officer loan payable); Note 1 Fair Value of Financial Instruments; Balance Sheets F-4; Item 7A; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "ir.nonuse": "no rate instrument named anywhere; sole borrowing is a non-interest-bearing officer advance due on demand"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract or position of any form. MD&A states expressly, under Foreign Currency Exchange Rate Risk: 'We are not exposed to potential gains or losses from foreign currency fluctuations.' The only other currency content is one forward-looking factor-list mention of 'changes in foreign currency exchange rates' in the risk factors (no position stated). No forward, swap or option on currency; no CCIRS, so no double-grounding question arises (R-B1 priced from the silence side).",
+   "location": "MD&A - Foreign Currency Exchange Rate Risk; Item 1A factor list; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "fx.nonuse": "express statement of no exposure to foreign currency fluctuations; no FX contract named anywhere"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity instrument of any form and no commodity exposure surface; the filer is a development-stage online education company with no revenues. The commodit- stem hits are the CFTC name inside Item 10's legal-proceedings frame list - regulatory frame text with no filer stance as a party to any futures or commodity contract (R-B11 not engaged). No NPNS election is stated (R-B9 not engaged).",
+   "location": "Whole body; Item 10 legal-proceedings boilerplate; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract, futures stance or NPNS election anywhere in the filing"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' and 'credit deriv' stems zero hits). The guarantee stem's hits are all 'no guarantee' forward-looking prose - no guarantee is given or received as a credit position. MD&A states the filer does not maintain off-balance sheet arrangements nor participate in non-exchange traded contracts requiring fair value accounting treatment.",
+   "location": "MD&A - Off-Balance Sheet Arrangements; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere in the filing"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held by the filer - no equity swap, forward, purchased option or held warrant, and no freestanding liability-classified own-share instrument. The warrant stem's sole hit is 'not warranted' prose; Note 1 (EPS) states potentially dilutive securities were none for the periods presented; the balance sheet carries no warrant or derivative liability. Preferred stock: 5,000,000 shares authorized, none outstanding at the anchor. Common stock 15,350,000 shares outstanding, issued for cash and for services only (Note 7). Nothing grounds eq under R-B2 v2/v3; the issuer complex is carried on the eq.issuer payload.",
+   "location": "Note 1 EPS (no dilutive securities); Balance Sheets F-4 (preferred none outstanding); Note 7 Common Stock Issuances; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2011 anchor, all issuer-side and found-absent in derivative form: no warrants, options or conversion features outstanding; preferred stock 5,000,000 shares authorized with none issued; the common-stock complex is plain issuances for cash and services (founder 10,000,000 shares; curriculum-development, consulting and legal-fee share issuances per Note 7, including the October 2011 cancellation of 200,000 shares returned for non-performance). Post-anchor subsequent events recorded for completeness, not FY2011 positions: convertible promissory notes received in October and November 2014 ($40,000 cash loans at 15%, convertible into common stock at $.20 per share, Note 8 / Item 13) - issued three years after the anchor, outside the fiscal year read."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1518336_2011 (PACKET.md + primary.bin = Form 10-K form10-k.htm, 832,880 B, sha256 32c93b6e verified against PACKET.md); cover designates the fiscal year ended December 31, 2011 (The Virtual Learning Company, Inc.); whole read entire and in order plus over-broad stem sweep; venue guard-clean per PACKET.md and the staged body independently proves whole (Parts I-IV entire, Item 8 / Item 15 audited financial statements with Notes 1-8 bound inside the primary, no delegation to an absent exhibit)",
+ "supersede": true
+}
