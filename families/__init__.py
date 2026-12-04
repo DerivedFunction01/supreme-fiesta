@@ -14,20 +14,25 @@ from families.bootstrap import ensure_on_path, package_root
 from families.claim import ClaimRunner
 from families.deposit import deposit_results
 from families.harvest import HarvestClient
+from families.hitcache import EvalResult, evaluate, parse, project_keys
 from families.spans import Span, build_spans, strip_furniture
 from families.templates import TemplateEngine
 
 __all__ = [
     "BatteryCase",
     "ClaimRunner",
+    "EvalResult",
     "HarvestClient",
     "Span",
     "TemplateEngine",
     "build_spans",
     "deposit_results",
     "ensure_on_path",
+    "evaluate",
     "load_battery",
     "package_root",
+    "parse",
+    "project_keys",
     "run_battery",
     "strip_furniture",
 ]

@@ -18,6 +18,7 @@ named chunk bound — there is no whole-store read API.
 
 from stores.build import build_node
 from stores.catalog import BrokenLineageError, Catalog
+from stores.hitcache import HitCache
 from stores.manifest import NodeManifest, ParentRef, PartDescriptor
 from stores.publish import StaleTipError, publish_node, read_tip
 from stores.relations import RelationSpec
@@ -25,6 +26,7 @@ from stores.relations import RelationSpec
 __all__ = [
     "BrokenLineageError",
     "Catalog",
+    "HitCache",
     "NodeManifest",
     "ParentRef",
     "PartDescriptor",
