@@ -780,10 +780,30 @@ standing conditions (items 4–6) survive the discharge.
   re-packed and re-routed to azure in two halves (the
   transport pattern stands named for the runner's machinery
   on the merged file's face).
-- A5 population — the docform.branch derivation pass over banked
-  bodies (lane 02/03 machinery) populates the standing decided
-  stock; lane 03 prices prevalence and separation on the
-  populated register.
+- A5 population — DELIVERED on the azure shard entire
+  (lane 02; cured instrument at a2a09f67, sha256 8f6eb3cd…,
+  the cure proven on the venue): mining/docform-branch.jsonl
+  carries 1,874 derived rows over the decided stock as
+  banked (branch: none 1,145 / B2 705 / B1 8 / B1+B2 16);
+  mining/docform-missing.json names the 5,301 decided
+  accessions with no banked body — a banked-body gap, not an
+  instrument gap. Prevalence priced (lane 03,
+  mining/a5-prevalence-pricing.md; banked-stock prevalence,
+  no extrapolation): none 61.1% / B2 37.6% / B1 0.43% /
+  B1+B2 0.85% among derived rows. B1 is ERA-BOUND — all 24
+  any-B1 rows are fy1996–2000, zero B1 in any derived row
+  fy2001+; it prices as a pre-2001 stratum marker, not a
+  general branch, and no budget chases B1 in the modern
+  stock. B2 is era-flat (1993–2025, ~25–45% per year) — the
+  live branch; docform.branch earns its register place
+  through B2. The binding uncertainty is the body gap, not
+  the semantics; the pricing re-takes on the enlarged banked
+  stock when the local agreement leg and further captures
+  land. The local shard stands blocked
+  on the forwarder transport class (four commissions deep);
+  its re-fire and the two-shard agreement leg stand owed on
+  the transport, the merged output claiming no cross-venue
+  agreement until that leg runs.
 - A2 — first pass LANDED (lane 14,
   pricing/a2-reaudit-first-pass-20261204.md at 9ed88cba;
   361 hard-deciding forms re-priced on the current register):
