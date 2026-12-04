@@ -1,0 +1,44 @@
+{
+ "accession": "0001104659-11-017951",
+ "cik": 1489874,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form anywhere in the filing: swap-, hedg- and notional stems are zero hits filing-wide, and no cap, floor, collar or rate lock is named. The only debt surface is a $1,000,000 line of credit at a variable prime-based rate, secured by business assets and maturing July 16, 2011, with no outstanding balance at December 31, 2010 and the entire line available (Note 7; MD&A Liquidity) - plain undrawn borrowing capacity, not a rate contract; the filing states the Cooperative had no long-term debt at the anchor. Item 7A states the Cooperative does not believe it is subject to any material market risk exposure with respect to interest rates. No cross-currency swap is named, so R-B1 is not engaged; the Cooperative is a corn-marketing cooperative, not a mortgage bank, so the IRLC form is not engaged. No in-year rate-contract use is attested anywhere, so INACTIVE not EXITED_YE (R-B5). No hedge designation exists, so no dedesignation event (R-B6 not engaged).",
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Note 7 - Line of Credit; Item 7 (MD&A) - Liquidity and Capital Resources; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure or operation anywhere in the filing: the currenc- stem is zero hits filing-wide, no forward, swap or option on any currency is named, and no cross-currency interest rate swap appears, so fx.ccirs is found-absent and R-B1 is not engaged. Operations are entirely domestic (Minnesota/North Dakota corn delivery to the Wahpeton, ND facility); Item 7A names exchange rates only inside its generic market-risk definition sentence and states no material exposure. No in-year FX use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Item 1 - Business; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position of any form. The Cooperative's entire commodity surface is physical corn: members are obligated to deliver corn for processing (Method A physical delivery; Method B appoints the Cooperative, and in turn Cargill as its agent, to acquire and deliver corn at market or contracted prices), and corn revenue/expense of $58,015,000 / $58,114,000 for FY2010 is that physical flow (Notes 1-2; Item 1). The futures- stem is zero hits filing-wide and no futures, forward, swap or option position is stated for the Cooperative as a party, so no stance grounds cp under R-B11; no NPNS election is stated anywhere, so R-B9 is not engaged; the word 'commodity' appears only in 'commodity-based business' prose (Item 1, Research and Development) and Item 7A's generic list. No in-year commodity-derivative use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 1 - Business (Business Operations; Seasonality); Note 2 - Revenue Recognition; Item 7A; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, credit-linked note, total return swap or credit-contingent payout contract anywhere in the filing: 'credit default' and 'credit deriv' stems are zero hits, and R-B15 is not engaged. The credit- mass is exposure borne and unrelated prose only - cash balances exceeding FDIC insurance limits by approximately $2.0 million at December 31, 2010 (Note 2, Concentrations), tax-credit allocation language in the Units tax discussion (Item 5), and counterparty dependence on Cargill as lessee/agent, which is operating exposure, not a credit position (R-B13). No protection is bought or sold in any form.",
+   "location": "Note 2 - Concentrations; Item 5 - Description of Cooperative's Securities (tax discussion); Item 1 - Business Operations; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, and no held warrant on another firm's stock (R-D6); no own-share forward contract was entered (R-B10 not engaged). Item 5 states expressly: 'There are no outstanding warrants or options to purchase, or securities convertible into, our Units,' and 'The Cooperative currently has no equity compensation plan'; the warrant- stem's only other hit is Item 12's beneficial-ownership definition boilerplate. The Cooperative's 49% membership interest in ProGold LLC is an equity-method investment, not an equity derivative. The one equity-value-linked arrangement, the Named Executive Officer's non-qualified deferred compensation agreement (contract rights tied to the value of the Cooperative's equity), was a compensation arrangement - terminated in February 2010 and settled by issuing 31,493 Units - not an issuer financing instrument, so it is not carried on the eq.issuer payload and grounds nothing. No freestanding liability-classified own-share instrument exists, so nothing grounds eq under R-B2 v2/v3; the eq.issuer payload is found-absent.",
+   "location": "Item 5 - Market for Registrant's Common Equity (Market Information; Securities Authorized for Issuance under Equity Compensation Plans; Recent Sales of Unregistered Securities); Item 11 - Deferred Compensation Agreement; Note 6 - Deferred Compensation Plan; stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Found-absent: Item 5 states there are no outstanding warrants or options to purchase, or securities convertible into, the Cooperative's Units, and no equity compensation plan exists. No warrants, conversion features or other issuer financing instruments were issued or outstanding at the December 31, 2010 anchor; the only equity issuances in-year were membership Units (31,493 Units issued February 16, 2010 in settlement of the terminated deferred compensation agreement, a compensation arrangement outside this payload)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion draw bulk supply (bulk shard B (azure); lane 02 capture derivative-capture-bulk-b6-20261203T141013Z), primary verified against the packet face (accession 0001104659-11-017951, sha256 5b6875288cb9ee9d9a33cad65a595148df04c895ce5960a03eaa13f82eba957f); packet carries a venue guard BLOCKED verdict ('partial-part shell: Part III/IV structure present, Part II absent') - FALSE on the body: the staged primary proves whole on its own form - complete 10-K with Part I (Items 1-4), Part II entire (Items 5, 6, 7 MD&A, 7A, 8, 9, 9A, 9B), Part III (Items 10-14, the known-empty exclusion), signatures, and the Item 8 financial statements with Notes 1-9 inside the primary at Appendix A, no delegation to an absent exhibit; cover/designation check first: Form 10-K cover of Golden Growers Cooperative designates the fiscal year ended December 31, 2010 - designation matches the key year, anchor December 31, 2010; read from the staged packet",
+ "supersede": true
+}
