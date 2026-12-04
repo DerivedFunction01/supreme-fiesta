@@ -44,8 +44,9 @@ import zstandard
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from families.battery import battery_phrases, load_leaves  # noqa: E402
 from mine_full import INSTR_TOKEN2LEMMA, STOPWORDS, SUBJECT_RE, TOKEN_RE, html_to_text  # noqa: E402
+
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 RESOLVED = ("ACTIVE_YE", "INACTIVE", "EXITED_YE")
 ABSENCE_MARKERS = {"not", "no", "none", "never", "without", "neither", "nor", "absence"}

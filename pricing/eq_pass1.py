@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(REPO))
 from families.battery import load_phrase_extract  # noqa: E402
+
 # Venue form: uploads stage flat beside this script in the run dir, so a
 # staged copy beside the script wins over the repo path.
 BATTERY_PATH = HERE / "eq.json" if (HERE / "eq.json").exists() else REPO / "battery" / "eq.json"
