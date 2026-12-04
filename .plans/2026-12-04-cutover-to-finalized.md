@@ -66,6 +66,33 @@ proofs. The venue gate confirmation of finalized, trim
 registration, and denylist provisioning proceed in parallel and do
 not block the cutover.
 
+## Amendment, 2026-12-04 — maximal migration; EFTS case
+
+Owner direction, same date: migrate as much as possible to a shared
+and unified system. The admission threshold that kept systems out
+(the pricing machinery stayed a lane tool at 6 consumers; the S6
+list admitted only cheap extractions) is replaced by the maximize
+rule: every remaining lane-local system is re-censused and migrates
+into a finalized home, or stands named with the concrete reason it
+cannot unify — a consumer count is no longer a reason. This covers
+at least: the pricing machinery, the register's remaining prose
+machinery and per-pass decision code, the scratch one-off families
+not in S8's four, and any per-lane store readers the family lanes
+found. Phase B extends until the re-census list is exhausted or
+every remainder is named with its reason.
+
+EFTS is case insensitive (owner fact, 2026-12-04). Consequences for
+the shared systems: case is not a retrieval distinction anywhere
+the cascade or the shared query machinery touches EFTS — query and
+phrase forms are normalized canonically in the homes (the llm/
+assembly and the families seams), and case variants of a leaf are
+one leaf. For the battery seam specifically: battery_phrases'
+lowercasing is correct for EFTS purposes, and the dead OR / NEAR
+split — when its cure is priced as the separate behaviour change
+already named — is specified case-insensitively (split before
+normalization, or with a case-insensitive pattern), so the cured
+form is the form EFTS itself would honour.
+
 ## Done when
 
 Master's production code imports every shared system from its
