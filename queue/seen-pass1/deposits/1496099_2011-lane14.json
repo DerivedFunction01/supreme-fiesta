@@ -1,0 +1,48 @@
+{
+ "accession": "0001047469-12-002231",
+ "cik": 1496099,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate derivative anywhere in the filing: the swap stem returns zero hits filing-wide and no swap, cap, floor, collar or rate lock is named in the statements, notes, MD&A or Item 7A. Item 1A interest-rate passage is permission form only (may use interest rate risk management techniques; may include various interest rate hedging activities, R-B5/R-B8). Borrowings are two plain LIBOR-plus-spread revolving facilities (Holdings Credit Facility LIBOR+3.0%, $129.0M outstanding at the anchor; SLF Credit Facility LIBOR+2.25%, $165.9M) with no hedging instrument attached (Note 7); Item 7A carries only an interest-rate sensitivity table on that floating-rate debt. The December 31, 2011 balance sheet carries no derivative asset or liability line and Note 2 states no derivatives accounting policy.",
+   "location": "Item 1A; Item 7A; Note 7 (Borrowing Facilities); Consolidated Statements of Assets, Liabilities and Members' Capital",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express anchor-dated non-use: Item 7A states the Operating Company was not exposed to any foreign currency exchange risks as of December 31, 2011. Item 1A foreign-investment hedging passage is permission form (R-B8) with no position stated. No FX forward, option or currency swap is named anywhere (swap stem zero hits filing-wide); Note 2 foreign-securities passage is a translation accounting policy only, and the one foreign-domiciled holding (Trident Exploration Corp., Canada, December 31, 2010 schedule) was USD-denominated debt per its schedule footnote and is absent from the December 31, 2011 schedule. No cross-currency swap is named, so no CCIRS payload arises on either row (R-B1).",
+   "location": "Item 7A; Item 1A; Note 2 (Foreign securities)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Item 7A express statement of no foreign currency exchange risk exposure as of December 31, 2011; no FX contract in year or at the anchor.",
+    "fx.ccirs": "Found absent: no currency swap of any form named anywhere in the filing (swap stem zero hits filing-wide); nothing grounds a CCIRS payload under R-B1."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity surface anywhere in the filing: the portfolio is middle-market first and second lien and subordinated loans plus small equity and warrant positions (Notes 1 and 3; Consolidated Schedules of Investments); no commodity forward, future, swap or option position or programme is named in the statements, notes, MD&A or risk factors.",
+   "location": "Whole filing (Items 1-15; Combined Notes 1-16)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-derivative surface anywhere in the filing: no credit default swap (the credit-default stem returns zero hits), credit-linked note or credit-contingent payout on a reference credit. Note 3 discussion of portfolio-company default risk is credit exposure borne on the filer's own loan book, not a credit contract (R-B15 not engaged); Note 9 indemnifications are general corporate indemnities, not reference-credit payouts.",
+   "location": "Whole filing (Items 1-15; Combined Notes 1-16); Note 3 (Investment Risk Factor); Note 9 (Commitments and Contingencies)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Warrants HELD on portfolio companies stand on the December 31, 2011 Consolidated Schedule of Investments at fair value, unexercised at the anchor: Alion Science and Technology Corporation 6,000 warrants, fair value $244,237; Storapod Holding Company, Inc. 298,398 warrants, fair value $129,181 (schedule footnote 6 confirms NMF Holdings directly holds the Storapod warrants); Learning Care Group (US), Inc. 844 warrants, fair value $14,372; total warrants $387,790 carried inside investments at fair value of $703,513,560. Held warrants on other firms' shares ground eq under R-D6. The schedule ordinary and preferred share positions (Stratus Technologies, Global Knowledge Training) are direct shareholdings, not contracts. No freestanding liability-classified own-share instrument.",
+   "location": "Consolidated Schedule of Investments, December 31, 2011 (Warrants - United States); Note 1 (Formation and Business Purpose)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.issuer": "Issuer-side surface only: New Mountain Finance Corporation May 19, 2011 IPO and concurrent private placement shares and its dividend reinvestment plan, and AIV Holdings' right to exchange its NMF Holdings units for New Mountain Finance common stock one-for-one (Note 1); the registrants issued no warrants or convertible instruments."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Staged packet queue/seen-pass1/packets/1496099_2011/ (PACKET.md + primary.bin, Form 10-K a2207764z10-k.htm, capture run derivative-capture-bulk-bpin3-20261203T144819Z); blind whole read of the staged body entire and in order, plus over-broad stem sweep.",
+ "supersede": true
+}
