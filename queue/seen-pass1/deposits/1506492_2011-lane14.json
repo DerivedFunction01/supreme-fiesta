@@ -1,0 +1,50 @@
+{
+ "accession": "0001104659-12-020355",
+ "cik": "1506492",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read plus stem sweep (swap 0 hits, hedg- 0, notional 0 filing-wide): no interest-rate contract of any form is named anywhere in the filing. The Company carries no debt at all: the December 31, 2011 balance sheet's total liabilities are accounts payable ($1,857K) and accrued salaries, wages and other compensation ($978K) only, and financing cash flows in both years are common-stock proceeds alone. Item 7A is stated 'Not applicable'. No CCIRS is named (R-B1 not engaged); the filer is a development-stage medical device company, not a lender, so no IRLC/loans-held-for-sale pipeline arises.",
+   "location": "Consolidated Balance Sheets (Item 8); Item 7A; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent: no cross-currency or currency swap of any form is named anywhere in the whole read or sweep"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract, forward, or cross-currency swap is named anywhere in the whole read or sweep (swap 0 hits filing-wide). The only currency surface is translation of the wholly owned Australian subsidiary (functional currency the Australian Dollar): the accumulated other comprehensive income foreign currency translation adjustment of $1,132K at December 31, 2011 and the cash flow statement's $126K effect of exchange rate changes on cash \u2014 translation amounts, which are never derivative evidence (R-D2), under the Note 1 / MD&A translation policy. Item 7A is 'Not applicable'. No CCIRS, so no fx.ccirs double-grounding (R-B1 not engaged).",
+   "location": "Note 1 (Foreign Currency Translation and Transactions); Consolidated Balance Sheets (AOCI); Consolidated Statements of Cash Flows; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap is named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole read and stem sweep: no commodity instrument, exposure, or contract of this class is named anywhere in the filing; swap/collar/floor stems return zero hits and no futures stance as a party is stated (R-B11 not engaged); no NPNS election is stated (R-B9 not engaged). The business is a single medical device, the C-Pulse Heart Assist System.",
+   "location": "Whole-filing read and stem sweep (no cp surface); Item 1 Business",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument (R-B15 not engaged): 'credit default' and 'credit deriv' stems return zero hits filing-wide. The credit surface is trade accounts receivable borne \u2014 Note 1's credit evaluations of customers and allowance-for-credit-losses policy, with no allowance considered necessary at either year-end \u2014 which is exposure borne, not a credit position (R-B13); the remaining credit hits are research and development tax credits.",
+   "location": "Note 1 (Accounts Receivable); Note 4 Income Taxes; whole-filing read and stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract is stated: no equity swap, forward, or purchased option, and no warrant held on another firm's stock (R-D6 / R-B10 not engaged) over the whole read and sweep. The own-share complex is issuer-side only and none of it is liability-classified: the December 31, 2011 balance sheet carries no warrant or derivative liability (total liabilities are accounts payable and accrued compensation only) and Note 1 states the Company has no financial instruments classified as Level 2 or Level 3 \u2014 the issued warrants stand in equity as part of the private placements that carried them, so under the R-B2 v2 classification split they remain under eq.issuer and do not ground the eq row.",
+   "location": "Consolidated Balance Sheets (Item 8); Note 1 (Fair Value of Financial Instruments); Note 3 - Equity (Warrants); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrants to purchase 1,496,032 shares of common stock outstanding at December 31, 2011 (Note 3 - Warrants), all issued by the Company and none liability-classified: 357,050 warrants at AU$6.40 issued November 10, 2010 and 850,737 at AU$6.40 issued in the other 2010 private placements, each with a four-year term; 10,623 at AU$8.20 and 276,501 at AU$11.20 issued in the 2011 private placements, four-year terms (including placement-agent warrants to Summer Street Research Partners of 9,091 and 1,532 shares per Item 5); 16,000 at AU$5.00 issued with the June 2004 convertible promissory notes, expiring June 2014; 14,879 warrants were exercised during 2011 at AU$6.40 for proceeds of $99K. Also issuer-side: stock options outstanding of 886,833 at December 31, 2011 under the Amended and Restated 2002 Stock Plan and the 2011 Equity Incentive Plan (Note 3 - Equity)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Actuator commission 2026-12-04 ~02:49 EST pass (claimed keys in claim order); packet queue/seen-pass1/packets/1506492_2011/ (PACKET.md + primary.bin, 10-K a12-6908_110k.htm, 1,257,933 B, sha256 015341df91fcd76950b054499873b269575cda8dea7f3f480a4e202ec21e8a51), accession 0001104659-12-020355, bulk capture run derivative-capture-bulk-b6-20261203T141013Z (bulk shard B, azure); cover designates the fiscal year ended December 31, 2011 \u2014 anchor December 31, 2011, Sunshine Heart, Inc. Packet is guard-clean (no BLOCKED verdict issued) and the staged body proves whole on its own form: Parts I, II and IV entire with Item 8 audited statements and Notes 1-8 inside the primary, no delegation to an absent exhibit (Part III incorporated by reference to the 2012 Proxy Statement); read whole in order (Part III Items 10-14 and signature block excluded as known-empty) plus the over-broad stem sweep, every hit eyeballed.",
+ "supersede": true
+}
