@@ -14,7 +14,8 @@ window counts carry the gram). A gram's signal mass =
 max(0, precision - base_rate) x firings on the pricing half —
 excess true-positive mass over the basis's own base rate.
 Battery membership is the ranking leg's own test: the gram's
-surface form in load_battery_phrases' set.
+surface form in the battery phrase set (families.battery's
+battery_phrases over load_leaves).
 
 Per basis the census reports: total mass, inside mass and share,
 outside mass and share; the same shares restricted to the union
@@ -45,8 +46,11 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import numpy as np  # noqa: E402
+
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 import bakeoff_pass2 as bp  # noqa: E402
 import kmeans_extract as km  # noqa: E402
@@ -149,7 +153,7 @@ def main():
                              keep_toks=True, intern=True,
                              normalize_years=args.normalize_years,
                              normalize_amounts=args.normalize_amounts)
-    battery = km.load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
     bases = bp.make_bases(units)
     out = {"form": "coverage census: held-out excess-precision "
                    "mass over the ranking leg's window n-gram "

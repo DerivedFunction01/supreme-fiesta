@@ -27,10 +27,14 @@ from __future__ import annotations
 
 import argparse
 import ast
-import importlib.util
 import json
 import re
+import sys
 from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from families.battery import load_leaves  # noqa: E402
 
 CENSUS_MODULES = [
     "contract.py", "derivative_lib.py", "derivatives_core.py",
@@ -87,13 +91,6 @@ def module_forms(path):
     return forms, "ok"
 
 
-def load_battery(path):
-    spec = importlib.util.spec_from_file_location("bl", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 def battery_forms(bl):
     forms = set()
     per_class = defaultdict(set)
@@ -116,7 +113,7 @@ def main():
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
-    bl = load_battery(args.leaves_py)
+    bl = load_leaves(args.leaves_py).module
     bforms, per_class = battery_forms(bl)
 
     def covered(form):

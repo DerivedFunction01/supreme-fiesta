@@ -28,7 +28,10 @@ sys.path.insert(0, CODE)
 import bakeoff_pass2 as bp          # noqa: E402
 import extraction_pipeline as pl    # noqa: E402
 import kmeans_extract as km         # noqa: E402
-from kmeans_extract import load_battery_phrases, run_basis  # noqa: E402
+from kmeans_extract import run_basis  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 
 def has(fn, param):
@@ -40,7 +43,7 @@ def main():
     knowns = str(WORK / "knowns.csv")
     db = str(WORK / "fixture-pre2001.sqlite")
     leaves = str(WORK / "build_leaves.py")
-    battery = load_battery_phrases(leaves)
+    battery = battery_phrases(load_leaves(leaves))
 
     t0 = time.time()
     if has(bp.load_units, "intern"):

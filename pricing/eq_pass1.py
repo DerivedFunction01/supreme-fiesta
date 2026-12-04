@@ -26,6 +26,9 @@ import zstandard
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
+sys.path.insert(0, str(REPO))
+from families.battery import load_phrase_extract  # noqa: E402
+
 # Venue form: uploads stage flat beside this script in the run dir, so a
 # staged copy beside the script wins over the repo path.
 BATTERY_PATH = HERE / "eq.json" if (HERE / "eq.json").exists() else REPO / "battery" / "eq.json"
@@ -202,7 +205,7 @@ def era_of(report_date: str | None) -> str:
 
 
 def main() -> int:
-    battery = json.loads(BATTERY_PATH.read_text())
+    battery = load_phrase_extract(BATTERY_PATH).data
     comp_terms = [e["term"] for e in battery["named_lists"]["EQUITY_COMP_KEYWORDS"]]
     val_terms = [e["term"] for e in battery["named_lists"]["VALUATION_MODELS"]]
     composites = {

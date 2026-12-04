@@ -55,12 +55,14 @@ import time
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np  # noqa: E402
 from scipy import sparse  # noqa: E402
 
 import bakeoff_pass2 as bp  # noqa: E402
 import extraction_pipeline as ep  # noqa: E402
-from kmeans_extract import count_units_par, load_battery_phrases  # noqa: E402
+from families.battery import battery_phrases, load_leaves  # noqa: E402
+from kmeans_extract import count_units_par  # noqa: E402
 
 
 def tfidf_transform(per_unit, rows, vocab, df, n_der):
@@ -112,7 +114,7 @@ def main():
 
     workers = os.cpu_count() or 8
     t_all = time.time()
-    battery = load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
     units, _ = bp.load_units(args.knowns, args.db_pre, keep_toks=True)
     bases = bp.make_bases(units)
     firing = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)
