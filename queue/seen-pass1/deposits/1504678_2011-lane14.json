@@ -1,0 +1,56 @@
+{
+ "accession": "0001165527-12-000024",
+ "cik": "1504678",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form is named anywhere in the whole read or the stem sweep (swap-, hedg-, deriv-, notional stems all zero hits filing-wide). The only borrowing on the anchor balance sheet is a $325 advance due to a director, non-interest-bearing, unsecured and due on demand (Note 5); accounts payable and accrued expenses of $6,322 are the only other liability. MD&A's references to debt financing are hypothetical future funding discussion (the company 'would have to seek' debt financing if equity placements fail) \u2014 no instrument exists (R-B5/R-B8). No CCIRS is named (R-B1 not engaged); the filer is a pre-revenue VoIP start-up, not a lender, so no IRLC/loans-held-for-sale pipeline arises.",
+   "location": "Whole-filing read and stem sweep; Note 5 Related Party; Balance Sheets at September 30, 2011; MD&A Liquidity and Capital Resources",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "Found-absent: no swap of any form is named in the filing; the sole borrowing is the $325 non-interest-bearing, unsecured, on-demand director advance in Note 5, so no cross-currency interest rate swap exists to double-ground under R-B1."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure, or position is named anywhere in the whole read or sweep (the currency stem returns zero hits filing-wide). The business plan is a domestic US VoIP service with US-dollar operations; PayPal is named only as the planned payment processor for customer accounts. No forward, option, or cross-currency swap of any form is stated, so no CCIRS arises (R-B1 not engaged).",
+   "location": "Whole-filing read and stem sweep (no fx surface); Item 1 Business; Item 7 MD&A",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "Found-absent: no currency contract or cross-currency swap is named anywhere in the filing; operations and balances are US-dollar only."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole read and stem sweep: no commodity instrument, exposure, programme, or contract of this class is named anywhere in the filing (commodit-, futures-contract, floor and collar stems all zero hits). The filer is a development-stage VoIP telephony company with no operations, no revenue, and no physical-delivery contracts; no futures stance as a party arises (R-B11 not engaged) and no NPNS election is stated (R-B9 not engaged).",
+   "location": "Whole-filing read and stem sweep (no cp surface); Item 1 Business; Item 8 Financial Statements",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "No commodity contract, programme, or exposure of the filer's own is stated anywhere in the filing; the filer has no operations from which a commodity position could arise."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument is named (R-B15 not engaged): the 'credit default' stem returns zero hits filing-wide and no CDS, protection, or credit-linked contract appears. The only credit-adjacent content is PayPal described as a credit card merchant/processor for future customer payments, income-tax credit carryforwards (Note 6), and ordinary accounts payable borne by the filer itself (R-B13) \u2014 no credit position in any direction.",
+   "location": "Whole-filing read and stem sweep; Item 1 Customer Account (PayPal); Note 6 Income Taxes; Balance Sheets",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "No credit derivative, credit-linked payout, or guarantee of another entity's obligations is stated; the filer's credit surface is its own accounts payable and a $325 director advance it owes."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract is stated in any direction: no held warrant or option over another firm's shares (R-D6 not engaged), no equity swap, and no own-share forward or repurchase contract (R-B10 not engaged \u2014 Item 5 states the registrant purchased none of its shares during FY2011). The issuer complex is recorded on the eq.issuer payload and is found-absent on the filing's own express statements. In-year and since-inception activity is plain common-stock issuance for cash only (Note 4).",
+   "location": "Item 12 Security Ownership; Item 5 Market for Registrant's Common Equity; Item 11 Stock Option Grants; Note 3 Loss Per Share; Note 4 Stockholders' Equity; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Found-absent on express statements: Item 12 \u2014 'We do not have any outstanding warrant, options or other securities exercisable for or convertible into shares of our common stock'; Item 5 \u2014 no equity compensation plans established and no issuer purchases of equity securities in FY2011; Note 3 \u2014 'There are no dilutive shares outstanding'; Item 11 \u2014 no stock options granted since inception, with 'will likely grant options' on further development being future permission language (R-B8). Issuances are plain common stock for cash: 2,000,000 shares for $16,000 at inception (March 11, 2010) and 361,450 shares at $0.10 during FY2011 under the Form S-1 (Note 4)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Actuator commission 2026-12-04 ~02:49 EST pass (claimed keys in claim order); packet queue/seen-pass1/packets/1504678_2011/ (PACKET.md + primary.bin, 10-K g5697.txt, 105,249 B, sha256 2df2c179db94140ceee3e5125861cde243a6c6b66fc058562772b38fd072e6dd), accession 0001165527-12-000024, bulk capture run derivative-capture-bulk-b6-20261203T141013Z (bulk shard B, azure); cover designates the fiscal year ended September 30, 2011 \u2014 anchor September 30, 2011, First American Group Inc. Packet is guard-clean per PACKET.md (no BLOCKED verdict issued) and the staged body proves whole on its own form: Parts I\u2013IV entire with Item 8 audited financial statements and Notes 1\u20136 inside the primary, no delegation to an absent exhibit; read whole in order (Part III Items 10\u201314 and signature block excluded as known-empty) plus the over-broad stem sweep, every hit eyeballed.",
+ "supersede": true
+}
