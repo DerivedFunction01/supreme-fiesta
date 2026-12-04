@@ -18,7 +18,12 @@ from families.battery import (
     run_battery,
 )
 from families.bodyread import html_to_text, spans_for
-from families.bootstrap import ensure_on_path, ensure_sibling_on_path, package_root
+from families.bootstrap import (
+    ensure_cwd_on_path,
+    ensure_on_path,
+    ensure_sibling_on_path,
+    package_root,
+)
 from families.claim import ClaimRunner
 from families.deposit import deposit_results
 from families.harvest import HITS_SPEC, HarvestClient
@@ -50,6 +55,19 @@ class BootstrapTest(unittest.TestCase):
             nested = base / "a" / "b"
             nested.mkdir(parents=True)
             self.assertEqual(package_root(nested), base)
+
+    def test_cwd_insert_is_literal_dot(self) -> None:
+        import sys
+
+        before = list(sys.path)
+        try:
+            sys.path[:] = [p for p in sys.path if p != "."]
+            self.assertEqual(ensure_cwd_on_path(), ".")
+            self.assertEqual(sys.path[0], ".")
+            self.assertEqual(ensure_cwd_on_path(), ".")
+            self.assertEqual(sys.path.count("."), 1)
+        finally:
+            sys.path[:] = before
 
     def test_sibling_insert_is_own_directory(self) -> None:
         import sys
