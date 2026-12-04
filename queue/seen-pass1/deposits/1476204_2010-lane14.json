@@ -1,0 +1,50 @@
+{
+ "accession": "0001193125-11-082484",
+ "cik": 1476204,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read plus post-read stem sweep: no interest-rate contract is stated anywhere in the filing. Item 7A states expressly, as of December 31, 2010: 'we have not elected to fix the interest rates for this debt through the utilization of derivative financial instruments' and 'nor did we have any outstanding interest rate contracts.' The only debt is variable-rate: two Wells Fargo mortgage loans ($6,125 Lakeside Plaza and $8,570 Snow View Plaza, LIBOR-based, Note 7) and the $600 Sub-advisor bridge loan; the balance sheet carries no derivative asset or liability. The Item 1A risk factor ('Our derivative financial instruments that we may use to hedge against interest rate fluctuations...') and Item 7A's 'In the future we may choose to hedge' are may-use permission language with no position in-year or at the anchor (R-B5/R-B8), and the MFFO definition's hedge/derivative gain-loss categories are definitional text (R-D3) - so INACTIVE, not EXITED_YE: no in-year use is attested anywhere (operations commenced September 17, 2010 and both loans were incurred in December 2010, unhedged). No CCIRS is named (R-B1 not engaged); no hedge designation exists, so no dedesignation event (flag false; 'dedesignat-' stem zero hits). No IRLC/loans-held-for-sale pipeline exists (retail REIT, not a mortgage bank).",
+   "location": "Item 7A Quantitative and Qualitative Disclosures About Market Risk; Item 1A Risk Factors (derivative instruments risk factor); Note 7 Mortgage Loans and Notes Payable-Affiliates; Consolidated Balance Sheets (F-3); stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "found - Item 7A express non-use at the anchor: the Company had not elected to fix the rates on its variable-rate debt through derivative financial instruments and had no outstanding interest rate contracts as of December 31, 2010"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read plus post-read stem sweep: no foreign-exchange contract of any form is stated anywhere - zero currency-swap/forward (instrument sense) hits, no CCIRS named (R-B1 not engaged). Item 7A states expressly: 'We do not have any foreign operations and thus we are not exposed to foreign currency fluctuations.' The REIT-tax risk factor's reference to hedging currency risks is Internal Revenue Code mechanics prose about hypothetical hedging income, not a position or programme of this filer. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Item 7A Quantitative and Qualitative Disclosures About Market Risk; Item 1A Risk Factors (REIT hedging-income tax discussion); stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "found - Item 7A express non-use: no foreign operations and no exposure to foreign currency fluctuations, hence no FX contracts of any form"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read plus post-read stem sweep: no commodity contract of any form is stated anywhere in the filing - zero futures/forward (instrument sense) hits across the whole body. The filer is a grocery-anchored retail REIT owning two shopping centers (Lakeside Plaza, Snow View Plaza); its only commodity-adjacent surface is a tenant's fuel pad under the Kroger lease at Lakeside Plaza, a lease feature of a tenant, not a commodity position of the filer. No futures stance is read with the filer as a party (R-B11) and no NPNS election is stated (R-B9 not engaged).",
+   "location": "Item 1 Business; Item 2 Properties; Notes to Consolidated Financial Statements; stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read plus post-read stem sweep: no credit derivative or credit-contingent payout is stated anywhere in the filing (R-B15 not engaged - zero 'credit default' and zero 'credit deriv' hits across the whole body). The only credit surface is Item 7A's counterparty credit-risk discussion, expressly conditional on derivative contracts the Company might enter in the future ('If we use derivative financial instruments... we will be exposed to both credit risk and market risk'), and tenant/borrower credit prose in the risk factors - exposure discussion, not an instrument. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Item 7A Quantitative and Qualitative Disclosures About Market Risk; Item 1A Risk Factors; stem sweep across the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read plus post-read stem sweep: no entered equity contract is stated - no equity swap, forward, purchased option, held warrant or own-share forward contract (R-B10/R-D6 not engaged). Note 2 (Earnings Per Share) states the Company had no potentially dilutive share equivalents for the year ended December 31, 2010; Note 3 states no shares were issued under the 2010 Independent Director Stock Plan in 2010, and the 2010 Long-Term Incentive Plan text is plan-authorization language with no awards stated as granted. The share repurchase program (Item 5) is a standing programme with prices and restrictions stated but no contract entered and no shares repurchased in 2010 (statement of stockholders' equity shows none) - programme language, INACTIVE under R-B5/R-B8, not an own-share forward. The balance sheet carries no warrant or derivative liability, so nothing grounds eq under R-B2 v2/v3. No hedge designation exists, so no dedesignation event (flag false).",
+   "location": "Note 2 Summary of Significant Accounting Policies (Earnings Per Share); Note 3 Stockholders' Equity; Item 5 Market for Registrant's Common Equity (share repurchase program); Consolidated Statements of Stockholders' Equity (F-5); stem sweep across the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent - no issued warrants or conversion features: the only issuance is plain common stock sold for cash in the public offering (730,570 shares at December 31, 2010, Note 3 and F-5); no preferred shares issued, no warrants or options granted in 2010 (Note 2: no potentially dilutive share equivalents), and no warrant or derivative liability stands on the December 31, 2010 balance sheet"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Blind whole read of the staged packet only (queue/seen-pass1/packets/1476204_2010: PACKET.md + primary.bin, 10-K d10k.htm, 881,879 B, sha256 7738b84d8009ab7d04fc658f753c713d006b9b705b137eb90ce19a3342817f79); cover/designation check: Form 10-K cover designates Phillips Edison-ARC Shopping Center REIT Inc., 'For the fiscal year ended December 31, 2010' (Commission file number 333-164313) - designation matches the key year and the accession is the FY2010 annual report's own; anchor December 31, 2010. Venue guard verdict: BLOCKED, 'partial-part shell: Part III/IV structure present, Part II absent' - disposition FALSE on the staged body itself: the body carries Part II entire (Item 5 p.43, Item 6 p.46, Item 7 MD&A p.47, Item 7A p.59, Item 8 p.60, Items 9-9B p.60) alongside Part I Items 1-4, Part IV Item 15 and the audited consolidated financial statements F-1 to F-23 with Notes 1-14 and Schedule III - the packet is the complete filing unit and reads whole. Read entire and in order (Part III Items 10-14 and the signature block excluded as known-empty) plus the over-broad stem sweep, every hit context eyeballed: deriv-/hedg- hits are the Item 1A may-use risk factor, the MFFO definition's adjustment categories, Item 7A's express non-use statements and future-investment allocation prose; the single 'swap' hit is Item 7A's 'such as interest rate swaps'; warrant/option hits are property-purchase warranties, lease renewal options and equity-plan authorization text in Part III/Note 3 with no awards granted; zero notional, credit-default, collar, floor, futures, embedded, bifurcat- and dedesignat- hits.",
+ "supersede": true
+}
