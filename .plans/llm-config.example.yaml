@@ -1,0 +1,104 @@
+# llm/ configuration — example seed
+#
+# This YAML is the human-readable seed and interchange form. It loads
+# into the configuration database (SQLite, untracked under var/llm/),
+# which is the runtime source of record for provider instances,
+# budgets, the model registry, and the spend ledger. An export renders
+# the database back to this shape. Key values never appear here or in
+# the database: a key is named only by its reference.
+
+database:
+  kind: sqlite
+  path: var/llm/llm.db          # untracked; a binary under update
+  tables:
+    - provider_instances
+    - budgets
+    - models
+    - spend_ledger
+    - runs
+
+# One provider, several instances: each instance carries its own key
+# reference, its own budget, and its own model allowlist. A caller
+# names an instance (or a budget profile); routing picks an instance
+# whose budget has room and whose allowlist carries the model.
+provider_instances:
+  - instance: router-main
+    provider: openrouter
+    key_ref: env:OPENROUTER_API_KEY_MAIN
+    budget: decision-stage
+    models: [jev, deepseek-flash]
+    status: active
+
+  - instance: router-bulk
+    provider: openrouter
+    key_ref: env:OPENROUTER_API_KEY_BULK
+    budget: census-bulk
+    models: [jev, deepseek-flash, schematron-turbo]
+    status: active
+
+  - instance: router-reserve
+    provider: openrouter
+    key_ref: vault:llm/openrouter-reserve
+    budget: decision-stage
+    models: [jev]
+    status: paused               # kept configured, never routed to
+
+  - instance: direct-second-provider
+    provider: example-provider   # a second provider is just an adapter
+    key_ref: env:SECOND_PROVIDER_API_KEY
+    budget: decision-stage
+    models: [jev]
+    status: active
+
+budgets:
+  decision-stage:
+    per_decision_max_usd: 0.005
+    per_run_cap_usd: 2.00
+    tier_allowlist: [cheap]
+    on_cap: refuse               # refuse | route-to-readers
+  census-bulk:
+    per_decision_max_usd: 0.001
+    per_run_cap_usd: 10.00
+    tier_allowlist: [cheap]
+    on_cap: refuse
+
+# The model registry as data. Candidacy facts are columns, not prose:
+# a model that cannot return typed decisions with non-degenerate
+# per-type probabilities fails candidacy whatever its agreement is.
+models:
+  - id: jev
+    provider_model: typesafe/jev-router
+    tier: cheap
+    cost_per_decision_usd: 0.00041
+    typed_schema: true
+    per_type_probabilities: true
+    probabilities_degenerate: false
+    candidate: true
+  - id: deepseek-flash
+    provider_model: deepseek/deepseek-v4.1-flash-1017
+    tier: cheap
+    cost_per_decision_usd: 0.00031
+    typed_schema: true
+    per_type_probabilities: true
+    probabilities_degenerate: false
+    candidate: false              # priced on record, not a candidate
+  - id: schematron-turbo
+    provider_model: inference-net/schematron-v2-turbo
+    tier: cheap
+    cost_per_decision_usd: 0.00009
+    typed_schema: true
+    per_type_probabilities: true
+    probabilities_degenerate: true
+    candidate: false              # degenerate probabilities: fails
+
+routing:
+  accept_probability: 0.80       # at or above: accepted; below: readers
+  verification:
+    band_sample: {min_spans: 20, fraction: 0.25}
+    full_on_detector_disagreement: true
+
+prompts:
+  rules_register: spec/rules/RULES.md
+  assembly_version: recorded-per-call
+  anchor: fiscal-year-end-date   # named field on every call
+  span_length: natural           # never truncated
