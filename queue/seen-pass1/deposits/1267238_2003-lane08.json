@@ -1,0 +1,43 @@
+[
+  {
+    "accession": "0000950123-04-003991",
+    "cik": "1267238",
+    "fiscal_year": 2003,
+    "coverage": "whole",
+    "reader": "lane08",
+    "source": "packet",
+    "supersede": true,
+    "classes": {
+      "ir": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Two interest-rate-family derivative positions open at the Dec 31, 2003 anchor. (1) Consumer Price Index Cap (CPI CAP): purchased Aug 1, 2003 to partially hedge inflation risk on certain Assurant PreNeed pre-funded funeral policies whose death benefits grow with CPI; caps inflation at 5%; notional $454,000K amortizing to zero over 20 years; carried in other assets at $8,800K at Dec 31, 2003, marked to market quarterly (does not qualify as a GAAP hedge; $100K income in 2003). FLAGGED JUDGMENT CALL: the cap's underlying is the CPI inflation index, not one of the five class underlyings on its face; priced ir as the rate family \u2014 inflation derivatives are rate derivatives and the hedged exposure is the spread between CPI-pegged benefit growth and nominal investment yield \u2014 rather than cp (CPI is a general price index, not a commodity price). (2) Embedded derivative bifurcated from the modified coinsurance agreement with The Hartford under DIG B36 (adopted Oct 1, 2003): a total return swap over the pool of fixed maturity assets backing the modco arrangement, recorded at fair value on the Dec 31, 2003 balance sheet ($22,716K liability recognized in accounts payable and other liabilities at adoption); classed ir by underlying under R-B7/R-B15 \u2014 total return on rate obligations with no default-contingent payout \u2014 not cr. Neither position was hedge-designated, so no dedesignation event arises (R-B6).",
+        "location": "Item 7A, 'Derivatives' and 'Inflation Risk' (p.106); Note 20 Segment Information (F-45) for the CPI CAP; Note 2, Recent Accounting Pronouncements \u2014 DIG B36 (F-17/F-18) for the embedded total return swap"
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No foreign exchange derivative of any kind. Item 7A discloses FX exposure mainly from Canadian operations (plus British pounds and Danish krone, under 1% of total invested assets at Dec 31, 2003), mitigated by matching foreign-currency liabilities with investments denominated in the same currency, and states expressly: 'We have not established any hedge to our foreign currency exchange rate exposure.' Post-read stem sweep returns zero cross-currency hits and no forward/futures FX contract anywhere in the filing.",
+        "location": "Item 7A, 'Foreign Exchange Risk' (p.106)"
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity position, contract, or policy anywhere in the filing. The investment portfolio is fixed maturities, equity securities, commercial mortgage loans, policy loans and real estate; Item 7A names only interest rate, credit, inflation and (small) foreign currency risks. The sole derivative positions are the CPI cap and the modco embedded total return swap, both classed ir by underlying.",
+        "location": "Whole filing \u2014 Item 1 'Investments' (pp.23-27); Item 7A (pp.104-106)"
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit default swap or other credit-contingent payout contract (stem sweep: zero 'credit default' hits). The bifurcated modco total return swap classes ir by underlying, not cr \u2014 its payout tracks total return on a fixed-maturity asset pool and is not contingent on a default event. Letters of credit outstanding (~$117,000K at Dec 31, 2003, Note 26) are issued by financial institutions on the Company's own behalf, primarily to support its own reinsurance arrangements \u2014 account-party/facility-equivalent, not guarantees sold as a product; no guarantee product written for a fee is disclosed (FIN 45 adopted Jan 1, 2003 with no material impact, Note 2). Credit insurance and debt protection written by Assurant Solutions is insurance underwriting, not a credit derivative.",
+        "location": "Note 26 Commitments and Contingencies (F-55); Item 7A 'Credit Risk' (p.105); Note 2 \u2014 FIN 45 (F-16)"
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "eq.issuer only; no equity derivative held over another's equity. Own Stock Option Plan (options over the Company's own shares) was terminated effective Sep 22, 2003 and all options cancelled for a fair-value cash payment \u2014 issuer-side in any event. AAIR Plan incentive rights outstanding at the anchor are cash-settled rights on the Company's own and its segments' phantom values \u2014 an own-share cash-settled compensation scheme, which stays eq.issuer even though variable-plan/liability carried (the Assurant, Inc. rights were cashed out only on Jan 18, 2004, a post-anchor subsequent event; segment rights remain outstanding). FLAGGED CONSIDERATION, not priced: under the Assurant Investment Plan, employees hold options to purchase third-party mutual fund shares; the Company holds the underlying fund shares outright ($57,451K in other investments at Dec 31, 2003) against an exactly offsetting liability and marks both to market quarterly, so the Company is economically flat and the options are employee-held compensation-plan instruments, not a registrant held eq position. Equity securities held (Note 5) are outright investments; the ~25% PHCS interest is an equity-method investment, not a derivative.",
+        "location": "Note 2, Stock Based Compensation (F-15); Note 21 Incentive Plans \u2014 AAIR Plan, Stock Option Plan, Assurant Investment Plan (F-49 to F-51); Note 25 Subsequent Events (F-53)"
+      }
+    }
+  }
+]
