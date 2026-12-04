@@ -1,0 +1,51 @@
+{
+ "accession": "0001062993-11-003540",
+ "cik": 1490078,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form in the whole read: no debt outstanding (Long-Term Debt Nil in Item 3.A selected data and the balance sheet), no swap, cap, floor or rate lock named anywhere; Note 11 states the Company is not exposed to significant interest rate risk. No CCIRS named, so R-B1 double-grounding does not arise; no mortgage pipeline (exploration-stage lithium miner).",
+   "location": "Item 17 financial statements Note 11 (Interest Rate Risk); Item 3.A; balance sheet at Feb 28, 2011",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "found: Note 11 states the Company is not exposed to significant interest rate risk and Note 2(l) states the Company is not exposed to derivative financial instruments"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 5 (Currency Fluctuations) states the Company does not use derivative financial instruments for speculative trading purposes and does not hedge its foreign currency exposure. No FX contract named anywhere in the whole read; the FY2010 loss on foreign exchange is a transaction loss, and the accumulated other comprehensive loss of $338,549 is the foreign-currency translation adjustment from the functional-currency change (Note 2(n)) - translation AOCI is never derivative evidence (R-D2). No CCIRS named.",
+   "location": "Item 5 Operating and Financial Review (Currency Fluctuations); Note 2(n); Note 11 (Foreign Exchange Risk)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "found: Item 5 states the Company does not hedge its foreign currency exposure and does not use derivative financial instruments for speculative trading purposes",
+    "fx.ccirs": "found-absent: no cross-currency swap named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract of any form: the lithium salar concessions are exploration-stage mineral properties, not derivative positions; no futures, forwards or options on commodities, no party stance as a futures participant (R-B11 not engaged), and no NPNS election stated (R-B9 not engaged). The 2% net smelter return royalties and the earn-in/purchase options over concessions are property agreements, not commodity derivatives.",
+   "location": "Item 4 (property descriptions); Item 17 Notes 4 and 9(e)-(g)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout anywhere in the whole read (R-B15 not engaged); credit default / CDS stems return zero hits in the sweep. Note 11 states the Company is not exposed to significant credit risk; its financial instruments are cash and accounts payable only (exposure borne, R-B13).",
+   "location": "Item 17 Note 11 (Credit Risk; Financial Instruments table)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract, no purchased option, no own-share forward: the equity surface is entirely the firm's own issued instruments. Issued warrants (11,678,739 outstanding at Feb 28, 2011) and stock options (2,650,000) are equity-carried - warrant and option values stand in contributed surplus ($888,521 warrants; Note 5) with no warrant or derivative liability on the balance sheet - so under R-B2 v2/v3 the equity-classified issued complex stays issuer-side and grounds no eq position. The income-statement line \"Unrealized gain on derivative liability\" (Note 9(a),(c), $132,501 = $127,035 + $5,466) is the filer's label for accrued liabilities on UNISSUED compensation options (975,000 CEO options agreed but not issued, Note 9(a); 100,000 consultant options earned but not delivered, Note 9(c); a further 500,000 undelivered options accrued at Note 9(d)) - no instrument has been issued, so no freestanding liability-classified own-share instrument exists to ground eq; the accruals are recorded on the eq.issuer payload.",
+   "location": "Item 17 Note 5(b),(d),(e) (share capital, options, warrants); Note 9(a),(c),(d) (commitments)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found: issued warrants 11,678,739 outstanding at Feb 28, 2011 (private-placement and agent/finder warrants, exercise $0.15-$0.50) and 2,650,000 incentive stock options, all equity-carried in contributed surplus with no balance-sheet warrant liability; plus accrued liabilities for unissued compensation options (975,000 CEO options, Note 9(a); 100,000 consultant options, Note 9(c); 500,000 undelivered options, Note 9(d)) which the filer labels a derivative liability and remeasures at fair value ($132,501 unrealized gain in FY2011) - unissued compensation commitments, not issued instruments"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1490078_2011 (PACKET.md + primary.bin), capture run derivative-capture-bulk-bpin3-20261203T144819Z; 20-F body read entire and in order on its own form",
+ "supersede": true
+}
