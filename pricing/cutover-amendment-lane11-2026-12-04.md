@@ -15,14 +15,23 @@ Audited every leaf set this seat owns:
   only uppercase in forms is the NEAR(w) operator token).
 - gentemplate rev1 register (234 leaves): 0 pairs.
 - entryverb queue and rev2 counts queue: 0 pairs.
-- No price this seat has filed turns on a case distinction.
-  One standing consequence recorded for the home: forms
-  generated from attested sentence text must be lowercased
-  at generation (sentence-initial capitals and the May/may
-  pair are not distinctions EFTS can carry — the v2.9 May
-  family's separation rests on context tokens, which is
-  the only form available); canonical normalization lives
-  in the generators home, below.
+- No price this seat has filed turns on a case distinction
+  in retrieval. Scope of the fact, per the coordinator's
+  correction (owner ruling via the finalized seat,
+  2026-12-04): case pooling is an EFTS-QUERY property only
+  — a leaf's case variants are one leaf for retrieval and
+  hit counting. Text sent to LLMs is NOT uncased and never
+  was: register/MODELS.md's input contract is raw
+  linearized text (tag strip and entity decode only, no
+  case folding), case carries signal (ALL-CAPS header runs
+  are a named FP class; defined terms are capitalized),
+  and every register price was earned on unnormalized
+  spans. Nothing here licenses folding model-bound,
+  reader-bound, or stored-span text: generated leaf
+  QUERIES pool by case for retrieval; the spans and
+  specimens they are priced on keep original case. (The
+  v2.9 May family's separation likewise rests on context
+  tokens in the query, not on folding priced text.)
 
 ## Maximal-migration inventory — generator line machinery
 
@@ -77,9 +86,11 @@ families/templates.py as vendored.
 families/generators: the leaf-generation family home —
 dimension-inventory crossing with attested/generated
 provenance emission, the delta leaf schema, compile-time
-validators (Gate-7 port), canonical case normalization of
-generated forms, and the register-evidence extraction +
-evidence-string pricing core the lane probes share. Lane 11
+validators (Gate-7 port), case handling scoped to the
+query side (leaf queries pool by case for retrieval;
+generated forms' priced spans keep original case), and
+the register-evidence extraction + evidence-string
+pricing core the lane probes share. Lane 11
 builds the master-side form on its cutover branch (as with
 token_templates) for the finalized seat's adoption at the
 merge, unless the finalized seat names a different shape.
