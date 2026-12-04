@@ -100,16 +100,25 @@ Intent and era tags per line; state as filed.
   outstanding), commissioned at lane 02. The menu-only stratum
   figures (MC-2) are carried as filed, unreproduced by the
   completion pass; no verdict rests on them.
-- Beacon chains — intent: state detection. CLOSED entire: all 62
-  leaves priced; 46 leaves in state-detector branches, every
+- Beacon chains — intent: state detection. 62 leaves priced on
+  the counts basis; 46 leaves in state-detector branches, every
   branch rejected entire (T1a 15, T1b 4, T1c 2, N1a 13, N1b 10,
   N1c 2); adopted as state detectors: NONE; 12 P1a leaves priced
-  as strata; 4 L1 companions priced as links. Closures: B-seven
-  (`e2be8d0e`, caveat discharged `6bb5dfb5`), cr L1 (`755c95ef`),
-  ir L1 (`2d089ac2`), byref supplement (`991fe61f`) — no verdict
-  moves on any closure. One open item: the eq L1 second leg (the
-  lane-15 prefixed usage-verb anchor set) is an unnamed set in
-  the firing register's note; the eq L1 link stays partial.
+  as strata; 4 L1 companions priced as links. Closures: cr L1
+  (`755c95ef`), ir L1 (`2d089ac2`), byref supplement (`991fe61f`)
+  — no verdict moves on any closure. CORRECTION (lane 02,
+  2026-12-04): the B-seven closure does NOT stand — the
+  T024317Z supplement walked the A7 set again under a seed
+  mix-up, no hit set exists for any B7 leaf, and the one-cell
+  residual / date-split closure (`6bb5dfb5`) is void for the
+  B7 leaves; the B-seven fragment (`e2be8d0e`) stands on its
+  counts basis only. The family's B-side completion is OPEN;
+  a verify-first cure is commissioned at the runner seat
+  (read the banked seeded counts; fire fresh only if the
+  walk was the A7 set). Two open items: the B-side completion,
+  and the eq L1 second leg (the lane-15 prefixed usage-verb
+  anchor set), an unnamed set in the firing register's note;
+  the eq L1 link stays partial.
 - Entryverb — intent: usage realization. Lane 11 extraction
   (`34874ef2`, basis 2026-12-03, not stale): anchor tense split —
   past "entered into" 420 INACT / 473 ACT / 79 EXIT; present
@@ -629,6 +638,18 @@ The re-audit (A2) consumes this queue.
   (`30cdd49d` OG-2.)
 - Gentemplate hold-by-gap 35 — no landing owed; the leaves
   price when the register frame grows over their populations.
+- Battery phrase-split defect (named latent defect, open):
+  the original phrase loader lowercases before splitting on
+  the uppercase OR pattern, so the split never fires (16 OR
+  queries, 35 NEAR( queries on the real battery, none ever
+  split); the finalized seam preserves the behaviour and pins
+  it in its test (finalized 992bb08c). Disposition: the cure
+  is a priced behaviour change — lane 03 prices the phrase-set
+  diff and the downstream consumers that move; status
+  open-priced until lane 03's verdict lands. Read with the
+  owner's case fact (below): EFTS matching is case-insensitive,
+  so the loader's lowercase pass is not itself the defect —
+  the split's case-sensitive pattern is.
 - v2.9 gaps (comparison of record:
   register/v29-checklist-comparison.md; delta basis N = 4,378):
   the passive-voice termination chain (gc_pas_swaps_term),
@@ -655,6 +676,21 @@ The re-audit (A2) consumes this queue.
   item — era is part of the price. Abandoned items (acct-cik
   probes, pre-v2.7 delta lines) enter flagged for section 3's
   re-test queue, never excluded.
+- Case canon (owner fact, 2026-12-04): EFTS is case
+  insensitive — case variants of a leaf are one leaf; query
+  and phrase forms normalize canonically in the finalized
+  homes. Register-side consequence carried from this filing:
+  any register machinery that treats case variants as distinct
+  leaves is defective on this line (the battery phrase-split
+  defect in section 4 is its standing specimen).
+- Cutover amendment (owner, 2026-12-04): maximal migration
+  replaces the admission threshold — every remaining lane-local
+  system migrates into a finalized home or stands named with
+  the concrete reason it cannot unify (a consumer count is not
+  a reason). On this seat's surface: the register's remaining
+  prose machinery and per-pass decision code are in scope;
+  Phase B extends until the re-census list is exhausted or
+  every remainder is named. The cutover stays behaviour-exact.
 - Keeper set and bars — decision models price as a selection
   stratum only: Jev 0.80 / d1.2 0.70 (Liquid → d1.2 strata,
   OpenRouter → Jev). No per-batch cap; overage stated in the
