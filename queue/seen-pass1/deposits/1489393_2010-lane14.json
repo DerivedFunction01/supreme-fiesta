@@ -1,0 +1,53 @@
+{
+ "accession": "0000950123-11-026580",
+ "cik": 1489393,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 17 (Interest Rates): the Predecessor's interest rate swaps, designated as cash-flow hedges on notional $2,350M, were live in FY2010 \u2014 the Jan 1-Apr 30, 2010 effect table carries an interest rate cash-flow-hedge reclassification of $(17)M to interest expense \u2014 and the $201M of associated liabilities were discharged on April 30, 2010 under the Plan of Reorganization (Note 3 carries interest rate swap obligations of $218M in liabilities subject to compromise at Apr 30, 2010). No interest rate derivative stands in the Dec 31, 2010 anchor table in Note 17, and Item 7A states no swaps outstanding at the anchor: in-year use with none held at the anchor. Hedge accounting was discontinued in April 2010 upon the plan discharge/extinguishment of the swaps themselves, with $153M of unamortized AOCI loss released to interest expense; priced as a termination by discharge, not an R-B6 dedesignation event on a surviving instrument \u2014 the dedesignat- stem has zero hits filing-wide, so the flag is not set.",
+   "location": "Note 17, Interest Rates; Note 3, liabilities subject to compromise table; Item 7A, Interest Rate Risk",
+   "state": "EXITED_YE",
+   "features": {
+    "ir.swaps": "predecessor cash-flow-hedge interest rate swaps, notional $2,350M, used in the Jan-Apr 2010 predecessor period of FY2010 and discharged at emergence on Apr 30, 2010; none held at the Dec 31, 2010 anchor"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Note 17 (Foreign Currency Rates): foreign currency forward contracts in the notional amount of $93M, maturing in January and February 2011, were outstanding at December 31, 2010, carried as a liability derivative at fair value $1M in accrued liabilities (Note 17 anchor table; corroborated by Item 7A, Foreign Exchange Risk). No cross-currency interest rate swaps stand in FY2010 \u2014 the cross-currency interest rate rows appear only in the 2009 and 2008 effect tables \u2014 so no fx.ccirs payload arises under R-B1.",
+   "location": "Note 17, Foreign Currency Rates and fair-value tables; Item 7A, Foreign Exchange Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.fwd": "foreign currency forward contracts outstanding at the Dec 31, 2010 anchor, notional $93M, maturing Jan-Feb 2011, undesignated, fair value net payable $1M"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Note 17 (Commodity Prices) and Item 7A (Commodity Price Risk): futures contracts for 28 million gallons of gasoline and heating oil in the notional amount of $70M, maturing in February 2011, were outstanding at December 31, 2010, at a net payable fair value of $1M; extensive in-year futures activity is attested (settled gasoline, heating oil and crude oil futures positions across the successor and predecessor periods of 2010). The commodity swap/option language in Note 17 and Item 7A is programme prose (R-B5/R-B8) and is not needed: the anchor futures positions carry the class.",
+   "location": "Note 17, Commodity Prices and fair-value tables; Item 7A, Commodity Price Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.futures": "gasoline and heating oil futures contracts outstanding at the Dec 31, 2010 anchor, 28 million gallons, notional $70M, maturing February 2011, undesignated"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivatives, credit default swaps, total return swaps or credit-contingent payout instruments appear anywhere in the filing (stem sweep: 'credit default' and 'credit deriv' zero hits). The guarantee surface is intra-group only: parent and subsidiary guarantees of the consolidated group's own Senior Secured Notes, Term Loan and ABL facility (Note 15), and letters of credit, performance/surety bonds and financial assurance instruments supporting the filer's own obligations (Note 21) \u2014 none is credit protection sold on a third party, so nothing grounds cr under R-B15.",
+   "location": "Note 15 (Debt, guarantee provisions); Note 21 (Financial Assurance Instruments); filing-wide stem sweep",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Note 17 (Warrants) and Note 14: warrants to purchase 11,508,104 of the filer's ordinary shares at $15.90, issued at emergence on April 30, 2010 and outstanding at December 31, 2010, are liability-classified and carried at fair value $215M in accrued liabilities; Note 17's balance-sheet classification table lists the warrants as liability derivatives not designated as hedges ($215M), and the successor period carries a $(114)M fair-value loss on the warrants in other income (expense), net. A freestanding liability-classified own-share instrument grounds eq under R-B2 v2/v3; the row is carried on the eq.issuer payload. LTI stock options, RSUs and SARs are compensation apparatus and add nothing.",
+   "location": "Note 17, Warrants and fair-value/balance-sheet classification tables; Note 14 (Accrued Liabilities \u2014 Warrants $215M)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "eq.issuer": "issuer warrants over own shares, 11,508,104 shares at $15.90 strike, issued Apr 30, 2010 at emergence, liability-classified at fair value $215M in accrued liabilities at the Dec 31, 2010 anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "queue/seen-pass1/packets/1489393_2010 (bulk shard B azure, capture run derivative-capture-bulk-b6-20261203T141013Z)",
+ "supersede": true
+}
