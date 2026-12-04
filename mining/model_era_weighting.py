@@ -57,7 +57,7 @@ def load_register(path):
             acc = norm_accession(row["accession"])
             if not acc:
                 continue
-            cells[(acc, row["class"])] = row["state"]
+            cells[(acc, row["risk_class"])] = row["state"]
             fy[acc] = int(row["fiscal_year"])
     return cells, fy
 
