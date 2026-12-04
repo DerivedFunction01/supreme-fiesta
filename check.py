@@ -18,8 +18,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PY_PATHS = ["check.py", "tools", "tests"]
-if (ROOT / "src").is_dir() and any((ROOT / "src").rglob("*.py")):
-    PY_PATHS.append("src")
+for _pkg in ("src", "llm", "register", "spec", "stores", "families"):
+    _dir = ROOT / _pkg
+    if _dir.is_dir() and any(_dir.rglob("*.py")):
+        PY_PATHS.append(_pkg)
 
 
 def run_cmd(label: str, cmd: list[str]) -> None:
