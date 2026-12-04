@@ -111,11 +111,13 @@ Intent and era tags per line; state as filed.
   T024317Z supplement walked the A7 set again under a seed
   mix-up, no hit set exists for any B7 leaf, and the one-cell
   residual / date-split closure (`6bb5dfb5`) is void for the
-  B7 leaves; the B-seven fragment (`e2be8d0e`) stands on its
-  counts basis only. The family's B-side completion is OPEN;
-  a verify-first cure is commissioned at the runner seat
-  (read the banked seeded counts; fire fresh only if the
-  walk was the A7 set). Two open items: the B-side completion,
+  B7 leaves; the seven B7 prices in the B-seven fragment
+  (`e2be8d0e`) are WITHDRAWN to HOLD-BY-GAP at the pricing
+  seat (lane 14 correction, 2026-12-04; its correction
+  supplement naming each affected BC line is filing). The
+  family's B-side completion is OPEN; a verify-first cure is
+  commissioned at the runner seat (read the banked seeded
+  counts; fire fresh only if the walk was the A7 set). Two open items: the B-side completion,
   and the eq L1 second leg (the lane-15 prefixed usage-verb
   anchor set), an unnamed set in the firing register's note;
   the eq L1 link stays partial.
