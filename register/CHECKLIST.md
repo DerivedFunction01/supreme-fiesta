@@ -643,8 +643,16 @@ are closed, not shelved.
 
 ## 3. Stale-price re-test queue
 
-Ordered by decision weight; basis = decided filings at pricing.
-The re-audit (A2) consumes this queue.
+DISCHARGED (2026-12-04): lane 03's stale-price re-test is
+complete entire (mining/stale-price-retest-account-20261204.md;
+every fragment re-priced on the register staged at fire time,
+35,875 cells against the stale outputs' 30,030; the A6 shape
+confirmed — pooled ir/fx/cp/cr, eq shrunk400 — with two named
+gaps), and lane 14's A2 first pass consumed the queue's forms
+per family (A2-1, section 4): demotions none, the residue
+standing as A2's 165 named gaps under their existing lines.
+The queue below stands as the consumed order of record; its
+standing conditions (items 4–6) survive the discharge.
 
 1. Early-register features priced at N≈2,692–4,567 (the delta-era
    locks and demotions) — priced against a register less than half
@@ -682,15 +690,67 @@ The re-audit (A2) consumes this queue.
 
 ## 4. Open gaps & owed landings
 
-- v27-a rd2 re-drive / rd3 landing; entryverb-a rd3 and v27-b
-  rd3/rd4 terminals — the rd4 closure (7a27a79a) priced the
-  seven error-gap leaves; the shard-A completion's unbanked
-  rd3 increment (250 cells, five leaves) is owed on a hits
-  pull at lane 02, with two never-walked leaves' walk
-  commissioned there.
-- Twins2b shortfall — the gentemplate shard-B delivery (the
-  gtrev2b2rd run at lane 02; the delivery bar decides between the
-  two candidate completions).
+- v27 shard A — CLOSED on the completed walk (lane 14's
+  pull closure b7fabf94 + gap closure 7b86a012; lines
+  V27-PC-1…V27-PC-10 folded here): cp_jet_diesel ADOPT as
+  cp stratum (thin, P 1.000 / R .017); sh_not_caps_near10
+  and sh_not_floors_near10 REJECT as the delta's S1_LOCK
+  legs, HOLD as strata; sh_gl_had_no_deriv HOLD as stratum,
+  REJECT as lock/guard (completed P(INACTIVE) ir .498 /
+  fx .648 / cp .780 / eq .754 / cr .790); sh_dr_7a_no_enter
+  HOLD as stratum, REJECT as lock/guard; sh_lc_no_longer_
+  prob REJECT as EXITED detector (pooled P(EXITED) .022 —
+  FAS 133 discontinuation boilerplate, programme-presence
+  not exit); sh_boil_cap_ftt HOLD as boilerplate stratum
+  priced on PARTIAL coverage (P(INACTIVE) .672–.923 by
+  class; its residual 10-Q walk, ≈217,401 splits-counted
+  rows, stands commissioned to lane 02, price subject to
+  restatement). Shard-A census FINAL: 31 priced / 0
+  hold-by-gap / 4 hold-by-error-gap; register-wide v27:
+  adopt 17 / reject 19 / hold 30 / hold-by-gap 0 /
+  hold-by-error-gap 4 (70 leaves). Remaining v27 items:
+  the 4 shard-A error-gap leaves (leaf-form decision per
+  725e5412) and the boil_cap residual walk. The rd4
+  closure (7a27a79a) and the shard-B lines stand as filed.
+- Gentemplate rev1 shard B — SCORED (lane 14,
+  pricing/gentemplate-rev1-shardb-scoring-20261204.md at
+  b7119162; lines GT1B-1…GT1B-13 folded here): census over
+  117 leaves (109 priced): adopt 0 / reject 38 / hold 40 /
+  hold-by-gap 31; 8 out of population (the eq "equity
+  contracts" crossings, the validator-convicted form class;
+  counts stand, no verdict). No adoptions — the failure is
+  mass, not price (largest on-frame n = 11); all 38 rejects
+  are screen-zero. Dimensions of record: verb (uses P .970,
+  use P .810; maintain empty); core/phrase (cr carries —
+  cds P 1.000 n = 40; eq total return swaps the weak core
+  .667); entry-form defect (9 defective crossings pool
+  P .625 vs cured forms .941 — a population defect, priced
+  as defective-form specimens); suffix (bare .905 vs
+  suffix-bearing 1.000 — the rev2 shard-A suffix cost does
+  not reproduce); provenance (attested .949 vs generated-
+  unattested .850, the gradient reproduces); lock axis held
+  by role on all 10 (currently × use P .661 pooled, lifting
+  to .922 at the any-beacon link); state price ACTIVE_YE
+  only (no EXITED price claimed in the shard); chain stage
+  collapses on eq/cp as beacon-form properties, not leaf
+  defects. Rev1 shard A prices separately (its hit sets
+  stand delivered), not as a gap against this fragment.
+- Entryverb family ruling (lane 11,
+  pricing/entryverb-family-ruling-lane11-2026-12-04.md at
+  f148d1f64, on lane 14's completion fragment e40082a7 with
+  shard B at db7aa459): ev_pair_interest ADOPTED as ir
+  stratum (P(usage) .729 / R .491; pooled P(any usage) .853
+  stands as co-occurrence only, cross-class prices not
+  adopted); ev_anchor_present HOLD as the family's
+  present-tense chain head (composition use, not a
+  standalone leaf); ev_anchor_infinitive_potential HOLD as
+  a potential-surface stratum (a pooled non-use-detector
+  reading refused); ev_slot_ir REJECTED at zero body yield;
+  the fence is REJECTED as a NOT leg (anchor ∧ ¬fence_force
+  priced adverse-neutral, P .681 → .681 — the guard buys no
+  precision in combination); six leaves HOLD-BY-ERROR-GAP
+  pending lane 02's clean re-fire (the anchor_past
+  combination among them).
 - The r3 leaves under the collector; the ev_fence_* terms; the
   newly committed registers' unfired leaves.
 - Menu-local clique hit harvest — rd1's coverage harvested and
@@ -704,20 +764,42 @@ The re-audit (A2) consumes this queue.
   an unnamed set in the firing register's note — it waits on a
   register naming, not a walk, and the eq L1 link stays partial
   on it as filed.
-- A1 census — lane 03's index-page signature set (`c2ef4e13`) →
-  lane 02's venue run over 2,052 decided accessions fy ≤ 2002;
-  on return, MATCH accessions' keys' heads suspend pending
-  re-capture on the register's face; SUSPECT accessions named
-  for triage only.
+- A1 census — CLOSED (lane 02's merged census,
+  mining/a1-index-page-census.json, sha256 082d3b33…; spec
+  `c2ef4e13` implemented exactly): MATCH 0 / SUSPECT 2 /
+  CLEAN 1,967 / UNCOVERED 267 over 2,236 decided accessions
+  fy ≤ 2002 (the register rule at run time over the spec's
+  filed 2,052). MATCH zero is the reportable clean census —
+  R-14's falsifier closes for the covered stock; NO HEADS
+  STAND SUSPENDED. The two suspects (1016546 fy2000's 515 B
+  body; 7323 fy2000's 13,240 B body, each with a CLEAN
+  sibling body) stand named for re-capture triage at lane
+  02's seat, heads not suspended. Venue placement as run:
+  shard B on azure as commissioned; the local-main shard
+  never launched across eight transport failures and was
+  re-packed and re-routed to azure in two halves (the
+  transport pattern stands named for the runner's machinery
+  on the merged file's face).
 - A5 population — the docform.branch derivation pass over banked
   bodies (lane 02/03 machinery) populates the standing decided
   stock; lane 03 prices prevalence and separation on the
   populated register.
-- A2 — demotions record at the register seat as lane 14's
-  re-audits land (standing, open). Lane 14's first pass (R-09)
-  is queued behind its in-flight scoring legs and consumes
-  section 3's order; the A3 pair-rescue census (R-12) queues
-  behind it.
+- A2 — first pass LANDED (lane 14,
+  pricing/a2-reaudit-first-pass-20261204.md at 9ed88cba;
+  361 hard-deciding forms re-priced on the current register):
+  demotions NONE (every candidate bar tested, none
+  triggered); census STANDS 83 / CONFIRMED-REJECT 113 /
+  GAP 165 — the gaps named (the 155 v29 s1 combos entire as
+  a class, the menu cp/eq/cr chains, the entryverb seed
+  shapes ×2, JX unpriced classes ×3, the v29 csa leg) plus
+  one record defect: v29 leg A (the adopted no-swaps leg of
+  v29_ir_s1_demote) is un-auditable as filed — c4b06ca4's
+  deciding census stands as prose only, no pattern, so its
+  filed price cannot be re-derive; it stands GAP, not
+  demoted, not sustained, the missing census definition
+  named as the cure. A2-1 (the census line) is this entry.
+  The A3 pair-rescue census (R-12) queues behind the gap
+  stock's commissioned legs.
 - GAP-INCUMBENT — no accession-level hit set exists for any
   class's wide-window NEAR(15) incumbent; closes on one
   accession-level fire of the five classes' named NEAR(15)
@@ -751,7 +833,18 @@ The re-audit (A2) consumes this queue.
   re-run owed) stands as its own owed item. Read with the
   owner's case fact (below): EFTS matching is case-insensitive,
   so the loader's lowercase pass is not itself the defect —
-  the split's case-sensitive pattern is.
+  the split's case-sensitive pattern is. Landed home
+  (union note, lane 03): in the gated union, phase-b-battery
+  re-homes the phrase loader — load_battery_phrases is
+  deleted from mining/kmeans_extract.py and the caller
+  re-points to families.battery.battery_phrases, whose
+  vendored body carries the defect verbatim; the union
+  resolution (formation pass 2, run
+  derivative-union-cutover2-20261204T152610Z) applies the
+  adopted cure at the new home in families/battery.py
+  (gate proof re-taken there: 228 phrases). The cure's
+  landed home of record is families/battery.py::
+  battery_phrases, alongside this pricing file.
 - v2.9 gaps (comparison of record:
   register/v29-checklist-comparison.md; delta basis N = 4,378):
   the passive-voice termination chain (gc_pas_swaps_term),
