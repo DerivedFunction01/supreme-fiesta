@@ -1,0 +1,57 @@
+{
+ "accession": "0001096350-11-000080",
+ "cik": 1484674,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 7A \u2014 'We do not hold any derivative instruments and do not engage in any hedging activities.' No interest-rate contract of any form anywhere in the whole read; the company carries no debt at all \u2014 the January 31, 2011 balance sheet is cash $36,400 alone with total liabilities of $0, and Note 2 states the Company's only financial instruments are cash and deposits. No CCIRS (R-B1 not engaged); not a lender, so no IRLC/LHFS pipeline. Whole read + stem sweep: swap-/notional/'interest rate' stems zero hits filing-wide.",
+   "location": "Item 7A; Item 8 financial statements (Balance Sheet; Note 2, Fair Value of Financial Instruments)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "express non-use statement in Item 7A (no derivative instruments held, no hedging activities); no interest-rate contract named anywhere in the filing"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use on both surfaces: Item 7A (the Item 7A statement above) and the Item 1A risk factor \u2014 'We have not entered into derivative instruments to offset the impact of foreign exchange fluctuations.' The CAD/USD exposure is translation exposure on USD cash reserves, borne unhedged; Note 2 states the functional and reporting currency is the US dollar. No FX contract and no CCIRS named anywhere (R-B1 not engaged). Whole read + sweep: currency hits are the translation policy and the Item 7A exposure prose only.",
+   "location": "Item 7A; Item 1A (Risk Factors); Item 8 financial statements, Note 2 (Foreign Currency Translation)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "express non-use statements in Item 7A and Item 1A; CAD exposure is cash-reserve translation exposure only",
+    "fx.ccirs": "found-absent \u2014 no cross-currency interest rate swap or currency swap named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity surface of any kind in the whole read: no commodity contract, no futures stance as a party (R-B11), no NPNS election (R-B9 not engaged). The business is internet domain-name resale; Item 7A's express statement that the Company holds no derivative instruments and engages in no hedging activities covers the class. Whole read + sweep: commodit-/collar-/floor- stems zero hits filing-wide.",
+   "location": "Item 7A; Item 1 (Business)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract named anywhere in the filing; Item 7A general express non-use of derivative instruments"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged): 'credit default'/CDS stems zero hits. The credit hits are PayPal credit-card processing for customers, an AdWords credit in reseller marketing prose, and the statement that the Company has no available credit or bank financing (MD&A liquidity) \u2014 none is a credit position (R-B13). Item 7A's express non-use of derivative instruments covers the class.",
+   "location": "Item 7A; Item 7 (MD&A, Liquidity and Capital Resources)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit-contingent instrument named anywhere in the filing; Item 7A general express non-use of derivative instruments"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract held or entered: no equity swap, forward, or purchased option anywhere in the whole read. Issuer side is empty as well: Item 12's equity compensation plan table is Nil in every column, Item 11 states 'we have not adopted an equity compensation plan' and 'we have not granted any stock options since our inception', and Note 2 states 'There are no potential common shares'. The only issuances are plain common stock for cash (Note 4: 5,630,000 shares issued April 2010).",
+   "location": "Item 11; Item 12 (Equity Compensation Plan Information); Item 8 financial statements, Notes 2 and 4",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent \u2014 no warrants, options, rights or conversion features issued or outstanding at January 31, 2011; no equity compensation plan adopted; plain common stock only"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1484674_2011 (10-K primary toron10k013111v2.htm, Toron, Inc., FY ended January 31, 2011); packet guard-clean per PACKET.md and the staged body proves whole on its own form (Parts I-IV entire, Item 8 audited financial statements with Notes 1-5 inside the primary, no delegation to an absent exhibit)",
+ "supersede": true
+}
