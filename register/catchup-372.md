@@ -1,0 +1,11 @@
+# Catch-up 372 — lane 12 wave 37 completed (5 filings)
+
+Five deposits, 25 events; all five decided whole. Register at 21,244 entry events, 3,319 decided filings. Wave 37 is now entered entire (ten keys at catch-up 367, five at 368, five here). Entry checks at this seat: no entries stood at any key; no deposit accession stands decided under any key. 814585's deposit was filed at the designation-year filename (814585_2014-lane12.json) and entered under FY2014; (814585, 2015) stands as the named gap.
+
+- 814585_2014 — ir+fx+cr+eq ACTIVE, cp INACTIVE: the insured CDS book is carried by the filing itself as derivatives at fair value (the financial-guarantee scope exception failed), so it prices as a dealer book; the insured rate/inflation swaps class cr by the RPA analogy as deposited; the VIE cross-currency swaps at $0 anchor fair value price ACTIVE on measurement-zero; issued warrants recorded as liabilities at fair value ground eq.
+- 866829_2015 — ir ACTIVE; fx ACTIVE with dedesignated flag TRUE sustained as deposited (the dedesignation-at-recognition form: the December 2015 de-designation of the Grand Canyon II/III hedges recognized $18.0M in earnings in-year and the contracts survive as the not-designated population at the anchor; the partial re-designation does not negate the event).
+- 874761_2015 — ir+fx+cp ACTIVE.
+- 931148_2015 — fx ACTIVE; cp EXITED on the opening-instant form.
+- 933034_2015 — INACTIVE entire.
+
+Named flips NOT taken across the wave's accounts: 40545 eq (a Level 3 derivative balance attributed to no class grounds no row — the unclassed-carried-derivative line); 797468 fx ("immaterial" is a size statement under R-D7; the anchor-dated outstanding attestation governs); 812906 eq (no liability carriage at either anchor — the R-B2 exception does not engage); 874761's ir flag (a bare termination payment without a discontinuance statement sets no flag) and its uncarried investor calls (no position without carriage or holding); 931148 cp (the $1K designated line is settlement residue against the express no-outstanding statement); 933034 cr (recorded guarantees of an equity-method investee's facility are FIN 45 support apparatus under the standing line).
