@@ -126,13 +126,30 @@ main as fixtures (filing-body stores, specimen stores) must be
 readable without loading the store — a consumer that holds a whole
 store, or a whole body collection, in memory to read one specimen is
 the defect class this step closes.
-- Step 5a is a bakeoff on real specimens, priced before adoption:
-  candidate forms — Parquet with a compressed text column and a key
-  index; the existing zstd-sqlite body store; a DuckDB store — each
-  measured on size on disk, peak resident memory to fetch one specimen
-  by key, peak memory to stream the whole store in bounded chunks,
-  and single-specimen latency. The specimen set spans the store's real
-  size range, and the numbers land in the step's account.
+- The adopted form is the edgar DAG store, taken over as the pattern
+  (owner direction, 2026-12-03): stored fixtures live as
+  content-addressed DAG nodes — each publish is one immutable node
+  whose snapshot id derives from its verified inputs, carrying a
+  node manifest (parent references for derived-from lineage, part
+  descriptors per relation), a provenance relation, and Parquet
+  parts with declared schemas and key columns. Publication is
+  CAS-guarded on a branch tip pointer: a publish lands only on the
+  tip it read, nodes are never rewritten in place, and the pointer
+  itself is small text — the DAG form is what satisfies S7's
+  write-in-place rule for stores. One generic DAG-catalog loader is
+  the single reader; random access reads Parquet key bounds, so a
+  by-key fetch touches only the part and row range that holds the
+  key. The edgar original is
+  edgar-sec's infra/storage/dag machinery and its table-
+  classification store; this plan ports the form, not the code.
+- Step 5a is a validation bakeoff, not a form search: the DAG form
+  is measured on real specimens against the contract below (size on
+  disk, peak resident memory to fetch one specimen by key, peak
+  memory to stream in bounded chunks, single-specimen latency);
+  the zstd-sqlite body store and a DuckDB store are measured as the
+  comparison baseline, and the DAG form stands unless it fails the
+  contract, in which case the failure and the fallback are named in
+  the step's account.
 - The adopted form must satisfy the store contract, whichever wins:
   (1) random access by key reads only the row group / page range that
   holds the specimen (index sidecar: key -> group and offset);
@@ -277,14 +294,19 @@ opened. done when: every CSV of record has a Parquet source of
 record on fixtures and no production loader
 reads CSV. est: 1h.
 
-Step 6 — Fixture document stores (S5): the bakeoff (5a), the adopted
-store form and its seam, the peak-memory gate test, the whole-store-
-read scanner. Existing stores are not migrated in this step; they
+Step 6 — Fixture document stores (S5): port the edgar DAG form —
+catalog, node manifest, CAS-guarded publish, tip pointer, the
+catalog loader, key-bounds reads — plus the validation bakeoff
+(5a), the peak-memory gate test, and the whole-store-read scanner.
+The fixtures consumption pin becomes a DAG snapshot id (a content
+address), stronger than a commit SHA: a test run names the exact
+node it read. Existing stores are not migrated in this step; they
 are named in the account with their form, and migration is a later
-priced act per store. verify: bakeoff account with the three
-measures per form; gate green including the memory test and
-scanner. done when: the adopted form and contract are landed and
-proven on specimens, and every existing store is named. est: 1.5h.
+priced act per store. verify: bakeoff account with the measures
+per form; a publish test proving a stale-tip publish is refused;
+gate green including the memory test and scanner. done when: the
+DAG form and contract are landed and proven on specimens, and
+every existing store is named. est: 1h.
 
 Step 7 — Remaining shared systems (S6) and scratch-code migration
 (S8): the family lanes run in parallel — claim mechanism onto the
@@ -307,7 +329,9 @@ finalized clean, scanners proven on constructed specimens. done
 when: all four scanners are registered and the finalized tree
 still passes its own gate. est: 30m.
 
-Total est: ~9.5h wall-clock — under the 12-hour bound with room.
+Total est: ~9h wall-clock — under the 12-hour bound with room
+(adopting the proven edgar DAG form for fixture stores prices
+Step 6 down: a port and a validation, not a form search).
 The expensive readings of this plan were data migrations, and those
 stay out: clean baselines for llm/ and spec/, a seam (not a
 database move) for the register, the oracle only for Parquet, a
