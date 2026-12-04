@@ -40,14 +40,14 @@ def load_battery(path: Path | str) -> list[BatteryCase]:
         data = yaml.safe_load(text)
     cases = data["cases"] if isinstance(data, dict) else data
     return [
-        BatteryCase(name=str(c["name"]), input=c.get("input"), expected=c.get("expected"))
+        BatteryCase(
+            name=str(c["name"]), input=c.get("input"), expected=c.get("expected")
+        )
         for c in cases
     ]
 
 
-def run_battery(
-    cases: list[BatteryCase], fn: Callable[[Any], Any]
-) -> list[CaseResult]:
+def run_battery(cases: list[BatteryCase], fn: Callable[[Any], Any]) -> list[CaseResult]:
     results = []
     for case in cases:
         actual = fn(case.input)

@@ -29,9 +29,7 @@ class BrokenLineageError(RuntimeError):
 
 
 class Catalog:
-    def __init__(
-        self, root: Path | str, *, specs: Mapping[str, RelationSpec]
-    ) -> None:
+    def __init__(self, root: Path | str, *, specs: Mapping[str, RelationSpec]) -> None:
         self._paths = StorePaths(Path(root))
         self._specs = dict(specs)
         self._manifests: dict[str, NodeManifest] = {}
@@ -114,7 +112,9 @@ class Catalog:
                     continue
                 if part.key_max is not None and key > part.key_max:
                     continue
-                row = self._fetch_from_part(manifest.snapshot_id, part, spec, key, stats)
+                row = self._fetch_from_part(
+                    manifest.snapshot_id, part, spec, key, stats
+                )
                 if row is not None:
                     return row
         return None

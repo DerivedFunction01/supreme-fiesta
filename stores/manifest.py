@@ -32,7 +32,10 @@ class ParentRef:
     manifest_sha256: str
 
     def to_dict(self) -> dict[str, str]:
-        return {"snapshot_id": self.snapshot_id, "manifest_sha256": self.manifest_sha256}
+        return {
+            "snapshot_id": self.snapshot_id,
+            "manifest_sha256": self.manifest_sha256,
+        }
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> ParentRef:

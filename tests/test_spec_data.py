@@ -6,8 +6,7 @@ from __future__ import annotations
 import unittest
 
 from llm.prompts import assemble
-from spec.data import era_for_year, load_eras, load_flags, load_rules
-from spec.data import load_states
+from spec.data import era_for_year, load_eras, load_flags, load_rules, load_states
 from spec.render import agreement_errors, render_spec
 
 

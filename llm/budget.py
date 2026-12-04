@@ -66,8 +66,7 @@ class SpendLedger:
 
     def run_spend(self, run_id: str) -> float:
         row = self._db.connection.execute(
-            "SELECT COALESCE(SUM(cost_usd), 0) AS s FROM spend_ledger"
-            " WHERE run_id = ?",
+            "SELECT COALESCE(SUM(cost_usd), 0) AS s FROM spend_ledger WHERE run_id = ?",
             (run_id,),
         ).fetchone()
         return float(row["s"])
@@ -106,9 +105,7 @@ def check_price(profile: BudgetProfile, model_cost: float) -> None:
         )
 
 
-def check_run_cap(
-    profile: BudgetProfile, spent: float, model_cost: float
-) -> None:
+def check_run_cap(profile: BudgetProfile, spent: float, model_cost: float) -> None:
     if spent + model_cost > profile.per_run_cap_usd:
         raise BudgetExceeded(
             f"run spend {spent} + {model_cost} exceeds cap"

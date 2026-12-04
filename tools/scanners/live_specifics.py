@@ -17,7 +17,18 @@ from tools.scanners._common import scan_patterns
 PATTERNS = [
     re.compile(r"\b\d{10}-\d{2}-\d{6}\b"),
     re.compile(r"\b\d{4,7}_\d{4}\b"),
-    re.compile(r"\b(?:" + "efts" + "-hits|" + "hit" + "-store|" + "body" + "-store|" + "reg" + "bodies" + r")\b"),
+    re.compile(
+        r"\b(?:"
+        + "efts"
+        + "-hits|"
+        + "hit"
+        + "-store|"
+        + "body"
+        + "-store|"
+        + "reg"
+        + "bodies"
+        + r")\b"
+    ),
     re.compile(r"\.(?:duckdb|sqlite)\b"),
 ]
 RULE = "live-specifics"

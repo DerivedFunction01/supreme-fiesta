@@ -14,8 +14,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.scanners import csv_loader, in_place_binary, one_home
-from tools.scanners import whole_store_read
+from tools.scanners import csv_loader, in_place_binary, one_home, whole_store_read
 
 
 def _tree(root: Path, files: dict[str, str]) -> Path:
@@ -81,8 +80,7 @@ class OneHomeScannerTest(unittest.TestCase):
                 {
                     "families/spans.py": "def build_spans(body, *, anchor):\n"
                     "    return []\n",
-                    "lane.py": "def build_spans(body, *, anchor):\n"
-                    "    return []\n",
+                    "lane.py": "def build_spans(body, *, anchor):\n    return []\n",
                 },
             )
             hits = one_home.scan(root)

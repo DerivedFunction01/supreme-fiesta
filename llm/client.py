@@ -14,8 +14,13 @@ import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-from llm.budget import BudgetExceeded, LedgerEntry, SpendLedger, check_price
-from llm.budget import check_run_cap
+from llm.budget import (
+    BudgetExceeded,
+    LedgerEntry,
+    SpendLedger,
+    check_price,
+    check_run_cap,
+)
 from llm.config import ConfigDB, ProviderInstance
 from llm.models import candidacy_failures
 from llm.prompts import assemble
@@ -187,8 +192,9 @@ class DecisionClient:
             cost=model.cost_per_decision_usd,
         )
 
-    def _record(self, run_id, inst, model_id, *, label, probability, route,
-                prompt, cost) -> Decision:
+    def _record(
+        self, run_id, inst, model_id, *, label, probability, route, prompt, cost
+    ) -> Decision:
         self._db.connection.execute(
             "INSERT OR REPLACE INTO runs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
@@ -216,8 +222,9 @@ class DecisionClient:
             cost_usd=cost,
         )
 
-    def replay(self, run_id: str, *, rules_text: str,
-               spans_by_hash: dict[str, tuple[str, ...]]) -> list[Decision]:
+    def replay(
+        self, run_id: str, *, rules_text: str, spans_by_hash: dict[str, tuple[str, ...]]
+    ) -> list[Decision]:
         """Reproduce a run's decisions from its record, provider-free.
 
         spans_by_hash maps each recorded span-set hash to its spans;
@@ -233,12 +240,12 @@ class DecisionClient:
         for row in rows:
             spans = spans_by_hash[row["span_set_sha256"]]
             prompt = assemble(rules_text, spans, anchor="")
-            if prompt.assembly_version.split("-tmpl-")[0] != (
-                row["assembly_version"].split("-tmpl-")[0]
+            if (
+                prompt.assembly_version.split("-tmpl-")[0]
+                != (row["assembly_version"].split("-tmpl-")[0])
             ):
                 raise ValueError(
-                    "recorded assembly does not reproduce from the"
-                    " rules register"
+                    "recorded assembly does not reproduce from the rules register"
                 )
             route = self._routing.route(float(row["probability"]))
             if route != row["route"]:

@@ -33,8 +33,7 @@ def render_spec() -> str:
     lines += ["", "## Eras", ""]
     for era in load_eras():
         lines.append(
-            f"- {era.id} — {era.label}: {era.rule}"
-            f" (parameter: {era.parameter})"
+            f"- {era.id} — {era.label}: {era.rule} (parameter: {era.parameter})"
         )
     lines.append("")
     return "\n".join(lines)
