@@ -37,6 +37,14 @@ from pathlib import Path
 import zstandard
 
 HERE = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from families.token_templates import (  # noqa: E402
+    CP_COMMODITY as COMMODITY,
+    CP_INSTRUMENT as INSTRUMENT,
+    TOKEN_RE,
+    phrase_positions,
+)
 FIXTURE_DB = HERE / "fixture.sqlite"
 PANEL_CSV = HERE / "derivatives_data.csv"
 KNOWNS_CSV = HERE / "knowns.csv"
@@ -70,19 +78,6 @@ def html_to_text(raw: bytes) -> str:
     return " ".join("".join(parser.parts).split())
 
 
-TOKEN_RE = re.compile(r"[a-z][a-z0-9'’.-]*")
-COMMODITY = {
-    "commodity", "commodities", "natural", "crude", "oil", "gasoline",
-    "diesel", "heating", "propane", "butane", "ethane", "ethanol",
-    "electricity", "power", "coal", "corn", "soybean", "soybeans",
-    "wheat", "copper", "aluminum", "aluminium", "gold", "silver",
-    "steel", "rubber", "fuel", "fuels", "energy", "lng", "lpg",
-    "kerosene", "petroleum", "distillates",
-}
-INSTRUMENT = {
-    "swap", "swaps", "futures", "forward", "forwards", "collar",
-    "collars", "cap", "caps", "floor", "floors",
-}
 PHRASES = {
     "commodity swaps": ("commodity", "swaps"),
     "commodity swap": ("commodity", "swap"),
@@ -179,15 +174,6 @@ def era_of(year):
     if year <= 2018:
         return "offsetting-ASU"
     return "ASU2017-12"
-
-
-def phrase_positions(tokens, pos, phrase):
-    out = []
-    n = len(phrase)
-    for i in pos.get(phrase[0], ()):
-        if tuple(tokens[i:i + n]) == phrase:
-            out.append(i)
-    return out
 
 
 def qualifying(pa, pb, w):
