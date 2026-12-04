@@ -1,0 +1,50 @@
+{
+ "accession": "0001127855-11-000504",
+ "cik": 1498382,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate instrument of any kind: the company has no debt (balance sheet shows no liabilities at June 30, 2011 beyond nil accounts payable), no borrowings, and the whole-read stem sweep returns zero hits for swap-, hedg-, deriv- and 'interest rate'; no CCIRS named or described.",
+   "location": "Whole 10-K read (Items 1-15, Notes 1-7); anchor June 30, 2011",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent: no cross-currency or currency swap named or described anywhere in the filing"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract of any kind. The only FX content is translation: functional currency is the US dollar (Note 2), a $87 cumulative currency translation adjustment sits in accumulated other comprehensive income and a $78 FY2011 translation effect on cash - translation residue under R-D2, never derivative evidence. No forwards, swaps or options on currency.",
+   "location": "Whole 10-K read (Items 1-15, Notes 1-7); anchor June 30, 2011",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency or currency swap named or described anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity position or contract. The company is a shell whose only business episode was a lapsed sanitizing-wipe dealership agreement (Note 1); the sole commodity-adjacent string is the CFTC name inside the Item 10 legal-proceedings frame list - CFTC frame, not filer stance as a party (R-B11). No futures, forwards or NPNS-elected contracts.",
+   "location": "Whole 10-K read (Items 1-15, Notes 1-7); anchor June 30, 2011",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative and no credit-contingent payout (R-B15 not engaged): the company has no debt, no guarantees given, no credit-linked instruments; its only financial assets are cash of $5,695 and a $5,000 account receivable (Note 2 fair-value table).",
+   "location": "Whole 10-K read (Items 1-15, Notes 1-7); anchor June 30, 2011",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract: no equity swaps, forwards, purchased options or held warrants. Issuer side is empty too - Note 2 (EPS) states 'there were no potentially dilutive securities' as at June 30, 2011, Item 5 states the company has no equity compensation plans, no options were granted or exercised in FY2011, and preferred stock is authorized but none issued (Note 6); the only issuances are plain common stock for cash. The two 'warrant' string hits are ASC 260 treasury-stock-method policy boilerplate.",
+   "location": "Whole 10-K read (Items 1-15, Notes 1-7); anchor June 30, 2011",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent: no warrants, options, convertible securities or other issuer derivative instruments issued or outstanding at June 30, 2011; 5,950,000 common shares outstanding, preferred authorized with none issued"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Staged packet primary (10-K berryonly10k063011.htm, FY ended June 30, 2011) read entire and in order plus over-broad stem sweep; venue guard BLOCKED verdict (Part II absent) evaluated against the body and found false - Part II Items 5-9B stand in full in the staged primary.",
+ "supersede": true
+}
