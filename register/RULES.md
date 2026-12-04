@@ -244,6 +244,20 @@ Rules:
 
 Assembly order: skeleton, then R-A1, then the D rules in id order under the heading "Decision rules (binding, apply in order):" — R-D1…R-D8 statements already carry their numbers.
 
+## Checklist maintenance (owner direction 2026-12-04)
+
+`register/CHECKLIST.md` is the programme's living verdict ledger,
+owned by the register seat. Every fragment, rating, or pricing
+account that lands in this repo lands its checklist line in the
+same commit — a fragment without its line is an incomplete landing.
+The register seat's catch-up verifies the lines of the fragments it
+records; an omission is named as a defect on the catch-up's face,
+and the gap-closure sweep names fragments without lines. Ledger
+states include SHELVED as a first-class state beside adopted,
+rejected, and hold: a shelved item states what shelved it and its
+revival condition; rejected-with-prejudice (mechanism-closed)
+is a distinct state from shelved.
+
 ## Undecidability specimens
 
 Named specimens whose residue no rule resolves, priced as the register's open boundary:
