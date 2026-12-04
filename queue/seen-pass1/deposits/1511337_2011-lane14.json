@@ -1,0 +1,52 @@
+{
+ "accession": "0001047469-12-002292",
+ "cik": 1511337,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Note 12 anchor table: at December 31, 2011 the Company held designated cash flow hedge interest rate swaps of $221,000K notional (pay-fixed $150,000K at 1.15% to 12/23/2012, FV $(1,145)K; $40,000K and $31,000K at 1.00% to 10/6/2013, FV $(369)K and $(285)K) and interest rate caps of $195,000K notional ($48,000K and $37,000K at 6.00% to 4/9/2012; $60,000K at 5.00% to 6/29/2012; $50,000K at 3.50% to 12/23/2012, FV $3K) \u2014 aggregate notional $416,000K, aggregate fair value liability $(1,796)K carried on the balance sheet as 'Interest rate swap liability'; unrealized losses of $1.8M in accumulated other comprehensive loss at the anchor (Notes 12/17). Two instruments terminated in conjunction with the May 16, 2011 IPO and several matured in-year are members inside an ACTIVE class; no dedesignation or discontinuation framing appears anywhere in the filing (dedesignat- stem zero hits), so the flag is false.",
+   "location": "Note 12 (F-37/F-38); balance sheet interest rate swap liability line; Note 2 derivative policy; Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "Designated cash flow hedge pay-fixed interest rate swaps held at the December 31, 2011 anchor: $150,000K notional at 1.15% maturing 12/23/2012 (FV $(1,145)K), $40,000K and $31,000K at 1.00% maturing 10/6/2013 (FV $(369)K and $(285)K); Note 12 table, F-38.",
+    "ir.caps": "Interest rate caps held at the anchor: $48,000K and $37,000K at 6.00% strike maturing 4/9/2012, $60,000K at 5.00% maturing 6/29/2012, $50,000K at 3.50% maturing 12/23/2012 (FV $3K); Note 12 table, F-38.",
+    "ir.note": "In-year expirations and two IPO-conjunction terminations (a $60,000K cap and an $11,418K swap, Note 12 footnote (1)) are members inside the ACTIVE class, not an EXITED state; mortgage table footnote (1) states December 31, 2011 rates give effect to interest rate swaps and LIBOR floors; the LIBOR floors are loan terms, not freestanding floor positions."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency instrument is named anywhere in the filing: the filer is a domestic USD lodging REIT (140 US hotels), the Note 12 derivative book is interest rate swaps and caps only, and no forward, option, or currency swap appears on any row of the read or the stem sweep.",
+   "location": "Note 12 (F-37/F-38); whole-body read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency swap is named; the Note 12 swaps are single-currency USD pay-fixed interest rate swaps on the filer's mortgage debt."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative is named anywhere in the filing; energy and fuel exposure appears only as hotel operating cost borne, with no swap, future, forward, or option position in any note or in the stem sweep.",
+   "location": "Whole-body read and stem sweep; Note 12 book is rate-only",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout is held: no credit default swap or CDS reference appears; the guarantees named in the filing run to lenders of the filer's own consolidated hotel-owning entities in support of the filer's own mortgage debt (attribution boundary, R-B13; R-B15 not engaged), and Note 13's credit valuation adjustment discussion is a valuation input on the interest rate book, not a credit position.",
+   "location": "Whole-body read and stem sweep; Note 13 (F-38/F-39); Item 1 risk factors",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position is held: no warrants, no held options or forwards over any shares, and no liability-classified own-share instrument; the own-share complex is entirely issuer-side and carried on the eq.issuer payload.",
+   "location": "Notes 9/10 (F-32 to F-36); whole-body read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side own-share complex: the 2011 Equity Incentive Plan (share options, SARs, restricted shares authorized; 1,120,830 restricted shares granted in 2011, 970,288 unvested at December 31, 2011, no options outstanding stated); Operating Partnership units held by limited partners redeemable for cash or, at the Company's option, common shares; Fund II/Fund III preferred unitholder interests redeemed at the May 16, 2011 IPO for liquidation value \u2014 none of these is a derivative position and none is liability-classified as a freestanding own-share instrument."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Staged packet queue/seen-pass1/packets/1511337_2011 (PACKET.md + primary.bin, 10-K a2207798z10-k.htm, 2,433,090 B, sha256 cacc8f2f), capture run derivative-capture-bulk-b6-20261203T141013Z; whole body read entire and in order including Part II and Notes 1-21 and Schedule III; venue guard BLOCKED partial-part verdict evaluated against the body and found FALSE (Part II Items 5/6/7/7A/8 present and read).",
+ "supersede": true
+}
