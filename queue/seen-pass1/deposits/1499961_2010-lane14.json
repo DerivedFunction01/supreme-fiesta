@@ -1,0 +1,44 @@
+{
+ "accession": "0001144204-11-038270",
+ "cik": 1499961,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate derivative anywhere in the filing: Item 11 and the Item 5 market-risk section state the initial public offering proceeds, including the amounts held in the trust account, are invested in U.S. government treasury bills having a maturity of three months or less or in money market funds meeting Rule 2a-7 conditions, and that due to the short-term nature of these investments there is no material exposure to interest rate risk; Note 2 records the trust investments' interest rate risk as insignificant. The balance sheet carries only cash, restricted cash held in trust and prepaid expenses; no swap, cap, floor or collar is named (the sweep's sole swap hit is a director's biography, Merrill Lynch 'Global Swap Group'). The filer is a pre-combination blank-check shell with no borrowings and no mortgage pipeline. Looked-and-absent over the whole read.",
+   "location": "Item 11; Item 5 (Quantitative and Qualitative Disclosures about Market Risk); Note 2 (Restricted Cash); Balance Sheet (F-3)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract of any form and no cross-currency swap: fx.ccirs found-absent, so R-B1 is not engaged. Item 11's only FX sentence is hypothetical post-combination exposure ('following a business combination, it is possible that some or all of our revenues and expenses may be denominated in non-United States currencies') - future/permission form with no position, INACTIVE under R-B8. The remaining currency hits are emerging-market target-business risk prose (currency fluctuations and exchange controls in countries a future target may operate in) and functional-currency tax boilerplate; the Company has no operations, no foreign revenue and no FX exposure at the anchor.",
+   "location": "Item 11; Item 3.D (Risk Factors); Item 10.E (Taxation)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity surface anywhere in the filing: the sole commodit- hit is Item 11's generic market-risk definition sentence listing 'commodity prices' among the factors that can change a financial instrument's fair value - a class-unspecified generic mention that grounds nothing under R-B12. No commodity forward, future, swap or option, no stance as a party to any futures contract (R-B11 not engaged) and no NPNS election (R-B9 not engaged); the filer is a blank-check shell whose only assets are cash, trust-held Treasury bills/money market funds and prepaid expenses.",
+   "location": "Item 11; whole filing (Items 1-19; Notes 1-7)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the filing (R-B15 not engaged): credit-default and CDS stems return zero hits in the sweep. Note 2's concentration-of-credit-risk disclosure covers the short-term U.S. Treasury bill trust investments - exposure borne on the filer's own assets, not a credit contract (R-B13). The sponsor/ACM indemnity undertaking to top up the trust account against vendor and target-business claims is a support arrangement for the filer's own offering, not a credit-derivative position of the Company.",
+   "location": "Note 2 (Concentration of credit risk); Note 1; whole filing (Items 1-19; Notes 1-7)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract: no equity swap, forward, purchased option or total-return position, and no warrant held on another firm's stock (R-D6 not engaged). The filer's entire equity-derivative surface is its own issued warrant complex, which the filing equity-classifies: the December 31, 2010 balance sheet carries no warrant or derivative liability (total liabilities $69,164 - accounts payable $49,972 and due to related party $19,192 only), the $2,170,000 of sponsor-warrant proceeds stand in additional paid-in capital, and the underwriter's Purchase Option was charged to additional paid-in capital as an offering cost. Under R-B2 v2/v3 an equity-classified issued warrant stays under eq.issuer and grounds no eq position - the SPAC shape of CORE.md's EQ boundary (Galena/Humacyte).",
+   "location": "Notes 1, 3 and 5; Balance Sheet (F-3); Statement of Changes in Shareholders' Equity (F-5)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issued warrant complex, equity-classified, outstanding at the December 31, 2010 anchor: 4,600,000 public warrants issued in the initial public offering units (each exercisable for one ordinary share at $7.50, exercisable from the later of the Business Combination or 12 months from the October 7, 2010 effective date, expiring five years from the Business Combination, redeemable by the Company at $0.01 on stated conditions); 4,340,000 Sponsor Warrants purchased by Cazador Sub Holdings Ltd. at $0.50 per warrant in the pre-IPO private placement (proceeds $2,170,000 recorded in additional paid-in capital; non-redeemable and escrowed while held by the Sponsor); and the underwriter's Purchase Option over 200,000 units at $12.50 per unit (Note 5; fair value charged to additional paid-in capital, estimated to have no value at December 31, 2010). No liability classification anywhere in the statements, so the complex is issuer-side only."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "Staged packet queue/seen-pass1/packets/1499961_2010/ (PACKET.md + primary.bin, 20-F v227177_20f.htm, 953,020 B, sha256 fccd29e367b40d29a533dcaa40f25cbb5f650bf5c1703f06f288c885cc883066): Form 20-F annual report of Cazador Acquisition Corporation Ltd. (Cayman Islands blank-check company, inception April 20, 2010) for the fiscal year ended December 31, 2010 - cover designation matches the FY2010 key. Guard verdict BLOCKED (partial-part shell: Part III/IV structure present, Part II absent) evaluated against the staged body and found FALSE: judged on its own 20-F form the primary carries the complete filing unit - Part I (Items 1-12), Part II (Items 13-16G) and Part III (Items 17-19) entire, with the Item 18 audited financial statements (F-1-F-16, Notes 1-7) inside the primary and no delegation to an absent exhibit; the verdict is framed in 10-K part terms against a 20-F body. Whole body read entire and in order; stem sweep (deriv-, hedg-, swap-, credit, default, notional, fair value, warrant, forward, future, option, cap, floor, collar, lock) run as completeness check, every hit eyeballed (deriv- hits are 'derived from', shareholder derivative actions/litigation and PFIC prose; the sole hedg- hit is tax-holder-category boilerplate; the sole swap hit is a director biography; notional, collar, dedesignat-, bifurcat- and credit-default stems zero hits filing-wide).",
+ "supersede": true
+}
