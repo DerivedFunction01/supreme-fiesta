@@ -1,0 +1,47 @@
+{
+ "accession": "0001010549-12-000391",
+ "cik": 1510964,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the whole read: the swap, hedg-, notional, collar and dedesignat- stems return zero hits over the entire body, and Item 7A carries no market-risk disclosure (smaller reporting company, not required). The firm's only borrowing at the December 31, 2011 anchor is plain paper: accounts payable $20,223 and a non-interest-bearing related-party advance of $20,800 due on demand (Note B; balance sheet F-2) \u2014 the $2,088 interest expense is borrowing cost, not a rate position. No CCIRS named anywhere, so no double-grounding (R-B1 not engaged). The registrant is a realtor-services company, not a lender: no IRLC / loans-held-for-sale pipeline exists (the sole officer's pre-inception personal mortgage-broker work under Select Mortgage Group, ended November 2010, is not the registrant's position \u2014 R-B13). No in-year rate use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole read \u2014 Part II, Items 7\u20137A; Item 8, Notes A\u2013B; balance sheet F-2; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract or position anywhere in the whole read: the currency stem's only content is domestic USD operations (Dallas-area realtor services), no FX instrument of any form is named, and no cross-currency swap exists, so fx.ccirs found-absent and R-B1 not engaged. No translation AOCI surface (Note A carries no foreign-currency policy; the balance sheet carries no AOCI line). Item 7A is not required and carries no market-risk disclosure.",
+   "location": "Whole read \u2014 Part I, Item 1 (Business); Part II, Items 7\u20137A; Item 8, Note A; sweep stems zero",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "Found-absent: no cross-currency swap or currency swap of any form named anywhere in the filing; no double-grounding arises under R-B1."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: the commodit- stem's only hit is the 'Commodities Futures Trading Commission' name inside the Item 10 legal-proceedings frame list \u2014 the CFTC frame, with no filer stance as a party to any futures instrument (R-B11 not engaged). The firm's business is realtor services and a foreclosed-property database; no physical-delivery contract is stated, so R-B9 not engaged.",
+   "location": "Whole read \u2014 Part I, Item 1 (Business); Part III, Item 10 (frame list only); sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; the credit-default and credit-deriv- stems return zero hits). The only credit surface is the firm's own obligations \u2014 accounts payable and the related-party advance (Note B) \u2014 exposure borne on its own borrowings, not a credit position (R-B13); MD&A states no material off-balance sheet arrangements as of December 31, 2011.",
+   "location": "Whole read \u2014 Part II, Item 7 (Off Balance Sheet Arrangements); Item 8, Notes B and E; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, ASR, or held warrant anywhere in the whole read: Note C states expressly 'there are no outstanding options or warrants for the purchase of the Company's Common Stock' as of December 31, 2011 and as of the filing date, Note A's EPS policy states potential dilutive shares 'consist of stock options and warrants of which the Company had none at December 31, 2011 and 2010', and Item 5 states the Company has no equity compensation plans. Item 11's 'expected in the future to receive options' and 'stock options may be granted at the discretion of the Board' are unexercised permission language (R-B8), and the Item 12 beneficial-ownership text is the standard exercisability definition with no instrument behind it. No own-share forward was entered (R-B10 not engaged). Issuer instruments are recorded under eq.issuer.",
+   "location": "Whole read \u2014 Part II, Item 5; Part III, Items 11\u201312; Item 8, Notes A and C; sweep hits all boilerplate/permission",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Found-absent: no warrants, conversion features, or other issuer derivative instruments issued at any point. The issuer complex is plain common stock only \u2014 7,000,000 shares issued and outstanding at the December 31, 2011 anchor (5,000,000 to the founder for services December 9, 2010; 2,000,000 sold for cash at $0.03), per Note C and the statement of stockholders' equity F-4. Preferred stock (10,000,000 shares authorized, $0.0001 par) has none issued and outstanding (balance sheet F-2; Note C). No options or warrants outstanding (Note C, express)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "bulk shard B (azure) capture, run derivative-capture-bulk-b6-20261203T141013Z; primary verified against the packet face (accession 0001010549-12-000391, sha256 322f61ceec2f7a8b53f01939fd9da460e30484ffc7a3123e1d53f6dd4bffc23c); cover/designation check first: Form 10-K cover designates Foreclosure Solutions, Inc., 'For the fiscal year ended: December 31, 2011' (Commission File No. 333-183215) \u2014 designation matches the key year; anchor December 31, 2011. Guard BLOCKED partial-part verdict judged on the staged body itself and FALSE: Part II stands entire in the primary (Items 5\u20139B with substantive MD&A at Item 7, Item 7A not-required, Item 8 pointing to the financial statements F-1 through F-12 bound in the same document, Notes A\u2013F), alongside Parts I, III and IV and the signature block, with no delegation to an absent exhibit; read whole from the staged packet plus the post-read over-broad stem sweep, every hit eyeballed (all benign: EPS/ASC 820-825 policy boilerplate, indemnification 'derivative action' prose, the CFTC name in the Item 10 frame list, Item 11 future option-grant permission language, exchange-'floor' prose).",
+ "supersede": true
+}
