@@ -1,0 +1,54 @@
+{
+ "accession": "0001104659-12-030574",
+ "cik": 1221029,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative anywhere in the whole read or the stem sweep (swap / notional / collar stems: zero hits filing-wide). Item 5 states expressly and anchor-dated: 'As of December 31, 2011, we were not party to any derivative financial instruments. We do not currently hedge against fluctuations in interest rates, foreign currency exchange rates or commodity prices.' Note 28 confirms all of the Group's borrowings are at a fixed rate of interest as of December 31, 2011 and 2010 and the Group had no floating-rate loans at either date; the indebtedness schedule (Item 5) is plain fixed-rate bank loans and finance leases. No cross-currency swap is named anywhere, so R-B1's ccirs double-grounding does not arise. Hedge-accounting language appears only as IAS 39 accounting-policy boilerplate (Note 2), with no designated relationship in existence, so no dedesignation event is attested and the flag is false.",
+   "location": "Item 5, Derivative Financial Instruments (p.67); Item 18, Note 28 Financial risk management - Interest rate risk (F-56); Note 2.3 financial instruments policies (F-9 to F-15)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Express anchor-dated non-use: Item 5 states the Group was not party to any derivative financial instruments as of December 31, 2011 and does not hedge interest rate fluctuations; Note 28 states all borrowings are fixed-rate with no floating-rate loans at December 31, 2011 or 2010."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency derivative anywhere in the whole read or the stem sweep. Note 28 states expressly: 'The Group does not hedge its exposure to the currency risk'; Note 5 states 'As of December 31, 2011 and 2010, the Company had no financial instruments to hedge its foreign exchange risk'; Item 3.D states 'We currently do not hedge our foreign currency risk exposure' and Item 5's anchor-dated statement negates party status to any derivative financial instruments. The U.S. dollar exposure (approximately 35% of 2011 cost of sales denominated in U.S. dollars; U.S. dollar borrowings and deposits) is exposure borne, not a position. No currency swap or cross-currency interest rate swap is named anywhere, so no fx.ccirs payload arises under R-B1. Translation differences on the Zemex LLC subsidiary run through other comprehensive income and are not derivative evidence (R-D2). Flag false.",
+   "location": "Item 18, Note 28 - Foreign currency risk (F-56); Note 5 Transactions in foreign currency; Item 3.D Risk Factors (p.8); Item 5, Derivative Financial Instruments (p.67)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Express non-use in three places: Note 28 ('The Group does not hedge its exposure to the currency risk'), Note 5 (no financial instruments to hedge foreign exchange risk at December 31, 2011 and 2010), and Item 3.D ('We currently do not hedge our foreign currency risk exposure').",
+    "fx.no_ccirs": "No currency swap or cross-currency interest rate swap is named anywhere in the filing; the swap stem returns zero hits filing-wide, so R-B1's ccirs double-grounding does not arise."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position anywhere in the whole read or the stem sweep (futures stem: no contract hits - every 'future' hit is ordinary prose; no commodity futures stance as a party under R-B11). Note 28 states expressly: 'The Group does not use forward commodity purchase contracts to hedge the purchase price of coal. Based on a 2-month forecast about the required coal supply, the Group signs fixed-price agreements every two months' - short-cycle fixed-price physical supply agreements for own consumption, and fixed-price physical sales agreements for zinc calcine in force until 2011; Item 3.D states 'we do not engage in hedging transactions in connection with the price of coal' and Item 5's anchor-dated statement negates party status to any derivative financial instruments, including for commodity prices. No NPNS election is stated (R-B9 not engaged); the fixed-price agreements are executory physical contracts, not carried derivative positions. Flag false.",
+   "location": "Item 18, Note 28 - Commodity price risk (F-57); Item 3.D Risk Factors (p.9); Item 4.B Raw Materials; Item 5, Derivative Financial Instruments (p.67)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "Express non-use: Note 28 states the Group does not use forward commodity purchase contracts to hedge the coal purchase price (two-month fixed-price physical supply agreements instead) and Item 3.D states it does not engage in hedging transactions in connection with the price of coal."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, total return swap or credit-contingent payout anywhere in the whole read or the stem sweep ('credit default' and CDS stems: zero hits; R-B15 not engaged). Note 28's credit risk section is counterparty and trade-receivable exposure management prose only (customer credit limits, letters of credit in specific cases, bank counterparty limits) - exposure borne, not a credit position, under the R-B13 attribution boundary. Cross-default and covenant language in the loan descriptions is the filer's own indebtedness terms. Whole-read INACTIVE. Flag false.",
+   "location": "Whole filing; Item 18, Note 28 - Credit risk (F-57 to F-58); Item 5 indebtedness covenant descriptions (pp.66-67)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity derivative position: no equity swaps, forwards, purchased options on third-party shares or held warrants anywhere in the read or sweep (warrant stem: the sole hit is Item 12.B 'Warrants and Rights - Not applicable'; the available-for-sale equity investments of S/.22,074,000, including the unquoted SIA shares, are holdings, not derivatives). The one equity-linked complex is capital-structure side: under the December 2011 Fosfatos shareholders' agreement with MCA (Mitsubishi affiliate, holder of the 30% non-controlling interest), the Company holds a call option and MCA holds a put option over MCA's Fosfatos shares, each exercisable only on a deadlock situation or unexpected event, the put at the lower of book value and fair market value and the call at the higher (floor US$0.01) - strikes that float to the shares' value at exercise, so the pair carries no equity-price exposure at the anchor. Note 29 carries the call options at a carrying amount and fair value of nil at December 31, 2011 and 2010, no put liability is recognized in the financial liabilities table, and Note 1 records management's statement that 'the value to be recorded for those options is not significant'; Item 5 states the Group was not party to any derivative financial instruments as of December 31, 2011. The pair is recorded on the eq.issuer payload as a minority buy-out mechanic over the group's own consolidated equity, not an eq position. Also considered and excluded: the coal-concession purchase options (Note 27 - one exercised in October 2011 for US$4,500,000 into property, plant and equipment; US$1,000,000 remaining expiring April 2014) and the June 2011 staged purchase option over a 51% interest in a Uruguayan concession-holding company (US$350,000 paid) are project-entry options over mining concessions, not equity derivative positions. Flag false.",
+   "location": "Item 12.B (p.100); Item 18, Note 1 Corporate information (F-2); Note 2.3.2(vi) Put and call options over non-controlling interests (F-15); Note 27 Commitments and contingencies - Put and Call options (F-52); Note 29 Fair value of financial instruments (F-59 to F-60); Item 5, Derivative Financial Instruments (p.67)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Fosfatos shareholders' agreement (December 2011) put/call pair over MCA Phosphates' 30% non-controlling interest in Fosfatos del Pacifico S.A.: MCA's put (sell to the Company at the lower of book value and fair market value, floor US$0.01) and the Company's call (require MCA to sell at the higher of book value and fair market value, floor US$0.01), each exercisable only on a deadlock situation or unexpected event and only while MCA holds at least 15% of Fosfatos. Accounting policy at Note 2.3.2(vi) (call a financial asset at fair value through profit or loss; put giving rise to a financial liability at the present value of the redemption amount); Note 29 carries call options at nil carrying amount and nil fair value at December 31, 2011 and 2010 and no put liability is recognized; Note 1 states the value to be recorded for the options is not significant. Capital-structure buy-out mechanic over the group's own consolidated equity - issuer-side specimen, no eq position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Staged packet queue/seen-pass1/packets/1221029_2011/ (PACKET.md + primary.bin, 20-F a12-10575_120f.htm, 4,540,150 B, sha256 b448de216e6b7b74d17b8c5c0422c070b4e5478ae172ac6e0abef72978f8f5f7): Cementos Pacasmayo S.A.A. Form 20-F annual report for the fiscal year ended December 31, 2011 (Commission file number 001-35401); cover/designation matches the FY2011 key, anchor December 31, 2011. Whole body read entire and in order (Part I Items 1-12, Part II Items 13-16G, Part III Items 17-19 with audited consolidated financial statements F-1 to F-64, Notes 1-31); stem sweep (deriv-, hedg-, swap-, credit, default, notional, fair value, warrant, forward, future, option, cap, floor, collar, lock) run as completeness check, every hit eyeballed. Venue guard: the packet is guard-clean per PACKET.md (no BLOCKED verdict issued), so no false/sustained call arises; the staged body independently proves whole on its own form - a complete 20-F with the full audited statements bound in Item 18.",
+ "supersede": true
+}
