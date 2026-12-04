@@ -1,0 +1,44 @@
+{
+ "accession": "0001521536-11-000528",
+ "cik": 1507605,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract anywhere in the whole read: the swap, hedg-, notional and dedesignat- stems return zero hits over the entire body, and Item 7A is 'Not required' with no market-risk disclosure. The firm's only liability at the October 31, 2011 anchor is a non-interest-bearing related-party note payable of $11,050, due on demand (Note 3; balance sheet F-4) \u2014 plain borrowing, not a rate position; the lender's waiver of that note is a post-anchor subsequent event (December 13, 2011, Note 6). No CCIRS named anywhere, so no double-grounding (R-B1 not engaged). No in-year rate use, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Whole read \u2014 Part II, Item 7A; Item 8, Notes 2\u20133 and 6; balance sheet F-4; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract or position anywhere in the whole read: the currency stem returns zero hits over the entire body. The planned United Kingdom waste-removal business never commenced (no operations, no revenues since inception February 23, 2010), and no FX instrument of any form is named; no cross-currency swap, so fx.ccirs found-absent and R-B1 not engaged. Item 7A is 'Not required' with no market-risk disclosure.",
+   "location": "Whole read \u2014 Part I, Item 1 (Business); Part II, Items 7\u20137A; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read: the commodit- stem returns zero hits and the future hits are ordinary prose (future financing, future earnings). The Item 1 waste-removal plan is uncommenced business prose \u2014 no instrument and no stance as a party to one (R-B11 not engaged); no physical-delivery contract is stated, so R-B9 not engaged.",
+   "location": "Whole read \u2014 Part I, Item 1 (Business); Item 8, Notes 1\u20132; sweep stems zero",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; the credit-default stem returns zero hits). The only credit surface is support for the firm's own borrowings: officers and directors provided personal guarantees to the company's lenders as required for the extension of credit (Item 7, Off Balance Sheet Arrangements) \u2014 guarantees received on the firm's own obligations, not a credit position held or written by the firm; the related-party demand loans (Note 3) are plain borrowings.",
+   "location": "Whole read \u2014 Part II, Item 7 (Off Balance Sheet Arrangements); Item 8, Note 3",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, ASR, or held warrant anywhere in the whole read: the warrant stem returns zero hits and the option hits are the ASC 825 'Fair Value Option' and ASU prose. No convertible instrument exists (convertib- stem zero). Share issuances are plain common stock sold for cash only (Note 4), and no equity awards were granted \u2014 the ASC 718 / ASC 505-50 text is accounting policy with no award behind it (R-D3). No own-share forward was entered (R-B10 not engaged). Issuer instruments are recorded under eq.issuer.",
+   "location": "Whole read \u2014 Part II, Item 5; Item 8, Notes 2 and 4; sweep stems zero",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Found-absent: no warrants, conversion features, or other issuer derivative instruments. The issuer complex is plain common stock only \u2014 9,050,000 shares issued and outstanding at the October 31, 2011 anchor, sold for cash in 2010 at $0.001 / $0.003 / $0.005 per share (Note 4). The 50,000,000 shares of blank-check preferred stock were authorized only by the post-anchor charter amendment (board approval November 25, 2011; filed December 7, 2011) and none was issued; the stock dividend declared November 25, 2011 (0.362612612 shares per share) is a post-anchor subsequent event (Note 6), not an instrument at the anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "bulk shard B (azure) capture, run derivative-capture-bulk-b6-20261203T141013Z; primary verified against the packet face (accession 0001521536-11-000528, sha256 4dc6038614a1587e3671062f60dfcf9725fcdf1a114d8fed9aba9aa8d4ea4fe5); cover/designation check first: Form 10-K cover designates American Strategic Minerals Corporation (formerly Verve Ventures, Inc.), 'For the fiscal year ended October 31, 2011' (Commission File No. 333-171214) \u2014 designation matches the key year; anchor October 31, 2011. Guard BLOCKED partial-part verdict judged on the staged body itself and FALSE: Part II stands entire in the primary (Items 5\u20139B, MD&A at Item 7, Item 7A 'Not required', audited financial statements with Notes 1\u20136 at Item 8), with Parts I, III and IV and the signature block \u2014 no delegation to an absent exhibit; read whole from the staged packet plus the post-read over-broad stem sweep, every hit eyeballed (all benign: tax carryforward/derived prose, ASC 820/825 policy text, officers' personal guarantees).",
+ "supersede": true
+}
