@@ -32,8 +32,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import bakeoff_pass2 as bp  # noqa: E402
 import extraction_pipeline as pl  # noqa: E402
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 UA = {"User-Agent": "derivative-user-lane03 research admin@example.com"}
 
@@ -158,7 +160,7 @@ def main():
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
-    battery = bp.load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
     units, _ = bp.load_units(args.knowns, args.db_pre, keep_toks=True)
     bases = bp.make_bases(units)
     firing = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)
