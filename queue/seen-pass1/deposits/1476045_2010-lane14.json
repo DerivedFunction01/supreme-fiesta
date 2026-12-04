@@ -1,0 +1,44 @@
+{
+ "accession": "0000950123-11-023512",
+ "cik": 1476045,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no interest-rate contract of any form held in-year or at the Dec 31, 2010 anchor. Debt is the $37.8M floating-rate revolver (LIBOR floor 1.25% + margin; Note 6 / Item 7A table) and two fixed-rate assumed mortgages ($12.3M at 5.9%). The only swap/cap language is Item 1A's future-permission form ('We may obtain in the future one or more forms of interest rate protection - in the form of swap agreements, interest rate cap contracts or similar agreements') - permission, not use (R-B8); the REIT hedging-limits risk factor states intent to limit hedging, and the credit agreement's guarantee of 'obligations under hedging arrangements' is loan-document boilerplate. No in-year use, so INACTIVE not EXITED_YE (R-B5). No CCIRS (R-B1 not engaged). The LIBOR floor is a term of the loan itself, not a derivative contract.",
+   "location": "Item 7A market-risk table; Item 1A risk factor 'Failure to hedge effectively against interest rate changes'; Note 6 Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no foreign-currency contract of any form; all 13 hotels are domestic U.S. properties and operations are USD-only. No currency swap or CCIRS named anywhere (R-B1 not engaged); 'currenc-' sweep hits are 'occurrence' substrings only.",
+   "location": "Whole filing (Items 1-15, Notes 1-15) - no currency surface",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no commodity contract, futures position, or NPNS election anywhere; the filer is a hotel REIT with no commodity exposure surface. No party futures stance (R-B11) and no NPNS statement (R-B9 not engaged).",
+   "location": "Whole filing (Items 1-15, Notes 1-15) - no commodity surface",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no credit derivative and no credit-contingent payout anywhere (R-B15 not engaged); 'credit default' stems zero hits. The only credit surface is lender/counterparty prose in the credit-facility disclosure and default provisions of the loan documents - exposure borne, not a position.",
+   "location": "Whole filing (Items 1-15, Notes 1-15); Note 6 Debt default provisions",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read + stem sweep: no equity swap, forward, purchased option, own-share forward, or held warrant anywhere; no derivative liability on the anchor balance sheet. Item 5's equity compensation table shows no securities issuable upon exercise of outstanding options, warrants or rights at Dec 31, 2010. Equity Incentive Plan grants in-year were restricted shares and LTIP units (compensation apparatus, Note 11), and no warrants or conversion features were issued - nothing grounds eq under R-B2/R-B10/R-D6.",
+   "location": "Item 5 Equity Compensation Plan Information; Note 11 Equity Incentive Plan; Note 9 Shareholders' Equity",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent - no warrants, options or conversion features outstanding at Dec 31, 2010; the Equity Incentive Plan (565,359 shares authorized, 223,834 remaining available) had granted only restricted shares and LTIP units, which are compensation, not issuer financing instruments"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1476045_2010/ (PACKET.md + primary.bin: Form 10-K w81842e10vk.htm, 862,279 B, sha256 a62a7c2f5b6a730460fa09ff739fc14f529735ff40420dffe973e2ba920f8470, guard-clean); read whole entire and in order + over-broad stem sweep",
+ "supersede": true
+}
