@@ -1,0 +1,53 @@
+{
+ "accession": "0001193125-11-107730",
+ "cik": 1481513,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use at the anchor: Item 11 states 'We have not used any derivative financial instruments to manage our interest rate risk exposure due to lack of such financial instruments in China' and 'We are currently not engaged in any interest rate hedging activities.' Stem sweep confirms: swap- stem zero hits filing-wide, no cap/floor/collar contract anywhere. The exposure surface is plain floating-rate bank debt only (short- and long-term RMB borrowings at PBOC-referenced variable rates, Note 17; weighted average 5.28% on RMB1,208.0M at December 31, 2010, Item 11) - exposure borne, not a rate contract. No CCIRS named anywhere, so R-B1 is not engaged; no mortgage pipeline (solar manufacturer), so the IRLC form is not engaged; no in-year rate-contract use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 11 - Quantitative and Qualitative Disclosures About Market Risk (Interest Rate Risk); Note 17 - Borrowings; stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Item 11 Interest Rate Risk: the filer states it has not used any derivative financial instruments to manage its interest rate risk exposure and is currently not engaged in any interest rate hedging activities, against a disclosed population of plain variable-rate bank borrowings (Note 17). Express anchor-spanning non-use; no rate contract of any form appears anywhere in the filing."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign-exchange forward contracts held at the December 31, 2010 anchor: Item 11 states the filer entered into foreign-exchange forward contracts with local banks, not designated as hedges and marked to market through earnings, with total notional at December 31, 2010 of US$460 million, EUR155 million and CHF2.3 million, maturing between one and 12 months. The balance sheet carries the positions at the anchor - Forward contract receivables RMB96,871,563 and Forward contract payables RMB13,063,592 (Note 27) - and the FY2010 change in fair value of forward contracts was a gain of RMB98.0 million (US$14.9 million), of which RMB14.3 million was realized (Item 5), so contracts stood open at year end. No cross-currency interest rate swap is named anywhere (swap- stem zero hits filing-wide), so no fx.ccirs payload arises under R-B1. Contracts undesignated, so no dedesignation event (R-B6 not engaged).",
+   "location": "Item 11 - Foreign Exchange Risk; Note 27 - Fair Value Measurements; Consolidated Balance Sheets at December 31, 2010 (Forward contract receivables / payables); Item 5 - Operating and Financial Review",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.fwd": "Foreign-exchange forward contracts with local banks, entered in 2010 to reduce volatility from foreign currency fluctuations on USD/EUR-denominated export sales and procurement; not designated as hedges, fair value through earnings (Level 2, discounted cash-flow). Anchor position at December 31, 2010: total notional US$460 million, EUR155 million and CHF2.3 million, maturities 1-12 months; forward contract receivables RMB96,871,563 and payables RMB13,063,592 on the balance sheet; FY2010 fair-value gain RMB98.0 million (US$14.9 million), RMB14.3 million of it realized."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 11 Commodity Price Risk states 'We historically have not entered into any commodity derivative instruments to hedge the potential commodity price changes.' Stem sweep confirms: futures- stem zero hits, no commodity contract of any form, no futures stance as a party (R-B11 not engaged). The commodity surface is physical procurement only - spot purchases plus long-term fixed-price polysilicon supply agreements (Hoku, US$106 million, deliveries 2010-2020, Note 26(c) / Item 11) - and Note 26(c) states the filer reviewed those supplier agreements and determined none contains an embedded derivative as of December 31, 2010, so no bifurcated embedded feature arises (R-B7); the firm purchase commitments are carried as physical supply contracts with a loss-provision analysis (Note 2(h)), not derivative positions.",
+   "location": "Item 11 - Commodity Price Risk; Note 26(c) - Polysilicon supplier agreements; Note 2(h) - Inventories (firm purchase commitments); stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "Item 11 Commodity Price Risk: the filer states it has historically not entered into any commodity derivative instruments to hedge potential commodity price changes, against a disclosed physical-procurement surface of spot purchases and long-term fixed-price polysilicon supply agreements; Note 26(c) confirms none of the supplier agreements contains an embedded derivative at December 31, 2010."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, credit-linked note, total return swap or credit-contingent payout contract anywhere in the filing ('credit default' stem zero hits; the credit- mass is credit-risk exposure prose, credit sales terms, tax credits and the ASU 2010-11 standards text). The one credit-support instrument is a financial guarantee given: Jiangxi Jinko guarantees Heji Investment's repayment obligations to Jiangxi International Trust Co., Ltd. under Heji's separate RMB50 million three-year trust loan (guarantee agreement May 31, 2009, given as consideration for the filer's own RMB100 million entrusted-loan borrowing from Heji), carried as a guarantee liability of RMB1.5 million at December 31, 2010 (Notes 17, 26(e); Note 2(q) guarantee policy). A FIN 45 financial guarantee indemnifying the holder's loss on a specified debtor's default is credit support given on another party's loan, not a credit derivative or credit-contingent payout position of the R-B15 form, and prices no cr position; no protection is bought or sold by contract form. Remaining credit surface is exposure borne (customer/supplier credit risk, Note 25) under R-B13.",
+   "location": "Note 26(e) - Guarantees; Note 17 - Borrowings (Heji entrusted loan); Note 2(q) - Financial guarantees; Note 25 - Certain Risks and Concentration; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, and no held warrant on another firm's stock (R-D6); Item 12.B Warrants and Rights is 'Not applicable' and every warrant- stem hit is product-warranty prose or Hoku's own warrants issued to Tianwei, a third party's instruments. Item 5E states the filer has not entered into any derivative contracts indexed to its own shares and classified in equity. The own-share surface is issuer-side only and carried on the eq.issuer payload: the Series A/B redeemable convertible preferred shares with their bifurcated performance-adjustment embedded derivatives, all extinguished on conversion at the May 2010 IPO, and employee share options under the 2009 Long Term Incentive Plan (4,070,898 outstanding at December 31, 2010, Note 23), which are compensation apparatus, not an eq position. No freestanding liability-classified own-share instrument stands at the anchor, so no eq position grounds under R-B2.",
+   "location": "Item 12.B - Warrants and Rights; Item 5E - Off-Balance Sheet Arrangements; Note 21 - Redeemable Convertible Preferred Shares; Note 23 - Share Based Compensation; Note 27 - Fair Value Measurements",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Series A (5,375,150 shares) and Series B (7,441,450 shares) redeemable convertible preferred shares issued 2008 (Note 21). The Series B carried bifurcated embedded share-transfer features - the 2009 and 2010 Performance Adjustment features - which the filer determined meet the definition of a derivative and accounted for as derivative liabilities (Notes 21, 27): balance RMB30,017,369 at December 31, 2008, RMB54,938 at December 31, 2009, nil at December 31, 2010. Under the R-B7 carve-out these embedded features in the filer's own issued instruments stay issuer-side and are not classed by underlying. All Series A and B preferred shares converted automatically into ordinary shares on completion of the IPO on May 19, 2010, extinguishing the embedded derivative liabilities in-year. Separately, employee/director share options under the 2009 Long Term Incentive Plan (4,070,898 outstanding at December 31, 2010 at US$2.08, Note 23) are compensation apparatus. Sub-state: converted/extinguished before year end; nothing outstanding at the December 31, 2010 anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion draw bulk supply (bulk shard B (azure), exception re-drive; lane 02 capture derivative-capture-bulk-bpin3-20261203T144819Z), primary verified against the packet face (accession 0001193125-11-107730, sha256 cc7e55ba); packet carries a venue guard BLOCKED verdict ('partial-part shell: Part III/IV structure present, Part II absent') - FALSE on the body: the verdict is framed in 10-K part terms against a Form 20-F body, and the staged primary proves whole on its own form - complete 20-F Parts I/II/III (Items 1-19), signatures, and Item 18 audited consolidated financial statements F-1 to F-46 with Notes 1-30 inside the primary, no delegation to an absent exhibit; cover/designation check first: Form 20-F cover of JinkoSolar Holding Co., Ltd. designates the fiscal year ended December 31, 2010 - designation matches the key year, anchor December 31, 2010; read from the staged packet",
+ "supersede": true
+}
