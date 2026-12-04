@@ -1,0 +1,69 @@
+[
+ {
+  "accession": "0000950144-97-003175",
+  "cik": "880266",
+  "fiscal_year": "1996",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 880266_1996 (expansion draw bulk supply, bulk shard A local-main), claimed for lane 07 before the read; packet face guard-clean and sustained on the body: complete Form 10-K submission, 12 documents, statements/notes carrier present (EX-13 portions of the 1996 Annual Report to Stockholders ride inside the submission as sequence 9 and were read in place, including after the signature block) - not a shell. Accession first segment 950144 is the filing agent's CIK; header COMPANY DATA names AGCO CORP /DE with CENTRAL INDEX KEY 0000880266, matching the key; deposited under the key CIK. Cover and header: fiscal year ended December 31, 1996, conformed period 19961231, FYE 1231 - designation year matches the packet key, no +/-1 discrepancy.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate derivative is held by the registrant or any consolidated subsidiary at the anchor on a whole read. The only swap disclosure in the filing sits inside Note 4 (Agricredit): 'In 1995, Agricredit entered into interest rate swap agreements in order to reduce its exposure to portions of its revolving credit agreement which carried floating rates of interest... At December 31, 1995, the total notional principal amount of the interest rate swap agreements was $25,652,000, having fixed rates ranging from 8.03% to 8.22% and terminating in 1998.' Those are Agricredit's own positions, stated only as of December 31, 1995. Effective November 1, 1996 the Company sold a 51% interest in Agricredit to Rabobank; at December 31, 1996 Agricredit is a 49% unconsolidated equity-method joint venture, and the FY1996 consolidated statements reflect Agricredit on the equity method for the entire period presented (Note 1 Basis of Presentation; Note 5). Positions of an unconsolidated JV / equity-method investee scope out. NAMED CALL: the swaps were entered in 1995 while Agricredit was consolidated and, terminating in 1998, were presumably outstanding during the consolidated part of 1996 - counter-reading ir ACTIVE_YE or EXITED_YE by in-year use while consolidated. Not taken: the registrant never held the swaps in its own name; they were at all times the finance subsidiary's positions, the FY1996 statements carry Agricredit on the equity method for the entire period presented, and the 1996 event was a sale of a majority interest in the subsidiary, not a termination or dedesignation of any registrant swap. The registrant's own debt (March 1996 Credit Facility at LIBOR plus applicable margin; 8 1/2% Senior Subordinated Notes due 2006) carries no swap, cap, collar or floor; the January 14, 1997 Credit Agreement (EX-10.17) merely defines 'Hedge Agreements' and permits investments in them and guaranties of subsidiaries' hedging arrangements - covenant permission language in a post-year-end facility, no position.",
+    "location": "EX-13 Note 4 (Agricredit - Financial Instruments); Note 1 (Basis of Presentation); Note 5 (Investments in Unconsolidated Affiliates); Note 7 (Long-Term Debt); EX-10.17 definitions and covenant (f)(vii)/(xiii)",
+    "features": {
+     "registrant_positions": "none at December 31, 1996",
+     "scoped_out_positions": "Agricredit interest rate swaps, notional $25,652,000 at December 31, 1995, fixed rates 8.03%-8.22%, terminating 1998 - held by Agricredit, a 49% equity-method JV from November 1, 1996",
+     "own_debt_terms": "revolving credit facility at LIBOR plus applicable margin; 8.5% senior subordinated notes due 2006; no rate contract attached"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "The registrant itself holds an anchor-dated FX forward book. Note 1 (Financial Instruments): 'The Company enters into foreign exchange forward contracts to hedge the foreign currency exposure of certain receivables, payables and expected purchases and sales. These contracts are for periods consistent with the exposure being hedged and generally have maturities of one year or less. Gains and losses on foreign exchange forward contracts are deferred and recognized in income in the same period as the hedged transaction... At December 31, 1996 and 1995, the Company had foreign exchange forward contracts with notional amounts of $218,127,000 and $179,072,000, respectively. The deferred gains or losses from these contracts were not material at December 31, 1996 and 1995.' MD&A 'Foreign Currency Risk Management' confirms the standing practice against identifiable foreign currency commitments arising from receivables, payables and expected purchases and sales, with a policy prohibiting speculative trading. Anchor position plus stated deferral mechanic - ACTIVE_YE on the position itself, not merely the stated-practice form. Outright forwards only: no currency swaps anywhere in the filing, so no cross-currency question and no ccirs flags.",
+    "location": "EX-13 Note 1 (Financial Instruments), Annual Report p. 38; MD&A 'Foreign Currency Risk Management', Annual Report p. 27",
+    "features": {
+     "instrument": "foreign exchange forward contracts",
+     "notional_at_anchor": "$218,127,000 at December 31, 1996 ($179,072,000 at December 31, 1995)",
+     "mechanic": "gains and losses deferred and recognized in income in the same period as the hedged transaction",
+     "purpose": "hedge foreign currency exposure of receivables, payables and expected purchases and sales; maturities generally one year or less",
+     "ccirs": "none - no currency swaps; forwards only"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read and stem sweep: no commodity futures, forwards, swaps or options, and no NPNS / normal-purchase election is stated - there is no commodity forward book to elect on. The Company manufactures and distributes agricultural equipment; its purchases of tractors (S+L+H, Landini), engines and components are physical procurement for manufacture and resale. 'Forward' hits resolve to forward-looking-statements prose and to the foreign exchange forward contracts classed under fx. Commodity-price references are industry-exposure prose (Item 1 Market Conditions; MD&A Outlook) only.",
+    "location": "whole filing; Item 1 (Third-Party Suppliers; Market Conditions and Outlook); MD&A Outlook",
+    "features": {
+     "commodity_book": "none",
+     "npns_election": "not stated; no forward book exists",
+     "procurement": "physical purchases of components and finished products for manufacture and resale"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative and no credit-contingent payout written by the registrant. Eyeballed items: (1) Note 7 - bank letters of credit totaling $35,080,000 outstanding at December 31, 1996 'which guarantee the Company's obligations for the purchase or sale of certain inventories and for potential claims exposure for insurance coverage' - LCs supporting the Company's own obligations, stand-ready support running in the Company's favour, not protection written by it; (2) Item 1 - certain international sales 'are backed by letters of credit or credit insurance', credit support received; (3) EX-10.17 (January 14, 1997 facility) covenant basket permitting 'Guaranties by AGCO of (A) the hedging and foreign-exchange arrangements that any Subsidiary may enter into with any financial institution' - a permission in a post-year-end credit agreement, not an entered guarantee, and own-group stand-ready in character in any event; (4) EX-10.5 - the guarantees described are De Lage Landen's, supporting the German finance JV's funding, not AGCO's, and that JV is an unconsolidated affiliate; (5) Agricredit's allowance for credit losses relates to its own originated loan portfolio (lending assets of the now-unconsolidated finance company), not written credit protection. No fee-earned, loss-reserved guarantee programme running to third-party holders exists, so the financial-guarantee form is not met.",
+    "location": "EX-13 Note 7 (Long-Term Debt - letters of credit); Item 1 (Wholesale Financing); EX-10.17 covenant (f)(xiii); EX-10.5 clause 8",
+    "features": {
+     "credit_derivatives": "none",
+     "letters_of_credit": "$35,080,000 outstanding at December 31, 1996, supporting the Company's own obligations",
+     "guarantee_programme": "none written to third-party holders"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Issuer-side only. The 1991 Stock Option Plan (787,250 options outstanding at December 31, 1996), the Long-Term Incentive Plan restricted stock awards and the Nonemployee Director Stock Incentive Plan are the Company's own equity compensation (eq.issuer). The $16.25 Cumulative Convertible Exchangeable Preferred Stock was exchanged in June 1995 into $66,848,000 of 6.5% Convertible Subordinated Debentures due 2008, all of which were converted into common stock in 1996 ahead of the June 1, 1996 redemption call - the Company's own issued convertibles with conversion into its own shares (eq.issuer); the conversion is an issuer-side settlement, not the closing of a held position, so not EXITED_YE. The April 1994 Stockholders' Rights Plan (preferred stock purchase rights) is an issuer rights plan (eq.issuer). Held side looked-and-absent: no warrants or options held over any other firm's stock. NAMED CALL - Agricredit Acceptance LLC Agreement (EX-10.18): the members' cross-options (right of first refusal / tag-along 'Options' in Section 7.02, the Buy Out Option in Section 8.01 on a Withdrawal Event, and the Purchase Options in Sections 9.02/9.04 on dissolution or a Failure Event) are contingent buy-sell / exit mechanics of the JV governance agreement, priced at Fair Market Value, and none was exercisable at December 31, 1996: transfers may not even be proposed on or prior to December 31, 1997 (Section 7.01(a)); no Withdrawal Event (member or parent insolvency / dissolution proceeding) had occurred; and a Failure Event requires a fiscal-year-end performance trigger plus 12 months of good-faith restructuring negotiation before any Purchase Option arises, impossible by the anchor for an agreement dated November 1, 1996. The Purchase Options run over business assets (the AEF Business / New Lines of Business), not equity securities. Counter-reading: a held call over the counterparty's 51% interest in an unconsolidated JV would be the registrant's own held option over an equity-method investee. Not taken: the rights are non-severable, FMV-struck, event-contingent governance provisions of an executory JV agreement - no freestanding option position is held at the anchor.",
+    "location": "EX-13 Notes 8, 11, 12, 13; EX-10.18 Sections 7.01-7.02, 8.01, 9.02, 9.04-9.05",
+    "features": {
+     "eq.issuer": "1991 Stock Option Plan (787,250 options outstanding at anchor); LTIP restricted stock awards; Nonemployee Director Stock Incentive Plan; 1994 Stockholders' Rights Plan; own convertible preferred stock (1993) exchanged into own 6.5% convertible subordinated debentures (1995), converted into common stock in 1996",
+     "held_positions": "none",
+     "jv_cross_options": "contingent buy-sell mechanics in EX-10.18; none exercisable at December 31, 1996"
+    }
+   }
+  }
+ }
+]
