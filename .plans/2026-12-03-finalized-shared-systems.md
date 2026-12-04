@@ -196,6 +196,37 @@ Decided here, not left to the steps:
   in-place binaries in the Step 1 census as the rewrite's input,
   if it is ever ruled.
 
+### S8 — migration of the old scratch code, by family, in parallel
+Measured 2026-12-03 over the scratch tree (top level: 70 Python
+files, 166 shell files; 2,157 Python files recursively). The code
+is not thousands of independent scripts; it is a few families
+sharing one setup and one intent each, and it migrates by family —
+one lane per family, all lanes in parallel, each independent of the
+others:
+- Claim family — 260 claim scripts recursively, 165 of the 166
+  top-level shell files. One intent (claim a packet of keys, run,
+  deposit), one template. The scripts themselves are generated run
+  artifacts and do not migrate; the claim mechanism migrates once,
+  onto the register/queue seam (S2).
+- Deposit family — 68 deposit scripts recursively, 43 at top level;
+  61 of the 70 top-level Python files share the deposit/write-result
+  setup. One intent: write a result set into its store. Migrates
+  once onto the store seam; per-specimen deposit scripts stay as
+  scratch artifacts of their runs.
+- Body-read family — 43 of 70 top-level files share the filing-body
+  read setup (body store access, decode, span cutting). Migrates
+  onto the body-store seam and span construction (S6).
+- Shared bootstrap — 47 of 70 files carry the same sys.path/setup
+  bootstrap, and 56 of 70 share three or more setup markers: the
+  setup itself is a shared system (one home in the package layout),
+  and each family's migration deletes its private copies.
+- The remainder — probes (6), build scripts (5), query/read/extract
+  one-offs — migrate individually only where the census shows a
+  living consumer; the rest stay on scratch as run artifacts.
+Fan-out form: the family lanes are independent (different seams,
+different files), spawn together, and each lands as its own
+promotion; no family waits on another.
+
 ## Steps
 
 Step 1 — Census. Every module in the tree classified: shared system
@@ -255,14 +286,18 @@ measures per form; gate green including the memory test and
 scanner. done when: the adopted form and contract are landed and
 proven on specimens, and every existing store is named. est: 1.5h.
 
-Step 7 — Remaining shared systems (S6): only the systems the census
-prices as cheap extractions are in this plan's scope (clean-baseline
-extractions, no data migration); the rest are named in the census
-account as follow-on plans, not silently carried. One promotion per
-in-scope system, private copies deleted in the same promotion.
-verify: per-system, check.py green and a caller census showing one
-home. done when: every census system is either landed or named as a
-follow-on with its price. est: 1h.
+Step 7 — Remaining shared systems (S6) and scratch-code migration
+(S8): the family lanes run in parallel — claim mechanism onto the
+register/queue seam (est: 30m), deposit pattern onto the store seam
+(est: 1h), body-read onto the body-store seam and span construction
+(est: 1h), bootstrap consolidation (est: 30m), and the S6 systems
+the census prices as cheap extractions; anything not cheap is named
+in the census account as a follow-on with its price, not silently
+carried. One promotion per family/system, private copies deleted in
+the same promotion. verify: per-lane, check.py green and a caller
+census showing one home. done when: every family and every census
+system is either landed or named as a follow-on. est: 1h
+wall-clock (the lanes run in parallel; ~3h of work across them).
 
 Step 8 — Gate completion: the finalized gate gains the CSV-loader
 scanner (Step 5), the whole-store-read scanner (Step 6), the
@@ -272,12 +307,15 @@ finalized clean, scanners proven on constructed specimens. done
 when: all four scanners are registered and the finalized tree
 still passes its own gate. est: 30m.
 
-Total est: ~8.5h wall-clock — under the 12-hour bound with room,
-because the expensive readings of this plan were migrations, and
-the migrations are out: clean baselines for llm/ and spec/, a seam
-(not a database move) for the register, the oracle only for
-Parquet, a decision (not a migration) for fixture stores, and no
-JSONL migration at all. Steps 2/3/5/6 parallelizable after Step 1.
+Total est: ~9.5h wall-clock — under the 12-hour bound with room.
+The expensive readings of this plan were data migrations, and those
+stay out: clean baselines for llm/ and spec/, a seam (not a
+database move) for the register, the oracle only for Parquet, a
+decision (not a migration) for fixture stores, and no JSONL result
+migration at all. Code migration is the opposite case — the scratch
+code is a few shared families (S8), so it migrates, by family, in
+one parallel fan-out. Steps 2/3/5/6 parallelizable after Step 1;
+Step 7's family lanes all run concurrently.
 Estimates per the spec supervision-rules Estimates passage
 (cited, not restated). Promotion into finalized follows the standing
 form on that branch: generic, scanner-clean, gated, no scratch
