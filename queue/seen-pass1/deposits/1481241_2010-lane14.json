@@ -1,0 +1,51 @@
+{
+ "accession": "0000919574-11-003970",
+ "cik": 1481241,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express anchor-dated non-use: Item 5 states 'As at December 31, 2010 and the date of this annual report, we have not used any derivative instruments for hedging purposes or other purposes.' The only debt is the DnB NOR Bank ASA secured term loan (Note 5): $19,670,000 outstanding at the December 31, 2010 anchor, bearing interest at LIBOR plus a margin of 2.40% per annum \u2014 plain floating-rate debt with no swap, cap, floor or collar (swap / notional / collar / floor stems zero hits filing-wide). Item 11 (Interest Rates) carries only future permission language \u2014 exposure may be managed 'when deemed appropriate, through the use of derivative financial instruments' \u2014 which is programme/permission form with no in-year position (R-B5/R-B8), so INACTIVE not EXITED_YE. No CCIRS, so R-B1 is not engaged; no mortgage pipeline, so the IRLC form is not engaged.",
+   "location": "Item 5 \u2014 Operating and Financial Review and Prospects, B. Liquidity and Capital Resources (Credit Facility); Item 11 \u2014 Quantitative and Qualitative Disclosures about Market Risk (Interest Rates); Note 5 \u2014 Long-Term Debt",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Item 5 anchor-dated express statement that the Company has not used any derivative instruments for hedging purposes or other purposes as at December 31, 2010 and as at the report date"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 11 (Currency and Exchange Rates) states the Company 'has not mitigated the risk associated with exchange rate fluctuations through the use of financial derivatives' and 'we are not engaged in derivative instruments to hedge part of those expenses'; future employment of such instruments is permission language only (R-B5/R-B8). All revenues are in U.S. dollars; the June/July 2010 transactions converting U.S. dollars to Euro to pay the Euro-denominated vessel purchase prices were spot conversions producing a foreign currency gain of $1,043,563 (statement of operations; Item 11 quantifies approx. $1.1 million) \u2014 spot exchange transactions, not forward or derivative contracts; Note 2(d) foreign currency translation is accounting mechanics on Euro expenses (R-D2), not a position. No FX forward, option or currency swap anywhere in the body; no CCIRS named, so R-B1 is not engaged.",
+   "location": "Item 11 \u2014 Quantitative and Qualitative Disclosures about Market Risk (Currency and Exchange Rates); Item 5 \u2014 Results of Operations (Foreign Currency Gains); Note 2(d) \u2014 Foreign Currency Translation",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Item 11 express statement that exchange rate risk has not been mitigated through financial derivatives and the Company is not engaged in derivative instruments to hedge those expenses",
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap of any form named anywhere in the filing; R-B1 not engaged"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence on a whole read plus stem sweep: no commodity contract of any form. The filer's only commodity surface is bunker (fuel) price exposure, which under its time charters is generally borne by the charterer ('While we generally do not bear the cost of fuel, or bunkers, for vessels operating on time charters'); voyage-expense bunkers of $49,576 (Note 9) are physical fuel purchases. No fuel swap, future or option, no futures stance as a party (R-B11 not engaged) and no NPNS election (R-B9 not engaged) appears anywhere in the body.",
+   "location": "Item 3D \u2014 Risk Factors (Fuel, or bunker prices); Note 9 \u2014 Voyage and Vessel Operating Expenses; Note 2(h) \u2014 Inventories",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Looked, no evidence on a whole read plus stem sweep (credit default / credit derivative stems zero hits filing-wide): no credit derivative and no credit-contingent payout of any form, so R-B15 is not engaged. The only credit surface is exposure borne: Note 2(s) concentration of credit risk on cash deposits and trade accounts receivable, and charterer counterparty risk prose in Item 5 \u2014 risk borne, not a credit position (R-B13 boundary respected).",
+   "location": "Note 2(s) \u2014 Concentration of Credit Risk; Item 5 \u2014 Operating and Financial Review and Prospects (counterparty risk prose)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No entered equity derivative position: no held warrant, equity swap or forward, purchased option, or own-share forward (warrant stem hits are 'warranted'-type prose only), and no freestanding liability-classified own-share instrument \u2014 the December 31, 2010 balance sheet carries no derivative or warrant liability, so nothing grounds eq under R-B2 v2/v3. The issuer-side complex stands on the eq.issuer payload: the Stockholders Rights Agreement dated August 2, 2010 (Note 8(c)) under which each common share carries one Right to purchase one one-thousandth of a share of Series A Participating Preferred Stock \u2014 an issued poison-pill rights plan, issuer-side under R-B2 per the settled rights-plan form, never an eq position; and the 2010 Equity Incentive Plan (392,198 shares reserved; 213,331 restricted shares granted to executive officers in 2010, no options granted), compensation apparatus only. Preferred stock is authorized (25,000,000 shares) with none issued.",
+   "location": "Note 8 \u2014 Change in Capital Accounts ((b) Incentive plan; (c) Stockholders Rights Agreement); Consolidated Balance Sheet as at December 31, 2010; Item 6E \u2014 2010 Equity Incentive Plan",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Stockholders Rights Agreement dated August 2, 2010: one Right per common share entitling the holder to purchase one one-thousandth of a share of Series A Participating Preferred Stock (Statement of Designations dated August 2, 2010); plus the 2010 Equity Incentive Plan with 392,198 shares reserved and 213,331 restricted shares granted in 2010. Issuer-side instruments only; no liability-classified own-share instrument outstanding at the anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1481241_2010 (20-F primary d1207423_20-f.htm, 1,414,168 B, sha256 9b169dbc124a0a70e0aedacbffd534e429272fdc6c71468d58970f72ffa7d6d7); whole read of the 20-F on its own form (Part I Items 1-12, Part II Items 13-16G, Part III Items 17-19 and Item 18 financial statements F-1-F-16) plus over-broad stem sweep; venue guard partial-part BLOCKED verdict evaluated against the body and FALSE (the 20-F carries its Part II entire)",
+ "supersede": true
+}
