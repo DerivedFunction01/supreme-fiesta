@@ -38,7 +38,8 @@ import sys
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 
-sys.path.insert(0, ".")
+from families.bootstrap import ensure_cwd_on_path  # noqa: E402
+ensure_cwd_on_path()
 from mine_full import (ANCHORS, INSTR_TOKEN2LEMMA, TextExtractor, era_of,
                        html_to_text, TOKEN_RE)  # noqa: E402
 import zstandard  # noqa: E402
