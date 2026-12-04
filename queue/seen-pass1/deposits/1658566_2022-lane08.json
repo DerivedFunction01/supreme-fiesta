@@ -1,0 +1,43 @@
+[
+  {
+    "accession": "0001658566-23-000019",
+    "cik": "1658566",
+    "fiscal_year": 2022,
+    "coverage": "whole",
+    "reader": "lane08",
+    "source": "packet",
+    "supersede": true,
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate derivative anywhere in the filing (stem sweep: 'interest rate swap' 0 hits). Item 7A Interest Rate Risk states expressly: 'We do not currently have or intend to enter into any derivative hedge contracts to protect against fluctuations in interest rates that are applicable to our outstanding indebtedness.' The $385.0M Credit Agreement borrowings float at a SOFR spread unhedged and the $1.8B senior notes are fixed-rate. No in-year IR book, so no EXITED_YE.",
+        "location": "Item 7A, Interest Rate Risk; Note 5\u2014Long-Term Debt"
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No currency instrument of any kind; stem sweep returns zero hits for 'foreign currency', 'cross-currency' and 'cross currency'. All operations and sales are U.S. dollar denominated (Permian Basin E&P); Item 7A names only commodity price and interest rate risk.",
+        "location": "Item 7A; Note 8\u2014Derivative Instruments"
+      },
+      "cp": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Open commodity derivative book in place at the December 31, 2022 anchor: crude oil fixed-price swaps, costless collars, basis differential swaps and roll differential swaps, and natural gas swaps, collars and basis differential swaps, with settlement periods running January 2023 through December 2024 (Note 8 table of contracts 'in place as of December 31, 2022'; Item 7A table identical). Net fair value of oil and gas derivative contracts outstanding at December 31, 2022 was a $114,466 thousand asset (balance sheet: derivative instruments asset $100,797K current plus noncurrent, liability $1,998K). Contracts were entered into and held at the anchor with settlement periods beginning after it \u2014 positions at the anchor under R-A1. The derivatives 'have not been designated as hedges for accounting purposes' (mark-to-market), so no designation exists and no dedesignation event arises; dedesignated=false.",
+        "location": "Note 8\u2014Derivative Instruments; Item 7A, Commodity Price Risk; Consolidated Balance Sheets"
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit default swap or credit-contingent payout contract (stem sweep: 'credit default' 0 hits). The only guarantees are the Company's and subsidiaries' full and unconditional guarantees of the filer's own Convertible Senior Notes, Senior Unsecured Notes and Credit Agreement borrowings \u2014 guarantees of its own borrowings, facility-equivalent, not a guarantee sold as a product. Note 8 confirms none of the Company's (commodity) derivative instruments contain credit-risk-related contingent features.",
+        "location": "Note 5\u2014Long-Term Debt; MD&A Liquidity; Note 8\u2014Derivative Instruments (Contingent Features)"
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "eq.issuer only. The filer's own Private Placement Warrants (8,000,000 warrants over its own Common Stock at $11.50, purchased by Silver Run Sponsor, LLC at the 2016 IPO) expired on October 11, 2021 unexercised \u2014 none outstanding at the anchor and no warrant liability is carried. Remaining equity surface is the filer's own-share compensation (plan options, restricted stock, performance stock units, ESPP) and its own 3.250% Convertible Senior Notes due 2028, whose conversion feature is own-issued embedded and not bifurcated (if-converted EPS treatment). No warrants or options are held over another company's equity.",
+        "location": "Note 10\u2014Equity (Warrants); Note 11\u2014Earnings Per Share; Note 5\u2014Long-Term Debt"
+      }
+    }
+  }
+]
