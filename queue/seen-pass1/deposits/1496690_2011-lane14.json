@@ -1,0 +1,57 @@
+{
+ "accession": "0001204459-11-001670",
+ "cik": "1496690",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form is named anywhere in the filing (swap / 'interest rate' / notional / hedg- stems all zero hits filing-wide). The balance sheet at the March 31, 2011 anchor carries cash of $115,137 as the sole asset and only accrued liabilities of $5,165 plus $72,210 due to related parties \u2014 unsecured, non-interest bearing, due on demand (Note 4) \u2014 as liabilities; there is no bank debt and no derivative line item. Item 7A is Not Applicable. No CCIRS is named (R-B1 not engaged); the filer is a development-stage web retailer of home decor, not a lender, so no IRLC/loans-held-for-sale pipeline arises.",
+   "location": "Consolidated Balance Sheets (F-3); Note 4 Due to Related Parties; Item 7A (Not Applicable); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "no interest-rate contract named anywhere in the filing; the only borrowing is a non-interest-bearing related-party demand balance (Note 4)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract, forward, or cross-currency swap is named anywhere in the whole read or sweep (swap stem zero hits; the only currency hits are the Note 2 policy). Note 2 states expressly: 'For the year ended March 31, 2011 and 2010, there are no gain and loss on foreign currency transaction as all transactions are denominated in US dollars.' Sales to the Hong Kong distributor Crown Trend Trading Ltd. are USD-denominated product sales, not FX instruments; Item 7A is Not Applicable. No CCIRS, so no fx.ccirs payload (R-B1 not engaged).",
+   "location": "Note 2 Foreign Currency Transactions; Item 1 / Item 7 (Hong Kong distributor sales); Item 7A (Not Applicable); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Note 2 states all transactions are denominated in US dollars with no foreign currency transaction gains or losses in FY2011 or FY2010",
+    "fx.ccirs": "found-absent \u2014 no cross-currency interest rate swap or currency swap named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole read and stem sweep: no commodity instrument, exposure, or contract of this class is named anywhere in the filing. The only commodit-/futures hits are the Item 10 legal-proceedings boilerplate listing the CFTC frame among regulators (no filer stance as a party \u2014 R-B11 not engaged) and no NPNS election is stated (R-B9 not engaged). The business is web retail of home decor products purchased from US wholesale vendors on purchase orders.",
+   "location": "Whole-filing read and stem sweep (no cp surface); Item 10 boilerplate; Item 1 Products/Distribution",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract named anywhere in the filing; commodity/futures hits are CFTC-frame legal boilerplate only"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument (R-B15 not engaged): 'credit default' and 'total return' stems return zero hits filing-wide. The only credit surface is the revenue-recognition policy's mention of the Company's assumption of credit risk as principal in gross-vs-net determinations (Note 2) \u2014 exposure borne in ordinary trade, not a credit position (R-B13). The Registration Rights Agreement's liquidated damages (Note 6) are the filer's own registration obligation payable in its own shares, waived by the investors and unaccrued \u2014 not a credit-contingent payout on a reference credit.",
+   "location": "Note 2 Revenue Recognition; Note 6 Stockholders' Equity; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit-contingent instrument named anywhere in the filing; the sole credit surface is trade credit risk borne as principal under the revenue policy"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract and no freestanding liability-classified own-share instrument: warrant and convertib- stems return zero hits filing-wide, and there is no derivative or warrant liability on the anchor balance sheet. Item 5 states expressly: 'We do not have in effect any compensation plans under which our equity securities are authorized for issuance and we do not have any outstanding stock options'; Item 11 confirms no options or SARs were granted from inception to March 31, 2011 and no stock option plan exists; Note 2 states the Company had no stock equivalents at either year-end. Director-compensation prose that options may be granted in the future is permission language (R-B8). The issuer complex is recorded on the eq.issuer payload.",
+   "location": "Item 5 Securities Authorized for Issuance Under Equity Compensation Plans; Item 11 Option Grants; Note 2 Basic Income/Loss Per Common Share; Consolidated Balance Sheets (F-3); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "plain common stock only \u2014 4,200,000 shares outstanding at March 31, 2011 (2,000,000 share-exchange shares, 450,000 issued to the principal stockholder Dec 2008, 1,750,000 Regulation S private-placement shares issued June 2010 at $0.02); no warrants, options, rights or conversion features issued or outstanding; the March 28, 2010 Registration Rights Agreement's liquidated damages (additional shares up to 25% of subscription price, max 437,500 shares) were waived by all investors after the S-1 went effective November 2, 2010 and none was accrued \u2014 an issuer-side registration obligation, not an eq position"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1496690_2011 (10-K primary form10k.htm, Avenue South Ltd., FY ended March 31, 2011); packet guard-clean per PACKET.md and the staged body proves whole on its own form (Parts I-IV entire, Item 8 audited consolidated financial statements with Notes 1-7 inside the primary, no delegation to an absent exhibit)",
+ "supersede": true
+}
