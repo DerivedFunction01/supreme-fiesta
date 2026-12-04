@@ -1,0 +1,47 @@
+{
+ "accession": "0001415408-12-000064",
+ "cik": 1487091,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest-rate contract of any form. The Dec 31, 2011 balance sheet carries cash of $1,875 as the sole asset and an $8,666 unsecured, non-interest-bearing, due-on-demand related-party balance as the sole liability; 'interest rate' stem returns zero hits filing-wide; Item 7A not required and no rate-risk disclosure anywhere. No CCIRS named, so no ir.ccirs double-grounding arises.",
+   "location": "Item 8, Consolidated Balance Sheets (F-3) and Notes 1-6",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign-exchange contract or position. The only currency content is Note 2(d)'s temporal-method translation policy for integrated operations (translation mechanics, not a position; Note 2(g) states no comprehensive income/loss items at either year-end, so no translation AOCI exists) and US-dollar presentation throughout. No currency swap or CCIRS named; fx.ccirs found-absent.",
+   "location": "Item 8, Note 2(d) and Note 2(g)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency or currency swap is named anywhere in the filing; the only currency text is the temporal-method translation policy"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, futures position, or NPNS-elected contract. The registrant is a development-stage shell whose FY2011 statements reflect a dental-marketing business; commodity-stem hits are business prose ('water ... most stable of all global commodities') and a Part III CFTC boilerplate mention with no filer stance as a party to any futures contract (R-B11 frame only).",
+   "location": "Item 1 Business; Item 8 financial statements entire",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative or credit-contingent payout (R-B15 not engaged); 'credit default' stem returns zero hits. The only credit-adjacent content is the related-party demand balance owed BY the company and ordinary going-concern disclosure \u2014 exposure borne, not a credit position (R-B13).",
+   "location": "Item 8, Consolidated Balance Sheets (F-3) and Notes 1-6",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held or entered \u2014 no equity swap, forward, purchased option, or held warrant (R-D6/R-B10 not engaged). At the Dec 31, 2011 anchor the capital structure is 110,500,000 common shares only, preferred authorized but none issued, and Item 5 states no equity compensation plan is in effect. All warrant/option issuances in the filing are post-anchor subsequent events (Note 6: Jan 6, 2012 private placement of 2,398,000 units with $0.50 warrants and 2,000,000 management-contract options; Feb 10, 2012 placement of 310,000 units with warrants) \u2014 issuer instruments arising after the anchor, recorded on the eq.issuer payload, grounding no anchor state.",
+   "location": "Item 5; Item 8, Consolidated Balance Sheets (F-3) and Note 6 Subsequent Events",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent at the anchor: no warrants, options, or convertibles outstanding at Dec 31, 2011 and no equity compensation plan in effect; the filing's only issuer instruments (2,708,000 share purchase warrants at $0.50 and 2,000,000 stock options) were issued in January-February 2012 subsequent events (Note 6), after the anchor"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1487091_2011/ (primary.bin, 10-K questw-10k.htm, 625464 B); whole read entire and in order plus over-broad stem sweep; guard BLOCKED partial-part verdict evaluated on the body and found FALSE \u2014 Part II (Items 5, 6, 7, 7A, 8, 9, 9A, 9B) stands entire in the staged primary alongside Parts I, III, IV and the full audited financial statements",
+ "supersede": true
+}
