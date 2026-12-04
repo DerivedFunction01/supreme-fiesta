@@ -1,0 +1,62 @@
+{
+ "accession": "0001047469-12-001964",
+ "cik": 1509991,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Four interest rate swaps open at the December 31, 2011 anchor (Note 10 table): notionals $77,500K (termination Jun 2014, fixed 0.98%), $75,007K (Jun 2015, 1.34%), $161,250K (Jun 2016, 2.22%) and $161,250K (Jun 2016, 2.31%), each paying fixed against 6-month LIBOR on the commercial debt facilities; aggregate notional $475.0 million (Note 11); net fair value a liability of $8,074K at December 31, 2011 (Notes 10/11; Item 7A 'the fair market value of our interest rate swaps was a net liability of approximately $8.1 million'). Entered in 2010 and outstanding at the anchor with terminations in 2014-2016 and no termination stated - ACTIVE_YE under R-D1. Dedesignated flag false: the filing's only discontinuation is the discontinuance of hedge accounting effective June 1, 2010, a prior-fiscal-year event; FY2011 carries only its AOCI reclassification runoff ($2,934K loss reclassified into interest expense in 2011), which is R-D2 residue, not an FY2011 dedesignation event (R-B6).",
+   "location": "Note 10 - Derivative Financial Instruments (open swap table and fair-value table); Note 11 - Fair Value Measurements; Item 7A Interest Rate Sensitivity; Item 7 MD&A contractual obligations swap table",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "four single-currency pay-fixed interest rate swaps over the commercial debt facilities, aggregate notional $475.0 million, fixed rates 0.98%-2.31% against 6-month LIBOR, termination dates June 2014 through June 2016, net fair value liability $8,074K at December 31, 2011; not designated (hedge accounting discontinued effective June 1, 2010), fair value changes in earnings",
+    "ir.note": "prior-period event recorded for context: hedge accounting on all interest rate derivative instruments was discontinued effective June 1, 2010 (FY2010); the FY2011 statements carry only the transfer of the frozen AOCI balance to earnings ($2,934K reclassified in 2011, $0.2M expected within the next 12 months) - R-D2 runoff, no anchor-year dedesignation event, flag unset",
+    "read.coverage": "whole"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract of any form - no forwards, options, or currency swaps named anywhere; the U.S. dollar is the functional currency for all foreign operations and foreign currency transaction gains and losses are included in other expenses with cash balances in foreign currencies de minimis (Note 2, Foreign Currency Translation). No cross-currency swap is named, so no CCIRS double-grounding arises and fx.ccirs is found-absent, priced on both rows (R-B1 v2/v3 from the silence side). Looked-and-absent over a whole read of a filing that discloses its derivative book in full in Note 10 (commodity and interest rate contracts only).",
+   "location": "Note 2 - Accounting Policies (Foreign Currency Translation); Note 10 (derivative population: commodity and interest rate only); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap named anywhere in the filing; the swap book is single-currency USD LIBOR swaps only (Note 10)",
+    "read.coverage": "whole"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Oil derivative contracts outstanding at the December 31, 2011 anchor (Note 10; Item 7A table): deferred premium puts - 4,625 bbl/day for January-December 2012 at a weighted average floor price of $62.74 (deferred premium $7.04/bbl) and 2,515 bbl/day for January-December 2013 at $61.73 ($7.32/bbl), total fair value liability $17,677K; compound options (calls on puts) - 5,399 bbl/day for July-December 2012 and 3,855 bbl/day for January-June 2013 at $66.48, total fair value liability $7,083K; combined commodity derivative liability $24,760K at December 31, 2011 (Notes 10/11), contracts entered in 2010 over anticipated future oil production with periods running through June 2013. In-year use is attested by the $11,777K unrealized loss in 'Derivatives, net' for 2011. The contracts were never designated as hedges ('We do not apply hedge accounting to our oil derivative contracts'), so no dedesignation event arises. ACTIVE_YE under R-D1 (anchor-dated open-contract table and fair values).",
+   "location": "Note 10 - Derivative Financial Instruments (Oil Derivative Contracts; fair-value tables); Item 7A Commodity Derivative Instruments and reconciliation of open contracts; Note 11 (Commodity Derivatives)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.options": "crude oil deferred premium puts (7,140 bbl/day across 2012-2013, weighted average floor prices $62.74/$61.73 per bbl) and compound options (calls on puts, 9,254 bbl/day across Jul 2012-Jun 2013, $66.48 floor), Dated Brent referenced, entered 2010 over anticipated Jubilee production; combined fair value liability $24,760K at December 31, 2011; not hedge-accounted, changes in fair value in earnings ('Derivatives, net')",
+    "read.coverage": "whole"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, or credit-contingent payout instrument anywhere in the filing; R-B15 is not engaged. The only CDS surface is Note 11's valuation mechanics - counterparties' credit default swap rates are used as an input to estimate nonperformance risk in the fair value of the commodity and interest rate contracts - a valuation input, not a position. Counterparty credit risk on the derivative book (Item 1A; Note 10 credit policies) and the joint-interest receivable default history (EO Group, fully repaid in 2011) are credit exposure borne, priced under R-B13. The $23.0M cash-collateralized standby letter of credit supporting the company's share of a block partner's rig-contract letter of credit (Note 2; expired September 14, 2011) and the cash-collateralized performance guarantees under the petroleum agreements are credit support arrangements, not credit derivatives or credit-contingent payout positions.",
+   "location": "Note 11 - Fair Value Measurements (nonperformance-risk/CDS input passage); Note 10 (counterparty credit risk policies); Note 2 (standby letter of credit; performance guarantees); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere in the filing; CDS rates appear only as a fair-value nonperformance-risk input (Note 11); counterparty and joint-interest credit surfaces are exposure borne (R-B13)",
+    "read.coverage": "whole"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held or entered by the filer - no equity swap, total return swap, own-share forward, purchased option, or held warrant; the warrant stem returns only Item 1A shelf prose ('We may issue additional common shares, preferred shares, warrants, rights, units and debt securities'), which is permission language under R-B8, and no warrant was issued or outstanding. No freestanding liability-classified own-share instrument stands at the anchor, so nothing grounds eq under R-B2 v2/v3. The issuer complex is carried on eq.issuer: the Series A/B/C Convertible Preferred Units of Kosmos Energy Holdings (30,000,000 / 20,000,000 / 884,956 units at December 31, 2010) were exchanged into 277.7 million common shares in the May 2011 corporate reorganization contemporaneous with the IPO and all holder rights terminated (Note 13); profit units were exchanged for common and restricted shares or cancelled in the same reorganization, and the LTIP carries restricted stock awards only (Note 14) - equity-classified issuer instruments throughout, the conversion features unbifurcated and issuer-side under the R-B2/R-B7 carve-out.",
+   "location": "Note 13 - Convertible Preferred Units; Note 14 - Equity-based Compensation; Note 1 - Organization (corporate reorganization); Item 5; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Series A, B and C Convertible Preferred Units of Kosmos Energy Holdings exchanged into 277.7 million Kosmos Energy Ltd. common shares at the May 2011 IPO corporate reorganization (sub-state: converted/exchanged before year end; mezzanine-classified at December 31, 2010, no derivative liability carried); profit units exchanged for common shares and 10.0 million restricted stock awards or cancelled in the reorganization; LTIP restricted stock awards outstanding 20,718K shares at December 31, 2011; no warrants issued or outstanding - found-absent beyond shelf-registration prose",
+    "read.coverage": "whole"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1509991_2011 (PACKET.md + primary.bin = Form 10-K a2207545z10-k.htm, 1,919,093 B, sha256 9dddfaf0 verified against PACKET.md); Kosmos Energy Ltd., fiscal year ended December 31, 2011 (anchor December 31, 2011); whole read entire and in order plus over-broad stem sweep; venue guard: packet guard-clean per PACKET.md (no BLOCKED verdict issued) - disposition none arises, the staged body independently proves whole (Parts I, II and IV entire with Item 8 audited statements and Notes 1-19 bound inside the primary; Part III Items 10-14 incorporated by reference to the proxy statement, the known-empty exclusion)",
+ "supersede": true
+}
