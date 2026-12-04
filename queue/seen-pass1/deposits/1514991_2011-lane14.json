@@ -1,0 +1,56 @@
+{
+ "accession": "0001193125-12-117631",
+ "cik": 1514991,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Held at the December 31, 2011 anchor: interest rate swap contracts entered into in 2011 on the New AMC Networks Debt, designated as cash flow hedges for accounting and tax purposes, maturities September 2015 to July 2017; outstanding at December 31, 2011 with notional amounts aggregating $935,000K (including $200,000K effective beginning July 2012) and aggregate fair value a liability of $19,091K (Level II, in other liabilities); AOCI cumulative unrealized losses $12,027K net of tax; FY2011 interest expense includes $4,628K relating to the swaps; hedges highly effective at the anchor (Note 10, Note 18, Item 7A). Prior book: November 2008 swaps ($450,000K notional, not designated) matured November 2009 with realized losses $3,237K in 2009 - prior-period only, no FY2011 use. Note 2 policy: the Company's embedded derivative financial instruments are clearly and closely related to their host contracts and are not accounted for on a stand-alone basis - non-bifurcated, hence non-usage under R-B7. Dedesignated flag false: no dedesignation, discontinuation or termination event is attested anywhere in the filing; the swaps stand designated and highly effective at the anchor (R-B6 not engaged).",
+   "location": "Note 10 Derivative Financial Instruments; Note 2 Derivative Financial Instruments policy; Note 18 Comprehensive Income; Item 7A Quantitative and Qualitative Disclosures About Market Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "primarily amortizing floating-to-fixed interest rate swaps on the New AMC Networks Debt, entered 2011, designated cash flow hedges (accounting and tax), maturities Sep 2015-Jul 2017; outstanding at Dec 31, 2011: notional $935,000K incl. $200,000K forward-starting Jul 2012; FV liability $19,091K; AOCI unrealized loss $12,027K net of tax; FY2011 interest expense $4,628K on the swaps; no dedesignation event attested"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no foreign-currency contract of any form - no FX forward, option, currency swap or cross-currency swap is named anywhere; the stems 'cross-currency' and 'currency swap' return zero hits filing-wide. The only foreign-currency surface is CAD-denominated trade receivables from affiliation agreements with foreign distributors, with foreign currency transaction (losses) gains of $(130)K / $(116)K / $291K for 2011 / 2010 / 2009 in miscellaneous, net (Note 2) - transaction exposure on receivables, not a derivative position. No CCIRS is named, so R-B1 double-grounding is not engaged and fx.ccirs is found-absent, priced from the silence side on the whole read.",
+   "location": "Note 2 Foreign Currency Transactions; stem sweep over the whole body (currency stems zero hits); Note 10 (derivative population is interest rate swaps only)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap or currency swap named anywhere in the filing (zero sweep hits); no double-grounding arises under R-B1"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no commodity surface of any kind - no commodity swap, future, forward, option, cap, floor or collar is named anywhere; the only 'floor' hits are the LIBOR floor of 1.00% in the credit facility terms (Note 8), a loan pricing term, not a derivative position. No NPNS election is stated (R-B9 not engaged).",
+   "location": "Whole body read; stem sweep over the whole body; Note 8 Long-term Debt (LIBOR floor loan term)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity instrument named anywhere in the filing; sole floor hits are the credit facility's LIBOR floor, a debt pricing term; no NPNS election stated"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no credit derivative and no credit-contingent payout of any form - no credit default swap, credit-linked instrument or default/spread-triggered payout is named anywhere (zero sweep hits on the credit-derivative stems). The only credit surfaces are (i) Note 15 guarantees of $49,639K, 'primarily a guarantee of payments to a production service company for certain production related costs' - a guarantee of the group's own production-cost payment obligations, carrying no payout contingent on a reference credit's default, credit-driven price drop or spread widening, so it does not class cr under R-B15's trigger-substance test; and (ii) Note 14 concentration of credit risk (cash and trade receivables) and Note 10 counterparty-creditworthiness prose on the swap counterparties - counterparty exposure prose, not a credit position.",
+   "location": "Note 15 Commitments and Contingencies (guarantees table and footnote (3)); Note 14 Concentration of Credit Risk; Note 10 (counterparty prose); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere in the filing; Note 15 guarantees ($49,639K) guarantee the group's own production-cost payments and carry no default/spread-contingent payout (R-B15 not engaged)"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no equity contract held by the filer - no equity swap, total return swap, own-share forward, purchased option or held warrant ('warrant' stem zero hits filing-wide). The line 'Gain on equity derivative contracts' appears only in the Item 6 five-year selected data with values in 2008 ($66,447K) and 2007 ($24,183K) and dashes for 2011, 2010 and 2009 - a pre-Distribution Cablevision-era line with no FY2011 use and no anchor position, so no EXITED_YE arises. DISH Network's put right (and the RMH subsidiary's call right) over DISH's 20% equity interest in VOOM HD at fair value (Note 15) is an option over a consolidated subsidiary's noncontrolling equity interest, is not carried as a derivative (the Note 3 fair-value table carries the interest rate swaps only), and is not a freestanding own-share instrument of the filer. The issuer complex is carried on the eq.issuer payload.",
+   "location": "Item 6 Selected Financial Data (equity derivative contracts line, 2007/2008 only); Note 15 Commitments and Contingencies (VOOM HD put/call); Note 3 Fair Value Measurements; Note 16 Equity and Long-Term Incentive Plans; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex at the anchor, all issuer-side: AMC Networks Inc. 2011 Employee Stock Plan and 2011 Stock Plan for Non-Employee Directors (Note 16) - stock options (136,541 held by Company employees and 1,222,865 by Cablevision/MSG employees at Dec 31, 2011), SARs (liability-classified share-based awards, share-based compensation credit $(423)K in 2011) and restricted shares/RSUs, all equity-plan awards, none a derivative position; Class B Common Stock convertible into Class A is a charter term. No warrants, no convertible debt, no freestanding liability-classified own-share instrument issued."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1514991_2011 (PACKET.md + primary.bin = Form 10-K d312994d10k.htm, 1,978,212 B, sha256 d4fe26540eb23ae55563f074f527d8c32c769a16bd6e290d760fb7ac3fa5c207); AMC Networks Inc., FY ended December 31, 2011, anchor December 31, 2011; whole read entire and in order plus over-broad stem sweep; venue guard partial-part BLOCKED verdict (Part II absent) FALSE on the body - Part II is present in the staged primary (Items 5, 6, 7, 7A, 8, 9, 9A, 9B all present with content, incl. Item 7A and Item 8 audited financial statements with Notes 1-20 and Schedule II), so the body proves whole on its own form and reads whole",
+ "supersede": true
+}
