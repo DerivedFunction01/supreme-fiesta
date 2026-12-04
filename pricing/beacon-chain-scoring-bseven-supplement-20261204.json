@@ -1,0 +1,305 @@
+{
+ "fragment": "beacon-chain-scoring-bseven-supplement-20261204",
+ "closes": "the delivery caveat in pricing/beacon-chain-scoring-bseven-20261203.json (e2be8d0e): bch.p1a_gen_may_use 10-Q 2023 cell (counted 2,201) unwalked on a hits-phase HTTP 500; the leaf, the P1a gen union and the chain stages riding it filed as lower bounds",
+ "closing_set": {
+  "run": "derivative-efts-hits-byref-datesplit-20261204T054933Z (local-main, complete / exit 0)",
+  "hits_jsonl_bytes": 754642,
+  "hits_jsonl_sha256": "1974e318c64dc0095b2cf235c4fa985e3ae47113cc8acfe9118e9d90fe24445d",
+  "rows": 2201,
+  "quarter_counts": {
+   "2023-01-01..2023-03-31": 76,
+   "2023-04-01..2023-06-30": 712,
+   "2023-07-01..2023-09-30": 733,
+   "2023-10-01..2023-12-31": 680
+  },
+  "union_vs_counted": "2,201 walked rows = 2,201 counted for the cell, exact"
+ },
+ "dedupe_reconciliation": {
+  "delivery_basis_accession_document": {
+   "distinct_ids": 2201,
+   "duplicate_rows": 0
+  },
+  "family_basis_leaf_accession": {
+   "distinct_accessions_in_cell": 2169,
+   "rows_collapsed": 32,
+   "accession_multiplicity": {
+    "1": 2140,
+    "2": 28,
+    "5": 1
+   },
+   "note": "29 accessions carry more than one document (28 with two, one with five); those are distinct documents of one filing, not duplicates \u2014 the accession basis collapses them because the family prices accessions"
+  },
+  "merge": {
+   "cell_accessions_already_in_walked_leaf_set": 300,
+   "note_on_overlap": "the beacon7b hits phase had harvested part of the cell's pages before the HTTP 500; the cell was errored, not untouched",
+   "new_accessions_added": 1869,
+   "walked_leaf_accessions": 62100,
+   "merged_leaf_accessions": 63969,
+   "merged_basis": "distinct (leaf, accession) pairs, dash-normalized \u2014 the family basis; the merged leaf set is stated on this basis alone",
+   "cells_walked": "50 of 50 (the leaf's grid is complete)",
+   "of_new_leaf_accessions_already_in_branch_union_via_may_enter_into": 627,
+   "new_to_branch_union": 1242
+  }
+ },
+ "frame": {
+  "method": "register current_state heads, decided only, accession filing-year 2001-2025, accession-exact join with dash normalization on both sides \u2014 identical loader to the B-seven fragment",
+  "gen_frame_current": {
+   "n": 5228,
+   "all_inactive": 2599,
+   "any_usage": 2629
+  },
+  "gen_frame_filed_bseven": {
+   "n": 5169,
+   "all_inactive": 2580,
+   "any_usage": 2589
+  },
+  "per_class_n_current": {
+   "ir": 5235,
+   "fx": 5234,
+   "cp": 5235,
+   "eq": 5239,
+   "cr": 5236
+  },
+  "per_class_n_filed_bseven": {
+   "ir": 5176,
+   "fx": 5175,
+   "cp": 5176,
+   "eq": 5180,
+   "cr": 5177
+  },
+  "drift_note": "the register grew between e2be8d0e and this supplement; every repriced quantity is therefore given three ways \u2014 as filed (lower bound, B-seven frame), restated walked-only on the current frame (isolates register growth), and closed merged on the current frame (isolates the closure, which is the restated-to-closed difference)"
+ },
+ "leaf_bch_p1a_gen_may_use": {
+  "filed_bseven_lower_bound": {
+   "universe": 62100,
+   "hits": 915,
+   "all_inactive": 184,
+   "any_usage": 731,
+   "P": 0.201,
+   "R": 0.071
+  },
+  "restated_walked_only_current_frame": {
+   "universe": 62100,
+   "hits": 927,
+   "all_inactive": 185,
+   "any_usage": 742,
+   "P": 0.2,
+   "R": 0.071,
+   "target": "ALL_INACTIVE"
+  },
+  "closed_merged": {
+   "universe": 63969,
+   "hits": 927,
+   "all_inactive": 185,
+   "any_usage": 742,
+   "P": 0.2,
+   "R": 0.071,
+   "target": "ALL_INACTIVE"
+  }
+ },
+ "branch_p1a_gen_union": {
+  "filed_bseven_lower_bound": {
+   "universe": 97736,
+   "hits": 1382,
+   "all_inactive": 294,
+   "any_usage": 1088,
+   "P": 0.213,
+   "R": 0.114
+  },
+  "restated_walked_only_current_frame": {
+   "universe": 97736,
+   "hits": 1399,
+   "all_inactive": 295,
+   "any_usage": 1104,
+   "P": 0.211,
+   "R": 0.114,
+   "target": "ALL_INACTIVE"
+  },
+  "closed_merged": {
+   "universe": 98978,
+   "hits": 1399,
+   "all_inactive": 295,
+   "any_usage": 1104,
+   "P": 0.211,
+   "R": 0.114,
+   "target": "ALL_INACTIVE"
+  }
+ },
+ "chain3_p1a_gen": {
+  "filed_bseven_lower_bound": {
+   "L2_universe": 97736,
+   "L0xL2_universe": 12347,
+   "anchor_x_branch": {
+    "universe": 12347,
+    "hits": 487,
+    "all_inactive": 44,
+    "any_usage": 443,
+    "P": 0.09,
+    "R": 0.017
+   },
+   "L0xL1xL2_universe": 5613,
+   "anchor_x_L1_x_branch": {
+    "universe": 5613,
+    "hits": 260,
+    "all_inactive": 7,
+    "any_usage": 253,
+    "P": 0.027,
+    "R": 0.003
+   }
+  },
+  "restated_walked_only_current_frame": {
+   "L0_universe": 24746,
+   "L2_universe": 97736,
+   "L0xL2_universe": 12347,
+   "anchor_only": {
+    "universe": 24746,
+    "hits": 911,
+    "all_inactive": 128,
+    "any_usage": 783,
+    "P": 0.141,
+    "R": 0.049,
+    "target": "ALL_INACTIVE"
+   },
+   "anchor_x_branch": {
+    "universe": 12347,
+    "hits": 492,
+    "all_inactive": 44,
+    "any_usage": 448,
+    "P": 0.089,
+    "R": 0.017,
+    "target": "ALL_INACTIVE"
+   },
+   "L0xL1_universe": 8772,
+   "L0xL1xL2_universe": 5613,
+   "anchor_x_L1": {
+    "universe": 8772,
+    "hits": 389,
+    "all_inactive": 11,
+    "any_usage": 378,
+    "P": 0.028,
+    "R": 0.004,
+    "target": "ALL_INACTIVE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 5613,
+    "hits": 261,
+    "all_inactive": 7,
+    "any_usage": 254,
+    "P": 0.027,
+    "R": 0.003,
+    "target": "ALL_INACTIVE"
+   }
+  },
+  "closed_merged": {
+   "L0_universe": 24746,
+   "L2_universe": 98978,
+   "L0xL2_universe": 12347,
+   "anchor_only": {
+    "universe": 24746,
+    "hits": 911,
+    "all_inactive": 128,
+    "any_usage": 783,
+    "P": 0.141,
+    "R": 0.049,
+    "target": "ALL_INACTIVE"
+   },
+   "anchor_x_branch": {
+    "universe": 12347,
+    "hits": 492,
+    "all_inactive": 44,
+    "any_usage": 448,
+    "P": 0.089,
+    "R": 0.017,
+    "target": "ALL_INACTIVE"
+   },
+   "L0xL1_universe": 8772,
+   "L0xL1xL2_universe": 5613,
+   "anchor_x_L1": {
+    "universe": 8772,
+    "hits": 389,
+    "all_inactive": 11,
+    "any_usage": 378,
+    "P": 0.028,
+    "R": 0.004,
+    "target": "ALL_INACTIVE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 5613,
+    "hits": 261,
+    "all_inactive": 7,
+    "any_usage": 254,
+    "P": 0.027,
+    "R": 0.003,
+    "target": "ALL_INACTIVE"
+   }
+  }
+ },
+ "chain2_n1a_gen_control": {
+  "filed_bseven": {
+   "L2_universe": 37320,
+   "L0xL2_universe": 3913,
+   "anchor_x_branch": {
+    "universe": 3913,
+    "hits": 137,
+    "all_inactive": 10,
+    "any_usage": 127,
+    "P": 0.073,
+    "R": 0.004
+   },
+   "L0xL1xL2_universe": 1602,
+   "anchor_x_L1_x_branch": {
+    "universe": 1602,
+    "hits": 70,
+    "all_inactive": 3,
+    "any_usage": 67,
+    "P": 0.043,
+    "R": 0.001
+   }
+  },
+  "recomputed_current_frame": {
+   "L0_universe": 24746,
+   "L2_universe": 37320,
+   "L0xL2_universe": 3913,
+   "anchor_only": {
+    "universe": 24746,
+    "hits": 911,
+    "all_inactive": 128,
+    "any_usage": 783,
+    "P": 0.141,
+    "R": 0.049,
+    "target": "ALL_INACTIVE"
+   },
+   "anchor_x_branch": {
+    "universe": 3913,
+    "hits": 138,
+    "all_inactive": 10,
+    "any_usage": 128,
+    "P": 0.072,
+    "R": 0.004,
+    "target": "ALL_INACTIVE"
+   },
+   "L0xL1_universe": 8772,
+   "L0xL1xL2_universe": 1602,
+   "anchor_x_L1": {
+    "universe": 8772,
+    "hits": 389,
+    "all_inactive": 11,
+    "any_usage": 378,
+    "P": 0.028,
+    "R": 0.004,
+    "target": "ALL_INACTIVE"
+   },
+   "anchor_x_L1_x_branch": {
+    "universe": 1602,
+    "hits": 70,
+    "all_inactive": 3,
+    "any_usage": 67,
+    "P": 0.043,
+    "R": 0.001,
+    "target": "ALL_INACTIVE"
+   }
+  },
+  "branch_contains_p1a_leaf": false
+ },
+ "verdict_movement": "none \u2014 the leaf and branch remain strata at their filed prices (detector adoption barred for P1a by construction); the chain stages close at their filed prices; the N1a gen chain contains no p1a leaf in its branch set, is untouched by the closure, and its REJECT stands (full chain recomputed 70 hits, 3 all-INACTIVE, P .043, identical to filed). The B-seven caveat discharges: no price in the beacon family stands as a lower bound any longer."
+}
