@@ -61,8 +61,9 @@ from collections import Counter
 sys.path.insert(0, ".")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bakeoff_pass2 as bp  # noqa: E402
-from families.battery import load_phrase_extract  # noqa: E402
 from kmeans_extract import body_text  # noqa: E402
+
+from families.battery import load_phrase_extract  # noqa: E402
 
 HEADLINE = {"instruments": {"instruments"},
             "contracts": {"contracts"},
