@@ -121,6 +121,21 @@ Intent and era tags per line; state as filed.
   register growth alone); cp HOLD-BY-GAP narrowed to 268 named
   cells + 1 partial; eq and cr HOLD-BY-GAP entire (0/700 cells
   each); GAP-DELIVERY narrows and closes on the rd1+rd2 pair.
+  PAIR-COMPLETION (lane 14, `0d7a3e23f`; union 5,534 fully
+  covered year-cells, accounting closes 5,534 + 5 errored +
+  61 zero-total = 5,600): cp chain REJECTED (≥2 P .528 /
+  R .069, chain-only = 0; the clique ≥4 P .578 / R .302
+  stands as cp's combination price; GAP-CLIQUE-CP closes
+  entire); eq chain REJECTED (≥2 P .595 / R .052 fails
+  dominance on recall; the clique stands, ≥2 P .227 / R .669
+  → ≥4 P .497 / R .099; GAP-CLIQUE-EQ closes with the four
+  eq_options_warrants cells as a price-band residual, ≤.014,
+  no verdict ordering moves); cr HOLD both forms (chain ≥2
+  P .939 / R .133 vs clique ≥2 P .802 / R .212, both far below
+  the anchor node's recall; the anchor node stands;
+  GAP-CLIQUE-CR closes entire); GAP-INCUMBENT stands for all
+  classes. Family property five for five: chain-only = 0 in
+  every class — the chain earns only in ir.
 - Beacon chains — intent: state detection. 62 leaves priced on
   the counts basis; 46 leaves in state-detector branches, every
   branch rejected entire (T1a 15, T1b 4, T1c 2, N1a 13, N1b 10,
@@ -237,8 +252,25 @@ Intent and era tags per line; state as filed.
   hold 53 / hold-by-gap 35 — all 5 adoptions attested use/uses
   forms; suffix costs ~.08; generated-unattested crossings price
   real pooled (.803) but none reaches adoption mass singly;
-  the family prices ACTIVE_YE only. Shard B prices on its
-  landing.
+  the family prices ACTIVE_YE only. Shard B (lane 14,
+  `d6c61ea8`): adopt 16 / reject 27 (all screen-zero) / hold
+  61 / hold-by-gap 22 of 126 leaves. Family priced entire
+  (253 leaves): adopt 21 / reject 61 / hold 114 / hold-by-gap
+  57 (lane 11 family ruling, `6b5201385`). Cured entry forms
+  ADOPT as a family form — all five ir entered_into leaves
+  (.815–.963) plus enters_into forms; the ir stack prices
+  P .884 / R .240 alone, .919 at the beacon link. Lock axis:
+  the NEAR lock does not settle a locked form (pooled P .235
+  alone, .755 at the beacon link where the beacon carries the
+  work); all 10 lock leaves are population leaves — a locked
+  form requires a contiguous firing with the anchor in the
+  assertion's own date/usage position, a new register act.
+  Axis B corroboration links as placed (shared captions .346
+  → .838 at the link; two ir forms adopt as links). Axis C
+  reclassification links are ACTIVE-dominant (.916 pooled) —
+  no C leaf prices as an exit instrument. Alias cp pair
+  decided: the unqualified form ADOPTS (P .831 / R .252); the
+  futures-qualified form holds as a leg (P .661 / R .058).
 - v2.9 guard-fix legs (lane 14 pricing `c4b06ca4`, heads basis
   7,030; delta basis N = 4,378 where quoted): V29-1 the
   no-swaps-outstanding demote leg ADOPTED (population 91.9%
