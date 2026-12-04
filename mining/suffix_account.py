@@ -58,7 +58,8 @@ import sys
 import time
 from collections import Counter
 
-sys.path.insert(0, ".")
+from families.bootstrap import ensure_cwd_on_path  # noqa: E402
+ensure_cwd_on_path()
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bakeoff_pass2 as bp  # noqa: E402
 from kmeans_extract import body_text  # noqa: E402
