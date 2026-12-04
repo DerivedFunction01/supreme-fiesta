@@ -1,0 +1,52 @@
+{
+ "accession": "0001193125-11-070177",
+ "cik": 1475922,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative position at the anchor or in-year on a whole read. Item 7A treats interest rate risk only by duration analysis of the fixed-maturity portfolio. The only swaps in the filing are the foreign currency swaps of Note 4, held to reduce foreign exchange risk on foreign currency-denominated debt securities, never named cross-currency interest rate swaps and carrying no stated rate, rate character or interest-exchange framing on either leg, so under R-B1 v2/v3 they price as currency conversion only and ground no ir payload (fx.ccirs found-absent, priced on the fx row). The $300.0 million Citi note (Note 11) is plain fixed-rate debt at 5.5% with a par redemption option, unhedged and nowhere classed a derivative. AOCI holds no hedge-accounting component (foreign currency translation and unrealized investment gains only). Note 1's policy sentences on derivative instruments and forward-contract gains are mechanics boilerplate (R-D3) tied to the Note 4 currency contracts.",
+   "location": "Item 7A; Notes 1, 4, 11",
+   "state": "INACTIVE",
+   "features": {
+    "ir.note": "Cross-currency consideration priced and closed: Note 4's currency swaps are named 'foreign currency swaps' / 'currency swaps' only and are framed solely as reducing foreign exchange risk on foreign currency-denominated debt securities; no leg rate, rate character or designation framing is stated anywhere in the filing, so the R-B1 v2/v3 silence side applies and no ccirs payload grounds ir."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Foreign currency swaps held at the December 31, 2010 anchor: Note 4's Derivatives subsection states 'We use foreign currency swaps to reduce our foreign exchange risk due to direct investment in foreign currency-denominated debt securities', and its aggregate derivative table gives notional $5,878 thousand and fair value $(2,228) thousand at December 31, 2010 (2009: $21,689 / $(2,707) thousand); the fair value hierarchy table and Note 5 both carry the anchor liability line 'Currency swaps and forwards $2,228'. The contracts are undesignated - the 2010 change in fair value (+$635 thousand) runs through realized investment gains. Forward foreign currency contracts were also held at December 31, 2009 and used in-year but none stood at the anchor ('We had no forward currency contracts at December 31, 2010'), a closed leg inside an ACTIVE class. Item 7A's and Item 1A's statements that the company has not hedged its Canadian dollar exposure address the net-investment / translation exposure, not the debt-security contracts of Note 4, and do not defeat the anchor position; the $26,385 thousand deferred loss in AOCI on long-closed forward contracts over the Canadian net investment is unchanged residue (R-D2), not a position.",
+   "location": "Note 4 (Derivatives subsection; fair value hierarchy table); Note 5; Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.swaps": "Foreign currency swaps held at December 31, 2010 hedging foreign currency-denominated debt securities: aggregate derivative notional $5,878 thousand and fair value liability $(2,228) thousand at the anchor (Note 4); undesignated, with fair value changes in realized investment gains (+$635 thousand in 2010, $(41) thousand in 2009, $155 thousand in 2008).",
+    "fx.forward": "Forward foreign currency contracts held at December 31, 2009 (inside the 2009 'Currency swaps and forwards' liability of $2,707 thousand) and used in-year; Note 4 states expressly 'We had no forward currency contracts at December 31, 2010' - a closed leg inside the ACTIVE class, not an EXITED state. A $26,385 thousand deferred loss on earlier closed forward contracts over the net investment in the Canadian operations remains in AOCI unchanged at both year ends (R-D2 residue).",
+    "fx.ccirs": "found-absent: the swaps are named 'foreign currency swaps' / 'currency swaps' only, are framed solely as reducing foreign exchange risk on foreign currency-denominated debt securities, and no leg rate, rate character or interest-exchange framing is stated anywhere; under R-B1 v2/v3 the silence prices as currency conversion only, so no ccirs payload grounds ir."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position, programme or exposure contract anywhere on a whole read; the stem sweep returns zero 'commodit-' hits. The investment portfolio is fixed-maturity and equity securities, policy loans and separate accounts (Notes 4-5, Schedule I); no futures, swaps, options or forwards over any commodity are named in any note; Item 7A names only Canadian currency exposure and interest rate (duration) risk; and the segregated-fund maturity/death guarantee of Note 9 is an insurance guarantee on policyholder funds, not a commodity position.",
+   "location": "Notes 4, 5, 9; Item 7A; Schedule I",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative position and no credit-contingent payout anywhere on a whole read: zero 'credit default' and zero credit-swap hits; no CDS, no protection bought or sold, no credit-linked instrument. ASU 2010-11 (scope exception related to embedded credit derivatives) was adopted July 1, 2010 with the filer's statement that it 'did not impact our financial position or results of operations' - an accounting-scope adoption, not a bifurcated embedded position (R-B7). Credit exposure elsewhere is borne, not contracted: OTTI credit losses on bonds held in the portfolio and reinsurance counterparty concentration monitoring (Notes 4, 6) are investment and insurance credit exposure under R-B13, not a cr position; R-B15 is not engaged.",
+   "location": "Note 1 (ASU 2010-11 adoption); Notes 4, 6",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity derivative position held at the anchor or in-year: no equity swaps, options, futures or forwards over own or third-party shares; Note 4 names currency swaps and forwards as the filer's only derivatives, and Schedule I's 'convertibles and bonds with warrants attached' line is a portfolio bond-holding category, not a filer position. The issuer-side complex stands on the eq.issuer payload: warrants to purchase 4,103,110 shares issued to Citi in the April 1, 2010 reorganization and transferred to Warburg Pincus in the April 15, 2010 private sale, classified as permanent equity - issuer-side under R-B2, grounding no eq position. Outstanding awards under the 2010 Omnibus Incentive Plan are RSUs and restricted stock only (Item 5 plan table: 2,656,577 securities to be issued, all RSUs); no liability-classified own-share instrument stands at the anchor.",
+   "location": "Notes 2, 4, 13, 14; Item 5; Schedule I",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Warrants to purchase 4,103,110 shares of common stock issued to Citigroup in the April 1, 2010 corporate reorganization (equity statement credit of $18,464 thousand to paid-in capital) and transferred to Warburg Pincus funds in the April 15, 2010 private sale; seven-year term, $18.00 exercise price, physical or net-share settlement at the holder's option with no cash settlement right, classified as permanent equity at the issuance-date fair value (Notes 2, 13; Schedule II Note A; Exhibits 4.1 and 4.2) - equity-classified issuer warrants under R-B2, carrying no eq position. Omnibus Incentive Plan awards outstanding at the anchor are RSUs and restricted stock only."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "bulk supply (actuator commission 2026-12-03, FY2010 ten-key batch in claim order); staged packet primary verified against the packet face (accession 0001193125-11-070177, sha256 5aadb0e1..., capture run derivative-capture-bulk-b5-20261203T141012Z); guard BLOCKED partial-part verdict evaluated on the staged body: FALSE - the body is the complete FY2010 Form 10-K (Part I Items 1-3 and Item X, Part II Items 5-9A entire including Item 7 MD&A, Item 7A and the Item 8 audited consolidated and combined financial statements with Notes 1-18 and unaudited quarterly data, Part IV Item 15 with Schedules I-IV and signatures; Part III Items 10-14 are incorporated by reference to the proxy statement under General Instruction G, the known-empty exclusion); cover/designation check first: the 10-K cover designates Primerica, Inc., 'For the fiscal year ended December 31, 2010', Commission file number 001-34680 - designation matches the key year; anchor December 31, 2010; read whole from the staged packet",
+ "supersede": true
+}
