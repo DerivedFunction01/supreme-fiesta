@@ -59,22 +59,16 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import kmeans_extract as km  # noqa: E402
 import mine_pre2001 as mp  # noqa: E402
+from families.battery import load_leaves  # noqa: E402
 from prose_corpus import body_text_processed  # noqa: E402
 
 CLASSES = ("ir", "fx", "cp", "cr", "eq")
 STARVED = [("cr", None), ("cp", "asu"), ("cr", "asu"),
            ("cr", "fas133"), ("eq", "fas161")]
-
-
-def load_module(path, name):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def stream_of(con, accession, n_tokens):
@@ -106,7 +100,7 @@ def main():
     args = ap.parse_args()
 
     t0 = time.time()
-    leaves_mod = load_module(args.leaves_py, "build_leaves")
+    leaves_mod = load_leaves(args.leaves_py).module
     parsed_by_class = defaultdict(list)
     anchor_tokens = defaultdict(set)
     near_by_class = defaultdict(list)

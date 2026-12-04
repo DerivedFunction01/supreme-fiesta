@@ -25,13 +25,17 @@ from __future__ import annotations
 
 import argparse
 import csv
-import importlib.util
 import json
+import sys
 import time
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import bakeoff_pass2 as bp
 import kmeans_extract as km
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from families.battery import load_leaves  # noqa: E402
 
 RESOLVED = {"ACTIVE_YE", "INACTIVE", "EXITED_YE"}
 
@@ -67,10 +71,7 @@ def main():
     args = ap.parse_args()
     t0 = time.time()
 
-    spec = importlib.util.spec_from_file_location("build_leaves",
-                                                  args.leaves_py)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = load_leaves(args.leaves_py).module
     leaf_class = {row[0]: row[1] for row in mod.L}
 
     cells = {}

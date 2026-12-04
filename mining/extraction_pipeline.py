@@ -36,15 +36,18 @@ import glob as globmod
 import json
 import math
 import os
+import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 
-import bakeoff_pass2 as bp
-import kmeans_extract as km
-from kmeans_extract import load_battery_phrases, run_basis
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import bakeoff_pass2 as bp  # noqa: E402
+import kmeans_extract as km  # noqa: E402
+from families.battery import battery_phrases, load_leaves  # noqa: E402
+from kmeans_extract import run_basis  # noqa: E402
 
 FLOOR = 30
 DISCOVERY_FLOOR = 20
@@ -1041,7 +1044,7 @@ def main():
         print("leg done:", leg, walls[leg], "peakRSS_MB", walls_mem[leg],
               flush=True)
 
-    battery = load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
     units, _cache = bp.load_units(args.knowns, args.db_pre, keep_toks=True, intern=True)
     bases = bp.make_bases(units)
 
