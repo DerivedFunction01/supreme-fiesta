@@ -32,9 +32,7 @@ class ProviderResult:
 class Provider(Protocol):
     name: str
 
-    def decide(
-        self, instance: object, request: DecisionRequest
-    ) -> ProviderResult: ...
+    def decide(self, instance: object, request: DecisionRequest) -> ProviderResult: ...
 
 
 def resolve_key_ref(key_ref: str) -> str:

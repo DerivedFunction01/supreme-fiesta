@@ -76,7 +76,9 @@ def _typed_table(csv_path: Path, overrides: dict[str, pa.DataType]) -> pa.Table:
     raw = pacsv.read_csv(csv_path)
     columns = []
     for name in raw.column_names:
-        target = overrides.get(name) or _final_type(name, raw.schema.field(name).type, raw)
+        target = overrides.get(name) or _final_type(
+            name, raw.schema.field(name).type, raw
+        )
         column = raw.column(name)
         if column.type != target:
             column = column.cast(target)
@@ -125,7 +127,9 @@ def convert_csv_to_parquet(
         rows=reference.num_rows,
         null_counts=null_counts,
         value_diffs=diffs,
-        dtypes={name: str(written.schema.field(name).type) for name in written.column_names},
+        dtypes={
+            name: str(written.schema.field(name).type) for name in written.column_names
+        },
     )
 
 

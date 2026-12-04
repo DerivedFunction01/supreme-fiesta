@@ -16,7 +16,9 @@ from tools.scanners._common import SKIP_DIRS, iter_text_files
 RULE = "scratch-residue"
 _BAD_PARTS = {"scratch", "__pycache__"}
 _BAD_SUFFIXES = {".log", "." + "sqli" + "te", "." + "duck" + "db"}
-_DRAFT = re.compile(r"\b(?:" + "SCRA" + "TCH|" + "DRA" + "FT-ONLY|" + "RUN-" + "OUTPUT" + r")\b")
+_DRAFT = re.compile(
+    r"\b(?:" + "SCRA" + "TCH|" + "DRA" + "FT-ONLY|" + "RUN-" + "OUTPUT" + r")\b"
+)
 
 
 def scan(root: Path) -> list[tuple[str, int, str]]:

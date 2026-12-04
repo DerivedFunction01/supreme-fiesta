@@ -86,16 +86,14 @@ class SqliteRegisterStore:
 
     def get_state(self, key: Key) -> str | None:
         row = self._con.execute(
-            "SELECT state FROM states"
-            " WHERE entity = ? AND year = ? AND class = ?",
+            "SELECT state FROM states WHERE entity = ? AND year = ? AND class = ?",
             key,
         ).fetchone()
         return row[0] if row else None
 
     def states(self) -> list[tuple[Key, str]]:
         rows = self._con.execute(
-            "SELECT entity, year, class, state FROM states"
-            " ORDER BY entity, year, class"
+            "SELECT entity, year, class, state FROM states ORDER BY entity, year, class"
         ).fetchall()
         return [((e, y, c), s) for e, y, c, s in rows]
 
@@ -169,8 +167,7 @@ class SqliteRegisterStore:
 
     def authorized(self, key: Key) -> bool:
         row = self._con.execute(
-            "SELECT 1 FROM authorizations"
-            " WHERE entity = ? AND year = ? AND class = ?",
+            "SELECT 1 FROM authorizations WHERE entity = ? AND year = ? AND class = ?",
             key,
         ).fetchone()
         return row is not None

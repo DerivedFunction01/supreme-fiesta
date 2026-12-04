@@ -20,7 +20,13 @@ def iter_text_files(root: Path):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for name in sorted(filenames):
             path = Path(dirpath) / name
-            _skip_suffixes = {".pyc", ".png", ".jpg", "." + "sqli" + "te", "." + "duck" + "db"}
+            _skip_suffixes = {
+                ".pyc",
+                ".png",
+                ".jpg",
+                "." + "sqli" + "te",
+                "." + "duck" + "db",
+            }
             if path.suffix in _skip_suffixes:
                 continue
             try:

@@ -4,7 +4,7 @@ The deliverable tree of the derivative-user front-side panel: finalized
 modules, proven scanner-clean, in generic form.
 
 Layout:
-- src/ — finalized modules land here, one package per module family.
+- llm/, register/, spec/, stores/, families/ — the shared-system packages land at the top level, one package per system.
 - check.py — the gate: format, lint, policy scanners, targeted tests.
 - tools/scanners/ — the policy scanners the gate runs.
 - skills/ — the skills home; one directory per skill.

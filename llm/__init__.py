@@ -12,7 +12,7 @@ tracked file or to the database.
 from llm.client import DecisionClient
 from llm.config import ConfigDB, load_seed, seed_database
 from llm.models import ModelEntry, candidacy_failures
-from llm.providers import DecisionRequest, ProviderResult, FakeProvider
+from llm.providers import DecisionRequest, FakeProvider, ProviderResult
 
 __all__ = [
     "ConfigDB",

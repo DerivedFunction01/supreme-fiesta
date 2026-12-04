@@ -18,16 +18,12 @@ from stores.relations import RelationSpec
 from stores.resources import derive_memory_budget
 
 SCHEMA = pa.schema([("key", pa.string()), ("body", pa.string())])
-SPEC = RelationSpec(
-    name="bodies", key_column="key", schema=SCHEMA, max_rows_per_part=2
-)
+SPEC = RelationSpec(name="bodies", key_column="key", schema=SCHEMA, max_rows_per_part=2)
 SPECS = {"bodies": SPEC}
 
 
 def _table(rows: list[tuple[str, str]]) -> pa.Table:
-    return pa.Table.from_pylist(
-        [{"key": k, "body": b} for k, b in rows], schema=SCHEMA
-    )
+    return pa.Table.from_pylist([{"key": k, "body": b} for k, b in rows], schema=SCHEMA)
 
 
 def _publish(root: Path, rows, parents=(), provenance=()):
@@ -54,8 +50,14 @@ class DagStoreTest(unittest.TestCase):
         first = _publish(
             self.root,
             [("k-a", "old-a"), ("k-b", "body-b"), ("k-c", "body-c")],
-            provenance=[{"relation": "bodies", "record_key": "k-a",
-                         "origin": "capture", "note": "first"}],
+            provenance=[
+                {
+                    "relation": "bodies",
+                    "record_key": "k-a",
+                    "origin": "capture",
+                    "note": "first",
+                }
+            ],
         )
         parent = ParentRef(first.snapshot_id, first.manifest_sha256)
         second = _publish(self.root, [("k-a", "new-a")], parents=[parent])
@@ -107,9 +109,7 @@ class DagStoreTest(unittest.TestCase):
         self.assertEqual(catalog.last_fetch["row_groups_read"], 1)
 
     def test_chunked_iteration_is_bounded_and_shadowed(self) -> None:
-        first = _publish(
-            self.root, [("k-a", "old"), ("k-b", "b"), ("k-c", "c")]
-        )
+        first = _publish(self.root, [("k-a", "old"), ("k-b", "b"), ("k-c", "c")])
         parent = ParentRef(first.snapshot_id, first.manifest_sha256)
         _publish(self.root, [("k-a", "new")], parents=[parent])
         catalog = Catalog(self.root, specs=SPECS)
@@ -137,15 +137,17 @@ class PeakMemoryTest(unittest.TestCase):
             manifest, staged = build_node(
                 root,
                 relations={"bodies": _table(rows)},
-                specs={"bodies": RelationSpec(
-                    name="bodies", key_column="key", schema=SCHEMA,
-                    max_rows_per_part=4,
-                )},
+                specs={
+                    "bodies": RelationSpec(
+                        name="bodies",
+                        key_column="key",
+                        schema=SCHEMA,
+                        max_rows_per_part=4,
+                    )
+                },
             )
             publish_node(root, manifest, staged)
-            store_bytes = sum(
-                p.stat().st_size for p in root.rglob("*") if p.is_file()
-            )
+            store_bytes = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
             self.assertGreater(store_bytes, 20 * len(big))
             script = (
                 "import resource, sys\n"

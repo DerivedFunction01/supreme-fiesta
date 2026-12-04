@@ -19,8 +19,13 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from stores.manifest import NodeManifest, ParentRef, PartDescriptor
-from stores.manifest import canonical_json, sha256_text
+from stores.manifest import (
+    NodeManifest,
+    ParentRef,
+    PartDescriptor,
+    canonical_json,
+    sha256_text,
+)
 from stores.paths import StorePaths
 from stores.relations import PROVENANCE_RELATION, PROVENANCE_SCHEMA, RelationSpec
 
@@ -122,9 +127,7 @@ def build_node(
         schema_versions=manifest.schema_versions,
         provenance_sha256=manifest.provenance_sha256,
     )
-    (staged / "manifest.json").write_text(
-        json_text(manifest), encoding="utf-8"
-    )
+    (staged / "manifest.json").write_text(json_text(manifest), encoding="utf-8")
     return manifest, staged
 
 

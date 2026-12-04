@@ -121,8 +121,7 @@ class ClientTest(unittest.TestCase):
         decision = self._decide("run-2", budget="roomy")
         self.assertEqual(decision.instance, "fake-b")
         charged = {
-            e.instance for e in self.client.ledger.entries("run-2")
-            if e.cost_usd > 0
+            e.instance for e in self.client.ledger.entries("run-2") if e.cost_usd > 0
         }
         self.assertEqual(charged, {"fake-a", "fake-b"})
 

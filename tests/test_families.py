@@ -75,20 +75,24 @@ class DepositBodyReadTest(unittest.TestCase):
             root = Path(tmp) / "store"
             first = deposit_results(
                 root,
-                relations={"bodies": pa.Table.from_pylist(
-                    [{"key": "a", "body": "One."}], schema=BODY_SCHEMA)},
+                relations={
+                    "bodies": pa.Table.from_pylist(
+                        [{"key": "a", "body": "One."}], schema=BODY_SCHEMA
+                    )
+                },
                 specs={"bodies": BODY_SPEC},
             )
             second = deposit_results(
                 root,
-                relations={"bodies": pa.Table.from_pylist(
-                    [{"key": "b", "body": "Two."}], schema=BODY_SCHEMA)},
+                relations={
+                    "bodies": pa.Table.from_pylist(
+                        [{"key": "b", "body": "Two."}], schema=BODY_SCHEMA
+                    )
+                },
                 specs={"bodies": BODY_SPEC},
             )
             catalog = Catalog(root, specs={"bodies": BODY_SPEC})
-            self.assertEqual(
-                catalog.manifest(second).parent_snapshot_id, first
-            )
+            self.assertEqual(catalog.manifest(second).parent_snapshot_id, first)
             self.assertEqual(catalog.fetch("bodies", "a")["body"], "One.")
 
 
@@ -108,10 +112,12 @@ class BatteryTest(unittest.TestCase):
             path = Path(tmp) / "battery.json"
             path.write_text(
                 json.dumps(
-                    {"cases": [
-                        {"name": "c1", "input": 2, "expected": 4},
-                        {"name": "c2", "input": 3, "expected": 9},
-                    ]}
+                    {
+                        "cases": [
+                            {"name": "c1", "input": 2, "expected": 4},
+                            {"name": "c2", "input": 3, "expected": 9},
+                        ]
+                    }
                 ),
                 encoding="utf-8",
             )

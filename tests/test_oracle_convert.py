@@ -8,8 +8,7 @@ from pathlib import Path
 
 import pyarrow as pa
 
-from tools.convert_oracle import CsvLoaderError, convert_csv_to_parquet
-from tools.convert_oracle import load_table
+from tools.convert_oracle import CsvLoaderError, convert_csv_to_parquet, load_table
 
 CSV_TEXT = """cik,year,class,is_active,score,label
 101,2020,alpha,1,0.5,first

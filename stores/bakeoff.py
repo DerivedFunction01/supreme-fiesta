@@ -33,7 +33,7 @@ BODY_SPEC = RelationSpec(
 T = TypeVar("T")
 
 
-def _measure(fn: Callable[[], T]) -> tuple[T, float, int]:
+def _measure[T](fn: Callable[[], T]) -> tuple[T, float, int]:
     tracemalloc.start()
     started = time.perf_counter()
     result = fn()
@@ -121,9 +121,7 @@ def _duckdb_form(base: Path, specimens: list[tuple[str, str]], fetch_key: str) -
     path = base / "baseline-duck.db"
     con = duckdb.connect(str(path))
     con.execute("CREATE TABLE bodies (key VARCHAR, body VARCHAR)")
-    con.executemany(
-        "INSERT INTO bodies VALUES (?, ?)", [(k, b) for k, b in specimens]
-    )
+    con.executemany("INSERT INTO bodies VALUES (?, ?)", [(k, b) for k, b in specimens])
 
     def _fetch() -> str:
         return con.execute(
