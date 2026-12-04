@@ -1,0 +1,58 @@
+{
+ "accession": "0001514955-12-000006",
+ "cik": 1514946,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form. The filer's only borrowing is a $6,100 advance from its president bearing interest at 6% per annum and due on demand (Note 4) - plain related-party paper; there is no other debt (balance sheet: accounts payable $5,500, license fee payable $50,000, royalty fees payable $500, due to shareholder $6,100). Swap-/notional/collar/floor/'interest rate' stems all zero hits on the sweep; no CCIRS, so R-B1 is not engaged; the filer is a development-stage licensing company, not a lender, so no IRLC / loans-held-for-sale pipeline form arises.",
+   "location": "Note 4 (related party advance); balance sheet F-2; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "ir.nonuse": "no rate instrument named anywhere; a single plain 6% shareholder advance is the only borrowing"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, position or exposure instrument named anywhere; the currency stem returns zero hits filing-wide. The Jamaica, WI licensing territory and the Alpha joint venture are business geography and plain licensing contracts, not FX instruments; financial statements are stated in USD with no translation or OCI surface (no AOCI anywhere). No forward, swap or option on currency; no CCIRS, so no double-grounding question arises (R-B1 priced from the silence side).",
+   "location": "Whole body; Item 1 / Note 1 (licensing and joint venture); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "fx.nonuse": "no FX contract or currency position named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity instrument of any form. The planned business would physically produce fuel oil and biochar from waste tires via the APS200 system, but operations have not commenced, no system has been purchased, and no purchase, sale, futures or forward contract of any kind is stated - planned physical production is not a commodity position. The only commodit- stem hits are the CFTC name inside Item 10's legal-proceedings frame list - regulatory frame text with no filer stance as a party (R-B11 not engaged). No NPNS election is stated (R-B9 not engaged).",
+   "location": "Item 1 (business description); Item 10 legal-proceedings boilerplate; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract, futures stance or NPNS election anywhere in the filing"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits). MD&A states the company has no off-balance sheet arrangements; the only credit surfaces are its own payables and the shareholder advance - obligations borne, not credit positions (R-B13). The contingent obligation to repay Alpha's sub-license fees if the APS200 funding is not raised by September 30, 2013 is a contractual refund obligation on the filer's own license arrangement, not a credit-contingent payout on a reference credit.",
+   "location": "MD&A (Off Balance Sheet Arrangements); Item 1 / Note 1 (Alpha joint venture terms); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere in the filing"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held by the filer - no equity swap, forward, purchased option or held warrant, and no freestanding liability-classified own-share instrument. Item 5 states expressly: 'There are no outstanding options or warrants to purchase, or securities convertible into shares or equity compensation plans,' and that the company has no stock option plan; Item 11 confirms no options granted or outstanding and no equity awards at fiscal year-end; the directors'-compensation prose that directors are 'expected in the future to receive stock options' and that 'stock options may be granted at the discretion of the board' is permission language with no plan or grant behind it (R-B8). Note 2 states the company has no assets or liabilities measured at fair value. The issuer complex is carried on the eq.issuer payload.",
+   "location": "Item 5 (Equity Compensation Plan Information); Item 11; Note 2 (fair value); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2011 anchor, all issuer-side: 1,000,000 shares of Series A Preferred Stock ($.0001 par) issued December 20, 2010 to the company president for services/expenses ($2,100 aggregate with 20,000,000 common shares) and outstanding at the anchor per the balance sheet and statement of changes in shareholders' equity - no conversion feature, redemption term or derivative accounting is stated for the preferred anywhere in the filing, and it is carried in equity at $100; plain common stock issuances only otherwise (20,000,000 shares for services in 2010; 13,000,000 shares at $0.001 under Regulation S on September 30, 2011). No warrants, options or convertibles issued or outstanding."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1514946_2011 (PACKET.md + primary.bin = Form 10-K axim10k2011xbrlfinal04162012.htm, 500,803 B, sha256 cebd0661 verified against PACKET.md); whole read entire and in order plus over-broad stem sweep; venue guard partial-part BLOCKED verdict (Part II absent) FALSE on the body - the staged primary carries Part II entire (Item 5, Item 6 not required for a smaller reporting company, Item 7 MD&A, Item 7A not required, Item 8 audited financial statements with Notes 1-7, Items 9, 9A(T), 9B) alongside Parts I, III, IV and signatures, with no delegation to an absent exhibit",
+ "supersede": true
+}
