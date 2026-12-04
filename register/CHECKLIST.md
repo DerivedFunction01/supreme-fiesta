@@ -678,13 +678,26 @@ The re-audit (A2) consumes this queue.
   item — era is part of the price. Abandoned items (acct-cik
   probes, pre-v2.7 delta lines) enter flagged for section 3's
   re-test queue, never excluded.
-- Case canon (owner fact, 2026-12-04): EFTS is case
-  insensitive — case variants of a leaf are one leaf; query
-  and phrase forms normalize canonically in the finalized
-  homes. Register-side consequence carried from this filing:
-  any register machinery that treats case variants as distinct
-  leaves is defective on this line (the battery phrase-split
-  defect in section 4 is its standing specimen).
+- Case canon (owner fact, 2026-12-04, SCOPED by the
+  coordinator correction of the same day): EFTS is case
+  insensitive — case variants of a leaf are one leaf FOR
+  RETRIEVAL AND HIT COUNTING; query and phrase forms
+  normalize canonically in the finalized homes for those
+  purposes. The normalization is an EFTS-query property
+  ONLY: text sent to LLMs is not uncased and never was —
+  MODELS.md's input contract is raw linearized text (tag
+  strip and entity decode only, NO case folding), case
+  carries signal (ALL-CAPS header runs are a named FP
+  class; defined terms are capitalized), and every register
+  price was earned on unnormalized spans. Any normalization
+  of LLM-bound, reader-bound, or stored-span text is a
+  change against the panel under result preservation, never
+  a preprocessing default. Register machinery that treats
+  case variants as distinct leaves for retrieval/counting is
+  defective on this line (the battery phrase-split defect
+  in section 4 is its standing specimen); machinery that
+  folds case on model-bound text is equally defective, in
+  the opposite direction.
 - Cutover amendment (owner, 2026-12-04): maximal migration
   replaces the admission threshold — every remaining lane-local
   system migrates into a finalized home or stands named with
