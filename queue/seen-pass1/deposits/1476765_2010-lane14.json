@@ -1,0 +1,44 @@
+{
+ "accession": "0001144204-10-065961",
+ "cik": 1476765,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative position in-year or at the September 30, 2010 anchor. The filing's only rate-hedging surface is permission/future language: the Regulation policy states an intention not to write or buy put or call options except that the Company 'may enter into hedging transactions to manage the risks associated with interest rate fluctuations'; the Risk Factors state the Company 'may use interest rate risk management techniques... includ[ing] various interest rate hedging activities' and name swaps, caps, collars and floors only as instruments it 'could' use; Item 7A states 'We may in the future hedge against interest rate fluctuations by using standard hedging instruments such as futures, options and forward contracts.' No swap, cap, floor, collar or rate lock is entered anywhere in the whole read; the balance sheet carries no derivative asset or liability and Note 5's fair-value tables list debt investments, equity investments, commercial paper and money market funds only. Borrowings are plain floating-rate CLO Class A Notes (LIBOR + 2.40%, Note 6) with no hedge attached. Programme/permission language with no in-year position is INACTIVE under R-B5/R-B8 (not EXITED_YE, as no in-year use is attested). Swap stem: one hit, the hypothetical risk-factor sentence; notional stem: zero hits; dedesignat- stem: zero hits, so no dedesignation event (R-B6) and the flag stays false.",
+   "location": "Item 7A (future-hedge sentence); Item 1 Business - Regulation (options/hedging policy); Item 1A Risk Factors (interest rate risk management techniques; hedging transactions risk); Note 5 fair value tables; Note 6 Borrowings",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency derivative, forward, currency option or cross-currency swap is named anywhere in the whole read (cross-currency and currency-swap stems: zero hits), so no CCIRS payload arises and R-B1 is not engaged (fx.ccirs found-absent). The only currency surface is the hypothetical risk-factor discussion of hedging foreign securities ('if we were to invest in foreign securities, we could use instruments such as forward contracts or currency options'), which is permission language under R-B8; the portfolio itself is USD middle-market lending, and the two Canadian portfolio loans (Open Text, Extreme Fitness) are lending positions of the Company as lender, not FX contracts (R-B11/R-B13). No in-year FX position, so INACTIVE.",
+   "location": "Whole filing (census); Item 1A Risk Factors (hedging transactions / foreign securities); Consolidated Schedule of Investments (Canada section)",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative, futures position or NPNS-elected physical contract is named anywhere in the whole read. The commodity-adjacent surface is industry composition of the loan book (Oil and Gas 1.0% of cost, Diversified Natural Resources) - borrower credit exposure borne as lender, not a commodity position of the Company (R-B11 filer stance; R-B13); futures are named only inside the Item 7A future-hedge permission sentence. No futures stance as a party and no NPNS election (R-B9 not engaged). INACTIVE.",
+   "location": "Whole filing (census); Note 4 Investments (industry composition); Item 7A",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, total return swap or credit-contingent payout instrument is named anywhere in the whole read (credit default stem: zero hits), so R-B15 is not engaged. The credit surface is credit risk borne on the Company's own loan book (non-accrual loans, realized/unrealized credit-related losses, unfunded lending commitments of $26.6M under Note 8) - exposure borne, not a credit derivative position. INACTIVE.",
+   "location": "Whole filing (census); Note 8 Commitments and Contingencies; MD&A Net Realized and Unrealized Gains and Losses",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity derivative stood at the September 30, 2010 anchor and none was entered in-year. The Consolidated Schedule of Investments' entire equity section is two plain equity investments - Strategic Partners, Inc. LLC interest (fair value $1,691K) and Rubio's Restaurants, Inc. preferred stock ($945K), together the $2,636K equity line of Note 4 - neither is a warrant, option or other derivative. Strategy prose contemplates receiving 'nominally priced warrants or options' with loans (Business - Investment Structure) and tax prose discusses warrants acquired, but the schedules of investments for both September 30, 2010 and September 30, 2009 carry no warrant line item (type census: senior loans, second lien loans, subordinated debt, LLC interest, preferred stock only), so the warrant programme is language without an in-year position (R-B5/R-B8). No own-share forward or repurchase contract (R-B10 not engaged). Issuer instruments ride the row as payload under eq.issuer.",
+   "location": "Consolidated Schedule of Investments September 30, 2010 (Equity investments) and September 30, 2009; Note 4 Investments; Item 1 Business - Investment Structure (Warrants and Minority Equity Securities)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Own-share issuance only, no derivative issuer instrument outstanding at the anchor: the April 13, 2010 BDC Conversion exchanged LLC interests for 8,984,863 common shares; the April 2010 IPO sold 7,100,000 shares at $14.50 with a concurrent private placement of 1,322,581 shares at $14.50, and the underwriters' over-allotment option was exercised May 19, 2010 for a further 305,000 shares (an issuer-granted option over own shares, exercised in-year, none outstanding at September 30, 2010). Preferred stock is authorized (1,000,000 shares) with zero shares issued and outstanding; no issuer warrants or convertible securities are outstanding at the anchor. Recorded as issuer payload under the R-B2 carve-out, not an eq position."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1476765_2010 (expansion draw bulk supply, bulk shard B azure, capture run derivative-capture-bulk-b5-20261203T141012Z), primary 10-K v204490_10k.htm 3,345,920 B sha256 130624bcf5d3777478df310462be4f9b2058055f0848a6fe89826aba20b82e7c as verified on the packet face; cover/designation check first: Form 10-K of Golub Capital BDC, Inc. for the fiscal year ended September 30, 2010 - designation matches the key; anchor September 30, 2010; guard BLOCKED partial-part verdict (Part II absent) evaluated against the staged body and FALSE: the primary carries Part II entire (Items 5-9B including Item 7 MD&A, Item 7A and Item 8 audited statements, notes and both schedules of investments) - the body proves whole on its own form; read whole entire and in order (Part III Items 10-14 incorporated by reference and signature block excluded as known-empty) plus over-broad stem sweep with every hit context eyeballed",
+ "supersede": true
+}
