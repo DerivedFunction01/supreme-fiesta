@@ -99,7 +99,15 @@ Intent and era tags per line; state as filed.
   menu-local clique hit harvest completion (3,183 cells
   outstanding), commissioned at lane 02. The menu-only stratum
   figures (MC-2) are carried as filed, unreproduced by the
-  completion pass; no verdict rests on them.
+  completion pass; no verdict rests on them. CLIQUE COMPLETION
+  on rd1's harvested coverage (`fc78669e`): the fx chain is
+  REJECTED (P .971 / R .054 fails the dominance test ir
+  passed; the clique ≥4 price P .620 / R .177 stands as fx's
+  combination price; GAP-CLIQUE-FX closes); ir ADOPT
+  re-verified (P .906 / R .231, movement −.008/−.021 on
+  register growth alone); cp HOLD-BY-GAP narrowed to 268 named
+  cells + 1 partial; eq and cr HOLD-BY-GAP entire (0/700 cells
+  each); GAP-DELIVERY narrows and closes on the rd1+rd2 pair.
 - Beacon chains — intent: state detection. 62 leaves priced on
   the counts basis; 46 leaves in state-detector branches, every
   branch rejected entire (T1a 15, T1b 4, T1c 2, N1a 13, N1b 10,
@@ -117,10 +125,65 @@ Intent and era tags per line; state as filed.
   supplement naming each affected BC line is filing). The
   family's B-side completion is OPEN; a verify-first cure is
   commissioned at the runner seat (read the banked seeded
-  counts; fire fresh only if the walk was the A7 set). Two open items: the B-side completion,
+  counts; fire fresh only if the walk was the A7 set).
+  Correction supplement (`adeb3954`, lines BC-1R, BC-7R,
+  BC-8R, BC-9R, BC-12R, BC-13R): the seven leaves are
+  bch.n1c_npns_exception, bch.p1a_ir_may_enter_into,
+  bch.p1a_ir_may_use, bch.p1a_eq_may_enter_into,
+  bch.p1a_gen_may_enter_into, bch.p1a_gen_may_use,
+  bch.l1_gen_notional; the four branch unions, the verdict
+  lifts, and 6bb5dfb5's closed prices fall with them, and the
+  byref supplement's gen L1 stage composition (991fe61f) is
+  withdrawn to UNCOMPOSED (the byref spine prices stand). The
+  family restates at 55 priced / 7 hold-by-gap, B-side
+  completion OPEN, adopted-as-detectors still NONE.
+  VERIFY VERDICT (lane 02, 2026-12-04, superseding the
+  correction entire): NO seed mix-up — the verify-first
+  executor's read of the banked files decides: beacon7b's
+  counts carry exactly the seven B7 leaves and no others
+  (525 cells, zero error cells, grand total 267,081, curing
+  the query_error state), the A7 set was walked by the
+  separate T022931Z run, and the one errored hits cell
+  (p1a_gen_may_use | 10-Q | 2023) was cured and banked by
+  the beacon7b2 resume (ledger 347/347; the pair's one-cell
+  dedupe on hit identity named on the verdict's face). The
+  B-seven supplement STANDS, the correction and the
+  hold-by-gap withdrawal are superseded, lane 14's B7 prices
+  re-issue on the banked pair, and the family's B-side
+  completion CLOSES on this evidence. The byref gen L1
+  composition question re-opens with the correction's fall —
+  it stands as priced in 991fe61f unless lane 14's re-issue
+  rules otherwise. Two open items: the B-side completion,
   and the eq L1 second leg (the lane-15 prefixed usage-verb
   anchor set), an unnamed set in the firing register's note;
   the eq L1 link stays partial.
+  RE-ISSUANCE (lane 14, 6f436840, superseding adeb3954
+  entire; lines BC-1RR, BC-7RR, BC-8RR, BC-9RR, BC-12RR,
+  BC-13RR answering the BC-*R lines one for one): the pair
+  recomputed first-hand at the pricing seat — beacon7b's
+  counts carry exactly the seven leaves (525 cells, all eq,
+  zero errors, grand total 267,081; beacon7b2's counts
+  byte-identical); the cured cell enters at 2,200 distinct
+  hit identities against the 2,201 count (the one-unit
+  divergence named; leaf universe restated 63,968).
+  p1a_gen_may_use RE-ISSUES AS STANDING at its closed price
+  (P .200 / R .071, basis now the 7b2 resume); five leaves
+  restated on register growth alone (n1c_npns_exception
+  .161 → .188; p1a_ir_may_enter_into .273/.038 → .279/.039;
+  p1a_ir_may_use .255/.039 → .271/.041;
+  p1a_eq_may_enter_into .500 → .517; p1a_gen_may_enter_into
+  .217 → .216; l1_gen_notional 97.1% → 96.9% any-usage);
+  the N1c union and chain forms re-issue exact, the P1a
+  unions restate (eq .405 → .415; ir .257/.054 → .268/.056;
+  gen P .211 standing, R .114 → .112), 6bb5dfb5's closures
+  re-issue, and the byref gen L1 stage composition re-issues
+  AS STANDING (P .029 / R .004 identical) — the composition
+  question above is answered: it stands. No verdict changes;
+  adopted as state detectors still NONE. Family census:
+  62 of 62 priced, B-side completion CLOSED. The B-side
+  completion open item above is discharged by this
+  re-issuance; the eq L1 second leg stands as the entry's
+  remaining open item.
 - Entryverb — intent: usage realization. Lane 11 extraction
   (`34874ef2`, basis 2026-12-03, not stale): anchor tense split —
   past "entered into" 420 INACT / 473 ACT / 79 EXIT; present
@@ -201,9 +264,25 @@ Intent and era tags per line; state as filed.
   strata; fx_curr_not_near20 ADOPT as stratum / REJECT as
   S1_LOCK. SHELVED: eq_gl_warr_asc815_v27 (was REJECT as eq
   guard) — one of only two partial leaves in shard A (34 of 50
-  cells banked); what shelved it: the partial walk; revival
-  condition: the full-frame price on the v27-a rd3 landing
-  (lane 14 supplement `77cbceff`). REJECTED-WITH-PREJUDICE: the
+  cells); revival = full-frame price on the v27-a rd3 landing.
+  RD4 CLOSURE (`7a27a79a`, lines V27-R4-1…8): the seven
+  error-gap leaves priced — cr_part_guar ADOPT thin (P 1.000,
+  n = 9); sh_dr_ineff_aoci_phr ADOPT as ir stratum;
+  sh_def_non_deriv and sh_def_notional_is REJECT (the
+  definitional-burden family closes entire); ir_pre133_agree
+  and sh_boil_legal_deriv HOLD; sh_era_sfas119 HOLD no price,
+  era-displaced. Shard-B census closes at adopt 8 / reject 13
+  / hold 14 / error-gap 0. SHARD-A COMPLETION (`8470ccaa`,
+  lines V27-AC-1…7): rd3 was a resume — its increment hits
+  (250 cells / 305,662 rows, five leaves) stand UNBANKED
+  session-side; the five leaves' hold-by-gap stands with the
+  gap transformed (prices owed on a hits pull, commissioned at
+  lane 02); two leaves (sh_dr_7a_no_enter,
+  sh_lc_no_longer_prob) were never walked and a walk is
+  commissioned; the SHELVED eq_gl_warr revival (V27-6) is
+  DISCHARGED as REJECT on full-frame evidence (the 16
+  unwalked cells count 0 in every cell; P(usage) .617).
+  REJECTED-WITH-PREJUDICE: the
   slop form (sh_gl_not_use_slop_v27) — mechanism-closed,
   returns exactly its exact phrase's set by construction on
   any population; no revival condition exists. The supplement's
@@ -604,14 +683,20 @@ The re-audit (A2) consumes this queue.
 ## 4. Open gaps & owed landings
 
 - v27-a rd2 re-drive / rd3 landing; entryverb-a rd3 and v27-b
-  rd3/rd4 terminals — close the delta's seven error-gap leaves
-  and the entryverb hold-by-gap set.
+  rd3/rd4 terminals — the rd4 closure (7a27a79a) priced the
+  seven error-gap leaves; the shard-A completion's unbanked
+  rd3 increment (250 cells, five leaves) is owed on a hits
+  pull at lane 02, with two never-walked leaves' walk
+  commissioned there.
 - Twins2b shortfall — the gentemplate shard-B delivery (the
   gtrev2b2rd run at lane 02; the delivery bar decides between the
   two candidate completions).
 - The r3 leaves under the collector; the ev_fence_* terms; the
   newly committed registers' unfired leaves.
-- Menu-local clique hit harvest — 3,183 of 5,600 cells
+- Menu-local clique hit harvest — rd1's coverage harvested and
+  priced (fc78669e); the residual outstanding set is the
+  rd1+rd2 pair's remainder (cp 268 named cells + 1 partial;
+  eq and cr entire at 0/700 cells each).
   outstanding (lane 02); closes the menu HOLDs.
 - By-reference residuals — the gen spine CLOSED entire at the
   byref landing (`991fe61f`); the one remaining item is the eq
@@ -640,15 +725,30 @@ The re-audit (A2) consumes this queue.
   (`30cdd49d` OG-2.)
 - Gentemplate hold-by-gap 35 — no landing owed; the leaves
   price when the register frame grows over their populations.
-- Battery phrase-split defect (named latent defect, open):
-  the original phrase loader lowercases before splitting on
-  the uppercase OR pattern, so the split never fires (16 OR
+- Battery phrase-split defect (named latent defect,
+  ADOPTED — landing owed as its own item): the original
+  phrase loader lowercases before splitting on the
+  uppercase OR pattern, so the split never fires (16 OR
   queries, 35 NEAR( queries on the real battery, none ever
   split); the finalized seam preserves the behaviour and pins
-  it in its test (finalized 992bb08c). Disposition: the cure
-  is a priced behaviour change — lane 03 prices the phrase-set
-  diff and the downstream consumers that move; status
-  open-priced until lane 03's verdict lands. Read with the
+  it in its test (finalized 992bb08c). Lane 03's pricing
+  (mining/battery-split-pricing.md) is verified at this seat:
+  the loader code (mining/kmeans_extract.py, load_battery_
+  phrases — lowercase at the query pass, split on the
+  uppercase patterns) carries the defect as priced, and the
+  shipped instance stands first-hand in the landed candidate
+  lists ("reference entity": full-1000.json ×3,
+  glue-1000.json ×2, old_candidates.json ×1 — a battery
+  surface form the unsplit set failed to exclude). Verdict:
+  ADOPT the cure as its own landing — case-insensitive split
+  before normalization, the "0" fragment dropped by name;
+  phrase set 184 → 228; movement confined to candidate
+  exclusion (+4 multi-word phrases: protection bought,
+  protection sold, reference entity, reference obligation);
+  no firing set, count, rating, or register price moves.
+  The landing (the one-function change; candidate lists
+  re-generate on each consumer's next pass, no corrective
+  re-run owed) stands as its own owed item. Read with the
   owner's case fact (below): EFTS matching is case-insensitive,
   so the loader's lowercase pass is not itself the defect —
   the split's case-sensitive pattern is.
