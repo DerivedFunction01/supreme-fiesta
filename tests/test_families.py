@@ -18,7 +18,7 @@ from families.battery import (
     run_battery,
 )
 from families.bodyread import spans_for
-from families.bootstrap import ensure_on_path, package_root
+from families.bootstrap import ensure_on_path, ensure_sibling_on_path, package_root
 from families.claim import ClaimRunner
 from families.deposit import deposit_results
 from families.harvest import HITS_SPEC, HarvestClient
@@ -42,6 +42,32 @@ class BootstrapTest(unittest.TestCase):
         self.assertTrue((root / "check.py").is_file())
         self.assertEqual(ensure_on_path(), root)
         self.assertEqual(ensure_on_path(), root)
+
+    def test_root_needs_only_pyproject(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "pyproject.toml").write_text("", encoding="utf-8")
+            nested = base / "a" / "b"
+            nested.mkdir(parents=True)
+            self.assertEqual(package_root(nested), base)
+
+    def test_sibling_insert_is_own_directory(self) -> None:
+        import sys
+
+        with tempfile.TemporaryDirectory() as tmp:
+            consumer = Path(tmp) / "lane" / "pass1.py"
+            consumer.parent.mkdir(parents=True)
+            consumer.write_text("", encoding="utf-8")
+            before = list(sys.path)
+            try:
+                got = ensure_sibling_on_path(consumer)
+                self.assertEqual(got, consumer.parent.resolve())
+                self.assertEqual(sys.path[0], str(consumer.parent.resolve()))
+                again = ensure_sibling_on_path(consumer)
+                self.assertEqual(again, got)
+                self.assertEqual(sys.path.count(str(got)), 1)
+            finally:
+                sys.path[:] = before
 
 
 class ClaimFamilyTest(unittest.TestCase):

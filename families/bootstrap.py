@@ -1,8 +1,18 @@
 """The shared bootstrap: one home for the sys.path setup.
 
-Dozens of scripts each carried a private copy of the same setup —
-find the tree root, put it on sys.path. This is that setup, once:
-idempotent, and the only place the shape lives.
+Dozens of scripts each carried a private copy of the same setup.
+The copies come in two behaviours, and the home carries both,
+exactly:
+
+- the root form: find the tree root, put it on sys.path;
+- the sibling form: put the consumer's own directory on sys.path —
+  the sibling-import guarantee most lane scripts actually rely on.
+
+Both inserts are idempotent; an unconditional insert that duplicates
+an entry already present is the same behaviour with noise, and the
+idempotent form is canonical. The tree root is the nearest ancestor
+holding pyproject.toml; no other marker is required — a tree is not
+required to carry any particular gate file to have a root.
 """
 
 from __future__ import annotations
@@ -10,7 +20,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-_MARKERS = ("pyproject.toml", "check.py")
+_MARKERS = ("pyproject.toml",)
 
 
 def package_root(start: Path | None = None) -> Path:
@@ -22,10 +32,28 @@ def package_root(start: Path | None = None) -> Path:
     raise RuntimeError(f"no tree root with markers {_MARKERS} above {current}")
 
 
+def _insert(entry: str) -> None:
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+
+
 def ensure_on_path(start: Path | None = None) -> Path:
     """Put the tree root on sys.path if absent; return the root."""
     root = package_root(start)
-    entry = str(root)
-    if entry not in sys.path:
-        sys.path.insert(0, entry)
+    _insert(str(root))
     return root
+
+
+def sibling_dir(file: Path | str) -> Path:
+    """The directory holding a consumer file, resolved."""
+    return Path(file).resolve().parent
+
+
+def ensure_sibling_on_path(file: Path | str) -> Path:
+    """Put a consumer file's own directory on sys.path if absent;
+    return that directory. The behaviour-exact home of the private
+    own-directory inserts: a script that passes its own __file__
+    keeps importing its siblings exactly as before."""
+    directory = sibling_dir(file)
+    _insert(str(directory))
+    return directory
