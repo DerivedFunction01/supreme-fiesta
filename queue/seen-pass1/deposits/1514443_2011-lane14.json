@@ -1,0 +1,58 @@
+{
+ "accession": "0001213900-12-001906",
+ "cik": 1514443,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form. The filer's debt is plain borrowings only: a $150,000 Bank of America revolving line at prime + 3% (balance $98,500 at December 31, 2011, Note 4), a 6.75% fixed term loan (balance $67,000, Note 5), the Dream Reachers mortgage fixed at 6.625% for five years then converting to Federal Funds Rate + 3.25% (balance approximately $186,000, Note 5), and 12% bridge loans (Note 5). No swap, cap, floor or collar is named anywhere (swap-/collar/floor stems zero hits on the sweep); no CCIRS, so R-B1 is not engaged; the filer is a medical coding services company, not a lender, so no IRLC / loans-held-for-sale pipeline form arises. Item 7A is not required for smaller reporting companies and carries no position.",
+   "location": "Notes 4 and 5; MD&A Bank loans; Item 7A; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "ir.nonuse": "no rate instrument named anywhere; floating- and fixed-rate plain debt only"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, position or exposure named anywhere; the currency stem returns zero hits filing-wide. Operations are domestic (Plantation, Florida headquarters; US hospital clients) and all amounts are USD. No forward, swap or option on currency; no CCIRS, so no double-grounding question arises (R-B1 priced from the silence side).",
+   "location": "Whole body; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap of any form is named in the filing",
+    "fx.nonuse": "no FX contract or exposure named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity instrument of any form and no commodity exposure surface; the filer is a healthcare services company. The only commodit- stem hits are the CFTC name inside Item 11's legal-proceedings frame list - regulatory frame text with no filer stance as a party to any futures or commodity contract (R-B11 not engaged). No NPNS election is stated (R-B9 not engaged).",
+   "location": "Whole body; Item 11 legal-proceedings boilerplate; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract, futures stance or NPNS election anywhere in the filing"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits). The only credit surface is personal guarantees by stockholders supporting the filer's own bank borrowings (Notes 4 and 5) - support received on the firm's own obligations, exposure borne under R-B13, not a credit position the filer holds or writes.",
+   "location": "Notes 4 and 5 (guarantees of the filer's own debt); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere in the filing"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held by the filer - no equity swap, forward, purchased option or held warrant, and no freestanding liability-classified own-share instrument: the warrant stem's only hits are boilerplate (the audit-committee 'warrant' verb and the Item 12 beneficial-ownership definitions), Item 11 states there were no outstanding equity awards at December 31, 2011, Item 12 states there are no securities authorized for issuance under an equity compensation plan, and Note 2 (EPS) states there were no potential dilutive shares. The employment agreements' benefit-package references to 'stock options and pension plans' are generic benefit language with no plan, grant or award behind them (R-B8 / R-D3 form). Nothing grounds eq under R-B2 v2/v3; the issuer complex is carried on the eq.issuer payload.",
+   "location": "Item 11 (no outstanding equity awards); Item 12 (no equity compensation plan securities); Note 2 EPS (no dilutive shares); Notes 5, 6 and 8; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2011 anchor, all issuer-side: (i) the $250,000 Bridge Loan of October 21, 2011 (Note 5), whose principal automatically converts into 103,523 shares of common stock at $2.415 per share upon closing of the contemplated equity transaction - outstanding at the anchor and converted in February 2012, post-anchor; carried as debt with no bifurcation or separate derivative liability stated, an embedded conversion feature in the firm's own issued instrument staying issuer-side under the R-B2 / R-B7 carve-out; (ii) advances on convertible promissory notes of $170,000 carried as a current liability at the anchor (Note 6) - an advance on three convertible promissory notes totalling approximately $314,000 signed February 2, 2012 and converted into stock after year-end in connection with the Merger; (iii) 254,223 shares of common stock issued for compensation in August 2011 (Note 8), a plain share issuance. No warrants issued; no options outstanding at the anchor."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1514443_2011 (PACKET.md + primary.bin = Form 10-K f10k2011_anvex.htm, 808,854 B, sha256 abf5b311 verified against PACKET.md); whole read entire and in order plus over-broad stem sweep; venue guard partial-part BLOCKED verdict (Part II absent) FALSE on the body - the staged primary carries Part II entire (Items 5, 6, 7, 7A, 8 with audited financial statements and Notes 1-12, 9, 9A, 9B) alongside Parts I, III and IV, with no delegation to an absent exhibit",
+ "supersede": true
+}
