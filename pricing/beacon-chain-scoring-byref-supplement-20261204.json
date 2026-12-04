@@ -1,0 +1,590 @@
+{
+ "companion_stores": {
+  "bch.l1_gen_notional": "derivative-efts-hits-beacon7b-20261204T024317Z",
+  "gen.deriv_contracts": "derivative-efts-hits-c07-20261129T123907Z",
+  "menu.chain_cr_anchor": "derivative-efts-counts-chain-b-20261203T151809Z",
+  "menu.chain_ir_anchor": "derivative-efts-counts-chain-a-20261203T151817Z"
+ },
+ "completes": "the by-reference owed set named in beacon-chain-scoring-cr-l1-supplement-20261204 (755c95ef) and beacon-chain-scoring-ir-l1-supplement-20261204 (2d089ac2): gen.deriv_instruments, ir.irs_pl, cr.cds_pl, eq.gq_asr_completed",
+ "delivery": {
+  "banked_hit_rows_total": 542159,
+  "caveat": "the banked hits exceed the counts total by 18,196, entirely in gen.deriv_instruments (330,826 rows against 312,630 counted): 5 non-eq cells carry gte (capped) totals, each counted 10,000, and the hits walk stored the full sets for them; the hits are the walk's own stored account (progress face: hits_stored 542,159, tranche_complete true) and pricing stands on the hits. The other four leaves' rows equal their counts exactly.",
+  "counts_grand_total": 523963,
+  "gte_cells": [
+   {
+    "cell": "2001",
+    "form": "10-Q",
+    "leaf": "gen.deriv_instruments",
+    "relation": "gte",
+    "total": 10000
+   },
+   {
+    "cell": "2008",
+    "form": "10-Q",
+    "leaf": "gen.deriv_instruments",
+    "relation": "gte",
+    "total": 10000
+   },
+   {
+    "cell": "2009",
+    "form": "10-Q",
+    "leaf": "gen.deriv_instruments",
+    "relation": "gte",
+    "total": 10000
+   },
+   {
+    "cell": "2010",
+    "form": "10-Q",
+    "leaf": "gen.deriv_instruments",
+    "relation": "gte",
+    "total": 10000
+   },
+   {
+    "cell": "2013",
+    "form": "10-Q",
+    "leaf": "gen.deriv_instruments",
+    "relation": "gte",
+    "total": 10000
+   }
+  ],
+  "hits_minus_counts": 18196,
+  "per_leaf": {
+   "cr.cds_pl": {
+    "counts_by_form": {
+     "10-K": 4963,
+     "10-Q": 8063,
+     "EX-13": 0
+    },
+    "counts_total": 13026,
+    "distinct_pairs": 12358,
+    "duplicate_rows_removed": 668,
+    "hit_rows": 13026,
+    "universe": 12358
+   },
+   "eq.gq_asr_completed": {
+    "counts_by_form": {
+     "10-K": 15,
+     "10-Q": 11,
+     "EX-13": 0
+    },
+    "counts_total": 26,
+    "distinct_pairs": 21,
+    "duplicate_rows_removed": 5,
+    "hit_rows": 26,
+    "universe": 21
+   },
+   "gen.deriv_instruments": {
+    "counts_by_form": {
+     "10-K": 109193,
+     "10-Q": 203437,
+     "EX-13": 0
+    },
+    "counts_total": 312630,
+    "distinct_pairs": 312110,
+    "duplicate_rows_removed": 18716,
+    "hit_rows": 330826,
+    "universe": 312110
+   },
+   "ir.irs_pl": {
+    "counts_by_form": {
+     "10-K": 44785,
+     "10-Q": 97260,
+     "EX-13": 0
+    },
+    "counts_total": 142045,
+    "distinct_pairs": 134814,
+    "duplicate_rows_removed": 7231,
+    "hit_rows": 142045,
+    "universe": 134814
+   },
+   "ir.near_swap_outstanding": {
+    "counts_total": 56236,
+    "hit_rows": 56236,
+    "note": "already priced in the ir L1 closure supplement (2d089ac2); cited as banked, not re-priced"
+   }
+  }
+ },
+ "fragment": "beacon-chain-scoring-byref-supplement-20261204",
+ "frame": "register current heads, decided only, accession filing-year 2001-2025, dash normalization both sides",
+ "frame_totals": {
+  "cp": {
+   "ACTIVE_YE": 569,
+   "EXITED_YE": 40,
+   "INACTIVE": 4523,
+   "conflicts_dropped": 0,
+   "empty_accession_rows_excluded": 126,
+   "keys": 5273,
+   "n": 5132,
+   "usage": 609
+  },
+  "cr": {
+   "ACTIVE_YE": 315,
+   "EXITED_YE": 19,
+   "INACTIVE": 4796,
+   "conflicts_dropped": 0,
+   "empty_accession_rows_excluded": 126,
+   "keys": 5271,
+   "n": 5130,
+   "usage": 334
+  },
+  "eq": {
+   "ACTIVE_YE": 710,
+   "EXITED_YE": 104,
+   "INACTIVE": 4320,
+   "conflicts_dropped": 0,
+   "empty_accession_rows_excluded": 126,
+   "keys": 5275,
+   "n": 5134,
+   "usage": 814
+  },
+  "fx": {
+   "ACTIVE_YE": 1088,
+   "EXITED_YE": 106,
+   "INACTIVE": 3936,
+   "conflicts_dropped": 3,
+   "empty_accession_rows_excluded": 126,
+   "keys": 5274,
+   "n": 5130,
+   "usage": 1194
+  },
+  "ir": {
+   "ACTIVE_YE": 1278,
+   "EXITED_YE": 137,
+   "INACTIVE": 3717,
+   "conflicts_dropped": 1,
+   "empty_accession_rows_excluded": 126,
+   "keys": 5274,
+   "n": 5132,
+   "usage": 1415
+  }
+ },
+ "gaps": {
+  "banked_and_priced": [
+   "gen.deriv_instruments",
+   "gen.deriv_contracts",
+   "ir.irs_pl",
+   "cr.cds_pl",
+   "eq.gq_asr_completed",
+   "ir.near_swap_outstanding (priced at 2d089ac2; banked again in this walk, 56,236 rows = counted, not re-priced here)",
+   "cr.ndx_cds_pl_near_notional (priced at 755c95ef)"
+  ],
+  "remaining_open": "the eq L1 second leg (the lane-15 prefixed usage-verb anchors) is an unnamed set in the firing register's note, not leaf ids; it waits on a register naming, not a walk, and the eq L1 link stays partial on it as filed"
+ },
+ "gen_frame": {
+  "all_INACTIVE": 2550,
+  "any_usage": 2574,
+  "specimens": 5124
+ },
+ "hit_store": "derivative-efts-hits-byref-20261204T054350Z",
+ "leaves": {
+  "cr.cds_pl": {
+   "alone_cr": {
+    "ACTIVE_YE": 199,
+    "EXITED_YE": 13,
+    "INACTIVE": 123,
+    "P_ACTIVE": 0.594,
+    "P_EXITED": 0.039,
+    "P_INACTIVE": 0.367,
+    "P_usage": 0.633,
+    "R_usage": 0.635,
+    "hits": 335
+   },
+   "anchor_alone_restated_cr": {
+    "ACTIVE_YE": 199,
+    "EXITED_YE": 13,
+    "INACTIVE": 123,
+    "P_ACTIVE": 0.594,
+    "P_EXITED": 0.039,
+    "P_INACTIVE": 0.367,
+    "P_usage": 0.633,
+    "R_usage": 0.635,
+    "hits": 335
+   },
+   "composition_anchor_x_leaf": {
+    "ACTIVE_YE": 199,
+    "EXITED_YE": 13,
+    "INACTIVE": 123,
+    "P_ACTIVE": 0.594,
+    "P_EXITED": 0.039,
+    "P_INACTIVE": 0.367,
+    "P_usage": 0.633,
+    "R_usage": 0.635,
+    "hits": 335,
+    "universe": 12358
+   },
+   "overlap": {
+    "in_anchor": 12358,
+    "leaf_universe": 12358
+   },
+   "universe": 12358
+  },
+  "eq.gq_asr_completed": {
+   "accessions_normalized": [
+    "000001427218000055",
+    "000001427220000082",
+    "000095012310073935",
+    "000095012310078376",
+    "000095012310103118",
+    "000095012311018156",
+    "000095012312003543",
+    "000095017024108107",
+    "000104746905006240",
+    "000106082218000006",
+    "000106082219000004",
+    "000106082220000004",
+    "000119312508107687",
+    "000119312508170955",
+    "000119312508185524",
+    "000119312508228142",
+    "000130501415000083",
+    "000130501415000119",
+    "000161755323000007",
+    "000167486216000008",
+    "000167486217000090"
+   ],
+   "gen_hits": 0,
+   "per_class_hits": {
+    "cp": 0,
+    "cr": 0,
+    "eq": 0,
+    "fx": 0,
+    "ir": 0
+   },
+   "universe": 21
+  },
+  "gen.deriv_instruments": {
+   "alone": {
+    "gen_price": {
+     "P_all_INACTIVE": 0.275,
+     "R_all_INACTIVE": 0.279,
+     "all_INACTIVE": 712,
+     "any_usage": 1875,
+     "hits": 2587
+    },
+    "per_class": {
+     "cp": {
+      "ACTIVE_YE": 487,
+      "EXITED_YE": 31,
+      "INACTIVE": 2074,
+      "P_ACTIVE": 0.188,
+      "P_EXITED": 0.012,
+      "P_INACTIVE": 0.8,
+      "P_usage": 0.2,
+      "R_usage": 0.851,
+      "hits": 2592
+     },
+     "cr": {
+      "ACTIVE_YE": 254,
+      "EXITED_YE": 16,
+      "INACTIVE": 2323,
+      "P_ACTIVE": 0.098,
+      "P_EXITED": 0.006,
+      "P_INACTIVE": 0.896,
+      "P_usage": 0.104,
+      "R_usage": 0.808,
+      "hits": 2593
+     },
+     "eq": {
+      "ACTIVE_YE": 460,
+      "EXITED_YE": 61,
+      "INACTIVE": 2072,
+      "P_ACTIVE": 0.177,
+      "P_EXITED": 0.024,
+      "P_INACTIVE": 0.799,
+      "P_usage": 0.201,
+      "R_usage": 0.64,
+      "hits": 2593
+     },
+     "fx": {
+      "ACTIVE_YE": 832,
+      "EXITED_YE": 70,
+      "INACTIVE": 1688,
+      "P_ACTIVE": 0.321,
+      "P_EXITED": 0.027,
+      "P_INACTIVE": 0.652,
+      "P_usage": 0.348,
+      "R_usage": 0.755,
+      "hits": 2590
+     },
+     "ir": {
+      "ACTIVE_YE": 1024,
+      "EXITED_YE": 110,
+      "INACTIVE": 1458,
+      "P_ACTIVE": 0.395,
+      "P_EXITED": 0.042,
+      "P_INACTIVE": 0.562,
+      "P_usage": 0.438,
+      "R_usage": 0.801,
+      "hits": 2592
+     }
+    }
+   },
+   "composition_instruments_x_contracts": {
+    "gen_price": {
+     "P_all_INACTIVE": 0.096,
+     "R_all_INACTIVE": 0.03,
+     "all_INACTIVE": 77,
+     "any_usage": 729,
+     "hits": 806
+    },
+    "per_class": {
+     "cp": {
+      "ACTIVE_YE": 297,
+      "EXITED_YE": 13,
+      "INACTIVE": 496,
+      "P_ACTIVE": 0.368,
+      "P_EXITED": 0.016,
+      "P_INACTIVE": 0.615,
+      "P_usage": 0.385,
+      "R_usage": 0.509,
+      "hits": 806
+     },
+     "cr": {
+      "ACTIVE_YE": 189,
+      "EXITED_YE": 9,
+      "INACTIVE": 610,
+      "P_ACTIVE": 0.234,
+      "P_EXITED": 0.011,
+      "P_INACTIVE": 0.755,
+      "P_usage": 0.245,
+      "R_usage": 0.593,
+      "hits": 808
+     },
+     "eq": {
+      "ACTIVE_YE": 200,
+      "EXITED_YE": 18,
+      "INACTIVE": 589,
+      "P_ACTIVE": 0.248,
+      "P_EXITED": 0.022,
+      "P_INACTIVE": 0.73,
+      "P_usage": 0.27,
+      "R_usage": 0.268,
+      "hits": 807
+     },
+     "fx": {
+      "ACTIVE_YE": 381,
+      "EXITED_YE": 22,
+      "INACTIVE": 404,
+      "P_ACTIVE": 0.472,
+      "P_EXITED": 0.027,
+      "P_INACTIVE": 0.501,
+      "P_usage": 0.499,
+      "R_usage": 0.338,
+      "hits": 807
+     },
+     "ir": {
+      "ACTIVE_YE": 473,
+      "EXITED_YE": 42,
+      "INACTIVE": 292,
+      "P_ACTIVE": 0.586,
+      "P_EXITED": 0.052,
+      "P_INACTIVE": 0.362,
+      "P_usage": 0.638,
+      "R_usage": 0.364,
+      "hits": 807
+     }
+    },
+    "universe": 22006
+   },
+   "contracts_leg_restated": {
+    "gen_price": {
+     "P_all_INACTIVE": 0.141,
+     "R_all_INACTIVE": 0.05,
+     "all_INACTIVE": 127,
+     "any_usage": 772,
+     "hits": 899
+    },
+    "per_class": {
+     "cp": {
+      "ACTIVE_YE": 304,
+      "EXITED_YE": 13,
+      "INACTIVE": 582,
+      "P_ACTIVE": 0.338,
+      "P_EXITED": 0.014,
+      "P_INACTIVE": 0.647,
+      "P_usage": 0.353,
+      "R_usage": 0.521,
+      "hits": 899
+     },
+     "cr": {
+      "ACTIVE_YE": 197,
+      "EXITED_YE": 9,
+      "INACTIVE": 695,
+      "P_ACTIVE": 0.219,
+      "P_EXITED": 0.01,
+      "P_INACTIVE": 0.771,
+      "P_usage": 0.229,
+      "R_usage": 0.617,
+      "hits": 901
+     },
+     "eq": {
+      "ACTIVE_YE": 215,
+      "EXITED_YE": 18,
+      "INACTIVE": 667,
+      "P_ACTIVE": 0.239,
+      "P_EXITED": 0.02,
+      "P_INACTIVE": 0.741,
+      "P_usage": 0.259,
+      "R_usage": 0.286,
+      "hits": 900
+     },
+     "fx": {
+      "ACTIVE_YE": 399,
+      "EXITED_YE": 25,
+      "INACTIVE": 476,
+      "P_ACTIVE": 0.443,
+      "P_EXITED": 0.028,
+      "P_INACTIVE": 0.529,
+      "P_usage": 0.471,
+      "R_usage": 0.355,
+      "hits": 900
+     },
+     "ir": {
+      "ACTIVE_YE": 494,
+      "EXITED_YE": 43,
+      "INACTIVE": 363,
+      "P_ACTIVE": 0.549,
+      "P_EXITED": 0.048,
+      "P_INACTIVE": 0.403,
+      "P_usage": 0.597,
+      "R_usage": 0.38,
+      "hits": 900
+     }
+    }
+   },
+   "gen_L1_stage": {
+    "contracts_x_L1_restated": {
+     "P_all_INACTIVE": 0.029,
+     "R_all_INACTIVE": 0.004,
+     "all_INACTIVE": 11,
+     "any_usage": 374,
+     "hits": 385,
+     "universe": 8772
+    },
+    "instruments_x_contracts_x_L1": {
+     "P_all_INACTIVE": 0.029,
+     "R_all_INACTIVE": 0.004,
+     "all_INACTIVE": 11,
+     "any_usage": 373,
+     "hits": 384,
+     "universe": 8770
+    },
+    "l1_leaf": "bch.l1_gen_notional",
+    "l1_rows_in_store": 67030,
+    "l1_universe": 64883
+   },
+   "universe": 312110
+  },
+  "ir.irs_pl": {
+   "alone_ir": {
+    "ACTIVE_YE": 869,
+    "EXITED_YE": 78,
+    "INACTIVE": 357,
+    "P_ACTIVE": 0.666,
+    "P_EXITED": 0.06,
+    "P_INACTIVE": 0.274,
+    "P_usage": 0.726,
+    "R_usage": 0.669,
+    "hits": 1304
+   },
+   "anchor_alone_restated_ir": {
+    "ACTIVE_YE": 869,
+    "EXITED_YE": 78,
+    "INACTIVE": 358,
+    "P_ACTIVE": 0.666,
+    "P_EXITED": 0.06,
+    "P_INACTIVE": 0.274,
+    "P_usage": 0.726,
+    "R_usage": 0.669,
+    "hits": 1305
+   },
+   "composition_anchor_x_leaf": {
+    "ACTIVE_YE": 869,
+    "EXITED_YE": 78,
+    "INACTIVE": 357,
+    "P_ACTIVE": 0.666,
+    "P_EXITED": 0.06,
+    "P_INACTIVE": 0.274,
+    "P_usage": 0.726,
+    "R_usage": 0.669,
+    "hits": 1304,
+    "universe": 134740
+   },
+   "overlap": {
+    "in_anchor": 134740,
+    "leaf_universe": 134814
+   },
+   "universe": 134814
+  }
+ },
+ "loader_validation": {
+  "anchor_universes": {
+   "menu.chain_cr_anchor": {
+    "match": true,
+    "mine": 12358,
+    "published": 12358
+   },
+   "menu.chain_ir_anchor": {
+    "match": true,
+    "mine": 134795,
+    "published": 134795
+   }
+  },
+  "byref_supp_dedupe": {
+   "match": true,
+   "mine": {
+    "distinct_pairs": 4317,
+    "duplicate_rows_removed": 97,
+    "rows": 4414
+   },
+   "published": {
+    "distinct_pairs": 4317,
+    "duplicate_rows_removed": 97,
+    "rows": 4414
+   }
+  },
+  "c22l_dedupe": {
+   "match": true,
+   "mine": {
+    "distinct_pairs": 53799,
+    "duplicate_rows_removed": 2437,
+    "rows": 56236
+   },
+   "published": {
+    "distinct_pairs": 53799,
+    "duplicate_rows_removed": 2437,
+    "rows": 56236
+   }
+  },
+  "gen_contracts_leg_restated": {
+   "filed_bseven": {
+    "P_all_INACTIVE": 0.142,
+    "all_INACTIVE": 128,
+    "hits": 904
+   },
+   "mine": {
+    "P_all_INACTIVE": 0.141,
+    "all_INACTIVE": 127,
+    "hits": 899
+   },
+   "note": "growth drift only"
+  },
+  "gen_contracts_universe": {
+   "match": true,
+   "mine": 24746,
+   "published": 24746
+  },
+  "gen_contracts_x_L1_universe": {
+   "match": true,
+   "mine": 8772,
+   "published": 8772
+  }
+ },
+ "register_scored": "pricing/beacon-chain-firing.json (spine composition by reference)",
+ "verdicts": {
+  "cr_beacon": "spine composed entire; the second leg's accession set is identical to the anchor's (12,358 = 12,358); the completed node prices at the anchor price, P .633 / R .635; no cr verdict moves",
+  "eq_gq_asr_completed": "priced entire: 21 distinct accessions, zero on-frame specimens in every class; no price is supported and the eq T1b by-reference leg carries no register mass",
+  "gen_beacon": "spine composed entire on both legs; completed node (instruments x contracts) prices P .096 against ALL-INACTIVE; no gen verdict moves (N1a gen REJECT and P1a gen stratum stand as filed)",
+  "ir_beacon": "spine composed entire; the second leg is coextensive with the anchor node (99.9% of its universe inside the anchor universe, on-frame sets differing by one INACTIVE specimen); the completed node prices at the anchor price, P .726 / R .669; no ir verdict moves"
+ }
+}
