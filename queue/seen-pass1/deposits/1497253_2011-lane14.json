@@ -1,0 +1,57 @@
+{
+ "accession": "0001213900-11-005499",
+ "cik": "1497253",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form is named anywhere in the filing (swap / notional / hedg- stems as own-position terms zero hits filing-wide; the sole 'interest rate' hit is Item 1 market prose on ARM resets in third-party mortgages). The balance sheet at the June 30, 2011 anchor carries cash $1,775 and prepaid expense $2,500 as the only assets and accounts payable of $10,692 as the only liability; there is no debt of any kind and no derivative line item. Item 7A is not required (smaller reporting company). No CCIRS is named (R-B1 not engaged); the filer is a development-stage property-management services company, not a lender, so no IRLC/loans-held-for-sale pipeline arises.",
+   "location": "Balance Sheets (F-2); Notes 1-6; Item 7A (not required for smaller reporting companies); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "no interest-rate contract named anywhere in the filing; the filer carries no debt at all at the June 30, 2011 anchor (sole liability accounts payable $10,692)"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract, forward, or cross-currency swap is named anywhere in the whole read or sweep (currenc- / foreign / swap stems zero hits filing-wide). Operations are domestic (North and South Carolina vacation-property management services); Item 7A is not required for smaller reporting companies. No CCIRS, so no fx.ccirs payload (R-B1 not engaged).",
+   "location": "Item 1 Business; Item 7A (not required for smaller reporting companies); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "no foreign-exchange contract or exposure named anywhere in the filing; operations are domestic US only",
+    "fx.ccirs": "found-absent \u2014 no cross-currency interest rate swap or currency swap named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole read and stem sweep: no commodity instrument, exposure, or contract of this class is named anywhere in the filing (commodit- / floor / collar stems zero hits). No filer stance as a party to any futures contract (R-B11 not engaged) and no NPNS election is stated (R-B9 not engaged). The business is renovation and rental management services for third-party property owners; the Madison Energy Group patent license (Frigitek cooler controls) is a product license carried as an intangible asset, not a commodity position.",
+   "location": "Whole-filing read and stem sweep (no cp surface); Item 1 Business; Note 2 Intangible Assets",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract named anywhere in the filing; the only energy-related item is a patent license for cooler fan-speed controls carried as an intangible"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument (R-B15 not engaged): 'credit default' stem returns zero hits filing-wide and no credit-contingent surface of any kind is named. The filer has no debt and no lending; the only credit-adjacent surface is accounts payable owed by the Company itself \u2014 its own obligation, not a credit position (R-B13).",
+   "location": "Balance Sheets (F-2); Notes 1-6; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit-contingent instrument named anywhere in the filing; the filer has no debt and no credit exposure as a party"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract and no freestanding liability-classified own-share instrument: warrant and convert- stems return zero hits filing-wide, and there is no derivative or warrant liability on the anchor balance sheet. Item 5 states expressly: 'We do not have any stock option plans'; Note 1(D) states there were no common share equivalents outstanding at June 30, 2011 or 2010. The issuer complex is recorded on the eq.issuer payload.",
+   "location": "Item 5 Market for Registrant's Common Equity (Stock Option Grants); Note 1(D) Loss Per Share; Balance Sheets (F-2); whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "plain common stock only \u2014 6,802,500 shares outstanding at June 30, 2011 (founder shares for services and cash, private-placement shares at $0.10); preferred stock 10,000,000 shares authorized, none issued or outstanding; no warrants, options, rights or conversion features issued or outstanding"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1497253_2011 (10-K primary f10k2011_realestateres.htm, Real Estate Restoration and Rental, Inc., FY ended June 30, 2011); packet guard BLOCKED (partial-part, Part II absent) evaluated FALSE on the staged body \u2014 the body carries Part II entire (Items 5, 6, 7 MD&A, 7A, 8 audited financial statements with Notes 1-6, 9, 9A) alongside Parts I, III and IV, with no delegation to an absent exhibit, so the body proves whole on its own form",
+ "supersede": true
+}
