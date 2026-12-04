@@ -1,0 +1,59 @@
+{
+ "accession": "0001047469-11-002884",
+ "cik": 1497770,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Mortgage-pipeline derivatives held at the anchor, on the filer's own classification: Note 10 (Fair Value Measurements) states 'Derivative Instruments \u2014 Consist of interest rate lock commitments and forward sale agreements,' and its anchor-dated table at December 31, 2010 carries rate lock commitments of $158,557K notional (derivative assets $2,524K, derivative liabilities $567K) and forward sale contracts of $454,504K notional (assets $3,830K, liabilities $887K), tying to the balance sheet's derivative assets $6,354K and derivative liabilities $1,454K at December 31, 2010; Note 2 states 'Certain loan commitments and forward sales commitments meet the definition of a derivative and are recorded at fair value in the consolidated balance sheets,' and Note 10 records 'Both the rate lock commitments to borrowers and the forward sale contracts to buyers are undesignated derivatives.' The pipeline the commitments serve is live at the anchor: loans held for sale $302,851K on the December 31, 2010 balance sheet. The forward sale commitment's fair value is expressly the effect of interest rate movements between trade date and balance sheet date (Note 2 / Note 10) \u2014 the filer itself classes its rate locks as derivatives, so the pipeline grounds ir. The instruments are undesignated, so no designation and no dedesignation event exists (R-B6); Item 7A's 'not currently exposed to interest rate risk during the loan commitment, closing and delivery process' is the matched-funding economics of the same book, not a non-use statement \u2014 the commitments are carried as derivatives regardless.",
+   "location": "Note 10, Fair Value Measurements (Derivative Instruments; fair value adjustment components table at December 31, 2010); Note 2, Derivative Assets and Liabilities; Consolidated Balance Sheets (Derivative assets / Derivative liabilities); Note 11, Fannie Mae DUS Related Commitments; Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.rate_lock": "interest rate lock commitments to borrowers outstanding at December 31, 2010: $158,557K notional, fair value adjustment $1,957K (derivative contract assets $2,524K, liabilities $567K), Level 3, valued off U.S. Treasury price movements between rate lock date and balance sheet date (Note 10 table)",
+    "ir.forward_sale_commitments": "forward sale contracts to investors outstanding at December 31, 2010: $454,504K notional, fair value adjustment $2,943K (derivative contract assets $3,830K, liabilities $887K), entered simultaneously with the rate locks as the matched leg (Note 10)",
+    "ir.note": "tail form, prior period only: Note 10 'Other Derivatives' \u2014 in 2006 the firm purchased a three-year interest rate cap to limit the interest rate cost of the $42.5M note; the cap expired in 2009, before the anchor year, and the equity statement's 2008/2009 'unrealized gain on hedging instrument' rows ($20K / $22K, AOCI nil by December 31, 2009) are its R-D2 residue \u2014 not an FY2010 position and not an anchor-year dedesignation event"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no foreign-currency contract, exposure, or operation anywhere in the filing \u2014 Note 17 states the Company does not have any operations outside the United States; the currency stem hits are the cash-equivalents definition ('currency on hand') and substrings of 'incurrence/occurrence'; no currency swap and no cross-currency form exists (swap / cross-currency stems zero on the sweep), so R-B1 is not engaged.",
+   "location": "whole filing (Parts I, II and IV read entire); Note 17, Segments",
+   "state": "INACTIVE",
+   "features": {
+    "fx.evidence": "looked-and-absent: no FX instrument, foreign operation, or currency-denominated position stated anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked-and-absent over the whole read: no commodity contract, futures position, or physical-delivery book of any kind \u2014 the commodity stem returns zero hits filing-wide; the firm is a commercial real estate lender/servicer with no commodity surface. No NPNS election stated, so R-B9 is not engaged, and no futures stance as a party (R-B11).",
+   "location": "whole filing (Parts I, II and IV read entire)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.evidence": "looked-and-absent: no commodity instrument or contract stated anywhere in the filing (commodity stem zero hits)"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit-contingent payout instrument anywhere (R-B15 not engaged; credit default / CDS stems zero on the sweep). The credit surface is the Fannie Mae DUS risk-sharing guaranty on loans the firm itself originated and sold \u2014 guaranty obligation $8,928K and allowance for risk-sharing obligations $10,873K at December 31, 2010, carried under guaranty accounting (Notes 2, 3, 6) \u2014 loss exposure borne on the firm's own loan book, not a credit derivative position; the remaining credit/default mass is delinquency, collateral and covenant prose over the same book (R-B13).",
+   "location": "Note 6, Guaranty Obligation and Allowance for Risk-Sharing Obligations; Note 2, Guaranty obligation and allowance for risk-sharing obligations; Item 7, Credit Quality and Allowance for Risk-Sharing Obligations",
+   "state": "INACTIVE",
+   "features": {
+    "cr.evidence": "no credit-contingent payout: the credit surface is the DUS risk-sharing guaranty on own-originated loans under guaranty accounting and loan-book delinquency exposure \u2014 no CDS or credit derivative of any form"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity contract entered: no equity swap, own-share forward, purchased option, or held warrant anywhere in the filing \u2014 the warrant stem hits are all representations-and-warranties prose from the GSE/HUD programmes, plus one generic dilution sentence in Item 1A naming hypothetical future issuances 'through convertible or exchangeable securities, warrants or options' (R-B8 permission language, no instrument issued). No convertible debt stands (notes payable are plain bank debt, Note 9) and preferred shares are authorized with none issued. The 2010 Equity Incentive Plan restricted stock awards (465,761 shares granted, Note 12) are ASC 718 compensation apparatus, expressly outside the eq.issuer payload per FEATURES.md.",
+   "location": "Note 12, Share-Based Payment; Note 9, Notes Payable; Consolidated Balance Sheets (Equity); Item 1A, Risk Factors",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found: the underwriters' over-allotment (greenshoe) option granted by the Company in its December 2010 initial public offering over 221,292 additional shares at $10.00 per share \u2014 an issuer option over own shares, outstanding at December 31, 2010 and exercised January 19, 2011 (Note 13; Item 5). Equity-classified issuer instrument; never sets the eq state",
+    "eq.evidence": "no equity contract and no other issuer instrument: no warrants issued, no convertibles, no equity swaps or own-share forwards; restricted stock awards are employee compensation apparatus"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1497770_2010/ (bulk shard B (azure), capture run derivative-capture-bulk-b6-20261203T141013Z), primary verified against the packet face (accession 0001047469-11-002884, 10-K a2203050z10-k.htm, 1,208,582 B, sha256 61336e8b30c9844ad9a3882036d4d56feae54d3d5f1ef5a5749ad2075190961f); guard partial-part BLOCKED verdict evaluated on the body: FALSE \u2014 it does not hold; the staged body is the complete filing unit (Part I Items 1-4, Part II Items 5-9B entire with Item 7 MD&A in full, Item 7A market risk, and Item 8 incorporating the audited consolidated financial statements and Notes 1-19 filed in Part IV, Part III Items 10-14 incorporated by reference, Part IV Item 15), so the body was read whole; cover/designation check: Form 10-K cover designates Walker & Dunlop, Inc., 'For the fiscal year ended December 31, 2010', Commission file number 001-35000 \u2014 designation matches the key year; anchor December 31, 2010; read whole from the staged packet (Part III Items 10-14 and the signature block excluded per protocol)",
+ "supersede": true
+}
