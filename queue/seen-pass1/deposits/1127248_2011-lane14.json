@@ -4,38 +4,53 @@
  "classes": {
   "ir": {
    "dedesignated": false,
-   "evidence": "Form 40-F wrap body only: cover, controls certifications, governance boilerplate and incorporation-by-reference pointers; the packet carries primary.bin alone. The derivative-bearing surface stands in Exhibit 99.2 (Audited Consolidated Financial Statements) and Exhibit 99.3 (MD&A), neither in the packet \u2014 the look routes to those exhibits under R-B4 and the rows cap at UNRESOLVED naming them (the 60714 FY2002 form). No interest-rate evidence of any kind in the body (swap/hedg/deriv/notional stems zero hits).",
-   "location": "Form 40-F body entire (cover, Certifications and Disclosure, Exhibit Index); Exhibits 99.2/99.3 absent from packet",
-   "state": "UNRESOLVED"
+   "evidence": "MPS interest rate swaps designated as cash flow hedges are outstanding at the December 31, 2011 anchor: Note 24 carries a long-term derivative liability of $6.2 million for interest rate swaps at December 31, 2011 (2010 - $3.6 million) and states the Company has interest rate swaps on long-term debt of $13.8 million until 2021 and $9.2 million until 2025; Note 20 states the interest on the USD variable rate bonds is fixed through the MPS interest rate swaps (1996 Series bonds of $13.6 million, due 2021, fixed at 4.42 percent); the MD&A confirms two interest rate hedging contracts outstanding as at December 31, 2011 fixing the variable rates on $22.6 million USD of Maine Public Utilities Financing Bank bonds at MPS. Note 31 carries a live cash-flow-hedge AOCI component ($(10.9) million at the anchor), corroborating live designated hedges under R-D2. No cross-currency swap is named anywhere in the set (cross-currency stems zero hits), so no ir.ccirs double-grounding arises under R-B1. No dedesignation event is stated anywhere (dedesignat- stem zero hits); the swaps remain designated at the anchor.",
+   "location": "EX-99.2 Note 24 (Derivative Instruments), cash flow hedge balances and notional schedule; Note 20 (Long-Term Debt); Note 31 (AOCL); EX-99.3 Risk Management and Financial Instruments - Interest Rate Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "ir.swaps": "MPS pay-fixed interest rate swaps designated as cash flow hedges of USD variable-rate Maine Public Utilities Financing Bank bonds: $13.8 million notional until 2021 and $9.2 million until 2025 outstanding at December 31, 2011; long-term derivative liability $6.2 million at the anchor."
+   }
   },
   "fx": {
    "dedesignated": false,
-   "evidence": "Form 40-F wrap body only: cover, controls certifications, governance boilerplate and incorporation-by-reference pointers; the packet carries primary.bin alone. The derivative-bearing surface stands in Exhibit 99.2 (Audited Consolidated Financial Statements) and Exhibit 99.3 (MD&A), neither in the packet \u2014 the look routes to those exhibits under R-B4 and the rows cap at UNRESOLVED naming them (the 60714 FY2002 form). No FX evidence of any kind in the body (currenc- stem zero hits).",
-   "location": "Form 40-F body entire (cover, Certifications and Disclosure, Exhibit Index); Exhibits 99.2/99.3 absent from packet",
-   "state": "UNRESOLVED"
+   "evidence": "Foreign exchange forwards are outstanding at the December 31, 2011 anchor in two of Note 24's three books: designated cash flow hedges (current asset $2.7 million; long-term asset $2.8 million; notional EURO purchases of 9.6 million for Bayside capital projects and USD sales of $53.8 million in 2012 rising from Brunswick Pipeline revenue hedges, with further USD sales scheduled through 2016) and regulatory-deferral forwards (current asset $6.0 million; long-term asset $18.2 million against liability $7.9 million; NSPI fuel-purchase forwards to buy $256.0 million USD for 2012 at a weighted average rate of 0.9912, 81.3 percent of anticipated requirements, and $752.0 million USD across 2013-2016). The MD&A confirms the forwards in place as at December 31, 2011 and states there were no fuel-related foreign exchange swaps outstanding at the anchor. No cross-currency interest rate swap is named or described as exchanging interest streams anywhere in the set, so fx.ccirs is found-absent and no R-B1 double-grounding arises. HFT foreign exchange forwards traded in 2011 but carry nil notional at the anchor; the row grounds on the cash flow hedge and regulatory books. No dedesignation event is stated.",
+   "location": "EX-99.2 Note 24 (Derivative Instruments), cash flow hedge and regulatory deferral balances and notional schedules; EX-99.3 Foreign Exchange Risk (NSPI, Bayside Power, Brunswick Pipeline)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forwards": "FX forwards outstanding at December 31, 2011: NSPI fuel-purchase forwards (buy USD $256.0 million for 2012 at 0.9912; $752.0 million USD across 2013-2016) under regulatory deferral; Brunswick Pipeline USD sales forwards ($53.8 million in 2012, $78 million 2013-2016) and Bayside Power EURO purchase forwards (EUR 9.6 million 2012, EUR 2.8 million 2015) designated as cash flow hedges.",
+    "fx.ccirs": "found-absent: no cross-currency interest rate swap named or described as exchanging interest streams in the completed set; the MD&A states no fuel-related foreign exchange swaps were outstanding at December 31, 2011."
+   }
   },
   "cp": {
    "dedesignated": false,
-   "evidence": "Form 40-F wrap body only: cover, controls certifications, governance boilerplate and incorporation-by-reference pointers; the packet carries primary.bin alone. The derivative-bearing surface stands in Exhibit 99.2 (Audited Consolidated Financial Statements) and Exhibit 99.3 (MD&A), neither in the packet \u2014 the look routes to those exhibits under R-B4 and the rows cap at UNRESOLVED naming them (the 60714 FY2002 form). No commodity evidence of any kind in the body (commodit- stem zero hits).",
-   "location": "Form 40-F body entire (cover, Certifications and Disclosure, Exhibit Index); Exhibits 99.2/99.3 absent from packet",
-   "state": "UNRESOLVED"
+   "evidence": "Commodity derivatives are outstanding at the December 31, 2011 anchor across all three of Note 24's books: designated cash flow hedges (power swaps for Bear Swamp purchased power and gas swaps, with notional volumes scheduled through 2016 and a current liability of $8.1 million plus long-term power swap liability of $12.8 million); regulatory-deferral commodity swaps and forwards (coal purchases 0.5 million metric tonnes for 2012 and natural gas purchases and sales 20.1 Mmbtu for 2012, with derivative balances at the anchor); and HFT derivatives (power swaps and physical contracts, and natural gas swaps, futures, forwards and physical contracts with outstanding notionals at the anchor, including natural gas purchases of 89.0 Mmbtu for 2012). Physical energy contracts the filing elects under the NPNS exception are non-usage under R-B9 and are recorded on this row as such; the class grounds on the recognized financial contracts. The marked-to-market power contract between Bear Swamp (an equity-method investee) and its joint venture partner, a $9.6 million net liability at Bear Swamp at the anchor, is the investee's own contract carried through equity income, not a consolidated position of the registrant (R-B13), and does not ground this row. No dedesignation event is stated.",
+   "location": "EX-99.2 Note 24 (Derivative Instruments), cash flow hedge, regulatory deferral and HFT balances and notional schedules; Note 23 (Regulatory Matters), Deferrals Related to Derivative Instruments; EX-99.3 Commodity Price Risk and Risk Management and Financial Instruments",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.swaps": "Power swaps (Bear Swamp purchased power, designated cash flow hedges; notionals through 2016), gas swaps, and commodity swaps and forwards for coal and natural gas purchases and sales under regulatory deferral (coal 0.5 Mt and natural gas 20.1 Mmbtu for 2012) outstanding at December 31, 2011.",
+    "cp.futures": "Natural gas futures held within the HFT book (natural gas swaps, futures, forwards and physical contracts; purchases 89.0 Mmbtu for 2012) outstanding at December 31, 2011; the filer is a party to the instruments (R-B11).",
+    "cp.npns": "Physical energy contracts elected under the NPNS exception are not recognized on the balance sheet and are non-usage under R-B9 (Note 24 approach 1; Note 1X); the class grounds on the recognized swaps, futures and forwards."
+   }
   },
   "cr": {
    "dedesignated": false,
-   "evidence": "Form 40-F wrap body only: cover, controls certifications, governance boilerplate and incorporation-by-reference pointers; the packet carries primary.bin alone. The derivative-bearing surface stands in Exhibit 99.2 (Audited Consolidated Financial Statements) and Exhibit 99.3 (MD&A), neither in the packet \u2014 the look routes to those exhibits under R-B4 and the rows cap at UNRESOLVED naming them (the 60714 FY2002 form). No credit-derivative evidence in the body; the sole credit- hit is audit-services prose.",
-   "location": "Form 40-F body entire (cover, Certifications and Disclosure, Exhibit Index); Exhibits 99.2/99.3 absent from packet",
-   "state": "UNRESOLVED"
+   "evidence": "Whole completed set read entire plus stem sweep: no credit derivative or credit-contingent payout instrument appears anywhere - credit default, CDS and credit derivative stems return zero hits in all three exhibits, and Note 24's instrument census (futures, forwards, swaps and options over commodity, foreign exchange and interest rate underlyings) carries no credit class. The only credit surface is counterparty credit risk borne on receivables and derivative assets (Note 24, Credit Risk; MD&A, Credit Risk), which is exposure, not a position (R-B13). The parent guarantees in Note 27F (NSPI's limited guarantee of RESL indebtedness; Emera's guarantee of Bear Swamp's LIPA PPA obligations; Emera's guarantee, expiring May 9, 2012, of Bear Swamp's interest rate swaps with the Bank of Nova Scotia) are credit support of related parties' obligations: under the register's guarantee line a guarantee of another entity's derivative obligations classes neither the underlying class nor cr, and no payout under any guarantee is credit-contingent on a reference credit held as a position (R-B15 not engaged). Looked and absent over the whole read.",
+   "location": "EX-99.2 Note 24 (Derivative Instruments) census and Credit Risk section; Note 27F (Guarantees and Letters of Credit); EX-99.3 Credit Risk; stem sweep over EX-99.1/99.2/99.3",
+   "state": "INACTIVE"
   },
   "eq": {
    "dedesignated": false,
-   "evidence": "Form 40-F wrap body only: cover, controls certifications, governance boilerplate and incorporation-by-reference pointers; the packet carries primary.bin alone. The derivative-bearing surface stands in Exhibit 99.2 (Audited Consolidated Financial Statements) and Exhibit 99.3 (MD&A), neither in the packet \u2014 the look routes to those exhibits under R-B4 and the rows cap at UNRESOLVED naming them (the 60714 FY2002 form). No equity-contract evidence in the body (warrant stem zero hits); cover lists common and Series A preferred shares outstanding only, no instrument terms.",
-   "location": "Form 40-F body entire (cover, Certifications and Disclosure, Exhibit Index); Exhibits 99.2/99.3 absent from packet",
-   "state": "UNRESOLVED"
+   "evidence": "Whole completed set read entire plus stem sweep: no equity contract of any class appears - Note 24's derivative census carries no equity swaps, forwards or options, and the warrant stem returns zero hits in the financial statements and MD&A (the single AIF hit is 'circumstances so warrant' prose). No convertible instruments, no held warrants or equity positions, and no freestanding liability-classified own-share instruments are stated anywhere, so nothing grounds eq under R-B2 or R-D6. The equity surface is issuer-side only and is recorded on the eq.issuer payload: the senior management stock option plan (3.4 million common shares reserved at December 31, 2011, options outstanding at the anchor), deferred share units, 122,830,102 common shares and 6,000,000 Series A First Preferred Shares outstanding. No dedesignation event is stated.",
+   "location": "EX-99.2 Note 28 (Common Stock), Note 29 (Stock-Based Compensation), Note 30 (Cumulative Preferred Stock); Note 24 census carries no equity contracts; stem sweep over EX-99.1/99.2/99.3",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer-side only: senior management stock option plan (3.4 million common shares reserved at December 31, 2011; options outstanding at the anchor, ten-year maximum term, graduated vesting) and deferred share units; capital of 122,830,102 common shares and 6,000,000 Series A First Preferred Shares outstanding. No warrants, convertibles or liability-classified own-share instruments."
+   }
   }
  },
- "coverage": "partial",
+ "coverage": "whole",
  "fiscal_year": 2011,
  "reader": "lane14",
- "source": "staged packet queue/seen-pass1/packets/1127248_2011/ (PACKET.md + primary.bin, 40-F wrap shell; guard BLOCKED sustained on the body)",
+ "source": "completed set store/ex13/1127248-fy2011/ (40-F primary doc-1.bin + EX-99.1 AIF doc-2.bin + EX-99.2 audited consolidated financial statements caps/1127248_2011-ex992/doc-2.bin + EX-99.3 MD&A caps/1127248_2011-ex993/doc-2.bin; all sha256-verified against the index-manifest.json in each directory); completion read superseding the wrap-only shell deposit",
  "supersede": true
 }
