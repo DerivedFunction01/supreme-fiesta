@@ -1,0 +1,50 @@
+{
+ "accession": "0001193125-12-072886",
+ "cik": 1519751,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no interest-rate contract of any form is named anywhere in the filing - the 'swap' stem returns four hits, all commodity swaps or the Note 8 policy sentence pairing them with foreign exchange contracts; no interest rate swap, cap, floor or collar appears ('collar' zero hits; the single 'floor' hit is an officer biography, Armstrong Flooring). The Company's debt is floating-rate bank debt (revolver and Term Loan A, LIBOR-based) carried unhedged; Item 7A's interest-rate section is a sensitivity only (a hypothetical 100bp change moves annual interest expense ~$4M) with no rate derivative named. No rate position at the December 31, 2011 anchor and no hedge designation in the class, so no dedesignation event (the 'dedesignat-' stem returns zero hits filing-wide).",
+   "location": "Item 7A Interest Rate Risk; Note 7 Debt; Note 8 Financial Instruments; stem sweep over the whole body (swap hits commodity-only)",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Held at the December 31, 2011 anchor: Note 8 states the gross U.S. dollar equivalent notional amount of all foreign currency derivative hedges outstanding at December 31, 2011 was $142.3 million, representing a net settlement receivable of $1.5 million, on contracts pertaining to the Canadian dollar, Chinese yuan and Mexican peso, designated as cash flow and fair value hedges; the fair-value table carries foreign currency contracts at the anchor (assets $2.5M / liabilities $1.0M at December 31, 2011), and $1.0M of net currency derivative losses sit in OCI at the anchor expected to be reclassified into earnings within the next twelve months - a live designated hedge book at year-end (R-D1 anchor-dated outstanding assertion; R-D2 corroboration). Item 7A: forward foreign exchange contracts principally hedge currency fluctuations in foreign-currency-denominated transactions; one-day VAR on the FX contracts $2.0M at December 31, 2011. No dedesignation, discontinuation or termination event is attested anywhere in the filing ('dedesignat-' stem zero hits), so the flag is false (R-B6 not engaged).",
+   "location": "Note 8 Financial Instruments (FX outstanding assertion and fair-value table); Note 21 AOCI (derivative hedging component); Item 7A Foreign Exchange Rate Risk",
+   "state": "ACTIVE_YE",
+   "features": {
+    "fx.forward": "forward foreign exchange contracts over CAD, CNY and MXN exposures, designated as cash flow and fair value hedges; outstanding at Dec 31, 2011: gross notional $142.3M USD-equivalent, net settlement receivable $1.5M; fair value assets $2.5M / liabilities $1.0M; $1.0M net currency derivative losses in OCI at the anchor to be reclassified within 12 months; Item 7A one-day VAR $2.0M; no dedesignation event attested"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Held at the December 31, 2011 anchor: Note 8's anchor-dated fair-value table carries commodity contracts on the balance sheet at December 31, 2011 (assets $0.1M / liabilities $0.5M; December 31, 2010: assets $2.0M), and the MD&A counterparty-risk passage names 'foreign currency and commodity derivative contracts' with derivative assets of $2.6M at December 31, 2011 - exactly the FX $2.5M plus commodity $0.1M of the Note 8 table. Note 8's sentence 'There were no material commodity swap contracts outstanding for the years ended December 31, 2011 and 2010' is a materiality statement about swaps, not an absence assertion: it quantifies rather than negates, and size never decides (R-D7; R-B3 analog) - the anchor-dated carrying table is position evidence and decides ACTIVE_YE under R-D1. The programme itself is in-year and standing: 'from time to time, we enter into commodity swaps to manage the price risk associated with forecasted purchases of materials used in our operations,' accounted for as economic hedges with changes in fair value in current earnings. No dedesignation event attested ('dedesignat-' stem zero hits).",
+   "location": "Note 8 Financial Instruments (fair-value table and commodity swap programme); MD&A Counterparty Risk (derivative assets $2.6M at Dec 31, 2011)",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.swap": "commodity swaps entered into from time to time to manage price risk on forecasted purchases of materials, accounted for as economic hedges (fair-value changes in current earnings); anchor-dated fair-value table carries commodity contracts at Dec 31, 2011: assets $0.1M / liabilities $0.5M (Dec 31, 2010: assets $2.0M); the filing's 'no material commodity swap contracts outstanding' sentence is a materiality/size statement and does not defeat the carrying table (R-D1/R-D7)"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no credit derivative of any form - no credit default swap, credit-linked note or credit-contingent payout is named anywhere. The credit surfaces are all risk borne, not positions: allowances for doubtful accounts against customer receivables and customer-default risk discussion (Risk Factors, MD&A, Notes 1/2), counterparty credit exposure on the Company's own FX and commodity derivative contracts (Note 8 / MD&A Counterparty Risk - R-B13 attribution boundary), standby letters of credit ($21.9M issued under a $30M facility) and surety bonds ($16.3M), which support the Company's own obligations, and customary events-of-default boilerplate in the debt agreements ('There were no events of default as of December 31, 2011'). No credit position at the anchor and no dedesignation event.",
+   "location": "Notes 1, 2 and 7 (receivables allowances, standby LCs, surety bonds, debt covenants); MD&A Counterparty Risk; stem sweep over the whole body (credit/default stems all risk-borne contexts)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read and stem sweep: no held equity contract - no purchased equity option, equity forward or equity swap over another's shares, and no freestanding liability-classified own-share instrument (the balance sheet's derivative liabilities are FX and commodity contracts only). The Item 12 equity-compensation table's 'options, warrants and rights' column resolves by its own footnote to 20,146,020 stock options plus 2,197,901 restricted stock units - no warrants are outstanding. The equity surface is issuer-side throughout and rides the eq.issuer payload: 2011 Long-Term Incentive Plan options and RSUs (Note 11), and the September 6, 2011 Rights Plan (Note 10) - Series A Junior Participating Preferred Stock purchase rights issued as a dividend, expiring October 3, 2012 - an issued poison-pill instrument, issuer-side under R-B2, never an eq position. The 3,357 shares surrendered by optionees in payment of exercise price and tax withholding are spot settlement of exercised awards, not an own-share forward (R-B10 not engaged). No dedesignation event.",
+   "location": "Note 10 Shareholders' Equity (Rights Plan); Note 11 Share-Based Compensation; Item 12 Equity Compensation Plan Information; Note 5 / statements of equity (shares surrendered)",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "issuer-side equity complex: 2011 Long-Term Incentive Plan stock options (20,146,020 outstanding at Dec 31, 2011) and restricted stock units (2,179,901 non-vested); September 6, 2011 Rights Plan - one Series A Junior Participating Preferred Stock purchase right per common share, issued as a dividend, exercise price $55.00, expiring October 3, 2012 (Exhibit 4.1 Rights Agreement) - an issued poison-pill instrument, issuer-side under R-B2; no warrants outstanding (Item 12 footnote resolves the table to options plus RSUs)"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1519751_2011 (PACKET.md + primary.bin = Form 10-K d289278d10k.htm, 1,603,676 B, sha256 7b2dd07a9e45736194f205f1e78f9204bf4e789c155d1c10236910a7b66fd661); Fortune Brands Home & Security, Inc., FY ended December 31, 2011, anchor December 31, 2011; whole read entire and in order plus over-broad stem sweep; venue guard partial-part BLOCKED verdict (Part II absent) FALSE on the body - Part II is present entire in the staged primary (Items 5, 6, 7, 7A, 8, 9, 9A, 9B all present with content, incl. Item 8 audited financial statements with Notes 1-22, the auditor's report and Schedule II), so the body proves whole on its own form and reads whole",
+ "supersede": true
+}
