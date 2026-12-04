@@ -1,0 +1,44 @@
+{
+ "accession": "0001019687-12-001032",
+ "cik": 1355848,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest rate derivative anywhere in the whole read or sweep: swap-, hedg-, notional, collar and dedesignat- stems zero hits filing-wide, and Note 1 states no derivatives or hedge accounting policy. The debt is plain related-party paper at fixed stated rates \u2014 the Isabel Moeller note (6% per annum, Note 4), officer loans and subordinated salary-conversion notes (6% per annum, Note 4) \u2014 plus a legacy accrued debenture interest balance of $19,049 (Note 3); the December 31, 2011 balance sheet carries no derivative asset or liability line. Item 7A is stated Not applicable. No CCIRS is named, so R-B1 is not engaged; the firm is a children's media company, not a mortgage bank, so no IRLC pipeline form arises.",
+   "location": "Whole read of the Form 10-K (Items 1-9B, Notes 1-13 at F-7-F-18) and post-read stem sweep; Item 7A; Notes 3-4",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign currency contract, forward, option or cross-currency swap anywhere in the whole read or sweep: currenc- and foreign-exchange stems zero hits filing-wide. The firm licenses its brands internationally and receives advances and royalties (Item 1), but no FX exposure, hedging statement or currency position is stated anywhere; no AOCI or translation balance appears in equity. fx.ccirs found-absent; R-B1 not engaged.",
+   "location": "Whole read and post-read stem sweep; Item 1 (licensing); consolidated balance sheet at F-3",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or physical-delivery election anywhere in the whole read or sweep. The sole futures- stem hit in the entire filing is the Commodity Futures Trading Commission named in Item 10 director-standards boilerplate \u2014 the CFTC frame with no filer stance as a party (R-B11); no NPNS election is stated (R-B9 not engaged). The business is children's DVDs, CDs, toys and books.",
+   "location": "Whole read and post-read stem sweep; Item 10 (excluded governance region, sweep-covered)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read or sweep: credit-default and CDS stems zero hits; R-B15 not engaged. The guarantee- hits are the Tollytots license's guaranteed minimum royalty payments owed TO the Company and cannot-guarantee prose in MD&A \u2014 neither is a credit position. Consumer credit on the firm's products is provided by third parties without recourse to the Company (Item 1, Government Regulation), which is not a filer credit position (R-B13).",
+   "location": "Whole read and post-read stem sweep; Item 1; Item 7 MD&A",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No held equity contract \u2014 no equity swap, own-share forward entered as a party, purchased option, or held warrant anywhere in the whole read or sweep (R-D6 and R-B10 not engaged; the right of first refusal on shares purchasable under the Kahn consulting option is an issuer-side term of a compensation grant, not a freestanding forward). Issuer instruments are recorded under eq.issuer.",
+   "location": "Whole read and post-read stem sweep; Item 5; Notes 5, 9, 10",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found \u2014 issuer-side instruments, both equity-carried with no derivative or warrant liability on the December 31, 2011 balance sheet, so under R-B2 v2 the equity-classified issued warrants stay issuer-side: (1) warrants to purchase 471,108 shares of common stock at $0.40 per share, issued with the 2010 Rule 506 private placement (one warrant per share sold), outstanding and exercisable at December 31, 2011, expiring November 18, 2013 (Item 5, Warrants and Rights; Note 10); offering costs were offset against additional paid in capital and no warrant liability is carried. (2) Stock options under the 2008 Stock Option Plan: options to purchase 14,995,000 shares outstanding at December 31, 2011 (10,545,000 exercisable), weighted-average exercise price $0.43 (Item 5 equity compensation table; Notes 5 and 9) \u2014 issuer compensation instruments. No convertible debt is outstanding at the anchor (the Isabel Moeller note was partially converted into 1,000,000 shares on April 1, 2011 as a debt-for-equity exchange of plain debt, Note 4/Note 5)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1355848_2011/ (bulk shard B (azure) capture, run derivative-capture-bulk-b5-20261203T141012Z). Cover/designation check first: the Form 10-K cover designates Genius Brands International, Inc., \"For the fiscal year ended December 31, 2011\" \u2014 designation matches the FY2011 key, accession 0001019687-12-001032 is the FY2011 report's own; anchor December 31, 2011. Read whole from primary.bin (genius_10k-123111.htm, 1,519,886 B, sha256 d783182e0d291504514c715633ef1520989fedbac9e6368004861fbf0d537df9) entire and in order \u2014 Part I (Items 1-4), Part II (Items 5, 6, 7, 7A, 8, 9, 9A, 9B), Part IV (Item 15) and the financial statements and Notes 1-13 at F-1-F-18 \u2014 with Part III Items 10-14 and the signature block excluded as known-empty per protocol; post-read over-broad stem sweep over the whole body with every hit eyeballed (deriv- 1 hit, brand-licensing sense; hedg-/swap-/notional/collar/floor/bifurcat-/embedded/dedesignat-/currenc- stems zero). Guard disposition: the packet's BLOCKED partial-part verdict (Part II absent) is FALSE on the staged body \u2014 Part II stands entire in the primary, Items 5-9B with MD&A and the F-page statements bound in the same document; coverage whole rests on the body, not the guard.",
+ "supersede": true
+}
