@@ -32,9 +32,12 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import bakeoff_pass2 as bp  # noqa: E402
 import mine_pre2001 as mp  # noqa: E402
+
+from families.battery import load_leaves  # noqa: E402
 
 
 def price(flags, units, idxs, target):
@@ -62,11 +65,7 @@ def main():
     firing = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)
     leaf_class = {}
     leaf_kind = {}
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "build_leaves", args.leaves_py)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = load_leaves(args.leaves_py).module
     for (lid, cls, kind, query, _src, _role) in mod.L:
         leaf_class[lid] = cls
         leaf_kind[lid] = mp.leaf_operands(query)[0]

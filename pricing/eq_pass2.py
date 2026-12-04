@@ -37,6 +37,9 @@ from multiprocessing import Pool
 
 import zstandard
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from families.battery import load_phrase_extract  # noqa: E402
+
 
 class TextExtractor(HTMLParser):
     def __init__(self) -> None:
@@ -237,7 +240,7 @@ def main() -> int:
                     help="process pool size for the firing pass; 1 = serial")
     args = ap.parse_args()
 
-    battery = json.loads(open(args.battery).read())
+    battery = load_phrase_extract(args.battery).data
     comp_terms = [e["term"] for e in battery["named_lists"]["EQUITY_COMP_KEYWORDS"]]
 
     patterns = {fid: rx for fid, _, _, rx in FORMS}

@@ -50,7 +50,6 @@ Requires: zstandard, numpy, scikit-learn, scipy. Venue only.
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import re
 import sys
@@ -59,10 +58,13 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import bakeoff_pass2 as bp  # noqa: E402
 import kmeans_extract as km  # noqa: E402
 import mine_pre2001 as mp  # noqa: E402
+
+from families.battery import load_leaves  # noqa: E402
 
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 WORD_RE = re.compile(r"[a-z0-9]+")
@@ -110,13 +112,6 @@ def core_matchers(export_path):
         if f["form"] == "cand_pslra":
             pslra = regex_fn(f["pattern"], f.get("flags", ""))
     return core, pslra
-
-
-def load_module(path, name):
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def sentence_fires(sent_toks, operands):
@@ -172,7 +167,7 @@ def main():
 
     t0 = time.time()
     core_fns, pslra_fn = core_matchers(args.boil_export)
-    leaves_mod = load_module(args.leaves_py, "build_leaves")
+    leaves_mod = load_leaves(args.leaves_py).module
     operands_by_class = defaultdict(list)
     for row in leaves_mod.L:
         lid = row[0]
