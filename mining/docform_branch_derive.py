@@ -73,7 +73,7 @@ def derive(body: bytes) -> dict:
     head = raw[:200_000]
     filer_ciks = set(FILER_CIK.findall(head))
     combined_header = len(filer_ciks) >= 2
-    text = html_to_text(raw)
+    text = html_to_text(body)
     low = text.lower()
     head_text = low[:60_000]
     combined_text = (
