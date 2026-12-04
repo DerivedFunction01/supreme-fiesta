@@ -43,6 +43,7 @@ import csv
 import itertools
 import json
 import math
+import sys
 import time
 from collections import Counter, defaultdict
 from multiprocessing import Pool
@@ -50,9 +51,12 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from families.battery import battery_phrases, load_leaves  # noqa: E402
+
 import kmeans_extract as km
 import mine_pre2001
-from kmeans_extract import body_text, era_of, load_battery_phrases, span_windows
+from kmeans_extract import body_text, era_of, span_windows
 from mine_full import STOPWORDS, TOKEN_RE, html_to_text
 
 RESOLVED = ("ACTIVE_YE", "INACTIVE", "EXITED_YE")
@@ -394,10 +398,7 @@ def _leaf_worker(accession):
 
 
 def leaf_firing_sets(units, db_path, leaves_py, workers=8):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("build_leaves", leaves_py)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = load_leaves(leaves_py).module
     ids = [row[0] for row in mod.L]
     parsed = [mine_pre2001.leaf_operands(row[3]) for row in mod.L]
     if INTERNED:
@@ -699,7 +700,7 @@ def main():
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
-    battery = load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
     units, cache = load_units(args.knowns, args.db_pre)
     bases = make_bases(units)
     result = {"bases": {}, "form": "pass 2 gold legs; shared pricing per "

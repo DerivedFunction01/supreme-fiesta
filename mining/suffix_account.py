@@ -58,9 +58,13 @@ import sys
 import time
 from collections import Counter
 
-sys.path.insert(0, ".")
+from families.bootstrap import ensure_cwd_on_path  # noqa: E402
+ensure_cwd_on_path()
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bakeoff_pass2 as bp  # noqa: E402
 from kmeans_extract import body_text  # noqa: E402
+
+from families.battery import load_phrase_extract  # noqa: E402
 
 HEADLINE = {"instruments": {"instruments"},
             "contracts": {"contracts"},
@@ -271,7 +275,7 @@ def gen_space(battery_dir, defs_dir, pools_override=None):
     given, maps class -> evaluated PREFIX surfaces (from
     prefix_pools_eval.py); those pools replace the AST pools
     and the AST pools stand as the subset check beside them."""
-    core = json.load(open(os.path.join(battery_dir, "core.json")))
+    core = load_phrase_extract(os.path.join(battery_dir, "core.json")).data
     bases = core["bases"] + core["spec_bases"]
     base_groups = {b["term"]: set(b.get("groups") or []) for b in bases}
     base_by_term = {b["term"]: b for b in bases}

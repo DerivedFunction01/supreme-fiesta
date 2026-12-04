@@ -43,9 +43,12 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import bakeoff_pass2 as bp  # noqa: E402
 import kmeans_extract as km  # noqa: E402
+
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 HAZARDS = [("future", "futures"), ("forward", "forwards")]
 
@@ -88,7 +91,7 @@ def main():
     units, _ = bp.load_units(args.knowns, args.db_pre,
                              keep_toks=True, intern=False,
                              normalize_amounts=True)
-    battery = km.load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
 
     from snowballstemmer import stemmer
     porter = stemmer("porter")

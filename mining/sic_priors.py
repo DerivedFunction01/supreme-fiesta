@@ -10,7 +10,9 @@ appended per unit. Reported: every rule/path touching a sic feature
 with its pricing-half price, surviving counts under both forms, and
 SIC coverage per basis. SIC is never priced standalone.
 
-The SIC map is an input (--sic-map CSV with cik,sic columns). With
+The SIC map is an input (--sic-map Parquet with cik,sic columns;
+the table of record is mining/sic-map.parquet, read through the
+finalized loader in tools/convert_oracle.py). With
 --fetch-sic, the map is built venue-side from the SEC submissions
 API (data.sec.gov/submissions/CIK##########.json, the filer's
 current SIC) for exactly the CIKs the bases carry, and written to
@@ -22,7 +24,6 @@ is not a historical SIC series.
 Venue execution only.
 """
 import argparse
-import csv
 import json
 import sys
 import time
@@ -32,8 +33,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import bakeoff_pass2 as bp  # noqa: E402
 import extraction_pipeline as pl  # noqa: E402
+
+from families.battery import battery_phrases, load_leaves  # noqa: E402
 
 UA = {"User-Agent": "derivative-user-lane03 research admin@example.com"}
 
@@ -52,17 +56,28 @@ def fetch_sic_map(ciks, out_path):
         except Exception as exc:  # named in the coverage account
             print(f"sic fetch failed cik {cik}: {exc}", flush=True)
         time.sleep(0.11)
-    with open(out_path, "w", newline="") as fh:
-        w = csv.writer(fh)
-        w.writerow(["cik", "sic"])
-        for cik, sic in sorted(rows.items()):
-            w.writerow([cik, sic])
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    table = pa.table({
+        "cik": pa.array([int(c) for c in sorted(rows, key=int)],
+                        type=pa.int32()),
+        "sic": pa.array([rows[c] for c in sorted(rows, key=int)],
+                        type=pa.string()),
+    })
+    pq.write_table(table, out_path, compression="zstd",
+                   use_dictionary=True)
     return rows
 
 
 def load_sic_map(path):
+    repo = Path(__file__).resolve().parent.parent
+    if str(repo) not in sys.path:
+        sys.path.insert(0, str(repo))
+    from tools.convert_oracle import load_table
+
     out = {}
-    for r in csv.DictReader(open(path)):
+    for r in load_table(path).to_pylist():
         sic = (r.get("sic") or "").strip()
         if sic:
             out[str(r["cik"])] = sic
@@ -154,11 +169,11 @@ def main():
     ap.add_argument("--nonuse-data", default="")
     ap.add_argument("--sic-map", default="")
     ap.add_argument("--fetch-sic", action="store_true")
-    ap.add_argument("--sic-map-out", default="sic-map.csv")
+    ap.add_argument("--sic-map-out", default="sic-map.parquet")
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
-    battery = bp.load_battery_phrases(args.leaves_py)
+    battery = battery_phrases(load_leaves(args.leaves_py))
     units, _ = bp.load_units(args.knowns, args.db_pre, keep_toks=True)
     bases = bp.make_bases(units)
     firing = bp.leaf_firing_sets(units, args.db_pre, args.leaves_py)

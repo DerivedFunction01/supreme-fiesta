@@ -24,6 +24,15 @@ from pathlib import Path
 import zstandard
 
 HERE = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from families.token_templates import (  # noqa: E402
+    CP_COMMODITY as COMMODITY,
+    CP_INSTRUMENT as INSTRUMENT,
+    TOKEN_RE,
+    phrase_positions,
+    near_fire,
+)
 FIXTURE_DB = HERE / "fixture.sqlite"
 PANEL_CSV = HERE / "derivatives_data.csv"
 KNOWNS_CSV = HERE / "knowns.csv"
@@ -57,19 +66,6 @@ def html_to_text(raw: bytes) -> str:
     return " ".join("".join(parser.parts).split())
 
 
-TOKEN_RE = re.compile(r"[a-z][a-z0-9'’.-]*")
-COMMODITY = {
-    "commodity", "commodities", "natural", "crude", "oil", "gasoline",
-    "diesel", "heating", "propane", "butane", "ethane", "ethanol",
-    "electricity", "power", "coal", "corn", "soybean", "soybeans",
-    "wheat", "copper", "aluminum", "aluminium", "gold", "silver",
-    "steel", "rubber", "fuel", "fuels", "energy", "lng", "lpg",
-    "kerosene", "petroleum", "distillates",
-}
-INSTRUMENT = {
-    "swap", "swaps", "futures", "forward", "forwards", "collar",
-    "collars", "cap", "caps", "floor", "floors",
-}
 PHRASES = {
     "commodity swaps": ("commodity", "swaps"),
     "commodity swap": ("commodity", "swap"),
@@ -126,23 +122,6 @@ TRAPS = [
     ("0000030554-13-000006", "DuPont FY2012", "ACTIVE_YE", "OTC+exchange, desig + not"),
     ("0000091142-21-000025", "A.O. Smith FY2020", "INACTIVE", "standing programme, none o/s at YE"),
 ]
-
-
-def phrase_positions(tokens, pos, phrase):
-    out = []
-    n = len(phrase)
-    for i in pos.get(phrase[0], ()):
-        if tuple(tokens[i:i + n]) == phrase:
-            out.append(i)
-    return out
-
-
-def near_fire(pos_a, pos_b, w):
-    for a in pos_a:
-        j = bisect_left(pos_b, a - w)
-        if j < len(pos_b) and pos_b[j] <= a + w:
-            return True
-    return False
 
 
 def doc_forms(tokens, pos):
