@@ -1,0 +1,58 @@
+{
+ "accession": "0001078782-12-001033",
+ "cik": 1518461,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form named anywhere in the filing - no swap, cap, floor, collar or rate lock; the swap-, hedg-, notional-, collar-, floor- and 'interest rate' stems all return zero hits filing-wide. The December 31, 2011 balance sheet carries no debt: total assets are $75 cash; liabilities are a $5,117 non-interest-bearing advance from a shareholder (director) with no written agreement or interest terms and $2,680 accrued expenses/accounts payable (F-4, Note E); cash paid for interest in FY2011 was $0 (F-7). No CCIRS (R-B1 not engaged); no mortgage pipeline (development-stage shell with no operations).",
+   "location": "Balance Sheets F-4; Statements of Cash Flows F-7; Note E (shareholder advance); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "no interest rate instrument named anywhere in the filing; no interest-bearing debt at the anchor",
+    "ir.ccirs": "found-absent: no cross-currency or currency swap named in the filing"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, position or exposure named anywhere; the currency and cross-currency stems return zero hits filing-wide. The registrant is a Nevada development-stage shell with U.S. operations only, $75 of cash, and no revenues; there is no translation surface or AOCI. No CCIRS, so no double-grounding arises (fx.ccirs found-absent, priced from the silence side).",
+   "location": "Whole body read; stem sweep (currency / cross-currency zero hits); Balance Sheets F-4",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "no foreign currency contract or exposure named anywhere in the filing",
+    "fx.ccirs": "found-absent: no currency swap of any form named in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, position or exposure of any form; the commodit- stem returns zero hits filing-wide. The registrant is a development-stage shell formed to seek a business combination in any industry (Item 1); it has no operations, no revenues and no inventory, takes no stance as a party to any futures (R-B11 not engaged), and makes no NPNS election (R-B9 not engaged).",
+   "location": "Item 1 Business; whole body read; stem sweep (commodit- zero hits)",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity instrument or exposure named anywhere in the filing"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative or credit-contingent payout of any form; the 'credit default' and guarantee stems return zero hits filing-wide (R-B15 not engaged). The registrant has issued no guarantee and holds no credit-linked instrument; its only liabilities are the shareholder advance and accrued expenses, which are its own obligations, not a credit position (R-B13).",
+   "location": "Whole body read; stem sweep (credit default / guarantee zero hits); Balance Sheets F-4",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative, guarantee or credit-contingent payout named anywhere in the filing"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no held equity contract and no freestanding liability-classified own-share instrument. The issuer complex is plain common stock only: 100,000 shares issued for services at inception on December 30, 2010 (60,000 to the president/director, 40,000 to the secretary) and outstanding unchanged at December 31, 2011; no preferred shares have been issued (Note D). Note A states expressly there are no common stock equivalents outstanding and no dilutive potential common shares at either year-end. The only option-form language is generic prose listing 'incentive stock options' among the perceived benefits a target business may obtain by becoming public - future permission language with no plan, grant or instrument behind it (R-B8). The Amplitech letter of intent (Note F) is a post-year-end business-combination LOI, not an equity derivative.",
+   "location": "Note A (EPS: no common stock equivalents / no dilutive potential shares); Note D Common Stock; Note F Subsequent Events; Item 7 MD&A (incentive stock options prose); stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "100,000 shares of common stock issued for services at inception (Dec 30, 2010) to the two officers, outstanding unchanged at the anchor; no preferred issued; no warrants, options or convertibles issued or outstanding on the filer's own statements"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1518461_2011 (PACKET.md + primary.bin f10k123111_10k.htm), Form 10-K for fiscal year ended December 31, 2011, read whole",
+ "supersede": true
+}
