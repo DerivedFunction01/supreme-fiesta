@@ -1,0 +1,51 @@
+{
+ "accession": "0001193125-12-143392",
+ "cik": 1352010,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 7A (Interest Rate Risk) states 'We do not use derivative financial instruments to hedge our risk of interest rate volatility,' and Note 1 (Interest rate risk) repeats the statement. The only rate exposure is cash and the PNC revolving line of credit at LIBOR plus 1.25% (Note 7; MD&A Liquidity), undrawn at December 31, 2011 (no revolver balance on the balance sheet at either year-end) \u2014 a plain borrowing, not a position. Swap and notional stems return zero hits over the whole body; no rate contract in-year or at the anchor, so INACTIVE not EXITED_YE (R-B5). No hedge designation exists anywhere, so no dedesignation event (R-B6).",
+   "location": "Part II, Item 7A (Interest Rate Risk); Item 8, Note 1 (Interest rate risk), Note 7 \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Express non-use form: Item 7A and Note 1 both state the Company does not use derivative financial instruments to hedge interest rate volatility; exposure is the LIBOR+1.25% PNC revolver (undrawn at the anchor) and cash balances only"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use: Item 7A (Foreign Exchange Risk) states 'We do not use derivative financial instruments to hedge the risk of foreign exchange volatility,' and Note 1 (Foreign currency risk) repeats it. The firm earns revenues principally in EUR/GBP/RUB and incurs costs principally in HUF/EUR/RUB; the $3.6M FY2011 foreign exchange loss is a transaction/translation loss on those flows and AOCI is currency translation only (R-D2) \u2014 exposure borne, not a position. No FX contract of any form named anywhere in the whole read; no cross-currency swap, so R-B1 is not engaged. No hedge designation exists, so no dedesignation event (R-B6).",
+   "location": "Part II, Item 7A (Foreign Exchange Risk); Item 8, Note 1 (Foreign currency risk) \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "Express non-use form: Item 7A and Note 1 both state the Company does not use derivative financial instruments to hedge foreign exchange volatility; EUR/GBP/RUB revenue and HUF/EUR/RUB cost exposure is unhedged and borne",
+    "fx.ccirs": "found-absent \u2014 no cross-currency interest rate swap (or any swap) named anywhere in the whole read; swap stem zero hits filing-wide"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position, or NPNS election anywhere in the whole read (R-B11 stance and R-B9 election both not engaged): the commodity stem's only hits are a Ukrainian-economy risk-factor sentence and Item 7A's generic sensitivity-analysis boilerplate listing 'commodity prices' among the rates and prices it evaluates \u2014 class-unspecified generic text with no instrument and no position (R-B12). The filer is an IT services firm with no commodity surface. No dedesignation event (nothing designated).",
+   "location": "Whole read \u2014 sweep stems; Part II, Item 7A (sensitivity boilerplate)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout anywhere in the whole read (R-B15 not engaged; credit-default stems zero hits). The credit surface is trade accounts receivable and unbilled revenue concentration (Thomson Reuters 15.9% of accounts receivable at Dec 31, 2011, Item 7A) \u2014 counterparty exposure borne, not a credit position (R-B13) \u2014 plus own-support guarantees: bank guarantees securing performance under client contracts (Note 3, restricted cash) and guarantees of key employees' bank loans (Note 16; total commitment $823K at December 31, 2011, losses estimated remote, no provision recognized) \u2014 guarantees supporting the firm's own and its employees' obligations, not sold credit protection. No dedesignation event.",
+   "location": "Whole read \u2014 Part II, Item 7A (Concentration of Credit and Other Risk); Item 8, Notes 3 and 16",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option, or held warrant anywhere in the whole read (R-D6: no warrants held \u2014 the only warrant hits are the Item 12 equity-compensation table column header), and no freestanding liability-classified own-share instrument: the balance sheet carries no derivative or warrant liability at either year-end. Issuer instruments (Series A-1/A-2/A-3 convertible preferred; puttable common stock) are recorded under eq.issuer per R-B2/R-B10 and ground no eq position. Employee stock options under the 2006 Stock Option Plan are compensation apparatus (R-D5), not issuer financing specimens. No dedesignation event.",
+   "location": "Item 8, Note 12 (Preferred and Common Stock); Consolidated Balance Sheets \u2014 whole read",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer instruments, no eq position: Series A-1 convertible redeemable preferred (2,054,884 shares) and Series A-2 convertible redeemable preferred (384,855 shares) outstanding at December 31, 2011, carried at $85,940K in mezzanine equity (holder redemption right absent a qualified offering; both series converted into common stock at the February 2012 IPO, Note 17), and Series A-3 convertible preferred (290,277 shares, issued 2010) \u2014 conversion features unbifurcated, no derivative liability carried for any series. Puttable common stock: common shares issued as acquisition consideration (Rodmon, Note 2) carrying an attached put at the original per-share value if no qualified offering or reorganization event occurred within a specified period; carried within stockholders' equity, not liability-classified \u2014 the Company repurchased 114,432 puttable shares on a holder's put exercise in 2010 ($932K), and the puts on the remaining 56,896 shares expired unexecuted during 2011, leaving 0 puttable shares outstanding at December 31, 2011 (Note 12, 'Puttable Stock')"
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1352010_2011 (expansion draw bulk supply, bulk shard B (azure), capture run derivative-capture-bulk-b5-20261203T141012Z), primary verified against the packet face (10-K d319550d10k.htm, 1,955,332 B, sha256 075afdcb); packet guard-clean (no BLOCKED verdict issued); cover/designation check first: Form 10-K cover designates EPAM Systems, Inc., 'For the Fiscal Year Ended December 31, 2011' (Commission file number 001-35418) \u2014 designation matches the key year; accession 0001193125-12-143392 is the FY2011 report's own accession; anchor December 31, 2011; the financial statements stand inside the primary at Part IV, Item 15 (Notes 1-17), no delegation to an absent exhibit; read whole from the staged packet",
+ "supersede": true
+}
