@@ -1,0 +1,44 @@
+{
+ "accession": "0001193125-11-055171",
+ "cik": 1492298,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate derivative position in-year or at the December 31, 2010 anchor. The filing's only interest-rate surface is its debt: $225.0 million of fixed-rate 8.125% Senior Notes due 2018 and $160.9 million of mortgage indebtedness ($100.6 million fixed at 6.30%; $60.3 million variable at 90-day LIBOR plus 4.5%, subject to a 1.0% LIBOR floor that is a term of the mortgage loans themselves, not a bifurcated or separately carried derivative - no derivative asset or liability appears on the consolidated balance sheet or in Note 6's fair value disclosures). The swap- stem has exactly one hit filing-wide, Item 7A: 'We may manage, or hedge, interest rate risks related to our borrowings by means of interest rate swap agreements' - permissive may-hedge language with no swap entered, outstanding or terminated in the period (R-B8 permissive form; R-B5), so INACTIVE not EXITED_YE. No cross-currency swap is named, so fx.ccirs is found-absent and R-B1 is not engaged; the Company is a healthcare REIT that commenced operations November 15, 2010, not a mortgage bank, so the IRLC form is not engaged. No hedge designation exists anywhere, so no dedesignation event (R-B6 not engaged; dedesignat- stem zero hits).",
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Item 2 - Mortgage Indebtedness; Note 5 - Debt; Note 6 - Fair Value of Financial Instruments; consolidated balance sheet (F-3); stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure or operation anywhere in the filing: the currenc- stem is zero hits filing-wide, no forward, swap or option on any currency is named, and no cross-currency interest rate swap appears, so fx.ccirs is found-absent and R-B1 is not engaged. The portfolio is entirely U.S. healthcare real estate (86 properties across 19 states) leased to subsidiaries of New Sun, and Item 7A names interest rate risk as the Company's primary market risk exposure with no FX exposure stated. No in-year FX use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk; Item 1 - Business; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity derivative position of any form: the commodit- stem is zero hits filing-wide, no futures, forward, swap or option on any commodity is named, and no NPNS election is stated (R-B9 not engaged). The Company owns healthcare real estate only; no futures mention exists in any frame, so no party stance arises under R-B11. No in-year commodity-derivative use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Item 1 - Business; Item 2 - Properties; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, credit-linked note, total return swap or credit-contingent payout contract anywhere in the filing: 'credit default' and 'credit deriv' stems are zero hits, so R-B15 is not engaged. The credit surface is exposure borne only: Note 11's concentration-of-credit-risk disclosure (all properties leased to New Sun, all rental revenue from those leases) is tenant counterparty exposure, not a credit position (R-B13), and the guarantees in the filing run to the Company's own obligations (New Sun's guarantee of the Lease Agreements; Sabra's and subsidiaries' guarantees of the Senior Notes), not reference-credit payouts. No protection is bought or sold in any form.",
+   "location": "Note 11 - Commitments and Contingencies (Concentration of Credit Risk); Item 1 - Tenants and Operators; Note 5 - Debt; stem sweep over the whole primary",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap or forward, no purchased option, and no held warrant on another firm's stock (R-D6): the warrant- stem is zero hits filing-wide. No own-share forward contract was entered (R-B10 not engaged) and Item 5 states the Company did not repurchase any shares of its common stock during the period from the Separation Date through December 31, 2010. No freestanding liability-classified own-share instrument exists, so nothing grounds eq under R-B2 v2/v3/v4. The Senior Notes are plain non-convertible debt with issuer redemption options only, and preferred stock is authorized but zero shares are issued or outstanding, so no issuer financing instrument stands on the eq.issuer payload, which is found-absent. The stock options and restricted stock units outstanding under the 2009 Performance Incentive Plan (Note 7, including the Carry-Over Options assumed from Old Sun) are employee equity compensation, expressly not issuer financing instruments under the eq.issuer boundary; the Operating Partnership units' redemption right (for Sabra shares or, at Sabra's option, cash) is a partnership-interest term, not a warrant or conversion feature.",
+   "location": "Item 5 - Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities; Note 7 - Stock-Based Compensation; Note 5 - Debt; consolidated balance sheet (F-3); stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Found-absent: no warrants or conversion features issued or outstanding at the December 31, 2010 anchor - the warrant- stem is zero hits filing-wide; the 8.125% Senior Notes due 2018 are non-convertible (issuer redemption/make-whole provisions only); preferred stock ($.01 par, 10,000,000 authorized) has zero shares issued and outstanding. Employee stock options and restricted stock units under the 2009 Performance Incentive Plan are equity compensation, outside this payload per the eq.issuer boundary."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "expansion draw bulk supply (bulk shard B (azure); lane 02 capture derivative-capture-bulk-b6-20261203T141013Z), primary verified against the packet face (accession 0001193125-11-055171, 10-K d10k.htm, 1666116 B, sha256 3a3ee2e2f710994bca0fa39ee1778d9b516cc56603c4612808114ff9d81152dd); packet carries a venue guard BLOCKED verdict ('partial-part shell: Part III/IV structure present, Part II absent') - FALSE on the body: the staged primary proves whole on its own form - complete 10-K with Part I (Items 1, 1A, 1B, 2, 3, 4), Part II entire (Items 5, 6, 7 MD&A, 7A, 8, 9, 9A, 9B), Part III (Items 10-14 incorporated by reference to the proxy statement, the known-empty exclusion), Part IV Item 15 with the Item 8 consolidated financial statements and Notes 1-11 (F-1 to F-26) and Schedule III (F-27 to F-31) inside the primary, and signatures - no delegation to an absent exhibit; cover/designation check first: Form 10-K cover of Sabra Health Care REIT, Inc. designates the fiscal year ended December 31, 2010 - designation matches the key year, anchor December 31, 2010; read from the staged packet",
+ "supersede": true
+}
