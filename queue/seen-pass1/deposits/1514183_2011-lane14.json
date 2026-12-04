@@ -1,0 +1,57 @@
+{
+ "accession": "0001213900-12-000322",
+ "cik": 1514183,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate contract of any form named anywhere in the filing - no swap, cap, floor, collar or rate lock; the swap stem hits are the registrant name (Gold Swap Inc.) only. The December 31, 2011 balance sheet carries no debt at all: sole asset cash $1,752, sole liability accounts payable $3,500 (F-2). The single interest rate hit is the gold-price risk factor listing interest rates among the factors affecting gold prices - market prose, not a position. No CCIRS (R-B1 not engaged); no mortgage pipeline (development-stage precious-metals recycling venture, no operations).",
+   "location": "Balance Sheets F-2; Note 1 (no debt or rate instrument); Item 1A gold-price risk factor; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "no interest rate instrument named anywhere in the filing; no debt outstanding at the anchor"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, position or exposure named anywhere; the foreign currenc- stem returns zero hits filing-wide. Planned operations are U.S.-based purchases of used jewelry for refining and resale; no foreign-currency borrowing, no translation surface, no AOCI. No CCIRS, so no double-grounding arises (fx.ccirs found-absent, priced from the silence side).",
+   "location": "Whole body read; stem sweep (foreign currenc- zero hits)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "no foreign currency contract or exposure named anywhere in the filing",
+    "fx.ccirs": "found-absent: no currency swap of any form named in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative of any form. The registrant is a development-stage company that has not commenced operations and generated no revenues (Item 1, MD&A): it holds no inventory, has entered no purchase, sale, forward or futures contract, and has no refinery agreement. Its planned business (buying used jewelry and precious metals at scrap prices for refining and spot resale) is stated entirely in future/intent form - programme language with no position in-year or at the anchor (R-B5/R-B8). The sole commodit- hit is Part III director legal-history boilerplate (commodities law violations) - CFTC-frame text with no filer stance as a party (R-B11). No NPNS election is stated (R-B9 not engaged).",
+   "location": "Item 1 Business; Item 7 MD&A (no revenues, plan of operation); Balance Sheets F-2; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form; planned precious-metals purchasing business never commenced, stated in intent form only (R-B5/R-B8)"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, or credit-contingent payout instrument anywhere in the filing; R-B15 is not engaged - the credit default stem returns zero hits. The only credit surface is Note 1 cash-policy prose (the Company minimizes credit risk on its bank cash by evaluating the credit quality of its financial institution) - exposure borne on its own cash, priced under R-B13, not a cr position. No guarantee given over another entity is stated; MD&A states there are no off-balance sheet arrangements.",
+   "location": "Note 1 Cash policy; Item 7 Off-Balance Sheet Arrangements; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere in the filing; bank-cash credit quality prose is exposure borne (R-B13)"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity contract held by the filer - no equity swap, forward, purchased option or held warrant - and no freestanding liability-classified own-share instrument: the balance sheet carries no warrant or derivative liability (F-2) and Note 4 states the Company has no instruments requiring fair value disclosure at December 31, 2011 and 2010. Item 12 states expressly: We do not have any outstanding options, warrants or other securities exercisable for or convertible into shares of our common stock. Nothing grounds eq under R-B2 v2/v3 or R-D6. The issuer complex is carried on the eq.issuer payload.",
+   "location": "Item 12 Security Ownership; Item 5 Equity Compensation Plans; Note 1 Earnings per Share; Note 5 Stockholders Equity; Balance Sheets F-2",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent of instruments: no warrants, options, or convertibles issued or outstanding at the anchor - Item 12 express statement (no outstanding options, warrants or other securities exercisable for or convertible into common stock); Item 5 states the Company has no equity compensation plans; Note 1 EPS states the Company has no common stock equivalents; the share-based payments policy (Note 1) names warrants/options only as generic award forms with no award behind it. Issuances in the period are plain common stock only: 30,631,200 shares outstanding at the anchor (9,000,000 founder shares and 131,200 private-placement shares for cash; 21,500,000 shares issued to officers/directors for services, Note 5). Preferred stock 5,000,000 shares authorized, none issued and outstanding (F-2)."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1514183_2011 (PACKET.md + primary.bin = Form 10-K f10k2011_goldswap.htm, 642,033 B, sha256 b402e26b verified against PACKET.md); whole read entire and in order plus over-broad stem sweep; packet guard-clean per PACKET.md and the staged body proves whole on its own form (Parts I-IV entire, Item 8 audited financial statements with Notes 1-5 bound inside the primary, no delegation to an absent exhibit)",
+ "supersede": true
+}
