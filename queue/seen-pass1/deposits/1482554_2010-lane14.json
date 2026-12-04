@@ -1,0 +1,56 @@
+{
+ "accession": "0001079973-11-000077",
+ "cik": 1482554,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form anywhere in the filing: the swap-, notional-, cap/floor/collar- and lock stems return zero hits over the whole body, and the sole 'interest rate' hit is forward-looking-statements factor prose ('Any change in interest rates or inflation'). The filer's only borrowing is advances from its officer of $226 at July 31, 2010, non-interest bearing and due on demand (MD&A Liquidity; Note 5) - plain related-party debt, not a derivative; the balance sheet carries no other liability beyond accounts payable and accrued compensation, and interest income for FY2010 is $16. No CCIRS is named, so R-B1 is not engaged; the filer is a photo-sharing website operator, not a mortgage bank, so no IRLC/loans-held-for-sale pipeline form arises. No in-year rate-contract use is attested, so INACTIVE not EXITED_YE (R-B5).",
+   "location": "Balance Sheets at July 31, 2010 (Advances from officer $226); Item 7 MD&A - Liquidity and Capital Resources; Note 5 - Related Party Transactions; stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Whole read plus stem sweep: no interest-rate derivative, swap, cap, floor, collar or rate lock is named or described anywhere in the filing; the only debt-like item is $226 of non-interest-bearing officer advances due on demand. Looked-and-absent over the complete filing unit."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-currency contract, exposure or CCIRS anywhere: the business is a domestic USD photo-sharing website; the only 'currency' stem hits are ASU No. 2010-13 standards prose (exercise price denominated in the currency of a market) in the recent-pronouncements sections, which is policy text, not a position (R-D3). No forward, swap or option on any currency is named; R-B1 is not engaged (fx.ccirs found-absent on the sweep).",
+   "location": "Item 1 - Business; Item 7 MD&A; Notes 1-5 entire; stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "No FX instrument or foreign-currency exposure appears anywhere in the filing; operations, revenues (none yet) and obligations are USD-denominated domestic items only. Looked-and-absent over the complete filing unit."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "No commodity contract, futures position or NPNS election anywhere: the filer is a development-stage photo-sharing website with no operations revenue, no physical-delivery contracts and no commodity exposure; the sole 'commodity' hit is Commodity Futures Trading Commission questionnaire boilerplate in the Part III director text - the CFTC frame, not a filer stance as a party (R-B11 not engaged) - and the futures- stem otherwise returns only 'future' prose (future dividends, future funding, future subscriptions). R-B9 is not engaged (no NPNS statement).",
+   "location": "Item 1 - Business; Item 7 MD&A; Notes 1-5 entire; stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "No commodity derivative, futures contract or physical-delivery contract of any kind is named or described anywhere in the filing. Looked-and-absent over the complete filing unit."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative, credit default swap, credit-linked instrument or credit-contingent payout anywhere ('credit default' stem zero hits); R-B15 is not engaged. The only credit surface is Note 1's Concentration of Credit Risk policy prose over temporary cash investments (the filer held no cash above FDIC insured amounts at July 31, 2010) - exposure borne, not a position (R-B13). The ASU No. 2010-11 text on credit-risk transfer by subordination is standards-adoption prose describing an embedded-derivative clarification, not an instrument of the filer (R-D3; no bifurcated feature of the filer's own exists for R-B7 to class).",
+   "location": "Note 1 - Summary of Significant Accounting Policies (Concentration of Credit Risk); Item 7 MD&A - Recent Accounting Pronouncements (ASU 2010-11); stem sweep over the whole primary",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "No credit derivative or credit-contingent payout contract of any form appears anywhere in the filing; credit content is cash-concentration policy prose only. Looked-and-absent over the complete filing unit."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity swap, forward, purchased option or held warrant (R-D6 not engaged), and no freestanding liability-classified own-share instrument (R-B2 v2/v3 not engaged): Note 1 states the filer has no stock compensation plan and has made no grants since inception, and that 'since inception, PhotoAmigo has not issued any potentially dilutive securities'; Note 3 records only plain common-stock issuances (for assets, cash and services) and 5,000,000 authorized preferred shares never issued; Item 5 records no recent sales of unregistered securities. The warrant-/option- stem hits are diluted-EPS definitional boilerplate ('options, warrants, or convertible debt arrangements') and impairment-review prose ('warrant adjustments'), not instruments. Issuer complex recorded on the eq.issuer payload as found-absent.",
+   "location": "Note 1 - Summary of Significant Accounting Policies (Stock-based Compensation; Per Share Amounts); Note 3 - Stockholders' Equity; Item 5 - Recent Sales of Unregistered Securities",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "found-absent - no issuer instrument of derivative form exists: no warrants, options, convertible securities or conversion features have been issued since inception (Note 1: no stock compensation plan, no grants, no potentially dilutive securities issued since inception); Note 3 carries plain common-stock issuances only (2,100,000 shares for website/domain assets, the balance for cash and services) and 5,000,000 authorized preferred shares with none issued or outstanding at July 31, 2010."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1482554_2010 (expansion draw bulk supply, bulk shard B (azure), capture run derivative-capture-bulk-b6-20261203T141013Z), primary verified against the packet face (accession 0001079973-11-000077, 10-K photoamigo_10k.htm, 634693 B, sha256 e9c2b3be100e537e13c84d1246efb59bd4678a81f3685659c3752dd830c7690c); cover/designation check first: Form 10-K cover of PhotoAmigo, Inc. designates the fiscal year ended July 31, 2010 - designation matches the key, anchor July 31, 2010; packet carries a venue guard BLOCKED verdict ('partial-part shell: Part III/IV structure present, Part II absent') - FALSE on the body: the staged primary carries Part II entire (Item 5, Item 6 not required, Item 7 MD&A, Item 8 audited financial statements with Notes 1-5, Items 9/9A(T)/9B) alongside Parts I, III and IV, so the body proves whole on its own form and reads whole; read from the staged packet, entire and in order (Part III Items 10-14 and signature block excluded as known-empty), plus the over-broad stem sweep with every hit eyeballed",
+ "supersede": true
+}
