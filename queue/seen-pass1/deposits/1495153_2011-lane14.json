@@ -1,0 +1,56 @@
+{
+ "accession": "0000950123-11-082290",
+ "cik": "1495153",
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "No interest-rate contract of any form is named anywhere in the whole read or sweep (the swap stem returns exactly one hit filing-wide \u2014 the non-use sentence itself). Item 5's off-balance-sheet statement says expressly: 'we do not have any outstanding off-balance sheet derivative financial instruments, guarantees, interest rate swap transactions or foreign currency forward contracts,' and Item 11 states 'We have not used any derivative financial instruments to hedge interest rate risk.' The anchor debt book is plain paper: HDFC Bank overdrafts of $3.9 million drawn under term-deposit-secured working capital facilities, small secured bank loans over motor vehicles and finance leases (Note 24), all at stated fixed/floating rates with no swap overlay. No CCIRS is named (R-B1 not engaged); the filer is an online travel agency, not a lender, so no IRLC/loans-held-for-sale pipeline arises.",
+   "location": "Item 5 Off-Balance Sheet Arrangements; Item 11 Interest Rate Risk; Item 5 Liquidity and Capital Resources; Note 24 Loans and Borrowings; Note 31 Interest Rate Risk profile; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "ir.nonuse": "Express non-use in two places: the Item 5 off-balance-sheet statement denies any outstanding interest rate swap transactions at March 31, 2011, and Item 11 states no derivative financial instruments have been used to hedge interest rate risk. Rate exposure is borne on term deposits ($16.9 million fixed rate) and bank overdrafts ($3.9 million variable rate), with a 100-basis-point sensitivity of $0.04 million disclosed."
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Express non-use attested four times: the risk factors, the Item 5 market-risk section, Item 11, and Note 5 each state the group currently does not have any hedging agreements or similar arrangements with any counter-party to cover its exposure to fluctuations in foreign exchange rates, and the Item 5 off-balance-sheet statement denies any outstanding foreign currency forward contracts. The USD/INR exposure is borne \u2014 non-INR trade and other receivables $3.6 million, payables $11.0 million and cash $1.0 million at March 31, 2011 (Note 31 net exposure $(6.4) million), a 10% USD appreciation sensitivity of \u2212$0.6 million against FY2011 profit disclosed, and approximately 7.2% of FY2011 revenue received in USD. No forward, option, or cross-currency swap of any form is named; no CCIRS, so no fx.ccirs payload (R-B1 not engaged).",
+   "location": "Item 3 Risk Factors; Item 5 and Item 11 Foreign Exchange Risk; Item 5 Off-Balance Sheet Arrangements; Note 5 Financial Risk Management; Note 31 Currency Risk",
+   "state": "INACTIVE",
+   "features": {
+    "fx.nonuse": "The filer states in the risk factors, the MD&A market-risk section, Item 11 and Note 5 that it has no hedging agreements or similar arrangements with any counter-party covering foreign exchange fluctuations, and denies outstanding foreign currency forward contracts in the off-balance-sheet statement; the exposure (MMT India's INR functional currency against USD receipts and balances) is borne unhedged."
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Looked and absent over the whole read and stem sweep: no commodity instrument, exposure, or contract of this class is named anywhere in the filing. Fuel price volatility appears only as an industry factor affecting the filer's airline suppliers (Note 5 Market and Operational Risk and the business prose) \u2014 supplier economics, not a filer position or programme (R-B11 not engaged), and no NPNS election is stated (R-B9 not engaged). The business is an online travel agency (air ticketing; hotels and packages).",
+   "location": "Whole-filing read and stem sweep (no cp surface); Note 5 Market and Operational Risk",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "No commodity contract, programme, or exposure of the filer's own is stated anywhere in the filing; the only commodity-adjacent prose is fuel-price volatility as a supplier/industry risk factor."
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit derivative or credit-contingent payout instrument (R-B15 not engaged): the 'credit default' stem returns zero hits filing-wide and no CDS, total-return, or protection contract is named. The credit surface is trade and other receivables borne \u2014 $12.9 million at the anchor, maximum exposure and ageing in Note 31, an impairment loss of $424,512 in FY2011 (Note 11) \u2014 exposure borne, not a credit position (R-B13). The approximately $18.4 million of bank guarantees were obtained by the group from YES Bank in favour of IATA against the group's own payment default \u2014 the filer is the guaranteed party, not a guarantor of another entity's obligations \u2014 and Item 5 states there are no other financial guarantees or similar commitments to guarantee payment obligations or those of third parties.",
+   "location": "Note 5 Credit Risk; Note 31 Financial Instruments (credit risk, impairment losses); Note 11 Finance Income and Costs; Item 5 Liquidity and Capital Resources and Off-Balance Sheet Arrangements; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "No credit derivative, credit-linked payout, or guarantee of another entity's obligations is stated; counterparty and receivables credit risk is borne and provided against, and the only guarantees in the filing are bank guarantees issued for the filer itself."
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "No equity position over another firm's shares and no freestanding liability-classified own-share instrument is stated. The filing's one derivative surface is issuer-side: the separable embedded derivative inside the filer's own Series A/B/C convertible and redeemable preference shares, carried on the eq.issuer payload. No held warrant, equity swap, own-share forward, or repurchase contract is stated (R-D6 / R-B10 not engaged); the warrant hits in the sweep are option-plan grant language, beneficial-ownership boilerplate, and dividend cheque warrants. The May 2011 Luxury Tours & Travel acquisition earn-out (Note 37) is a post-anchor business-combination arrangement that closed after the anchor \u2014 no position was held at March 31, 2011.",
+   "location": "Note 3(c)(iv)\u2013(v); Note 24 Convertible and Redeemable Preference Shares; Note 31 Fair Values; Item 6 Share Incentive Plans; Note 37 Subsequent Events; whole-filing read and stem sweep",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "The filer's own issued complex, fully extinguished at the anchor. The Series A/B/C convertible and redeemable preference shares are compound instruments (equity, liability, and embedded derivative components \u2014 Note 3(c)(iv), Note 24). The separable embedded derivative is the anti-dilution price-protection adjustment clause obliging the company to issue additional preference shares if new securities were issued below the original issue prices \u2014 a variable-share obligation classed as a liability, separated from the liability component and measured at fair value through profit or loss on a binomial lattice model (Note 4(d)). As an embedded feature of the filer's own issued instrument it stays issuer-side under the R-B7 carve-out / R-B2: it grounds no eq position, and its extinguishment is not an EXITED state. Carrying: $48,382 at March 31, 2010 (balance-sheet 'Derivatives instruments' line; Note 31 fair-value table, Level 3); FY2011 net gain on change in fair value of $48,382 (Note 11; Series B $(22,305) and Series C $(26,077) in Note 23), i.e. revalued to nil on conversion. On August 17, 2010 all 12,324,460 preference shares converted into ordinary shares at the initial public offering and the non-derivative liability component of $41,185,945 was reclassified to equity (Notes 21 and 24); at March 31, 2011 the balance sheet carries derivative instruments of nil and no preference shares are outstanding. Alongside it, the issuer compensation apparatus: the MakeMyTrip.com 2001 Equity Option Plan / MMT ESOP Plan (1,510,187 options outstanding at the anchor, Note 28) and the 2010 Share Incentive Plan \u2014 equity-settled employee options valued under Black-Scholes."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "Actuator commission 2026-12-04 ~00:55 EST pass (next claimed keys in claim order); packet queue/seen-pass1/packets/1495153_2011/ (PACKET.md + primary.bin, 20-F c22065e20vf.htm, 2,248,697 B, sha256 67670fd0), accession 0000950123-11-082290, bulk capture exception re-drive run derivative-capture-bulk-bpin3-20261203T144819Z (bulk shard B, azure); cover designates the fiscal year ended March 31, 2011 \u2014 anchor March 31, 2011, MakeMyTrip Limited. Packet is guard-clean (no BLOCKED verdict issued) and the staged body proves whole on its own 20-F form: Items 1\u201319 entire with Item 18 audited consolidated financial statements and Notes 1\u201337 inside the primary, no delegation to an absent exhibit; read whole in order (signature block excluded as known-empty) plus the over-broad stem sweep, every hit eyeballed.",
+ "supersede": true
+}
