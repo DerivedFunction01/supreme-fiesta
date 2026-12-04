@@ -1,0 +1,60 @@
+[
+ {
+  "accession": "0000950117-96-000364",
+  "cik": "821002",
+  "fiscal_year": "1996",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 claimed-stock batch (actuator pass 2026-12-03 ~23:09 EST), blind first read of the staged packet at queue/seen-pass1/packets/821002_1996/ (accession 0000950117-96-000364, bulk shard A (local-main), capture run derivative-capture-bulk-a2-20261203T141027Z, store store/captures/expansion-t1/caps/821002_1996/); packet face guard-clean and sustained on the body \u2014 the Form 10-K primary carries the audited consolidated financial statements and Notes A-N in the F-pages inside the primary itself, so the statements/notes carrier rides inside the staged submission and no carrier is missing; read whole except Part III Items 10-14 (incorporated by reference to the proxy statement, known-empty) and the signature block; exhibits read in place: EX-10.7 (Agreement of Sub-Sublease with Europe Craft Imports, Inc. and First Amendment), EX-23 (auditor consent), EX-27 (financial data schedule). CIK-segment finding: the accession's first segment (950117) is the filing agent's CIK; header COMPANY DATA names G III APPAREL GROUP LTD /DE/ with CENTRAL INDEX KEY 0000821002, matching the key; deposited under the key CIK. Fiscal-year verification: cover 'For the fiscal year ended January 31, 1996', conformed period 19960131, FYE 0131, and MD&A states references to fiscal years refer to the year ended January 31 of that year \u2014 fiscal 1996 as keyed, no +/-1 discrepancy.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any form anywhere in the filing (stem sweep: swap, notional, collar, cross-currency, hedg-, derivative all zero hits; cap hits are 'capital'/'capacity' substrings only). The whole rate surface is the registrant's own borrowing and lease terms: short-term notes payable at the prevailing prime rate (8.5% at Jan 31, 1996) plus 2%, bankers' acceptances at the prevailing acceptance rate plus 1-3/4%, and the NYC IDA floating-rate bonds at 92% of the bank's prime rate plus 1.48% inside the Note G capital-lease structure \u2014 single-basis pricing terms of its own debt with no rate-basis election menu, separate contract, notional or counterparty position. Note A.10's fair-value passage enumerates only cash, accounts receivable, accounts payable and short-term debt as the financial instruments potentially subject to valuation risk.",
+    "location": "Note F (Notes Payable); Note G (Capital Lease Obligations); Note A.10 (Fair Value of Financial Instruments); Item 7 MD&A Liquidity and Capital Resources",
+    "features": {
+     "read.coverage": "whole",
+     "ir.own_debt_pricing": "prime + 2% notes payable; bankers' acceptances at acceptance rate + 1-3/4%; IDA bonds at 92% of prime + 1.48% within the capital lease \u2014 all own-borrowing terms"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No currency contract or instrument anywhere (currency hits are three: Item 1 risk prose naming currency fluctuations among the usual risks of doing business abroad, and the MD&A 'Impact of Inflation and Foreign Exchange' passage). That passage states the Company negotiates its purchase orders with its foreign manufacturers in United States dollars, so its cost for any purchase order is not subject to change after the order is placed, and that results have not been significantly affected by foreign currency fluctuation. Foreign subsidiaries (Seoul and Hong Kong liaison offices, Indonesian factory, Global International Trading Company) are consolidated operations; no forward, swap or option is named. No CCIRS question arises.",
+    "location": "Item 7 MD&A, 'Impact of Inflation and Foreign Exchange'; Item 1 Business (foreign manufacture passages)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity futures or forward book (futures, forward-as-instrument, NPNS and 'normal purchase' all zero hits; forward hits are 'fashion forward', tax loss carryforwards and table carry-forwards). Leather skins, submaterials and finished garments are purchased on a purchase-order basis for the Company's own manufacture and resale \u2014 physical procurement, never market-carried or net-settled, so no derivative forward book exists for an NPNS question to attach to (the SJW form); no NPNS election is stated and none is needed. Purchase orders backed by irrevocable letters of credit are procurement mechanics, not positions.",
+    "location": "Item 1 Business (Manufacturing; Raw Materials); Note D (Inventories)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout written to third parties (R-B15 not engaged; 'credit default' zero hits). The guarantee surface resolves three ways, none of it written third-party credit protection: (1) the two principal stockholders jointly and severally guaranteed up to $2.5 million of the Company's own line of credit and issued a personal guarantee for a portion of the borrowings, with 250,000 of the President's shares pledged \u2014 support RECEIVED by the registrant; (2) the Note G lease guarantee agreements, under which 345 West, G-III and Siena jointly and severally guaranteed the payments under the lease and principal and interest on the IDA bonds \u2014 the registrant's own capital-lease obligations, capitalized on its own balance sheet; (3) the Note I corporate guarantees by G-III and Siena of the NY Job Development Authority loan to 345 West, which financed renovation of the headquarters property the registrant itself occupies under that capital lease, with $605,000 of the loan balance carried as the Company's own accrued nonrecurring charge at January 31, 1996 \u2014 own-obligation financing in substance, no fee earned. The $2.0 million stand-by letter of credit was issued under the Company's own domestic facility in support of its wholly-owned Indonesian subsidiary's line of credit \u2014 stand-ready support of the consolidated group's own obligations; the $4.1 million contingent liability under open letters of credit at the anchor is trade/procurement LCs under its own facility. Counter-reading recorded: the 345 West guarantees run to a non-consolidated stockholder-controlled entity, so a third-party-credit reading is available; not taken, for the reasons above and because no fee-earned, loss-reserved third-party programme of the Farmer Mac form exists.",
+    "location": "Note F (Notes Payable); Note G (Capital Lease Obligations); Note I (Commitments and Contingencies); Item 7 MD&A Liquidity and Capital Resources",
+    "features": {
+     "read.coverage": "whole",
+     "cr.guarantees_own_group": "group guarantees of the registrant's own capital-lease/IDA bond obligations and of the JDA loan on its own headquarters property (balance accrued as own nonrecurring charge); stockholder guarantees are support received; standby LC supports wholly-owned subsidiary's own line"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held warrant, option or convertible over another firm's stock (warrant and convertib- zero hits). Everything equity-linked is issuer-side: the 1989 Stock Option Plan (872,020 options outstanding at January 31, 1996), the Non-Employee Directors Stock Option Plan (16,300 outstanding), the CEO's employment-agreement options (repriced to $2.00 in December 1994), and 50,000 options granted in fiscal 1995 to the principal stockholders in consideration for their guarantee agreements with the Company's banks \u2014 all options over the registrant's own shares, equity-carried in additional paid-in capital with no liability or mezzanine caption (eq.issuer non-usage under the anchor-classification test; the guarantee-consideration options are still issuer-side instruments, and the guarantees they paid for are support received). Preferred stock: 1,000,000 shares authorized, none issued in any period. Held side empty: the 39% Chinese joint-venture interest is a direct equity-method ownership interest (and an unconsolidated investee's positions would scope out in any event), the May 1995 purchase of the remaining 49% of PT Hwakang Indawa was an acquisition of a direct ownership interest with no held option disclosed, and the Note G sale-leaseback end-of-lease purchase option runs over the leased property itself, not equity securities.",
+    "location": "Note J (Common Stock and Additional Paid-In Capital \u2014 Stock Options); Consolidated Balance Sheets (preferred stock authorized, none issued); Note A.3 (Acquisition / joint venture); Note G (sale-leaseback purchase option)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "1989 Stock Option Plan 872,020 options outstanding at Jan 31, 1996 and Non-Employee Directors Plan 16,300, plus CEO options and 50,000 options granted to principal stockholders for their bank-guarantee agreements \u2014 all over own shares, equity-carried in APIC, no liability or mezzanine caption; preferred 1,000,000 authorized, none issued"
+    }
+   }
+  }
+ }
+]
