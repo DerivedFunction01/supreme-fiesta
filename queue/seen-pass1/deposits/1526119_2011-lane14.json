@@ -1,0 +1,59 @@
+{
+ "accession": "0001104659-12-022698",
+ "cik": 1526119,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity surface of any kind - the commodit- stem returns zero hits filing-wide and no futures, swap, collar or physical-supply contract is named anywhere. The filer is a development-stage biopharmaceutical company whose only operations are drug discovery; its purchases are laboratory supplies and CRO/manufacturing services bought on a purchase-order basis with no commodity contract stated. No filer stance as a party to any commodity instrument (R-B11 not engaged) and no NPNS election (R-B9 not engaged). No in-year position and none at the anchor: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity instrument, contract or exposure named anywhere in the filing"
+   },
+   "location": "Whole body; stem sweep over the whole body (commodit- zero hits)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits; guarantee stem zero hits - the Company guarantees no party's debt or performance). The credit surface is deposit/investment concentration only: Note 2 states cash, cash equivalents and investments were deposited at two financial institutions and that the Company 'believes it is not exposed to any significant credit risk on these funds' - counterparty exposure borne on its own bank balances, not a credit position (R-B13). MD&A states there are no off-balance sheet arrangements, and the only contingent obligations are license milestone/royalty commitments and an $86,000 standby letter of credit securing the facility lease (Note 8, restricted cash) - support of the filer's own obligations, not a credit derivative. No in-year position and none at the anchor: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative, guarantee or credit-contingent payout named anywhere; credit surface is bank-deposit concentration expressly stated to be not significant"
+   },
+   "location": "Note 2 (concentrations of credit risk); MD&A Off-Balance Sheet Arrangements; Note 8 Commitments and contingencies; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "The anchor balance sheet carries an 'Obligation to issue warrant' liability of $406,000 at December 31, 2011 - a freestanding, liability-classified instrument over the Company's own shares, outstanding at the anchor and remeasured at fair value through earnings. Under the November 17, 2011 Poniard license (Note 10), the Company is obligated to issue Poniard a warrant to purchase 142,857 shares of common stock upon the first dosing of the first patient in a Phase 1 trial of a licensed product (three-year term from issuance; exercise price equal to the average closing price during the five trading days preceding issuance). Note 2 carries the obligation in the recurring fair value table as the Company's sole Level 3 financial liability ($406K), recorded at $439,000 on November 17, 2011 and revalued down by $33,000 through research and development expense to $406,000 at the anchor, with the change in fair value also on the cash flow statement. A liability-classified own-share instrument carried at fair value and remeasured through earnings at the anchor prices the eq row ACTIVE_YE under the R-B2 freestanding exception (the issued liability-classified warrant line); the unissued, milestone-contingent character of the warrant is stated on this face - the instrument outstanding at the anchor is the obligation itself, which is what the balance sheet carries. No other eq position exists: no held warrants, no equity swap or forward, no purchased option; the Company made no purchases of its own equity securities in 2011 (Item 5), so R-B10 is not engaged. The remaining issuer complex is carried on the eq.issuer payload.",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2011 anchor, all issuer-side and none a derivative position beyond the warrant obligation carried on its own feature: (i) Series A (16,000,000 shares, $15,939K), Series B (16,025,000 shares, $31,948K) and Series C (9,067,825 shares, $20,254K) redeemable convertible preferred stock outstanding at the anchor, redeemable beginning 2016 and converted into 11,740,794 common shares at the February 2012 IPO (Note 13, post-anchor); Note 4 states the Company assessed the Preferred Stock for beneficial conversion features and embedded derivatives and identified none that would require bifurcation, and no intrinsic value existed on the commitment dates - non-bifurcated embedded features of own-issued instruments are non-usage (R-B7) and the convertibles sit issuer-side under R-B2; (ii) 2010 Equity Incentive Plan options: 405,141 outstanding at the anchor at a $0.75 weighted-average exercise price (177K granted in 2010, 228K in 2011), ASC 718 compensation; the Item 5 table's 405,141 'options, warrants and rights' are these plan options - the warrant stem's only other hits are that table's column headings; (iii) restricted common stock 1,435K shares unvested at the anchor under repurchase agreements (a $36K liability for shares subject to repurchase) and restricted stock units for 600,000 shares agreed effective upon the IPO closing - compensation apparatus, not derivatives; (iv) 166,664 common shares issued to the Whitehead Institute and affiliates for the 2010 license, plain issuances.",
+    "eq.warrant_obligation": "obligation to issue a warrant to purchase 142,857 shares of common stock to Poniard Pharmaceuticals, Inc. under the November 17, 2011 license, issuable upon first patient dosing in a Phase 1 trial of a licensed product (milestone not yet met at the anchor; no clinical trial had begun), three-year term from issuance, exercise price set at the five-day average closing price preceding issuance; carried as a liability-classified Level 3 instrument at $406,000 at December 31, 2011 (recorded at $439,000 at inception) and remeasured at fair value through research and development expense - a freestanding liability-classified own-share instrument outstanding at the anchor under R-B2"
+   },
+   "location": "Balance sheet at F-3 (Obligation to issue warrant $406); Note 2 fair value of financial instruments (Level 3 table and warrant obligation passage); statements of cash flows (change in fair value of obligation to issue warrant $(33)); Note 10 License agreements (Poniard); MD&A Results of operations (license fee expense)",
+   "state": "ACTIVE_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, position or hedge of any form. Note 2 states expressly that the Company 'has no significant off-balance sheet concentrations of credit risk, such as foreign currency exchange contracts, option contracts or other hedging arrangements' - an express non-use statement naming the class. Item 7A discloses only that the Company contracts with CROs and contract manufacturers globally and that approximately $7,000 of total liabilities at December 31, 2011 was denominated in currencies other than the functional currency - transaction exposure on payables, not an FX instrument; the statements are USD with no translation or AOCI currency surface (accumulated other comprehensive loss of $(2)K is the unrealized loss on available-for-sale investments, R-D2 residue, not use). Cross-currency stem zero hits; no CCIRS named, so fx.ccirs found-absent and R-B1 is not engaged. No in-year position and none at the anchor: INACTIVE (R-D5).",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named anywhere in the filing",
+    "fx.nonuse": "express statement that the Company has no foreign currency exchange contracts or other hedging arrangements; only approximately $7,000 of payables denominated in non-functional currencies at the anchor"
+   },
+   "location": "Note 2 (concentrations of credit risk and off-balance sheet risk); Item 7A (foreign currency passage); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate derivative of any form and no borrowing of any kind. The December 31, 2011 balance sheet carries no debt - liabilities are accounts payable, accrued expenses, deferred rent, a liability for shares subject to repurchase and the obligation to issue a warrant only. Item 7A's market-risk disclosure is investment-portfolio price sensitivity only (cash, money market funds, corporate debt securities and U.S. Treasuries/agencies of $56.8M; a 100bp rate change would not have a material effect on the portfolio's fair value) with no hedge instrument named. Note 2's concentrations-of-credit-risk policy states the Company has no significant off-balance sheet concentrations of credit risk, such as foreign currency exchange contracts, option contracts or other hedging arrangements. Swap-, notional, collar and cross-currency stems return zero hits filing-wide; the remaining 'interest rate' hits are the Item 7A passage and the Black-Scholes risk-free-rate input for stock options. No CCIRS, so R-B1 is not engaged; the filer is a pre-revenue biopharmaceutical company, not a lender, so no IRLC / loans-held-for-sale pipeline form arises. Express non-use with no in-year position attested: INACTIVE (R-D5 / R-B5 form), not EXITED.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no rate contract, no debt and no hedge arrangement of any kind; Item 7A carries only unhedged available-for-sale portfolio sensitivity and Note 2 states there are no hedging arrangements"
+   },
+   "location": "Item 7A Quantitative and Qualitative Disclosures About Market Risk; Note 2 (concentrations of credit risk and off-balance sheet risk); balance sheet at F-3; stem sweep over the whole body",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1526119_2011 (PACKET.md + primary.bin = Form 10-K a12-8052_110k.htm, 2,040,801 B, sha256 d0a295a20a6aab490e85bfb29fd078bc0817e1ed115ae471f86b0830d87aaeb0 per PACKET.md); whole read entire and in order (cover, Parts I, II, IV, financial statements F-1 to F-27 and Notes 1-13 read in full; Part III Items 10-14 and the signature block excluded as the standing known-empty exclusion) plus over-broad stem sweep with every hit eyeballed; venue guard verdict: guard-clean per PACKET.md (primary passes clean, no alarms, no blocks) - consistent with the body, which is the complete 10-K of Verastem, Inc. for the fiscal year ended December 31, 2011",
+ "supersede": true
+}
