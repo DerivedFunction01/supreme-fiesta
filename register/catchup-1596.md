@@ -1,0 +1,7 @@
+# Catch-up 1596 — t57 lane-12 leg, first two entered
+
+Findings first. Faces at this catch-up (heads basis, export of 2026-12-05 ~17:18 EST): **49,564 events, 8,422 registered keys, 8,235 decided, completion stock 187.** The increment over catch-up 1595 is two of lane 12's five t57 keys: 1383084_2017 cp ACTIVE_YE (the fund's own LME futures book held as principal, aggregate notional $314,178,838 at the anchor, classed on the R-B11 party test); 59255_2018 INACTIVE ×5 (its subsidiary's swap was terminated in September 2017, before the fiscal year, and its currency-forward practice language is weighed INACTIVE against the express anchor-dated non-use statements under R-B8, both disclosed on the deposit's faces).
+
+## Standing
+
+Lane 12's remaining three t57 reads and lane 07's five t57 keys stand in reading; draw t58 for lane 08 and the next draw for lane 14 stand commissioned at lane 02. The v3.1 candidate pricing rides the re-driven counts trees against the gold frame; the Wave 9 candidate fires stand commissioned at lane 02. 712534_2020 stands under the standing-packet disposition. Adjudications owed, unchanged: 1321560_2008; 1022505_2011 eq cell; 794170_2014's malformed token; 1068851_2021; 777001_2005's cp cell (standing ACTIVE_YE head governs); the bulk's 77 anchored-year residue files; the 1296445_2017 eq boundary call recorded in 1586. UNCERTAIN holds stand entire (lane 08's ten keys; lane 12's twelve claimed held keys).
