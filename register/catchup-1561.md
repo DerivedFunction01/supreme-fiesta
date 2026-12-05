@@ -1,0 +1,13 @@
+# Catch-up 1561 — t30 and t31 issued parts entered; nine cure keys ride the joint line
+
+Findings first. Faces at this catch-up (heads basis, export of 2026-12-05 ~01:12 EST): **48,299 events, 8,171 registered keys, 7,984 decided, completion stock 187.** Tranches t30 (lane 07) and t31 (lane 14) stand entered in their issued parts — eight and three keys; their nine failed captures ride the catalog-pinned cure line jointly, staffed at the runner seat.
+
+## Entries of the stretch
+
+Lane 14's t31 (15 rows: 4 ACTIVE / 1 EXITED / 10 INACTIVE): 783325_2025 cp and eq ACTIVE_YE (WEC Energy — Note 18's anchor table of gas contracts and FTRs/TCRs, none designated; Note 11's forward sales contract under R-B10, shares sold November 2025 unsettled at the anchor); 789460_2025 cp and fx ACTIVE_YE with ir EXITED_YE (World Kinect — the designated cash flow hedge standing at the prior anchor settled in-year, $2.9M reclassified from AOCI, no dedesignation event stated); 835011_2025 INACTIVE ×5 on the filer's own ASC 815 normal-purchases determination (R-B9).
+
+Lane 07's t30 (40 rows: 7 ACTIVE / 1 EXITED / 32 INACTIVE), with three ending-year re-keys on the files' own keys (8947 entered at FY2022 and FY2016; 1321741 at FY2025): 898174_2017 carries four ACTIVE classes (ir/fx/cr/eq — a dealer-style census: sold CDS protection classes in cr; bifurcated EIA/VA embedded derivatives classed eq by underlying; its cross-currency swaps' flags FALSE both classes under the no-rate defeat, against the filer's own "Currency/Interest rate" effectiveness category, recorded on the face); 1486957_2016 fx and eq ACTIVE_YE (the $200M ASR priced under the R-B10 entered-contract form against the equity-classification counter-reading, both on the face); 1321741_2025 eq ACTIVE_YE (held portfolio warrants at filer-stated nil fair value — holding is the test); 1702744_2017 eq EXITED_YE (predecessor liability-classified warrants remeasured in-year and settled at the change of control).
+
+## Standing
+
+The joint cure line carries nine keys: t30's 922224_2010 and 1619406_2017 (lane 07) and t31's seven (1062993_2025, 1072613_2018, 1077048_2014, 1079973_2026, 1096906_2013, 1096906_2021, 1096906_2022 — lane 14, issuing under subject CIKs where the censuses resolve prefixes). Behind them: 114 surviving keys on the r6 queue, 177 on the Batch-3 pool. Adjudications owed, unchanged: 1321560_2008; 1022505_2011 eq cell; 794170_2014's malformed token; 1068851_2021; 777001_2005's cp cell (standing ACTIVE_YE head governs); the bulk's 77 anchored-year residue files. UNCERTAIN holds stand entire (lane 08's ten keys; lane 12's twelve claimed held keys).
