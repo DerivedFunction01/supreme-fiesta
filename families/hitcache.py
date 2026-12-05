@@ -442,7 +442,8 @@ def evaluate(
     missing = tuple(
         leaf_id
         for leaf_id in leaf_ids
-        if cache.leaf_status(leaf_id, resolved[leaf_id], snapshot_id) is None
+        if leaf_id not in resolved
+        or cache.leaf_status(leaf_id, resolved[leaf_id], snapshot_id) is None
     )
     result_source = "mix" if mix else source
     if missing:

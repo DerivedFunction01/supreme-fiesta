@@ -303,6 +303,17 @@ class ProvenanceTest(unittest.TestCase):
         with self.assertRaises(NearRefusedError):
             evaluate(self.cache, "MIX a NEAR(3) rb", source="efts", snapshot_id=SNAP)
 
+    def test_mix_unregistered_leaf_is_named_miss(self) -> None:
+        # Step-4 specimen EQ-23b (cured form): under MIX, a leaf
+        # registered under no source is a named miss in the result,
+        # uniform with the non-MIX path — no exception escapes.
+        result = evaluate(
+            self.cache, "MIX a AND ghost", source="efts", snapshot_id=SNAP
+        )
+        self.assertIsNone(result.documents)
+        self.assertEqual(result.missing, ("ghost",))
+        self.assertEqual(result.source, "mix")
+
     def test_mix_ambiguous_leaf(self) -> None:
         ingest_regex_leaf(
             self.cache,
