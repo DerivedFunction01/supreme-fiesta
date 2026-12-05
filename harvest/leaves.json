@@ -1472,6 +1472,94 @@
   "role": "contamination"
  },
  {
+  "id": "ir.rate_swaps_amt",
+  "class": "ir",
+  "kind": "phrase",
+  "query": "\"rate swaps amt0000\"",
+  "source": "battery-gap-tokenonly",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.rate_swaps_are",
+  "class": "ir",
+  "kind": "phrase",
+  "query": "\"rate swaps are\"",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.the_swaps",
+  "class": "ir",
+  "kind": "phrase",
+  "query": "\"the swaps\"",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.cash_near_swaps",
+  "class": "ir",
+  "kind": "near",
+  "query": "cash NEAR(10) swaps",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.and_when_deemed",
+  "class": "ir",
+  "kind": "phrase",
+  "query": "\"and when deemed\"",
+  "source": "battery-gap-thin",
+  "role": "evidence"
+ },
+ {
+  "id": "fx.currencies_near_forward",
+  "class": "fx",
+  "kind": "near",
+  "query": "currencies NEAR(10) forward",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "eq.high_net_worth",
+  "class": "eq",
+  "kind": "phrase",
+  "query": "\"high-net-worth\"",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "eq.observable_near_warrants",
+  "class": "eq",
+  "kind": "near",
+  "query": "observable NEAR(10) warrants",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "eq.annuity_business",
+  "class": "eq",
+  "kind": "phrase",
+  "query": "\"annuity business\"",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "eq.level_premium",
+  "class": "eq",
+  "kind": "phrase",
+  "query": "\"level premium\"",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
+  "id": "eq.decrease_near_warrant",
+  "class": "eq",
+  "kind": "near",
+  "query": "decrease NEAR(10) warrant",
+  "source": "battery-gap",
+  "role": "evidence"
+ },
+ {
   "id": "fx.cur_euro",
   "class": "fx",
   "kind": "phrase",
@@ -2557,7 +2645,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.nd_cds_pl_near_notional",
@@ -2565,7 +2653,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.nd_cds_near_fv",
@@ -2573,7 +2661,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.nd_cds_pl_near_fv",
@@ -2581,7 +2669,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_swap",
@@ -2589,7 +2677,7 @@
   "kind": "phrase",
   "query": "\"callable swap\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_swaps",
@@ -2597,7 +2685,7 @@
   "kind": "phrase",
   "query": "\"callable swaps\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_swap",
@@ -2605,7 +2693,7 @@
   "kind": "phrase",
   "query": "\"cms swap\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_swaps",
@@ -2613,7 +2701,7 @@
   "kind": "phrase",
   "query": "\"cms swaps\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_swap",
@@ -2621,7 +2709,7 @@
   "kind": "phrase",
   "query": "\"constant maturity swap\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_swaps",
@@ -2629,7 +2717,7 @@
   "kind": "phrase",
   "query": "\"constant maturity swaps\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_deriv_act_near20_notional",
@@ -2637,7 +2725,7 @@
   "kind": "near",
   "query": "\"derivative activities\" NEAR(20) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_deriv_act_near8_notional",
@@ -2645,7 +2733,7 @@
   "kind": "near",
   "query": "\"derivative activities\" NEAR(8) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_deriv_act_near20_fv",
@@ -2653,7 +2741,7 @@
   "kind": "near",
   "query": "\"derivative activities\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_deriv_act_near8_fv",
@@ -2661,7 +2749,7 @@
   "kind": "near",
   "query": "\"derivative activities\" NEAR(8) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_futures_act_near20_notional",
@@ -2669,7 +2757,7 @@
   "kind": "near",
   "query": "\"futures activities\" NEAR(20) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_futures_act_near8_notional",
@@ -2677,7 +2765,7 @@
   "kind": "near",
   "query": "\"futures activities\" NEAR(8) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_futures_act_near20_fv",
@@ -2685,7 +2773,7 @@
   "kind": "near",
   "query": "\"futures activities\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_futures_act_near8_fv",
@@ -2693,7 +2781,7 @@
   "kind": "near",
   "query": "\"futures activities\" NEAR(8) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_swap_act_near20_notional",
@@ -2701,7 +2789,7 @@
   "kind": "near",
   "query": "\"swap activities\" NEAR(20) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_swap_act_near8_notional",
@@ -2709,7 +2797,7 @@
   "kind": "near",
   "query": "\"swap activities\" NEAR(8) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_swap_act_near20_fv",
@@ -2717,7 +2805,7 @@
   "kind": "near",
   "query": "\"swap activities\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "gen.nd_swap_act_near8_fv",
@@ -2725,7 +2813,7 @@
   "kind": "near",
   "query": "\"swap activities\" NEAR(8) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwd_near20_notional",
@@ -2733,7 +2821,7 @@
   "kind": "near",
   "query": "\"participating forward\" NEAR(20) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwd_near8_notional",
@@ -2741,7 +2829,7 @@
   "kind": "near",
   "query": "\"participating forward\" NEAR(8) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwd_near20_fv",
@@ -2749,7 +2837,7 @@
   "kind": "near",
   "query": "\"participating forward\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwd_near8_fv",
@@ -2757,7 +2845,7 @@
   "kind": "near",
   "query": "\"participating forward\" NEAR(8) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwds_near20_notional",
@@ -2765,7 +2853,7 @@
   "kind": "near",
   "query": "\"participating forwards\" NEAR(20) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwds_near8_notional",
@@ -2773,7 +2861,7 @@
   "kind": "near",
   "query": "\"participating forwards\" NEAR(8) notional",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwds_near20_fv",
@@ -2781,7 +2869,7 @@
   "kind": "near",
   "query": "\"participating forwards\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "fx.nd_partfwds_near8_fv",
@@ -2789,7 +2877,7 @@
   "kind": "near",
   "query": "\"participating forwards\" NEAR(8) \"fair value\"",
   "source": "spec7-near-draw",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near20_notional",
@@ -2797,7 +2885,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(20) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near35_notional",
@@ -2805,7 +2893,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(35) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near20_designated",
@@ -2813,7 +2901,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(20) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near35_designated",
@@ -2821,7 +2909,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(35) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near20_fv",
@@ -2829,7 +2917,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near35_fv",
@@ -2837,7 +2925,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(35) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near20_outstanding",
@@ -2845,7 +2933,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(20) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callable_near35_outstanding",
@@ -2853,7 +2941,7 @@
   "kind": "near",
   "query": "\"callable swap\" NEAR(35) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near20_notional",
@@ -2861,7 +2949,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(20) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near35_notional",
@@ -2869,7 +2957,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(35) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near20_designated",
@@ -2877,7 +2965,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(20) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near35_designated",
@@ -2885,7 +2973,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(35) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near20_fv",
@@ -2893,7 +2981,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near35_fv",
@@ -2901,7 +2989,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(35) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near20_outstanding",
@@ -2909,7 +2997,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(20) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_callables_near35_outstanding",
@@ -2917,7 +3005,7 @@
   "kind": "near",
   "query": "\"callable swaps\" NEAR(35) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near20_notional",
@@ -2925,7 +3013,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(20) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near35_notional",
@@ -2933,7 +3021,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(35) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near20_designated",
@@ -2941,7 +3029,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(20) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near35_designated",
@@ -2949,7 +3037,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(35) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near20_fv",
@@ -2957,7 +3045,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near35_fv",
@@ -2965,7 +3053,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(35) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near20_outstanding",
@@ -2973,7 +3061,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(20) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cm_near35_outstanding",
@@ -2981,7 +3069,7 @@
   "kind": "near",
   "query": "\"constant maturity swap\" NEAR(35) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near20_notional",
@@ -2989,7 +3077,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(20) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near35_notional",
@@ -2997,7 +3085,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(35) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near20_designated",
@@ -3005,7 +3093,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(20) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near35_designated",
@@ -3013,7 +3101,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(35) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near20_fv",
@@ -3021,7 +3109,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(20) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near35_fv",
@@ -3029,7 +3117,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(35) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near20_outstanding",
@@ -3037,7 +3125,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(20) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_cms_near35_outstanding",
@@ -3045,7 +3133,7 @@
   "kind": "near",
   "query": "\"constant maturity swaps\" NEAR(35) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_swap_near35_notional",
@@ -3053,7 +3141,7 @@
   "kind": "near",
   "query": "swap NEAR(35) notional",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_swap_near35_designated",
@@ -3061,7 +3149,7 @@
   "kind": "near",
   "query": "swap NEAR(35) designated",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_swap_near35_fv",
@@ -3069,7 +3157,7 @@
   "kind": "near",
   "query": "swap NEAR(35) \"fair value\"",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "ir.nd_swap_near35_outstanding",
@@ -3077,7 +3165,7 @@
   "kind": "near",
   "query": "swap NEAR(35) outstanding",
   "source": "spec7-near-draw-ir",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_enters_into_20",
@@ -3085,7 +3173,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company enters into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_enters_into_30",
@@ -3093,7 +3181,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company enters into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_purchases_20",
@@ -3101,7 +3189,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company purchases\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_purchases_30",
@@ -3109,7 +3197,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company purchases\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_we_purchase_20",
@@ -3117,7 +3205,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"we purchase\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_we_purchase_30",
@@ -3125,7 +3213,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"we purchase\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_uses_20",
@@ -3133,7 +3221,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company uses\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_uses_30",
@@ -3141,7 +3229,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company uses\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_entered_into_20",
@@ -3149,7 +3237,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_entered_into_30",
@@ -3157,7 +3245,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_has_entered_into_20",
@@ -3165,7 +3253,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company has entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_has_entered_into_30",
@@ -3173,7 +3261,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company has entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_holds_20",
@@ -3181,7 +3269,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company holds\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_holds_30",
@@ -3189,7 +3277,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company holds\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_purchased_20",
@@ -3197,7 +3285,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_purchased_30",
@@ -3205,7 +3293,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_has_purchased_20",
@@ -3213,7 +3301,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company has purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_has_purchased_30",
@@ -3221,7 +3309,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company has purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_sells_20",
@@ -3229,7 +3317,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company sells\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_sells_30",
@@ -3237,7 +3325,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company sells\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_sold_20",
@@ -3245,7 +3333,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_sold_30",
@@ -3253,7 +3341,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_has_sold_20",
@@ -3261,7 +3349,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(20) \"the Company has sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_company_has_sold_30",
@@ -3269,7 +3357,7 @@
   "kind": "near",
   "query": "\"credit default swap\" NEAR(30) \"the Company has sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_enters_into_20",
@@ -3277,7 +3365,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company enters into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_enters_into_30",
@@ -3285,7 +3373,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company enters into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_purchases_20",
@@ -3293,7 +3381,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company purchases\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_purchases_30",
@@ -3301,7 +3389,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company purchases\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_we_purchase_20",
@@ -3309,7 +3397,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"we purchase\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_we_purchase_30",
@@ -3317,7 +3405,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"we purchase\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_uses_20",
@@ -3325,7 +3413,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company uses\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_uses_30",
@@ -3333,7 +3421,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company uses\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_entered_into_20",
@@ -3341,7 +3429,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_entered_into_30",
@@ -3349,7 +3437,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_has_entered_into_20",
@@ -3357,7 +3445,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company has entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_has_entered_into_30",
@@ -3365,7 +3453,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company has entered into\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_holds_20",
@@ -3373,7 +3461,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company holds\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_holds_30",
@@ -3381,7 +3469,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company holds\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_purchased_20",
@@ -3389,7 +3477,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_purchased_30",
@@ -3397,7 +3485,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_has_purchased_20",
@@ -3405,7 +3493,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company has purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_has_purchased_30",
@@ -3413,7 +3501,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company has purchased\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_sells_20",
@@ -3421,7 +3509,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company sells\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_sells_30",
@@ -3429,7 +3517,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company sells\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_sold_20",
@@ -3437,7 +3525,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_sold_30",
@@ -3445,7 +3533,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_has_sold_20",
@@ -3453,7 +3541,7 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(20) \"the Company has sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
+  "role": "evidence"
  },
  {
   "id": "cr.ndv_cds_pl_company_has_sold_30",
@@ -3461,94 +3549,366 @@
   "kind": "near",
   "query": "\"credit default swaps\" NEAR(30) \"the Company has sold\"",
   "source": "spec7-near-draw-cr-verbs",
-  "role": ""
- },
- {
-  "id": "ir.rate_swaps_amt",
-  "class": "ir",
-  "kind": "phrase",
-  "query": "\"rate swaps amt0000\"",
-  "source": "battery-gap-tokenonly",
   "role": "evidence"
  },
  {
-  "id": "ir.rate_swaps_are",
-  "class": "ir",
-  "kind": "phrase",
-  "query": "\"rate swaps are\"",
-  "source": "battery-gap",
+  "id": "gen.nu_none_outstanding",
+  "class": "gen",
+  "kind": "near",
+  "query": "none NEAR(10) outstanding",
+  "source": "lane11-near-t1",
   "role": "evidence"
  },
  {
-  "id": "ir.the_swaps",
-  "class": "ir",
-  "kind": "phrase",
-  "query": "\"the swaps\"",
-  "source": "battery-gap",
-  "role": "evidence"
- },
- {
-  "id": "ir.cash_near_swaps",
+  "id": "ir.nu_none_swaps",
   "class": "ir",
   "kind": "near",
-  "query": "cash NEAR(10) swaps",
-  "source": "battery-gap",
+  "query": "none NEAR(10) swaps",
+  "source": "lane11-near-t1",
   "role": "evidence"
  },
  {
-  "id": "ir.and_when_deemed",
-  "class": "ir",
-  "kind": "phrase",
-  "query": "\"and when deemed\"",
-  "source": "battery-gap-thin",
-  "role": "evidence"
- },
- {
-  "id": "fx.currencies_near_forward",
+  "id": "fx.nu_none_forwards",
   "class": "fx",
   "kind": "near",
-  "query": "currencies NEAR(10) forward",
-  "source": "battery-gap",
+  "query": "none NEAR(10) forwards",
+  "source": "lane11-near-t1",
   "role": "evidence"
  },
  {
-  "id": "eq.high_net_worth",
-  "class": "eq",
-  "kind": "phrase",
-  "query": "\"high-net-worth\"",
-  "source": "battery-gap",
-  "role": "evidence"
- },
- {
-  "id": "eq.observable_near_warrants",
-  "class": "eq",
+  "id": "cp.nu_none_futures",
+  "class": "cp",
   "kind": "near",
-  "query": "observable NEAR(10) warrants",
-  "source": "battery-gap",
+  "query": "none NEAR(10) futures",
+  "source": "lane11-near-t1",
   "role": "evidence"
  },
  {
-  "id": "eq.annuity_business",
-  "class": "eq",
-  "kind": "phrase",
-  "query": "\"annuity business\"",
-  "source": "battery-gap",
-  "role": "evidence"
- },
- {
-  "id": "eq.level_premium",
-  "class": "eq",
-  "kind": "phrase",
-  "query": "\"level premium\"",
-  "source": "battery-gap",
-  "role": "evidence"
- },
- {
-  "id": "eq.decrease_near_warrant",
-  "class": "eq",
+  "id": "gen.nu_none_contracts",
+  "class": "gen",
   "kind": "near",
-  "query": "decrease NEAR(10) warrant",
-  "source": "battery-gap",
+  "query": "none NEAR(10) contracts",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_not_derivatives",
+  "class": "gen",
+  "kind": "near",
+  "query": "not NEAR(10) derivatives",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.nu_not_swaps",
+  "class": "ir",
+  "kind": "near",
+  "query": "not NEAR(10) swaps",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "fx.nu_not_forwards",
+  "class": "fx",
+  "kind": "near",
+  "query": "not NEAR(10) forwards",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_never_derivatives",
+  "class": "gen",
+  "kind": "near",
+  "query": "never NEAR(10) derivatives",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_invest_derivatives",
+  "class": "gen",
+  "kind": "near",
+  "query": "invest NEAR(8) derivatives",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_invest_hedging",
+  "class": "gen",
+  "kind": "near",
+  "query": "invest NEAR(8) hedging",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_hedging_activities",
+  "class": "gen",
+  "kind": "near",
+  "query": "hedging NEAR(6) activities",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "fx.nu_date_used",
+  "class": "fx",
+  "kind": "near",
+  "query": "date NEAR(6) used",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "fx.nu_date_entered",
+  "class": "fx",
+  "kind": "near",
+  "query": "date NEAR(8) entered",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "cr.nu_participations_swaps",
+  "class": "cr",
+  "kind": "near",
+  "query": "participations NEAR(10) swaps",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "cr.nu_cdx_index",
+  "class": "cr",
+  "kind": "near",
+  "query": "cdx NEAR(10) index",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "cr.nu_cmbx_index",
+  "class": "cr",
+  "kind": "near",
+  "query": "cmbx NEAR(10) index",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_deferred_gains",
+  "class": "gen",
+  "kind": "near",
+  "query": "deferred NEAR(10) gains",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_deferred_hedging",
+  "class": "gen",
+  "kind": "near",
+  "query": "deferred NEAR(10) hedging",
+  "source": "lane11-near-t1",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_zero_outstanding",
+  "class": "gen",
+  "kind": "near",
+  "query": "0 NEAR(10) outstanding",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_nil_outstanding",
+  "class": "gen",
+  "kind": "near",
+  "query": "nil NEAR(10) outstanding",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.nu_zero_swaps",
+  "class": "ir",
+  "kind": "near",
+  "query": "0 NEAR(10) swaps",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.nu_nil_swaps",
+  "class": "ir",
+  "kind": "near",
+  "query": "nil NEAR(10) swaps",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_nil_derivatives",
+  "class": "gen",
+  "kind": "near",
+  "query": "nil NEAR(10) derivatives",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_immaterial_derivatives",
+  "class": "gen",
+  "kind": "near",
+  "query": "immaterial NEAR(10) derivatives",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.nu_immaterial_swaps",
+  "class": "ir",
+  "kind": "near",
+  "query": "immaterial NEAR(10) swaps",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_material_outstanding",
+  "class": "gen",
+  "kind": "near",
+  "query": "material NEAR(10) outstanding",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_not_material",
+  "class": "gen",
+  "kind": "near",
+  "query": "not NEAR(6) material",
+  "source": "lane11-near-t2",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_nil_notional_first",
+  "class": "gen",
+  "kind": "near",
+  "query": "nil NEAR(5) notional",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_zero_notional_first",
+  "class": "gen",
+  "kind": "near",
+  "query": "zero NEAR(5) notional",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_nil_notional_last",
+  "class": "gen",
+  "kind": "near",
+  "query": "nil NEAR(12) notional",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_zero_notional_last",
+  "class": "gen",
+  "kind": "near",
+  "query": "zero NEAR(12) notional",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.nu_nil_swaps_first",
+  "class": "ir",
+  "kind": "near",
+  "query": "nil NEAR(8) swaps",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "ir.nu_nil_swaps_last",
+  "class": "ir",
+  "kind": "near",
+  "query": "nil NEAR(14) swaps",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_nil_nil",
+  "class": "gen",
+  "kind": "near",
+  "query": "nil NEAR(4) nil",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_zero_zero",
+  "class": "gen",
+  "kind": "near",
+  "query": "zero NEAR(4) zero",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_nil_respectively_last",
+  "class": "gen",
+  "kind": "near",
+  "query": "nil NEAR(10) respectively",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_zero_respectively_last",
+  "class": "gen",
+  "kind": "near",
+  "query": "zero NEAR(10) respectively",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_nil_respectively_first",
+  "class": "gen",
+  "kind": "near",
+  "query": "nil NEAR(20) respectively",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_zero_respectively_first",
+  "class": "gen",
+  "kind": "near",
+  "query": "zero NEAR(20) respectively",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_respectively_notional",
+  "class": "gen",
+  "kind": "near",
+  "query": "respectively NEAR(15) notional",
+  "source": "lane11-near-t3",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_no_outstanding",
+  "class": "gen",
+  "kind": "near",
+  "query": "no NEAR(6) outstanding",
+  "source": "lane11-near-t4",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_zero_previous",
+  "class": "gen",
+  "kind": "near",
+  "query": "zero NEAR(4) previous",
+  "source": "lane11-near-t4",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_not_significant",
+  "class": "gen",
+  "kind": "near",
+  "query": "not NEAR(4) significant",
+  "source": "lane11-near-t5",
+  "role": "evidence"
+ },
+ {
+  "id": "gen.nu_significant_outstanding",
+  "class": "gen",
+  "kind": "near",
+  "query": "significant NEAR(10) outstanding",
+  "source": "lane11-near-t5",
   "role": "evidence"
  }
 ]
