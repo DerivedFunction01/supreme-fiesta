@@ -1,0 +1,144 @@
+{
+ "assembly": {
+  "knowns": "knowns.csv.gz",
+  "knowns_sha256": "aa61a3ae58b3392ed3fec5cfa43a89a31cf7995ed506f9a0664fe2575f7bc4cd",
+  "hits": [
+   "hits-chain-a.jsonl.gz",
+   "hits-chain-b.jsonl.gz",
+   "hits-beacon-b.jsonl.gz",
+   "hits-entryverb-b.jsonl.gz",
+   "hits-entryverb-a.jsonl.gz",
+   "hits-gtrev2a1.jsonl.gz",
+   "hits-gtrev2a2.jsonl.gz",
+   "hits-shard1.jsonl.gz",
+   "hits-rd2.jsonl.gz",
+   "hits-rd4.jsonl.gz"
+  ],
+  "hits_raw_rows": 2477534,
+  "leaves": 224,
+  "accessions_with_hits": 579326,
+  "exited_rows_excluded": 655
+ },
+ "instrument": "a7c_build.py (coordinator's independent build): sklearn LogisticRegression + HistGBDT arms; sha1-parity halves both directions + temporal holdout FY>=2020",
+ "bar": "AUC ACTIVE_YE vs INACTIVE held-out; era-cells price at S.4 floor 30/side full-cell support, else specimen; McNemar paired per class vs logreg_era champion",
+ "winner_per_class": {
+  "ir": "pooled_gbdt",
+  "fx": "pooled_gbdt",
+  "cp": "logreg_era",
+  "cr": "pooled_gbdt",
+  "eq": "pooled_gbdt"
+ },
+ "classes": {
+  "ir": {
+   "support": 7596,
+   "positives": 1877,
+   "auc_parity": {
+    "logreg_era": 0.8615828143167076,
+    "perclass_gbdt": 0.859495631075061,
+    "pooled_gbdt": 0.8675114673974152,
+    "perera_gbdt": 0.8449179533437924,
+    "shrunk_gbdt_k25": 0.8468347523788347,
+    "shrunk_gbdt_k100": 0.8509819170095699,
+    "shrunk_gbdt_k400": 0.8576793484746421
+   },
+   "auc_temporal_2020plus": {
+    "logreg_era": 0.8977841266369576,
+    "perclass_gbdt": 0.8872629430151917,
+    "pooled_gbdt": 0.8812664607084598,
+    "perera_gbdt": 0.8139814637613801,
+    "shrunk_gbdt_k25": 0.8568841074992481,
+    "shrunk_gbdt_k100": 0.8776302959054415,
+    "shrunk_gbdt_k400": 0.8983081353491721
+   }
+  },
+  "fx": {
+   "support": 7647,
+   "positives": 1579,
+   "auc_parity": {
+    "logreg_era": 0.8125120807333229,
+    "perclass_gbdt": 0.8169163560291783,
+    "pooled_gbdt": 0.8260559656800717,
+    "perera_gbdt": 0.7871482288757811,
+    "shrunk_gbdt_k25": 0.7907809549613563,
+    "shrunk_gbdt_k100": 0.7988392998414006,
+    "shrunk_gbdt_k400": 0.8124020756108833
+   },
+   "auc_temporal_2020plus": {
+    "logreg_era": 0.8165070422535211,
+    "perclass_gbdt": 0.7871614301191766,
+    "pooled_gbdt": 0.8070227518959914,
+    "perera_gbdt": 0.7366565547128927,
+    "shrunk_gbdt_k25": 0.7739739978331528,
+    "shrunk_gbdt_k100": 0.7936749729144096,
+    "shrunk_gbdt_k400": 0.8047908992416035
+   }
+  },
+  "cp": {
+   "support": 7719,
+   "positives": 955,
+   "auc_parity": {
+    "logreg_era": 0.8268837021372775,
+    "perclass_gbdt": 0.8174398029605456,
+    "pooled_gbdt": 0.8236815013886266,
+    "perera_gbdt": 0.7185063517668222,
+    "shrunk_gbdt_k25": 0.732850616599738,
+    "shrunk_gbdt_k100": 0.761273186348423,
+    "shrunk_gbdt_k400": 0.8002182016898827
+   },
+   "auc_temporal_2020plus": {
+    "logreg_era": 0.8752578150177248,
+    "perclass_gbdt": 0.8317555591363197,
+    "pooled_gbdt": 0.869630196583951,
+    "perera_gbdt": 0.597836770866903,
+    "shrunk_gbdt_k25": 0.7422373509506929,
+    "shrunk_gbdt_k100": 0.7950813728649694,
+    "shrunk_gbdt_k400": 0.810010473735095
+   }
+  },
+  "cr": {
+   "support": 7760,
+   "positives": 353,
+   "auc_parity": {
+    "logreg_era": 0.8938384599821545,
+    "perclass_gbdt": 0.8868371967257066,
+    "pooled_gbdt": 0.9024253911868836,
+    "perera_gbdt": 0.8542793720510152,
+    "shrunk_gbdt_k25": 0.8682692774731505,
+    "shrunk_gbdt_k100": 0.8762255365971474,
+    "shrunk_gbdt_k400": 0.8841240446694824
+   },
+   "auc_temporal_2020plus": {
+    "logreg_era": 0.7878238341968912,
+    "perclass_gbdt": 0.7955711818406119,
+    "pooled_gbdt": 0.7950037009622501,
+    "perera_gbdt": 0.7955711818406119,
+    "shrunk_gbdt_k25": 0.7955711818406119,
+    "shrunk_gbdt_k100": 0.7955711818406119,
+    "shrunk_gbdt_k400": 0.7955711818406119
+   }
+  },
+  "eq": {
+   "support": 7615,
+   "positives": 947,
+   "auc_parity": {
+    "logreg_era": 0.6732498801190132,
+    "perclass_gbdt": 0.6850534064253675,
+    "pooled_gbdt": 0.6949595825291119,
+    "perera_gbdt": 0.6465883169722972,
+    "shrunk_gbdt_k25": 0.65201598011971,
+    "shrunk_gbdt_k100": 0.6626157081149768,
+    "shrunk_gbdt_k400": 0.6764424042329865
+   },
+   "auc_temporal_2020plus": {
+    "logreg_era": 0.6331692540704279,
+    "perclass_gbdt": 0.6377481473467842,
+    "pooled_gbdt": 0.6448396170281819,
+    "perera_gbdt": 0.5404446367717856,
+    "shrunk_gbdt_k25": 0.5916022069562396,
+    "shrunk_gbdt_k100": 0.6193460269378482,
+    "shrunk_gbdt_k400": 0.6351787742738141
+   }
+  }
+ },
+ "feature_form": "binary leaf indicators over the banked battery + era one-hot (era_of: pre2001<=2000, fas133 2001-2008, fas161 2009-2012, offsetting 2013-2018, asu 2019+); pooled_gbdt adds class one-hot"
+}
