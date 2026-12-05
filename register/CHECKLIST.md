@@ -835,7 +835,22 @@ standing conditions (items 4–6) survive the discharge.
   priced adverse-neutral, P .681 → .681 — the guard buys no
   precision in combination); six leaves HOLD-BY-ERROR-GAP
   pending lane 02's clean re-fire (the anchor_past
-  combination among them).
+  combination among them). COMPLETION (lane 14 pricing
+  `b11b6e62`; lane 11 completion ruling `e7ed2ea04`): the
+  family is CLOSED entire — 16/16 leaves priced on bodies,
+  error-gap 0; adopt 3 / hold 5 / reject 8. ev_anchor_past
+  HOLD as the primary past-tense chain head (P .486 /
+  R .898); ev_exact_seed_ir ADOPTED as ir precision stratum
+  (P .903); ev_exact_seedshape HOLD as shared support
+  (P .765); ev_pair_swap ADOPTED as ir stratum (P .773,
+  first body price); the slot leg is closed entire (all
+  five slots zero on bodies; ev_slot_fx and
+  ev_slot_cp_futures REJECTED on their verbatim forms;
+  re-expression carried as a separate register item); the
+  fence REJECT as a NOT leg confirmed at anchor scale on
+  both anchor tenses. One named gap: 689 hits in the
+  ev_anchor_past 10-Q 2013-Q4 cell (EFTS HTTP 500), bounding
+  P to [.430, .545], moving no verdict.
 - The r3 leaves under the collector; the ev_fence_* terms; the
   newly committed registers' unfired leaves.
 - Menu-local clique hit harvest — rd1's coverage harvested and
