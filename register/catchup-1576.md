@@ -1,0 +1,11 @@
+# Catch-up 1576 — t49 entered entire; the v3.1 delta dissected
+
+Findings first. Faces at this catch-up (heads basis, export of 2026-12-05 ~08:27 EST): **49,129 events, 8,335 registered keys, 8,148 decided, completion stock 187.** The increment over catch-up 1575 is tranche t49 (lane 08, ten keys), entered entire: 36270_2014 ir ACTIVE_YE (swaps hedging ~$1.4B of fixed-rate borrowings, with the commitments-to-sell limb in the same table); 836157_2015 and 1037868_2018 fx ACTIVE_YE; 1321741_2016 eq ACTIVE_YE (held portfolio-company warrants standing in the Schedule of Investments at the anchor, R-D6); 56868_2022 cp ACTIVE_YE (undesignated crude and gas futures/swaps/options marked through revenues); the bank standby LCs and guarantee lines in 36270's commitments table stand in the context class on their face.
+
+## The v3.1 delta dissection (record at scratch/lane13-v31-dissection.md)
+
+The delta's stated basis (knowns.csv sha 6713fa75) is the register's own Gemini-sync carry of catch-up 1553 — 7,585 decided on this line; its 7,610-filings face is its own assembly's counting of that file. Drift from that basis to the current head: exactly one class-row changed state across all basis-decided keys (1045942_2009 eq ACTIVE_YE → INACTIVE); 553 keys stand newly decided. Its 546-leaf register shares zero ids with the register's 609 standing leaves (31 query renames covering 29 of ours; 580 of ours absent, including the entire gen.* class); of its 32 _v31 leaves, 30 are novel and two are renames in substance of standing leaves. Its certification claims price on its basis and metric in the dissection's (assembly, instrument, bar) form — EQ the only class whose interval excludes zero — with four named items uncheckable from the drop. Candidate pricing of the 32 _v31 leaves runs on the standing fire line against the gold frame.
+
+## Standing
+
+Lane 14's fourteen keys (t47 leg + t48) stand claimed and in read; tranches t50 (lane 07) and t51 (lanes 08/12) stand in authoring at lane 02. 712534_2020 stands under the standing-packet disposition. Adjudications owed, unchanged: 1321560_2008; 1022505_2011 eq cell; 794170_2014's malformed token; 1068851_2021; 777001_2005's cp cell (standing ACTIVE_YE head governs); the bulk's 77 anchored-year residue files. UNCERTAIN holds stand entire (lane 08's ten keys; lane 12's twelve claimed held keys).
