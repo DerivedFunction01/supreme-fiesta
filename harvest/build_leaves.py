@@ -232,6 +232,26 @@ L = [
     ("eq.option_pricing_model", "eq", "phrase", '"option pricing model"', "mined", "contamination"),
     ("eq.black_scholes", "eq", "phrase", '"black scholes"', "tag-template", "contamination"),
     ("eq.monte_carlo", "eq", "phrase", '"monte carlo"', "mined", "contamination"),
+    # ---- battery-gap adoptions (lane 14 adoption pricing, 2026-12-05:
+    # 860 candidates priced against lane 13's gold frame; ADOPT at
+    # P(ACTIVE_YE|hit) >= .90 on >= 3 ACTIVE_YE hits; fragments at
+    # pricing/battery-gap-*-pricing-20261205). Queries carry the
+    # mining token-space form as priced (amt0000 = the amount-token
+    # class); NEAR at the pricing window of 10 tokens. The four
+    # HOLD-AS-STRATUM candidates do not enter. ir.and_when_deemed is
+    # thin on its face (6 hits, all ACTIVE_YE) — its source carries
+    # the flag.
+    ("ir.rate_swaps_amt", "ir", "phrase", '"rate swaps amt0000"', "battery-gap", "evidence"),
+    ("ir.rate_swaps_are", "ir", "phrase", '"rate swaps are"', "battery-gap", "evidence"),
+    ("ir.the_swaps", "ir", "phrase", '"the swaps"', "battery-gap", "evidence"),
+    ("ir.cash_near_swaps", "ir", "near", "cash NEAR(10) swaps", "battery-gap", "evidence"),
+    ("ir.and_when_deemed", "ir", "phrase", '"and when deemed"', "battery-gap-thin", "evidence"),
+    ("fx.currencies_near_forward", "fx", "near", "currencies NEAR(10) forward", "battery-gap", "evidence"),
+    ("eq.high_net_worth", "eq", "phrase", '"high-net-worth"', "battery-gap", "evidence"),
+    ("eq.observable_near_warrants", "eq", "near", "observable NEAR(10) warrants", "battery-gap", "evidence"),
+    ("eq.annuity_business", "eq", "phrase", '"annuity business"', "battery-gap", "evidence"),
+    ("eq.level_premium", "eq", "phrase", '"level premium"', "battery-gap", "evidence"),
+    ("eq.decrease_near_warrant", "eq", "near", "decrease NEAR(10) warrant", "battery-gap", "evidence"),
 ]
 
 LEAVES = [
