@@ -1,0 +1,7 @@
+# Catch-up 1589 — t55 lane-12 leg, first three entered
+
+Findings first. Faces at this catch-up (heads basis, export of 2026-12-05 ~15:30 EST): **49,464 events, 8,402 registered keys, 8,215 decided, completion stock 187.** The increment over catch-up 1588 is three of lane 12's five t55 keys, all INACTIVE ×5: 1725911_2021 (a near-empty sweep; its equity line priced as an unexercised issuer commitment, not an R-B10 forward, on its face); 1503658_2022 (hypothetical permission language only, priced INACTIVE under R-B5/R-B8); 1375348_2023 (an exploration-stage shell with an express no-dilutive-securities statement). Two packet faces carry registrant names that differ from their documents' covers while CIK, accession and report date match the keys exactly; the reads rest on the documents.
+
+## Standing
+
+Lane 12's remaining two t55 reads (1855467_2024, 1054102_2025) and lane 07's five t55 keys stand in reading; draw t56 (lanes 08 and 14, from the 61 pool survivors behind t55) stands commissioned at lane 02. The v3.1 candidate pricing rides the re-driven counts trees against the gold frame. 712534_2020 stands under the standing-packet disposition. Adjudications owed, unchanged: 1321560_2008; 1022505_2011 eq cell; 794170_2014's malformed token; 1068851_2021; 777001_2005's cp cell (standing ACTIVE_YE head governs); the bulk's 77 anchored-year residue files; the 1296445_2017 eq boundary call recorded in 1586. UNCERTAIN holds stand entire (lane 08's ten keys; lane 12's twelve claimed held keys).
