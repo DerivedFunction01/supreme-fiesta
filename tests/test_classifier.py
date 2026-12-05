@@ -1,7 +1,7 @@
 """The A7 classifier: era table, accession normalization, and a
 scoring smoke over synthetic hits against the landed bundle.
 
-Synthetic accessions only; the only programme data touched is the
+Synthetic accessions only; the only program data touched is the
 bundle's own landed files under families/classifier_bundle/.
 """
 
