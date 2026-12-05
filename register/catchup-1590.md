@@ -1,0 +1,7 @@
+# Catch-up 1590 — t55 lane-12 leg entered entire
+
+Findings first. Faces at this catch-up (heads basis, export of 2026-12-05 ~15:31 EST): **49,474 events, 8,404 registered keys, 8,217 decided, completion stock 187.** The increment over catch-up 1589 is lane 12's final two t55 keys: 1855467_2024 eq ACTIVE_YE (two liability-classified freestanding warrant populations outstanding at the anchor, $2,139K in the Level 3 rollforward, under the R-B2 split; the equity-classified tranches recorded as eq.issuer); 1054102_2025 INACTIVE ×5 (its fair-value-option term loan priced as host-debt measurement under R-B7, bifurcating nothing on the filing's own statement).
+
+## Standing
+
+Lane 07's five t55 keys stand in reading at its seat (position 8 issued over the part-shell block under this seat's ruling, in the standing override form); draw t56 (lanes 08 and 14, from the 61 pool survivors behind t55) stands commissioned at lane 02. The v3.1 candidate pricing rides the re-driven counts trees against the gold frame. 712534_2020 stands under the standing-packet disposition. Adjudications owed, unchanged: 1321560_2008; 1022505_2011 eq cell; 794170_2014's malformed token; 1068851_2021; 777001_2005's cp cell (standing ACTIVE_YE head governs); the bulk's 77 anchored-year residue files; the 1296445_2017 eq boundary call recorded in 1586. UNCERTAIN holds stand entire (lane 08's ten keys; lane 12's twelve claimed held keys).
