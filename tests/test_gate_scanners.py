@@ -1,7 +1,7 @@
 """Gate scanner proofs on constructed specimens (unittest form).
 
 Each scanner is proven on a tree that should trip it and on the
-shapes it must allow: the sanctioned conversion tool for the CSV
+shapes it must allow: the sanctioned CSV surfaces for the CSV
 scanner, the stores seam for the whole-store-read scanner, the
 registered home for the one-home scanner, and a real two-commit
 history for the in-place-binary scanner.
@@ -52,6 +52,17 @@ class CsvLoaderScannerTest(unittest.TestCase):
                 Path(tmp),
                 {
                     "tools/convert_oracle.py": f"raw = pacsv.{_READ_CSV}(path)\n",
+                },
+            )
+            self.assertEqual(csv_loader.scan(root), [])
+
+    def test_classifier_interchange_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _tree(
+                Path(tmp),
+                {
+                    "families/classifier.py": "import csv\n"
+                    f"rows = csv.{'Dict' + 'Reader'}(fh)\n",
                 },
             )
             self.assertEqual(csv_loader.scan(root), [])
