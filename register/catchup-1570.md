@@ -1,0 +1,11 @@
+# Catch-up 1570 — t41 and t44 entered entire; the queue tail stands at four
+
+Findings first. Faces at this catch-up (heads basis, export of 2026-12-05 ~05:20 EST): **48,874 events, 8,285 registered keys, 8,098 decided, completion stock 187.** The increment over catch-up 1569 is tranche t41 (lane 07, ten keys) and the t44 designation (lane 08, nineteen keys incl. the t38 cure key), all entered entire.
+
+## Entries of the stretch
+
+T41: 889936_2012 ir+fx+cr ACTIVE_YE (the cr on written risk participation agreements carried as a derivative credit-contracts class); 352541_2012 cp ACTIVE_YE (the fair-value-carried utility commodity book); 29332_2022 ir EXITED_YE (swap held into the year and terminated with the hedged note's payoff, flag FALSE); 1901606_2022 eq ACTIVE_YE (the held Templafy warrant on the Schedule of Investments); 912463 entered at FY2013 (ending-year designation). 1066107_2010 stands entered under the drawn key with the subject identity (Colorado Interstate Gas, CIK 200155) on its face, INACTIVE ×5. T44: 1047862_2019 ir+cp ACTIVE_YE on its re-opened ruling's read; 1373835_2016 cp EXITED_YE (the Empress programme held into 2016 and closed within it on the sale); 200406_2013 ir+fx ACTIVE_YE — held at the reading seat on a capture anomaly and completed on re-verification: the filed primary is itself short-form and the statements body stands in the packet's EX-13 exhibit, the set whole as filed (the verification's measured faces stand at lane 02's return). The tranche's remaining keys price ACTIVE across the plain swap and forward books in the standing forms.
+
+## Standing
+
+The r6 queue tail stands at four survivors (906780_2018, 1534701_2018, 1053507_2015, 96021_2014) behind tranche t45, commissioned to lane 07 with Batch-3 pool survivors to a ten-key block; 712534_2020 stands excluded from the draw under the standing-packet disposition on 1569's line. In read: t39 (lane 12, ten), 52428_2014, 790362_2009, 1479239_2013, 787250_2016 (lane 14). Adjudications owed, unchanged: 1321560_2008; 1022505_2011 eq cell; 794170_2014's malformed token; 1068851_2021; 777001_2005's cp cell (standing ACTIVE_YE head governs); the bulk's 77 anchored-year residue files. UNCERTAIN holds stand entire (lane 08's ten keys; lane 12's twelve claimed held keys).
