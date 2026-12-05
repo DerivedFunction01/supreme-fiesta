@@ -240,8 +240,15 @@ L = [
     # class); NEAR at the pricing window of 10 tokens. The four
     # HOLD-AS-STRATUM candidates do not enter. ir.and_when_deemed is
     # thin on its face (6 hits, all ACTIVE_YE) — its source carries
-    # the flag.
-    ("ir.rate_swaps_amt", "ir", "phrase", '"rate swaps amt0000"', "battery-gap", "evidence"),
+    # the flag. ir.rate_swaps_amt is TOKEN-SPACE-ONLY (disposition,
+    # lane 02 universe-counts census, 2026-12-05): amt0000 is a
+    # mining normalization token with no EFTS-expressible form and
+    # no register convention — the leaf prices and evaluates in
+    # token space (the local leg) but is NOT EFTS-fireable as
+    # entered and does not count in the fireable population until
+    # an expressible re-form is priced on gold; its source carries
+    # the mark.
+    ("ir.rate_swaps_amt", "ir", "phrase", '"rate swaps amt0000"', "battery-gap-tokenonly", "evidence"),
     ("ir.rate_swaps_are", "ir", "phrase", '"rate swaps are"', "battery-gap", "evidence"),
     ("ir.the_swaps", "ir", "phrase", '"the swaps"', "battery-gap", "evidence"),
     ("ir.cash_near_swaps", "ir", "near", "cash NEAR(10) swaps", "battery-gap", "evidence"),
