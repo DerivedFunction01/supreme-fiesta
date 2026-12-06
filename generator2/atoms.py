@@ -69,10 +69,17 @@ CLAUSE = "clause"
 LIST = "list"
 
 ATOM_KINDS = {
-    SUBJECT: "the specimen's own subject form (company or subject phrase, and its possessive)",
+    SUBJECT: (
+        "the specimen's own subject form (company or subject phrase, "
+        "and its possessive)"
+    ),
     ENTITY: "another named party — a second company, an issuer, an agency, a court",
     COUNTERPARTY: "the counterparty side of a position or its detail phrases",
-    VERB: "a verb form — placed through the paradigm engine on the composer surfaces; an attested verb-phrase draw in the carried stock",
+    VERB: (
+        "a verb form — placed through the paradigm engine on the "
+        "composer surfaces; an attested verb-phrase draw in the "
+        "carried stock"
+    ),
     TIME: "a date, period, or era-consistent temporal phrase",
     INSTRUMENT: "an instrument phrase (or the article it governs)",
     AMOUNT: "a notional, quantity, price, percentage, or count",
@@ -80,7 +87,10 @@ ATOM_KINDS = {
     PURPOSE: "a purpose or exposure clause",
     DESIGNATION: "a hedge-designation clause or designation phrase",
     STANDARD: "an accounting-standard citation",
-    METRIC: "a measured factor or quantity noun (the risk variable, a P&L term, a materiality term)",
+    METRIC: (
+        "a measured factor or quantity noun (the risk variable, a "
+        "P&L term, a materiality term)"
+    ),
     CLAUSE: "a clause-level prose atom drawn from a carried clause pool",
     LIST: "a draw from a closed reference list (currencies, terms, units, ratings)",
 }
@@ -500,14 +510,14 @@ def atomize_text(
                     "the current value machinery",
                 )
     skeleton = _FIELD_RE.sub(
-        lambda m: "{%s:%s}" % (m.group(1), slots[m.group(1)]), text
+        lambda m: f"{{{m.group(1)}:{slots[m.group(1)]}}}", text
     )
     return DECOMPOSED, skeleton, slots, ""
 
 
 def skeleton_text(skeleton: str) -> str:
     """The original template text of a recorded skeleton."""
-    return _ATOM_RE.sub(lambda m: "{%s}" % m.group(1), skeleton)
+    return _ATOM_RE.sub(lambda m: f"{{{m.group(1)}}}", skeleton)
 
 
 def _frames_records() -> list[AtomRecord]:

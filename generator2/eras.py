@@ -145,7 +145,9 @@ def _load(era: Era) -> EraRegister:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
-        raise EraRegisterError(f"register {era.value!r} is not valid JSON: {exc}")
+        raise EraRegisterError(
+            f"register {era.value!r} is not valid JSON: {exc}"
+        ) from exc
     if not isinstance(data, dict):
         raise EraRegisterError(f"register {era.value!r} must be a JSON object")
     if data.get("era") != era.value:
@@ -200,7 +202,7 @@ def _load(era: Era) -> EraRegister:
     except ValueError as exc:
         raise EraRegisterError(
             f"register {era.value!r} names an unknown statement location: {exc}"
-        )
+        ) from exc
     if len(set(placements)) != len(placements):
         raise EraRegisterError(
             f"register {era.value!r} repeats a placement: {raw_placements}"
