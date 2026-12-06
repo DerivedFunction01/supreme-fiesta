@@ -18,7 +18,10 @@ RULE = "csv-loader"
 # tool reads the CSVs it retires; the classifier CLI touches CSV as
 # interchange only — fiscal-year CSV in, scores CSV out — and holds
 # no table of record in CSV.
-_SANCTIONED = {"tools/convert_oracle.py", "families/classifier.py"}
+_SANCTIONED = {
+    "tools/convert_oracle.py",
+    "derivative_user/engine/families/classifier.py",
+}
 _PATTERNS = [
     re.compile(r"\bread_csv\s*\("),
     re.compile(r"\bcsv\.(reader|DictReader|writer|DictWriter)\b"),
