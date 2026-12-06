@@ -7,8 +7,10 @@ Procedure:
 1. Rewrite the draft in generic form: no live programme specifics, no
    infrastructure paths, no identity or denylist literals, no scratch
    residue.
-2. Branch off finalized; add the module under src/, its tests under
-   tests/, and any skill or documentation updates.
+2. Branch off finalized; add the module under derivative_user/ in
+   its layer (foundation, domain, infra, engine, or apps), its tests
+   under tests/ mirroring the layers, and any skill or documentation
+   updates.
 3. Run the gate (check.py) with the denylist provisioned untracked;
    a red gate stops the promotion.
 4. Inspect the promotion commit's author line against the denylist
