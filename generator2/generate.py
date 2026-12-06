@@ -48,23 +48,23 @@ from generator2.contracts import (
     RiskClass,
     Specimen,
     SpecimenRequest,
-    StateRecord,
     StatementLocation,
+    StateRecord,
     is_position_instrument,
 )
+from generator2.eras import register_for
+from generator2.eras import register_version as _register_version
 from generator2.inventory import (
     Composition,
     ExposureComposition,
     FrameFamily,
     compositions_for,
     load_compositions,
-    stance_for,
     load_exposure_compositions,
     load_frame_families,
+    stance_for,
 )
 from generator2.paradigms import VerbEngine, load_paradigms, load_roles
-
-from generator2.eras import register_for, register_version as _register_version
 from generator2.tables import TableKind
 
 _SLOTS = json.loads(
@@ -147,9 +147,7 @@ class _Composer:
 
     # -- plan derivation ----------------------------------------------
 
-    def _derive_plan(
-        self, request: SpecimenRequest
-    ) -> dict[RiskClass, PositionKind]:
+    def _derive_plan(self, request: SpecimenRequest) -> dict[RiskClass, PositionKind]:
         """Position semantics as the action plan's projection.
 
         Without a persona, the request's stated positions are the
@@ -188,9 +186,7 @@ class _Composer:
             # (Intent 18): grounded classes take the swap's
             # position; a defeated class takes the non-use leg.
             for cls in request.ccirs.grounded_classes():
-                plan[cls] = request.positions.get(
-                    cls, plan.get(cls, PositionKind.HELD)
-                )
+                plan[cls] = request.positions.get(cls, plan.get(cls, PositionKind.HELD))
             defeated = request.ccirs.defeated_class()
             if defeated is not None:
                 plan[defeated] = PositionKind.NONUSE
@@ -311,9 +307,10 @@ class _Composer:
         # kind; the draw sequence is unchanged by the table form.
         if self.persona is not None:
             magnitude = self.persona.exposures[cls].magnitude
-            count = {MagnitudeBand.DOMINANT: (2, 3), MagnitudeBand.MATERIAL: (1, 2)}.get(
-                magnitude, (1, 1)
-            )
+            count = {
+                MagnitudeBand.DOMINANT: (2, 3),
+                MagnitudeBand.MATERIAL: (1, 2),
+            }.get(magnitude, (1, 1))
         elif kind is PositionKind.HELD:
             count = (1, 3)
         elif kind is PositionKind.DESIGNATED:
@@ -341,9 +338,7 @@ class _Composer:
                 crypto=composition.crypto,
                 notional_amount=self.fact_rng.randint(5, 950),
                 bs_location=self.fact_rng.choice(tables.row_locations()),
-                valuation_context=self.fact_rng.choice(
-                    _SLOTS["valuation_contexts"]
-                ),
+                valuation_context=self.fact_rng.choice(_SLOTS["valuation_contexts"]),
             )
             self.instruments.append(state)
         self._placed[cls] = chosen
@@ -411,17 +406,13 @@ class _Composer:
                     )
                 return record.phrase
         pairing = [
-            record
-            for record in _EXPOSURES_BY_CLASS[cls]
-            if record.pairs_with(kind)
+            record for record in _EXPOSURES_BY_CLASS[cls] if record.pairs_with(kind)
         ]
         return self.rng.choice(pairing or _EXPOSURES_BY_CLASS[cls]).phrase
 
     # -- the one category-section composer ------------------------------
 
-    def class_section(
-        self, cls: RiskClass, location: StatementLocation
-    ) -> list[str]:
+    def class_section(self, cls: RiskClass, location: StatementLocation) -> list[str]:
         """One composer path for every class, driven by class data
         and the plan — no per-class implementations."""
         kind = self.plan.get(cls, PositionKind.ABSENT)
@@ -452,7 +443,9 @@ class _Composer:
             # allowance check, so the table changes no behavior.
             steps: list = []
             if action is ActionKind.INITIATE:
-                steps.append(("initiate", lambda: sentences.initiate_sentence(self, cls, kind)))
+                steps.append(
+                    ("initiate", lambda: sentences.initiate_sentence(self, cls, kind))
+                )
             elif action in (ActionKind.INCREASE, ActionKind.DECREASE):
                 steps += [
                     ("change", lambda: sentences.change_sentence(self, cls, action)),
@@ -474,19 +467,35 @@ class _Composer:
                     # frame (Intent 18).
                     steps.append(("ccirs", lambda: sentences.ccirs_sentence(self)))
                 else:
-                    steps.append(("position", lambda: sentences.position_sentence(self, cls, kind)))
+                    steps.append(
+                        (
+                            "position",
+                            lambda: sentences.position_sentence(self, cls, kind),
+                        )
+                    )
             if kind is PositionKind.HELD:
                 steps.append(("purpose", lambda: sentences.purpose_sentence(self, cls)))
             if kind is PositionKind.DESIGNATED:
-                steps.append(("designation", lambda: sentences.designation_sentence(self, cls)))
+                steps.append(
+                    ("designation", lambda: sentences.designation_sentence(self, cls))
+                )
                 if band is not LengthBand.SHORT:
-                    steps.append(("effectiveness", lambda: sentences.effectiveness_sentence(self, cls)))
+                    steps.append(
+                        (
+                            "effectiveness",
+                            lambda: sentences.effectiveness_sentence(self, cls),
+                        )
+                    )
             if kind in _POSITION_KINDS:
                 if cls is RiskClass.EQ and any(
                     c.key == "warrant" for c in self._placed.get(cls, [])
                 ):
-                    steps.append(("warrant", lambda: sentences.warrant_sentence(self, cls)))
-                steps.append(("notional", lambda: sentences.notional_sentence(self, cls)))
+                    steps.append(
+                        ("warrant", lambda: sentences.warrant_sentence(self, cls))
+                    )
+                steps.append(
+                    ("notional", lambda: sentences.notional_sentence(self, cls))
+                )
             if kind is PositionKind.EXITED:
                 steps.append(("exit", lambda: sentences.exit_sentence(self, cls)))
             if kind is PositionKind.MENTION_ONLY:
@@ -494,7 +503,9 @@ class _Composer:
             if kind is PositionKind.NONUSE:
                 steps.append(("nonuse", lambda: sentences.nonuse_sentence(self, cls)))
                 if band is LengthBand.LONG:
-                    steps.append(("nonuse", lambda: sentences.nonuse_sentence(self, cls)))
+                    steps.append(
+                        ("nonuse", lambda: sentences.nonuse_sentence(self, cls))
+                    )
             step = stock.class_stock_step(self, cls, kind, band)
             if step is not None:
                 steps.append(step)
@@ -543,13 +554,20 @@ class _Composer:
                     ("identity", sentences.identity_sentence, self.persona is not None),
                     ("standards", sentences.standards_sentence, True),
                     ("generic_use", sentences.generic_use_sentence, request.gen_use),
-                    ("forward_looking", lambda c: stock.stock_sentence(c, "forward_looking"), request.length_band is not LengthBand.SHORT),
+                    (
+                        "forward_looking",
+                        lambda c: stock.stock_sentence(c, "forward_looking"),
+                        request.length_band is not LengthBand.SHORT,
+                    ),
                 )
                 for family_id, builder, wanted in doc_families:
                     if wanted and self.allowed(family_id, location, "document"):
                         body.append(
                             self.run_family(
-                                family_id, location, "document", None,
+                                family_id,
+                                location,
+                                "document",
+                                None,
                                 lambda b=builder: b(self),
                             )
                         )
@@ -564,7 +582,10 @@ class _Composer:
                 )
                 body.append(
                     self.run_family(
-                        "table", location, table_role, None,
+                        "table",
+                        location,
+                        table_role,
+                        None,
                         lambda: tables.table_block(self, TableKind.FAIR_VALUE_GRID)[0],
                     )
                 )
@@ -573,22 +594,35 @@ class _Composer:
                     body.extend(self.class_section(cls, location))
             if index == 0 and request.length_band is not LengthBand.SHORT:
                 coverage = (
-                    self.persona.policy_coverage
-                    if self.persona is not None
-                    else "full"
+                    self.persona.policy_coverage if self.persona is not None else "full"
                 )
                 tail_families = (
                     ("embedded", sentences.embedded_sentence, has_positions),
                     ("policy", sentences.policy_sentence, coverage != "none"),
-                    ("counterparty", sentences.counterparty_sentence, coverage == "full"),
-                    ("legal_proceedings", lambda c: stock.stock_sentence(c, "legal_proceedings"), request.length_band is LengthBand.LONG),
-                    ("ownership", lambda c: stock.stock_sentence(c, "ownership"), request.length_band is LengthBand.LONG),
+                    (
+                        "counterparty",
+                        sentences.counterparty_sentence,
+                        coverage == "full",
+                    ),
+                    (
+                        "legal_proceedings",
+                        lambda c: stock.stock_sentence(c, "legal_proceedings"),
+                        request.length_band is LengthBand.LONG,
+                    ),
+                    (
+                        "ownership",
+                        lambda c: stock.stock_sentence(c, "ownership"),
+                        request.length_band is LengthBand.LONG,
+                    ),
                 )
                 for family_id, builder, wanted in tail_families:
                     if wanted and self.allowed(family_id, location, "document"):
                         body.append(
                             self.run_family(
-                                family_id, location, "document", None,
+                                family_id,
+                                location,
+                                "document",
+                                None,
                                 lambda b=builder: b(self),
                             )
                         )
@@ -602,7 +636,8 @@ class _Composer:
             # evidence row, Intent 18) is state, not exposure —
             # counting it would repeat the D5 miscount in new form.
             placed = [
-                i for i in self.instruments
+                i
+                for i in self.instruments
                 if i.risk_class is cls and is_position_instrument(i)
             ]
             counts[cls] = len(placed)
@@ -612,9 +647,7 @@ class _Composer:
             scenario_extra["ccirs"] = {
                 "form": request.ccirs.form.value,
                 "rate_framing": request.ccirs.rate_framing,
-                "grounded": [
-                    cls.value for cls in request.ccirs.grounded_classes()
-                ],
+                "grounded": [cls.value for cls in request.ccirs.grounded_classes()],
             }
         if request.gen_use:
             scenario_extra["gen_use"] = True
@@ -624,8 +657,7 @@ class _Composer:
             era_register_version=_register_version(request.era),
             scenario={
                 "positions": {
-                    cls.value: kind.value
-                    for cls, kind in request.positions.items()
+                    cls.value: kind.value for cls, kind in request.positions.items()
                 },
                 "projection": {
                     cls.value: kind.value for cls, kind in self.plan.items()

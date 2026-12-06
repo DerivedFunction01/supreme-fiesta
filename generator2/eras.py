@@ -41,7 +41,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 from generator2.contracts import Era, StatementLocation
@@ -82,8 +82,7 @@ class LanguageAvailability:
     def __post_init__(self) -> None:
         if (self.dedesignation or self.discontinuation) and not self.designation:
             raise EraRegisterError(
-                "dedesignation/discontinuation language requires the "
-                "designation regime"
+                "dedesignation/discontinuation language requires the designation regime"
             )
 
     def allows(self, form: str) -> bool:
@@ -138,13 +137,11 @@ def _str_tuple(data: dict, key: str, era_id: str) -> tuple[str, ...]:
     return tuple(value)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _load(era: Era) -> EraRegister:
     path = _DATA_DIR / f"{era.value}.json"
     if not path.is_file():
-        raise UnknownEraError(
-            f"no register file for era {era.value!r} at {path.name}"
-        )
+        raise UnknownEraError(f"no register file for era {era.value!r} at {path.name}")
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
@@ -261,9 +258,7 @@ def load_register(name: Era | str) -> EraRegister:
             ) from None
     else:
         known = ", ".join(member.value for member in Era)
-        raise UnknownEraError(
-            f"unknown era {name!r}; known eras: {known}"
-        )
+        raise UnknownEraError(f"unknown era {name!r}; known eras: {known}")
     return _load(era)
 
 

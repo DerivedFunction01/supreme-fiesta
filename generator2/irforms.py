@@ -67,9 +67,7 @@ def _services(seed: int, era: Era, kind: PositionKind) -> _Composer:
     seeded draw); the families here assemble their own text and
     state, as the AOCI families do."""
     return _Composer(
-        SpecimenRequest(
-            seed=seed, era=era, positions={RiskClass.IR: kind}
-        )
+        SpecimenRequest(seed=seed, era=era, positions={RiskClass.IR: kind})
     )
 
 
@@ -213,8 +211,7 @@ def accommodation_specimen(seed: int, era: Era) -> Specimen:
         "customer accommodation",
         era,
         _DESIGNATION_ERAS,
-        "the form's not-designated earnings language is "
-        "designation-regime prose",
+        "the form's not-designated earnings language is designation-regime prose",
     )
     composer = _services(seed, era, PositionKind.HELD)
     subject = composer.subj()
@@ -225,9 +222,7 @@ def accommodation_specimen(seed: int, era: Era) -> Specimen:
         fiscal_year=composer.year,
         exposures={
             cls: ExposureState(
-                MagnitudeBand.MATERIAL
-                if cls is RiskClass.IR
-                else MagnitudeBand.NONE
+                MagnitudeBand.MATERIAL if cls is RiskClass.IR else MagnitudeBand.NONE
             )
             for cls in RiskClass
         },
@@ -385,17 +380,14 @@ def forward_starting_specimen(seed: int, era: Era) -> Specimen:
         "forward-starting swap",
         era,
         _DESIGNATION_ERAS,
-        "the settlement-amortization form is designation-"
-        "regime hedge accounting",
+        "the settlement-amortization form is designation-regime hedge accounting",
     )
     composer = _services(seed, era, PositionKind.HELD)
     rng = composer.rng
     subject = composer.subj()
     notional = rng.randint(100, 1500)
     result = rng.choice(("gain", "loss"))
-    month = rng.choice(
-        ("January", "March", "May", "June", "September", "November")
-    )
+    month = rng.choice(("January", "March", "May", "June", "September", "November"))
     instruments = (
         InstrumentState(
             risk_class=RiskClass.IR,
@@ -434,8 +426,7 @@ def forward_starting_specimen(seed: int, era: Era) -> Specimen:
             "settled_at": "issuance",
             "settlement_result": result,
             "amortization": (
-                "over the life of the issued notes as an "
-                "adjustment to interest expense"
+                "over the life of the issued notes as an adjustment to interest expense"
             ),
         },
         instruments,
@@ -458,8 +449,7 @@ def layered_coverage_specimen(seed: int, era: Era) -> Specimen:
         "layered percentage coverage",
         era,
         (Era.OFFSETTING_ASU,),
-        "the construction is attested in the offsetting-era "
-        "stock alone",
+        "the construction is attested in the offsetting-era stock alone",
     )
     composer = _services(seed, era, PositionKind.DESIGNATED)
     rng: random.Random = composer.rng
@@ -545,23 +535,23 @@ def location_tables_specimen(seed: int, era: Era) -> Specimen:
         "location and fair value table",
         era,
         _TABULAR_ERAS,
-        "the location-column table is the FAS 161 tabular "
-        "regime's form",
+        "the location-column table is the FAS 161 tabular regime's form",
     )
     composer = _services(seed, era, PositionKind.DESIGNATED)
     designated = (
-        InstrumentState(RiskClass.IR, "interest_rate_swap",
-                        PositionKind.DESIGNATED, designated=True),
-        InstrumentState(RiskClass.FX, "fx_forward",
-                        PositionKind.DESIGNATED, designated=True),
-        InstrumentState(RiskClass.CP, "commodity_swap",
-                        PositionKind.DESIGNATED, designated=True),
+        InstrumentState(
+            RiskClass.IR, "interest_rate_swap", PositionKind.DESIGNATED, designated=True
+        ),
+        InstrumentState(
+            RiskClass.FX, "fx_forward", PositionKind.DESIGNATED, designated=True
+        ),
+        InstrumentState(
+            RiskClass.CP, "commodity_swap", PositionKind.DESIGNATED, designated=True
+        ),
     )
     not_designated = (
-        InstrumentState(RiskClass.IR, "interest_rate_swap",
-                        PositionKind.HELD),
-        InstrumentState(RiskClass.FX, "fx_forward",
-                        PositionKind.HELD),
+        InstrumentState(RiskClass.IR, "interest_rate_swap", PositionKind.HELD),
+        InstrumentState(RiskClass.FX, "fx_forward", PositionKind.HELD),
     )
     parts = []
     realized = []
@@ -600,8 +590,7 @@ def swap_detail_specimen(seed: int, era: Era) -> Specimen:
         "per-swap detail table",
         era,
         _TABULAR_ERAS,
-        "the per-row location column is the FAS 161 tabular "
-        "regime's form",
+        "the per-row location column is the FAS 161 tabular regime's form",
     )
     composer = _services(seed, era, PositionKind.DESIGNATED)
     instruments = tuple(
@@ -648,16 +637,15 @@ def gross_netting_specimen(seed: int, era: Era) -> Specimen:
     )
     composer = _services(seed, era, PositionKind.DESIGNATED)
     instruments = (
-        InstrumentState(RiskClass.IR, "interest_rate_swap",
-                        PositionKind.DESIGNATED, designated=True),
-        InstrumentState(RiskClass.IR, "interest_rate_swap",
-                        PositionKind.HELD),
-        InstrumentState(RiskClass.IR, "treasury_lock",
-                        PositionKind.HELD),
-        InstrumentState(RiskClass.EQ, "equity_forward",
-                        PositionKind.HELD),
-        InstrumentState(RiskClass.FX, "fx_forward",
-                        PositionKind.DESIGNATED, designated=True),
+        InstrumentState(
+            RiskClass.IR, "interest_rate_swap", PositionKind.DESIGNATED, designated=True
+        ),
+        InstrumentState(RiskClass.IR, "interest_rate_swap", PositionKind.HELD),
+        InstrumentState(RiskClass.IR, "treasury_lock", PositionKind.HELD),
+        InstrumentState(RiskClass.EQ, "equity_forward", PositionKind.HELD),
+        InstrumentState(
+            RiskClass.FX, "fx_forward", PositionKind.DESIGNATED, designated=True
+        ),
     )
     text, table_state = tables.realize_table(
         tables.TableKind.GROSS_NETTING,

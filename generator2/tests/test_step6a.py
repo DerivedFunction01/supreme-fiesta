@@ -47,7 +47,11 @@ def _record(instruments, **overrides) -> StateRecord:
 
 
 def _inst(cls=RiskClass.EQ, **overrides) -> InstrumentState:
-    kwargs = {"risk_class": cls, "composition": "warrant", "position": PositionKind.HELD}
+    kwargs = {
+        "risk_class": cls,
+        "composition": "warrant",
+        "position": PositionKind.HELD,
+    }
     kwargs.update(overrides)
     return InstrumentState(**kwargs)
 
@@ -106,9 +110,7 @@ def test_ccirs_plain_configuration_requires_its_statement():
     with pytest.raises(ValueError):
         CrossCurrencySwap(CcirsForm.PLAIN_CURRENCY_SWAP, rate_framing=True)
     with pytest.raises(ValueError):
-        CrossCurrencySwap(
-            CcirsForm.FLOATING_LEG, no_ir_swaps_statement=True
-        )
+        CrossCurrencySwap(CcirsForm.FLOATING_LEG, no_ir_swaps_statement=True)
 
 
 def test_ccirs_fixed_to_fixed_framing_decides_the_ir_leg():
@@ -246,9 +248,7 @@ def test_unbifurcated_embedded_feature_carries_no_position():
 
 
 def test_position_at_anchor_rules():
-    held_late_maturity = _inst(
-        cls=RiskClass.IR, entry_year=2010, maturity_year=2016
-    )
+    held_late_maturity = _inst(cls=RiskClass.IR, entry_year=2010, maturity_year=2016)
     assert position_at_anchor(held_late_maturity, 2011) is PositionKind.HELD
     # An entry date before the anchor decides nothing on its own.
     held_no_maturity = _inst(cls=RiskClass.IR, entry_year=2009)
@@ -321,8 +321,12 @@ def test_gen_truth_is_distinct_from_a_class_position():
 
 
 def _era_grid() -> list[SpecimenRequest]:
-    years = {Era.PRE2001: 1998, Era.FAS133: 2005, Era.FAS161: 2011,
-             Era.OFFSETTING_ASU: 2024}
+    years = {
+        Era.PRE2001: 1998,
+        Era.FAS133: 2005,
+        Era.FAS161: 2011,
+        Era.OFFSETTING_ASU: 2024,
+    }
     return [
         SpecimenRequest(
             seed=700 + index,

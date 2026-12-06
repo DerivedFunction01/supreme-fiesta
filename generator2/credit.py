@@ -221,9 +221,16 @@ def definition_specimen(seed: int, era: Era, *, direction: str) -> Specimen:
             "guarantor's obligations."
         )
     return _finish(
-        seed, era, text, (_cds(),),
-        {"family": "cr_definition", "direction": direction,
-         "credit_events": list(events), "notional_millions": notional},
+        seed,
+        era,
+        text,
+        (_cds(),),
+        {
+            "family": "cr_definition",
+            "direction": direction,
+            "credit_events": list(events),
+            "notional_millions": notional,
+        },
     )
 
 
@@ -260,11 +267,17 @@ def mechanics_specimen(seed: int, era: Era) -> Specimen:
         f"would be ${payout} million."
     )
     return _finish(
-        seed, era, text, (_cds(),),
-        {"family": "cr_mechanics", "credit_events": list(events),
-         "notional_millions": notional,
-         "reference_value_millions": reference_value,
-         "payout_millions": payout},
+        seed,
+        era,
+        text,
+        (_cds(),),
+        {
+            "family": "cr_mechanics",
+            "credit_events": list(events),
+            "notional_millions": notional,
+            "reference_value_millions": reference_value,
+            "payout_millions": payout,
+        },
     )
 
 
@@ -292,9 +305,14 @@ def basket_specimen(seed: int, era: Era) -> Specimen:
         for key in ("credit_default_swap", "first_to_default_cds", "credit_index_cds")
     )
     return _finish(
-        seed, era, text, instruments,
-        {"family": "cr_basket",
-         "sub_forms": ["single_name", "first_to_default", "index"]},
+        seed,
+        era,
+        text,
+        instruments,
+        {
+            "family": "cr_basket",
+            "sub_forms": ["single_name", "first_to_default", "index"],
+        },
     )
 
 
@@ -333,23 +351,31 @@ def protection_table_specimen(
     directions = [{"direction": "sold", "notional_millions": sold_notional}]
     if not purchased_zero:
         instruments.append(_cds())
-        directions.append(
-            {"direction": "bought", "notional_millions": bought_notional}
-        )
+        directions.append({"direction": "bought", "notional_millions": bought_notional})
     return _finish(
-        seed, era, "\n".join(lines), tuple(instruments),
-        {"family": "cr_protection_table",
-         "protection_table": {
-             "rows": [
-                 {"label": "purchased protection",
-                  "notional_millions": bought_notional,
-                  "fair_value_millions": bought_fv},
-                 {"label": "sold protection",
-                  "notional_millions": sold_notional,
-                  "fair_value_millions": sold_fv},
-             ],
-             "maximum_potential_payments_millions": sold_notional},
-         "directions": directions},
+        seed,
+        era,
+        "\n".join(lines),
+        tuple(instruments),
+        {
+            "family": "cr_protection_table",
+            "protection_table": {
+                "rows": [
+                    {
+                        "label": "purchased protection",
+                        "notional_millions": bought_notional,
+                        "fair_value_millions": bought_fv,
+                    },
+                    {
+                        "label": "sold protection",
+                        "notional_millions": sold_notional,
+                        "fair_value_millions": sold_fv,
+                    },
+                ],
+                "maximum_potential_payments_millions": sold_notional,
+            },
+            "directions": directions,
+        },
     )
 
 
@@ -359,8 +385,7 @@ def insured_cds_specimen(seed: int, era: Era) -> Specimen:
     payments is the notional plus debt service — the state's
     arithmetic, stated in the prose."""
     if era is not Era.OFFSETTING_ASU:
-        raise ValueError("the insured CDS form is attested in the "
-                         "offsetting era only")
+        raise ValueError("the insured CDS form is attested in the offsetting era only")
     c = _composer(seed, era, {CR: PositionKind.HELD})
     subject = c.subj()
     notional = c.rng.randint(200, 990)
@@ -381,14 +406,21 @@ def insured_cds_specimen(seed: int, era: Era) -> Specimen:
         f"liabilities."
     )
     instrument = InstrumentState(
-        risk_class=CR, composition="insured_credit_default_swap",
+        risk_class=CR,
+        composition="insured_credit_default_swap",
         position=PositionKind.HELD,
     )
     return _finish(
-        seed, era, text, (instrument,),
-        {"family": "cr_insured", "notional_millions": notional,
-         "debt_service_millions": debt_service,
-         "maximum_potential_payments_millions": maximum},
+        seed,
+        era,
+        text,
+        (instrument,),
+        {
+            "family": "cr_insured",
+            "notional_millions": notional,
+            "debt_service_millions": debt_service,
+            "maximum_potential_payments_millions": maximum,
+        },
     )
 
 
@@ -422,18 +454,30 @@ def participation_specimen(seed: int, era: Era) -> Specimen:
         f"corresponding obligation over the same maturities."
     )
     host = InstrumentState(
-        risk_class=RiskClass.IR, composition="interest_rate_swap",
-        position=PositionKind.HELD, link_id="swap_participation",
+        risk_class=RiskClass.IR,
+        composition="interest_rate_swap",
+        position=PositionKind.HELD,
+        link_id="swap_participation",
     )
     legs = tuple(
-        InstrumentState(risk_class=CR, composition=PARTICIPATION_KEY,
-                        position=PositionKind.HELD, link_id="swap_participation")
+        InstrumentState(
+            risk_class=CR,
+            composition=PARTICIPATION_KEY,
+            position=PositionKind.HELD,
+            link_id="swap_participation",
+        )
         for _ in range(2)
     )
     return _finish(
-        seed, era, text, (host,) + legs,
-        {"family": "cr_participation", "host_class": "IR",
-         "directions": ["bought", "sold"]},
+        seed,
+        era,
+        text,
+        (host,) + legs,
+        {
+            "family": "cr_participation",
+            "host_class": "IR",
+            "directions": ["bought", "sold"],
+        },
     )
 
 
@@ -462,7 +506,10 @@ def contingent_specimen(seed: int, era: Era, *, negated: bool) -> Specimen:
             f"provisions."
         )
         return _finish(
-            seed, era, text, (),
+            seed,
+            era,
+            text,
+            (),
             {"family": "cr_contingent_negated", "credit_event_triggers": False},
         )
     c = _composer(seed, era, {CR: PositionKind.HELD})
@@ -475,13 +522,22 @@ def contingent_specimen(seed: int, era: Era, *, negated: bool) -> Specimen:
         f"accounted for as a credit derivative."
     )
     instrument = InstrumentState(
-        risk_class=CR, composition=CONTINGENT_KEY, position=PositionKind.HELD,
-        embedded=True, bifurcated=True,
+        risk_class=CR,
+        composition=CONTINGENT_KEY,
+        position=PositionKind.HELD,
+        embedded=True,
+        bifurcated=True,
     )
     return _finish(
-        seed, era, text, (instrument,),
-        {"family": "cr_contingent", "underlying_risk": "credit",
-         "credit_event_triggers": True},
+        seed,
+        era,
+        text,
+        (instrument,),
+        {
+            "family": "cr_contingent",
+            "underlying_risk": "credit",
+            "credit_event_triggers": True,
+        },
     )
 
 
@@ -490,8 +546,11 @@ def related_party_specimen(seed: int, era: Era) -> Specimen:
     a cross-class conjunction scoped to affiliated companies,
     with one combined asset/liability pair; the affiliate scope
     is the construction, and it stands in state."""
-    positions = {RiskClass.IR: PositionKind.HELD, RiskClass.FX: PositionKind.HELD,
-                 CR: PositionKind.HELD}
+    positions = {
+        RiskClass.IR: PositionKind.HELD,
+        RiskClass.FX: PositionKind.HELD,
+        CR: PositionKind.HELD,
+    }
     c = _composer(seed, era, positions)
     subject = c.subj()
     assets = c.rng.randint(10, 400)
@@ -505,18 +564,36 @@ def related_party_specimen(seed: int, era: Era) -> Specimen:
         f"million and ${liabilities} million, respectively."
     )
     instruments = (
-        InstrumentState(risk_class=RiskClass.IR, composition="interest_rate_swap",
-                        position=PositionKind.HELD, link_id="related_party"),
-        InstrumentState(risk_class=RiskClass.FX, composition="fx_forward",
-                        position=PositionKind.HELD, link_id="related_party"),
-        InstrumentState(risk_class=CR, composition="credit_default_swap",
-                        position=PositionKind.HELD, link_id="related_party"),
+        InstrumentState(
+            risk_class=RiskClass.IR,
+            composition="interest_rate_swap",
+            position=PositionKind.HELD,
+            link_id="related_party",
+        ),
+        InstrumentState(
+            risk_class=RiskClass.FX,
+            composition="fx_forward",
+            position=PositionKind.HELD,
+            link_id="related_party",
+        ),
+        InstrumentState(
+            risk_class=CR,
+            composition="credit_default_swap",
+            position=PositionKind.HELD,
+            link_id="related_party",
+        ),
     )
     return _finish(
-        seed, era, text, instruments,
-        {"family": "cr_related_party", "related_party": True,
-         "combined_assets_millions": assets,
-         "combined_liabilities_millions": liabilities},
+        seed,
+        era,
+        text,
+        instruments,
+        {
+            "family": "cr_related_party",
+            "related_party": True,
+            "combined_assets_millions": assets,
+            "combined_liabilities_millions": liabilities,
+        },
     )
 
 
@@ -553,13 +630,20 @@ def trs_specimen(seed: int, era: Era, *, underlying: str) -> Specimen:
             f"credit assets and pays a fixed rate."
         )
     instrument = InstrumentState(
-        risk_class=cls, composition=TRS_KEY_BY_UNDERLYING[underlying],
+        risk_class=cls,
+        composition=TRS_KEY_BY_UNDERLYING[underlying],
         position=PositionKind.HELD,
     )
     return _finish(
-        seed, era, text, (instrument,),
-        {"family": "cr_trs_by_underlying", "underlying": underlying,
-         "classed_as": cls.value},
+        seed,
+        era,
+        text,
+        (instrument,),
+        {
+            "family": "cr_trs_by_underlying",
+            "underlying": underlying,
+            "classed_as": cls.value,
+        },
     )
 
 
@@ -587,15 +671,23 @@ def cln_specimen(seed: int, era: Era) -> Specimen:
         f"during {c.year}."
     )
     instrument = InstrumentState(
-        risk_class=CR, composition="credit_linked_note",
-        position=PositionKind.HELD, side=InstrumentSide.ISSUED,
+        risk_class=CR,
+        composition="credit_linked_note",
+        position=PositionKind.HELD,
+        side=InstrumentSide.ISSUED,
         classification=InstrumentClassification.LIABILITY,
     )
     return _finish(
-        seed, era, text, (instrument,),
-        {"family": "cr_issued_cln", "issuer_side": True,
-         "contingent_reduction_events": ["payment default", "bankruptcy"],
-         "obligations_reduced": False},
+        seed,
+        era,
+        text,
+        (instrument,),
+        {
+            "family": "cr_issued_cln",
+            "issuer_side": True,
+            "contingent_reduction_events": ["payment default", "bankruptcy"],
+            "obligations_reduced": False,
+        },
     )
 
 
@@ -613,9 +705,16 @@ def name_specific_specimen(seed: int, era: Era) -> Specimen:
         f"the impact of purchased credit protection."
     )
     return _finish(
-        seed, era, text, (_cds(),),
-        {"family": "cr_name_specific", "name_specific": True,
-         "direction": "bought", "book_millions": book},
+        seed,
+        era,
+        text,
+        (_cds(),),
+        {
+            "family": "cr_name_specific",
+            "name_specific": True,
+            "direction": "bought",
+            "book_millions": book,
+        },
     )
 
 
@@ -640,9 +739,16 @@ def sensitivity_specimen(seed: int, era: Era) -> Specimen:
         f"credit protection."
     )
     return _finish(
-        seed, era, text, (_cds(), _cds()),
-        {"family": "cr_sensitivity_pairing", "directions": ["sold", "bought"],
-         "widening_loses_on": "sold", "tightening_loses_on": "bought"},
+        seed,
+        era,
+        text,
+        (_cds(), _cds()),
+        {
+            "family": "cr_sensitivity_pairing",
+            "directions": ["sold", "bought"],
+            "widening_loses_on": "sold",
+            "tightening_loses_on": "bought",
+        },
     )
 
 

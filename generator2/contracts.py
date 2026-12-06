@@ -289,9 +289,7 @@ class CooccurrenceSpec:
         for pair in self.near_pairs:
             for cls in (pair.left, pair.right):
                 if positions.get(cls, PositionKind.ABSENT) is PositionKind.ABSENT:
-                    raise ValueError(
-                        f"NEAR pair names class {cls.value} marked ABSENT"
-                    )
+                    raise ValueError(f"NEAR pair names class {cls.value} marked ABSENT")
 
 
 @dataclass(frozen=True)
@@ -337,9 +335,9 @@ class SpecimenRequest:
                 raise ValueError("request era must equal the persona's era")
             for action in self.actions:
                 exposure = self.persona.exposures[action.risk_class]
-                if (
-                    exposure.magnitude is MagnitudeBand.NONE
-                    and action.kind not in (ActionKind.NONUSE, ActionKind.MENTION)
+                if exposure.magnitude is MagnitudeBand.NONE and action.kind not in (
+                    ActionKind.NONUSE,
+                    ActionKind.MENTION,
                 ):
                     raise ValueError(
                         f"action {action.kind.value} names class "
@@ -354,17 +352,11 @@ class SpecimenRequest:
         if self.ccirs is not None:
             # The swap's grounded classes are held positions of the
             # request even where the positions dict omits them.
-            held.extend(
-                cls
-                for cls in self.ccirs.grounded_classes()
-                if cls not in held
-            )
+            held.extend(cls for cls in self.ccirs.grounded_classes() if cls not in held)
         if (
             not held
             and not self.gen_use
-            and not any(
-                kind is PositionKind.NONUSE for kind in self.positions.values()
-            )
+            and not any(kind is PositionKind.NONUSE for kind in self.positions.values())
         ):
             # A specimen with no position, no generic present-use
             # statement, and no express non-use leg is the noise
@@ -518,9 +510,7 @@ def is_position_instrument(inst: InstrumentState) -> bool:
     )
 
 
-def position_at_anchor(
-    inst: InstrumentState, fiscal_year: int
-) -> PositionKind:
+def position_at_anchor(inst: InstrumentState, fiscal_year: int) -> PositionKind:
     """An instrument's state at the fiscal year-end anchor (M10).
 
     The anchor semantics of register R-A1 / R-D1 / R-D2: the
@@ -593,7 +583,6 @@ class StateRecord:
             for inst in self.instruments
         )
 
-
     def proves_ccirs(self, cls: RiskClass) -> bool:
         """CCIRS proof for one class row of the double grounding.
 
@@ -603,17 +592,13 @@ class StateRecord:
         defeating evidence in non-use form and proves nothing here.
         """
         return any(
-            inst.risk_class is cls
-            and inst.ccirs
-            and is_position_instrument(inst)
+            inst.risk_class is cls and inst.ccirs and is_position_instrument(inst)
             for inst in self.instruments
         )
 
     def linked_instruments(self, link_id: str) -> tuple[InstrumentState, ...]:
         """Every class row of one projected instrument, by its link."""
-        return tuple(
-            inst for inst in self.instruments if inst.link_id == link_id
-        )
+        return tuple(inst for inst in self.instruments if inst.link_id == link_id)
 
     def proves_gen_use(self) -> bool:
         """The gen proof: generic present use, resolving to no class."""
@@ -625,8 +610,7 @@ class StateRecord:
         composition data — a placed position instrument carrying
         the crypto fact proves it."""
         return any(
-            inst.crypto and is_position_instrument(inst)
-            for inst in self.instruments
+            inst.crypto and is_position_instrument(inst) for inst in self.instruments
         )
 
 

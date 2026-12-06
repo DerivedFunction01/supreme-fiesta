@@ -139,9 +139,7 @@ class VerbEngine:
         try:
             return self._paradigms[lexeme]
         except KeyError:
-            raise UnattestedCrossing(
-                f"no paradigm carries lexeme {lexeme!r}"
-            ) from None
+            raise UnattestedCrossing(f"no paradigm carries lexeme {lexeme!r}") from None
 
     def form(self, lexeme: str, slot: str) -> str:
         """The attested form for a slot, without placing a crossing."""

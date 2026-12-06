@@ -38,13 +38,12 @@ def _panel_requests() -> list[SpecimenRequest]:
             for i, cls in enumerate(RiskClass):
                 positions[cls] = kinds[(seed + i) % len(kinds)]
             if not any(
-                kind in (PositionKind.HELD, PositionKind.DESIGNATED, PositionKind.EXITED)
+                kind
+                in (PositionKind.HELD, PositionKind.DESIGNATED, PositionKind.EXITED)
                 for kind in positions.values()
             ):
                 positions[RiskClass.IR] = PositionKind.HELD
-            requests.append(
-                SpecimenRequest(seed=seed, era=era, positions=positions)
-            )
+            requests.append(SpecimenRequest(seed=seed, era=era, positions=positions))
     return requests
 
 
@@ -160,8 +159,7 @@ def test_notional_sentence_states_the_state_sum():
         expected = sum(
             inst.notional_amount
             for inst in specimen.state.instruments
-            if inst.risk_class is RiskClass.IR
-            and inst.notional_amount is not None
+            if inst.risk_class is RiskClass.IR and inst.notional_amount is not None
         )
         for hit in pattern.finditer(specimen.text):
             assert int(hit.group(1)) == expected
@@ -183,9 +181,7 @@ def test_feeder_look_through_set():
     feeder's own document proves none."""
     from generator2.docsets import feeder_set
 
-    docset = feeder_set(
-        5, Era.FAS161, {RiskClass.IR: PositionKind.HELD}
-    )
+    docset = feeder_set(5, Era.FAS161, {RiskClass.IR: PositionKind.HELD})
     scenario = docset.state.scenario
     assert scenario["form"] == "master_feeder_look_through"
     feeder, master = docset.documents
@@ -286,8 +282,14 @@ def test_altstock_renderability_census():
         day=14,
     )
     residual_atoms = {
-        "expedient_description", "risk_factors", "form", "context",
-        "swap_definitions", "model", "ticker", "volatility",
+        "expedient_description",
+        "risk_factors",
+        "form",
+        "context",
+        "swap_definitions",
+        "model",
+        "ticker",
+        "volatility",
     }
     rendered = 0
     dead_atoms = set()
@@ -363,8 +365,12 @@ def test_noise_corpus_taxonomy_and_era_filter():
         seen.update(nonfinancial_noise(seed, Era.FAS161).state.scenario["passage_ids"])
     assert "nf-07" in seen
     genres = exposure_noise(2, Era.FAS133).state.scenario["genres"]
-    assert genres and all(g.endswith("_exposure") or g == "aggregate_market_risk"
-                           or g == "sensitivity_hypothetical" for g in genres)
+    assert genres and all(
+        g.endswith("_exposure")
+        or g == "aggregate_market_risk"
+        or g == "sensitivity_hypothetical"
+        for g in genres
+    )
 
 
 def test_paradigm_role_taxonomy():
@@ -457,9 +463,7 @@ def test_designation_event_form_set_is_lane14s_stems():
         )
     )
     for form in designation.EVENT_FORMS:
-        text = designation.dedesignation_event_sentence(
-            composer, RiskClass.IR, form
-        )
+        text = designation.dedesignation_event_sentence(composer, RiskClass.IR, form)
         assert text.endswith(".")
     cf = designation.dedesignation_event_sentence(
         composer, RiskClass.IR, "designated_cash_flow_hedge"
@@ -470,9 +474,7 @@ def test_designation_event_form_set_is_lane14s_stems():
     )
     assert "as a fair value hedge" in fv
     with pytest.raises(ValueError):
-        designation.dedesignation_event_sentence(
-            composer, RiskClass.IR, "designation"
-        )
+        designation.dedesignation_event_sentence(composer, RiskClass.IR, "designation")
 
 
 def test_pre2001_dedesignation_both_forms():
@@ -572,9 +574,7 @@ def test_de_minimis_presence_proves_despite_amount():
         assert 0 < total <= 12
         assert f"${total} million" in specimen.text
         assert specimen.state.proves_position(cls)
-        stated = sum(
-            inst.notional_amount for inst in specimen.state.instruments
-        )
+        stated = sum(inst.notional_amount for inst in specimen.state.instruments)
         assert stated == total
 
 
@@ -584,9 +584,7 @@ def test_cross_class_presence_proves_present_only():
     (section) class untouched."""
     from generator2.constructions import cross_class_presence_specimen
 
-    specimen = cross_class_presence_specimen(
-        6, Era.FAS133, RiskClass.FX, RiskClass.IR
-    )
+    specimen = cross_class_presence_specimen(6, Era.FAS133, RiskClass.FX, RiskClass.IR)
     assert specimen.text.startswith("Interest Rate Risk")
     assert specimen.state.proves_position(RiskClass.FX)
     assert not specimen.state.proves_position(RiskClass.IR)

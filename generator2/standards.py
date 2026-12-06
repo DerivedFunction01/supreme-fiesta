@@ -145,10 +145,7 @@ class Pronouncement:
     def long_citation(self) -> str:
         """The spelled-out citation of the issuance sentence."""
         if self.form == "sfas":
-            return (
-                f"Statement of Financial Accounting Standards "
-                f"No. {self.number}"
-            )
+            return f"Statement of Financial Accounting Standards No. {self.number}"
         if self.form == "asu":
             return f"Accounting Standards Update No. {self.number}"
         if self.form == "fsp":
@@ -203,16 +200,13 @@ def _validate(entry: Pronouncement) -> None:
     """Load-time consistency: the catalog cannot state an era or
     date combination the construction rules would have to refuse."""
     if entry.effective_fiscal_year < entry.issued_year:
-        raise ValueError(
-            f"{entry.id}: effective fiscal year precedes issuance"
-        )
+        raise ValueError(f"{entry.id}: effective fiscal year precedes issuance")
     if not 1 <= entry.issued_month <= 12:
         raise ValueError(f"{entry.id}: issuance month out of range")
     if entry.form == "asu":
         if entry.issued_year < 2009:
             raise ValueError(
-                f"{entry.id}: ASU numbering begins in 2009; the "
-                "record predates it"
+                f"{entry.id}: ASU numbering begins in 2009; the record predates it"
             )
         if Era.PRE2001 in entry.eras or Era.FAS133 in entry.eras:
             raise ValueError(
@@ -312,9 +306,7 @@ def _effective_clause(entry: Pronouncement) -> str:
     )
 
 
-def _stance_sentence(
-    composer: _Composer, entry: Pronouncement, stance: str
-) -> str:
+def _stance_sentence(composer: _Composer, entry: Pronouncement, stance: str) -> str:
     subject = composer.subj()
     citation = entry.citation
     if stance == ADOPTED_NO_EFFECT:
@@ -363,10 +355,7 @@ def _stance_sentence(
                 f"{subject} provides about {entry.subject}",
             )
         )
-        return (
-            f"{subject} has not yet adopted {citation}; its "
-            f"adoption {expectation}."
-        )
+        return f"{subject} has not yet adopted {citation}; its adoption {expectation}."
     # EVALUATING
     return composer.rng.choice(
         (
@@ -413,9 +402,7 @@ def standards_update_specimen(
     composer = _services(seed, era, fiscal_year)
     year = composer.year
     if pronouncement is not None:
-        entry = next(
-            (item for item in _CATALOG if item.id == pronouncement), None
-        )
+        entry = next((item for item in _CATALOG if item.id == pronouncement), None)
         if entry is None:
             raise ValueError(f"unknown pronouncement {pronouncement!r}")
         if era not in entry.eras:

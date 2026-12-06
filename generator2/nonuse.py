@@ -105,6 +105,7 @@ def _prose_record(cls: RiskClass):
             return record
     raise ValueError(f"no composition record carries class {cls.value}")
 
+
 NONUSE_FORMS = ("NU-0", "NU-1", "NU-2", "NU-3", "NU-4", "NU-5", "NU-6")
 TERMINATION_FORMS = ("closure", "completion", "causation", "s3")
 

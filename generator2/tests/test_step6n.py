@@ -91,8 +91,15 @@ def test_non_decomposable_records_carry_per_item_reasons():
 
 def test_vocabulary_names_the_required_kinds():
     for kind in (
-        "subject", "verb", "time", "instrument", "amount",
-        "counterparty", "location", "purpose", "designation",
+        "subject",
+        "verb",
+        "time",
+        "instrument",
+        "amount",
+        "counterparty",
+        "location",
+        "purpose",
+        "designation",
         "standard",
     ):
         assert kind in atoms.ATOM_KINDS
@@ -116,9 +123,12 @@ def test_atoms_data_is_the_atomizers_output():
     assert len(built) == len(_LOADED)
     for record in built:
         other = _LOADED[record.id]
-        assert (record.status, record.skeleton, record.slots,
-                record.reason) == (other.status, other.skeleton,
-                                   other.slots, other.reason)
+        assert (record.status, record.skeleton, record.slots, record.reason) == (
+            other.status,
+            other.skeleton,
+            other.slots,
+            other.reason,
+        )
 
 
 def test_skeletons_round_trip_to_their_templates():
@@ -129,14 +139,15 @@ def test_skeletons_round_trip_to_their_templates():
         text = atoms.skeleton_text(record.skeleton)
         assert "{" in text  # a decomposed template has atoms
         if record.source == "frames":
-            family_id, index = record.id.split(":")[1], int(
-                record.id.split(":")[2])
+            family_id, index = record.id.split(":")[1], int(record.id.split(":")[2])
             assert text == families[family_id].variants[index].text
         # Re-atomizing the stripped text reproduces the skeleton.
         status, skeleton, slots, _ = atoms.atomize_text(
             text,
-            atoms.FRAMES_INJECTABLE if record.source == "frames"
-            else atoms.FP_INJECTABLE if record.source == "falsepos"
+            atoms.FRAMES_INJECTABLE
+            if record.source == "frames"
+            else atoms.FP_INJECTABLE
+            if record.source == "falsepos"
             else None,
         )
         assert status == atoms.DECOMPOSED, record.id
@@ -151,7 +162,9 @@ def test_skeletons_round_trip_to_their_templates():
 def _composer(seed=20261206, era=Era.FAS161, year=2011) -> _Composer:
     return _Composer(
         SpecimenRequest(
-            seed=seed, era=era, fiscal_year=year,
+            seed=seed,
+            era=era,
+            fiscal_year=year,
             positions={c: PositionKind.HELD for c in RiskClass},
             length_band=LengthBand.LONG,
         )
@@ -162,8 +175,7 @@ def test_stock_atomic_draws_only_decomposed_variants():
     families = load_frame_families()
     for family in families.values():
         whole = {id(v) for v in stock.drawable_variants(family.id)}
-        atomic = {id(v) for v in
-                  stock.drawable_variants(family.id, atomic=True)}
+        atomic = {id(v) for v in stock.drawable_variants(family.id, atomic=True)}
         assert atomic <= whole
         for variant in stock.drawable_variants(family.id, atomic=True):
             index = family.variants.index(variant)
@@ -184,8 +196,7 @@ def test_stock_atomic_sentence_renders_fully_filled():
     ):
         if not stock.drawable_variants(family_id, cls, atomic=True):
             continue
-        text = stock.stock_sentence(
-            composer, family_id, cls, kind, atomic=True)
+        text = stock.stock_sentence(composer, family_id, cls, kind, atomic=True)
         assert text and "{" not in text and "}" not in text
 
 
@@ -195,16 +206,15 @@ def test_stock_atomic_verb_atoms_are_engine_placed():
     before = len(composer.engine.crossings)
     for _ in range(30):
         text = stock.stock_sentence(
-            composer, "notional", RiskClass.IR, PositionKind.HELD,
-            atomic=True)
+            composer, "notional", RiskClass.IR, PositionKind.HELD, atomic=True
+        )
         assert "{" not in text
     # The notional stock carries {verb} templates; in atomic mode
     # the verb atom is placed through the paradigm engine, and
     # every placed form is the paradigm's attested form.
     assert len(composer.engine.crossings) > before
     for crossing in composer.engine.crossings:
-        assert crossing.form == composer.engine.form(
-            crossing.lexeme, crossing.slot)
+        assert crossing.form == composer.engine.form(crossing.lexeme, crossing.slot)
 
 
 def test_stock_atomic_injects_the_placed_instrument():
@@ -214,8 +224,8 @@ def test_stock_atomic_injects_the_placed_instrument():
     hits = 0
     for _ in range(40):
         text = stock.stock_sentence(
-            composer, "position", RiskClass.IR, PositionKind.HELD,
-            atomic=True)
+            composer, "position", RiskClass.IR, PositionKind.HELD, atomic=True
+        )
         assert "{" not in text
         if any(phrase in text for phrase in phrases):
             hits += 1
@@ -228,23 +238,23 @@ def test_stock_atomic_is_deterministic():
     for composer in (first, second):
         composer.place_instruments(RiskClass.IR, PositionKind.HELD)
     assert stock.stock_sentence(
-        first, "position", RiskClass.IR, PositionKind.HELD,
-        atomic=True) == stock.stock_sentence(
-            second, "position", RiskClass.IR, PositionKind.HELD,
-            atomic=True)
+        first, "position", RiskClass.IR, PositionKind.HELD, atomic=True
+    ) == stock.stock_sentence(
+        second, "position", RiskClass.IR, PositionKind.HELD, atomic=True
+    )
 
 
 def test_fp_atomic_time_atoms_are_era_pinned():
     # The whole-template FP form draws years from a flat list; in
     # atomic mode a pre-2001 specimen's year atom is the era's.
     for record in atoms.records_for(
-            _LOADED, source="falsepos", status=atoms.DECOMPOSED):
+        _LOADED, source="falsepos", status=atoms.DECOMPOSED
+    ):
         if "year" not in record.slots or "asu_number" in record.slots:
             continue
         for seed in (3, 17, 42):
             text = falsepos.render_fp_atomic(record, seed, Era.PRE2001)
-            years = [int(m) for m in
-                     re.findall(r"\b(?:19|20)\d\d\b", text)]
+            years = [int(m) for m in re.findall(r"\b(?:19|20)\d\d\b", text)]
             assert all(y <= 2000 for y in years), (record.id, text)
 
 
@@ -253,8 +263,8 @@ def test_fp_atomic_asu_atom_refuses_a_pre_2009_era():
     # state has no ASU-number atom to inject, and atomic mode
     # refuses rather than anachronize. Post-2009 eras render.
     asu_records = [
-        r for r in atoms.records_for(
-            _LOADED, source="falsepos", status=atoms.DECOMPOSED)
+        r
+        for r in atoms.records_for(_LOADED, source="falsepos", status=atoms.DECOMPOSED)
         if "asu_number" in r.slots
     ]
     assert asu_records
@@ -272,14 +282,14 @@ def test_fp_atomic_asu_atom_refuses_a_pre_2009_era():
 
 def test_fp_atomic_specimen_and_fixed_text_refusal():
     specimen = falsepos.fp_specimen(
-        "fp_contextual_year_title", 5, Era.FAS133, atomic=True)
+        "fp_contextual_year_title", 5, Era.FAS133, atomic=True
+    )
     assert specimen.text and "{" not in specimen.text
     assert specimen.state.scenario["truth"] == "no_position"
     # boil_def_glossary is fixed text — the wording is the form —
     # so atomic mode refuses it and names why.
     try:
-        falsepos.fp_specimen("boil_def_glossary", 5, Era.FAS161,
-                             atomic=True)
+        falsepos.fp_specimen("boil_def_glossary", 5, Era.FAS161, atomic=True)
     except ValueError as error:
         assert "fixed text" in str(error)
     else:
@@ -288,14 +298,21 @@ def test_fp_atomic_specimen_and_fixed_text_refusal():
 
 def test_alt_atomic_context_injection_and_determinism():
     probe = atoms.AtomContext(
-        subject="Probe Holdings Inc.", year=2007,
-        rng=random.Random(11), era=Era.FAS133, month="June", day=30)
+        subject="Probe Holdings Inc.",
+        year=2007,
+        rng=random.Random(11),
+        era=Era.FAS133,
+        month="June",
+        day=30,
+    )
     record = None
     for candidate in _LOADED.values():
-        if not (candidate.source == "altstock"
-                and candidate.status == atoms.DECOMPOSED
-                and candidate.slots.get("company") == atoms.SUBJECT
-                and len(candidate.slots) >= 4):
+        if not (
+            candidate.source == "altstock"
+            and candidate.status == atoms.DECOMPOSED
+            and candidate.slots.get("company") == atoms.SUBJECT
+            and len(candidate.slots) >= 4
+        ):
             continue
         try:
             atoms.render_alt_record(candidate, 99, probe)
@@ -305,22 +322,41 @@ def test_alt_atomic_context_injection_and_determinism():
         break
     assert record is not None
     context = atoms.AtomContext(
-        subject="Hartwell Capital Partners", year=2007,
-        rng=random.Random(11), era=Era.FAS133, month="June", day=30)
+        subject="Hartwell Capital Partners",
+        year=2007,
+        rng=random.Random(11),
+        era=Era.FAS133,
+        month="June",
+        day=30,
+    )
     text = atoms.render_alt_record(record, 99, context)
     assert "Hartwell Capital Partners" in text
     assert "{" not in text
     again = atoms.render_alt_record(
-        record, 99, atoms.AtomContext(
-            subject="Hartwell Capital Partners", year=2007,
-            rng=random.Random(11), era=Era.FAS133, month="June",
-            day=30))
+        record,
+        99,
+        atoms.AtomContext(
+            subject="Hartwell Capital Partners",
+            year=2007,
+            rng=random.Random(11),
+            era=Era.FAS133,
+            month="June",
+            day=30,
+        ),
+    )
     assert text == again
     other = atoms.render_alt_record(
-        record, 99, atoms.AtomContext(
-            subject="Northgate Distribution Corp.", year=2019,
-            rng=random.Random(11), era=Era.OFFSETTING_ASU,
-            month="June", day=30))
+        record,
+        99,
+        atoms.AtomContext(
+            subject="Northgate Distribution Corp.",
+            year=2019,
+            rng=random.Random(11),
+            era=Era.OFFSETTING_ASU,
+            month="June",
+            day=30,
+        ),
+    )
     assert other != text  # the specimen's own state drives the atoms
 
 
@@ -332,10 +368,14 @@ def test_alt_atomic_renderability_sample():
     # whole-template alt render shares, leaving the slot standing
     # in its text). This test samples the same measure.
     context = atoms.AtomContext(
-        subject="Meridian Logistics Inc.", year=2011,
-        rng=random.Random(7), era=Era.FAS161, month="March", day=14)
-    pool = atoms.records_for(
-        _LOADED, source="altstock", status=atoms.DECOMPOSED)
+        subject="Meridian Logistics Inc.",
+        year=2011,
+        rng=random.Random(7),
+        era=Era.FAS161,
+        month="March",
+        day=14,
+    )
+    pool = atoms.records_for(_LOADED, source="altstock", status=atoms.DECOMPOSED)
     sample = pool[::37]
     rendered = 0
     for record in sample:
@@ -359,34 +399,31 @@ def _divergence_draws():
 
     def score(record):
         kinds = set(record.slots.values())
-        return (("subject" in kinds) + ("verb" in kinds)
-                + ("time" in kinds), len(record.slots))
+        return (
+            ("subject" in kinds) + ("verb" in kinds) + ("time" in kinds),
+            len(record.slots),
+        )
 
-    frames = atoms.records_for(
-        _LOADED, source="frames", status=atoms.DECOMPOSED)
+    frames = atoms.records_for(_LOADED, source="frames", status=atoms.DECOMPOSED)
     frames.sort(key=score, reverse=True)
     picked = 0
     for record in frames:
         if picked >= 8:
             break
         family_id = record.id.split(":")[1]
-        variant = families[family_id].variants[
-            int(record.id.split(":")[2])]
+        variant = families[family_id].variants[int(record.id.split(":")[2])]
         cls = variant.classes[0] if variant.classes else None
         runs = []
         ok = True
         for k in range(8):
             seed = 31000 + picked * 100 + k
-            composer = _composer(
-                seed=seed, era=Era.FAS161, year=2009 + (k % 4))
+            composer = _composer(seed=seed, era=Era.FAS161, year=2009 + (k % 4))
             if cls is not None:
                 composer.place_instruments(cls, PositionKind.HELD)
-            values = stock._Values(
-                composer, cls, PositionKind.HELD, variant)
+            values = stock._Values(composer, cls, PositionKind.HELD, variant)
             vals = []
             try:
-                atoms.render_skeleton(
-                    record.skeleton, lambda n, _k: values[n], vals)
+                atoms.render_skeleton(record.skeleton, lambda n, _k: values[n], vals)
             except Exception:
                 ok = False
                 break
@@ -396,8 +433,8 @@ def _divergence_draws():
             picked += 1
 
     alts = [
-        r for r in atoms.records_for(
-            _LOADED, source="altstock", status=atoms.DECOMPOSED)
+        r
+        for r in atoms.records_for(_LOADED, source="altstock", status=atoms.DECOMPOSED)
         if len(r.slots) >= 5 and "subject" in r.slots.values()
     ]
     alts.sort(key=lambda r: -len(r.slots))
@@ -411,10 +448,12 @@ def _divergence_draws():
             seed = 41000 + picked * 100 + k
             context = atoms.AtomContext(
                 subject=names.draw_company_name(random.Random(seed)),
-                year=2001 + (seed % 20), era=Era.FAS161,
+                year=2001 + (seed % 20),
+                era=Era.FAS161,
                 rng=random.Random(seed + 3),
                 month=["January", "June", "December"][k % 3],
-                day=1 + (k % 27))
+                day=1 + (k % 27),
+            )
             vals = []
             try:
                 atoms.render_alt_record(record, seed, context, vals)
@@ -427,8 +466,8 @@ def _divergence_draws():
             picked += 1
 
     fps = [
-        r for r in atoms.records_for(
-            _LOADED, source="falsepos", status=atoms.DECOMPOSED)
+        r
+        for r in atoms.records_for(_LOADED, source="falsepos", status=atoms.DECOMPOSED)
         if len(r.slots) >= 2
     ]
     for record in fps[:6]:
@@ -436,8 +475,8 @@ def _divergence_draws():
         for k in range(8):
             vals = []
             falsepos.render_fp_atomic(
-                record, 51000 + k * 17 + len(record.id), Era.FAS161,
-                vals)
+                record, 51000 + k * 17 + len(record.id), Era.FAS161, vals
+            )
             runs.append(vals)
         renders[record.id] = runs
     return renders
@@ -509,8 +548,7 @@ class _Caps:
     def allows(self, skeleton, family=None):
         if family is not None and self.family_draws[family] >= 2:
             return False
-        return all(
-            self.segment_draws[s] < 2 for s in self._segments(skeleton))
+        return all(self.segment_draws[s] < 2 for s in self._segments(skeleton))
 
     def note(self, skeleton, family=None):
         for s in self._segments(skeleton):
@@ -525,19 +563,15 @@ def _build_panel():
     frames_pools = {}
     for family_id, cls, kind in _FRAMES_ROTA:
         pool = []
-        for variant in stock.drawable_variants(
-                family_id, cls, atomic=True):
+        for variant in stock.drawable_variants(family_id, cls, atomic=True):
             index = families[family_id].variants.index(variant)
-            pool.append(
-                (variant, _LOADED[f"frames:{family_id}:{index}"]))
+            pool.append((variant, _LOADED[f"frames:{family_id}:{index}"]))
         random.Random(f"panel:{family_id}:{cls}").shuffle(pool)
         frames_pools[(family_id, cls, kind)] = iter(pool)
-    alt_pool = atoms.records_for(
-        _LOADED, source="altstock", status=atoms.DECOMPOSED)
+    alt_pool = atoms.records_for(_LOADED, source="altstock", status=atoms.DECOMPOSED)
     random.Random(777).shuffle(alt_pool)
     alt_iter = iter(alt_pool)
-    fp_pool = atoms.records_for(
-        _LOADED, source="falsepos", status=atoms.DECOMPOSED)
+    fp_pool = atoms.records_for(_LOADED, source="falsepos", status=atoms.DECOMPOSED)
     random.Random(555).shuffle(fp_pool)
     fp_iter = iter(fp_pool)
 
@@ -548,9 +582,12 @@ def _build_panel():
         year = atoms.era_year(era, random.Random(seed))
         context = atoms.AtomContext(
             subject=names.draw_company_name(random.Random(seed)),
-            year=year, era=era, rng=random.Random(seed + 5000),
+            year=year,
+            era=era,
+            rng=random.Random(seed + 5000),
             month=random.Random(seed + 9).choice(
-                ["January", "March", "June", "September", "December"]),
+                ["January", "March", "June", "September", "December"]
+            ),
             day=1 + (i % 27),
         )
         composer = _composer(seed=seed, era=era, year=year)
@@ -558,14 +595,12 @@ def _build_panel():
             composer.place_instruments(cls, PositionKind.HELD)
         texts = []
         for j in range(3):
-            family_id, cls, kind = _FRAMES_ROTA[
-                (i * 3 + j) % len(_FRAMES_ROTA)]
+            family_id, cls, kind = _FRAMES_ROTA[(i * 3 + j) % len(_FRAMES_ROTA)]
             for variant, record in frames_pools[(family_id, cls, kind)]:
                 if not caps.allows(record.skeleton):
                     continue
                 try:
-                    text = stock._atomic_text(
-                        composer, family_id, cls, kind, variant)
+                    text = stock._atomic_text(composer, family_id, cls, kind, variant)
                 except Exception:
                     continue
                 caps.note(record.skeleton)
@@ -578,8 +613,7 @@ def _build_panel():
             if not caps.allows(record.skeleton):
                 continue
             try:
-                text = atoms.render_alt_record(
-                    record, seed + drawn, context)
+                text = atoms.render_alt_record(record, seed + drawn, context)
             except ValueError:
                 continue
             caps.note(record.skeleton)
@@ -599,8 +633,7 @@ def _build_panel():
                 break
         sentences = []
         for text in texts:
-            sentences += [s.strip() for s in _SENT_SPLIT.split(text)
-                          if s.strip()]
+            sentences += [s.strip() for s in _SENT_SPLIT.split(text) if s.strip()]
         docs.append(sentences)
     return docs
 

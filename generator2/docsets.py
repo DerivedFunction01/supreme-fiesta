@@ -360,9 +360,7 @@ def feeder_set(
         ),
     )
     carried = sorted(
-        cls.value
-        for cls, kind in master_positions.items()
-        if kind in _POSITION_KINDS
+        cls.value for cls, kind in master_positions.items() if kind in _POSITION_KINDS
     )
     scenario = {
         "form": "master_feeder_look_through",

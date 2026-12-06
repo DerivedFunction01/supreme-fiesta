@@ -23,19 +23,38 @@ from generator2.tables import alt_table_stock
 _DATA = Path(__file__).parent.parent / "data"
 
 FILL = {
-    "company": "The Company", "year": "2024", "prev_year": "2023",
-    "prev2_year": "2022", "month": "December", "end_day": "31",
-    "quarter": "fourth", "verb": "held",
-    "swap_type": "interest rate swaps", "notional": "100",
-    "prev_notional": "90", "prev2_notional": "80", "amount": "10",
-    "amount2": "12", "prev_amount": "9", "currency_code": "$",
-    "money_unit": "million", "shares": "1,000", "price": "5.00",
-    "principal": "50", "embedded_fv": "3", "settlement_year": "2025",
-    "target": "an unrelated business", "number": "1",
-    "line_item": "Derivative assets", "current_year": "2024",
-    "expiry_year": "2026", "maturity_year": "2027",
-    "past_year": "2020", "next_year": "2025",
-    "date": "December 31, 2024", "context": "interest rate risk",
+    "company": "The Company",
+    "year": "2024",
+    "prev_year": "2023",
+    "prev2_year": "2022",
+    "month": "December",
+    "end_day": "31",
+    "quarter": "fourth",
+    "verb": "held",
+    "swap_type": "interest rate swaps",
+    "notional": "100",
+    "prev_notional": "90",
+    "prev2_notional": "80",
+    "amount": "10",
+    "amount2": "12",
+    "prev_amount": "9",
+    "currency_code": "$",
+    "money_unit": "million",
+    "shares": "1,000",
+    "price": "5.00",
+    "principal": "50",
+    "embedded_fv": "3",
+    "settlement_year": "2025",
+    "target": "an unrelated business",
+    "number": "1",
+    "line_item": "Derivative assets",
+    "current_year": "2024",
+    "expiry_year": "2026",
+    "maturity_year": "2027",
+    "past_year": "2020",
+    "next_year": "2025",
+    "date": "December 31, 2024",
+    "context": "interest rate risk",
 }
 
 
@@ -98,28 +117,31 @@ def test_alt_fragments_carry_builder_stock():
 # The GEN_HEDGES denotation: the compiled pattern in
 # defs/gen_regex.py denotes exactly these designation phrases.
 GEN_HEDGE_TERMS = [
-    "net investment hedge", "net investment hedges",
-    "fair value hedge", "fair value hedges",
-    "cash flow hedge", "cash flow hedges",
-    "hedge of net investment", "hedges of net investment",
-    "hedge of net investments", "hedges of net investments",
-    "hedge of the net investment", "hedges of the net investment",
+    "net investment hedge",
+    "net investment hedges",
+    "fair value hedge",
+    "fair value hedges",
+    "cash flow hedge",
+    "cash flow hedges",
+    "hedge of net investment",
+    "hedges of net investment",
+    "hedge of net investments",
+    "hedges of net investments",
+    "hedge of the net investment",
+    "hedges of the net investment",
 ]
 
 
 def test_gen_hedges_transcribed_in_full():
     data = json.loads((_DATA / "falsepos.json").read_text(encoding="utf-8"))
     assert data["vocab"]["gen_hedge_terms"] == GEN_HEDGE_TERMS
-    family = next(
-        f for f in data["families"] if f["family"] == "fp_generic_hedge"
-    )
+    family = next(f for f in data["families"] if f["family"] == "fp_generic_hedge")
     assert any("gen_regex.py" in s for s in family["sources"])
 
 
 def test_fp_generic_hedge_draws_the_carried_terms():
     texts = [
-        fp_specimen("fp_generic_hedge", seed, Era.FAS133).text
-        for seed in range(60)
+        fp_specimen("fp_generic_hedge", seed, Era.FAS133).text for seed in range(60)
     ]
     joined = " ".join(texts)
     for term in GEN_HEDGE_TERMS:
@@ -127,9 +149,7 @@ def test_fp_generic_hedge_draws_the_carried_terms():
     # The family's truth is unchanged: no position in any class.
     for seed in range(10):
         specimen = fp_specimen("fp_generic_hedge", seed, Era.FAS133)
-        assert all(
-            count == 0 for count in specimen.state.exposure_counts.values()
-        )
+        assert all(count == 0 for count in specimen.state.exposure_counts.values())
 
 
 _PLAIN = re.compile(r"\(\?|\\[bBdDsSwW]|[()\[\]|{}]")
@@ -160,7 +180,7 @@ def test_glue_draws_the_carried_pool():
     tokens = specimen.text.split()
     may = tokens.index("may")
     enter = tokens.index("enter")
-    glue = tokens[may + 1:enter]
+    glue = tokens[may + 1 : enter]
     assert len(glue) == 4
     assert all(word in pool for word in glue)
 

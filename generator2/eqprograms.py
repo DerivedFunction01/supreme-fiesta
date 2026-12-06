@@ -221,14 +221,14 @@ def asr_specimen(
             f"agreement with a financial institution to "
             f"repurchase ${amount} million of its outstanding "
             f"common stock under an Accelerated Share "
-            f"Repurchase Agreement (the \"ASR\"). The entire "
+            f'Repurchase Agreement (the "ASR"). The entire '
             f"${amount} million repurchase was executed under "
-            f"a \"collared\" transaction whereby a price range "
+            f'a "collared" transaction whereby a price range '
             f"for the shares was established. Under the ASR, "
             f"the Company initially received {shares} million "
             f"shares, representing the minimum number of shares "
             f"to be received based on a calculation using the "
-            f"\"cap\" or high-end price of ${cap} per share."
+            f'"cap" or high-end price of ${cap} per share.'
         )
         form = "collared_asr"
         mined = "T13"
@@ -494,8 +494,7 @@ def bcf_specimen(seed: int, era: Era, *, fiscal_year: int = 2009) -> Specimen:
         [
             "upon the issuance of shares at a price below the "
             "then-current conversion price",
-            "under a down-round anti-dilution provision in the "
-            "indenture",
+            "under a down-round anti-dilution provision in the indenture",
             "by reference to the market price at each reset date",
         ]
     )
@@ -540,9 +539,7 @@ def bcf_specimen(seed: int, era: Era, *, fiscal_year: int = 2009) -> Specimen:
     return Specimen(text=text, state=state)
 
 
-def forward_sale_specimen(
-    seed: int, era: Era, *, fiscal_year: int = 2023
-) -> Specimen:
+def forward_sale_specimen(seed: int, era: Era, *, fiscal_year: int = 2023) -> Specimen:
     """Equity forward sale agreements in a registered offering (T18).
 
     The shares the market buys today are borrowed shares; the

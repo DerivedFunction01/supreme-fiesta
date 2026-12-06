@@ -40,9 +40,7 @@ FX = RiskClass.FX
 def test_t1_deferral_forward_state_and_era_lock():
     specimen = fxforms.deferral_forward_specimen(11, Era.PRE2001)
     assert specimen.state.proves_position(FX)
-    assert all(
-        not inst.designated for inst in specimen.state.instruments
-    )
+    assert all(not inst.designated for inst in specimen.state.instruments)
     settlement = specimen.state.scenario["settlement"]
     assert settlement["direction"] in ("inflows", "outflows")
     assert len(settlement) == 3  # direction plus the two years' amounts
@@ -250,9 +248,7 @@ def test_t18_subsidiary_book_splits():
         assert f"${split['notional']} million" in specimen.text
         assert split["country"] in specimen.text
     assert scenario["fair_value_hedges_designated"] is False
-    assert all(
-        inst.designated for inst in specimen.state.instruments
-    )
+    assert all(inst.designated for inst in specimen.state.instruments)
     with pytest.raises(ValueError):
         fxforms.subsidiary_book_specimen(11, Era.FAS161)
 
@@ -262,9 +258,7 @@ def test_t18_subsidiary_book_splits():
 
 def test_t19_ccirs_combination_members():
     specimen = fxforms.ccirs_combination_specimen(11, Era.OFFSETTING_ASU)
-    by_composition = {
-        inst.composition: inst for inst in specimen.state.instruments
-    }
+    by_composition = {inst.composition: inst for inst in specimen.state.instruments}
     assert set(by_composition) == {
         "fx_forward",
         "cross_currency_swap",
@@ -295,9 +289,7 @@ def test_fx_collar_composition_carried():
 
 
 def test_t20_net_investment_hedge_double_grounds():
-    swap = CrossCurrencySwap(
-        form=CcirsForm.FIXED_TO_FIXED, net_investment_hedge=True
-    )
+    swap = CrossCurrencySwap(form=CcirsForm.FIXED_TO_FIXED, net_investment_hedge=True)
     assert swap.grounded_classes() == (FX, RiskClass.IR)
     specimen = generate(
         SpecimenRequest(
@@ -316,9 +308,7 @@ def test_t20_net_investment_hedge_double_grounds():
 
 def test_t20_contract_bans():
     with pytest.raises(ValueError):
-        CrossCurrencySwap(
-            form=CcirsForm.FLOATING_LEG, net_investment_hedge=True
-        )
+        CrossCurrencySwap(form=CcirsForm.FLOATING_LEG, net_investment_hedge=True)
     with pytest.raises(ValueError):
         CrossCurrencySwap(
             form=CcirsForm.FIXED_TO_FIXED,

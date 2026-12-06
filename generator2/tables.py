@@ -42,7 +42,6 @@ name, and no builder or loader here reuses a registered home's
 name.
 """
 
-
 from __future__ import annotations
 
 import random
@@ -72,7 +71,6 @@ from generator2.tablerows import (
     _statement_rows,
     _totals,
 )
-
 
 _STATEMENT_KINDS = (
     TableKind.BALANCE_SHEET,
@@ -152,6 +150,7 @@ _ERA_RESTRICTED: dict[TableKind, tuple[Era, ...]] = {
     TableKind.FX_LEG_SCHEDULE: (Era.FAS133, Era.FAS161, Era.OFFSETTING_ASU),
 }
 
+
 def available_kinds(era: Era) -> tuple[TableKind, ...]:
     """The kinds an era's register allows, before instruments are
     consulted."""
@@ -161,6 +160,7 @@ def available_kinds(era: Era) -> tuple[TableKind, ...]:
         for kind in TableKind
         if kind not in _REQUIREMENTS or register.allows(_REQUIREMENTS[kind])
     )
+
 
 def realize_table(
     kind: TableKind,
@@ -274,9 +274,11 @@ def realize_table(
     )
     return _render(state), state
 
+
 def _money(value: int | str) -> str:
     # The cell form lives in the one formatting home (Intent 15).
     return money(value)
+
 
 def _render(state: TableState) -> str:
     lead_in = state.lead_in
@@ -290,6 +292,7 @@ def _render(state: TableState) -> str:
         cells = [state.total_label] + [_money(value) for _, value in state.total]
         lines.append(" | ".join(cells))
     return "\n".join(lines)
+
 
 def row_locations() -> tuple[str, ...]:
     """The balance-sheet location vocabulary, as state facts.
@@ -315,7 +318,10 @@ def alt_table_stock() -> dict:
     """
     return _DATA["alt_stock"]
 
-def table_block(c, kind: TableKind = TableKind.FAIR_VALUE_GRID) -> tuple[str, TableState]:
+
+def table_block(
+    c, kind: TableKind = TableKind.FAIR_VALUE_GRID
+) -> tuple[str, TableState]:
     """The composer-facing realization: the table family of the
     generation core, moved here from `generator2.sentences` at
     step 6c.
@@ -344,4 +350,3 @@ def table_block(c, kind: TableKind = TableKind.FAIR_VALUE_GRID) -> tuple[str, Ta
     )
     c.tables.append(state)
     return text, state
-

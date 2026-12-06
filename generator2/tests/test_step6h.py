@@ -54,9 +54,7 @@ def test_families_carry_the_recovered_stock():
 
 def test_pending_variants_are_carried_but_never_drawn():
     families = load_frame_families()
-    pending = [
-        v for f in families.values() for v in f.variants if v.pending_slot
-    ]
+    pending = [v for f in families.values() for v in f.variants if v.pending_slot]
     assert pending  # the named-slot carry exists
     for family in families.values():
         for variant in stock.drawable_variants(family.id):

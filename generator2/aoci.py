@@ -146,10 +146,7 @@ def adoption_no_adjustment_specimen(seed: int, era: Era) -> Specimen:
                 "value depends on the intended use of the "
                 "derivative and its designation."
             ),
-            (
-                "The adoption of SFAS No. 133 resulted in no "
-                "transition adjustment."
-            ),
+            ("The adoption of SFAS No. 133 resulted in no transition adjustment."),
             (
                 f"As part of its risk management program, {subject} "
                 f"uses currency hedges and interest rate swaps to "

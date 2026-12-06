@@ -76,9 +76,7 @@ def test_short_stance_grounds_cp():
 
 
 def test_designated_and_exited_futures_carry_a_stance():
-    designated = _futures(
-        position=PositionKind.DESIGNATED, stance=FuturesStance.LONG
-    )
+    designated = _futures(position=PositionKind.DESIGNATED, stance=FuturesStance.LONG)
     exited = _futures(position=PositionKind.EXITED, stance=FuturesStance.SHORT)
     assert is_position_instrument(designated)
     assert is_position_instrument(exited)

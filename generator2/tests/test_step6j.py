@@ -76,8 +76,7 @@ def test_loose_query_hits_and_state_proves_false_positive(family):
             assert specimen.text.strip()
             lowered = specimen.text.lower()
             assert any(
-                term.lower() in lowered
-                for term in record["naive_query_terms"]
+                term.lower() in lowered for term in record["naive_query_terms"]
             ), (family, era, seed, specimen.text)
             assert_non_position(specimen, record)
 
@@ -110,9 +109,7 @@ def test_post_2009_form_does_not_generate_in_pre2001():
     # offsetting-era form and refuses the pre-2001 register.
     with pytest.raises(ValueError, match="not attested"):
         nonuser_specimen("nu_cr_credit_event_cecl", 1, Era.PRE2001)
-    specimen = nonuser_specimen(
-        "nu_cr_credit_event_cecl", 1, Era.OFFSETTING_ASU
-    )
+    specimen = nonuser_specimen("nu_cr_credit_event_cecl", 1, Era.OFFSETTING_ASU)
     assert "credit event" in specimen.text.lower()
 
 

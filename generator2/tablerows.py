@@ -16,14 +16,11 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from generator2.inventory import load_compositions
-
 from generator2.contracts import (
     InstrumentState,
-    PositionKind,
     RiskClass,
-    is_position_instrument,
 )
+from generator2.inventory import load_compositions
 
 
 def _load(name: str) -> dict:
@@ -94,6 +91,7 @@ _SWAP_INDEXES = (
     "the prime rate",
 )
 
+
 def _format(template: str, *, date: str, year: int, possessive: str) -> str:
     out = template
     for token, value in (
@@ -110,10 +108,12 @@ def _format(template: str, *, date: str, year: int, possessive: str) -> str:
         out = out.replace(token, value)
     return out
 
+
 def _instrument_label(inst: InstrumentState) -> str:
     record = _COMPOSITIONS.get(inst.composition)
     phrase = record.phrase() if record is not None else inst.composition
     return phrase.capitalize()
+
 
 def _totals(
     rows: list[TableRow], columns: tuple[str, ...]
@@ -124,6 +124,7 @@ def _totals(
         if values and all(isinstance(value, int) for value in values):
             totals.append((column, sum(values)))
     return tuple(totals)
+
 
 def _instrument_rows(
     kind: TableKind,
@@ -268,6 +269,7 @@ def _instrument_rows(
         )
     return rows
 
+
 def _stance_rows(
     instruments: list[InstrumentState],
     rng: random.Random,
@@ -318,6 +320,7 @@ def _stance_rows(
         )
     return rows
 
+
 def _production_rows(
     instruments: list[InstrumentState],
     rng: random.Random,
@@ -367,6 +370,7 @@ def _production_rows(
         )
     return rows
 
+
 def _leg_schedule_rows(
     instruments: list[InstrumentState],
     rng: random.Random,
@@ -400,6 +404,7 @@ def _leg_schedule_rows(
             )
         )
     return rows
+
 
 def _class_rows(
     kind: TableKind,
@@ -437,6 +442,7 @@ def _class_rows(
         )
     return rows
 
+
 def _statement_rows(
     kind: TableKind, rng: random.Random, columns: tuple[str, ...]
 ) -> list[TableRow]:
@@ -455,4 +461,3 @@ def _statement_rows(
             TableRow(label=line, risk_class=None, composition="", values=values)
         )
     return rows
-

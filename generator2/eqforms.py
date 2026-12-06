@@ -237,9 +237,7 @@ def no_cost_collar_specimen(
     return Specimen(text=text, state=state)
 
 
-def index_futures_specimen(
-    seed: int, era: Era, *, fiscal_year: int = 2003
-) -> Specimen:
+def index_futures_specimen(seed: int, era: Era, *, fiscal_year: int = 2003) -> Specimen:
     """Equity index futures in insurance separate accounts (T9).
 
     The position is presented net against the contract-holder
@@ -309,7 +307,7 @@ def zero_premium_collar_specimen(
         f"Agreement for Equity Collars and a Pledge Agreement, "
         f"covering {shares:,} shares of an investee's common "
         f"stock, with a lower threshold price of no less than "
-        f"${floor} per share (the \"Floor Price\") and an upper "
+        f'${floor} per share (the "Floor Price") and an upper '
         f"threshold price of no more than ${cap} per share. As "
         f"of December 31, {year}, the Company had also sold "
         f"covered call options for {call_shares:,} shares of "

@@ -225,9 +225,7 @@ def compound_context_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
         "positions": {cls.value: PositionKind.HELD.value},
         "truth": f"{cls.value}_position_held",
     }
-    return Specimen(
-        text=text, state=_state_from(composer, seed, era, scenario)
-    )
+    return Specimen(text=text, state=_state_from(composer, seed, era, scenario))
 
 
 def _state_from(
@@ -295,9 +293,7 @@ def de_minimis_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
         "positions": {cls.value: PositionKind.HELD.value},
         "truth": f"{cls.value}_position_held",
     }
-    return Specimen(
-        text=text, state=_state_from(composer, seed, era, scenario)
-    )
+    return Specimen(text=text, state=_state_from(composer, seed, era, scenario))
 
 
 def cross_class_presence_specimen(
@@ -337,6 +333,4 @@ def cross_class_presence_specimen(
         "judged_truth": "no_position",
         "truth": f"{present_class.value}_position_held",
     }
-    return Specimen(
-        text=text, state=_state_from(composer, seed, era, scenario)
-    )
+    return Specimen(text=text, state=_state_from(composer, seed, era, scenario))

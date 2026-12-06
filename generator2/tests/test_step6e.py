@@ -151,9 +151,7 @@ def test_comparative_disappearance_pair_links_its_states():
 
 
 def test_issued_warrant_equity_classified_is_issuer_truth():
-    specimen = issued_warrant_specimen(
-        3, ERA, InstrumentClassification.EQUITY
-    )
+    specimen = issued_warrant_specimen(3, ERA, InstrumentClassification.EQUITY)
     state = specimen.state
     assert state.proves_issuer(RiskClass.EQ)
     assert not state.proves_position(RiskClass.EQ)
@@ -165,9 +163,7 @@ def test_issued_warrant_liability_classified_is_eq_position():
     # R-B2's priced exception: a freestanding own-share
     # instrument liability-classified as a derivative is a
     # position, not an issuer instrument.
-    specimen = issued_warrant_specimen(
-        3, ERA, InstrumentClassification.DERIVATIVE
-    )
+    specimen = issued_warrant_specimen(3, ERA, InstrumentClassification.DERIVATIVE)
     state = specimen.state
     assert state.proves_position(RiskClass.EQ)
     assert not state.proves_issuer(RiskClass.EQ)
