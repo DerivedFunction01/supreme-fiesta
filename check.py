@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PY_PATHS = ["check.py", "paths.py", "tools", "tests"]
-for _pkg in ("src", "llm", "register", "spec", "stores", "families"):
+for _pkg in ("src", "llm", "register", "spec", "stores", "families", "generator2"):
     _dir = ROOT / _pkg
     if _dir.is_dir() and any(_dir.rglob("*.py")):
         PY_PATHS.append(_pkg)
