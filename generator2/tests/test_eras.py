@@ -149,8 +149,7 @@ def test_denied_language_families_are_absent_from_served_items():
                 lowered = item.lower()
                 for tell in tells:
                     assert tell not in lowered, (
-                        f"{register.era.value} denies {form} but "
-                        f"serves {item!r}"
+                        f"{register.era.value} denies {form} but serves {item!r}"
                     )
 
 
@@ -158,8 +157,7 @@ def test_placements_are_era_typical_statement_locations():
     for register in REGISTERS.values():
         assert register.placements
         assert all(
-            isinstance(location, StatementLocation)
-            for location in register.placements
+            isinstance(location, StatementLocation) for location in register.placements
         )
         # Every era's derivative disclosure stands in the notes first.
         assert register.placements[0] is StatementLocation.NOTES

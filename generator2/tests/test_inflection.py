@@ -184,9 +184,7 @@ def test_state_record_proves_positions_from_instruments():
     specimen = generate(request)
     assert specimen.state.proves_position(RiskClass.IR)
     assert not specimen.state.proves_position(RiskClass.FX)
-    designated = [
-        i for i in specimen.state.instruments if i.risk_class is RiskClass.IR
-    ]
+    designated = [i for i in specimen.state.instruments if i.risk_class is RiskClass.IR]
     assert designated and all(i.designated for i in designated)
     assert specimen.state.exposure_counts[RiskClass.IR] == len(designated)
     assert specimen.state.exposure_map[RiskClass.FX] is False
@@ -244,6 +242,7 @@ def test_frame_family_era_restriction_binds_designation():
     assert designation.allows(
         era=Era.FAS161, location=StatementLocation.NOTES, role="designated"
     )
+
     # And in generation: a pre-2001 designated specimen carries no
     # designation frame, while a FAS 161 one does.
     def designated_specimen(era):
@@ -383,10 +382,8 @@ def test_panel_unattested_forms_zero_and_recurrence_under_bar():
     recurring = {s: n for s, n in doc_counts.items() if n > 1}
     rate = len(recurring) / distinct
     assert max(doc_counts.values()) <= 2, (
-        f"sentence in more than two documents: "
-        f"{max(doc_counts, key=doc_counts.get)!r}"
+        f"sentence in more than two documents: {max(doc_counts, key=doc_counts.get)!r}"
     )
     assert rate <= 0.010, (
-        f"recurrence rate {rate:.4f} over bar 0.010; "
-        f"recurring: {sorted(recurring)[:5]}"
+        f"recurrence rate {rate:.4f} over bar 0.010; recurring: {sorted(recurring)[:5]}"
     )

@@ -127,10 +127,7 @@ def test_fv_hierarchy_rows_sum_to_their_totals():
     cols = state.columns[1:]
     for row in state.rows:
         values = dict(row.values)
-        assert (
-            values[cols[0]] + values[cols[1]] + values[cols[2]]
-            == values[cols[3]]
-        )
+        assert values[cols[0]] + values[cols[1]] + values[cols[2]] == values[cols[3]]
 
 
 def test_offsetting_rows_carry_the_gross_net_arithmetic():
@@ -143,9 +140,7 @@ def test_offsetting_rows_carry_the_gross_net_arithmetic():
 
 
 def test_maturity_places_notional_in_the_maturity_bucket():
-    inst = _inst(
-        RiskClass.IR, "interest_rate_swap", maturity_year=2014
-    )
+    inst = _inst(RiskClass.IR, "interest_rate_swap", maturity_year=2014)
     _, state = _realize(TableKind.MATURITY, Era.FAS161, instruments=(inst,))
     (row,) = state.rows
     values = dict(row.values)
@@ -239,9 +234,7 @@ def _request(era, locations):
 
 
 def test_composer_table_rides_at_the_register_placement():
-    early = generate(
-        _request(Era.PRE2001, (StatementLocation.FINANCIAL_STATEMENTS,))
-    )
+    early = generate(_request(Era.PRE2001, (StatementLocation.FINANCIAL_STATEMENTS,)))
     (table,) = early.state.scenario["tables"]
     assert table["kind"] == "fair_value_grid"
     assert table["placement"] == "financial_statements"
@@ -254,9 +247,7 @@ def test_composer_table_rides_at_the_register_placement():
 
 
 def test_composer_table_state_proves_the_placed_instruments():
-    specimen = generate(
-        _request(Era.FAS161, (StatementLocation.NOTES,))
-    )
+    specimen = generate(_request(Era.FAS161, (StatementLocation.NOTES,)))
     (table,) = specimen.state.scenario["tables"]
     carried = {row["composition"] for row in table["rows"]}
     placed = {
@@ -272,7 +263,5 @@ def test_no_table_where_the_register_places_none_of_the_locations():
     # A fas161 specimen whose locations name no notes section
     # carries no grid: the register places tables in the notes,
     # and the financial-statements location no longer borrows it.
-    specimen = generate(
-        _request(Era.FAS161, (StatementLocation.FINANCIAL_STATEMENTS,))
-    )
+    specimen = generate(_request(Era.FAS161, (StatementLocation.FINANCIAL_STATEMENTS,)))
     assert specimen.state.scenario["tables"] == []

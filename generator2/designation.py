@@ -350,9 +350,7 @@ def documentation_failure_specimen(
             "its fair value are recognized in earnings as they "
             "occur."
         )
-    placed_state = next(
-        i for i in composer.instruments if i.composition == record.key
-    )
+    placed_state = next(i for i in composer.instruments if i.composition == record.key)
     instrument = InstrumentState(
         risk_class=cls,
         composition=record.key,
@@ -442,9 +440,7 @@ def pre2001_dedesignation_specimen(
     record = placed[0]
     subject = composer.subj()
     hedged = composer.exposure_phrase(cls, PositionKind.HELD)
-    placed_state = next(
-        i for i in composer.instruments if i.composition == record.key
-    )
+    placed_state = next(i for i in composer.instruments if i.composition == record.key)
     if form == FORM_PRIOR_EVENT:
         text = (
             f"{subject} entered into {_article(record.phrase())} "

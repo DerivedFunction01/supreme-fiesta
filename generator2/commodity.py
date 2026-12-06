@@ -51,8 +51,8 @@ import random
 from generator2.contracts import (
     Era,
     FuturesStance,
-    InstrumentState,
     InstrumentSide,
+    InstrumentState,
     PositionKind,
     RiskClass,
     Specimen,
@@ -204,9 +204,7 @@ def npns_election_specimen(
         "truth": _NPNS_TRUTHS[form],
         "positions": {_CP.value: PositionKind.NONUSE.value},
     }
-    return Specimen(
-        text=text, state=_state(seed=seed, era=era, scenario=scenario)
-    )
+    return Specimen(text=text, state=_state(seed=seed, era=era, scenario=scenario))
 
 
 # -- the not-designated book with regulatory offset (T10) -------------
@@ -336,9 +334,7 @@ def uncovered_short_specimen(
         "truth": "physical_short_position_uncovered",
         "positions": {},
     }
-    return Specimen(
-        text=text, state=_state(seed=seed, era=era, scenario=scenario)
-    )
+    return Specimen(text=text, state=_state(seed=seed, era=era, scenario=scenario))
 
 
 def program_none_at_anchor_specimen(
@@ -553,9 +549,7 @@ def trading_program_specimen(
 # -- input-cost hedges: three-way collars and freight (T12) ------------
 
 
-def input_hedge_specimen(
-    seed: int, era: Era, *, fiscal_year: int = 2012
-) -> Specimen:
+def input_hedge_specimen(seed: int, era: Era, *, fiscal_year: int = 2012) -> Specimen:
     """Input-cost hedging with three-way collars, and the
     freight sibling class (mined T12).
 

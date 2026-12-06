@@ -62,11 +62,7 @@ def _drawable_pool(key: str) -> list[str]:
     stays in the data (carried) and is not drawn — the pending
     discipline, one level down.
     """
-    return [
-        text
-        for text in _SLOTS[key]
-        if set(_FIELD_RE.findall(text)) <= STOCK_SLOTS
-    ]
+    return [text for text in _SLOTS[key] if set(_FIELD_RE.findall(text)) <= STOCK_SLOTS]
 
 
 _CLAUSE_POOLS = {
@@ -81,8 +77,14 @@ _CLAUSE_POOLS = {
 
 # Slots that only a class section can fill.
 _CLASS_SLOTS = {
-    "instrument", "instrument_plural", "generic_plural", "exposure",
-    "purpose", "market_variable", "commodity", "category_risk_phrase",
+    "instrument",
+    "instrument_plural",
+    "generic_plural",
+    "exposure",
+    "purpose",
+    "market_variable",
+    "commodity",
+    "category_risk_phrase",
 }
 
 # List-drawn slots: slot name -> the slots.json list that feeds it.
@@ -295,9 +297,7 @@ class _Values:
         lexeme = self.rng.choice(list(lexemes))
         slot = self.variant.verb_slot or "past"
         if slot == "present":
-            return self.c.engine.inflect(
-                lexeme, tense="present", subject_plural=False
-            )
+            return self.c.engine.inflect(lexeme, tense="present", subject_plural=False)
         return self.c.engine.place(lexeme, slot)
 
     def _format(self, text: str) -> str:
@@ -323,12 +323,12 @@ def _atomic_text(c, family_id: str, cls, kind, variant) -> str:
     index = family.variants.index(variant)
     record = _ATOMS[f"frames:{family_id}:{index}"]
     values = _Values(c, cls, kind, variant)
-    return atoms.render_skeleton(
-        record.skeleton, lambda name, _kind: values[name]
-    )
+    return atoms.render_skeleton(record.skeleton, lambda name, _kind: values[name])
 
 
-def stock_sentence(c, family_id: str, cls=None, kind=None, *, atomic: bool = False) -> str:
+def stock_sentence(
+    c, family_id: str, cls=None, kind=None, *, atomic: bool = False
+) -> str:
     """Draw and fill one recovered template from a frame family.
 
     With `atomic=True`, the draw is restricted to decomposed
@@ -338,8 +338,7 @@ def stock_sentence(c, family_id: str, cls=None, kind=None, *, atomic: bool = Fal
     pool = drawable_variants(family_id, cls, atomic=atomic)
     if not pool:
         raise ValueError(
-            f"frame family {family_id!r} has no drawable stock variant"
-            f" for class {cls}"
+            f"frame family {family_id!r} has no drawable stock variant for class {cls}"
         )
     order = list(pool)
     c.stock_rng.shuffle(order)
@@ -378,9 +377,7 @@ def class_stock_step(c, cls: RiskClass, kind: PositionKind, band: LengthBand):
     pool = drawable_variants(family_id, cls)
     placed = c._placed.get(cls)
     if not placed:
-        pool = [
-            v for v in pool if not _PLACEMENT_SLOTS.intersection(v.slots)
-        ]
+        pool = [v for v in pool if not _PLACEMENT_SLOTS.intersection(v.slots)]
     if not pool:
         return None
     return (family_id, lambda: stock_sentence(c, family_id, cls, kind))

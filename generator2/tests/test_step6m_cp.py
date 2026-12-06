@@ -186,9 +186,7 @@ def test_uncovered_short_is_stance_without_an_instrument():
 
 
 def test_program_none_at_anchor_carries_exited_long_futures():
-    specimen = program_none_at_anchor_specimen(
-        13, Era.OFFSETTING_ASU, fiscal_year=2020
-    )
+    specimen = program_none_at_anchor_specimen(13, Era.OFFSETTING_ASU, fiscal_year=2020)
     (inst,) = specimen.state.instruments
     assert inst.position is PositionKind.EXITED
     assert inst.stance is FuturesStance.LONG

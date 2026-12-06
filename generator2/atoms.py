@@ -38,7 +38,8 @@ from __future__ import annotations
 import json
 import random
 import re
-from dataclasses import dataclass, field as dc_field
+from dataclasses import dataclass
+from dataclasses import field as dc_field
 from functools import lru_cache
 from pathlib import Path
 
@@ -87,135 +88,322 @@ ATOM_KINDS = {
 # The field classifier: explicit records first, covering the
 # fields the three stocks actually carry, by kind.
 FIELD_KINDS = {
-    "subject": SUBJECT, "possessive": SUBJECT, "entity": SUBJECT,
-    "company": SUBJECT, "hedged_item_subject": SUBJECT, "deferred_gain_loss_subject": SUBJECT,
+    "subject": SUBJECT,
+    "possessive": SUBJECT,
+    "entity": SUBJECT,
+    "company": SUBJECT,
+    "hedged_item_subject": SUBJECT,
+    "deferred_gain_loss_subject": SUBJECT,
     "hedge_accounting_subject": SUBJECT,
-    "company_other": ENTITY, "company_other2": ENTITY, "company2": ENTITY,
-    "company3": ENTITY, "issuer": ENTITY, "agency": ENTITY,
-    "agency2": ENTITY, "agency3": ENTITY, "court_name": ENTITY,
+    "company_other": ENTITY,
+    "company_other2": ENTITY,
+    "company2": ENTITY,
+    "company3": ENTITY,
+    "issuer": ENTITY,
+    "agency": ENTITY,
+    "agency2": ENTITY,
+    "agency3": ENTITY,
+    "court_name": ENTITY,
     "regulatory_agencies": ENTITY,
-    "counterparty": COUNTERPARTY, "counterparty_details": COUNTERPARTY,
-    "verb": VERB, "risk_action_verb": VERB, "mitigation_verb": VERB,
-    "mitigation_verb_ing": VERB, "financial_outcome_verb": VERB, "termination_verb": VERB,
-    "assess_verb": VERB, "offer_verb": VERB, "policy_verb": VERB,
-    "risk_verb": VERB, "action_verb": VERB, "portfolio_verb": VERB,
-    "risk_management_verb": VERB, "impact_verb": VERB, "impact_verb_past": VERB,
-    "terminated_verb": VERB, "dedesignation_action": VERB, "redemption_action": VERB,
-    "settlement_action": VERB, "past_action": VERB, "rating_action": VERB,
-    "date": TIME, "year": TIME, "year_prior": TIME,
-    "month": TIME, "day": TIME, "end_day": TIME,
-    "eff_day": TIME, "quarter": TIME, "next_year": TIME,
-    "prev_year": TIME, "prev2_year": TIME, "past_year": TIME,
-    "old_year": TIME, "current_year": TIME, "future_year": TIME,
-    "expiry_year": TIME, "settlement_year": TIME, "maturity_year": TIME,
-    "time_prefix": TIME, "time_suffix": TIME, "time_period": TIME,
+    "counterparty": COUNTERPARTY,
+    "counterparty_details": COUNTERPARTY,
+    "verb": VERB,
+    "risk_action_verb": VERB,
+    "mitigation_verb": VERB,
+    "mitigation_verb_ing": VERB,
+    "financial_outcome_verb": VERB,
+    "termination_verb": VERB,
+    "assess_verb": VERB,
+    "offer_verb": VERB,
+    "policy_verb": VERB,
+    "risk_verb": VERB,
+    "action_verb": VERB,
+    "portfolio_verb": VERB,
+    "risk_management_verb": VERB,
+    "impact_verb": VERB,
+    "impact_verb_past": VERB,
+    "terminated_verb": VERB,
+    "dedesignation_action": VERB,
+    "redemption_action": VERB,
+    "settlement_action": VERB,
+    "past_action": VERB,
+    "rating_action": VERB,
+    "date": TIME,
+    "year": TIME,
+    "year_prior": TIME,
+    "month": TIME,
+    "day": TIME,
+    "end_day": TIME,
+    "eff_day": TIME,
+    "quarter": TIME,
+    "next_year": TIME,
+    "prev_year": TIME,
+    "prev2_year": TIME,
+    "past_year": TIME,
+    "old_year": TIME,
+    "current_year": TIME,
+    "future_year": TIME,
+    "expiry_year": TIME,
+    "settlement_year": TIME,
+    "maturity_year": TIME,
+    "time_prefix": TIME,
+    "time_suffix": TIME,
+    "time_period": TIME,
     "vesting_period": TIME,
-    "instrument": INSTRUMENT, "instrument_plural": INSTRUMENT, "generic_plural": INSTRUMENT,
-    "article": INSTRUMENT, "noun": INSTRUMENT, "crypto_asset": INSTRUMENT,
-    "swap_type": INSTRUMENT, "swap_types": INSTRUMENT, "gen_swap": INSTRUMENT,
-    "asset_type": INSTRUMENT, "debt_type": INSTRUMENT, "debt_types": INSTRUMENT,
-    "financing_type": INSTRUMENT, "hedge_type": INSTRUMENT, "commodity": INSTRUMENT,
-    "commodities": INSTRUMENT, "host_contract": INSTRUMENT, "instrument_desc": INSTRUMENT,
-    "perq_type": INSTRUMENT, "guarantee_type": INSTRUMENT,
-    "notional": AMOUNT, "notional_prior": AMOUNT, "amount": AMOUNT,
-    "amount2": AMOUNT, "amount3": AMOUNT, "prev_amount": AMOUNT,
-    "prev_notional": AMOUNT, "prev2_notional": AMOUNT, "old_notional": AMOUNT,
-    "percentage": AMOUNT, "percentage2": AMOUNT, "share_count": AMOUNT,
-    "shares_str": AMOUNT, "shares": AMOUNT, "shares2": AMOUNT,
-    "net_shares": AMOUNT, "net_shares_str": AMOUNT, "price": AMOUNT,
-    "price_str": AMOUNT, "price_str2": AMOUNT, "principal": AMOUNT,
-    "embedded_fv": AMOUNT, "quant": AMOUNT, "pct": AMOUNT,
-    "pct2": AMOUNT, "small_int": AMOUNT, "small_int2": AMOUNT,
-    "large_int": AMOUNT, "short_int": AMOUNT, "short_int2": AMOUNT,
-    "integer": AMOUNT, "level_num": AMOUNT, "amount_prefix": AMOUNT,
-    "amount_connector": AMOUNT, "currencies_with_amounts": AMOUNT,
-    "sec_form": LOCATION, "form": LOCATION, "geography": LOCATION,
-    "location": LOCATION, "state": LOCATION, "city": LOCATION,
+    "instrument": INSTRUMENT,
+    "instrument_plural": INSTRUMENT,
+    "generic_plural": INSTRUMENT,
+    "article": INSTRUMENT,
+    "noun": INSTRUMENT,
+    "crypto_asset": INSTRUMENT,
+    "swap_type": INSTRUMENT,
+    "swap_types": INSTRUMENT,
+    "gen_swap": INSTRUMENT,
+    "asset_type": INSTRUMENT,
+    "debt_type": INSTRUMENT,
+    "debt_types": INSTRUMENT,
+    "financing_type": INSTRUMENT,
+    "hedge_type": INSTRUMENT,
+    "commodity": INSTRUMENT,
+    "commodities": INSTRUMENT,
+    "host_contract": INSTRUMENT,
+    "instrument_desc": INSTRUMENT,
+    "perq_type": INSTRUMENT,
+    "guarantee_type": INSTRUMENT,
+    "notional": AMOUNT,
+    "notional_prior": AMOUNT,
+    "amount": AMOUNT,
+    "amount2": AMOUNT,
+    "amount3": AMOUNT,
+    "prev_amount": AMOUNT,
+    "prev_notional": AMOUNT,
+    "prev2_notional": AMOUNT,
+    "old_notional": AMOUNT,
+    "percentage": AMOUNT,
+    "percentage2": AMOUNT,
+    "share_count": AMOUNT,
+    "shares_str": AMOUNT,
+    "shares": AMOUNT,
+    "shares2": AMOUNT,
+    "net_shares": AMOUNT,
+    "net_shares_str": AMOUNT,
+    "price": AMOUNT,
+    "price_str": AMOUNT,
+    "price_str2": AMOUNT,
+    "principal": AMOUNT,
+    "embedded_fv": AMOUNT,
+    "quant": AMOUNT,
+    "pct": AMOUNT,
+    "pct2": AMOUNT,
+    "small_int": AMOUNT,
+    "small_int2": AMOUNT,
+    "large_int": AMOUNT,
+    "short_int": AMOUNT,
+    "short_int2": AMOUNT,
+    "integer": AMOUNT,
+    "level_num": AMOUNT,
+    "amount_prefix": AMOUNT,
+    "amount_connector": AMOUNT,
+    "currencies_with_amounts": AMOUNT,
+    "sec_form": LOCATION,
+    "form": LOCATION,
+    "geography": LOCATION,
+    "location": LOCATION,
+    "state": LOCATION,
+    "city": LOCATION,
     "exchange": LOCATION,
-    "purpose": PURPOSE, "exposure": PURPOSE, "category_risk_phrase": PURPOSE,
-    "capex_purpose": PURPOSE, "acquisition_purpose": PURPOSE, "restructuring_purpose": PURPOSE,
-    "standard_purpose": PURPOSE, "purpose_clause": PURPOSE,
-    "hedge_designation_clause": DESIGNATION, "hedge_designation": DESIGNATION, "gen_hedge": DESIGNATION,
-    "standard": STANDARD, "asu_number": STANDARD,
-    "market_variable": METRIC, "pnl_term": METRIC, "metric": METRIC,
-    "p_metric": METRIC, "materiality": METRIC, "target": METRIC,
-    "volatility": METRIC, "inflation_level": METRIC, "immaterial_term": METRIC,
-    "industry": LIST, "currency": LIST, "currency_code": LIST,
-    "currency2": LIST, "currency3": LIST, "currencies": LIST,
-    "major_currency": LIST, "currency_pair": LIST, "exchange_rate_pair": LIST,
-    "money_unit": LIST, "unit": LIST, "frequency": LIST,
-    "adjective": LIST, "state_descriptor": LIST, "risk_term": LIST,
-    "ir_term": LIST, "rate_term": LIST, "rating": LIST,
-    "rating2": LIST, "rating3": LIST, "segment_names": LIST,
-    "category_name": LIST, "stock_plan_name": LIST, "stock_symbol": LIST,
-    "ticker": LIST, "model": LIST, "valuation_model": LIST,
-    "cost_type": LIST, "mix_type": LIST, "rate_combo": LIST,
-    "portfolio_term": LIST, "functional_currency_basis": LIST, "income_statement_item": LIST,
-    "level_input_examples": LIST, "service_type": LIST, "intangible_type_examples": LIST,
-    "insurance_coverage_types": LIST, "self_insured_risks": LIST, "connector": LIST,
+    "purpose": PURPOSE,
+    "exposure": PURPOSE,
+    "category_risk_phrase": PURPOSE,
+    "capex_purpose": PURPOSE,
+    "acquisition_purpose": PURPOSE,
+    "restructuring_purpose": PURPOSE,
+    "standard_purpose": PURPOSE,
+    "purpose_clause": PURPOSE,
+    "hedge_designation_clause": DESIGNATION,
+    "hedge_designation": DESIGNATION,
+    "gen_hedge": DESIGNATION,
+    "standard": STANDARD,
+    "asu_number": STANDARD,
+    "market_variable": METRIC,
+    "pnl_term": METRIC,
+    "metric": METRIC,
+    "p_metric": METRIC,
+    "materiality": METRIC,
+    "target": METRIC,
+    "volatility": METRIC,
+    "inflation_level": METRIC,
+    "immaterial_term": METRIC,
+    "industry": LIST,
+    "currency": LIST,
+    "currency_code": LIST,
+    "currency2": LIST,
+    "currency3": LIST,
+    "currencies": LIST,
+    "major_currency": LIST,
+    "currency_pair": LIST,
+    "exchange_rate_pair": LIST,
+    "money_unit": LIST,
+    "unit": LIST,
+    "frequency": LIST,
+    "adjective": LIST,
+    "state_descriptor": LIST,
+    "risk_term": LIST,
+    "ir_term": LIST,
+    "rate_term": LIST,
+    "rating": LIST,
+    "rating2": LIST,
+    "rating3": LIST,
+    "segment_names": LIST,
+    "category_name": LIST,
+    "stock_plan_name": LIST,
+    "stock_symbol": LIST,
+    "ticker": LIST,
+    "model": LIST,
+    "valuation_model": LIST,
+    "cost_type": LIST,
+    "mix_type": LIST,
+    "rate_combo": LIST,
+    "portfolio_term": LIST,
+    "functional_currency_basis": LIST,
+    "income_statement_item": LIST,
+    "level_input_examples": LIST,
+    "service_type": LIST,
+    "intangible_type_examples": LIST,
+    "insurance_coverage_types": LIST,
+    "self_insured_risks": LIST,
+    "connector": LIST,
     "restructuring_expense_type": LIST,
-    "fl_topic": CLAUSE, "fl_word": CLAUSE, "litigation_example": CLAUSE,
-    "gain_loss": CLAUSE, "result_clause": CLAUSE, "composition_clause": CLAUSE,
-    "maturity_clause": CLAUSE, "interest_rate_clause": CLAUSE, "topic": CLAUSE,
-    "topics": CLAUSE, "policy_feature": CLAUSE, "policy_description": CLAUSE,
-    "risk_item": CLAUSE, "method": CLAUSE, "methodology": CLAUSE,
-    "inventory_method": CLAUSE, "adoption_method": CLAUSE, "adoption_impact": CLAUSE,
-    "disclosure_topic": CLAUSE, "disclosure_topic2": CLAUSE, "expedient_description": CLAUSE,
-    "standard_description": CLAUSE, "hedge_description": CLAUSE, "hedge_feature": CLAUSE,
-    "mission_statement": CLAUSE, "linguistic_cue": CLAUSE, "status_description": CLAUSE,
-    "change_noun": CLAUSE, "termination_noun": CLAUSE, "comparison_phrase": CLAUSE,
-    "impact_adverb": CLAUSE, "impact_adjective": CLAUSE, "strength_weakness": CLAUSE,
-    "market_driver": CLAUSE, "stock_event": CLAUSE, "quantifier_phrase": CLAUSE,
-    "primary_economic_env": CLAUSE, "paid_received": CLAUSE, "begin_mitigation": CLAUSE,
-    "historical_phrase": CLAUSE, "risk_factors": CLAUSE, "swap_definitions": CLAUSE,
-    "lawsuit_allegation": CLAUSE, "competitive_characteristics": CLAUSE, "competitive_factors": CLAUSE,
-    "competitive_pressure_reasons": CLAUSE, "competitive_advantages": CLAUSE, "outlook": CLAUSE,
-    "regulatory_areas": CLAUSE, "regulatory_approvals": CLAUSE, "regulatory_matters": CLAUSE,
-    "context": CLAUSE, "bifurcation": CLAUSE, "derivative_impact": CLAUSE,
-    "recording": CLAUSE, "past_recording": CLAUSE, "settlement_terms": CLAUSE,
-    "remeasurement": CLAUSE, "final_status": CLAUSE, "identification": CLAUSE,
-    "ccr_assessment": CLAUSE, "fx_identification": CLAUSE, "ccr_analysis": CLAUSE,
-    "type_description": CLAUSE, "fv_measurement": CLAUSE, "fair_value_measurement": CLAUSE,
-    "financial_impact": CLAUSE, "classification": CLAUSE, "historical": CLAUSE,
-    "transition_feature": CLAUSE, "balance_status": CLAUSE, "outcome": CLAUSE,
-    "bifurcation_decision": CLAUSE, "fv_change": CLAUSE, "fv_result": CLAUSE,
-    "final_adjustment": CLAUSE, "event": CLAUSE, "extinguishment": CLAUSE,
-    "issuance": CLAUSE, "settlement": CLAUSE, "elimination": CLAUSE,
-    "acquisition_funding": CLAUSE, "increase_decrease": CLAUSE, "term_result": CLAUSE,
-    "words": CLAUSE, "insurance_incident": CLAUSE, "expiration_exercise": CLAUSE,
+    "fl_topic": CLAUSE,
+    "fl_word": CLAUSE,
+    "litigation_example": CLAUSE,
+    "gain_loss": CLAUSE,
+    "result_clause": CLAUSE,
+    "composition_clause": CLAUSE,
+    "maturity_clause": CLAUSE,
+    "interest_rate_clause": CLAUSE,
+    "topic": CLAUSE,
+    "topics": CLAUSE,
+    "policy_feature": CLAUSE,
+    "policy_description": CLAUSE,
+    "risk_item": CLAUSE,
+    "method": CLAUSE,
+    "methodology": CLAUSE,
+    "inventory_method": CLAUSE,
+    "adoption_method": CLAUSE,
+    "adoption_impact": CLAUSE,
+    "disclosure_topic": CLAUSE,
+    "disclosure_topic2": CLAUSE,
+    "expedient_description": CLAUSE,
+    "standard_description": CLAUSE,
+    "hedge_description": CLAUSE,
+    "hedge_feature": CLAUSE,
+    "mission_statement": CLAUSE,
+    "linguistic_cue": CLAUSE,
+    "status_description": CLAUSE,
+    "change_noun": CLAUSE,
+    "termination_noun": CLAUSE,
+    "comparison_phrase": CLAUSE,
+    "impact_adverb": CLAUSE,
+    "impact_adjective": CLAUSE,
+    "strength_weakness": CLAUSE,
+    "market_driver": CLAUSE,
+    "stock_event": CLAUSE,
+    "quantifier_phrase": CLAUSE,
+    "primary_economic_env": CLAUSE,
+    "paid_received": CLAUSE,
+    "begin_mitigation": CLAUSE,
+    "historical_phrase": CLAUSE,
+    "risk_factors": CLAUSE,
+    "swap_definitions": CLAUSE,
+    "lawsuit_allegation": CLAUSE,
+    "competitive_characteristics": CLAUSE,
+    "competitive_factors": CLAUSE,
+    "competitive_pressure_reasons": CLAUSE,
+    "competitive_advantages": CLAUSE,
+    "outlook": CLAUSE,
+    "regulatory_areas": CLAUSE,
+    "regulatory_approvals": CLAUSE,
+    "regulatory_matters": CLAUSE,
+    "context": CLAUSE,
+    "bifurcation": CLAUSE,
+    "derivative_impact": CLAUSE,
+    "recording": CLAUSE,
+    "past_recording": CLAUSE,
+    "settlement_terms": CLAUSE,
+    "remeasurement": CLAUSE,
+    "final_status": CLAUSE,
+    "identification": CLAUSE,
+    "ccr_assessment": CLAUSE,
+    "fx_identification": CLAUSE,
+    "ccr_analysis": CLAUSE,
+    "type_description": CLAUSE,
+    "fv_measurement": CLAUSE,
+    "fair_value_measurement": CLAUSE,
+    "financial_impact": CLAUSE,
+    "classification": CLAUSE,
+    "historical": CLAUSE,
+    "transition_feature": CLAUSE,
+    "balance_status": CLAUSE,
+    "outcome": CLAUSE,
+    "bifurcation_decision": CLAUSE,
+    "fv_change": CLAUSE,
+    "fv_result": CLAUSE,
+    "final_adjustment": CLAUSE,
+    "event": CLAUSE,
+    "extinguishment": CLAUSE,
+    "issuance": CLAUSE,
+    "settlement": CLAUSE,
+    "elimination": CLAUSE,
+    "acquisition_funding": CLAUSE,
+    "increase_decrease": CLAUSE,
+    "term_result": CLAUSE,
+    "words": CLAUSE,
+    "insurance_incident": CLAUSE,
+    "expiration_exercise": CLAUSE,
 }
 
 # Deterministic suffix rules, applied after the explicit table,
 # in this order (a field's tail names its kind: *_verb, *_year).
 _SUFFIX_RULES = (
-    ("_verb", VERB), ("_year", TIME), ("_clause", CLAUSE),
-    ("_reason", CLAUSE), ("_description", CLAUSE),
-    ("_feature", CLAUSE), ("_topic", CLAUSE), ("_topics", CLAUSE),
-    ("_method", CLAUSE), ("_purpose", PURPOSE),
-    ("_phrase", CLAUSE), ("_examples", LIST), ("_types", LIST),
-    ("_subject", SUBJECT), ("_action", VERB), ("_amount", AMOUNT),
-    ("_notional", AMOUNT), ("_shares", AMOUNT), ("_price", AMOUNT),
+    ("_verb", VERB),
+    ("_year", TIME),
+    ("_clause", CLAUSE),
+    ("_reason", CLAUSE),
+    ("_description", CLAUSE),
+    ("_feature", CLAUSE),
+    ("_topic", CLAUSE),
+    ("_topics", CLAUSE),
+    ("_method", CLAUSE),
+    ("_purpose", PURPOSE),
+    ("_phrase", CLAUSE),
+    ("_examples", LIST),
+    ("_types", LIST),
+    ("_subject", SUBJECT),
+    ("_action", VERB),
+    ("_amount", AMOUNT),
+    ("_notional", AMOUNT),
+    ("_shares", AMOUNT),
+    ("_price", AMOUNT),
 )
 
 # Fields that stand outside the vocabulary on purpose, each with
 # its own reason — named here once, recorded per item in the data.
 FIELD_REASONS = {
     "page": "slot {page} is a pagination reference — document "
-            "apparatus with no specimen-state source",
+    "apparatus with no specimen-state source",
     "no_prior_pattern": "slot {no_prior_pattern} is the source's "
-                        "own pattern-history control marker, not "
-                        "a prose value",
+    "own pattern-history control marker, not "
+    "a prose value",
     "no_replacement": "slot {no_replacement} is the source's own "
-                      "pattern-history control marker, not a "
-                      "prose value",
+    "pattern-history control marker, not a "
+    "prose value",
     "suffix": "slot {suffix} is an inflection fragment, not a "
-              "value atom — morphology is the paradigm engine's "
-              "office, never string substitution",
+    "value atom — morphology is the paradigm engine's "
+    "office, never string substitution",
 }
 
-FIXED_TEXT_REASON = (
-    "fixed text: no injectable component — the wording is the form"
-)
+FIXED_TEXT_REASON = "fixed text: no injectable component — the wording is the form"
 
 # The fields the frames value machinery (generator2.stock) can
 # inject: the whole STOCK_SLOTS vocabulary except `time_suffix`,
@@ -223,10 +411,20 @@ FIXED_TEXT_REASON = (
 FRAMES_INJECTABLE = STOCK_SLOTS - {"time_suffix"}
 
 # The fields the FP machinery injects (falsepos._VOCAB_ALIASES).
-FP_INJECTABLE = frozenset({
-    "year", "quant", "pnl_term", "adjective", "noun", "entity",
-    "month", "asu_number", "crypto_asset", "gen_hedge",
-})
+FP_INJECTABLE = frozenset(
+    {
+        "year",
+        "quant",
+        "pnl_term",
+        "adjective",
+        "noun",
+        "entity",
+        "month",
+        "asu_number",
+        "crypto_asset",
+        "gen_hedge",
+    }
+)
 
 
 def classify_field(field_name: str) -> str | None:
@@ -265,7 +463,9 @@ class AtomRecord:
     reason: str = ""
 
 
-def atomize_text(text: str, injectable: frozenset | None = None) -> tuple[str, str, dict, str]:
+def atomize_text(
+    text: str, injectable: frozenset | None = None
+) -> tuple[str, str, dict, str]:
     """Atomize one template text: (status, skeleton, slots, reason).
 
     `injectable`, where a surface's value machinery bounds it,
@@ -285,8 +485,7 @@ def atomize_text(text: str, injectable: frozenset | None = None) -> tuple[str, s
                 {},
                 FIELD_REASONS.get(
                     name,
-                    f"slot {{{name}}} stands outside the atom "
-                    "vocabulary",
+                    f"slot {{{name}}} stands outside the atom vocabulary",
                 ),
             )
         slots[name] = kind
@@ -338,8 +537,12 @@ def _frames_records() -> list[AtomRecord]:
             )
             records.append(
                 AtomRecord(
-                    id=record_id, source="frames", status=status,
-                    skeleton=skeleton, slots=slots, reason=reason,
+                    id=record_id,
+                    source="frames",
+                    status=status,
+                    skeleton=skeleton,
+                    slots=slots,
+                    reason=reason,
                 )
             )
     return records
@@ -366,28 +569,30 @@ def _alt_records() -> list[AtomRecord]:
                 records.append(
                     AtomRecord(
                         id=f"alt:{group.id}:{entry}:{index}",
-                        source="altstock", status=status,
-                        skeleton=skeleton, slots=slots, reason=reason,
+                        source="altstock",
+                        status=status,
+                        skeleton=skeleton,
+                        slots=slots,
+                        reason=reason,
                     )
                 )
     return records
 
 
 def _fp_records() -> list[AtomRecord]:
-    data = json.loads(
-        (DATA_DIR / "falsepos.json").read_text(encoding="utf-8")
-    )
+    data = json.loads((DATA_DIR / "falsepos.json").read_text(encoding="utf-8"))
     records = []
     for family in data["families"]:
         for index, text in enumerate(family["templates"]):
-            status, skeleton, slots, reason = atomize_text(
-                text, FP_INJECTABLE
-            )
+            status, skeleton, slots, reason = atomize_text(text, FP_INJECTABLE)
             records.append(
                 AtomRecord(
                     id=f"fp:{family['family']}:{index}",
-                    source="falsepos", status=status,
-                    skeleton=skeleton, slots=slots, reason=reason,
+                    source="falsepos",
+                    status=status,
+                    skeleton=skeleton,
+                    slots=slots,
+                    reason=reason,
                 )
             )
     return records
@@ -414,9 +619,7 @@ def _record_payload(record: AtomRecord) -> dict:
 
 def load_atoms() -> dict[str, AtomRecord]:
     """The recorded atomization, keyed by record id."""
-    data = json.loads(
-        (DATA_DIR / "atoms.json").read_text(encoding="utf-8")
-    )
+    data = json.loads((DATA_DIR / "atoms.json").read_text(encoding="utf-8"))
     records = {}
     for payload in data["records"]:
         record = AtomRecord(
@@ -464,8 +667,18 @@ _ERA_YEAR_BANDS = {
 }
 
 _MONTHS = (
-    "January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 )
 
 _QUARTERS = ("first", "second", "third", "fourth")
@@ -501,7 +714,6 @@ class AtomContext:
     def resolve(self, field_name: str, kind: str) -> str | None:
         rng = self.rng
         if field_name in ("subject", "company", "entity"):  # noqa: E501
-
             return self.subject
         if field_name == "possessive":
             return _possessive(self.subject)
@@ -517,15 +729,13 @@ class AtomContext:
         year, rng = self.year, self.rng
         if field_name in ("year", "current_year"):
             return str(year)
-        if field_name in ("prev_year", "past_year", "old_year",
-                          "year_prior"):
+        if field_name in ("prev_year", "past_year", "old_year", "year_prior"):
             return str(year - 1)
         if field_name == "prev2_year":
             return str(year - 2)
         if field_name in ("next_year", "future_year"):
             return str(year + 1)
-        if field_name in ("maturity_year", "settlement_year",
-                          "expiry_year"):
+        if field_name in ("maturity_year", "settlement_year", "expiry_year"):
             return str(year + rng.randint(2, 10))
         if field_name == "month":
             return self.month
@@ -539,8 +749,7 @@ class AtomContext:
 
     def _amount(self, field_name: str) -> str | None:
         rng = self.rng
-        if field_name in ("shares", "shares2", "net_shares",
-                          "share_count"):
+        if field_name in ("shares", "shares2", "net_shares", "share_count"):
             return f"{rng.randint(10, 950) * 1000:,}"
         if field_name == "shares_str":
             return f"{rng.randint(10, 950) * 1000:,} shares"
@@ -559,9 +768,17 @@ class AtomContext:
         if field_name == "level_num":
             return rng.choice(["1", "2", "3"])
         if field_name in (
-            "amount", "amount2", "amount3", "notional",
-            "notional_prior", "prev_notional", "prev2_notional",
-            "old_notional", "prev_amount", "principal", "embedded_fv",
+            "amount",
+            "amount2",
+            "amount3",
+            "notional",
+            "notional_prior",
+            "prev_notional",
+            "prev2_notional",
+            "old_notional",
+            "prev_amount",
+            "principal",
+            "embedded_fv",
             "currencies_with_amounts",
         ):
             # The bare quantity atoms draw a plain magnitude;
@@ -585,9 +802,7 @@ def render_skeleton(skeleton: str, resolve, record: list | None = None) -> str:
         name, kind = match.group(1), match.group(2)
         value = resolve(name, kind)
         if value is None:
-            raise ValueError(
-                f"no injection source for atom {{{name}:{kind}}}"
-            )
+            raise ValueError(f"no injection source for atom {{{name}:{kind}}}")
         value = str(value)
         if record is not None:
             record.append((name, kind, value))
@@ -603,9 +818,9 @@ def _alt_data() -> dict:
 
 @lru_cache(maxsize=1)
 def _standards_by_era() -> dict:
-    return json.loads(
-        (DATA_DIR / "slots.json").read_text(encoding="utf-8")
-    )["standards_by_era"]
+    return json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))[
+        "standards_by_era"
+    ]
 
 
 def render_alt_record(
@@ -647,12 +862,17 @@ def render_alt_record(
         year = context.year
         fill.update(
             {
-                "company": context.subject, "year": str(year),
-                "current_year": str(year), "prev_year": str(year - 1),
-                "past_year": str(year - 1), "year_prior": str(year - 1),
+                "company": context.subject,
+                "year": str(year),
+                "current_year": str(year),
+                "prev_year": str(year - 1),
+                "past_year": str(year - 1),
+                "year_prior": str(year - 1),
                 "prev2_year": str(year - 2),
-                "settlement_year": str(year + 1), "month": context.month,
-                "day": str(context.day), "end_day": str(context.day),
+                "settlement_year": str(year + 1),
+                "month": context.month,
+                "day": str(context.day),
+                "end_day": str(context.day),
             }
         )
     resolver = altstock._Resolver(_alt_data(), fill, random.Random(seed))

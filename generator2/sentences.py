@@ -32,6 +32,7 @@ _SLOTS = json.loads(
     (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
 )
 
+
 def _article(noun_phrase: str) -> str:
     return "an" if noun_phrase[0].lower() in "aeiou" else "a"
 
@@ -206,9 +207,15 @@ def _futures_stance_clause(c, cls: RiskClass) -> str:
     if not states:
         return ""
     records = {r.key: r for r in c._placed.get(cls, [])}
-    names = _join(sorted(
-        {records[i.composition].plural() for i in states if i.composition in records}
-    ))
+    names = _join(
+        sorted(
+            {
+                records[i.composition].plural()
+                for i in states
+                if i.composition in records
+            }
+        )
+    )
     sides = {i.stance for i in states}
     bought = (
         "long and short positions, contracts bought and sold"
@@ -588,6 +595,7 @@ def summary_sentence(c, cls: RiskClass, kind: PositionKind) -> str:
         f"In managing {data['exposure']}, {subject} {use} "
         f"{data['generic_plural']} {purpose}, {clause}."
     )
+
 
 def ccirs_sentence(c) -> str:
     """The cross-currency swap realization, by configuration.

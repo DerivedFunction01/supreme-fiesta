@@ -66,9 +66,7 @@ def _require_era(form: str, era: Era, allowed: tuple[Era, ...]) -> None:
 
 def _composer(seed: int, era: Era) -> _Composer:
     return _Composer(
-        SpecimenRequest(
-            seed=seed, era=era, positions={RiskClass.FX: PositionKind.HELD}
-        )
+        SpecimenRequest(seed=seed, era=era, positions={RiskClass.FX: PositionKind.HELD})
     )
 
 
@@ -148,15 +146,12 @@ def deferral_forward_specimen(seed: int, era: Era) -> Specimen:
     c = _composer(seed, era)
     subject = c.subj()
     enters = c.verb("enter", "present", subject)
-    source = c.rng.choice(
-        ["trade receivables and payables", "intercompany loans"]
-    )
+    source = c.rng.choice(["trade receivables and payables", "intercompany loans"])
     direction = c.rng.choice(["inflows", "outflows"])
     current = c.rng.randint(1, 90)
     prior = c.rng.randint(1, 90)
     instruments = [
-        _instrument("fx_forward", PositionKind.HELD)
-        for _ in range(c.rng.randint(1, 2))
+        _instrument("fx_forward", PositionKind.HELD) for _ in range(c.rng.randint(1, 2))
     ]
     text = (
         f"{subject} occasionally {enters} into forward exchange "
@@ -346,8 +341,7 @@ def valuation_source_specimen(seed: int, era: Era) -> Specimen:
     subject = c.subj()
     uses = c.verb("use", "present", subject)
     instruments = [
-        _instrument("fx_forward", PositionKind.HELD)
-        for _ in range(c.rng.randint(1, 2))
+        _instrument("fx_forward", PositionKind.HELD) for _ in range(c.rng.randint(1, 2))
     ]
     text = (
         f"{subject} {uses} foreign currency forward exchange "
@@ -425,9 +419,7 @@ def parent_on_behalf_specimen(seed: int, era: Era) -> Specimen:
     sell = c.rng.randint(50, 800)
     buy = c.rng.randint(50, 800)
     horizon = c.rng.choice([6, 9, 12, 18])
-    instruments = [
-        _instrument("fx_forward", PositionKind.HELD) for _ in range(2)
-    ]
+    instruments = [_instrument("fx_forward", PositionKind.HELD) for _ in range(2)]
     text = (
         f"{c.company} uses foreign exchange contracts primarily "
         f"to hedge the risk that unremitted or future royalties "
@@ -568,8 +560,7 @@ def not_designated_offset_specimen(seed: int, era: Era) -> Specimen:
     gain = c.rng.randint(1, 80)
     prior_date = c.date.rsplit(",", 1)[0] + f", {c.year - 1}"
     instruments = [
-        _instrument("fx_forward", PositionKind.HELD)
-        for _ in range(c.rng.randint(1, 2))
+        _instrument("fx_forward", PositionKind.HELD) for _ in range(c.rng.randint(1, 2))
     ]
     text = (
         f"{subject} {purchases} foreign currency forward "
@@ -633,8 +624,7 @@ def subsidiary_book_specimen(seed: int, era: Era) -> Specimen:
         "family": "fx_subsidiary_book",
         "mined": "T18",
         "splits": [
-            {"country": country, "notional": notional}
-            for country, notional in splits
+            {"country": country, "notional": notional} for country, notional in splits
         ],
         "tenor_cap_months": cap,
         "valuation_source": "foreign exchange dealers",

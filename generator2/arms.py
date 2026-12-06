@@ -71,7 +71,7 @@ from generator2.cooccurrence import (
     project_actions,
 )
 from generator2.eras import register_version
-from generator2.generate import _Composer, _ERA_YEARS
+from generator2.generate import _ERA_YEARS, _Composer
 from generator2.inventory import load_compositions
 
 _NOISE_DIR = Path(__file__).parent / "data" / "noise"
@@ -175,38 +175,86 @@ _FAMILY_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "financial",
         (
-            "bank", "insurance", "capital", "fund", "payment", "fintech",
-            "financial", "mortgage", "credit card", "brokerage", "asset",
-            "wealth", "equity", "debt", "invest", "reinsurance", "pension",
+            "bank",
+            "insurance",
+            "capital",
+            "fund",
+            "payment",
+            "fintech",
+            "financial",
+            "mortgage",
+            "credit card",
+            "brokerage",
+            "asset",
+            "wealth",
+            "equity",
+            "debt",
+            "invest",
+            "reinsurance",
+            "pension",
         ),
     ),
     (
         "energy_utilities",
         (
-            "energy", "solar", "wind", "utility", "utilities", "cleantech",
-            "generation", "transmission", "renewable",
+            "energy",
+            "solar",
+            "wind",
+            "utility",
+            "utilities",
+            "cleantech",
+            "generation",
+            "transmission",
+            "renewable",
         ),
     ),
     (
         "healthcare",
         (
-            "health", "pharma", "biotech", "medical", "hospital", "nursing",
-            "diagnostic", "therapy", "clinical",
+            "health",
+            "pharma",
+            "biotech",
+            "medical",
+            "hospital",
+            "nursing",
+            "diagnostic",
+            "therapy",
+            "clinical",
         ),
     ),
     (
         "technology",
         (
-            "technology", "software", "semiconductor", "data", "cloud",
-            "cyber", "robotics", "intelligence", "digital", "hardware",
-            "internet", "iot", "quantum", "circuit", "automation",
+            "technology",
+            "software",
+            "semiconductor",
+            "data",
+            "cloud",
+            "cyber",
+            "robotics",
+            "intelligence",
+            "digital",
+            "hardware",
+            "internet",
+            "iot",
+            "quantum",
+            "circuit",
+            "automation",
         ),
     ),
     (
         "consumer",
         (
-            "consumer", "food", "beverage", "fashion", "apparel", "footwear",
-            "luxury", "jewelry", "nutrition", "care",
+            "consumer",
+            "food",
+            "beverage",
+            "fashion",
+            "apparel",
+            "footwear",
+            "luxury",
+            "jewelry",
+            "nutrition",
+            "care",
         ),
     ),
     ("media", ("media", "entertainment", "gaming", "publishing", "sports")),
@@ -227,9 +275,7 @@ def default_exposures(industry: str) -> dict[RiskClass, ExposureState]:
     class: the family's profile classes at their magnitudes,
     every other class none."""
     shape = INDUSTRY_PROFILES[industry_family(industry)]
-    return {
-        cls: ExposureState(shape.get(cls, MagnitudeBand.NONE)) for cls in RiskClass
-    }
+    return {cls: ExposureState(shape.get(cls, MagnitudeBand.NONE)) for cls in RiskClass}
 
 
 def build_persona(
@@ -455,9 +501,7 @@ def load_noise_corpus(kind: str) -> tuple[dict, ...]:
 
 def _noise_specimen(seed: int, era: Era, kind: str, passages: int = 3) -> Specimen:
     records = [
-        record
-        for record in load_noise_corpus(kind)
-        if era.value in record["eras"]
+        record for record in load_noise_corpus(kind) if era.value in record["eras"]
     ]
     rng = random.Random(seed)
     chosen = rng.sample(records, passages)

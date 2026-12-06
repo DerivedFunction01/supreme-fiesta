@@ -71,9 +71,7 @@ def test_asu_records_never_serve_pre_codification_registers():
     for era in (Era.PRE2001, Era.FAS133):
         low, high = _ERA_YEARS[era]
         for year in range(low, high + 1):
-            assert all(
-                entry.form != "asu" for entry in pronouncements_for(era, year)
-            )
+            assert all(entry.form != "asu" for entry in pronouncements_for(era, year))
 
 
 def test_sfas_records_never_serve_the_offsetting_register():
@@ -99,9 +97,7 @@ def test_per_era_generation_proves_its_state(era):
         # Date consistency: issued no later than the fiscal year,
         # and the stance is one the dates permit.
         assert record["issued_year"] <= year
-        entry = next(
-            item for item in load_pronouncements() if item.id == record["id"]
-        )
+        entry = next(item for item in load_pronouncements() if item.id == record["id"])
         assert era in entry.eras
         assert scenario["stance"] in valid_stances(entry, year)
         # The citation and title the state names are in the prose.
@@ -131,17 +127,13 @@ def test_derivative_subject_still_grounds_nothing():
     record = specimen.state.scenario["pronouncement"]
     assert record["derivative_subject"] is True
     assert specimen.state.scenario["grounds_no_class"] is True
-    assert all(
-        not specimen.state.proves_position(cls) for cls in RiskClass
-    )
+    assert all(not specimen.state.proves_position(cls) for cls in RiskClass)
     # FSP FAS 133-1 likewise, under the fas133 register.
     specimen = standards_update_specimen(
         7, Era.FAS133, fiscal_year=2008, pronouncement="fsp133-1"
     )
     assert specimen.state.scenario["pronouncement"]["derivative_subject"]
-    assert all(
-        not specimen.state.proves_position(cls) for cls in RiskClass
-    )
+    assert all(not specimen.state.proves_position(cls) for cls in RiskClass)
 
 
 def test_issued_after_fiscal_year_is_refused():
@@ -254,9 +246,7 @@ def test_each_stance_form_renders():
 def test_pre2001_forms_span_sfas_eitf_sab_and_dig():
     forms = set()
     for year in range(1996, 2001):
-        forms |= {
-            entry.form for entry in pronouncements_for(Era.PRE2001, year)
-        }
+        forms |= {entry.form for entry in pronouncements_for(Era.PRE2001, year)}
     assert {"sfas", "eitf", "sab", "dig"} <= forms
     # And the attested DIG form draws: B36, in a fiscal 2000
     # specimen, stands in an open stance (adoption rides the
@@ -274,19 +264,14 @@ def test_pre2001_forms_span_sfas_eitf_sab_and_dig():
 def test_fas133_forms_span_sfas_fsp_eitf_sab_and_dig():
     forms = set()
     for year in range(2001, 2009):
-        forms |= {
-            entry.form for entry in pronouncements_for(Era.FAS133, year)
-        }
+        forms |= {entry.form for entry in pronouncements_for(Era.FAS133, year)}
     assert {"sfas", "fsp", "eitf", "sab", "dig"} <= forms
 
 
 def test_offsetting_forms_are_asu_and_sab():
     forms = set()
     for year in range(2013, 2025):
-        forms |= {
-            entry.form
-            for entry in pronouncements_for(Era.OFFSETTING_ASU, year)
-        }
+        forms |= {entry.form for entry in pronouncements_for(Era.OFFSETTING_ASU, year)}
     assert forms == {"asu", "sab"}
 
 
@@ -303,9 +288,7 @@ def test_determinism():
         second = standards_update_specimen(42, era)
         assert first.text == second.text
         assert first.state == second.state
-        named = standards_update_specimen(
-            42, era, pronouncement=None, stance=None
-        )
+        named = standards_update_specimen(42, era, pronouncement=None, stance=None)
         assert named.text == first.text
 
 

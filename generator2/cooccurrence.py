@@ -214,8 +214,11 @@ class _Plan:
 
 
 def _instrument(
-    cls: RiskClass, kind: PositionKind, dedesignated: set[RiskClass],
-    entry_year: int | None = None, maturity_year: int | None = None,
+    cls: RiskClass,
+    kind: PositionKind,
+    dedesignated: set[RiskClass],
+    entry_year: int | None = None,
+    maturity_year: int | None = None,
 ) -> InstrumentState:
     return InstrumentState(
         risk_class=cls,

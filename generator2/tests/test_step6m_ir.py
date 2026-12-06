@@ -139,8 +139,7 @@ def test_location_tables_split_by_designation():
         # The split is the instruments' own flags, read back
         # from the placed set the tables were realized over.
         flags = {
-            (inst.risk_class, inst.designated)
-            for inst in specimen.state.instruments
+            (inst.risk_class, inst.designated) for inst in specimen.state.instruments
         }
         assert (RiskClass.IR, True) in flags
         assert (RiskClass.IR, False) in flags
@@ -339,9 +338,7 @@ def test_layered_coverage_steps_step_up():
         assert steps[0]["until_year"] < steps[1]["until_year"]
         assert all(step["blended_rate"] for step in steps)
         assert specimen.state.proves_position(RiskClass.IR)
-        assert all(
-            inst.designated for inst in specimen.state.instruments
-        )
+        assert all(inst.designated for inst in specimen.state.instruments)
 
 
 def test_layered_coverage_era_refusals():

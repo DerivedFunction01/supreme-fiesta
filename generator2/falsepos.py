@@ -70,7 +70,6 @@ import random
 from pathlib import Path
 
 from generator2 import atoms
-from generator2.eras import register_version
 from generator2.contracts import (
     Era,
     PositionKind,
@@ -79,6 +78,7 @@ from generator2.contracts import (
     SpecimenRequest,
     StateRecord,
 )
+from generator2.eras import register_version
 from generator2.generate import generate
 from generator2.inventory import pool_values
 
@@ -220,8 +220,7 @@ def _state(
 def _render(record: dict, data: dict, rng: random.Random) -> str:
     template = rng.choice(record["templates"])
     values = {
-        slot: rng.choice(data["vocab"][key])
-        for slot, key in _VOCAB_ALIASES.items()
+        slot: rng.choice(data["vocab"][key]) for slot, key in _VOCAB_ALIASES.items()
     }
     return template.format(**values)
 
@@ -268,9 +267,7 @@ def render_fp_atomic(
     return atoms.render_skeleton(record.skeleton, resolve, record_values)
 
 
-def fp_specimen(
-    family: str, seed: int, era: Era, *, atomic: bool = False
-) -> Specimen:
+def fp_specimen(family: str, seed: int, era: Era, *, atomic: bool = False) -> Specimen:
     """Generate one false-positive specimen of a named family.
 
     The family's templates and the shared vocabularies are data;
@@ -385,9 +382,7 @@ def creditdq_host_specimen(
         )
     family = "fp_creditdq_trap" if trap else "fp_creditdq_context"
     host = generate(
-        SpecimenRequest(
-            seed=seed, era=era, positions={host_class: PositionKind.HELD}
-        )
+        SpecimenRequest(seed=seed, era=era, positions={host_class: PositionKind.HELD})
     )
     dq = fp_specimen(family, seed, era)
     scenario = {
@@ -432,8 +427,17 @@ def glue_specimen(seed: int, era: Era, gap_words: int) -> Specimen:
     tokens = (
         ["The", "Company", "may"]
         + glue
-        + ["enter", "into", "interest", "rate", "swaps", "in", "the",
-           "ordinary", "course."]
+        + [
+            "enter",
+            "into",
+            "interest",
+            "rate",
+            "swaps",
+            "in",
+            "the",
+            "ordinary",
+            "course.",
+        ]
     )
     text = " ".join(tokens)
     state = _state(

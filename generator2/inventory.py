@@ -189,22 +189,72 @@ class ExposureComposition:
 # widening the renderer's contract.
 STOCK_SLOTS = frozenset(
     {
-        "article", "subject", "possessive", "company_other", "company_other2",
-        "instrument", "instrument_plural", "generic_plural", "exposure",
-        "purpose", "market_variable", "notional", "notional_prior",
-        "percentage", "percentage2", "share_count", "shares_str", "date",
-        "year", "year_prior", "month", "day", "industry", "counterparty",
-        "sec_form", "time_prefix", "time_suffix", "verb", "fl_topic",
-        "fl_word", "litigation_example", "risk_action_verb",
-        "mitigation_verb", "mitigation_verb_ing", "financial_outcome_verb",
-        "debt_type", "ir_term", "rate_term", "risk_term", "state_descriptor",
-        "category_risk_phrase", "currency", "small_int", "commodity",
-        "gain_loss", "amount_prefix", "amount_connector", "issuer",
-        "frequency", "geography", "hedge_designation_clause",
-        "result_clause", "composition_clause", "maturity_clause",
-        "interest_rate_clause", "price_str", "price_str2",
-        "maturity_year", "quarter", "next_year", "large_int",
-        "short_int", "level_num", "unit", "standard", "prev2_year",
+        "article",
+        "subject",
+        "possessive",
+        "company_other",
+        "company_other2",
+        "instrument",
+        "instrument_plural",
+        "generic_plural",
+        "exposure",
+        "purpose",
+        "market_variable",
+        "notional",
+        "notional_prior",
+        "percentage",
+        "percentage2",
+        "share_count",
+        "shares_str",
+        "date",
+        "year",
+        "year_prior",
+        "month",
+        "day",
+        "industry",
+        "counterparty",
+        "sec_form",
+        "time_prefix",
+        "time_suffix",
+        "verb",
+        "fl_topic",
+        "fl_word",
+        "litigation_example",
+        "risk_action_verb",
+        "mitigation_verb",
+        "mitigation_verb_ing",
+        "financial_outcome_verb",
+        "debt_type",
+        "ir_term",
+        "rate_term",
+        "risk_term",
+        "state_descriptor",
+        "category_risk_phrase",
+        "currency",
+        "small_int",
+        "commodity",
+        "gain_loss",
+        "amount_prefix",
+        "amount_connector",
+        "issuer",
+        "frequency",
+        "geography",
+        "hedge_designation_clause",
+        "result_clause",
+        "composition_clause",
+        "maturity_clause",
+        "interest_rate_clause",
+        "price_str",
+        "price_str2",
+        "maturity_year",
+        "quarter",
+        "next_year",
+        "large_int",
+        "short_int",
+        "level_num",
+        "unit",
+        "standard",
+        "prev2_year",
     }
 )
 
@@ -450,9 +500,7 @@ def load_pool_records() -> tuple[PoolRecord, ...]:
                 module=record["module"],
                 name=record["name"],
                 risk_class=(
-                    RiskClass(record["risk_class"])
-                    if record["risk_class"]
-                    else None
+                    RiskClass(record["risk_class"]) if record["risk_class"] else None
                 ),
                 values=tuple(record["values"]),
                 sources=tuple(record["sources"]),
@@ -468,6 +516,8 @@ def pool_values(module: str, name: str) -> tuple[str, ...]:
         if record.module == module and record.name == name:
             return record.values
     raise ValueError(f"no carried pool {module}.{name}")
+
+
 def _load_variant(record: dict) -> StockVariant:
     slots = tuple(record.get("slots", ()))
     unknown = [slot for slot in slots if slot not in STOCK_SLOTS]
@@ -494,9 +544,7 @@ def load_frame_families() -> dict[str, FrameFamily]:
         family = FrameFamily(
             id=record["id"],
             eras=tuple(Era(era) for era in record["eras"]),
-            locations=tuple(
-                StatementLocation(loc) for loc in record["locations"]
-            ),
+            locations=tuple(StatementLocation(loc) for loc in record["locations"]),
             roles=tuple(record["roles"]),
             classes=tuple(RiskClass(cls) for cls in record.get("classes", ())),
             sources=tuple(record.get("sources", ())),

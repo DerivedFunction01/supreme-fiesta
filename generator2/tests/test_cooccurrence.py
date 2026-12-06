@@ -105,9 +105,7 @@ def test_mention_only_class():
     state = specimen.state
     assert not state.proves_position(RiskClass.CP)
     assert state.exposure_map[RiskClass.CP] is False
-    assert all(
-        inst.risk_class is not RiskClass.CP for inst in state.instruments
-    )
+    assert all(inst.risk_class is not RiskClass.CP for inst in state.instruments)
     assert state.scenario["pattern"]["mention_only"] == ["CP"]
     # Construction check: the class is named in the prose.
     assert "commodity price risk" in specimen.text
@@ -163,9 +161,7 @@ def test_near_widths_realized_by_construction(width):
     # The proof is state: the realized pair and its planned gap.
     assert state.realized_near_pairs == (pair,)
     near = state.scenario["pattern"]["near"]
-    assert near == [
-        {"left": "IR", "right": "FX", "width": width, "gap_tokens": width}
-    ]
+    assert near == [{"left": "IR", "right": "FX", "width": width, "gap_tokens": width}]
     assert state.proves_position(RiskClass.IR)
     assert state.proves_position(RiskClass.FX)
     # Construction check: the rendered gap matches the planned gap.

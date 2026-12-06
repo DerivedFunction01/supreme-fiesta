@@ -18,8 +18,8 @@ from generator2.contracts import Era, RiskClass
 from generator2.inventory import (
     compositions_for,
     load_commodity_catalog,
-    load_compound_contexts,
     load_compositions,
+    load_compound_contexts,
     load_generic_compositions,
 )
 
@@ -55,9 +55,7 @@ def test_plain_inventory_additions():
     # Old2's dependent types are dependent: floor and swaption
     # render only with their class anchor, never bare.
     assert compositions["interest_rate_floor"].display == "interest rate floor"
-    assert compositions["interest_rate_swaption"].display == (
-        "interest rate swaption"
-    )
+    assert compositions["interest_rate_swaption"].display == ("interest rate swaption")
 
 
 def test_crypto_compositions_class_cp_with_flag_and_era():
@@ -98,9 +96,7 @@ def test_compound_contexts_are_combination_only():
 def test_compound_context_combines_only_on_matching_head():
     compositions = load_compositions()
     contexts = load_compound_contexts()
-    barrier = next(
-        c for c in contexts.values() if c.modifier == "barrier"
-    )
+    barrier = next(c for c in contexts.values() if c.modifier == "barrier")
     combined = barrier.combine(compositions["fx_option"])
     assert combined == "barrier foreign currency option contract"
     with pytest.raises(ValueError, match="heads on"):

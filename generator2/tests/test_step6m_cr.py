@@ -75,8 +75,9 @@ def test_protection_table_split_and_maximum():
     s = credit.protection_table_specimen(8, Era.FAS161)
     table = s.state.scenario["protection_table"]
     rows = {r["label"]: r for r in table["rows"]}
-    assert table["maximum_potential_payments_millions"] == (
-        rows["sold protection"]["notional_millions"]
+    assert (
+        table["maximum_potential_payments_millions"]
+        == (rows["sold protection"]["notional_millions"])
     )
     assert len(s.state.instruments) == 2
     assert {d["direction"] for d in s.state.scenario["directions"]} == {

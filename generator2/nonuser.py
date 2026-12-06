@@ -109,8 +109,7 @@ def family_record(family: str) -> dict:
         if record["family"] == family:
             return record
     raise ValueError(
-        f"unknown non-user family {family!r}; the inventory is "
-        f"{NONUSER_FAMILIES}"
+        f"unknown non-user family {family!r}; the inventory is {NONUSER_FAMILIES}"
     )
 
 
@@ -128,8 +127,7 @@ def _state(seed: int, era: Era, record: dict) -> StateRecord:
             "arm": "false_positive",
             "fp_family": record["family"],
             "cleaner_target": (
-                "loose EFTS phrase query (no cleaner); mined "
-                "non-user form, step 6j"
+                "loose EFTS phrase query (no cleaner); mined non-user form, step 6j"
             ),
             "detector": "naive_phrase_query",
             "truth": "no_position",
@@ -165,8 +163,6 @@ def nonuser_specimen(family: str, seed: int, era: Era) -> Specimen:
     vocab = _vocab()
     rng = random.Random(seed)
     template = rng.choice(record["templates"])
-    values = {
-        slot: rng.choice(vocab[key]) for slot, key in _VOCAB_ALIASES.items()
-    }
+    values = {slot: rng.choice(vocab[key]) for slot, key in _VOCAB_ALIASES.items()}
     text = template.format(**values)
     return Specimen(text=text, state=_state(seed, era, record))

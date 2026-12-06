@@ -222,7 +222,7 @@ class _Resolver:
 
     def draw_source(self, source, group_id: str, depth: int) -> str | None:
         if isinstance(source, str) and source.startswith("inline:"):
-            fn, _, list_name = source[len("inline:"):].rpartition(".")
+            fn, _, list_name = source[len("inline:") :].rpartition(".")
             lists = self.data["inline_phrases"].get(fn, {})
             if list_name in lists:
                 return self.draw_value(
@@ -270,7 +270,9 @@ def render(
     data = _load()
     groups = {g["id"]: g for g in data["groups"]}
     if group_id not in groups:
-        raise ValueError(f"unknown alt group {group_id!r}; the inventory is {sorted(groups)}")
+        raise ValueError(
+            f"unknown alt group {group_id!r}; the inventory is {sorted(groups)}"
+        )
     group = groups[group_id]
     if entry not in group["entries"]:
         raise ValueError(f"alt group {group_id!r} carries no entry {entry!r}")
