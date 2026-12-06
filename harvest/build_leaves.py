@@ -22,6 +22,12 @@ over the priced pass reports and the battery:
 
 Run on the venue as the harvest job's first step; emits leaves.json
 beside the harvester. Also runnable anywhere — it is pure data.
+
+ONE SOURCE OF TRUTH: this file. leaves.json is a generated artifact —
+regenerate it by running this file (python3 build_leaves.py); never
+hand-edit or append to leaves.json. The __main__ write stands at the
+end of this file, after every append block, so the script path and
+the import path emit the same LEAVES.
 """
 import json
 from pathlib import Path
@@ -265,11 +271,6 @@ LEAVES = [
     {"id": i, "class": c, "kind": k, "query": q, "source": s, "role": r}
     for (i, c, k, q, s, r) in L
 ]
-
-if __name__ == "__main__":
-    out = Path(__file__).resolve().parent / "leaves.json"
-    out.write_text(json.dumps(LEAVES, indent=1))
-    print(f"{len(LEAVES)} leaves -> {out}")
 
 # SPEC S7 specific families (owner direction 2026-11-29): currency-specific
 # and commodity-specific term lists - row sources in their own right for the
@@ -704,3 +705,8 @@ UNANCHORED_COMPOSITION = {
     "gen.oci", "gen.outstanding",
     "crypto.blockchain", "crypto.distributed_ledger", "crypto.digital_tokens",
 }
+
+if __name__ == "__main__":
+    out = Path(__file__).resolve().parent / "leaves.json"
+    out.write_text(json.dumps(LEAVES, indent=1))
+    print(f"{len(LEAVES)} leaves -> {out}")
