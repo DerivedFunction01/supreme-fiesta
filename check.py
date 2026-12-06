@@ -1,12 +1,8 @@
 """Root validation gate: format, lint, policy scanners, tests.
 
-Modes:
-  python check.py          # format check, lint, scanners, targeted pytest
-  python check.py --all    # full pytest suite (explicit instruction only)
-  python check.py --fast   # format, lint, scanners; skips tests
-  python check.py --scan   # policy scanners only
-  python check.py --test   # pytest only (full suite with --all)
-  python check.py <path>   # explicit test path(s) passed to pytest
+Modes: plain runs targeted pytest; --all the full suite; --fast
+skips tests; --scan scanners only; --test pytest only; a path
+argument passes explicit test paths to pytest.
 """
 
 from __future__ import annotations
