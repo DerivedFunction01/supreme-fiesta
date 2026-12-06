@@ -509,9 +509,7 @@ def atomize_text(
                     f"slot {{{name}}} has no injection source in "
                     "the current value machinery",
                 )
-    skeleton = _FIELD_RE.sub(
-        lambda m: f"{{{m.group(1)}:{slots[m.group(1)]}}}", text
-    )
+    skeleton = _FIELD_RE.sub(lambda m: f"{{{m.group(1)}:{slots[m.group(1)]}}}", text)
     return DECOMPOSED, skeleton, slots, ""
 
 
