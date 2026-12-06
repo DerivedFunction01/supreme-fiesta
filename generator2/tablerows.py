@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import random
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 
 from generator2.contracts import (
@@ -38,7 +38,7 @@ _SLOTS = json.loads(
 _COMPOSITIONS = load_compositions()
 
 
-class TableKind(str, Enum):
+class TableKind(StrEnum):
     """The table kinds the engine realizes — the inherited
     builders' structures, as parameter values."""
 
@@ -347,7 +347,7 @@ def _production_rows(
         )
     collar = collars[0]
     rows: list[TableRow] = []
-    for index, quarter in enumerate(
+    for _index, quarter in enumerate(
         ("First quarter", "Second quarter", "Third quarter", "Fourth quarter")
     ):
         floor = rng.randint(2, 6)
