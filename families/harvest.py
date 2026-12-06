@@ -10,11 +10,11 @@ result set.
 
 from __future__ import annotations
 
+import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Callable, Iterable, Mapping
 from datetime import datetime
 from pathlib import Path
-import re
 from typing import Any
 
 import pyarrow as pa
