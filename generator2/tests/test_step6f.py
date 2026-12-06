@@ -55,8 +55,21 @@ def test_compose_state_counts_unchanged_by_integration():
     assert specimen.state.exposure_counts[RiskClass.IR] == 1
     assert specimen.state.exposure_counts[RiskClass.FX] == 0
     # The rendered prose is the sentence home's non-use family
-    # (construction check on the family's express forms).
-    assert "does not use" in specimen.text or "held no" in specimen.text
+    # (construction check on the family's express forms). The
+    # marker set spans every variant `nonuse_sentence` can draw,
+    # so the check does not depend on which variant the seeded
+    # stream selects.
+    assert any(
+        marker in specimen.text
+        for marker in (
+            "does not use",
+            "held no",
+            "no positions were open at",
+            "held any positions in",
+            "nor any derivative instrument for speculative",
+            "No derivative instruments were",
+        )
+    )
 
 
 def test_compose_dedesignate_leg_state_and_family():

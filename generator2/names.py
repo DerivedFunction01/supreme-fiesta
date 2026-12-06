@@ -7,17 +7,18 @@ resolves in the package's own priority order — first the bundled
 `company_tickers.parquet` inside the installed package (instant,
 offline), then the package's local downloaded data, then the live
 SEC API. The generator's draw rides the first form: the population
-is loaded once from the package's locally cached data and the
-selection over it is the caller's seeded RNG, so a gate run is
-deterministic and network-free as long as the package's bundled
-data stands — which is the package's own offline guarantee.
+is loaded once from the package's bundled data and the selection
+over it is the caller's seeded RNG, so a gate run is
+deterministic and network-free — the landed gate form, proved
+offline in the step-8 landing gate's dead-proxy leg.
 
-The edgar package is a landing dependency (step 8): where it is
-not installed, the draw falls back to the synthetic name-parts
-composition in `data/slots.json`, and this module's population
-functions raise. The fallback is an interim named here and in
-`data/README.md`, not a silent substitution: the landed form
-draws from the universe.
+The edgar package is a declared dependency of this tree
+(`edgartools>=6.5.0` in pyproject). Where it is not installed,
+the draw falls back to the synthetic name-parts composition in
+`data/slots.json`, and this module's population functions raise.
+The fallback is a named degradation, not a silent substitution:
+its determinism is pinned in `tests/test_step8_landing.py`, and
+`data/README.md` names it beside the population form.
 """
 
 from __future__ import annotations

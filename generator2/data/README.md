@@ -64,10 +64,11 @@ package serves first from its bundled `company_tickers.parquet`
 under the caller's seed and makes no network request. Proved
 against edgartools 6.5.0: population 10,443 companies (cik,
 ticker, exchange, company), identical seeded draws with the
-network unusable. The edgar package is a step-8 landing
-dependency; until it is declared, `names.draw_company_name`
+network unusable. The edgar package is a declared dependency
+of this tree (`edgartools>=6.5.0` in pyproject, landed at
+step 8); where it is not installed, `names.draw_company_name`
 falls back to the synthetic name-parts composition in
-`slots.json` (`company_names`), the interim named in
+`slots.json` (`company_names`), the named degradation in
 `generator2/names.py`. No names.xlsx or LFS content is a
 dependency of any form.
 
@@ -255,9 +256,10 @@ product line).
 
 ## Gate note
 
-`generator2/` joins the finalized gate's lint/format path list at
-the landing step; until then the package's tests run by explicit
-path through `check.py`.
+`generator2/` is in the finalized gate's lint/format path list
+(`check.py`'s PY_PATHS tuple names it explicitly, landed at
+step 8); the package's tests run inside the finalized gate by
+explicit path alongside the root suite.
 
 ## Credit constructions (step 6m-CR)
 
