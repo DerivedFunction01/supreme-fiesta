@@ -423,7 +423,9 @@ def _divergence_draws():
             values = stock._Values(composer, cls, PositionKind.HELD, variant)
             vals = []
             try:
-                atoms.render_skeleton(record.skeleton, lambda n, _k: values[n], vals)
+                atoms.render_skeleton(
+                    record.skeleton, lambda n, _k, _v=values: _v[n], vals
+                )
             except Exception:
                 ok = False
                 break

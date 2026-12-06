@@ -27,10 +27,10 @@ in mechanical form:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 
 
-class RiskClass(str, Enum):
+class RiskClass(StrEnum):
     IR = "IR"
     FX = "FX"
     CP = "CP"
@@ -38,7 +38,7 @@ class RiskClass(str, Enum):
     EQ = "EQ"
 
 
-class Era(str, Enum):
+class Era(StrEnum):
     """Era registers, carried as data by the era step.
 
     Four registers, no fifth (step 6a ruling, port map §5): each
@@ -57,7 +57,7 @@ class Era(str, Enum):
     OFFSETTING_ASU = "offsetting_asu"
 
 
-class PositionKind(str, Enum):
+class PositionKind(StrEnum):
     """Position semantics for one risk class in one specimen."""
 
     HELD = "held"  # position carried at the statement date
@@ -68,7 +68,7 @@ class PositionKind(str, Enum):
     ABSENT = "absent"  # class does not appear in the specimen
 
 
-class MagnitudeBand(str, Enum):
+class MagnitudeBand(StrEnum):
     """Exposure magnitude, as a persona states it."""
 
     NONE = "none"
@@ -125,7 +125,7 @@ class Persona:
             )
 
 
-class ActionKind(str, Enum):
+class ActionKind(StrEnum):
     """What a firm DOES with an exposure, across its scenarios."""
 
     INITIATE = "initiate"  # enter a position in the period
@@ -145,7 +145,7 @@ class PlannedAction:
     kind: ActionKind
 
 
-class CcirsForm(str, Enum):
+class CcirsForm(StrEnum):
     """The priced cross-currency swap configurations (R-B1 v1–v3)."""
 
     FLOATING_LEG = "floating_leg"  # (a) floating-leg CCIRS
@@ -234,14 +234,14 @@ class CrossCurrencySwap:
         return None
 
 
-class StatementLocation(str, Enum):
+class StatementLocation(StrEnum):
     MDNA = "mdna"
     NOTES = "notes"
     RISK_FACTORS = "risk_factors"
     FINANCIAL_STATEMENTS = "financial_statements"
 
 
-class LengthBand(str, Enum):
+class LengthBand(StrEnum):
     SHORT = "short"  # a single disclosure passage
     MEDIUM = "medium"  # a full derivative note
     LONG = "long"  # note plus MD&A and risk-factor material
@@ -370,14 +370,14 @@ class SpecimenRequest:
         self.cooccurrence.validate_against(self.positions)
 
 
-class InstrumentSide(str, Enum):
+class InstrumentSide(StrEnum):
     """The side of an instrument the firm stands on (Intent 20)."""
 
     ENTERED = "entered"  # a contract the firm entered into
     ISSUED = "issued"  # an instrument the firm issued
 
 
-class InstrumentClassification(str, Enum):
+class InstrumentClassification(StrEnum):
     """Accounting classification of an instrument (Intent 20)."""
 
     DERIVATIVE = "derivative"  # liability-classified as a derivative
@@ -385,7 +385,7 @@ class InstrumentClassification(str, Enum):
     EQUITY = "equity"  # equity-classified
 
 
-class FuturesStance(str, Enum):
+class FuturesStance(StrEnum):
     """The filer's side as a party to a futures contract (R-B11)."""
 
     LONG = "long"  # bought, held long
