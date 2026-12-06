@@ -12,6 +12,8 @@ completions (Intents 1/2/3/4, M8, M13, F20, F26, noise taxonomy).
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from derivative_user.apps.generator2 import formats, validators
@@ -27,6 +29,9 @@ from derivative_user.apps.generator2.tables import _money, row_locations
 # ------------------------------------------------------------------
 # Priority 1 — the banned-form cure and the rev2 validators
 # (Intents 7, 14, 22)
+
+
+_ATOM_ERROR = re.compile(r"atom \{([a-z0-9_]+):")
 
 
 def _panel_requests() -> list[SpecimenRequest]:
@@ -306,9 +311,7 @@ def test_altstock_renderability_census():
             atoms.render_alt_record(record, 42, context)
             rendered += 1
         except ValueError as error:
-            import re
-
-            hit = re.search(r"atom \{([a-z0-9_]+):", str(error))
+            hit = _ATOM_ERROR.search(str(error))
             dead_atoms.add(hit.group(1) if hit else "standing")
     assert rendered >= 5770
     assert dead_atoms <= residual_atoms
@@ -334,9 +337,9 @@ def test_industry_profile_factory():
     assert energy[RiskClass.CP].magnitude is MagnitudeBand.DOMINANT
     assert energy[RiskClass.CR].magnitude is MagnitudeBand.NONE
 
-    legacy = build_persona("P", Era.FAS161)
-    assert legacy.industry == "manufacturing"
-    assert legacy.fiscal_year == 2024
+    persona = build_persona("P", Era.FAS161)
+    assert persona.industry == "manufacturing"
+    assert persona.fiscal_year == 2024
 
     industries = set()
     for seed in range(40):
@@ -441,7 +444,7 @@ def test_alias_binding_and_no_alias_forms():
             assert scenario["alias"] is None
             assert free.text.count(scenario["introduction"]) >= 2
             alias = bound.state.scenario["alias"]
-            assert not re.search(re.escape(alias), free.text, re.IGNORECASE)
+            assert not re.compile(re.escape(alias), re.IGNORECASE).search(free.text)
             assert free.state.proves_position(cls)
 
 

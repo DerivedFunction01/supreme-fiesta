@@ -56,7 +56,6 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import (
     Era,
@@ -68,8 +67,9 @@ from derivative_user.apps.generator2.contracts import (
 )
 from derivative_user.apps.generator2.eras import load_register, register_version
 from derivative_user.apps.generator2.generate import _Composer
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_DATA = Path(__file__).parent / "data" / "standards_updates.json"
+_DATA = DATA_DIR / "standards_updates.json"
 
 _MONTHS = (
     "January",

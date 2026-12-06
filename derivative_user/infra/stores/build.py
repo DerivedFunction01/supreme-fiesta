@@ -9,7 +9,6 @@ finished descriptors — a node's identity is its verified content.
 
 from __future__ import annotations
 
-import hashlib
 import shutil
 import uuid
 from collections.abc import Iterable, Mapping
@@ -19,6 +18,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from derivative_user.foundation.hashing import file_sha256
 from derivative_user.infra.stores.manifest import (
     NodeManifest,
     ParentRef,
@@ -32,16 +32,6 @@ from derivative_user.infra.stores.relations import (
     PROVENANCE_SCHEMA,
     RelationSpec,
 )
-
-IO_CHUNK = 1 << 20
-
-
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        while chunk := handle.read(IO_CHUNK):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _write_parts(

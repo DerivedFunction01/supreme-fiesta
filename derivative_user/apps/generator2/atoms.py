@@ -41,14 +41,13 @@ import re
 from dataclasses import dataclass
 from dataclasses import field as dc_field
 from functools import lru_cache
-from pathlib import Path
 
 from derivative_user.apps.generator2 import altstock
 from derivative_user.apps.generator2.contracts import Era
 from derivative_user.apps.generator2.inventory import STOCK_SLOTS, load_frame_families
 from derivative_user.apps.generator2.names import draw_company_name
-
-DATA_DIR = Path(__file__).parent / "data"
+from derivative_user.apps.generator2.paths import DATA_DIR
+from derivative_user.foundation.atomic import write_text_atomic
 
 # ------------------------------------------------------------------
 # The atom vocabulary
@@ -917,7 +916,8 @@ def main() -> None:
         ),
         "records": [_record_payload(record) for record in records],
     }
-    (DATA_DIR / "atoms.json").write_text(
+    write_text_atomic(
+        DATA_DIR / "atoms.json",
         json.dumps(payload, indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )

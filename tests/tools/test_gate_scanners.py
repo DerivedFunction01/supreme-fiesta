@@ -14,7 +14,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.scanners import csv_loader, in_place_binary, one_home, whole_store_read
+from tools.scanners.mechanics import csv_loader, whole_store_read
+from tools.scanners.structure import in_place_binary, one_home
 
 
 def _tree(root: Path, files: dict[str, str]) -> Path:

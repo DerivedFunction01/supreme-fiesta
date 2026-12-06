@@ -1,7 +1,7 @@
 """The gen specimen family (step 6e, item E9; matrix M6).
 
 Gen is the register's sixth class (register GENERIC-CLASS.md,
-owner correction 2026-12-01): derivative use attested in
+owner correction): derivative use attested in
 present-use form but stated only generically — derivative
 instruments named, no class language. Step 6a carried the truth
 into the contracts as the `GenUse` state dimension; this module
@@ -34,7 +34,6 @@ from __future__ import annotations
 
 import json
 import random
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import (
     Era,
@@ -44,8 +43,9 @@ from derivative_user.apps.generator2.contracts import (
     StateRecord,
 )
 from derivative_user.apps.generator2.eras import register_version
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_DATA = Path(__file__).parent / "data" / "genuse.json"
+_DATA = DATA_DIR / "genuse.json"
 
 GEN_FORMS = ("gen_held", "gen_exited", "gen_inactive", "gen_dedesignated")
 

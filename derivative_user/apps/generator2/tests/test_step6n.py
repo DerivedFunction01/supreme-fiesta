@@ -66,6 +66,9 @@ _COVERAGE = {
 # Coverage and vocabulary
 
 
+_YEAR_RE = re.compile(r"\b(?:19|20)\d\d\b")
+
+
 def test_every_carried_template_has_exactly_one_record():
     counts = Counter()
     decomposed = Counter()
@@ -254,7 +257,7 @@ def test_fp_atomic_time_atoms_are_era_pinned():
             continue
         for seed in (3, 17, 42):
             text = falsepos.render_fp_atomic(record, seed, Era.PRE2001)
-            years = [int(m) for m in re.findall(r"\b(?:19|20)\d\d\b", text)]
+            years = [int(m) for m in _YEAR_RE.findall(text)]
             assert all(y <= 2000 for y in years), (record.id, text)
 
 

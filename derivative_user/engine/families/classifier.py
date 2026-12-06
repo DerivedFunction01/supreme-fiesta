@@ -23,7 +23,6 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 import pickle
 from collections.abc import Iterable, Mapping
@@ -33,6 +32,8 @@ from typing import Any
 
 import numpy as np
 from scipy import sparse
+
+from derivative_user.foundation.hashing import file_sha256
 
 CLASSES = ("ir", "fx", "cp", "cr", "eq")
 ERAS = ("pre2001", "fas133", "fas161", "offsetting", "asu")
@@ -74,7 +75,7 @@ def load_bundle(bundle_dir: str | Path) -> Bundle:
     leaves = json.loads((mdir / "leaves.json").read_text(encoding="utf-8"))
     spec = json.loads((mdir / "spec.json").read_text(encoding="utf-8"))
     artifact = mdir / manifest["artifact"]
-    digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
+    digest = file_sha256(artifact)
     if digest != manifest["artifact_sha256"]:
         raise ValueError(
             f"bundle artifact {artifact.name} sha256 {digest} "

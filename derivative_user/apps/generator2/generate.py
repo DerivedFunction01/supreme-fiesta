@@ -36,7 +36,6 @@ from __future__ import annotations
 import json
 import random
 from collections.abc import Iterable
-from pathlib import Path
 
 from derivative_user.apps.generator2 import names, sentences, stock, tables
 from derivative_user.apps.generator2.contracts import (
@@ -71,11 +70,10 @@ from derivative_user.apps.generator2.paradigms import (
     load_paradigms,
     load_roles,
 )
+from derivative_user.apps.generator2.paths import DATA_DIR
 from derivative_user.apps.generator2.tables import TableKind
 
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 _PARADIGMS = load_paradigms()
 _COMPOSITIONS = load_compositions()
 _EXPOSURES = load_exposure_compositions()

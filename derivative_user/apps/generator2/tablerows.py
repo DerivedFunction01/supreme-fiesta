@@ -14,26 +14,22 @@ import json
 import random
 from dataclasses import dataclass
 from enum import StrEnum
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import (
     InstrumentState,
     RiskClass,
 )
 from derivative_user.apps.generator2.inventory import load_compositions
+from derivative_user.apps.generator2.paths import DATA_DIR
 
 
 def _load(name: str) -> dict:
-    return json.loads((Path(__file__).parent / "data" / name).read_text())
+    return json.loads((DATA_DIR / name).read_text())
 
 
-_DATA = json.loads(
-    (Path(__file__).parent / "data" / "tables.json").read_text(encoding="utf-8")
-)
+_DATA = json.loads((DATA_DIR / "tables.json").read_text(encoding="utf-8"))
 
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 
 _COMPOSITIONS = load_compositions()
 

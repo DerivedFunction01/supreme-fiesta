@@ -67,7 +67,6 @@ from __future__ import annotations
 
 import json
 import random
-from pathlib import Path
 
 from derivative_user.apps.generator2 import atoms
 from derivative_user.apps.generator2.contracts import (
@@ -81,8 +80,9 @@ from derivative_user.apps.generator2.contracts import (
 from derivative_user.apps.generator2.eras import register_version
 from derivative_user.apps.generator2.generate import generate
 from derivative_user.apps.generator2.inventory import pool_values
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_DATA = Path(__file__).parent / "data" / "falsepos.json"
+_DATA = DATA_DIR / "falsepos.json"
 _ATOMS = atoms.load_atoms()
 
 # SEAM (step 5): era registers own the register version string.

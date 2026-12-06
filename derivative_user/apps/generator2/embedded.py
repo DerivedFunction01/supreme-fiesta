@@ -33,7 +33,6 @@ state record's composition string carries the key homed here.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import (
     Era,
@@ -47,10 +46,9 @@ from derivative_user.apps.generator2.contracts import (
 )
 from derivative_user.apps.generator2.eras import register_version
 from derivative_user.apps.generator2.generate import _Composer
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 
 EMBEDDED_KEYS = {cls: f"{cls.value.lower()}_embedded_feature" for cls in RiskClass}
 

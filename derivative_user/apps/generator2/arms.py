@@ -46,7 +46,6 @@ from __future__ import annotations
 
 import json
 import random
-from pathlib import Path
 
 from derivative_user.apps.generator2 import sentences
 from derivative_user.apps.generator2.contracts import (
@@ -73,11 +72,10 @@ from derivative_user.apps.generator2.cooccurrence import (
 from derivative_user.apps.generator2.eras import register_version
 from derivative_user.apps.generator2.generate import _ERA_YEARS, _Composer
 from derivative_user.apps.generator2.inventory import load_compositions
+from derivative_user.apps.generator2.paths import DATA_DIR, NOISE_DIR
 
-_NOISE_DIR = Path(__file__).parent / "data" / "noise"
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+_NOISE_DIR = NOISE_DIR
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 
 _POLICY_PROSE = (
     "The Company maintains a risk management policy under which "

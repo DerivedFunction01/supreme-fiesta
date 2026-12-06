@@ -26,11 +26,10 @@ from __future__ import annotations
 import json
 import random
 from functools import lru_cache
-from pathlib import Path
 
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+from derivative_user.apps.generator2.paths import DATA_DIR
+
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)

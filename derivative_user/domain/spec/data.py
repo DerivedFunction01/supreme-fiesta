@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-_PKG = Path(__file__).resolve().parent
+DATA_DIR = Path(__file__).resolve().parent
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,7 +34,7 @@ class Era:
 
 
 def _load(name: str) -> dict:
-    data = yaml.safe_load((_PKG / name).read_text(encoding="utf-8"))
+    data = yaml.safe_load((DATA_DIR / name).read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError(f"spec data file is not a mapping: {name}")
     return data
@@ -73,7 +73,7 @@ def load_eras() -> list[Era]:
 
 def load_rules() -> str:
     """The rules register text, the llm prompt assembly's source."""
-    return (_PKG / "rules" / "RULES.md").read_text(encoding="utf-8")
+    return (DATA_DIR / "rules" / "RULES.md").read_text(encoding="utf-8")
 
 
 def era_for_year(year: int, parameters: dict[str, int]) -> Era:

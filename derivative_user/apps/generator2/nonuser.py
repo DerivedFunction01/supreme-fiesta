@@ -57,7 +57,6 @@ from __future__ import annotations
 
 import json
 import random
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import (
     Era,
@@ -66,9 +65,10 @@ from derivative_user.apps.generator2.contracts import (
     StateRecord,
 )
 from derivative_user.apps.generator2.eras import register_version
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_DATA = Path(__file__).parent / "data" / "nonuser.json"
-_FP_DATA = Path(__file__).parent / "data" / "falsepos.json"
+_DATA = DATA_DIR / "nonuser.json"
+_FP_DATA = DATA_DIR / "falsepos.json"
 
 # Template slots draw from the vocabularies under these aliases:
 # the false-positive file's aliases, extended with this module's.

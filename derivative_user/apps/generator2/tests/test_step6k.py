@@ -137,13 +137,13 @@ def test_derivative_subject_still_grounds_nothing():
 
 
 def test_issued_after_fiscal_year_is_refused():
-    # SFAS 138 was issued in June 2000; a fiscal 1999 specimen
+    # SFAS 138 was issued in mid-2000; a fiscal 1999 specimen
     # cannot cite it.
     with pytest.raises(ValueError, match="cannot serve a fiscal 1999"):
         standards_update_specimen(
             3, Era.PRE2001, fiscal_year=1999, pronouncement="sfas138"
         )
-    # ASU 2023-09 was issued in December 2023; fiscal 2020 refuses.
+    # ASU 2023-09 was issued in late 2023; fiscal 2020 refuses.
     with pytest.raises(ValueError, match="cannot serve a fiscal 2020"):
         standards_update_specimen(
             3,
