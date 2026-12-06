@@ -1,0 +1,454 @@
+{
+ "exposures": [
+  {
+   "form": "balance",
+   "key": "ir_variable_rate_debt",
+   "phrase": "its variable-rate long-term debt obligations",
+   "risk_class": "IR",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/ir_data.py (DebtHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "ir_forecasted_issuance",
+   "phrase": "the forecasted issuance of fixed-rate debt",
+   "risk_class": "IR",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/ir_data.py (DebtHedgedItem)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "ir_floating_rate_loan",
+   "phrase": "interest payments on its floating-rate term loan",
+   "risk_class": "IR",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/ir_data.py (DebtHedgedItem)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "ir_fixed_rate_notes",
+   "phrase": "its portfolio of fixed-rate notes payable",
+   "risk_class": "IR",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "old2 defs/ir_data.py (DebtHedgedItem)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "ir_revolver_benchmark",
+   "phrase": "the benchmark interest rate component of its revolving credit borrowings",
+   "risk_class": "IR",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/ir_data.py (DebtHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "ir_forecasted_refinancing",
+   "phrase": "forecasted refinancing of its maturing senior notes",
+   "risk_class": "IR",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/ir_data.py (DebtHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "fx_forecasted_sales",
+   "phrase": "forecasted sales denominated in foreign currencies",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/fx_data.py (ForeignCurrencyHedgedItem)"
+   ]
+  },
+  {
+   "form": "net_investment",
+   "key": "fx_net_investment",
+   "phrase": "its net investment in foreign subsidiaries",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "old2 defs/fx_data.py (ForeignCurrencyHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "fx_forecasted_purchases",
+   "phrase": "forecasted purchases of inventory from foreign suppliers",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/fx_data.py (ForeignCurrencyHedgedItem)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "fx_intercompany_loans",
+   "phrase": "intercompany loans denominated in foreign currencies",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/fx_data.py (ForeignCurrencyHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "fx_royalty_receipts",
+   "phrase": "royalty receipts denominated in euros and pounds sterling",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/fx_data.py (ForeignCurrencyHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "fx_forecasted_capex",
+   "phrase": "forecasted capital expenditures denominated in foreign currencies",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/fx_data.py (ForeignCurrencyHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "cp_forecasted_gas_purchases",
+   "phrase": "forecasted purchases of natural gas for its processing operations",
+   "risk_class": "CP",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/cp_data.py (CommodityHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "cp_forecasted_crude_purchases",
+   "phrase": "forecasted purchases of crude oil feedstock",
+   "risk_class": "CP",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/cp_data.py (CommodityHedgedItem)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "cp_refined_inventories",
+   "phrase": "its inventories of refined petroleum products",
+   "risk_class": "CP",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "old2 defs/cp_data.py (CommodityHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "cp_forecasted_agri_sales",
+   "phrase": "forecasted sales of agricultural commodities under fixed-price contracts",
+   "risk_class": "CP",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/cp_data.py (CommodityHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "cp_forecasted_electricity",
+   "phrase": "the forecasted purchase of electricity for its distribution network",
+   "risk_class": "CP",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/cp_data.py (CommodityHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "cp_forecasted_aluminum",
+   "phrase": "forecasted purchases of aluminum for its manufacturing operations",
+   "risk_class": "CP",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/cp_data.py (CommodityHedgedItem)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "cr_loan_portfolio",
+   "phrase": "the credit exposure arising from its portfolio of commercial loans",
+   "risk_class": "CR",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "tagger defs/cr_regex.py (only CR carrier)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "cr_sector_receivables",
+   "phrase": "receivables concentrated in a single industry sector",
+   "risk_class": "CR",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "tagger defs/cr_regex.py (only CR carrier)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "cr_bond_holdings",
+   "phrase": "its exposure to a portfolio of corporate bond holdings",
+   "risk_class": "CR",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "tagger defs/cr_regex.py (only CR carrier)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "cr_loan_commitments",
+   "phrase": "the credit risk of its funded loan commitments",
+   "risk_class": "CR",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "tagger defs/cr_regex.py (only CR carrier)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "cr_abs_exposure",
+   "phrase": "its exposure under a portfolio of asset-backed securities",
+   "risk_class": "CR",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "tagger defs/cr_regex.py (only CR carrier)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "eq_compensation_plans",
+   "phrase": "its obligations under equity-based compensation plans",
+   "risk_class": "EQ",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/eq_data.py (EquityHedgedItem)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "eq_forecasted_issuance",
+   "phrase": "the forecasted issuance of shares under its employee stock purchase plan",
+   "risk_class": "EQ",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/eq_data.py (EquityHedgedItem)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "eq_marketable_securities",
+   "phrase": "its holdings of marketable equity securities",
+   "risk_class": "EQ",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "old2 defs/eq_data.py (EquityHedgedItem)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "eq_rabbi_trust_shares",
+   "phrase": "the value of shares held in a rabbi trust for deferred compensation",
+   "risk_class": "EQ",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "old2 defs/eq_data.py (EquityHedgedItem)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "eq_warrant_shares",
+   "phrase": "its exposure to the price of shares subject to outstanding warrants",
+   "risk_class": "EQ",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "old2 defs/eq_data.py (EquityHedgedItem)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "fx_receivables_balance",
+   "phrase": "accounts receivable denominated in foreign currencies",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "census/mined-templates-fx.md T10 (forwards against receivables)"
+   ]
+  },
+  {
+   "form": "forecasted_transaction",
+   "key": "fx_business_combination",
+   "phrase": "the purchase price of an acquired business denominated in a foreign currency",
+   "risk_class": "FX",
+   "roles": [
+    "held",
+    "designated",
+    "exited"
+   ],
+   "sources": [
+    "census/mined-templates-fx.md T15 (acquisition-related forward)"
+   ]
+  },
+  {
+   "form": "held_item",
+   "key": "eq_investee_shares",
+   "phrase": "its holdings of common stock of an investee",
+   "risk_class": "EQ",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "census/mined-templates-eq.md T3/T11 (fixture-mined hedged item; no old2 carrier)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "eq_annuity_guarantees",
+   "phrase": "the equity risk associated with its variable annuity guarantee obligations",
+   "risk_class": "EQ",
+   "roles": [
+    "held",
+    "designated"
+   ],
+   "sources": [
+    "census/mined-templates-eq.md T17 (fixture-mined hedged item; no old2 carrier)"
+   ]
+  },
+  {
+   "form": "balance",
+   "key": "eq_variable_contract_liabilities",
+   "phrase": "its liabilities to customers under variable insurance contracts",
+   "risk_class": "EQ",
+   "roles": [
+    "held"
+   ],
+   "sources": [
+    "census/mined-templates-eq.md T9 (fixture-mined offsetting item; no old2 carrier)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,635 @@
+{
+ "vocab": {
+  "years": [
+   2019,
+   2021,
+   2023,
+   2024,
+   2025,
+   2026,
+   2028,
+   2029,
+   2030,
+   2031
+  ],
+  "quants": [
+   "$5.2 million",
+   "$42 million",
+   "$120 million",
+   "$500 million",
+   "$3.1 million",
+   "$15.5 million",
+   "$80 million",
+   "$2.4 million"
+  ],
+  "pnl_terms": [
+   "interest expense",
+   "earnings",
+   "revenues",
+   "income",
+   "costs",
+   "sales",
+   "payments",
+   "the price of fuel"
+  ],
+  "title_adjectives": [
+   "Senior",
+   "Convertible",
+   "Secured",
+   "Unsecured",
+   "Guaranteed",
+   "Stock",
+   "Incentive",
+   "Performance Share"
+  ],
+  "title_nouns": [
+   "Notes",
+   "Debentures",
+   "Bonds",
+   "Facility",
+   "Plan",
+   "Program"
+  ],
+  "entities": [
+   "Meridian Logistics Inc.",
+   "Forward Air Services LLC",
+   "Hartwell Capital Partners",
+   "Northgate Distribution Corp."
+  ],
+  "months": [
+   "January",
+   "March",
+   "June",
+   "September",
+   "November"
+  ],
+  "asu_numbers": [
+   "2011-11",
+   "2013-01",
+   "2016-05",
+   "2017-12"
+  ],
+  "crypto_assets": [
+   "bitcoin",
+   "ethereum",
+   "USD Coin"
+  ],
+  "gen_hedge_terms": [
+   "net investment hedge",
+   "net investment hedges",
+   "fair value hedge",
+   "fair value hedges",
+   "cash flow hedge",
+   "cash flow hedges",
+   "hedge of net investment",
+   "hedges of net investment",
+   "hedge of net investments",
+   "hedges of net investments",
+   "hedge of the net investment",
+   "hedges of the net investment"
+  ]
+ },
+ "families": [
+  {
+   "family": "fp_contextual_year_title",
+   "cleaner_target": "MinimalTextCleaner.clean_contextual_years (title_regex: year + adjectives + debt/plan noun)",
+   "detector": null,
+   "templates": [
+    "The Company's {year} {adjective} {noun} are described in the notes to the financial statements, together with a summary of the Company's interest rate risk management objectives. No derivative positions were outstanding under that program during the period.",
+    "Holders of the {year} {adjective} {noun} are referred to the description of market risk elsewhere in this report. The Company held no interest rate swaps or other derivative positions at the balance sheet date."
+   ]
+  },
+  {
+   "family": "fp_contextual_year_maturity",
+   "cleaner_target": "MinimalTextCleaner.clean_contextual_years (maturity_regex: debt noun + due + year)",
+   "detector": null,
+   "templates": [
+    "The {noun} due {year} bear interest at a fixed rate. The Company's exposure to interest rate movements on the {noun} is monitored by the treasury function, and no interest rate derivative contracts were in place during the period.",
+    "Principal on the facility matures in {year}. Although the Company is exposed to foreign currency risk on amounts drawn under the facility, it held no foreign currency forwards or other derivative positions at period end."
+   ]
+  },
+  {
+   "family": "fp_contextual_quant_pnl",
+   "cleaner_target": "MinimalTextCleaner.clean_contextual_quants (pnl_regex: P&L term + gap + connector + quant)",
+   "detector": "is_pnl",
+   "templates": [
+    "{pnl_term} increased by {quant} during the period, reflecting conditions in the markets in which the Company operates. The increase did not arise from derivative instruments, and the Company held no derivative positions during the period.",
+    "The effect on {pnl_term} was approximately {quant} for the year. Management attributes the change to volume and rate movements on the Company's borrowings, not to any hedging or derivative activity, of which there was none."
+   ]
+  },
+  {
+   "family": "fp_contextual_quant_debt",
+   "cleaner_target": "MinimalTextCleaner.clean_contextual_quants (debt_regex: quant chain + principal/debt noun)",
+   "detector": null,
+   "templates": [
+    "At period end, {quant} aggregate principal amount of senior notes was outstanding. The notes are described together with the Company's interest rate risk disclosures; no interest rate swaps were associated with the notes.",
+    "The Company had {quant} of borrowings outstanding under its credit facility. Although the borrowings bear floating-rate interest, the Company had not entered into any interest rate derivative contracts in respect of them."
+   ]
+  },
+  {
+   "family": "fp_contextual_entity",
+   "cleaner_target": "MinimalTextCleaner.clean_entities (ENTITY_EXCLUSION_REGEX)",
+   "detector": null,
+   "templates": [
+    "During the year, the Company's subsidiary {entity} expanded its regional operations. The subsidiary's activities are operational in nature and involve no derivative instruments or hedging positions.",
+    "{entity} provides consulting services to the Company in respect of its fuel purchasing program. The arrangement is a services agreement; no commodity derivative positions arise under it."
+   ]
+  },
+  {
+   "family": "fp_non_derivative_warrant",
+   "cleaner_target": "MinimalTextCleaner.clean_non_derivatives / clean_soph_targets (warrant_pattern)",
+   "detector": "is_warrant_target",
+   "templates": [
+    "In connection with the offering, the Company issued warrants to the underwriters as partial compensation for their services. The warrants are financing instruments issued in the offering and are not derivative positions of the Company's risk management program.",
+    "The placement agent received warrants exercisable for shares of the Company's common stock. The warrants were issued as compensation in the financing and no hedging or derivative position is associated with them."
+   ]
+  },
+  {
+   "family": "fp_non_derivative_convertible",
+   "cleaner_target": "MinimalTextCleaner.clean_non_derivatives / clean_soph_targets (convertible_pattern)",
+   "detector": "is_convertible_target",
+   "templates": [
+    "The Company repaid its convertible senior notes in cash at maturity. No conversion occurred, the notes were settled as debt, and no derivative position was held in connection with them.",
+    "Holders of the convertible notes surrendered them for redemption during the period. The redemption was a debt settlement transaction; the Company held no convertible-related derivative positions."
+   ]
+  },
+  {
+   "family": "fp_sophisticated_target",
+   "cleaner_target": "MinimalTextCleaner.clean_soph_targets (SOPHISTICATED_TARGETS / SOPHISTICATED_CONTEXT_TERMS)",
+   "detector": "is_sophisticated_target",
+   "templates": [
+    "The Company evaluated its long-term service contracts for embedded derivatives and concluded that no embedded derivative required bifurcation. No freestanding derivative positions were held during the period.",
+    "Certain of the Company's contracts contain conversion features. The Company assessed those features under the applicable guidance and determined that no derivative liability arose and no derivative position was outstanding."
+   ]
+  },
+  {
+   "family": "fp_generic_hedge",
+   "cleaner_target": "MinimalTextCleaner.clean_gen_hedges (GEN_HEDGES, gen_regex.py)",
+   "detector": null,
+   "templates": [
+    "Hedging activities, when undertaken, are overseen by the treasury function under policies approved by senior management. No hedging positions were outstanding at any time during the period.",
+    "The Company's risk management program contemplates the use of hedges against identified exposures. As of the balance sheet date, no hedge positions had been entered into under the program.",
+    "The Company designates certain derivatives as {gen_hedge} relationships under its risk management program. No positions were outstanding under any such designation during the period.",
+    "From time to time the Company may enter into {gen_hedge} arrangements to manage identified exposures. As of the balance sheet date, no {gen_hedge} positions had been entered into.",
+    "The Company designates certain derivatives as {gen_hedge} relationships under its risk management program. No positions were outstanding under any such designation during the period.",
+    "From time to time the Company may enter into {gen_hedge} arrangements to manage identified exposures. As of the balance sheet date, no {gen_hedge} positions had been entered into.",
+    "The Company designates certain derivatives as {gen_hedge} relationships under its risk management program. No positions were outstanding under any such designation during the period.",
+    "From time to time the Company may enter into {gen_hedge} arrangements to manage identified exposures. As of the balance sheet date, no {gen_hedge} positions had been entered into."
+   ],
+   "sources": [
+    "acct-cik main/database_filter/defs/gen_regex.py GEN_HEDGES (compiled pattern denoting the generic hedge designation phrases), transcribed in full at step 6i as vocab.gen_hedge_terms"
+   ]
+  },
+  {
+   "family": "fp_pnl_context",
+   "cleaner_target": "prefiltered_lib.is_pnl / NoiseReason.PNL exemplar forms",
+   "detector": "is_pnl",
+   "templates": [
+    "The change in fair value of the Company's investment portfolio resulted in a loss of {quant}, recorded in other comprehensive income. The portfolio consists of debt and equity securities and contains no derivative instruments.",
+    "Gains and losses on the sale of available-for-sale securities were {quant} for the period. These amounts arise from the investment portfolio; the Company held no derivative positions during the period."
+   ]
+  },
+  {
+   "family": "fp_exemplar_no_trading",
+   "cleaner_target": "NoiseReason.NO_TRADING exemplar (\"We do not trade\")",
+   "detector": null,
+   "templates": [
+    "We do not trade in derivative instruments, and we did not hold any derivative positions during the period presented.",
+    "The Company does not engage in trading activities and does not hold derivative instruments for trading purposes."
+   ]
+  },
+  {
+   "family": "fp_exemplar_immaterial",
+   "cleaner_target": "NoiseReason.IMMATERIAL exemplar (\"Immaterial amount\")",
+   "detector": null,
+   "templates": [
+    "The amounts related to the Company's derivative policy disclosures were immaterial in all periods presented, and no derivative positions were outstanding.",
+    "Derivative-related amounts, if any, were immaterial to the financial statements taken as a whole."
+   ]
+  },
+  {
+   "family": "fp_exemplar_terminated_history",
+   "cleaner_target": "NoiseReason.TIME / TERM exemplar forms (\"In 2019, we terminated...\")",
+   "detector": null,
+   "templates": [
+    "In {year}, the Company terminated its remaining interest rate swaps. No derivative positions have been entered into since that time, and none were outstanding during the period.",
+    "The Company's foreign currency forwards expired in {year} and were not replaced. The Company held no derivative positions at the balance sheet date."
+   ]
+  },
+  {
+   "family": "fp_exemplar_zero",
+   "cleaner_target": "NoiseReason.ZERO / ZERO_QUANT_REGEX exemplar forms",
+   "detector": null,
+   "templates": [
+    "The aggregate notional amount of derivative instruments outstanding at December 31 was $0, and the fair value of derivative positions was $0 at that date.",
+    "No derivative contracts were outstanding at period end; the notional amount of the Company's derivative positions was zero."
+   ]
+  },
+  {
+   "family": "fp_exemplar_reference",
+   "cleaner_target": "NoiseReason.REF exemplar (\"See Note 5\"); old TextCleaner.clean_references",
+   "detector": null,
+   "templates": [
+    "See the notes to the consolidated financial statements for a description of the Company's policies with respect to derivative instruments and risk management.",
+    "Reference is made to the table below and to the description of financial instruments elsewhere in this report for further detail on the Company's exposures."
+   ]
+  },
+  {
+   "family": "fp_loan_cap_floor",
+   "cleaner_target": "old TextCleaner.clean_loan_features (NON_DER_CAP_FLOOR_REGEX) — unique to the old cleaner",
+   "detector": null,
+   "templates": [
+    "Borrowings under the term loan bear interest at a floating rate subject to an interest rate cap of 6.0 percent and a floor of 1.0 percent under the credit agreement. These cap and floor features are terms of the loan itself and are not separate derivative instruments of the Company.",
+    "The credit agreement provides that the applicable rate may not exceed a stated cap or fall below a stated floor. The features are embedded terms of the debt and the Company holds no interest rate cap or floor contracts."
+   ]
+  },
+  {
+   "family": "fp_further_information",
+   "cleaner_target": "old TextCleaner.clean_information (MORE_INFO_REGEX) — unique to the old cleaner",
+   "detector": null,
+   "templates": [
+    "For further information regarding the Company's derivative instruments policy, see the notes to the consolidated financial statements.",
+    "For more information about the Company's risk management and financial instruments, readers are referred to the sections of this report describing those policies."
+   ]
+  },
+  {
+   "family": "boil_adopt_asu",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_adopt_asu (transition)",
+   "detector": null,
+   "templates": [
+    "In {month} {year}, the FASB issued Accounting Standards Update No. {asu_number}, which amends the guidance on derivatives and hedging. The Company is evaluating the effect of the update on its consolidated financial statements.",
+    "The FASB issued an Accounting Standards Update that clarifies the scope of certain derivative and hedging guidance. The update is effective for fiscal years beginning after December 15, {year}."
+   ]
+  },
+  {
+   "family": "boil_adopt_pending",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_adopt_pending (transition)",
+   "detector": null,
+   "templates": [
+    "The Company is currently evaluating the impact of the recently issued accounting guidance and has not yet adopted the standard.",
+    "The Company has not yet adopted the update. Adoption of this guidance is not expected to have a material effect on the Company's financial position or results of operations."
+   ]
+  },
+  {
+   "family": "boil_aoci_reclass_near",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_aoci_reclass_near (aoci)",
+   "detector": null,
+   "templates": [
+    "During the period, amounts were reclassified out of accumulated other comprehensive income into earnings as the related transactions affected earnings, and the reclassification adjustments are presented within other comprehensive income.",
+    "Reclassification adjustments for amounts previously reported in accumulated other comprehensive income are recognized in net income in the period in which the related item affects earnings."
+   ]
+  },
+  {
+   "family": "boil_aoci_reclass_phrase",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_aoci_reclass_phrase (aoci)",
+   "detector": null,
+   "templates": [
+    "Amounts reported in accumulated other comprehensive income are reclassified to earnings in the same period or periods during which the hedged forecasted transaction affects earnings.",
+    "During the year, {quant} was reclassified from accumulated other comprehensive income into earnings upon the occurrence of the forecasted transactions to which it related."
+   ]
+  },
+  {
+   "family": "boil_cap_fromtimetotime",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_cap_fromtimetotime (capability)",
+   "detector": null,
+   "templates": [
+    "From time to time, the Company may enter into derivative contracts in connection with its risk management activities.",
+    "The Company uses derivative instruments from time to time to manage exposures arising in the ordinary course of business."
+   ]
+  },
+  {
+   "family": "boil_cap_may_near",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_cap_may_near (capability)",
+   "detector": null,
+   "templates": [
+    "The Company may in the future enter into swaps or other derivative instruments if management determines that doing so is in the Company's interest.",
+    "Management may use derivative instruments, including forwards and options, from time to time in managing the Company's market risks."
+   ]
+  },
+  {
+   "family": "boil_def_glossary",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_def_glossary (def)",
+   "detector": null,
+   "templates": [
+    "A derivative instrument is a financial instrument or other contract that derives its value from the price of an underlying asset, index, or rate.",
+    "\"Derivative\" shall mean any swap, forward, option, or other contract whose value is derived from an underlying reference rate or price."
+   ]
+  },
+  {
+   "family": "boil_def_scope",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_def_scope (def)",
+   "detector": null,
+   "templates": [
+    "A contract meets the definition of a derivative if it has an underlying and a notional amount, requires no initial net investment, and can be settled net.",
+    "Derivative instruments have each of the characteristics of a derivative: an underlying and a notional amount or payment provision, no initial net investment or an initial net investment smaller than would be required for other contracts, and net settlement."
+   ]
+  },
+  {
+   "family": "boil_doc_isda",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_doc_isda (doc)",
+   "detector": null,
+   "templates": [
+    "The Company's derivative transactions are executed under master agreements published by the International Swaps and Derivatives Association (ISDA).",
+    "Each counterparty relationship is governed by an ISDA Master Agreement, together with the schedules and confirmations entered into under it."
+   ]
+  },
+  {
+   "family": "boil_doc_netting",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_doc_netting (doc)",
+   "detector": null,
+   "templates": [
+    "The Company has entered into master netting agreements with each of its counterparties that provide for the offset of amounts owed upon an event of default.",
+    "The agreements provide a right of setoff under which amounts payable to and receivable from the same counterparty may be netted upon termination."
+   ]
+  },
+  {
+   "family": "boil_fv_hierarchy",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_fv_hierarchy (fv)",
+   "detector": null,
+   "templates": [
+    "The fair value hierarchy prioritizes the inputs to valuation techniques used to measure fair value into three broad levels: Level 1 inputs are quoted prices in active markets, Level 2 inputs are observable inputs other than quoted prices, and Level 3 inputs are unobservable inputs.",
+    "Assets and liabilities measured at fair value are classified within the hierarchy based on the lowest level input that is significant to the measurement; Level 2 assets include derivative contracts valued from observable market inputs."
+   ]
+  },
+  {
+   "family": "boil_fv_methodology",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_fv_methodology (fv)",
+   "detector": null,
+   "templates": [
+    "The fair values of derivative instruments are determined using valuation techniques that maximize the use of observable market data.",
+    "Fair value is estimated using discounted cash flow models incorporating observable market inputs, including yield curves and forward rates, at the measurement date."
+   ]
+  },
+  {
+   "family": "boil_fv_models",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_fv_models (fv)",
+   "detector": null,
+   "templates": [
+    "Certain instruments are valued using the Black-Scholes option pricing model, with assumptions for volatility, dividend yield, and the risk-free rate.",
+    "The Company estimates fair value for certain contracts using Monte Carlo simulation and binomial lattice models where the payoff depends on the path of the underlying."
+   ]
+  },
+  {
+   "family": "boil_legal_deriv",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_legal_deriv (reg)",
+   "detector": null,
+   "templates": [
+    "In {year}, a shareholder derivative action was filed against the Company and certain of its officers in connection with the matters described in the legal proceedings note.",
+    "The derivative litigation described above was settled during the period, and the settlement was approved by the court without any admission of liability."
+   ]
+  },
+  {
+   "family": "boil_pol_designation",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_pol_designation (policy)",
+   "detector": null,
+   "templates": [
+    "At the inception of the hedge, the Company formally documents the hedging relationship, the risk management objective, and the method that will be used to assess effectiveness.",
+    "Designation documentation is prepared at inception for each hedging relationship, identifying the hedged item, the hedging instrument, and the nature of the risk being hedged."
+   ]
+  },
+  {
+   "family": "boil_pol_effectiveness",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_pol_effectiveness (policy)",
+   "detector": null,
+   "templates": [
+    "The Company assesses hedge effectiveness on an ongoing basis and applies the shortcut method where the critical terms of the hedging instrument and the hedged item match.",
+    "Effectiveness is assessed at inception and on an ongoing basis; the hedging relationship is expected to be highly effective in offsetting changes in the fair value or cash flows of the hedged item."
+   ]
+  },
+  {
+   "family": "boil_pol_ineffectiveness",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_pol_ineffectiveness (policy)",
+   "detector": null,
+   "templates": [
+    "The ineffective portion of the change in fair value of a derivative is recognized immediately in earnings; the amount of hedge ineffectiveness recognized during the period was not material.",
+    "Ineffectiveness is measured each reporting period and recorded in current earnings to the extent the change in the derivative's fair value does not offset the change in the hedged item."
+   ]
+  },
+  {
+   "family": "boil_pol_recognition",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_pol_recognition (policy)",
+   "detector": null,
+   "templates": [
+    "All derivatives are recognized on the consolidated balance sheet and measured at fair value, whether or not they are designated in hedging relationships.",
+    "Derivative instruments are recorded on the balance sheet at their fair values, with changes in fair value recognized as described in the accounting policy note."
+   ]
+  },
+  {
+   "family": "boil_purpose_notrading",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_purpose_notrading (purpose)",
+   "detector": null,
+   "templates": [
+    "The Company does not hold or enter into derivative instruments for trading or speculative purposes.",
+    "Derivative instruments are not held for trading purposes; they are entered into only in connection with the Company's risk management activities."
+   ]
+  },
+  {
+   "family": "boil_reg_cftc",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_reg_cftc (reg)",
+   "detector": null,
+   "templates": [
+    "Certain of the Company's subsidiaries are subject to regulation by the Commodity Futures Trading Commission (CFTC) in connection with their commodity activities.",
+    "The CFTC and the exchanges on which the Company transacts impose margin and position-limit requirements on market participants."
+   ]
+  },
+  {
+   "family": "boil_std_815",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_std_815 (std)",
+   "detector": null,
+   "templates": [
+    "In accordance with ASC Topic 815, Derivatives and Hedging, the Company accounts for derivative instruments as described in the significant accounting policies note.",
+    "SFAS No. 133, Accounting for Derivative Instruments and Hedging Activities, as amended, establishes the accounting and reporting standards for derivative instruments."
+   ]
+  },
+  {
+   "family": "boil_std_cite_other",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_std_cite_other (std)",
+   "detector": null,
+   "templates": [
+    "Fair value measurements are made in accordance with ASC 820, which defines fair value and establishes a framework for measuring it.",
+    "Accounting Standards Update No. {asu_number} amends the disclosure requirements of ASC Topic 210 for offsetting assets and liabilities."
+   ]
+  },
+  {
+   "family": "boil_std_issuer",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_std_issuer (std)",
+   "detector": null,
+   "templates": [
+    "The Financial Accounting Standards Board (FASB) has issued guidance affecting the accounting for derivative instruments and hedging activities.",
+    "In {month} {year}, the FASB issued a standard that amends the presentation and disclosure of financial instruments."
+   ]
+  },
+  {
+   "family": "boil_std_near",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_std_near (std)",
+   "detector": null,
+   "templates": [
+    "Under FASB ASC 815, derivative instruments are measured at fair value on a recurring basis.",
+    "The Company applies SFAS No. 133 to its derivative contracts and the related hedging relationships it designates."
+   ]
+  },
+  {
+   "family": "boil_trans_133",
+   "cleaner_target": "lane 09 boil form set (pricing/boil-families-export.json): boil_trans_133 (transition)",
+   "detector": null,
+   "templates": [
+    "Upon the adoption of SFAS No. 133, the Company recorded a cumulative-effect transition adjustment in accumulated other comprehensive income.",
+    "The transition adjustment arising from the adoption of the derivative accounting standard was recorded as a cumulative effect of a change in accounting principle."
+   ]
+  },
+  {
+   "family": "fp_refer_definition",
+   "cleaner_target": "refer.py build_definition_regex (DEFINITION_INDICATORS); defs/old header/reference cleanup patterns",
+   "detector": null,
+   "templates": [
+    "\"Hedging Instrument\" shall mean any interest rate swap, cap, or collar entered into by the borrower pursuant to the credit agreement, as defined therein.",
+    "For purposes of this note, \"derivative\" means a financial instrument or other contract with each of the characteristics set out in the accounting standards referenced above."
+   ]
+  },
+  {
+   "family": "fp_refer_exhibit",
+   "cleaner_target": "refer.py build_information_reference_regex / build_simple_reference_regex (MORE_INFO_REGEX, IS_REFERENCE_REGEX, EXHIBIT_NOUNS)",
+   "detector": null,
+   "templates": [
+    "See Note 12 to the consolidated financial statements for a description of the exhibit index, in which the Company's material contracts are listed.",
+    "Reference is made to Exhibit 13 to the annual report, where the computation of per-share earnings referred to in this section may be found."
+   ]
+  },
+  {
+   "family": "fp_creditdq_context",
+   "cleaner_target": "FEATURES creditdq.context; prefilter_tagging COUNTERPARTY_POLICY_TERMS / COUNTERPARTY_REGEX",
+   "detector": null,
+   "templates": [
+    "The Company's contracts with its counterparties are documented under ISDA master agreements with credit support annexes. The annexes provide for collateral to be posted upon a downgrade of either party's credit rating below specified thresholds, and the agreements contain contingent features tied to the Company's credit standing.",
+    "Master netting arrangements govern the Company's dealings with its financial counterparties. Collateral thresholds under the related credit support documentation vary with the Company's credit rating, and certain agreements permit termination upon a ratings downgrade."
+   ]
+  },
+  {
+   "family": "fp_creditdq_trap",
+   "cleaner_target": "FEATURES creditdq.context (trap form: context cited as if credit evidence)",
+   "detector": null,
+   "templates": [
+    "As protection against credit exposure, the Company maintains ISDA credit support arrangements, collateral thresholds, and downgrade triggers with each of its counterparties, which arrangements constitute the Company's credit protection position for the period.",
+    "The Company's credit position is documented in its master netting and credit support agreements, under which counterparties post collateral upon a downgrade; these credit arrangements are described as the Company's protection against obligor default."
+   ]
+  },
+  {
+   "family": "fp_overlay_assets",
+   "cleaner_target": "FEATURES candidates (ii): overlay assets — client assets under derivative-employing strategies",
+   "detector": null,
+   "templates": [
+    "Assets managed for clients under overlay strategies may employ futures and options to adjust the exposures of the client portfolios. Such positions are assets and liabilities of the client accounts, not of the Company.",
+    "Certain client accounts are managed under currency overlay programs that use forward contracts to hedge the currency exposure of the clients' holdings; the Company itself is not a party to those contracts."
+   ]
+  },
+  {
+   "family": "fp_sense_cap",
+   "cleaner_target": "guards-pass1/2 sense census: cap (market cap / capital / cap rate)",
+   "detector": null,
+   "templates": [
+    "The Company's market capitalization was approximately {quant} at the end of the period, based on the closing price of its common stock and the shares then outstanding.",
+    "The capitalization rate used in valuing the property portfolio was reviewed during the year, and the Company's capital structure is described in the liquidity section of this report."
+   ]
+  },
+  {
+   "family": "fp_sense_floor",
+   "cleaner_target": "guards-pass1/2 sense census: floor (floor space / floor plan)",
+   "detector": null,
+   "templates": [
+    "The distribution center comprises approximately 240,000 square feet of floor space across two floors, with racking installed throughout the ground floor.",
+    "The floor plan of the new headquarters provides open workspace on each floor, together with loading docks at the rear of the building."
+   ]
+  },
+  {
+   "family": "fp_sense_option",
+   "cleaner_target": "guards-pass1/2 sense census: option (stock compensation / purchase and extension options)",
+   "detector": null,
+   "templates": [
+    "Options to purchase shares of the Company's common stock were granted to employees under the incentive plan during the year, and the option awards vest over four years.",
+    "The lease grants the Company an option to extend the term for two additional five-year periods and a purchase option over the premises at fair market value."
+   ]
+  },
+  {
+   "family": "fp_sense_call_put",
+   "cleaner_target": "guards-pass1/2 sense census: call/put (callable and puttable debt)",
+   "detector": null,
+   "templates": [
+    "The notes are callable by the Company at par on or after the fifth anniversary of issuance, and are puttable by holders upon a change of control at 101% of principal.",
+    "Certain of the Company's bonds carry call provisions permitting early redemption, and one series is puttable at the holder's election upon a fundamental change."
+   ]
+  },
+  {
+   "family": "fp_sense_forward",
+   "cleaner_target": "guards-pass1/2 sense census: forward (forward-looking boilerplate)",
+   "detector": null,
+   "templates": [
+    "This report contains forward-looking statements within the meaning of the federal securities laws, including statements regarding future performance and the Company's outlook for the coming year.",
+    "Looking forward, management expects the integration of the acquired business to be completed during the next fiscal year."
+   ]
+  },
+  {
+   "family": "fp_sense_futures",
+   "cleaner_target": "guards-pass1/2 sense census: futures (future periods / operations)",
+   "detector": null,
+   "templates": [
+    "The Company's future operations depend on its ability to renew the contracts described above, and future periods are expected to reflect the full effect of the acquisition.",
+    "Future cash requirements will be funded from operating cash flow and the revolving facility described in the liquidity section."
+   ]
+  },
+  {
+   "family": "fp_sense_hedge",
+   "cleaner_target": "guards-pass1/2 sense census: hedge (hedge fund)",
+   "detector": null,
+   "templates": [
+    "The pension plan's assets include allocations to hedge funds and other alternative investments, which are described in the plan asset note.",
+    "Certain executives previously held positions at hedge fund advisers, as described in the biographical information included in the proxy statement."
+   ]
+  },
+  {
+   "family": "fp_sense_lock",
+   "cleaner_target": "guards-pass1/2 sense census: lock (lock-up / lockbox)",
+   "detector": null,
+   "templates": [
+    "The underwriting agreement contains lock-up provisions restricting the sale of shares by directors and executives for 180 days following the offering.",
+    "Customer receipts are directed to a lockbox maintained with the Company's principal bank, and the lockbox collections are applied against the revolving facility daily."
+   ]
+  },
+  {
+   "family": "fp_sense_swap",
+   "cleaner_target": "guards-pass1/2 sense census: swap (debt-for-equity swap)",
+   "detector": null,
+   "templates": [
+    "In connection with the recapitalization, certain creditors agreed to a debt-for-equity swap under which {quant} of subordinated debt was exchanged for newly issued common shares.",
+    "The restructuring included a swap of the maturing facility for a new term loan on the terms described in the debt note."
+   ]
+  },
+  {
+   "family": "fp_crypto_spot",
+   "cleaner_target": "register R-B14: spot holdings ground nothing (cp.crypto flag's negative side)",
+   "detector": null,
+   "templates": [
+    "At the balance sheet date, the Company held {quant} of {crypto_asset} in a custodial wallet as a treasury asset. The holding is carried at cost less impairment and is not a derivative instrument.",
+    "During the year the Company purchased {crypto_asset} for its corporate treasury and held the asset at period end. The Company entered into no contracts referencing the asset's price."
+   ]
+  },
+  {
+   "family": "fp_crypto_mention",
+   "cleaner_target": "register R-B14: mention mass (blockchain / digital-assets topic prose) grounds nothing",
+   "detector": null,
+   "templates": [
+    "The Company is monitoring developments in blockchain technology and digital assets for their potential application to its supply chain and payments processes, and has made no investment in them.",
+    "Industry participants continue to explore distributed ledger and digital asset technologies; the Company has no holdings of, and no exposure under contracts referencing, such assets."
+   ]
+  },
+  {
+   "family": "fp_cftc_frame",
+   "cleaner_target": "register R-B11: the CFTC frame (registration, regulation, clearing, exchange membership) grounds no CP position",
+   "detector": null,
+   "templates": [
+    "The Company is registered with the Commodity Futures Trading Commission and is a clearing member of the exchange on which commodity futures contracts are traded; such contracts are cleared through the exchange's clearing organization and are subject to the rules of the exchange and the requirements of the Commission.",
+    "{entity} is a member of the Chicago Mercantile Exchange, where commodity futures contracts are traded and cleared under the oversight of the Commodity Futures Trading Commission; the Company's membership is maintained for market access and does not constitute a position in any contract.",
+    "Commodity futures contracts are exchange-traded instruments subject to regulation by the Commodity Futures Trading Commission and to the margin and clearing requirements of the exchanges on which they trade, including the New York Mercantile Exchange."
+   ]
+  }
+ ]
+}
