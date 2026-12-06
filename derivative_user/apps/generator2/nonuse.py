@@ -1,70 +1,7 @@
-"""The non-use and termination form families (step 6e, item E5).
-
-Lane 11's priced non-use set (pricing/nonuse-pass1.md) and lane
-10's priced termination set (pricing/term-pass1.md) differentiate
-forms the union build carried as one: a single express non-use
-form (NU-1) and a single exit frame. The forms are distinct
-truths, and this module realizes each as its own specimen family
-whose state record names the form and proves its truth:
-
-- NU-0, looked-and-absent: no explicit form at all — the class's
-  INACTIVE rests on the whole read alone. The specimen carries
-  exposure-context prose with no derivative statement for the
-  class, and its state names the absence as the form.
-- NU-1, express non-use: the direct statement ("does not use /
-  hold / engage in"), the family's one already-built form, here
-  in its named place in the set.
-- NU-2, none outstanding at the anchor: the statement prices as
-  "no position at anchor" and nothing more — pass 1's ambiguity
-  A1 is carried in the state (in-year use unstated), never
-  smoothed into an INACTIVE claim, and A2's instrument scope is
-  stated on the specimen.
-- NU-3, NPNS election (R-B9): physical contracts the persona
-  elects under the normal purchases and normal sales exception
-  are non-usage; the election is a persona policy fact (step 6a's
-  contracts field), and the specimen's state carries it.
-- NU-4, potential-only compound (R-D4): contemplated entry
-  beside an instrument menu, over a stated programme with
-  specificity — permission and potential, no position. The
-  potential is stated in the contemplated-entry form, never a
-  bare modal (the rev2 modal-bare ban, Intent 7/22).
-- NU-5, programme / permission / practice (R-B5, R-B8):
-  programme language, regulator authorization, or present-tense
-  stated practice, with no anchor position.
-- NU-6, strategic alternative: the risk is managed by other
-  stated means (fixed-rate issuance, same-currency invoicing,
-  natural hedges) — always a compound leg in the register, here
-  realized as the named form it compounds with.
-
-The termination forms are exit-event legs, and the priced
-combination is the unit that carries the EXITED spot: an in-year
-transaction statement and a closure event at the same class
-scope, with the none-at-anchor attestation as a separate state
-component no single leg supplies (Intent 19). Each termination
-specimen therefore carries its instrument in EXITED state and
-states the none-at-anchor component separately in its scenario,
-so a consumer pricing the combination reads the legs apart.
-
-- closure: the S1-and-S2 conjunction form (in-year transaction +
-  settled/terminated/matured/expired/cancelled/unwound).
-- completion: completed/finalized only — the form that catches
-  the ASR exits; priced for EQ (term.completion.eq).
-- causation: the debt-payoff closure pair — the exit stated as
-  causation in the debt note; priced for IR (term.causation.ir).
-- s3: comparative disappearance in one document — a prior-period
-  amount standing against a current none in comparative form.
-  Its document-pair construction (the prior filing's document
-  beside the current one) is `comparative_disappearance_pair`:
-  two specimens with linked state, the prior carrying the held
-  position and the current carrying its disappearance. The full
-  document-set machinery (EX-13 delegation, docform branches)
-  is lane 6f's build; the pair's linked-state form here is the
-  non-use side of that seam, named as such.
-
-The ZERO verdict binds throughout (Intent 19): no form here
-treats a filer-stated zero as absence, and no specimen in this
-module states a zero as its non-use evidence.
-"""
+"""The non-use and termination families (step 6e, E5): each priced non-use form
+(NU-0 through NU-6) and termination form is its own specimen family whose state
+names the form and proves its truth. Termination specimens carry the instrument
+EXITED plus separate none-at-anchor attestation (Intent 19); zero is not absence."""
 
 from __future__ import annotations
 
@@ -91,13 +28,9 @@ _COMPOSITION_RECORDS = load_compositions()
 
 
 def _prose_record(cls: RiskClass):
-    """The inventory record whose phrases realize a class's prose.
-
-    The state composition key comes from the co-occurrence
-    layer's per-class map (the same key the arms carry); the
-    prose record is resolved from the inventory by class, since
-    the two inventories' keys are not one namespace.
-    """
+    """The inventory record whose phrases realize a class's prose: the state
+    composition key comes from the co-occurrence layer's per-class map (as the arms
+    carry); the record resolves from the inventory by class — keys differ."""
     for record in _COMPOSITION_RECORDS.values():
         if record.risk_class is cls:
             return record
@@ -266,14 +199,9 @@ _NONUSE_TRUTHS = {
 def nonuse_specimen(
     form: str, seed: int, era: Era, risk_class: RiskClass, *, fiscal_year: int = 2024
 ) -> Specimen:
-    """One non-use specimen of a named form (NU-0…NU-6).
-
-    The state record names the form, the truth it proves, and —
-    for the forms whose register reading is bounded — the bound:
-    NU-2 states no position at the anchor with in-year use
-    unstated (ambiguity A1) and instrument scope (A2); NU-3
-    requires CP and carries the persona's NPNS election fact.
-    """
+    """One non-use specimen (NU-0 through NU-6): state names the form, its truth, and
+    — for bounded forms — the bound: NU-2 states no position at anchor, in-year use
+    unstated (A1), scope (A2); NU-3 requires CP and carries the NPNS election."""
     if form not in NONUSE_FORMS:
         raise ValueError(f"unknown non-use form {form!r}; the set is {NONUSE_FORMS}")
     if form == "NU-3" and risk_class is not RiskClass.CP:
@@ -319,15 +247,9 @@ def _exited_instrument(cls: RiskClass, fiscal_year: int) -> InstrumentState:
 def termination_specimen(
     form: str, seed: int, era: Era, risk_class: RiskClass, *, fiscal_year: int = 2024
 ) -> Specimen:
-    """One termination specimen of a named form.
-
-    The specimen carries its instrument in EXITED state and the
-    none-at-anchor attestation as a separate scenario component:
-    the priced combination's verdict leg is that attestation, and
-    no form leg supplies it (Intent 19, term-pass1). The forms
-    are class-scoped as priced: completion is the EQ form,
-    causation the IR form.
-    """
+    """One termination specimen: its instrument stands EXITED and the none-at-anchor
+    attestation is a separate scenario component — the priced combination's verdict
+    leg, supplied by no form leg (Intent 19). Completion is EQ, causation IR."""
     if form not in TERMINATION_FORMS:
         raise ValueError(
             f"unknown termination form {form!r}; the set is {TERMINATION_FORMS}"
@@ -399,16 +321,9 @@ def termination_specimen(
 def comparative_disappearance_pair(
     seed: int, era: Era, risk_class: RiskClass, *, fiscal_year: int = 2024
 ) -> tuple[Specimen, Specimen]:
-    """The comparative-disappearance construction as a document pair.
-
-    The prior document carries the class's position as held; the
-    current document carries no statement of the class at all —
-    the disappearance is the evidence (term.s3's machine-shaped
-    form, pass 3). The two states are linked by a pair id and
-    each names its role, so the pair prices as one construction.
-    The full document-set machinery is lane 6f's; this pair is
-    the non-use side of that seam.
-    """
+    """The comparative-disappearance pair: the prior carries the class's position
+    held, the current no statement of the class — disappearance is the evidence.
+    States link by pair id, each naming its role; the pair prices as one."""
     rng = random.Random(seed)
     record = _prose_record(risk_class)
     amount = rng.randint(40, 900)

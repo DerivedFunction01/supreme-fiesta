@@ -1,12 +1,4 @@
-"""Table engine tests (plan step 6c, census matrix Intent 10).
-
-The engine's claims, tested against state, never against a prose
-read: every kind realizes with a state record naming its kind,
-era, placement, and rows; era placement binds from the era
-registers; a kind an era denies is refused by construction; and
-the composer's table family rides the engine at the register's
-placement, with the table's state in the specimen's state record.
-"""
+"""Table engine tests (plan step 6c, census matrix Intent 10)."""
 
 import random
 
@@ -260,8 +252,7 @@ def test_composer_table_state_proves_the_placed_instruments():
 
 
 def test_no_table_where_the_register_places_none_of_the_locations():
-    # A fas161 specimen whose locations name no notes section
-    # carries no grid: the register places tables in the notes,
-    # and the financial-statements location no longer borrows it.
+    # A fas161 specimen whose locations name no notes section carries no grid: the
+    # register places tables in the notes ...
     specimen = generate(_request(Era.FAS161, (StatementLocation.FINANCIAL_STATEMENTS,)))
     assert specimen.state.scenario["tables"] == []

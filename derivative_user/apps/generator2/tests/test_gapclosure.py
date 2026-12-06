@@ -1,14 +1,6 @@
-"""Gap-closure lane tests: the conformance audit's open rows,
-built and pinned (census/generator2-matrix-conformance.md).
-
-Sections: the banned-form cure and the ported rev2 validators
-(Intents 7/14/22); state facts (Intents 13/15, M7); the
-index-underlying classing rule (M34); the remaining FP families
-(Intent 8, M3); the de minimis and cross-class-presence
-constructions (M31); the designation event-form set and the
-pre-2001 dedesignation specimens (M18, F3); and the priority-5
-completions (Intents 1/2/3/4, M8, M13, F20, F26, noise taxonomy).
-"""
+"""Gap-closure tests: the conformance audit's open rows, built and pinned
+(census/generator2-matrix-conformance.md): banned-form cure, rev2 validators,
+state facts, index/FP/de minimis/cross-class rules, designation forms, priority-5."""
 
 from __future__ import annotations
 
@@ -26,7 +18,6 @@ from derivative_user.apps.generator2.contracts import (
 from derivative_user.apps.generator2.generate import generate, generate_panel
 from derivative_user.apps.generator2.tables import _money, row_locations
 
-# ------------------------------------------------------------------
 # Priority 1 — the banned-form cure and the rev2 validators
 # (Intents 7, 14, 22)
 
@@ -58,10 +49,8 @@ def _panel_requests() -> list[SpecimenRequest]:
 
 
 def test_panel_surface_carries_no_banned_form():
-    """Across the panel surface (every era, every class in every
-    position role, 30 seeds per era) no generated narrative
-    carries a banned bare phrase or a modal-bare form — the
-    rev2 checks, generation-side (Intent 22)."""
+    """Across the panel surface (every era/class/role, 30 seeds per era) no narrative
+    carries a banned bare phrase or modal-bare form — rev2 checks (Intent 22)."""
     specimens = generate_panel(_panel_requests())
     assert len(specimens) == 120
     for specimen in specimens:
@@ -70,9 +59,8 @@ def test_panel_surface_carries_no_banned_form():
 
 
 def test_mention_surface_is_anchored_and_modal_free():
-    """The mention family (the audit's named defect): across
-    classes, eras, and seeds, a mention states the exposure and
-    the governing policy — and no modal-bare token appears."""
+    """The mention family (the audit's named defect): across classes, eras and seeds,
+    a mention states exposure and governing policy, with no modal-bare token."""
     for era in Era:
         for cls in RiskClass:
             for seed in range(12):
@@ -116,7 +104,6 @@ def test_banned_phrase_inventory_is_revs2s():
     assert len(validators.BANNED_BARE_PHRASES) == 13
 
 
-# ------------------------------------------------------------------
 # Priority 2 — state facts (Intents 13/15, M7) and the era-scoped
 # subject draw (M13)
 
@@ -186,9 +173,8 @@ def test_amount_formatting_one_home():
 
 
 def test_feeder_look_through_set():
-    """M8: the feeder's statements carry the master's results
-    by look-through; positions attribute to the master, and the
-    feeder's own document proves none."""
+    """M8: feeder statements carry the master's results by look-through; positions
+    attribute to the master, and the feeder's own document proves none."""
     from derivative_user.apps.generator2.docsets import feeder_set
 
     docset = feeder_set(5, Era.FAS161, {RiskClass.IR: PositionKind.HELD})
@@ -206,9 +192,8 @@ def test_feeder_look_through_set():
 
 
 def test_creditdq_host_book_integration():
-    """F20: the creditdq prose rides an actual generated host
-    book — the merged state is the host's, the prose adds no
-    instrument, and cr proves nothing."""
+    """F20: creditdq prose rides an actual generated host book — the merged state is
+    the host's, the prose adds no instrument, and cr proves nothing."""
     from derivative_user.apps.generator2.falsepos import creditdq_host_specimen
 
     specimen = creditdq_host_specimen(5, Era.FAS161, RiskClass.IR)
@@ -224,9 +209,8 @@ def test_creditdq_host_book_integration():
 
 
 def test_compound_context_realization():
-    """F26: a compound context is realized over a placed
-    composition whose base its head names; the state names the
-    cell and the composition it rides."""
+    """F26: a compound context is realized over a placed composition whose base its
+    head names; the state names the cell and the composition it rides."""
     from derivative_user.apps.generator2.constructions import compound_context_specimen
     from derivative_user.apps.generator2.inventory import load_compound_contexts
 
@@ -249,9 +233,8 @@ def test_compound_context_realization():
 
 
 def test_exchange_draws_from_the_carried_pool():
-    """Intent 4 (tagger row): the CP exchange specimens draw
-    the exchange from the shared-context pool — a second
-    consumer beyond the tagger glue — and record it in state."""
+    """Intent 4: CP exchange specimens draw the exchange from the shared-context pool
+    (a second consumer beyond tagger glue) and record it in state."""
     from derivative_user.apps.generator2.commodity import (
         collar_basis_specimen,
         exchange_settlement_specimen,
@@ -273,12 +256,8 @@ def test_exchange_draws_from_the_carried_pool():
 
 
 def test_altstock_renderability_census():
-    """M25's gap, closed: the decomposed alt records render
-    against the carried sources — the step-6n census measured
-    5,180 of 5,794; with the missing sources carried (swap
-    types above all) the renderable count stands at 5,770,
-    and the only dead-end atoms left are the named residual
-    with no carried source in the tree."""
+    """M25 closed: alt records render against carried sources (swap types above all);
+    renderable count stands at 5,770, leaving only the named no-source residual."""
     import random
 
     from derivative_user.apps.generator2 import atoms
@@ -318,9 +297,8 @@ def test_altstock_renderability_census():
 
 
 def test_industry_profile_factory():
-    """Intent 1: persona industry is a drawn dimension with
-    per-family default exposure shapes, not a hardcoded
-    constant; build_persona's defaults preserve the old form."""
+    """Intent 1: persona industry is a drawn dimension with per-family default
+    exposure shapes, not a constant; build_persona's defaults preserve the old form."""
     from derivative_user.apps.generator2.arms import (
         build_persona,
         default_exposures,
@@ -351,10 +329,8 @@ def test_industry_profile_factory():
 
 
 def test_noise_corpus_taxonomy_and_era_filter():
-    """Intent 11 / M14: every noise passage carries genres and
-    eras, the loader validates the taxonomy, and the draw
-    filters by era (the digital-commerce passage never serves
-    pre-2001) while the scenario names the drawn genres."""
+    """Intent 11/M14: noise passages carry genres and eras, the loader validates the
+    taxonomy, the draw filters by era, and the scenario names the drawn genres."""
     from derivative_user.apps.generator2.arms import (
         exposure_noise,
         load_noise_corpus,
@@ -385,9 +361,8 @@ def test_noise_corpus_taxonomy_and_era_filter():
 
 
 def test_paradigm_role_taxonomy():
-    """Intent 3: every lexeme carries its source file's role;
-    a crossing naming a role the lexeme does not carry raises,
-    and the composer's entry-verb crossing is role-checked."""
+    """Intent 3: every lexeme carries its source file's role; a crossing naming an
+    uncarried role raises, and the composer's entry-verb crossing is role-checked."""
     from derivative_user.apps.generator2.paradigms import (
         ROLES,
         UnattestedCrossing,
@@ -418,10 +393,8 @@ def test_paradigm_role_taxonomy():
 
 
 def test_alias_binding_and_no_alias_forms():
-    """Intent 2 / M28e: the alias form binds an introduction
-    phrase to an alias phrase at document level, recorded in
-    state; the NO_ALIAS form references the full form only and
-    the alias phrase never appears."""
+    """Intent 2/M28e: the alias form binds introduction to alias phrase at document
+    level in state; NO_ALIAS references the full form only, never the alias phrase."""
     import re
 
     from derivative_user.apps.generator2.aliasing import (
@@ -492,11 +465,8 @@ def test_designation_event_form_set_is_lane14s_stems():
 
 
 def test_pre2001_dedesignation_both_forms():
-    """F3 (ruled): the DEDESIGNATED flag is valid pre-2001 as a
-    substance flag — designated-then-ceased, instrument still
-    held at the anchor, event year named in state — in the
-    prior-event and in-year forms, distinct from never-
-    designated and from expiry/termination."""
+    """F3 (ruled): DEDESIGNATED is valid pre-2001 as a substance flag — designated-then-
+    ceased, instrument held, event year in state — in prior-event and in-year forms."""
     from derivative_user.apps.generator2 import designation
     from derivative_user.apps.generator2.contracts import position_at_anchor
 
@@ -551,11 +521,8 @@ def test_pre2001_dedesignation_both_forms():
 
 
 def test_remaining_nonuser_guard_families():
-    """Step D: the FP families 6j did not build — volatility /
-    variance (M3's misc remainder), the trading book (M3), and
-    the regulatory-context exclusion (Intent 8's last family).
-    Each renders in every era, carries its naive terms in its
-    prose, and proves no position in any class."""
+    """Step D: FP families 6j did not build — volatility/variance, trading book, and
+    regulatory-context exclusion; each renders in every era, proving no position."""
     from derivative_user.apps.generator2.nonuser import (
         NONUSER_FAMILIES,
         nonuser_specimen,
@@ -596,9 +563,8 @@ def test_de_minimis_presence_proves_despite_amount():
 
 
 def test_cross_class_presence_proves_present_only():
-    """R-D8 (M31): a position realized inside another class's
-    section proves the present class and leaves the judged
-    (section) class untouched."""
+    """R-D8 (M31): a position inside another class's section proves the present class
+    only and leaves the judged (section) class untouched."""
     from derivative_user.apps.generator2.constructions import (
         cross_class_presence_specimen,
     )
@@ -613,9 +579,8 @@ def test_cross_class_presence_proves_present_only():
 
 
 def test_index_underlying_classing_rule():
-    """M34, second half: a market-index instrument is classed
-    by its underlying (inventory.class_for_index), and the EQ
-    index constructions derive their class from the rule."""
+    """M34: a market-index instrument is classed by its underlying
+    (inventory.class_for_index); EQ index constructions derive class from the rule."""
     from derivative_user.apps.generator2.credit import trs_class
     from derivative_user.apps.generator2.eqforms import (
         index_futures_specimen,

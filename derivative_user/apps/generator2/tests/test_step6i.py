@@ -1,14 +1,6 @@
-"""Step 6i: the literal template-stock carry.
-
-Pins the carry's claims: the alt stock loads and renders
-through the seeded draw surface; the expansion products are
-accounted in the data with their survivors named; GEN_HEDGES
-stands transcribed in the FP family's vocabulary and the family
-draws it; the pool inventory is plain text only, per class,
-with the glue family drawing the carried pool; common.py's
-closed lists stand in slots.json; tabular.py's lists stand in
-tables.json behind the engine's accessor.
-"""
+"""Step 6i: the stock carry — alt loads and renders through the seeded draw;
+expansion products accounted with survivors named; GEN_HEDGES transcribed in the
+FP vocabulary; pool inventory is plain text; lists stand in slots/tables.json."""
 
 import json
 import re
@@ -96,9 +88,8 @@ def test_alt_render_is_deterministic_and_draws_stock():
 
 
 def test_alt_full_disclosure_patterns_compose_from_carried_lists():
-    # The two proved products' pattern entries render with every
-    # carried slot resolved: only caller fills remain, and the
-    # fill covers them, so no braces stand.
+    # The two proved products' pattern entries render with every carried slot
+    # resolved: only caller fills remain and the fill covers them — no braces stand.
     for entry in (
         "warrant_full_disclosure_patterns",
         "embedded_types_full_disclosure_patterns",

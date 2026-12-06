@@ -1,37 +1,7 @@
-"""Atomic decomposition and dynamic injection (plan step 6n).
-
-The recovered stock stood at whole-template level: a template
-was drawn whole and its slots filled. The owner's direction
-divides templates further, into atomic components with dynamic
-injection — subject, verb, time, and the other slot kinds — so
-generation composes at the atomic level.
-
-This module is the atom layer's one home:
-
-- The typed atom vocabulary (`ATOM_KINDS`) and the field
-  classifier (`classify_field`): every slot field the carried
-  stock uses maps to exactly one kind, by explicit record first
-  and a deterministic suffix rule second.
-- The atomizer (`atomize_text`, `build_records`): runs over the
-  three carried stocks — the frames variants (`data/frames.json`),
-  the alt groups (`data/altstock.json`), and the FP templates
-  (`data/falsepos.json`) — and records each template's atom
-  skeleton and slot map in `data/atoms.json`. A template that
-  does not decompose is recorded NON-DECOMPOSABLE with its own
-  reason: fixed text whose wording is the form (the boil
-  definitions are the standing example), a frames variant
-  carrying a pending slot, or a slot outside the vocabulary.
-- Dynamic injection (`AtomContext`, `render_skeleton`,
-  `render_alt_record`): in atomic mode a surface renders the
-  recorded skeleton, resolving each atom by kind from the
-  specimen's own state first — its subject form, its era, its
-  dates — and only then from the stock's carried sources. Atoms
-  inject values from generator state; injection never invents a
-  position.
-
-Whole-template draws remain the form for the named
-non-decomposable remainder.
-"""
+"""Atomic decomposition and dynamic injection (step 6n): templates divided into
+atomic components so generation composes at the atomic level. This module homes
+the typed atom vocabulary and field classifier, the atomizer over the three
+carried stocks, and dynamic injection from specimen state — inventing no position."""
 
 from __future__ import annotations
 
@@ -459,10 +429,9 @@ NON_DECOMPOSABLE = "non_decomposable"
 
 @dataclass(frozen=True)
 class AtomRecord:
-    """One template's atomization record: `skeleton` is the
-    template text with each `{field}` annotated `{field:kind}`,
-    `slots` its field -> kind map; a non-decomposable record
-    carries its `reason` instead."""
+    """One template's atomization record: `skeleton` is the template text with each
+    `{field}` annotated `{field:kind}`, `slots` its field -> kind map; a
+    non-decomposable record carries its `reason` instead."""
 
     id: str
     source: str  # "frames" | "altstock" | "falsepos"
@@ -475,12 +444,9 @@ class AtomRecord:
 def atomize_text(
     text: str, injectable: frozenset | None = None
 ) -> tuple[str, str, dict, str]:
-    """Atomize one template text: (status, skeleton, slots, reason).
-
-    `injectable`, where a surface's value machinery bounds it,
-    names the fields that machinery can fill; a template needing
-    a field outside it does not decompose.
-    """
+    """Atomize one template text: (status, skeleton, slots, reason). `injectable`,
+    where a surface's value machinery bounds it, names the fields that machinery
+    can fill; a template needing a field outside it does not decompose."""
     fields = _FIELD_RE.findall(text)
     if not fields:
         return NON_DECOMPOSABLE, "", {}, FIXED_TEXT_REASON
@@ -703,13 +669,9 @@ def _possessive(name: str) -> str:
 
 @dataclass
 class AtomContext:
-    """One specimen's injection context.
-
-    The values a specimen's own state supplies to its atoms:
-    its subject form, its fiscal year and derived dates, its
-    era. `resolve` answers for the fields the context owns and
-    returns None for the rest.
-    """
+    """One specimen's injection context: the values its own state supplies to its
+    atoms — subject form, fiscal year and derived dates, era. `resolve` answers
+    for the fields the context owns and returns None for the rest."""
 
     subject: str
     year: int
@@ -797,13 +759,9 @@ class AtomContext:
 
 
 def render_skeleton(skeleton: str, resolve, record: list | None = None) -> str:
-    """Render one recorded skeleton through a resolver.
-
-    `resolve(field, kind)` returns the atom's value for this
-    specimen; a None answer raises, naming the field. Where
-    `record` is a list, each atom's (field, kind, value) is
-    appended in skeleton order (the divergence measure).
-    """
+    """Render one recorded skeleton through a resolver: `resolve(field, kind)`
+    returns the atom's value for this specimen; a None answer raises, naming the
+    field. A list `record` collects each atom's (field, kind, value) in order."""
 
     def repl(match: re.Match) -> str:
         name, kind = match.group(1), match.group(2)
@@ -836,20 +794,9 @@ def render_alt_record(
     context: AtomContext | None,
     record_values: list | None = None,
 ) -> str:
-    """Render one decomposed altstock record in atomic mode.
-
-    The specimen context answers first for the atoms it owns;
-    every other atom resolves through the alt stock's own
-    carried sources, in the alt renderer's resolution order.
-    The record's group and entry ride its id.
-
-    The resolver's fill carries the generation slots the
-    composer owns (the alt renderer's own contract): the
-    context's subject and year with their derived forms, the
-    amount family, and company names for the counterparty and
-    acquisition-target slots (company2 / company3 / target).
-    A record whose atoms outrun the carried sources raises.
-    """
+    """Render one altstock record in atomic mode: the specimen context answers first
+    for atoms it owns; other atoms resolve through the alt stock's carried sources,
+    in the alt renderer's order. A record outrunning the carried sources raises."""
     _, group_id, entry, _ = record.id.split(":", 3)
     fill_rng = random.Random(f"alt-fill|{seed}")
     fill = {

@@ -1,10 +1,4 @@
-"""Step-6f specimens: composer remainder, AOCI, document sets.
-
-Every claim is proved from the specimen's state record; prose is
-read only in construction checks, which assert that a priced
-construction's surface form occurs across a fixed seed range —
-never that a proof follows from it.
-"""
+"""Step-6f specimens: composer remainder, AOCI, document sets."""
 
 from __future__ import annotations
 
@@ -42,9 +36,8 @@ _SLOTS = json.loads(
 )
 
 
-# ---------------------------------------------------------------
-# E2(a): compose() renders through the generation core
-# ---------------------------------------------------------------
+# --------------------------------------------------------------- E2(a): compose()
+# renders through the generation core ...
 
 
 def test_compose_state_counts_unchanged_by_integration():
@@ -60,11 +53,8 @@ def test_compose_state_counts_unchanged_by_integration():
     )
     assert specimen.state.exposure_counts[RiskClass.IR] == 1
     assert specimen.state.exposure_counts[RiskClass.FX] == 0
-    # The rendered prose is the sentence home's non-use family
-    # (construction check on the family's express forms). The
-    # marker set spans every variant `nonuse_sentence` can draw,
-    # so the check does not depend on which variant the seeded
-    # stream selects.
+    # The rendered prose is the sentence home's non-use family (construction check on
+    # the family's express forms).
     assert any(
         marker in specimen.text
         for marker in (
@@ -92,9 +82,8 @@ def test_compose_dedesignate_leg_state_and_family():
     assert specimen.state.proves_position(RiskClass.IR)
 
 
-# ---------------------------------------------------------------
-# E2(b): the not-designated family and the M31 pair
-# ---------------------------------------------------------------
+# --------------------------------------------------------------- E2(b): the not-
+# designated family and the M31 pair ...
 
 
 def test_not_designated_pattern_in_designation_eras_only():
@@ -149,9 +138,8 @@ def test_classification_trap_is_not_a_no_trading_statement():
     assert "trading" in specimen.text  # construction check
 
 
-# ---------------------------------------------------------------
-# E2(c): classed embedded narrative on the bifurcation facts
-# ---------------------------------------------------------------
+# --------------------------------------------------------------- E2(c): classed
+# embedded narrative on the bifurcation facts ...
 
 
 def test_embedded_bifurcated_proves_position_under_class_key():
@@ -175,9 +163,8 @@ def test_embedded_unbifurcated_is_non_usage():
     assert instrument.bifurcated is False
 
 
-# ---------------------------------------------------------------
-# E2(d): the credit-DQ placement seam is data, not a duplicate
-# ---------------------------------------------------------------
+# --------------------------------------------------------------- E2(d): the credit-DQ
+# placement seam is data, not a duplicate ...
 
 
 def test_creditdq_context_family_is_a_placement_seam():
@@ -186,9 +173,8 @@ def test_creditdq_context_family_is_a_placement_seam():
     assert {loc.value for loc in family.locations} == {"notes", "mdna"}
 
 
-# ---------------------------------------------------------------
-# E2(e) + E6: adoption and the AOCI family
-# ---------------------------------------------------------------
+# --------------------------------------------------------------- E2(e) + E6: adoption
+# and the AOCI family ---------------------------------------------------------------
 
 
 def test_adoption_specimen_uses_the_register_frame():
@@ -225,9 +211,8 @@ def test_aoci_nonderivative_is_never_evidence():
     assert specimen.state.instruments == ()
 
 
-# ---------------------------------------------------------------
-# E2(f): the completed subject inventory
-# ---------------------------------------------------------------
+# --------------------------------------------------------------- E2(f): the completed
+# subject inventory ---------------------------------------------------------------
 
 
 def test_subject_inventory_carries_the_tracked_forms():
@@ -244,9 +229,8 @@ def test_subject_inventory_carries_the_tracked_forms():
     } <= subjects
 
 
-# ---------------------------------------------------------------
-# E2(g): M17 / M18 constructions, M19 menu, M22 tags, M23 glue
-# ---------------------------------------------------------------
+# --------------------------------------------------------------- E2(g): M17 / M18
+# constructions, M19 menu, M22 tags, M23 glue ...
 
 
 def test_entry_verb_construction_occurs():
@@ -320,8 +304,7 @@ def test_glue_configurations_prove_assignment_truth():
         assert instrument.composition == "generic_derivative"
 
 
-# ---------------------------------------------------------------
-# E8: document sets
+# --------------------------------------------------------------- E8: document sets
 # ---------------------------------------------------------------
 
 

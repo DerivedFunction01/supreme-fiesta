@@ -1,9 +1,6 @@
-"""Completion authorizations.
-
-A completion is an authorized act: a cell may be marked complete
-only where an authorization row names it. Authorizations are granted
-through the store seam and checked through it; there is no side
-channel.
+"""Completion authorizations, granted and checked via the store seam.
+A cell may be marked complete only where an authorization row names
+it; there is no side channel around the seam.
 """
 
 from __future__ import annotations

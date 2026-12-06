@@ -1,15 +1,7 @@
 """Flags binary files changed in place across commits.
-
-A rewritten binary costs the repository its full size on every
-commit, forever. On this branch a binary that appears in two or
-more commits is a finding: mutable binaries live untracked or on
-another branch (fixtures for data of record, scratch for working
-stores), never committed in place here.
-
-Needs git history: a tree without a .git directory (an extracted
-archive) yields no findings, because the in-place fact is a history
-fact. Suffix fragments are assembled so this module does not carry
-every literal it hunts.
+A rewritten binary costs its full size on every commit, forever;
+one appearing in two or more commits is a finding. Mutable binaries
+live untracked or on another branch. Without git history, no hits.
 """
 
 from __future__ import annotations

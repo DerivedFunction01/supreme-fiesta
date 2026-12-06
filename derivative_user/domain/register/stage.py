@@ -1,9 +1,6 @@
-"""The stage-store builder.
-
-Builds a stage snapshot from register state: one text part per
-class plus a manifest carrying per-class counts. The stage form is
-append-only text (JSON lines and a JSON manifest), never a binary
-rewritten in place.
+"""Stage-store builder: a snapshot rendered from register state.
+Output is append-only text: one JSON-lines part per class plus a
+JSON manifest carrying per-class counts, never in-place binary.
 """
 
 from __future__ import annotations

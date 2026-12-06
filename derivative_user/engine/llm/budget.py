@@ -1,10 +1,7 @@
 """Budget enforcement and the spend ledger.
-
-A budget profile is policy data the caller names: a per-decision
-ceiling and a per-run cap. The client refuses past the cap (or routes
-to readers, when the profile says so). Every call — served, refused
-for price, or failed — is a ledger row, so a run's spend is accounted
-per instance and per model.
+A caller-named budget profile is policy data: a per-decision ceiling and
+a per-run cap. The client refuses past the cap (or routes to readers when
+the profile says so); every call - served, refused, failed - is a ledger row.
 """
 
 from __future__ import annotations
@@ -17,10 +14,8 @@ from derivative_user.engine.llm.config import BudgetProfile, ConfigDB
 
 class BudgetExceeded(RuntimeError):
     """A call would breach its budget profile.
-
-    Carries the profile's on_cap disposition so the client can apply
-    it: 'refuse' propagates; 'route-to-readers' becomes a routed
-    decision with no provider call.
+    Carries the profile's on_cap disposition: 'refuse' propagates;
+    'route-to-readers' becomes a routed decision with no provider call.
     """
 
     def __init__(self, message: str, *, on_cap: str) -> None:

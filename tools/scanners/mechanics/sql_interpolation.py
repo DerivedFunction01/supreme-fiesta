@@ -1,12 +1,7 @@
 """Flags SQL assembled from unescaped values at a query sink.
-
-Only the argument at the sink is inspected: an f-string, a
-percent-format, a concatenation with a non-constant operand,
-or a .format() call there is a finding. A bound parameter is
-never a finding, and a statement composed into a local first
-is deliberately unaffected. Modules that must compose SQL at
-a sink are declared in _SQL_COMPILER_PATHS, each an audited
-claim; tests and scanner infrastructure are exempt.
+Only the sink argument is inspected: an f-string, percent-format,
+non-constant concatenation, or .format() there is a finding, while
+bound parameters never are; locally composed statements are exempt.
 """
 
 from __future__ import annotations

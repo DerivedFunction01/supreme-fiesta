@@ -1,11 +1,6 @@
-"""Step-6e family-extension tests: E5 (non-use and termination
-form differentiation), E7 (issuer/warrant completion), E9 (the
-gen specimen family), and E10's FP additions (the boil form set,
-the refer family, creditdq, overlay assets, the per-base senses,
-and the crypto non-use forms).
-
-Every claim is proved from the state record; text reads are
-construction checks only.
+"""Step-6e family-extension tests.
+Covers E5 non-use and termination forms, E7 issuer completion, E9
+gen specimens, and E10 false-positive additions, proved from state.
 """
 
 from __future__ import annotations
@@ -76,9 +71,8 @@ def test_nu1_is_the_express_form():
 
 
 def test_nu2_carries_the_anchor_bound():
-    # Pass 1's ambiguity A1/A2, carried in state: the form prices
-    # at the anchor only, in-year use unstated — never an
-    # INACTIVE proof on its own.
+    # Pass 1 ambiguity A1/A2, carried in state: the form prices at
+    # the anchor only, never an INACTIVE proof on its own.
     specimen = nonuse_specimen("NU-2", 3, ERA, RiskClass.FX)
     scenario = specimen.state.scenario
     assert scenario["truth"] == "no_position_at_anchor"
@@ -168,9 +162,8 @@ def test_issued_warrant_equity_classified_is_issuer_truth():
 
 
 def test_issued_warrant_liability_classified_is_eq_position():
-    # R-B2's priced exception: a freestanding own-share
-    # instrument liability-classified as a derivative is a
-    # position, not an issuer instrument.
+    # R-B2 priced exception: a freestanding own-share instrument
+    # liability-classified as a derivative is a position.
     specimen = issued_warrant_specimen(3, ERA, InstrumentClassification.DERIVATIVE)
     state = specimen.state
     assert state.proves_position(RiskClass.EQ)

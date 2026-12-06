@@ -1,9 +1,6 @@
-"""The deposit family, on the store seam.
-
-One intent: write a result set into its store. A deposit builds one
-DAG node on top of the store's current tip and publishes it under
-the CAS guard — the per-specimen deposit scripts were this act
-re-written per run.
+"""Deposit family: write one result set into its store.
+A deposit builds a single DAG node atop the store's current tip and
+publishes it under the CAS guard.
 """
 
 from __future__ import annotations

@@ -1,12 +1,6 @@
-"""Step-8 landing pins for the names draw.
-
-The landed population form rides the edgar package's bundled
-parquet (offline, seeded); the slots-composition fallback stands
-for environments where the package is absent. The fallback's
-determinism is pinned here environment-independently: the
-population loader is stubbed to raise, and the draw must fall
-back and repeat exactly under a fixed seed.
-"""
+"""Step-8 landing pins for the names draw: the landed form rides the
+edgar package's bundled parquet (offline, seeded); the fallback's
+determinism is pinned here with the population loader stubbed."""
 
 from __future__ import annotations
 

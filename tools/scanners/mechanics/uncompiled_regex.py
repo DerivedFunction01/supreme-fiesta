@@ -1,9 +1,7 @@
-"""Flags uncompiled module-level regex calls.
-
-Calling re.search and friends with a pattern recompiles it on
-every invocation; compile once into a module-level constant and
-call its method instead. Scanner infrastructure is exempt: its
-patterns are enforcement data assembled at import.
+"""Flags uncompiled module-level regex calls in production code.
+Calling re.search and friends recompiles the pattern on every
+invocation; compile once into a module-level constant and call its
+method instead. Scanner infrastructure is exempt by design.
 """
 
 from __future__ import annotations

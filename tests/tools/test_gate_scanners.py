@@ -1,10 +1,6 @@
-"""Gate scanner proofs on constructed specimens (unittest form).
-
-Each scanner is proven on a tree that should trip it and on the
-shapes it must allow: the sanctioned CSV surfaces for the CSV
-scanner, the stores seam for the whole-store-read scanner, the
-registered home for the one-home scanner, and a real two-commit
-history for the in-place-binary scanner.
+"""Gate scanner proofs on constructed specimens, in unittest form.
+Each scanner is proven on a tree that trips it and on shapes it must
+allow: sanctioned CSV surfaces, the stores seam, a two-commit history.
 """
 
 from __future__ import annotations

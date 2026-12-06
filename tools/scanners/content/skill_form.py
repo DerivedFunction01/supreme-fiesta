@@ -1,9 +1,7 @@
-"""Flags history narration in skill files.
-
+"""Flags history narration inside skill files.
 Skill files state the present only: dates, changelog headings,
-superseded-rule language, and provenance tags in skill prose
-are findings. The date legs are living_dates' own, imported
-from their home and re-ruled under this scanner's prefix.
+superseded-rule language, and provenance tags are findings. Date
+legs are imported from their living_dates home, re-ruled here.
 """
 
 from __future__ import annotations

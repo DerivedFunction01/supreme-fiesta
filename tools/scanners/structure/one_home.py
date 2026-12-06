@@ -1,9 +1,7 @@
-"""Flags a shared shape defined outside its one home.
-
+"""Flags a shared shape defined outside its one registered home.
 Shared recognizers and helpers have one homed module per intent,
-registered in _HOMES. A top-level definition of a registered name
-in any other module is a private copy and a finding: extend the
-home, never define locally.
+registered in _HOMES. Defining a registered name anywhere else is
+a private copy and a finding: extend the home, never define locally.
 """
 
 from __future__ import annotations

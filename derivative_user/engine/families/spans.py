@@ -1,9 +1,7 @@
 """Span construction: the stage's input contract, one home.
-
-Sentence-boundary cutting, furniture stripping, full entity decode,
-and anchor binding were re-implemented per pass. Here they are one
-pipeline: raw body text in, anchored spans out, spans at natural
-length — never truncated.
+Sentence-boundary cutting, furniture stripping, full entity decode, and
+anchor binding are one pipeline here: raw body text in, anchored spans
+out, spans at natural length - never truncated.
 """
 
 from __future__ import annotations
@@ -25,10 +23,8 @@ class Span:
 
 def strip_furniture(text: str, *, extra_patterns: tuple[str, ...] = ()) -> str:
     """Drop furniture lines: page markers and empty lines.
-
-    Furniture is what a page carries that is not content — page
-    numbers and their kin. Callers may add patterns for their form;
-    the defaults are the generic shapes only.
+    Furniture is non-content a page carries (page numbers and kin); callers
+    may add patterns for their form - defaults are generic shapes only.
     """
     patterns = [_PAGE_LINE, *(re.compile(p) for p in extra_patterns)]
     kept = []

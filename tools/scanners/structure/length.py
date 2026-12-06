@@ -1,9 +1,7 @@
 """Flags code files over the line cap and creep-band growth.
-
-Over MAX_LINES is a finding; a non-suite file in the creep band
-lists as a notice and may not grow past HEAD. Sanctioned over-cap
-files are named in _SANCTIONED with their reason and list as
-notices, so the sanction is visible in every run.
+Over MAX_LINES is a finding; a non-suite file inside the creep
+band lists as a notice and may not grow past HEAD. Named sanctioned
+over-cap files list as notices, visible in every run.
 """
 
 from __future__ import annotations

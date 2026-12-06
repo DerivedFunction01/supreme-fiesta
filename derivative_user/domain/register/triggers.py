@@ -1,9 +1,7 @@
-"""The trigger table.
-
-Triggers are data: a row names a class, the state a cell must be in,
-the state it must not yet have reached in a companion class, and the
-action that fires. Evaluation is a pure read over the store; firing
-an action is the caller's act, recorded by the caller.
+"""Trigger table: triggers as data rows over register state.
+A row names a class, a required state, a companion-class state not
+yet reached, and the firing action; evaluation is a pure store read
+and the caller records any action it fires.
 """
 
 from __future__ import annotations

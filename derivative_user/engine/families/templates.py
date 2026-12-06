@@ -1,9 +1,7 @@
-"""The template and sliding-window engine.
-
-Templates are patterns with one named group, 'value', matched over
-windows of consecutive spans: a construction may be interrupted, so
-the search joins spans into windows and reports the span the match
-starts in. The window width prices the interruption.
+"""Template and sliding-window engine over consecutive spans.
+Patterns carry one named group, 'value'; windows join spans so an
+interrupted construction still matches, and each match reports the
+span it starts in. Window width prices the interruption.
 """
 
 from __future__ import annotations

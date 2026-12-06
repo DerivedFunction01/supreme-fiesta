@@ -1,11 +1,7 @@
 """The catalog: the single reader of a DAG store.
-
-Resolution walks the lineage from the named snapshot (or the branch
-tip), newest first, failing closed on a broken parent link. By-key
-fetch prunes by part key bounds and row-group statistics, so it
-touches only the part and row range that holds the key. Full reads
-are chunked iterators with a named chunk bound; there is no
-whole-store read API.
+Resolution walks lineage from the named snapshot (or branch tip), newest
+first, failing closed on a broken parent link. By-key fetch prunes by part
+bounds and row-group statistics; full reads are bounded chunked iterators.
 """
 
 from __future__ import annotations
@@ -155,10 +151,8 @@ class Catalog:
         branch: str = "main",
     ) -> Iterator[pa.Table]:
         """Yield the relation in bounded chunks, newest first.
-
-        Upsert relations shadow by key: a key already yielded from a
-        newer node is not yielded again from an ancestor. The
-        shadowing set holds keys only, never rows.
+        Upsert relations shadow by key: a key yielded from a newer node is not
+        yielded again from an ancestor; the shadowing set holds keys, never rows.
         """
         if chunk_rows <= 0:
             raise ValueError("chunk_rows must be positive")

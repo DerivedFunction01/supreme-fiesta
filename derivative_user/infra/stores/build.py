@@ -1,10 +1,7 @@
 """Node building: stage a node's parts and manifest under a store.
-
-Parts are written sorted by key and split at the relation's
-max_rows_per_part; each part descriptor carries its sha256, row
-count, byte size, and key bounds. The provenance rows land as the
-reserved provenance relation. The snapshot id is derived from the
-finished descriptors — a node's identity is its verified content.
+Parts are written sorted by key, split at max_rows_per_part; each
+descriptor carries sha256, row count, byte size, and key bounds.
+Provenance lands as the reserved relation; identity is content.
 """
 
 from __future__ import annotations

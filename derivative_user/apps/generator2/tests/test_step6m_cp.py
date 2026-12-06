@@ -1,12 +1,6 @@
-"""Step-6m tests: the mined CP constructions.
-
-The fixture-mining record (census/mined-templates-cp.md) attested
-the filer's stance and election facts as the axis old2 never
-carried. These tests pin the builds: every family generates with
-its truth proved from state, era availability follows the
-specimens, and the stance table rows carry their sides in the
-table's state.
-"""
+"""Step-6m tests: the mined CP constructions. Every family generates
+with its truth proved from state, era availability follows the
+specimens, and stance table rows carry their sides in table state."""
 
 from __future__ import annotations
 

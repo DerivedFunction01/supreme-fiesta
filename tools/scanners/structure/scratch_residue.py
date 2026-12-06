@@ -1,9 +1,7 @@
-"""Flags scratch residue in the deliverable tree.
-
-Covers paths named as scratch, run logs and store files anywhere in
-the tree, caches, and draft markers in source files. Residue is a
-path-level finding as well as a text finding, so this scanner walks
-names in addition to contents.
+"""Flags scratch residue anywhere in the deliverable tree.
+Coverage spans scratch-named paths, run logs and store files,
+caches, and draft markers in source files. Residue is both a
+path-level and a text finding, so names are walked too.
 """
 
 from __future__ import annotations

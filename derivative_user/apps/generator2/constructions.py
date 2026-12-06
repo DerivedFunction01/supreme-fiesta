@@ -1,31 +1,7 @@
 """Construction families: the instrument menu (plan step 6f, E2).
-
-The menu construction (final-pass M19, lane 14's instrument-menu
-family): a disclosure sentence listing instrument nouns from one
-class's set, closed by a position term — "Derivative instruments,
-including interest rate swaps, caps, floors and collars, with
-aggregate notional amounts of…" — priced by pairwise clique, not
-wide-window span. Its template source is generator2's own
-archetype stock. The realization here lists the class's full
-composition set from the inventory and places every listed
-instrument in the state record, so the state proves the listed
-instruments as a set: a noun in the prose with no instrument
-behind it, or an instrument placed but not listed, is a
-construction defect this form cannot produce.
-
-Two register constructions stand here beside the menu (M31):
-the de minimis present-use form (R-D7) — a held position whose
-aggregate amount is small, the amount carrying no truth weight —
-and the cross-class presence form (R-D8) — a position of one
-class realized inside another class's section, the section's
-class untouched in state.
-
-The compound-context realization (F26) also stands here: the
-inventory's 97 compound contexts (a modifier over a head base —
-"conditional variance swap") are consumed by a sentence
-builder that realizes the compound instrument form over a
-placed composition whose base the context's head names, the
-state naming the cell and the composition it rides.
+The menu lists a class full composition set and places every listed
+instrument in state. Also here: de minimis (R-D7), cross-class
+presence (R-D8), and compound-context forms (F26).
 """
 
 from __future__ import annotations
@@ -88,11 +64,8 @@ def class_compositions(cls: RiskClass) -> tuple:
 
 def menu_sentence(c, cls: RiskClass, kind: PositionKind) -> str:
     """Render the menu for one class and place its instruments.
-
-    Every composition in the class's set is listed and placed;
-    the closing position term is the aggregate notional at the
-    composer's statement date.
-    """
+    Every composition in the class set is listed and placed; the
+    closing term is aggregate notional at the statement date."""
     records = class_compositions(cls)
     subject = c.subj()
     total = c.rng.randint(25, 2400)
@@ -122,12 +95,8 @@ def menu_specimen(
     kind: PositionKind = PositionKind.HELD,
 ) -> Specimen:
     """One instrument-menu specimen for a class.
-
-    The frame family's record gates the realization (family
-    `menu`, notes, the held/designated roles); the state record
-    carries the listed set by composition key, so the listed set
-    is provable without reading the prose.
-    """
+    The frame family record gates the realization; state carries the
+    listed set by composition key, provable without reading prose."""
     family = _FAMILIES["menu"]
     if not family.allows(
         era=era, location=StatementLocation.NOTES, role=kind.value, cls=cls
@@ -172,19 +141,9 @@ def _article(noun_phrase: str) -> str:
 
 
 def compound_context_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
-    """A compound-context instrument realized over a placed
-    composition (F26).
-
-    The compound contexts are modifier-over-head instrument
-    forms ("conditional variance swap", "asian option"). The
-    builder places the class's instruments, selects a context
-    whose head base names one of the placed compositions'
-    bases, and realizes the compound form in a sentence over
-    that composition. The state names the context's cell and
-    the composition the compound form rides, so the realization
-    is provable without reading the prose. A draw placing no
-    composition any context heads is refused, naming the class.
-    """
+    """A compound-context instrument over a placed composition (F26).
+    Builder selects a context whose head names a placed composition
+    base and realizes it; a draw no context heads is refused."""
     composer = _Composer(
         SpecimenRequest(seed=seed, era=era, positions={cls: PositionKind.HELD})
     )
@@ -260,16 +219,8 @@ def _state_from(
 
 def de_minimis_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
     """A held position of de minimis aggregate amount (R-D7).
-
-    The register's de minimis rule: presence is presence at any
-    amount — a small aggregate states a position, and the amount
-    decides nothing. The specimen places the class's instruments
-    with notionals drawn small (the aggregate stays in single
-    digits of $ millions), states the holding and the aggregate,
-    and its state proves the position from the instruments; the
-    scenario names the de minimis form so the priced truth —
-    position held, amount notwithstanding — travels with it.
-    """
+    Presence is presence at any amount: notionals are drawn small, the
+    holding is stated, and state proves the position regardless."""
     composer = _Composer(
         SpecimenRequest(seed=seed, era=era, positions={cls: PositionKind.HELD})
     )
@@ -302,15 +253,9 @@ def cross_class_presence_specimen(
     present_class: RiskClass,
     judged_class: RiskClass,
 ) -> Specimen:
-    """A position of one class inside another class's section (R-D8).
-
-    The named construction: the prose runs under the judged
-    class's section heading and realizes the present class's
-    position there. The state proves the present class's
-    position and proves nothing for the judged class — section
-    placement is not class evidence, and the scenario names
-    both classes so the construction is checkable from state.
-    """
+    """A position of one class inside another class section (R-D8).
+    Prose runs under the judged class heading; state proves the present
+    class position and nothing for the judged class."""
     if present_class is judged_class:
         raise ValueError(
             "cross-class presence needs two distinct classes; "

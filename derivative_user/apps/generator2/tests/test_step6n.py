@@ -1,37 +1,6 @@
-"""Step-6n tests: atomic decomposition and dynamic injection.
-
-The atom layer's claims, each pinned here:
-
-- Coverage is total and honest: every template in the three
-  carried stocks (frames variants, altstock pattern entries, FP
-  templates) has exactly one atom record; a record either
-  decomposes (skeleton + slot map over the typed vocabulary) or
-  stands non-decomposable with its own reason. The data file is
-  the atomizer's output — regeneration reproduces it exactly.
-- Atomic generation injects from state: the stock surface
-  renders decomposed variants through their skeletons with the
-  composer's own values (placed instruments, the paradigm
-  engine's verb crossings); the FP surface pins its time atoms
-  to the specimen's era; the alt surface answers its subject
-  and time atoms from the specimen context before the carried
-  sources.
-- The variety claim is measured, on a 60-document seeded panel
-  over the decomposed stock and on a controlled divergence draw:
-  recurrence holds the standing bars (rate <= 0.010, no
-  sentence in more than 2 documents), and component positions
-  vary across specimens sharing a skeleton — subject, verb, and
-  time named separately.
-
-Panel sampling discipline (stated, not hidden): the panel draws
-each template segment skeleton into at most 2 documents and
-each FP family into at most 2 documents. The caps bind the
-sampling of shared constituents — the fixed tail sentences and
-one-atom segments the stock carries in many records (an FP
-family's tail is the family's form, carried by most of its
-templates) — never the rendering of a drawn template: every
-drawn template renders whole, and atom-filled sentences are
-never rejected.
-"""
+"""Step-6n tests: atomic decomposition and dynamic injection. Coverage
+is total: every carried template has exactly one atom record, decomposed
+or standing non-decomposable with its reason; variety bars are measured."""
 
 from __future__ import annotations
 
@@ -106,11 +75,8 @@ def test_vocabulary_names_the_required_kinds():
         "standard",
     ):
         assert kind in atoms.ATOM_KINDS
-    # Every required kind is exercised by the decomposed stock
-    # except counterparty: every counterparty-carrying variant
-    # also carries a pending slot, so no decomposed record
-    # exercises it — the gap is the pending carry, named in the
-    # step report.
+    # Every required kind is exercised by the decomposed stock except
+    # counterparty: its variants also carry a pending slot — the gap.
     exercised = Counter()
     for record in _LOADED.values():
         if record.status == atoms.DECOMPOSED:
@@ -212,9 +178,8 @@ def test_stock_atomic_verb_atoms_are_engine_placed():
             composer, "notional", RiskClass.IR, PositionKind.HELD, atomic=True
         )
         assert "{" not in text
-    # The notional stock carries {verb} templates; in atomic mode
-    # the verb atom is placed through the paradigm engine, and
-    # every placed form is the paradigm's attested form.
+    # The notional stock carries {verb} templates; in atomic mode the verb
+    # atom is placed through the paradigm engine, in attested forms only.
     assert len(composer.engine.crossings) > before
     for crossing in composer.engine.crossings:
         assert crossing.form == composer.engine.form(crossing.lexeme, crossing.slot)
@@ -262,9 +227,8 @@ def test_fp_atomic_time_atoms_are_era_pinned():
 
 
 def test_fp_atomic_asu_atom_refuses_a_pre_2009_era():
-    # The ASU numbering begins in 2009; a pre-2009 specimen's
-    # state has no ASU-number atom to inject, and atomic mode
-    # refuses rather than anachronize. Post-2009 eras render.
+    # ASU numbering begins in 2009; a pre-2009 specimen has no ASU-number
+    # atom to inject, so atomic mode refuses. Post-2009 eras render.
     asu_records = [
         r
         for r in atoms.records_for(_LOADED, source="falsepos", status=atoms.DECOMPOSED)
@@ -364,12 +328,8 @@ def test_alt_atomic_context_injection_and_determinism():
 
 
 def test_alt_atomic_renderability_sample():
-    # The full census stands in the step report (5,180 of 5,794
-    # decomposed alt records render cleanly; the remainder
-    # dead-end on slot sources the step-6i carry names but does
-    # not include — `swap_types` above all — a gap the
-    # whole-template alt render shares, leaving the slot standing
-    # in its text). This test samples the same measure.
+    # The full census stands in the step report (5,180 of 5,794 decomposed
+    # alt records render cleanly); this test samples the same measure.
     context = atoms.AtomContext(
         subject="Meridian Logistics Inc.",
         year=2011,
@@ -503,11 +463,8 @@ def test_divergence_at_atomic_positions():
             per_kind[kind][1] += 1
         shares.append(varied / positions)
     assert shares and sum(shares) / len(shares) >= 0.90
-    # Subject, verb, and time named separately: each varies at
-    # the great majority of its measured positions. (A frames
-    # {verb} atom with a single attested lexeme for its slot is
-    # the honest exception the share prices in: its form is
-    # fixed by the paradigm, not by a draw.)
+    # Subject, verb, and time named separately: each varies at the great
+    # majority of its measured positions; a single-lexeme verb atom is fixed.
     for kind in ("subject", "verb", "time"):
         varied, total = per_kind[kind]
         assert total > 0, kind
@@ -538,9 +495,8 @@ _FRAMES_ROTA = [
 
 
 class _Caps:
-    """The panel's sampling caps, as stated in the module
-    docstring: segment skeletons and FP families, 2 documents
-    each."""
+    """The panel's sampling caps, as stated in the module docstring:
+    segment skeletons and FP families, 2 documents each."""
 
     def __init__(self):
         self.segment_draws = Counter()

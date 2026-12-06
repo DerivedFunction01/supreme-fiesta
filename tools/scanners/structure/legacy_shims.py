@@ -1,9 +1,7 @@
-"""Flags backward-compatibility wording, identifiers, and aliases.
-
-There are no shims: a compatibility phrase in code or comments,
-a banned part in an identifier or class name, or a bare CamelCase
-alias binding is a finding. Scanner infrastructure is exempt by
-design; the mirror test is exempt by name.
+"""Flags compatibility wording, identifiers, and aliases.
+A compatibility phrase in code or comments, a banned identifier
+part, or a bare CamelCase alias binding is a finding. Scanner
+infrastructure is exempt by design; the mirror test by name.
 """
 
 from __future__ import annotations

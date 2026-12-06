@@ -1,11 +1,6 @@
-"""Step-6k tests: the standards-update family.
-
-Per-era generation, era gating by construction (no ASU before
-the 2009 numbering, no SFAS under the offsetting register),
-date-consistency refusals (no update issued after the specimen's
-fiscal year, no stance the dates forbid), the stance forms, the
-no-grounding proof, and determinism.
-"""
+"""Step-6k tests: the standards-update family — per-era generation, era
+gating by construction, date-consistency refusals, the stance forms,
+the no-grounding proof, and determinism."""
 
 from __future__ import annotations
 
@@ -34,9 +29,8 @@ _ERA_YEARS = {
 
 def test_catalog_carries_at_least_three_forms_per_era():
     catalog = load_pronouncements()
-    # Pronouncement types per era register: the pre-codification
-    # registers span several issuance forms; the offsetting
-    # register's update prose is ASU-only by construction.
+    # Pronouncement types per era register: pre-codification registers span
+    # several issuance forms; the offsetting register's prose is ASU-only.
     expected_forms = {
         Era.PRE2001: {"sfas", "eitf", "sab"},
         Era.FAS133: {"sfas", "fsp", "eitf", "sab", "dig"},
@@ -248,9 +242,8 @@ def test_pre2001_forms_span_sfas_eitf_sab_and_dig():
     for year in range(1996, 2001):
         forms |= {entry.form for entry in pronouncements_for(Era.PRE2001, year)}
     assert {"sfas", "eitf", "sab", "dig"} <= forms
-    # And the attested DIG form draws: B36, in a fiscal 2000
-    # specimen, stands in an open stance (adoption rides the
-    # SFAS 133 transition year).
+    # And the attested DIG form draws: B36, in a fiscal 2000 specimen,
+    # stands in an open stance (adoption rides the SFAS 133 transition).
     specimen = standards_update_specimen(
         4, Era.PRE2001, fiscal_year=2000, pronouncement="digb36"
     )

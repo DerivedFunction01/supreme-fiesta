@@ -1,10 +1,7 @@
 """Flags path construction outside the paths spine.
-
-One home determines the root: derivative_user/foundation/paths.
-Root climbs, __file__ chains, slash-carrying path literals, join
-constructions, and cwd roots outside the sanctioned homes are
-findings. The starter's hardcoded-root leg is not carried: the
-infra-paths scanner owns absolute home paths in tracked text.
+One home determines the root: derivative_user/foundation/paths. Root climbs,
+__file__ chains, slash-carrying literals, join constructions, and cwd roots
+outside sanctioned homes are findings; absolute home paths are infra-paths'.
 """
 
 from __future__ import annotations
@@ -50,10 +47,9 @@ _PATH_SUFFIXES = {
 }
 _FIRST_SEGMENTS = {"data", "var"}
 
-# Declared derivations, in the source's declaration form:
-# {path, kind}. A declared finding prints as a notice with its
-# kind and never fails the gate; a declaration whose file no
-# longer carries a pattern is a stale-exception finding.
+# Declared derivations, in declaration form {path, kind}: a declared finding
+# prints as a notice with its kind and never fails the gate; a declaration
+# whose file no longer carries a pattern is a stale-exception finding.
 EXCEPTIONS: tuple[dict[str, str], ...] = (
     {
         "path": "check.py",

@@ -1,22 +1,7 @@
-"""Aliasing: state-tracked short-form reference (Intent 2, M28e).
-
-A filing introduces an instrument class by its full form and
-then refers to it by a short alias — "interest rate swaps",
-thereafter "the swaps". The binding is document-level: the
-introduction phrase and the alias phrase both stand in the
-document, and the alias means the introduced set. Generator2's
-alias-binding form (the form the priced leaves carry) requires
-both phrases; the NO_ALIAS form is its priced counterpart —
-every reference in the full form, the alias never used, each
-instrument type's references independent of any binding.
-
-The binding is state: the specimen's scenario records the
-introduction phrase, the alias phrase, and the binding, so a
-consumer proves the alias form from the record, never from a
-prose read. The alias pair derives from the class's placed
-composition record — the introduction is the record's plural,
-the alias its definite short form.
-"""
+"""Aliasing: state-tracked short-form reference. A filing introduces an
+instrument class by its full form, then refers to it by a short alias;
+both phrases stand in the document; the NO_ALIAS form never binds. The
+binding is recorded in scenario state and proved from it, not prose."""
 
 from __future__ import annotations
 
@@ -35,12 +20,9 @@ from derivative_user.apps.generator2.generate import _Composer
 
 
 def alias_pair(record) -> tuple[str, str]:
-    """A composition record's (introduction, alias) pair.
-
-    The introduction is the record's full plural form; the
-    alias is the definite short form filings bind to it
-    ("interest rate swaps" → "the swaps").
-    """
+    """A composition record's (introduction, alias) pair: the record's
+    full plural form, and the definite short form filings bind to it
+    ("interest rate swaps" → "the swaps")."""
     introduction = record.plural()
     short = introduction.split()[-1]
     return introduction, f"the {short}"
@@ -114,12 +96,9 @@ def alias_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
 
 
 def no_alias_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
-    """The NO_ALIAS form: full-form references only.
-
-    No binding is made and the alias phrase never appears —
-    each reference stands in the full form, so no document-
-    level short form exists for a reader to resolve.
-    """
+    """The NO_ALIAS form: full-form references only — no binding is made
+    and the alias phrase never appears, so no document-level short form
+    exists for a reader to resolve."""
     composer, record = _placed(seed, era, cls)
     introduction, alias = alias_pair(record)
     subject = composer.subj()

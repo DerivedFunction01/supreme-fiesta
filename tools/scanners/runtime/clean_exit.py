@@ -1,10 +1,7 @@
-"""Flags process exits in library code.
-
-Process-exit calls are findings in the foundation, domain,
-infra, and engine layers. The apps layer is out of scope, and
-an exit below a __main__ guard is allowed: the entry point
-decides. Tools and the gate itself are entry machinery, out of
-this scanner's population.
+"""Flags process exits inside library code.
+Exit calls are findings across the foundation, domain, infra, and
+engine layers. The apps layer is out of scope, an exit below a
+__main__ guard is allowed, and tools plus the gate are exempt.
 """
 
 from __future__ import annotations

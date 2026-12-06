@@ -155,3 +155,4 @@ def test_prose_length_caps_by_surface(tmp_path: Path) -> None:
     hits = prose_length.scan(tmp_path)
     rels = {rel for rel, _l, _r in hits}
     assert rels == {"mod.py", "tests/test_mod.py"}
+    assert prose_length.EXEMPT == {}

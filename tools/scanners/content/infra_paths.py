@@ -1,9 +1,7 @@
 """Flags infrastructure path and home references in tracked text.
-
-Covers absolute home paths, agent-infrastructure directories, harness
-and workspace absolute roots, and infrastructure repository names.
-Patterns are assembled from fragments so this module does not carry the
-literals it hunts.
+Coverage spans absolute home paths, agent-infrastructure folders,
+harness and workspace roots, and infrastructure repository names.
+Patterns are fragment-assembled; the hunted literals never sit here.
 """
 
 from __future__ import annotations

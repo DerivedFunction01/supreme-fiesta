@@ -1,9 +1,7 @@
 """Flags production code that loads CSV.
-
-Tables of record are Parquet (the conversion tool's form); a loader
-that still opens the CSV is a defect. Sanctioned CSV surfaces are
-named in _SANCTIONED, each with its scope. Patterns match call
-shapes, not bare filename strings.
+Tables of record are Parquet; a loader that still opens CSV is a defect.
+Sanctioned CSV surfaces are named in _SANCTIONED, each with its scope.
+Patterns match call shapes, not bare filename strings.
 """
 
 from __future__ import annotations
@@ -14,10 +12,9 @@ from pathlib import Path
 from tools.scanners._common import iter_text_files
 
 RULE = "csv-loader"
-# Sanctioned CSV surfaces, named with their scope: the conversion
-# tool reads the CSVs it retires; the classifier CLI touches CSV as
-# interchange only — fiscal-year CSV in, scores CSV out — and holds
-# no table of record in CSV.
+# Sanctioned CSV surfaces, with scope: the conversion tool reads the CSVs
+# it retires; the classifier CLI touches CSV as interchange only (fiscal-year
+# in, scores out) and holds no table of record in CSV.
 _SANCTIONED = {
     "tools/convert_oracle.py",
     "derivative_user/engine/families/classifier.py",

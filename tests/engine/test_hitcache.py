@@ -24,11 +24,8 @@ STAMP = "2026-01-01T00:00:00Z"
 
 
 def efts_cache() -> HitCache:
-    """Leaves a and b over two snapshots' worth of synthetic docs.
-
-    a: doc-1, doc-2, doc-3 (doc-3 is a 10-K/A txt filing)
-    b: doc-2, doc-3, doc-4
-    universe: doc-1 .. doc-5
+    """Leaves a and b over two snapshots: a = doc-1, doc-2, doc-3 (doc-3 is a
+    10-K/A txt filing); b = doc-2, doc-3, doc-4; universe: doc-1 .. doc-5.
     """
     cache = HitCache(":memory:")
     rows_a = [
@@ -304,9 +301,8 @@ class ProvenanceTest(unittest.TestCase):
             evaluate(self.cache, "MIX a NEAR(3) rb", source="efts", snapshot_id=SNAP)
 
     def test_mix_unregistered_leaf_is_named_miss(self) -> None:
-        # Step-4 specimen EQ-23b (cured form): under MIX, a leaf
-        # registered under no source is a named miss in the result,
-        # uniform with the non-MIX path — no exception escapes.
+        # EQ-23b under MIX: a leaf registered under no source is a named miss
+        # in the result, uniform with the non-MIX path - no exception escapes.
         result = evaluate(
             self.cache, "MIX a AND ghost", source="efts", snapshot_id=SNAP
         )

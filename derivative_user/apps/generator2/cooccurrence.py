@@ -1,34 +1,7 @@
 """Deliberate co-occurrence composition (plan step 4).
-
-The old2 generator assembled document frames independently, so no
-document-level conjunction pattern was realizable on demand (census
-weakness 4: realizability 0 of the pattern inventory). This layer
-inverts that: a request's pattern — classes held with positions,
-classes mention-only, classes expressly absent, NONUSE legs, NEAR
-pairs at the cascade's priced widths, and cross-class conjunction
-splits — is first laid out as a placement plan in generator state,
-then rendered, then proved in the state record from the plan. The
-proof never reads the prose back.
-
-Persona-first derivation (plan Design section): when a request
-carries a persona and its action plan, the realized pattern is the
-action plan's projection across classes — `project_actions` maps
-the plan to position semantics (a dedesignate in one class beside
-an initiate in another is a cross-class pattern this layer
-realizes as such), and `compose` checks the request's stated
-positions against that projection before placing anything.
-
-Integration (step 6f): the placement plan, the pattern
-bookkeeping, and the state-record assembly in this module are the
-permanent layer. The sentence frames for the core patterns —
-multi-class conjunction, cross-class split, the cross-class
-action pattern, mention-only, and the non-use NOT leg — render
-through the generation core (`derivative_user.apps.generator2.generate`'s composer and
-`derivative_user.apps.generator2.sentences`' families), primed with the plan's own
-placements, so a composed specimen's prose and its state record
-name the same instruments. The NEAR sentences keep their own
-construction: a NEAR pair is a token-exact gap built between the
-two anchor phrases, not a frame, and was never a stub.
+A request pattern is laid out as a placement plan in state, then
+rendered, then proved from the plan; the proof never reads prose.
+Persona patterns project via `project_actions`; NEAR pairs are exact.
 """
 
 from __future__ import annotations
@@ -85,10 +58,8 @@ _POSITION_KINDS = (
     PositionKind.EXITED,
 )
 
-# The plan's per-class instrument: a real composition key from
-# the inventory, so the state record and the rendered prose name
-# the same instrument. The anchors are the NEAR construction's
-# phrases — the priced surface the cascade's widths measure.
+# Per-class instrument: a real composition key, so state and prose
+# name the same instrument. Anchors are the NEAR phrases.
 COMPOSITIONS: dict[RiskClass, str] = {
     RiskClass.IR: "interest_rate_swap",
     RiskClass.FX: "fx_forward",
@@ -143,14 +114,8 @@ def project_actions(
     persona: Persona, actions: tuple[PlannedAction, ...]
 ) -> dict[RiskClass, PositionKind]:
     """Project an action plan onto position semantics.
-
-    Position semantics in the state record are the action plan's
-    projection (plan Design section): what the plan's actions
-    produce, class by class — never inferred from prose. A class
-    with no planned action is absent from the specimen; an express
-    non-use combined with a position action for the same class is a
-    contradiction and raises.
-    """
+    Semantics are the plan projection, class by class, never inferred
+    from prose; non-use plus a position action for one class raises."""
     by_class: dict[RiskClass, list[ActionKind]] = {cls: [] for cls in RiskClass}
     for action in actions:
         by_class[action.risk_class].append(action.kind)
@@ -233,13 +198,9 @@ def _instrument(
 
 
 def _renderer_request(request: SpecimenRequest) -> SpecimenRequest:
-    """The request the rendering composer is built from. The
-    composer is this layer's text renderer only — the plan's
-    state is assembled from the plan, never from the composer —
-    so a persona exposure composition key the inventory does not
-    carry is rendered unpinned here rather than refused: the
-    pinned-key refusal is generate()'s discipline for its own
-    specimens, and compose's proof does not read the renderer."""
+    """The request the rendering composer is built from.
+    Composer renders text only; state assembles from the plan, so an
+    unpinned persona key renders here rather than being refused."""
     if request.persona is None:
         return request
     exposures: dict[RiskClass, ExposureState] = {}
@@ -284,10 +245,9 @@ def _plan(request: SpecimenRequest) -> _Plan:
         return positions.get(cls, PositionKind.ABSENT)
 
     def prime(cls: RiskClass) -> None:
-        """Prime the rendering composer with the plan's placement
-        for a class, so the sentence families render the plan's
-        instrument — the same composition the state record
-        carries — rather than drawing one of their own."""
+        """Prime the composer with the plan placement for a class.
+        Sentence families then render that instrument, the same
+        composition the state record carries."""
         composer._placed[cls] = [_COMPOSITIONS_BY_KEY[COMPOSITIONS[cls]]]
         composer.instruments.append(_instrument(cls, kind_of(cls), dedesignated))
 
@@ -312,10 +272,8 @@ def _plan(request: SpecimenRequest) -> _Plan:
                 cls=cls,
             )
         ):
-            # The not-designated family (step 6f): a held class
-            # carrying no designation, in a designation-regime
-            # era, realizes the never-designated language as its
-            # own family — distinct from dedesignation (R-B6).
+            # Not-designated family (step 6f): held class, no designation, in a
+            # designation-regime era; distinct from dedesignation (R-B6).
             text += " " + designation.not_designated_sentence(composer, cls)
             plan.not_designated.append(cls)
         return text
@@ -385,20 +343,9 @@ def _render(plan: _Plan, request: SpecimenRequest) -> str:
 def compose(
     request: SpecimenRequest, *, era_register_version: str | None = None
 ) -> Specimen:
-    """Realize a request's co-occurrence pattern by construction.
-
-    The state record is assembled from the placement plan alone:
-    exposure counts and the exposure map derive from the instruments
-    the plan placed, the realized NEAR pairs and their token gaps
-    are the plan's own bookkeeping, and the pattern summary in the
-    scenario source names every leg the plan realized.
-
-    Persona-first form: when the request carries a persona and an
-    action plan, the request's positions must equal the action
-    plan's projection (`project_actions`) — a divergence raises,
-    because position semantics are the projection, checked against
-    the plan, never a second source of truth beside it.
-    """
+    """Realize a request co-occurrence pattern by construction.
+    State assembles from the placement plan alone; with a persona, the
+    request positions must equal the `project_actions` projection."""
     actions_by_class: dict[str, list[str]] = {}
     if request.persona is not None and request.actions:
         projected = project_actions(request.persona, request.actions)
@@ -477,14 +424,9 @@ def compose(
     return Specimen(text=text, state=state)
 
 
-# Evidence-tag patterns (final-pass M22) and risk-phrase glue
-# (final-pass M23): named co-occurrence forms the tagger's own
-# apparatus prices, realized as specimens whose state records
-# prove the shape. Acct-cik's evidence-tag taxonomy
-# (DISAMBIGUATION-PLAN: the sentence tags are NEAR probes) —
-# what acct-cik knew about which co-occurrences mean evidence:
-# each tag is an instrument beside a value, date, maturity, or
-# transaction anchor at sentence width.
+# Evidence-tag patterns (M22) and risk-phrase glue (M23): each tag
+# is an instrument beside a value, date, maturity, or transaction
+# anchor at sentence width; state records prove the shape.
 EVIDENCE_TAGS = (
     "AS_YEAR",  # instrument + "outstanding at" + date
     "FVY",  # instrument + "fair value" + quantity + year
@@ -525,11 +467,9 @@ def _simple_state(
 
 
 def evidence_specimen(seed: int, era, cls: RiskClass, tag: str) -> Specimen:
-    """One evidence-tag specimen: the tag's anchor configuration,
-    realized and proved from state. The state record names the
-    tag and its anchor components, and carries the instrument
-    with the dating the tag reads (entry year for ACT_YEAR,
-    maturity year for MAT_FUT)."""
+    """One evidence-tag specimen, proved from state.
+    The record names the tag and anchor components and carries the
+    instrument with the dating the tag reads."""
     if tag not in EVIDENCE_TAGS:
         raise ValueError(
             f"unknown evidence tag {tag!r}; the taxonomy is {EVIDENCE_TAGS}"
@@ -603,11 +543,8 @@ def evidence_specimen(seed: int, era, cls: RiskClass, tag: str) -> Specimen:
     return Specimen(text=text, state=state)
 
 
-# The risk-phrase glue sets (M23), reconstructed from the priced
-# description of the tagger's shared_context risk-management
-# phrase builder (DISAMBIGUATION-PLAN, "Class-context (risk
-# management) anchors"): generic risk glue crossed with
-# class-specific glue.
+# Risk-phrase glue sets (M23), from the tagger shared_context
+# builder: generic risk glue crossed with class-specific glue.
 _GLUE_VERBS = ("manage", "mitigate", "reduce", "hedge")
 _CLASS_GLUE: dict[RiskClass, tuple[str, ...]] = {
     RiskClass.IR: (
@@ -642,15 +579,9 @@ GLUE_CONFIGURATIONS = ("true_class", "elsewhere", "absent")
 
 
 def glue_specimen(seed: int, era, cls: RiskClass, configuration: str) -> Specimen:
-    """A generic-term specimen in one of Intent 21's three glue
-    configurations (M23). The prose names a generic instrument
-    term; the risk phrase beside it assigns the true class
-    (`true_class`), points at another class (`elsewhere` — the
-    register's generic-strong/glue-elsewhere disagreement type),
-    or is absent (`absent`). The state record proves the
-    assignment truth in each configuration: the instrument's
-    class is the caller's class whatever the glue says, and the
-    scenario names the glue's class, or its absence."""
+    """A generic-term specimen in a glue configuration (M23).
+    Risk phrase assigns the true class, points elsewhere, or is absent;
+    state proves the caller class whatever the glue says."""
     if configuration not in GLUE_CONFIGURATIONS:
         raise ValueError(
             f"unknown glue configuration {configuration!r}; "

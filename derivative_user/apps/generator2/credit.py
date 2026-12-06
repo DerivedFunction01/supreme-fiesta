@@ -1,63 +1,7 @@
-"""Credit-class constructions mined from the fixture specimens
-(step 6m-CR; census/mined-templates-cr.md, templates T1–T32).
-
-The inherited CR inventory carried the instrument names — four
-compositions out of the tagger's `cr_regex.py` — and none of the
-constructions the fixtures attest around them. This module is
-the construction layer, one specimen builder per mined family,
-each with its truth in generator state:
-
-- the credit-event enumeration as a construction: the defined
-  events are state (scenario `credit_events`), drawn by era from
-  the era's attested set, and the prose lists exactly the set
-  the state carries (T1, T16, T25);
-- the CDS mechanics paragraph: premium leg and the payout
-  formula — payment equals notional less the value of the
-  referenced obligation; both amounts and the computed payout
-  are state (T25);
-- basket and index forms distinguished in one book: single-name,
-  first-to-default, and index CDS as separate compositions with
-  separate state rows (T19). Index specimens ride the attested
-  "credit derivative index CDS" form; a branded index (CDX) as
-  a held position is not attested and is not generated;
-- the seller-of-protection tabular split: purchased and sold
-  rows with the maximum potential amount of future payments on
-  the sold book, the bought side allowed to stand at zero (T18,
-  T28). The split is a family here rather than a tables.py kind
-  because its rows are protection directions, and direction is
-  not an InstrumentState fact — the table state is carried in
-  the scenario, proved against the instrument rows;
-- insured credit derivatives: the financial-guaranty seller
-  form, maximum payments stated as notional plus debt service
-  (T27, offsetting era only, as attested);
-- swap participations: credit protection bought and sold as
-  participations on interest rate swaps — an IR host position
-  and CR protection legs sharing one link, the mirror image of
-  the creditdq context form: this one grounds CR (T20);
-- credit-contingent features (R-B15): the positive form classes
-  the contingent payout by its underlying risk; the negated
-  form ("without credit event triggers") states the absence and
-  carries no position (T14);
-- related-party co-occurrence: a cross-class conjunction scoped
-  to affiliates with one combined balance pair (T8);
-- total return swaps classed by underlying: the class is a
-  function of the underlying, proved in both directions — an
-  equity-underlying TRS is an EQ position and no CR position; a
-  credit- or ABS-underlying TRS is CR (T12, T15, T30);
-- issued credit-linked notes: the issuer-side construction with
-  contingent payment reduction and the period's negative-event
-  attestation (T3);
-- name-specific protection over a quantified book (T4) and the
-  spread-direction sensitivity pairing (T26);
-- credit-specific standards prose: FSP FAS 133-1 seller
-  disclosure (T9) and the ASU 2010-11 embedded-credit scope form
-  (T23), each era-bound to its attestation, carrying no position.
-
-The false friends (loan-agreement "Credit Event", T6/T7; the
-impairment and CECL "credit event" senses, T13/T32) and the
-creditdq context family (T21) are non-user forms owned by the
-falsepos build (step 6j); they are not duplicated here.
-"""
+"""Credit-class constructions mined from the specimens (step 6m-CR; census/mined-
+templates-cr.md, templates T1–T32). The inherited CR inventory carried the instrument
+names — four compositions out of the tagger's `cr_regex.py` — and none of the
+constructions the fixtures attest around them."""
 
 from __future__ import annotations
 
@@ -83,11 +27,9 @@ _SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 
 CR = RiskClass.CR
 
-# Composition keys homed here, deliberately outside the shared
-# composition inventory (the embedded.py precedent): the
-# composer's per-class draw pool is that inventory, and either
-# record drawn as an ordinary holding would lose the
-# construction that gives it its truth.
+# Composition keys homed here, deliberately outside the shared composition inventory
+# (the embedded.py precedent): the composer's per-class draw pool is that inventory,
+# and either record drawn as an ordinary holding would lose the construction that ...
 PARTICIPATION_KEY = "swap_participation_protection"
 CONTINGENT_KEY = "credit_contingent_feature"
 
@@ -117,15 +59,7 @@ def trs_class(underlying: str) -> RiskClass:
 
 
 def credit_events_for(era: Era) -> tuple[str, ...]:
-    """The credit-event set an era's definition prose carries.
-
-    The attested sets differ by era: the pre-2001 definition
-    names three events (T1); the FAS 161 canonical paragraph
-    names the full set (T16); the offsetting-era mechanics
-    paragraph defines the term by a two-member short form (T25).
-    The fas133 era attests no definition paragraph, so it takes
-    the conservative pre-2001 set.
-    """
+    """The credit-event set an era's definition prose carries."""
     if era is Era.FAS161:
         return tuple(_SLOTS["credit_events"])
     if era is Era.OFFSETTING_ASU:
@@ -186,13 +120,7 @@ def _cds() -> InstrumentState:
 
 
 def definition_specimen(seed: int, era: Era, *, direction: str) -> Specimen:
-    """The bought/sold protection definition paragraph (T16, T1).
-
-    Both sides are named by role (seller/guarantor, buyer/
-    beneficiary), the premium leg is stated, and the credit
-    events are enumerated — the state carries the exact event
-    set the prose lists, drawn by era.
-    """
+    """The bought/sold protection definition paragraph (T16, T1)."""
     if direction not in ("bought", "sold"):
         raise ValueError(f"direction must be bought or sold, not {direction!r}")
     c = _composer(seed, era, {CR: PositionKind.HELD})
@@ -233,10 +161,9 @@ def definition_specimen(seed: int, era: Era, *, direction: str) -> Specimen:
 
 
 def mechanics_specimen(seed: int, era: Era) -> Specimen:
-    """The CDS mechanics paragraph with the payout formula (T25):
-    the payment on a credit event equals the notional value less
-    the value of the referenced obligation; both amounts and the
-    computed payout stand in state."""
+    """The CDS paragraph with the payout formula (T25): the payment on a credit
+    event equals the notional value less the value of the referenced obligation; both
+    amounts and the computed payout stand in state."""
     if era not in (Era.FAS161, Era.OFFSETTING_ASU):
         raise ValueError(
             "the CDS mechanics paragraph is attested in the fas161 "
@@ -317,14 +244,9 @@ def basket_specimen(seed: int, era: Era) -> Specimen:
 def protection_table_specimen(
     seed: int, era: Era, *, purchased_zero: bool = False
 ) -> Specimen:
-    """The seller-of-protection tabular split (T18, T28).
-
-    Purchased and sold rows with notional and fair value, and the
-    maximum potential amount of future payments stated on the
-    sold book. With `purchased_zero`, the bought side stands at
-    zero and carries no instrument — the asymmetry is the
-    attested fact (T28).
-    """
+    """The seller-of-protection tabular split (T18, T28). Purchased and sold rows with
+    notional and fair value, and the maximum potential amount of future payments
+    stated on the sold book."""
     if era not in (Era.FAS161, Era.OFFSETTING_ASU):
         raise ValueError(
             "the purchased/sold protection split is a FAS 161 disclosure "
@@ -378,10 +300,9 @@ def protection_table_specimen(
 
 
 def insured_cds_specimen(seed: int, era: Era) -> Specimen:
-    """The insured (financial guaranty) CDS form (T27): the seller
-    is an insurer; the maximum potential amount of future
-    payments is the notional plus debt service — the state's
-    arithmetic, stated in the prose."""
+    """The insured (financial guaranty) CDS form (T27): the seller is an insurer; the
+    maximum potential amount of future payments is the notional plus debt service —
+    the state's arithmetic, stated in the prose."""
     if era is not Era.OFFSETTING_ASU:
         raise ValueError("the insured CDS form is attested in the offsetting era only")
     c = _composer(seed, era, {CR: PositionKind.HELD})
@@ -423,11 +344,9 @@ def insured_cds_specimen(seed: int, era: Era) -> Specimen:
 
 
 def participation_specimen(seed: int, era: Era) -> Specimen:
-    """Credit protection through swap participations (T20): the
-    host is an interest rate swap position; the credit legs are
-    participations on it, bought and sold, sharing one link. The
-    state proves both the IR host position and the CR protection
-    the participations ground."""
+    """Credit protection through swap participations (T20): the host is an interest rate
+    swap position; the credit legs are participations on it, bought and sold, sharing
+    one link."""
     if era not in (Era.FAS161, Era.OFFSETTING_ASU):
         raise ValueError(
             "the swap participation form is attested in the fas161 "
@@ -480,15 +399,9 @@ def participation_specimen(seed: int, era: Era) -> Specimen:
 
 
 def contingent_specimen(seed: int, era: Era, *, negated: bool) -> Specimen:
-    """Credit-contingent features, positive and negated (T14).
-
-    Positive (R-B15): the contingent payout classes by its
-    underlying risk — the feature state carries the credit
-    underlying and a CR position. Negated: the practice statement
-    whose content is the absence of credit event triggers in the
-    filer's own contracts; it carries no instrument and proves
-    no position.
-    """
+    """Credit-contingent features, positive and negated (T14). Positive (R-B15): the
+    contingent payout classes by its underlying risk — the feature state carries the
+    credit underlying and a CR position."""
     if negated:
         if era is Era.PRE2001:
             raise ValueError(
@@ -540,10 +453,9 @@ def contingent_specimen(seed: int, era: Era, *, negated: bool) -> Specimen:
 
 
 def related_party_specimen(seed: int, era: Era) -> Specimen:
-    """Related-party derivative transactions including CDS (T8):
-    a cross-class conjunction scoped to affiliated companies,
-    with one combined asset/liability pair; the affiliate scope
-    is the construction, and it stands in state."""
+    """Related-party derivative transactions including CDS (T8): a cross-class
+    conjunction scoped to affiliated companies, with one combined asset/liability
+    pair; the affiliate scope is the construction, and it stands in state."""
     positions = {
         RiskClass.IR: PositionKind.HELD,
         RiskClass.FX: PositionKind.HELD,
@@ -596,10 +508,9 @@ def related_party_specimen(seed: int, era: Era) -> Specimen:
 
 
 def trs_specimen(seed: int, era: Era, *, underlying: str) -> Specimen:
-    """A total return swap classed by its underlying (T12/T15/T30):
-    the composition key and the class both follow the underlying;
-    the state carries the underlying so the classing is proved,
-    not inferred from prose."""
+    """A total return swap classed by its underlying (T12/T15/T30): the composition key
+    and the class both follow the underlying; the state carries the underlying so the
+    classing is proved, not inferred from prose."""
     cls = trs_class(underlying)
     c = _composer(seed, era, {cls: PositionKind.HELD})
     subject = c.subj()
@@ -646,12 +557,9 @@ def trs_specimen(seed: int, era: Era, *, underlying: str) -> Specimen:
 
 
 def cln_specimen(seed: int, era: Era) -> Specimen:
-    """Issued credit-linked notes, issuer side (T3): the filer
-    issues the note; its payment obligations reduce or are
-    eliminated on a payment default or bankruptcy of the hedged
-    third-party credit. The state carries the issued side and
-    the period's negative-event attestation: no obligations were
-    reduced."""
+    """Issued credit-linked notes, issuer side (T3): the filer issues the note; its
+    payment obligations reduce or are eliminated on a payment default or bankruptcy of
+    the hedged third-party credit."""
     c = _composer(seed, era, {CR: PositionKind.HELD})
     subject = c.subj()
     start = c.year - c.rng.randint(2, 6)
@@ -717,11 +625,9 @@ def name_specific_specimen(seed: int, era: Era) -> Specimen:
 
 
 def sensitivity_specimen(seed: int, era: Era) -> Specimen:
-    """The spread-direction sensitivity pairing (T26): the book
-    loses in both directions, on opposite legs — widening spreads
-    hit the assumed (sold) book, tightening spreads hit the
-    purchased book. Both legs stand in state with their
-    directions."""
+    """The spread-direction pairing (T26): the book loses in both directions,
+    on opposite legs — widening spreads hit the assumed (sold) book, tightening
+    spreads hit the purchased book. Both legs stand in state with their directions."""
     if era not in (Era.FAS161, Era.OFFSETTING_ASU):
         raise ValueError(
             "the spread-direction pairing is attested in the fas161 "

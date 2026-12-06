@@ -1,10 +1,7 @@
-"""Flags whole-file reads that feed a digest constructor.
-
-Materializing an artifact to digest it exhausts memory on a
-large one; the hashing home streams instead. Narrow on purpose:
-only a read_bytes() a digest constructor consumes on the same
-line. A read_bytes() feeding a small-payload parse is not read
-by this scanner.
+"""Flags whole-file reads feeding a digest constructor.
+Digesting a materialized artifact exhausts memory on a large one;
+the hashing home streams instead. Narrow on purpose: only a
+read_bytes() consumed by a digest constructor on the same line.
 """
 
 from __future__ import annotations

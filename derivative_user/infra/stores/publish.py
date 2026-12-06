@@ -1,10 +1,7 @@
 """CAS-guarded publication on a text tip pointer.
-
-A publish lands only on the tip it read: under one exclusive lock,
-the branch pointer is compared with the expected parent; a stale
-tip leaves the pointer unchanged and raises StaleTipError. The
-pointer is a small text file holding the tip snapshot id, advanced
-by an atomic rename. Nodes are never rewritten in place.
+A publish lands only on the tip it read: under one exclusive lock, the pointer
+is compared with the expected parent; a stale tip leaves it unchanged and
+raises StaleTipError. The pointer advances by atomic rename; nodes stay immutable.
 """
 
 from __future__ import annotations
@@ -78,13 +75,8 @@ def publish_node(
     branch: str = "main",
 ) -> Path:
     """Move a staged node into the store and advance the branch tip.
-
-    expected_parent_id guards the tip; when omitted it defaults to
-    the manifest's first parent (or None for a root node). Pass it
-    explicitly — including None — to guard on a tip the manifest's
-    lineage does not name. Lineage (the manifest's parents) and the
-    CAS guard are distinct: parents say what the node derives from,
-    the guard says which tip it may land on.
+    expected_parent_id guards the tip (default: manifest's first parent, or None
+    for a root) - distinct from lineage: parents name derivation, guard names the tip.
     """
     paths = StorePaths(Path(root))
     expected = (

@@ -1,11 +1,7 @@
 """Flags tracked text that does not resolve inside the repo.
-
-No /Users, /opt, or /tmp absolute paths, no tilde-anchored paths
-beyond the infra-paths scanner's coverage, no drive letters, no
-specific untracked plan files or dated memory logs, and no
-tracked code naming another repository when a repo set is
-provisioned as data. The /home leg is not carried: infra-paths
-owns absolute home paths in tracked text.
+Findings cover /Users, /opt, and /tmp absolute paths, drive letters,
+specific untracked plan files, dated memory logs, and tracked code
+naming another repository when a repo set is provisioned as data.
 """
 
 from __future__ import annotations

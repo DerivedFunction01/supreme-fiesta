@@ -223,12 +223,8 @@ class BatteryLeavesTest(unittest.TestCase):
             self.assertEqual(len(leaves.leaves), 2)
             self.assertEqual(leaves.module.EXTRA, 41)
             phrases = battery_phrases(leaves)
-            # Behaviour-exact with the original loader: the query is
-            # lowercased before the split, and the split pattern is
-            # uppercase, so the OR / NEAR split never fires and a
-            # compound query stays one whole phrase. The dead split
-            # is the original's behaviour, preserved deliberately;
-            # curing it is a separate, priced behaviour change.
+            # Lowercased queries meet an uppercase split pattern, so the
+            # split never fires and compounds stay whole, deliberately.
             self.assertIn('interest rate" or "fixed rate', phrases)
             self.assertIn('foreign exchange" near(3) "hedge', phrases)
             self.assertNotIn("interest rate", phrases)

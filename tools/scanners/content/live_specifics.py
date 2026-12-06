@@ -1,10 +1,7 @@
-"""Flags live programme specifics in generic tracked files.
-
-Covers real accession numbers, specimen keys of the form
-<cik>_<year>, and stored hit and body artefacts. Such material
-enters the programme only as fixtures on the fixtures branch, or via
-untracked config — never in this tree's generic files. Store tokens
-are assembled from fragments so this module does not carry them.
+"""Flags live program specifics inside generic tracked files.
+Coverage spans real accession numbers, specimen keys shaped as
+<cik>_<year>, and stored hit and body artifacts; such material
+enters only as fixtures-branch fixtures or untracked config.
 """
 
 from __future__ import annotations

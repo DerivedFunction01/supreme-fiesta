@@ -1,8 +1,6 @@
-"""Step 6m-CR: the mined credit constructions (census/
-mined-templates-cr.md). Each family's truth is proved from
-generator state — the enumeration set the prose lists is the
-set the state carries, the payout is the state's arithmetic,
-and the TRS classing is proved in both directions."""
+"""Step 6m-CR: the mined credit constructions (census/mined-templates-cr.md).
+Each family's truth is proved from generator state — the enumeration the prose
+lists is the set the state carries, payout is state arithmetic, TRS both ways."""
 
 import pytest
 

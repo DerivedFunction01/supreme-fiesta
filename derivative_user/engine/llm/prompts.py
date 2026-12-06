@@ -1,10 +1,7 @@
 """Prompt assembly from the versioned rules register.
-
-A prompt is assembled from the rules register text (the spec
-package's rules register is the source), the named year-end anchor,
-and the spans at natural length — spans are never truncated. The
-assembly version is recorded on every call, so a decision is
-reproducible to (model, assembly version, span set).
+Prompts combine the register text, the named year-end anchor, and
+spans at natural length, never truncated. Each call records its
+assembly version, pinning a decision to model, version, span set.
 """
 
 from __future__ import annotations

@@ -1,35 +1,6 @@
-"""Generation core: one category-section composer over the slots.
-
-Persona-first (plan Design): what the firm HAS is specced first — the persona's
-exposure profile across the five classes — and only then what the firm DOES, its
-action plan. `generate(request)` derives the slot plan from the persona and its
-actions when the request carries them: position semantics in the state record are
-the action plan's projection, checked against the plan, never inferred from prose. A
-request without a persona generates from its stated positions directly (the control
-arms' form).
-
-The composer is a single category-section path driven by class data and the plan —
-the consolidation the census matrix prices for old2's five parallel per-category
-narrative implementations. The originals' forms survive as frame families: typed
-records (`derivative_user.apps.generator2.inventory.FrameFamily`)
-carrying era availability, statement-location placement, and role
-restrictions, checked before any family's builder runs.
-
-Every verb form is placed through the paradigm engine
-(`derivative_user.apps.generator2.paradigms`), so an unattested
-inflection cannot reach the text. There is no cleanup pass anywhere in
-this module: agreement and placeholder defects are prevented at composition, not
-patched after it. Composition is combinatorial: each frame carries several
-independent slots, so whole-sentence recurrence across a panel is priced by the
-product of the slot counts, not by a pool size.
-
-Determinism: all draws come from one `random.Random` seeded on the request's
-canonical material, so the same seed and request produce a byte-identical specimen
-and state record. The sentence builders live in
-`derivative_user.apps.generator2.sentences`, the table engine in
-`derivative_user.apps.generator2.tables`, and the recovered template
-stock in `derivative_user.apps.generator2.stock`.
-"""
+"""Generation core: one category-section composer over the slots. Persona-first (plan
+Design): what the firm HAS is specced first — the persona's exposure profile across
+the five classes — and only then what the firm DOES, its action plan."""
 
 from __future__ import annotations
 
@@ -152,13 +123,8 @@ class _Composer:
     # -- plan derivation ----------------------------------------------
 
     def _derive_plan(self, request: SpecimenRequest) -> dict[RiskClass, PositionKind]:
-        """Position semantics as the action plan's projection.
-
-        Without a persona, the request's stated positions are the
-        plan. With one, each class's semantics project from its
-        planned action; a class with no planned action projects
-        from its exposure magnitude.
-        """
+        """Position semantics as the action plan's projection. Without a persona, the
+        request's stated positions are the plan."""
         if self.persona is None:
             plan = dict(request.positions)
         else:
@@ -349,14 +315,7 @@ class _Composer:
         return chosen
 
     def _place_ccirs(self, cls: RiskClass) -> list[Composition]:
-        """Place the cross-currency swap's projected rows, once.
-
-        The double-grounding projection (Intent 18): one
-        instrument, one row per grounded class, the rows sharing
-        the link identity and each carrying the ccirs flag — plus,
-        for the plain configuration, the defeated class's row in
-        non-use form, the defeating evidence in state (R-B1 v2).
-        """
+        """Place the cross-currency swap's projected rows, once."""
         spec = self.request.ccirs
         assert spec is not None
         composition = _COMPOSITIONS["cross_currency_swap"]
@@ -441,10 +400,9 @@ class _Composer:
                 )
 
         if location is StatementLocation.NOTES:
-            # The notes branch is a dispatch table: the action, then
-            # the position kind, select the (family, builder) steps
-            # in order; every step still passes through `emit`'s
-            # allowance check, so the table changes no behavior.
+            # The notes branch is a dispatch table: the action, then the position
+            # kind, select the (family, builder) steps in order; every step still
+            # passes through `emit`'s ...
             steps: list = []
             if action is ActionKind.INITIATE:
                 steps.append(
@@ -635,10 +593,9 @@ class _Composer:
         counts: dict[RiskClass, int] = {}
         exposure_map: dict[RiskClass, bool] = {}
         for cls in self.plan:
-            # Counts derive from position instruments only: a row
-            # carrying no position (the defeated class's defeating-
-            # evidence row, Intent 18) is state, not exposure —
-            # counting it would repeat the D5 miscount in new form.
+            # Counts derive from position instruments only: a row carrying no position
+            # (the defeated class's defeating- evidence row, Intent 18) is state, not
+            # exposure — counting it would repeat the D5 miscount in new form.
             placed = [
                 i
                 for i in self.instruments

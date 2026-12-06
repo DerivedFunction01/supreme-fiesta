@@ -1,11 +1,7 @@
 """Flags dynamic execution and unsafe deserialization.
-
-The checkable code legs of the security baseline: no eval,
-exec, dynamic import, or OS command calls, and no unguarded
-pickle, marshal, or unsafe yaml loads in production code. The
-baseline's header leg serves a web surface this tree does not
-carry. Sanctioned loads are named in _SANCTIONED with their
-guarding fact.
+The checkable baseline legs: no eval, exec, dynamic import, or OS
+command calls, and no unguarded pickle, marshal, or unsafe yaml
+loads in production code. Sanctioned loads are named with guards.
 """
 
 from __future__ import annotations

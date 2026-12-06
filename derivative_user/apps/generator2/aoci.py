@@ -1,31 +1,7 @@
 """AOCI and era-transition families (plan step 6f, E6 + E2(e)).
-
-Accumulated other comprehensive income is where discontinued
-hedges leave their residue, and the register prices that residue
-by a three-part signature (final-pass M10, coverage F13): a
-nonzero reclassification out of AOCI, zero current-period OCI
-recognition, and no current fair-value-table position. This
-module carries the families that realize the signature and its
-neighbours:
-
-- the AOCI-residue specimen: reclassification prose over a state
-  proving no live position — the discontinued instrument stands
-  in the scenario as history, never in the instruments, because
-  the residue is exactly what remains when the position is gone;
-- the non-derivative AOCI specimen: pension, securities, and
-  translation components — AOCI prose that is never evidence for
-  any class, generated deliberately so the distinction is priced
-  against specimens, not asserted;
-- the adoption/transition specimen (E2(e)): the FAS 133
-  adoption frame the fas133 era register declares as its
-  exclusive form — the cumulative-effect adjustment recorded in
-  AOCI at adoption, which is also M10's FAS 133
-  transition-adjustment line. The frame text is the register's
-  own, filled from the register data, so the era's declared form
-  is what renders.
-
-The table kinds that display AOCI (the reclassification table)
-are the table engine's (step 6c); these are the prose families.
+Carries the AOCI-residue signature (M10, F13), non-derivative AOCI
+components, and the FAS 133 adoption forms; AOCI table kinds are
+the table engine work, these are the prose families.
 """
 
 from __future__ import annotations
@@ -75,13 +51,8 @@ def _services(seed: int, era: Era, cls: RiskClass, kind: PositionKind):
 
 def adoption_specimen(seed: int, era: Era) -> Specimen:
     """The FAS 133 adoption / cumulative-effect specimen.
-
-    The frame is the fas133 register's exclusive adoption form,
-    read from the register data and filled with the drawn
-    cumulative-effect amount. No other era's register declares
-    the form, so the family refuses every other era — an
-    adoption specimen is an artifact of the transition itself.
-    """
+    Frame is the fas133 register exclusive adoption form, filled with
+    the drawn amount; every other era is refused."""
     if era is not Era.FAS133:
         raise ValueError(
             "the adoption frame is the fas133 register's "
@@ -116,17 +87,8 @@ def adoption_specimen(seed: int, era: Era) -> Specimen:
 
 def adoption_no_adjustment_specimen(seed: int, era: Era) -> Specimen:
     """The SFAS 133 adoption form with no transition adjustment.
-
-    The mined form (census/mined-templates-ir.md T7, FY2002):
-    the standard's summary, the transition outcome stated as
-    none, the embedded-derivative recognition sentence, and the
-    program statement that follows it. It is a distinct state
-    from the cumulative-effect form above — the scenario records
-    a transition adjustment of zero, proved from the scenario,
-    and the specimen places no instrument: the adoption prose is
-    era-transition text, not a position. Era-bound like the
-    cumulative-effect form, to the fas133 register alone.
-    """
+    Standard summary, transition outcome stated as none, embedded-
+    derivative sentence, and program statement; no instrument placed."""
     if era is not Era.FAS133:
         raise ValueError(
             "the adoption form is the fas133 register's exclusive "
@@ -168,15 +130,8 @@ def adoption_no_adjustment_specimen(seed: int, era: Era) -> Specimen:
 
 def aoci_residue_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
     """The discontinued-hedge reclassification tail (M10, F13).
-
-    Three prose legs carry the priced signature: a nonzero
-    reclassification from AOCI into earnings on hedging
-    relationships discontinued in prior periods; zero
-    current-period OCI recognition, stated; and no current
-    position, stated and proved — the state record places no
-    instrument, and the discontinued instrument stands in the
-    scenario as history with its composition named.
-    """
+    Nonzero reclassification from AOCI, zero current-period OCI stated,
+    and no current position: the discontinued instrument is history."""
     if era is Era.PRE2001:
         raise ValueError(
             "the AOCI residue family is a FAS 133 hedge-"
@@ -229,13 +184,8 @@ def aoci_residue_specimen(seed: int, era: Era, cls: RiskClass) -> Specimen:
 
 def aoci_nonderivative_specimen(seed: int, era: Era) -> Specimen:
     """Non-derivative AOCI: never evidence, in any era (M10).
-
-    Pension, available-for-sale securities, and foreign currency
-    translation components are the AOCI population a loose read
-    mistakes for derivative residue. The specimen carries one
-    component's prose, names the component in its state, and
-    places no instrument.
-    """
+    Pension, securities, and translation components; the specimen
+    carries one component prose, names it in state, places nothing."""
     composer = _services(seed, era, RiskClass.IR, PositionKind.NONUSE)
     subject = composer.subj()
     component = composer.rng.choice(("pension", "securities", "translation"))

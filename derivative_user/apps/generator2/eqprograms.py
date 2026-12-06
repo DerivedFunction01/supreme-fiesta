@@ -1,68 +1,7 @@
-"""Own-share programs and structured issuer constructions (step 6m).
-
-The mined EQ constructions (census/mined-templates-eq.md)
-whose substance is a program or a structured unit rather than
-a single instrument family: accelerated share repurchases,
-forward sale agreements, structured purchase-contract units
-in the EPS table, the convertible hedge overlay, and the
-issuer-side embedded forms. The warrant and unit families
-stand in `derivative_user.apps.generator2.issuer`; the held-side constructions in
-`derivative_user.apps.generator2.eqforms`.
-
-Truth is decided by the contracts facts throughout (Intent
-20): an own-share contract the firm entered and
-equity-classifies is an eq position unless it is an instrument
-the firm issued (R-B10 — contracts entered are positions,
-instruments issued are `eq.issuer`); an embedded feature's
-truth is its bifurcation fact (R-B7). Each specimen is
-era-gated to the registers its mined specimens attest.
-
-The constructions:
-
-- T4 — FELINE PRIDES / Upper DECS units attested as
-  antidilutive common stock equivalents in the EPS table: the
-  unit exists in the filing's arithmetic before its prose
-  (pre2001). The state instrument is the unit's forward
-  purchase contract, as in `issuer.prides_specimen`; the
-  equivalents enumeration is this specimen's prose form, not
-  a `derivative_user.apps.generator2.tables` kind — the table engine's kinds are
-  derivative disclosures, and the EPS equivalents table is an
-  equity-rollforward form (the seam is named, not smoothed).
-- T6 — accelerated share repurchase program mechanics
-  (fas133): shares delivered up front, the price trued up
-  against the counterparty's open-market purchases.
-- T13 — the collared ASR (fas161): T6's form plus the collar
-  band, initial delivery at the minimum share count.
-- T7 — an equity swap on the filer's own shares, matured and
-  rolled: two linked rows, the matured swap exited and its
-  replacement held (fas133).
-- T10 — embedded derivatives carried in convertible notes
-  (CODES) (fas133): the bifurcated form records the
-  conversion feature as a position; the unbifurcated form is
-  non-usage prose and proves no position.
-- T14 — the purchased-call / sold-warrant convertible overlay
-  (fas161): two legs entered concurrently with a note
-  issuance, neither attested alone — the bought call proves
-  an eq position, the sold warrant the issuer truth, and the
-  link in state is the construction.
-- T15 — a bifurcated beneficial conversion feature carried
-  as a derivative liability, reassessed at each reporting
-  date on an adjustable conversion price (fas161).
-- T18 — equity forward sale agreements in a registered
-  offering (offsetting_asu): the shares sold today are
-  borrowed shares; the issuer's own shares issue only at
-  settlement.
-- T19 — a prepaid share repurchase forward classified in
-  equity on physical settlement (offsetting_asu): the
-  classification analysis is the disclosure.
-
-Composition keys for the embedded features (`CODES_KEY`,
-`BCF_KEY`) are homed in this module, outside the shared
-composition inventory, for the reason `derivative_user.apps.generator2.embedded`
-states: the composer's per-class draw pool is that inventory,
-and a feature record in it would be drawn as an ordinary
-holding.
-"""
+"""Own-share programs and structured issuer constructions (step 6m): mined EQ
+programs and structured units — ASRs, forward sales, EPS purchase-contract units,
+convertible overlay, embedded forms. Truth is contracts facts (Intent 20, R-B10/R-B7);
+specimens era-gated to attested registers. CODES_KEY/BCF_KEY homed here."""
 
 from __future__ import annotations
 
@@ -127,15 +66,9 @@ def _state(
 
 
 def prides_eps_specimen(seed: int, era: Era, *, fiscal_year: int = 2000) -> Specimen:
-    """PRIDES / DECS units in the EPS equivalents table (T4).
-
-    The units are attested only as antidilutive equivalent
-    counts. The state instrument is the forward purchase
-    contract of `issuer.prides_specimen` — issued, own-share,
-    equity-classified — proving the issuer truth; the
-    equivalents counts stand in the scenario as the table's
-    own facts. Attested pre-2001 only (CIK 723612, FY2000).
-    """
+    """PRIDES/DECS units in the EPS equivalents table (T4): attested only as
+    antidilutive counts. State instrument is issuer.prides_specimen's forward
+    purchase contract — issued, own-share, equity-classified. Pre-2001 only."""
     _require_era("PRIDES equivalents table", era, (Era.PRE2001,))
     rng = random.Random(seed)
     equivalents = {
@@ -184,17 +117,9 @@ def asr_specimen(
     collared: bool = False,
     fiscal_year: int | None = None,
 ) -> Specimen:
-    """An accelerated share repurchase, plain or collared (T6/T13).
-
-    The state instrument is the own-share forward the firm
-    entered: entered, own-share, equity-classified — an eq
-    position under the contracts-entered rule (R-B10), not an
-    issuer instrument. The plain form is attested in the
-    fas133 register (CIK 1051717, FY2005) and the collared
-    form in fas161 (CIK 866729, FY2010 specimen); the mining
-    record states the ASR form postdates the pre2001 era in
-    the captures, and the gate refuses that register for both.
-    """
+    """An accelerated share repurchase, plain (T6) or collared (T13). The state
+    instrument is the entered own-share forward: an eq position under R-B10, not
+    an issuer instrument. Plain attested fas133, collared fas161; pre2001 refused."""
     if collared:
         _require_era("collared ASR", era, (Era.FAS161,))
         fiscal_year = 2010 if fiscal_year is None else fiscal_year
@@ -265,14 +190,9 @@ def asr_specimen(
 def own_share_swap_roll_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2008
 ) -> Specimen:
-    """An equity swap on the filer's own shares, rolled (T7).
-
-    Two linked rows of one program: the matured swap, exited,
-    and the new swap entered on its maturity, held. The
-    underlying is the filer's own stock — old2's swap stock is
-    third-party-underlying only. Attested in the fas133
-    register only (CIK 1202157, FY2008).
-    """
+    """An equity swap on the filer's own shares, rolled (T7): two linked rows — the
+    matured swap exited, its replacement entered on maturity and held. Underlying
+    is the filer's own stock. Attested in the fas133 register only."""
     _require_era("own-share swap roll", era, (Era.FAS133,))
     rng = random.Random(seed)
     shares_old = rng.randint(100, 900) * 1000
@@ -329,18 +249,9 @@ def own_share_swap_roll_specimen(
 def codes_embedded_specimen(
     seed: int, era: Era, *, bifurcated: bool, fiscal_year: int = 2003
 ) -> Specimen:
-    """Embedded derivatives carried in convertible notes (T10).
-
-    The host is the issuer's own convertible notes (the
-    CODES). Bifurcation is the specimen's governing fact
-    (R-B7): bifurcated, the conversion feature is recorded
-    separately and carries an eq position; unbifurcated, the
-    prose states the clearly-and-closely-related conclusion
-    and the feature stands mention-only, proving no position
-    — the contracts refuse a position kind on an unbifurcated
-    feature by construction. Attested in the fas133 register
-    only (CIK 1056239, FY2003).
-    """
+    """Embedded derivatives in convertible notes (T10). Bifurcation governs (R-B7):
+    bifurcated, the conversion feature is recorded separately and carries an eq
+    position; unbifurcated, it stands mention-only, proving no position. Fas133 only."""
     _require_era("CODES embedded feature", era, (Era.FAS133,))
     if bifurcated:
         text = (
@@ -413,16 +324,9 @@ def codes_embedded_specimen(
 def convertible_overlay_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2011
 ) -> Specimen:
-    """The purchased-call / sold-warrant convertible overlay (T14).
-
-    Two legs entered concurrently with a note issuance,
-    neither attested alone: the purchased call (entered,
-    own-share, derivative-classified) proves an eq position;
-    the sold warrant (issued, own-share, equity-classified)
-    proves the issuer truth; the shared link is the
-    construction. Attested in the fas161 register only
-    (CIK 52795, FY2011).
-    """
+    """Purchased-call/sold-warrant convertible overlay (T14): two legs entered with
+    a note issuance, neither attested alone — the bought call proves an eq position,
+    the sold warrant the issuer truth; the link is the construction. Fas161 only."""
     _require_era("convertible overlay", era, (Era.FAS161,))
     rng = random.Random(seed)
     shares = rng.randint(1, 40)
@@ -479,15 +383,9 @@ def convertible_overlay_specimen(
 
 
 def bcf_specimen(seed: int, era: Era, *, fiscal_year: int = 2009) -> Specimen:
-    """A bifurcated beneficial conversion feature (T15).
-
-    The feature is an embedded derivative liability because
-    the debentures' conversion price adjusts — the reset is
-    the mechanism the prose names, and the state carries the
-    feature bifurcated, issued, derivative-classified: an eq
-    position under R-B7's gate. Attested in the fas161
-    register only (CIK 1277270, FY2009).
-    """
+    """A bifurcated beneficial conversion feature (T15): an embedded derivative
+    liability because the conversion price adjusts; state carries it bifurcated,
+    issued, derivative-classified — an eq position under R-B7. Fas161 only."""
     _require_era("beneficial conversion feature", era, (Era.FAS161,))
     rng = random.Random(seed)
     mechanism = rng.choice(
@@ -540,16 +438,9 @@ def bcf_specimen(seed: int, era: Era, *, fiscal_year: int = 2009) -> Specimen:
 
 
 def forward_sale_specimen(seed: int, era: Era, *, fiscal_year: int = 2023) -> Specimen:
-    """Equity forward sale agreements in a registered offering (T18).
-
-    The shares the market buys today are borrowed shares; the
-    issuer's own shares issue only at forward settlement, so
-    the offering and the issuance are different events. The
-    forward is an entered, own-share, equity-classified
-    contract — an eq position under the contracts-entered
-    rule. Attested in the offsetting_asu register (CIK 49648,
-    FY2023; CIK 354707, FY2016).
-    """
+    """Equity forward sale agreements in a registered offering (T18): shares bought
+    today are borrowed; the issuer's own shares issue only at settlement. The
+    entered, own-share, equity-classified forward is an eq position under R-B10."""
     _require_era("forward sale agreement", era, (Era.OFFSETTING_ASU,))
     rng = random.Random(seed)
     shares = rng.randint(1, 60)
@@ -595,18 +486,9 @@ def forward_sale_specimen(seed: int, era: Era, *, fiscal_year: int = 2023) -> Sp
 def prepaid_repurchase_forward_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2021
 ) -> Specimen:
-    """A prepaid share repurchase forward classified in equity (T19).
-
-    The ASR's sibling without the acceleration: a prepaid
-    own-share forward requiring physical settlement in the
-    filer's own shares, taken out of derivative accounting
-    into equity with the prepayment charged to additional
-    paid-in capital. The disclosure's substance is the
-    classification analysis; the state carries the contract
-    entered, own-share, equity-classified — an eq position
-    under the contracts-entered rule. Attested in the
-    offsetting_asu register only (CIK 1400810, FY2021).
-    """
+    """A prepaid share repurchase forward classified in equity (T19): physical
+    settlement in own shares, prepayment charged to APIC, the classification
+    analysis as disclosure. Entered, own-share, equity-classified: eq under R-B10."""
     _require_era("prepaid repurchase forward", era, (Era.OFFSETTING_ASU,))
     rng = random.Random(seed)
     shares = rng.randint(100, 900) * 1000

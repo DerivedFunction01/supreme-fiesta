@@ -1,40 +1,7 @@
 """Era registers for the generator2 revival (plan step 5).
-
-Era branching is data, not code paths. Each era in `contracts.Era`
-carries one JSON register under `generator2/data/eras/`, holding the
-era-scoped frame set, the era's distinctive vocabulary and standards
-citations, the register's exclusive forms (forms no other era's
-register may serve), its designation-language availability, and its
-era-typical disclosure placements. A register's `version` is what
-the state record stamps onto every specimen generated from it
-(`StateRecord.era_register_version`).
-
-Vocabulary carries the era's distinctive forms. Language families an
-era inherits from an earlier era — designation, dedesignation, and
-discontinuation language from the FAS 133 era forward; tabular
-disclosure from the FAS 161 era forward — are declared through the
-availability flags rather than re-listed, so an inherited form is
-never mistaken for the later era's own form. Offsetting presentation
-is available only in the offsetting era.
-
-Table placement is marked per era in the register data
-(`table_placement`): before FAS 161, tables ride as financial
-statement schedules; the tabular disclosure placement in the notes
-arrives with the FAS 161 register and is carried into the offsetting
-era. No era inherits a table placement its register does not name —
-the comparative census (census/generator2-comparative-census.md)
-records that the predecessor generators' table text is
-era-undifferentiated, which is exactly the habit this field exists
-to keep out of the registers.
-
-Frame templates use the placeholders `{subject}`, `{instrument}`,
-`{hedged_item}`, `{notional}`, `{amount}`, `{period_end}`,
-`{adoption_date}`, and `{income_location}`; the generation engine
-(step 3) fills them.
-
-Resolution fails loudly: an unknown era id raises `UnknownEraError`,
-and a malformed register raises `EraRegisterError`. Nothing falls
-back to a default era.
+Era branching is data: each era carries one JSON register with its
+frame set, vocabulary, exclusive forms, availability flags, and
+placements. Resolution fails loudly; no default era is substituted.
 """
 
 from __future__ import annotations
@@ -242,12 +209,8 @@ def _load(era: Era) -> EraRegister:
 
 def load_register(name: Era | str) -> EraRegister:
     """Resolve an era (enum member or id string) to its register.
-
-    Fails loudly: an id that names no era in `contracts.Era` raises
-    `UnknownEraError`; a register file that is missing or malformed
-    raises `UnknownEraError` or `EraRegisterError`. No default era is
-    ever substituted.
-    """
+    An unknown id raises `UnknownEraError`; a missing or malformed
+    register raises `UnknownEraError` or `EraRegisterError`."""
     if isinstance(name, Era):
         era = name
     elif isinstance(name, str):

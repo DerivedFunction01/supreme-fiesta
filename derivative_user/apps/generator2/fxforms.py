@@ -1,30 +1,7 @@
 """Mined FX constructions (plan step 6m, census mined-templates-fx).
-
-The fixture mining priced 20 FX templates against old2's stock:
-5 LACKS and 15 PARTIALs whose missing part is structure —
-co-occurrence, document-set carriage, era form, or placement —
-not instruments or exposures, which the revival already carries.
-This module builds the LACKS and the PARTIALs' missing structure
-as standalone specimen constructors, in the form the step-6f
-families established (designation, embedded, aoci): each
-constructor draws from a composer seeded on the caller's seed,
-places its own instrument state, and returns a specimen whose
-state record proves the construction's truth — the facts the
-prose states (percent hedged, notional splits, rollforward
-balances, designation split) are drawn into the scenario first
-and rendered from it, so prose and state agree by construction.
-
-Era rule: a construction is available from its attested era
-forward — prose forms persist into later registers unless a
-regime change removes them. The one era-locked form here is the
-deferral-era forward (T1): deferral accounting ends at SFAS 133
-adoption, so the form stands in pre2001 only and every later era
-is refused. Designation-bearing forms refuse pre2001, where any
-designation vocabulary is an anachronism the fixtures do not
-attest. Two mined forms are not built here: the no-exposure
-denial (T13) and the may-use permission form (T14) are non-user
-forms, lane 6j's false-positive build; the same office carries
-the single-leg absence and mention forms T4, T6, and T17.
+Builds the mined LACKS and PARTIALs missing structure as specimen
+constructors: facts enter the scenario first, then render, so prose
+and state agree; era and designation gates apply per form.
 """
 
 from __future__ import annotations
@@ -136,10 +113,9 @@ def _specimen(c: _Composer, text: str, scenario: dict, instruments=()) -> Specim
 
 
 def deferral_forward_specimen(seed: int, era: Era) -> Specimen:
-    """T1: deferral-era forwards over existing balance-sheet
-    exposures — settlement cash flows stated, no designation,
-    fair-value, or effectiveness vocabulary anywhere (the
-    pre-133 form). Era-locked to pre2001."""
+    """T1: deferral-era forwards over balance-sheet exposures.
+    Settlement cash flows stated; no designation, fair-value, or
+    effectiveness vocabulary anywhere. Era-locked to pre2001."""
     _require_era("T1 deferral forward", era, (Era.PRE2001,))
     c = _composer(seed, era)
     subject = c.subj()
@@ -197,11 +173,9 @@ _ENUMERATED = (
 
 
 def definition_enumeration_specimen(seed: int, era: Era) -> Specimen:
-    """T2: the "Swap Contract" defined term of a credit
-    agreement — the FX class grounded only as one member of a
-    definition's enumeration, inside a debt document. A
-    definition/mention form: no instrument is placed, and the
-    state proves no position in any class."""
+    """T2: "Swap Contract" defined term in a credit agreement.
+    FX class appears only in that definition enumeration, inside a debt
+    document; no instrument placed, no position in any class."""
     c = _composer(seed, era)
     listing = ", ".join(_ENUMERATED[:-1]) + f", {_ENUMERATED[-1]}"
     text = (
@@ -220,11 +194,9 @@ def definition_enumeration_specimen(seed: int, era: Era) -> Specimen:
 
 
 def translation_rollforward_specimen(seed: int, era: Era) -> Specimen:
-    """T3: the foreign currency translation account rollforward
-    with realized transaction results stated per year. FX
-    accounting prose carrying no derivative instrument; the
-    ending balance is arithmetic on the state values, so the
-    state proves the column."""
+    """T3: foreign currency translation rollforward, per year.
+    Realized transaction results stated; no derivative instrument, and
+    the ending balance is arithmetic on the state values."""
     c = _composer(seed, era)
     beginning = c.rng.randint(10, 400)
     change = c.rng.randint(-120, 120)
@@ -265,11 +237,9 @@ def translation_rollforward_specimen(seed: int, era: Era) -> Specimen:
 
 
 def guideline_cooccurrence_specimen(seed: int, era: Era) -> Specimen:
-    """T5: the three-part co-occurrence — enumerated hedging
-    guidelines, natural-hedge mechanisms named as the first
-    resort, and a dated none-in-place non-use leg, in one
-    passage. The state names the three legs; no instrument is
-    placed."""
+    """T5: three-part co-occurrence in one passage.
+    Enumerated hedging guidelines, natural hedges as first resort, and
+    a dated none-in-place non-use leg; no instrument placed."""
     _require_era("T5 guideline co-occurrence", era, _DESIGNATION_ERAS)
     c = _composer(seed, era)
     subject = c.subj()
@@ -296,11 +266,9 @@ def guideline_cooccurrence_specimen(seed: int, era: Era) -> Specimen:
 
 
 def designation_split_specimen(seed: int, era: Era) -> Specimen:
-    """T7: the designation split inside one class in one
-    document — undesignated forwards carried at fair value with
-    an economic-offset claim beside qualifying forwards under
-    cash flow hedge accounting. The split is the instruments'
-    designated flags in state."""
+    """T7: designation split inside one class in one document.
+    Undesignated forwards at fair value with an economic-offset claim
+    beside qualifying cash-flow-hedge forwards; split is state flags."""
     _require_era("T7 designation split", era, _DESIGNATION_ERAS)
     c = _composer(seed, era)
     subject = c.subj()
@@ -364,10 +332,9 @@ def valuation_source_specimen(seed: int, era: Era) -> Specimen:
 
 
 def anchor_pair_specimen(seed: int, era: Era) -> Specimen:
-    """T10: in-year use stated, none open at the anchor date —
-    the pair is the truth (register R-A1). The instrument stands
-    exited in state, so `position_at_anchor` reads exited while
-    the scenario names the in-year use."""
+    """T10: in-year use stated, none open at the anchor date (R-A1).
+    Instrument stands exited in state, so `position_at_anchor` reads
+    exited while the scenario names the in-year use."""
     _require_era("T10 anchor pair", era, _DESIGNATION_ERAS)
     c = _composer(seed, era)
     subject = c.subj()
@@ -405,12 +372,9 @@ def anchor_pair_specimen(seed: int, era: Era) -> Specimen:
 
 
 def parent_on_behalf_specimen(seed: int, era: Era) -> Specimen:
-    """T11: the parent hedges the subsidiaries' forecasted
-    remittances — the hedging actor is the parent, the exposure
-    owner is the subsidiary. The percent-hedged measure, the
-    buy/sell notional split, the horizon, and the offsetting
-    close-out practice are drawn into the scenario first and
-    rendered from it."""
+    """T11: parent hedges subsidiaries forecasted remittances.
+    Actor is the parent, exposure owner the subsidiary; percent hedged,
+    notional split, horizon, and close-out practice come from scenario."""
     _require_era("T11 parent on behalf", era, _DESIGNATION_ERAS)
     c = _composer(seed, era)
     percent = c.rng.randint(40, 95)
@@ -451,13 +415,9 @@ def parent_on_behalf_specimen(seed: int, era: Era) -> Specimen:
 
 
 def ex13_loan_set(seed: int, era: Era) -> DocumentSet:
-    """T12: long-term intercompany loans as a net-investment
-    analog, carried in an EX-13 document set. The loan is a
-    non-derivative instrument carrying the FX truth — its
-    long-term-investment nature routes its FX result to
-    accumulated other comprehensive income — so the set proves
-    no derivative position, and its scenario names the loan as
-    the carrier, in the exhibit document."""
+    """T12: long-term intercompany loans as net-investment analog.
+    Loan is a non-derivative in an EX-13 set; its FX result routes to
+    AOCI, so no derivative position, carrier named in the exhibit."""
     _require_era("T12 EX-13 intercompany loan", era, _FAS161_ERAS)
     c = _composer(seed, era)
     subject = c.subj()
@@ -507,10 +467,9 @@ def ex13_loan_set(seed: int, era: Era) -> DocumentSet:
 
 
 def acquisition_forward_specimen(seed: int, era: Era) -> Specimen:
-    """T15: an acquisition-related forward whose realized
-    prior-year gain is all the current document carries — the
-    hedged item is a business combination (the
-    `fx_business_combination` exposure record)."""
+    """T15: acquisition-related forward, prior-year gain only.
+    The current document carries the realized gain alone; the hedged
+    item is a business combination (`fx_business_combination`)."""
     _require_era("T15 acquisition forward", era, _FAS161_ERAS)
     c = _composer(seed, era)
     gain = c.rng.randint(1, 60)
@@ -542,12 +501,9 @@ def acquisition_forward_specimen(seed: int, era: Era) -> Specimen:
 
 
 def not_designated_offset_specimen(seed: int, era: Era) -> Specimen:
-    """T16: the FAS 161-era not-designated form — forwards
-    against denominated accounts, the earnings offset stated,
-    a two-date notional comparative, and a counterparty-credit
-    monitoring clause. The instruments are held and were never
-    designated: designated and dedesignated both false in state
-    (R-B6 — not designated is never dedesignated)."""
+    """T16: FAS 161-era not-designated forwards form.
+    Denominated accounts, earnings offset, two-date notional, and credit
+    monitoring; never designated: both flags false in state (R-B6)."""
     _require_era("T16 not-designated offset", era, _FAS161_ERAS)
     c = _composer(seed, era)
     subject = c.subj()
@@ -591,11 +547,9 @@ def not_designated_offset_specimen(seed: int, era: Era) -> Specimen:
 
 
 def subsidiary_book_specimen(seed: int, era: Era) -> Specimen:
-    """T18: subsidiary-placed forwards for forecasted inventory
-    purchases — the acting party is the subsidiary set, split by
-    country with per-country notionals in state, a stated tenor
-    cap, a dealer-quote valuation source, and the negative leg
-    (no fair value hedges designated in any year presented)."""
+    """T18: subsidiary-placed forwards for inventory purchases.
+    Acting party is the subsidiary set, split by country in state, with
+    tenor cap, dealer-quote valuation, and no fair-value hedges leg."""
     _require_era("T18 subsidiary book", era, _OFFSETTING_ONLY)
     c = _composer(seed, era)
     countries = c.rng.sample(_SLOTS["countries"], 3)
@@ -632,13 +586,9 @@ def subsidiary_book_specimen(seed: int, era: Era) -> Specimen:
 
 
 def ccirs_combination_specimen(seed: int, era: Era) -> Specimen:
-    """T19: forwards, cross-currency swaps, and collars over
-    one exposure complex (ship construction contracts) —
-    designated and non-designated members coexisting, an
-    average-notional measure, and the forwards' fair value
-    stated as a liability. The swap stands as a plain FX-book
-    instrument (its episodic balance-remeasurement use), not as
-    the R-B1 projection: no ccirs flag, no ir row."""
+    """T19: forwards, cross-currency swaps, and collars combined.
+    One exposure complex, designated and non-designated members, an
+    average-notional measure; swap is plain FX-book, no ccirs flag."""
     _require_era("T19 CCIRS combination", era, _OFFSETTING_ONLY)
     c = _composer(seed, era)
     subject = c.subj()

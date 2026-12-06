@@ -1,14 +1,6 @@
-"""Step 6d: the one-home composition merge.
-
-The three historical composition copies (old2 `common_data`,
-the tagger's `derivatives_core`, the tagger's `defs/old/`) stand
-merged in `data/compositions.json` under the one loader, in
-battery shape: id + payload + provenance on every record. These
-tests pin the merge's claims: provenance on every record, no
-duplicate displays, the grid's compound space carried as
-combination-only contexts, the plain-inventory additions, the
-commodity catalog, and the completed self-reference inventory.
-"""
+"""Step 6d: the one-home composition merge. The three historical copies
+stand merged in data/compositions.json under one loader, in battery
+shape; these tests pin provenance, displays, and the carried spaces."""
 
 from __future__ import annotations
 

@@ -1,56 +1,7 @@
-"""Accounting-standards-update prose, per era (plan step 6k).
-
-Every filer carries the "recently issued accounting
-pronouncements" passage: a paragraph (or a short section) naming
-a pronouncement the FASB or the SEC staff has lately put out,
-stating when it was issued and when it takes effect, and taking
-a stance toward it — adopted, with the effect stated or with no
-material effect; not yet adopted, with the expected effect
-stated or still under evaluation. The revival carried standards
-*language* (the era registers' citation sets, the FAS 133
-adoption specimen in `derivative_user.apps.generator2.aoci`) but no family that
-generates the update passage itself. This module is that family.
-
-The stock is a catalog of real pronouncements, carried as data
-(`generator2/data/standards_updates.json`): citation, title,
-issuance month and year, the first fiscal year adoption is
-required, and whether early adoption is permitted. The phrase
-shapes the family renders — issuance verbs, adoption verbs,
-effective-date and impact-result phrases — are the tagger's
-standards vocabulary of record (`acct_std.py`, the census's
-surviving standards carrier), and the specimens are mined from
-the fixture stores' attested update passages, era by era.
-
-Construction rules, all enforced before any prose renders:
-
-- Era gating. A pronouncement serves only the era registers its
-  record names. ASU-numbered forms begin with the 2009 numbering
-  and serve only the fas161 and offsetting registers — an ASU can
-  never appear in a pre2001 or fas133 specimen. SFAS forms serve
-  the pre2001, fas133, and fas161 registers (the 2007-2008
-  statements adopted in 2009 are fas161 update prose) and never
-  the offsetting register, whose update prose cites ASUs.
-- Date consistency. A pronouncement never serves a fiscal year
-  before its issuance year — an update issued after the specimen's
-  fiscal year is a construction error, refused. Nor does it serve
-  a year long past its adoption window: the passage is a
-  *recently issued / recently adopted* form, so the fiscal year
-  must fall within the recency bound the record's dates set.
-- Stance consistency. Before the required-adoption year the
-  stance is one of the open forms — currently evaluating, not yet
-  adopted with an expected-effect statement, or early adopted
-  where the pronouncement permits it. From the required year on,
-  the stance is an adopted form: with the effect stated, or with
-  no material effect. A caller naming a stance the dates forbid
-  is refused.
-
-The family places no instruments and grounds no class. Where an
-update's subject is derivatives (SFAS 133, ASU 2010-11, FSP FAS
-133-1), the prose still grounds nothing by itself: the state
-record carries `grounds_no_class` as an explicit truth and names
-the derivative subject, so the distinction is proved from state,
-not asserted from the prose.
-"""
+"""Accounting-standards-update prose, per era (step 6k): the family generating
+the recently-issued-pronouncements passage from a catalog of pronouncements in
+data. Rules enforced before prose renders: era gating, date consistency within
+the recency bound, stance consistency by adoption year. It grounds no class."""
 
 from __future__ import annotations
 
@@ -157,14 +108,9 @@ class Pronouncement:
         return f"Statement 133 Implementation Issue No. {self.number}"
 
     def serves_year(self, fiscal_year: int) -> bool:
-        """The recency bound: recently issued or adoption-current.
-
-        A pronouncement serves a specimen whose fiscal year is no
-        earlier than its issuance and no later than the later of
-        one year past its required-adoption year and three years
-        past its issuance — the window in which a filer carries it
-        as an update passage at all.
-        """
+        """The recency bound: serves a fiscal year no earlier than issuance and
+        no later than the later of one year past required adoption and three
+        years past issuance — the window for carrying it as an update passage."""
         if fiscal_year < self.issued_year:
             return False
         last = max(self.effective_fiscal_year + 1, self.issued_year + 3)
@@ -251,12 +197,9 @@ def valid_stances(entry: Pronouncement, fiscal_year: int) -> tuple[str, ...]:
 
 
 def _services(seed: int, era: Era, fiscal_year: int | None) -> _Composer:
-    """A composer borrowed for its services (subject, date, seeded
-    draw), as the sibling family modules borrow it. Its document
-    is never composed; the family assembles its own text and
-    state. The request's fiscal year, when named, is the
-    specimen's; otherwise the composer draws one in the era's
-    range."""
+    """A composer borrowed for its services (subject, date, seeded draw), as sibling
+    modules borrow it: its document is never composed; the family assembles its own
+    text and state. A named fiscal year is the specimen's; else one is drawn in era."""
     return _Composer(
         SpecimenRequest(
             seed=seed,
@@ -387,17 +330,9 @@ def standards_update_specimen(
     stance: str | None = None,
     headed: bool = False,
 ) -> Specimen:
-    """One standards-update passage, proved from its state.
-
-    The pronouncement is drawn from the era- and date-gated pool
-    unless named by id; the stance is drawn from the stances the
-    record's dates permit in the specimen's fiscal year unless
-    named. A named pronouncement or stance the gates forbid raises
-    ValueError — the construction errors (an update issued after
-    the fiscal year, an ASU in a pre-codification register, an
-    adopted stance before the required year) are refused, never
-    rendered.
-    """
+    """One standards-update passage, proved from its state: pronouncement drawn from
+    the era- and date-gated pool unless named by id, stance from the permitted
+    stances unless named. A forbidden named pronouncement or stance raises."""
     register = load_register(era)  # the register is the gating truth
     composer = _services(seed, era, fiscal_year)
     year = composer.year

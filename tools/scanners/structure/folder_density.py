@@ -1,9 +1,7 @@
 """Flags folders over the direct-child file cap.
-
-Counts tracked files, direct children only; over MAX_FILES is a
-finding, the band a notice, band additions past HEAD an error.
-Sanctioned folders are named in _SANCTIONED with their reason
-and list as notices, so the sanction is visible in every run.
+Only tracked direct children count: over MAX_FILES is a finding,
+the band a notice, and band additions past HEAD an error. Named
+sanctioned folders list as notices in every run.
 """
 
 from __future__ import annotations

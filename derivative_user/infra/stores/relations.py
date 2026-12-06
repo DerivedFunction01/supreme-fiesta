@@ -1,10 +1,7 @@
 """Declarative relation contracts for store nodes.
-
-A relation spec names the relation, its key column, its Parquet
-schema, and how a node's parts merge with its ancestors': 'upsert'
-(a newer node's row shadows an ancestor's row with the same key) or
-'append' (rows accumulate). Parts are written sorted by key, split
-at max_rows_per_part, so key bounds prune reads.
+A spec names the relation, key column, Parquet schema, and merge
+rule: 'upsert' shadows an ancestor row with the same key, 'append'
+accumulates rows. Parts sort by key and split at max_rows_per_part.
 """
 
 from __future__ import annotations

@@ -1,11 +1,7 @@
-"""Routing and verification policies.
-
-Client-level policies, mechanized once: the routing bar (a decision
-at or above the accept probability is accepted; below it, the spans
-route to readers) and the two verification triggers (band sampling
-of accepted spans, full verification on disagreement with an
-independent detector). Per-programme prices for verification live in
-the programme's own register, not here.
+"""Routing and verification policies, mechanized once per client.
+At or above the accept probability a decision is accepted; below
+it, spans route to readers. Verification triggers are band sampling
+of accepted spans and full checks on detector disagreement.
 """
 
 from __future__ import annotations

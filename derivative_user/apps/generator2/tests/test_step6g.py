@@ -1,13 +1,6 @@
-"""Step-6g tests: the futures stance fact (register R-B11).
-
-A commodity futures position grounds CP on the filer's stance as
-a party to the contract — long or short — not on the CFTC frame.
-The contracts carry the stance on the instrument state; the
-grounding read is `is_position_instrument` / `proves_position`,
-never a prose read. The frame-only form (registration, clearing,
-exchange membership, no stance) is the `fp_cftc_frame`
-false-positive family and grounds nothing.
-"""
+"""Step-6g: the futures stance fact (R-B11). A position grounds CP on the filer's
+stance (long or short), not the CFTC frame; grounding reads state via
+`is_position_instrument`/`proves_position`, never prose. Frame-only is FP."""
 
 from __future__ import annotations
 

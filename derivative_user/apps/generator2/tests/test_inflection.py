@@ -1,11 +1,6 @@
-"""Inflection and variation tests for the generator2 core (plan step 3).
-
-The bars are the census record's: on the 60-document seeded panel
-(30 no-position-style + 30 user-style requests, seed 20261205),
-unattested/collapsed forms count zero and distinct-sentence
-recurrence is at or under 0.010 with no sentence in more than two
-documents. The old2 sample measured 32 collapsed-form hits and a
-recurrence rate of 0.029 on the same panel form.
+"""Inflection and variation tests for the generator2 core.
+Bars are the census record on the seeded panel: collapsed forms
+count zero and distinct-sentence recurrence stays at or under cap.
 """
 
 from __future__ import annotations
@@ -159,10 +154,8 @@ def _panel_requests() -> list[SpecimenRequest]:
 
 
 def _sentences(text: str) -> list[str]:
-    # Split at sentence-final punctuation followed by a capital, so
-    # abbreviations inside a sentence ("SFAS No. 133", "Inc.") do
-    # not fragment it — the census's own splitting glued headings
-    # and abbreviations into their sentences the same way.
+    # Split at sentence-final punctuation before a capital, so in-
+    # sentence abbreviations do not fragment the sentence.
     flat = text.replace("\n", " ")
     return [
         piece.strip()
@@ -312,9 +305,8 @@ def test_persona_plan_projects_position_semantics():
     )
     specimen = generate(request)
     projection = specimen.state.scenario["projection"]
-    # Initiate and hold under hedge accounting project to designated;
-    # the immaterial CR class with no action projects to mention-only;
-    # the none-magnitude EQ class takes the planned mention.
+    # Initiate and hold project to designated; the immaterial class
+    # projects to mention-only, as does the planned mention class.
     assert projection["IR"] == "designated"
     assert projection["FX"] == "designated"
     assert projection["CP"] == "nonuse"
@@ -365,9 +357,8 @@ def test_panel_unattested_forms_zero_and_recurrence_under_bar():
     specimens = [generate(request) for request in _panel_requests()]
     assert len(specimens) == 60
 
-    # (a) Unattested forms: every placed crossing is the paradigm's
-    # attested form for its slot, the form token stands in the text,
-    # and none of the census's collapsed forms appears anywhere.
+    # (a) Unattested forms: every placed crossing is the paradigm
+    # attested form, and no collapsed form appears anywhere.
     for specimen in specimens:
         lowered = f" {specimen.text.lower()} "
         for bad in BAD_FORMS:

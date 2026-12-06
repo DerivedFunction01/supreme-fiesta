@@ -1,9 +1,6 @@
-"""The A7 classifier: era table, accession normalization, and a
-scoring smoke over synthetic hits against the landed bundle.
-
-Synthetic accessions only; the only program data touched is the
-bundle's own landed files under
-derivative_user/engine/families/classifier_bundle/.
+"""A7 classifier proofs: era table and accession normalization.
+A scoring smoke runs over synthetic hits against the landed bundle;
+synthetic accessions only, touching just the bundle's landed files.
 """
 
 from __future__ import annotations

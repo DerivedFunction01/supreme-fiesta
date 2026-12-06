@@ -1,48 +1,6 @@
-"""The mined CP constructions (step 6m).
-
-The fixture-mining pass over the CP class (census
-generator2-coverage's companion record, mined-templates-cp.md)
-attested a second axis old2 never carried: the filer's stance
-and election facts. This module realizes the user-side
-constructions as specimen families whose state records prove
-their truths:
-
-- the NPNS election's positive documentary forms (mined T7,
-  T11, T15) — the election stated as a document fact in its
-  three forms, distinct from step 6e's NU-3 non-use form: NU-3
-  is the non-use specimen the election produces; these are the
-  election's own documentary statements, and their state names
-  the election and the form;
-- the not-designated financial commodity book with its
-  regulatory-asset offset (T10) — a live CP book that was never
-  designated, whose fair-value changes carry a second accounting
-  fate through rate recovery; distinct from the designation
-  module's generic never-designated language, which carries no
-  offset leg;
-- futures stance in its fixture forms (T3, T5, T14; the stance
-  table rows are the table engine's `notional_stance` kind, T2):
-  hedging the long or short position the firm's own physical
-  contracts create, a physical short position with no cover
-  stated as the whole content, and a standing purchase program
-  with margin deposits and none outstanding at either anchor;
-- the costless collar paired with a basis swap over expected
-  production, with the production-share table (T4);
-- swaps, floors and collars settled against exchange futures
-  prices, with one unhedged year inside the standing program
-  (T6) — the futures contract is the pricing reference only and
-  no futures instrument is placed, which the state proves;
-- the capped controlled trading program (T9);
-- input-cost hedging with three-way collars and the freight
-  sibling class (T12);
-- weather derivatives as a written product line (T8).
-
-The non-user forms the mining also attested — CFTC-frame-only
-prose (T16), exchange-definitional prose (T13), and crypto
-mention mass (T17) — are lane 6j's false-positive build and are
-not carried here. Crypto position specimens are unattested in
-the fixtures; none is manufactured — the cp.crypto composition
-path stands as built.
-"""
+"""The mined CP constructions (step 6m). The fixture-mining pass over the CP class
+(census generator2-coverage's companion record, mined-templates-cp.md) attested a
+second axis old2 never carried: the filer's stance and election facts."""
 
 from __future__ import annotations
 
@@ -140,21 +98,7 @@ _NPNS_TRUTHS = {
 def npns_election_specimen(
     form: str, seed: int, era: Era, *, fiscal_year: int = 2024
 ) -> Specimen:
-    """One NPNS election specimen in a named documentary form.
-
-    The election (register R-B9) in the forms the fixtures
-    attest: a portfolio election over purchase and sale
-    agreements with the four-factor gross/net presentation test
-    (T7, fas133 forward); a physical-delivery election whose
-    recognition event is the exchange of title, recorded on an
-    accrual basis (T11, fas161 forward); and the blanket policy
-    claim over the filer's whole contract population (T15,
-    offsetting era). The elected contracts are non-usage: the
-    specimen places no instrument, and its state carries the
-    persona election fact and the form. Step 6e's NU-3 is the
-    non-use specimen of the same election; these are the
-    election's positive documentary statements.
-    """
+    """One NPNS election specimen in a named documentary form."""
     if form not in NPNS_FORMS:
         raise ValueError(f"unknown NPNS form {form!r}; the set is {NPNS_FORMS}")
     _require(f"npns_{form}", era, _NPNS_ERAS[form])
@@ -213,20 +157,8 @@ def npns_election_specimen(
 def not_designated_book_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2024
 ) -> Specimen:
-    """A financial commodity book never designated, with the
-    rate-recovery offset (mined T10).
-
-    The book is live — its instruments are held CP positions —
-    and was never designated: no instrument carries the
-    designated flag and none carries a dedesignation event
-    (R-B6: never-designated is not dedesignated). The same
-    instruments carry two accounting fates: fair-value changes
-    in earnings as they occur, and the offset recorded as a
-    regulatory asset or liability because the gains and losses
-    are recoverable through the rate mechanism. The generic
-    never-designated language is the designation module's; the
-    offset leg is this family's.
-    """
+    """A financial commodity book never designated, with the rate-recovery offset (mined
+    T10)."""
     _require("cp_not_designated_book", era, _TABULAR_ERAS)
     rng = random.Random(seed)
     instruments = (
@@ -274,15 +206,7 @@ def physical_book_specimen(
     stance: FuturesStance,
     fiscal_year: int = 2000,
 ) -> Specimen:
-    """Hedging the position the firm's own contracts create (T3).
-
-    Stance-first: the hedged item is a long or short position in
-    the physical book — a long-dated sales contract is what
-    creates it — and forward sale and forward purchase legs are
-    placed against it. The position being hedged is a persona
-    exposure fact, carried in the scenario; the forwards are the
-    instruments, and they prove the CP position.
-    """
+    """Hedging the position the firm's own contracts create (T3)."""
     rng = random.Random(seed)
     instruments = (_held("commodity_forward"), _held("commodity_forward"))
     side = stance.value
@@ -310,15 +234,9 @@ def physical_book_specimen(
 def uncovered_short_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2000
 ) -> Specimen:
-    """A physical short position with no generation cover (T5).
-
-    No derivative instrument appears: the stance is the whole
-    content — an obligation to deliver output into a pool, with
-    the absence of cover stated as the risk. The specimen's
-    state carries the book stance and proves no position; the
-    form is attested in the pre2001 register's restructuring
-    prose and is era-bound to it.
-    """
+    """A physical short position with no generation cover (T5). No derivative instrument
+    appears: the stance is the whole content — an obligation to deliver output into a
+    pool, with the absence of cover stated as the risk."""
     _require("cp_uncovered_short", era, (Era.PRE2001,))
     text = (
         "The restructuring of the electric industry required "
@@ -340,19 +258,7 @@ def uncovered_short_specimen(
 def program_none_at_anchor_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2024
 ) -> Specimen:
-    """A standing purchase program, none outstanding at the
-    anchor (mined T14).
-
-    The full R-B11 form in one passage: the party stance stated
-    as the strategy (purchase), futures bought on two exchanges
-    to fix the cost of raw-material purchases, margin deposits
-    as the contracts' cash mechanics, and a none-at-anchor leg
-    covering both comparative year-ends while the program
-    stands. The futures state is EXITED with its long stance —
-    bought in-year, settled before the anchor — and the
-    none-at-anchor attestation stands as its own scenario
-    component, as the termination forms carry it.
-    """
+    """A standing purchase program, none outstanding at the anchor (mined T14)."""
     _require("cp_futures_program", era, _TABULAR_ERAS)
     rng = random.Random(seed)
     instrument = InstrumentState(
@@ -393,16 +299,9 @@ def program_none_at_anchor_specimen(
 def collar_basis_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2000, with_table: bool = True
 ) -> Specimen:
-    """Costless collars paired with basis swaps (mined T4).
-
-    Two instruments in a stated mechanical relation: the basis
-    swap exists to correlate the exchange-based collar back to
-    the index delivery points where the commodity is produced.
-    The hedged share of expected production is quantified in the
-    state, and the open positions are tabled by quarter with
-    floor/ceiling pairs through the table engine's
-    production-share kind.
-    """
+    """Costless collars paired with basis swaps (mined T4). Two instruments in a stated
+    mechanical relation: the basis swap exists to correlate the exchange-based collar
+    back to the index delivery points where the commodity is produced."""
     rng = random.Random(seed)
     instruments = (
         _held("commodity_costless_collar"),
@@ -452,16 +351,8 @@ def collar_basis_specimen(
 def exchange_settlement_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2004
 ) -> Specimen:
-    """Swaps, floors and collars settled against exchange
-    futures prices, one year unhedged (mined T6).
-
-    The settlement mechanics are keyed to the futures curve: the
-    futures contract is the pricing reference, not a held
-    position — no futures instrument is placed, and the state
-    proves it. The unhedged year is a year-scoped non-use leg
-    inside the standing program, named in the scenario with its
-    year.
-    """
+    """Swaps, floors and collars settled against exchange futures prices, one year
+    unhedged (mined T6)."""
     _require("cp_exchange_settlement", era, _DESIGNATION_ERAS)
     rng = random.Random(seed)
     instruments = (
@@ -503,15 +394,7 @@ def exchange_settlement_specimen(
 def trading_program_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2007
 ) -> Specimen:
-    """A controlled trading program with a daily volume cap
-    (mined T9).
-
-    Trading, not hedging, as a stated program: a hard daily cap,
-    positions held on both sides, and the no-speculation policy
-    sentence riding the trading program rather than a hedge
-    designation — the register's trading manner. Basis risk is
-    defined in place, as the specimen defines it.
-    """
+    """A controlled trading program with a daily volume cap (mined T9)."""
     _require("cp_trading_program", era, _DESIGNATION_ERAS)
     rng = random.Random(seed)
     instruments = (
@@ -550,16 +433,8 @@ def trading_program_specimen(
 
 
 def input_hedge_specimen(seed: int, era: Era, *, fiscal_year: int = 2012) -> Specimen:
-    """Input-cost hedging with three-way collars, and the
-    freight sibling class (mined T12).
-
-    Purchase-side hedging over product inputs: forward purchase
-    contracts, swaps, and three-way collars — a collar plus a
-    sold put below the floor, named in the state as the
-    construction. In the same taxonomy the filing states its
-    freight class: forward freight agreements, classed CP by
-    what is bought, not by instrument form.
-    """
+    """Input-cost hedging with three-way collars, and the freight sibling class (mined
+    T12)."""
     _require("cp_input_hedges", era, _TABULAR_ERAS)
     rng = random.Random(seed)
     instruments = (
@@ -603,17 +478,9 @@ def input_hedge_specimen(seed: int, era: Era, *, fiscal_year: int = 2012) -> Spe
 def weather_product_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2005
 ) -> Specimen:
-    """Weather derivatives written as a product line (mined T8).
-
-    The filer is the writer: weather derivatives are a product
-    it supplies to clients, classed by the underlying (weather)
-    rather than by the seller's book. The instrument state
-    carries the issued side, and the position is a position —
-    the issuer truth of the contracts module is an own-share
-    rule and does not reach it. The specimen's co-occurring
-    total return swap leg in the source sentence is not carried:
-    prose names no class position this state does not carry.
-    """
+    """Weather derivatives written as a product line (T8). The filer is the writer:
+    weather derivatives are a product it supplies to clients, classed by the
+    underlying (weather) rather than by the seller's book."""
     _require("cp_weather_products", era, _DESIGNATION_ERAS)
     instrument = InstrumentState(
         risk_class=_CP,

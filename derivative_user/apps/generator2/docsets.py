@@ -1,33 +1,7 @@
 """Document-set forms (plan step 6f, E8).
-
-Some specimen truths are properties of a set of documents, not
-of any one document (final-pass M8/M9):
-
-- EX-13 delegation (M9, register R-B4): the primary document is
-  a delegating stub and the substance sits in an incorporated
-  exhibit; the decided evidence lives in the EX-13. The set's
-  state record names which document carries each position — the
-  primary carries none, and proves none.
-- Combined filings (M8, register R-B13): a combined filing is
-  registrant-scoped. Each position is attributed to exactly one
-  registrant; positions flow up to the parent registrant, never
-  down or sideways. First-person voice is a document variable
-  (docform branches B1/B2): the set states its branch, and each
-  document's voice is selected by construction and read from its
-  state record's subject, never assumed.
-- Feeder look-through (M8): in a master-feeder structure the
-  feeder's financial statements carry the master's results by
-  look-through — the feeder states its interest in the master
-  and holds no positions of its own, and every position in the
-  set attributes to the master registrant.
-
-`DocumentSet` wraps the per-document specimens with a set-level
-state record whose instruments are the union of the documents'
-instruments and whose scenario carries the attribution. The
-comparative-disappearance pair (step 6e's form: a position in the
-prior comparative, absent in the current) is a consumer of this
-machinery — `assemble_set` is the seam it rides: two documents,
-one set state, the pair's truth stated in the scenario.
+Truths here are set properties: EX-13 delegation, combined filings,
+and feeder look-through. `DocumentSet` unions document instruments
+in a set record whose scenario carries the attribution.
 """
 
 from __future__ import annotations
@@ -62,23 +36,16 @@ _ERA_YEARS = {
     Era.OFFSETTING_ASU: 2019,
 }
 
-# The docform branches (M8): B1 is a combined filing in
-# first-person voice; B2 is first-person voice over position
-# evidence. Both are first-person branches — voice is the
-# document variable the branch names.
+# Docform branches (M8): B1 combined filing in first-person voice;
+# B2 first-person voice over position evidence.
 DOCFORMS = ("B1", "B2")
 
 
 @dataclass(frozen=True)
 class DocumentSet:
     """A specimen that is a set of documents, with set-level state.
-
-    `documents` are the per-document specimens, each with its own
-    state record; `state` is the set-level record — the union of
-    the documents' instruments under the set's attribution
-    scenario. A position is proved at set level from the union,
-    and attributed from the scenario's per-document entries.
-    """
+    `documents` hold per-document records; `state` is their union under
+    the set attribution scenario, proved and attributed from it."""
 
     documents: tuple[Specimen, ...]
     state: StateRecord
@@ -87,14 +54,9 @@ class DocumentSet:
 def assemble_set(
     seed: int, era: Era, documents: tuple[Specimen, ...], scenario: dict
 ) -> DocumentSet:
-    """Assemble a document set's state from its documents.
-
-    The set record's derived sources (counts, map) are computed
-    from the union of the documents' instruments by the same
-    position projection the single-document records use; the
-    scenario is the caller's attribution record. This is the
-    assembly seam the comparative-disappearance pair rides.
-    """
+    """Assemble a document set state from its documents.
+    Counts and map derive from the union of document instruments; the
+    scenario is the caller attribution record, the pair seam."""
     instruments = tuple(
         inst for document in documents for inst in document.state.instruments
     )
@@ -144,15 +106,9 @@ def _empty_document_state(seed: int, era: Era, scenario: dict) -> StateRecord:
 def ex13_set(
     seed: int, era: Era, positions: dict[RiskClass, PositionKind]
 ) -> DocumentSet:
-    """A delegating primary stub plus the EX-13 carrying the
-    substance (M9, R-B4).
-
-    The primary document delegates and carries nothing — its own
-    state record proves no position. The exhibit document is a
-    full specimen over the caller's positions. The set record
-    names the delegation and attributes every carried class to
-    the exhibit.
-    """
+    """A delegating primary stub plus the EX-13 substance (M9, R-B4).
+    Primary carries nothing and proves no position; the exhibit is a
+    full specimen, and the set attributes every class to it."""
     exhibit = generate(SpecimenRequest(seed=seed, era=era, positions=positions))
     primary_text = (
         "The information required by this item is incorporated "
@@ -204,10 +160,8 @@ def _registrant_persona(
             for cls in RiskClass
         },
         policy_coverage="full",
-        # Hedge accounting is a firm-level fact in the persona
-        # model: a registrant stating any designated class
-        # applies it; the set record attributes classes, and each
-        # document's own state records its projection.
+        # Hedge accounting is firm-level: a registrant stating any
+        # designated class applies it; each document records its projection.
         hedge_accounting=any(
             kind is PositionKind.DESIGNATED for kind in positions.values()
         ),
@@ -221,14 +175,8 @@ def _first_person_document(
     positions: dict[RiskClass, PositionKind],
 ) -> Specimen:
     """Generate one registrant document in first-person voice.
-
-    Voice is selected by construction: the seed advances until
-    the generated specimen's state record carries the first-
-    person subject form, so the set's voice claim is read from
-    state, not from the prose. The search is deterministic in
-    the caller's seed and bounded; the registrant's persona is
-    fixed across the search, so only the draw varies.
-    """
+    Seed advances until state carries the first-person subject form;
+    search is bounded, deterministic in the caller seed, persona fixed."""
     persona = _registrant_persona(name, era, positions)
     for offset in range(500):
         specimen = generate(
@@ -255,18 +203,8 @@ def combined_filing_set(
     docform: str = "B1",
 ) -> DocumentSet:
     """A combined-filing document set (M8, R-B13).
-
-    `registrants` is ordered parent first; each entry is a
-    registrant name and the positions that registrant's own
-    statements carry. Every instrument in the set's union
-    belongs to exactly one registrant's document, and the set
-    scenario attributes it there — positions flow up to the
-    parent, never down or sideways, because no document states
-    another registrant's positions. Each document is generated
-    in first-person voice, the docform branch's document
-    variable (B1: the combined filing's voice; B2: the voice
-    over position evidence).
-    """
+    `registrants` is parent first, each with its own positions; every
+    instrument belongs to one registrant, positions flow up only."""
     if docform not in DOCFORMS:
         raise ValueError(
             f"unknown docform branch {docform!r}; the branches are {DOCFORMS}"
@@ -316,17 +254,8 @@ def feeder_set(
     master_name: str = "Master Fund",
 ) -> DocumentSet:
     """A master-feeder look-through set (M8).
-
-    The feeder invests all of its investable assets in the
-    master; its financial statements reflect its proportionate
-    share of the master's results, and it states no derivative
-    positions of its own — its document's state record proves
-    none. The master's document is a full specimen over the
-    master's positions. The set record attributes every carried
-    class to the master registrant: the look-through carries
-    results down to the feeder's statements, but positions
-    attribute up to the master, never to the feeder.
-    """
+    Feeder states its master interest and no positions of its own; the
+    master document is a full specimen, positions attribute to it."""
     master = generate(
         SpecimenRequest(
             seed=seed,

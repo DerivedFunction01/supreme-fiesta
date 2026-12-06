@@ -1,21 +1,7 @@
 """The A7 classifier: persisted per-class arms over leaf indicators.
-
-Scores (accession, class) pairs with the winning arm per class,
-persisted as a content-named bundle under classifier_bundle/ (the
-manifest, BUNDLE.json, names the artifact and the winner per class;
-a refit lands a new content-named artifact, never a rewrite).
-
-Features are binary leaf indicators over the bundle's leaf order
-plus an era one-hot (era_of over the accession's fiscal year); the
-pooled_gbdt arm adds a class one-hot. The per-arm predict paths —
-logreg_era, perclass_gbdt, pooled_gbdt, perera_gbdt, and the
-shrunk_gbdt_k{K} blends — are the export scorer's, unchanged.
-
-The library form is load_bundle + score; the CLI mirrors the
-standalone scorer's flags:
-
-    python -m derivative_user.engine.families.classifier --module DIR --hits FILE
-        --fy-csv FILE --out FILE.csv
+Scores (accession, class) by winning arm, persisted as a content-named
+bundle (BUNDLE.json names artifact/winner; refits add, never rewrite). CLI:
+python -m derivative_user.engine.families.classifier --module/--hits/--fy-csv/--out
 """
 
 from __future__ import annotations
@@ -94,11 +80,8 @@ def _predict_class(
     eras_idx: np.ndarray,
 ) -> np.ndarray:
     """One class's probabilities under its persisted arm.
-
-    The predict calls densify their input: the persisted
-    HistGradientBoosting arms refuse sparse matrices under current
-    scikit-learn. The feature values are predict.py's, unchanged —
-    only the representation handed to the model differs.
+    Predict calls densify input: persisted HistGradientBoosting arms refuse
+    sparse matrices; feature values match predict.py, representation differs.
     """
     arm = entry["arm"]
     dense = x.toarray()
@@ -131,11 +114,8 @@ def score(
     fiscal_years: Mapping[str, int],
 ) -> list[tuple[str, int, str, float]]:
     """Score every (accession, class) in `fiscal_years`.
-
-    `hits` rows carry "adsh" and "leaf"; `fiscal_years` maps
-    normalized accession -> fiscal year. Rows come back in the
-    export scorer's order: per class (CLASSES order), accessions
-    sorted, as (adsh, fiscal_year, class, prob_active).
+    `hits` rows carry "adsh"/"leaf"; `fiscal_years` maps normalized accession
+    to year; returns (adsh, year, class, prob_active) per class, accessions sorted.
     """
     fy = {norm_acc(acc): int(year) for acc, year in fiscal_years.items()}
     leaf_idx = {leaf: i for i, leaf in enumerate(bundle.leaves)}

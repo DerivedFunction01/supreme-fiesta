@@ -1,24 +1,7 @@
 """The shared bootstrap: one home for the sys.path setup.
-
-Dozens of scripts each carried a private copy of the same setup.
-The copies come in three behaviours, and the home carries all
-three, exactly:
-
-- the root form: find the tree root, put it on sys.path;
-- the sibling form: put the consumer's own directory on sys.path —
-  the sibling-import guarantee most lane scripts actually rely on;
-- the cwd form: put the literal "." entry on sys.path — resolved by
-  Python against the invocation cwd at import time, which is what
-  scripts fired from inside their own directory rely on. The entry
-  is inserted literally, never resolved: resolving it would change
-  which directory a later chdir leaves behind.
-
-Every insert is idempotent; an unconditional insert that duplicates
-an entry already present is the same behaviour with noise, and the
-idempotent form is canonical. Root determination itself lives in
-derivative_user.foundation.paths — the one place that determines
-the root; this module's
-package_root is the bootstrap spelling of that single home.
+Forms: root, sibling (own directory; sibling-import guarantee), cwd (literal
+"." entry, resolved at import time, never resolved here). Inserts are
+idempotent; root determination lives in derivative_user.foundation.paths.
 """
 
 from __future__ import annotations
@@ -52,10 +35,10 @@ def sibling_dir(file: Path | str) -> Path:
 
 
 def ensure_sibling_on_path(file: Path | str) -> Path:
-    """Put a consumer file's own directory on sys.path if absent;
-    return that directory. The behaviour-exact home of the private
-    own-directory inserts: a script that passes its own __file__
-    keeps importing its siblings exactly as before."""
+    """Put a consumer file's own directory on sys.path if absent.
+    Returns that directory; this is the single home for own-directory
+    inserts, preserving the sibling-import guarantee for its callers.
+    """
     directory = sibling_dir(file)
     _insert(str(directory))
     return directory
@@ -63,8 +46,8 @@ def ensure_sibling_on_path(file: Path | str) -> Path:
 
 def ensure_cwd_on_path() -> str:
     """Put the literal "." entry on sys.path if absent; return it.
-    The entry stays literal — Python resolves it against the
-    invocation cwd at import time, exactly as the private
-    sys.path.insert(0, ".") copies behaved."""
+    The entry stays literal: Python resolves it against the invocation
+    cwd at import time.
+    """
     _insert(".")
     return "."

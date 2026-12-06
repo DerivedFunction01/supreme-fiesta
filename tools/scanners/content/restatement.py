@@ -1,9 +1,7 @@
 """Flags a rule sentence restated across tracked documents.
-
-A sentence of MIN_WORDS or more in two tracked documents is a
-finding; fenced blocks are not read. Deliberate duplication is
-named with its reason in EXCEPTIONS or the carrier-local
-restatement_exceptions.json beside this module.
+Any sentence of MIN_WORDS or more appearing in two tracked
+documents is a finding; fenced blocks are not read. Deliberate
+duplication is named in EXCEPTIONS or the carrier-local JSON file.
 """
 
 from __future__ import annotations

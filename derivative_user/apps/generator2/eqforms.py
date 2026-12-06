@@ -1,54 +1,7 @@
-"""Held-side EQ constructions (step 6m, mined EQ templates).
-
-The mining record (census/mined-templates-eq.md) found old2's
-EQ stock naming four instruments and no constructions: every
-held-side form below is a construction the fixtures attest and
-old2 lacks. Each specimen is built directly from its mined
-template, era-gated to the registers the specimens attest, and
-its state proves the position truth from instrument facts —
-never from the prose. The issuer-side mined constructions
-stand in `derivative_user.apps.generator2.issuer` (the warrant and unit families)
-and `derivative_user.apps.generator2.eqprograms` (own-share programs and structured
-units); the indexed-to-own-stock failure forms (mined T16/T20)
-are non-user forms and are lane 6j's falsepos build, not
-carried here.
-
-The constructions:
-
-- T3 — a prepaid forward on investee shares with its equity
-  collar component fair-valued inside the forward (pre2001).
-- T8 — a no-cost equity collar named in the instrument menu:
-  the collar is the firm's equity book, designated at
-  inception; the menu sentence names an interest rate swap
-  beside it, and that naming places no IR instrument — the
-  state proves the menu's other class is mention only.
-- T9 — equity index futures held in insurance separate
-  accounts, the exposure presented net against the contract
-  liabilities it offsets (fas133). The futures row carries its
-  party stance (R-B11): bought, held long.
-- T11 — a zero-premium collar over a named investee position,
-  extended by covered calls sold on the same shares: two legs
-  over one equity holding, linked in state (fas133/fas161).
-- T12 — a held warrant carried at fair value as an investment,
-  the valuation model and the comparative amount stated
-  (fas133). `derivative_user.apps.generator2.issuer.held_warrant_specimen` carries
-  the recorded/unrecorded trap pair; this is the mined
-  fair-value-investment form, a different prose construction
-  over the same position truth.
-- T17 — total return swaps on equity indices inside an
-  annuity-guarantee hedging program, with index futures
-  alongside (fas161). The TRS composition key is homed in this
-  module, outside the shared inventory, for the reason
-  `derivative_user.apps.generator2.embedded` homes its feature keys: the shared
-  inventory keys a composition to one class, and a total
-  return swap's class is its underlying (the CR lane's
-  TRS-by-underlying correction) — an inventory record under
-  one class would be drawn by the composer as that class's
-  ordinary holding. This specimen's instruments take their
-  class from the index-underlying rule
-  (`inventory.class_for_index`, M34), their underlying stated
-  in the scenario.
-"""
+"""Held-side EQ constructions the fixtures attest and old2 lacks, each
+built from its mined template, era-gated, proved from instrument state:
+prepaid forward with collar (T3), menu collar (T8), index futures (T9),
+collar plus covered calls (T11), held warrant (T12), index TRS (T17)."""
 
 from __future__ import annotations
 
@@ -149,14 +102,9 @@ def _instrument(
 def prepaid_forward_collar_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2000
 ) -> Specimen:
-    """A prepaid forward on investee shares, collar inside (T3).
-
-    Two linked instruments over one held equity investment: the
-    prepaid forward and the collar component the filing
-    fair-values separately within it. Both are entered, neither
-    is own-share paper; the state proves an eq position.
-    Attested pre-2001 only (CIK 1053112, FY2000).
-    """
+    """A prepaid forward on investee shares, collar inside (T3): two
+    linked instruments over one held equity investment, the collar fair-
+    valued within the forward; both entered, neither own-share paper."""
     _require_era("prepaid forward with collar", era, (Era.PRE2001,))
     rng = random.Random(seed)
     amount = rng.randint(5, 400)
@@ -199,15 +147,9 @@ def prepaid_forward_collar_specimen(
 def no_cost_collar_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2001
 ) -> Specimen:
-    """A no-cost equity collar named in the instrument menu (T8).
-
-    The policy-note form: the collar is the filer's entire
-    equity-derivative book, designated at inception. The menu
-    sentence names interest rate swaps beside it; that naming
-    is prose only — no IR instrument stands in the state, and
-    the scenario records the menu mention as such. Attested in
-    the fas133 register only (CIK 2135, FY2001).
-    """
+    """A no-cost equity collar named in the instrument menu (T8): the
+    collar is the filer's entire equity book, designated at inception;
+    the menu's IR swap naming is prose only, placing no IR instrument."""
     _require_era("no-cost collar menu", era, (Era.FAS133,))
     rng = random.Random(seed)
     note = rng.randint(2, 18)
@@ -238,15 +180,9 @@ def no_cost_collar_specimen(
 
 
 def index_futures_specimen(seed: int, era: Era, *, fiscal_year: int = 2003) -> Specimen:
-    """Equity index futures in insurance separate accounts (T9).
-
-    The position is presented net against the contract-holder
-    liabilities it offsets; the co-occurrence is the
-    disclosure. The futures row carries its party stance
-    (R-B11) — bought, held long — without which a futures
-    state proves no position. Attested in the fas133 register
-    only (CIK 60086, FY2003).
-    """
+    """Equity index futures in insurance separate accounts (T9): the
+    position is presented net against the contract liabilities it
+    offsets; the futures row carries its party stance — bought, long."""
     _require_era("separate-account index futures", era, (Era.FAS133,))
     rng = random.Random(seed)
     pct = rng.choice(["5", "10", "15"])
@@ -286,14 +222,9 @@ def index_futures_specimen(seed: int, era: Era, *, fiscal_year: int = 2003) -> S
 def zero_premium_collar_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2008
 ) -> Specimen:
-    """A zero-premium collar plus covered calls, one holding (T11).
-
-    Two linked legs over the same investee shares: the collar
-    with its floor and cap prices, and covered calls sold on
-    the same position in a later period of the same program.
-    Attested in the fas133 and fas161 registers (CIK 917225,
-    FY2008 collar; FY2009 covered-call leg).
-    """
+    """A zero-premium collar plus covered calls, one holding (T11): two
+    linked legs over the same investee shares — the collar with floor
+    and cap prices, and covered calls sold on the same position."""
     _require_era("zero-premium collar program", era, (Era.FAS133, Era.FAS161))
     rng = random.Random(seed)
     shares = rng.randint(100, 900) * 1000
@@ -344,16 +275,9 @@ def zero_premium_collar_specimen(
 def held_warrant_fv_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2008
 ) -> Specimen:
-    """A held warrant carried at fair value as an investment (T12).
-
-    The thin held-side form: the warrant is an asset of the
-    holder, remeasured each period with the valuation model
-    named and the comparative amount stated. The position
-    truth is the same truth `issuer.held_warrant_specimen`
-    proves for its recorded form; the construction — model
-    named, two dates carried — is the mined one (CIK 913144,
-    FY2008, fas133 register).
-    """
+    """A held warrant carried at fair value as an investment (T12): an
+    asset of the holder, remeasured each period with the valuation model
+    named and the comparative amount stated."""
     _require_era("held warrant at fair value", era, (Era.FAS133,))
     rng = random.Random(seed)
     shares = rng.randint(10, 900) * 1000
@@ -390,16 +314,9 @@ def held_warrant_fv_specimen(
 
 
 def index_trs_specimen(seed: int, era: Era, *, fiscal_year: int = 2011) -> Specimen:
-    """Index total return swaps hedging annuity guarantees (T17).
-
-    A held-side program form: the swaps reference public
-    market equity indices chosen to replicate the contract
-    owners' fund returns, and index futures stand alongside
-    in the same program. The instruments are classed by the
-    index-underlying rule (M34) under the module-homed key
-    (see the module docstring). Attested in the fas161
-    register only (CIK 836658, FY2011).
-    """
+    """Index total return swaps hedging annuity guarantees (T17): the
+    swaps reference equity indices replicating fund returns, with index
+    futures alongside; instruments are classed by underlying (M34)."""
     _require_era("index TRS annuity hedge", era, (Era.FAS161,))
     rng = random.Random(seed)
     book = rng.choice(

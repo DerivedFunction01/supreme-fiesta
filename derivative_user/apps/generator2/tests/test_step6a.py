@@ -1,10 +1,6 @@
-"""Step-6a amendment tests: the CCIRS double-grounding projection,
-instrument-side / classification facts, the gen state dimension,
-anchor dating, the batch panel form, and the era reconciliation.
-
-Shapes under test are the contracts amendments of census matrix
-Intents 18–20 and final-pass rows M6 / M10, under the port map's
-bindings (vocabularies local, shapes general).
+"""Step-6a amendment tests.
+Covers the CCIRS projection, classification facts, gen state,
+anchor dating, batch panel form, and era reconciliation.
 """
 
 from __future__ import annotations
@@ -372,9 +368,8 @@ def test_era_axis_has_four_registers_and_no_2019_split():
     registers = all_registers()
     assert len(registers) == 4
     offsetting = load_register(Era.OFFSETTING_ASU)
-    # The offsetting register spans 2013 onward with no internal
-    # boundary: the classifier's 2019 split is a leaf-model axis,
-    # not a prose-register boundary (contracts Era ruling).
+    # The offsetting register spans onward with no internal boundary:
+    # the classifier split is a leaf-model axis, not a register one.
     assert offsetting.year_rule == "year >= 2013"
     with pytest.raises(UnknownEraError):
         load_register("asu")

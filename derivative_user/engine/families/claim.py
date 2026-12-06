@@ -1,9 +1,7 @@
 """The claim family, on the register seam.
-
-One intent, one mechanism: claim a packet of keys, run work over
-them, deposit the outcome. The hundreds of generated claim scripts
-were this mechanism re-written per run; the mechanism lives here,
-the scripts stay as run artifacts.
+One intent, one mechanism: claim a packet of keys, run work over them,
+deposit the outcome. The mechanism lives here; generated claim scripts
+stay as run artifacts.
 """
 
 from __future__ import annotations
@@ -28,10 +26,8 @@ class ClaimRunner:
         class_: str | None = None,
     ) -> list[Key]:
         """Claim a packet, run work per key, record the outcome.
-
-        work returns the state the key lands in; the claim completes
-        and the state is set through the seam, so a census over the
-        register sees the run whole.
+        work returns each key's landing state; the claim completes and the state
+        is set through the seam, so a census sees the run whole.
         """
         keys = self.claim(packet=packet, class_=class_)
         for key in keys:

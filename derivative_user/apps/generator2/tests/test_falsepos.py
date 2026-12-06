@@ -1,10 +1,6 @@
-"""False-positive family tests for generator2 (plan step 4, amended).
-
-Every FP specimen's claim — the non-position truth — is proved
-from its state record: no instrument placed, no class proving a
-position, the exposure map empty throughout. Text reads are
-construction checks only.
-"""
+"""False-positive tests for generator2 (plan step 4, amended). Every FP specimen's
+claim — the non-position truth — is proved from its state record: no instrument
+placed, no class proving a position, the exposure map empty throughout."""
 
 import pytest
 
@@ -70,9 +66,8 @@ def test_fp_sophisticated_target_carries_context_terms():
 
 
 def test_old_cleaner_unique_targets_join_the_seed_set():
-    # Targets unique to the older TextCleaner, named in the step
-    # report: loan cap/floor features and further-information
-    # statements.
+    # Targets unique to the older TextCleaner, named in the step report: loan
+    # cap/floor features and further-information statements.
     loan = fp_specimen("fp_loan_cap_floor", 3, ERA)
     assert "clean_loan_features" in loan.state.scenario["cleaner_target"]
     info = fp_specimen("fp_further_information", 3, ERA)

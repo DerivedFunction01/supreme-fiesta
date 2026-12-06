@@ -1,11 +1,6 @@
-"""Step-6m IR specimens: the mined IR constructions.
-
-Every claim is proved from the specimen's state record; prose
-is read only in construction checks, which assert that a priced
-construction's surface form occurs across a fixed seed range —
-never that a proof follows from it. Era refusals pin the mined
-specimens' era attestation.
-"""
+"""Step-6m IR specimens: the mined IR constructions. Every claim is
+proved from the specimen's state record; prose is read only in
+construction checks, and era refusals pin era attestation."""
 
 from __future__ import annotations
 
@@ -34,7 +29,6 @@ def _deterministic(builder, era):
 
 # ---------------------------------------------------------------
 # T4 — two-way debt-mix management with a basis swap
-# ---------------------------------------------------------------
 
 
 def test_basis_swap_state_proves_the_construction():
@@ -70,7 +64,6 @@ def test_basis_swap_era_refusals():
 
 # ---------------------------------------------------------------
 # T7 — SFAS 133 adoption with no transition adjustment
-# ---------------------------------------------------------------
 
 
 def test_adoption_no_adjustment_state():
@@ -98,7 +91,6 @@ def test_adoption_no_adjustment_era_refusals():
 
 # ---------------------------------------------------------------
 # T10 — treasury locks in the instrument menu
-# ---------------------------------------------------------------
 
 
 def test_treasury_lock_composition_carried():
@@ -118,7 +110,6 @@ def test_menu_lists_and_places_treasury_lock():
 
 # ---------------------------------------------------------------
 # T12 — location and fair value table, split by designation
-# ---------------------------------------------------------------
 
 
 def test_location_tables_split_by_designation():
@@ -164,7 +155,6 @@ def test_location_tables_era_refusals():
 
 # ---------------------------------------------------------------
 # T14 — bank customer-accommodation swaps
-# ---------------------------------------------------------------
 
 
 def test_accommodation_state_proves_the_pair():
@@ -189,7 +179,6 @@ def test_accommodation_era_refusal():
 
 # ---------------------------------------------------------------
 # T15 — non-designated IR swap + CCIRS pair on one loan
-# ---------------------------------------------------------------
 
 
 def test_redenomination_state_proves_both_rows():
@@ -220,7 +209,6 @@ def test_redenomination_era_refusal():
 
 # ---------------------------------------------------------------
 # T16 — per-swap detail table
-# ---------------------------------------------------------------
 
 
 def test_swap_detail_rows_carry_the_mined_columns():
@@ -254,7 +242,6 @@ def test_swap_detail_era_refusals():
 
 # ---------------------------------------------------------------
 # T17 — gross fair values not offset, by master-netting status
-# ---------------------------------------------------------------
 
 
 def test_gross_netting_rows_carry_status_and_designation():
@@ -299,7 +286,6 @@ def test_gross_netting_era_refusals():
 
 # ---------------------------------------------------------------
 # T18 — forward-starting swaps
-# ---------------------------------------------------------------
 
 
 def test_forward_starting_state():
@@ -326,7 +312,6 @@ def test_forward_starting_era_refusal():
 
 # ---------------------------------------------------------------
 # T19 — layered percentage-of-notional coverage
-# ---------------------------------------------------------------
 
 
 def test_layered_coverage_steps_step_up():

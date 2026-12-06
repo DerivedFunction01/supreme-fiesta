@@ -1,43 +1,7 @@
-"""The query compiler: boolean expressions over cached postings.
-
-Parses the register's boolean expression form and evaluates it as
-two-pointer merges over the hit cache's sorted posting lists, so a
-compiled expression's cost is O(postings touched), never O(corpus)
-and never another fire.
-
-Grammar (operator keywords are uppercase; leaf identifiers keep
-their case):
-
-    expr     := or_expr
-    or_expr  := and_expr (OR and_expr)*
-    and_expr := not_expr (AND not_expr)*
-    not_expr := NOT near_expr                  (unary complement)
-              | near_expr (NOT near_expr)*     (binary difference)
-    near_expr:= atom (NEAR(n) atom)*
-    atom     := leaf | '(' expr ')'
-    leaf     := [A-Za-z0-9_.-]+ | "'" ... "'"
-
-Precedence: NEAR > NOT > AND > OR; AND/OR/NOT are left-associative.
-NEAR operands must be leaf references — NEAR is positional, and only
-leaves carry spans. An optional leading MIX prefix states a source
-mix (see below).
-
-Provenance: an EFTS posting and a regex posting for the same leaf
-are different instruments. Every leaf in one expression must resolve
-to the same source unless the expression states MIX; an unstated
-mix raises ProvenanceError. Under MIX each leaf's source is read
-from the leaves table, and a leaf registered under both sources is
-an AmbiguityError. A NEAR whose either operand is EFTS-sourced
-raises NearRefusedError — EFTS postings carry no positions, and a
-cached NEAR over them would silently degrade to AND.
-
-Cache miss is a named result, never a silent live fire and never a
-partial set: evaluation returns EvalResult with documents=None and
-missing naming every missing leaf.
-
-NEAR distance: two spans are within width when the gap between them
-— max(0, max(start_a, start_b) - min(end_a, end_b)), in token
-offsets — is <= width. Overlapping spans have gap 0.
+"""The query compiler grammar (uppercase keywords; precedence NEAR>NOT>AND>OR):
+expr:=or_expr; or_expr:=and_expr (OR and_expr)*; and_expr:=not_expr (AND not_expr)*
+not_expr:=NOT near_expr | near_expr (NOT near_expr)*; near_expr:=atom (NEAR(n) atom)*
+atom:=leaf | '(' expr ')'; leaf:=unquoted [A-Za-z0-9_.-]+ or single-quoted text
 """
 
 from __future__ import annotations
@@ -390,12 +354,8 @@ def evaluate(
     filters: Mapping[str, Any] | None = None,
 ) -> EvalResult:
     """Evaluate an expression (string or parsed AST) over the cache.
-
-    `source` names the source the expression runs against; under a
-    stated MIX each leaf's source is read from the leaves table
-    instead. `filters` predicates are pushed down to every leaf's
-    posting fetch. A cache miss on any leaf returns documents=None
-    with missing naming every missing leaf.
+    `source` runs it; under MIX, leaf sources come from the leaves table and
+    `filters` push down per leaf. Any miss: documents=None, `missing` names all.
     """
     ast = (
         parse(expression_or_ast)

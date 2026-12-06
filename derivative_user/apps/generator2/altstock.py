@@ -1,39 +1,7 @@
 """The alt template stock, carried literally (plan step 6i).
-
-Step 6e carried the alt generator's warrant and embedded forms
-into the issuer and embedded families, and step 6d folded its
-frame families into frames.json — but the literal stock of
-`main/old/bert/template/` (hedges.py, w_emb.py, other.py) stood
-behind those carries as provenance citations, not as data. The
-owner's ruling (almost all templates come back; consolidation
-preserving form is the default, drop is last resort with a
-per-item reason) closes that gap: `data/altstock.json` carries
-every pattern list and slot list in the three modules literally,
-extracted on local-main by executing the source modules in the
-source venv.
-
-What is not carried as lists is accounted in the data itself,
-per group under `products` and `dropped`: the expansion products
-(lists the source materializes by composing the carried lists —
-the 58,376 termination templates, the 466,808 embedded-types
-full-disclosure templates) are carried consolidated on their
-carried constituents, the hedges products and the two largest
-w_emb products proved set-equal to the expansion of the carried
-stock on the venue; the one drop is the parallel driver's
-runtime state, which holds no template content.
-
-The draw surface is `render`: a seeded draw over a group's
-pattern entries with recursive placeholder substitution — the
-revival's form of the source's `_expand_pattern` composition.
-Resolution order for a `{slot}`: the caller's fill (generation
-slots the composer owns — company, year, amounts), the pattern
-entry's own slot sources (read off the builder sources at carry
-time), the group's placeholder map (the source's fixed
-`_expand_pattern` map), then the union namespace the alt
-generator itself worked in — every group's entries, then the
-closed lists in `data/slots.json` (common.py's home). A slot
-with no carried source and no fill stands unresolved in the
-output, named by its braces; nothing is invented for it.
+`data/altstock.json` carries every pattern and slot list from the
+source modules literally; expansion products are carried on their
+constituents, accounted per group under `products` and `dropped`.
 """
 
 from __future__ import annotations
@@ -50,18 +18,9 @@ _SLOTS = DATA_DIR / "slots.json"
 _SLOT_RE = re.compile(r"\{([a-z_][a-z0-9_]*)\}")
 _MAX_DEPTH = 8
 
-# Name variants the union-namespace lookup tries for a slot, in
-# order, after the exact name: the source's own naming habits
-# (a slot names its list loosely — {connector} draws
-# amount_connectors, {commodity} draws commodities). The
-# gap-closure entries carry the sources the step-6i carry named
-# but did not include (the renderability census in the step-6n
-# report): each maps a dead-ending slot to the carried list
-# that is its source — the alt stock's own lists first, then
-# the slots lists (swap_types is derived from the composition
-# inventory's swap phrases; materiality_levels, rating_agencies
-# and stock_events are the closed sets the slots home carries
-# for these atoms).
+# Name variants the union-namespace lookup tries for a slot, after
+# the exact name: the source naming habits and gap-closure entries
+# mapping dead-ending slots to the carried list that sources them.
 _MANUAL = {
     "connector": "amount_connectors",
     "commodity": "commodities",
@@ -152,13 +111,9 @@ def load_alt_groups() -> dict[str, AltGroup]:
 
 
 def load_alt_fragments() -> dict:
-    """The builders' in-code string stock, per source module.
-
-    Some alt builders (above all hedges'
-    generate_hedge_position_templates) hold their sentence
-    patterns only as string constants inside the function body;
-    the fragments are that stock, carried literally.
-    """
+    """The builders in-code string stock, per source module.
+    Some alt builders hold sentence patterns only as string constants
+    inside the function body; the fragments are that stock, literal."""
     return _load()["fragments"]
 
 
@@ -259,15 +214,8 @@ def render(
     fill: dict | None = None,
 ) -> str:
     """Draw one rendered template from a carried pattern entry.
-
-    Deterministic in the seed. `fill` supplies the generation
-    slots the composer owns (company, year, amounts, instrument
-    names); slots with a carried source resolve from the stock,
-    recursively — a full-disclosure pattern draws its issuance,
-    classification, and remeasurement constituents from the
-    carried lists exactly where the source's builders composed
-    them.
-    """
+    Deterministic in the seed. `fill` supplies composer slots; other
+    slots resolve recursively from the carried stock where sourced."""
     data = _load()
     groups = {g["id"]: g for g in data["groups"]}
     if group_id not in groups:

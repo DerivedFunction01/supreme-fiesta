@@ -1,10 +1,7 @@
 """Flags private JSON helpers and non-atomic JSON writes.
-
-A private canonical-JSON helper yields a second serialization,
-so identity hashes stop agreeing; a direct write of a dumps
-payload can leave a truncated file. The canonical form's home
-is the stores manifest; the atomic writer's home is
-derivative_user.foundation.atomic.
+A private canonical-JSON helper forks serialization, so identity
+hashes diverge; writing a dumps payload directly can truncate a
+file. Canonical form lives in the stores manifest module.
 """
 
 from __future__ import annotations

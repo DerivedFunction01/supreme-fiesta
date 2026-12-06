@@ -1,18 +1,7 @@
-"""CSV of record -> Parquet of record, with a semantic-equality proof.
-
-One conversion tool, run once per source. Parquet is the canonical
-tabular form: zstd compression, dictionary encoding on
-low-cardinality columns, explicit dtypes (entity ids int32, years
-int16, flags bool — never object strings for typed facts), and row
-groups sized for the read pattern.
-
-The proof burden is semantic equality, not byte identity: row
-counts, per-column null counts, and a full value-level diff of the
-Parquet against its CSV source under the declared schema, reported
-per file with before/after sizes. After proof the Parquet is the
-source of record and loaders read Parquet only — load_table refuses
-a CSV path, and the gate's csv-loader scanner names any production
-code that opens one.
+"""CSV of record converted to Parquet of record, with proof.
+Parquet is canonical: zstd compression, dictionary encoding on
+low-cardinality columns, explicit dtypes, sized row groups. Proof
+is semantic equality: row counts, null counts, full value diff.
 """
 
 from __future__ import annotations

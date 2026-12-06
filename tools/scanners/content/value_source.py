@@ -1,10 +1,7 @@
-"""Flags documents that restate a source constant's literal.
-
-Docs carry intent, sources carry values: a tracked document
-restating the file-length cap or a folder-density value is a
-finding. The values are imported from the scanners that own
-them; the starter's vitals and port legs are not carried (this
-tree serves neither surface).
+"""Flags documents restating a source constant's literal value.
+Documents carry intent while sources carry values: restating the
+file-length cap or a folder-density value in a document is a
+finding. Values are imported from the scanners that own them.
 """
 
 from __future__ import annotations

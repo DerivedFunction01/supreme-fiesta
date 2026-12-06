@@ -1,12 +1,7 @@
-"""The one place that determines the tree root and the paths
-derived from it — the edgar form: every package asks here, no
-module finds its own root.
-
-The root is the nearest ancestor holding pyproject.toml; no other
-marker is required. Derived paths are properties of RootPaths, so
-a consumer names what it needs (the llm config database, the
-fixtures pin file, a snapshots root) and never assembles a path
-from a root it found itself.
+"""The single home for the tree root and paths derived from it.
+The root is the nearest ancestor holding pyproject.toml, the only
+marker required. RootPaths exposes derived paths as properties, so
+consumers name what they need instead of assembling paths.
 """
 
 from __future__ import annotations

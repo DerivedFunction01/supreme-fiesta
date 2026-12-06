@@ -1,33 +1,7 @@
-"""The recovered template stock renderer (step 6h).
-
-The old2 generator's literal sentence templates — filing-derived
-prose seeded from real filings — ride on the frame families as
-variant records (`derivative_user.apps.generator2.inventory.StockVariant`). This module
-is their one drawing surface: given a family (and, for class
-sections, the class and position kind), it draws a variant whose
-slots it can fill, and fills them from the composer's state —
-placed instruments, class data, the era's date — never from a
-second draw against the prose. A variant naming a `pending_slot`
-is carried in the data and never drawn here.
-
-Slot fills are values, not crossings, except `{verb}`: the record
-names its lexemes and a paradigm slot, and the form is placed
-through the paradigm engine, so the stock inherits the
-attested-inflection rule. Clause slots (result, designation,
-composition, maturity, interest-rate, gain/loss) draw from the
-recovered clause pools in `data/slots.json` and are formatted with
-the same value map, one level deep — old2's clause composition,
-with every pool carried as data.
-
-Atomic mode (step 6n): `stock_sentence(..., atomic=True)` draws
-only variants whose atomization record in `derivative_user.apps.generator2.atoms` is
-decomposed, and renders the variant's recorded skeleton through
-the same value map — each atom resolved by kind from the
-composer's state (its subject, its placed instruments, its era
-date), the `{verb}` atom placed through the paradigm engine as
-in whole-template mode. The non-decomposable remainder (pending
-variants, fixed text) keeps the whole-template draw.
-"""
+"""The recovered template stock renderer (step 6h): old2's literal templates ride
+on frame families as variant records; this is their one drawing surface, filling
+slots from the composer's state, never a second draw. A pending_slot variant is
+carried, never drawn. Atomic mode draws decomposed variants only, via skeletons."""
 
 from __future__ import annotations
 
@@ -58,12 +32,9 @@ _FIELD_RE = re.compile(r"\{([a-z_0-9]+)\}")
 
 
 def _drawable_pool(key: str) -> list[str]:
-    """A slots pool's members the value map can fully fill.
-
-    A pool member naming a slot outside the renderer's vocabulary
-    stays in the data (carried) and is not drawn — the pending
-    discipline, one level down.
-    """
+    """A slots pool's members the value map can fully fill. A pool member naming a
+    slot outside the renderer's vocabulary stays in the data (carried) and is not
+    drawn — the pending discipline, one level down."""
     return [text for text in _SLOTS[key] if set(_FIELD_RE.findall(text)) <= STOCK_SLOTS]
 
 
@@ -142,12 +113,9 @@ class _NotDrawable(Exception):
 def drawable_variants(
     family_id: str, cls: RiskClass | None = None, *, atomic: bool = False
 ) -> list[StockVariant]:
-    """The family's variants the renderer can draw in this context.
-
-    In atomic mode, only variants whose atomization record is
-    decomposed are drawable — the named remainder keeps the
-    whole-template draw.
-    """
+    """The family's variants the renderer can draw in this context. In atomic mode,
+    only variants whose atomization record is decomposed are drawable — the named
+    remainder keeps the whole-template draw."""
     family = _FAMILIES[family_id]
     drawable = []
     for index, variant in enumerate(family.variants):
@@ -188,12 +156,9 @@ class _Values:
         return self.cache[slot]
 
     def _placed(self):
-        """The first already-placed composition for the class.
-
-        The stock never places instruments as a side effect of a
-        sentence: a variant needing an instrument the section has
-        not placed is not drawable in that section.
-        """
+        """The first already-placed composition for the class. The stock never
+        places instruments as a side effect of a sentence: a variant needing an
+        instrument the section has not placed is not drawable in that section."""
         placed = self.c._placed.get(self.cls) if self.cls is not None else None
         if not placed:
             raise _NotDrawable(f"no placed instrument for {self.cls}")
@@ -313,14 +278,9 @@ class _Values:
 
 
 def _atomic_text(c, family_id: str, cls, kind, variant) -> str:
-    """Render one variant through its recorded atom skeleton.
-
-    The resolver is the same value map the whole-template form
-    formats with — the composer's state, atom by atom — so the
-    `{verb}` atom is placed through the paradigm engine and a
-    class atom reads the placed instruments, exactly as the
-    whole-template fill does.
-    """
+    """Render one variant through its atom skeleton: the resolver is the same value
+    map the whole-template form formats with — the composer's state, atom by atom —
+    so the `{verb}` atom is placed through the paradigm engine as in whole fill."""
     family = _FAMILIES[family_id]
     index = family.variants.index(variant)
     record = _ATOMS[f"frames:{family_id}:{index}"]
@@ -331,12 +291,9 @@ def _atomic_text(c, family_id: str, cls, kind, variant) -> str:
 def stock_sentence(
     c, family_id: str, cls=None, kind=None, *, atomic: bool = False
 ) -> str:
-    """Draw and fill one recovered template from a frame family.
-
-    With `atomic=True`, the draw is restricted to decomposed
-    variants and the fill renders the recorded atom skeleton
-    (step 6n); the whole-template form otherwise stands.
-    """
+    """Draw and fill one recovered template from a frame family. With `atomic=True`,
+    the draw is restricted to decomposed variants and the fill renders the recorded
+    atom skeleton (step 6n); the whole-template form otherwise stands."""
     pool = drawable_variants(family_id, cls, atomic=atomic)
     if not pool:
         raise ValueError(

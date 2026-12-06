@@ -1,56 +1,7 @@
-"""The issuer and own-share instrument family (step 6e, item E7).
-
-Intent 20's truth is decided by facts, not prose families: the
-side the firm stands on, its accounting classification, and —
-for embedded features — bifurcation (step 6a's contracts facts).
-This module realizes the EQ issuer/warrant forms the coverage
-record priced as partial (F17 remainder, F18), each specimen's
-state carrying the facts its truth is decided by:
-
-- The equity-classified issued warrant: an instrument the firm
-  issued on its own shares, equity-classified — the `eq.issuer`
-  truth (R-B2 v4): the state proves an issuer instrument and no
-  position.
-- The liability-classified issued warrant: the same prose family
-  with the classification fact flipped — a freestanding own-share
-  instrument the filing liability-classifies as a derivative is
-  an eq position (R-B2's priced exception), and the state proves
-  exactly that split. The liability form carries the alt's
-  w_emb stock's forms: fair-value determination, remeasurement
-  through earnings, and down-round features (the sets the final
-  pass inventoried in `main/old/bert/template/w_emb.py`:
-  warrant_fv_determination, warrant_remeasurement,
-  down_round_features, warrant_liability_reasons).
-- The convertible family: issued convertible notes with an
-  equity component — the conversion feature equity-classified,
-  the instrument an issuer instrument, not a position.
-- PRIDES units (matrix M16, the eq.issuer boundary's named hard
-  form): a senior note plus a freestanding forward purchase
-  contract obligating the holder to purchase the issuer's stock,
-  with an express not-a-derivative statement in the EITF 00-19
-  form. The forward purchase contract is the state instrument:
-  issued, own-share, equity-classified — an issuer instrument.
-- The held warrant (R-D6): a warrant the firm holds on another
-  firm's stock is an eq position, held unexercised at the
-  anchor. The trap pair (M30) realizes it twice — recorded at
-  fair value, and unrecorded on collectability grounds — with
-  identical instrument state: non-recognition is a measurement
-  event, not the position's absence, and the pair's states prove
-  the two proses are one truth.
-- Step 6m (mined EQ constructions, census
-  mined-templates-eq.md): puts the firm sold on its own shares
-  under a repurchase program, expired unexercised (T1); warrants
-  issued as one leg of a convertible preferred unit (T2); and
-  the PRIDES settlement leg, the forward purchase contract
-  exited by share delivery (T5). The remaining mined
-  constructions stand in `derivative_user.apps.generator2.eqforms` (held side) and
-  `derivative_user.apps.generator2.eqprograms` (own-share programs and structured
-  issuer constructions).
-
-Composition keys for the convertible note and the forward
-purchase contract are named here ahead of the composition
-inventory's carry (lane 6d's E4 owns the inventory); the state
-shapes do not depend on the inventory loader.
+"""The issuer and own-share instrument family (step 6e, E7).
+Truth is decided by facts in state: side, accounting classification,
+and bifurcation. Covers issued warrants, convertibles, PRIDES, held
+warrants, and the mined sold-put, preferred-unit, settlement forms.
 """
 
 from __future__ import annotations
@@ -111,12 +62,8 @@ def issued_warrant_specimen(
     fiscal_year: int = 2024,
 ) -> Specimen:
     """An issued own-share warrant under a named classification.
-
-    The classification fact is the specimen's variable: equity
-    classification proves the issuer truth; derivative (liability)
-    classification proves an eq position under R-B2's exception.
-    Any other classification is not a priced form of this family.
-    """
+    Equity classification proves the issuer truth; liability proves an
+    eq position under the R-B2 exception. Other forms are unpriced."""
     if classification not in (
         InstrumentClassification.EQUITY,
         InstrumentClassification.DERIVATIVE,
@@ -238,14 +185,9 @@ def convertible_specimen(seed: int, era: Era, *, fiscal_year: int = 2024) -> Spe
 
 
 def prides_specimen(seed: int, era: Era, *, fiscal_year: int = 2024) -> Specimen:
-    """A PRIDES unit: the eq.issuer boundary's hard form (M16).
-
-    A senior note plus a freestanding forward purchase contract
-    obligating the holder to purchase the issuer's stock, with
-    the express not-a-derivative statement. The forward purchase
-    contract is the state instrument — issued, own-share,
-    equity-classified — and proves the issuer truth.
-    """
+    """A PRIDES unit: the eq.issuer boundary hard form (M16).
+    Senior note plus a forward purchase contract on the issuer stock,
+    with a not-a-derivative statement; the contract proves issuer truth."""
     rng = random.Random(seed)
     amount = rng.randint(25, 400)
     settlement = fiscal_year + rng.randint(2, 5)
@@ -282,16 +224,8 @@ def prides_specimen(seed: int, era: Era, *, fiscal_year: int = 2024) -> Specimen
 
 def sold_put_specimen(seed: int, era: Era, *, fiscal_year: int = 2000) -> Specimen:
     """Put options the firm sold on its own shares (mined T1).
-
-    The repurchase-program leg: the firm wrote puts obligating
-    it to repurchase its own stock, and the puts expired
-    unexercised. The instrument is issued, own-share, and
-    equity-classified, so the state proves the issuer truth and
-    no position — the expiry is the position kind, and an issuer
-    instrument carries no position at any kind (R-B10). The form
-    is attested pre-2001 only (CIK 792985, FY2000); the era gate
-    refuses the later registers.
-    """
+    Repurchase-program puts, expired unexercised; issued, own-share,
+    equity-classified, so issuer truth and no position (R-B10)."""
     if era is not Era.PRE2001:
         raise ValueError(
             "the sold-put repurchase form is attested in the "
@@ -338,12 +272,8 @@ def preferred_unit_warrant_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2000
 ) -> Specimen:
     """Warrants issued with convertible preferred stock (mined T2).
-
-    The warrant is one leg of a preferred-stock unit issued for
-    cash: issuer-side paper, equity-classified, proving the
-    issuer truth and no position. Attested pre-2001 only
-    (CIK 906347, FY2000).
-    """
+    One leg of a preferred-stock unit issued for cash: issuer-side,
+    equity-classified paper proving issuer truth and no position."""
     if era is not Era.PRE2001:
         raise ValueError(
             "the preferred-unit warrant form is attested in the "
@@ -388,14 +318,8 @@ def prides_settlement_specimen(
     seed: int, era: Era, *, fiscal_year: int = 2005
 ) -> Specimen:
     """The settlement leg of the PRIDES units (mined T5).
-
-    The forward purchase contracts of `prides_specimen` mature:
-    the holders pay, the issuer delivers shares, and the fact is
-    attested as a share issuance in the equity rollforward. The
-    state instrument is the same forward purchase contract,
-    exited — an issuer instrument at any position kind. Attested
-    in the fas133 register (CIK 59558, FY2005 specimen).
-    """
+    Forward purchase contracts mature: holders pay, issuer delivers
+    shares; the state instrument is that contract, exited."""
     if era is not Era.FAS133:
         raise ValueError(
             "the PRIDES settlement form is attested in the "
@@ -436,14 +360,9 @@ def prides_settlement_specimen(
 def held_warrant_specimen(
     seed: int, era: Era, *, recorded: bool, fiscal_year: int = 2024
 ) -> Specimen:
-    """A warrant the firm holds on another firm's stock (R-D6).
-
-    The pair form: `recorded` selects the prose — carried at
-    fair value, or unrecorded on collectability grounds — and
-    nothing else. The instrument state is identical across the
-    pair, which is the trap's proof: non-recognition does not
-    negate the holding.
-    """
+    """A warrant the firm holds on another firm stock (R-D6).
+    `recorded` selects the prose only; instrument state is identical
+    across the pair, so non-recognition does not negate the holding."""
     rng = random.Random(seed)
     shares = rng.randint(10, 500) * 1000
     price = rng.randint(2, 60)

@@ -1,9 +1,7 @@
 """Shared walking helpers for the policy scanners.
-
-Text files only; binary content and the version-control directory are
-skipped. A scanner returns a list of (relative path, line, rule) hits and
-never prints the matched text itself, so a finding cannot leak the
-literal it reports.
+Text files only; binary content and the version-control directory
+are skipped. Scanners return (relative path, line, rule) hits and
+never print matched text, so findings cannot leak reported literals.
 """
 
 from __future__ import annotations

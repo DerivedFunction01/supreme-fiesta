@@ -1,12 +1,7 @@
 """Flags whole-store reads in consumer code.
-
-A store is read through its catalog: by-key fetches prune by key
-bounds, full reads are chunked iterators. A whole-store read call
-shape (a full table read of a Parquet dataset) outside the store
-seam is a finding. The seam itself (the stores package, derivative_user.infra.stores)
-and the
-conversion tool's Parquet loader are the sanctioned homes, named in
-_SANCTIONED_PREFIXES / _SANCTIONED.
+Stores are read through the catalog: by-key fetches prune on key
+bounds and full reads are chunked iterators. A full Parquet table
+read outside the store seam is a finding; the seam is sanctioned.
 """
 
 from __future__ import annotations

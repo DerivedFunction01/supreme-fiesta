@@ -1,9 +1,6 @@
 """Step-6m FX specimens: the mined FX constructions.
-
-Every claim is proved from the specimen's state record; prose is
-read only in construction checks, which assert that a priced
-construction's surface form occurs — never that a proof follows
-from it. Sources: census/mined-templates-fx.md (T1–T20).
+Every claim is proved from the specimen state record; prose reads
+are construction checks only, asserting a surface form occurs.
 """
 
 from __future__ import annotations

@@ -1,28 +1,7 @@
-"""Shared contracts for the generator2 revival.
-
-Every build lane imports these shapes and no other lane amends them
-without amending the plan. The contracts carry the revival's rulings
-in mechanical form:
-
-- The request names everything a specimen must realize: seed, era,
-  per-class position semantics, a co-occurrence pattern, a length
-  band, and statement locations. A pattern is realized by
-  construction and proved from generator state, never from a prose
-  read.
-- The state record is the four-source proof form: scenario state,
-  exposure counts, exposure map, and the JSON summary — with the
-  JSON summary never used as proof of a count.
-- Verb paradigms carry attested inflections only: a paradigm is
-  incomplete, and therefore invalid, without every inflected form
-  and a named attestation source.
-- A cross-currency swap projects one instrument onto two class
-  rows under R-B1, each row proved from its own class state; an
-  instrument's truth is decided by its side, classification, and
-  bifurcation facts, never by its prose family; gen is a state
-  dimension of its own (present use stated only generically,
-  register GENERIC-CLASS.md); and position truth at the fiscal
-  year-end anchor follows `position_at_anchor`.
-"""
+"""Shared contracts for the generator2 revival; every lane imports these
+shapes and amends them only by amending the plan. A request names all a
+specimen must realize; proof is the four-source state record, paradigms
+carry attested forms only, and truth follows instrument facts, not prose."""
 
 from __future__ import annotations
 
@@ -39,17 +18,9 @@ class RiskClass(StrEnum):
 
 
 class Era(StrEnum):
-    """Era registers, carried as data by the era step.
-
-    Four registers, no fifth (step 6a ruling, port map §5): each
-    boundary is a standards regime change that changes disclosure
-    language (SFAS 133 adoption, FAS 161 tabular disclosure,
-    ASU 2011-11 offsetting presentation). The classifier's
-    five-way split and the delta lineage's `asu2017_locked` /
-    `live_open` scopes are leaf-model axes, not prose registers.
-    The ruling re-opens only on an attested construction family
-    that post-2018 prose alone carries.
-    """
+    """Era registers, carried as data by the era step: four, no fifth;
+    each boundary is a standards regime change altering disclosure
+    language. Leaf-model axes are not registers."""
 
     PRE2001 = "pre2001"
     FAS133 = "fas133"
@@ -91,16 +62,9 @@ class ExposureState:
 
 @dataclass(frozen=True)
 class Persona:
-    """The seed firm a specimen is generated from.
-
-    Persona-first generation: what the firm HAS — its exposure
-    profile across the five classes, its policy stance, its era —
-    is established before anything the firm DOES is planned.
-    Document content, co-occurrence, and position semantics derive
-    from the persona and its action plan, never from assembling
-    leaves. Era is a first-class dimension of the persona: the
-    standards in force govern what the firm discloses and how.
-    """
+    """The seed firm a specimen is generated from: persona-first — what
+    the firm HAS (exposures, policy, era) is fixed before anything it
+    DOES; content, co-occurrence, and positions derive from it."""
 
     name: str
     industry: str
@@ -110,10 +74,9 @@ class Persona:
     policy_coverage: str = "none"  # none | partial | full
     trading_stance: str = "silent"  # stated_no_trading | trading | silent
     hedge_accounting: bool = False
-    # NPNS election (register R-B9): a persona electing the
-    # normal purchases / normal sales scope exception holds its
-    # physical contracts as non-usage; the election is a persona
-    # policy fact, and NPNS specimens carry non-use state for them.
+    # NPNS election: a persona electing the normal purchases / normal
+    # sales scope exception holds its physical contracts as non-usage;
+    # NPNS specimens carry non-use state for them.
     npns_election: bool = False
 
     def __post_init__(self) -> None:
@@ -156,27 +119,16 @@ class CcirsForm(StrEnum):
 
 @dataclass(frozen=True)
 class CrossCurrencySwap:
-    """A cross-currency interest rate swap specification (Intent 18).
-
-    One instrument, projected onto the class rows register rule
-    R-B1 grounds: a CCIRS grounds fx and ir both, each row carrying
-    its ccirs flag, with three priced exceptions. A swap named only
-    "currency swap" beside an express no-interest-rate-swaps
-    statement grounds fx alone (v2). A fixed-to-fixed CCIRS grounds
-    ir only where the filer frames it in interest-rate terms —
-    designation language counts as rate framing (v3). The pre-133
-    combined surface form double-grounds under its era.
-    """
+    """A cross-currency interest rate swap specification: one instrument
+    projected onto the fx and ir class rows (R-B1), each proved from its
+    own class state; priced variants cover fx-only and ir-only groundings."""
 
     form: CcirsForm
     rate_framing: bool = False  # the filer's interest-rate framing
     no_ir_swaps_statement: bool = False  # express no-IR-swaps statement
-    # Designated as a hedge of a net investment in foreign
-    # subsidiaries (step 6m, mined FX T20): the fixed-to-fixed
-    # debt-conversion configuration. Designation language counts
-    # as the filer's rate framing under R-B1 v3, so the flag
-    # grounds the ir row exactly as `rate_framing` does; its prose
-    # is the conversion form, not the program form.
+    # Designated as a hedge of a net investment in foreign subsidiaries:
+    # designation counts as the filer's rate framing under R-B1 v3, so
+    # the flag grounds the ir row exactly as rate_framing does.
     net_investment_hedge: bool = False
 
     def __post_init__(self) -> None:
@@ -271,17 +223,9 @@ class NearPair:
 
 @dataclass(frozen=True)
 class CooccurrenceSpec:
-    """The document-level conjunction pattern a specimen must realize.
-
-    `positions` in the request already fixes which classes are held,
-    mention-only, non-use, or absent; this spec adds the relational
-    structure on top: NEAR pairs to realize at priced widths. A class
-    named here must not be ABSENT in the request's positions. The
-    spec mirrors the finalized tree's expression grammar (port
-    map §7): positions and NOT legs are its AND / NOT structure
-    over class leaves, and a `NearPair` at width n is its NEAR(n)
-    node, whose operands must be leaves.
-    """
+    """The document-level conjunction pattern a specimen must realize:
+    relational structure (NEAR pairs at priced widths) over the request's
+    positions; a class named here must not be ABSENT in the request."""
 
     near_pairs: tuple[NearPair, ...] = ()
 
@@ -358,11 +302,9 @@ class SpecimenRequest:
             and not self.gen_use
             and not any(kind is PositionKind.NONUSE for kind in self.positions.values())
         ):
-            # A specimen with no position, no generic present-use
-            # statement, and no express non-use leg is the noise
-            # arms' shape, which the arms module requests through
-            # its own constructor, not this one. A gen statement
-            # stands as position truth on its own (M6).
+            # No position, no generic present-use statement, and no express
+            # non-use leg: the noise arms' shape, requested through the arms
+            # module's own constructor; a gen statement stands alone (M6).
             raise ValueError(
                 "request carries no held position and no non-use leg; "
                 "use the arms module for noise specimens"
@@ -400,19 +342,9 @@ def is_futures_composition(composition: str) -> bool:
 
 @dataclass(frozen=True)
 class InstrumentState:
-    """One instrument as generator state records it.
-
-    Beyond its class row and position kind, an instrument carries
-    the facts its truth is decided by (Intent 20, register R-B2 /
-    R-B7): the side the firm stands on (entered vs issued), its
-    accounting classification, whether it is written on the firm's
-    own shares, and — for an embedded feature — whether it is
-    bifurcated. A cross-currency swap's two class rows share a
-    `link_id` and each carries the `ccirs` flag (Intent 18).
-    `entry_year` / `maturity_year` carry the anchor dating (M10);
-    the evidence facts (amount, location, valuation, crypto)
-    carry Intents 13/15 and R-B14.
-    """
+    """One instrument as generator state records it: class row, position
+    kind, plus the facts its truth is decided by — side, classification,
+    own-share and bifurcation facts, link and dating, evidence facts."""
 
     risk_class: RiskClass
     composition: str  # instrument composition key from the slot inventory
@@ -472,15 +404,9 @@ class InstrumentState:
 
 
 def is_issuer_instrument(inst: InstrumentState) -> bool:
-    """The `eq.issuer` truth (R-B2 v4 / R-B10).
-
-    Own-share instruments class by the side the firm stands on:
-    an instrument the firm issued and equity-classifies is an
-    issuer instrument, not a position. The priced exception: a
-    freestanding own-share instrument the filing liability-
-    classifies as a derivative is a position, so the issuer truth
-    requires the equity classification.
-    """
+    """The eq.issuer truth: an instrument the firm issued and equity-
+    classifies is an issuer instrument, not a position — unless a
+    freestanding own-share instrument is liability-classified."""
     return (
         inst.own_share
         and inst.side is InstrumentSide.ISSUED
@@ -489,12 +415,9 @@ def is_issuer_instrument(inst: InstrumentState) -> bool:
 
 
 def is_position_instrument(inst: InstrumentState) -> bool:
-    """Whether an instrument state carries a class position.
-
-    The projection Intent 20 prices: issuer instruments and
-    unbifurcated embedded features are not positions, whatever
-    their prose family; every other instrument's kind decides.
-    """
+    """Whether an instrument state carries a class position: issuer
+    instruments and unbifurcated embedded features are not positions;
+    every other instrument's kind decides."""
     if is_issuer_instrument(inst):
         return False
     if inst.embedded and not inst.bifurcated:
@@ -511,14 +434,9 @@ def is_position_instrument(inst: InstrumentState) -> bool:
 
 
 def position_at_anchor(inst: InstrumentState, fiscal_year: int) -> PositionKind:
-    """An instrument's state at the fiscal year-end anchor (M10).
-
-    The anchor semantics of register R-A1 / R-D1 / R-D2: the
-    fiscal year-end anchor decides. A stated maturity after the
-    anchor, with no termination stated, is held at the anchor; an
-    entry date before the anchor decides nothing on its own; an
-    exited instrument is exited at the anchor whatever its dates.
-    """
+    """An instrument's state at the fiscal year-end anchor: a maturity
+    after the anchor with no termination stated is held at the anchor;
+    an exited instrument is exited at the anchor whatever its dates."""
     if inst.position is PositionKind.EXITED:
         return PositionKind.EXITED
     if inst.position not in (PositionKind.HELD, PositionKind.DESIGNATED):
@@ -530,27 +448,18 @@ def position_at_anchor(inst: InstrumentState, fiscal_year: int) -> PositionKind:
 
 @dataclass(frozen=True)
 class GenUse:
-    """Present use stated only generically — the gen truth (M6).
-
-    Gen is a sixth register class (register GENERIC-CLASS.md):
-    derivative use attested in present-use form but stated only
-    generically, class unspecified — a state dimension of its
-    own, distinct from every class row.
-    """
+    """Present use stated only generically — the gen truth: derivative
+    use attested in present-use form but class unspecified, a state
+    dimension of its own, distinct from every class row."""
 
     present_use: bool = True
 
 
 @dataclass(frozen=True)
 class StateRecord:
-    """The four-source proof form for one specimen.
-
-    `scenario` is the request-side state (era, positions as
-    requested, realized pattern); `exposure_counts` and
-    `exposure_map` derive from the instruments actually placed;
-    `json_summary` is the serializable summary and is never proof
-    of a count (old2 account defect D5).
-    """
+    """The four-source proof form for one specimen: scenario (request-
+    side state), exposure counts and map derived from placed instruments,
+    and the JSON summary, which is never proof of a count."""
 
     seed: int
     era: Era
@@ -564,13 +473,9 @@ class StateRecord:
     gen_use: GenUse | None = None
 
     def proves_position(self, cls: RiskClass) -> bool:
-        """Position proof reads instruments, never the JSON summary.
-
-        An instrument counts toward its class row only if
-        `is_position_instrument` carries it there — an issuer
-        instrument or an unbifurcated embedded feature proves no
-        position (Intent 20).
-        """
+        """Position proof reads instruments, never the JSON summary: an
+        instrument counts toward its class row only if it is a position
+        instrument — issuer and unbifurcated embedded forms prove none."""
         return any(
             inst.risk_class is cls and is_position_instrument(inst)
             for inst in self.instruments
@@ -584,13 +489,9 @@ class StateRecord:
         )
 
     def proves_ccirs(self, cls: RiskClass) -> bool:
-        """CCIRS proof for one class row of the double grounding.
-
-        Each row is proved from its own class state: the class's
-        linked instrument must carry the ccirs flag and a position.
-        A defeated class (R-B1 v2) carries its linked row as
-        defeating evidence in non-use form and proves nothing here.
-        """
+        """CCIRS proof for one class row: the class's linked instrument
+        must carry the ccirs flag and a position; a defeated class proves
+        nothing here, its linked row standing as non-use evidence."""
         return any(
             inst.risk_class is cls and inst.ccirs and is_position_instrument(inst)
             for inst in self.instruments
@@ -605,10 +506,9 @@ class StateRecord:
         return self.gen_use is not None and self.gen_use.present_use
 
     def proves_crypto(self) -> bool:
-        """The `cp.crypto` proof (R-B14, final-pass M7): the flag
-        lives on the state record's instrument, not only in the
-        composition data — a placed position instrument carrying
-        the crypto fact proves it."""
+        """The cp.crypto proof: the flag lives on the state record's
+        instrument, not only in composition data — a placed position
+        instrument carrying the crypto fact proves it."""
         return any(
             inst.crypto and is_position_instrument(inst) for inst in self.instruments
         )
@@ -621,12 +521,9 @@ class Specimen:
 
 
 def skeleton_state(request: SpecimenRequest, era_register_version: str) -> StateRecord:
-    """Validate a request, return its state skeleton.
-
-    No instruments are placed and no prose is generated; the
-    skeleton carries the request's own positions as the scenario
-    source and empty derived sources.
-    """
+    """Validate a request, return its state skeleton: no instruments
+    placed and no prose generated; the skeleton carries the request's
+    positions as scenario and empty derived sources."""
     return StateRecord(
         seed=request.seed,
         era=request.era,
@@ -648,13 +545,9 @@ def skeleton_state(request: SpecimenRequest, era_register_version: str) -> State
 
 @dataclass(frozen=True)
 class VerbParadigm:
-    """One verb lexeme with its attested inflections.
-
-    Every form is required and the attestation source must be named;
-    the generation engine crosses only forms carried here, and the
-    inflection validator rejects an unattested crossing (the cure
-    for the old2 collapsed-form defect class).
-    """
+    """One verb lexeme with its attested inflections: every form is
+    required and the attestation source named; the engine crosses only
+    forms carried here, and unattested crossings are rejected."""
 
     lexeme: str
     base: str

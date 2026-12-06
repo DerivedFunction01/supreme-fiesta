@@ -1,13 +1,7 @@
-"""The battery loader seam.
-
-A battery is data in two kinds. The case battery: cases with a name,
-an input, and an expectation — the loader reads the definition (JSON
-or YAML by suffix) and the runner applies a function per case and
-reports per-case outcomes; no pooled verdict discharges a case. The
-phrase battery: a leaves module (an L list of leaf tuples plus its
-LEAVES list) or a phrase-extract JSON — the loaders below execute
-the module once, here, and materialize the phrase forms, so no
-consumer carries a private module loader.
+"""The battery loader seam: case and phrase batteries as data.
+Case battery: named cases (input, expectation) read from JSON/YAML by
+suffix; the runner applies a function per case, no pooled verdict.
+Phrase battery: leaves module or phrase-extract JSON, executed once here.
 """
 
 from __future__ import annotations
@@ -65,12 +59,8 @@ def run_battery(cases: list[BatteryCase], fn: Callable[[Any], Any]) -> list[Case
 
 
 # --- The phrase battery -------------------------------------------------
-# Master's battery also exists in a second kind: a leaves module, a
-# Python file whose L list carries one tuple per leaf (id, class,
-# kind, query, source, role) and whose LEAVES list is built from it,
-# plus phrase-extract JSON files read directly by passes. The seam
-# homes both kinds: the module is executed once, here, and consumers
-# take the materialized forms — no private module loaders remain.
+# A leaves module's L list carries (id, class, kind, query, source, role)
+# tuples and its LEAVES list builds from it; this seam homes both kinds.
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,11 +82,8 @@ class LeavesBattery:
 
 def load_leaves(path: Path | str) -> LeavesBattery:
     """Execute a leaves module once and materialize its battery.
-
-    The returned object carries the parsed L entries, the module's
-    LEAVES list, and the module itself for the rare consumer that
-    needs another module-level name — the loading mechanism has one
-    home either way.
+    Returns parsed L entries, the module's LEAVES list, and the module
+    itself for consumers needing another module-level name.
     """
     import importlib.util
 
@@ -125,10 +112,10 @@ def load_leaves(path: Path | str) -> LeavesBattery:
 
 
 def battery_phrases(leaves: LeavesBattery) -> set[str]:
-    """The phrase set of a leaves battery: each leaf's query,
-    normalized (lowercased, whitespace-collapsed, unquoted), plus
-    the parts of OR / NEAR(n) compound queries as phrases of their
-    own."""
+    """The phrase set of a leaves battery: each leaf's query, normalized
+    (lowercased, whitespace-collapsed, unquoted), plus the parts of OR /
+    NEAR(n) compound queries as phrases of their own.
+    """
     phrases: set[str] = set()
     for entry in leaves.entries:
         q = " ".join(entry.query.lower().split())

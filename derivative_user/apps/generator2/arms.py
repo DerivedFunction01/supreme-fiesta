@@ -1,45 +1,7 @@
 """Plausibility-control arms in the new form (plan step 4).
-
-Successors to the old2 control's arms A, P, M, and C
-(`pricing/old2_control.py`), rebuilt over the step-2 contracts with
-the old arms' named defects cured by construction:
-
-- D1 (no-position arm): the old generator manufactured a generic
-  exposure evidence object whenever a policy object existed, so
-  half of arm A's exposure claim was unclaimable. Here a policy is
-  recorded in the scenario source as prose context only; exposure
-  counts and the exposure map derive solely from placed
-  instruments, of which this arm places none.
-- D4 (positive arm): the old simple-notional factory was broken
-  (duplicate category keyword on every draw) and the control
-  replicated around it. Here the positive arm assembles its single
-  instrument directly through the scenario/state path — the same
-  InstrumentState and StateRecord the co-occurrence layer emits.
-- N1 (noise arms): the old non-financial noise rode a 5-text cache,
-  so at scale the cache itself was the corpus. The noise arms draw
-  from the seeded corpora under `generator2/data/noise/` (twelve
-  passages each), selected deterministically from the caller's
-  seed. Every passage carries a genre and era taxonomy (Intent
-  11): the exposure corpus is tagged by exposure kind, the
-  non-financial corpus by business topic, and the draw filters
-  by the specimen's era — a passage does not serve an era its
-  genre is not attested in (the mobile-commerce passage is a
-  fas161-forward form). (acct-cik's alt generator produces
-  SEC-noise paragraphs, but they are label-bound classifier-
-  training material with no state record — not a noise corpus
-  for the control arms, per the comparative census.)
-
-The arms own the noise-specimen constructor the contracts reserve:
-a specimen with no position and no non-use leg cannot be a
-SpecimenRequest, so the arms assemble StateRecords directly. Every
-arm's claim is proved from its state record, never from a prose
-read.
-
-Persona-first form: the firm arms (no-position, positive) build a
-Persona first and derive their state from its action plan. The
-noise arms build no persona — their specimens are corpus passages,
-not one firm's scenario — and construct their state records
-directly, as the constructor note above states.
+Successors to the old2 arms A, P, M, and C, rebuilt over step-2
+contracts: policy is prose context only, exposure derives from
+placed instruments, and noise draws from the seeded corpora.
 """
 
 from __future__ import annotations
@@ -131,13 +93,9 @@ def _state(
     )
 
 
-# Industry profiles (Intent 1): a persona's industry is a real
-# dimension, not a constant — each sector family carries a
-# default exposure shape (the classes the family's firms hold,
-# at the magnitudes their filings state), and the factory below
-# draws the industry itself from the slots vocabulary. A drawn
-# industry resolves to its family by keyword; an industry no
-# keyword claims takes the general profile.
+# Industry profiles (Intent 1): each sector family carries a
+# default exposure shape; the factory draws industry from slots.
+# An industry no keyword claims takes the general profile.
 _M = MagnitudeBand
 INDUSTRY_PROFILES: dict[str, dict[RiskClass, MagnitudeBand]] = {
     "financial": {
@@ -287,11 +245,9 @@ def build_persona(
     hedge_accounting: bool = False,
     exposures: dict[RiskClass, ExposureState] | None = None,
 ) -> Persona:
-    """Assemble an arm persona: what the firm HAS, stated for every
-    class, before anything it does is planned (persona-first form).
-    Classes the caller does not name hold no exposure. Industry
-    and fiscal year are the caller's dimensions (Intent 1); the
-    defaults preserve the arms' original persona."""
+    """Assemble an arm persona, persona-first: what the firm has.
+    Stated for every class before any action is planned; unnamed
+    classes hold no exposure. Industry and year are caller dimensions."""
     stated = exposures or {}
     return Persona(
         name=name,
@@ -309,13 +265,8 @@ def build_persona(
 
 def persona_factory(seed: int, era: Era) -> Persona:
     """Draw a persona from the industry vocabulary (Intent 1).
-
-    The industry is drawn from the slots `industries` list, the
-    fiscal year from the era's year band, and the exposure shape
-    is the drawn industry's family profile — so a panel of
-    factory personas spans industries with the exposure shapes
-    those industries carry, deterministically from the seed.
-    """
+    Industry comes from the slots list, year from the era band, and
+    shape from the industry family profile, deterministic in the seed."""
     rng = random.Random(f"persona-factory|{seed}|{era.value}")
     industry = rng.choice(_SLOTS["industries"])
     low, high = _ERA_YEARS[era]
@@ -343,19 +294,9 @@ def _persona_summary(persona: Persona, actions: tuple[PlannedAction, ...]) -> di
 
 
 def no_position(seed: int, era: Era, *, policy: bool = True) -> Specimen:
-    """Arm A successor: plausible derivative-policy prose, no position.
-
-    Persona-first form: the arm builds a persona first — a firm
-    holding material exposures, with its policy stance set — whose
-    action plan carries no position actions (a mention and an
-    express non-use, nothing that places an instrument). The claim
-    is the control property: no class proves a position and the
-    exposure map is empty for every class. The D1 cure is exactly
-    this separation: the persona's policy stance and exposures are
-    scenario facts, and exposure in the state record derives from
-    placed instruments only, so a policy stance alone never
-    manufactures exposure.
-    """
+    """Arm A successor: derivative-policy prose, no position.
+    Persona has material exposures and a policy stance, but its plan
+    places no instrument, so no class proves a position (D1 cure)."""
     persona = build_persona(
         "Arm A persona",
         era,
@@ -400,14 +341,8 @@ def positive_single(
     designated: bool = False,
 ) -> Specimen:
     """Arm P successor: exactly one instrument, of one named class.
-
-    Persona-first form: the arm builds a persona holding an
-    exposure in the named class, plans a single action against it
-    (hold under hedge accounting when designated, otherwise
-    initiate), and the instrument is the action plan's projection,
-    assembled through the same projection the co-occurrence layer
-    uses — no factory between the plan and the state (the D4 cure).
-    """
+    Persona holds that class exposure; the single planned action
+    projects to the instrument directly, with no factory (D4 cure)."""
     persona = build_persona(
         "Arm P persona",
         era,
@@ -431,9 +366,8 @@ def positive_single(
         ),
         designated=kind is PositionKind.DESIGNATED,
     )
-    # The text renders through the generation core's sentence
-    # home (step 6f integration): a composer built from the arm's
-    # own persona and action plan, primed with the arm's
+    # Text renders through the generation core sentence home: a
+    # composer from the arm persona and plan, primed with its
     # instrument, so prose and state name the same instrument.
     composer = _Composer(
         _renderer_request(
@@ -466,14 +400,8 @@ def positive_single(
 
 def load_noise_corpus(kind: str) -> tuple[dict, ...]:
     """Load one noise corpus (`exposure` or `nonfinancial`).
-
-    The corpus is data, validated at load: at least twelve passages
-    with distinct ids and distinct texts — the N1 guard, so the
-    corpus cannot silently shrink back to a cache. Every passage
-    carries the taxonomy (Intent 11): a non-empty genre list and
-    a non-empty era list naming real eras; an untagged passage
-    fails the load, so the taxonomy cannot silently lapse.
-    """
+    Validated at load: at least twelve distinct passages (N1 guard),
+    each with non-empty genre and era taxonomy naming real eras."""
     path = _NOISE_DIR / f"{kind}_noise.json"
     records = tuple(json.loads(path.read_text(encoding="utf-8")))
     if len(records) < 12:

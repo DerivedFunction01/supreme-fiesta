@@ -1,9 +1,7 @@
-"""Configuration database: provider instances, budgets, models.
-
-The database is the runtime source of record. The YAML form is the
-human-readable seed and interchange shape: load_seed reads it,
-seed_database writes it into the database, export_seed renders the
-database back to the same shape, so the two never drift silently.
+"""Configuration database for provider instances, budgets, models.
+The database is the runtime source of record; its YAML form is the
+human-readable seed and interchange shape. load_seed reads YAML,
+seed_database writes it in, export_seed renders it back unchanged.
 """
 
 from __future__ import annotations

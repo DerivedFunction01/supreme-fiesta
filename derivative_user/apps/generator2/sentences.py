@@ -1,18 +1,4 @@
-"""Sentence builders: the sentence home of the generation core.
-
-Every sentence family the composer emits lives here as a plain
-function whose first parameter is the composer (the `_Composer`
-in `derivative_user.apps.generator2.generate`), whose services it uses — subject and
-verb placement through the paradigm engine, instrument placement,
-exposure phrases, class data, the seeded draw. The builders hold
-no state of their own, so the dependency runs one way —
-`generate` imports `sentences`, never the reverse.
-
-Document frames, class frames, and the step-6a families (the
-cross-currency swap configurations and the generic present-use
-statement) all live here. Table realization lives in
-`derivative_user.apps.generator2.tables`.
-"""
+"""Sentence builders: the sentence home of the generation core."""
 
 from __future__ import annotations
 
@@ -197,10 +183,9 @@ def embedded_sentence(c) -> str:
 
 
 def _futures_stance_clause(c, cls: RiskClass) -> str:
-    """The stance clause for a class's placed futures (R-B11): the
-    filer's side as a party, read from placed state — the side, the
-    contracts bought or sold, its own margin posted, its own gains
-    and losses. No futures, no clause."""
+    """The stance clause for a class's placed futures (R-B11): the filer's side as a
+    party, read from placed state — the side, the contracts bought or sold, its own
+    margin posted, its own gains and losses. No futures, no clause."""
     states = [i for i in c.instruments if i.risk_class is cls and i.stance is not None]
     if not states:
         return ""
@@ -596,17 +581,7 @@ def summary_sentence(c, cls: RiskClass, kind: PositionKind) -> str:
 
 
 def ccirs_sentence(c) -> str:
-    """The cross-currency swap realization, by configuration.
-
-    One builder for the four priced configurations (Intent 18,
-    R-B1): the prose differs exactly where the register says the
-    states differ — the floating-leg form names both floating
-    legs; the fixed-to-fixed form carries the filer's interest-
-    rate framing only where the configuration states it, and its
-    net-investment-hedge variant states the debt conversion
-    instead; the plain form names only a "currency swap"; the
-    pre-133 form uses the era's combined surface form.
-    """
+    """The cross-currency swap realization, by configuration."""
     spec = c.request.ccirs
     assert spec is not None
     # Placement is idempotent: the composer places the linked
@@ -676,13 +651,7 @@ def ccirs_sentence(c) -> str:
 
 
 def generic_use_sentence(c) -> str:
-    """Generic present use, stated for no class (the gen truth).
-
-    The statement names derivative use in present-use form and
-    resolves to no class: no class anchor, no class exposure, no
-    instrument a class row could claim (M6, Intent 21's glue-
-    absent configuration at document level).
-    """
+    """Generic present use, stated for no class (the gen truth)."""
     subject = c.subj()
     variant = c.rng.randrange(3)
     if variant == 0:

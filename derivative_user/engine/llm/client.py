@@ -1,11 +1,7 @@
 """The decision client.
-
-A caller names a provider instance (or a budget profile) and a
-model; the client checks candidacy and budget before any call,
-assembles the prompt, calls the instance's provider adapter, records
-the spend in the ledger and the decision in the run record, and
-applies the routing bar. A recorded run replays from (model,
-assembly version, span set) with zero provider calls.
+Caller names an instance (or budget profile) and model; client checks candidacy
+and budget, assembles the prompt, calls the adapter, records spend/decision,
+applies the routing bar. Recorded runs replay call-free by (model, assembly, spans).
 """
 
 from __future__ import annotations
@@ -226,11 +222,8 @@ class DecisionClient:
         self, run_id: str, *, rules_text: str, spans_by_hash: dict[str, tuple[str, ...]]
     ) -> list[Decision]:
         """Reproduce a run's decisions from its record, provider-free.
-
-        spans_by_hash maps each recorded span-set hash to its spans;
-        the assembly is recomputed and must match the recorded
-        assembly version, and the routing bar is re-applied to the
-        recorded probabilities.
+        spans_by_hash maps span-set hashes to spans; assembly is recomputed and
+        must match the recorded version; the bar re-applies to recorded probabilities.
         """
         rows = self._db.connection.execute(
             "SELECT * FROM runs WHERE run_id = ? ORDER BY span_set_sha256",

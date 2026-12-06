@@ -1,21 +1,7 @@
 """The hit cache store: harvested leaf postings, cached once.
-
-One DuckDB database holding, per (leaf, source, snapshot), the
-document-grain postings a harvest produced — so boolean combinations
-of already-harvested leaves are merges over the cache, never another
-fire. Postings sit at the finest grain (one row per leaf x document,
-document attributes carried on the row), and form / date / file_type
-restrictions compile to predicates over the posting rows.
-
-Sources are the strings "efts" and "regex", and they are different
-instruments: an EFTS posting and a regex posting for the same leaf
-are never interchangeable. Only the regex source carries positions,
-so only regex rows enter `spans`; the store refuses span rows for
-source "efts" outright — an EFTS NEAR is not reconstructible from
-postings and must never degrade silently to co-occurrence.
-
-`universe` holds the snapshot's document set, the domain a unary
-NOT complements against.
+One DuckDB database holds document-grain postings per (leaf, source,
+snapshot) and the snapshot's `universe` set; form/date/file_type filters
+compile to predicates. Sources never interchange; only regex spans allowed.
 """
 
 from __future__ import annotations
@@ -113,10 +99,8 @@ def _span_row(row: Mapping[str, Any] | Sequence[Any]) -> tuple[Any, ...]:
 
 class HitCache:
     """A DuckDB-backed cache of harvested leaf postings.
-
-    Create or open at a filesystem path, or at ":memory:" for an
-    ephemeral cache. All reads are sorted: postings by doc_id, spans
-    by (doc_id, start_tok) — the merge evaluators rely on it.
+    Create or open at a path, or ":memory:" for ephemeral use. All reads are
+    sorted (postings by doc_id, spans by (doc_id, start_tok)) for the merges.
     """
 
     def __init__(self, path: str | Path = ":memory:") -> None:
@@ -242,10 +226,10 @@ class HitCache:
         snapshot_id: str,
         filters: Mapping[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
-        """The leaf's posting rows, sorted by doc_id. `filters`
-        predicates are pushed into the SQL WHERE: "form_doc" and
-        "file_type" (a value, or a list of values), and the inclusive
-        date range "file_date_min" / "file_date_max"."""
+        """The leaf's posting rows, sorted by doc_id. `filters` predicates push
+        into the SQL WHERE: "form_doc"/"file_type" (value or list) and the
+        inclusive date range "file_date_min"/"file_date_max".
+        """
         clauses = ["leaf_id = ?", "source = ?", "snapshot_id = ?"]
         params: list[Any] = [leaf_id, source, snapshot_id]
         for key in ("form_doc", "file_type"):

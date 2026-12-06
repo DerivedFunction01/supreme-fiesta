@@ -1,48 +1,4 @@
-"""Designation-status and manner families (plan step 6f, E2).
-
-The register's designation vocabulary stood in the era registers
-as data the composer did not consume (coverage F11): a firm can
-hold instruments it never designated, and that truth — never-
-designated — is a different state from dedesignation, which is an
-event (register R-B6: "not designated" is never "dedesignated";
-the DEDESIGNATED flag is an event read). This module carries the
-families that realize those distinctions:
-
-- the not-designated family: never-designated language for a held
-  class, realized in the co-occurrence composer for held classes
-  that carry no designation (frame family `not_designated`,
-  fas133 forward — the designation regime's eras);
-- the designation event forms (final-pass M18): lane 14's event-
-  form inventory for dedesignate/discontinue realizations — the
-  de-designation stems, the discontinuation stems, the cessation
-  stems (ceased / lost / criteria failure), and the designation
-  phrases (cash flow / fair value hedge) — with the bare
-  `designation` term dropped as unanchored and "discontinued
-  hedge accounting" the one contiguous construction;
-- the pre-2001 dedesignation specimens (F3, ruled): the
-  DEDESIGNATED flag is a substance flag under R-B6, valid before
-  2001 — a position held at the anchor was hedge-accounted and
-  then ceased to be, the instrument remaining held — in both
-  attested forms, the event predating the anchor year and the
-  event falling in-year;
-- the documentation-failure framing pair (final-pass M31, R-B6's
-  priced specimens): the same documentation failure framed by the
-  filer as non-qualification from inception (no flag) or as
-  discontinuation (flag set) — the filer's framing of the failure
-  is the discriminator, so the pair's state differs exactly on the
-  flag;
-- the classification-prose trap (final-pass M11): accounting-
-  classification prose that mentions trading categories in the
-  classification sense. It must not read as a no-trading
-  statement: the specimen's state carries trading stance silent
-  and no no-trading statement, whatever the prose's surface. (The
-  genuine no-trading form — the persona's stated no-trading fact
-  realized by the purpose family — is the composer's, in
-  `derivative_user.apps.generator2.sentences`.)
-
-Every family's truth is proved from its state record, never from
-a prose read.
-"""
+"""Designation-status and manner families (plan step 6f, E2)."""
 
 from __future__ import annotations
 
@@ -61,11 +17,9 @@ from derivative_user.apps.generator2.contracts import (
 from derivative_user.apps.generator2.eras import register_version
 from derivative_user.apps.generator2.generate import _Composer
 
-# Lane 14's designation event-form inventory (M18): the distinct
-# stems of the family's 22 base leaves (the remaining leaves are
-# NEAR-width tuning companions of these stems). The bare term
-# `designation` is dropped as unanchored; "discontinued hedge
-# accounting" is the one contiguous construction in the set.
+# Lane 14's designation event-form inventory (M18): the distinct stems of the family's
+# 22 base leaves (the remaining leaves are NEAR-width tuning companions of these
+# stems).
 EVENT_FORMS = (
     "dedesignated",
     "de_designated",
@@ -95,14 +49,9 @@ FRAMINGS = (FRAMING_NONQUALIFICATION, FRAMING_DISCONTINUATION)
 
 
 def doc_failure_dedesignated(framing: str) -> bool:
-    """The flag the framing carries: the pair's discriminator.
-
-    A documentation failure framed as non-qualification from
-    inception sets no flag — the instruments never qualified, so
-    there is no designation event to read. The same failure
-    framed by the filer as a discontinuation of hedge accounting
-    is a designation event, and the flag is set (R-B6).
-    """
+    """The flag the framing carries: the pair's discriminator. A documentation failure
+    framed as non-qualification from inception sets no flag — the instruments never
+    qualified, so there is no designation event to read."""
     if framing == FRAMING_NONQUALIFICATION:
         return False
     if framing == FRAMING_DISCONTINUATION:
@@ -118,16 +67,7 @@ def _article(noun_phrase: str) -> str:
 
 
 def not_designated_sentence(c, cls: RiskClass) -> str:
-    """Never-designated language for a held class (F11).
-
-    The class's instruments are held and were never designated;
-    the sentence is the not-designated family, distinct from any
-    dedesignation event — nothing is removed, because nothing was
-    designated. The fas161 register's form ("not designated as
-    hedging instruments", economic hedges) is one variant; the
-    plain never-designated forms serve every designation-regime
-    era the frame family allows.
-    """
+    """Never-designated language for a held class (F11)."""
     placed = c.place_instruments(cls, PositionKind.HELD)
     record = placed[0]
     subject = c.subj()
@@ -250,10 +190,9 @@ def dedesignation_event_sentence(c, cls: RiskClass, form: str) -> str:
             f"outstanding at fair value."
         )
     if form in ("designated_cash_flow_hedge", "designated_fair_value_hedge"):
-        # Lane 14's designation phrases (D5): the statement of
-        # the designation itself, in the attested contiguous
-        # form — "designated as a cash flow hedge" / "designated
-        # as a fair value hedge".
+        # Lane 14's designation phrases (D5): the statement of the designation itself,
+        # in the attested contiguous form — "designated as a cash flow hedge" /
+        # "designated as a fair value hedge".
         designated = c.verb("designate", "past", subject)
         kind = "cash flow" if form == "designated_cash_flow_hedge" else "fair value"
         hedged = c.exposure_phrase(cls, PositionKind.HELD)
@@ -305,17 +244,7 @@ def _state(
 def documentation_failure_specimen(
     seed: int, era: Era, cls: RiskClass, framing: str
 ) -> Specimen:
-    """The documentation-failure pair, one framing per specimen.
-
-    The stem is identical across the pair — the hedge
-    documentation for the class's instrument did not satisfy the
-    designation regime's documentation requirements — and the
-    filer's framing of that failure decides the state: framed as
-    non-qualification from inception, no DEDESIGNATED flag;
-    framed as a discontinuation, the flag is set (M31, R-B6's
-    priced specimens: U.S. Bancorp 36104 FY2006 against FSA
-    913357 FY2004).
-    """
+    """The documentation-failure pair, one framing per specimen."""
     flag = doc_failure_dedesignated(framing)
     if era is Era.PRE2001:
         raise ValueError(
@@ -380,32 +309,9 @@ def pre2001_dedesignation_specimen(
     *,
     fiscal_year: int = 1997,
 ) -> Specimen:
-    """Pre-2001 dedesignation, in both attested forms (F3).
-
-    Ruled: the DEDESIGNATED flag is valid pre-2001 — a substance
-    flag under R-B6 semantics, not a FAS 133 term-of-art. A
-    position held at the anchor was hedge-accounted and then
-    ceased to be, by an event the filing states, the instrument
-    remaining held. The prose is the pre-133 substance register
-    (accounted for as a hedge; ceased hedge accounting; carried
-    at market value), not designation-regime vocabulary.
-
-    The two forms differ in where the event falls:
-
-    - `prior_event`: the cessation predates the anchor year —
-      the swap ceased hedge accounting in an earlier year and
-      was still held at the anchor year-end (the Ball Corp
-      1996/1997 shape: event 1995, held at both year-ends);
-    - `in_year_event`: the instrument was designated and moved
-      to mark-to-market within the anchor year itself (the
-      Dominion Resources 2000 shape).
-
-    State proves designated-then-ceased with the instrument
-    still held at the anchor: designated and dedesignated both
-    set, position HELD, the event year named in the scenario —
-    distinct from never-designated (no flags) and from expiry
-    or termination (no held position at the anchor).
-    """
+    """Pre-2001 dedesignation, in both attested forms (F3). Ruled: the DEDESIGNATED flag
+    is valid pre-2001 — a substance flag under R-B6 semantics, not a FAS 133 term-of-
+    art."""
     if era is not Era.PRE2001:
         raise ValueError(
             "the pre-2001 dedesignation family stands under the "
@@ -492,19 +398,8 @@ def pre2001_dedesignation_specimen(
 
 
 def classification_trap_specimen(seed: int, era: Era) -> Specimen:
-    """Accounting-classification prose that is not a no-trading
-    statement (M11's named residual false class).
-
-    The prose classifies securities and derivative instruments in
-    the accounting sense — trading, available-for-sale, and
-    held-to-maturity categories; instruments recorded at fair
-    value — and the word "trading" in it is a classification
-    label, not a stance. The state record carries the truth the
-    manner spotter must not override: trading stance silent, no
-    no-trading statement made, no position placed. A specimen of
-    the genuine form (the persona's stated no-trading fact) is
-    the composer's purpose family, not this one.
-    """
+    """Accounting-classification prose that is not a no-trading statement (M11's named
+    residual false class)."""
     composer = _Composer(
         SpecimenRequest(
             seed=seed,

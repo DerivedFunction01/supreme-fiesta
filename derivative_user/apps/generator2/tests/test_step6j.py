@@ -1,11 +1,6 @@
 """Non-user false-positive control tests for generator2 (step 6j).
-
-The office under test: a loose EFTS phrase query — a bare class
-phrase with no conjunction discipline — hits these specimens'
-prose, and every such hit is provably a false positive from the
-specimen's state record. The phrase-presence check below IS the
-loose query, by design; it is the one prose read in the module.
-Every other assertion reads state only.
+A loose phrase query hits these specimens prose, and each hit is
+provably a false positive from the specimen state record.
 """
 
 import pytest

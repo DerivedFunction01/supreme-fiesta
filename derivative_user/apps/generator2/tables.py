@@ -1,46 +1,7 @@
-"""Table realization: one kind-parameterized engine with state.
-
-The census matrix (Intent 10) prices the inherited table stock as
-one engine, not eleven-plus builders: old2's
-`template_definitions.py` carried eleven table builder classes,
-`noise_definitions.py` three statement-table builders,
-`table_definitions.py` a rendering substrate that the tagger's
-`defs/` then duplicated, and the alt generator realized tables as
-raw text. Here the builders' distinct structures are the values of
-one parameter — `TableKind` — over a single realization path, and
-the duplicate substrate copies collapse into this module's one
-renderer. The tagger's header vocabularies
-(`table_processor.py`: the notional, net, gross, level, value,
-location, and maturity header sets) are the engine's column data in
-`data/tables.json` — the surviving carrier for what real filing
-tables carry in their headers — and the alt's table-text forms are
-the lead-ins the tables ride under, in the same data file.
-
-Era placement is register discipline, not a caller choice
-(coverage record F25): a derivative table is placed where the era
-register places tables — financial statements before FAS 161, the
-notes from FAS 161 forward — and a kind an era's register denies
-is refused by construction. The tabular kinds (fair-value
-hierarchy, derivative impact) require the register's tabular
-disclosure; the AOCI kinds require the designation regime whose
-other-comprehensive-income accounting they report; the offsetting
-table requires offsetting presentation, which only the
-offsetting era's register carries. Statement tables (the noise
-builders' stock) are the financial statements themselves and
-carry that placement by kind.
-
-Every realized table returns its state beside its text: kind,
-era, placement, columns, and one row record per row, each row
-naming the instrument it carries. Proof about a table reads the
-state, never the rendered text — the same state-proof discipline
-the rest of the package carries.
-
-Port map binding: the finalized tree's one `load_table` is a
-Parquet data loader registered to `tools/convert_oracle.py` in
-the one-home scanner; this module defines no function of that
-name, and no builder or loader here reuses a registered home's
-name.
-"""
+"""Table realization: one kind-parameterized engine with state. Table
+kinds are values of one parameter over a single realization path; era
+placement is register discipline, not a caller choice, and a kind an
+era denies is refused. Every table returns state beside its text."""
 
 from __future__ import annotations
 
@@ -98,12 +59,9 @@ _REQUIREMENTS: dict[TableKind, str] = {
 
 @dataclass(frozen=True)
 class TableState:
-    """A realized table's state record.
-
-    Names the table's kind, the era it was realized under, its
-    placement, its columns, and the rows it carries — the proof
-    surface for everything the table claims.
-    """
+    """A realized table's state record: kind, era, placement, columns,
+    and the rows it carries — the proof surface for everything the
+    table claims."""
 
     kind: TableKind
     era: Era
@@ -173,15 +131,9 @@ def realize_table(
     possessive: str = "the Company's",
     placement: StatementLocation | None = None,
 ) -> tuple[str, TableState]:
-    """Realize one table of `kind` under `era`'s register.
-
-    Returns the table's text and its state record. Refuses by
-    construction (`TableUnavailableError`): a kind the era's
-    register denies, an explicit placement the register does not
-    carry for the kind, and a derivative kind with no instruments
-    to carry (an FX exposure table with no FX position, an AOCI
-    kind with no designated class).
-    """
+    """Realize one table of kind under era's register, returning text
+    and state. Refuses by construction: a kind the register denies, an
+    uncarried placement, or a derivative kind with no instruments."""
     register = register_for(era)
     requirement = _REQUIREMENTS.get(kind)
     if requirement is not None and not register.allows(requirement):
@@ -295,46 +247,26 @@ def _render(state: TableState) -> str:
 
 
 def row_locations() -> tuple[str, ...]:
-    """The balance-sheet location vocabulary, as state facts.
-
-    The location list is the table data's carried set (the
-    location table's row locations); the composer's instrument
-    state draws the same list, so a position's stated location
-    and a location table's rows read one home.
-    """
+    """The balance-sheet location vocabulary, as state facts: the table
+    data's carried set, drawn by the composer's instrument state too,
+    so stated locations and location-table rows read one home."""
     locations = _DATA["row_locations"]
     return tuple(locations["assets"]) + tuple(locations["liabilities"])
 
 
 def alt_table_stock() -> dict:
-    """The alt generator's literal table stock (step 6i).
-
-    `bert/tabular.py`'s five lists — derivative and noise table
-    headers, line templates, and totals — carried literally
-    under `alt_stock` in the data. The engine's kinds keep their
-    own headers and lead-ins (the step 6c disposition: the alt's
-    table text is lead-in/title data, not builders); this is the
-    draw surface for the literal lists themselves.
-    """
+    """The alt generator's literal table stock: five lists — derivative
+    and noise table headers, line templates, and totals — carried under
+    alt_stock in the data; this is the draw surface for those lists."""
     return _DATA["alt_stock"]
 
 
 def table_block(
     c, kind: TableKind = TableKind.FAIR_VALUE_GRID
 ) -> tuple[str, TableState]:
-    """The composer-facing realization: the table family of the
-    generation core, moved here from `derivative_user.apps.generator2.sentences` at
-    step 6c.
-
-    Side effects on the composer, as the sentence-home form
-    carried the placement half: every class the plan holds a
-    position in is placed first, so the table's rows are the
-    specimen's placed instruments, read from the composer's
-    state — the table carries state because its rows are state
-    records, not text inventions — and the realized state is
-    appended to the composer's table list, which the state
-    record serializes.
-    """
+    """The composer-facing realization: every class the plan holds a
+    position in is placed first, so rows are the specimen's placed
+    instruments; the realized state joins the composer's table list."""
     for cls in RiskClass:
         if c.plan.get(cls) in _POSITION_KINDS:
             c.place_instruments(cls, c.plan[cls])

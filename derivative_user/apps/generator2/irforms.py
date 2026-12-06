@@ -1,32 +1,7 @@
-"""Mined IR construction families (plan step 6m, mined IR pass).
-
-The fixture-mined IR record (`census/mined-templates-ir.md`)
-priced the constructions old2's IR stock could not reach: its
-instruments and exposures carried, the constructions absent.
-This module builds the mined PARTIAL and LACKS constructions as
-specimen families, each proved from generator state in the
-package's standing form — the scenario names the construction's
-priced facts, the instruments carry the positions, and no proof
-reads the prose:
-
-- T4, two-way debt-mix management with a variable-to-variable
-  (basis) swap under a stated target mix.
-- T14, bank customer-accommodation swaps: the intermediary
-  form — two linked swaps, neither designated, the bank's
-  persona an intermediary, not old2's end user.
-- T15, the non-designated IR swap + cross-currency swap pair
-  re-denominating one loan, each leg's earnings line stated.
-- T18, forward-starting swaps: settled at the issuance they
-  hedged, the result amortized over the issued notes' life.
-- T19, layered percentage-of-notional coverage, stepping up
-  mid-life under blended fixed rates.
-- T12 / T16 / T17, the tabular forms, through the table
-  engine's new kinds.
-
-Era availability follows the mined specimens: a construction
-generates only in the eras its specimens attest, under the
-register discipline the rest of the package carries.
-"""
+"""Mined IR construction families: builds the mined PARTIAL and LACKS
+constructions as specimen families (T4, T14, T15, T18, T19, and the
+tabular T12/T16/T17), each proved from generator state, never prose;
+a construction generates only in the eras its specimens attest."""
 
 from __future__ import annotations
 
@@ -115,10 +90,9 @@ def _refuse(family: str, era: Era, eras: tuple[Era, ...], reason: str) -> None:
 
 
 def basis_swap_specimen(seed: int, era: Era) -> Specimen:
-    """Two-way conversions under a stated target mix, plus a
-    variable-to-variable basis swap (mined T4, FY1999). The
-    state carries the priced facts: the target mix, both
-    conversion directions, and the basis swap's instrument."""
+    """Two-way conversions under a stated target mix, plus a variable-
+    to-variable basis swap (mined T4, FY1999); state carries the target
+    mix, both conversion directions, and the basis swap's instrument."""
     _refuse(
         "debt-mix basis swap",
         era,
@@ -200,13 +174,9 @@ def basis_swap_specimen(seed: int, era: Era) -> Specimen:
 
 
 def accommodation_specimen(seed: int, era: Era) -> Specimen:
-    """The bank intermediary form (mined T14, FY2009). The
-    persona is a commercial bank whose IR position exists
-    because a customer wanted one: a swap written for a loan
-    borrower, offset by a dealer swap. The pair shares a link,
-    neither is designated, and the scenario names the residual
-    exposure as counterparty credit — a real position, proved,
-    that is not a debt hedge."""
+    """The bank intermediary form (mined T14, FY2009): a swap written
+    for a loan borrower, offset by a dealer swap — linked, neither
+    designated; the residual exposure is counterparty credit."""
     _refuse(
         "customer accommodation",
         era,
@@ -288,13 +258,9 @@ def accommodation_specimen(seed: int, era: Era) -> Specimen:
 
 
 def redenomination_specimen(seed: int, era: Era) -> Specimen:
-    """One loan re-denominated by a swap pair (mined T15,
-    FY2011). An interest rate swap and a cross-currency swap
-    jointly convert a U.S. dollar LIBOR loan into a
-    foreign-currency loan on that currency's index, expressly
-    not designated; the scenario states each leg's earnings
-    line separately, and the shared link proves the pair as
-    one construction over two class rows."""
+    """One loan re-denominated by a swap pair (mined T15, FY2011): an
+    IR swap and a CCIRS jointly convert a dollar LIBOR loan, expressly
+    not designated; each leg's earnings line is stated separately."""
     _refuse(
         "loan redenomination pair",
         era,
@@ -371,11 +337,9 @@ def redenomination_specimen(seed: int, era: Era) -> Specimen:
 
 
 def forward_starting_specimen(seed: int, era: Era) -> Specimen:
-    """The hedge complete before the hedged item exists
-    (mined T18, FY2019). The swap stands exited in the state:
-    it settled at the issuance it hedged, inside the specimen's
-    own year, and its settlement result is amortized over the
-    issued notes' life — the scenario carries both facts."""
+    """The hedge complete before the hedged item exists (mined T18,
+    FY2019): the swap settled at the issuance it hedged, its result
+    amortized over the issued notes' life; state carries both facts."""
     _refuse(
         "forward-starting swap",
         era,
@@ -440,11 +404,9 @@ def forward_starting_specimen(seed: int, era: Era) -> Specimen:
 
 
 def layered_coverage_specimen(seed: int, era: Era) -> Specimen:
-    """Coverage as a percentage of notional, stepping up
-    (mined T19, FY2022). The priced elements are the coverage
-    steps: the scenario carries each step's percentage and
-    blended rate in order, strictly increasing, over one
-    unsecured term loan; the placed swaps prove the position."""
+    """Coverage as a percentage of notional, stepping up (mined T19,
+    FY2022): the scenario carries each step's percentage and blended
+    rate in order, strictly increasing, over one unsecured term loan."""
     _refuse(
         "layered percentage coverage",
         era,
@@ -525,12 +487,9 @@ def layered_coverage_specimen(seed: int, era: Era) -> Specimen:
 
 
 def location_tables_specimen(seed: int, era: Era) -> Specimen:
-    """The FAS 161 location table, split by designation
-    (mined T12, FY2009; coverage residual F25). Two location
-    tables realized over the designated and not-designated
-    instrument subsets, so the split is a fact of the placed
-    instruments' flags, not of the headings; the rows cross
-    classes as the mined form does."""
+    """The FAS 161 location table, split by designation (mined T12,
+    FY2009): tables over the designated and not-designated subsets, so
+    the split is a fact of placed instruments' flags, not headings."""
     _refuse(
         "location and fair value table",
         era,
@@ -581,11 +540,9 @@ def location_tables_specimen(seed: int, era: Era) -> Specimen:
 
 
 def swap_detail_specimen(seed: int, era: Era) -> Specimen:
-    """The per-swap detail table (mined T16, FY2012): one row
-    per swap — index, fixed rate, both fair-value sides, the
-    row's own location, maturity — realized by the table
-    engine over three designated IR swaps, its state carried
-    in the scenario."""
+    """The per-swap detail table (mined T16, FY2012): one row per swap
+    — index, fixed rate, both fair-value sides, location, maturity —
+    realized over three designated IR swaps, state in the scenario."""
     _refuse(
         "per-swap detail table",
         era,
@@ -623,11 +580,9 @@ def swap_detail_specimen(seed: int, era: Era) -> Specimen:
 
 
 def gross_netting_specimen(seed: int, era: Era) -> Specimen:
-    """Gross fair values not offset, split by master-netting
-    status (mined T17, FY2019): one table whose rows carry
-    designation and netting status as state, over a book that
-    includes an interest rate lock commitment line — the
-    treasury lock standing not designated, as mined."""
+    """Gross fair values not offset, split by master-netting status
+    (mined T17, FY2019): rows carry designation and netting status as
+    state, over a book including an interest rate lock commitment."""
     _refuse(
         "gross not-offset presentation",
         era,

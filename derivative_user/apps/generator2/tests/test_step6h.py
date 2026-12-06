@@ -1,13 +1,6 @@
-"""Step-6h tests: the recovered old2 template stock — variant
-records on the frame families, the stock renderer's slot fills,
-the pending-slot discipline, and the persona name draw.
-
-The stock's claim is narrow: every drawable variant renders with
-no unfilled placeholder, its verb crossings (where the record
-carries a `{verb}` slot) are the paradigm engine's attested forms,
-and a variant naming a pending slot is carried in the data and
-never drawn.
-"""
+"""Step-6h tests: the recovered old2 template stock — variant records,
+the stock renderer's slot fills, pending-slot discipline, and the
+persona name draw; every drawable variant renders fully filled."""
 
 from __future__ import annotations
 
@@ -127,9 +120,8 @@ def test_generate_with_stock_is_deterministic():
 
 def test_stock_never_places_instruments_as_a_side_effect():
     composer = _composer()
-    # With nothing placed for the class, a nonuse stock step may
-    # only draw variants that need no placement — and rendering it
-    # must leave the placed state untouched.
+    # With nothing placed for the class, a nonuse stock step may only draw
+    # variants needing no placement — and rendering leaves state untouched.
     step = stock.class_stock_step(
         composer, RiskClass.CP, PositionKind.NONUSE, LengthBand.LONG
     )

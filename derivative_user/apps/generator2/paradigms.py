@@ -1,30 +1,6 @@
-"""Verb paradigm inventory and the attested-crossing engine.
-
-The paradigm data under `data/paradigms/` carries, per lexeme, the
-attested inflections (the `VerbParadigm` shape from
-`derivative_user.apps.generator2.contracts`). The engine crosses only those forms: a
-crossing names a lexeme and a form slot, and the engine returns the
-paradigm's form for that slot. Any attempt to place a form that is
-not the paradigm's attested form for the slot raises
-`UnattestedCrossing` at composition time — the rev2 bare-plural
-crossing cure, generalized to every inflection slot.
-
-Agreement is resolved mechanically by the engine, never by the
-frame: a present-tense crossing takes `third_singular` for a
-singular subject and `base` for a plural subject, and a negated
-crossing takes `base` behind the agreeing do-support. That is the
-seam where old2 manufactured its collapsed forms ("positions
-requires", "document our hedging"); here the collapsed outputs are
-unrepresentable, because the frame never writes a verb form itself.
-
-Each paradigm file is one role of the role taxonomy (Intent 3):
-accounting verbs state what the books do, position verbs state
-what the firm does with instruments, risk verbs state what the
-program does to exposures. A lexeme's role is its source file,
-recorded by the loader; a crossing that names a role the lexeme
-does not carry raises `UnattestedCrossing`, so an accounting verb
-cannot silently fill a position slot.
-"""
+"""Verb paradigm inventory and the attested-crossing engine. The paradigm data under
+`data/paradigms/` carries, per lexeme, the attested inflections (the `VerbParadigm`
+shape from `derivative_user.apps.generator2.contracts`)."""
 
 from __future__ import annotations
 
@@ -45,10 +21,9 @@ FORM_SLOTS = (
     "present_participle",
 )
 
-# The role taxonomy (Intent 3): each paradigm file is one role.
-# A file with no registered role fails the role load — the
-# taxonomy is closed, and a new paradigm file names its role
-# here before its lexemes can be role-crossed.
+# The role taxonomy (Intent 3): each paradigm file is one role. A file with no
+# registered role fails the role load — the taxonomy is closed, and a new paradigm
+# file names its role here before its lexemes can be role-crossed.
 ROLE_BY_FILE = {
     "accounting_verbs.json": "accounting",
     "position_verbs.json": "position",
@@ -90,12 +65,9 @@ def load_paradigms(data_dir: Path = DATA_DIR) -> dict[str, VerbParadigm]:
 
 
 def load_roles(data_dir: Path = DATA_DIR) -> dict[str, str]:
-    """Every lexeme's role, keyed by lexeme (Intent 3).
-
-    The role is the paradigm's source file under ROLE_BY_FILE;
-    a paradigm file with no registered role raises, so the
-    taxonomy cannot silently grow an unroled file.
-    """
+    """Every lexeme's role, keyed by lexeme (Intent 3). The role is the source
+    file under ROLE_BY_FILE; a paradigm file with no registered role raises, so the
+    taxonomy cannot silently grow an unroled file."""
     roles: dict[str, str] = {}
     for path in sorted(data_dir.glob("*.json")):
         if path.name not in ROLE_BY_FILE:
@@ -149,12 +121,7 @@ class VerbEngine:
         return self.paradigm(lexeme).form(slot)
 
     def validate_crossing(self, lexeme: str, slot: str, form: str) -> None:
-        """Reject a produced form that is not the slot's attested form.
-
-        This is the compile-time validator: frame composition calls
-        it (through `inflect`) before any form reaches the prose, so
-        an unattested crossing fails the generation, never the read.
-        """
+        """Reject a produced form that is not the slot's attested form."""
         attested = self.form(lexeme, slot)
         if form != attested:
             raise UnattestedCrossing(
@@ -163,14 +130,7 @@ class VerbEngine:
             )
 
     def place(self, lexeme: str, slot: str, *, role: str | None = None) -> str:
-        """Place a single crossing in a named slot and return its form.
-
-        Frames that build their own construction around the verb —
-        passives, modal phrases — place the verb's form through here
-        so the form is validated and recorded exactly as `inflect`
-        crossings are. A named `role` the lexeme does not carry
-        raises (Intent 3).
-        """
+        """Place a single crossing in a named slot and return its form."""
         self._require_role(lexeme, role)
         token = self.form(lexeme, slot)
         self.validate_crossing(lexeme, slot, token)
@@ -186,14 +146,8 @@ class VerbEngine:
         negated: bool = False,
         role: str | None = None,
     ) -> str:
-        """Place a crossing and return its surface string.
-
-        `tense` is one of "present", "past", "present_perfect",
-        "infinitive". The returned string includes any do-support or
-        perfect auxiliary; the recorded crossing carries the verb's
-        own form form_text and the slot it came from. A named `role`
-        the lexeme does not carry raises (Intent 3).
-        """
+        """Place a crossing and return its surface string. `tense` is one of "present",
+        "past", "present_perfect", "infinitive"."""
         self._require_role(lexeme, role)
         if tense == "present":
             if negated:

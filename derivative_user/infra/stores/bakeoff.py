@@ -1,12 +1,7 @@
-"""Validation bakeoff for the store contract (plan step 5a).
-
-The DAG form is adopted; this module is the standing validation
-instrument, not a form search. It builds the same specimen set in
-three forms — the DAG store, a zstd-compressed sqlite baseline, and
-a DuckDB baseline — and measures each on the contract's terms: size
-on disk, peak memory to fetch one specimen by key, peak memory to
-stream in bounded chunks, and single-specimen latency. Peaks are
-tracemalloc peaks of the measured operation.
+"""Validation bakeoff for the adopted DAG store contract.
+This standing instrument builds one specimen set in three forms:
+the DAG store, a zstd sqlite baseline, a DuckDB baseline. It scores
+each on size, peak memory per fetch and chunked stream, and latency.
 """
 
 from __future__ import annotations

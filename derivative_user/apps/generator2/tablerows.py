@@ -1,12 +1,7 @@
-"""Table kinds and row construction.
-
-Split from tables.py by responsibility under the module-size
-rule: this module owns the kind vocabulary, the row record, and
-how each kind's rows are built from placed instruments; tables.py
-owns era placement, realization, state, and rendering. Row state
-is the proof surface — a row records the instrument it carries
-and, for the stance kind, the side it presents.
-"""
+"""Table kinds and row construction. Split from tables.py by responsibility under the
+module-size rule: this module owns the kind vocabulary, the row record, and how each
+kind's rows are built from placed instruments; tables.py owns era placement,
+realization, state, and rendering."""
 
 from __future__ import annotations
 
@@ -73,10 +68,9 @@ class TableRow:
     risk_class: RiskClass | None
     composition: str  # instrument composition key; "" for non-instrument rows
     values: tuple[tuple[str, int | str], ...]  # (column, value) per value column
-    # The side the row presents, for the stance kind: "purchased"
-    # or "sold" (R-B11 in tabular form, mined T2). A futures row's
-    # side is its instrument state's stance fact; the row records
-    # it so the table's state proves the side it presents.
+    # The side the row presents, for the stance kind: "purchased" or "sold" (R-B11 in
+    # tabular form, mined T2). A futures row's side is its instrument state's stance
+    # fact; the row records it so the table's state proves the side it presents.
     stance: str = ""
 
 
@@ -194,10 +188,9 @@ def _instrument_rows(
                 (columns[4], presented - not_offset),
             )
         elif kind is TableKind.LOCATION_FV:
-            # The FAS 161 location column (mined T12): the row's
-            # fair value and the balance-sheet line it sits on,
-            # the side drawn with the value so the state proves
-            # which line carries the row.
+            # The FAS 161 location column (mined T12): the row's fair value and the
+            # balance-sheet line it sits on, the side drawn with the value so the
+            # state proves which line carries the row.
             if rng.random() < 0.5:
                 location = rng.choice(_DATA["row_locations"]["assets"])
             else:
@@ -232,10 +225,9 @@ def _instrument_rows(
                 (columns[6], str(maturity)),
             )
         elif kind is TableKind.GROSS_NETTING:
-            # Gross amounts, not offset (mined T17): designation
-            # and master-netting status are row facts, carried as
-            # values so the state proves the subject / not-subject
-            # split the presentation is built on.
+            # Gross amounts, not offset (mined T17): designation and master-netting
+            # status are row facts, carried as values so the state proves the subject
+            # / not-subject split the presentation is built on.
             values = (
                 (columns[0], rng.randint(25, 950)),
                 (columns[1], rng.randint(0, 120)),
@@ -271,15 +263,9 @@ def _stance_rows(
     rng: random.Random,
     columns: tuple[str, ...],
 ) -> list[TableRow]:
-    """Stance rows (mined T2): the filer's side is the row label.
-
-    A futures row's side is the instrument state's stance fact
-    (long presents as purchased, short as sold — R-B11 in tabular
-    form, where the side is never a sentence). Forward rows carry
-    their presented side in the row's own state, alternating by
-    placement order; any other composition presents as one plain
-    row. Values are the comparative notionals, current and prior.
-    """
+    """Stance rows (T2): the filer's side is the row label. A futures row's side is
+    the instrument state's stance fact (long presents as purchased, short as sold —
+    R-B11 in tabular form, where the side is never a sentence)."""
     rows: list[TableRow] = []
     forward_ordinal = 0
     seen: set[tuple[str, str]] = set()
@@ -323,13 +309,9 @@ def _production_rows(
     columns: tuple[str, ...],
     year: int,
 ) -> list[TableRow]:
-    """Production-share rows (mined T4): open collar positions by
-    quarter, with floor/ceiling pairs and the basis-swap volume
-    that re-points the collar's index to the delivery points.
-
-    The kind carries a collar construction: with no collar-base
-    instrument placed it has nothing to carry and refuses.
-    """
+    """Production-share rows (mined T4): open collar positions by quarter, with
+    floor/ceiling pairs and the basis-swap volume that re-points the collar's index to
+    the delivery points."""
     collars = [
         inst
         for inst in instruments
@@ -372,14 +354,7 @@ def _leg_schedule_rows(
     rng: random.Random,
     columns: tuple[str, ...],
 ) -> list[TableRow]:
-    """Rows of the FX leg schedule (mined FX T9).
-
-    One row per agreement, keyed by the functional currency of
-    the subsidiary that entered it; the receive/pay leg direction
-    is carried in the row's state values, not in a class label —
-    the leg direction is the state the schedule proves. Currency
-    names ride the slots inventory's carried currency list.
-    """
+    """Rows of the FX leg schedule (mined FX T9)."""
     names = [name.removeprefix("the ") for name in _SLOTS["currencies"]]
     rows: list[TableRow] = []
     for inst in instruments:

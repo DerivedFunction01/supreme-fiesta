@@ -1,9 +1,7 @@
-"""The model registry as data.
-
-A model is a configuration entry, never a code path. Candidacy is a
-fact of the entry: a model that cannot return typed decisions with
-non-degenerate per-type probabilities fails candidacy whatever its
-agreement with any reference set.
+"""Model registry held as data, never as code paths.
+Candidacy is a fact of each entry: a model unable to return typed
+decisions with non-degenerate per-type probabilities fails it,
+whatever its agreement with any reference set.
 """
 
 from __future__ import annotations

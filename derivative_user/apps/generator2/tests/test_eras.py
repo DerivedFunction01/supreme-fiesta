@@ -1,10 +1,4 @@
-"""Era-register tests for the generator2 revival (plan step 5).
-
-The era-purity check is mechanical over the register data: a seeded
-panel drawn from each era's register, and the register's full served
-set, must contain no form another era's register declares exclusive,
-and no language family the era's availability flags deny.
-"""
+"""Era-register tests for the generator2 revival (plan step 5)."""
 
 import random
 
@@ -128,9 +122,8 @@ def test_availability_rulings():
     assert REGISTERS[Era.OFFSETTING_ASU].allows("offsetting_presentation")
 
 
-# Served-language tells for each denied language family: a register
-# whose availability denies a family serves no item carrying its
-# tell, checked mechanically over the register's full served set.
+# Served-language tells for each denied language family: a register whose availability
+# denies a family serves no item carrying its tell, checked mechanically over the ...
 _FAMILY_TELLS = {
     "designation": ("designat",),
     "dedesignation": ("dedesignat", "de-designat"),
@@ -164,9 +157,8 @@ def test_placements_are_era_typical_statement_locations():
 
 
 def test_table_placement_is_marked_per_era():
-    # Marked explicitly in each register's data, never inherited:
-    # before FAS 161, tables ride as financial statement schedules;
-    # the notes tabular placement arrives with the FAS 161 register.
+    # Marked explicitly in each register's data, never inherited: before FAS 161,
+    # tables ride as financial statement schedules; the notes tabular placement ...
     expected = {
         Era.PRE2001: StatementLocation.FINANCIAL_STATEMENTS,
         Era.FAS133: StatementLocation.FINANCIAL_STATEMENTS,

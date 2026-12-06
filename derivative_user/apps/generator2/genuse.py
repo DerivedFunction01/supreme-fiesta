@@ -1,34 +1,7 @@
-"""The gen specimen family (step 6e, item E9; matrix M6).
-
-Gen is the register's sixth class (register GENERIC-CLASS.md,
-owner correction): derivative use attested in
-present-use form but stated only generically — derivative
-instruments named, no class language. Step 6a carried the truth
-into the contracts as the `GenUse` state dimension; this module
-is the specimen family over that dimension, in the four states
-the register's gen vocabulary mirrors: held (present use at the
-anchor), exited (in-year use, none at the anchor), inactive
-(express generic non-use), and the dedesignated flag form (a
-generic statement that designated hedges were discontinued
-in-year).
-
-The family's surface vocabulary is the gen family's own:
-`gen_regex.py`'s GEN_DERIVATIVE_PATTERNS compounds (derivative
-contracts / instruments / agreements / arrangements, hedging
-instruments, derivative financial instruments, the embedded and
-OTC compounds) plus old2's generic constructions, carried as
-data (`generator2/data/genuse.json`). The max-munch rule binds
-the family (M27): genericization replaces entire instrument
-phrases, never partial ones — every term in the data is a whole
-instrument phrase, and no template carries a class anchor, a
-class-prefixed instrument, or a partial-phrase generic, so a gen
-specimen's prose cannot bleed into a class row (R-B12's priced
-failure mode). The state proves the separation: a gen specimen
-places no class instrument, its exposure map is empty for every
-class, and its truth stands on the `GenUse` dimension alone —
-the named combination (five-class absence with generic present
-use) is a state of its own, never merged into either side.
-"""
+"""The gen specimen family (step 6e, item E9; matrix M6). Gen is the register's sixth
+class (register GENERIC-CLASS.md, owner correction): derivative use attested in
+present-use form but stated only generically — derivative instruments named, no class
+language."""
 
 from __future__ import annotations
 
@@ -58,10 +31,9 @@ _GEN_STATES = {
     "gen_dedesignated": "active_ye_dedesignated",
 }
 
-# Class anchor terms a gen specimen must never carry: a class
-# anchor in the prose would resolve the generic statement to a
-# class (R-B12), and the family's truth is that nothing resolves
-# it. Construction-checked in the tests.
+# Class anchor terms a gen specimen must never carry: a class anchor in the prose
+# would resolve the generic statement to a class (R-B12), and the family's truth is
+# that nothing resolves it. Construction-checked in the tests.
 CLASS_ANCHOR_TERMS = (
     "interest rate",
     "foreign currency",
@@ -78,14 +50,7 @@ def _load() -> dict:
 
 
 def gen_specimen(form: str, seed: int, era: Era) -> Specimen:
-    """One gen specimen of a named form.
-
-    The state record carries the `GenUse` dimension (present use
-    at the anchor for the held and dedesignated forms; the
-    exited and inactive forms carry the dimension with present
-    use false, their truth stated in the scenario), no class
-    instruments, and an empty exposure map for every class.
-    """
+    """One gen specimen of a named form."""
     if form not in GEN_FORMS:
         raise ValueError(f"unknown gen form {form!r}; the set is {GEN_FORMS}")
     data = _load()

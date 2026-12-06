@@ -1,67 +1,7 @@
-"""The tagger-cleaned false-positive family (plan step 4, amended).
-
-The acct-cik tagger cleans text before it classifies, because a
-loose matcher fires on forms that carry no position: a year riding
-on a debt title beside a derivative term, a P&L quant beside one, a
-warrant issued as financing compensation, a generic hedge mention.
-EFTS has no cleaner. A loose cascade query therefore captures
-exactly those forms, and whether that capture is a false positive
-can only be priced against specimens whose truth is known — so
-this module generates the cleaned forms deliberately, each with a
-state record proving the non-position truth.
-
-Seeds are the tagger's own (acct-cik `main/database_filter/defs/`):
-`prefiltered_lib.MinimalTextCleaner`'s targets, the
-`is_pnl` / `is_sophisticated_target` / `is_warrant_target` /
-`is_convertible_target` vocabularies, the `NoiseReason` /
-`EvidenceReason` exemplar forms, and the glue configurations of
-`derivatives_core` (`VERB_LOOKBEHIND`, `VERB_LOOKAHEAD`, and the
-`G` glue span of up to 5 intermediate words). Two families seed
-from the older `TextCleaner` (`main/old/database_filter/
-text_cleaner.py`) where its targets are unique to it: loan
-cap/floor features and further-information statements. Templates
-and vocabularies are data (`generator2/data/falsepos.json`); the
-family generators are this module.
-
-Every FP specimen places no instrument. Its state record carries
-the family, the cleaner target (or detector) it seeds from, and
-the truth it proves, in the scenario source — the proof is the
-state, never a prose read.
-
-Step-6e additions, same discipline: the boil form set (lane 09's
-priced set, matrix M14) carried as distinct families — boilerplate
-is manufactured prose whose derivative content is the form
-itself, never a position; the refer family (M4: definition
-boilerplate and navigational references, from the tagger's
-`refer.py`); the creditdq context family and its trap form (M15:
-counterparty-context prose over a host book, proving no cr
-position, including the form that cites the context as if it
-were credit evidence); overlay assets (M16: client positions in
-firm prose); the per-base false-friend senses (M24: cap, floor,
-option, call/put, forward, futures, hedge, lock, swap in their
-non-derivative senses); and the crypto non-use forms (M7: spot
-holdings and mention mass, which ground nothing under R-B14).
-
-Step 6i closes the step-4 naming on this module's own seed set:
-the `GEN_HEDGES` term set — located then as a set but not
-transcribed — is a compiled pattern in `defs/gen_regex.py`
-denoting the generic hedge designation phrases (net investment /
-fair value / cash flow hedges, hedges of net investments); its
-denotation is transcribed in full as the `gen_hedge_terms`
-vocabulary, and `fp_generic_hedge` draws it. The glue draw
-likewise reads the carried pool inventory (`data/pools.json`)
-instead of a hand-rendered tuple.
-
-The CFTC-frame family (`fp_cftc_frame`, step 6g) is this module's
-form of register R-B11's non-grounding side: commodity futures
-named only in the regulatory frame — registration, clearing,
-exchange membership — where the filer states no stance as a
-party and grounds no CP position. It is an FP family, not a
-mention family, because its truth is the same proved
-non-position, and it is distinct from `boil_reg_cftc` (standards
-citation boilerplate): the frame prose describes the firm's own
-regulatory posture toward the futures market.
-"""
+"""The tagger-cleaned false-positive family: forms a loose matcher fires on that
+carry no position, generated deliberately with state records proving the
+non-position truth. Seeds are the tagger's own cleaner targets and vocabularies;
+templates are data. Every specimen places no instrument; proof is state, not prose."""
 
 from __future__ import annotations
 
@@ -91,13 +31,9 @@ _ATOMS = atoms.load_atoms()
 # between an anchor and its instrument (prefiltered_lib `G`).
 GLUE_TOLERANCE = 5
 
-# Glue vocabulary: the carried derivatives_core VERB_LOOKAHEAD
-# pool (step 6i — the pool inventory stands in data/pools.json,
-# crossed through the clean_terms bridge; the bridge's forms are
-# the carried forms). The VERB_LOOKBEHIND fragments are regex
-# machinery and stay classification-side under the port map;
-# only its two plain words carried, and the lookahead set is the
-# glue draw.
+# Glue vocabulary: the carried derivatives_core VERB_LOOKAHEAD pool (step 6i, in
+# data/pools.json via the clean_terms bridge). VERB_LOOKBEHIND fragments stay
+# classification-side as regex machinery; only its two plain words carried.
 _GLUE_WORDS = pool_values("derivatives_core", "VERB_LOOKAHEAD")
 
 FP_FAMILIES = (
@@ -138,12 +74,9 @@ FP_FAMILIES = (
     "fp_cftc_frame",
 )
 
-# The boil form set (lane 09's priced set, exported as
-# pricing/boil-families-export.json): every priced form carried as
-# a distinct family. The set's one declined candidate (cand_pslra,
-# pass-2 pricing: mass on both sides) is not carried — it was
-# declined into the set by its own pricing, named here so the
-# absence is a disposition, not an omission.
+# The boil form set (lane 09's priced set, pricing/boil-families-export.json):
+# every priced form carried as a distinct family. The one declined candidate
+# (cand_pslra) is not carried — named here so the absence is a disposition.
 BOIL_FAMILIES = (
     "boil_adopt_asu",
     "boil_adopt_pending",
@@ -231,19 +164,9 @@ def render_fp_atomic(
     era: Era,
     record_values: list | None = None,
 ) -> str:
-    """Render one decomposed FP template in atomic mode (step 6n).
-
-    The specimen context answers first for the atoms it owns —
-    the subject, and the time atoms pinned to the specimen's era
-    (the whole-template form draws its years from a flat list, so
-    a pre-2001 specimen can carry a 2025 date; atomic mode cannot)
-    — and every other atom draws from the family's shared
-    vocabularies, as the whole-template form draws them.
-
-    A template carrying an ASU-number atom refuses a pre-2009
-    era: the ASU numbering begins in 2009, so an earlier
-    specimen's state has no such atom to inject.
-    """
+    """Render one decomposed FP template in atomic mode (6n): the context answers
+    first for atoms it owns (subject, era-pinned time atoms); other atoms draw from
+    shared vocabularies. An ASU-number atom refuses a pre-2009 era."""
     if "asu_number" in record.slots and era in (Era.PRE2001, Era.FAS133):
         raise ValueError(
             f"{record.id}: ASU-number atom has no pre-2009 injection source"
@@ -268,19 +191,9 @@ def render_fp_atomic(
 
 
 def fp_specimen(family: str, seed: int, era: Era, *, atomic: bool = False) -> Specimen:
-    """Generate one false-positive specimen of a named family.
-
-    The family's templates and the shared vocabularies are data;
-    the seed selects among them deterministically. The boil
-    families (`BOIL_FAMILIES`) generate through this same entry:
-    boilerplate is an FP form, its truth the same non-position.
-
-    With `atomic=True`, the draw is restricted to the family's
-    decomposed templates and renders their recorded atom
-    skeletons (step 6n); a family whose templates are all fixed
-    text has no atomic draw and raises, naming the family — its
-    whole-template form stands.
-    """
+    """Generate one false-positive specimen of a named family: templates and
+    vocabularies are data, the seed selects deterministically; boil families use
+    this entry. atomic=True renders decomposed templates only; fixed-text raises."""
     data = _load()
     record = next(
         (entry for entry in data["families"] if entry["family"] == family),
@@ -318,22 +231,9 @@ def fp_specimen(family: str, seed: int, era: Era, *, atomic: bool = False) -> Sp
 def creditdq_specimen(
     seed: int, era: Era, host_class: RiskClass, *, trap: bool = False
 ) -> Specimen:
-    """The creditdq context family over a named host book (M15).
-
-    Counterparty-context prose — collateral, netting, ISDA and
-    credit-support documentation, contingent features, downgrade
-    triggers — is corroboration over a host class's book and never
-    cr evidence (FEATURES `creditdq.context`, priced by
-    elimination). The specimen's state names the host class the
-    prose rides on and proves the prose grounds no cr position:
-    no instrument is placed in any class, cr least of all. The
-    trap form cites the same context as if it were the firm's
-    credit protection position; the state proves the same truth,
-    and the scenario names the form a trap so the pair prices the
-    distinction. `creditdq_host_specimen` rides the same prose on
-    an actual generated host book (F20); this constructor is the
-    named-host form.
-    """
+    """The creditdq context family over a named host book (M15): counterparty-context
+    prose corroborates a host class's book, never cr evidence. State names the host
+    and proves no cr position; the trap form cites it as protection, same truth."""
     family = "fp_creditdq_trap" if trap else "fp_creditdq_context"
     specimen = fp_specimen(family, seed, era)
     scenario = {
@@ -360,21 +260,9 @@ def creditdq_specimen(
 def creditdq_host_specimen(
     seed: int, era: Era, host_class: RiskClass, *, trap: bool = False
 ) -> Specimen:
-    """The creditdq prose riding an actual generated host book (F20).
-
-    The integration the context family's constructor names as
-    the composer's seam, built: a composed document over the
-    host class's held positions, with the creditdq context (or
-    trap) prose appended. The merged state is the host book's
-    state — its instruments, its counts — extended with the
-    creditdq scenario facts. The prose adds no instrument in
-    any class: the host class proves its position from its own
-    book, and cr proves nothing, which is the family's priced
-    truth on a real book instead of a named one. A cr host is
-    refused: over a cr book the no-cr claim could not be stated
-    from state, and the family's form is context over another
-    class's book.
-    """
+    """Creditdq prose riding a generated host book (F20): a document over the host's
+    positions with context (or trap) prose appended; merged state is the host's plus
+    creditdq facts. Prose adds no instrument, cr proves nothing; cr host refused."""
     if host_class is RiskClass.CR:
         raise ValueError(
             "the creditdq host book is another class's book; a cr "
@@ -410,15 +298,9 @@ def creditdq_host_specimen(
 
 
 def glue_specimen(seed: int, era: Era, gap_words: int) -> Specimen:
-    """A glue-configuration FP specimen: a modal verb phrase and an
-    instrument term separated by exactly `gap_words` intermediate
-    words, in the tagger's glue vocabulary.
-
-    The form states a possibility, not a position ("may ... enter
-    into interest rate swaps"), at spans the tagger's `G` glue
-    tolerates (up to 5) and beyond it. The state record carries the
-    gap and the tolerance verdict from construction.
-    """
+    """A glue-configuration specimen: modal verb phrase and instrument term separated
+    by exactly `gap_words` words, in tagger glue vocabulary — a possibility, not a
+    position, at spans `G` tolerates (up to 5) and beyond. State carries the verdict."""
     if gap_words < 0:
         raise ValueError("gap_words must be non-negative")
     rng = random.Random(seed)

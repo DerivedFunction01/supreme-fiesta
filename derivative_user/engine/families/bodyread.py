@@ -1,19 +1,7 @@
 """The body-read family, on the store seam.
-
-One intent: fetch a body by key from its store and hand it to span
-construction. The read goes through the catalog — bounds-pruned,
-never a whole-store read.
-
-The family also homes the canonical html_to_text — the one
-conversion the bodies relation holds and every consumer reads.
-Semantics (settled by the variant census): decode UTF-8
-with errors="replace"; parse with convert_charrefs on; drop
-script/style content; a newline on block-level start tags; all
-other character data verbatim; the canonical output is one
-whitespace-collapsed line. The collapse=False form is the same
-parse without the collapse — the one proven variant behaviour,
-kept as a parameter of the one conversion, never a second parser.
-A feed failure raises; it never returns an empty body silently.
+Fetch a body by key via the catalog (bounds-pruned) for span construction;
+homes canonical html_to_text - UTF-8/replace decode, convert_charrefs,
+script/style dropped, block-tag newlines, verbatim data, one collapsed line.
 """
 
 from __future__ import annotations
@@ -57,10 +45,10 @@ class _TextExtractor(HTMLParser):
 
 
 def html_to_text(body: str | bytes, *, collapse: bool = True) -> str:
-    """The canonical conversion. Bytes decode as UTF-8 with
-    errors="replace". With collapse (the canonical form) the output
-    is a single whitespace-collapsed line; without it, the parsed
-    parts join verbatim, block-tag newlines preserved."""
+    """The canonical conversion. Bytes decode as UTF-8 with errors="replace".
+    With collapse, output is one whitespace-collapsed line; without it, parsed
+    parts join verbatim, block-tag newlines preserved.
+    """
     if isinstance(body, bytes):
         text = body.decode("utf-8", errors="replace")
     else:

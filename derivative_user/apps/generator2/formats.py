@@ -1,18 +1,7 @@
 """One-home amount formatting (Intent 15).
-
-Old2 carried a single notional/amount formatting home; the
-revival's builders initially formatted inline, each its own —
-the audit's named gap. Every amount the generator states, in
-prose or in a table cell, formats here:
-
-- `amount_phrase` is the prose form: a $ millions quantity as
-  filings state it ("$250 million");
-- `money` is the table-cell form: a bare value as a cell carries
-  it, negatives in the accounting parenthesis form.
-
-Amounts as *state* are the contracts' evidence facts
-(`InstrumentState.notional_amount`); this module owns only how
-a stated amount is written.
+Every amount the generator states formats here: `amount_phrase` is
+the prose form, `money` the table-cell form. Amounts as state are
+the contracts evidence facts; this module owns only the writing.
 """
 
 from __future__ import annotations

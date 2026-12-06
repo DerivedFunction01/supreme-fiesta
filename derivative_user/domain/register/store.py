@@ -1,10 +1,7 @@
 """The register store seam and its sqlite implementation.
-
-State is a grid over (entity, year, class): each cell carries a
-state label. Knowns are adjudicated facts keyed the same way. The
-draw queue holds entity keys awaiting work, claimable in packets.
-Counts are derived from the grid, never stored separately, so a
-count cannot drift from the state it counts.
+State is a grid over (entity, year, class), each cell a state label;
+knowns are adjudicated facts keyed the same way. The draw queue holds
+entity keys awaiting work, claimable in packets; counts derive from the grid.
 """
 
 from __future__ import annotations
@@ -119,10 +116,8 @@ class SqliteRegisterStore:
 
     def claim(self, *, packet: int, class_: str | None = None) -> list[Key]:
         """Claim up to packet pending keys, marking them claimed.
-
-        The claim family's one mechanism: a packet of keys moves
-        pending -> claimed atomically, so two claimers never draw
-        the same key.
+        A packet moves pending -> claimed atomically, so two claimers never
+        draw the same key.
         """
         sql = "SELECT entity, year, class FROM draw_queue WHERE status = 'pending'"
         params: tuple[object, ...] = ()

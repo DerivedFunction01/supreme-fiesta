@@ -1,11 +1,7 @@
-"""The harvest client seam.
-
-Full-text harvest is a transport plus a deposit: the transport is
-injected (a callable from query text to hit rows; the endpoint and
-credentials are untracked configuration at the call site, never in
-this package), and the hits land in the store through the deposit
-family, so a harvest is a DAG node with provenance like any other
-result set.
+"""The harvest client seam: injected transport plus deposit.
+Transport is a callable from query text to hit rows; endpoint and
+credentials are untracked call-site configuration, never in-package.
+Hits deposit via the deposit family as a DAG node with provenance.
 """
 
 from __future__ import annotations
@@ -76,17 +72,13 @@ class HarvestClient:
         )
 
 
-# -- Hit-cache ingest legs ------------------------------------------------
-#
-# Both legs are module side only: no network calls, no file walking.
-# Rows and bodies arrive as parameters; what lands in the cache is
-# the plan's posting form (document grain, source on every row).
+# -- Hit-cache ingest legs ----------------------------------------------
+# Module side only: no network or file walking; rows and bodies arrive
+# as parameters and land in posting form (document grain, source per row).
 
-#: The text form regex-ingested bodies must be in: the bodyread
-#: canonical conversion, whitespace-collapsed form. The form is
-#: recorded per leaf set by naming it at ingest (the `text_form`
-#: parameter of `ingest_regex_leaf`); a leaf set scanned over any
-#: other form is a different leaf set and must say so.
+#: Text form for regex-ingested bodies: the bodyread canonical conversion,
+#: whitespace-collapsed; named per leaf set via `text_form` at ingest - a
+#: leaf set scanned over any other form is a different leaf set.
 TEXT_FORM = "bodyread.html_to_text(collapse=True)"
 
 
@@ -106,15 +98,9 @@ def ingest_efts_shard(
     harvested_at: str | datetime,
     expression: str | None = None,
 ) -> int:
-    """Load one harvested EFTS shard into the cache.
-
-    `rows` are the harvest hits rows (document id, adsh, ciks,
-    form_doc, file_type, file_date). Postings land at document
-    grain: one row per document. A row carrying multiple ciks
-    writes the first cik in the cik column — the posting grain is
-    the document, and the full cik list stays on the harvest shard
-    of record. Registers the leaf with hit_count = the number of
-    documents. Returns the document count.
+    """Load one harvested EFTS shard into the cache; return the document count.
+    Postings land at document grain; a multi-cik row writes its first cik,
+    the full list staying on the shard of record. Leaf hit_count = documents.
     """
     postings: list[dict[str, Any]] = []
     for row in rows:
@@ -161,21 +147,9 @@ def ingest_regex_leaf(
     harvested_at: str | datetime,
     text_form: str = TEXT_FORM,
 ) -> int:
-    """Scan one leaf's regex over held bodies into the cache.
-
-    `bodies` is an iterable of (doc_id, text); the caller supplies
-    text in the leaf set's text form — the canonical converted body
-    (derivative_user.engine.families.bodyread.html_to_text, collapse
-    form) unless the leaf set names another form via `text_form`. The
-    expression is a Python regex, stored verbatim on the leaf
-    registration.
-
-    Bodies tokenize by whitespace split. Each regex match records a
-    span in token offsets (start_tok, end_tok — end exclusive): the
-    tokens the match's character span overlaps. A match covering no
-    token (whitespace-only or zero-width) records no span. One
-    postings row lands per matching document. Returns the document
-    count.
+    """Scan one leaf's regex over held bodies (in the leaf set's text form).
+    `bodies` is (doc_id, text) pairs; tokens are whitespace-split. Matches
+    record token spans (end exclusive); tokenless ones none; returns doc count.
     """
     pattern = re.compile(expression)
     postings: list[dict[str, Any]] = []

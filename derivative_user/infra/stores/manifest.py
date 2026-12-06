@@ -1,11 +1,7 @@
-"""Node manifests for the snapshot DAG.
-
-Deterministic serialization and content addressing: a node's
-snapshot id is the sha256 of the canonical form of its verified
-inputs (parent references, part descriptors, schema versions, and
-the provenance fingerprint), so the id is a content address — the
-fixtures consumption pin names a snapshot id, and a test run names
-the exact node it read.
+"""Node manifests for the snapshot DAG, content-addressed.
+A snapshot id is the sha256 of the canonical form of its verified
+inputs: parent references, part descriptors, schema versions, and
+the provenance fingerprint. Pins name snapshot ids exactly.
 """
 
 from __future__ import annotations

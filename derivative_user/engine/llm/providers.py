@@ -1,9 +1,7 @@
 """The provider seam: one protocol, an adapter per provider.
-
-A provider adapter takes a typed request and returns a typed result.
-No provider name, endpoint, or key appears outside its adapter; a key
-arrives only by resolving the instance's key reference at call time
-and is never stored by the client.
+An adapter takes a typed request and returns a typed result. No provider
+name, endpoint, or key appears outside its adapter; a key resolves from
+the instance's key reference at call time and is never stored.
 """
 
 from __future__ import annotations
@@ -51,10 +49,8 @@ def resolve_key_ref(key_ref: str) -> str:
 @dataclass
 class FakeProvider:
     """Deterministic offline provider for tests and replay checks.
-
-    The label and probabilities derive from the prompt hash, so the
-    same (model, assembly, span set) always yields the same decision
-    with no network and no state.
+    Label and probabilities derive from the prompt hash, so the same (model,
+    assembly, span set) always yields the same decision; no network or state.
     """
 
     name: str = "fake"
@@ -76,11 +72,8 @@ class FakeProvider:
 @dataclass
 class HttpJsonProvider:
     """Generic JSON-over-HTTP adapter.
-
-    The endpoint is adapter configuration (untracked config supplies
-    it per provider name); the request carries the provider model id
-    and the assembled prompt, the response is the typed decision
-    shape {label, probabilities}.
+    Endpoint is adapter configuration (untracked config per provider name);
+    request carries model id and prompt; response is {label, probabilities}.
     """
 
     name: str

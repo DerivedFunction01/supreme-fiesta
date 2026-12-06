@@ -1,10 +1,6 @@
-"""Co-occurrence and control-arm tests for generator2 (plan step 4).
-
-Every assertion of realization reads the state record — generator
-state — never the prose. Where a test also reads the text (the NEAR
-token gap, the absent-class anchor), it is a construction check on
-top of the state proof, not the proof itself.
-"""
+"""Co-occurrence and control-arm tests for generator2. Every assertion
+of realization reads the state record, never the prose; text reads are
+construction checks on top of the state proof, not the proof itself."""
 
 import pytest
 
@@ -66,7 +62,6 @@ def token_gap(text, left_cls, right_cls):
 
 # ----------------------------------------------------------------
 # Pattern inventory: every named pattern realized on demand
-# ----------------------------------------------------------------
 
 
 def test_pattern_inventory_names_every_width():
@@ -235,9 +230,7 @@ def test_compose_is_deterministic():
 
 
 # ----------------------------------------------------------------
-# Persona-first derivation: the realized pattern is the action
-# plan's projection across classes
-# ----------------------------------------------------------------
+# Persona-first derivation: the pattern is the plan's projection
 
 
 def make_persona(hedge_accounting=True, none_classes=()):
@@ -371,7 +364,6 @@ def test_projection_mention_and_nonuse_legs():
 
 # ----------------------------------------------------------------
 # Control arms: each arm's state record proves its claim
-# ----------------------------------------------------------------
 
 
 @pytest.mark.parametrize("seed", range(5))
@@ -402,9 +394,8 @@ def test_no_position_arm_pure_variant():
 
 
 def test_no_position_arm_is_persona_first():
-    # The persona stands in the scenario with its policy stance and
-    # exposures stated, its plan carries no position action, and
-    # none of it manufactures exposure in the record.
+    # The persona stands in the scenario with stance and exposures stated,
+    # its plan carries no position action, and none manufactures exposure.
     specimen = arms.no_position(3, ERA, policy=True)
     scenario = specimen.state.scenario
     assert scenario["persona"] == "Arm A persona"

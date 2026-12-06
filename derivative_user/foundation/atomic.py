@@ -1,9 +1,7 @@
-"""The one stage-and-rename text writer.
-
-A write lands whole or not at all: the text is staged to a
-sibling temp file and renamed over the target, so a reader
-never sees a truncated file and a crash mid-write leaves the
-previous content standing.
+"""The single stage-and-rename text writer.
+Text is staged to a sibling temp file and renamed over the target,
+so a write lands whole or not at all: readers never see truncation
+and a mid-write crash leaves the previous content standing.
 """
 
 from __future__ import annotations

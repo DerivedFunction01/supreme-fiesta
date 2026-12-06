@@ -1,11 +1,6 @@
-"""Step-6m EQ construction tests: the mined EQ templates
-(census/mined-templates-eq.md, T1–T20) built as constructions.
-
-Every claim is proved from the state record; text reads are
-construction checks only. T16 and T20 (the indexed-to-own-stock
-failure forms) are non-user forms owned by lane 6j's falsepos
-build and are not realized here.
-"""
+"""Step-6m EQ construction tests: the mined EQ templates (census/mined-templates-eq.md,
+T1–T20) built as constructions. Every claim is proved from the state record; text
+reads are construction checks only."""
 
 from __future__ import annotations
 

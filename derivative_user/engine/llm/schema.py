@@ -1,11 +1,7 @@
 """Schema for the llm configuration database.
-
-One small database holds provider instances, budget profiles, the
-model registry, the spend ledger, and the run record. The database
-file itself is untracked runtime state (under var/ by default); this
-DDL is the tracked source of its shape. No key values are stored:
-provider_instances.key_ref is a reference (an env: name or a vault:
-path), never a secret.
+One database holds provider instances, budget profiles, the model
+registry, the spend ledger, and the run record; the file is untracked
+runtime state, this DDL its tracked shape, key_ref never a secret.
 """
 
 from __future__ import annotations
