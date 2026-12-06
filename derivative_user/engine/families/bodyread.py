@@ -6,7 +6,7 @@ never a whole-store read.
 
 The family also homes the canonical html_to_text — the one
 conversion the bodies relation holds and every consumer reads.
-Semantics (settled by the variant census, 2026-12-04): decode UTF-8
+Semantics (settled by the variant census): decode UTF-8
 with errors="replace"; parse with convert_charrefs on; drop
 script/style content; a newline on block-level start tags; all
 other character data verbatim; the canonical output is one

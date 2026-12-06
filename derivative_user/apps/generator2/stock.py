@@ -34,7 +34,6 @@ from __future__ import annotations
 import json
 import random
 import re
-from pathlib import Path
 
 from derivative_user.apps.generator2 import atoms, names
 from derivative_user.apps.generator2.contracts import (
@@ -48,10 +47,9 @@ from derivative_user.apps.generator2.inventory import (
     load_commodity_catalog,
     load_frame_families,
 )
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 _FAMILIES = load_frame_families()
 _CATALOG = load_commodity_catalog()
 _ATOMS = atoms.load_atoms()

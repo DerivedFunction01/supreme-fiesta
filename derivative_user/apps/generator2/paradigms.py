@@ -33,8 +33,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import VerbParadigm
+from derivative_user.apps.generator2.paths import PARADIGMS_DIR
 
-DATA_DIR = Path(__file__).parent / "data" / "paradigms"
+DATA_DIR = PARADIGMS_DIR
 
 FORM_SLOTS = (
     "base",
@@ -190,34 +191,34 @@ class VerbEngine:
         `tense` is one of "present", "past", "present_perfect",
         "infinitive". The returned string includes any do-support or
         perfect auxiliary; the recorded crossing carries the verb's
-        own form token and the slot it came from. A named `role`
+        own form form_text and the slot it came from. A named `role`
         the lexeme does not carry raises (Intent 3).
         """
         self._require_role(lexeme, role)
         if tense == "present":
             if negated:
-                slot, token = "base", self.form(lexeme, "base")
-                surface = f"{'do' if subject_plural else 'does'} not {token}"
+                slot, form_text = "base", self.form(lexeme, "base")
+                surface = f"{'do' if subject_plural else 'does'} not {form_text}"
             else:
                 slot = "base" if subject_plural else "third_singular"
-                token = self.form(lexeme, slot)
-                surface = token
+                form_text = self.form(lexeme, slot)
+                surface = form_text
         elif tense == "past":
             if negated:
-                slot, token = "base", self.form(lexeme, "base")
-                surface = f"did not {token}"
+                slot, form_text = "base", self.form(lexeme, "base")
+                surface = f"did not {form_text}"
             else:
-                slot, token = "past", self.form(lexeme, "past")
-                surface = token
+                slot, form_text = "past", self.form(lexeme, "past")
+                surface = form_text
         elif tense == "present_perfect":
-            slot, token = "past_participle", self.form(lexeme, "past_participle")
+            slot, form_text = "past_participle", self.form(lexeme, "past_participle")
             auxiliary = "have" if subject_plural else "has"
-            surface = f"{auxiliary} {'not ' if negated else ''}{token}"
+            surface = f"{auxiliary} {'not ' if negated else ''}{form_text}"
         elif tense == "infinitive":
-            slot, token = "base", self.form(lexeme, "base")
-            surface = f"to {token}"
+            slot, form_text = "base", self.form(lexeme, "base")
+            surface = f"to {form_text}"
         else:
             raise ValueError(f"unknown tense {tense!r}")
-        self.validate_crossing(lexeme, slot, token)
-        self.crossings.append(Crossing(lexeme=lexeme, slot=slot, form=token))
+        self.validate_crossing(lexeme, slot, form_text)
+        self.crossings.append(Crossing(lexeme=lexeme, slot=slot, form=form_text))
         return surface

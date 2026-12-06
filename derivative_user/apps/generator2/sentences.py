@@ -17,7 +17,6 @@ statement) all live here. Table realization lives in
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import (
     ActionKind,
@@ -27,10 +26,9 @@ from derivative_user.apps.generator2.contracts import (
     RiskClass,
 )
 from derivative_user.apps.generator2.formats import amount_phrase
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 
 
 def _article(noun_phrase: str) -> str:

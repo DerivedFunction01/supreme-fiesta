@@ -1,23 +1,47 @@
 """Runs every registered policy scanner and reports findings.
 
-A finding prints file, line and rule only — never matched text.
-Returns 0 when clean (an unprovisioned denylist is reported as a
-notice, not a finding), 1 when any scanner reports a hit.
+Findings print file, line and rule only — never matched text.
+A module may also expose notices(root): notices print in the
+same form and never fail the gate. Returns 0 when clean.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from tools.scanners import (
-    csv_loader,
+from tools.scanners.content import (
     denylist_literals,
-    in_place_binary,
     infra_paths,
+    literal,
     live_specifics,
-    one_home,
-    scratch_residue,
+    living_dates,
+    portability,
+    prose_length,
+    restatement,
+    skill_form,
+    tracking,
+    value_source,
+)
+from tools.scanners.mechanics import (
+    csv_loader,
+    json_io,
+    sql_interpolation,
+    uncompiled_regex,
+    whole_file_read,
     whole_store_read,
+)
+from tools.scanners.runtime import clean_exit, security_baseline
+from tools.scanners.structure import (
+    folder_density,
+    in_place_binary,
+    layers,
+    legacy_shims,
+    length,
+    no_reexport,
+    one_home,
+    path_discipline,
+    scratch_residue,
+    tests_tracked_only,
 )
 
 SCANNERS = [
@@ -29,6 +53,27 @@ SCANNERS = [
     whole_store_read,
     one_home,
     in_place_binary,
+    layers,
+    length,
+    folder_density,
+    legacy_shims,
+    no_reexport,
+    path_discipline,
+    tests_tracked_only,
+    living_dates,
+    portability,
+    literal,
+    prose_length,
+    restatement,
+    skill_form,
+    tracking,
+    value_source,
+    clean_exit,
+    security_baseline,
+    json_io,
+    whole_file_read,
+    uncompiled_regex,
+    sql_interpolation,
 ]
 
 
@@ -40,6 +85,10 @@ def run_all(root: Path) -> int:
             print(f"{rule}: {rel}:{lineno}")
         total += len(hits)
         print(f"==> {module.RULE}: {len(hits)} finding(s)")
+        notices = getattr(module, "notices", None)
+        if notices is not None:
+            for rel, lineno, rule in notices(root):
+                print(f"notice {rule}: {rel}:{lineno}")
     if denylist_literals.unprovisioned(root):
         print(
             "==> denylist-literals: UNPROVISIONED "

@@ -9,9 +9,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from derivative_user.domain.spec.data import load_eras, load_flags, load_states
-
-_PKG = Path(__file__).resolve().parent
+from derivative_user.domain.spec.data import (
+    DATA_DIR,
+    load_eras,
+    load_flags,
+    load_states,
+)
 
 
 def render_spec() -> str:
@@ -40,7 +43,7 @@ def render_spec() -> str:
 
 
 def agreement_errors(path: Path | None = None) -> list[str]:
-    target = Path(path) if path is not None else _PKG / "SPEC.md"
+    target = Path(path) if path is not None else DATA_DIR / "SPEC.md"
     if not target.is_file():
         return [f"rendered spec missing: {target.name}"]
     if target.read_text(encoding="utf-8") != render_spec():

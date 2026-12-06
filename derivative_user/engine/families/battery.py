@@ -13,10 +13,13 @@ consumer carries a private module loader.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+_COMPOUND_SPLIT = re.compile(r"\s+OR\s+|\s+NEAR\(\d+\)\s+")
 
 
 @dataclass(frozen=True, slots=True)
@@ -126,13 +129,11 @@ def battery_phrases(leaves: LeavesBattery) -> set[str]:
     normalized (lowercased, whitespace-collapsed, unquoted), plus
     the parts of OR / NEAR(n) compound queries as phrases of their
     own."""
-    import re
-
     phrases: set[str] = set()
     for entry in leaves.entries:
         q = " ".join(entry.query.lower().split())
         phrases.add(q.strip('"'))
-        for part in re.split(r"\s+OR\s+|\s+NEAR\(\d+\)\s+", q):
+        for part in _COMPOUND_SPLIT.split(q):
             phrases.add(part.strip().strip('"'))
     phrases.discard("")
     return phrases

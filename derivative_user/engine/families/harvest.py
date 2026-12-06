@@ -31,6 +31,9 @@ HITS_SPEC = RelationSpec(name="hits", key_column="key", schema=HITS_SCHEMA)
 Transport = Callable[[str], list[Mapping[str, str]]]
 
 
+_TOKEN_RE = re.compile(r"\S+")
+
+
 class HarvestClient:
     def __init__(self, transport: Transport) -> None:
         self._transport = transport
@@ -178,7 +181,7 @@ def ingest_regex_leaf(
     postings: list[dict[str, Any]] = []
     spans: list[dict[str, Any]] = []
     for doc_id, text in bodies:
-        token_spans = [(m.start(), m.end()) for m in re.finditer(r"\S+", text)]
+        token_spans = [(m.start(), m.end()) for m in _TOKEN_RE.finditer(text)]
         if not token_spans:
             continue
         starts = [start for start, _ in token_spans]

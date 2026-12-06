@@ -42,11 +42,11 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from functools import cache
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import Era, StatementLocation
+from derivative_user.apps.generator2.paths import ERAS_DIR
 
-_DATA_DIR = Path(__file__).resolve().parent / "data" / "eras"
+_DATA_DIR = ERAS_DIR
 
 _AVAILABILITY_FORMS = (
     "designation",

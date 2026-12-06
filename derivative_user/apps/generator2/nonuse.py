@@ -70,7 +70,6 @@ from __future__ import annotations
 
 import json
 import random
-from pathlib import Path
 
 from derivative_user.apps.generator2.contracts import (
     Era,
@@ -85,10 +84,9 @@ from derivative_user.apps.generator2.contracts import (
 from derivative_user.apps.generator2.cooccurrence import COMPOSITIONS
 from derivative_user.apps.generator2.eras import register_version
 from derivative_user.apps.generator2.inventory import load_compositions
+from derivative_user.apps.generator2.paths import DATA_DIR
 
-_SLOTS = json.loads(
-    (Path(__file__).parent / "data" / "slots.json").read_text(encoding="utf-8")
-)
+_SLOTS = json.loads((DATA_DIR / "slots.json").read_text(encoding="utf-8"))
 _COMPOSITION_RECORDS = load_compositions()
 
 

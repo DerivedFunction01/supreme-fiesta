@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from tools.scanners import infra_paths, live_specifics, run_all, scratch_residue
+from tools.scanners import run_all
+from tools.scanners.content import infra_paths, live_specifics
+from tools.scanners.structure import scratch_residue
 
 
 def _tree(tmp_path: Path, files: dict[str, str]) -> Path:

@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from derivative_user.domain.register.store import RegisterStore
+from derivative_user.foundation.atomic import write_text_atomic
 
 
 def build_stage_store(store: RegisterStore, out_dir: Path) -> Path:
@@ -26,13 +27,16 @@ def build_stage_store(store: RegisterStore, out_dir: Path) -> Path:
     for class_ in sorted(by_class):
         rows = sorted(by_class[class_], key=lambda r: (r["entity"], r["year"]))
         part = out / f"class-{class_}.jsonl"
-        part.write_text(
+        write_text_atomic(
+            part,
             "".join(json.dumps(r, sort_keys=True) + "\n" for r in rows),
             encoding="utf-8",
         )
         counts[class_] = len(rows)
     manifest = {"classes": counts, "total": sum(counts.values())}
-    (out / "manifest.json").write_text(
-        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    write_text_atomic(
+        out / "manifest.json",
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
     )
     return out

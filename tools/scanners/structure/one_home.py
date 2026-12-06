@@ -31,6 +31,9 @@ _HOMES = {
     "era_for_year": "derivative_user/domain/spec/data.py",
     "build_node": "derivative_user/infra/stores/build.py",
     "publish_node": "derivative_user/infra/stores/publish.py",
+    "file_sha256": "derivative_user/foundation/hashing.py",
+    "is_sha256_hex": "derivative_user/foundation/hashing.py",
+    "write_text_atomic": "derivative_user/foundation/atomic.py",
     "load_table": "tools/convert_oracle.py",
 }
 _DEF = re.compile(r"^def ([A-Za-z_][A-Za-z0-9_]*)\s*\(")

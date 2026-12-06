@@ -42,10 +42,11 @@ import json
 import random
 import re
 from dataclasses import dataclass
-from pathlib import Path
 
-_DATA = Path(__file__).parent / "data" / "altstock.json"
-_SLOTS = Path(__file__).parent / "data" / "slots.json"
+from derivative_user.apps.generator2.paths import DATA_DIR
+
+_DATA = DATA_DIR / "altstock.json"
+_SLOTS = DATA_DIR / "slots.json"
 _SLOT_RE = re.compile(r"\{([a-z_][a-z0-9_]*)\}")
 _MAX_DEPTH = 8
 

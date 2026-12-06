@@ -56,6 +56,9 @@ BAD_FORMS = [
 ]
 
 
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
+
+
 def test_paradigm_inventory_loads_complete():
     assert len(PARADIGMS) >= 30
     for lexeme in ("enter", "hold", "designate", "offset", "bear", "write"):
@@ -163,7 +166,7 @@ def _sentences(text: str) -> list[str]:
     flat = text.replace("\n", " ")
     return [
         piece.strip()
-        for piece in re.split(r"(?<=[.!?])\s+(?=[A-Z])", flat)
+        for piece in _SENTENCE_SPLIT.split(flat)
         if len(piece.strip()) > 25
     ]
 
