@@ -26,10 +26,19 @@ def test_manifest_names_the_exposure() -> None:
     ensure_edgar_pkg_on_path()
     from edgar_sec.infra.storage import duckdb as driver
     from edgar_sec.infra.storage import parquet as formats
+    from edgar_sec.infra.storage.dag import catalog as dag_catalog
+    from edgar_sec.infra.storage.dag import manifest as dag_manifest
+    from edgar_sec.infra.storage.dag import spec as dag_spec
 
     manifest = _manifest()
     assert len(manifest["source_git_head"]) == 40
-    assert manifest["roots"] == [driver.__name__, formats.__name__]
+    assert manifest["roots"] == [
+        driver.__name__,
+        formats.__name__,
+        dag_catalog.__name__,
+        dag_manifest.__name__,
+        dag_spec.__name__,
+    ]
     assert manifest["files"]
     for entry in manifest["files"]:
         assert is_sha256_hex(entry["sha256"])
@@ -124,3 +133,73 @@ def test_extraction_is_concurrency_safe(tmp_path: Path) -> None:
         assert path.is_file()
         assert file_sha256(path) == entry["sha256"]
     assert [entry.name for entry in paths.edgar_pkg_dir.iterdir()] == [target.name]
+
+
+def test_dag_catalog_multi_part_incremental_publish(tmp_path: Path) -> None:
+    target = ensure_edgar_pkg_on_path()
+    import pyarrow as pa
+    from edgar_sec.infra.storage import parquet as formats
+    from edgar_sec.infra.storage.dag import catalog as dag_catalog_module
+    from edgar_sec.infra.storage.dag.catalog import DAGCatalog
+    from edgar_sec.infra.storage.dag.manifest import (
+        DAGNodeManifest,
+        ParentRef,
+        PartDescriptor,
+        ordered_parts_fingerprint,
+    )
+
+    catalog = DAGCatalog(tmp_path / "snapshots")
+    parts_dir = tmp_path / "snapshots" / "parts"
+    parts_dir.mkdir()
+
+    def publish(snapshot_id: str, rows: list[dict], parents: tuple) -> str:
+        path = parts_dir / f"{snapshot_id}.parquet"
+        table = pa.table(
+            {"doc_id": [r["doc_id"] for r in rows], "hits": [r["hits"] for r in rows]}
+        )
+        formats.write_parquet_table(table, path)
+        part = PartDescriptor(
+            path=f"parts/{snapshot_id}.parquet",
+            sha256=file_sha256(path),
+            row_count=len(rows),
+            byte_size=path.stat().st_size,
+            key_min=rows[0]["doc_id"],
+            key_max=rows[-1]["doc_id"],
+        )
+        node = DAGNodeManifest(
+            snapshot_id=snapshot_id,
+            kind="delta",
+            parents=parents,
+            checkpoint_anchor_id="snap-1",
+            lineage_depth=len(parents),
+            created_at="2026-01-01T00:00:00+00:00",
+            relations={"postings": (part,)},
+            logical_fingerprint=ordered_parts_fingerprint([part.sha256]),
+        )
+        catalog.publish_node(node)
+        return catalog.get_manifest_sha256(snapshot_id)
+
+    first = publish(
+        "snap-1", [{"doc_id": "a1", "hits": 3}, {"doc_id": "a2", "hits": 5}], ()
+    )
+    second = publish(
+        "snap-2",
+        [{"doc_id": "n1", "hits": 7}, {"doc_id": "n2", "hits": 11}],
+        (ParentRef(snapshot_id="snap-1", manifest_sha256=first),),
+    )
+    assert catalog.read_pointer("main")["snapshot_id"] == "snap-2"
+    assert catalog.get_manifest_sha256("snap-2") == second
+    resolved = catalog.resolve_active_relation("snap-2", "postings")
+    assert [p.name for p in resolved] == ["snap-1.parquet", "snap-2.parquet"]
+    rows = []
+    for part_path in resolved:
+        rows.extend(formats.read_parquet_table(part_path).to_pylist())
+    assert rows == [
+        {"doc_id": "a1", "hits": 3},
+        {"doc_id": "a2", "hits": 5},
+        {"doc_id": "n1", "hits": 7},
+        {"doc_id": "n2", "hits": 11},
+    ]
+    pruned = catalog.prune_parts_for_range("snap-2", "postings", "n0", "zz")
+    assert [p.path for p in pruned] == ["parts/snap-2.parquet"]
+    assert Path(dag_catalog_module.__file__).is_relative_to(target)

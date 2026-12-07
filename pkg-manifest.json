@@ -3,7 +3,10 @@
  "source_git_head": "3d80291b5520ff9ccda41c60c8d6739bfaf2c649",
  "roots": [
   "edgar_sec.infra.storage.duckdb",
-  "edgar_sec.infra.storage.parquet"
+  "edgar_sec.infra.storage.parquet",
+  "edgar_sec.infra.storage.dag.catalog",
+  "edgar_sec.infra.storage.dag.manifest",
+  "edgar_sec.infra.storage.dag.spec"
  ],
  "third_party_imports_seen": [
   "duckdb",
@@ -22,6 +25,16 @@
    "bytes": 71
   },
   {
+   "path": "edgar_sec/foundation/hashing.py",
+   "sha256": "8ba8521b3ae8ffaf474ded254229523a67eb8c2a0018e20c50b0590385509ee3",
+   "bytes": 2124
+  },
+  {
+   "path": "edgar_sec/foundation/io.py",
+   "sha256": "21ac12389a9db9d5597357cd812eb403f289d4e32f711ea0cec6947926cec0a3",
+   "bytes": 307
+  },
+  {
    "path": "edgar_sec/foundation/runtime/__init__.py",
    "sha256": "f0d63e55cf3ea0c77ab49ded199d641d5abbdd624280cf34e09a9cd5c161587c",
    "bytes": 82
@@ -30,6 +43,11 @@
    "path": "edgar_sec/foundation/runtime/env.py",
    "sha256": "e394fe2581aba0ceb1fdba349f4e9b42d47551d2e69f55655107d45811eed2f0",
    "bytes": 2882
+  },
+  {
+   "path": "edgar_sec/foundation/runtime/paths.py",
+   "sha256": "14c4e9b56a57700bb03f7b6574cdaa5338d912773d03a7da832e5e0adf20ea17",
+   "bytes": 9802
   },
   {
    "path": "edgar_sec/foundation/runtime/resources.py",
@@ -120,6 +138,31 @@
    "path": "edgar_sec/infra/storage/atomic.py",
    "sha256": "9ef454b194caddd80ee85269ce196f3a744e1c730cd2dd7983ef9a27fa8e9818",
    "bytes": 2720
+  },
+  {
+   "path": "edgar_sec/infra/storage/dag/__init__.py",
+   "sha256": "48ac8db5241d459b2f5620ce950c7318e7f50cbba38ab332b777836fb7d88f33",
+   "bytes": 77
+  },
+  {
+   "path": "edgar_sec/infra/storage/dag/catalog.py",
+   "sha256": "4686ae4b756628313803911187da487ffc6d47cd0a55d5a9c9f0f1128d2e5c2b",
+   "bytes": 26516
+  },
+  {
+   "path": "edgar_sec/infra/storage/dag/manifest.py",
+   "sha256": "b7adf7a1f2c1f081213d32903403fb48f20665603072a1cf96508e4e7e961e85",
+   "bytes": 5343
+  },
+  {
+   "path": "edgar_sec/infra/storage/dag/paths.py",
+   "sha256": "a629d5a28dd3308eb1cbe0dfb622c070ee97b519d9f46b99b2f2d0f0556eb4b1",
+   "bytes": 2586
+  },
+  {
+   "path": "edgar_sec/infra/storage/dag/spec.py",
+   "sha256": "414f8daf7045c86edcd456e6b25351bdd2151ff8823e91d095af812089f7ee24",
+   "bytes": 2889
   },
   {
    "path": "edgar_sec/infra/storage/duckdb.py",
