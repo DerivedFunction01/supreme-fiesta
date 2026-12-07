@@ -41,19 +41,23 @@ the refresh is owed before the next batch needs it, not at
 exhaustion. A refresh rebuilds from the then-current panel, fixture
 store, and register, with a new recorded seed.
 
-Population bound (measured at first build, 2026-11-28): the queue's
-population is held fixture bodies ∩ panel, and both sides bind. The
-fixture store holds 871 10-K cases skewed recent (5 at FY2001; 64 at
-FY2025), and the panel covers 37,573 CIKs at ~7 years each with rows
-effectively ending 2023 (2024 is a 501-row stub). Most strata
-therefore sit **under** the buffer line from the first build — the
-depths in the build summary are the population's, not a builder
-shortfall, and the slide is the operative fallback for those strata.
-The queue deepens structurally when (a) lane 02's pre-2001 capture
-lands its store (the pre133 strata, currently empty — the store
-holds no pre-2001 bodies), and (b) further fixture bodies are held.
-Depths per stratum and per shard are stated in the build summary
-beside each refresh and in lane 02's report.
+Population bound (first build measured 2026-11-28; present state
+restated 2026-12-07): the first build's population was held fixture
+bodies ∩ panel, and both sides bound — most strata sat under the
+buffer line and the slide was the operative fallback. The queue of
+record is now the 2026-12-06 refresh (500 rows; era allocation
+pre133 116 / fas133 167 / fas161 65 / offsetting 84 / asu2017 68;
+seed 20261207), drawn from the full eligible pool order (253,183
+drawable cells over the oracle panel of record, `data/oracle/
+derivatives_data.parquet`, 261,481 CIK × year cells) with the
+designated union's keys folded into prior-designated entire.
+Consumption runs in two forms against the same exclusions: the gold
+cron's batches off this queue, and the tranche cadence — oracle-frame
+tranches drawn from the pool order behind the queue, designated
+across the reading lanes by the standing rotation, each draw's
+exclusions updated to the register face at draw time. Depths per
+stratum and per shard are stated in the build summary beside each
+refresh and in lane 02's report.
 
 ## Shards
 
