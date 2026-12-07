@@ -40,6 +40,24 @@ def test_accession_flagged(tmp_path: Path) -> None:
     assert hits and hits[0][2] == "live-specifics"
 
 
+def test_frozen_frame_carry_sanctioned(tmp_path: Path) -> None:
+    accession = "0000320193" + "-23-" + "000106"
+    root = _tree(
+        tmp_path,
+        {
+            "derivative_user/engine/ir99-frozen-frame-1675.csv": (
+                f"1,2020,asu2017,ACTIVE_YE,False,{accession},x\n"
+            ),
+            "doc.md": f"see {accession}\n",
+        },
+    )
+    hits = live_specifics.scan(root)
+    assert [hit[0] for hit in hits] == ["doc.md"]
+    assert live_specifics._SANCTIONED_PATHS == {
+        "derivative_user/engine/ir99-frozen-frame-1675.csv"
+    }
+
+
 def test_scratch_residue_flagged(tmp_path: Path) -> None:
     root = _tree(tmp_path, {"scratch/notes.md": "draft\n", "run.log": "x\n"})
     hits = scratch_residue.scan(root)

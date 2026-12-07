@@ -30,6 +30,15 @@ PATTERNS = [
 ]
 RULE = "live-specifics"
 
+# Sanctioned data carries, by exact path: the frozen IR frame,
+# landed verbatim and sha-pinned under the frame-carry commission;
+# its accession column is data, in dashed and undashed forms.
+_SANCTIONED_PATHS = {"derivative_user/engine/ir99-frozen-frame-1675.csv"}
+
 
 def scan(root: Path) -> list[tuple[str, int, str]]:
-    return scan_patterns(root, PATTERNS, RULE)
+    return [
+        hit
+        for hit in scan_patterns(root, PATTERNS, RULE)
+        if hit[0] not in _SANCTIONED_PATHS
+    ]

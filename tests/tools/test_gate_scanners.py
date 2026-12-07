@@ -64,6 +64,17 @@ class CsvLoaderScannerTest(unittest.TestCase):
             )
             self.assertEqual(csv_loader.scan(root), [])
 
+    def test_irscore_input_face_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _tree(
+                Path(tmp),
+                {
+                    "derivative_user/engine/irscore.py": "import csv\n"
+                    f"rows = csv.{'Dict' + 'Reader'}(fh)\n",
+                },
+            )
+            self.assertEqual(csv_loader.scan(root), [])
+
 
 class WholeStoreReadScannerTest(unittest.TestCase):
     def test_flags_consumer_whole_read(self) -> None:
