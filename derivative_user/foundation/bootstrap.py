@@ -9,6 +9,7 @@ from __future__ import annotations
 import shutil
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 
 from derivative_user.foundation.hashing import file_sha256
@@ -56,23 +57,34 @@ def ensure_cwd_on_path() -> str:
     return "."
 
 
-def ensure_edgar_pkg_on_path() -> Path:
+def ensure_edgar_pkg_on_path(paths: RootPaths | None = None) -> Path:
     """Extract the vendored edgar package; put it on sys.path.
     Keyed by the archive's digest: a re-vendored archive extracts
     beside the old one, never over it. Returns the directory.
     """
-    paths = RootPaths.discover()
+    paths = paths or RootPaths.discover()
     key = file_sha256(paths.edgar_pkg_archive)[:16]
     target = paths.edgar_pkg_dir / key
     marker = target / "edgar_sec" / "infra" / "storage" / "duckdb.py"
     if not marker.is_file():
-        staging = target.with_name(target.name + ".tmp")
-        shutil.rmtree(staging, ignore_errors=True)
-        staging.mkdir(parents=True)
-        with tarfile.open(paths.edgar_pkg_archive) as archive:
-            archive.extractall(staging, filter="data")
-        if target.exists():
-            shutil.rmtree(target)
-        staging.rename(target)
+        paths.edgar_pkg_dir.mkdir(parents=True, exist_ok=True)
+        staging = Path(
+            tempfile.mkdtemp(prefix=target.name + ".", dir=paths.edgar_pkg_dir)
+        )
+        try:
+            with tarfile.open(paths.edgar_pkg_archive) as archive:
+                archive.extractall(staging, filter="data")
+            for _attempt in range(2):
+                try:
+                    staging.rename(target)
+                    break
+                except OSError:
+                    if marker.is_file():
+                        break
+                    shutil.rmtree(target, ignore_errors=True)
+        finally:
+            shutil.rmtree(staging, ignore_errors=True)
+        if not marker.is_file():
+            raise RuntimeError(f"edgar package extraction incomplete: {target}")
     _insert(str(target))
     return target

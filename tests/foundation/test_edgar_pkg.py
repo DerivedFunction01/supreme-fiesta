@@ -6,6 +6,8 @@ and format machinery must import and run from the extraction.
 from __future__ import annotations
 
 import json
+import shutil
+import threading
 from pathlib import Path
 
 from derivative_user.foundation.bootstrap import ensure_edgar_pkg_on_path
@@ -92,3 +94,33 @@ def test_format_machinery_round_trip(tmp_path: Path) -> None:
             writer.write_batch(batch)
         assert writer.commit() == 2
     assert formats.read_parquet_table(staged).to_pylist() == table.to_pylist()
+
+
+def test_extraction_is_concurrency_safe(tmp_path: Path) -> None:
+    paths = RootPaths(root=tmp_path)
+    shutil.copy(ROOT / "pkg.tar.gz", paths.edgar_pkg_archive)
+    shutil.copy(ROOT / "pkg-manifest.json", paths.edgar_pkg_manifest)
+    results: list[Path] = []
+    errors: list[Exception] = []
+
+    def call() -> None:
+        try:
+            results.append(ensure_edgar_pkg_on_path(paths))
+        except Exception as exc:
+            errors.append(exc)
+
+    threads = [threading.Thread(target=call) for _ in range(8)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert errors == []
+    assert len(results) == 8
+    target = results[0]
+    assert all(result == target for result in results)
+    manifest = json.loads(paths.edgar_pkg_manifest.read_text(encoding="utf-8"))
+    for entry in manifest["files"]:
+        path = target / entry["path"]
+        assert path.is_file()
+        assert file_sha256(path) == entry["sha256"]
+    assert [entry.name for entry in paths.edgar_pkg_dir.iterdir()] == [target.name]
