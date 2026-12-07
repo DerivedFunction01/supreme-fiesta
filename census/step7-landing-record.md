@@ -198,3 +198,107 @@ paradigm-lexeme foundations act (one act over the
 adopt/evaluate/apply carriers, assess/measure/recognize
 deferred into it); F1 `effective_window` dual relation (spec
 §4.3, data standing).
+
+## Closing account — cure, re-formation, re-gate, port-back
+
+The red gate above was cured, not exempted: no finding was
+answered by an exemption. The cure formed in the landing-union
+worktree under the finalized scanner set, in six legs —
+prose-length 168 → 0 (docstrings and comment blocks shortened
+inside the caps), uncompiled-regex 20 → 0 (every `re.*` call
+rides a module-level compiled constant), path-discipline
+11 → 0 (slash literals to the tree's path form), file-length
+1 → 0 (`composer.py` split 1,181 → 771 lines; `docset.py` and
+`fills.py` carry the split), folder-density 2 → 0 (the nine
+stock loaders to `stock/`, the five surfaces to `surfaces/`,
+six tests mirrored; the app root 28 → 14 files), living-dates
+1 → 0. Placement was re-formed first, on the finalized seat's
+ruling adopted by the coordinator: the directory stands at
+`derivative_user/apps/generator2`, the home the finalized
+lineage's machinery is keyed to — the formation section above
+records the superseded top-level placement.
+
+The cure gate (job `deriv-gen2-landingcure-20261207`, run
+`…T202434Z`, tree `8ba8e593c`) read GEN2 GREEN entire — all
+scanners 0, the landed suite passed — and FULL RED on both
+attempts in `tests/foundation/test_edgar_pkg.py` only (5 then
+2 failures, a race's signature). The identical job form over
+the pristine finalized base `4dc2d8691` read the identical red
+(run `…T202643Z`): a pre-existing defect of the base's own
+`derivative_user/foundation/bootstrap.py` — extraction through
+a shared staging dir with no concurrency guard, raced by five
+parallel workers. Attribution was not taken as a landing path;
+the landing held. The watch items from the first gate
+(`test_census_identical_across_reopen`,
+`test_bakeoff_measures_three_forms`) passed in every attempt
+on both trees.
+
+The finalized seat cured the race at its origin and landed it
+on finalized: `4dc2d8691` → `6519b72a7` (each caller extracts
+into its own mkdtemp staging and publishes by one atomic
+rename; a new test hammers a cold extraction from 8 threads).
+The union re-formed onto the cured tip: the ten union commits
+rebased with no conflicts, re-formed tip
+`994285f3f2ab126d9628e6a356b6f603a50fee9a`; the whole-tree diff
+against the cure tip is exactly the two foundation files, and
+the rebuild at `derivative_user/apps/generator2` is
+byte-identical to the cure tip's directory.
+
+The re-gate's road to a verdict: the local-formed job
+`deriv-gen2-landingregate-20261207`, sealed against
+`994285f3f`, met two lease-adoption refusals on the local
+route (its target's transport does not answer), and the local
+hosts then stood down for the week — the fire re-placed on
+Colab. The venue seat's dispatch of the local-shaped job onto
+keen-trail-22 was refused on its shape, verbatim: "no job
+manifest at /home/hatch/workspace/supreme-octo-robot/pipeline/
+venue/adapters/colab/jobs/deriv-gen2-landingregate-20261207/
+job.json" (run `deriv-gen2-landingregate-20261207-
+20261207T214329Z`, claiming, no launch). The re-form
+commission followed at this seat: job
+`deriv-gen2-landingregate-colab-20261207`, the gate of record's
+legs entire in the Colab form (shell_job harness, job-dir
+uploads; the Colab tree carries no seal convention — its form
+of the rule is that an untracked job script may not stand
+readable, cured by `chmod a-r` after the first dispatch
+refused on exactly that ground). The tree tarball reproduced
+byte-identical to the local formation's (sha256
+`b480ef731d…`, 1,430,450 bytes, pax comment `994285f3f`).
+
+Fire 1 (run `deriv-gen2-landingregate-colab-20261207-
+20261207T215211Z`) died on a defect of the re-formed script,
+not of the tree: the runner passes the out dir as a relative
+name, and the script's `$WORK` paths re-rooted inside the
+staged tree after its `cd`, so the check scanned the gate's
+own scratch (GEN2 red on 2 scanner findings, FULL on 4, all of
+that class; gate.md landed nested and was never pulled). The
+staged-tree assertion had passed venue-side and provisioning
+stood proven. Cure: the out dir is absolutized before any
+`cd`, stated on the script's face. Fire 2, on the cured form,
+is the verdict:
+
+- Run `deriv-gen2-landingregate-colab-20261207-
+  20261207T215902Z`, keen-trail-22 (cpu-highram), caller
+  derivative-user, state complete, outcome ran-green.
+- Staged tree verified from the run record and the pulled
+  gate.md: `TREE_SHA 994285f3f2ab126d9628e6a356b6f603a50fee9a`.
+- GEN2 leg: exit 0, no re-proof — format and lint clean, every
+  scanner 0, **224 passed**.
+- FULL leg (`check.py --all`): exit 0, no re-proof — format
+  and lint clean, every scanner 0, **142 passed** (141 standing
+  + the base cure's new pin; the cured foundation surface is
+  green under 8 parallel workers).
+- The denylist-literals UNPROVISIONED note stands as the
+  standing owed act, not a finding.
+
+Port-back: on green entire, the union's
+`derivative_user/apps/generator2` contents were carried back
+entire onto `gen2/greenfield`'s top-level `generator2/` home,
+byte-identical (recursive diff empty), committed on
+`gen2/greenfield` as `9a6c867ce`. No import form is
+placement-bound: the package's absolute `generator2.` imports
+resolve from either home, and both placements stand
+gate-proven (the union gate here; the greenfield gates over
+the same contents' lineage). Nothing is pushed; the gated
+union tip for the coordinator's landing is the record-amended
+tip of `gen2/landing-union` carrying this account.
