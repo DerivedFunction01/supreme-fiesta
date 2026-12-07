@@ -18,10 +18,10 @@ VR = str(VENUE / "bin/venue-run")
 RESULTS = VENUE / "results"
 
 KEYS = [
-    ("1079297", "2018"), ("946144", "1996"), ("1138659", "2005"),
-    ("1039828", "2009"), ("1017907", "2007"), ("1450722", "2019"),
-    ("768868", "1996"), ("1191359", "2013"), ("3982", "2006"),
-    ("1123836", "2000"),
+    ("1311241", "2011"), ("787250", "2002"), ("800181", "2001"),
+    ("1160294", "2005"), ("905036", "1998"), ("1089907", "2011"),
+    ("356309", "2023"), ("1329136", "2008"), ("924140", "1997"),
+    ("874977", "2015"),
 ]
 
 FILES = ["stage_extract.py", "run.sh", "keys.json", "ir.json", "fx.json",
@@ -78,11 +78,11 @@ manifest = {
 (DEST / "job.json").write_text(json.dumps(manifest, indent=1))
 print("job dir rebuilt:", DEST)
 
-EV = ("lane 13 gold register leg-2 staging fire (2026-12-07 08:04 EST cron): "
-      "draw batch from refreshed queue seed 20261207 (queue refreshed 2026-12-06, commit 8cc23257d, and successors) - next ten unregistered filings in queue order "
-      "(positions 270,271,272,273,274,275,276,277,278,279), "
-      "all ten unregistered at selection, verified this run against the refreshed register (store export, 56,929 events / 9,732 keys), and zero register filings lack cr/eq rows, so draw kind; "
-      "the staged batch at this run's start (seed 20261207 positions 255,261,262,263,264,265,266,267,268,269, run lane13-gold-stage-20261207T125341Z) stood short at leg 1 (staging_collection_short: 20388_1999.txt, 922224_2008.txt, 718053_1998.txt, 1015383_2011.txt, 59440_2018.txt, 320573_2006.txt, 925266_1996.txt, 1512927_2020.txt, 37472_2007.txt, counts.json, stage-report.json missing at the named results path; only 1338749_2019.txt was pulled; the venue run completed ran-green with missing_outputs naming all 11, pull failures citing the vanished /home/hatch/.ssh/id_ed25519 identity file), its manifest was cleared under the leg-1 exception with no deposit this run, and its 10 keys stand unregistered and redraw-eligible; "
+EV = ("lane 13 gold register leg-2 staging fire (2026-12-07 08:19 EST cron): "
+      "draw batch from refreshed queue seed 20261207 (queue refreshed 2026-12-06, commit 8cc23257d, and successors) - next ten unregistered filings in queue order from position 280, skipping every CIK x year already in knowns.csv "
+      "(positions 280,292,295,301,302,303,304,305,306,307), "
+      "all ten unregistered at selection, verified this run against the refreshed register (store export, 57,089 events / 9,764 keys), and zero register filings lack cr/eq rows, so draw kind; "
+      "the staged batch at this run's start (seed 20261207 positions 270-279, run lane13-gold-stage-20261207T130849Z) stood short at leg 1 (staging_collection_short: all 10 filing texts plus counts.json and stage-report.json missing at the named results path; the venue run FAILED at launch, outcome_class launch, venue mkdir failed citing the vanished /home/hatch/.ssh/id_ed25519 identity file, Permission denied (publickey)), its manifest was cleared under the leg-1 exception with no deposit this run, and its keys stand unregistered and redraw-eligible except 768868_1996, which has since registered via another lane; "
       "the MSI local forwarder port 2222 was verified OPEN immediately before this fire; "
       "fired from the staging code's TRACKED home "
       "(tools/gold_staging in the lifecycle repo). "
