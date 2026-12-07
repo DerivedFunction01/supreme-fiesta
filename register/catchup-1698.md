@@ -1,0 +1,3 @@
+# Catch-up 1698 — ENTRY WINDOW 28
+
+Faces (heads basis): 56,749 events / 9,696 registered / 9,500 decided / 196 stock. The register stands 500 decided short of the 10,000 target. Thirteen deposits entered: lane 08's twelve pool-commission reads and the last of lane 12's pool commission (1512931_2019, fx and eq ACTIVE_YE; its BDC portfolio-warrant eq call joins the flagged set on its face, with the reclass condition stated). Non-INACTIVE outcomes verify against the hand-backs: 944130_2007 ir ACTIVE_YE; 1359841_2013 fx ACTIVE_YE (its interest rate book terminated in 2009, held INACTIVE for the keyed year).
