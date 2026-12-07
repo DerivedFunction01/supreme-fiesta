@@ -1,0 +1,3 @@
+# Catch-up 1708 — ENTRY WINDOW 38
+
+Faces (heads basis): 57,544 events / 9,855 registered / 9,656 decided / 199 stock. The register stands 344 decided short of the 10,000 target. Seventeen deposits entered: the 16:51Z pass's four pool commissions entire (1037156 entered at fiscal 2013 under the keying-convention ruling — no explicit designation in the document, period-end year governs). Non-INACTIVE outcomes: 750561_2002 cp ACTIVE_YE; 1041326_2000 eq ACTIVE_YE (held tenant warrants, R-D6 v2); 916122_2001 ir EXITED_YE; 1014473_2015 fx and eq ACTIVE_YE; 1335258_2023 fx and ir ACTIVE_YE; 1490013_2011 eq ACTIVE_YE (Full Circle Capital — the BDC held-warrant form's third instance, joining the flagged set beside 1512931_2019 and 1297704_2011).

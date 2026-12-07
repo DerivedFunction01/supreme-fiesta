@@ -78,11 +78,11 @@ manifest = {
 (DEST / "job.json").write_text(json.dumps(manifest, indent=1))
 print("job dir rebuilt:", DEST)
 
-EV = ("lane 13 gold register leg-2 staging fire (2026-12-07 11:19 EST cron): "
+EV = ("lane 13 gold register leg-2 staging fire (2026-12-07 12:04 EST cron): "
       "draw batch from refreshed queue seed 20261207 (queue refreshed 2026-12-06, commit 8cc23257d, and successors) - next ten unregistered filings in queue order, skipping every CIK x year already in knowns.csv, skipping 20388_1999 (position 255, body-not-readable) and skipping 877902_1999 (position 323, body-not-readable after two consecutive staged extraction failures) "
       "(positions 325,326,327,328,329,330,331,332,333,334), "
-      "all ten unregistered at selection, verified this run against the refreshed register (store export, 57,460-line knowns.csv / 9,838 distinct keys), and zero register filings lack cr/eq rows, so draw kind; "
-      "the staged batch at this run's start (same ten keys, run lane13-gold-stage-20261207T160600Z) stood entirely short at leg 1 (staging_collection_short: all ten filing texts missing at the named results path, which holds only counts.json and stage-report.json, both error-only - broker fetch failed [Errno 2] No such file or directory for every key; the run record stands failed, outcome_class ran-red, exit_code 2, missing_outputs naming all ten texts, finished 2026-12-07T16:09:46Z - a venue broker failure over all keys, not a per-filing body failure, so no key is marked body-not-readable), so its manifest was cleared under the leg-1 exception with no deposit this run and its ten unregistered keys are redrawn in this batch in queue order; strata (fas133 3, asu2017 2, fas161 2, pre133 2, offsetting 1); "
+      "all ten unregistered at selection, verified this run against the refreshed register (store export, 57,459 entry events / 9,838 distinct keys), and zero register filings lack cr/eq rows, so draw kind; "
+      "the staged batch at this run's start (same ten keys, run lane13-gold-stage-20261207T165229Z) stood short at leg 1 (staging_collection_short: the ten filing texts are missing at the named results path; counts.json and stage-report.json stand collected there but carry the per-key error 'broker fetch failed: [Errno 2] No such file or directory' for all ten keys, and the run record stands failed with exit code 2 - a venue-side broker failure over all keys, the third consecutive broker failure for this batch, not a per-filing body failure, so no key is marked body-not-readable), so its manifest was cleared under the leg-1 exception with no deposit this run and its ten unregistered keys are redrawn in this batch in queue order; strata (fas133 3, asu2017 2, fas161 2, pre133 2, offsetting 1); "
       "the MSI local forwarder port 2222 was verified OPEN immediately before this fire; "
       "fired from the staging code's TRACKED home "
       "(tools/gold_staging in the lifecycle repo). "
