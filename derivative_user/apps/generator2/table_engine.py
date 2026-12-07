@@ -1,14 +1,7 @@
-"""The table-realization engine (spec §1.3 resolution, §4.6).
-
-Its own module, per the resolution: it imports the tables kind
-loader (tables.py) and renders through the one engine — the loader
-imports nothing from here, and no function here is named
-load_table. A table record names its header array and its row
-family by reference; this engine builds the caption and header
-lines from the record and the array data, renders the row-family
-records through engine.render with the grouped_instruments
-derivation bound to the specimen's placed positions of each class,
-and returns the table as one RenderResult in the document stream.
+"""The table-realization engine (spec §1.3 resolution, §4.6): its own module, importing
+the tables kind loader (tables.py), rendering through the one engine — the loader
+imports nothing from here; no function here is named load_table. A record names its
+header array and row family by reference; returns one RenderResult in the stream.
 """
 
 from __future__ import annotations
@@ -29,11 +22,9 @@ def _row_family_records(
     placed_classes: list[str],
     era: str,
 ) -> list[tuple[str, TemplateRecord, str]]:
-    """The row-family records for a table record: a row_family with
-    a scope path (contexts/statements) resolves directly; a bare
-    family name resolves per placed class against that class's own
-    family file (templates/<class>/tables.json). Only era-attested
-    row records render — the engine refuses the rest, by design."""
+    """Row-family records: a scoped row_family (contexts/statements) resolves directly;
+    a bare family resolves per placed class against templates/<class>/tables.json.
+    Only era-attested row records render — the engine refuses the rest, by design."""
     found: list[tuple[str, TemplateRecord, str]] = []
     if "/" in record.row_family:
         scope, _, family = record.row_family.partition("/")
@@ -59,13 +50,9 @@ def _row_family_records(
 
 
 def _caption_line(caption: str, header_line: str) -> str:
-    """The composed caption line. Where the header's first entry
-    repeats the caption's final word (a maturity caption ending
-    "…by year" over a header opening "Year"), the two lines read
-    as one doubled token across the join; the caption takes a
-    colon — a title's natural terminator — so the seam does not
-    read as a collapsed form. The caption fill itself carries the
-    record's caption unchanged."""
+    """The composed caption line: where the header's first entry repeats the caption's
+    final word ("…by year" over "Year"), the caption takes a colon — a title's natural
+    terminator — so the seam does not read as a doubled token; the fill is unchanged."""
     cap_words = re.findall(r"[A-Za-z]+", caption)
     head_words = re.findall(r"[A-Za-z]+", header_line)
     if cap_words and head_words and cap_words[-1].lower() == head_words[0].lower():
@@ -89,13 +76,9 @@ def _grouped_rows(ctx: engine.RenderContext, class_name: str) -> str:
 
 
 def _names_position(record: TemplateRecord) -> bool:
-    """Whether a row record's slots can name a placed position:
-    the grouped_instruments derivation, an instrument entity
-    slot, or the position-form state fill. A class whose whole
-    row family names none (the CP family is the standing case —
-    a stance enumeration and, until the fan-in removed it, a
-    canned caption line) leaves its placed positions unnamed by
-    every table it stands in."""
+    """Whether a row record's slots can name a placed position: grouped_instruments, an
+    instrument entity slot, or the position-form state fill. A class whose row family
+    names none (the CP family) leaves its placed positions unnamed in every table."""
     return any(
         (s.kind == "derived" and s.source == "grouped_instruments")
         or (s.kind == "entity" and s.source == "instruments")
@@ -166,15 +149,9 @@ def render_table(
         fills.extend(result.fills)
         shapes.extend(result.leaf_shapes)
     for class_name in placed_classes:
-        # A covered class whose positions no rendered row names —
-        # its row family names no position (the CP stance
-        # enumeration), or it has no era-attested row record at
-        # all (CP in fas161+, where its only row records are
-        # pre-fas161 forms) — gets its grouped rows from the
-        # derivation itself: one row per placed position (the
-        # step-6 M2 engine half: CP spreads, freight, and weather
-        # positions included, where before the table named none
-        # of them).
+        # A covered class no rendered row names a position of — CP's stance enumeration
+        # or no era-attested row record (CP in fas161+) — gets grouped rows from the
+        # derivation: one row per position (step-6 M2 half: spreads, freight, weather).
         if any(_names_position(item[1]) for item in by_class.get(class_name, [])):
             continue
         grouped = _grouped_rows(ctx, class_name)

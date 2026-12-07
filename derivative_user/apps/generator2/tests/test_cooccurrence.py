@@ -60,9 +60,8 @@ def test_prove_conjunction_and_not(persona) -> None:
 
 
 def test_prove_gen_position_reads_the_gen_truth(persona) -> None:
-    # GEN's position presence is the gen truth (M6): a generic
-    # holding proves a gen position leg and defeats a gen absence
-    # leg, although no GEN position is ever placed.
+    # GEN presence is the gen truth (M6): a generic holding proves a gen
+    # position leg and defeats a gen absence leg; no GEN position is placed.
     plan = ActionPlan(
         legs=(
             ActionLeg(

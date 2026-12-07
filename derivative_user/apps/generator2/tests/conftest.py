@@ -1,7 +1,6 @@
-"""Test bootstrap: the repo root goes on sys.path so `generator2`
-imports resolve however pytest is invoked, and shared builders live
-here (one home). Fixtures are seeded and synthetic; no captured
-fixture is committed as generator data (census S7).
+"""Test bootstrap: repo root on sys.path so `generator2` imports
+resolve however pytest is invoked; shared builders live here.
+Fixtures are seeded/synthetic; no captured fixture is data (S7).
 """
 
 from __future__ import annotations

@@ -222,9 +222,8 @@ def test_term_of_art_licenses_an_instrument_name(tmp_path) -> None:
 
 
 def test_declared_fixed_span_text_is_not_a_bare_literal(tmp_path) -> None:
-    # A declared span's text is part of the skeleton (spec §4.1) even
-    # when the span itself is prose-shaped; the FX lane's head +
-    # short-tail tiling workaround is not required.
+    # A declared span's text is part of the skeleton (spec §4.1), even
+    # prose-shaped; the FX head + short-tail tiling is not required.
     record = _record(
         skeleton="{subject} {verb} interest rate swap agreements.",
         fixed_spans=[

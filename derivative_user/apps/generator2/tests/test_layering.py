@@ -1,7 +1,6 @@
-"""Import layering is one-directional (plan Ruling): loaders and
-record modules import nothing from the engine or the surfaces; the
-engine imports loaders + contracts; surfaces import the engine;
-generate imports downward only."""
+"""Import layering is one-directional (plan Ruling): loaders/records
+import nothing from engine or surfaces; engine imports loaders +
+contracts; surfaces import engine; generate imports downward only."""
 
 from __future__ import annotations
 

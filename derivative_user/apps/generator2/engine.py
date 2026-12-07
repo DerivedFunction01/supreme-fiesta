@@ -1,15 +1,7 @@
-"""The single template engine (spec §6).
-
-`render` is the only function in the package that turns a template
-record into prose. It resolves each slot by its declared kind
-against the loaded indexes and the composer's resolved environment,
-and returns the text with its render trace — every slot's resolved
-source and value, every paradigm form used — plus the leaf shapes
-the record's forms propose (provenance: generator-proposed), which
-the compiler proof leg's bridge check consumes. Refusal is a named
-result, never a degraded output (§6.3): the four refusal types of
-records.py are raised with the offending element named.
-"""
+"""The template engine (spec §6): `render` alone makes prose from a template record,
+resolving slots by kind against the loaded indexes and environment, returning text,
+render trace, and the leaf shapes the forms propose (generator-proposed) for the
+proof leg's bridge check. Refusal is named, never degraded (§6.3)."""
 
 from __future__ import annotations
 
@@ -66,12 +58,9 @@ class SlotFill:
 
 @dataclass(frozen=True)
 class LeafShape:
-    """A leaf shape one rendered record's forms propose, for the
-    compiler proof leg's bridge check. Kinds mirror the compiler's
-    leaf vocabulary by the standing pin discipline (pins, not
-    imports): a TERM (one instrument/entity fill), a PHRASE (an
-    attested fixed span), a NEAR (an instrument fill paired with a
-    co-occurring form at a priced width)."""
+    """Leaf shape a rendered record's forms propose, for the proof leg's bridge check.
+    Kinds mirror the compiler's vocabulary (pins): TERM (instrument/entity fill),
+    PHRASE (attested span), NEAR (paired fill, priced width)."""
 
     kind: str
     text: str = ""
@@ -95,10 +84,9 @@ class RenderResult:
 
 @dataclass(frozen=True)
 class PositionFacts:
-    """The per-position environment facts the composer fixes before
-    rendering: one notional, one maturity, one surface form per
-    placed (class, instrument) pair, so every record that speaks of
-    a position speaks of the same one."""
+    """The per-position environment facts the composer fixes before rendering: one
+    notional, one maturity, one surface form per placed (class, instrument) pair, so
+    every record that speaks of a position speaks of the same one."""
 
     instrument: str
     surface_form: str
@@ -110,12 +98,9 @@ class PositionFacts:
 
 @dataclass
 class RenderContext:
-    """The composer's resolved environment for one specimen: the
-    loaded indexes, the persona and era register, the base state
-    values, the placed (class, instrument) pairs, and the per-leg
-    bindings a section render sets. Surface-form realizations are
-    cached per composition so a specimen names each instrument one
-    way throughout."""
+    """The composer's environment for a specimen: loaded indexes, persona/era register,
+    base state values, placed (class, instrument) pairs, per-leg bindings. Surface
+    forms cached per composition: one name per instrument."""
 
     persona: Persona
     era: EraRecord
@@ -142,10 +127,9 @@ class RenderContext:
         return self.era.id
 
     def surface_form(self, comp: Composition, rng: random.Random) -> str:
-        """The specimen's one realization of a composition: a
-        surface form, or a prefixed name where the record declares
-        a prefix axis and the draw takes it (a prefixed name is a
-        realization of the one record, never a record)."""
+        """The specimen's one realization of a composition: a surface form, or a
+        prefixed name where the record declares a prefix axis and the draw takes it
+        (a prefixed name is a realization of the one record, never a record)."""
         if comp.id in self.surface_cache:
             return self.surface_cache[comp.id]
         text = rng.choice(comp.surface_forms) if comp.surface_forms else comp.head
@@ -311,10 +295,9 @@ class _Resolver:
         return SlotFill(name, "entity", source, entity.name, entity.id)
 
     def _grounding_pool(self, class_name: str) -> tuple[Composition, ...]:
-        """The compositions an unpinned instrument slot may draw
-        for a class: the class's grounding compositions — except
-        GEN, whose instrument pool is the generic compositions
-        (a generic form grounds gen alone, R-B12)."""
+        """The compositions an unpinned instrument slot may draw for a class: the
+        class's grounding compositions — except GEN, whose instrument pool is the
+        generic compositions (a generic form grounds gen alone, R-B12)."""
         if class_name == RiskClass.GEN.value:
             return self.ctx.inventory.generic_compositions(self.ctx.era_id)
         return self.ctx.inventory.grounding_for(RiskClass(class_name), self.ctx.era_id)
@@ -337,12 +320,9 @@ class _Resolver:
             and ctx.expected_realizes.startswith("NONUSE")
             and ctx.leg_facts is not None
         ):
-            # A NONUSE leg places no instrument and demands no
-            # instrument fill (the membership discipline): its
-            # prose names the representative form the composer
-            # fixed the leg's facts for, and no composition is
-            # drawn. Pinned form-source records resolve above, on
-            # the pinned branch, untouched.
+            # A NONUSE leg places no instrument and demands no fill (membership
+            # discipline): its prose names the form the composer fixed; no composition
+            # is drawn. Pinned records resolve above.
             facts = ctx.leg_facts
             return SlotFill(
                 name, "entity", "instruments", facts.surface_form, facts.instrument
@@ -428,10 +408,9 @@ class _Resolver:
     _MODALS = frozenset(
         {"may", "might", "will", "would", "can", "could", "shall", "should", "must"}
     )
-    # Fills whose presence governs the next verb's form: the
-    # negation paradigms and the composer's auxiliary state values.
-    # Do-negation takes the base form; a be form takes the
-    # participle (passive); have takes the participle (perfect).
+    # Fills whose presence governs the next verb's form: the negation paradigms and the
+    # composer's auxiliary state values. Do-negation takes the base form; a be form
+    # takes the participle (passive); have takes the participle (perfect).
     _GOVERNORS = {
         "negate_do": "negated",
         "negate_be": "passive",
@@ -442,15 +421,9 @@ class _Resolver:
     }
 
     def _governing_frame(self, slot_name: str) -> str:
-        """The construction governing a paradigm slot, read off the
-        record's own skeleton and the fills already resolved for
-        this clause (resolution runs in skeleton order): the
-        nearest governing signal before the slot — a modal, a
-        negation or be/have auxiliary fill, an infinitive or
-        passive fixed-text tail — or "plain" where the verb answers
-        to the subject alone. A non-auxiliary verb fill spends the
-        governance; a subject fill or a sentence boundary opens a
-        new clause."""
+        """The construction governing a paradigm slot, from the skeleton/fills: the
+        nearest signal — modal, negation/be/have auxiliary, infinitive or passive
+        tail — or "plain". Non-auxiliary verb fills spend it; subject fills reopen."""
         parts = re.split(r"\{(\w+)\}", self.record.skeleton)
         signal: str | None = None
         for i, part in enumerate(parts):
@@ -490,16 +463,9 @@ class _Resolver:
         return signal or "plain"
 
     def _agreement_form(self, paradigm: ParadigmRecord, slot_name: str) -> str:
-        """A paradigm slot with no form filter is selected by
-        construction: the governing frame first (a modal, negation,
-        or infinitive construction takes the base form; a passive
-        or perfect construction takes the past form), else the
-        bound subject (first-person plural against third-person
-        singular, in each lexeme class's own form names). The
-        selected form is the only candidate: where the paradigm
-        carries no attested form of that name, the caller's form()
-        lookup refuses with UnattestedCrossing — agreement is
-        never approximated by a neighbouring form."""
+        """Unfiltered paradigm slot: frame first (modal/negation/infinitive: base;
+        passive/perfect: past), else bound subject (1st-plural vs 3rd-singular). Sole
+        candidate: unattested, form() refuses (UnattestedCrossing)."""
         frame = self._governing_frame(slot_name)
         if frame in ("modal", "negated", "infinitive"):
             return "base"
@@ -643,16 +609,9 @@ def _join_list(items: list[str]) -> str:
     return ", ".join(items[:-1]) + f", and {items[-1]}"
 
 
-# Slot-boundary seam discipline: a fill and the fixed text it meets
-# can carry the same standalone word on both sides of the boundary
-# (a skeleton segment ending "the" before a fill opening "the
-# Company's…"; an index fill ending "rate" before a fixed span
-# opening "rate falls…"). Composed naively the seam reads as a
-# doubled token — a collapsed form. The composition drops the
-# duplicated word once, from the fill at a start seam and from the
-# fixed text at an end seam. A token counts only standing alone:
-# hyphen-joined forms ("zero-premium" against a "Premium…" fill)
-# are attested names, never seams.
+# Seams: fill and fixed text can share a boundary word. Naive composition doubles it: a
+# collapsed form. The word drops — from the fill at a start seam, from text at an end
+# seam. Standalone tokens only: hyphen-joined forms are names.
 _TOKEN_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 
 
@@ -760,10 +719,9 @@ def _find_run(tokens: list[str], needle: list[str]) -> int | None:
 def render(
     record: TemplateRecord, key: str, ctx: RenderContext, rng: random.Random
 ) -> RenderResult:
-    """Render one template record through the one engine. The
-    composer's expected realization is checked against the record's
-    `realizes`/`grounds` before any slot resolves: a record asked
-    to realize what it does not declare is a CategoryMismatch."""
+    """Render one template record through the one engine. The composer's expected
+    realization is checked against the record's `realizes`/`grounds` before any slot
+    resolves: realizing what it does not declare is a CategoryMismatch."""
     if (
         ctx.expected_realizes is not None
         and ctx.expected_realizes not in record.realizes

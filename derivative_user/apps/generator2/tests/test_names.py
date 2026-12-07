@@ -1,8 +1,6 @@
-"""The names seam over the program's own EDGAR population (census
-S11, §7.4): the filing catalog snapshot 91a826d83fc79d1e
-(republished 2026-12-02), company_profiles restricted to the
-ticker-carrying listings, baked at data/entities/population.json —
-10,439 (name, ticker, cik) rows over 8,032 registrants."""
+"""Names seam over the program's EDGAR population (census S11, §7.4):
+snapshot 91a826d83fc79d1e company_profiles, ticker listings only,
+baked at data/entities/population.json: 10,439 rows, 8,032 registrants."""
 
 from __future__ import annotations
 
@@ -11,10 +9,8 @@ import random
 from generator2 import names
 from generator2.records import load_json
 
-# The baked population's count of record: the ticker-carrying
-# listings of snapshot 91a826d83fc79d1e's company_profiles, one row
-# per (name, ticker, cik). A re-bake against a newer snapshot moves
-# this pin and the data file's envelope together.
+# Count of record: ticker-carrying listings of snapshot 91a826d83fc79d1e's
+# company_profiles, one row per (name, ticker, cik); re-bake moves pin+envelope.
 POPULATION_COUNT = 10439
 
 

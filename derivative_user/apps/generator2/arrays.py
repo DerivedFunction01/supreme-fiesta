@@ -1,10 +1,7 @@
 """Loader for array records (spec §4.2) — data/arrays/*.json only.
-
-An array file holds named arrays ({arrays: [...]}); slots name arrays,
-never files. Entries are fill values: strings, scoped values
-({value, eras?, classes?}), or — in the measures file only — amount
-parameter objects consumed by quantities.py. An entry containing a
-skeleton placeholder is refused at load.
+An array file holds named arrays ({arrays: [...]}); slots name arrays, never files.
+Entries are fill values: strings, scoped values ({value, eras?, classes?}), or amount
+parameter objects (measures only, quantities.py); skeleton-placeholder entry refused.
 """
 
 from __future__ import annotations

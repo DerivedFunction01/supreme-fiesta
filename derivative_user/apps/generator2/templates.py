@@ -17,10 +17,9 @@ from generator2.records import CategoryMismatch, Provenance, Refusal, load_json
 SLOT_KINDS = frozenset(
     {"array", "entity", "paradigm", "state", "era", "derived", "list"}
 )
-# A `list` slot is the compounded-list form: filled by multiple
-# instrument records with distributed prefixing, drawn under the
-# conjunction pattern its source names (an intents/patterns id). Its
-# proof obligation lives on the StateRecord (state.ListSlotProof).
+# A `list` slot is the compounded-list form: filled by multiple instrument
+# records with distributed prefixing, drawn under the conjunction pattern its
+# source names (intents/patterns id). Proof: state.ListSlotProof.
 
 # The composer-state schema: fields a `state` slot may name. State
 # slots are how co-occurrence and consistency are proved, not drawn.
@@ -34,10 +33,9 @@ STATE_FIELDS = frozenset(
         "position_form",
         "notional",
         "maturity_date",
-        # The auxiliary forms of the bound subject, computed by
-        # the composer where the subject is bound (the agreement
-        # mechanism's state side): an auxiliary slot reads the
-        # form its clause's subject takes, never a fixed word.
+        # Auxiliary forms of the bound subject, computed by the composer where the
+        # subject is bound (agreement mechanism's state side): an auxiliary slot
+        # reads the form its clause's subject takes, never a fixed word.
         "aux_have",
         "aux_be",
         "aux_be_past",
@@ -59,10 +57,9 @@ ERA_FIELDS = frozenset(
 # The standards phase axis: every standards record carries one.
 PHASES = frozenset({"announcement", "pending", "adoption", "post"})
 
-# Fixity discipline: a skeleton span is a SLOT or FIXED. A FIXED span
-# requires a reason from this closed set plus a citation resolving
-# to a checkable source (specimen id / pronouncement id / register
-# rule id / mined record id / tagger list / grammar frame name).
+# Fixity discipline: a skeleton span is a SLOT or FIXED. A FIXED span requires
+# a reason from this closed set plus a citation resolving to a checkable source
+# (specimen / pronouncement / register rule / mined record id, tagger, grammar).
 FIXITY_REASONS = frozenset(
     {
         "SPECIMEN_LITERAL",
@@ -98,15 +95,9 @@ def skeleton_segments(skeleton: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
 def tile_fixed_spans(
     segments: tuple[str, ...], declared_texts: tuple[str, ...]
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """Tile fixed segments with declared fixed spans, in order.
-
-    A segment may be tiled by several consecutive declared spans
-    (a TERM_OF_ART span followed by its GRAMMAR_FRAME terminator
-    is the standing case); a declared span may not cross a slot
-    boundary. Tiling compares whitespace-squashed text: coverage
-    decides which characters are fixed, not their spacing.
-    Returns (segments no tiling covers, declared spans left over).
-    """
+    """Tile fixed segments with declared fixed spans, in order. A segment may be
+    tiled by several consecutive spans; no span crosses a slot boundary; tiling
+    compares whitespace-squashed text. Returns (uncovered, leftover spans)."""
 
     def squash(text: str) -> str:
         return re.sub(r"\s+", "", text)
@@ -191,13 +182,9 @@ class TemplateRecord:
     # adoption / post); other scopes leave it None.
     phase: str | None = None
     fixed_spans: tuple[FixedSpan, ...] = ()
-    # The compositions a record's fixed prose is attested for,
-    # where its prose describes one instrument's mechanics or one
-    # side's frame (the step-6 fan-in M6/M3 form): a record
-    # declaring it is a candidate only for a leg placing one of
-    # those compositions — never for a leg placing another, and
-    # never for a leg placing none. Records whose prose names its
-    # instrument through a slot leave it None.
+    # Compositions a record's fixed prose is attested for, where it describes one
+    # instrument's mechanics or one side's frame (step-6 fan-in M6/M3): a candidate
+    # only for a leg placing one of them; slot-named instruments leave it None.
     attested_instruments: tuple[str, ...] | None = None
 
     @classmethod

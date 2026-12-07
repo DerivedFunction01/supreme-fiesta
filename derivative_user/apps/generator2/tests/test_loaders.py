@@ -82,26 +82,8 @@ def test_entities_load_and_class_by_underlying() -> None:
 
 
 def test_templates_tree_carries_the_step_4_stock() -> None:
-    # Foundations shipped the scope folders empty (the step-3 form of
-    # this test); step 4 authored the stocks — 542 records over the
-    # ten template scopes at fan-in (the 21 table-kind records load
-    # through the tables loader, not this index). The step-6 top-ups
-    # move the pin: +12 EQ records (the w_emb residual) and +132
-    # contexts records (the other.py prose families) = 686. The step-6
-    # build-out fan-in moves it again: +63 R1 (IR/FX breadth), +58 R2
-    # (CP/CR breadth), +40 R3 (EQ/GEN/shared/falsepos + patterns),
-    # +26 X (embedded carriers), +1 T (costless-collar carrier; its
-    # other acts were slot cures on standing records) = 874. The
-    # fan-in's own N5 M2 cure then removes one: the canned CP table
-    # caption line leaves the row pool = 873. The carried-
-    # functionality R-1 act (menu restoration) moves it again: +6
-    # menu records (one per class in its positions family, CP
-    # carrying a second on the such-as frame) and +1 FX definition
-    # enumeration in its falsepos home = 880. The G-17 pool-growth
-    # act moves it again: +240 records over the convicted pools
-    # (fx/context, shared/designation, the classes' denials and
-    # absence pools, consequences, embedded frames and the
-    # remaining context families) = 1120.
+    # Pin history: 542 at step 4 (21 table records load elsewhere), +144
+    # step-6 top-ups, +188 build-out, -1 N5 M2, +7 R-1 menu, +240 G-17 = 1120.
     loaded = templates.load_templates()
     assert len(loaded) == 1120
     assert {key.split("/")[0] for key in loaded} == {

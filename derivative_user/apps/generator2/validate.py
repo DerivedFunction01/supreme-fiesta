@@ -1,9 +1,7 @@
-"""The five gate validators (spec §7) over the data tree.
-
-Each validator reports findings by record id; zero findings is the
-gate form. Validators read the raw tree so a malformed record is
-reported, not raised past. Loaders fail fast on the same rules at
-load time; this module is the standalone gate pass.
+"""The five gate validators (spec §7) over the data tree. Each reports
+findings by record id; zero findings is the gate form. Validators read
+the raw tree so a malformed record is reported, not raised past. Loaders
+fail fast on the same rules at load time; this is the standalone gate pass.
 """
 
 from __future__ import annotations
@@ -29,10 +27,9 @@ class Finding:
 def _strings(
     node: object, key: str = "", span_text: bool = False
 ) -> Iterator[tuple[str, str, bool]]:
-    """Yield (key, string, is-fixed-span-text) for every string in a
-    JSON structure. The third element is true only for the `text`
-    value of an entry in a `fixed_spans` list — a declared part of a
-    template skeleton (spec §4.1), not undeclared prose."""
+    """Yield (key, string, is-fixed-span-text) for every string in a JSON
+    structure. The third element is true only for the `text` value of an
+    entry in a `fixed_spans` list — declared skeleton (spec §4.1), not prose."""
     if isinstance(node, str):
         yield key, node, span_text
     elif isinstance(node, dict):
@@ -100,12 +97,10 @@ def no_bare_literal(root: Path) -> tuple[Finding, ...]:
 
 
 # --- fixity discipline (part of the no-bare-literal validator) ------------
-#
-# A skeleton span is a SLOT or FIXED. A fixed span needs a reason
-# from the closed set and a citation resolving to a checkable
-# source. Subjects, verbs, instruments, amounts, and dates are
-# dynamic by default: verbs are always paradigm slots, and a
-# GRAMMAR_FRAME span licenses no content tokens.
+
+# A skeleton span is a SLOT or FIXED; a fixed span needs a closed-set reason and
+# a citation resolving to a checkable source. Subjects, verbs, instruments, amounts,
+# and dates are dynamic by default, verbs paradigm slots; GRAMMAR_FRAME licenses none.
 
 # The register's rule ids, enumerated at census S8 (register v20).
 REGISTER_RULE_IDS = frozenset(

@@ -1,11 +1,7 @@
-"""CooccurrenceSpec (spec §3.5) and its state proofs.
-
-The generation-side mirror of the hitcache grammar: AND / OR / NOT
-over legs, and NearPair(a, b, width) with width in the priced set
-{6, 8, 10, 15, 20, 35} — exactly the grammar's NEAR(n) form at
-lane 03's mined widths. Realizability is proved from generator
-state: a pattern that cannot be proved from the record is refused,
-never approximated.
+"""CooccurrenceSpec (spec §3.5) and its state proofs: the generation-side mirror
+of the hitcache grammar — AND / OR / NOT over legs, and NearPair(a, b, width)
+with width in the priced set {6, 8, 10, 15, 20, 35}, the grammar's NEAR(n) form
+at lane 03's mined widths. Unprovable patterns are refused, never approximated.
 """
 
 from __future__ import annotations
@@ -92,10 +88,9 @@ def _holds(expr: SpecExpr, record: StateRecord) -> bool:
                 return record.gen_truth
             return record.class_state(expr.risk_class) is PositionState.ACTIVE_YE
         if expr.presence == "absent":
-            # Proved absent: no position, and either a non-use leg
-            # states it or the class is simply never placed. For
-            # GEN a standing gen truth also defeats absence: the
-            # class is spoken of as used.
+            # Proved absent: no position, and either a non-use leg states it or
+            # the class is simply never placed. For GEN, a standing gen truth also
+            # defeats absence: the class is spoken of as used.
             if expr.risk_class is RiskClass.GEN and record.gen_truth:
                 return False
             return not record.positions_for(expr.risk_class)

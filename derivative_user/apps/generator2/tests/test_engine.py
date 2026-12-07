@@ -1,7 +1,6 @@
 """engine.py: the one engine — slot resolution by kind, the render
 trace, generator-proposed leaf shapes, and three of the four named
-refusals on their specimens (UnanchoredComposition is an assembly
-refusal; it is pinned in test_composer.py)."""
+refusals (UnanchoredComposition is pinned in test_composer.py)."""
 
 from __future__ import annotations
 
@@ -231,9 +230,8 @@ def test_seam_subject_fill_drops_duplicated_article(data, persona) -> None:
 
 
 def test_seam_index_fill_keeps_span_word_only_when_fill_lacks_it(data, persona) -> None:
-    # End seam: an index fill ending "rate" against a fixed span
-    # opening "rate" composes once; a fill without the word keeps
-    # the span's word — the span is attested for the bare indices.
+    # End seam: an index fill ending "rate" against a fixed span opening
+    # "rate" composes once; a fill lacking it keeps the span's word.
     def record(pin: str) -> TemplateRecord:
         return _record(
             {
@@ -274,9 +272,8 @@ def test_seam_index_fill_keeps_span_word_only_when_fill_lacks_it(data, persona) 
 
 
 def test_seam_hyphenated_name_is_not_a_seam(data, persona) -> None:
-    # A hyphen-joined form against a fill opening with the same
-    # word is an attested name (the PRIDES expansion), never a
-    # seam: the composition leaves both sides untouched.
+    # A hyphen-joined form against a fill opening with the same word is
+    # an attested name (PRIDES expansion), never a seam: both sides stand.
     record = _record(
         {
             "id": "t_seam_hyphen",
@@ -309,10 +306,8 @@ def test_seam_hyphenated_name_is_not_a_seam(data, persona) -> None:
 
 
 def test_nonuse_leg_fills_no_instrument(data, persona) -> None:
-    # A NONUSE leg places no instrument and demands no instrument
-    # fill: the gen denials record renders by naming the
-    # representative form the leg's facts were fixed for, and no
-    # composition is drawn from the (empty) GEN grounding pool.
+    # A NONUSE leg places no instrument and demands no instrument fill:
+    # the gen denials record names its fixed form; no GEN pool draw.
     key = "gen/denials:gen_den_did_not_hold"
     leg = ActionLeg(
         ActionKind.NONUSE,
@@ -342,9 +337,8 @@ def test_nonuse_leg_fills_no_instrument(data, persona) -> None:
 
 
 def test_falsepos_amount_slots_bind(data) -> None:
-    # The panel-crash records: a falsepos record fills no state
-    # slot it cannot bind — its amount is a drawn amount, and the
-    # trap wording stands unchanged.
+    # The panel-crash records: a falsepos record fills no unbindable state
+    # slot — its amount is drawn, and the trap wording stands unchanged.
     surface = composer.surface_persona(data, EraId.FAS161, random.Random(1))
     ctx = composer.make_context(surface, data, ActionPlan())
     for key, wording in (
@@ -360,10 +354,8 @@ def test_falsepos_amount_slots_bind(data) -> None:
 
 
 def test_seeded_panel_shows_no_collapsed_forms() -> None:
-    # The standing panel form over a fixed seed set: the three
-    # collapsed-form seams (subject/instrument fill, index fixed
-    # span, table caption/header) occur zero times — and the
-    # panel entry point itself runs (the act-1 crash class).
+    # Standing panel, fixed seeds: the three collapsed-form seams occur
+    # zero times, and the panel entry point runs (act-1 crash class).
     import re
 
     from generator2.generate import generate_panel
@@ -392,9 +384,8 @@ def test_category_mismatch_realizes(data) -> None:
 
 
 def test_paradigm_agreement_with_subject(data) -> None:
-    # A form-free paradigm slot inflects by the record's subject:
-    # first-person plural takes the base form, a third-person
-    # subject the third-singular form.
+    # A form-free paradigm slot inflects by subject: first-person plural
+    # takes the base form, a third-person subject the third-singular.
     record = _record(
         {
             "id": "t_agreement",
@@ -432,14 +423,8 @@ def test_paradigm_agreement_with_subject(data) -> None:
     )
 
 
-# --- R-2: the subject-verb agreement mechanism --------------------
-# Verb forms are selected at render time from the bound subject
-# and the governing frame of the clause (spec §4.4 as mechanized):
-# the plain frame takes the agreement pair, a modal / do-negation
-# / infinitive frame takes the base, a be form takes the
-# participle (passive), have takes the participle (perfect). The
-# auxiliaries themselves are composer state values of the bound
-# subject. An unattested selection refuses; nothing falls back.
+# R-2 agreement (spec §4.4): forms selected from bound subject/frame;
+# plain=pair, modal/do-neg/inf.=base, be/have=participle; unattested refuses.
 
 
 def _agr_record(rid: str, skeleton: str, slots: dict, spans: list) -> TemplateRecord:
@@ -607,9 +592,8 @@ def test_agreement_passive_takes_the_participle(data, persona) -> None:
 
 
 def test_agreement_unattested_selection_refuses(data, persona) -> None:
-    # seek carries no past form: a perfect frame over seek is an
-    # unattested crossing and refuses — the mechanism never
-    # approximates with a neighbouring form.
+    # seek carries no past form: a perfect frame over seek is an unattested
+    # crossing and refuses — the mechanism never approximates.
     record = _agr_record(
         "t_agr_refusal",
         "{subject} {have} {verb} cover.",
@@ -625,9 +609,8 @@ def test_agreement_unattested_selection_refuses(data, persona) -> None:
 
 
 def test_agreement_named_stock_specimens(data, persona) -> None:
-    # The register's named glitch specimens, on the stock records
-    # themselves: each rendered wrong before the mechanism and
-    # renders right under it.
+    # The register's named glitch specimens, on the stock records: each
+    # rendered wrong before the mechanism and renders right under it.
     cases = [
         (
             "shared/programme:sh_prg_programme_may",
@@ -687,9 +670,8 @@ def test_agreement_named_stock_specimens(data, persona) -> None:
 
 
 def test_agreement_leg_render_carries_the_subjects_auxiliary(data) -> None:
-    # The convicted leg specimen: a position record rendered
-    # through sections.render_leg under a first-person persona
-    # carried the third-person auxiliary before the mechanism.
+    # The convicted leg specimen: a position record rendered through
+    # sections.render_leg under a first-person persona carried 3rd-person aux.
     persona = dc_replace(_pre2001_persona(), subject_form="we")
     leg = ActionLeg(ActionKind.HOLD, RiskClass.IR, instrument="interest_rate_swap")
     ctx = composer.make_context(persona, data, ActionPlan(legs=(leg,)))

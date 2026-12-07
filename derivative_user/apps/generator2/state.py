@@ -1,11 +1,7 @@
 """The StateRecord: the specimen's structured truth (spec §3.4).
-
-(narrative, StateRecord) is the specimen pair. The record replaces
-old2's evidence objects, exposure maps, and JSON summaries: no count
-or JSON summary ever stands as proof (D5) — every count a consumer
-wants is derived from this record. The record is computed from the
-ActionPlan's legs, never asserted separately.
-"""
+(narrative, StateRecord) is the specimen pair; it replaces old2's evidence
+objects, exposure maps, and JSON summaries — no count/JSON summary is proof
+(D5); every count is derived from this record, computed from plan legs."""
 
 from __future__ import annotations
 
@@ -94,11 +90,9 @@ class Position:
 
 @dataclass(frozen=True)
 class Corroboration:
-    """A corroboration fact (the register's creditdq.context
-    reading): benign counterparty / ISDA / collateral prose over a
-    host book corroborates that book's activity. It is a proof fact,
-    never a grounding fact — it grounds no position, in any class,
-    alone or otherwise."""
+    """A corroboration fact (register's creditdq.context reading): benign
+    counterparty/ISDA/collateral prose over a host book corroborates its
+    activity. A proof fact, never grounding: grounds no position, any class."""
 
     risk_class: RiskClass
     kind: str = "counterparty-context"
@@ -107,12 +101,9 @@ class Corroboration:
 
 @dataclass(frozen=True)
 class ListSlotProof:
-    """The compounded-list proof obligation: for one rendered list
-    slot, the (class x instrument) pairs it realized and the
-    distribution binding it drew under (the conjunction pattern's
-    distribution over the list's members). A pair that does not
-    stand as a position in the record is a contradiction, refused
-    at build."""
+    """The compounded-list proof obligation: for one rendered list slot, the
+    (class x instrument) pairs it realized and the distribution binding it drew
+    under. A pair not standing as a position in the record is refused at build."""
 
     pattern: str
     pairs: tuple[tuple[str, str], ...]
@@ -121,10 +112,9 @@ class ListSlotProof:
 
 @dataclass(frozen=True)
 class CompositionFacts:
-    """What a composition's inventory record declares, carried into
-    the state build so the classification fields are computed from
-    the compositions placed — never asserted by a caller. A field
-    stands only where a placed composition's record grounds it."""
+    """What a composition's inventory record declares, carried into the state
+    build so classification fields are computed from compositions placed —
+    never asserted by a caller; a field stands only where a record grounds it."""
 
     crypto: bool = False
     side_default: str | None = None
@@ -133,11 +123,9 @@ class CompositionFacts:
 def classification_map(
     positions: tuple[Position, ...],
 ) -> dict[str, dict[str, object]]:
-    """The per-position classification facts, keyed by position id:
-    the proof-obligation form of the classification fields — each
-    value is the field as the legs, the compositions placed, and
-    the renders over them ground it (None is the explicit
-    ungrounded value, not a missing proof)."""
+    """Per-position classification facts, keyed by position id: each value is
+    the field as legs, compositions placed, and renders ground it (None is the
+    explicit ungrounded value, not a missing proof)."""
     return {
         p.id: {
             "designation": p.designation.value,
@@ -152,10 +140,9 @@ def classification_map(
 
 @dataclass(frozen=True)
 class ProofObligations:
-    """Each tagger check function (Intent 13) names a fact the record
-    must prove; the record carries the fact, not the check. Per-position
-    maps are keyed by position id; a None value is the explicit none
-    (e.g. a specimen with no balance-sheet leg), not a missing proof."""
+    """Each tagger check function (Intent 13) names a fact the record must prove;
+    the record carries the fact, not the check. Per-position maps key by position
+    id; None is the explicit none (e.g. no balance-sheet leg), not missing proof."""
 
     anchor_year: int
     derivative_present: bool
@@ -232,15 +219,9 @@ def build_state(
     corroborations: tuple[Corroboration, ...] = (),
     list_slot_proofs: tuple[ListSlotProof, ...] = (),
 ) -> StateRecord:
-    """Compute the record from the plan's legs. `ccirs_configs` maps a
-    CCIRS composition id to its priced configuration (§3.4); the
-    composer supplies it from the composition record.
-    `composition_facts` carries what the placed compositions'
-    inventory records declare (crypto, issued side): the record's
-    classification projections are computed from them here. The
-    remaining classification fields (designation, bifurcated,
-    futures stance, protection side) are grounded by the renders
-    over the legs and filled by the composer from the trace."""
+    """Compute the record from the plan's legs. `ccirs_configs` maps a CCIRS
+    composition id to its priced configuration (§3.4), composer-supplied;
+    `composition_facts` carries placed compositions' facts; rest is render-grounded."""
     ccirs_configs = ccirs_configs or {}
     composition_facts = composition_facts or {}
     by_key: dict[tuple[RiskClass, str], Position] = {}

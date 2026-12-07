@@ -1,8 +1,6 @@
-"""derive.py: backward derivation — requirements derive their
-antecedents (persona pins, plan legs, anchor), the derived plan is
-verified against the state channel before it returns, and an
-unsatisfiable requirement set refuses with the contradiction
-named. Absence and explicit non-use stay distinct."""
+"""derive.py: backward derivation — requirements derive antecedents
+(persona pins, plan legs, anchor), verified against the state
+channel; unsatisfiable sets refuse named; absence ≠ explicit non-use."""
 
 from __future__ import annotations
 
@@ -113,10 +111,8 @@ def test_nonuse_and_absence_stay_distinct() -> None:
 
 
 def test_ir_dedesignated_requirement_derives_swap_antecedent() -> None:
-    # The IR dedesignation stock speaks only of the swap (its
-    # carriers pin it): the derivation draws the antecedent
-    # against the dedesignation stock itself, so the event leg
-    # renders and the position stands dedesignated.
+    # IR dedesignation stock speaks only of the swap (carriers pin it):
+    # the antecedent draws against that stock; the position dedesignates.
     req = Request(
         era=EraId.FAS161,
         persona="manufacturer",
@@ -139,9 +135,8 @@ def test_ir_dedesignated_requirement_derives_swap_antecedent() -> None:
 
 
 def test_ir_dedesignated_pre2001_names_the_carrier_gap() -> None:
-    # IR carries no dedesignation carrier at all pre2001 (the
-    # R-B6 substance forms are unstocked there): the derivation
-    # refuses with the gap named and invents no carrier.
+    # IR has no dedesignation carrier pre2001 (R-B6 forms unstocked):
+    # the derivation refuses with the gap named, inventing no carrier.
     req = Request(
         era=EraId.PRE2001,
         persona="manufacturer",
@@ -156,10 +151,8 @@ def test_ir_dedesignated_pre2001_names_the_carrier_gap() -> None:
 
 
 def test_gen_requirements_derive_all_four_states() -> None:
-    # GEN held / inactive / dedesignated / exited, requirements-
-    # first: the antecedent draw is the generic pool, a nonuse
-    # leg places and fills no instrument, and the event forms
-    # stand on their generic carriers.
+    # GEN four states, requirements-first: antecedent draw is the generic
+    # pool; a nonuse leg fills no instrument; event forms stand generic.
     held = generate.generate(
         Request(
             era=EraId.FAS161,
@@ -230,10 +223,8 @@ def test_gen_change_requirement_refuses_with_the_gap_named() -> None:
 
 
 def test_cooccurrence_demand_is_discharged_by_the_derivation() -> None:
-    # A conjunction demand riding a requirements-first request:
-    # the derivation derives the uncovered class's holding and
-    # keeps the forbidden class positionless, then verifies the
-    # whole spec against the computed record.
+    # Conjunction demand: the derivation derives the uncovered class's
+    # holding, keeps the forbidden class positionless, verifies the spec.
     req = Request(
         era=EraId.FAS161,
         persona="manufacturer",

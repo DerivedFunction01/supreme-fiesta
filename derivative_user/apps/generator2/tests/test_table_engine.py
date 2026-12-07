@@ -1,9 +1,6 @@
-"""table_engine.py: the table-realization engine (its own module
-per spec §1.3, importing the tables loader) — a table kind
-rendered from state: caption and header line from the table
-record, rows from the row family over the placed pairs, cell
-slots filled from the position facts; an era the table is not
-attested in refuses the crossing."""
+"""table_engine.py: table realization (own module, spec §1.3) — a
+table rendered from state: caption/header from the record, rows and
+cells from placed pairs' facts; an unattested era refuses."""
 
 from __future__ import annotations
 
@@ -65,10 +62,8 @@ def test_table_rendered_from_state(data, persona) -> None:
 
 
 def test_caption_header_seam_composes_once(data, persona) -> None:
-    # The maturity caption ends "…by year" and its header array
-    # opens "Year": composed naively the join reads as a doubled
-    # token. The caption takes a colon at the seam; the caption
-    # fill still carries the record's caption unchanged.
+    # Maturity caption ends "…by year", header array opens "Year": a naive
+    # join doubles the token, so the caption takes a colon at the seam.
     import re
 
     record = tables.table_records()["mat_expected_maturity"]
@@ -82,14 +77,8 @@ def test_caption_header_seam_composes_once(data, persona) -> None:
 
 
 def test_cp_table_names_the_placed_position(data, persona) -> None:
-    # Step-6 fan-in cure (N5 mechanism M2): the canned CP caption
-    # line ("<commodity> costless price collars and basis swaps —
-    # open positions by period…") stood in the CP row pool and
-    # fired regardless of the placed CP position, which no CP row
-    # record named. The line has left the pool, and where a
-    # covered class's row family names no placed position (or has
-    # no era-attested record), the grouped-instruments derivation
-    # emits the class's rows itself.
+    # N5 M2 cure: the canned CP caption line left the row pool (it fired
+    # regardless of placement); grouped derivation emits unnamed classes' rows.
     assert not any(r.id == "tab-collar-open-caption" for r in data.templates.values())
     leg = ActionLeg(ActionKind.HOLD, RiskClass.CP, instrument="commodity_swap")
     ctx = composer.make_context(persona, data, ActionPlan(legs=(leg,)))

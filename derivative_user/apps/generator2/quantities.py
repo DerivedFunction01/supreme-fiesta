@@ -1,9 +1,7 @@
-"""Amount and date formatting (spec §1.3, Intent 15): the one
-formatting home. Quantity *parameters* live in arrays/amounts.json;
-formatting *rules* live here. A specimen's dates and notionals
-cannot contradict its persona's fiscal year: the anchor date is the
-fiscal year-end, and a maturity date is the anchor plus a tenor —
-the temporal-consistency constraint is enforced by construction.
+"""Amount and date formatting (spec §1.3, Intent 15): the one formatting home.
+Quantity *parameters* live in arrays/amounts.json; formatting *rules* live here.
+Dates and notionals cannot contradict the persona's fiscal year: the anchor is the
+fiscal year-end, a maturity is the anchor plus a tenor — enforced by construction.
 """
 
 from __future__ import annotations
@@ -13,10 +11,9 @@ import random
 from generator2.arrays import ArrayRecord
 from generator2.records import UnresolvedReference
 
-# Formatting rules for the amount contexts the template stock names
-# but the amounts array does not parameterize (eq price / shares /
-# count forms, market-risk shock percentages). The array's own
-# contexts (notional, fair_value) always win over these rules.
+# Formatting rules for amount contexts the template stock names but the amounts
+# array does not parameterize (eq price / shares / count forms, market-risk shock
+# percentages). The array's own contexts (notional, fair_value) always win over these.
 CONTEXT_RULES: dict[str, dict] = {
     "price": {"min": 1, "max": 400, "scale": "dollars_cents"},
     "shares": {"min": 1000, "max": 50_000_000, "scale": "count"},

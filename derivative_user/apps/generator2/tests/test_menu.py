@@ -1,15 +1,6 @@
-"""R-1 menu restoration: the programme-menu construction stands
-per class in its positions family — a list slot under the
-class's same-class-list-conjunction pattern enumerates the
-specimen's placed instruments, every listed instrument placed,
-the ListSlotProof discharged on the StateRecord, agreement
-through the R-2 frame-selection mechanism under both subject
-forms. The same-class list and the multi-class conjunction
-prove per era in the harness's own request form (the F10
-dependency the step-6 remainder names). The potential menu
-stands as carried stock grounding nothing; the FX definition
-enumeration renders as a mention in its falsepos home; the
-credit-events enumeration stands complete in both era forms."""
+"""R-1 menu restoration: programme-menu construction per class in its
+positions family — placed instruments enumerated, ListSlotProof on the
+StateRecord, R-2 agreement, per-era F10 proofs, potential/FX/credit menus."""
 
 from __future__ import annotations
 
@@ -144,9 +135,8 @@ def test_menu_renders_every_placed_instrument(data, persona, cls: str) -> None:
         )
         assert engine.plural_form(comp) in list_fill.value
     assert list_fill.value in result.text
-    # State carriage: the proof stands on the computed record and
-    # every claimed pair stands as a position (build_state refuses
-    # a claimed pair standing as no position).
+    # State carriage: the proof stands on the computed record and every
+    # claimed pair stands as a position (build_state refuses otherwise).
     state = build_state(persona, plan, list_slot_proofs=result.list_proofs)
     assert state.proofs.list_slot_proofs == result.list_proofs
     assert {(p.risk_class.value, p.instrument) for p in state.positions} == set(pairs)
@@ -161,15 +151,13 @@ def test_menu_agreement_both_subjects(data, persona, cls: str) -> None:
         _plan, result = _render_menu(data, subject_persona, key, pairs)
         texts[subject] = result.text
     if cls == "eq":
-        # The EQ frame is its attested fixed-subject menu sentence:
-        # no persona subject governs its verb, so the render is
-        # subject-invariant.
+        # The EQ frame is its attested fixed-subject menu sentence: no persona
+        # subject governs its verb, so the render is subject-invariant.
         assert texts["we"] == texts["the Company"]
         assert texts["we"].startswith("Such instruments to date have been limited to")
     else:
-        # Frame selection through the R-2 mechanism: the paradigm
-        # slot takes the base form under "we", third singular
-        # under "the Company" — selected, never repaired.
+        # Frame selection via R-2: the paradigm slot takes base under "we",
+        # third singular under "the Company" — selected, never repaired.
         assert " we use " in f" {texts['we']} "
         assert " the Company uses " in f" {texts['the Company']} "
 
@@ -192,10 +180,8 @@ def _probe_persona(era: str, classes: tuple[str, ...]) -> Persona:
 @pytest.mark.parametrize("cls", CLASSES)
 @pytest.mark.parametrize("era", ERAS)
 def test_same_class_list_proves_per_class_era(cls: str, era: str) -> None:
-    """The F10 same-class form, in the harness's request shape:
-    over a fixed seed range, some specimen's ListSlotProof under
-    the pattern names at least two placed positions of the class.
-    At the base tree this proved only for CR (pre2001, fas133)."""
+    """The F10 same-class form, in the harness's request shape: over a
+    fixed seed range, a ListSlotProof names >= 2 placed positions (base: CR)."""
     ei, ci = ERAS.index(era), CLASSES.index(cls)
     hits = 0
     for s in range(120):
@@ -233,10 +219,8 @@ def test_same_class_list_proves_per_class_era(cls: str, era: str) -> None:
 
 @pytest.mark.parametrize("era", ERAS)
 def test_conjunction_proves_per_era(era: str) -> None:
-    """The F10 conjunction form: a persona-first IR+FX book whose
-    list slot renders under the multi-class-conjunction override
-    proves both classes' positions. At the base tree the
-    conjunction proved in no era."""
+    """The F10 conjunction form: a persona-first IR+FX book's list slot
+    under multi-class-conjunction proves both classes (base: no era)."""
     ei = ERAS.index(era)
     hits = 0
     for s in range(60):
@@ -258,19 +242,15 @@ def test_conjunction_proves_per_era(era: str) -> None:
 
 
 def test_potential_menu_grounds_nothing(data, persona) -> None:
-    """The menu's potential carriage stands as carried stock: the
-    IR objectives menu (mined T10) realizes MENTION and grounds
-    nothing — permission is not use (R-B8) — and discharges no
-    list proof: its enumeration is pinned entity slots, not the
-    list construction."""
+    """Potential carriage is carried stock: the IR objectives menu (T10)
+    realizes MENTION, grounds nothing (R-B8), and discharges no list proof."""
     key = "ir/positions:pos_menu_programme"
     record = data.templates[key]
     assert record.grounds == "none"
     assert list(record.realizes) == ["MENTION"]
     assert not any(s.kind == "list" for s in record.slots.values())
-    # A MENTION leg names no instrument: the record pins its own
-    # five compositions across its slots, and a leg naming one of
-    # them is excluded by the pin filter by construction.
+    # A MENTION leg names no instrument: the record pins its own five
+    # compositions, and a leg naming one is excluded by the pin filter.
     leg = ActionLeg(ActionKind.MENTION, RiskClass.IR)
     plan = ActionPlan(legs=(leg,))
     ctx = composer.make_context(persona, data, plan)
@@ -286,9 +266,8 @@ def test_potential_menu_grounds_nothing(data, persona) -> None:
 
 
 def test_fx_definition_enumeration_is_mention_only(data) -> None:
-    """The FX definition enumeration (mined T2) stands in its
-    dispositioned falsepos home: it renders on the falsepos
-    surface in its attested era and stands no position."""
+    """The FX definition enumeration (mined T2) stands in its falsepos
+    home: renders in its attested era and stands no position."""
     seen = 0
     for seed in range(40):
         spec = falsepos.render_specimen(seed, EraId.PRE2001, family="definitions")
@@ -301,10 +280,8 @@ def test_fx_definition_enumeration_is_mention_only(data) -> None:
 
 
 def test_credit_event_enumeration_era_forms(data, persona) -> None:
-    """The credit-events list in its own era forms: the T1
-    three-event definition (pre2001/fas133) and the T16
-    standalone enumeration (fas161+) carrying its full attested
-    membership, including the qualified restructuring member."""
+    """Credit-events era forms: T1 three-event definition (pre2001/fas133)
+    and T16 standalone enumeration (fas161+) with full attested membership."""
     plan = ActionPlan()
     early = dc_replace(persona, era=EraId.PRE2001, fiscal_year=1998)
     ctx = composer.make_context(early, data, plan)

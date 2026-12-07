@@ -1,18 +1,7 @@
-"""Requirements-first backward derivation (plan Rulings: two
-construction directions, one contract set; spec §3.1, §3.3).
-
-A Request's required facts are stated upfront; this module works
-BACKWARD from them: each fact forces its antecedents (an on-time
-expiry in XXXX forces an initiation before it, a holding across
-it, no dedesignation after it; a dedesignation forces a designated
-holding before the event), the persona fields those antecedents pin
-are derived and marked pinned, and the resulting plan — origin
-DERIVED, derived_from naming the facts — is verified against a
-computed StateRecord before it is returned: the record must prove
-every required fact holds of the derived history. A requirement
-set that cannot be satisfied refuses with the contradiction named
-— no rejection sampling, no silently weakened fact.
-"""
+"""Requirements-first backward derivation (plan Rulings: two construction directions,
+one contract set; spec §3.1, §3.3). Works backward from a Request's required facts:
+each fact forces antecedents, pinned persona fields are derived, and the DERIVED
+plan is verified against a computed StateRecord; unsatisfiable sets refuse named."""
 
 from __future__ import annotations
 
@@ -67,10 +56,9 @@ _BEHAVIOR_KINDS = {
 def _draw_instrument(
     inventory: Inventory, risk_class: RiskClass, era: EraId, rng: random.Random
 ) -> str:
-    """The antecedent instrument for one fact: drawn from the
-    attested stock for the class x era. GEN's stock is the generic
-    compositions — a generic form is the only instrument a gen
-    leg may name (R-B12), the composer's own GEN draw."""
+    """The antecedent instrument for one fact: drawn from attested stock for
+    class x era. GEN's stock is generic compositions only — the only instrument
+    a gen leg may name (R-B12), the composer's own GEN draw."""
     if risk_class is RiskClass.GEN:
         pool = inventory.generic_compositions(era)
         if not pool:
@@ -90,14 +78,9 @@ def _template_index() -> dict:
 def _dedesignation_instrument(
     fact: RequiredFact, inventory: Inventory, era: EraId, rng: random.Random
 ) -> str:
-    """The antecedent instrument for a dedesignation fact, drawn
-    against the dedesignation stock itself: the event's carriers
-    for the class x era decide what the event may speak of. A
-    carrier pinning a composition (the form-source form — the IR
-    stock's swap forms) binds the antecedent to the pinned set; an
-    unpinned carrier (a position-form form) speaks of any drawn
-    instrument. No carrier at all is the gap, named: the event has
-    no attested form for this class x era, and none is invented."""
+    """Antecedent instrument for a dedesignation fact, drawn against the
+    dedesignation stock: a carrier pinning a composition binds the antecedent to
+    the pinned set; unpinned allows any drawn instrument; no carrier refuses."""
     risk_class = fact.risk_class
     assert risk_class is not None  # guarded by the caller
     scopes = {risk_class.value}
@@ -189,12 +172,9 @@ def _derive_legs(
 
     behavior = fact.behavior
     if behavior == "dedesignated":
-        # A dedesignation forces a designated holding before the
-        # event: the holding leg, then the event-form leg. The
-        # antecedent instrument is drawn against the dedesignation
-        # stock itself — the event's carriers decide what the
-        # event may speak of, and an era with no carrier refuses
-        # with the gap named.
+        # A dedesignation forces a designated holding before the event: the holding
+        # leg, then the event-form leg. The instrument is drawn against the
+        # dedesignation stock; an era with no carrier refuses with the gap named.
         drawn.append(_dedesignation_instrument(fact, inventory, era, rng))
         legs.append(leg(ActionKind.HOLD))
         legs.append(leg(ActionKind.DEDESIGNATE, event_form=DEDESIGNATION_EVENT_FORM))
@@ -227,10 +207,9 @@ def _derive_legs(
             ActionKind.INCREASE,
             ActionKind.DECREASE,
         ):
-            # Gen x change is empty in the stock, confirmed on
-            # stock evidence: no gen- or shared-scope record
-            # realizes a change. The derivation refuses with the
-            # gap named rather than manufacturing a form.
+            # Gen x change is empty in the stock: no gen- or shared-scope record
+            # realizes a change. The derivation refuses with the gap named
+            # rather than manufacturing a form.
             raise Refusal(
                 f"{_fact_label(fact)}: behavior {behavior!r} demands "
                 "a generic change form — no attested generic change "
@@ -367,15 +346,9 @@ def _discharge_cooccurrence(
     pinned: set[str],
     persona: Persona,
 ) -> None:
-    """Derive antecedents for the request's co-occurrence demand
-    alongside its facts: a position job forces a holding (anchored
-    in an exposure, as an active fact does), an absent job is kept
-    positionless (a non-use leg where nothing else speaks for the
-    class, nothing where an absence fact already keeps it silent),
-    a mention job places a mention leg where the class is otherwise
-    unspoken. A job the facts contradict — a position demanded of a
-    class the facts exit, absence demanded of a class the facts
-    place — is left for the proof below to refuse by name."""
+    """Derive antecedents for the co-occurrence demand alongside the facts: a position
+    job forces an exposure-anchored holding; an absent job stays positionless
+    (non-use leg or absence-fact silence); a mention job adds a leg if unspoken."""
     for job in describe_jobs(spec):
         risk_class = job.risk_class
         class_legs = [leg for leg in legs if leg.risk_class is risk_class]
@@ -442,14 +415,9 @@ def derive_plan(
     inventory: Inventory,
     rng: random.Random,
 ) -> tuple[Persona, ActionPlan]:
-    """Derive the plan backward from the request's required facts.
-
-    Returns the persona with its derived fields pinned (fiscal year
-    and era where an anchor year forces them, exposures where an
-    active fact forces an anchor) and the DERIVED plan. Raises
-    Refusal with the contradiction named where the set cannot be
-    satisfied — including against a supplied persona's own dating
-    anchor."""
+    """Derive the plan backward from the request's required facts. Returns the persona
+    with derived fields pinned (fiscal year/era by anchor year, exposures by active
+    fact) and the DERIVED plan. Raises Refusal naming any contradiction found."""
     facts = request.requirements
     anchor_year = _check_conflicts(facts)
     era_records = eras_module.era_records()

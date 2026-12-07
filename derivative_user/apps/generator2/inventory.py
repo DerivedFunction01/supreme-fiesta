@@ -1,10 +1,7 @@
-"""The composition inventory (spec §4.3, Intent 2's one home).
-
-Loads instrument entities through entities.py, enforces attestation
-on every composition and compound cell, and serves composition draws.
-The only module that may answer what instruments a persona may hold,
-in a class, in an era. There is no crossing operation anywhere in the
-package that combines a modifier and a head not joined by a cell.
+"""The composition inventory (spec §4.3, Intent 2's one home): loads instruments via
+entities.py, enforces attestation on every composition and compound cell, serves
+composition draws, and alone answers what instruments a persona may hold, in a
+class, in an era. No crossing combines a modifier and head not joined by a cell.
 """
 
 from __future__ import annotations
@@ -36,10 +33,9 @@ MECHANISMS = frozenset(
 # an attested IR composition is a different, attested thing.
 EXCLUDED_HEADS = frozenset({"interest rate spread"})
 
-# The instrument naming grammar: a record declares the underlyings/
-# axis that may name it and the prefix forms it realizes in. A
-# prefixed name is a realization of the ONE record with fills drawn
-# from the underlying entity records — never a separate record.
+# The instrument naming grammar: a record declares the underlyings/axis that may
+# name it and the prefix forms it realizes in. A prefixed name realizes the ONE
+# record, fills drawn from the underlying entity records — never a separate record.
 PREFIX_FORMS = frozenset({"single", "pair", "basket"})
 BASKET_MIN = 3
 _FORM_MIN_FILLS = {"single": 1, "pair": 2, "basket": BASKET_MIN}
@@ -311,10 +307,9 @@ def _check_prefix_grammar(
     compositions: list[Composition],
     underlyings: dict[str, tuple[entities.EntityRecord, ...]],
 ) -> None:
-    """The naming grammar's load-time checks: (a) every declared
-    prefix form has enough live fills in every era the record
-    attests; (c) no record exists whose only distinction from
-    another is a prefix fill."""
+    """The naming grammar's load-time checks: (a) every declared prefix
+    form has enough live fills in every era the record attests; (c) no
+    record exists whose only distinction from another is a prefix fill."""
     fill_tokens: set[str] = set()
     for records in underlyings.values():
         for record in records:

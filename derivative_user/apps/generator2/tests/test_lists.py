@@ -1,10 +1,6 @@
-"""List-slot rendering through the patterns stock: a compounded
-multi-class list and a same-class list conjunction render with
-their ListSlotProof discharged and standing in the computed
-state; the glue-assignment distribution binds generic pairs to
-the classes they resolve to; and the ambiguous-distribution
-specimen renders as the falsepos proximity form, never as a
-position."""
+"""List-slot rendering: compounded multi-class and same-class lists
+render with ListSlotProof discharged in the computed state; glue
+binds generic pairs to their classes; ambiguity renders falsepos."""
 
 from __future__ import annotations
 
@@ -151,9 +147,8 @@ def test_glue_assignment_proof(data, persona) -> None:
 
 
 def test_ambiguous_distribution_is_falsepos_never_position() -> None:
-    # The glue-spans family carries the ambiguous distribution:
-    # rendered as the distinct falsepos proximity specimen, it
-    # discharges no list proof and stands no position.
+    # Glue-spans carries the ambiguous distribution: as the falsepos
+    # proximity specimen, it discharges no proof and stands no position.
     spec = falsepos.render_specimen(5, EraId.FAS133, family="glue-spans")
     assert spec.text
     assert any("glue-spans" in r.record_key for r in spec.renders)

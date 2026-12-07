@@ -45,11 +45,8 @@ def test_compound_cells_cross_only_where_attested() -> None:
     with pytest.raises(UnattestedCrossing, match="no attested compound cell"):
         inv.compound("barrier", "interest rate swap", RiskClass.IR, EraId.FAS133)
     with pytest.raises(UnattestedCrossing, match="no attested compound cell"):
-        # Era discipline: the cancelable crossing attests pre2001
-        # only (R-3 census), so the fas133 crossing is refused. The
-        # forward-starting crossing this pin once used was attested
-        # for pre2001 by the R-3 census (two FY2000 specimens) and
-        # now crosses in all four eras.
+        # Era discipline: cancelable attests pre2001 only (R-3), so fas133
+        # refuses; forward-starting (2 FY2000 specimens) crosses all eras.
         inv.compound("cancelable", "interest rate swap", RiskClass.IR, EraId.FAS133)
 
 
@@ -147,9 +144,8 @@ def test_compound_cell_missing_a_field_is_refused(tmp_path) -> None:
 
 
 def test_context_roles_are_not_prefix_fills() -> None:
-    # A currency fill in a context role is not an instrument prefix:
-    # the two uses of an underlying are distinct fields, and a
-    # composition with no declared axis draws no fills at all.
+    # A currency fill in a context role is not an instrument prefix: the
+    # two uses are distinct fields; no declared axis draws no fills.
     inv = inventory.load_inventory()
     collar = inv.get("commodity_collar")
     assert collar.prefix_axis == "commodities"

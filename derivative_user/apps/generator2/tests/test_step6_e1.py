@@ -1,11 +1,6 @@
-"""Step-6 E1 acts: production-path classification fields, the
-docsets surface, and in-book class context (gap register G-1/G-2/G-3
-in census/step6-coverage-measurement.md).
-
-Classification fields stand only where a leg, a placed composition,
-or a render over the leg grounds them; the docset is the population
-form of generate(); class context renders inside a composed book
-as surroundings, grounding nothing."""
+"""Step-6 E1 acts: classification fields, docsets, in-book context
+(G-1/G-2/G-3 in census/step6-coverage-measurement.md). Fields stand
+only where grounded; docset is generate()'s population form."""
 
 from __future__ import annotations
 
@@ -159,9 +154,8 @@ def test_trace_renders_ground_classification(persona) -> None:
 
 
 def test_designated_cell_realized_and_proved() -> None:
-    # F2: in the designation regime, an ACTIVE specimen's position
-    # stands designated, proved on the record; pre-2001 books carry
-    # no designation language and never stand designated.
+    # F2: an ACTIVE specimen's position stands designated (proved) in
+    # the designation regime; pre-2001 books never stand designated.
     designated = 0
     for seed in range(1000, 1012):
         spec = _active(RiskClass.IR, EraId.FAS161, 2010, seed)
@@ -181,9 +175,8 @@ def test_designated_cell_realized_and_proved() -> None:
 
 
 def test_futures_stance_and_crypto_cells() -> None:
-    # F19/F21 state side: a placed CP futures position stands its
-    # stance from stance prose over its leg, and a placed crypto
-    # composition stands the record's cp_crypto flag.
+    # F19/F21: a placed CP futures position stands its stance from prose
+    # over its leg; a placed crypto composition stands cp_crypto.
     stanced = []
     crypto = 0
     for seed in range(2000, 2040):
@@ -204,13 +197,8 @@ def test_futures_stance_and_crypto_cells() -> None:
 
 
 def test_protection_side_and_bifurcated_cells() -> None:
-    # The sweep range moved from 3000-3023 at the step-6 fan-in:
-    # the draw_hold_comp cure re-sequenced the projection draws,
-    # and on the merged tree the grounding specimens stand in
-    # 0-199 (14 of 200, all "sold", verified by the fan-in gate
-    # diagnostic sweep). The pin's claim is unchanged: a
-    # protection-family render over a CR leg grounds the side,
-    # and grounded sides stay within the bought/sold vocabulary.
+    # Range moved 3000-3023 → 0-199 at fan-in (draw_hold_comp re-sequenced
+    # draws; 14 of 200 stand, all "sold"): a CR protection render grounds side.
     sides = set()
     for seed in range(0, 200):
         spec = _active(RiskClass.CR, EraId.FAS161, 2010, seed)

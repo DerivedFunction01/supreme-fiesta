@@ -1,12 +1,7 @@
-"""Loader for table forms (plan tree: data/tables/ by table kind).
-
-Tables are their own realization kind with one engine (step 5 builds
-it); this loader is the kind's data home. A table record names its
-header array and its row family by reference — header vocabulary is
-array data, row prose is template data, and neither is embedded here.
-Class-specific row families live in templates/<class>/tables.json;
-this tree holds the kind tables (positions, comparative, aoci,
-maturity, hierarchy, impact, statements).
+"""Loader for table forms (plan tree: data/tables/ by kind): tables are their own
+realization kind, one engine (step 5); this loader is its data home, embedding none.
+Class row families live in templates/<class>/tables.json. A record names header
+array/row family by reference: header vocabulary array data, row prose template data.
 """
 
 from __future__ import annotations

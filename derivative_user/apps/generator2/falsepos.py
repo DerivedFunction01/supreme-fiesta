@@ -1,10 +1,7 @@
-"""The falsepos specimen surface (spec §1.4): fiesta's noise —
-false-friend senses, cleaner-target forms, NEAR traps, mention
-mass. A thin surface over the contracts + engine: it builds an
-empty plan (the prose grounds nothing, and the StateRecord proves
-exactly that) and renders records from the falsepos scope through
-the one engine. Its families live in data/templates/falsepos/,
-organized by first-kill.
+"""The falsepos specimen surface (spec §1.4): fiesta's noise — false-friend senses,
+cleaner-target forms, NEAR traps, mention mass. Thin surface over contracts + engine:
+an empty plan (prose grounds nothing; the StateRecord proves that) and records from
+the falsepos scope through the one engine; families in data/templates/falsepos/.
 """
 
 from __future__ import annotations
@@ -22,10 +19,9 @@ def render_specimen(
     *,
     family: str | None = None,
 ) -> composer.Specimen:
-    """One falsepos specimen. `family` narrows the draw to one
-    first-kill family (e.g. 'glue-spans' for the ambiguous-
-    distribution specimen form, which files here — never as a
-    position in a class family)."""
+    """One falsepos specimen. `family` narrows the draw to one first-kill
+    family (e.g. 'glue-spans' for the ambiguous-distribution specimen form,
+    which files here — never as a position in a class family)."""
     data = composer.bundle()
     rng = random.Random(seed)
     surface_persona = composer.surface_persona(data, era, rng)

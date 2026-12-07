@@ -1,18 +1,7 @@
-"""Document assembly (spec §1.3, Intents 1/16): persona -> action
-plan -> section plan -> render jobs -> specimen.
-
-The composer holds no prose and no data. It expands a persona from
-an archetype under the seed (or takes the request's pinned
-persona), projects the action plan forward (persona-first) or
-derives it backward from the request's required facts
-(requirements-first, derive.py), fixes the per-position environment
-facts, renders every section through the one engine, computes the
-StateRecord from the plan's legs — never asserted separately — and
-fills the record's proof-carrier fields from the render traces.
-Draws are seeded and uniform over the attested stock: no inherited
-probability or weight stands anywhere in the draw path (the
-shelved-priors ruling).
-"""
+"""Assembly (spec §1.3, Intents 1/16): persona -> plan -> render jobs -> specimen. It
+holds no prose or data: persona seed-expanded or pinned; plan projected or derived;
+rendering via the one engine; StateRecord computed from the plan's legs, never
+asserted; proof fields from traces. Draws seeded and uniform (shelved-priors ruling)."""
 
 from __future__ import annotations
 
@@ -131,11 +120,9 @@ def expand_persona(
     *,
     fiscal_year: int | None = None,
 ) -> Persona:
-    """The persona factory: a pinned Persona stands as supplied; an
-    archetype id expands under the seed — name from the EDGAR
-    population, dating anchor inside the era register's span,
-    subject form from the archetype's forms the era carries,
-    exposures and stance from the archetype record."""
+    """A pinned Persona stands as supplied; an archetype id expands under the seed —
+    name from the EDGAR population, anchor in the era register's span, subject form
+    from the archetype's era forms, exposures and stance from the archetype record."""
     if isinstance(request.persona, Persona):
         return request.persona
     archetype = data.intents.archetypes.get(request.persona)
@@ -173,10 +160,9 @@ def expand_persona(
 
 
 def surface_persona(data: DataBundle, era: EraId, rng: random.Random) -> Persona:
-    """The no-exposure persona a specimen surface speaks with: a
-    population name at the era register's mid-span and one of its
-    subject forms, no exposures — its state record proves absence
-    by construction."""
+    """The no-exposure persona a specimen surface speaks with: a population name at the
+    era register's mid-span and one of its subject forms, no exposures — its state
+    record proves absence by construction."""
     era_record = data.eras[era]
     first, last = era_record.years
     year = first + 5 if last is None else (first + last) // 2
@@ -209,11 +195,9 @@ def _availability(
 def project_plan(
     persona: Persona, request: Request, data: DataBundle, rng: random.Random
 ) -> _Projection:
-    """The persona-first projection: exposures project to use legs,
-    unexposed requested classes to explicit non-use, and a
-    co-occurrence spec — where the request carries one — drives the
-    legs instead (its position demands must anchor in the persona's
-    exposures, or assembly refuses: UnanchoredComposition)."""
+    """Persona-first projection: exposures project to use legs, unexposed classes to
+    non-use; a co-occurrence spec, if carried, drives the legs — demands must anchor
+    in the persona's exposures or assembly refuses: UnanchoredComposition."""
     era = persona.era.value
     legs: list[ActionLeg] = []
     none_at_anchor: set[RiskClass] = set()
@@ -233,14 +217,9 @@ def project_plan(
     held_holds: set[tuple[RiskClass, str]] = set()
 
     def draw_hold_comp(risk_class: RiskClass) -> str | None:
-        """Draw a composition for a position leg, never one this
-        plan already holds for the class: two HOLD legs on one
-        composition put the (class, composition) pair in the
-        render context twice, and a compounded list then names
-        one position twice. Returns None where the class's era
-        pool already stands fully held — the position demand is
-        met by the standing leg, so the duplicate leg is dropped,
-        not drawn."""
+        """Draw a composition never held by this plan for the class: two HOLD legs on
+        one composition name one position twice. None where the era pool stands fully
+        held — demand met; the duplicate leg is dropped, not drawn."""
         pool = data.inventory.compositions_for(risk_class, persona.era)
         held = {c for rc, c in held_holds if rc is risk_class}
         if all(c.id in held for c in pool):
@@ -339,10 +318,9 @@ def _maybe_extra_leg(
     legs: list[ActionLeg],
     none_at_anchor: set[RiskClass],
 ) -> None:
-    """At most one further leg per exposed class, drawn from the
-    kinds the era's stock can realize for the class — activity,
-    event, or (where the era carries designation language) the
-    dedesignation event form."""
+    """At most one further leg per exposed class, drawn from the kinds the era's stock
+    can realize for the class — activity, event, or (where the era carries
+    designation language) the dedesignation event form."""
     if rng.random() >= 0.35:
         return
     options: list[ActionKind] = []
@@ -412,10 +390,9 @@ def make_context(
         for leg in plan.legs
         if leg.instrument and (leg.kind in USE_KINDS or leg.kind in EVENT_KINDS)
     )
-    # The auxiliary forms are functions of the one bound subject,
-    # computed here where the subject is bound (the R-2 agreement
-    # mechanism's state side): an auxiliary slot in a record reads
-    # the form its clause's subject takes, never a fixed word.
+    # Auxiliary forms are functions of the one bound subject, computed here where the
+    # subject is bound (the R-2 agreement mechanism's state side): an auxiliary slot in
+    # a record reads the form its clause's subject takes, never a fixed word.
     first_plural = persona.subject_form == "we"
     state_values = {
         "subject_form": persona.subject_form,
@@ -451,13 +428,9 @@ def _fix_position_facts(
     plan: ActionPlan,
     rng: random.Random,
 ) -> None:
-    """Fix each placed position's environment facts once, in plan
-    order: its surface form, its notional under the amounts
-    parameters, and a maturity past the anchor (temporal
-    consistency by construction). A NONUSE leg also gets facts —
-    its prose names a representative form and figures without
-    placing a position; the facts are environment fills only and
-    never enter the state record."""
+    """Fix each position's facts once, in plan order: surface form, notional (amounts
+    parameters), maturity past the anchor. NONUSE legs get facts too — fills only,
+    never in the state record; their prose names a form/figures."""
     facts: dict[tuple[str, str], engine.PositionFacts] = {}
 
     def fix(class_name: str, comp_id: str) -> None:
@@ -497,12 +470,9 @@ def _fix_position_facts(
 def _proof_fill(
     state: StateRecord, renders: tuple[engine.RenderResult, ...]
 ) -> StateRecord:
-    """Fill the record's proof-carrier fields from the render
-    traces (§3.4: the obligations are proved against the trace, not
-    asserted) and rebuild the proof obligations over them. A
-    render's fills attach to the positions its instrument fills
-    name; state-slot fills attach to every position the render's
-    leg placed (the leg's own position, named by the trace)."""
+    """Fill proof-carrier fields from the render traces (§3.4: proved, not asserted) and
+    rebuild the proof obligations over them. Instrument fills attach to the positions
+    they name; state-slot fills to every position the leg placed."""
     by_pair = {(p.risk_class.value, p.instrument): p for p in state.positions}
     for render in renders:
         named = {
@@ -551,10 +521,9 @@ def _proof_fill(
     return state
 
 
-# The designation family's grounding records (shared/designation):
-# the hedge-form records ground DESIGNATED, the not-designated
-# record grounds NOT_DESIGNATED. Neither value is the DEDESIGNATED
-# event flag (R-B6) — that stands from the DEDESIGNATE leg alone.
+# The designation family's grounding records (shared/designation): the hedge-form
+# records ground DESIGNATED, the not-designated record grounds NOT_DESIGNATED. Neither
+# is the DEDESIGNATED event flag (R-B6) — that stands from the DEDESIGNATE leg alone.
 _DESIGNATED_RECORDS = frozenset(
     {
         "sh_des_cash_flow_hedge",
@@ -595,16 +564,9 @@ def _classification_fill(
     data: DataBundle,
     leg_renders: list[tuple[ActionLeg, engine.RenderResult]],
 ) -> StateRecord:
-    """Ground the classification fields the render trace proves
-    (§3.4): a field stands only where a render over the position's
-    own leg grounds it — designation prose over the leg grounds
-    the designation status, a protection-family realization
-    grounds the protection side, a stance-family realization over
-    a futures position grounds its stance (R-B11), and a
-    bifurcation realization grounds the bifurcated flag (R-B7).
-    A position no such render speaks of keeps the explicit
-    ungrounded value. The proof obligations' classification map
-    is rebuilt over the filled fields."""
+    """Ground classification fields the trace proves (§3.4), each only where a render
+    over its own leg grounds it: designation, protection, stance (R-B11), bifurcation
+    (R-B7). Others stay ungrounded; the classification map is rebuilt."""
     by_pair = {(p.risk_class, p.instrument): p for p in state.positions}
     for leg, render in leg_renders:
         if leg.instrument is None:
@@ -684,12 +646,9 @@ def assemble(
     document: str = "doc-1",
     deck: sections.DrawDeck | None = None,
 ) -> Specimen:
-    """Assemble one specimen: persona, plan (derived where the
-    request carries requirements, projected otherwise), sections
-    and arms through the one engine, the computed StateRecord, and
-    the co-occurrence proof where the request carries a spec.
-    `document` is the specimen's per-document attribution inside a
-    docset (M8/M9); a single book is always doc-1."""
+    """Assemble a specimen: persona, plan (derived where requirements are carried, else
+    projected), sections via the one engine, computed StateRecord, any co-occurrence
+    proof. `document`: attribution (M8/M9); a single book is doc-1."""
     data = bundle()
     rng = random.Random(seed)
     anchor_years = {f.anchor_year for f in request.requirements if f.anchor_year}
@@ -704,11 +663,9 @@ def assemble(
     gen_resolved_to: RiskClass | None = None
     if request.requirements:
         persona, plan = derive.derive_plan(request, persona, data.inventory, rng)
-        # The derived plan's placed compositions carry the issued
-        # side on their inventory records, exactly as the persona
-        # projection reads them: project it here too, or every
-        # eq.issuer record is unreachable on this path (its
-        # candidates all stand behind issuer_side).
+        # The derived plan's compositions carry the issued side on their inventory
+        # records, as the persona projection reads them: project it here too, or every
+        # eq.issuer record is unreachable on this path (candidates behind issuer_side).
         issuer_instruments = frozenset(
             leg.instrument
             for leg in plan.legs
@@ -735,18 +692,16 @@ def assemble(
     renders: list[engine.RenderResult] = []
     leg_renders: list[tuple[ActionLeg, engine.RenderResult]] = []
     corroboration_classes: set[RiskClass] = set()
-    # The classification and in-book-context draws run on derived
-    # streams, so the specimen's standing draws are untouched by
-    # them; each stream is seeded from the specimen seed, so the
-    # whole specimen stays deterministic.
+    # The classification and in-book-context draws run on derived streams, so the
+    # specimen's standing draws are untouched by them; each stream is seeded from the
+    # specimen seed, so the whole specimen stays deterministic.
     cls_rng = random.Random(f"classification:{seed}")
     ctx_rng = random.Random(f"in-book-context:{seed}")
 
     def note_corroborations(result: engine.RenderResult, risk_class: RiskClass) -> None:
-        # Benign counterparty prose over a host book corroborates
-        # that book's class (the creditdq.context reading): a proof
-        # fact only — build_state retains it solely where the book
-        # carries positions, and it creates nothing.
+        # Benign counterparty prose over a host book corroborates that book's class (the
+        # creditdq.context reading): a proof fact only — build_state retains it solely
+        # where the book carries positions, and it creates nothing.
         if any(f.source == "counterparties" for f in result.fills):
             corroboration_classes.add(risk_class)
 
@@ -755,12 +710,9 @@ def assemble(
             data.templates, "contexts", ctx, rng, deck=deck
         ):
             renders.append(result)
-    # In-book class context: for each class the book carries, the
-    # class's context family renders inside the book as the
-    # position prose's surroundings — the underlying in its risk
-    # roles, claiming no position and grounding nothing. Its
-    # counterparty prose corroborates under the standing
-    # discipline (retained only where the book carries the class).
+    # In-book class context: for each class the book carries, its context family renders
+    # in the book as surroundings — claiming no position and grounding nothing. Its
+    # counterparty prose corroborates (retained only for carried classes).
     for class_value in sorted({pair[0] for pair in standing}):
         risk_class = RiskClass(class_value)
         if not sections.family_pool(
@@ -804,15 +756,9 @@ def assemble(
             and leg.instrument is not None
             and result.record_key.split(":")[0].split("/")[-1] == "consequences"
         ):
-            # The leg-draw guarantee (step-6 N5 mechanism M5): a
-            # placed position whose only own-class leg draws a
-            # consequences record stands ACTIVE_YE with no prose
-            # naming or evidencing it — manufactured truth. The
-            # draw is repaired here: a naming-family render over
-            # the same leg joins the specimen, on a derived stream
-            # so the standing draws are untouched. A leg no naming
-            # record can realize refuses (CategoryMismatch from
-            # render_leg), never stands unevidenced.
+            # Leg-draw guarantee (step-6 N5, M5): a position whose only own-class leg
+            # draws a consequences record stands ACTIVE_YE unevidenced — manufactured
+            # truth. A naming render joins; unrealizable ones refuse (CategoryMismatch).
             naming = sections.render_leg(
                 data.templates,
                 leg,
@@ -842,13 +788,9 @@ def assemble(
         renders.append(result)
         leg_renders.append((mention_leg, result))
         note_corroborations(result, risk_class)
-    # Classification prose over held positions. Designation prose,
-    # in the eras whose register carries designation language: a
-    # designation-family
-    # render over a use leg's own position grounds that position's
-    # designation status in the record (filled from the trace
-    # below). Pre-2001 books carry no designation language, and
-    # their positions stand not_designated by construction.
+    # Designation prose over held positions: a designation-family render over a use
+    # leg's own position grounds its status (trace-filled below), in eras carrying
+    # designation language; pre-2001 positions stand not_designated by construction.
     classification_renders: list[tuple[ActionLeg, engine.RenderResult]] = []
     if data.eras[persona.era].designation_language:
         for leg in plan.legs:
@@ -875,13 +817,9 @@ def assemble(
             )
             renders.append(result)
             classification_renders.append((leg, result))
-    # Futures stance prose over futures positions (R-B11): a
-    # stance-family render over a futures leg grounds the
-    # position's stance — party-frame records ground "party"; the
-    # CFTC-frame records are mention-form and ground no position's
-    # stance. Classes whose stock carries no futures-stance
-    # records render none, and their futures positions keep the
-    # ungrounded value.
+    # Futures stance (R-B11): a stance-family render over a futures leg grounds stance —
+    # party-frame records ground "party"; CFTC-frame records are mention-form, grounding
+    # nothing. No such records: positions keep the ungrounded value.
     stance_ids = frozenset(
         record.id
         for record in data.templates.values()
@@ -1016,18 +954,9 @@ def render_pattern_specimen(pattern_id: str, request: Request, seed: int) -> Spe
 
 
 def assemble_docset(request: Request, seed: int) -> Specimen:
-    """The docsets surface (M8/M9): a SET of documents composed as
-    one specimen — one document per registrant, each assembled on
-    the production path with its own persona, plan, and state,
-    then merged into a population record whose positions carry
-    their document and registrant, so the set's cells are provable
-    per document. The first document is the request's own persona
-    (a pinned persona stands as supplied; an archetype expands
-    under the seed); the remaining registrants are drawn from the
-    EDGAR population under the seed, distinct, carrying the first
-    persona's profile. Seeded determinism holds at the set level:
-    the same (request, seed) draws the same registrants, the same
-    per-document seeds, and the same documents."""
+    """The docsets surface (M8/M9): a SET of documents, one per registrant, merged as a
+    population record; positions carry document/registrant. First: the request's
+    persona; the rest, distinct seeded EDGAR draws."""
     if request.documents < 2:
         return assemble(request, seed)
     data = bundle()
@@ -1060,13 +989,9 @@ def assemble_docset(request: Request, seed: int) -> Specimen:
 
 
 def _merge_docset(specimens: list[Specimen], seed: int) -> Specimen:
-    """Merge per-document specimens into the population specimen:
-    positions re-keyed across the set, the proof obligations
-    merged over the new keys, per-document attribution carried on
-    every position (document, registrant). A class any document
-    carries as a position is not non-use in the merged record;
-    corroborations stand only for classes the set carries, as in
-    a single book."""
+    """Merge per-document specimens into the population specimen: positions re-keyed,
+    obligations merged over new keys, (document, registrant) attribution throughout.
+    A carried class is not non-use; corroborations only for carried classes."""
     first = specimens[0]
     positions = []
     id_maps: list[dict[str, str]] = []

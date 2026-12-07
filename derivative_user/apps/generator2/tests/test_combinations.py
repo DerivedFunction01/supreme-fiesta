@@ -1,15 +1,6 @@
-"""R-3: the instrument combination generator — attested compound cells.
-
-The combination construction is the compound seam: a modifier crosses
-with a head only where a compound cell attests the pairing for the
-class and era (census/r3-combination-census.md). These tests pin the
-breadth the census filled (25 cells: the 9 standing cells plus 16
-extracted from the fixture stores and the mined templates), the era
-discipline, the named pairings that stand refused or excluded by
-construction, and the rendering of the stock's combination carriers
-with their members placed and their verbs selected through the R-2
-agreement mechanism.
-"""
+"""R-3: combinations — a modifier crosses a head only where a cell
+attests it for class/era (census/r3-combination-census.md): 25 cells
+(9 standing + 16 filled), era discipline, refusals, R-2 rendering."""
 
 from __future__ import annotations
 
@@ -53,13 +44,8 @@ def test_every_compound_cell_crosses_at_the_seam(inv: inventory.Inventory) -> No
 
 
 def test_compound_breadth_counts(inv: inventory.Inventory) -> None:
-    # 25 cells total: 9 standing + 16 filled by the R-3 census.
-    # Per record: interest rate swap 7 (2 standing + 5), interest rate
-    # cap 1, interest rate collar 1, generic options 3, commodity
-    # collar 6 (3 standing + 3), currency collar 3 (1 standing + 2),
-    # equity collar 3 (2 standing + 1), asr 1 (standing); credit and
-    # cross-class records carry none — credit's combinations stand as
-    # whole compositions.
+    # 25 cells (9 standing + 16 filled): swap 7 (2+5), cap 1, collar 1, options 3,
+    # commodity collar 6 (3+3), currency 3 (1+2), equity 3 (2+1), asr 1; credit none.
     by_record = {comp.id: len(comp.compounds) for comp in inv.all() if comp.compounds}
     assert by_record == {
         "interest_rate_swap": 7,
@@ -74,11 +60,8 @@ def test_compound_breadth_counts(inv: inventory.Inventory) -> None:
     assert sum(by_record.values()) == 25
 
 
-# The 16 cells the census filled, each with its specimen (full
-# evidence strings stand on the cells themselves and in the census).
-# The accession specifics behind the S7 citations stand in the
-# workspace scratch record ir99-research/r3-combination-specifics.md,
-# keyed by cell; the comments below cite by source, year, and content.
+# The 16 census-filled cells, each with its specimen (evidence on the
+# cells/in census; specifics: ir99-research/r3-combination-specifics.md).
 NEW_CELLS = [
     # S7 fixture stores (FY2000), two specimens.
     ("forward-starting", "interest rate swap", "ir", "pre2001"),
@@ -127,9 +110,8 @@ def test_census_cells_cross(
 
 
 ERA_REFUSALS = [
-    # The three-way commodity form attests fas133 (standing) and
-    # fas161 (T12); no pre2001 specimen, and the offsetting_asu era
-    # the template record claims carries no specimen in the corpus.
+    # Three-way commodity: attests fas133 (standing) and fas161 (T12);
+    # no pre2001 specimen; offsetting_asu claim carries none in corpus.
     ("three-way", "commodity collar", "cp", "pre2001"),
     ("three-way", "commodity collar", "cp", "offsetting_asu"),
     # Cancelable swaps attest pre2001 only in the corpus.
@@ -158,8 +140,7 @@ NAMED_NON_CELLS = [
     # generic_options.mechanisms as context, not a name cell.
     ("barrier", "options", "ir", "fas133"),
     # Index CDS is a composition gap (mined-templates-cr T19), not a
-    # compound of the single-name record; the seam refuses it rather
-    # than misclassing the form.
+    # compound of the single-name record; the seam refuses it.
     ("index", "credit default swap", "cr", "fas161"),
     # Cross-class bleed: costless attests on commodity collars only;
     # the equity collar takes zero-cost / zero-premium / no-cost.
@@ -204,10 +185,8 @@ def _persona(subject: str, era: EraId, fiscal_year: int) -> Persona:
 
 
 def test_costless_collar_carrier_renders_placed_and_agreeing() -> None:
-    # The pre2001 costless carrier (mined-templates-cp T4): the
-    # compound's members render adjacent, and the entry verb is the
-    # form the R-2 mechanism selects for the record's frame under
-    # both persona subjects.
+    # Pre2001 costless carrier (mined-templates-cp T4): members render
+    # adjacent; entry verb is R-2-selected for the frame, both subjects.
     data = composer.bundle()
     key = "cp/activity:act-costless-collar-basis-pair"
     for subject in ("we", "the Company"):
@@ -219,9 +198,8 @@ def test_costless_collar_carrier_renders_placed_and_agreeing() -> None:
 
 
 def test_forward_starting_options_carrier_renders_placed() -> None:
-    # The embedded forward-starting options record (the S8 register
-    # specimen behind the new generic_options cells): the compound
-    # renders with its members placed, under both subject draws.
+    # Embedded forward-starting options record (S8 register specimen):
+    # the compound renders with members placed, under both subjects.
     data = composer.bundle()
     key = "ir/positions:pos_embedded_forward_starting_options"
     for subject in ("we", "the Company"):
@@ -232,9 +210,8 @@ def test_forward_starting_options_carrier_renders_placed() -> None:
 
 
 def test_collared_asr_carrier_state_carriage() -> None:
-    # The collared ASR carrier renders through a leg render with its
-    # state carried by the placed leg's position facts (notional),
-    # the compound form in its fixed span.
+    # Collared ASR carrier: leg render, state carried by the placed
+    # leg's position facts (notional); compound form in its fixed span.
     data = composer.bundle()
     key = "eq/programs:eq-prog-asr-collared"
     pair = ("eq", "asr")

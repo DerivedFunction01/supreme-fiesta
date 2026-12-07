@@ -24,12 +24,8 @@ def test_unattested_form_is_refused() -> None:
 
 
 def test_main_verb_lexemes_carry_the_agreement_pair() -> None:
-    # The agreement mechanism selects between exactly base and
-    # third_singular in the plain frame, and an unattested
-    # selection is a refusal — so a main-verb lexeme missing
-    # either form is a render-time defect by construction. The
-    # negation paradigms are the exception class: their pair
-    # stands under its own names.
+    # Agreement selects exactly base/third_singular (unattested = refusal);
+    # missing either form is a render-time defect. Negation pairs differ.
     index = paradigms.load_paradigms()
     for lexeme, record in sorted(index.items()):
         if lexeme.startswith("negate_"):

@@ -43,10 +43,9 @@ NON_SOURCES = ("clean_terms", "plural(", "regex-strip", "regex_strip")
 
 @dataclass(frozen=True)
 class Provenance:
-    """Every record carries {source, evidence}: the source population
-    (census S1–S11 id, or the mined-record / register home) and the
-    attestation (fixture specimen, mined record id, register rule id,
-    or tagger list name)."""
+    """Every record carries {source, evidence}: the source population (census
+    S1–S11 id, or the mined-record / register home) and the attestation
+    (fixture specimen, mined record id, register rule id, tagger list name)."""
 
     source: str
     evidence: str

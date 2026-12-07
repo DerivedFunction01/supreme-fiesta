@@ -1,9 +1,7 @@
-"""Loader for the four era registers (spec §8) — data/eras/*.json.
-
-The loader function is era_records(): era_for_year and load_eras are
-spec/data.py's registered homes and are never redefined here. Era
-resolution for a persona is by fiscal year against the registers'
-year spans — no module carries its own year-boundary table.
+"""Loader for the four era registers (spec §8) — data/eras/*.json. The loader
+function is era_records(): era_for_year and load_eras are spec/data.py's
+registered homes, never redefined here. Era resolution is by fiscal year
+against the registers' year spans — no module carries its own boundary table.
 """
 
 from __future__ import annotations
@@ -26,10 +24,9 @@ class EraRecord:
     subject_forms: tuple[str, ...]
     table_placement: str
     availability: dict
-    # Era-conditional span forms: the fragments era slots fill from.
-    # A difference in what the prose CLAIMS is an era-ranged variant
-    # record in the family file, never an era folder; a difference a
-    # slot fill absorbs (citations, dates, subject forms) is here.
+    # Era-conditional span forms: fragments era slots fill from. A prose-CLAIMS
+    # difference is an era-ranged variant record in the family file, never an era
+    # folder; a slot-fill difference (citations, dates, subject forms) is here.
     citation_forms: tuple[str, ...] = ()
     effective_date_forms: tuple[str, ...] = ()
 

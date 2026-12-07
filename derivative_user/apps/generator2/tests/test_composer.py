@@ -1,8 +1,6 @@
 """composer.py + generate.py: forward composition end to end —
-one specimen per class, the arms, a table in the document stream,
-corroboration discipline, co-occurrence projection and its
-UnanchoredComposition refusal, panels, specimen-level trace
-completeness, and determinism."""
+one specimen per class, the arms, a table, corroboration,
+co-occurrence/UnanchoredComposition, panels, trace, determinism."""
 
 from __future__ import annotations
 
@@ -31,9 +29,8 @@ def _request(**kw) -> Request:
 
 
 def test_forward_specimen_per_class() -> None:
-    # A forward specimen per attested class: across a fixed seed
-    # set (seeded draws are reproducible), each class the persona
-    # carries exposure for stands as an ACTIVE_YE position.
+    # A forward specimen per attested class: across a fixed seed set,
+    # each class the persona carries exposure for stands ACTIVE_YE.
     for cls in MANUFACTURER_CLASSES:
         specimens = [
             generate.generate(_request(classes=(cls,)), seed) for seed in (11, 12, 13)
@@ -122,13 +119,8 @@ def test_arms_falsepos_and_contexts() -> None:
 
 
 def test_corroboration_corroborates_only() -> None:
-    # Seed 45 renders the novated-early record, whose counterparty
-    # prose corroborates the CP book the plan placed; the
-    # corroboration stands because a CP position stands. (The pin
-    # moved from seed 27 at the step-6 fan-in: the draw_hold_comp
-    # cure re-sequenced the projection draws, and the specimen
-    # carrying this form on the merged tree stands at seed 45 —
-    # verified by the fan-in gate diagnostic sweep, seeds 0-59.)
+    # Seed 45 renders the novated-early record corroborating the placed CP
+    # book (pin moved 27 to 45 at step-6 fan-in; sweep seeds 0-59 verified).
     spec = generate.generate(_request(classes=(RiskClass.CP,)), 45)
     assert len(spec.state.corroborations) == 1
     assert spec.state.corroborations[0].risk_class is RiskClass.CP
@@ -178,10 +170,8 @@ def test_panel_draws_distinct_years() -> None:
 
 
 def test_draw_deck_deals_without_replacement() -> None:
-    # G-17 panel draw diversity: a deck deals its pool without
-    # replacement until the pool exhausts, so over whole cycles
-    # every frame is dealt equally, and a reshuffle never opens
-    # with the frame the previous cycle closed on.
+    # G-17 panel draw diversity: a deck deals without replacement until the
+    # pool exhausts, every frame dealt equally; no repeat across reshuffle.
     import random
     from collections import Counter
     from itertools import pairwise
@@ -216,10 +206,8 @@ def test_panel_is_deterministic_under_its_seed() -> None:
 
 
 def test_panel_spreads_context_frames() -> None:
-    # Over a panel, an era's class context family is dealt, not
-    # chanced: within one era's specimens the family's frames
-    # render in dealt balance (counts differ by at most one),
-    # where independent choice would let them drift apart.
+    # Over a panel, an era's class context frames are dealt, not chanced:
+    # within one era they render in dealt balance (counts differ by <= 1).
     from collections import Counter
 
     panel = generate.generate_panel("recurrence-panel", 20261206, 300)
@@ -230,9 +218,8 @@ def test_panel_spreads_context_frames() -> None:
         for render in spec.renders
         if render.record_key.startswith("fx/context:")
     )
-    # The dealt set is the whole fas161-attested fx/context family
-    # as the loader carries it — the G-17 pool-growth act widened
-    # it from the original three records.
+    # The dealt set is the whole fas161-attested fx/context family as the
+    # loader carries it — G-17 pool growth widened it from three records.
     assert set(dealt) == {
         "fx/context:fx_ctx_denomination_debt",
         "fx/context:fx_ctx_g17_denom_assets_liabs",
@@ -268,12 +255,8 @@ def test_panel_spreads_context_frames() -> None:
 
 
 def test_attested_instruments_restrict_candidacy() -> None:
-    # Step-6 fan-in cure (N5 mechanisms M6/M3): a record whose
-    # fixed prose describes one instrument's mechanics or one
-    # side's frame declares attested_instruments and is a
-    # candidate only for legs placing those compositions — over
-    # any other leg its prose would claim an instrument the plan
-    # did not place.
+    # Step-6 fan-in cure (N5 M6/M3): a record declaring attested_instruments
+    # is a candidate only for legs placing those compositions.
     from generator2 import composer, sections
     from generator2.contracts import ActionKind, ActionLeg
 
@@ -309,13 +292,8 @@ def test_attested_instruments_restrict_candidacy() -> None:
 
 
 def test_consequences_draw_gains_a_naming_render() -> None:
-    # Step-6 fan-in cure (N5 mechanism M5, the leg-draw
-    # guarantee): a placed position whose only own-class leg
-    # draws a consequences record would stand ACTIVE_YE with no
-    # prose naming it. Wherever a specimen carries a
-    # consequences-family render over a class holding an ACTIVE
-    # position, a naming-family render of that class stands
-    # beside it.
+    # Step-6 fan-in cure (N5 M5, leg-draw guarantee): a consequences render
+    # over an ACTIVE class stands beside a naming-family render of it.
     found = 0
     for seed in range(200):
         spec = generate.generate(_request(), seed)
@@ -343,13 +321,8 @@ def test_data_tree_validates_clean() -> None:
 
 
 def test_projection_never_holds_one_composition_twice() -> None:
-    # Step-6 fan-in cure (E2's flagged defect): two co-occurrence
-    # position jobs for one class drew independently, and the same
-    # composition could stand as two HOLD legs — the render
-    # context then carried the pair twice and a compounded list
-    # named one position twice. The projection now draws a
-    # position leg only on a composition the plan does not
-    # already hold for the class.
+    # Step-6 fan-in cure (E2): the projection draws a position leg only on
+    # a composition the plan does not already hold for the class.
     import random
 
     from generator2 import composer
@@ -377,12 +350,8 @@ def test_projection_never_holds_one_composition_twice() -> None:
 
 
 def test_requirements_path_reaches_issuer_records() -> None:
-    # Step-6 fan-in cure (T-lane exception 1): assemble populated
-    # issuer_instruments only from the persona-first projection,
-    # so on the requirements-first path issuer_side stood false
-    # for every derived leg and no eq.issuer record could render.
-    # The derived plan's placed compositions now project it the
-    # same way.
+    # Step-6 fan-in cure (T-lane exception 1): the derived plan now projects
+    # issuer_instruments as persona-first does, so eq.issuer can render.
     from generator2.contracts import PositionState as _PS
     from generator2.derive import RequiredFact
 
@@ -399,11 +368,8 @@ def test_requirements_path_reaches_issuer_records() -> None:
 
 
 def test_exit_leg_reaches_issuer_records_only_on_issuer_side() -> None:
-    # Step-6 fan-in cure (T-lane exception 3): the EXIT grounds
-    # omitted "eq.issuer", so the issuer family's EXIT records
-    # (PRIDES settlement, T5) were unreachable on any path. They
-    # now stand in the EXIT pool — behind issuer_side, like every
-    # eq.issuer record, so no unissued exit leg can draw them.
+    # Step-6 fan-in cure (T-lane exception 3): EXIT grounds now include
+    # "eq.issuer" (behind issuer_side), reaching PRIDES settlement (T5).
     from generator2 import composer, sections
     from generator2.contracts import ActionKind, ActionLeg
 

@@ -1,14 +1,7 @@
-"""The names seam over the program's own EDGAR population (census S11).
-
-Persona names draw from the population the program's own EDGAR
-machinery publishes: the filing catalog snapshot's company profiles, restricted to the
-registrants carrying a listing ticker, baked into the package as
-data (data/entities/population.json) with the source snapshot and
-its derivation in the file's envelope. The generator reads no other
-repo at runtime, acquires nothing, and touches no network — and no
-name crosses from a pattern list (the census §2 corruption class is
-unrepresentable here: a name either resolves against the population
-or does not load).
+"""The names seam over the program's own EDGAR population (census S11, §2): persona
+names from the catalog snapshot's profiles of ticker-carrying registrants, baked in as
+data (data/entities/population.json), snapshot and derivation in its envelope.
+No other repo, network, or acquisition at runtime; names resolve or do not load.
 """
 
 from __future__ import annotations

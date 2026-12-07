@@ -1,10 +1,7 @@
 """Vocabulary types and the three input contracts (spec §2, §3.1–3.3).
-
 Request, Persona, ActionPlan. No rendering, no data loading: what is
 realized is decided by persona + action plan + co-occurrence spec, and
-the StateRecord (state.py) is computed from the plan's legs, never
-asserted separately.
-"""
+the StateRecord (state.py) is computed from the plan's legs, never asserted."""
 
 from __future__ import annotations
 
@@ -17,10 +14,9 @@ if TYPE_CHECKING:
 
 
 class RiskClass(StrEnum):
-    """The six register classes. GEN is a register class (M6: present
-    use stated only generically), not an absence of class. Crypto is
-    not a class: strict crypto positions are CP with the cp.crypto
-    flag on the state record (M7, R-B14)."""
+    """The six register classes. GEN is a register class (M6: present use stated
+    only generically), not an absence of class. Crypto is not a class: strict
+    crypto positions are CP with the cp.crypto flag on the state record (M7, R-B14)."""
 
     IR = "ir"
     FX = "fx"
@@ -90,10 +86,9 @@ class Exposure:
 
 @dataclass(frozen=True)
 class PolicyStance:
-    """The persona's stated policies (Intent 5). Stance facts ground
-    nothing by themselves: permission is not use (R-B8), a
-    programme-without-use is INACTIVE, and a no-trading manner value
-    never spots a class (M11)."""
+    """The persona's stated policies (Intent 5). Stance facts ground nothing by
+    themselves: permission is not use (R-B8), a programme-without-use is INACTIVE,
+    and a no-trading manner value never spots a class (M11)."""
 
     hedging_policy: str | None = None
     no_trading_manner: str | None = None
@@ -103,11 +98,9 @@ class PolicyStance:
 
 @dataclass(frozen=True)
 class RequiredFact:
-    """One required fact on a Request: a target state per class, a
-    specific behavior, an anchor year — stated upfront (type case:
-    expired swaps in year XXXX). The backward derivation from facts
-    to plan (antecedent chain per fact, contradiction refusal) is
-    the composer's stage; the contract carries the facts."""
+    """One required fact on a Request: a target state per class, a specific
+    behavior, an anchor year — stated upfront (type case: expired swaps in year
+    XXXX). Backward derivation is the composer's stage; the contract carries facts."""
 
     risk_class: RiskClass | None
     target_state: PositionState | None = None
@@ -121,12 +114,9 @@ class RequiredFact:
 
 @dataclass(frozen=True)
 class Persona:
-    """Persona-first (Intent 1): exposures come from the persona's
-    stated profile; instruments come from the action plan's projection
-    of it. Any field may be pinned by the request; a pinned field is
-    never re-drawn. Pinning runs in both directions: requirements pin
-    the fields their antecedents force, and `pinned` names them; the
-    rest draw under the seed."""
+    """Persona-first (Intent 1): exposures come from the persona's stated profile;
+    instruments come from the action plan's projection of it. A field may be pinned
+    by the request (never re-drawn; `pinned` names them); the rest draw by seed."""
 
     name: str
     ticker: str
@@ -216,10 +206,9 @@ class PlanOrigin(StrEnum):
 
 @dataclass(frozen=True)
 class ActionPlan:
-    """The specimen's events. `none_at_anchor` is the separate state
-    component an EXIT leg combines with: termination legs spot
-    EXITED_YE only in combination with a none-at-anchor attestation,
-    which no single leg supplies (Intent 19)."""
+    """The specimen's events. `none_at_anchor` is the separate state component an
+    EXIT leg combines with: termination legs spot EXITED_YE only with a
+    none-at-anchor attestation, which no single leg supplies (Intent 19)."""
 
     legs: tuple[ActionLeg, ...] = ()
     none_at_anchor: frozenset[RiskClass] = frozenset()
@@ -256,11 +245,9 @@ class ArmsMix:
 
 @dataclass(frozen=True)
 class Request:
-    """The on-demand generation request (Intent 16). Carries no prose,
-    no template ids, and no instrument names. `requirements` states
-    the required facts upfront, alongside the persona-first draw
-    form: where requirements stand, assembly derives backward from
-    them; where they do not, persona + seed decide."""
+    """The on-demand generation request (Intent 16). Carries no prose, template
+    ids, or instrument names. `requirements` states facts upfront: where they
+    stand, assembly derives backward; where not, persona + seed decide."""
 
     era: EraId
     persona: Persona | str

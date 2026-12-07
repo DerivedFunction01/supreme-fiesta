@@ -1,15 +1,7 @@
-"""The public API (spec §1.4, §6.5): generate / generate_panel /
-generate_docset.
-
-`generate(request, seed)` — one specimen; a request carrying
-`documents > 1` routes to the docsets surface (M8/M9), which is
-what `generate_docset` exposes directly. `generate_panel` — the
-batch office: draws a panel record (intents/batches) `count` times
-under successive derived seeds. The package acquires nothing: no
-filing retrieval, no network at import or at run — names come from
-the bundled EDGAR population. Both offices return the same pair
-shape: (narrative, StateRecord) with traces and leaf shapes, via
-composer.Specimen.
+"""The public API (spec §1.4, §6.5): generate / generate_panel / generate_docset.
+`generate(request, seed)`: one specimen; `documents > 1` routes to the docsets surface
+(M8/M9) `generate_docset` exposes. `generate_panel`: a panel record (intents/batches)
+drawn `count` times on derived seeds; both return (narrative, StateRecord) specimens.
 """
 
 from __future__ import annotations
@@ -28,28 +20,18 @@ def generate(request: Request, seed: int) -> composer.Specimen:
 
 
 def generate_docset(request: Request, seed: int) -> composer.Specimen:
-    """The docsets surface: compose a SET of documents across
-    multiple registrants/personas with per-document state — the
-    population form of `generate`. Each document is assembled on
-    the production path as its own book; the returned specimen's
-    StateRecord carries every document's positions with their
-    document and registrant attribution, so population-level
-    cells are realizable and provable per document. Single-book
-    requests assemble as `generate` does."""
+    """The docsets surface: a SET of documents across registrants/personas, per-document
+    state — `generate`'s population form. Each assembles as its own book; the returned
+    StateRecord attributes every position to its document/registrant, proving cells."""
     return composer.assemble_docset(request, seed)
 
 
 def generate_panel(
     panel_id: str, seed: int, count: int
 ) -> tuple[composer.Specimen, ...]:
-    """Draw a panel `count` times under successive derived seeds
-    (the panels' seed_policy). Each draw cycles the panel's draw
-    definitions; the archetype for a draw is itself drawn under
-    the derived seed — uniformly, no panel carries weights. One
-    draw deck serves the whole panel (G-17): frame and table
-    selection deals each pool without replacement until it
-    exhausts, so the panel's draws spread over the stock's frames
-    instead of concentrating by independent chance."""
+    """Draw a panel `count` times under successive derived seeds (seed_policy); no
+    weights. Each draw cycles the panel's definitions; its archetype is drawn under
+    the derived seed, uniformly. One deck (G-17) deals pools without replacement."""
     data = composer.bundle()
     panel = data.intents.panels.get(panel_id)
     if panel is None:

@@ -1,9 +1,7 @@
-"""Loader for entity records (spec §4.3) — data/entities/** only.
-
-Entities are structured records; no field holds prose. Instruments
-load as raw records here and are typed by inventory.py, their one
-home. Underlyings are what the classes are classes OF: classing is by
-underlying, never by label (R-B15, M34).
+"""Loader for entity records (spec §4.3) — data/entities/** only. Entities are
+structured records; no field holds prose. Instruments load as raw records here
+and are typed by inventory.py, their one home. Underlyings are what the classes
+are classes OF: classing is by underlying, never by label (R-B15, M34).
 """
 
 from __future__ import annotations
@@ -15,12 +13,9 @@ from generator2 import paths
 from generator2.contracts import RiskClass
 from generator2.records import Provenance, Refusal, load_json
 
-# The context roles an underlying declares: the roles in which it
-# appears in a class's risk-context prose WITHOUT a derivative
-# (denomination, translation, operations, input cost, pricing,
-# issuance, valuation). A context role is not an instrument prefix:
-# the two uses of an underlying are distinct fields, and the prefix
-# validator (inventory.py) reads only the axis / live-era fields.
+# The context roles an underlying declares: the roles in which it appears in a
+# class's risk-context prose WITHOUT a derivative. A context role is not an
+# instrument prefix; distinct fields — inventory.py reads only axis/live-era fields.
 CONTEXT_ROLES = frozenset(
     {
         "denomination",
@@ -83,10 +78,9 @@ class EntityRecord:
 
 @dataclass(frozen=True)
 class Pronouncement:
-    """Standards as registered data (Intent 9): metadata only; their
-    prose lives in templates/standards/. The phase axis reads the
-    phase windows: announcement runs from issuance, adoption lands
-    at effectiveness."""
+    """Standards as registered data (Intent 9): metadata only; their prose
+    lives in templates/standards/. The phase axis reads the phase windows:
+    announcement runs from issuance, adoption lands at effectiveness."""
 
     id: str
     issuer: str

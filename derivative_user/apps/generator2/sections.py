@@ -1,11 +1,7 @@
-"""Class-section realization (spec §1.3): turns one class's
-action-plan legs into render jobs against that class's template
-families. Holds no prose and no data of its own — it selects records
-from the loaded template index by scope, class, era, and the leg's
-realization, and renders them through the one engine. The class
-`tables` families are excluded here: they are the table engine's
-row families (§4.6), never section prose.
-"""
+"""Class-section realization (spec §1.3): turns one class's legs
+into render jobs against its template families — no prose or data
+of its own; selects index records by scope, class, era, and the
+leg's realization via the one engine. `tables` excluded (§4.6)."""
 
 from __future__ import annotations
 
@@ -17,14 +13,9 @@ from generator2.contracts import ActionKind, ActionLeg, RiskClass
 from generator2.records import CategoryMismatch
 from generator2.templates import TemplateRecord
 
-# Grounds a leg kind may realize against. A use leg grounds an
-# active position (or the eq issuer payload, for issued-side legs);
-# an exit grounds the exited state or the issuer payload (the
-# issuer family's EXIT records — PRIDES settlement is the T5
-# precedent — stand behind issuer_side like every eq.issuer
-# record, so the grounds entry alone reaches nothing unissued);
-# non-use grounds inactivity; mention and event legs are checked
-# by their realizes value alone.
+# Grounds a leg kind may realize against: use grounds an active position (or
+# the eq issuer payload); exit grounds exited state or issuer payload (PRIDES
+# T5 precedent, issuer_side-gated); non-use inactivity; mention/event: realizes.
 _GROUNDS_BY_KIND = {
     ActionKind.INITIATE: ("ACTIVE_YE", "eq.issuer"),
     ActionKind.HOLD: ("ACTIVE_YE", "eq.issuer"),
@@ -55,23 +46,9 @@ def candidates(
     families: tuple[str, ...] | None = None,
     record_ids: frozenset[str] | None = None,
 ) -> list[tuple[str, TemplateRecord]]:
-    """The records that may realize this leg: the leg class's own
-    scope (gen legs also draw the shared scope), era-attested,
-    class-matching, declaring the leg's realization, with grounds
-    the leg kind may ground. Sorted by key — selection is seeded
-    over a deterministic candidate order. A record carrying a list
-    slot is a candidate only where the specimen's standing pairs
-    can fill it (the conjunction patterns need two; the glue
-    pattern needs its assignment leg placed).
-
-    With `families` named, the pool narrows to those families and
-    the shared scope joins the leg's own scope for them: a
-    family-restricted render speaks of the leg's own position
-    (its instrument slot binds the leg's facts) in that family's
-    register — the designation family's shared records over a
-    class leg are the standing case. `record_ids` narrows the
-    pool further to named records (the futures-stance records
-    inside the stance family are the standing case)."""
+    """Records that may realize this leg: own scope (gen also shared; shared joins
+    for named `families`), era-attested, class-matching, declaring the realization,
+    with allowed grounds; sorted. List slots need pairs/glue; `record_ids` narrows."""
     scopes = {leg.risk_class.value}
     if leg.risk_class is RiskClass.GEN or families is not None:
         scopes.add("shared")
@@ -97,11 +74,9 @@ def candidates(
         if record.attested_instruments is not None and (
             leg.instrument is None or leg.instrument not in record.attested_instruments
         ):
-            # The record's fixed prose describes one instrument's
-            # mechanics (or one side's frame) and is attested for
-            # the named compositions only: over any other leg its
-            # prose would claim an instrument the plan did not
-            # place (the step-6 M6/M3 misdescription class).
+            # Fixed prose describes one instrument's mechanics, attested for the
+            # named compositions only: over another leg it would claim an
+            # instrument the plan did not place (step-6 M6/M3 misdescription).
             continue
         if leg.instrument is not None and any(
             s.kind == "entity"
@@ -131,15 +106,9 @@ def candidates(
 
 
 class DrawDeck:
-    """Panel draw diversity (G-17): deals a selection pool without
-    replacement until the pool exhausts, then reshuffles, so a
-    panel's draws spread over the whole pool instead of
-    concentrating by independent chance. The reshuffle never deals
-    the pool's previously dealt frame first where the pool carries
-    more than one frame. A deck is panel-scoped state: it lives in
-    `generate_panel` and is threaded through assembly; a
-    single-specimen generation carries no deck and draws exactly
-    as it always has."""
+    """Panel draw diversity (G-17): deals a pool without replacement until it
+    exhausts, then reshuffles (never dealing the last frame first if >1 frame).
+    Panel-scoped state; single-specimen generation carries no deck."""
 
     def __init__(self, rng: random.Random) -> None:
         self._rng = rng
@@ -181,10 +150,9 @@ def render_leg(
     record_ids: frozenset[str] | None = None,
     deck: DrawDeck | None = None,
 ) -> engine.RenderResult:
-    """Render one leg through the engine. A leg no record in the
-    stock can realize is a CategoryMismatch naming the leg — the
-    coverage gap is reported, never papered over with a record
-    that declares a different realization."""
+    """Render one leg through the engine. A leg no record can realize is a
+    CategoryMismatch naming the leg — never papered over with a record that
+    declares a different realization."""
     pool = candidates(
         index,
         leg,
@@ -202,9 +170,8 @@ def render_leg(
             + (" on the issuer side" if issuer_side else "")
         )
     record_key, record = _deal_or_choice(deck, pool, rng)
-    # Where the chosen record pins its own composition (the
-    # non-use families' form-source form), the leg's facts follow
-    # the record's instrument, so its state-slot fills name the
+    # Where the record pins its own composition (non-use form-source form), the
+    # leg's facts follow the record's instrument, so state-slot fills name the
     # same form its instrument slots render.
     pinned = next(
         (
@@ -283,11 +250,9 @@ def render_family_records(
     count: int = 1,
     deck: DrawDeck | None = None,
 ) -> tuple[engine.RenderResult, ...]:
-    """Render records of one family of one scope (the class
-    context families inside a composed book): era-attested,
-    seeded draws, no leg demanded of them — they claim no
-    position and ground nothing. An era the family does not
-    attest renders nothing."""
+    """Render records of one family of one scope (class context families in a
+    composed book): era-attested, seeded draws, no leg demanded; they claim no
+    position and ground nothing. An unattested era renders nothing."""
     pool = family_pool(index, scope, family, ctx.era_id.value)
     results = []
     for _ in range(min(count, len(pool))):

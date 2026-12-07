@@ -1,11 +1,7 @@
-"""The standards specimen surface (spec §1.4): standards-update
-constructions (Intent 9) — pronouncement-as-subject prose whose
-phase (announcement / pending / adoption / post) is priced per
-pronouncement against its phase windows, with the era register
-governing which standards the persona's era can cite. A thin
-surface over the contracts + engine: an empty plan (the prose is
-about the pronouncement, and grounds no position) and records from
-the standards scope rendered through the one engine.
+"""The standards specimen surface (spec §1.4): standards-update constructions,
+(Intent 9) — pronouncement-as-subject prose whose phase (announcement / pending /
+adoption / post) is priced per pronouncement against its phase windows, with the
+era register governing which the era can cite. Thin surface: empty plan, one engine.
 """
 
 from __future__ import annotations
@@ -20,11 +16,9 @@ from generator2.state import build_state
 
 
 def _family_stem(pronouncement_id: str) -> str:
-    """The standards family a pronouncement's records file under:
-    one file per pronouncement family, named by the pronouncement
-    (sfas-133 -> fas133, asu-2011-11 -> asu2011-11). A record whose
-    slots merely reference another pronouncement (an amendment's
-    object) is not that pronouncement's record."""
+    """The standards family a pronouncement's records file under: one file per
+    pronouncement family, named by it (sfas-133 -> fas133, asu-2011-11 -> asu2011-11).
+    A record merely referencing another (an amendment's object) is not its record."""
     stem = pronouncement_id.replace("-", "", 1)
     return stem[1:] if stem.startswith("sfas") else stem
 

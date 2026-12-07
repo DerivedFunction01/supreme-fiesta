@@ -1,10 +1,7 @@
-"""Verb paradigm records and their validator (spec §4.4).
-
-Files are grouped by verb family (the role taxonomy: intent, usage,
-transaction, accounting). Every inflection a lexeme may realize
-carries its attestation source; crossing uses only attested forms.
-Plural forms are attested forms in the record — plural() is never
-machinery (port-map §1).
+"""Verb paradigm records and their validator (spec §4.4), grouped by verb family
+(the role taxonomy: intent, usage, transaction, accounting). Every inflection a
+lexeme may realize carries its attestation source; crossing uses only attested
+forms. Plurals are attested forms — plural() is never machinery (port-map §1).
 """
 
 from __future__ import annotations

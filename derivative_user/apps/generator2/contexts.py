@@ -1,9 +1,7 @@
-"""The contexts specimen surface (spec §1.4): acct-cik's noise as
-document contexts (Intent 8) — the genre arms placed around or
-instead of derivative content, incl. the pre-2001 genre map. A
-thin surface over the contracts + engine: an empty plan (a context
-builds the document world and claims no position) and records from
-the contexts scope rendered through the one engine.
+"""The contexts specimen surface (spec §1.4): acct-cik's noise as document contexts
+(Intent 8) — genre arms placed around or instead of derivative content, incl.
+the pre-2001 genre map. A thin surface over contracts + engine: an empty plan (a
+context builds the document world, claims no position); contexts records, one engine.
 """
 
 from __future__ import annotations
