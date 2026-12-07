@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import random
 
-from generator2 import composer, sections
+from generator2 import composer, docset, sections
 from generator2.contracts import ArmsMix, EraId, Request, RiskClass
 from generator2.records import UnresolvedReference
 
@@ -23,7 +23,7 @@ def generate_docset(request: Request, seed: int) -> composer.Specimen:
     """The docsets surface: a SET of documents across registrants/personas, per-document
     state — `generate`'s population form. Each assembles as its own book; the returned
     StateRecord attributes every position to its document/registrant, proving cells."""
-    return composer.assemble_docset(request, seed)
+    return docset.assemble_docset(request, seed)
 
 
 def generate_panel(

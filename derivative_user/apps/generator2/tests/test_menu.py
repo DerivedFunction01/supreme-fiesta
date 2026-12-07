@@ -8,7 +8,7 @@ import random
 from dataclasses import replace as dc_replace
 
 import pytest
-from generator2 import composer, engine, falsepos, sections
+from generator2 import composer, docset, engine, falsepos, sections
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -198,7 +198,7 @@ def test_same_class_list_proves_per_class_era(cls: str, era: str) -> None:
             ),
         )
         try:
-            spec = composer.render_pattern_specimen(
+            spec = docset.render_pattern_specimen(
                 "same-class-list-conjunction", req, seed
             )
         except Exception:
@@ -226,9 +226,7 @@ def test_conjunction_proves_per_era(era: str) -> None:
         seed = BASE_SEED + 13000 + ei * 100 + s
         req = Request(era=EraId(era), persona=_probe_persona(era, ("ir", "fx")))
         try:
-            spec = composer.render_pattern_specimen(
-                "multi-class-conjunction", req, seed
-            )
+            spec = docset.render_pattern_specimen("multi-class-conjunction", req, seed)
         except Exception:
             continue
         if any(
