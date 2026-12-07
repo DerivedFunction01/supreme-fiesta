@@ -10,7 +10,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from generator2 import arrays, entities, intents, paradigms, paths, tables, templates
 from generator2.records import Refusal, load_json
@@ -72,9 +72,9 @@ def _literal_allowed(root: Path, path: Path, key: str, span_text: bool = False) 
         return True  # array entry values are the atomic home
     if rel.startswith("paradigms/"):
         return key == "text"
-    if rel == "entities/pronouncements.json":
+    if PurePosixPath(rel) == _PRONOUNCEMENTS_REL:
         return key == "title"
-    if rel == "entities/population.json":
+    if PurePosixPath(rel) == _POPULATION_REL:
         return key == "name"
     return False
 
@@ -155,6 +155,9 @@ FUNCTION_WORDS = frozenset(
         "other",
     }
 )
+
+_PRONOUNCEMENTS_REL = paths.PRONOUNCEMENTS_FILE.relative_to(paths.DATA_DIR)
+_POPULATION_REL = paths.POPULATION_FILE.relative_to(paths.DATA_DIR)
 
 _AMOUNT_DATE = re.compile(
     r"\$\s?\d|\b\d{1,3}(?:,\d{3})+\b|\b(?:19|20)\d{2}\b"
@@ -514,7 +517,7 @@ def category_membership(root: Path) -> tuple[Finding, ...]:
     base = root / "templates"
     for path in paths.json_files(base):
         scope = path.parent.relative_to(base).as_posix()
-        first = scope.split("/")[0]
+        first = PurePosixPath(scope).parts[0]
         family = path.stem
         for raw in load_json(path).get("records", []):
             rid = f"{scope}/{family}:{raw.get('id')}"

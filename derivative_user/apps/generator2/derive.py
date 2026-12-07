@@ -8,6 +8,7 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 from functools import lru_cache
+from pathlib import PurePosixPath
 
 from generator2 import eras as eras_module
 from generator2 import templates as templates_module
@@ -89,7 +90,7 @@ def _dedesignation_instrument(
     carriers = [
         record
         for record in _template_index().values()
-        if record.scope.split("/")[0] in scopes
+        if PurePosixPath(record.scope).parts[0] in scopes
         and risk_class.value in record.classes
         and era.value in record.eras
         and "DEDESIGNATE" in record.realizes

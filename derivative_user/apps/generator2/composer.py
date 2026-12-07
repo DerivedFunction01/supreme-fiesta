@@ -9,6 +9,7 @@ import random
 import re
 from dataclasses import dataclass, replace
 from functools import lru_cache
+from pathlib import PurePosixPath
 
 from generator2 import (
     arrays,
@@ -756,7 +757,7 @@ def assemble(
         if (
             leg.kind in USE_KINDS
             and leg.instrument is not None
-            and result.record_key.split(":")[0].split("/")[-1] == "consequences"
+            and PurePosixPath(result.record_key.split(":")[0]).name == "consequences"
         ):
             # Leg-draw guarantee (step-6 N5, M5): a position whose only own-class leg
             # draws a consequences record stands ACTIVE_YE unevidenced — manufactured

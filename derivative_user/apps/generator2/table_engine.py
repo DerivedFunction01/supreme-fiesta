@@ -9,6 +9,7 @@ from __future__ import annotations
 import random
 import re
 from dataclasses import replace
+from pathlib import PurePosixPath
 
 from generator2 import engine
 from generator2.records import UnattestedCrossing, UnresolvedReference
@@ -28,8 +29,9 @@ def _row_family_records(
     a bare family resolves per placed class against templates/<class>/tables.json.
     Only era-attested row records render — the engine refuses the rest, by design."""
     found: list[tuple[str, TemplateRecord, str]] = []
-    if "/" in record.row_family:
-        scope, _, family = record.row_family.partition("/")
+    row_path = PurePosixPath(record.row_family)
+    if len(row_path.parts) > 1:
+        scope, family = row_path.parent.as_posix(), row_path.name
         for key, candidate in index.items():
             if (
                 candidate.scope == scope

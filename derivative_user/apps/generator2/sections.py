@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import replace
+from pathlib import PurePosixPath
 
 from generator2 import engine
 from generator2.contracts import ActionKind, ActionLeg, RiskClass
@@ -56,12 +57,12 @@ def candidates(
     grounds = _GROUNDS_BY_KIND.get(leg.kind)
     found: list[tuple[str, TemplateRecord]] = []
     for record_key, record in index.items():
-        family = record_key.split(":")[0].split("/")[-1]
+        family = PurePosixPath(record_key.split(":")[0]).name
         if families is not None and record.family not in families:
             continue
         if record_ids is not None and record.id not in record_ids:
             continue
-        if record.scope.split("/")[0] not in scopes or family == "tables":
+        if PurePosixPath(record.scope).parts[0] not in scopes or family == "tables":
             continue
         if era not in record.eras or leg.risk_class.value not in record.classes:
             continue
@@ -210,7 +211,7 @@ def render_scope_records(
     pool = [
         (key, record)
         for key, record in index.items()
-        if (record.scope == scope_prefix or record.scope.startswith(scope_prefix + "/"))
+        if PurePosixPath(record.scope).is_relative_to(scope_prefix)
         and ctx.era_id.value in record.eras
     ]
     if not pool:

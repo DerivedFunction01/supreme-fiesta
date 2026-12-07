@@ -21,6 +21,8 @@ PARADIGMS_DIR = DATA_DIR / "paradigms"
 ERAS_DIR = DATA_DIR / "eras"
 
 INSTRUMENTS_DIR = ENTITIES_DIR / "instruments"
+PRONOUNCEMENTS_FILE = ENTITIES_DIR / "pronouncements.json"
+POPULATION_FILE = ENTITIES_DIR / "population.json"
 UNDERLYINGS_DIR = ENTITIES_DIR / "underlyings"
 COMPANIES_DIR = ENTITIES_DIR / "companies"
 

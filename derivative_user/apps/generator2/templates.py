@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from generator2 import paths
 from generator2.records import CategoryMismatch, Provenance, Refusal, load_json
@@ -247,7 +247,7 @@ class TemplateRecord:
 def category_for_scope(scope: str) -> str:
     """A record's category is its scope's first path segment: the
     class scopes declare themselves, the rest declare their tree."""
-    return scope.split("/")[0]
+    return PurePosixPath(scope).parts[0]
 
 
 def load_templates(root: Path | None = None) -> dict[str, TemplateRecord]:
