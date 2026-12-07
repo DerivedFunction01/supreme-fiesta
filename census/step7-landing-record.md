@@ -78,7 +78,7 @@ disposition is the coordinator's call.
     (composer, derive, sections, table_engine, templates,
     validate).
   - folder-density: 2 — `generator2/` carries 26 files against
-    the cap of 20; `generator2/tests/` carries 21.
+    the folder cap; `generator2/tests/` carries 21.
   - file-length: 1 — `generator2/composer.py` at 1,181 lines
     against the cap of 800.
   - living-dates: 1 — an ISO date literal at
