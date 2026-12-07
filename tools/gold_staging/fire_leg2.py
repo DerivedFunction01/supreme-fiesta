@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Leg 2 staging fire for lane13-gold-stage: install new keys, reseal, fire.
+
+Tracked home (re-homed 2026-12-06 from the scratch staging directory under
+the escalation of that date): this script lives in tools/gold_staging/ in
+the lifecycle repo and fires from there. The extractor it seals is the
+pinned form named in this directory's README.
+"""
+import json, shutil, subprocess, sys, time
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent
+REPO = SRC.parents[1]
+JOB = "lane13-gold-stage"
+VENUE = REPO.parent / "supreme-octo-robot" / "pipeline" / "venue"
+DEST = VENUE / "adapters/local/jobs" / JOB
+VR = str(VENUE / "bin/venue-run")
+RESULTS = VENUE / "results"
+
+KEYS = [
+    ("1274494", "2018"), ("1124394", "2007"), ("52466", "1997"),
+    ("897448", "2021"), ("202763", "2001"), ("1086222", "2017"),
+    ("27430", "1997"), ("1273397", "2004"), ("1332961", "2009"),
+    ("906448", "2007"),
+]
+
+FILES = ["stage_extract.py", "run.sh", "keys.json", "ir.json", "fx.json",
+         "cp.json", "cr.json", "eq.json", "pkg.tar.gz", "pkg-manifest.json"]
+
+
+def in_flight():
+    """A lane13-gold-stage run in a non-terminal state bars a reseal: the
+    seal is shared mutable state and a concurrent reseal corrupts both
+    fires (the concurrent-instance reseal collision, cured here)."""
+    now = time.time()
+    for d in sorted(RESULTS.glob(JOB + "-*")):
+        if not d.is_dir():
+            continue
+        log = RESULTS / (d.name + ".daemon.log")
+        state = None
+        try:
+            tail = log.read_text(errors="replace")[-2000:]
+            for line in reversed(tail.splitlines()):
+                line = line.strip()
+                if line.startswith('"state"'):
+                    state = line.split('"')[3]
+                    break
+        except OSError:
+            continue
+        if state in ("daemonized", "running") and now - d.stat().st_mtime < 3700:
+            return d.name
+    return None
+
+
+live = in_flight()
+if live:
+    print("IN-FLIGHT:", live, "- reseal barred until that run settles")
+    sys.exit(2)
+
+keys_payload = [{"cik": c, "fiscal_year": y} for c, y in KEYS]
+(SRC / "keys.json").write_text(json.dumps(keys_payload, indent=1))
+
+for name in FILES:
+    shutil.copyfile(SRC / name, DEST / name)
+
+outputs = [f"{c}_{y}.txt" for c, y in KEYS] + ["counts.json", "stage-report.json"]
+manifest = {
+    "caller": "derivative-user:lane-13",
+    "name": JOB,
+    "output_dir": "$VENUE_OUTPUT_DIR",
+    "outputs": outputs,
+    "script": "run.sh",
+    "shape": "local",
+    "timeout_s": 3600,
+    "uploads": [f"adapters/local/jobs/{JOB}/{n}" for n in FILES if n != "run.sh"],
+    "venue": "local",
+}
+(DEST / "job.json").write_text(json.dumps(manifest, indent=1))
+print("job dir rebuilt:", DEST)
+
+EV = ("lane 13 gold register leg-2 staging fire (2026-12-06 23:28 EST): "
+      "draw batch from refreshed queue seed 20261206, positions 265-274, all ten "
+      "unregistered at selection (saved selection lane13-next-batch-20261206T2321); "
+      "the batch stood selected and unfired at the 23:19 run on the recurred "
+      "execution-risk hold and fires now from the staging code's TRACKED home "
+      "(tools/gold_staging in the lifecycle repo) under the re-home cure. "
+      "stage_extract.py is the pinned acquisition re-route form "
+      "(sha256 eb8201fcf20a); pkg.tar.gz + pkg-manifest.json ride the uploads; "
+      "the fire script bars its own reseal while a run of the job stands "
+      "in flight.")
+r = subprocess.run([VR, "--seal", JOB, "--evidence", EV],
+                   capture_output=True, text=True)
+print("SEAL rc=", r.returncode, (r.stdout + r.stderr)[:400])
+if r.returncode != 0:
+    sys.exit(1)
+r = subprocess.run([VR, "--verify-sealed", JOB], capture_output=True, text=True)
+print("VERIFY rc=", r.returncode, (r.stdout + r.stderr)[:400])
+if r.returncode != 0:
+    sys.exit(1)
+r = subprocess.run([VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize"],
+                   capture_output=True, text=True)
+print("FIRE rc=", r.returncode, (r.stdout + r.stderr)[:800])
+if r.returncode != 0:
+    sys.exit(1)
+try:
+    run_id = json.loads(r.stdout).get("run_id", "")
+except Exception:
+    run_id = ""
+print("RUN_ID:", run_id)
+(SRC / "run_id.txt").write_text(run_id)

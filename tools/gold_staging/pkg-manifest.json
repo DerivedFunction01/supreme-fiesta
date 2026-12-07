@@ -1,0 +1,1431 @@
+{
+ "source_tree": "/home/hatch/workspace/edgar-sec",
+ "source_git_head": "3d80291b5520ff9ccda41c60c8d6739bfaf2c649",
+ "roots": [
+  "edgar_sec.infra.broker.broker_client",
+  "edgar_sec.engine.submissions.filings",
+  "edgar_sec.engine.index_pages.parser",
+  "edgar_sec.engine.index_pages.enumeration",
+  "edgar_sec.engine.document.unpacking.streaming",
+  "edgar_sec.pipelines.document_acquisition.execution.index_selection",
+  "edgar_sec.domain.document.path_facts"
+ ],
+ "third_party_imports_seen": [
+  "__future__",
+  "abc",
+  "base64",
+  "collections",
+  "dataclasses",
+  "datetime",
+  "decimal",
+  "enum",
+  "functools",
+  "hashlib",
+  "json",
+  "math",
+  "os",
+  "pathlib",
+  "re",
+  "selectolax",
+  "socket",
+  "struct",
+  "tempfile",
+  "threading",
+  "typing",
+  "urllib",
+  "xml",
+  "zipfile"
+ ],
+ "files": [
+  {
+   "path": "edgar_sec/__init__.py",
+   "sha256": "1111869cc5758e431388205e36b58de129aa6d5490e805c822c6b6a1dcbb3835",
+   "bytes": 113
+  },
+  {
+   "path": "edgar_sec/domain/__init__.py",
+   "sha256": "c7349b519cbe8789c404dbbc431db5ce79433244cbdfec7bac60f6a7d439ae2f",
+   "bytes": 59
+  },
+  {
+   "path": "edgar_sec/domain/document/__init__.py",
+   "sha256": "68570528f476d240200af4aba7009b5814d78dde72b56db4519ea4b632434032",
+   "bytes": 60
+  },
+  {
+   "path": "edgar_sec/domain/document/aggregate.py",
+   "sha256": "3d0a6dfffd23eb31a84aa949ea3e7538eadf2aa062c50b12ccd78fac4d495f09",
+   "bytes": 15139
+  },
+  {
+   "path": "edgar_sec/domain/document/canonical.py",
+   "sha256": "dea8824ca6655c22516fef2be835f1e9911cbbe1de4689bd0c95c36691d778b6",
+   "bytes": 4539
+  },
+  {
+   "path": "edgar_sec/domain/document/metadata.py",
+   "sha256": "ada015c7f83079fbe871d382e8d4b7177459d1143d6f6f9f7cdcefc630bd4cfe",
+   "bytes": 4300
+  },
+  {
+   "path": "edgar_sec/domain/document/path_facts.py",
+   "sha256": "47b760f16b244efc62ae29ebdd15ab84ff968eb651b2c11f78f9fd3f61bf7f0f",
+   "bytes": 6405
+  },
+  {
+   "path": "edgar_sec/domain/document/route.py",
+   "sha256": "13a4eea1e3fd34d26b353f8cfbac1d5f10c718fa2add271f8e44faa2cc6f5754",
+   "bytes": 5868
+  },
+  {
+   "path": "edgar_sec/domain/document_inventory/__init__.py",
+   "sha256": "ea42ee2c7653935f23c6243b27509654f08a43384841bb63bbef3fe3ae7560ec",
+   "bytes": 79
+  },
+  {
+   "path": "edgar_sec/domain/document_inventory/models.py",
+   "sha256": "3243a8bb28510b0bbefd9463289e9bcf37eb6f79600f5511105548241fb386d1",
+   "bytes": 7755
+  },
+  {
+   "path": "edgar_sec/domain/filing_catalog/__init__.py",
+   "sha256": "a192244fff3d2cedf0a7de95b828c7d22221f17ea603eaf6f45a12876583b964",
+   "bytes": 37
+  },
+  {
+   "path": "edgar_sec/domain/filing_catalog/document_names.py",
+   "sha256": "dec5e076efc6a0da18961f40b5a9a3350fe2c1c33c3fbf8fcd95f510a5d41c65",
+   "bytes": 874
+  },
+  {
+   "path": "edgar_sec/domain/forms/__init__.py",
+   "sha256": "79c810763fce5135edf707ed5a2752f7140a1075c15163fa05a6e30415939341",
+   "bytes": 76
+  },
+  {
+   "path": "edgar_sec/domain/forms/common/__init__.py",
+   "sha256": "ee6a7a9a17ea507dab3cd522961b65eb0185315c91d921256ed0cd3155cc9931",
+   "bytes": 69
+  },
+  {
+   "path": "edgar_sec/domain/forms/common/aliases.py",
+   "sha256": "64ac7530b0b08738bf7caf66ec017064b757c2330dd5bb362ead6ab7e66d300f",
+   "bytes": 12590
+  },
+  {
+   "path": "edgar_sec/domain/forms/common/models.py",
+   "sha256": "e8fdcaa7fdbbe1601bc31c495a949c82dfd0aac65405f8872fc0a24f6b8a2133",
+   "bytes": 4894
+  },
+  {
+   "path": "edgar_sec/domain/forms/common/native_xml.py",
+   "sha256": "1e335d3b5bf9f0a315f0e02e0ca30975ccb56fa4eb3ead629b03dfec5cb3405d",
+   "bytes": 371
+  },
+  {
+   "path": "edgar_sec/domain/forms/common/processing.py",
+   "sha256": "2aba680a92553f09f46f3cb800792b2be65b6b7962ed1bd40563adaf95df525c",
+   "bytes": 2245
+  },
+  {
+   "path": "edgar_sec/domain/forms/common/schemas.py",
+   "sha256": "08ab5208ba582aaac1636b8ea2811cb722adacb720652612fe2d180d1cae268d",
+   "bytes": 5484
+  },
+  {
+   "path": "edgar_sec/domain/forms/common/vocabulary.py",
+   "sha256": "1e1565ba59a6b9459598d7a8780b21f7bcfdbf1438bc283a8974e96b162e40bd",
+   "bytes": 10698
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/__init__.py",
+   "sha256": "a2f01b96bcd20aa940aef95d8848135f6f6b08205949c470a428df5a492fe8db",
+   "bytes": 60
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/annual/__init__.py",
+   "sha256": "fe0c3c3f58dda20d2089c8e93630dd5f0f1c0825eb69701c0dd005af148ec5c7",
+   "bytes": 52
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/annual/checkmarks.py",
+   "sha256": "ed0f69c6d23a97ded1b401664dcce4880e9b0b2e20b45fa195aa925c1541e167",
+   "bytes": 978
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/annual/processing.py",
+   "sha256": "a939b0e5479a381fdd709420d97cb1ef2b661e06348d5f9f2b1bf77b7f04b7b5",
+   "bytes": 1312
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/annual/reports.py",
+   "sha256": "f9213b89086c86c08bf78b2fa8066e42ffd8cbb13f3eea2b0784ec0feb26ff13",
+   "bytes": 347
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/annual/taxonomy.py",
+   "sha256": "f336c6bfb773dd45a1ed7a678d5525d750a80dc4b4fb51ca146cb0dbeb6e4785",
+   "bytes": 12976
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/beneficial_ownership/__init__.py",
+   "sha256": "55930196bc58520d36028df4cc2e63e1109ad47dbfb4d13abf46267b0d801d8f",
+   "bytes": 79
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/beneficial_ownership/processing.py",
+   "sha256": "4bd17a85b42b0334bd51902289ea06d66def96221b488bbf615d7f878917b892",
+   "bytes": 1096
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/beneficial_ownership/taxonomy.py",
+   "sha256": "6ff8edacbb578155b94a1d628d8e523997d8f34875aefd844a9456ff3a183eab",
+   "bytes": 4925
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/current/__init__.py",
+   "sha256": "9d26146022919374ea45a1157dcb03e6e6098d070ca778340d873c5f5e9d1250",
+   "bytes": 64
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/current/checkmarks.py",
+   "sha256": "3d44151c75c1932ae64e7427d6e18d402c352877c3e035588a6e3529d0ad282d",
+   "bytes": 1911
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/current/processing.py",
+   "sha256": "27e99f6d9fd7b45f5390f4c4b511b6ed392a3c504417d60a9942e36fa78bfe09",
+   "bytes": 828
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/current/reports.py",
+   "sha256": "4671e90cfcf098e39506887da0abcab34ea11d0492e1d0d71cba49d29bfce8c1",
+   "bytes": 351
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/current/taxonomy.py",
+   "sha256": "dbd13b9601e31b9120e9f1d72d2bda07508c3c510bcd3633ec15aafdcef802f6",
+   "bytes": 2229
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form144/__init__.py",
+   "sha256": "deab04f6f66cbc8a6f10ebe50bbe4e609827ab6b47027a3e04075f41b0bf1fa6",
+   "bytes": 39
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form144/processing.py",
+   "sha256": "269af2475d75ddaa8cfbf0bcdc037ee469e30bcb2f04a85ed676a927f3d61de1",
+   "bytes": 687
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form144/reports.py",
+   "sha256": "6756d414175057a18a48815fb34a97a0b2a53a3b798f47367e1a7aa218f8bee6",
+   "bytes": 741
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_11k/__init__.py",
+   "sha256": "cfda61d6b41c8890c5035d061adfe0324825273a1efe532146d269f0aea9fdbc",
+   "bytes": 62
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_11k/checkmarks.py",
+   "sha256": "f5b720f38ccc49ddd0cb51d727fd1d9b4d1629cdf2eee5998aca9ea921845069",
+   "bytes": 1475
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_11k/processing.py",
+   "sha256": "751e8e894d7930ddc3c21bea187c713bfbb0a3320c91f98388b969d1ddff49df",
+   "bytes": 736
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_11k/reports.py",
+   "sha256": "f5c27757fd199870a6f6849fac31a1ac0a560789606d347613592ceb2688bd4c",
+   "bytes": 358
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_11k/taxonomy.py",
+   "sha256": "4c99bd0db20d323ab071581d66a838935d5c58dd359ccde68c564cfa1b672f38",
+   "bytes": 1498
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12b25/__init__.py",
+   "sha256": "3536c2c008e7a39a442b3319f0a2c2cb2c8b10ef3e8545774e67c1397cc0ce3c",
+   "bytes": 81
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12b25/checkmarks.py",
+   "sha256": "ad3b5e43328e527fe5af409a90ea9f2122a91c0da49897c6d62675b97ea108c6",
+   "bytes": 4271
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12b25/processing.py",
+   "sha256": "d82ab2c5b15dea7c718220fb2803bb3d5fdea814659e581a4b2930853127fadc",
+   "bytes": 753
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12b25/reports.py",
+   "sha256": "542f81fd7bfa2355d1141996531d4933a492ac0d504a85ff9fb677a638edcb7b",
+   "bytes": 373
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12b25/taxonomy.py",
+   "sha256": "ef58fd31e0ae1882e84a623cbeeb9d77218452c9c22280c9016beec4aa9cb5ae",
+   "bytes": 2007
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12reg/__init__.py",
+   "sha256": "9c2592482befb804cb7a2a71fa6f679a450a56267360a64964c0f666f7ff3490",
+   "bytes": 67
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12reg/checkmarks.py",
+   "sha256": "6eb6088abbfab8c828db1186162ef9532b73a07cf32c0d8d782eea927673bc39",
+   "bytes": 2665
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12reg/models.py",
+   "sha256": "658e17b660350288e0fa54355a9be783bb848d0ae48788364b9034100fae4fa0",
+   "bytes": 365
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12reg/processing.py",
+   "sha256": "1bc267108d471fa49449b0bcdbba38018a4e577ff901684e2ce17da3ffe0c9bd",
+   "bytes": 1494
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12reg/reports.py",
+   "sha256": "3671f7f83445353cb06e965beed4da7204e75ff628cd468517560bf1200ef8cb",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_12reg/taxonomy.py",
+   "sha256": "7bf0856153836d014e530302b4f280ca955b37a1d020dda802b2e423e233e59c",
+   "bytes": 2117
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_13f/__init__.py",
+   "sha256": "07a7dd8e26c4516f731ab90b7cc065fe844e2b64266fbe9df1c70184c31b18a3",
+   "bytes": 50
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_13f/processing.py",
+   "sha256": "27de9f8a0857370e5140a578f257ef0220d737a0fe1ed9e7f48d6b48b767a484",
+   "bytes": 688
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_13f/reports.py",
+   "sha256": "2c61824bab52a33db1f5a5e8f454e801cb3376542dce5cf6920c3637a4368de1",
+   "bytes": 864
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_14a/__init__.py",
+   "sha256": "d8e95c83336282c9c1e073998f79e8db08f21b28d06a51cc23f4c01fa54067e0",
+   "bytes": 67
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_14a/checkmarks.py",
+   "sha256": "46a77d6b4e99857e8c52a5b5aeeb6122deefb140f7d6720bf116249a366b2be1",
+   "bytes": 2547
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_14a/processing.py",
+   "sha256": "2f9ca0da074780a0fcb68b167af280bdaffdfef77231fed4a6d8a9249b83660f",
+   "bytes": 738
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_14a/reports.py",
+   "sha256": "989c41001469a268077c4a5de751c9155258a5e0346def0400988c794b2c68a8",
+   "bytes": 365
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_14a/taxonomy.py",
+   "sha256": "9bb842ee9c3b5e4f1a0c26da9dbdf3c295d66adbe0ac78ef48617662a8742b01",
+   "bytes": 5664
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_15/__init__.py",
+   "sha256": "d2468049713c640070c53952b8d97b2f7864c5e74c9484352de010fa201e64b1",
+   "bytes": 71
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_15/checkmarks.py",
+   "sha256": "525260022f1c35e1d81e6ce9e5089b70675519b496939df2868bc2000bdf4759",
+   "bytes": 1686
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_15/processing.py",
+   "sha256": "e8ebccb99241f1f6cc7a2eddb0df64df6b3c7c64b1cc8e0335f4d5c6e6f4ebd0",
+   "bytes": 728
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_15/reports.py",
+   "sha256": "2d828df4a73d97ab6f81d6d02a7787b193981feeff89def5d2135d4a43bc66e2",
+   "bytes": 356
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_18k/__init__.py",
+   "sha256": "4fb7c2a787a9039802c1d389114469897d56a773e8966850997a194e7d3235db",
+   "bytes": 51
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_18k/processing.py",
+   "sha256": "c9c51bc0d1436e213518d319bcf238d31f26e9c1ad825fefe8af1d518c498403",
+   "bytes": 649
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_18k/reports.py",
+   "sha256": "f5f028bff1d3b4f394d07776f54955e37ba54318b2326be5c022bceb3ed2b95b",
+   "bytes": 347
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_18k/taxonomy.py",
+   "sha256": "b68da185193bff86a494e87233bf3b8040240e72da18390d46bc298305c631e4",
+   "bytes": 3135
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_24f2/__init__.py",
+   "sha256": "1809713c5f6cd802c977ccac7ea59f937a0d38ee497be2f31173963f126dd991",
+   "bytes": 52
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_24f2/processing.py",
+   "sha256": "4e4ac2ce80a78d448ea082c0d859ee88e474c76ff1851f9c8c0347ad13a6c066",
+   "bytes": 658
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_24f2/reports.py",
+   "sha256": "b2980bc2ae1ca8923b0e10aa45f6a341292e0c1e125b72c89975a0af05d509ed",
+   "bytes": 351
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_24f2/taxonomy.py",
+   "sha256": "48eb80db8fabde9f0b8ce6575f30adf1d6eff9552323f2df997bf875e4dc0018",
+   "bytes": 2284
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_25nse/__init__.py",
+   "sha256": "910e0c139424396c9c35ada05e334c04933ddae807ef54f5867bda4e8fda66ae",
+   "bytes": 77
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_25nse/processing.py",
+   "sha256": "6036d1cb15a7c9edc3b580f911ae3f309e222ef88a700ad831488753e5ccfc43",
+   "bytes": 706
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_25nse/reports.py",
+   "sha256": "4fa9afb2e4a0562720bcf8e9c81cbbac978b1f5144fb8cbcd9c34702ab8058fb",
+   "bytes": 874
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f1/__init__.py",
+   "sha256": "034eddafc3eca8560add0ae25f527ff5151e4ae59ac6fe78885590dd8ac0b8ea",
+   "bytes": 54
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f1/processing.py",
+   "sha256": "7d05945541042f183615242be8d75ede994624feae2af60390dd3fde3515e7c0",
+   "bytes": 670
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f1/reports.py",
+   "sha256": "d6b58783c885c293ba33d9fe15d3e7bc8e7008cb3eca04ba58f0fc55382653e2",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f1/taxonomy.py",
+   "sha256": "9464261fd81e49cec1a2336464dc21d37219e95d823ab446fee7bed829d9d438",
+   "bytes": 1628
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f2/__init__.py",
+   "sha256": "47166d21c4bf8bcbabe18795dfc2ab4013e507510e685e7c3705a2440ce83668",
+   "bytes": 54
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f2/processing.py",
+   "sha256": "b200be6be13e310ed4aae42ecd7c10e60157e060d3fcfb1c603d51d38c4bf629",
+   "bytes": 670
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f2/reports.py",
+   "sha256": "1bf84d75e92b018fd9773d2c7e87ec6d1ce26d55b32d409008a80bf1f10723d7",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017f2/taxonomy.py",
+   "sha256": "a9c617780afff12d0db3cc7bbf77f97b17bdecd7efec942d289ffbfc019cd394",
+   "bytes": 1628
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017g/__init__.py",
+   "sha256": "7dfb689ce61d0d0851db38f1081fa1b26e400ff53a7eda649188bf48b58de709",
+   "bytes": 53
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017g/processing.py",
+   "sha256": "bbd84e13305cd63094413735bb22de58ef0859400ed5f20cdf3d2f7ab1d31cdb",
+   "bytes": 663
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017g/reports.py",
+   "sha256": "eb1fc2abaf042e2defee27b2f55351127084b7a8e03436492f53458bee24a0e6",
+   "bytes": 355
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4017g/taxonomy.py",
+   "sha256": "012a8a6a88c31d63cd5ea2d5b01a225f1b8e19abb40a1d8a2bc52ebf350d829c",
+   "bytes": 974
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4024b2/__init__.py",
+   "sha256": "48e79a48930a068c681bb99820587f2c2efacd0ce835d8436d64ae8ac202251d",
+   "bytes": 41
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_4024b2/processing.py",
+   "sha256": "be00b8409d01c00fdcf156125f02686d248c0b96629be9e456ac90b40cd66dd4",
+   "bytes": 531
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40app/__init__.py",
+   "sha256": "c413573e195557b9bc0ffa4f2be297dc8c17a0b4fc086024dad5762243d931c5",
+   "bytes": 53
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40app/processing.py",
+   "sha256": "8c7a4cb7e06082f37e9024e60a6a71478a44486ed591d8977fbc30c111c6b0be",
+   "bytes": 663
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40app/reports.py",
+   "sha256": "4b8990f59163bd9feffe68fda4366d6f460d4f7ab2ce60ef20aae85ed1148675",
+   "bytes": 355
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40app/taxonomy.py",
+   "sha256": "709ed73444ccb4d5b5cab73479ccbd896a55e919c0f6fcc2886246a49267580f",
+   "bytes": 4414
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40f/__init__.py",
+   "sha256": "3fe376e88641af794b627fca24bfcf84921d49cb72763539772e40b6b5bf0f09",
+   "bytes": 62
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40f/checkmarks.py",
+   "sha256": "bbe67e3bcee66d6e9a039ce46acc2d7c84ff84f68a7013a7bf8379ad58089593",
+   "bytes": 2015
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40f/processing.py",
+   "sha256": "f23a8bb679ba7662e76c9b54e04bc8e3e84bd20df9271d77eb88ca7fb87196aa",
+   "bytes": 770
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_40f/reports.py",
+   "sha256": "4be55a1b408b4ef1433ea1931ea5c576c5107db5f778547b22fde8f1c14db900",
+   "bytes": 355
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_424b/__init__.py",
+   "sha256": "b0af65e235072309968f3a2ac263d939b6fb53beef8340a0bcb490eb398d6525",
+   "bytes": 58
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_424b/processing.py",
+   "sha256": "3133410ca9da1e3812b8472a8de6d7fb33bdb6f91947fca62a0107c6bb5ee33d",
+   "bytes": 741
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_424b/reports.py",
+   "sha256": "fa13253ddd74b238d5ea7de432f8ffa6272ac0f7f6be75ff4212081bb0a7491f",
+   "bytes": 360
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_424b/taxonomy.py",
+   "sha256": "03bd00da1575252ede280aebf164d2d01ee9de83d9ac2e0bc9a9de3a94f9b15b",
+   "bytes": 4483
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_425/__init__.py",
+   "sha256": "64e5b888bd1130f61617e6929ddba35c11613ca93ee0751a1f66f2e0d7c10c65",
+   "bytes": 68
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_425/processing.py",
+   "sha256": "14df365fa46801d2625326f7ae2a1552df24a583d266f0387eb0e89142e40672",
+   "bytes": 652
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_425/reports.py",
+   "sha256": "b4c4ddfed75c2151ef799929d4c30dcbd94f3ce115dd08b7860858ee2f24b71a",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_497/__init__.py",
+   "sha256": "05d76f572e3da8701f90507efbda49dbad9d13bfcc4c2a4d6a12c47c5cdaab07",
+   "bytes": 50
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_497/processing.py",
+   "sha256": "d57097487a545fd0e6b8517f2ce6e0e1f961331f2ad24f8fa399f091fed94891",
+   "bytes": 711
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_497/reports.py",
+   "sha256": "a08e5967848e56a31f6bbd92a918ed5341003a7ef14724e3712b7645c8da320a",
+   "bytes": 345
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_497/taxonomy.py",
+   "sha256": "7426a9235aec88810addea638338f36651a21e340ece40c9f8c4b93d1085b996",
+   "bytes": 1223
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_ee/__init__.py",
+   "sha256": "352c77097531badb71555bf11d2bf2ec20df599809c6025885e42ee2668c55fe",
+   "bytes": 71
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_ee/processing.py",
+   "sha256": "bf1fd525325f9ebbd4da21dbbd2645a4b3209ec1c6a37eb1363f67467d967f05",
+   "bytes": 722
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_ee/reports.py",
+   "sha256": "4a7fcd4d705833c144ba12ed7e76590e6af10a687d363255ec7de1593c657bd9",
+   "bytes": 867
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_reports/__init__.py",
+   "sha256": "696364e3ddf782b609a07a8a5ea08f0c6f3ea4d8326462566faa0622bdc20418",
+   "bytes": 56
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_reports/checkmarks.py",
+   "sha256": "df874fdc5551b58a79e8790d8ed8fbb4a5d4da3f0e0c74a48e906ed2fd3ed8cb",
+   "bytes": 1833
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_reports/models.py",
+   "sha256": "5726944a7a9a9dab48474fe47689205973cdc36b4e59c407509a4b686b30febb",
+   "bytes": 328
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_reports/processing.py",
+   "sha256": "3df6af8405fe1056d2ad49af4f1428361a7b176535375dcc2bfdf9e5b3a57761",
+   "bytes": 1004
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_reports/reports.py",
+   "sha256": "394b85e95802b5d291c268e26a404869eab0bf2f673a86b8f4392201535ba55d",
+   "bytes": 376
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_abs_reports/taxonomy.py",
+   "sha256": "ad7bc5b38ad02685092708eaffea95e4a774198c8529e898ed40edb3958a73a7",
+   "bytes": 7113
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_c/__init__.py",
+   "sha256": "749d9bba9f10346287befda7aea3bbdc088af1feb7aa5e7f5665a70b0850cdd1",
+   "bytes": 66
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_c/processing.py",
+   "sha256": "60e5df8202c7ac64c928a79da9c59f5185ace428076a9dd740f633fe0275dfc2",
+   "bytes": 672
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_c/reports.py",
+   "sha256": "443e1514e9c19b3c46f5c38c27585cc02e408c05ed5d5075fcf154a4ed7b38c1",
+   "bytes": 856
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_d/__init__.py",
+   "sha256": "55543e948be7d12139339bf35b5fe76d353dfb74d8574b61cdc9bea2aabca0fb",
+   "bytes": 48
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_d/processing.py",
+   "sha256": "152f8f4bb46f3eb824629caf6233a9e5fabe4357d0c38ed9570c3d90078d2eab",
+   "bytes": 672
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_d/reports.py",
+   "sha256": "f4882cf483aaa50f58ba78f574379497b249e4600feb84b51d6dc30af31fcce4",
+   "bytes": 856
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_drs/__init__.py",
+   "sha256": "1e2fd95b3fbb1bb33dedae91c866c557d2e0336831a27ef40a47b9c6a96e1189",
+   "bytes": 71
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_drs/processing.py",
+   "sha256": "808838bcf008ad9ce9b8602afa50dd7ceae9530e7dc909de3705bd88bdadaf6e",
+   "bytes": 713
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_drs/reports.py",
+   "sha256": "4fbb845de606f6e737d2f4960984b40354fb2b78eb51decc6da8d7242401a760",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f1/__init__.py",
+   "sha256": "3b4f38c181b79d17a060adb9e7b397712b0bd88623686d70b6d048c3d492b383",
+   "bytes": 72
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f1/checkmarks.py",
+   "sha256": "09104b8193eedec3162f47581e2e526fdcaffcb57d56b1b176253bcb60f40b82",
+   "bytes": 2037
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f1/processing.py",
+   "sha256": "97072094da79b5d9be49734555c0533d6f4fa4a4df05b94591acc240a5da9d1f",
+   "bytes": 1264
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f1/reports.py",
+   "sha256": "3f3ca3a2b6bb93de3bfd6b372455cd226df8860528fdd45326215abaca01678a",
+   "bytes": 373
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f1/taxonomy.py",
+   "sha256": "44e507d72ca2445b020d8cd9eb28500fa56a3b6b17833dcd2dd0cec0538683fd",
+   "bytes": 5206
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f3/__init__.py",
+   "sha256": "38a3f55b0de02b5b28a8b1e9354d6d076921cd3edbc0681ee56a01a4f30fa5b7",
+   "bytes": 74
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f3/checkmarks.py",
+   "sha256": "9e4251b34e512db726fc57bea414abaaa5e2d64c59dc0b19f8a63595b6f67685",
+   "bytes": 2091
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f3/processing.py",
+   "sha256": "54492ae3144d3c9b209f276ca6d30a7dd62ce647f98bc13162e57865d50a30ab",
+   "bytes": 762
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f3/reports.py",
+   "sha256": "5b271d07a513f155360f42857c7ed40a7509dd3355e60ccd6ff9221814ef2572",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f3/taxonomy.py",
+   "sha256": "4c2b69adabc9b006264cc7f5de55aec9f24d5f3ff41d9b3c48bc844b820d7677",
+   "bytes": 3248
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f4/__init__.py",
+   "sha256": "3191993bfd423b6f95df647e2babbdd683e4be6add1b0c3da0c12aab16f496e8",
+   "bytes": 74
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f4/checkmarks.py",
+   "sha256": "d5f08306e0ee096df6eb679f873f91b037b420ab9e1f01da1522d11069254f90",
+   "bytes": 1348
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f4/processing.py",
+   "sha256": "ab35e99bc961bad044d17dfdfae55319c48e05e21b7fda86a11e7d4e6d902ba5",
+   "bytes": 762
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f4/reports.py",
+   "sha256": "f075ba718f6a2e5da14e16185fea95bf5d9fce1d70225326ae048fe407ffe2f0",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f4/taxonomy.py",
+   "sha256": "44e07e08a1d3c377f8bb4328e3d5f3ac0708fcc58468c595f24b0666148d206f",
+   "bytes": 4151
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f6/__init__.py",
+   "sha256": "eb3d4c88d6dd08aaa4ea2e7e5562fcc11a885e7e2741cc417c510857f3f8305a",
+   "bytes": 60
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f6/checkmarks.py",
+   "sha256": "fe4da770d64c3c42aa438e5aaa0ae9536f0ed62ce695951abda419525d501d96",
+   "bytes": 1389
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f6/processing.py",
+   "sha256": "d28f91feea5c105e073488fa0067191203bd5b3c47ea9306bbb349cf2f1c7b22",
+   "bytes": 765
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f6/reports.py",
+   "sha256": "74a4e75b007245b063cff0fc67657cc23ca31ed1e76918a80905e993dcb21414",
+   "bytes": 360
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_f6/taxonomy.py",
+   "sha256": "4f7dd4f0707ab8b7528b790331f1851c4223042ccafd0f2e38440abed85c28de",
+   "bytes": 930
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fn/__init__.py",
+   "sha256": "db5398abe4d042df86c82b7a7193ee2620e2f29697c96014a8bc5060b598a799",
+   "bytes": 74
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fn/checkmarks.py",
+   "sha256": "bec9a86827be088fd92a4a39357f2707c7999010f751eb6eb7930105611766ef",
+   "bytes": 1145
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fn/processing.py",
+   "sha256": "11e66eb0f3a1306b7b8080bf78e6be106f72c4a127ab36e19ce7559ad047e25c",
+   "bytes": 766
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fn/reports.py",
+   "sha256": "73f15d0c3c53059e1113792ed688cbb3beb719ad5bc0613d9c7fc1f7c340d649",
+   "bytes": 354
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fwp/__init__.py",
+   "sha256": "c6360bc802d1fbaa24b3f8803ea82332cdb00e48a48eedc0fb4bb5b6b82bc985",
+   "bytes": 57
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fwp/processing.py",
+   "sha256": "f530d5f7fc16767eb5d101856397915960872cc98c7d56a59bdcb53349825c03",
+   "bytes": 690
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fwp/reports.py",
+   "sha256": "d6cc961aef23f2df0d56fa8280f910a3fb7a6174aa17395190f5359acd621e26",
+   "bytes": 375
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_fwp/taxonomy.py",
+   "sha256": "1fb277887f8d0ac42a83012cc8b6742e309048e297e9595549a6b1b7370d92b4",
+   "bytes": 807
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_mjds/__init__.py",
+   "sha256": "0e800af43a3811b6f41f407f7faf8dfe8be0e620d64f5d4543a1fe7d367c80aa",
+   "bytes": 80
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_mjds/checkmarks.py",
+   "sha256": "b70e818889c7f398d7edf30c046e73af92b75661006950ae4fed757404114890",
+   "bytes": 3517
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_mjds/processing.py",
+   "sha256": "c6b1b6553a0e5f253ccd292ff9251c1ddc53ac2e03e17cc52c5fc882c3019a44",
+   "bytes": 1210
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_mjds/reports.py",
+   "sha256": "fb8b2bce0a8fa73515add61d493d7dfdd2d8b3e63a1ab62edf8f186a1b5d36f6",
+   "bytes": 362
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_mjds/taxonomy.py",
+   "sha256": "f97611b00aca4f0eceddc4a1fcdec2eff8b9bf53f0a6fb39ffb210130da665d1",
+   "bytes": 3334
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n23c/__init__.py",
+   "sha256": "5f009e54656f2e5d3945032002f213e5691cf6f88e66370017eea34e79ed6ab3",
+   "bytes": 63
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n23c/processing.py",
+   "sha256": "526acc4a1be4e4b550859a71fe4655c3c14a3b4bbc7cc867c31320461fce4c75",
+   "bytes": 1371
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n23c/reports.py",
+   "sha256": "d5d055539adba74aa2ed5567db717332687cb603f0901ceb8752656471b6eed7",
+   "bytes": 688
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n23c/taxonomy.py",
+   "sha256": "6168be0b1ec5532a4da368f34e15a492288856f6d2b72a70be79b4f0c814d932",
+   "bytes": 3338
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n30d/__init__.py",
+   "sha256": "723bb6e921bc488e30b4b12582e54bf60c4971be0e4527f5bb0a5e81613b60d0",
+   "bytes": 52
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n30d/processing.py",
+   "sha256": "d992fb109031593583d82f11a6c04d6ca9794e35c68129b79a0852d465c2599f",
+   "bytes": 656
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n30d/reports.py",
+   "sha256": "cb5ffe03e181a3b41e650aa40ab2ce50f0769e92d47e0eb6c8bbb392cd7f7b8a",
+   "bytes": 351
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_n30d/taxonomy.py",
+   "sha256": "c01d4a00a0e83af0af34ed0980748a33d8c037a6cc11e4e38db5cf2b7d21a394",
+   "bytes": 2868
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_ncen/__init__.py",
+   "sha256": "924fa9b9597ecc82b608b786a9905340c649ee823e39cc467fccde526a3f16f0",
+   "bytes": 52
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_ncen/processing.py",
+   "sha256": "da52da90828d1d09e85e71faa90cfa808f613dd057f85a06c727a9d2d4f3dfce",
+   "bytes": 690
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_ncen/reports.py",
+   "sha256": "8fb438c158155cf6e683cf60e792e60dce0adedecd0a575168c0fa54a7803392",
+   "bytes": 870
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_ncsr/__init__.py",
+   "sha256": "75640b5f1caf6ccb5d53dbd24a39dad1c0b9a2a9aea085d311a726f154d4dce1",
+   "bytes": 52
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_ncsr/processing.py",
+   "sha256": "3e7cb228c2b9179f5c4d30535208893bc4a282eb7dd51579d6eef92e42d7f1d0",
+   "bytes": 721
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_ncsr/reports.py",
+   "sha256": "ccb5bca82948e5105f57c75a000b64756be0272d5be809d5c4ff8fc6805bfeb1",
+   "bytes": 351
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_ncsr/taxonomy.py",
+   "sha256": "c622ebfbb0b90224f68607b057b4c21349b107fd6ca2337ddbeaa55c21020718",
+   "bytes": 1568
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nmfp/__init__.py",
+   "sha256": "a28f93f7c2a41d808b48590612ddf282d9e1ca866b8603492e2617870badb1bd",
+   "bytes": 52
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nmfp/processing.py",
+   "sha256": "c34b48afbeda5d8cbd5d5f8bcf9ab67dccc34a1b346eecf615a1801fcda6b7f2",
+   "bytes": 690
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nmfp/reports.py",
+   "sha256": "f5337cb8928ea59d7f8b71759146cb416bd31cc30ebe4b9475f38cbc87f5387f",
+   "bytes": 870
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nport/__init__.py",
+   "sha256": "95e54bba80ceb59d515f6b8d0581239e997c6a8ec1ac3ca7fa8302e60aea491e",
+   "bytes": 53
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nport/processing.py",
+   "sha256": "c01ce997237d8576a56b6e5b53fc603ffab7e63f9a20b8eee26eaac61c2d0373",
+   "bytes": 696
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nport/reports.py",
+   "sha256": "7682c3accec5747144502e991dfef8aee29c59cd3426610447f010424b44f9ae",
+   "bytes": 874
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_npx/__init__.py",
+   "sha256": "bddde259c86871c004ad13a1df432023052558371c4f01819730c05c2295d757",
+   "bytes": 51
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_npx/processing.py",
+   "sha256": "349d93e464adce0802b3cb2cfbbae2cb5d791fb1d84571dbbb71252382b13b54",
+   "bytes": 682
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_npx/reports.py",
+   "sha256": "d1957422b0761d5de66ee652e023fc71f499588c9ae3d4b8c056ebe349ed1a70",
+   "bytes": 866
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nq/__init__.py",
+   "sha256": "540a5c1c83222a96cfd903578af8061ef007c04c84ab4da03432faa9ff81c8e9",
+   "bytes": 50
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nq/processing.py",
+   "sha256": "a29e7a6ee4929905f4327f8db1f2b96b1df50daf72eea97f52ed8c0f676d7f38",
+   "bytes": 705
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nq/reports.py",
+   "sha256": "f4edde3895cb709d72f189baebd8f356d08ad179616ab7df00539690876cc233",
+   "bytes": 343
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nq/taxonomy.py",
+   "sha256": "86e79a2f106403274d55c6c36807f40ddb8de6ca676fa39dbdf3077c7c8e3442",
+   "bytes": 774
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nsar/__init__.py",
+   "sha256": "bdd0543b4caf6d246d1d0087de22ff18e5117804d13aed936d010ed9c6817e03",
+   "bytes": 51
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nsar/processing.py",
+   "sha256": "6887beef12a3fb7c3f4d9dd38628df3619158bef8b82030b1e85c339d5eee65f",
+   "bytes": 719
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nsar/reports.py",
+   "sha256": "10fdd0093d53d4e871366c935dc98b7c34b21cdd7bd8a3dab4ce7f842c28702b",
+   "bytes": 349
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nsar/taxonomy.py",
+   "sha256": "cb7a445ddabef738a9bd5cad93db60ebfc40d4788a3d224a3f6848cdce3c41cb",
+   "bytes": 936
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nvp/__init__.py",
+   "sha256": "a31259984c7a56f6849022ae810fc976039d59e31d00dca6531c7b0b6a8e5815",
+   "bytes": 51
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nvp/processing.py",
+   "sha256": "57006ea51febc27cfe9663ba841502488455947485bad9445ae9e1f795f4e35b",
+   "bytes": 649
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nvp/reports.py",
+   "sha256": "c6126e5ce3ec5e6dac5a1d267783801353f48f2e2b83cb768f38edd3dc3772e6",
+   "bytes": 347
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_nvp/taxonomy.py",
+   "sha256": "c06de6ea46a72e6a97b1b409ec939a82a1b79a7d6f5b8fcd6e1f6015b31e6c15",
+   "bytes": 3203
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_rega/__init__.py",
+   "sha256": "9fa01fac08411e935c2d9209cee5f1d9296a692add04acad6885f9bb05393259",
+   "bytes": 74
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_rega/models.py",
+   "sha256": "5d91bd9b16083e1d207c7a23ef9bc67ab01fc896f5efaeacad4520bcc6104d03",
+   "bytes": 991
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_rega/processing.py",
+   "sha256": "5545ed9712ae25258937dc9725ea10d23320aba7f51d10225118257d029a5459",
+   "bytes": 2170
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_rega/reports.py",
+   "sha256": "07799f772fd0454f3a4bc467c5090e79b0f1879386ff92bc7078ed37e676860a",
+   "bytes": 983
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_rega/taxonomy.py",
+   "sha256": "15ba076f4d3d1a387a4f4d346bd750a22ccd42ca2648b01055d8f3fb1ce2752a",
+   "bytes": 6701
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_s6/__init__.py",
+   "sha256": "213e5484abc07df90a918664ceb648bbc62e1caa9b03aec39de3a4ff9d7d16cc",
+   "bytes": 50
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_s6/processing.py",
+   "sha256": "8a4066d86490a73ace8602d3dfccc713d8b2b21a2a9cfd400b317e30fe16a9c1",
+   "bytes": 660
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_s6/reports.py",
+   "sha256": "bdc6d01791f6ce50d1a6e5d100c1a99d2bc3a1478390a3c0f7365001159e28e0",
+   "bytes": 343
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_s6/taxonomy.py",
+   "sha256": "4fd4783d5d29c0413a2c79ae33fa334fe4983562456f1773f0e749892858f422",
+   "bytes": 3087
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_sd/__init__.py",
+   "sha256": "d91326396fa37d74779ebdca5c5bddc6ab3818da38bdef7330f79df298e9fb34",
+   "bytes": 74
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_sd/checkmarks.py",
+   "sha256": "9524d21ce3fa0ab73623885936492bb962f8abe11d3ab2a48216af41e3f09c9e",
+   "bytes": 1308
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_sd/processing.py",
+   "sha256": "41b25b177692ba2488cb11e6dc77bc7a0f8c9057868ce964066c34f8a6a46994",
+   "bytes": 750
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_sd/reports.py",
+   "sha256": "aa80b9e472ed5500f4883fb4c9bc6087ed1da1be7a6f2edf3e8aa513145e3927",
+   "bytes": 310
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_sd/taxonomy.py",
+   "sha256": "e45e2d2782aa15da317566d1e9e1c057fd09180aefab37ae31dddb62492cf78e",
+   "bytes": 824
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_suppl/__init__.py",
+   "sha256": "19ad37527a02c468be3553335f94c264ee491aa1c8916b06fd60987f74989218",
+   "bytes": 49
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_suppl/processing.py",
+   "sha256": "9e0f5650617ee593c6867718640d888365ad8920f47bf898df9c2ef4f7a3c6d7",
+   "bytes": 781
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_suppl/reports.py",
+   "sha256": "e039329919e9869661fe8a79d256ef6155a3e48112d06991309ba2c6027d8acd",
+   "bytes": 357
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_tender/__init__.py",
+   "sha256": "593fb88284149c6d969172833fcb4a9ffb152e9649a5db410fee74f962c84ae3",
+   "bytes": 77
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_tender/checkmarks.py",
+   "sha256": "358ac336f62349014b9fddce069765d7b5c193c9e05c4581dab3a2e8d90a19bf",
+   "bytes": 3520
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_tender/models.py",
+   "sha256": "127db7bc238b61c201f5d3ce5706f7b9a93371233221591243db0f2e5131a0bb",
+   "bytes": 593
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_tender/processing.py",
+   "sha256": "99f908df44d75a7693a8709eae95fd46a36ee64e8e77d966e4048be951ab5866",
+   "bytes": 734
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_tender/reports.py",
+   "sha256": "19c0fb832f590ae5b6b6f25dad8cffd7465e96d137637586b287185c5606b0ef",
+   "bytes": 348
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/form_tender/taxonomy.py",
+   "sha256": "349da59ad73a74910ccf8147225dafd2d70f65098a82b8a59cf6a8b5c28d8c4d",
+   "bytes": 11707
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/ownership/__init__.py",
+   "sha256": "3954046cf55e86acc1717dde719e14d9feb6553102076f2ad2ca5003bb1ec1cb",
+   "bytes": 43
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/ownership/processing.py",
+   "sha256": "d3eea986cbd247bb5fee7df3fe5301ad5d9f666bbf0c7496bd2743725dea7c57",
+   "bytes": 1508
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/ownership/reports.py",
+   "sha256": "7f13d78c6b8de7b5ee3083e642f6657a0b37a5c171cb6404596355bbde24ace5",
+   "bytes": 763
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/processing_catalog.py",
+   "sha256": "56eb430a32cc6d31db2160902d81d67c566136f7b4ce66ed89410897a44d1a52",
+   "bytes": 21088
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/processing_profile_types.py",
+   "sha256": "d98168ac2987572e7dcd1f824dadd8dcfd89247061300efbd183585d8c3b5adb",
+   "bytes": 625
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/processing_profiles.py",
+   "sha256": "33d5780f69359118f1c03d1058a7bcf6ea6165eece8f40cb9e6dab08d77dc870",
+   "bytes": 1923
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/processing_standalone_profiles.py",
+   "sha256": "3526a648c1a937dac1af5db9e1d886c9a464d412adf325bf9baca6e0eb6f9b82",
+   "bytes": 1325
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/quarterly/__init__.py",
+   "sha256": "4027030148d8c58c2d5572aa202f40b2839f737780ed21fb2a9ec2002b1b1c21",
+   "bytes": 55
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/quarterly/checkmarks.py",
+   "sha256": "5ee5d3ffe7b58581c9ed80eeafd5d4528dc51d8e9c10c4f03d1d9528ad79dabd",
+   "bytes": 1042
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/quarterly/processing.py",
+   "sha256": "3d42c9c7e23ae963e51d7c88b40b4ca3b39aeb2a5fc74ad044e19abc2f948455",
+   "bytes": 841
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/quarterly/reports.py",
+   "sha256": "4349b8d91f0b97a1ea46ebd9b3867b9b1834f7dc51cd34f82b1d461629984219",
+   "bytes": 359
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/quarterly/taxonomy.py",
+   "sha256": "21519e0b122fc3255514c20c898ce33350b7bd322e3e82a1430b7464d435e190",
+   "bytes": 2171
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/registration/__init__.py",
+   "sha256": "ed850efe10ca4e3c4a2c4b60c6ec8adf9f2a88f5aa83a90277f3adc931c4ec18",
+   "bytes": 75
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/registration/checkmarks.py",
+   "sha256": "492693e8a13419fc39ca7c110857aa28d5d75895ee0d57c54beeb593c5e422fe",
+   "bytes": 3797
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/registration/processing.py",
+   "sha256": "a642899bab2bda9e2276fb122f944d2ea9da7d638cfdad521eada4cd43547755",
+   "bytes": 2226
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/registration/reports.py",
+   "sha256": "c0365b2cc147401f15c1f8a9abe262809b215371f41fab6b7ef855255ea6c6c6",
+   "bytes": 377
+  },
+  {
+   "path": "edgar_sec/domain/forms/families/registration/taxonomy.py",
+   "sha256": "8dae97078346f294b0ac264fc731b01f6d7cac3e31cf6204d9b81e2e5abe0674",
+   "bytes": 13682
+  },
+  {
+   "path": "edgar_sec/domain/forms/reports.py",
+   "sha256": "580ed407ba41de9dab75c41bc9821cd86a9f82a8748c0eae35f5b7b6b32097db",
+   "bytes": 1672
+  },
+  {
+   "path": "edgar_sec/domain/identity.py",
+   "sha256": "d6ea032b317190831e0a9f5c0be820c1be3794f4e1b2f199a5a58f3a6397d92c",
+   "bytes": 2982
+  },
+  {
+   "path": "edgar_sec/domain/sec_urls.py",
+   "sha256": "08730696d0e586a3fdd25147dcc9c7c674b5aef646fb4fc84f42b89d8980b3aa",
+   "bytes": 27187
+  },
+  {
+   "path": "edgar_sec/engine/__init__.py",
+   "sha256": "628ce3949e8d9250a190b9791b97b14dfe55fc2ebe15c2b4203755935f7ebd5a",
+   "bytes": 248
+  },
+  {
+   "path": "edgar_sec/engine/document/__init__.py",
+   "sha256": "c602ba80cdf020ec2eb2f5d6e137aae97a996ce3f9f7c133993df8bbd94a33ca",
+   "bytes": 87
+  },
+  {
+   "path": "edgar_sec/engine/document/html/__init__.py",
+   "sha256": "900cf60edf8ae28820ad9e7c89525a2669df807d6e3e4d9055f2c354f2dd1c3e",
+   "bytes": 73
+  },
+  {
+   "path": "edgar_sec/engine/document/html/tags.py",
+   "sha256": "8f7251b13f1ae0342abad24dae351e3c6ae2159b7a3b9015567f1f6ada0e491a",
+   "bytes": 2143
+  },
+  {
+   "path": "edgar_sec/engine/document/html/tree.py",
+   "sha256": "36cbcead3fa4d83fa4ba1e6c27f83819886e83bc2a6b0a2262731cb4ec7d9605",
+   "bytes": 17208
+  },
+  {
+   "path": "edgar_sec/engine/document/unpacking/__init__.py",
+   "sha256": "aea36d1c59089aafb58e5eccb9bbffa1b4ea45fdce03cafc0e86bcfb8ce16c6d",
+   "bytes": 248
+  },
+  {
+   "path": "edgar_sec/engine/document/unpacking/streaming.py",
+   "sha256": "dbc4b28372202ef302ab3d6919492625583a6d4adeab0f24e0bf6934abfa9ab8",
+   "bytes": 14385
+  },
+  {
+   "path": "edgar_sec/engine/index_pages/__init__.py",
+   "sha256": "595cbc36262cea9d2b9b2b37280d3742f22339fdfac1b6d266ddcf0d09a9b5bf",
+   "bytes": 81
+  },
+  {
+   "path": "edgar_sec/engine/index_pages/enumeration.py",
+   "sha256": "339ab4c494bff7b5b4973563ccadfd91c7d353381219fff241fd9bd94da4b460",
+   "bytes": 4174
+  },
+  {
+   "path": "edgar_sec/engine/index_pages/parser.py",
+   "sha256": "2b8357fe266dcf14583be801aac2b62eeec646b861f82182e7d1b6d85cd74eaa",
+   "bytes": 13763
+  },
+  {
+   "path": "edgar_sec/engine/submissions/__init__.py",
+   "sha256": "6c9c2476a313369c825f000c9e25164dd12d4f0952914c13bedec7593b5b6226",
+   "bytes": 143
+  },
+  {
+   "path": "edgar_sec/engine/submissions/filings.py",
+   "sha256": "134c6c8ccb7d04c9b99a513623b350dc7cf92b561335513a6b72b5c7cfaecf31",
+   "bytes": 6985
+  },
+  {
+   "path": "edgar_sec/engine/submissions/helpers.py",
+   "sha256": "4f6cf06b669999ec632fd3590c5deb1edf61ce462028c83b9cc8a71c562ade78",
+   "bytes": 4836
+  },
+  {
+   "path": "edgar_sec/foundation/__init__.py",
+   "sha256": "8f90cd56a3904c9155cc5fe3ed89bb4a852b25225580c33a692e50d2032fdfac",
+   "bytes": 71
+  },
+  {
+   "path": "edgar_sec/foundation/hashing.py",
+   "sha256": "8ba8521b3ae8ffaf474ded254229523a67eb8c2a0018e20c50b0590385509ee3",
+   "bytes": 2124
+  },
+  {
+   "path": "edgar_sec/foundation/io.py",
+   "sha256": "21ac12389a9db9d5597357cd812eb403f289d4e32f711ea0cec6947926cec0a3",
+   "bytes": 307
+  },
+  {
+   "path": "edgar_sec/foundation/regex/__init__.py",
+   "sha256": "cc55ccf668a8423773cab22ffacaebfd83991059e97fca483f8755c4118ca9ee",
+   "bytes": 79
+  },
+  {
+   "path": "edgar_sec/foundation/regex/builder.py",
+   "sha256": "b55c24b625ed98fc76b40b6689a9c56c53bdeffa69613c9525a28c89e96415b2",
+   "bytes": 6189
+  },
+  {
+   "path": "edgar_sec/foundation/regex/trie.py",
+   "sha256": "fd5aa2b7d0c6be8b5e83f3e3867f986795f6b108e0cd0e6a239350547e298a75",
+   "bytes": 2706
+  },
+  {
+   "path": "edgar_sec/foundation/serialization.py",
+   "sha256": "24ac4a3e534457c2846b7f6dfd2e589173e874cbc372ce8b104ee9d3afe77479",
+   "bytes": 2874
+  },
+  {
+   "path": "edgar_sec/foundation/text/__init__.py",
+   "sha256": "5c6a64ca84b8a4ebf3829826fb5810b0ba5797768a11d467390c72f89f4f9b15",
+   "bytes": 77
+  },
+  {
+   "path": "edgar_sec/foundation/text/automaton.py",
+   "sha256": "3d5379e46ad207b3e28840b9f2bf3a46e17e76eab10c5fdf9a652c7e7197c7f5",
+   "bytes": 18816
+  },
+  {
+   "path": "edgar_sec/foundation/text/dashes.py",
+   "sha256": "f8edabe66138f4b162b7ccba2437b4626b82093e6d4cdacb9e6a0f6f87b9686a",
+   "bytes": 593
+  },
+  {
+   "path": "edgar_sec/foundation/text/date_patterns.py",
+   "sha256": "8ef64ce1e4145da7694c0a12b5cca964a2293deffd87891c93749acff5a78717",
+   "bytes": 9308
+  },
+  {
+   "path": "edgar_sec/foundation/text/evidence.py",
+   "sha256": "c347627a13cf014d8c68912a4df0a0ff6c56612da202fca94c967d580ddda25b",
+   "bytes": 19348
+  },
+  {
+   "path": "edgar_sec/foundation/text/healing.py",
+   "sha256": "7d7bb90c42844dd221b37a4570b7d0c2ed569ada4d69c02a44c33111721a55e1",
+   "bytes": 7129
+  },
+  {
+   "path": "edgar_sec/foundation/text/normalize.py",
+   "sha256": "311e4920ef77fd122db7192df47db5595c7043cebae5c36a3e1bebe899ab47aa",
+   "bytes": 2731
+  },
+  {
+   "path": "edgar_sec/foundation/text/patterns.py",
+   "sha256": "9d932804914a6d5e26973568c1a8f0ab3bbc49968a31b70d571bc51efb7db810",
+   "bytes": 3680
+  },
+  {
+   "path": "edgar_sec/foundation/text/tokens.py",
+   "sha256": "468e5b773336374555d150dd084433251acdeb74fd9998f9ac5af771cca84035",
+   "bytes": 4453
+  },
+  {
+   "path": "edgar_sec/infra/__init__.py",
+   "sha256": "fdd54a74b03d9b9f6a431ed83dab0cba761a3e594ed65cfeeedae62a1b8e546b",
+   "bytes": 61
+  },
+  {
+   "path": "edgar_sec/infra/broker/__init__.py",
+   "sha256": "df4c85cfbfdd51d64d22ce104fae64797a3482fc4c9245932510640de06d5404",
+   "bytes": 64
+  },
+  {
+   "path": "edgar_sec/infra/broker/broker_client.py",
+   "sha256": "ac68b0cee8cdb080b9b17e81e888ad39e28f8e7ed5f4f58d42b2457e4574a441",
+   "bytes": 7110
+  },
+  {
+   "path": "edgar_sec/infra/broker/sec_broker.py",
+   "sha256": "027decbfe63b5aafce9180db7103cf371801d52b56c16f3d1080b8fafb826f81",
+   "bytes": 3510
+  },
+  {
+   "path": "edgar_sec/infra/sec_http/__init__.py",
+   "sha256": "9688b8d6a21977ac45a6cc871fa3c7537607fd3a4ec179ef70a69cd659e54641",
+   "bytes": 97
+  },
+  {
+   "path": "edgar_sec/infra/sec_http/metrics.py",
+   "sha256": "a1f34af108d4adc204a09fbf9eb39a560a7ad948771532e7953e2eb6cfa0997c",
+   "bytes": 2404
+  },
+  {
+   "path": "edgar_sec/pipelines/__init__.py",
+   "sha256": "4e002e0175bca5cf0402d9e46eb66cf793bd1899cb7c19abad8a5a1df5c4104e",
+   "bytes": 61
+  },
+  {
+   "path": "edgar_sec/pipelines/document_acquisition/__init__.py",
+   "sha256": "76d572319648938c8235f0259f62715fd35b5ce5971cf721850270e1537906bc",
+   "bytes": 48
+  },
+  {
+   "path": "edgar_sec/pipelines/document_acquisition/execution/__init__.py",
+   "sha256": "90d3e4dcdf0cd3960267ab07300e47035638d44a893236737520c42dec8ed013",
+   "bytes": 53
+  },
+  {
+   "path": "edgar_sec/pipelines/document_acquisition/execution/index_selection.py",
+   "sha256": "09850e5109f6ad95a8bbf005169d8a5fdaea454bd4eafe171abee1e2d7357901",
+   "bytes": 4229
+  }
+ ]
+}
