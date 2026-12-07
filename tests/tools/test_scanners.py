@@ -48,13 +48,17 @@ def test_frozen_frame_carry_sanctioned(tmp_path: Path) -> None:
             "derivative_user/engine/ir99-frozen-frame-1675.csv": (
                 f"1,2020,asu2017,ACTIVE_YE,False,{accession},x\n"
             ),
+            "derivative_user/engine/irscore-freeze.json": (
+                f'{{"verification": "governing accession {accession}"}}\n'
+            ),
             "doc.md": f"see {accession}\n",
         },
     )
     hits = live_specifics.scan(root)
     assert [hit[0] for hit in hits] == ["doc.md"]
     assert live_specifics._SANCTIONED_PATHS == {
-        "derivative_user/engine/ir99-frozen-frame-1675.csv"
+        "derivative_user/engine/ir99-frozen-frame-1675.csv",
+        "derivative_user/engine/irscore-freeze.json",
     }
 
 

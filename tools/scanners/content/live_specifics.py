@@ -30,10 +30,13 @@ PATTERNS = [
 ]
 RULE = "live-specifics"
 
-# Sanctioned data carries, by exact path: the frozen IR frame,
-# landed verbatim and sha-pinned under the frame-carry commission;
-# its accession column is data, in dashed and undashed forms.
-_SANCTIONED_PATHS = {"derivative_user/engine/ir99-frozen-frame-1675.csv"}
+# Sanctioned data carries, by exact path: the frozen IR frame
+# (landed verbatim, sha-pinned; its accession column is data) and
+# its freeze record (errata carry governing accessions as data).
+_SANCTIONED_PATHS = {
+    "derivative_user/engine/ir99-frozen-frame-1675.csv",
+    "derivative_user/engine/irscore-freeze.json",
+}
 
 
 def scan(root: Path) -> list[tuple[str, int, str]]:
