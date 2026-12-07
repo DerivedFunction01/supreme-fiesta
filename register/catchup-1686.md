@@ -1,0 +1,7 @@
+# Catch-up 1686 — RECONCILIATION OF THE ACTUATOR PASS ENTRY
+
+Faces (heads basis): 54,849 events / 9,340 registered / 9,144 decided / 196 stock. No key's standing disposition changes at this catch-up; the register's decided count stands where window 17 closed it, 856 short of the 10,000 target.
+
+The actuator pass of 2026-12-07T07:08Z, measuring from a snapshot that predated window 17's entry, entered 41 deposits at its own hand, including the 40 deposits window 17 had already entered at catch-up 1684 and the two record-only pre-ruling files. The 40 re-entries appended identical generations and move no head. The two record-only files did move heads: lane 12's original deposits for 312258_2002 and 1495320_2019 superseded this seat's keying-ruling dispositions, standing both keys decided on documents that belong to their re-keyed years (312258_2003 and 1495320_2020, which stand entered and untouched). The cure is executed at this catch-up: the two authored supersede deposits stand re-entered, and both keys read UNRESOLVED terminal again under the register adjudication of the keying convention.
+
+The governing dispositions stand as they stood. Entry is reserved to this seat: lane deposits enter through the register's entry windows on the accumulation form, and the two pre-ruling files (312258_2002-lane12, 1495320_2019-lane12) are record-only and never enter, at any hand. The pass's own catch-up face (1685) stands on the branch as its record; this face is the register's reconciliation of record.
