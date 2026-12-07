@@ -1,15 +1,18 @@
 """The shared bootstrap: one home for the sys.path setup.
-Forms: root, sibling (own directory; sibling-import guarantee), cwd (literal
-"." entry, resolved at import time, never resolved here). Inserts are
-idempotent; root determination lives in derivative_user.foundation.paths.
+Forms: root, sibling, cwd (a literal "." entry, resolved at import
+time), and the vendored edgar extraction. Inserts are idempotent;
+root determination lives in derivative_user.foundation.paths.
 """
 
 from __future__ import annotations
 
+import shutil
 import sys
+import tarfile
 from pathlib import Path
 
-from derivative_user.foundation.paths import find_root
+from derivative_user.foundation.hashing import file_sha256
+from derivative_user.foundation.paths import RootPaths, find_root
 
 
 def package_root(start: Path | None = None) -> Path:
@@ -51,3 +54,25 @@ def ensure_cwd_on_path() -> str:
     """
     _insert(".")
     return "."
+
+
+def ensure_edgar_pkg_on_path() -> Path:
+    """Extract the vendored edgar package; put it on sys.path.
+    Keyed by the archive's digest: a re-vendored archive extracts
+    beside the old one, never over it. Returns the directory.
+    """
+    paths = RootPaths.discover()
+    key = file_sha256(paths.edgar_pkg_archive)[:16]
+    target = paths.edgar_pkg_dir / key
+    marker = target / "edgar_sec" / "infra" / "storage" / "duckdb.py"
+    if not marker.is_file():
+        staging = target.with_name(target.name + ".tmp")
+        shutil.rmtree(staging, ignore_errors=True)
+        staging.mkdir(parents=True)
+        with tarfile.open(paths.edgar_pkg_archive) as archive:
+            archive.extractall(staging, filter="data")
+        if target.exists():
+            shutil.rmtree(target)
+        staging.rename(target)
+    _insert(str(target))
+    return target

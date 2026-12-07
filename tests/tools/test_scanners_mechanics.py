@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from tools.scanners.mechanics import (
+    fire_materialization,
     json_io,
     sql_interpolation,
     uncompiled_regex,
@@ -167,3 +168,101 @@ def test_security_baseline_convicts_unsafe_forms(tmp_path: Path) -> None:
     hits = security_baseline.scan(tmp_path)
     assert {rel for rel, _l, _r in hits} == {"derivative_user/mod.py"}
     assert len(hits) == 3
+
+
+_REAL_ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_fire_materialization_convicts_the_standing_hitcontext(
+    tmp_path: Path,
+) -> None:
+    source = (_REAL_ROOT / "derivative_user/engine/hitcontext.py").read_text(
+        encoding="utf-8"
+    )
+    root = _tree(tmp_path, {"derivative_user/engine/specimen.py": source})
+    hits = fire_materialization.scan(root)
+    rules = {rule for _r, _l, rule in hits}
+    assert "fire-materialization/list-surface" in rules
+    assert "fire-materialization/list-accumulation" in rules
+    assert "fire-materialization/jsonl-read" in rules
+    assert "fire-materialization/jsonl-write" in rules
+
+
+def test_fire_materialization_convicts_jsonl_corpus_forms(
+    tmp_path: Path,
+) -> None:
+    _tree(
+        tmp_path,
+        {
+            "derivative_user/engine/fire.py": (
+                "import json\n\n\n"
+                "def fire(path, out):\n"
+                "    rows = []\n"
+                "    with open('bodies.jsonl') as handle:\n"
+                "        for line in handle:\n"
+                "            rows.append(json.loads(line))\n"
+                "    return rows\n"
+            ),
+        },
+    )
+    hits = fire_materialization.scan(tmp_path)
+    rules = {rule for _r, _l, rule in hits}
+    assert "fire-materialization/jsonl-name" in rules
+    assert "fire-materialization/jsonl-read" in rules
+    assert "fire-materialization/list-accumulation" in rules
+
+
+def test_fire_materialization_passes_streaming_and_duckdb_forms(
+    tmp_path: Path,
+) -> None:
+    _tree(
+        tmp_path,
+        {
+            "derivative_user/engine/fire.py": (
+                "import json\n\n\n"
+                "def contexts(bodies, writer):\n"
+                "    for doc_id, text in bodies:\n"
+                "        yield doc_id, text\n\n\n"
+                "def counts(con, writer):\n"
+                "    cursor = con.execute('SELECT doc_id FROM bodies')\n"
+                "    while True:\n"
+                "        batch = cursor.fetchmany(512)\n"
+                "        if not batch:\n"
+                "            break\n"
+                "        writer.write_batch(batch)\n\n\n"
+                "def account(path):\n"
+                "    return json.loads(path.read_text(encoding='utf-8'))\n"
+            ),
+        },
+    )
+    assert fire_materialization.scan(tmp_path) == []
+
+
+def test_fire_materialization_population_line(tmp_path: Path) -> None:
+    shape = (
+        "import json\n\n\n"
+        "def fire(handle):\n"
+        "    rows = []\n"
+        "    for line in handle:\n"
+        "        rows.append(json.loads(line))\n"
+        "    return rows\n"
+    )
+    _tree(
+        tmp_path,
+        {
+            "derivative_user/domain/register/staging.py": shape,
+            "derivative_user/engine/irscore.py": shape,
+            "tools/fire_tool.py": shape,
+        },
+    )
+    assert fire_materialization.scan(tmp_path) == []
+
+
+def test_fire_materialization_real_tree_sanctioned_only() -> None:
+    assert fire_materialization.scan(_REAL_ROOT) == []
+    noticed = {rel for rel, _l, _r in fire_materialization.notices(_REAL_ROOT)}
+    assert noticed == {
+        "derivative_user/engine/hitcontext.py",
+        "derivative_user/engine/families/harvest.py",
+        "derivative_user/engine/families/hitcache.py",
+    }

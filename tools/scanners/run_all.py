@@ -24,6 +24,7 @@ from tools.scanners.content import (
 )
 from tools.scanners.mechanics import (
     csv_loader,
+    fire_materialization,
     json_io,
     sql_interpolation,
     uncompiled_regex,
@@ -51,6 +52,7 @@ SCANNERS = [
     scratch_residue,
     csv_loader,
     whole_store_read,
+    fire_materialization,
     one_home,
     in_place_binary,
     layers,

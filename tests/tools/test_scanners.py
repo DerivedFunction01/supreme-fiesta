@@ -59,6 +59,7 @@ def test_frozen_frame_carry_sanctioned(tmp_path: Path) -> None:
     assert live_specifics._SANCTIONED_PATHS == {
         "derivative_user/engine/ir99-frozen-frame-1675.csv",
         "derivative_user/engine/irscore-freeze.json",
+        "pkg-manifest.json",
     }
 
 

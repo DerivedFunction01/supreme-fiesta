@@ -31,11 +31,12 @@ PATTERNS = [
 RULE = "live-specifics"
 
 # Sanctioned data carries, by exact path: the frozen IR frame
-# (landed verbatim, sha-pinned; its accession column is data) and
-# its freeze record (errata carry governing accessions as data).
+# (verbatim, sha-pinned; accessions are data), its freeze record,
+# and the vendored package manifest (roots name modules as data).
 _SANCTIONED_PATHS = {
     "derivative_user/engine/ir99-frozen-frame-1675.csv",
     "derivative_user/engine/irscore-freeze.json",
+    "pkg-manifest.json",
 }
 
 
