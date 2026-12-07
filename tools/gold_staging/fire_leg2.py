@@ -18,10 +18,10 @@ VR = str(VENUE / "bin/venue-run")
 RESULTS = VENUE / "results"
 
 KEYS = [
-    ("1021635", "2002"), ("1601485", "2021"), ("814926", "2012"),
-    ("717720", "1997"), ("1434517", "2008"), ("764038", "2018"),
-    ("1040971", "2007"), ("800454", "1998"), ("1578422", "2021"),
-    ("1420569", "2009"),
+    ("351936", "2008"), ("874733", "1998"), ("72444", "2015"),
+    ("1163612", "2006"), ("1084765", "2024"), ("318306", "2005"),
+    ("1712543", "2018"), ("773319", "1997"), ("1084827", "2004"),
+    ("862147", "1996"),
 ]
 
 FILES = ["stage_extract.py", "run.sh", "keys.json", "ir.json", "fx.json",
@@ -78,16 +78,16 @@ manifest = {
 (DEST / "job.json").write_text(json.dumps(manifest, indent=1))
 print("job dir rebuilt:", DEST)
 
-EV = ("lane 13 gold register leg-2 staging fire (2026-12-07 12:04 EST cron): "
+EV = ("lane 13 gold register leg-2 staging fire (2026-12-07 13:04 EST cron): "
       "draw batch from refreshed queue seed 20261207 (queue refreshed 2026-12-06, commit 8cc23257d, and successors) - next ten unregistered filings in queue order, skipping every CIK x year already in knowns.csv, skipping 20388_1999 (position 255, body-not-readable) and skipping 877902_1999 (position 323, body-not-readable after two consecutive staged extraction failures) "
-      "(positions 325,326,327,328,329,330,331,332,333,334), "
-      "all ten unregistered at selection, verified this run against the refreshed register (store export, 57,459 entry events / 9,838 distinct keys), and zero register filings lack cr/eq rows, so draw kind; "
-      "the staged batch at this run's start (same ten keys, run lane13-gold-stage-20261207T165229Z) stood short at leg 1 (staging_collection_short: the ten filing texts are missing at the named results path; counts.json and stage-report.json stand collected there but carry the per-key error 'broker fetch failed: [Errno 2] No such file or directory' for all ten keys, and the run record stands failed with exit code 2 - a venue-side broker failure over all keys, the third consecutive broker failure for this batch, not a per-filing body failure, so no key is marked body-not-readable), so its manifest was cleared under the leg-1 exception with no deposit this run and its ten unregistered keys are redrawn in this batch in queue order; strata (fas133 3, asu2017 2, fas161 2, pre133 2, offsetting 1); "
+      "(positions 335,336,337,338,339,340,343,345,349,350; positions 341,342,344,346,347,348 already registered), "
+      "all ten unregistered at selection, verified this run against the refreshed register (store export, 57,594 entry events / 9,865 distinct keys), and zero register filings lack cr/eq rows, so draw kind; "
+      "no staged manifest stood at this run's start: the prior batch (queue 325-334, run lane13-gold-stage-20261207T172052Z) already stands committed entire at HEAD (129d1280a), and the prior run's leg-2 fire for this same batch (run lane13-gold-stage-20261207T174124Z, sealed with these same ten keys) stands launch-lost - its record reads running with bytes_moved 0, an empty daemon log, no results directory, and its claim deadline long past; a resume attempt this run was refused by the runner (the run's venue state could not be read - a resume never re-drives blind), so this run re-fires fresh under the fire script's own in-flight guard, which reads no in-flight run in the daemon logs; strata (fas133 4, pre133 3, offsetting 2, asu2017 1); "
       "the MSI local forwarder port 2222 was verified OPEN immediately before this fire; "
       "fired from the staging code's TRACKED home "
       "(tools/gold_staging in the lifecycle repo). "
       "stage_extract.py is the pinned acquisition re-route form "
-      "(sha256 eb8201fcf20a); pkg.tar.gz + pkg-manifest.json ride the uploads; "
+      "(sha256 727b9775df44); pkg.tar.gz + pkg-manifest.json ride the uploads; "
       "the fire script bars its own reseal while a run of the job stands "
       "in flight.")
 r = subprocess.run([VR, "--seal", JOB, "--evidence", EV],
