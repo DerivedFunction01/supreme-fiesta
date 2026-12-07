@@ -42,6 +42,16 @@ PHRASE_REASONS = frozenset({"ATTESTED_ONLY", "TERM_OF_ART", "SPECIMEN_LITERAL"})
 _POSSESSIVE = {"we": "our"}
 _OBJECT = {"we": "us"}
 
+_SLOT_RE = re.compile(r"\{(\w+)\}")
+_CUT_RE = re.compile(r"[.;]")
+_WORD_RE = re.compile(r"[a-z']+")
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_TRAILING_TOKEN_RE = re.compile(r"([A-Za-z]+(?:'[A-Za-z]+)?)\s*$")
+_LEADING_TOKEN_RE = re.compile(r"\s*([A-Za-z]+(?:'[A-Za-z]+)?)")
+_STRIP_FILL_LEAD_RE = re.compile(r"^[A-Za-z]+(?:'[A-Za-z]+)?\s+")
+_STRIP_FOLLOW_LEAD_SPACED_RE = re.compile(r"^\s*[A-Za-z]+(?:'[A-Za-z]+)?")
+_STRIP_FOLLOW_LEAD_RE = re.compile(r"^[A-Za-z]+(?:'[A-Za-z]+)?\s?")
+
 
 @dataclass(frozen=True)
 class SlotFill:
@@ -424,7 +434,7 @@ class _Resolver:
         """The construction governing a paradigm slot, from the skeleton/fills: the
         nearest signal — modal, negation/be/have auxiliary, infinitive or passive
         tail — or "plain". Non-auxiliary verb fills spend it; subject fills reopen."""
-        parts = re.split(r"\{(\w+)\}", self.record.skeleton)
+        parts = _SLOT_RE.split(self.record.skeleton)
         signal: str | None = None
         for i, part in enumerate(parts):
             if i % 2 == 1:
@@ -449,9 +459,9 @@ class _Resolver:
                 continue
             text = part
             if "." in text or ";" in text:
-                text = re.split(r"[.;]", text)[-1]
+                text = _CUT_RE.split(text)[-1]
                 signal = None
-            words = re.findall(r"[a-z']+", text.lower())
+            words = _WORD_RE.findall(text.lower())
             if not words:
                 continue
             if words[-1] == "to":
@@ -616,7 +626,7 @@ _TOKEN_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 
 
 def _trailing_token(text: str) -> str | None:
-    match = re.search(r"([A-Za-z]+(?:'[A-Za-z]+)?)\s*$", text)
+    match = _TRAILING_TOKEN_RE.search(text)
     if match is None:
         return None
     if match.start(1) > 0 and not text[match.start(1) - 1].isspace():
@@ -625,7 +635,7 @@ def _trailing_token(text: str) -> str | None:
 
 
 def _leading_token(text: str) -> str | None:
-    match = re.match(r"\s*([A-Za-z]+(?:'[A-Za-z]+)?)", text)
+    match = _LEADING_TOKEN_RE.match(text)
     if match is None:
         return None
     end = match.end(1)
@@ -637,14 +647,14 @@ def _leading_token(text: str) -> str | None:
 def _assemble_text(skeleton: str, fills: dict[str, SlotFill]) -> str:
     """Substitute the resolved fills into the skeleton, resolving
     the doubled-token seam at each slot boundary."""
-    parts = re.split(r"\{(\w+)\}", skeleton)
+    parts = _SLOT_RE.split(skeleton)
     text = parts[0]
     for i in range(1, len(parts), 2):
         fill = fills[parts[i]].value
         following = parts[i + 1]
         lead = _leading_token(fill)
         if lead is not None and (_trailing_token(text) or "").lower() == lead.lower():
-            stripped = re.sub(r"^[A-Za-z]+(?:'[A-Za-z]+)?\s+", "", fill, count=1)
+            stripped = _STRIP_FILL_LEAD_RE.sub("", fill, count=1)
             if stripped:
                 fill = stripped
         trail = _trailing_token(fill)
@@ -653,13 +663,9 @@ def _assemble_text(skeleton: str, fills: dict[str, SlotFill]) -> str:
             and (_leading_token(following) or "").lower() == trail.lower()
         ):
             if following[:1].isspace():
-                following = re.sub(
-                    r"^\s*[A-Za-z]+(?:'[A-Za-z]+)?", "", following, count=1
-                )
+                following = _STRIP_FOLLOW_LEAD_SPACED_RE.sub("", following, count=1)
             else:
-                following = re.sub(
-                    r"^[A-Za-z]+(?:'[A-Za-z]+)?\s?", "", following, count=1
-                )
+                following = _STRIP_FOLLOW_LEAD_RE.sub("", following, count=1)
         text += fill + following
     return text
 
@@ -683,7 +689,7 @@ def _leaf_shapes(
     instruments = [f for f in fills if f.kind == "entity" and f.source == "instruments"]
     for fill in instruments:
         shapes.append(shape("term", text=fill.value))
-    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    sentences = [s for s in _SENTENCE_SPLIT_RE.split(text) if s.strip()]
     for fill in instruments:
         for sentence in sentences:
             tokens = sentence.replace(",", " ").split()
@@ -737,7 +743,7 @@ def render(
         )
     resolver = _Resolver(record, key, ctx, rng)
     ordered: list[str] = []
-    for match in re.finditer(r"\{(\w+)\}", record.skeleton):
+    for match in _SLOT_RE.finditer(record.skeleton):
         if match.group(1) not in ordered:
             ordered.append(match.group(1))
     for slot_name in ordered:

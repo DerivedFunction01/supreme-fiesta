@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from generator2 import arrays, entities, intents, paradigms, paths, tables, templates
@@ -161,9 +162,18 @@ _AMOUNT_DATE = re.compile(
     r"September|October|November|December)\b"
 )
 
+_MINED_ID_RE = re.compile(r"^T\d+$")
+_TOKEN_RE = re.compile(r"[A-Za-z']+")
+
+
+@cache
+def _form_re(form: str) -> re.Pattern[str]:
+    """The whole-word pattern for a cited form, compiled once per form."""
+    return re.compile(r"\b" + re.escape(form) + r"\b", re.IGNORECASE)
+
 
 def _contains(form: str, text: str) -> bool:
-    return re.search(r"\b" + re.escape(form) + r"\b", text, re.IGNORECASE) is not None
+    return _form_re(form).search(text) is not None
 
 
 def _citation_resolves(citation: str, pronouncement_ids: set[str]) -> bool:
@@ -175,7 +185,7 @@ def _citation_resolves(citation: str, pronouncement_ids: set[str]) -> bool:
     if kind == "rule":
         return ident in REGISTER_RULE_IDS
     if kind == "mined":
-        return bool(re.match(r"^T\d+$", ident)) or "-" in ident
+        return bool(_MINED_ID_RE.match(ident)) or "-" in ident
     return kind in {"specimen", "tagger", "grammar"}
 
 
@@ -258,7 +268,7 @@ def _fixity_findings(root: Path) -> tuple[Finding, ...]:
                         )
                     )
                 if reason == "GRAMMAR_FRAME":
-                    tokens = re.findall(r"[A-Za-z']+", text.lower())
+                    tokens = _TOKEN_RE.findall(text.lower())
                     content = [t for t in tokens if t not in FUNCTION_WORDS]
                     if content:
                         findings.append(

@@ -8,7 +8,6 @@ import random
 from dataclasses import replace as dc_replace
 
 import pytest
-
 from generator2 import composer, engine, sections
 from generator2.contracts import (
     ActionKind,

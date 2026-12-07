@@ -7,11 +7,12 @@ from __future__ import annotations
 import re
 
 import pytest
-
 from generator2 import templates, validate
 from generator2.records import Refusal
 from generator2.templates import TemplateRecord
 from generator2.tests.conftest import write_tree
+
+_SLOT_RE = re.compile(r"\{(\w+)\}")
 
 PROV = {"source": "S6", "evidence": "mined-templates-ir"}
 
@@ -44,7 +45,7 @@ def _record(**overrides) -> dict:
 
 
 def _render(record: TemplateRecord, fills: dict[str, str]) -> str:
-    return re.sub(r"\{(\w+)\}", lambda m: fills[m.group(1)], record.skeleton)
+    return _SLOT_RE.sub(lambda m: fills[m.group(1)], record.skeleton)
 
 
 def test_substitution_probe() -> None:

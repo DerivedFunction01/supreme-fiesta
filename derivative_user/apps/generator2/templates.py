@@ -14,6 +14,8 @@ from pathlib import Path
 from generator2 import paths
 from generator2.records import CategoryMismatch, Provenance, Refusal, load_json
 
+_WHITESPACE_RE = re.compile(r"\s+")
+
 SLOT_KINDS = frozenset(
     {"array", "entity", "paradigm", "state", "era", "derived", "list"}
 )
@@ -100,7 +102,7 @@ def tile_fixed_spans(
     compares whitespace-squashed text. Returns (uncovered, leftover spans)."""
 
     def squash(text: str) -> str:
-        return re.sub(r"\s+", "", text)
+        return _WHITESPACE_RE.sub("", text)
 
     undeclared: list[str] = []
     idx = 0

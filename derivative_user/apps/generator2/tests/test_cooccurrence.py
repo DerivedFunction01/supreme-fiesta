@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from generator2.contracts import (
     ActionKind,
     ActionLeg,

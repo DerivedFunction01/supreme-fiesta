@@ -53,6 +53,8 @@ from generator2.state import (
 )
 from generator2.tables import table_records
 
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+
 USE_KINDS = frozenset(
     {ActionKind.INITIATE, ActionKind.HOLD, ActionKind.INCREASE, ActionKind.DECREASE}
 )
@@ -611,7 +613,7 @@ def _near_pair_failures(
     failures: list[str] = []
     sentences: list[list[str]] = []
     for render in renders:
-        for sentence in re.split(r"(?<=[.!?])\s+", render.text):
+        for sentence in _SENTENCE_SPLIT_RE.split(render.text):
             sentences.append(sentence.replace(",", " ").lower().split())
     for pair in getattr(spec, "near_pairs", ()):
         ok = False

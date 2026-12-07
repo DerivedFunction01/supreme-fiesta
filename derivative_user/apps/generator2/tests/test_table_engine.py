@@ -5,10 +5,10 @@ cells from placed pairs' facts; an unattested era refuses."""
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import replace as dc_replace
 
 import pytest
-
 from generator2 import composer, engine, table_engine, tables
 from generator2.contracts import (
     ActionKind,
@@ -19,6 +19,8 @@ from generator2.contracts import (
     RiskClass,
 )
 from generator2.records import UnattestedCrossing
+
+_YEAR_PAIR_RE = re.compile(r"\byear\s+year\b", re.I)
 
 FACTS = engine.PositionFacts(
     instrument="interest_rate_swap",
@@ -64,15 +66,13 @@ def test_table_rendered_from_state(data, persona) -> None:
 def test_caption_header_seam_composes_once(data, persona) -> None:
     # Maturity caption ends "…by year", header array opens "Year": a naive
     # join doubles the token, so the caption takes a colon at the seam.
-    import re
-
     record = tables.table_records()["mat_expected_maturity"]
     result = table_engine.render_table(
         record, data.templates, _ctx(data, persona), random.Random(6)
     )
     assert f"{record.caption}:" in result.text
     assert "Year | Notional amount | Fair value" in result.text
-    assert not re.search(r"\byear\s+year\b", result.text, re.I)
+    assert not _YEAR_PAIR_RE.search(result.text)
     assert result.fills[0].value == record.caption
 
 

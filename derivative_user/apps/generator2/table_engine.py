@@ -15,6 +15,8 @@ from generator2.records import UnattestedCrossing, UnresolvedReference
 from generator2.tables import TableRecord
 from generator2.templates import TemplateRecord
 
+_WORD_RE = re.compile(r"[A-Za-z]+")
+
 
 def _row_family_records(
     record: TableRecord,
@@ -53,8 +55,8 @@ def _caption_line(caption: str, header_line: str) -> str:
     """The composed caption line: where the header's first entry repeats the caption's
     final word ("…by year" over "Year"), the caption takes a colon — a title's natural
     terminator — so the seam does not read as a doubled token; the fill is unchanged."""
-    cap_words = re.findall(r"[A-Za-z]+", caption)
-    head_words = re.findall(r"[A-Za-z]+", header_line)
+    cap_words = _WORD_RE.findall(caption)
+    head_words = _WORD_RE.findall(header_line)
     if cap_words and head_words and cap_words[-1].lower() == head_words[0].lower():
         return f"{caption}:"
     return caption

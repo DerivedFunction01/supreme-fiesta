@@ -5,7 +5,6 @@ channel; unsatisfiable sets refuse named; absence ≠ explicit non-use."""
 from __future__ import annotations
 
 import pytest
-
 from generator2 import generate
 from generator2.contracts import (
     ActionKind,

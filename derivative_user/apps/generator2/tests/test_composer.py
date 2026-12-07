@@ -5,7 +5,6 @@ co-occurrence/UnanchoredComposition, panels, trace, determinism."""
 from __future__ import annotations
 
 import pytest
-
 from generator2 import generate, validate
 from generator2.contracts import (
     ArmsMix,

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from generator2 import inventory
 from generator2.contracts import EraId, RiskClass
 from generator2.records import Refusal, UnattestedCrossing
