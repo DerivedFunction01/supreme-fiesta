@@ -1,0 +1,3 @@
+# Catch-up 1701 — ENTRY WINDOW 31
+
+Faces (heads basis): 57,089 events / 9,764 registered / 9,566 decided / 198 stock. The register stands 434 decided short of the 10,000 target. Thirty-two deposits entered: lane 08's nineteen t162/t166 reads (888491_1999 INACTIVE entire on the governing accession 0001051964-00-000009, read on lane 02's tranche capture — the accession-route cure's register-side closure for that key), lane 14's t164 pair (both INACTIVE), and eleven of the t163/t165 reads from lanes 07 and 12. Non-INACTIVE outcomes: 1267395_2014 ir ACTIVE_YE; 1064015_2005 ir EXITED_YE; 912564_1996, 919628_2009, 1345126_2011 ir ACTIVE_YE.

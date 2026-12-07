@@ -54,24 +54,31 @@ resolves subjects through its catalog dataset, which the staging job
 does not carry. The route's output feeds the acquisition census on
 the subject's own record, which is where its resolution lands.
 
-The derivation leg (the period-of-report cure, unchanged semantics):
-for a key carrying only (cik, fiscal_year), the acceptance rule keys
-on the PERIOD OF REPORT — the fiscal period the filing covers — not
-on calendar-year equality with the reportDate. The cured leg censuses
-the filer's own record entire through the acquisition record leg,
-takes the annual family as filed, and selects in tiers: (A) the
-period of report ends in the keyed fiscal year; (B) the period field
-stands blank on the record, with filingDate in the fiscal year or the
-year after; (C) the period pairing stands shifted a year either side,
-with filingDate in the fiscal year or the year after. Within a tier,
-originals stand before amendments and the first candidate whose body
-carries a financial-statements surface governs (the t111 rule: an
-amendment shell yields to the original annual). Tiers B and C are
-verified on the candidate's own cover: the fiscal-year-ended year
-read from the cover must equal the keyed fiscal year. Year validation
-is reference-year-relative only: candidate rows anchor within
-[fiscal year - 15, fiscal year + 20]; no fixed calendar lock and no
-century-form filtering enters the derivation.
+The derivation leg (the period-of-report cure, with the accession-route
+cure of 2026-12-07): for a key carrying only (cik, fiscal_year), the
+acceptance rule keys on the PERIOD OF REPORT — the fiscal period the
+filing covers — not on calendar-year equality with the reportDate. The
+cured leg censuses the filer's own record entire through the
+acquisition record leg, takes the annual family as filed, and selects
+in tiers: (A) the period of report ends in the keyed fiscal year; (B)
+the period field stands blank on the record, with filingDate in the
+fiscal year or the year after; (C) the period pairing stands shifted a
+year either side, with filingDate in the fiscal year or the year
+after. Within a tier, originals stand before amendments and the first
+candidate whose body carries a financial-statements surface governs
+(the t111 rule: an amendment shell yields to the original annual).
+Tiers B and C are verified on the candidate's own cover: the
+fiscal-year-ended year read from the cover must equal the keyed fiscal
+year — a candidate whose cover year cannot be read is not accepted on
+surface alone (the cover-unverified acceptance form is struck). A
+tier-A candidate whose document leg fails steps only within tier A —
+same period of report, period-safe; when every tier-A candidate's
+document leg has failed the key fails with a named error: the walk
+never steps from a failed governing candidate to a different-period
+candidate. Year validation is reference-year-relative
+only: candidate rows anchor within [fiscal year - 15, fiscal year +
+20]; no fixed calendar lock and no century-form filtering enters the
+derivation.
 
 Every fetch routes through the host-local SecBroker. Counting form
 (unchanged): every battery term regex from the class JSONs
@@ -594,10 +601,11 @@ def derive_annual(cik, fy, detail):
                             "established on the cover (record period "
                             "field blank or shifted)", doc, pin_source,
                             text, cy)
-                if surf and cy is None:
-                    return (subject, r, "derived: period pairing on the "
-                            "filing window (cover period unverified, "
-                            "surface present)", doc, pin_source, text, cy)
+                if cy is None:
+                    detail.append(f"candidate {acc_d}: cover period year "
+                                  f"unreadable; rejected — a candidate "
+                                  f"whose cover year cannot be read is "
+                                  f"not accepted on surface alone")
         if t == 0 and first_of_tier is not None:
             r, doc, pin_source, text, cy, surf = first_of_tier
             detail.append("period tier: no candidate carried a statements "
@@ -607,6 +615,12 @@ def derive_annual(cik, fy, detail):
             return (subject, r, "derived: period of report ends in the "
                     "keyed fiscal year (surface absent, named)", doc,
                     pin_source, text, cy)
+        if t == 0 and tiers[0]:
+            raise RuntimeError(
+                "every governing (period-tier) candidate's document leg "
+                "failed; the key fails — the walk does not step from a "
+                "failed governing candidate to a different-period "
+                "candidate")
     detail.append("no annual candidate on the key CIK's own record "
                   "inside the period tiers")
     raise RuntimeError(
