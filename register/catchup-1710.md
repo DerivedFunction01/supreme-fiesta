@@ -1,0 +1,3 @@
+# Catch-up 1710 — ENTRY WINDOW 40
+
+Faces (heads basis): 57,759 events / 9,898 registered / 9,699 decided / 199 stock. The register stands 301 decided short of the 10,000 target. Thirteen deposits entered: the 18:51Z pass's four pool commissions entire (the pass's stale-snapshot delivery was not relayed; its commissions were verified at relay against the store and entered here on their own files). Non-INACTIVE outcomes: 1832332_2021 ir ACTIVE_YE; 1050743_2022 ir ACTIVE_YE; 1737953_2019 eq ACTIVE_YE (the document anchors on the fiscal year ended March 31, 2020 under the claimed 2019 key; the anchoring is named on the deposit's face).
