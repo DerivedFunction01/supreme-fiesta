@@ -29,9 +29,8 @@ DOWNWARD = (
 
 UPWARD = {"engine", "composer", "sections", "generate", "quantities"}
 
-# Where each module file stands after the folder-density
-# regrouping: the stock loaders in stock/, the surfaces in
-# surfaces/, the rest at root; layers resolve by leaf name.
+# Where each module file stands after the regrouping:
+# stock/ and surfaces/ hold their groups, the rest at root.
 _FILES = {
     **{name: f"{name}.py" for name in DOWNWARD},
     **{

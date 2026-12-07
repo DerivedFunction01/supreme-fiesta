@@ -80,7 +80,7 @@ disposition is the coordinator's call.
   - folder-density: 2 — `generator2/` carries 26 files against
     the folder cap; `generator2/tests/` carries 21.
   - file-length: 1 — `generator2/composer.py` at 1,181 lines
-    against the cap of 800.
+    against the file-length cap.
   - living-dates: 1 — an ISO date literal at
     `generator2/tests/test_names.py:3`.
 - Every other scanner in the finalized set reads 0 over the
