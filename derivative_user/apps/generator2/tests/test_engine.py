@@ -24,7 +24,7 @@ from generator2.records import (
     UnattestedCrossing,
     UnresolvedReference,
 )
-from generator2.templates import TemplateRecord
+from generator2.stock.templates import TemplateRecord
 
 SWAP_FACTS = engine.PositionFacts(
     instrument="interest_rate_swap",
@@ -357,7 +357,7 @@ def test_seeded_panel_shows_no_collapsed_forms() -> None:
     # zero times, and the panel entry point runs (act-1 crash class).
     import re
 
-    from generator2.generate import generate_panel
+    from generator2.surfaces.generate import generate_panel
 
     specimens = generate_panel("recurrence-panel", 20261206, 120)
     assert len(specimens) == 120

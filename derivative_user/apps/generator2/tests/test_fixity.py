@@ -7,9 +7,10 @@ from __future__ import annotations
 import re
 
 import pytest
-from generator2 import templates, validate
 from generator2.records import Refusal
-from generator2.templates import TemplateRecord
+from generator2.stock import templates
+from generator2.stock.templates import TemplateRecord
+from generator2.surfaces import validate
 from generator2.tests.conftest import write_tree
 
 _SLOT_RE = re.compile(r"\{(\w+)\}")

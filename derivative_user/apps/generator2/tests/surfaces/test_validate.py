@@ -3,7 +3,7 @@ each named refusal fires on its specimen."""
 
 from __future__ import annotations
 
-from generator2 import validate
+from generator2.surfaces import validate
 from generator2.tests.conftest import write_tree
 
 PROV = {"source": "S6", "evidence": "mined-templates-ir"}

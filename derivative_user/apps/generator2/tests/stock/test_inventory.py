@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import pytest
-from generator2 import inventory
 from generator2.contracts import EraId, RiskClass
 from generator2.records import Refusal, UnattestedCrossing
+from generator2.stock import inventory
 from generator2.tests.conftest import write_tree
 
 

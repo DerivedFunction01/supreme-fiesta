@@ -10,8 +10,9 @@ import random
 from dataclasses import dataclass
 from functools import lru_cache
 
-from generator2 import entities, paths
+from generator2 import paths
 from generator2.records import load_json
+from generator2.stock import entities
 
 POPULATION_PATH = paths.ENTITIES_DIR / "population.json"
 

@@ -8,7 +8,7 @@ import random
 from dataclasses import replace as dc_replace
 
 import pytest
-from generator2 import composer, engine, inventory, sections
+from generator2 import composer, engine, sections
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -18,6 +18,7 @@ from generator2.contracts import (
     RiskClass,
 )
 from generator2.records import UnattestedCrossing
+from generator2.stock import inventory
 
 CLASSES = {
     "ir": RiskClass.IR,

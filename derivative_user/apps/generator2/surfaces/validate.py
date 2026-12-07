@@ -12,8 +12,9 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path, PurePosixPath
 
-from generator2 import arrays, entities, intents, paradigms, paths, tables, templates
+from generator2 import paths
 from generator2.records import Refusal, load_json
+from generator2.stock import arrays, entities, intents, paradigms, tables, templates
 
 CLASS_SCOPES = frozenset({"ir", "fx", "cp", "cr", "eq", "gen"})
 
@@ -485,7 +486,7 @@ def name_form(root: Path) -> tuple[Finding, ...]:
                         )
                     )
     for override in entities.load_company_overrides(root / "entities" / "companies"):
-        from generator2 import names
+        from generator2.stock import names
 
         try:
             member = names.is_population_member(override.name)

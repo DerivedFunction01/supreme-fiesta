@@ -7,8 +7,9 @@ from __future__ import annotations
 import random
 
 import pytest
-from generator2 import arrays, quantities
+from generator2 import quantities
 from generator2.records import UnresolvedReference
+from generator2.stock import arrays
 
 
 @pytest.fixture(scope="module")

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from generator2 import arrays, entities, eras, intents, templates
 from generator2.contracts import ActionKind, EraId, RiskClass
+from generator2.stock import arrays, entities, eras, intents, templates
 
 
 def test_era_registers_are_four_and_resolve_by_year() -> None:

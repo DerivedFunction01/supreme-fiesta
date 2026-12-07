@@ -9,15 +9,9 @@ import random
 import re
 from dataclasses import dataclass, field
 
-from generator2 import names, quantities
-from generator2.arrays import ArrayRecord
+from generator2 import quantities
 from generator2.contracts import EraId, Persona, RiskClass
 from generator2.cooccurrence import WIDTHS
-from generator2.entities import EntityRecord, Pronouncement
-from generator2.eras import EraRecord
-from generator2.intents import AssemblyPattern
-from generator2.inventory import Composition, Inventory
-from generator2.paradigms import ParadigmRecord
 from generator2.records import (
     CategoryMismatch,
     Refusal,
@@ -25,7 +19,14 @@ from generator2.records import (
     UnresolvedReference,
 )
 from generator2.state import ListSlotProof
-from generator2.templates import SlotSpec, TemplateRecord
+from generator2.stock import names
+from generator2.stock.arrays import ArrayRecord
+from generator2.stock.entities import EntityRecord, Pronouncement
+from generator2.stock.eras import EraRecord
+from generator2.stock.intents import AssemblyPattern
+from generator2.stock.inventory import Composition, Inventory
+from generator2.stock.paradigms import ParadigmRecord
+from generator2.stock.templates import SlotSpec, TemplateRecord
 
 # The priced anchor phrases a NEAR shape may pair an instrument
 # fill with (the patterns stock's evidence-tag anchors, M22).

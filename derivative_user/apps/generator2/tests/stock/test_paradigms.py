@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import pytest
-from generator2 import paradigms
 from generator2.records import UnattestedCrossing
+from generator2.stock import paradigms
 from generator2.tests.conftest import write_tree
 
 

@@ -13,8 +13,8 @@ from pathlib import PurePosixPath
 
 from generator2 import engine
 from generator2.records import UnattestedCrossing, UnresolvedReference
-from generator2.tables import TableRecord
-from generator2.templates import TemplateRecord
+from generator2.stock.tables import TableRecord
+from generator2.stock.templates import TemplateRecord
 
 _WORD_RE = re.compile(r"[A-Za-z]+")
 

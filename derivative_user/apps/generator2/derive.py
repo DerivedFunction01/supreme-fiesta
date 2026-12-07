@@ -10,8 +10,6 @@ from dataclasses import replace
 from functools import lru_cache
 from pathlib import PurePosixPath
 
-from generator2 import eras as eras_module
-from generator2 import templates as templates_module
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -27,9 +25,11 @@ from generator2.contracts import (
     RiskClass,
 )
 from generator2.cooccurrence import CooccurrenceSpec, describe_jobs, prove
-from generator2.inventory import Inventory
 from generator2.records import Refusal
 from generator2.state import USE_KINDS, StateRecord, build_state
+from generator2.stock import eras as eras_module
+from generator2.stock import templates as templates_module
+from generator2.stock.inventory import Inventory
 
 # The composer's event-form name for dedesignation legs: the form
 # the dedesignation family records themselves cite

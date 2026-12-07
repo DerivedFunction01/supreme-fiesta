@@ -4,8 +4,8 @@ a specimen carries text/trace but stands no position or obligation."""
 
 from __future__ import annotations
 
-from generator2 import contexts, falsepos, standards
 from generator2.contracts import EraId
+from generator2.surfaces import contexts, falsepos, standards
 
 
 def test_falsepos_specimen_creates_nothing() -> None:
@@ -26,7 +26,7 @@ def test_contexts_specimen_renders_genre() -> None:
 def test_contexts_records_carry_no_unbound_state_slots() -> None:
     # G-15 cure: 125 contexts slots (e.g. biz_market_cap, comp_metric_award)
     # bound to position facts never bind on an empty plan; now draw amounts.
-    from generator2 import templates
+    from generator2.stock import templates
 
     fact_sources = {"notional", "position_form", "maturity_date"}
     for key, record in templates.load_templates().items():

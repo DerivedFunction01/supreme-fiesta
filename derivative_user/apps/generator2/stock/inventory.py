@@ -10,9 +10,9 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-from generator2 import entities
 from generator2.contracts import EraId, RiskClass
 from generator2.records import Provenance, Refusal, UnattestedCrossing
+from generator2.stock import entities
 
 # Exotic mechanisms (M12) are combination-only context values: they
 # describe a complex and never ground a class alone.

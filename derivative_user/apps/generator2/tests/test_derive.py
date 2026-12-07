@@ -5,7 +5,6 @@ channel; unsatisfiable sets refuse named; absence ≠ explicit non-use."""
 from __future__ import annotations
 
 import pytest
-from generator2 import generate
 from generator2.contracts import (
     ActionKind,
     EraId,
@@ -17,6 +16,7 @@ from generator2.contracts import (
 )
 from generator2.cooccurrence import AndExpr, CooccurrenceSpec, LegExpr, NotExpr
 from generator2.records import Refusal
+from generator2.surfaces import generate
 
 
 def _origin_value(plan) -> str:

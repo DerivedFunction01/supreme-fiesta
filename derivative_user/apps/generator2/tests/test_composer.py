@@ -5,7 +5,6 @@ co-occurrence/UnanchoredComposition, panels, trace, determinism."""
 from __future__ import annotations
 
 import pytest
-from generator2 import generate, validate
 from generator2.contracts import (
     ArmsMix,
     EraId,
@@ -17,6 +16,7 @@ from generator2.contracts import (
 )
 from generator2.cooccurrence import AndExpr, CooccurrenceSpec, LegExpr
 from generator2.records import UnanchoredComposition
+from generator2.surfaces import generate, validate
 
 MANUFACTURER_CLASSES = (RiskClass.IR, RiskClass.FX, RiskClass.CP, RiskClass.CR)
 

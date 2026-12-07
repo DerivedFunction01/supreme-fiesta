@@ -7,7 +7,6 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 
-from generator2 import names
 from generator2.composer import Specimen, assemble, bundle, expand_persona
 from generator2.contracts import (
     ActionPlan,
@@ -18,6 +17,7 @@ from generator2.contracts import (
 )
 from generator2.records import UnresolvedReference
 from generator2.state import Corroboration, ProofObligations, classification_map
+from generator2.stock import names
 
 
 def render_pattern_specimen(pattern_id: str, request: Request, seed: int) -> Specimen:

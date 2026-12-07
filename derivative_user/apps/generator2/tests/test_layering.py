@@ -29,18 +29,62 @@ DOWNWARD = (
 
 UPWARD = {"engine", "composer", "sections", "generate", "quantities"}
 
+# Where each module file stands after the folder-density regrouping:
+# the stock loaders in stock/, the surfaces in surfaces/, the rest
+# at the package root. Layer membership above is by leaf name, which
+# is unique across the package, so the groups change no verdict.
+_FILES = {
+    **{name: f"{name}.py" for name in DOWNWARD},
+    **{
+        name: f"stock/{name}.py"
+        for name in (
+            "templates",
+            "tables",
+            "arrays",
+            "entities",
+            "intents",
+            "eras",
+            "paradigms",
+            "names",
+            "inventory",
+        )
+    },
+}
+
+
+_GROUPS = ("generator2.stock", "generator2.surfaces")
+
+
+def _targets(node: ast.ImportFrom | ast.Import) -> set[str]:
+    found = set()
+    if isinstance(node, ast.ImportFrom):
+        if node.module == "generator2" or node.module in _GROUPS:
+            # from generator2[.group] import <module>[, ...]
+            found.update(alias.name.split(".")[0] for alias in node.names)
+        elif node.module and node.module.startswith("generator2."):
+            # from generator2.<path> import <names of that module>
+            found.add(
+                "tests"
+                if node.module.startswith("generator2.tests")
+                else node.module.split(".")[-1]
+            )
+    else:
+        for alias in node.names:
+            if alias.name.startswith("generator2.") and alias.name not in _GROUPS:
+                found.add(
+                    "tests"
+                    if alias.name.startswith("generator2.tests")
+                    else alias.name.split(".")[-1]
+                )
+    return found
+
 
 def _generator2_imports(module: str) -> set[str]:
-    tree = ast.parse((PACKAGE / f"{module}.py").read_text(encoding="utf-8"))
+    tree = ast.parse((PACKAGE / _FILES[module]).read_text(encoding="utf-8"))
     found = set()
     for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.module:
-            if node.module.startswith("generator2."):
-                found.add(node.module.split(".")[1])
-        elif isinstance(node, ast.Import):
-            for alias in node.names:
-                if alias.name.startswith("generator2."):
-                    found.add(alias.name.split(".")[1])
+        if isinstance(node, (ast.ImportFrom, ast.Import)):
+            found.update(_targets(node))
     return found
 
 

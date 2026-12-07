@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import random
 
-from generator2.arrays import ArrayRecord
 from generator2.records import UnresolvedReference
+from generator2.stock.arrays import ArrayRecord
 
 # Formatting rules for amount contexts the template stock names but the amounts
 # array does not parameterize (eq price / shares / count forms, market-risk shock

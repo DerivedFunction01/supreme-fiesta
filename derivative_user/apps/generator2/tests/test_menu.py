@@ -8,7 +8,7 @@ import random
 from dataclasses import replace as dc_replace
 
 import pytest
-from generator2 import composer, docset, engine, falsepos, sections
+from generator2 import composer, docset, engine, sections
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -21,6 +21,7 @@ from generator2.contracts import (
 )
 from generator2.cooccurrence import AndExpr, CooccurrenceSpec, LegExpr
 from generator2.state import build_state
+from generator2.surfaces import falsepos
 
 BASE_SEED = 20261206
 ERAS = ("pre2001", "fas133", "fas161", "offsetting_asu")

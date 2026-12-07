@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import random
 
-from generator2 import names
 from generator2.records import load_json
+from generator2.stock import names
 
 # Count of record: ticker-carrying listings of snapshot 91a826d83fc79d1e's
 # company_profiles, one row per (name, ticker, cik); re-bake moves pin+envelope.

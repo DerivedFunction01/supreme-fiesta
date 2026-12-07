@@ -10,20 +10,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import PurePosixPath
 
-from generator2 import (
-    arrays,
-    derive,
-    engine,
-    entities,
-    eras,
-    intents,
-    names,
-    quantities,
-    sections,
-    table_engine,
-    templates,
-)
-from generator2 import paradigms as paradigms_module
+from generator2 import derive, engine, quantities, sections, table_engine
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -42,7 +29,6 @@ from generator2.fills import (
     _near_pair_failures,
     _proof_fill,
 )
-from generator2.inventory import Inventory, load_inventory
 from generator2.records import Refusal, UnanchoredComposition, UnresolvedReference
 from generator2.state import (
     CCIRS_BOTH,
@@ -52,7 +38,10 @@ from generator2.state import (
     StateRecord,
     build_state,
 )
-from generator2.tables import table_records
+from generator2.stock import arrays, entities, eras, intents, names, templates
+from generator2.stock import paradigms as paradigms_module
+from generator2.stock.inventory import Inventory, load_inventory
+from generator2.stock.tables import table_records
 
 USE_KINDS = frozenset(
     {ActionKind.INITIATE, ActionKind.HOLD, ActionKind.INCREASE, ActionKind.DECREASE}

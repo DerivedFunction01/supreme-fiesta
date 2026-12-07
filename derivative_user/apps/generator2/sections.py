@@ -12,7 +12,7 @@ from pathlib import PurePosixPath
 from generator2 import engine
 from generator2.contracts import ActionKind, ActionLeg, RiskClass
 from generator2.records import CategoryMismatch
-from generator2.templates import TemplateRecord
+from generator2.stock.templates import TemplateRecord
 
 # Grounds a leg kind may realize against: use grounds an active position (or
 # the eq issuer payload); exit grounds exited state or issuer payload (PRIDES

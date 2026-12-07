@@ -9,7 +9,7 @@ import re
 from dataclasses import replace as dc_replace
 
 import pytest
-from generator2 import composer, engine, table_engine, tables
+from generator2 import composer, engine, table_engine
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -19,6 +19,7 @@ from generator2.contracts import (
     RiskClass,
 )
 from generator2.records import UnattestedCrossing
+from generator2.stock import tables
 
 _YEAR_PAIR_RE = re.compile(r"\byear\s+year\b", re.I)
 

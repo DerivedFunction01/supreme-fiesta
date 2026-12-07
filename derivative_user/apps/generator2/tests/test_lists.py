@@ -8,7 +8,7 @@ import random
 from dataclasses import replace as dc_replace
 
 import pytest
-from generator2 import composer, engine, falsepos, sections
+from generator2 import composer, engine, sections
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -17,6 +17,7 @@ from generator2.contracts import (
     RiskClass,
 )
 from generator2.state import build_state
+from generator2.surfaces import falsepos
 
 KEY = "cr/positions:cr_pos_related_party"
 GLUE_KEY = "gen/glue:gen_glue_menu_assigns"

@@ -4,7 +4,7 @@ only where grounded; docset is generate()'s population form."""
 
 from __future__ import annotations
 
-from generator2 import composer, engine, generate
+from generator2 import composer, engine
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -19,6 +19,7 @@ from generator2.contracts import (
 )
 from generator2.cooccurrence import CooccurrenceSpec, LegExpr
 from generator2.state import CompositionFacts, DesignationStatus, build_state
+from generator2.surfaces import generate
 
 
 def _probe_persona(era: EraId, year: int) -> Persona:
