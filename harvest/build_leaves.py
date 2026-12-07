@@ -265,6 +265,22 @@ L = [
     ("eq.annuity_business", "eq", "phrase", '"annuity business"', "battery-gap", "evidence"),
     ("eq.level_premium", "eq", "phrase", '"level premium"', "battery-gap", "evidence"),
     ("eq.decrease_near_warrant", "eq", "near", "decrease NEAR(10) warrant", "battery-gap", "evidence"),
+    # ---- v3.5 adoptions (lane 13 v35 pricing on the register live
+    # frame, snapshot 6a187ef4: 51,344 events, 8,588 decided; census
+    # ADOPT 2 / HOLD 16 / REJECT 13 over the 31 kept _v35 leaves;
+    # record at scratch/lane13-v35-pricing). Ids carried verbatim
+    # from the pricing record — they are the join key to the fired
+    # hitsets. Both leaves carry the AND-of-phrases form exactly as
+    # priced and fired; kind "and" names that form (the battery's
+    # first AND-form entries). The ir leaf enters as positive class
+    # evidence (precision .8545 non-inactive / .8050 ACTIVE-only on
+    # 323 fired keys, recall .1175). The eq leaf's price is a
+    # negative stratum — P(INACTIVE) .8007 on 2,132 fired keys for
+    # the ASC 718 stock-compensation signature — so it enters in
+    # the scope-out/context role its price supports, never as eq
+    # class evidence.
+    ("v35_chk_ir_rate_lock_commit_v35", "ir", "and", '"interest rate" AND "rate lock" AND "commitments"', "v35-pricing", "evidence"),
+    ("v35_chk_eq_scopeout_asc718_v35", "eq", "and", '"stock options" AND "718" AND "compensation"', "v35-pricing", "context"),
 ]
 
 LEAVES = [
