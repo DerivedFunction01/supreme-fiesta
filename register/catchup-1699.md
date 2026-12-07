@@ -1,0 +1,3 @@
+# Catch-up 1699 — ENTRY WINDOW 29
+
+Faces (heads basis): 56,814 events / 9,709 registered / 9,513 decided / 196 stock. The register stands 487 decided short of the 10,000 target. Thirteen deposits entered: three of the four pool commissions relayed by the actuator (lane 07's four, lane 08's four, lane 14's four, plus lane 12's 1390735_2007, which landed ahead of its commission's remaining three). Non-INACTIVE outcomes verify against the hand-backs: 39368_2002 fx ACTIVE_YE (its executive-loan guarantee cr call joins the flagged set on its face, the R-B15 counter-reading recorded and not taken); 1583107_2020 eq ACTIVE_YE; 13372_2022 cp ACTIVE_YE.
