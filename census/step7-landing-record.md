@@ -250,10 +250,12 @@ The re-gate's road to a verdict: the local-formed job
 route (its target's transport does not answer), and the local
 hosts then stood down for the week — the fire re-placed on
 Colab. The venue seat's dispatch of the local-shaped job onto
-keen-trail-22 was refused on its shape, verbatim: "no job
-manifest at /home/hatch/workspace/supreme-octo-robot/pipeline/
-venue/adapters/colab/jobs/deriv-gen2-landingregate-20261207/
-job.json" (run `deriv-gen2-landingregate-20261207-
+keen-trail-22 was refused on its shape: the dispatch reported
+no job manifest at `pipeline/venue/adapters/colab/jobs/
+deriv-gen2-landingregate-20261207/job.json` (the path as
+reported carries the dispatching machine's absolute home
+prefix; it is restated here repo-relative, the refusal's
+substance entire) (run `deriv-gen2-landingregate-20261207-
 20261207T214329Z`, claiming, no launch). The re-form
 commission followed at this seat: job
 `deriv-gen2-landingregate-colab-20261207`, the gate of record's
