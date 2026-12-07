@@ -1,0 +1,150 @@
+{
+  "family": "cross-class",
+  "scope": "falsepos",
+  "records": [
+    {
+      "id": "plan_assets_derivative_holdings",
+      "skeleton": "The pension plan's assets include derivative instruments held by the plan's managers.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D8",
+      "fixed_spans": [
+        {
+          "text": "The pension plan's assets include derivative instruments held by the plan's managers",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:EXCLUDE_PLAN_ASSETS_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: exclusion plan-assets battery; register R-D8"
+      }
+    },
+    {
+      "id": "margin_loan_context",
+      "skeleton": "Customers may purchase securities on margin through brokerage accounts.",
+      "slots": {},
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D8",
+      "fixed_spans": [
+        {
+          "text": "Customers may purchase securities on margin through brokerage accounts",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:margin-loan-context"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S10",
+        "evidence": "matrix M34: margin-loan prose is a non-derivative context form"
+      }
+    },
+    {
+      "id": "overlay_manager_third_party",
+      "skeleton": "An overlay manager adjusts the portfolio's exposure using futures.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D8",
+      "fixed_spans": [
+        {
+          "text": "An overlay manager adjusts the portfolio's exposure using futures",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:overlay-third-party"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S10",
+        "evidence": "matrix M16: overlay assets ride the cross-class file; register R-D8"
+      }
+    },
+    {
+      "id": "third_party_fund_positions",
+      "skeleton": "The funds in which the Company invests may use derivatives.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D8",
+      "fixed_spans": [
+        {
+          "text": "The funds in which the Company invests may use derivatives",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:third-party-fund"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: exclusion plan-assets battery, hedge funds; register R-D8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "family": "risk-factors",
+  "scope": "contexts",
+  "records": [
+    {
+      "id": "rf_resale_adverse",
+      "skeleton": "The resale of shares registered under the registration statement could adversely affect the market price of {poss} common stock.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/eq_data.py registration-statement risk sentences"
+      },
+      "fixed_spans": [
+        {
+          "text": "The resale of shares registered under the registration statement could adversely affect the market price of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-eq_data-registration_risk"
+        },
+        {
+          "text": "common stock.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-eq_data-registration_risk"
+        }
+      ]
+    },
+    {
+      "id": "rf_sales_prevailing",
+      "skeleton": "Sales of substantial amounts of common stock in the public market following effectiveness of the registration statement could adversely affect prevailing market prices for {poss} common stock.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/eq_data.py registration-statement risk sentences"
+      },
+      "fixed_spans": [
+        {
+          "text": "Sales of substantial amounts of common stock in the public market following effectiveness of the registration statement could adversely affect prevailing market prices for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-eq_data-registration_risk"
+        },
+        {
+          "text": "common stock.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-eq_data-registration_risk"
+        }
+      ]
+    },
+    {
+      "id": "rf_factor_economic",
+      "skeleton": "Adverse changes in economic conditions, including interest rate fluctuations and changes in energy costs, could adversely affect {poss} business, financial condition, and results of operations of {obj}.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/prose_definitions.py risk_factors (economic)"
+      },
+      "fixed_spans": [
+        {
+          "text": "Adverse changes in economic conditions, including interest rate fluctuations and changes in energy costs, could adversely affect",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-prose_definitions-risk_factors"
+        },
+        {
+          "text": "business, financial condition, and results of operations of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "rf_factor_competition",
+      "skeleton": "Increased competition, pricing pressures, and competition from new market entrants could adversely affect {poss} business, financial condition, and results of operations of {obj}.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/prose_definitions.py risk_factors (market)"
+      },
+      "fixed_spans": [
+        {
+          "text": "Increased competition, pricing pressures, and competition from new market entrants could adversely affect",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-prose_definitions-risk_factors"
+        },
+        {
+          "text": "business, financial condition, and results of operations of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "rf_factor_cyber",
+      "skeleton": "Cybersecurity threats, data breaches, and disruptions to information technology systems could adversely affect {poss} business, financial condition, and results of operations of {obj}.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/prose_definitions.py risk_factors (cybersecurity/technology)"
+      },
+      "fixed_spans": [
+        {
+          "text": "Cybersecurity threats, data breaches, and disruptions to information technology systems could adversely affect",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-prose_definitions-risk_factors"
+        },
+        {
+          "text": "business, financial condition, and results of operations of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "rf_discussion_reference",
+      "skeleton": "{subject} {present} the following discussion of risk factors, which should be read in conjunction with {poss} consolidated financial statements and the notes thereto of {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "present": {
+          "kind": "paradigm",
+          "source": "present:usage"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger FORWARD_LOOKING_KEYWORDS (risk factors described in)"
+      },
+      "fixed_spans": [
+        {
+          "text": "the following discussion of risk factors, which should be read in conjunction with",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:FORWARD_LOOKING_KEYWORDS"
+        },
+        {
+          "text": "consolidated financial statements and the notes thereto of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:FORWARD_LOOKING_KEYWORDS"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    }
+  ]
+}

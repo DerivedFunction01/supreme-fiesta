@@ -1,0 +1,1427 @@
+{
+    "family": "cp/positions",
+    "scope": "cp",
+    "records": [
+        {
+            "id": "pos-programme-trio",
+            "skeleton": "{opener} {subject} {use} financial instruments such as {instrument_a}, {instrument_b} and {instrument_c} to hedge against exposure to commodity price risk in the {commodity_a} and {commodity_b} markets.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "instrument_a": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "instrument_b": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "instrument_c": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "commodity_a": {
+                    "kind": "entity",
+                    "source": "commodities"
+                },
+                "commodity_b": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "financial instruments such as",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": ",",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "and",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "to hedge against exposure to commodity price risk in the",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "and",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "markets.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T1"
+            }
+        },
+        {
+            "id": "pos-programme-objective",
+            "skeleton": "{opener} the objective of {possessive} hedging program is to mitigate the risk associated with the {purchase} and sale of {commodity_a} and {commodity_b}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "purchase": {
+                    "kind": "paradigm",
+                    "source": "purchase:transaction",
+                    "filters": {
+                        "form": "base"
+                    }
+                },
+                "commodity_a": {
+                    "kind": "entity",
+                    "source": "commodities"
+                },
+                "commodity_b": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "the objective of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "hedging program is to mitigate the risk associated with the",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "and sale of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "and",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T1"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T1"
+            }
+        },
+        {
+            "id": "pos-deferral-frame",
+            "skeleton": "{opener} {subject} {use} deferral (hedge) accounting where certain hedging criteria are met.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "deferral (hedge) accounting where certain hedging criteria are met",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T1"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T1, SFAS 80 deferral frame"
+            }
+        },
+        {
+            "id": "pos-designated-cash-flow",
+            "skeleton": "{opener} {subject} {designate} {position} as cash flow hedges of {possessive} forecasted {commodity} {purchases}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "designate": {
+                    "kind": "paradigm",
+                    "source": "designate:intent"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                },
+                "purchases": {
+                    "kind": "paradigm",
+                    "source": "purchase:transaction",
+                    "filters": {
+                        "form": "third_singular"
+                    }
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "as cash flow hedges of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.designation"
+                },
+                {
+                    "text": "forecasted",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.designation"
+                },
+                {
+                    "text": ".",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.designation"
+                }
+            ],
+            "provenance": {
+                "source": "S4",
+                "evidence": "tagger defs/cp_regex.py designation forms; register R-B6"
+            }
+        },
+        {
+            "id": "pos-not-designated-earnings",
+            "skeleton": "{opener} changes in the fair value of {position} are recognized in earnings as they occur.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "changes in the fair value of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T10"
+                },
+                {
+                    "text": "are recognized in earnings as they occur",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T10"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T10"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T10"
+            }
+        },
+        {
+            "id": "pos-long-short-book",
+            "skeleton": "{opener} {subject} {seek} to mitigate risks associated with {commodity} price volatility by hedging {possessive} long or short positions.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "seek": {
+                    "kind": "paradigm",
+                    "source": "seek:usage"
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "to mitigate risks associated with",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T3"
+                },
+                {
+                    "text": "price volatility by hedging",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T3"
+                },
+                {
+                    "text": "long or short positions.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T3"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T3"
+            }
+        },
+        {
+            "id": "pos-physical-short-uncovered",
+            "skeleton": "{opener} {possessive} short positions were not covered by generation assets and were exposed to increases in {commodity} prices.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "short positions were not covered by generation assets and were exposed to increases in",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T5"
+                },
+                {
+                    "text": "prices.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T5"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T5"
+            }
+        },
+        {
+            "id": "pos-weather-written",
+            "skeleton": "{opener} {subject} writes {position} as part of {possessive} product offerings to insurance companies, financial institutions and industrial companies.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "INITIATE"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "writes",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T8"
+                },
+                {
+                    "text": "as part of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T8"
+                },
+                {
+                    "text": "product offerings to insurance companies, financial institutions and industrial companies",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T8"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T8"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T8"
+            }
+        },
+        {
+            "id": "pos-crypto-futures",
+            "skeleton": "{opener} {subject} {hold} {position} as a direct exposure to the underlying digital asset.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "as a direct exposure to the underlying digital asset",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-B14"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "rule:R-B14"
+                }
+            ],
+            "provenance": {
+                "source": "S8",
+                "evidence": "register R-B14; tagger defs/crypto_regex.py strict set"
+            }
+        },
+        {
+            "id": "pos-anchor-notional",
+            "skeleton": "{opener} {subject} {hold} {position} with an aggregate notional amount of {notional} at {anchor_date}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "with an aggregate notional amount of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": "at",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/cp_data.py CPInstrument position skeleton"
+            }
+        },
+        {
+            "id": "pos-fair-value-location",
+            "skeleton": "{opener} {subject} {carry} {position} at fair value in {location}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "carry": {
+                    "kind": "paradigm",
+                    "source": "carry:usage"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "location": {
+                    "kind": "array",
+                    "source": "locations"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "at fair value in",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                }
+            ],
+            "provenance": {
+                "source": "S4",
+                "evidence": "tagger balance-sheet location vocabulary, Intent 13"
+            }
+        },
+        {
+            "id": "pos-menu",
+            "skeleton": "{opener} {subject} {use} {instrument_a}, {instrument_b} and {instrument_c} in managing {possessive} {commodity} price risk.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "instrument_a": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "instrument_b": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "instrument_c": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": ",",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": "and",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": "in managing",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": "price risk.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/cp_data.py CPInstrument menu forms"
+            }
+        },
+        {
+            "id": "pos-amount-lead",
+            "skeleton": "{opener} the aggregate notional amount of {position} was {notional} at {anchor_date}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "the aggregate notional amount of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-notional_sentence_templates"
+                },
+                {
+                    "text": "was",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:copula-frame"
+                },
+                {
+                    "text": "at",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:function-word"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/template_definitions.py NOTIONAL_SENTENCE_TEMPLATES[summary]"
+            }
+        },
+        {
+            "id": "pos-had-outstanding",
+            "skeleton": "{opener} {subject} had {position} outstanding at {anchor_date} with an aggregate notional amount of {notional}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "had",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-notional_sentence_templates"
+                },
+                {
+                    "text": "outstanding at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-notional_sentence_templates"
+                },
+                {
+                    "text": "with an aggregate notional amount of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-notional_sentence_templates"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/template_definitions.py NOTIONAL_SENTENCE_TEMPLATES[continuing]"
+            }
+        },
+        {
+            "id": "pos-historical-remains",
+            "skeleton": "{opener} {position} {enter} in prior years remain outstanding, with a remaining notional amount of {notional}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "enter": {
+                    "kind": "paradigm",
+                    "source": "enter:intent",
+                    "filters": {
+                        "form": "past"
+                    }
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "in prior years remain outstanding, with a remaining notional amount of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-notional_sentence_templates"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/template_definitions.py NOTIONAL_SENTENCE_TEMPLATES[historical_individual]"
+            }
+        },
+        {
+            "id": "pos-designated-fair-value",
+            "skeleton": "{opener} {subject} {designate} {position} as fair value hedges of {possessive} {commodity} inventory.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "designate": {
+                    "kind": "paradigm",
+                    "source": "designate:intent"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "as fair value hedges of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-hedge_designations"
+                },
+                {
+                    "text": "inventory.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-hedge_designations"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/template_definitions.py hedge_designations + hedge_types"
+            }
+        },
+        {
+            "id": "pos-menu-pair",
+            "skeleton": "{opener} {subject} {use} {instrument_a} and {instrument_b} to hedge {commodity} price risk.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "instrument_a": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "instrument_b": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "class": "cp"
+                    }
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "and",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:connective"
+                },
+                {
+                    "text": "to hedge",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": "price risk.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/cp_data.py CPInstrument menu forms (pair form)"
+            }
+        },
+        {
+            "id": "pos-embedded-provisional-pricing",
+            "skeleton": "{opener} certain of {poss} concentrate sales and purchase contracts are provisionally priced; the embedded derivative is separated from the host contract and marked to market.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "poss": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "certain of",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:register-cp-embedded-provisional"
+                },
+                {
+                    "text": "concentrate sales and purchase contracts are provisionally priced; the",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:register-cp-embedded-provisional"
+                },
+                {
+                    "text": "embedded derivative",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "is separated from the host contract and marked to market",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:register-cp-embedded-provisional"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "provenance": {
+                "source": "S8",
+                "evidence": "register cp.embedded specimens: bifurcated embedded derivatives in provisionally priced copper/gold sales and copper purchase contracts (FY2012) and in concentrate trade receivables (EX-99.2), separated from the host and marked to market"
+            }
+        },
+        {
+            "id": "pos-embedded-park-and-loan",
+            "skeleton": "{opener} {poss} park-and-loan gas-borrowing transactions create a bifurcated embedded derivative that is accounted for as a forward sale of the borrowed gas and recorded at fair value.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "poss": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "park-and-loan gas-borrowing transactions create a",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:register-cp-embedded-njr"
+                },
+                {
+                    "text": "bifurcated embedded derivative",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "that is accounted for as a forward sale of the borrowed gas and recorded at fair value",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:register-cp-embedded-njr"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas161"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "provenance": {
+                "source": "S8",
+                "evidence": "register cp.embedded specimen: NJR (356309) FY2012 \u2014 park-and-loan gas-borrowing transactions create a bifurcated embedded derivative accounted for as a forward sale of the borrowed gas, recorded at fair value (R-B7)"
+            }
+        },
+        {
+            "id": "pos-embedded-commodity-escalation",
+            "skeleton": "{opener} {subject} {have} supply contracts whose embedded derivatives consist primarily of commodity price escalation clauses that are measured at fair value through earnings.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "array",
+                    "source": "subjects"
+                },
+                "have": {
+                    "kind": "state",
+                    "source": "aux_have"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "supply contracts whose",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-type-descriptions"
+                },
+                {
+                    "text": "embedded derivatives",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "consist primarily of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-type-descriptions"
+                },
+                {
+                    "text": "commodity price escalation clauses",
+                    "reason": "TERM_OF_ART",
+                    "citation": "specimen:w-emb-embedded-types"
+                },
+                {
+                    "text": "that are measured at fair value through earnings",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-type-descriptions"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "provenance": {
+                "source": "S3",
+                "evidence": "bert w_emb: embedded_type_descriptions x embedded_types (commodity price escalation clauses \u2014 routed to cp by the step-6 EQ lane's cross-class fills table)"
+            }
+        },
+        {
+            "id": "pos-embedded-precious-metals-hybrid",
+            "skeleton": "{opener} the commodity forward embedded in {poss} unallocated precious metals hybrid instruments is bifurcated and carried at fair value.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "poss": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "the commodity forward embedded in",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:register-cp-embedded-hybrid"
+                },
+                {
+                    "text": "unallocated precious metals hybrid instruments is bifurcated and carried at fair value",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:register-cp-embedded-hybrid"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "provenance": {
+                "source": "S8",
+                "evidence": "register cp.embedded specimen: bifurcated commodity forward embedded in unallocated precious metals hybrid instruments (R-B7, classed by underlying)"
+            }
+        },
+        {
+            "id": "pos-menu-list",
+            "skeleton": "{opener} {subject} {use} {instrument_list} to hedge {possessive} {commodity} price risk.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "instrument_list": {
+                    "kind": "list",
+                    "source": "same-class-list-conjunction-cp"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "to hedge",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": "price risk",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T6 (swaps, floors and collars in one construction) + T1/T12 (programme menus); menu construction per matrix M19"
+            }
+        },
+        {
+            "id": "pos-menu-such-as",
+            "skeleton": "{opener} {subject} {use} financial instruments such as {instrument_list} to hedge against exposure to {commodity} price risk.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "instrument_list": {
+                    "kind": "list",
+                    "source": "same-class-list-conjunction-cp"
+                },
+                "commodity": {
+                    "kind": "entity",
+                    "source": "commodities"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "financial instruments such as",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "to hedge against exposure to",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "price risk",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T1 (programme menu: financial instruments such as futures, options and swaps, FY1997); menu construction per matrix M19"
+            }
+        }
+    ]
+}

@@ -1,0 +1,726 @@
+{
+  "family": "activity",
+  "scope": "fx",
+  "records": [
+    {
+      "id": "fx_act_enter_forwards",
+      "skeleton": "{opener} {subject} {enter} {instrument} to {manage} the effect of currency fluctuations on {possessive} forecasted transactions and recognized balances.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "INITIATE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        },
+        {
+          "text": "the effect of currency fluctuations on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        },
+        {
+          "text": "forecasted transactions and recognized",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        },
+        {
+          "text": "balances.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T7/T10 (in-year entry forms)"
+      }
+    },
+    {
+      "id": "fx_act_pre2001_deferral",
+      "skeleton": "{subject} occasionally {enter} {instrument} only as a hedge against certain existing economic exposures, and not for speculative or trading purposes. Settlement of the {instrument} resulted in net cash inflows totaling {notional} in {fiscal_year}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "INITIATE",
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "occasionally",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "only as a hedge against certain existing economic exposures, and not for speculative or trading purposes. Settlement of the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "resulted in net cash inflows totaling",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "in",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:connective"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T1 (deferral-era entry + settlement outcome)"
+      }
+    },
+    {
+      "id": "fx_act_parent_on_behalf",
+      "skeleton": "{subject} {use} {instrument} primarily to hedge the risk that future royalties owed to {possessive} domestic subsidiaries may be adversely affected by changes in foreign currency exchange rates. At {anchor_date}, {subject} had effectively hedged a substantial portion of the subsidiaries' estimated foreign currency exposures over the ensuing {tenor}, with contracts to sell {notional} and to buy {notional} of foreign currencies at fixed rates.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "tenor": {
+          "kind": "array",
+          "source": "tenors"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "realizes": [
+        "INITIATE",
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "primarily to hedge the risk that future royalties owed to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "domestic subsidiaries may be adversely affected by changes in foreign currency exchange rates. At",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:clause-separator"
+        },
+        {
+          "text": "had effectively hedged a substantial portion of the subsidiaries' estimated foreign currency exposures over the ensuing",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": ", with contracts to sell",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "and to buy",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "of foreign currencies at fixed",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "rates.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T11 (parent hedges subsidiaries' remittances)"
+      }
+    },
+    {
+      "id": "fx_act_subsidiary_placed",
+      "skeleton": "{subject} {hold} {instrument} through {possessive} subsidiaries in several countries to hedge forecasted {purchases} of inventory, with notional amounts of {notional}. The contracts have durations of no longer than {tenor} and are measured at fair value using information quoted by foreign exchange dealers.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "hold": {
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "tenor": {
+          "kind": "array",
+          "source": "tenors"
+        },
+        "purchases": {
+          "kind": "paradigm",
+          "source": "purchase:transaction",
+          "filters": {
+            "form": "third_singular"
+          }
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "INITIATE",
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "through",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:connective"
+        },
+        {
+          "text": "subsidiaries in several countries to hedge forecasted",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T18"
+        },
+        {
+          "text": "of inventory, with notional amounts of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T18"
+        },
+        {
+          "text": ". The contracts have durations of no longer than",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T18"
+        },
+        {
+          "text": "and are measured at fair value using information quoted by foreign exchange",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-157"
+        },
+        {
+          "text": "dealers.",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-157"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T18 (subsidiary-placed forwards, tenor cap)"
+      }
+    },
+    {
+      "id": "fx_act_increase",
+      "skeleton": "During {fiscal_year}, {subject} {enter} additional {instrument}, increasing the aggregate notional amount of {possessive} foreign currency contracts outstanding to {notional}.",
+      "slots": {
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "INCREASE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "During",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:period-opener"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:clause-separator"
+        },
+        {
+          "text": "additional",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-instrument-frames"
+        },
+        {
+          "text": ", increasing the aggregate notional amount of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-instrument-frames"
+        },
+        {
+          "text": "foreign currency contracts outstanding to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-instrument-frames"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "fx_data.py FXInstrument frames (increase over the year)"
+      }
+    },
+    {
+      "id": "fx_act_offsetting_closeout",
+      "skeleton": "{subject} often closes out {instrument} before maturity by purchasing an offsetting contract.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DECREASE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "often closes out",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "before maturity by purchasing an offsetting",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "contract.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T11 (offsetting-contract close-out practice)"
+      }
+    },
+    {
+      "id": "fx_act_average_notional",
+      "skeleton": "During {fiscal_year}, {subject} maintained an average of approximately {notional} of {instrument} outstanding.",
+      "slots": {
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "During",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:period-opener"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:clause-separator"
+        },
+        {
+          "text": "maintained an average of approximately",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "of",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:connective"
+        },
+        {
+          "text": "outstanding.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T19 (average-notional measure)"
+      }
+    },
+    {
+      "id": "fx_act_closeout_t11_frame",
+      "skeleton": "{subject} often closes {instrument} by purchasing an offsetting purchase contract.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DECREASE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "often closes",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "by purchasing an offsetting purchase contract.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T11"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T11 in the mined passage's own wording (closes foreign exchange contracts by purchasing an offsetting purchase contract)"
+      }
+    },
+    {
+      "id": "fx_act_closeout_fronted",
+      "skeleton": "Before maturity, {subject} often closes out {instrument} by purchasing an offsetting contract.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DECREASE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "Before maturity,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "often closes out",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "by purchasing an offsetting contract.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (time-fronted) of fx_act_offsetting_closeout; mined-templates-fx T11"
+      }
+    },
+    {
+      "id": "fx_act_enter_balances_first",
+      "skeleton": "{opener} {subject} {enter} {instrument} to {manage} the effect of currency fluctuations on {possessive} recognized balances and forecasted transactions.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "INITIATE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        },
+        {
+          "text": "the effect of currency fluctuations on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        },
+        {
+          "text": "recognized balances and forecasted transactions.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (exposure order swapped) of fx_act_enter_forwards; mined-templates-fx T7"
+      }
+    },
+    {
+      "id": "fx_act_average_notional_trailing",
+      "skeleton": "{subject} maintained an average of approximately {notional} of {instrument} during {fiscal_year}.",
+      "slots": {
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "maintained an average of approximately",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "during",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (time-trailing) of fx_act_average_notional; mined-templates-fx T19"
+      }
+    }
+  ]
+}

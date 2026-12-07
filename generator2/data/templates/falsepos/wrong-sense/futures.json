@@ -1,0 +1,88 @@
+{
+  "family": "futures",
+  "scope": "falsepos/wrong-sense",
+  "records": [
+    {
+      "id": "future_cash_flows",
+      "skeleton": "{subject} future cash flows depend on commodity prices.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:NON_DERIVATIVE_REGEX",
+      "fixed_spans": [
+        {
+          "text": "future cash flows depend on commodity prices",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:NON_DERIVATIVE_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: M24 false-friend sense census, futures base"
+      }
+    },
+    {
+      "id": "future_periods",
+      "skeleton": "{subject} will evaluate the matter in future periods.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "specimen:future-periods",
+      "fixed_spans": [
+        {
+          "text": "will evaluate the matter in future periods",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:future-periods"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: M24 false-friend sense census, futures base"
+      }
+    }
+  ]
+}

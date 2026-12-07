@@ -1,0 +1,298 @@
+{
+ "family": "classification",
+ "scope": "shared",
+ "records": [
+  {
+   "id": "sh_cls_no_bifurcation",
+   "skeleton": "{opener} no bifurcation of embedded derivatives is required.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S8",
+    "evidence": "register rule R-B7"
+   },
+   "fixed_spans": [
+    {
+     "text": "no bifurcation of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "rule:R-B7"
+    },
+    {
+     "text": "embedded derivatives",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": "is required",
+     "reason": "ATTESTED_ONLY",
+     "citation": "rule:R-B7"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_cls_not_subject",
+   "skeleton": "{instrument} {neg_be} subject to derivative accounting under {pronouncement}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "neg_be": {
+     "kind": "paradigm",
+     "source": "negate_be:negation"
+    },
+    "pronouncement": {
+     "filters": {
+      "field": "number",
+      "id": "sfas-133"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "guard inventory NON_DERIVATIVE_TREATMENT_REGEX"
+   },
+   "fixed_spans": [
+    {
+     "text": "subject to derivative accounting under",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:NON_DERIVATIVE_TREATMENT_REGEX"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_cls_single_unit_pre2001",
+   "skeleton": "The {instrument} is accounted for as a single instrument.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S8",
+    "evidence": "register rule R-B7"
+   },
+   "fixed_spans": [
+    {
+     "text": "The",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "is accounted for as a single instrument",
+     "reason": "ATTESTED_ONLY",
+     "citation": "rule:R-B7"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_cls_equity_classified",
+   "skeleton": "{instrument} are classified in stockholders' equity.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "guard inventory NON_DERIVATIVE_TREATMENT_REGEX"
+   },
+   "fixed_spans": [
+    {
+     "text": "are classified in stockholders' equity",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:NON_DERIVATIVE_TREATMENT_REGEX"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_cls_regular_way",
+   "skeleton": "{instrument} qualify for the regular-way security trades exception.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "org-gaps G7 classification forms"
+   },
+   "fixed_spans": [
+    {
+     "text": "qualify for the",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:verb-frame"
+    },
+    {
+     "text": "regular-way security trades exception",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_cls_ccr_conclusion",
+   "skeleton": "{opener} the embedded features are considered clearly and closely related to the host contract, and accordingly no separate derivative recognition is necessary.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S3",
+    "evidence": "bert w_emb: ccr_bifurcation_not_required \u2014 the R-B7 gate's not-bifurcated side in its clearly-and-closely-related form"
+   },
+   "fixed_spans": [
+    {
+     "text": "the embedded features are considered",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:w-emb-ccr-bifurcation-not-required"
+    },
+    {
+     "text": "clearly and closely related",
+     "reason": "TERM_OF_ART",
+     "citation": "rule:R-B7"
+    },
+    {
+     "text": "to the host contract, and accordingly no separate derivative recognition is necessary",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:w-emb-ccr-bifurcation-not-required"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

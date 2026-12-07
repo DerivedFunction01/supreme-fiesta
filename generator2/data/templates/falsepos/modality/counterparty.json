@@ -1,0 +1,124 @@
+{
+  "family": "counterparty",
+  "scope": "falsepos/modality",
+  "records": [
+    {
+      "id": "counterparty_credit_policy",
+      "skeleton": "{subject} deals only with counterparties that are major financial institutions.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "cr"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:COUNTERPARTY_REGEX",
+      "fixed_spans": [
+        {
+          "text": "deals only with counterparties that are major financial institutions",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:COUNTERPARTY_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: stage-2 CREDIT tier, COUNTERPARTY_REGEX; FEATURES creditdq.context"
+      }
+    },
+    {
+      "id": "master_netting_policy",
+      "skeleton": "Master netting arrangements reduce credit exposure to any single counterparty.",
+      "slots": {},
+      "classes": [
+        "cr"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:COUNTERPARTY_REGEX",
+      "fixed_spans": [
+        {
+          "text": "Master netting arrangements reduce credit exposure to any single counterparty",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:COUNTERPARTY_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: stage-2 CREDIT tier, COUNTERPARTY_REGEX; FEATURES creditdq.context"
+      }
+    },
+    {
+      "id": "collateral_policy_statement",
+      "skeleton": "{subject} may require collateral from counterparties under certain circumstances.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "cr"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:COUNTERPARTY_REGEX",
+      "fixed_spans": [
+        {
+          "text": "may require collateral from counterparties under certain circumstances",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:COUNTERPARTY_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: stage-2 CREDIT tier, COUNTERPARTY_REGEX; FEATURES creditdq.context"
+      }
+    }
+  ]
+}

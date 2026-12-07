@@ -1,0 +1,334 @@
+{
+ "family": "positions",
+ "scope": "gen",
+ "records": [
+  {
+   "id": "gen_pos_hold",
+   "skeleton": "{subject} {hold} {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "gen_regex GEN_DERIVATIVE_PATTERNS"
+   },
+   "fixed_spans": [
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_pos_outstanding",
+   "skeleton": "{instrument} with an aggregate notional amount of {notional} were outstanding as of {anchor_date}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "notional": {
+     "kind": "state",
+     "source": "notional"
+    },
+    "anchor_date": {
+     "kind": "state",
+     "source": "anchor_date"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "gen_regex gen.outstanding form"
+   },
+   "fixed_spans": [
+    {
+     "text": "with an aggregate notional amount of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:NOTIONAL_REGEX"
+    },
+    {
+     "text": "were outstanding as of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:NOTIONAL_REGEX"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_pos_fv_recorded",
+   "skeleton": "{subject} {hold} {instrument} recorded at fair value in {location}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "location": {
+     "kind": "array",
+     "source": "locations"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S9",
+    "evidence": "stage-3 evidence-tag FVY form"
+   },
+   "fixed_spans": [
+    {
+     "text": "recorded at fair value in",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:FVY"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_pos_menu",
+   "skeleton": "{subject} {use} the following {instruments}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instruments": {
+     "kind": "list",
+     "source": "generic-glue-assigns"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix M19 menu family"
+   },
+   "fixed_spans": [
+    {
+     "text": "the following",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:menu-intro"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_pos_earnout_remeasured",
+   "skeleton": "The earnout liability was remeasured to {amount}.",
+   "slots": {
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "notional"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S3",
+    "evidence": "acct-cik alt w_emb earnout_recording: the earnout liability was remeasured to (target-name fill decomposed out)"
+   },
+   "fixed_spans": [
+    {
+     "text": "The earnout liability was remeasured to",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_pos_deriv_liabilities_consist",
+   "skeleton": "Derivative liabilities consist primarily of warrant liabilities and are measured at fair value on a recurring basis using Level 3 inputs.",
+   "slots": {},
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S3",
+    "evidence": "acct-cik alt w_emb deriv_liability_general: derivative liabilities consist primarily of warrant liabilities, Level 3 recurring measurement"
+   },
+   "fixed_spans": [
+    {
+     "text": "Derivative liabilities consist primarily of warrant liabilities and are measured at fair value on a recurring basis using Level 3 inputs",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-deriv-liability-general"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_pos_hold_aggregate",
+   "skeleton": "{subject} {hold} {instrument} with an aggregate notional amount of {amount}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage",
+     "filters": {
+      "form": "past"
+     }
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "notional"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 template_definitions NOTIONAL_SENTENCE_TEMPLATES[summary/comparative]: held with an aggregate amount form"
+   },
+   "fixed_spans": [
+    {
+     "text": "with an aggregate notional amount of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:old2-notional-templates"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "family": "events",
+ "scope": "gen",
+ "records": [
+  {
+   "id": "gen_evt_early_termination",
+   "skeleton": "{subject} {terminate} {instrument} prior to maturity.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "terminate": {
+     "kind": "paradigm",
+     "source": "terminate:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "EXIT"
+   ],
+   "grounds": "EXITED_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "verb_regex EARLY_TERMINATION_REGEX"
+   },
+   "fixed_spans": [
+    {
+     "text": "prior to maturity",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:EARLY_TERMINATION_REGEX"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_evt_settled_at_maturity",
+   "skeleton": "{subject} {settle} {instrument} at maturity.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "settle": {
+     "kind": "paradigm",
+     "source": "settle:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "EXIT"
+   ],
+   "grounds": "EXITED_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "verb_regex termination builders"
+   },
+   "fixed_spans": [
+    {
+     "text": "at maturity",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:termination builders"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_evt_none_at_anchor",
+   "skeleton": "{subject} {neg} {hold} any {instrument} outstanding at {anchor_date}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "neg": {
+     "kind": "paradigm",
+     "source": "negate_do:negation"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "anchor_date": {
+     "kind": "state",
+     "source": "anchor_date"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "EXIT"
+   ],
+   "grounds": "EXITED_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S9",
+    "evidence": "lane 10 term combination forms"
+   },
+   "fixed_spans": [
+    {
+     "text": "any",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:absence forms"
+    },
+    {
+     "text": "outstanding at",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:absence forms"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_evt_earnout_settled",
+   "skeleton": "The earnout liability was settled in {fiscal_year} upon achievement of the specified milestones.",
+   "slots": {
+    "fiscal_year": {
+     "kind": "state",
+     "source": "fiscal_year"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "EXIT"
+   ],
+   "grounds": "EXITED_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S3",
+    "evidence": "acct-cik alt w_emb earnout_settlement_phrases: was settled upon achievement of the specified milestones"
+   },
+   "fixed_spans": [
+    {
+     "text": "The earnout liability was settled in",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": "upon achievement of the specified milestones",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_evt_earnout_paid",
+   "skeleton": "During {fiscal_year}, {subject} paid {amount} to settle earnout liabilities related to business combinations completed in prior years.",
+   "slots": {
+    "fiscal_year": {
+     "kind": "state",
+     "source": "fiscal_year"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "notional"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "EXIT"
+   ],
+   "grounds": "EXITED_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S3",
+    "evidence": "acct-cik alt w_emb earnout_past_patterns: paid to settle earnout liabilities from business combinations (second year fill decomposed to 'prior years')"
+   },
+   "fixed_spans": [
+    {
+     "text": "During",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:time-opener"
+    },
+    {
+     "text": ",",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:clause-punctuation"
+    },
+    {
+     "text": "paid",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": "to settle earnout liabilities related to business combinations completed in prior years",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_evt_reached_maturity",
+   "skeleton": "The {instrument} reached maturity in {fiscal_year}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "fiscal_year": {
+     "kind": "state",
+     "source": "fiscal_year"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "EXIT"
+   ],
+   "grounds": "EXITED_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 template_definitions NOTIONAL_SENTENCE_TEMPLATES[terminated_individual]: reached maturity/termination form"
+   },
+   "fixed_spans": [
+    {
+     "text": "The",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:article"
+    },
+    {
+     "text": "reached maturity in",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:old2-notional-templates"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

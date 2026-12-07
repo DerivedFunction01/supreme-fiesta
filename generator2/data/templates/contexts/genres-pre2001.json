@@ -1,0 +1,299 @@
+{
+  "family": "genres-pre2001",
+  "scope": "contexts",
+  "records": [
+    {
+      "id": "gp_sfas105_disclosure",
+      "skeleton": "{subject} {provide} disclosures about financial instruments with off-balance-sheet risk in accordance with Statement of Financial Accounting Standards No. 105 in the notes of {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "provide": {
+          "kind": "paradigm",
+          "source": "provide:usage"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "phrase",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger acct_std pronouncement sfas-105"
+      },
+      "fixed_spans": [
+        {
+          "text": "disclosures about financial instruments with off-balance-sheet risk in accordance with Statement of Financial Accounting Standards No. 105 in the notes of",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-105"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "gp_sfas119_disclosure",
+      "skeleton": "{subject} {provide} disclosure about derivative financial instruments and fair value of financial instruments in accordance with Statement of Financial Accounting Standards No. 119 in the notes of {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "provide": {
+          "kind": "paradigm",
+          "source": "provide:usage"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "phrase",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger acct_std pronouncement sfas-119"
+      },
+      "fixed_spans": [
+        {
+          "text": "disclosure about derivative financial instruments and fair value of financial instruments in accordance with Statement of Financial Accounting Standards No. 119 in the notes of",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-119"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "gp_apb25_compensation",
+      "skeleton": "{subject} applies Accounting Principles Board Opinion No. 25 and records no compensation expense for {poss} fixed stock option plans.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "phrase",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger EQUITY_COMP_KEYWORDS (pre-2001 era form)"
+      },
+      "fixed_spans": [
+        {
+          "text": "applies Accounting Principles Board Opinion No. 25 and records no compensation expense for",
+          "reason": "TERM_OF_ART",
+          "citation": "specimen:apb-opinion-25"
+        },
+        {
+          "text": "fixed stock option plans.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EQUITY_COMP_KEYWORDS"
+        }
+      ]
+    },
+    {
+      "id": "gp_pre2001_proceedings",
+      "skeleton": "{subject} {be} involved in various legal proceedings and claims arising in the ordinary course of {poss} business.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "phrase",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py litigation_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "involved in various legal proceedings and claims arising in the ordinary course of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        },
+        {
+          "text": "business.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        }
+      ]
+    },
+    {
+      "id": "gp_pre2001_market_risk",
+      "skeleton": "{subject} {be} exposed to market risk primarily through changes in interest rates affecting {poss} debt obligations.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "phrase",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/hypo.py (pre-Item 7A qualitative form)"
+      },
+      "fixed_spans": [
+        {
+          "text": "exposed to market risk primarily through changes in interest rates affecting",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:HYPOTHETICAL_SINGLES"
+        },
+        {
+          "text": "debt obligations.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:HYPOTHETICAL_SINGLES"
+        }
+      ]
+    },
+    {
+      "id": "gp_pre2001_business",
+      "skeleton": "{poss} principal business is the manufacture and sale of products in the markets served by {obj}.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "phrase",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/prose_definitions.py company_description_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "principal business is the manufacture and sale of products in the markets served by",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-prose_definitions-company_description_templates"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    }
+  ]
+}

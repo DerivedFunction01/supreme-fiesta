@@ -1,0 +1,273 @@
+{
+  "family": "market-risk",
+  "scope": "contexts",
+  "records": [
+    {
+      "id": "mr_value_at_risk",
+      "skeleton": "{subject} {use} value at risk as a statistical measure of market risk in the trading portfolio of {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/hypo.py HYPOTHETICAL_PHRASES"
+      },
+      "fixed_spans": [
+        {
+          "text": "value at risk as a statistical measure of market risk in the trading portfolio of",
+          "reason": "TERM_OF_ART",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "mr_sensitivity_analysis",
+      "skeleton": "{subject} performs sensitivity analysis of {poss} market risk exposures based on hypothetical changes in market rates and prices affecting {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/hypo.py HYPOTHETICAL_PHRASES"
+      },
+      "fixed_spans": [
+        {
+          "text": "performs sensitivity analysis of",
+          "reason": "TERM_OF_ART",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": "market risk exposures based on hypothetical changes in market rates and prices affecting",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "mr_parallel_shift",
+      "skeleton": "A hypothetical parallel shift of 100 basis points in interest rates would change the fair value of {poss} portfolio by an amount not material to {obj}.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/hypo.py HYPOTHETICAL_PHRASES"
+      },
+      "fixed_spans": [
+        {
+          "text": "A hypothetical parallel shift of 100 basis points in interest rates would change the fair value of",
+          "reason": "TERM_OF_ART",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": "portfolio by an amount not material to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "mr_stress_testing",
+      "skeleton": "{subject} conducts stress testing of market risk under adverse scenarios selected by {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/hypo.py HYPOTHETICAL_PHRASES"
+      },
+      "fixed_spans": [
+        {
+          "text": "conducts stress testing of market risk under adverse scenarios selected by",
+          "reason": "TERM_OF_ART",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "mr_exposure_frame",
+      "skeleton": "{subject} {be} exposed to market risk from changes in interest rates, foreign currency exchange rates, and commodity prices in the ordinary course of {poss} business.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/hypo.py HYPOTHETICAL_PHRASES (market risk measurement)"
+      },
+      "fixed_spans": [
+        {
+          "text": "exposed to market risk from changes in interest rates, foreign currency exchange rates, and commodity prices in the ordinary course of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": "business.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        }
+      ]
+    }
+  ]
+}

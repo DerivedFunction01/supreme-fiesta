@@ -1,0 +1,541 @@
+{
+    "family": "cp/consequences",
+    "scope": "cp",
+    "records": [
+        {
+            "id": "con-aoci-live",
+            "skeleton": "The effective portion of changes in the fair value of {position} is recorded in accumulated other comprehensive income.",
+            "slots": {
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "The effective portion of changes in the fair value of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-D2"
+                },
+                {
+                    "text": "is recorded in accumulated other comprehensive income",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-D2"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "rule:R-D2"
+                }
+            ],
+            "provenance": {
+                "source": "S8",
+                "evidence": "register R-D2, AOCI live forms"
+            }
+        },
+        {
+            "id": "con-aoci-reclass",
+            "skeleton": "{subject} {reclassify} {notional} from accumulated other comprehensive income into earnings during the year.",
+            "slots": {
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "reclassify": {
+                    "kind": "paradigm",
+                    "source": "reclassify:accounting"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "from accumulated other comprehensive income into earnings during the year",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-D2"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "rule:R-D2"
+                }
+            ],
+            "provenance": {
+                "source": "S8",
+                "evidence": "register R-D2, AOCI reclassification forms"
+            }
+        },
+        {
+            "id": "con-aoci-residue",
+            "skeleton": "Amounts related to {position} remain in accumulated other comprehensive income following the discontinuation of hedge accounting.",
+            "slots": {
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "none",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "Amounts related to",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-D2"
+                },
+                {
+                    "text": "remain in accumulated other comprehensive income following the discontinuation of hedge accounting",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-D2"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "rule:R-D2"
+                }
+            ],
+            "provenance": {
+                "source": "S8",
+                "evidence": "register R-D2, AOCI residue forms"
+            }
+        },
+        {
+            "id": "con-regulatory-offset",
+            "skeleton": "Gains and losses on {position} are recoverable through {possessive} rate mechanism; accordingly, the offset to the change in fair value is recorded as a regulatory asset or liability.",
+            "slots": {
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "Gains and losses on",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T10"
+                },
+                {
+                    "text": "are recoverable through",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T10"
+                },
+                {
+                    "text": "rate mechanism; accordingly, the offset to the change in fair value is recorded as a regulatory asset or liability",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T10"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "mined:T10"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-cp T10"
+            }
+        },
+        {
+            "id": "con-ineffective-earnings",
+            "skeleton": "The ineffective portion of changes in the fair value of {position} is recognized in earnings.",
+            "slots": {
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "The ineffective portion of changes in the fair value of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                },
+                {
+                    "text": "is recognized in earnings.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:cp_regex.CP_STRICT"
+                }
+            ],
+            "provenance": {
+                "source": "S4",
+                "evidence": "tagger hedge-effectiveness forms, Intent 13"
+            }
+        },
+        {
+            "id": "con-net-gain-loss",
+            "skeleton": "The change in fair value of {position} resulted in a net gain or loss of {notional} for {fiscal_year}, which was recorded in earnings.",
+            "slots": {
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                },
+                "fiscal_year": {
+                    "kind": "state",
+                    "source": "fiscal_year"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "The change in fair value of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-optional_detail_templates"
+                },
+                {
+                    "text": "resulted in a net gain or loss of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-optional_detail_templates"
+                },
+                {
+                    "text": "for",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:function-word"
+                },
+                {
+                    "text": ", which was recorded in earnings.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-optional_detail_templates"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/template_definitions.py OPTIONAL_DETAIL_TEMPLATES[gain_loss]"
+            }
+        },
+        {
+            "id": "con-ineffectiveness-measured",
+            "skeleton": "Any ineffectiveness on {position} is measured and recognized in earnings in the period identified.",
+            "slots": {
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "Any ineffectiveness on",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-hedge_ineffectiveness_policy_templates"
+                },
+                {
+                    "text": "is measured and recognized in earnings in the period identified.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-hedge_ineffectiveness_policy_templates"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/template_definitions.py hedge_ineffectiveness_policy_templates (measurement + identified-period frames)"
+            }
+        },
+        {
+            "id": "con-recorded-gain-loss",
+            "skeleton": "During {fiscal_year}, {subject} recorded a net gain or loss of {notional} related to the change in fair value of {position}.",
+            "slots": {
+                "fiscal_year": {
+                    "kind": "state",
+                    "source": "fiscal_year"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                },
+                "position": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "During",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:function-word"
+                },
+                {
+                    "text": ",",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:clause-punctuation"
+                },
+                {
+                    "text": "recorded a net gain or loss of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-optional_detail_templates"
+                },
+                {
+                    "text": "related to the change in fair value of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:old2-template_definitions-optional_detail_templates"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S1",
+                "evidence": "old2 defs/template_definitions.py OPTIONAL_DETAIL_TEMPLATES[gain_loss] (recorded frame)"
+            }
+        },
+        {
+            "id": "cons_g17_cp_aoci_initial",
+            "skeleton": "{opener} the effective portion of the gain or loss on {instrument} is initially reported as a component of accumulated other comprehensive income and is subsequently {verb_reclassify} into earnings in the same period that the hedged item affects earnings.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "verb_reclassify": {
+                    "kind": "paradigm",
+                    "source": "reclassify:accounting"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "the effective portion of the gain or loss on",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_initial"
+                },
+                {
+                    "text": "is initially reported as a component of accumulated other comprehensive income and is subsequently",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_initial"
+                },
+                {
+                    "text": "into earnings in the same period that the hedged item affects earnings.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_initial"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census cons_g17_cp_aoci_initial: effective portion initially in AOCI, reclassified as the hedged item affects earnings)"
+            }
+        },
+        {
+            "id": "cons_g17_cp_aoci_twelve",
+            "skeleton": "As of {anchor_date}, {subject} estimated that the net derivative losses related to {possessive} cash flow hedges included in accumulated other comprehensive income will be {verb_reclassify} into earnings within the next twelve months.",
+            "slots": {
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "verb_reclassify": {
+                    "kind": "paradigm",
+                    "source": "reclassify:accounting"
+                }
+            },
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "As of",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_twelve"
+                },
+                {
+                    "text": ",",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_twelve"
+                },
+                {
+                    "text": "estimated that the net derivative losses related to",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_twelve"
+                },
+                {
+                    "text": "cash flow hedges included in accumulated other comprehensive income will be",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_twelve"
+                },
+                {
+                    "text": "into earnings within the next twelve months.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_aoci_twelve"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census cons_g17_cp_aoci_twelve: estimated AOCI amounts to be reclassified within twelve months)"
+            }
+        },
+        {
+            "id": "cons_g17_cp_ineff_results",
+            "skeleton": "For cash flow hedges, any ineffectiveness is recognized in current period results, while other unrealized gains and losses are reflected in accumulated other comprehensive income until the underlying hedged transaction affects earnings.",
+            "slots": {},
+            "classes": [
+                "cp"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "cp",
+            "fixed_spans": [
+                {
+                    "text": "For cash flow hedges, any ineffectiveness is recognized in current period results, while other unrealized gains and losses are reflected in accumulated other comprehensive income until the underlying hedged transaction affects earnings.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-cons_g17_cp_ineff_results"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census cons_g17_cp_ineff_results: ineffectiveness in current results; unrealized amounts in AOCI)"
+            }
+        }
+    ]
+}

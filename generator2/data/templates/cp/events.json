@@ -1,0 +1,502 @@
+{
+  "family": "cp/events",
+  "scope": "cp",
+  "records": [
+    {
+      "id": "evt-terminated-early",
+      "skeleton": "{subject} {terminate} {position} {clause}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "terminate": {
+          "kind": "paradigm",
+          "source": "terminate:transaction"
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "clause": {
+          "kind": "array",
+          "source": "clauses"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "tagger:verb_core.TERMINATION_VERBS"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/verb_core.py TERMINATION_VERBS"
+      }
+    },
+    {
+      "id": "evt-settled-early-cash",
+      "skeleton": "{subject} {settle} {position} for cash prior to their scheduled maturity.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction"
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "for cash prior to their scheduled maturity",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.TERMINATION_VERBS"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "tagger:verb_core.TERMINATION_VERBS"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/verb_core.py settlement forms"
+      }
+    },
+    {
+      "id": "evt-novated-early",
+      "skeleton": "{subject} novated {position} to {counterparty} during the year.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "counterparty": {
+          "kind": "array",
+          "source": "counterparties"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "novated",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:shared_context.TERMINATION_NOUNS"
+        },
+        {
+          "text": "to",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "tagger:shared_context.TERMINATION_NOUNS"
+        },
+        {
+          "text": "during the year.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:shared_context.TERMINATION_NOUNS"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/shared_context.py TERMINATION_NOUNS"
+      }
+    },
+    {
+      "id": "evt-expired-on-time",
+      "skeleton": "{position} expired in accordance with their terms during {fiscal_year}.",
+      "slots": {
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "expired in accordance with their terms during",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:shared_context.TERMINATION_NOUNS"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "tagger:shared_context.TERMINATION_NOUNS"
+        }
+      ],
+      "provenance": {
+        "source": "S3",
+        "evidence": "alt bert/template/hedges.py expiration family"
+      }
+    },
+    {
+      "id": "evt-matured-on-time",
+      "skeleton": "{position} matured and {settle} during the year.",
+      "slots": {
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "matured and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.TERMINATION_VERBS"
+        },
+        {
+          "text": "during the year.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.TERMINATION_VERBS"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/verb_core.py settlement forms"
+      }
+    },
+    {
+      "id": "evt-exercised-on-time",
+      "skeleton": "{position} were exercised at expiration during the year.",
+      "slots": {
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "were exercised at expiration during the year",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:shared_context.TERMINATION_NOUNS"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "tagger:shared_context.TERMINATION_NOUNS"
+        }
+      ],
+      "provenance": {
+        "source": "S3",
+        "evidence": "alt bert/template/hedges.py termination family"
+      }
+    },
+    {
+      "id": "evt-discontinued-accounting",
+      "skeleton": "{subject} {discontinue} hedge accounting for {position}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "discontinue": {
+          "kind": "paradigm",
+          "source": "discontinue:accounting"
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DISCONTINUE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "hedge accounting for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:M18-discontinued-hedge-accounting"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "specimen:M18-discontinued-hedge-accounting"
+        }
+      ],
+      "provenance": {
+        "source": "S10",
+        "evidence": "census/generator2-matrix.md M18, the one contiguous construction"
+      }
+    },
+    {
+      "id": "evt-reached-maturity",
+      "skeleton": "{position}, which had a notional amount of {notional}, reached maturity in {fiscal_year}.",
+      "slots": {
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": ", which had a notional amount of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-notional_sentence_templates"
+        },
+        {
+          "text": ", reached maturity in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-notional_sentence_templates"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/template_definitions.py NOTIONAL_SENTENCE_TEMPLATES[terminated_individual]"
+      }
+    },
+    {
+      "id": "evt-passive-termination",
+      "skeleton": "{position} were {terminate} by {subject} prior to their scheduled maturity.",
+      "slots": {
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "terminate": {
+          "kind": "paradigm",
+          "source": "terminate:transaction",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "were",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:copula-frame"
+        },
+        {
+          "text": "by",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:function-word"
+        },
+        {
+          "text": "prior to their scheduled maturity.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EARLY_TERMINATION_REGEX"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/template_definitions.py NOTIONAL_SENTENCE_TEMPLATES[terminated_individual] (passive form)"
+      }
+    },
+    {
+      "id": "evt-net-cash-settlement",
+      "skeleton": "{subject} {settle} {position} for a net cash amount of {notional} during {fiscal_year}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "for a net cash amount of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-optional_detail_templates"
+        },
+        {
+          "text": "during",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:function-word"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/template_definitions.py OPTIONAL_DETAIL_TEMPLATES[settlement_payment]"
+      }
+    }
+  ]
+}

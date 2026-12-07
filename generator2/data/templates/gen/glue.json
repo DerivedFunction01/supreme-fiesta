@@ -1,0 +1,395 @@
+{
+ "family": "glue",
+ "scope": "gen",
+ "records": [
+  {
+   "id": "gen_glue_true",
+   "skeleton": "{subject} {use} {instrument} in {possessive} interest rate risk management activities.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 21 glue-true"
+   },
+   "fixed_spans": [
+    {
+     "text": "in",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "interest rate risk management activities",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GENERIC_RISK_GLUE"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_glue_elsewhere",
+   "skeleton": "{subject} {use} {instrument} in connection with {possessive} foreign exchange activities.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 21 glue-elsewhere"
+   },
+   "fixed_spans": [
+    {
+     "text": "in connection with",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:connective"
+    },
+    {
+     "text": "foreign exchange activities",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GENERIC_RISK_GLUE"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_glue_absent",
+   "skeleton": "{opener} {subject} {use} {instrument}.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 21 glue-absent"
+   },
+   "fixed_spans": [
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_glue_menu_assigns",
+   "skeleton": "{subject} {use} {instruments} in {possessive} interest rate risk management programme.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instruments": {
+     "kind": "list",
+     "source": "generic-glue-assigns"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 21 and M23"
+   },
+   "fixed_spans": [
+    {
+     "text": "in",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "interest rate risk management programme",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GENERIC_RISK_GLUE"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_glue_commodity",
+   "skeleton": "{subject} {use} {instrument} in {possessive} commodity risk management activities.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "tagger shared_context GENERIC risk-management glue construction, commodity leg (the class-parameterized builder behind gen_glue_true's interest-rate form)"
+   },
+   "fixed_spans": [
+    {
+     "text": "in",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "commodity risk management activities",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GENERIC_RISK_GLUE"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_glue_equity",
+   "skeleton": "{subject} {use} {instrument} in {possessive} equity risk management activities.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "tagger shared_context GENERIC risk-management glue construction, equity leg (the class-parameterized builder behind gen_glue_true's interest-rate form)"
+   },
+   "fixed_spans": [
+    {
+     "text": "in",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "equity risk management activities",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GENERIC_RISK_GLUE"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_glue_credit",
+   "skeleton": "{subject} {use} {instrument} in {possessive} credit risk management activities.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "tagger shared_context GENERIC risk-management glue construction, credit leg (the class-parameterized builder behind gen_glue_true's interest-rate form)"
+   },
+   "fixed_spans": [
+    {
+     "text": "in",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "credit risk management activities",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GENERIC_RISK_GLUE"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

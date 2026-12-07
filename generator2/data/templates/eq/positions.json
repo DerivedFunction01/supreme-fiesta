@@ -1,0 +1,1765 @@
+{
+  "family": "positions",
+  "records": [
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:article",
+          "reason": "GRAMMAR_FRAME",
+          "text": "a"
+        },
+        {
+          "citation": "grammar:infinitive",
+          "reason": "GRAMMAR_FRAME",
+          "text": "to"
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "ATTESTED_ONLY",
+          "text": "up to"
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "ATTESTED_ONLY",
+          "text": "common shares of another issuer at"
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "ATTESTED_ONLY",
+          "text": "per share"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "ATTESTED_ONLY",
+          "text": "recorded the"
+        },
+        {
+          "citation": "pronouncement:sfas-157",
+          "reason": "TERM_OF_ART",
+          "text": "at fair value"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "grammar:preposition",
+          "reason": "GRAMMAR_FRAME",
+          "text": "At"
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "ATTESTED_ONLY",
+          "text": ", the fair value of the"
+        },
+        {
+          "citation": "grammar:copula",
+          "reason": "GRAMMAR_FRAME",
+          "text": "was"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "ATTESTED_ONLY",
+          "text": "The fair value of the"
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "SPECIMEN_LITERAL",
+          "text": "is estimated using the"
+        },
+        {
+          "citation": "tagger:valuation-models",
+          "reason": "TERM_OF_ART",
+          "text": "Black-Scholes option pricing model"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-held-warrant-fv",
+      "provenance": {
+        "evidence": "mined-templates-eq T12",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} {subject} {hold_verb} a {instrument} to {purchase_verb} up to {shares} common shares of another issuer at {strike} per share. {subject} recorded the {instrument} at fair value. At {anchor_date}, the fair value of the {instrument} was {fv_amount}. The fair value of the {instrument} is estimated using the Black-Scholes option pricing model.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "fv_amount": {
+          "filters": {
+            "context": "fair_value"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "hold_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "warrant"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "purchase_verb": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "purchase:transaction"
+        },
+        "shares": {
+          "filters": {
+            "context": "shares"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "strike": {
+          "filters": {
+            "context": "price"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "mined:T17",
+          "reason": "ATTESTED_ONLY",
+          "text": "in order to hedge equity risk associated with"
+        },
+        {
+          "citation": "mined:T17",
+          "reason": "ATTESTED_ONLY",
+          "text": "variable annuity guarantee obligations,"
+        },
+        {
+          "citation": "grammar:conjunction",
+          "reason": "GRAMMAR_FRAME",
+          "text": "and"
+        },
+        {
+          "citation": "mined:T17",
+          "reason": "ATTESTED_ONLY",
+          "text": "on various public market equity indices chosen to closely replicate contract owner variable fund returns"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-trs-index-program",
+      "provenance": {
+        "evidence": "mined-templates-eq T17",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} in order to hedge equity risk associated with {poss} variable annuity guarantee obligations, {subject} {enter_verb} {futures} and {instrument} on various public market equity indices chosen to closely replicate contract owner variable fund returns.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "enter_verb": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "enter:transaction"
+        },
+        "futures": {
+          "filters": {
+            "id": "generic_futures"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "equity_trs"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "mined:T9",
+          "reason": "ATTESTED_ONLY",
+          "text": "in addition, the Separate Accounts"
+        },
+        {
+          "citation": "mined:T9",
+          "reason": "ATTESTED_ONLY",
+          "text": "positions in"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "mined:T9",
+          "reason": "ATTESTED_ONLY",
+          "text": "A decrease in equity prices of"
+        },
+        {
+          "citation": "mined:T9",
+          "reason": "ATTESTED_ONLY",
+          "text": "would result in market risk amounting to"
+        },
+        {
+          "citation": "grammar:conjunction",
+          "reason": "GRAMMAR_FRAME",
+          "text": "and"
+        },
+        {
+          "citation": "grammar:preposition",
+          "reason": "GRAMMAR_FRAME",
+          "text": "at"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "mined:T9",
+          "reason": "ATTESTED_ONLY",
+          "text": "This market risk would be offset by decreases in liabilities to customers under variable insurance contracts"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-index-futures-separate-accounts",
+      "provenance": {
+        "evidence": "mined-templates-eq T9",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} in addition, the Separate Accounts {carry} positions in {instrument}. A decrease in equity prices of {shock} would result in market risk amounting to {amount1} and {amount2} at {anchor_date}. This market risk would be offset by decreases in liabilities to customers under variable insurance contracts.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "amount1": {
+          "filters": {
+            "context": "fair_value"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "amount2": {
+          "filters": {
+            "context": "fair_value"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "carry": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "carry:usage"
+        },
+        "instrument": {
+          "filters": {
+            "form": "index futures",
+            "id": "generic_futures"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "shock": {
+          "filters": {
+            "context": "shock_pct"
+          },
+          "kind": "array",
+          "source": "amounts"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:anchor-opener",
+          "reason": "GRAMMAR_FRAME",
+          "text": "As of"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": ", the net fair value and the carrying value of the"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": "component of the"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": "to hedge the equity price risk of"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": "aggregated"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": ", a net asset position"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-prepaid-forward-collar-asset",
+      "provenance": {
+        "evidence": "mined-templates-eq T3",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "As of {anchor_date}, the net fair value and the carrying value of the {collar} component of the {instrument} {enter_verb} to hedge the equity price risk of {hedged_position} aggregated {fv_amount}, a net asset position.",
+      "slots": {
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "collar": {
+          "filters": {
+            "form": "collar"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "enter_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "enter:transaction"
+        },
+        "fv_amount": {
+          "filters": {
+            "context": "fair_value"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "hedged_position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "prepaid_forward"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:anchor-opener",
+          "reason": "GRAMMAR_FRAME",
+          "text": "As of"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": ", the net fair value and the carrying value of the"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": "component of the"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": "to hedge the equity price risk of"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": "aggregated"
+        },
+        {
+          "citation": "mined:T3",
+          "reason": "ATTESTED_ONLY",
+          "text": ", a net liability position"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-prepaid-forward-collar-liability",
+      "provenance": {
+        "evidence": "mined-templates-eq T3",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "As of {anchor_date}, the net fair value and the carrying value of the {collar} component of the {instrument} {enter_verb} to hedge the equity price risk of {hedged_position} aggregated {fv_amount}, a net liability position.",
+      "slots": {
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "collar": {
+          "filters": {
+            "form": "collar"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "enter_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "enter:transaction"
+        },
+        "fv_amount": {
+          "filters": {
+            "context": "fair_value"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "hedged_position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "prepaid_forward"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "mined:T11",
+          "reason": "ATTESTED_ONLY",
+          "text": "a zero-premium"
+        },
+        {
+          "citation": "mined:T11",
+          "reason": "ATTESTED_ONLY",
+          "text": "covering"
+        },
+        {
+          "citation": "mined:T11",
+          "reason": "ATTESTED_ONLY",
+          "text": "shares of"
+        },
+        {
+          "citation": "mined:T11",
+          "reason": "ATTESTED_ONLY",
+          "text": "common stock, with a floor price of"
+        },
+        {
+          "citation": "mined:T11",
+          "reason": "ATTESTED_ONLY",
+          "text": "per share and a cap price of"
+        },
+        {
+          "citation": "mined:T11",
+          "reason": "ATTESTED_ONLY",
+          "text": "per share"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-collar-investee-holding",
+      "provenance": {
+        "evidence": "mined-templates-eq T11",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} {subject} {hold_verb} a zero-premium {collar} covering {shares} shares of {hedged_position} common stock, with a floor price of {floor} per share and a cap price of {cap} per share.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "cap": {
+          "filters": {
+            "context": "price"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "collar": {
+          "filters": {
+            "form": "collar"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "floor": {
+          "filters": {
+            "context": "price"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "hedged_position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "hold_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "shares": {
+          "filters": {
+            "context": "shares"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:article",
+          "reason": "GRAMMAR_FRAME",
+          "text": "an"
+        },
+        {
+          "citation": "mined:T7",
+          "reason": "ATTESTED_ONLY",
+          "text": "transaction at an average cost of"
+        },
+        {
+          "citation": "mined:T7",
+          "reason": "ATTESTED_ONLY",
+          "text": "per share on"
+        },
+        {
+          "citation": "grammar:preposition",
+          "reason": "GRAMMAR_FRAME",
+          "text": "of"
+        },
+        {
+          "citation": "mined:T7",
+          "reason": "ATTESTED_ONLY",
+          "text": "shares"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-own-share-swap",
+      "provenance": {
+        "evidence": "mined-templates-eq T7",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} {subject} {enter_verb} an {instrument} transaction at an average cost of {price} per share on {shares} of {poss} shares.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "enter_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "enter:transaction"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "form": "equity swap"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "price": {
+          "filters": {
+            "context": "price"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "shares": {
+          "filters": {
+            "context": "shares"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "mined:T16",
+          "reason": "ATTESTED_ONLY",
+          "text": "the potential adjustment to the"
+        },
+        {
+          "citation": "rule:R-B2",
+          "reason": "TERM_OF_ART",
+          "text": "exercise price and number of underlying shares resulted in a settlement amount that did not equal the difference between the fair value of a fixed number of"
+        },
+        {
+          "citation": "rule:R-B2",
+          "reason": "TERM_OF_ART",
+          "text": "shares of common stock and a fixed exercise price"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "mined:T16",
+          "reason": "ATTESTED_ONLY",
+          "text": "Accordingly, the"
+        },
+        {
+          "citation": "rule:R-B2",
+          "reason": "TERM_OF_ART",
+          "text": "were not considered indexed to"
+        },
+        {
+          "citation": "rule:R-B2",
+          "reason": "TERM_OF_ART",
+          "text": "own stock and therefore needed to be accounted for as a derivative"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-warrant-liability-fixed-for-fixed",
+      "provenance": {
+        "evidence": "mined-templates-eq T16",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} the potential adjustment to the {instrument} exercise price and number of underlying shares resulted in a settlement amount that did not equal the difference between the fair value of a fixed number of {poss} shares of common stock and a fixed exercise price. Accordingly, the {instrument} were not considered indexed to {poss} own stock and therefore needed to be accounted for as a derivative.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "warrant"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:article",
+          "reason": "GRAMMAR_FRAME",
+          "text": "the"
+        },
+        {
+          "citation": "mined:T20",
+          "reason": "ATTESTED_ONLY",
+          "text": "contain provisions that may obligate"
+        },
+        {
+          "citation": "mined:T20",
+          "reason": "SPECIMEN_LITERAL",
+          "text": "to repurchase them for an amount that does not represent fair value in the event of a change of control"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "mined:T20",
+          "reason": "ATTESTED_ONLY",
+          "text": "Due to this provision, the"
+        },
+        {
+          "citation": "rule:R-B2",
+          "reason": "TERM_OF_ART",
+          "text": "do not meet the criteria to be considered indexed to"
+        },
+        {
+          "citation": "mined:T20",
+          "reason": "ATTESTED_ONLY",
+          "text": "own stock"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "mined:T20",
+          "reason": "ATTESTED_ONLY",
+          "text": "Accordingly,"
+        },
+        {
+          "citation": "mined:T20",
+          "reason": "ATTESTED_ONLY",
+          "text": "recorded the"
+        },
+        {
+          "citation": "mined:T20",
+          "reason": "ATTESTED_ONLY",
+          "text": "as a derivative liability"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-warrant-liability-change-of-control",
+      "provenance": {
+        "evidence": "mined-templates-eq T20",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} the {instrument} contain provisions that may obligate {subject} to repurchase them for an amount that does not represent fair value in the event of a change of control. Due to this provision, the {instrument} do not meet the criteria to be considered indexed to {poss} own stock. Accordingly, {subject} recorded the {instrument} as a derivative liability.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "warrant"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "rule:R-B6",
+          "reason": "ATTESTED_ONLY",
+          "text": "that"
+        },
+        {
+          "citation": "rule:R-B6",
+          "reason": "TERM_OF_ART",
+          "text": "designated as hedging instruments"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "rule:R-B6",
+          "reason": "ATTESTED_ONLY",
+          "text": "Such instruments are carried at fair value, with changes in fair value recorded in earnings"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-not-designated",
+      "provenance": {
+        "evidence": "register R-B6",
+        "source": "S8"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} {subject} {hold_verb} {instrument} that {negate_be} designated as hedging instruments. Such instruments are carried at fair value, with changes in fair value recorded in earnings.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "hold_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "negate_be": {
+          "filters": {
+            "form": "plural"
+          },
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:article",
+          "reason": "GRAMMAR_FRAME",
+          "text": "the"
+        },
+        {
+          "citation": "pronouncement:sfas-133",
+          "reason": "TERM_OF_ART",
+          "text": "as a cash flow hedge of"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-designated-collar",
+      "provenance": {
+        "evidence": "mined-templates-eq T8",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} {subject} {designate_verb} the {collar} as a cash flow hedge of {hedged_position} {clause}.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "clause": {
+          "kind": "array",
+          "source": "clauses"
+        },
+        "collar": {
+          "filters": {
+            "form": "collar"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "designate_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "designate:accounting"
+        },
+        "hedged_position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "mined:T8",
+          "reason": "ATTESTED_ONLY",
+          "text": "a no-cost"
+        },
+        {
+          "citation": "grammar:preposition",
+          "reason": "GRAMMAR_FRAME",
+          "text": "as"
+        },
+        {
+          "citation": "mined:T8",
+          "reason": "ATTESTED_ONLY",
+          "text": "only equity derivative instrument to date"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-menu-collar",
+      "provenance": {
+        "evidence": "mined-templates-eq T8",
+        "source": "S6"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{subject} {use_verb} a no-cost {collar} as {poss} only equity derivative instrument to date.",
+      "slots": {
+        "collar": {
+          "filters": {
+            "form": "collar"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "use_verb": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "specimen:w-emb-warrant-fv",
+          "reason": "ATTESTED_ONLY",
+          "text": "the fair value of the"
+        },
+        {
+          "citation": "specimen:w-emb-warrant-fv",
+          "reason": "ATTESTED_ONLY",
+          "text": "classified as liabilities was"
+        },
+        {
+          "citation": "grammar:preposition",
+          "reason": "GRAMMAR_FRAME",
+          "text": "at"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "specimen:w-emb-warrant-fv",
+          "reason": "ATTESTED_ONLY",
+          "text": "The fair value of the"
+        },
+        {
+          "citation": "mined:T12",
+          "reason": "SPECIMEN_LITERAL",
+          "text": "is estimated using the"
+        },
+        {
+          "citation": "tagger:valuation-models",
+          "reason": "TERM_OF_ART",
+          "text": "Black-Scholes option pricing model"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-warrant-liability-fv",
+      "provenance": {
+        "evidence": "bert w_emb: warrant_fv_determination x warrant_fv_timing",
+        "source": "S3"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} the fair value of the {instrument} classified as liabilities was {fv_amount} at {anchor_date}. The fair value of the {instrument} is estimated using the Black-Scholes option pricing model.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "fv_amount": {
+          "filters": {
+            "context": "fair_value"
+          },
+          "kind": "array",
+          "source": "amounts"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "warrant"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:article",
+          "reason": "GRAMMAR_FRAME",
+          "text": "the"
+        },
+        {
+          "citation": "specimen:w-emb-down-round",
+          "reason": "ATTESTED_ONLY",
+          "text": "contain down round provisions that adjust the exercise price if"
+        },
+        {
+          "citation": "specimen:w-emb-down-round",
+          "reason": "ATTESTED_ONLY",
+          "text": "equity securities at prices below the then-current exercise price"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        },
+        {
+          "citation": "specimen:w-emb-down-round",
+          "reason": "ATTESTED_ONLY",
+          "text": "Due to the down round features, the"
+        },
+        {
+          "citation": "specimen:w-emb-down-round",
+          "reason": "ATTESTED_ONLY",
+          "text": "are classified as liabilities rather than equity"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-warrant-liability-down-round",
+      "provenance": {
+        "evidence": "bert w_emb: down_round_features",
+        "source": "S3"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "{opener} the {instrument} contain down round provisions that adjust the exercise price if {subject} {issue} equity securities at prices below the then-current exercise price. Due to the down round features, the {instrument} are classified as liabilities rather than equity.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq",
+            "id": "warrant"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "issue": {
+          "kind": "paradigm",
+          "source": "issue:transaction"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "text": "Such instruments to date have been limited to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T8"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "grounds": "ACTIVE_YE",
+      "id": "eq-pos-menu-list",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-eq T8 (the instrument-menu sentence itself) + T10 (inventory-list form); menu construction per matrix M19"
+      },
+      "realizes": [
+        "HOLD"
+      ],
+      "skeleton": "Such instruments to date have been limited to {instrument_list}.",
+      "slots": {
+        "instrument_list": {
+          "kind": "list",
+          "source": "same-class-list-conjunction-eq"
+        }
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_host_debt",
+      "skeleton": "{opener} the embedded derivatives are not clearly and closely related to the underlying host debt instrument, since their economic characteristics and risks are based on the fair value of {possessive} common stock.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "the embedded derivatives are not clearly and closely related to the underlying host debt instrument, since their economic characteristics and risks are based on the fair value of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_host_debt"
+        },
+        {
+          "text": "common stock.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_host_debt"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_host_debt: embedded derivatives not clearly and closely related to the host debt instrument)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_conversion_not",
+      "skeleton": "{opener} {subject} {verb_determine} that the conversion feature does not represent an embedded derivative, as the conversion price was known and was not variable, making it conventional.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "verb_determine": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_conversion_not"
+        },
+        {
+          "text": "that the conversion feature does not represent an embedded derivative, as the conversion price was known and was not variable, making it conventional.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_conversion_not"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_conversion_not: conversion feature determined not to be an embedded derivative)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_bifurcated_separately",
+      "skeleton": "{opener} embedded derivative instruments, such as conversion options, may be required to be bifurcated from the associated host instrument and accounted for separately as derivative liabilities.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_bifurcated_separately"
+        },
+        {
+          "text": "embedded derivative instruments, such as conversion options, may be required to be bifurcated from the associated host instrument and accounted for separately as derivative liabilities.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_bifurcated_separately"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_bifurcated_separately: embedded features may require bifurcation from the host instrument)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_criteria_liability",
+      "skeleton": "{opener} {subject} {verb_believe} that the embedded derivatives meet the criteria of the derivatives accounting standards and are accounted for separately as derivatives, with a corresponding value recorded as a liability.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "verb_believe": {
+          "kind": "paradigm",
+          "source": "believe:usage"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_criteria_liability"
+        },
+        {
+          "text": "that the embedded derivatives meet the criteria of the derivatives accounting standards and are accounted for separately as derivatives, with a corresponding value recorded as a liability.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_criteria_liability"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_criteria_liability: embedded derivatives meet the standards' criteria and are recorded as liabilities)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_transferred_apic",
+      "skeleton": "{opener} at the date of conversion of any convertible debt, the pro-rata fair value of the related embedded derivative liability is transferred to additional paid-in capital.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "at the date of conversion of any convertible debt, the pro-rata fair value of the related embedded derivative liability is transferred to additional paid-in capital.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_transferred_apic"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_transferred_apic: embedded derivative liability fair value transferred to paid-in capital at conversion)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_models_fv",
+      "skeleton": "{opener} determining the fair value of embedded derivatives involves the use of valuation models incorporating market-based assumptions, such as the volatility of {possessive} stock price, the expected term, and discount rates.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "determining the fair value of embedded derivatives involves the use of valuation models incorporating market-based assumptions, such as the volatility of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_models_fv"
+        },
+        {
+          "text": "stock price, the expected term, and discount rates.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_models_fv"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_models_fv: embedded derivative fair values determined with valuation models)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_warrants_eval",
+      "skeleton": "{opener} management evaluates all of {possessive} financial instruments, including warrants, to determine if such instruments are derivatives or contain features that qualify as embedded derivatives.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "management evaluates all of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_warrants_eval"
+        },
+        {
+          "text": "financial instruments, including warrants, to determine if such instruments are derivatives or contain features that qualify as embedded derivatives.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_warrants_eval"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_warrants_eval: financial instruments including warrants evaluated for embedded features)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_marked_market",
+      "skeleton": "{opener} the embedded derivative is measured at fair value and accounted for separately as a liability that is marked to market at the end of each reporting period.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "the embedded derivative is measured at fair value and accounted for separately as a liability that is marked to market at the end of each reporting period.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_marked_market"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_marked_market: embedded derivative measured at fair value and marked to market each period)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_gain_loss_ops",
+      "skeleton": "For each period after issuance, a gain or loss is reported in {possessive} statement of operations to the extent the valuation of the embedded derivative changes from the previous period.",
+      "slots": {
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "For each period after issuance, a gain or loss is reported in",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_gain_loss_ops"
+        },
+        {
+          "text": "statement of operations to the extent the valuation of the embedded derivative changes from the previous period.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_gain_loss_ops"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_gain_loss_ops: gain or loss reported as the embedded derivative valuation changes)"
+      }
+    },
+    {
+      "id": "eq_pos_g17_embedded_ccr_equity_host",
+      "skeleton": "{opener} the embedded conversion feature is considered clearly and closely related to the associated convertible host instrument and therefore was not bifurcated from the host.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "the embedded conversion feature is considered clearly and closely related to the associated convertible host instrument and therefore was not bifurcated from the host.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-embedded_ccr_equity_host"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census embedded_ccr_equity_host: embedded conversion feature clearly and closely related; not bifurcated)"
+      }
+    }
+  ],
+  "scope": "eq"
+}

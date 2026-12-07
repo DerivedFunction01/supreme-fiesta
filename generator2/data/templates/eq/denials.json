@@ -1,0 +1,1478 @@
+{
+  "family": "denials",
+  "records": [
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "specimen:NU-2",
+          "reason": "ATTESTED_ONLY",
+          "text": "reported no"
+        },
+        {
+          "citation": "specimen:NU-2",
+          "reason": "ATTESTED_ONLY",
+          "text": "outstanding at"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-absence",
+      "provenance": {
+        "evidence": "lane 11 NU-2 form",
+        "source": "S9"
+      },
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "skeleton": "{opener} {subject} reported no {instrument} outstanding at {anchor_date}.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "specimen:NU-2",
+          "reason": "ATTESTED_ONLY",
+          "text": "any"
+        },
+        {
+          "citation": "grammar:preposition",
+          "reason": "GRAMMAR_FRAME",
+          "text": "at"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-did-not-hold",
+      "provenance": {
+        "evidence": "lane 11 NU-2 form",
+        "source": "S9"
+      },
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "skeleton": "{opener} {subject} {negate_verb} {hold_verb} any {instrument} at {anchor_date}.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "hold_verb": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "negate_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "tagger:EQ_DO_NOT_MITIGATE_REGEX",
+          "reason": "SPECIMEN_LITERAL",
+          "text": "derivative instruments to hedge equity price risk"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-do-not-hedge",
+      "provenance": {
+        "evidence": "tagger eq_regex do-not-mitigate",
+        "source": "S4"
+      },
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "skeleton": "{opener} {subject} {negate_verb} {use_verb} derivative instruments to hedge equity price risk.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "negate_verb": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "use_verb": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "tagger:trading_regex",
+          "reason": "ATTESTED_ONLY",
+          "text": "engage in speculative or trading activities involving"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-trading-denial",
+      "provenance": {
+        "evidence": "tagger trading clause forms",
+        "source": "S4"
+      },
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "skeleton": "{subject} {negate_verb} engage in speculative or trading activities involving {instrument}.",
+      "slots": {
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "negate_verb": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "rule:R-B8",
+          "reason": "ATTESTED_ONLY",
+          "text": "authorized to"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-not-authorized",
+      "provenance": {
+        "evidence": "register R-B8",
+        "source": "S8"
+      },
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "skeleton": "{subject} {negate_be} authorized to {enter_verb} {instrument}.",
+      "slots": {
+        "enter_verb": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "enter:transaction"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "negate_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "specimen:old2-no-instruments",
+          "reason": "ATTESTED_ONLY",
+          "text": "no"
+        },
+        {
+          "citation": "grammar:object-noun",
+          "reason": "ATTESTED_ONLY",
+          "text": "positions"
+        },
+        {
+          "citation": "grammar:preposition",
+          "reason": "GRAMMAR_FRAME",
+          "text": "at"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-no-positions-held",
+      "provenance": {
+        "evidence": "old2 template_definitions NO_INSTRUMENTS_TEMPLATES: held no derivative positions as of year-end form",
+        "source": "S1"
+      },
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "skeleton": "{opener} {subject} {hold_verb} no {instrument} positions at {anchor_date}.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "hold_verb": {
+          "filters": {
+            "form": "past"
+          },
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "grammar:time-opener",
+          "reason": "GRAMMAR_FRAME",
+          "text": "during"
+        },
+        {
+          "citation": "grammar:clause-punctuation",
+          "reason": "GRAMMAR_FRAME",
+          "text": ","
+        },
+        {
+          "citation": "specimen:old2-no-instruments",
+          "reason": "SPECIMEN_LITERAL",
+          "text": "not a party to any"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-not-a-party",
+      "provenance": {
+        "evidence": "old2 template_definitions NO_INSTRUMENTS_TEMPLATES: not-a-party form",
+        "source": "S1"
+      },
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "skeleton": "{opener} during {fiscal_year}, {subject} {be} not a party to any {instrument}.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be_past"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      }
+    },
+    {
+      "category": "eq",
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "fixed_spans": [
+        {
+          "citation": "tagger:EQ_DO_NOT_MITIGATE_REGEX",
+          "reason": "ATTESTED_ONLY",
+          "text": "to mitigate equity price risk"
+        },
+        {
+          "citation": "grammar:statement-terminator",
+          "reason": "GRAMMAR_FRAME",
+          "text": "."
+        }
+      ],
+      "grounds": "INACTIVE",
+      "id": "eq-den-do-not-mitigate",
+      "provenance": {
+        "evidence": "tagger eq_regex EQ_DO_NOT_MITIGATE_REGEX (strict do-not-mitigate over equity bases)",
+        "source": "S4"
+      },
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "skeleton": "{subject} {negate_verb} {use_verb} {instrument} to mitigate equity price risk.",
+      "slots": {
+        "instrument": {
+          "filters": {
+            "class": "eq"
+          },
+          "kind": "entity",
+          "source": "instruments"
+        },
+        "negate_verb": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "use_verb": {
+          "filters": {
+            "form": "base"
+          },
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      }
+    },
+    {
+      "id": "eq_den_g17_no_speculative",
+      "skeleton": "{opener} {subject} {negate_do} {verb_use} derivative instruments for speculative purposes.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_speculative"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_speculative"
+        },
+        {
+          "text": "derivative instruments for speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_speculative"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_speculative: no derivative instruments used for speculative purposes)"
+      }
+    },
+    {
+      "id": "eq_den_g17_no_trading_speculative",
+      "skeleton": "{opener} {subject} {negate_do} {verb_enter} into derivatives or other financial instruments for trading or speculative purposes.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_trading_speculative"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_trading_speculative"
+        },
+        {
+          "text": "into derivatives or other financial instruments for trading or speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_trading_speculative"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_trading_speculative: no derivatives entered into for trading or speculative purposes)"
+      }
+    },
+    {
+      "id": "eq_den_g17_no_hold_issue_speculative",
+      "skeleton": "{opener} {subject} {negate_do} {verb_hold} or {verb_issue} derivative instruments for speculative purposes.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_hold": {
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "verb_issue": {
+          "kind": "paradigm",
+          "source": "issue:transaction"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        },
+        {
+          "text": "or",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        },
+        {
+          "text": "derivative instruments for speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_hold_issue_speculative: no derivative instruments held or issued for speculative purposes)"
+      }
+    },
+    {
+      "id": "eq_den_g17_no_outstanding",
+      "skeleton": "{opener} {subject} {negate_do} have any outstanding derivative instruments.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding"
+        },
+        {
+          "text": "have any outstanding derivative instruments.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_outstanding: no outstanding derivative instruments)"
+      }
+    },
+    {
+      "id": "eq_den_g17_no_outstanding_asof",
+      "skeleton": "As of {anchor_date}, {subject} {negate_do} have any outstanding derivatives.",
+      "slots": {
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "As of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        },
+        {
+          "text": ",",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        },
+        {
+          "text": "have any outstanding derivatives.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_outstanding_asof: no outstanding derivatives as of the balance sheet date)"
+      }
+    },
+    {
+      "id": "eq_den_g17_no_collateral_required",
+      "skeleton": "{opener} {subject} {negate_do} require collateral under {possessive} derivative agreements.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_collateral_required"
+        },
+        {
+          "text": "require collateral under",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_collateral_required"
+        },
+        {
+          "text": "derivative agreements.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_collateral_required"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_collateral_required: no collateral required under derivative agreements)"
+      }
+    },
+    {
+      "id": "eq_den_g17_risk_mgmt_tool",
+      "skeleton": "In all cases, {subject} {verb_view} derivative financial instruments as a risk management tool and, accordingly, {negate_do} {verb_use} derivatives for trading or speculative purposes.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "verb_view": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "In all cases,",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "derivative financial instruments as a risk management tool and, accordingly,",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "derivatives for trading or speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census risk_mgmt_tool: derivatives viewed as a risk management tool, never for trading)"
+      }
+    },
+    {
+      "id": "eq_den_g17_no_eq_market_hedge",
+      "skeleton": "{opener} {subject} {negate_do} {verb_use} derivatives or other financial instruments to hedge equity market risk.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_eq_market_hedge"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_eq_market_hedge"
+        },
+        {
+          "text": "derivatives or other financial instruments to hedge equity market risk.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_eq_market_hedge"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_eq_market_hedge: no derivatives used to hedge equity market risk)"
+      }
+    },
+    {
+      "id": "eq_den_g17_no_eq_positions",
+      "skeleton": "{opener} {subject} {negate_do} {verb_hold} any equity derivative positions.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_hold": {
+          "kind": "paradigm",
+          "source": "hold:usage"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_eq_positions"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_eq_positions"
+        },
+        {
+          "text": "any equity derivative positions.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_eq_positions"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_eq_positions: no equity derivative positions held)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_no_positions",
+      "skeleton": "{opener} {subject} {aux_have} no derivative positions outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_positions"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_positions"
+        },
+        {
+          "text": "no derivative positions outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_positions"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_positions: no derivative positions outstanding)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_no_contracts_outstanding",
+      "skeleton": "{opener} {subject} {negate_do} have any derivative contracts outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_contracts_outstanding"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_contracts_outstanding"
+        },
+        {
+          "text": "have any derivative contracts outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_contracts_outstanding"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_contracts_outstanding: no derivative contracts outstanding)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_none_held",
+      "skeleton": "No derivative financial instruments were held by {subject} during the period.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "No derivative financial instruments were held by",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_none_held"
+        },
+        {
+          "text": "during the period.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_none_held"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_none_held: no derivative financial instruments held during the period)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_no_open_positions",
+      "skeleton": "{opener} {subject} {aux_have} no open derivative positions.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_open_positions"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_open_positions"
+        },
+        {
+          "text": "no open derivative positions.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_open_positions"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_open_positions: no open derivative positions)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_no_agreements_outstanding",
+      "skeleton": "{opener} {subject} {negate_do} have any derivative agreements outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_agreements_outstanding"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_agreements_outstanding"
+        },
+        {
+          "text": "have any derivative agreements outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_agreements_outstanding"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_agreements_outstanding: no derivative agreements outstanding)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_never_held",
+      "skeleton": "{opener} {subject} {aux_have} not held any derivative instruments.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_never_held"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_never_held"
+        },
+        {
+          "text": "not held any derivative instruments.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_never_held"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_never_held: no derivative instruments ever held)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_no_transactions",
+      "skeleton": "{opener} {subject} {negate_do} enter into any derivative transactions during the year.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_transactions"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_transactions"
+        },
+        {
+          "text": "enter into any derivative transactions during the year.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_transactions"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_transactions: no derivative transactions entered into during the year)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_balance_none",
+      "skeleton": "The balance of derivative instruments held by {subject} was zero at the balance sheet date.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "The balance of derivative instruments held by",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_balance_none"
+        },
+        {
+          "text": "was zero at the balance sheet date.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_balance_none"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_balance_none: derivative balance zero at the balance sheet date)"
+      }
+    },
+    {
+      "id": "eq_den_g17_abs_no_equity_contracts",
+      "skeleton": "{opener} {subject} {aux_have} no equity derivative contracts outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "eq",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_equity_contracts"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_equity_contracts"
+        },
+        {
+          "text": "no equity derivative contracts outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_equity_contracts"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_equity_contracts: no equity derivative contracts outstanding)"
+      }
+    }
+  ],
+  "scope": "eq"
+}

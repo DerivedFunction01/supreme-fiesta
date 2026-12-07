@@ -1,0 +1,114 @@
+{
+  "family": "references",
+  "scope": "falsepos/no-state",
+  "records": [
+    {
+      "id": "note_reference",
+      "skeleton": "See Note 7, Derivative Instruments, for additional information.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:IS_REFERENCE_REGEX",
+      "fixed_spans": [
+        {
+          "text": "See Note 7, Derivative Instruments, for additional information",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:IS_REFERENCE_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: refer IS_REFERENCE_REGEX; old cleaner target 3"
+      }
+    },
+    {
+      "id": "further_information_pointer",
+      "skeleton": "For further information, see the discussion under Risk Factors.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:MORE_INFO_REGEX",
+      "fixed_spans": [
+        {
+          "text": "For further information, see the discussion under Risk Factors",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:MORE_INFO_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: old TextCleaner clean_information; matrix Intent 12"
+      }
+    },
+    {
+      "id": "exhibit_reference",
+      "skeleton": "Filed as Exhibit 10.1 to this report.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:EXHIBIT_FRAGMENT",
+      "fixed_spans": [
+        {
+          "text": "Filed as Exhibit 10.1 to this report",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:EXHIBIT_FRAGMENT"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: refer EXHIBIT_FRAGMENT; cleaner target 3"
+      }
+    }
+  ]
+}

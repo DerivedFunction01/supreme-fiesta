@@ -1,0 +1,2490 @@
+{
+    "family": "positions",
+    "scope": "fx",
+    "records": [
+        {
+            "id": "fx_pos_designated_cashflow",
+            "skeleton": "{opener} {subject} {hold} {instrument}, designated as cash flow hedges, outstanding at {anchor_date} with aggregate notional amounts of {notional}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": ", designated as cash flow hedges, outstanding at",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                },
+                {
+                    "text": "with aggregate notional amounts of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T7/T18 (designated cash flow hedge forwards held)"
+            }
+        },
+        {
+            "id": "fx_pos_not_designated_earnings",
+            "skeleton": "{opener} {subject} {purchase} {instrument} to minimize the effect of fluctuating foreign currency-denominated accounts on reported income, and {negate_be} designated as hedges for accounting purposes.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "purchase": {
+                    "kind": "paradigm",
+                    "source": "purchase:transaction"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "negate_be": {
+                    "kind": "paradigm",
+                    "source": "negate_be:negation"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "to minimize the effect of fluctuating foreign currency-denominated accounts on reported income, and",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": "designated as hedges for accounting",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                },
+                {
+                    "text": "purposes.",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T16 (not-designated forwards, earnings offset)"
+            }
+        },
+        {
+            "id": "fx_pos_not_designated_fv_offset",
+            "skeleton": "{opener} {subject} {hold} {instrument} that {negate_be} designated as hedging instruments. All freestanding derivatives are recorded at fair value, and changes in the value of the {instrument} effectively offset the impact of changes in the value of the underlying exposures.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "negate_be": {
+                    "kind": "paradigm",
+                    "source": "negate_be:negation"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "that",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T7"
+                },
+                {
+                    "text": "designated as hedging instruments. All freestanding derivatives are recorded at fair value, and changes in the value of the",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                },
+                {
+                    "text": "effectively offset the impact of changes in the value of the underlying",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T7"
+                },
+                {
+                    "text": "exposures.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T7"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T7 (undesignated leg of the designation split)"
+            }
+        },
+        {
+            "id": "fx_pos_notional_outstanding",
+            "skeleton": "{opener} at {anchor_date}, {subject} {hold} {instrument} outstanding with notional amounts totaling {notional} and remaining maturities of {rem_term}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                },
+                "rem_term": {
+                    "kind": "array",
+                    "source": "rem_term"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "at",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:anchor-opener"
+                },
+                {
+                    "text": ",",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:clause-separator"
+                },
+                {
+                    "text": "outstanding with notional amounts totaling",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": "and remaining maturities of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:prefiltered_lib.remaining-term"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T16 (notional outstanding comparative form)"
+            }
+        },
+        {
+            "id": "fx_pos_pre2001_outstanding",
+            "skeleton": "{opener} at {anchor_date}, {subject} {hold} {instrument} outstanding in connection with existing assets and liabilities denominated in foreign currencies, with gains and losses deferred in accordance with {possessive} hedging program.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "pre2001"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "at",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:anchor-opener"
+                },
+                {
+                    "text": ",",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:clause-separator"
+                },
+                {
+                    "text": "outstanding in connection with existing assets and liabilities denominated in foreign currencies, with gains and losses deferred in accordance with",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                },
+                {
+                    "text": "hedging program.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T1"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T1 (deferral-era held forwards)"
+            }
+        },
+        {
+            "id": "fx_pos_ccirs_floating",
+            "skeleton": "{opener} {subject} {enter} {instrument} providing for the exchange of floating-rate interest payments in two currencies. At {anchor_date}, the notional amount of the {instrument} outstanding was {notional}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "enter": {
+                    "kind": "paradigm",
+                    "source": "enter:intent"
+                },
+                "instrument": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "instrument": "ccirs"
+                    }
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "providing for the exchange of floating-rate interest payments in two currencies. At",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-B1"
+                },
+                {
+                    "text": ", the notional amount of the",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T19"
+                },
+                {
+                    "text": "outstanding was",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S8",
+                "evidence": "register/RULES.md R-B1 v3 (floating-leg CCIRS configuration)"
+            }
+        },
+        {
+            "id": "fx_pos_ccirs_fixed_fixed_framed",
+            "skeleton": "{opener} {subject} periodically {designate} pay-fixed rate, receive-fixed rate {instrument} as hedges of {possessive} net investment in certain foreign subsidiaries. The contracts exchange fixed interest rate payments denominated in one currency for fixed interest rate payments denominated in another, converting a portion of {possessive} fixed-rate debt obligations from one currency to another.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "designate": {
+                    "kind": "paradigm",
+                    "source": "designate:intent"
+                },
+                "instrument": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "instrument": "ccirs"
+                    }
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "periodically",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "pay-fixed rate, receive-fixed rate",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "as hedges of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "net investment in certain foreign subsidiaries. The contracts exchange fixed interest rate payments denominated in one currency for fixed interest rate payments denominated in another, converting a portion of",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                },
+                {
+                    "text": "fixed-rate debt obligations from one currency to",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "another.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T20 (fixed-to-fixed CCIRS, net investment hedge)"
+            }
+        },
+        {
+            "id": "fx_pos_ccirs_fixed_fixed_unframed",
+            "skeleton": "{opener} {subject} {hold} {instrument} that exchange principal and fixed interest amounts between two currencies, as an economic conversion of {possessive} foreign-currency debt.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "entity",
+                    "source": "instruments",
+                    "filters": {
+                        "instrument": "ccirs"
+                    }
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "that exchange principal and fixed interest amounts between two currencies, as an economic conversion of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-B1"
+                },
+                {
+                    "text": "foreign-currency debt.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "rule:R-B1"
+                }
+            ],
+            "provenance": {
+                "source": "S8",
+                "evidence": "register/RULES.md R-B1 v3 (fixed-to-fixed, no rate framing: fx only)"
+            }
+        },
+        {
+            "id": "fx_pos_combined_surface_pre2001",
+            "skeleton": "{opener} {subject} {use} interest rate and currency swaps to manage {possessive} exposure to fluctuations in interest rates and foreign currency exchange rates.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "pre2001"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "interest rate and currency swaps to manage",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:pre133-combined-surface"
+                },
+                {
+                    "text": "exposure to fluctuations in interest rates and foreign currency exchange",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+                },
+                {
+                    "text": "rates.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+                }
+            ],
+            "provenance": {
+                "source": "S9",
+                "evidence": "lane 04 pre-133 combined surface form (Intent 18d); register R-B1"
+            },
+            "attested_instruments": [
+                "ccirs"
+            ]
+        },
+        {
+            "id": "fx_pos_currency_swap_plain",
+            "skeleton": "{opener} {subject} {hold} {instrument} outstanding at {anchor_date} with an aggregate notional amount of {notional}, recorded within {possessive} foreign currency contracts note.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "outstanding at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": "with an aggregate notional amount of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": ", recorded within",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:heinz-46640-fy1998"
+                },
+                {
+                    "text": "foreign currency contracts",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:heinz-46640-fy1998"
+                },
+                {
+                    "text": "note.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:heinz-46640-fy1998"
+                }
+            ],
+            "provenance": {
+                "source": "S8",
+                "evidence": "register/RULES.md R-B1 v2 (plain currency swap form)"
+            }
+        },
+        {
+            "id": "fx_pos_futures_held",
+            "skeleton": "{opener} {subject} {hold} {instrument} outstanding at {anchor_date}, with contracts calling for delivery in {tenor}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "tenor": {
+                    "kind": "array",
+                    "source": "tenors"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "outstanding at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": ", with contracts calling for delivery in",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:fx-futures-forms"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx: currency futures forms (census S3 tail-true list)"
+            }
+        },
+        {
+            "id": "fx_pos_collar_held",
+            "skeleton": "{opener} {subject} {hold} {instrument} that cap and floor the exchange rate on {possessive} forecasted foreign-currency transactions.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "that cap and floor the exchange rate on",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T19"
+                },
+                {
+                    "text": "forecasted foreign-currency",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T19"
+                },
+                {
+                    "text": "transactions.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T19"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T19 (collar component of the combination)"
+            }
+        },
+        {
+            "id": "fx_pos_ndf_held",
+            "skeleton": "{opener} {subject} {hold} {instrument} that {provide} for net settlement in a single freely convertible currency without delivery of the underlying currencies.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "provide": {
+                    "kind": "paradigm",
+                    "source": "provide:usage",
+                    "filters": {
+                        "form": "base"
+                    }
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "that",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:category-extras-fx-ndf"
+                },
+                {
+                    "text": "for net settlement in a single freely convertible currency without delivery of the underlying",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:category-extras-fx-ndf"
+                },
+                {
+                    "text": "currencies.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:category-extras-fx-ndf"
+                }
+            ],
+            "provenance": {
+                "source": "S5",
+                "evidence": "augment_data.py CATEGORY_EXTRAS FX (non deliverable forward)"
+            }
+        },
+        {
+            "id": "fx_pos_deal_contingent_held",
+            "skeleton": "{opener} {subject} {hold} {instrument} whose settlement amount depends on the completion of a pending business acquisition.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "whose settlement amount depends on the completion of a pending business",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:category-extras-fx-deal-contingent"
+                },
+                {
+                    "text": "acquisition.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:category-extras-fx-deal-contingent"
+                }
+            ],
+            "provenance": {
+                "source": "S5",
+                "evidence": "augment_data.py CATEGORY_EXTRAS FX (deal-contingent forward)"
+            }
+        },
+        {
+            "id": "fx_pos_forward_firm_contracts",
+            "skeleton": "{opener} {subject} {use} {instrument} to offset the effect of exchange rate fluctuations on certain foreign currency denominated contracts. The fair value of the {instrument} is estimated by obtaining quotes from banks.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "to offset the effect of exchange rate fluctuations on certain foreign currency denominated contracts. The fair value of the",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T8"
+                },
+                {
+                    "text": "is estimated by obtaining quotes from",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T8"
+                },
+                {
+                    "text": "banks.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T8"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T8 (forwards against firm contracts, bank quotes)"
+            }
+        },
+        {
+            "id": "fx_pos_ccirs_framed_swap_led",
+            "skeleton": "{opener} the contracts exchange fixed interest rate payments denominated in one currency for fixed interest rate payments denominated in another, converting a portion of {possessive} fixed-rate debt obligations from one currency to another. {subject} periodically {designate} pay-fixed rate, receive-fixed rate {instrument} as hedges of {possessive} net investment in certain foreign subsidiaries.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "designate": {
+                    "kind": "paradigm",
+                    "source": "designate:intent"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "the contracts exchange fixed interest rate payments denominated in one currency for fixed interest rate payments denominated in another, converting a portion of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "fixed-rate debt obligations from one currency to another.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "periodically",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "pay-fixed rate, receive-fixed rate",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "as hedges of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                },
+                {
+                    "text": "net investment in certain foreign subsidiaries.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T20"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "step-6 R1 frame variant (sentence-swap) of fx_pos_ccirs_fixed_fixed_framed; mined-templates-fx T20; register R-B1 v3"
+            }
+        },
+        {
+            "id": "fx_pos_ccirs_floating_split",
+            "skeleton": "{opener} at {anchor_date}, the notional amount of the {instrument} outstanding was {notional}. {subject} {enter} {instrument} providing for the exchange of floating-rate interest payments in two currencies.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "enter": {
+                    "kind": "paradigm",
+                    "source": "enter:intent"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:ccirs-floating"
+                },
+                {
+                    "text": ", the notional amount of the",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:ccirs-floating"
+                },
+                {
+                    "text": "outstanding was",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:ccirs-floating"
+                },
+                {
+                    "text": ".",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:ccirs-floating"
+                },
+                {
+                    "text": "providing for the exchange of floating-rate interest payments in two currencies.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:ccirs-floating"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "step-6 R1 frame variant (sentence-swap) of fx_pos_ccirs_floating"
+            }
+        },
+        {
+            "id": "fx_pos_ndf_outstanding_led",
+            "skeleton": "{opener} at {anchor_date}, {subject} {hold} {instrument} outstanding that {provide} for net settlement in a single freely convertible currency without delivery of the underlying currencies.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "provide": {
+                    "kind": "paradigm",
+                    "source": "provide:usage",
+                    "filters": {
+                        "form": "base"
+                    }
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": ",",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": "outstanding that",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": "for net settlement in a single freely convertible currency without delivery of the underlying currencies.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                }
+            ],
+            "provenance": {
+                "source": "S5",
+                "evidence": "fx_pos_notional_outstanding lead frame over fx_pos_ndf_held (augment_data.py CATEGORY_EXTRAS FX)"
+            }
+        },
+        {
+            "id": "fx_pos_futures_delivery_led",
+            "skeleton": "{opener} with contracts calling for delivery in {tenor}, {subject} {hold} {instrument} outstanding at {anchor_date}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "tenor": {
+                    "kind": "array",
+                    "source": "tenors"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "with contracts calling for delivery in",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": ",",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": "outstanding at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": ".",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "step-6 R1 frame variant (delivery-fronted) of fx_pos_futures_held; mined-templates-fx currency futures forms"
+            }
+        },
+        {
+            "id": "fx_pos_deal_contingent_outstanding_led",
+            "skeleton": "{opener} at {anchor_date}, {subject} {hold} {instrument} outstanding whose settlement amount depends on the completion of a pending business acquisition.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "hold": {
+                    "kind": "paradigm",
+                    "source": "hold:usage"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": ",",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": "outstanding whose settlement amount depends on the completion of a pending business acquisition.",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                }
+            ],
+            "provenance": {
+                "source": "S5",
+                "evidence": "fx_pos_notional_outstanding lead frame over fx_pos_deal_contingent_held (augment_data.py CATEGORY_EXTRAS FX)"
+            }
+        },
+        {
+            "id": "fx_pos_not_designated_notional",
+            "skeleton": "{opener} {subject} {purchase} {instrument} to minimize the effect of fluctuating foreign currency-denominated accounts on reported income. At {anchor_date}, the notional amount of {possessive} {instrument} outstanding was approximately {notional}, and the contracts {negate_be} designated as hedges for accounting purposes.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "purchase": {
+                    "kind": "paradigm",
+                    "source": "purchase:transaction"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                },
+                "negate_be": {
+                    "kind": "paradigm",
+                    "source": "negate_be:negation"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "to minimize the effect of fluctuating foreign currency-denominated accounts on reported income. At",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": ", the notional amount of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": "outstanding was approximately",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": ", and the contracts",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T16"
+                },
+                {
+                    "text": "designated as hedges for accounting",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                },
+                {
+                    "text": "purposes.",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T16 (not-designated forwards against denominated accounts, notional stated at the anchor date)"
+            }
+        },
+        {
+            "id": "fx_pos_designated_inverted",
+            "skeleton": "{opener} outstanding at {anchor_date} are {instrument}, designated as cash flow hedges, with aggregate notional amounts of {notional}.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "anchor_date": {
+                    "kind": "state",
+                    "source": "anchor_date"
+                },
+                "instrument": {
+                    "kind": "state",
+                    "source": "position_form"
+                },
+                "notional": {
+                    "kind": "state",
+                    "source": "notional"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "outstanding at",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": "are",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                },
+                {
+                    "text": ", designated as cash flow hedges, with aggregate notional amounts of",
+                    "reason": "TERM_OF_ART",
+                    "citation": "pronouncement:sfas-133"
+                },
+                {
+                    "text": ".",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:fx-outstanding-lead"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "step-6 R1 frame variant (inverted) of fx_pos_designated_cashflow; mined-templates-fx T7/T18"
+            }
+        },
+        {
+            "id": "fx_pos_embedded_commercial_contracts",
+            "skeleton": "{opener} {subject} {have} contracts that contain payments indexed to foreign currency exchange rates that represent embedded foreign currency derivatives.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "array",
+                    "source": "subjects"
+                },
+                "have": {
+                    "kind": "state",
+                    "source": "aux_have"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "contracts that contain payments indexed to",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-fx-identification"
+                },
+                {
+                    "text": "foreign currency exchange rates",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-fx-identification"
+                },
+                {
+                    "text": "that represent",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-fx-identification"
+                },
+                {
+                    "text": "embedded foreign currency derivatives",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "provenance": {
+                "source": "S3",
+                "evidence": "bert w_emb: embedded_fx_identification \u2014 contracts containing payments indexed to foreign currency exchange rates"
+            }
+        },
+        {
+            "id": "fx_pos_embedded_bifurcated_carried",
+            "skeleton": "{opener} {subject} {carry} bifurcated embedded currency derivatives at fair value, with changes in value recognized in earnings.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "array",
+                    "source": "subjects"
+                },
+                "carry": {
+                    "kind": "paradigm",
+                    "source": "carry:usage"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "bifurcated",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2005"
+                },
+                {
+                    "text": "embedded currency derivatives",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "at fair value, with changes in value recognized in",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2005"
+                },
+                {
+                    "text": "earnings",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-fv-change-locations"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "provenance": {
+                "source": "S8",
+                "evidence": "register fx.embedded specimen FY2005: bifurcated embedded currency derivatives carried at fair value, classed fx by underlying under R-B7"
+            }
+        },
+        {
+            "id": "fx_pos_embedded_structured_note",
+            "skeleton": "{opener} the derivative component of {poss} capital-protected index-linked notes is bifurcated from the host contract as an embedded derivative and is classified as a foreign exchange contract.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "poss": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "the derivative component of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2011"
+                },
+                {
+                    "text": "capital-protected index-linked notes is bifurcated from the host contract as an",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2011"
+                },
+                {
+                    "text": "embedded derivative",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "and is classified as a foreign exchange contract",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2011"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "provenance": {
+                "source": "S8",
+                "evidence": "register fx.embedded specimen FY2011: derivative component of the capital-protected index-linked note, bifurcated and classed by the filer as a foreign exchange contract"
+            }
+        },
+        {
+            "id": "fx_pos_embedded_lease",
+            "skeleton": "{opener} certain of {poss} headquarters leases are denominated in U.S. dollars and payable in rubles and contain embedded derivatives that protect the landlord against depreciation of the U.S. dollar; the embedded derivatives are bifurcated and carried at fair value.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "poss": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "certain of",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2011"
+                },
+                {
+                    "text": "headquarters leases are denominated in U.S. dollars and payable in rubles and contain",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2011"
+                },
+                {
+                    "text": "embedded derivatives",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "that protect the landlord against depreciation of the U.S. dollar; the",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2011"
+                },
+                {
+                    "text": "embedded derivatives",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "are bifurcated and carried at fair value",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:register-fx-embedded-2011"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas161"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "provenance": {
+                "source": "S8",
+                "evidence": "register fx.embedded specimen FY2011: embedded derivatives in the two USD-denominated / ruble-payable headquarters leases (landlord's USD-depreciation protection), bifurcated under R-B7"
+            }
+        },
+        {
+            "id": "fx_pos_embedded_currency_mismatch",
+            "skeleton": "{opener} {subject} {have} identified embedded foreign currency derivatives in certain contracts that require bifurcation due to currency mismatches.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "array",
+                    "source": "subjects"
+                },
+                "have": {
+                    "kind": "state",
+                    "source": "aux_have"
+                }
+            },
+            "fixed_spans": [
+                {
+                    "text": "identified",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-fx-identification"
+                },
+                {
+                    "text": "embedded foreign currency derivatives",
+                    "reason": "TERM_OF_ART",
+                    "citation": "rule:R-B7"
+                },
+                {
+                    "text": "in certain contracts that require bifurcation due to currency mismatches",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "specimen:w-emb-embedded-fx-identification"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:frame"
+                }
+            ],
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "provenance": {
+                "source": "S3",
+                "evidence": "bert w_emb: embedded_fx_identification \u2014 embedded FX derivatives requiring bifurcation due to currency mismatches"
+            }
+        },
+        {
+            "id": "fx_pos_menu_list",
+            "skeleton": "{opener} {subject} {use} {instrument_list} to offset the effect of exchange rate fluctuations on certain foreign currency denominated contracts.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "use": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "instrument_list": {
+                    "kind": "list",
+                    "source": "same-class-list-conjunction"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "pre2001",
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "to offset the effect of exchange rate fluctuations on certain foreign currency denominated contracts",
+                    "reason": "ATTESTED_ONLY",
+                    "citation": "mined:T8"
+                },
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "mined-templates-fx T8 (programme frame) + T19 (three-kind ACTIVE enumeration); menu construction per matrix M19"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_evaluate",
+            "skeleton": "{opener} {subject} {verb_evaluate_all} all of {possessive} financial instruments to determine if such instruments are derivatives or contain features that qualify as embedded derivatives.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "verb_evaluate_all": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_evaluate"
+                },
+                {
+                    "text": "all of",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_evaluate"
+                },
+                {
+                    "text": "financial instruments to determine if such instruments are derivatives or contain features that qualify as embedded derivatives.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_evaluate"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census pos_g17_embedded_evaluate: financial instruments evaluated for embedded derivative features)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_not_ccr",
+            "skeleton": "{opener} embedded derivatives that are not clearly and closely related to the host contract are bifurcated and are recognized at fair value, with changes in fair value recognized in earnings.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "embedded derivatives that are not clearly and closely related to the host contract are bifurcated and are recognized at fair value, with changes in fair value recognized in earnings.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_not_ccr"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census pos_g17_embedded_not_ccr: embedded derivatives not clearly and closely related are bifurcated at fair value)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_hybrid",
+            "skeleton": "{opener} {subject} {verb_account} for hybrid instruments that contain embedded derivative features in accordance with the accounting standards for derivative instruments and hedging activities.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "verb_account": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_hybrid"
+                },
+                {
+                    "text": "for hybrid instruments that contain embedded derivative features in accordance with the accounting standards for derivative instruments and hedging activities.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_hybrid"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census pos_g17_embedded_hybrid: hybrid instruments with embedded features accounted for under the derivatives standards)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_reevaluate",
+            "skeleton": "{opener} at each reporting date, {subject} reevaluates {possessive} conclusion on whether there is an embedded derivative based on current facts and circumstances.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "at each reporting date,",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_reevaluate"
+                },
+                {
+                    "text": "reevaluates",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_reevaluate"
+                },
+                {
+                    "text": "conclusion on whether there is an embedded derivative based on current facts and circumstances.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_reevaluate"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census pos_g17_embedded_reevaluate: embedded derivative conclusion reevaluated at each reporting date)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_changes_ops",
+            "skeleton": "{opener} changes in the fair value of the embedded derivatives are reported in gain or loss on derivative assets in {possessive} statements of operations.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "changes in the fair value of the embedded derivatives are reported in gain or loss on derivative assets in",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_changes_ops"
+                },
+                {
+                    "text": "statements of operations.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_changes_ops"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census pos_g17_embedded_changes_ops: embedded derivative fair value changes reported in operations)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_separately",
+            "skeleton": "{opener} the embedded derivative is accounted for separately as a liability at fair value at the end of each reporting period.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "the embedded derivative is accounted for separately as a liability at fair value at the end of each reporting period.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-pos_g17_embedded_separately"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census pos_g17_embedded_separately: embedded derivative accounted for separately as a liability at fair value)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_host_debt",
+            "skeleton": "{opener} the embedded derivatives are not clearly and closely related to the underlying host debt instrument, since their economic characteristics and risks are based on the fair value of {possessive} common stock.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "the embedded derivatives are not clearly and closely related to the underlying host debt instrument, since their economic characteristics and risks are based on the fair value of",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_host_debt"
+                },
+                {
+                    "text": "common stock.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_host_debt"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_host_debt: embedded derivatives not clearly and closely related to the host debt instrument)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_conversion_not",
+            "skeleton": "{opener} {subject} {verb_determine} that the conversion feature does not represent an embedded derivative, as the conversion price was known and was not variable, making it conventional.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "verb_determine": {
+                    "kind": "paradigm",
+                    "source": "use:usage"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_conversion_not"
+                },
+                {
+                    "text": "that the conversion feature does not represent an embedded derivative, as the conversion price was known and was not variable, making it conventional.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_conversion_not"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_conversion_not: conversion feature determined not to be an embedded derivative)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_bifurcated_separately",
+            "skeleton": "{opener} embedded derivative instruments, such as conversion options, may be required to be bifurcated from the associated host instrument and accounted for separately as derivative liabilities.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_bifurcated_separately"
+                },
+                {
+                    "text": "embedded derivative instruments, such as conversion options, may be required to be bifurcated from the associated host instrument and accounted for separately as derivative liabilities.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_bifurcated_separately"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_bifurcated_separately: embedded features may require bifurcation from the host instrument)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_criteria_liability",
+            "skeleton": "{opener} {subject} {verb_believe} that the embedded derivatives meet the criteria of the derivatives accounting standards and are accounted for separately as derivatives, with a corresponding value recorded as a liability.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "subject": {
+                    "kind": "state",
+                    "source": "subject_form"
+                },
+                "verb_believe": {
+                    "kind": "paradigm",
+                    "source": "believe:usage"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_criteria_liability"
+                },
+                {
+                    "text": "that the embedded derivatives meet the criteria of the derivatives accounting standards and are accounted for separately as derivatives, with a corresponding value recorded as a liability.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_criteria_liability"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_criteria_liability: embedded derivatives meet the standards' criteria and are recorded as liabilities)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_transferred_apic",
+            "skeleton": "{opener} at the date of conversion of any convertible debt, the pro-rata fair value of the related embedded derivative liability is transferred to additional paid-in capital.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "at the date of conversion of any convertible debt, the pro-rata fair value of the related embedded derivative liability is transferred to additional paid-in capital.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_transferred_apic"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_transferred_apic: embedded derivative liability fair value transferred to paid-in capital at conversion)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_models_fv",
+            "skeleton": "{opener} determining the fair value of embedded derivatives involves the use of valuation models incorporating market-based assumptions, such as the volatility of {possessive} stock price, the expected term, and discount rates.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "determining the fair value of embedded derivatives involves the use of valuation models incorporating market-based assumptions, such as the volatility of",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_models_fv"
+                },
+                {
+                    "text": "stock price, the expected term, and discount rates.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_models_fv"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_models_fv: embedded derivative fair values determined with valuation models)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_warrants_eval",
+            "skeleton": "{opener} management evaluates all of {possessive} financial instruments, including warrants, to determine if such instruments are derivatives or contain features that qualify as embedded derivatives.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                },
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "management evaluates all of",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_warrants_eval"
+                },
+                {
+                    "text": "financial instruments, including warrants, to determine if such instruments are derivatives or contain features that qualify as embedded derivatives.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_warrants_eval"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_warrants_eval: financial instruments including warrants evaluated for embedded features)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_marked_market",
+            "skeleton": "{opener} the embedded derivative is measured at fair value and accounted for separately as a liability that is marked to market at the end of each reporting period.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "the embedded derivative is measured at fair value and accounted for separately as a liability that is marked to market at the end of each reporting period.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_marked_market"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_marked_market: embedded derivative measured at fair value and marked to market each period)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_gain_loss_ops",
+            "skeleton": "For each period after issuance, a gain or loss is reported in {possessive} statement of operations to the extent the valuation of the embedded derivative changes from the previous period.",
+            "slots": {
+                "possessive": {
+                    "kind": "array",
+                    "source": "self_reference_possessive"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "For each period after issuance, a gain or loss is reported in",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_gain_loss_ops"
+                },
+                {
+                    "text": "statement of operations to the extent the valuation of the embedded derivative changes from the previous period.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_gain_loss_ops"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_gain_loss_ops: gain or loss reported as the embedded derivative valuation changes)"
+            }
+        },
+        {
+            "id": "fx_pos_g17_embedded_ccr_equity_host",
+            "skeleton": "{opener} the embedded conversion feature is considered clearly and closely related to the associated convertible host instrument and therefore was not bifurcated from the host.",
+            "slots": {
+                "opener": {
+                    "kind": "array",
+                    "source": "openers"
+                }
+            },
+            "classes": [
+                "fx"
+            ],
+            "eras": [
+                "fas133",
+                "fas161",
+                "offsetting_asu"
+            ],
+            "realizes": [
+                "HOLD"
+            ],
+            "grounds": "ACTIVE_YE",
+            "category": "fx",
+            "fixed_spans": [
+                {
+                    "text": "the embedded conversion feature is considered clearly and closely related to the associated convertible host instrument and therefore was not bifurcated from the host.",
+                    "reason": "SPECIMEN_LITERAL",
+                    "citation": "specimen:g17-embedded_ccr_equity_host"
+                }
+            ],
+            "provenance": {
+                "source": "S6",
+                "evidence": "fixture-store filings (g17 extraction census embedded_ccr_equity_host: embedded conversion feature clearly and closely related; not bifurcated)"
+            }
+        }
+    ]
+}

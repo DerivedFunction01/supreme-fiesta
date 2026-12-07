@@ -1,0 +1,2844 @@
+{
+ "family": "designation",
+ "scope": "shared",
+ "records": [
+  {
+   "id": "sh_des_cash_flow_hedge",
+   "skeleton": "{subject} {designate} {instrument} as a cash flow hedge.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "tagger-guard GEN_HEDGES"
+   },
+   "fixed_spans": [
+    {
+     "text": "as a",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "cash flow hedge",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_fair_value_hedge",
+   "skeleton": "{subject} {designate} {instrument} as a fair value hedge.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "tagger-guard GEN_HEDGES"
+   },
+   "fixed_spans": [
+    {
+     "text": "as a",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "fair value hedge",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_net_investment_hedge",
+   "skeleton": "{subject} {designate} {instrument} as a net investment hedge of a foreign operation.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "tagger-guard GEN_HEDGES"
+   },
+   "fixed_spans": [
+    {
+     "text": "as a",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "net investment hedge",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": "of a foreign operation",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GEN_HEDGES"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_elect_hedge_accounting",
+   "skeleton": "{subject} {elect} hedge accounting for {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "elect": {
+     "kind": "paradigm",
+     "source": "elect:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S4",
+    "evidence": "acct_std hedge documentation terms"
+   },
+   "fixed_spans": [
+    {
+     "text": "hedge accounting",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": "for",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_documentation",
+   "skeleton": "{subject} {use} formal hedge documentation for {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S4",
+    "evidence": "acct_std HEDGE_DOC_TERMS"
+   },
+   "fixed_spans": [
+    {
+     "text": "formal hedge documentation for",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:HEDGE_DOC_TERMS"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_not_designated",
+   "skeleton": "{subject} {hold} {instrument} that {neg_be} {designate} as hedges.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "neg_be": {
+     "kind": "paradigm",
+     "source": "negate_be:negation"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S8",
+    "evidence": "register rule R-B6"
+   },
+   "fixed_spans": [
+    {
+     "text": "that",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:relativizer"
+    },
+    {
+     "text": "as hedges",
+     "reason": "ATTESTED_ONLY",
+     "citation": "rule:R-B6"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_pre2001_hedge_form",
+   "skeleton": "{subject} {use} {instrument} to hedge {possessive} exposure to changes in interest rates.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 hedging constructions"
+   },
+   "fixed_spans": [
+    {
+     "text": "to hedge",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:HEDGING_CONTEXT_TERMS"
+    },
+    {
+     "text": "exposure to changes in interest rates",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:HEDGING_CONTEXT_TERMS"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_g17_acct_purposes",
+   "skeleton": "{opener} {subject} {designate} {instrument} as hedges for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-acct_purposes"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-acct_purposes"
+    },
+    {
+     "text": "as hedges for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-acct_purposes"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census acct_purposes: designated as hedges for accounting purposes)"
+   }
+  },
+  {
+   "id": "sh_des_g17_hedging_instruments",
+   "skeleton": "{opener} {subject} {designate} {instrument} as hedging instruments for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-hedging_instruments"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-hedging_instruments"
+    },
+    {
+     "text": "as hedging instruments for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-hedging_instruments"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census hedging_instruments: designated as hedging instruments for accounting purposes)"
+   }
+  },
+  {
+   "id": "sh_des_g17_cf_acct_purposes",
+   "skeleton": "{opener} {subject} {designate} {instrument} as cash flow hedges for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_acct_purposes"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_acct_purposes"
+    },
+    {
+     "text": "as cash flow hedges for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_acct_purposes"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census cf_acct_purposes: designated as cash flow hedges for accounting purposes)"
+   }
+  },
+  {
+   "id": "sh_des_g17_fv_acct_purposes",
+   "skeleton": "{opener} {subject} {designate} {instrument} as fair value hedges for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_acct_purposes"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_acct_purposes"
+    },
+    {
+     "text": "as fair value hedges for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_acct_purposes"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census fv_acct_purposes: designated as fair value hedges for accounting purposes)"
+   }
+  },
+  {
+   "id": "sh_des_g17_cf_method",
+   "skeleton": "{opener} {subject} {designate} the {instrument} as a cash flow hedge for accounting purposes utilizing {method}.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "method": {
+     "kind": "array",
+     "source": "methods"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_method"
+    },
+    {
+     "text": "the",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_method"
+    },
+    {
+     "text": "as a cash flow hedge for accounting purposes utilizing",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_method"
+    },
+    {
+     "text": ".",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_method"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census cf_method: cash flow hedge designation utilizing an assessment method)"
+   }
+  },
+  {
+   "id": "sh_des_g17_fv_of_debt",
+   "skeleton": "{opener} {subject} {designate} {instrument} as fair value hedges of the related long-term debt.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_of_debt"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_of_debt"
+    },
+    {
+     "text": "as fair value hedges of the related long-term debt.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_of_debt"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census fv_of_debt: fair value hedges of the related long-term debt)"
+   }
+  },
+  {
+   "id": "sh_des_g17_cf_forecasted",
+   "skeleton": "{opener} {subject} {designate} {instrument} as cash flow hedges of forecasted transactions.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_forecasted"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_forecasted"
+    },
+    {
+     "text": "as cash flow hedges of forecasted transactions.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_forecasted"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census cf_forecasted: cash flow hedges of forecasted transactions)"
+   }
+  },
+  {
+   "id": "sh_des_g17_ni_foreign_op",
+   "skeleton": "{opener} {subject} {designate} {instrument} as a hedge of {possessive} net investment in a foreign operation.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_foreign_op"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_foreign_op"
+    },
+    {
+     "text": "as a hedge of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_foreign_op"
+    },
+    {
+     "text": "net investment in a foreign operation.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_foreign_op"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census ni_foreign_op: hedge of net investment in a foreign operation)"
+   }
+  },
+  {
+   "id": "sh_des_g17_at_inception",
+   "skeleton": "At the inception of the hedging relationship, {subject} formally {designate} {instrument} as hedges.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "At the inception of the hedging relationship,",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-at_inception"
+    },
+    {
+     "text": "formally",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-at_inception"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-at_inception"
+    },
+    {
+     "text": "as hedges.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-at_inception"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census at_inception: formally designated as hedges at inception)"
+   }
+  },
+  {
+   "id": "sh_des_g17_upon_entering",
+   "skeleton": "{opener} {subject} {designate} {instrument} as cash flow hedges upon entering into the contracts.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-upon_entering"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-upon_entering"
+    },
+    {
+     "text": "as cash flow hedges upon entering into the contracts.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-upon_entering"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census upon_entering: designated as cash flow hedges upon entering into the contracts)"
+   }
+  },
+  {
+   "id": "sh_des_g17_elect_designate",
+   "skeleton": "{opener} {subject} {elect} to {designate} {instrument} as hedges.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "elect": {
+     "kind": "paradigm",
+     "source": "elect:intent"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-elect_designate"
+    },
+    {
+     "text": "to",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-elect_designate"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-elect_designate"
+    },
+    {
+     "text": "as hedges.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-elect_designate"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census elect_designate: elects to designate as hedges)"
+   }
+  },
+  {
+   "id": "sh_des_g17_passive_inception",
+   "skeleton": "{opener} {instrument} {be} formally {designate} as hedges at the inception of the contracts.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "be": {
+     "kind": "state",
+     "source": "aux_be"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-passive_inception"
+    },
+    {
+     "text": "formally",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-passive_inception"
+    },
+    {
+     "text": "as hedges at the inception of the contracts.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-passive_inception"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census passive_inception: formally designated as hedges at inception (passive))"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_no_designate_any",
+   "skeleton": "{opener} {subject} {neg_do} {designate} any derivatives for hedge accounting.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "neg_do": {
+     "kind": "paradigm",
+     "source": "negate_do:negation"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-no_designate_any"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-no_designate_any"
+    },
+    {
+     "text": "any derivatives for hedge accounting.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-no_designate_any"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census no_designate_any: does not designate any derivatives for hedge accounting)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_not_designated_gaap",
+   "skeleton": "{opener} {instrument} {be} not {designate} as hedges under GAAP.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "be": {
+     "kind": "state",
+     "source": "aux_be"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-not_designated_gaap"
+    },
+    {
+     "text": "not",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-not_designated_gaap"
+    },
+    {
+     "text": "as hedges under GAAP.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-not_designated_gaap"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census not_designated_gaap: not designated as hedges under GAAP)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_not_designated_earnings",
+   "skeleton": "{opener} {instrument} {be} not {designate} as hedging instruments, and the changes in fair value are recognized in earnings.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "be": {
+     "kind": "state",
+     "source": "aux_be"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-not_designated_earnings"
+    },
+    {
+     "text": "not",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-not_designated_earnings"
+    },
+    {
+     "text": "as hedging instruments, and the changes in fair value are recognized in earnings.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-not_designated_earnings"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census not_designated_earnings: not designated as hedging instruments; fair value changes in earnings)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_economic_hedges",
+   "skeleton": "{opener} {instrument} {be} not {designate} as hedging instruments and are classified as economic hedges.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "be": {
+     "kind": "state",
+     "source": "aux_be"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-economic_hedges"
+    },
+    {
+     "text": "not",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-economic_hedges"
+    },
+    {
+     "text": "as hedging instruments and are classified as economic hedges.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-economic_hedges"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census economic_hedges: not designated as hedging instruments; classified as economic hedges)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_no_designate_instruments",
+   "skeleton": "{opener} {subject} {neg_do} {designate} {instrument} for hedge accounting.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "neg_do": {
+     "kind": "paradigm",
+     "source": "negate_do:negation"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-no_designate_instruments"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-no_designate_instruments"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-no_designate_instruments"
+    },
+    {
+     "text": "for hedge accounting.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-no_designate_instruments"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census no_designate_instruments: does not designate the instruments for hedge accounting)"
+   }
+  },
+  {
+   "id": "sh_des_g17_fv_debt_passive",
+   "skeleton": "{opener} {instrument} {aux_be} designated as fair value hedges of the related long-term debt.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "aux_be": {
+     "kind": "state",
+     "source": "aux_be"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_debt_passive"
+    },
+    {
+     "text": "designated as fair value hedges of the related long-term debt.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_debt_passive"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census fv_debt_passive: positions designated as fair value hedges of the related long-term debt)"
+   }
+  },
+  {
+   "id": "sh_des_g17_fv_cf_both",
+   "skeleton": "{opener} {subject} {verb_designate} derivatives as fair value and cash flow hedges for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_cf_both"
+    },
+    {
+     "text": "derivatives as fair value and cash flow hedges for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_cf_both"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census fv_cf_both: derivatives designated as fair value and cash flow hedges)"
+   }
+  },
+  {
+   "id": "sh_des_g17_qualifying_cf",
+   "skeleton": "{opener} {instrument} {aux_be} designated and qualifying as cash flow hedges.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "aux_be": {
+     "kind": "state",
+     "source": "aux_be"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-qualifying_cf"
+    },
+    {
+     "text": "designated and qualifying as cash flow hedges.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-qualifying_cf"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census qualifying_cf: instrument designated and qualifying as a cash flow hedge)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_none_designated",
+   "skeleton": "None of {possessive} {instrument} {aux_have} been designated as hedging instruments for accounting purposes.",
+   "slots": {
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "aux_have": {
+     "kind": "state",
+     "source": "aux_have"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "None of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-none_designated"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-none_designated"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-none_designated"
+    },
+    {
+     "text": "been designated as hedging instruments for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-none_designated"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census none_designated: none of the positions designated as hedging instruments)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_guidance",
+   "skeleton": "{opener} {instrument} {aux_be} not designated as hedging instruments under the authoritative accounting guidance.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "aux_be": {
+     "kind": "state",
+     "source": "aux_be"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_guidance"
+    },
+    {
+     "text": "not designated as hedging instruments under the authoritative accounting guidance.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_guidance"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_guidance: positions not designated under the authoritative accounting guidance)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_changes_earnings",
+   "skeleton": "Changes in the fair value of {instrument} that are not part of designated fair value or cash flow hedging relationships are recorded in current period earnings.",
+   "slots": {
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "Changes in the fair value of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_changes_earnings"
+    },
+    {
+     "text": "that are not part of designated fair value or cash flow hedging relationships are recorded in current period earnings.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_changes_earnings"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_changes_earnings: changes in undesignated derivatives recorded in current period earnings)"
+   }
+  },
+  {
+   "id": "sh_des_g17_cf_or_ni_contracts",
+   "skeleton": "{opener} {subject} {verb_designate} these contracts as cash flow or net investment hedges for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "fx",
+    "ir"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_or_ni_contracts"
+    },
+    {
+     "text": "these contracts as cash flow or net investment hedges for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_or_ni_contracts"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census cf_or_ni_contracts: contracts designated as cash flow or net investment hedges)"
+   }
+  },
+  {
+   "id": "sh_des_g17_ni_gain_loss_aoci",
+   "skeleton": "Designated {instrument} gains or losses in net investment hedges are reported as a component of accumulated other comprehensive income.",
+   "slots": {
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    }
+   },
+   "classes": [
+    "fx"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "Designated",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_gain_loss_aoci"
+    },
+    {
+     "text": "gains or losses in net investment hedges are reported as a component of accumulated other comprehensive income.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_gain_loss_aoci"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census ni_gain_loss_aoci: net investment hedge gains or losses reported in AOCI)"
+   }
+  },
+  {
+   "id": "sh_des_g17_fv_fixed_rate_debt",
+   "skeleton": "{opener} {subject} {verb_use} {instrument} designated as fair value hedges to hedge changes in the fair value of fixed-rate debt.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_fixed_rate_debt"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_fixed_rate_debt"
+    },
+    {
+     "text": "designated as fair value hedges to hedge changes in the fair value of fixed-rate debt.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-fv_fixed_rate_debt"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census fv_fixed_rate_debt: swaps used, designated as fair value hedges of fixed-rate debt changes)"
+   }
+  },
+  {
+   "id": "sh_des_g17_cf_qualifying_oci",
+   "skeleton": "For {instrument} designated and qualifying as cash flow hedges, the entire change in the fair value of the hedging instrument is recorded in other comprehensive income until the hedged transaction affects earnings.",
+   "slots": {
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "For",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_qualifying_oci"
+    },
+    {
+     "text": "designated and qualifying as cash flow hedges, the entire change in the fair value of the hedging instrument is recorded in other comprehensive income until the hedged transaction affects earnings.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_qualifying_oci"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census cf_qualifying_oci: qualifying cash flow hedge fair value change recorded in OCI)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_were",
+   "skeleton": "{opener} {instrument} were not designated as hedging instruments for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "were not designated as hedging instruments for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_were"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_were: positions were not designated as hedging instruments)"
+   }
+  },
+  {
+   "id": "sh_des_g17_cf_variability_debt",
+   "skeleton": "{opener} {subject} {verb_designate} {instrument} as cash flow hedges of the variability of interest payments on {possessive} floating-rate debt.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "ir"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_debt"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_debt"
+    },
+    {
+     "text": "as cash flow hedges of the variability of interest payments on",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_debt"
+    },
+    {
+     "text": "floating-rate debt.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_debt"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census cf_variability_debt: swaps designated as cash flow hedges of floating-rate debt payment variability)"
+   }
+  },
+  {
+   "id": "sh_des_g17_cf_variability_rate",
+   "skeleton": "{opener} {subject} {verb_designate} {instrument} as hedges of the variability in future cash flows attributable to changes in {rate}.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "rate": {
+     "kind": "entity",
+     "source": "rates"
+    }
+   },
+   "classes": [
+    "ir"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_rate"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_rate"
+    },
+    {
+     "text": "as hedges of the variability in future cash flows attributable to changes in",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_rate"
+    },
+    {
+     "text": ".",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-cf_variability_rate"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census cf_variability_rate: instruments designated as hedges of cash flow variability from benchmark rate changes)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_has_not_any",
+   "skeleton": "{opener} {subject} {aux_have} not designated any derivative financial instrument as a hedging instrument for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "aux_have": {
+     "kind": "state",
+     "source": "aux_have"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-has_not_any"
+    },
+    {
+     "text": "not designated any derivative financial instrument as a hedging instrument for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-has_not_any"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census has_not_any: registrant has not designated any derivative financial instrument)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_not_speculative",
+   "skeleton": "{opener} derivatives not designated as accounting hedges are not speculative and are used to economically manage {possessive} exposure to interest rate movements.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "ir"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "derivatives not designated as accounting hedges are not speculative and are used to economically manage",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_not_speculative"
+    },
+    {
+     "text": "exposure to interest rate movements.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_not_speculative"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_not_speculative: undesignated derivatives not speculative; economically manage rate exposure)"
+   }
+  },
+  {
+   "id": "sh_des_g17_may_designate",
+   "skeleton": "{opener} {subject} may {verb_designate} {instrument} as hedges for accounting purposes.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "may",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-may_designate"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-may_designate"
+    },
+    {
+     "text": "as hedges for accounting purposes.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-may_designate"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census may_designate: registrant may designate instruments as hedges)"
+   }
+  },
+  {
+   "id": "sh_des_g17_certain_fv",
+   "skeleton": "{opener} {subject} {verb_designate} certain {instrument} as fair value hedges.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-certain_fv"
+    },
+    {
+     "text": "certain",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-certain_fv"
+    },
+    {
+     "text": "as fair value hedges.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-certain_fv"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census certain_fv: certain instruments designated as fair value hedges)"
+   }
+  },
+  {
+   "id": "sh_des_g17_certain_cf",
+   "skeleton": "{opener} {subject} {verb_designate} certain {instrument} as cash flow hedges.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-certain_cf"
+    },
+    {
+     "text": "certain",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-certain_cf"
+    },
+    {
+     "text": "as cash flow hedges.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-certain_cf"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census certain_cf: certain instruments designated as cash flow hedges)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_recorded_earnings",
+   "skeleton": "{opener} {instrument} {aux_be} not designated as hedges, and changes in their fair value are recorded in earnings.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "aux_be": {
+     "kind": "state",
+     "source": "aux_be"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_recorded_earnings"
+    },
+    {
+     "text": "not designated as hedges, and changes in their fair value are recorded in earnings.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_recorded_earnings"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_recorded_earnings: positions not designated; fair value changes recorded in earnings)"
+   }
+  },
+  {
+   "id": "sh_des_g17_enter_designated_cf",
+   "skeleton": "{opener} {subject} {verb_enter} {instrument} that {aux_be} designated as cash flow hedges of forecasted transactions.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_enter": {
+     "kind": "paradigm",
+     "source": "enter:transaction"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "aux_be": {
+     "kind": "state",
+     "source": "aux_be"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-enter_designated_cf"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-enter_designated_cf"
+    },
+    {
+     "text": "that",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-enter_designated_cf"
+    },
+    {
+     "text": "designated as cash flow hedges of forecasted transactions.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-enter_designated_cf"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census enter_designated_cf: instruments entered into that are designated as cash flow hedges)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_mitigate_bs",
+   "skeleton": "{opener} {subject} also {verb_enter} into {instrument}, not designated as hedging instruments, to mitigate the change in fair value of specific assets and liabilities on the balance sheet.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_enter": {
+     "kind": "paradigm",
+     "source": "enter:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "fx"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "also",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_mitigate_bs"
+    },
+    {
+     "text": "into",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_mitigate_bs"
+    },
+    {
+     "text": ", not designated as hedging instruments, to mitigate the change in fair value of specific assets and liabilities on the balance sheet.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_mitigate_bs"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_mitigate_bs: undesignated contracts entered into to mitigate balance-sheet fair value changes)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_partial_hedge_cp",
+   "skeleton": "{opener} {subject} {verb_use} {instrument}, which are not designated or qualifying as hedging instruments, to partially hedge the effects of fluctuations in the price of {underlying}.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "underlying": {
+     "kind": "entity",
+     "source": "commodities"
+    }
+   },
+   "classes": [
+    "cp"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_partial_hedge_cp"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_partial_hedge_cp"
+    },
+    {
+     "text": ", which are not designated or qualifying as hedging instruments, to partially hedge the effects of fluctuations in the price of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_partial_hedge_cp"
+    },
+    {
+     "text": ".",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_partial_hedge_cp"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_partial_hedge_cp: undesignated contracts used to partially hedge commodity price fluctuations)"
+   }
+  },
+  {
+   "id": "sh_des_g17_des_hedges_volatility",
+   "skeleton": "{subject} {verb_use} {instrument} to reduce the volatility of earnings and cash flows, which were designated as hedges.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "state",
+     "source": "position_form"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-des_hedges_volatility"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-des_hedges_volatility"
+    },
+    {
+     "text": "to reduce the volatility of earnings and cash flows, which were designated as hedges.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-des_hedges_volatility"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census des_hedges_volatility: derivative instruments used to reduce earnings and cash flow volatility, designated as hedges)"
+   }
+  },
+  {
+   "id": "sh_des_g17_ni_hedge_accordingly",
+   "skeleton": "The {instrument} was designated as a net investment hedge and, accordingly, its gain or loss was reported as a component of accumulated other comprehensive income.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "fx"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "The",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_hedge_accordingly"
+    },
+    {
+     "text": "was designated as a net investment hedge and, accordingly, its gain or loss was reported as a component of accumulated other comprehensive income.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-ni_hedge_accordingly"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census ni_hedge_accordingly: derivative designated as a net investment hedge; gain or loss in AOCI)"
+   }
+  },
+  {
+   "id": "sh_notdes_g17_notdes_reported_fv",
+   "skeleton": "{opener} derivatives that are not designated as hedges are reported at fair value through earnings.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "derivatives that are not designated as hedges are reported at fair value through earnings.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-notdes_reported_fv"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census notdes_reported_fv: undesignated derivatives reported at fair value through earnings)"
+   }
+  },
+  {
+   "id": "sh_des_g17_des_qualifying_relationships",
+   "skeleton": "{opener} {subject} {verb_designate} {instrument} in qualifying hedging relationships.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "verb_designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "fixed_spans": [
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-des_qualifying_relationships"
+    },
+    {
+     "text": "",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-des_qualifying_relationships"
+    },
+    {
+     "text": "in qualifying hedging relationships.",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:g17-des_qualifying_relationships"
+    }
+   ],
+   "provenance": {
+    "source": "S6",
+    "evidence": "fixture-store filings (g17 extraction census des_qualifying_relationships: instruments designated in qualifying hedging relationships)"
+   }
+  }
+ ]
+}

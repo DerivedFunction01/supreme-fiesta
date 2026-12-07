@@ -1,0 +1,1392 @@
+{
+  "family": "denials",
+  "scope": "fx",
+  "records": [
+    {
+      "id": "fx_den_none_open_at_anchor",
+      "skeleton": "There were no open {instrument} as of {anchor_date}.",
+      "slots": {
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "There were no open",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "as of",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:connective"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T10 (none open at the anchor; register R-A1 pair)"
+      }
+    },
+    {
+      "id": "fx_den_not_party",
+      "skeleton": "{subject} {negate_do} {use} financial instruments for trading or other speculative purposes, {negate_be} party to any {instrument}, and {negate_do} engage in hedging transactions.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "negate_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "financial instruments for trading or other speculative purposes,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "party to any",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": ", and",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:connective"
+        },
+        {
+          "text": "engage in hedging",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "transactions.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T6 (whole-class non-party form, FX class form)"
+      }
+    },
+    {
+      "id": "fx_den_no_exposure",
+      "skeleton": "{subject} conducts business in U.S. dollars only, so {subject} {negate_be} exposed to currency risks.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "conducts business in U.S. dollars only, so",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "exposed to currency risks.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T13 (no-exposure denial, single-currency business)"
+      }
+    },
+    {
+      "id": "fx_den_do_not_mitigate",
+      "skeleton": "{subject} {negate_do} hedge {possessive} exposure to fluctuations in foreign currency exchange rates.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "hedge",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:fx_regex.FX_DO_NOT_MITIGATE_REGEX"
+        },
+        {
+          "text": "exposure to fluctuations in foreign currency exchange",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+        },
+        {
+          "text": "rates.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "defs/fx_regex.py FX_DO_NOT_MITIGATE_REGEX (do-not-mitigate set)"
+      }
+    },
+    {
+      "id": "fx_den_trading_denial",
+      "skeleton": "{subject} {negate_do} {use} {instrument} for trading or speculative purposes.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "for trading or speculative",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "purposes.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T1/T6 (trading-denial stance form, plan stance ruling)"
+      }
+    },
+    {
+      "id": "fx_den_natural_offsets",
+      "skeleton": "{subject} {seek} to minimize {possessive} exposure to foreign currency fluctuations through natural internal offsets to the fullest extent possible.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "seek": {
+          "kind": "paradigm",
+          "source": "seek:usage"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "to minimize",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "exposure to foreign currency fluctuations through natural internal offsets to the fullest extent",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "possible.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T4 (natural-offsets-only statement, absence form)"
+      }
+    },
+    {
+      "id": "fx_den_none_open_receivables",
+      "skeleton": "There were no open contracts related to accounts receivable as of {anchor_date}.",
+      "slots": {
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "There were no open contracts related to accounts receivable as of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T10 (no open contracts related to accounts receivable at the anchor date)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_speculative",
+      "skeleton": "{opener} {subject} {negate_do} {verb_use} derivative instruments for speculative purposes.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_speculative"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_speculative"
+        },
+        {
+          "text": "derivative instruments for speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_speculative"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_speculative: no derivative instruments used for speculative purposes)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_trading_speculative",
+      "skeleton": "{opener} {subject} {negate_do} {verb_enter} into derivatives or other financial instruments for trading or speculative purposes.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_trading_speculative"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_trading_speculative"
+        },
+        {
+          "text": "into derivatives or other financial instruments for trading or speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_trading_speculative"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_trading_speculative: no derivatives entered into for trading or speculative purposes)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_hold_issue_speculative",
+      "skeleton": "{opener} {subject} {negate_do} {verb_hold} or {verb_issue} derivative instruments for speculative purposes.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_hold": {
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "verb_issue": {
+          "kind": "paradigm",
+          "source": "issue:transaction"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        },
+        {
+          "text": "or",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        },
+        {
+          "text": "derivative instruments for speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_hold_issue_speculative"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_hold_issue_speculative: no derivative instruments held or issued for speculative purposes)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_outstanding",
+      "skeleton": "{opener} {subject} {negate_do} have any outstanding derivative instruments.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding"
+        },
+        {
+          "text": "have any outstanding derivative instruments.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_outstanding: no outstanding derivative instruments)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_outstanding_asof",
+      "skeleton": "As of {anchor_date}, {subject} {negate_do} have any outstanding derivatives.",
+      "slots": {
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "As of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        },
+        {
+          "text": ",",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        },
+        {
+          "text": "have any outstanding derivatives.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_outstanding_asof"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_outstanding_asof: no outstanding derivatives as of the balance sheet date)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_collateral_required",
+      "skeleton": "{opener} {subject} {negate_do} require collateral under {possessive} derivative agreements.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_collateral_required"
+        },
+        {
+          "text": "require collateral under",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_collateral_required"
+        },
+        {
+          "text": "derivative agreements.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_collateral_required"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_collateral_required: no collateral required under derivative agreements)"
+      }
+    },
+    {
+      "id": "fx_den_g17_risk_mgmt_tool",
+      "skeleton": "In all cases, {subject} {verb_view} derivative financial instruments as a risk management tool and, accordingly, {negate_do} {verb_use} derivatives for trading or speculative purposes.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "verb_view": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "In all cases,",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "derivative financial instruments as a risk management tool and, accordingly,",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        },
+        {
+          "text": "derivatives for trading or speculative purposes.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-risk_mgmt_tool"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census risk_mgmt_tool: derivatives viewed as a risk management tool, never for trading)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_fx_only_economic",
+      "skeleton": "{opener} {subject} {negate_do} {verb_hold} derivative instruments for purposes other than economically hedging foreign currency risk.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_hold": {
+          "kind": "paradigm",
+          "source": "hold:usage"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_only_economic"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_only_economic"
+        },
+        {
+          "text": "derivative instruments for purposes other than economically hedging foreign currency risk.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_only_economic"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_fx_only_economic: derivatives held only for economically hedging foreign currency risk)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_fx_current_hedge",
+      "skeleton": "{opener} {subject} {negate_do} currently {verb_enter} into derivatives or other financial instruments in order to hedge {possessive} foreign currency exchange risk.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_current_hedge"
+        },
+        {
+          "text": "currently",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_current_hedge"
+        },
+        {
+          "text": "into derivatives or other financial instruments in order to hedge",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_current_hedge"
+        },
+        {
+          "text": "foreign currency exchange risk.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_current_hedge"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_fx_current_hedge: no derivatives currently entered into to hedge foreign currency exchange risk)"
+      }
+    },
+    {
+      "id": "fx_den_g17_no_fx_exposures",
+      "skeleton": "{opener} {subject} {negate_do} have foreign exchange risk exposures due to foreign exchange derivatives or contracts.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_exposures"
+        },
+        {
+          "text": "have foreign exchange risk exposures due to foreign exchange derivatives or contracts.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-no_fx_exposures"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census no_fx_exposures: no foreign exchange risk exposures from derivatives)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_no_positions",
+      "skeleton": "{opener} {subject} {aux_have} no derivative positions outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_positions"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_positions"
+        },
+        {
+          "text": "no derivative positions outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_positions"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_positions: no derivative positions outstanding)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_no_contracts_outstanding",
+      "skeleton": "{opener} {subject} {negate_do} have any derivative contracts outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_contracts_outstanding"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_contracts_outstanding"
+        },
+        {
+          "text": "have any derivative contracts outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_contracts_outstanding"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_contracts_outstanding: no derivative contracts outstanding)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_none_held",
+      "skeleton": "No derivative financial instruments were held by {subject} during the period.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "No derivative financial instruments were held by",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_none_held"
+        },
+        {
+          "text": "during the period.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_none_held"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_none_held: no derivative financial instruments held during the period)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_no_open_positions",
+      "skeleton": "{opener} {subject} {aux_have} no open derivative positions.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_open_positions"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_open_positions"
+        },
+        {
+          "text": "no open derivative positions.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_open_positions"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_open_positions: no open derivative positions)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_no_agreements_outstanding",
+      "skeleton": "{opener} {subject} {negate_do} have any derivative agreements outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_agreements_outstanding"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_agreements_outstanding"
+        },
+        {
+          "text": "have any derivative agreements outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_agreements_outstanding"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_agreements_outstanding: no derivative agreements outstanding)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_never_held",
+      "skeleton": "{opener} {subject} {aux_have} not held any derivative instruments.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_never_held"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_never_held"
+        },
+        {
+          "text": "not held any derivative instruments.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_never_held"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_never_held: no derivative instruments ever held)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_no_transactions",
+      "skeleton": "{opener} {subject} {negate_do} enter into any derivative transactions during the year.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_transactions"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_transactions"
+        },
+        {
+          "text": "enter into any derivative transactions during the year.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_transactions"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_transactions: no derivative transactions entered into during the year)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_balance_none",
+      "skeleton": "The balance of derivative instruments held by {subject} was zero at the balance sheet date.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "The balance of derivative instruments held by",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_balance_none"
+        },
+        {
+          "text": "was zero at the balance sheet date.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_balance_none"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_balance_none: derivative balance zero at the balance sheet date)"
+      }
+    },
+    {
+      "id": "fx_den_g17_abs_no_forwards",
+      "skeleton": "{opener} {subject} {aux_have} no foreign currency forward contracts or other currency derivative positions outstanding.",
+      "slots": {
+        "opener": {
+          "kind": "array",
+          "source": "openers"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "aux_have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_forwards"
+        },
+        {
+          "text": "",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_forwards"
+        },
+        {
+          "text": "no foreign currency forward contracts or other currency derivative positions outstanding.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:g17-abs_no_forwards"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "fixture-store filings (g17 extraction census abs_no_forwards: no currency forwards or currency derivative positions outstanding)"
+      }
+    }
+  ]
+}

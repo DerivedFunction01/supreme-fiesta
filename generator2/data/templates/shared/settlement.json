@@ -1,0 +1,314 @@
+{
+ "family": "settlement",
+ "scope": "shared",
+ "records": [
+  {
+   "id": "sh_stl_net_basis",
+   "skeleton": "{subject} {settle} {instrument} on a net basis.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "settle": {
+     "kind": "paradigm",
+     "source": "settle:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "guard inventory STL_MECH"
+   },
+   "fixed_spans": [
+    {
+     "text": "on a net basis",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:STL_MECH"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_stl_net_cash_provide",
+   "skeleton": "{instrument} {provide} for net cash settlement.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "provide": {
+     "kind": "paradigm",
+     "source": "provide:usage",
+     "filters": {
+      "form": "base"
+     }
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "guard inventory STL_MECH"
+   },
+   "fixed_spans": [
+    {
+     "text": "for net cash settlement",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:STL_MECH"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_stl_physical_delivery",
+   "skeleton": "{instrument} require physical delivery of the underlying.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "guard inventory STL_MECH"
+   },
+   "fixed_spans": [
+    {
+     "text": "require physical delivery of the underlying",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:STL_MECH"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_stl_cleared",
+   "skeleton": "{instrument} are cleared through {institution}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "institution": {
+     "kind": "entity",
+     "source": "institutions"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "guard inventory STL_MECH"
+   },
+   "fixed_spans": [
+    {
+     "text": "are cleared through",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:STL_MECH"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_stl_elect_cash",
+   "skeleton": "{subject} may {elect} cash settlement of {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "elect": {
+     "kind": "paradigm",
+     "source": "elect:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "guard inventory STL_MECH"
+   },
+   "fixed_spans": [
+    {
+     "text": "may",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:POTENTIAL_INDICATORS"
+    },
+    {
+     "text": "cash settlement of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:STL_MECH"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_stl_settlements_occur",
+   "skeleton": "Under the terms of {possessive} {instrument}, settlements occur {frequency}.",
+   "slots": {
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "frequency": {
+     "kind": "array",
+     "source": "frequencies"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 template_definitions OPTIONAL_DETAIL_TEMPLATES[settlement_payment]: settlements-occur frequency form"
+   },
+   "fixed_spans": [
+    {
+     "text": "Under the terms of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:old2-detail-templates"
+    },
+    {
+     "text": ",",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:clause-punctuation"
+    },
+    {
+     "text": "settlements occur",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:old2-detail-templates"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

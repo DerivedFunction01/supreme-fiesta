@@ -1,0 +1,257 @@
+{
+ "family": "consequences",
+ "scope": "gen",
+ "records": [
+  {
+   "id": "gen_cons_reclassify",
+   "skeleton": "{subject} {reclassify} {notional} from accumulated other comprehensive income into earnings.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "reclassify": {
+     "kind": "paradigm",
+     "source": "reclassify:accounting"
+    },
+    "notional": {
+     "kind": "state",
+     "source": "notional"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S8",
+    "evidence": "register rule R-D2"
+   },
+   "fixed_spans": [
+    {
+     "text": "from",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "accumulated other comprehensive income",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": "into earnings",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:AOCI_STRICT_TERMS"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_cons_residue",
+   "skeleton": "{subject} {hold} a deferred balance in accumulated other comprehensive income for {instrument} {discontinue} in a prior year.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "discontinue": {
+     "kind": "paradigm",
+     "source": "discontinue:accounting",
+     "filters": {
+      "form": "base"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "EXIT"
+   ],
+   "grounds": "EXITED_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S8",
+    "evidence": "register rule R-D2"
+   },
+   "fixed_spans": [
+    {
+     "text": "a deferred balance in",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:AOCI_STRICT_TERMS"
+    },
+    {
+     "text": "accumulated other comprehensive income",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": "for",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "in a prior year",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:period-form"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_cons_deriv_liability_fv_change",
+   "skeleton": "Changes in the fair value of derivative liabilities during {fiscal_year} resulted in a gain or loss of {amount}.",
+   "slots": {
+    "fiscal_year": {
+     "kind": "state",
+     "source": "fiscal_year"
+    },
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "fair_value"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S3",
+    "evidence": "acct-cik alt w_emb deriv_liability_general: changes in the fair value of derivative liabilities resulted in a gain/loss (alternation in the standing fixed form)"
+   },
+   "fixed_spans": [
+    {
+     "text": "Changes in the fair value of derivative liabilities during",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-deriv-liability-general"
+    },
+    {
+     "text": "resulted in a gain or loss of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-deriv-liability-general"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_cons_fv_change_recorded",
+   "skeleton": "During {fiscal_year}, {subject} recorded a gain or loss of {amount} related to the change in the fair value of {possessive} derivative instruments.",
+   "slots": {
+    "fiscal_year": {
+     "kind": "state",
+     "source": "fiscal_year"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "fair_value"
+     }
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 template_definitions OPTIONAL_DETAIL_TEMPLATES[gain_loss]: recorded a gain/loss related to the change in fair value of derivative instruments"
+   },
+   "fixed_spans": [
+    {
+     "text": "During",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:time-opener"
+    },
+    {
+     "text": ",",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:clause-punctuation"
+    },
+    {
+     "text": "recorded a gain or loss of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:old2-detail-templates"
+    },
+    {
+     "text": "related to the change in the fair value of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:old2-detail-templates"
+    },
+    {
+     "text": "derivative instruments",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:old2-detail-templates"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}
