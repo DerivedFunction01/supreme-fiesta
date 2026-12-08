@@ -1,12 +1,12 @@
 """Names seam over the program's EDGAR population (census S11, §7.4):
 snapshot 91a826d83fc79d1e company_profiles, ticker listings only,
-baked at data/entities/population.json: 10,439 rows, 8,032 registrants."""
+baked at data/entities/population.parquet: 10,439 rows, 8,032 registrants."""
 
 from __future__ import annotations
 
 import random
 
-from generator2.records import load_json
+from generator2.records import load_dataset
 from generator2.stock import names
 
 # Count of record: ticker-carrying listings of snapshot 91a826d83fc79d1e's
@@ -22,7 +22,7 @@ def test_population_is_real_and_sorted() -> None:
 
 
 def test_population_matches_its_baked_envelope() -> None:
-    envelope = load_json(names.POPULATION_PATH)["population"]
+    envelope = load_dataset(names.POPULATION_PATH)["population"]
     assert envelope["snapshot"] == "91a826d83fc79d1e"
     assert envelope["count"] == len(names.population())
 

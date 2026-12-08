@@ -73,7 +73,7 @@ def test_unreasoned_fixed_span_is_refused_at_load(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "ir/positions.json": {
+            "ir/positions.parquet": {
                 "family": "positions",
                 "scope": "ir",
                 "records": [record],
@@ -88,12 +88,12 @@ def _fixity_tree(tmp_path, record: dict):
     write_tree(
         tmp_path,
         {
-            "templates/ir/positions.json": {
+            "templates/ir/positions.parquet": {
                 "family": "positions",
                 "scope": "ir",
                 "records": [record],
             },
-            "paradigms/intent.json": {
+            "paradigms/intent.parquet": {
                 "paradigms": [
                     {
                         "lexeme": "enter",
@@ -107,7 +107,7 @@ def _fixity_tree(tmp_path, record: dict):
                     }
                 ]
             },
-            "entities/instruments/ir.json": {
+            "entities/instruments/ir.parquet": {
                 "records": [
                     {
                         "id": "interest_rate_swap",
@@ -119,7 +119,7 @@ def _fixity_tree(tmp_path, record: dict):
                     }
                 ]
             },
-            "entities/pronouncements.json": {"records": []},
+            "entities/pronouncements.parquet": {"records": []},
         },
     )
     return validate.no_bare_literal(tmp_path)

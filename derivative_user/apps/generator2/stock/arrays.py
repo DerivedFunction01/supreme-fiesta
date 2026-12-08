@@ -1,4 +1,4 @@
-"""Loader for array records (spec §4.2) — data/arrays/*.json only.
+"""Loader for array records (spec §4.2) — data/arrays/*.parquet only.
 An array file holds named arrays ({arrays: [...]}); slots name arrays, never files.
 Entries are fill values: strings, scoped values ({value, eras?, classes?}), or amount
 parameter objects (measures only, quantities.py); skeleton-placeholder entry refused.
@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from generator2 import paths
-from generator2.records import Refusal, load_json
+from generator2.records import Refusal, load_dataset
 
 
 @dataclass(frozen=True)
@@ -66,8 +66,8 @@ def load_arrays(root: Path | None = None) -> dict[str, ArrayRecord]:
             entries=tuple(ArrayEntry.from_raw(e) for e in raw.get("entries", [])),
         )
 
-    for path in paths.json_files(base):
-        data = load_json(path)
+    for path in paths.dataset_files(base):
+        data = load_dataset(path)
         if "array" in data:
             add(data)
         for raw in data.get("arrays", []):

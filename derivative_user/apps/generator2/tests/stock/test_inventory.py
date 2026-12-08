@@ -62,7 +62,7 @@ def test_generic_record_declaring_a_class_is_refused(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "generic.json": {
+            "generic.parquet": {
                 "records": [
                     {
                         "id": "swap",
@@ -92,7 +92,7 @@ def test_unattested_composition_does_not_load(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "ir.json": {
+            "ir.parquet": {
                 "records": [
                     {
                         "id": "mystery_swap",
@@ -113,7 +113,7 @@ def test_compound_cell_missing_a_field_is_refused(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "ir.json": {
+            "ir.parquet": {
                 "records": [
                     {
                         "id": "interest_rate_swap",
@@ -182,7 +182,7 @@ def test_prefix_only_distinction_is_refused(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "ir.json": {
+            "ir.parquet": {
                 "records": [
                     {
                         **record,
@@ -208,7 +208,7 @@ def test_prefix_form_without_live_fills_is_refused(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "eq.json": {
+            "eq.parquet": {
                 "records": [
                     {
                         "id": "equity_basket_swap",
@@ -233,7 +233,7 @@ def test_class_by_label_is_refused(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "cr.json": {
+            "cr.parquet": {
                 "records": [
                     {
                         "id": "equity_trs",

@@ -1,4 +1,4 @@
-"""Loader for intent records (spec §5) — data/intents/*.json only.
+"""Loader for intent records (spec §5) — data/intents/*.parquet only.
 
 Intent records name templates and entities by reference; they contain
 no prose and no fills. The four files are read by the collection key
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from generator2 import paths
 from generator2.contracts import ActionKind
-from generator2.records import Refusal, load_json
+from generator2.records import Refusal, load_dataset
 
 
 @dataclass(frozen=True)
@@ -118,8 +118,8 @@ def load_intents(root: Path | None = None) -> Intents:
     actions: dict[ActionKind, ActionVocabulary] = {}
     patterns: dict[str, AssemblyPattern] = {}
     panels: dict[str, Panel] = {}
-    for path in paths.json_files(base):
-        data = load_json(path)
+    for path in paths.dataset_files(base):
+        data = load_dataset(path)
         for raw in data.get("archetypes", []):
             record = Archetype.from_dict(raw)
             if record.id in archetypes:

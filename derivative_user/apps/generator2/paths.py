@@ -21,18 +21,18 @@ PARADIGMS_DIR = DATA_DIR / "paradigms"
 ERAS_DIR = DATA_DIR / "eras"
 
 INSTRUMENTS_DIR = ENTITIES_DIR / "instruments"
-PRONOUNCEMENTS_FILE = ENTITIES_DIR / "pronouncements.json"
-POPULATION_FILE = ENTITIES_DIR / "population.json"
+PRONOUNCEMENTS_FILE = ENTITIES_DIR / "pronouncements.parquet"
+POPULATION_FILE = ENTITIES_DIR / "population.parquet"
 UNDERLYINGS_DIR = ENTITIES_DIR / "underlyings"
 COMPANIES_DIR = ENTITIES_DIR / "companies"
 
 
-def json_files(root: Path) -> list[Path]:
-    """All .json files under root, sorted — loader indexes are sorted
+def dataset_files(root: Path) -> list[Path]:
+    """All .parquet datasets under root, sorted — loader indexes are sorted
     by id at load, and file order never leaks into a draw."""
     if not root.is_dir():
         return []
-    return sorted(root.rglob("*.json"))
+    return sorted(root.rglob("*.parquet"))
 
 
 def scope_of(path: Path) -> str:

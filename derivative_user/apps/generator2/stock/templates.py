@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from generator2 import paths
-from generator2.records import CategoryMismatch, Provenance, Refusal, load_json
+from generator2.records import CategoryMismatch, Provenance, Refusal, load_dataset
 
 _WHITESPACE_RE = re.compile(r"\s+")
 
@@ -255,10 +255,10 @@ def load_templates(root: Path | None = None) -> dict[str, TemplateRecord]:
     ('<scope>/<family>:<record id>'), sorted by id at load."""
     base = root if root is not None else paths.TEMPLATES_DIR
     index: dict[str, TemplateRecord] = {}
-    for path in paths.json_files(base):
+    for path in paths.dataset_files(base):
         scope = path.parent.relative_to(base).as_posix()
         family = path.stem
-        data = load_json(path)
+        data = load_dataset(path)
         for raw in data.get("records", []):
             record = TemplateRecord.from_dict(raw, scope=scope, family=family)
             if record.category != category_for_scope(scope):

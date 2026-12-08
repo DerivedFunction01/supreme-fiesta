@@ -1,6 +1,6 @@
 """Loader for table forms (plan tree: data/tables/ by kind): tables are their own
 realization kind, one engine (step 5); this loader is its data home, embedding none.
-Class row families live in templates/<class>/tables.json. A record names header
+Class row families live in templates/<class>/tables.parquet. A record names header
 array/row family by reference: header vocabulary array data, row prose template data.
 """
 
@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from generator2 import paths
-from generator2.records import Provenance, Refusal, load_json
+from generator2.records import Provenance, Refusal, load_dataset
 
 
 @dataclass(frozen=True)
@@ -49,8 +49,8 @@ def table_records(root: Path | None = None) -> dict[str, TableRecord]:
     derived from the file stem — data-driven, no kind list in code."""
     base = root if root is not None else paths.TABLES_DIR
     index: dict[str, TableRecord] = {}
-    for path in paths.json_files(base):
-        data = load_json(path)
+    for path in paths.dataset_files(base):
+        data = load_dataset(path)
         for raw in data.get("records", []):
             record = TableRecord.from_dict(raw, file_kind=path.stem)
             if record.id in index:

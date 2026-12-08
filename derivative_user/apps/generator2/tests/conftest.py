@@ -5,7 +5,6 @@ Fixtures are seeded/synthetic; no captured fixture is data (S7).
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -13,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import pytest
 from generator2.contracts import EraId, Persona
+from generator2.records import dump_dataset
 
 
 @pytest.fixture
@@ -28,9 +28,9 @@ def persona() -> Persona:
 
 
 def write_tree(root: Path, files: dict[str, dict]) -> Path:
-    """Materialize a synthetic data tree: {relative path: JSON dict}."""
+    """Materialize a synthetic data tree: {relative path: dataset dict}."""
     for rel, payload in files.items():
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(payload), encoding="utf-8")
+        dump_dataset(path, payload)
     return root

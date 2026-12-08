@@ -1,5 +1,5 @@
 """Amount and date formatting (spec §1.3, Intent 15): the one formatting home.
-Quantity *parameters* live in arrays/amounts.json; formatting *rules* live here.
+Quantity *parameters* live in arrays/amounts.parquet; formatting *rules* live here.
 Dates and notionals cannot contradict the persona's fiscal year: the anchor is the
 fiscal year-end, a maturity is the anchor plus a tenor — enforced by construction.
 """

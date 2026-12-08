@@ -1,4 +1,4 @@
-"""Loader for the four era registers (spec §8) — data/eras/*.json. The loader
+"""Loader for the four era registers (spec §8) — data/eras/*.parquet. The loader
 function is era_records(): era_for_year and load_eras are spec/data.py's
 registered homes, never redefined here. Era resolution is by fiscal year
 against the registers' year spans — no module carries its own boundary table.
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from generator2 import paths
 from generator2.contracts import EraId
-from generator2.records import Refusal, load_json
+from generator2.records import Refusal, load_dataset
 
 
 @dataclass(frozen=True)
@@ -61,8 +61,8 @@ def era_records(root: Path | None = None) -> dict[EraId, EraRecord]:
     question is closed (census §3)."""
     base = root if root is not None else paths.ERAS_DIR
     records: dict[EraId, EraRecord] = {}
-    for path in paths.json_files(base):
-        record = EraRecord.from_dict(load_json(path))
+    for path in paths.dataset_files(base):
+        record = EraRecord.from_dict(load_dataset(path))
         if record.id in records:
             raise Refusal(f"duplicate era register {record.id}")
         records[record.id] = record
