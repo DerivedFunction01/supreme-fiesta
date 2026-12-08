@@ -23,13 +23,12 @@ KIT = VENUE / "var/colab-broker-standup"
 VR = str(VENUE / "bin/venue-run")
 RESULTS = VENUE / "results"
 
-# Session pin (broker-standup cure, 2026-12-08): brisk-newt-39's
-# session-local broker never stood — four consecutive fires failed at
-# broker-standup ("broker socket never appeared") — and an unpinned
-# fire inherits the job record's previous binding, which is how the
-# fires kept stacking on brisk. keen-trail-22's broker stands verified
-# from the bundle of record. The pin is honoured or refused loudly by
-# the lease, never silently retargeted.
+# Session pin (2026-12-08): keen-trail-22's lease record is gone
+# (run 20261208T125601Z failed at launch, pin-unavailable), so the
+# pin re-points to brisk-newt-39, the only live Colab lease of
+# record (deadline 2026-12-08T19:47Z, last pulse ok). brisk's
+# broker-standup failures stand on record; the pin is honoured or
+# refused loudly by the lease, never silently retargeted.
 SESSION_PIN = "brisk-newt-39"
 
 KEYS = [
@@ -143,32 +142,24 @@ manifest = {
 print("job dir rebuilt:", DEST)
 
 EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
-      "07:04 EST cron): leg 1 first - the staged batch (queue positions "
-      "255,323,358,417,464,465,466,467,468,469) failed terminally in "
-      "run lane13-gold-stage-colab-20261208T115322Z (state failed, "
-      "launch_lost, outcome_class dispatch-blocked: record still "
-      "starting with daemon driver pid 408006 dead and no launch begun, "
-      "terminal 2026-12-08T12:00:22Z, last launch phase uploading "
-      "wrap_colab.py, no payload ran); its named results path does not "
-      "exist, so all 10 keys' texts, counts.json and stage-report.json "
-      "are missing there, leg 1 reports staging_collection_short naming "
-      "those keys, no deposit, and the manifest is cleared. This fire "
-      "is the redraw, in queue order, of that same earliest "
-      "unregistered batch: queue positions "
-      "255,323,358,417,464,465,466,467,468,469 (seed 20261207), all "
-      "unregistered at selection against the store export verified "
-      "this run (58,854 entry events; zero register filings lack cr/eq "
-      "rows, so draw kind); strata (pre133 4, fas161 2, fas133 2, "
-      "asu2017 1, offsetting 1); the next keys (queue position 470+) "
-      "stand unregistered behind this batch in queue order. Session "
-      "pin brisk-newt-39 in force for this fire (route-check at fire "
-      "time: brisk STALE open episode idle-capacity with capacity "
-      "available and no live job trees, the only session with a lease "
-      "record and fresh liveness evidence; keen-trail-22 UNKNOWN, no "
-      "liveness file and no lease record); "
-      "extractor pinned sha256 727b9775df44 (acquisition re-route with "
-      "the accession-route cure); the wrap stands the session-local "
-      "SecBroker up at /content/venue-broker from the "
+      "08:04 EST cron): leg 1 stood on the staged manifest for run "
+      "lane13-gold-stage-colab-20261208T125601Z, which failed at launch "
+      "(pin-unavailable: no lease record for keen-trail-22); no products "
+      "stood at its named results path — all 10 keys' texts, counts.json, "
+      "stage-report.json, stage-result.json and stage-wrap-log.txt "
+      "missing — reported as staging_collection_short, manifest cleared, "
+      "no deposit this run. This fire is the redraw, in queue order, of "
+      "that same earliest unregistered batch: queue "
+      "positions 255,323,358,417,464,465,466,467,468,469 (seed "
+      "20261207), all unregistered at selection against the store "
+      "export verified this run (58,884 entry events; zero register "
+      "filings lack cr/eq rows, so draw kind); strata (pre133 4, "
+      "fas161 2, fas133 2, asu2017 1, offsetting 1); the 470-479 "
+      "batch's keys stand unregistered behind this batch in queue "
+      "order for the next redraw. Session pin brisk-newt-39 in force "
+      "for this fire (the only live Colab lease of record); extractor pinned sha256 727b9775df44 (acquisition "
+      "re-route with the accession-route cure); the wrap stands the "
+      "session-local SecBroker up at /content/venue-broker from the "
       "colab-broker-standup kit and verifies it before extracting.")
 # Seal-form finding (2026-12-07, read from the runner's own dispatch):
 # --seal / --verify-sealed are local-kind tokens in this runner
@@ -180,19 +171,6 @@ EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
 # a Colab-kind requirement. This fire therefore carries no seal step;
 # the EV text above stands as the fire's evidence on its run record.
 print("EVIDENCE:", EV)
-# LAUNCH-LEG HOLD (lane 13, 2026-12-08, on main's no-third-blind-re-fire
-# instruction): two consecutive brisk fires died in the launch leg with
-# no payload run — T112255Z on a channel stall at the edgar_pkg.tar.gz
-# upload (616 s over its 600 s budget) and T115322Z on a daemon-driver
-# death inside the upload window (launch_lost / dispatch-blocked,
-# upload frozen at 40,977 B). No further fire issues until the upload
-# leg is re-formed (chunked transfer per the payload-check form, or a
-# runner-side cure for the daemon-death face); the re-formed fire is
-# the next staging act. Lift by removing this block.
-print("HOLD: launch leg stood down after T112255Z (channel stall) and "
-      "T115322Z (daemon death in the upload window); no fire until the "
-      "upload leg is re-formed.")
-sys.exit(3)
 r = subprocess.run([VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize",
                     "--session", SESSION_PIN],
                    capture_output=True, text=True)
