@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from generator2 import paths
-from generator2.records import Refusal, UnattestedCrossing, load_json
+from generator2.records import Refusal, UnattestedCrossing, load_dataset
 
 
 @dataclass(frozen=True)
@@ -67,8 +67,8 @@ def load_paradigms(root: Path | None = None) -> dict[str, ParadigmRecord]:
     """All paradigms by lexeme, sorted. One lexeme, one home."""
     base = root if root is not None else paths.PARADIGMS_DIR
     index: dict[str, ParadigmRecord] = {}
-    for path in paths.json_files(base):
-        data = load_json(path)
+    for path in paths.dataset_files(base):
+        data = load_dataset(path)
         for raw in data.get("paradigms", []):
             record = ParadigmRecord.from_dict(raw, family=path.stem)
             if record.lexeme in index:

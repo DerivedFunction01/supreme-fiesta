@@ -11,7 +11,7 @@ from pathlib import Path
 
 from generator2 import paths
 from generator2.contracts import RiskClass
-from generator2.records import Provenance, Refusal, load_json
+from generator2.records import Provenance, Refusal, load_dataset
 
 # The context roles an underlying declares: the roles in which it appears in a
 # class's risk-context prose WITHOUT a derivative. A context role is not an
@@ -127,8 +127,8 @@ def load_underlyings(root: Path | None = None) -> dict[str, tuple[EntityRecord, 
     commodities, credit, equity), each sorted by id."""
     base = root if root is not None else paths.UNDERLYINGS_DIR
     sets: dict[str, tuple[EntityRecord, ...]] = {}
-    for path in paths.json_files(base):
-        data = load_json(path)
+    for path in paths.dataset_files(base):
+        data = load_dataset(path)
         records = tuple(
             sorted(
                 (EntityRecord.from_dict(r) for r in data.get("records", [])),
@@ -141,10 +141,10 @@ def load_underlyings(root: Path | None = None) -> dict[str, tuple[EntityRecord, 
 
 def load_institutions(root: Path | None = None) -> tuple[EntityRecord, ...]:
     """Exchanges, clearing venues, and counterparties as entities."""
-    path = (root if root is not None else paths.ENTITIES_DIR) / "institutions.json"
+    path = (root if root is not None else paths.ENTITIES_DIR) / "institutions.parquet"
     if not path.is_file():
         return ()
-    data = load_json(path)
+    data = load_dataset(path)
     return tuple(
         sorted(
             (EntityRecord.from_dict(r) for r in data.get("records", [])),
@@ -154,10 +154,10 @@ def load_institutions(root: Path | None = None) -> tuple[EntityRecord, ...]:
 
 
 def load_pronouncements(root: Path | None = None) -> tuple[Pronouncement, ...]:
-    path = (root if root is not None else paths.ENTITIES_DIR) / "pronouncements.json"
+    path = (root if root is not None else paths.ENTITIES_DIR) / "pronouncements.parquet"
     if not path.is_file():
         return ()
-    data = load_json(path)
+    data = load_dataset(path)
     return tuple(
         sorted(
             (Pronouncement.from_dict(r) for r in data.get("records", [])),
@@ -169,8 +169,8 @@ def load_pronouncements(root: Path | None = None) -> tuple[Pronouncement, ...]:
 def load_company_overrides(root: Path | None = None) -> tuple[CompanyOverride, ...]:
     base = root if root is not None else paths.COMPANIES_DIR
     overrides: list[CompanyOverride] = []
-    for path in paths.json_files(base):
-        data = load_json(path)
+    for path in paths.dataset_files(base):
+        data = load_dataset(path)
         for raw in data.get("records", []):
             overrides.append(
                 CompanyOverride(name=str(raw["name"]), ticker=raw.get("ticker"))
@@ -183,8 +183,8 @@ def instrument_records(root: Path | None = None) -> dict[str, list[dict]]:
     inventory.py types and attestation-checks them."""
     base = root if root is not None else paths.INSTRUMENTS_DIR
     by_class: dict[str, list[dict]] = {}
-    for path in paths.json_files(base):
-        data = load_json(path)
+    for path in paths.dataset_files(base):
+        data = load_dataset(path)
         by_class[path.stem] = list(data.get("records", []))
     return by_class
 
@@ -200,6 +200,6 @@ def entity_set_names(root: Path | None = None) -> frozenset[str]:
     """The resolvable entity-set names a template slot may name:
     derived from the tree (underlyings files, instruments, venues)."""
     base = root if root is not None else paths.ENTITIES_DIR
-    names = {p.stem for p in paths.json_files(base / "underlyings")}
+    names = {p.stem for p in paths.dataset_files(base / "underlyings")}
     names |= {"instruments", "institutions", "pronouncements"}
     return frozenset(names)

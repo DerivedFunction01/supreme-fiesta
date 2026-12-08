@@ -13,7 +13,7 @@ from functools import cache
 from pathlib import Path, PurePosixPath
 
 from generator2 import paths
-from generator2.records import Refusal, load_json
+from generator2.records import Refusal, load_dataset
 from generator2.stock import arrays, entities, intents, paradigms, tables, templates
 
 CLASS_SCOPES = frozenset({"ir", "fx", "cp", "cr", "eq", "gen"})
@@ -43,7 +43,7 @@ def _strings(
 
 
 def _data_files(root: Path) -> list[Path]:
-    return paths.json_files(root)
+    return paths.dataset_files(root)
 
 
 def _rel(root: Path, path: Path) -> str:
@@ -83,7 +83,7 @@ def _literal_allowed(root: Path, path: Path, key: str, span_text: bool = False) 
 def no_bare_literal(root: Path) -> tuple[Finding, ...]:
     findings = []
     for path in _data_files(root):
-        data = load_json(path)
+        data = load_dataset(path)
         for key, text, span_text in _strings(data):
             if _prose_shaped(text) and not _literal_allowed(root, path, key, span_text):
                 findings.append(
@@ -197,19 +197,19 @@ def _fixity_findings(root: Path) -> tuple[Finding, ...]:
     findings: list[Finding] = []
     verb_forms: set[str] = set()
     for path in _data_files(root / "paradigms"):
-        for raw in load_json(path).get("paradigms", []):
+        for raw in load_dataset(path).get("paradigms", []):
             for form in raw.get("forms", {}).values():
                 if len(form.get("text", "")) >= 3:
                     verb_forms.add(form["text"])
     instrument_forms: set[str] = set()
     for path in _data_files(root / "entities" / "instruments"):
-        for raw in load_json(path).get("records", []):
+        for raw in load_dataset(path).get("records", []):
             instrument_forms.add(str(raw.get("head", "")))
             instrument_forms.update(raw.get("surface_forms", []))
     instrument_forms.discard("")
     subject_values: set[str] = set()
     for path in _data_files(root / "arrays"):
-        data = load_json(path)
+        data = load_dataset(path)
         raws = [data] if "array" in data else data.get("arrays", [])
         for raw in raws:
             if str(raw.get("array", "")).startswith(("subjects", "self_reference")):
@@ -218,22 +218,22 @@ def _fixity_findings(root: Path) -> tuple[Finding, ...]:
                     if value:
                         subject_values.add(str(value))
     for path in _data_files(root / "eras"):
-        subject_values.update(load_json(path).get("subject_forms", []))
+        subject_values.update(load_dataset(path).get("subject_forms", []))
     pronouncement_ids = (
         {
             str(r["id"])
-            for r in load_json(root / "entities" / "pronouncements.json").get(
+            for r in load_dataset(root / "entities" / "pronouncements.parquet").get(
                 "records", []
             )
         }
-        if (root / "entities" / "pronouncements.json").is_file()
+        if (root / "entities" / "pronouncements.parquet").is_file()
         else set()
     )
 
     base = root / "templates"
-    for path in paths.json_files(base):
+    for path in paths.dataset_files(base):
         scope = path.parent.relative_to(base).as_posix()
-        for raw in load_json(path).get("records", []):
+        for raw in load_dataset(path).get("records", []):
             rid = f"{scope}/{path.stem}:{raw.get('id')}"
             _, segments = templates.skeleton_segments(str(raw.get("skeleton", "")))
             raw_spans = raw.get("fixed_spans", [])
@@ -396,7 +396,7 @@ def _provenance_ok(raw: dict) -> bool:
 def attestation_completeness(root: Path) -> tuple[Finding, ...]:
     findings = []
     for path in _data_files(root / "entities" / "instruments"):
-        for raw in load_json(path).get("records", []):
+        for raw in load_dataset(path).get("records", []):
             rid = f"{path.stem}:{raw.get('id')}"
             if path.stem == "generic":
                 # A generic record carries NO class; declaring one is
@@ -435,7 +435,7 @@ def attestation_completeness(root: Path) -> tuple[Finding, ...]:
                         )
                     )
     for path in _data_files(root / "paradigms"):
-        for raw in load_json(path).get("paradigms", []):
+        for raw in load_dataset(path).get("paradigms", []):
             for form_name, form in raw.get("forms", {}).items():
                 if not form.get("attestation"):
                     findings.append(
@@ -446,7 +446,7 @@ def attestation_completeness(root: Path) -> tuple[Finding, ...]:
                         )
                     )
     for path in _data_files(root / "templates"):
-        for raw in load_json(path).get("records", []):
+        for raw in load_dataset(path).get("records", []):
             if not _provenance_ok(raw):
                 findings.append(
                     Finding(
@@ -467,7 +467,7 @@ _B_WRAP = re.compile(r"^b[A-Z][A-Za-z]*b$")
 def name_form(root: Path) -> tuple[Finding, ...]:
     findings = []
     for path in _data_files(root):
-        for _key, text, _span_text in _strings(load_json(path)):
+        for _key, text, _span_text in _strings(load_dataset(path)):
             if _PLUS_JOIN.search(text):
                 findings.append(
                     Finding(
@@ -516,11 +516,11 @@ def name_form(root: Path) -> tuple[Finding, ...]:
 def category_membership(root: Path) -> tuple[Finding, ...]:
     findings = []
     base = root / "templates"
-    for path in paths.json_files(base):
+    for path in paths.dataset_files(base):
         scope = path.parent.relative_to(base).as_posix()
         first = PurePosixPath(scope).parts[0]
         family = path.stem
-        for raw in load_json(path).get("records", []):
+        for raw in load_dataset(path).get("records", []):
             rid = f"{scope}/{family}:{raw.get('id')}"
             if raw.get("category") != first:
                 findings.append(

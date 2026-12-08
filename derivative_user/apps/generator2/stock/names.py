@@ -1,6 +1,6 @@
 """The names seam over the program's own EDGAR population (census S11, §2): persona
 names from the catalog snapshot's profiles of ticker-carrying registrants, baked in as
-data (data/entities/population.json), snapshot and derivation in its envelope.
+data (data/entities/population.parquet), snapshot and derivation in its envelope.
 No other repo, network, or acquisition at runtime; names resolve or do not load.
 """
 
@@ -11,10 +11,10 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from generator2 import paths
-from generator2.records import load_json
+from generator2.records import load_dataset
 from generator2.stock import entities
 
-POPULATION_PATH = paths.ENTITIES_DIR / "population.json"
+POPULATION_PATH = paths.ENTITIES_DIR / "population.parquet"
 
 
 @dataclass(frozen=True)
@@ -29,7 +29,7 @@ def _rows() -> list[dict]:
     read is an unavailable population: ImportError is the signal the
     name-form validator (§7.4) prices for exactly that case."""
     try:
-        data = load_json(POPULATION_PATH)
+        data = load_dataset(POPULATION_PATH)
     except (OSError, ValueError) as exc:
         raise ImportError(f"baked EDGAR population unreadable: {exc}") from exc
     return list(data.get("records", []))

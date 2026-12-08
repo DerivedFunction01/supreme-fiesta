@@ -76,7 +76,7 @@ class CompoundCell:
 @dataclass(frozen=True)
 class Composition:
     id: str
-    # None for a generic record (instruments/generic.json): a bare
+    # None for a generic record (instruments/generic.parquet): a bare
     # form carrying no class, classed at realization by surrounding
     # class context or grounding gen alone (R-B12).
     risk_class: RiskClass | None

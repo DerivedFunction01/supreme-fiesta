@@ -40,7 +40,7 @@ def test_unattested_form_does_not_load(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "usage.json": {
+            "usage.parquet": {
                 "paradigms": [
                     {
                         "lexeme": "hold",

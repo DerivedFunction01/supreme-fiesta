@@ -44,7 +44,7 @@ def test_no_bare_literal_fires_outside_atomic_homes(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "intents/actions.json": {
+            "intents/actions.parquet": {
                 "actions": [
                     {
                         "kind": "HOLD",
@@ -63,7 +63,7 @@ def test_name_form_refuses_the_census_damage_specimen(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "arrays/counterparties.json": {
+            "arrays/counterparties.parquet": {
                 "array": "counterparties",
                 "role": "fill",
                 "entries": ["Goldmans+Sach"],
@@ -85,12 +85,12 @@ def test_slot_resolution_fires_on_a_missing_array(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "templates/ir/positions.json": {
+            "templates/ir/positions.parquet": {
                 "family": "positions",
                 "scope": "ir",
                 "records": [record],
             },
-            "arrays/subjects.json": {
+            "arrays/subjects.parquet": {
                 "array": "subjects",
                 "role": "fill",
                 "entries": ["we"],
@@ -113,17 +113,17 @@ def test_slot_resolution_fires_on_a_missing_list_pattern(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "templates/ir/positions.json": {
+            "templates/ir/positions.parquet": {
                 "family": "positions",
                 "scope": "ir",
                 "records": [record],
             },
-            "arrays/subjects.json": {
+            "arrays/subjects.parquet": {
                 "array": "subjects",
                 "role": "fill",
                 "entries": ["we"],
             },
-            "intents/patterns/patterns.json": {
+            "intents/patterns/patterns.parquet": {
                 "patterns": [
                     {
                         "id": "multi-class-conjunction",
@@ -147,7 +147,7 @@ def test_standards_records_carry_a_phase(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "templates/standards/adoption.json": {
+            "templates/standards/adoption.parquet": {
                 "family": "adoption",
                 "scope": "standards",
                 "records": [record],
@@ -162,7 +162,7 @@ def test_attestation_completeness_fires_on_a_gap(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "entities/instruments/ir.json": {
+            "entities/instruments/ir.parquet": {
                 "records": [
                     {
                         "id": "mystery_swap",
@@ -186,12 +186,12 @@ def test_category_membership_fires_on_lumped_records(tmp_path) -> None:
     write_tree(
         tmp_path,
         {
-            "templates/falsepos/no-state/mentions.json": {
+            "templates/falsepos/no-state/mentions.parquet": {
                 "family": "mentions",
                 "scope": "falsepos",
                 "records": [fp_record],
             },
-            "templates/ir/denials.json": {
+            "templates/ir/denials.parquet": {
                 "family": "denials",
                 "scope": "ir",
                 "records": [denial_record],

@@ -26,7 +26,7 @@ def _row_family_records(
     era: str,
 ) -> list[tuple[str, TemplateRecord, str]]:
     """Row-family records: a scoped row_family (contexts/statements) resolves directly;
-    a bare family resolves per placed class against templates/<class>/tables.json.
+    a bare family resolves per placed class against templates/<class>/tables.parquet.
     Only era-attested row records render — the engine refuses the rest, by design."""
     found: list[tuple[str, TemplateRecord, str]] = []
     row_path = PurePosixPath(record.row_family)

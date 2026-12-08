@@ -12,7 +12,13 @@ from pathlib import Path
 from tools.scanners._common import iter_text_files
 
 RULE = "whole-store-read"
-_SANCTIONED = {"tools/convert_oracle.py"}
+_SANCTIONED = {
+    "tools/convert_oracle.py",
+    # Dataset documents, read whole by definition: the app stock
+    # loader and the classifier bundle's leaf list.
+    "derivative_user/apps/generator2/records.py",
+    "derivative_user/engine/families/classifier.py",
+}
 _SANCTIONED_PREFIXES = {"derivative_user/infra/stores"}
 _PATTERNS = [
     re.compile(r"\bread_table\s*\("),
