@@ -5,7 +5,7 @@ an input, and an expectation — the loader reads the definition (JSON
 or YAML by suffix) and the runner applies a function per case and
 reports per-case outcomes; no pooled verdict discharges a case. The
 phrase battery: a leaves module (an L list of leaf tuples plus its
-LEAVES list) or a phrase-extract JSON — the loaders below execute
+LEAVES list) or a phrase-extract dataset — the loaders below execute
 the module once, here, and materialize the phrase forms, so no
 consumer carries a private module loader.
 """
@@ -17,6 +17,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from families.dataset import read_dataset
 
 
 @dataclass(frozen=True, slots=True)
@@ -138,8 +140,9 @@ def battery_phrases(leaves: LeavesBattery) -> set[str]:
         # verbatim by the phase-b vendoring; a part with no
         # letter (the zero-value leaves' "0" operand) is
         # dropped by name in the pricing).
-        for part in re.split(r"\s+OR\s+|\s+NEAR\(\d+\)\s+",
-                             entry.query, flags=re.IGNORECASE):
+        for part in re.split(
+            r"\s+OR\s+|\s+NEAR\(\d+\)\s+", entry.query, flags=re.IGNORECASE
+        ):
             part = " ".join(part.lower().split()).strip().strip('"')
             if part and any(c.isalpha() for c in part):
                 phrases.add(part)
@@ -170,6 +173,4 @@ class PhraseExtract:
 
 def load_phrase_extract(path: Path | str) -> PhraseExtract:
     target = Path(path)
-    return PhraseExtract(
-        data=json.loads(target.read_text(encoding="utf-8")), source=str(target)
-    )
+    return PhraseExtract(data=read_dataset(target), source=str(target))

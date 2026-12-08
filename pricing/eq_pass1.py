@@ -31,13 +31,24 @@ from families.battery import load_phrase_extract  # noqa: E402
 
 # Venue form: uploads stage flat beside this script in the run dir, so a
 # staged copy beside the script wins over the repo path.
-BATTERY_PATH = HERE / "eq.json" if (HERE / "eq.json").exists() else REPO / "battery" / "eq.json"
-KNOWNS_PATH = HERE / "knowns.csv" if (HERE / "knowns.csv").exists() else REPO / "register" / "knowns.csv"
+BATTERY_PATH = (
+    HERE / "eq.parquet"
+    if (HERE / "eq.parquet").exists()
+    else REPO / "battery" / "eq.parquet"
+)
+KNOWNS_PATH = (
+    HERE / "knowns.csv"
+    if (HERE / "knowns.csv").exists()
+    else REPO / "register" / "knowns.csv"
+)
 FIXTURE_DB = Path(
     os.environ.get("EQ_FIXTURE_DB")
-    or (HERE / "fixture.sqlite" if (HERE / "fixture.sqlite").exists() else
-        "/home/hatch/workspace/edgar-sec/.artifacts/document_acquisition/fixtures/"
-        "fix-renderer-10k-htm/fixture.sqlite")
+    or (
+        HERE / "fixture.sqlite"
+        if (HERE / "fixture.sqlite").exists()
+        else "/home/hatch/workspace/edgar-sec/.artifacts/document_acquisition/fixtures/"
+        "fix-renderer-10k-htm/fixture.sqlite"
+    )
 )
 OUT = HERE / "eq-pass1-counts.json"
 
@@ -90,36 +101,68 @@ FORMS: list[tuple[str, str, str]] = [
     ("equity_swap", "candidate", r"\bequity swaps?\b"),
     ("equity_derivative", "candidate", r"\bequity derivatives?\b"),
     ("equity_linked", "candidate", r"\bequity[ -]linked\b"),
-    ("equity_linked_notes", "candidate", r"\bequity[ -]linked (?:notes?|securities|debt)\b"),
-    ("fwd_own_shares", "candidate",
-     r"\b(?:forward|prepaid forward)(?:\s+\w+){0,3}?\s+(?:contracts?|agreements?|transactions?)?\s*(?:on|for|to purchase)\s+(?:our\s+|the\s+)?(?:own\s+)?(?:common\s+)?(?:stock|shares)\b"
-     r"|\bforward (?:contracts?|sale|purchase) of (?:our\s+)?(?:common\s+)?(?:stock|shares)\b"
-     r"|\bprepaid forward\b"),
+    (
+        "equity_linked_notes",
+        "candidate",
+        r"\bequity[ -]linked (?:notes?|securities|debt)\b",
+    ),
+    (
+        "fwd_own_shares",
+        "candidate",
+        r"\b(?:forward|prepaid forward)(?:\s+\w+){0,3}?\s+(?:contracts?|agreements?|transactions?)?\s*(?:on|for|to purchase)\s+(?:our\s+|the\s+)?(?:own\s+)?(?:common\s+)?(?:stock|shares)\b"
+        r"|\bforward (?:contracts?|sale|purchase) of (?:our\s+)?(?:common\s+)?(?:stock|shares)\b"
+        r"|\bprepaid forward\b",
+    ),
     ("asr", "candidate", r"\baccelerated share repurchases?\b"),
     ("capped_call", "candidate", r"\bcapped calls?\b"),
     ("call_spread", "candidate", r"\bcall spreads?\b"),
-    ("conv_hedge", "candidate",
-     r"\bconvertible (?:notes?|debt|securities) hedge\b|\bnote hedge transactions?\b|\bconvertible hedge transactions?\b"),
+    (
+        "conv_hedge",
+        "candidate",
+        r"\bconvertible (?:notes?|debt|securities) hedge\b|\bnote hedge transactions?\b|\bconvertible hedge transactions?\b",
+    ),
     ("hedge_transactions_bare", "candidate", r"\bhedge transactions?\b"),
-    ("warrant_deriv_liab", "candidate", r"\b(?:warrant derivative|derivative warrant) liabilit\w*\b"),
+    (
+        "warrant_deriv_liab",
+        "candidate",
+        r"\b(?:warrant derivative|derivative warrant) liabilit\w*\b",
+    ),
     ("warrant_liab", "candidate", r"\bwarrant liabilit\w*\b"),
-    ("warrant_classified_liab", "candidate",
-     r"\bwarrants?\b[^.]{0,80}?\bclassified as (?:a\s+)?(?:derivative\s+)?liabilit\w*\b"),
-    ("warrant_accounted_liab", "candidate",
-     r"\bwarrants?\b[^.]{0,80}?\baccounted for as (?:a\s+)?(?:derivative\s+)?liabilit\w*\b"),
-    ("embedded_conv", "candidate",
-     r"\bembedded conversion (?:option|feature|derivative)\b|\bbifurcated conversion\b|\bconversion option liabilit\w*\b"),
-    ("index_instrument", "candidate",
-     r"\b(?:s&p\s*(?:500|400|600|1500)|nasdaq(?:[ -]?100)?|russell\s*\d+|dow jones|msci|ftse|nikkei|hang seng|stock index|market index|equity index)(?:\s+\w+){0,2}?\s+(?:options?|futures|swaps?|forwards?)\b"
-     r"|\bindex (?:options?|futures|swaps?)\b"),
+    (
+        "warrant_classified_liab",
+        "candidate",
+        r"\bwarrants?\b[^.]{0,80}?\bclassified as (?:a\s+)?(?:derivative\s+)?liabilit\w*\b",
+    ),
+    (
+        "warrant_accounted_liab",
+        "candidate",
+        r"\bwarrants?\b[^.]{0,80}?\baccounted for as (?:a\s+)?(?:derivative\s+)?liabilit\w*\b",
+    ),
+    (
+        "embedded_conv",
+        "candidate",
+        r"\bembedded conversion (?:option|feature|derivative)\b|\bbifurcated conversion\b|\bconversion option liabilit\w*\b",
+    ),
+    (
+        "index_instrument",
+        "candidate",
+        r"\b(?:s&p\s*(?:500|400|600|1500)|nasdaq(?:[ -]?100)?|russell\s*\d+|dow jones|msci|ftse|nikkei|hang seng|stock index|market index|equity index)(?:\s+\w+){0,2}?\s+(?:options?|futures|swaps?|forwards?)\b"
+        r"|\bindex (?:options?|futures|swaps?)\b",
+    ),
     ("equity_option", "candidate", r"\bequity options?\b"),
     ("variance_vol_swap", "candidate", r"\b(?:variance|volatility) swaps?\b"),
     ("equity_contract", "candidate", r"\bequity contracts?\b"),
     ("equity_hedge", "candidate", r"\bequity hedg\w+\b"),
-    ("own_share_derivative", "candidate",
-     r"\bderivatives?\s+(?:on|based on|linked to|referencing)\s+(?:our\s+|its\s+|the company'?s\s+)?(?:own\s+)?(?:common stock|shares|equity)\b"),
-    ("purchased_options_stock", "candidate",
-     r"\bpurchased (?:put|call) options?\b|\bput options? (?:on|in) (?:our\s+)?(?:common\s+)?stock\b"),
+    (
+        "own_share_derivative",
+        "candidate",
+        r"\bderivatives?\s+(?:on|based on|linked to|referencing)\s+(?:our\s+|its\s+|the company'?s\s+)?(?:own\s+)?(?:common stock|shares|equity)\b",
+    ),
+    (
+        "purchased_options_stock",
+        "candidate",
+        r"\bpurchased (?:put|call) options?\b|\bput options? (?:on|in) (?:our\s+)?(?:common\s+)?stock\b",
+    ),
     # --- contamination forms (priced as the flood, not as candidates) ---
     ("stock_option_bare", "contamination", r"\bstock options?\b"),
     ("share_based_comp", "contamination", r"\b(?:share|stock)[ -]based compensation\b"),
@@ -127,13 +170,20 @@ FORMS: list[tuple[str, str, str]] = [
     ("espp", "contamination", r"\bemployee stock purchase\b|\bespp\b"),
     ("black_scholes", "contamination", r"\bblack[ -]scholes\w*\b"),
     ("warrant_bare", "contamination", r"\bwarrants?\b"),
-    ("convertible_bare", "contamination", r"\bconvertible (?:notes?|debt|securities|preferred)\b"),
+    (
+        "convertible_bare",
+        "contamination",
+        r"\bconvertible (?:notes?|debt|securities|preferred)\b",
+    ),
     ("options_and_warrants", "contamination", r"\boptions? and warrants?\b"),
     ("sar", "contamination", r"\bstock appreciation rights?\b"),
     ("outstanding_shares", "contamination", r"\boutstanding shares\b"),
     # --- caption-shaped forms (table-transfer test) ---
-    ("cap_gain_warrant", "caption",
-     r"\bgain \(loss\) on (?:the\s+)?warrant\b|\bchange in fair value of (?:the\s+)?warrant\w*\b"),
+    (
+        "cap_gain_warrant",
+        "caption",
+        r"\bgain \(loss\) on (?:the\s+)?warrant\b|\bchange in fair value of (?:the\s+)?warrant\w*\b",
+    ),
     ("cap_warrants_outstanding", "caption", r"\bwarrants? outstanding\b"),
     ("cap_derivative_liabilities", "caption", r"\bderivative liabilit\w*\b"),
 ]
@@ -147,14 +197,46 @@ BATTERY_COMPOSITES = ["comp_composite", "val_models_composite"]
 # first venue run encoded alternatives as one sequence (e.g. ("warrant",
 # "warrants") searched for the consecutive pair "warrant warrants"), which
 # zeroed 8 of 9 pairs; corrected here and re-fired (see eq-pass1.md).
-NEAR_PAIRS: list[tuple[str, tuple[tuple[str, ...], ...], tuple[tuple[str, ...], ...], int]] = [
-    ("near_warrant_derivative", (("warrant",), ("warrants",)), (("derivative",), ("derivatives",)), 20),
-    ("near_warrant_liability", (("warrant",), ("warrants",)), (("liability",), ("liabilities",)), 20),
+NEAR_PAIRS: list[
+    tuple[str, tuple[tuple[str, ...], ...], tuple[tuple[str, ...], ...], int]
+] = [
+    (
+        "near_warrant_derivative",
+        (("warrant",), ("warrants",)),
+        (("derivative",), ("derivatives",)),
+        20,
+    ),
+    (
+        "near_warrant_liability",
+        (("warrant",), ("warrants",)),
+        (("liability",), ("liabilities",)),
+        20,
+    ),
     ("near_warrant_fairvalue", (("warrant",), ("warrants",)), (("fair", "value"),), 20),
-    ("near_stockopt_derivative", (("stock", "option"), ("stock", "options")), (("derivative",), ("derivatives",)), 20),
-    ("near_stockopt_blackscholes", (("stock", "option"), ("stock", "options")), (("black-scholes",), ("black", "scholes")), 50),
-    ("near_pair_derivative", (("options", "and", "warrants"),), (("derivative",), ("derivatives",)), 20),
-    ("near_convertible_hedge", (("convertible",),), (("hedge",), ("hedges",), ("hedged",), ("hedging",)), 10),
+    (
+        "near_stockopt_derivative",
+        (("stock", "option"), ("stock", "options")),
+        (("derivative",), ("derivatives",)),
+        20,
+    ),
+    (
+        "near_stockopt_blackscholes",
+        (("stock", "option"), ("stock", "options")),
+        (("black-scholes",), ("black", "scholes")),
+        50,
+    ),
+    (
+        "near_pair_derivative",
+        (("options", "and", "warrants"),),
+        (("derivative",), ("derivatives",)),
+        20,
+    ),
+    (
+        "near_convertible_hedge",
+        (("convertible",),),
+        (("hedge",), ("hedges",), ("hedged",), ("hedging",)),
+        10,
+    ),
     ("near_equity_swap", (("equity",),), (("swap",), ("swaps",)), 5),
     ("near_warrant_level3", (("warrant",), ("warrants",)), (("level", "3"),), 20),
 ]
@@ -163,17 +245,25 @@ NEAR_PAIRS: list[tuple[str, tuple[tuple[str, ...], ...], tuple[tuple[str, ...], 
 def find_seq(tokens: list[str], seq: tuple[str, ...]) -> list[int]:
     """Start positions of token sequence (single token = membership)."""
     if len(seq) == 1:
-        return [i for i, t in enumerate(tokens) if t == seq[0] or (seq[0] == "liability" and t == "liabilities")]
+        return [
+            i
+            for i, t in enumerate(tokens)
+            if t == seq[0] or (seq[0] == "liability" and t == "liabilities")
+        ]
     out = []
     n = len(seq)
     for i in range(len(tokens) - n + 1):
-        if tuple(tokens[i:i + n]) == seq:
+        if tuple(tokens[i : i + n]) == seq:
             out.append(i)
     return out
 
 
-def near_hit(tokens: list[str], a_alts: tuple[tuple[str, ...], ...],
-             b_alts: tuple[tuple[str, ...], ...], width: int) -> bool:
+def near_hit(
+    tokens: list[str],
+    a_alts: tuple[tuple[str, ...], ...],
+    b_alts: tuple[tuple[str, ...], ...],
+    width: int,
+) -> bool:
     pa = sorted(p for alt in a_alts for p in find_seq(tokens, alt))
     if not pa:
         return False
@@ -209,8 +299,12 @@ def main() -> int:
     comp_terms = [e["term"] for e in battery["named_lists"]["EQUITY_COMP_KEYWORDS"]]
     val_terms = [e["term"] for e in battery["named_lists"]["VALUATION_MODELS"]]
     composites = {
-        "comp_composite": re.compile("|".join(f"(?:{t})" for t in comp_terms), re.IGNORECASE),
-        "val_models_composite": re.compile("|".join(f"(?:{t})" for t in val_terms), re.IGNORECASE),
+        "comp_composite": re.compile(
+            "|".join(f"(?:{t})" for t in comp_terms), re.IGNORECASE
+        ),
+        "val_models_composite": re.compile(
+            "|".join(f"(?:{t})" for t in val_terms), re.IGNORECASE
+        ),
     }
     patterns = {fid: re.compile(rx, re.IGNORECASE) for fid, _, rx in FORMS}
     kinds = {fid: kind for fid, kind, _ in FORMS}
@@ -221,8 +315,11 @@ def main() -> int:
         for row in csv.DictReader(f):
             if row["risk_class"] == "eq":
                 specimens[row["accession"]] = row
-    print(f"EQ specimens in register: {len(specimens)} "
-          f"({Counter(r['state'] for r in specimens.values())})", file=sys.stderr)
+    print(
+        f"EQ specimens in register: {len(specimens)} "
+        f"({Counter(r['state'] for r in specimens.values())})",
+        file=sys.stderr,
+    )
 
     con = sqlite3.connect(str(FIXTURE_DB))
     con.row_factory = sqlite3.Row
@@ -287,7 +384,9 @@ def main() -> int:
             "doc_hits": len(docs),
             "doc_hits_pct": round(100.0 * len(docs) / len(cases), 1),
             "hits_also_comp": len(docs & comp_docs),
-            "hits_also_comp_pct": (round(100.0 * len(docs & comp_docs) / len(docs), 1) if docs else None),
+            "hits_also_comp_pct": (
+                round(100.0 * len(docs & comp_docs) / len(docs), 1) if docs else None
+            ),
             "era_doc_hits": dict(Counter(eras[i] for i in docs)),
             "specimens": spec,
         }
@@ -301,10 +400,20 @@ def main() -> int:
     OUT.write_text(json.dumps(out, indent=1))
     for fid in all_ids:
         r = results[fid]
-        act = sum(1 for s in r["specimens"].values() if s["fired"] and s["state"] == "ACTIVE_YE")
-        ina = sum(1 for s in r["specimens"].values() if s["fired"] and s["state"] != "ACTIVE_YE")
-        print(f"{fid:28s} {r['kind']:13s} docs={r['doc_hits']:4d} ({r['doc_hits_pct']:5.1f}%) "
-              f"comp-overlap={r['hits_also_comp_pct']} specACTIVE={act}/2 specINACTIVE-fired={ina}/8")
+        act = sum(
+            1
+            for s in r["specimens"].values()
+            if s["fired"] and s["state"] == "ACTIVE_YE"
+        )
+        ina = sum(
+            1
+            for s in r["specimens"].values()
+            if s["fired"] and s["state"] != "ACTIVE_YE"
+        )
+        print(
+            f"{fid:28s} {r['kind']:13s} docs={r['doc_hits']:4d} ({r['doc_hits_pct']:5.1f}%) "
+            f"comp-overlap={r['hits_also_comp_pct']} specACTIVE={act}/2 specINACTIVE-fired={ina}/8"
+        )
     # The venue runner's run record carries the last 200 lines of stdout:
     # the full counts ride as one final minified line.
     print("COUNTS_JSON=" + json.dumps(out, separators=(",", ":")))

@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pyarrow.parquet as pq
 from scipy import sparse
 
 CLASSES = ("ir", "fx", "cp", "cr", "eq")
@@ -71,7 +72,7 @@ def load_bundle(bundle_dir: str | Path) -> Bundle:
     sha256 against the manifest before unpickling it."""
     mdir = Path(bundle_dir)
     manifest = json.loads((mdir / "BUNDLE.json").read_text(encoding="utf-8"))
-    leaves = json.loads((mdir / "leaves.json").read_text(encoding="utf-8"))
+    leaves = pq.read_table(mdir / "leaves.parquet").column("value").to_pylist()
     spec = json.loads((mdir / "spec.json").read_text(encoding="utf-8"))
     artifact = mdir / manifest["artifact"]
     digest = hashlib.sha256(artifact.read_bytes()).hexdigest()

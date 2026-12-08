@@ -16,6 +16,7 @@ gen) and stops at the soft deadline with coverage recorded.
 
 argv: soft_minutes (tranche budget after counts; 0 = counts only)
 """
+
 import json
 import sys
 import time
@@ -25,7 +26,9 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-UA = {"User-Agent": "Muse research (derivative-user front-side replication) contact: agent@muse.local"}
+UA = {
+    "User-Agent": "Muse research (derivative-user front-side replication) contact: agent@muse.local"
+}
 BASE = "https://efts.sec.gov/LATEST/search-index"
 SCRIPT_DIR = Path(__file__).resolve().parent
 # Working/output home: the runner's --out directory (argv[2] from the
@@ -47,8 +50,15 @@ def log(msg):
 
 
 def efts(q, form, start, end, frm=0, size=1):
-    params = {"q": q, "dateRange": "custom", "startdt": start, "enddt": end,
-              "forms": form, "from": frm, "size": size}
+    params = {
+        "q": q,
+        "dateRange": "custom",
+        "startdt": start,
+        "enddt": end,
+        "forms": form,
+        "from": frm,
+        "size": size,
+    }
     url = BASE + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -78,7 +88,9 @@ def efts_retry(q, form, start, end, frm=0, size=1, tries=4):
                 if wall_tries > 10:
                     raise
                 delay = min(480, 60 * (2 ** (wall_tries - 1))) + (wall_tries * 7) % 23
-                log(f"EFTS {exc.code} (fair-access wall); backing off {delay}s (wall try {wall_tries})")
+                log(
+                    f"EFTS {exc.code} (fair-access wall); backing off {delay}s (wall try {wall_tries})"
+                )
                 # Sleep in <=45 s chunks with a heartbeat write: a
                 # CPU-delta wedge detector reaped two opal jobs on
                 # 2026-11-29 whose only fault was sitting in this
@@ -88,11 +100,18 @@ def efts_retry(q, form, start, end, frm=0, size=1, tries=4):
                 left = delay
                 while left > 0:
                     step = min(45, left)
-                    time.sleep(step); left -= step
+                    time.sleep(step)
+                    left -= step
                     try:
                         (HERE / "efts-heartbeat.json").write_text(
-                            json.dumps({"t": time.time(), "state": "wall-backoff",
-                                        "wall_tries": wall_tries}))
+                            json.dumps(
+                                {
+                                    "t": time.time(),
+                                    "state": "wall-backoff",
+                                    "wall_tries": wall_tries,
+                                }
+                            )
+                        )
                     except Exception:
                         pass
                 continue
@@ -135,7 +154,9 @@ def split_cells(start, end, level):
     elif level == "month":
         cur = s
         while cur <= e:
-            me = (cur.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+            me = (cur.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(
+                days=1
+            )
             cells.append((cur.isoformat(), min(me, e).isoformat()))
             cur = me + timedelta(days=1)
     elif level == "week":
@@ -147,15 +168,30 @@ def split_cells(start, end, level):
     return cells
 
 
+def _read_leaves(path):
+    """The leaf register rides as a flat Parquet dataset (list of
+    row documents); absent keys in a row read back as absent. The
+    canonical dataset home is families/dataset.py; this script is
+    staged standalone, so the read stands here in the same form."""
+    import pyarrow.parquet as pq
+
+    rows = pq.read_table(path).to_pylist()
+    return [{k: v for k, v in row.items() if v is not None} for row in rows]
+
+
 def main():
-    leaves_path = HERE / "leaves.json"
+    leaves_path = HERE / "leaves.parquet"
     if not leaves_path.exists():
-        leaves_path = SCRIPT_DIR / "leaves.json"
-    leaves = json.loads(leaves_path.read_text())
+        leaves_path = SCRIPT_DIR / "leaves.parquet"
+    leaves = _read_leaves(leaves_path)
     counts_path = HERE / "counts.json"
     counts = json.loads(counts_path.read_text()) if counts_path.exists() else {}
     progress_path = HERE / "efts-progress.json"
-    progress = json.loads(progress_path.read_text()) if progress_path.exists() else {"harvested_cells": []}
+    progress = (
+        json.loads(progress_path.read_text())
+        if progress_path.exists()
+        else {"harvested_cells": []}
+    )
     harvested = set(progress.get("harvested_cells", []))
 
     # ---- Phase C1: year counts
@@ -177,7 +213,9 @@ def main():
                     log(f"{lid}: QUERY ERROR HTTP {exc.code} — leaf skipped")
                     break
                 except Exception as exc:
-                    counts[lid][form][str(y)] = {"error": f"{type(exc).__name__}: {exc}"}
+                    counts[lid][form][str(y)] = {
+                        "error": f"{type(exc).__name__}: {exc}"
+                    }
             counts_path.write_text(json.dumps(counts, indent=1))
         log(f"C1 {lid} done")
     # ---- Phase C2: splits for over-margin cells
@@ -195,19 +233,39 @@ def main():
                 if key in counts[lid]["splits"]:
                     continue
                 subs = []
-                for (s, e) in split_cells(f"{y}-01-01", f"{y}-12-31", "quarter"):
+                for s, e in split_cells(f"{y}-01-01", f"{y}-12-31", "quarter"):
                     v, rel = count_cell(leaf, form, s, e)
-                    entry = {"start": s, "end": e, "total": v, "relation": rel, "level": "quarter"}
+                    entry = {
+                        "start": s,
+                        "end": e,
+                        "total": v,
+                        "relation": rel,
+                        "level": "quarter",
+                    }
                     if v > MARGIN or rel == "gte":
                         entry["months"] = []
-                        for (ms, me) in split_cells(s, e, "month"):
+                        for ms, me in split_cells(s, e, "month"):
                             mv, mrel = count_cell(leaf, form, ms, me)
-                            mentry = {"start": ms, "end": me, "total": mv, "relation": mrel, "level": "month"}
+                            mentry = {
+                                "start": ms,
+                                "end": me,
+                                "total": mv,
+                                "relation": mrel,
+                                "level": "month",
+                            }
                             if mv > MARGIN or mrel == "gte":
                                 mentry["weeks"] = []
-                                for (ws, we) in split_cells(ms, me, "week"):
+                                for ws, we in split_cells(ms, me, "week"):
                                     wv, wrel = count_cell(leaf, form, ws, we)
-                                    mentry["weeks"].append({"start": ws, "end": we, "total": wv, "relation": wrel, "level": "week"})
+                                    mentry["weeks"].append(
+                                        {
+                                            "start": ws,
+                                            "end": we,
+                                            "total": wv,
+                                            "relation": wrel,
+                                            "level": "week",
+                                        }
+                                    )
                             entry["months"].append(mentry)
                     subs.append(entry)
                 counts[lid]["splits"][key] = subs
@@ -224,7 +282,9 @@ def main():
     deadline = time.time() + SOFT_MIN * 60
     kind_rank = {"near": 0, "phrase": 1, "term": 2}
     class_rank = {"ir": 0, "fx": 1, "cp": 2, "cr": 3, "eq": 4, "gen": 5, "crypto": 6}
-    ordered = sorted(leaves, key=lambda l: (kind_rank[l["kind"]], class_rank[l["class"]], l["id"]))
+    ordered = sorted(
+        leaves, key=lambda l: (kind_rank[l["kind"]], class_rank[l["class"]], l["id"])
+    )
 
     def cells_for(leaf, form, y):
         lid = leaf["id"]
@@ -237,7 +297,9 @@ def main():
             if q.get("months"):
                 for m in q["months"]:
                     if m.get("weeks"):
-                        out.extend((w["start"], w["end"], w["total"]) for w in m["weeks"])
+                        out.extend(
+                            (w["start"], w["end"], w["total"]) for w in m["weeks"]
+                        )
                     else:
                         out.append((m["start"], m["end"], m["total"]))
             else:
@@ -253,7 +315,7 @@ def main():
             continue
         for form in FORMS:
             for y in YEARS:
-                for (s, e, tot) in cells_for(leaf, form, y):
+                for s, e, tot in cells_for(leaf, form, y):
                     ckey = f"{lid}|{form}|{s}|{e}"
                     if ckey in harvested or tot == 0:
                         continue
@@ -274,15 +336,24 @@ def main():
                             break
                         for h in page:
                             src = h.get("_source", {})
-                            hf.write(json.dumps({
-                                "leaf": lid, "form": form, "cell": f"{s}..{e}",
-                                "id": h.get("_id"), "adsh": src.get("adsh"),
-                                "ciks": src.get("ciks"), "form_doc": src.get("form"),
-                                "file_type": src.get("file_type"),
-                                "file_date": src.get("file_date"),
-                                "period": src.get("period_of_report"),
-                                "names": src.get("display_names"),
-                            }) + "\n")
+                            hf.write(
+                                json.dumps(
+                                    {
+                                        "leaf": lid,
+                                        "form": form,
+                                        "cell": f"{s}..{e}",
+                                        "id": h.get("_id"),
+                                        "adsh": src.get("adsh"),
+                                        "ciks": src.get("ciks"),
+                                        "form_doc": src.get("form"),
+                                        "file_type": src.get("file_type"),
+                                        "file_date": src.get("file_date"),
+                                        "period": src.get("period_of_report"),
+                                        "names": src.get("display_names"),
+                                    }
+                                )
+                                + "\n"
+                            )
                             nhits += 1
                         frm += len(page)
                         time.sleep(0.22)
