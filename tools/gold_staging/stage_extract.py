@@ -88,7 +88,6 @@ total_hits = deriv-stem + hedg-stem occurrences. Outputs land in
 $VENUE_OUTPUT_DIR (default: cwd): per-key .txt, counts.json,
 stage-report.json.
 """
-
 import html
 import json
 import os
@@ -131,42 +130,20 @@ from edgar_sec.pipelines.document_acquisition.execution.index_selection import (
 
 HERE = Path(__file__).resolve().parent
 BROKER_SOCKET = os.environ.get(
-    "EFTS_BROKER_SOCKET", "/home/agent/venue-broker/broker.sock"
-)
+    "EFTS_BROKER_SOCKET", "/home/agent/venue-broker/broker.sock")
 OUT = os.environ.get("VENUE_OUTPUT_DIR", ".")
 BATTERY_VERSION = "2026-11-28 (excl. >1500-char patterns)"
-NGRAMS = [
-    "deriv",
-    "hedg",
-    "swap",
-    "fair value",
-    "notional",
-    "credit default",
-    "credit derivative",
-    "credit-linked",
-    "total return swap",
-    "equity swap",
-    "equity forward",
-    "capped call",
-    "accelerated share repurchase",
-    "warrant",
-    "convertible",
-    "forward contract",
-    "option contract",
-    "does not use derivative",
-    "no derivative",
-    "not designated as hedging",
-]
-SURFACE_TERMS = (
-    "balance sheet",
-    "statements of operations",
-    "statement of operations",
-    "statements of income",
-    "statement of income",
-    "statements of cash flows",
-    "statement of cash flows",
-    "financial statements",
-)
+NGRAMS = ["deriv", "hedg", "swap", "fair value", "notional",
+          "credit default", "credit derivative", "credit-linked",
+          "total return swap", "equity swap", "equity forward",
+          "capped call", "accelerated share repurchase", "warrant",
+          "convertible", "forward contract", "option contract",
+          "does not use derivative", "no derivative",
+          "not designated as hedging"]
+SURFACE_TERMS = ("balance sheet", "statements of operations",
+                 "statement of operations", "statements of income",
+                 "statement of income", "statements of cash flows",
+                 "statement of cash flows", "financial statements")
 
 _BROKER_CLIENT = None
 
@@ -175,7 +152,6 @@ def _broker():
     global _BROKER_CLIENT
     if _BROKER_CLIENT is None:
         from edgar_sec.infra.broker.broker_client import SecBrokerClient
-
         _BROKER_CLIENT = SecBrokerClient(BROKER_SOCKET)
     return _BROKER_CLIENT
 
@@ -198,13 +174,13 @@ def fetch(url, binary=False):
             wall_tries += 1
             if wall_tries > 10:
                 raise urllib.error.HTTPError(
-                    url, code, res.get("error") or "broker fetch failed", None, None
-                )
+                    url, code, res.get("error") or "broker fetch failed",
+                    None, None)
             continue
         if code is not None:
             raise urllib.error.HTTPError(
-                url, code, res.get("error") or "broker fetch failed", None, None
-            )
+                url, code, res.get("error") or "broker fetch failed",
+                None, None)
         tries += 1
         if tries >= 4:
             raise RuntimeError(f"broker fetch failed: {res.get('error')}")
@@ -268,14 +244,15 @@ def census_rows(cik):
     payload = fetch_json(url)
     filings = payload.get("filings", {})
     records = zip_filing_arrays(
-        filings.get("recent", {}), "recent", url, anomalies, cik_padded
-    )
-    for desc in normalize_submission_files(filings.get("files"), anomalies):
+        filings.get("recent", {}), "recent", url, anomalies, cik_padded)
+    for desc in normalize_submission_files(filings.get("files"),
+                                           anomalies):
         name = desc.get("name")
         if not name:
             continue
         hist = fetch_json(historical_submissions_url(name))
-        records += zip_filing_arrays(hist, "historical", name, anomalies, cik_padded)
+        records += zip_filing_arrays(
+            hist, "historical", name, anomalies, cik_padded)
     records, _dups = dedupe_filings(records, anomalies, cik_padded)
     rows = []
     for r in records:
@@ -284,16 +261,14 @@ def census_rows(cik):
             acc_d = AccessionNumber.from_any(raw_acc).raw
         except Exception:
             acc_d = raw_acc
-        rows.append(
-            {
-                "accessionNumber": acc_d,
-                "primaryDocument": r.get("primary_document") or "",
-                "form": r.get("form") or "",
-                "filingDate": r.get("filing_date") or "",
-                "reportDate": r.get("report_date") or "",
-                "_archive_url": r.get("archive_url"),
-            }
-        )
+        rows.append({
+            "accessionNumber": acc_d,
+            "primaryDocument": r.get("primary_document") or "",
+            "form": r.get("form") or "",
+            "filingDate": r.get("filing_date") or "",
+            "reportDate": r.get("report_date") or "",
+            "_archive_url": r.get("archive_url"),
+        })
     return rows, anomalies
 
 
@@ -303,10 +278,8 @@ def _anomaly_face(anomalies):
     codes = {}
     for a in anomalies:
         codes[a["code"]] = codes.get(a["code"], 0) + 1
-    return (
-        f"acquisition census anomalies: {len(anomalies)} "
-        f"({', '.join(f'{k} x{v}' for k, v in sorted(codes.items()))})"
-    )
+    return (f"acquisition census anomalies: {len(anomalies)} "
+            f"({', '.join(f'{k} x{v}' for k, v in sorted(codes.items()))})")
 
 
 def census(cik, acc_dashed):
@@ -342,11 +315,9 @@ def subject_via_header(key_cik, acc_nodash, detail):
     names = [it["name"] for it in idx["directory"]["item"]]
     acc_d = dashed(acc_nodash)
     page_names = [f"{acc_d}-index.html", f"{acc_d}-index.htm"]
-    page_names += [
-        nm
-        for nm in names
-        if nm.endswith(("-index.html", "-index.htm")) and nm not in page_names
-    ]
+    page_names += [nm for nm in names
+                   if nm.endswith(("-index.html", "-index.htm"))
+                   and nm not in page_names]
     for nm in page_names:
         if nm not in names:
             continue
@@ -355,7 +326,8 @@ def subject_via_header(key_cik, acc_nodash, detail):
         except Exception as e:
             detail.append(f"index page {nm}: {str(e)[:80]}")
             continue
-        m = re.search(r"\(Filer\).{0,800}?CIK:\s*(?:<[^>]+>\s*)*0*(\d+)", page, re.S)
+        m = re.search(r"\(Filer\).{0,800}?CIK:\s*(?:<[^>]+>\s*)*0*(\d+)",
+                      page, re.S)
         if m is None:
             m = re.search(r"CIK:\s*(?:<[^>]+>\s*)*0*(\d+)", page)
         if m is not None:
@@ -364,11 +336,10 @@ def subject_via_header(key_cik, acc_nodash, detail):
         detail.append(f"index page {nm}: no CIK parsed")
     cands = [f"{acc_d}.txt", f"{acc_d}.txt"]
     cands = [f"{acc_d}.txt", f"{acc_nodash}.txt"]
-    cands += [
-        nm
-        for nm in names
-        if nm.endswith(".txt") and acc_nodash in nm.replace("-", "") and nm not in cands
-    ]
+    cands += [nm for nm in names
+              if nm.endswith(".txt")
+              and acc_nodash in nm.replace("-", "")
+              and nm not in cands]
     for nm in cands:
         if nm not in names:
             continue
@@ -405,13 +376,10 @@ def resolve(cik, acc_nodash):
         if face:
             detail.append(face)
         if row is not None:
-            return (
-                str(int(subject)),
-                row,
-                "subject-record via filing index/header",
-                detail,
-            )
-        detail.append(f"accession in no row of resolved subject {subject}'s record")
+            return (str(int(subject)), row,
+                    "subject-record via filing index/header", detail)
+        detail.append(
+            f"accession in no row of resolved subject {subject}'s record")
     return None, None, "unresolved", detail
 
 
@@ -436,11 +404,9 @@ def cover_year(text, fy):
     only a year inside [fy - 15, fy + 20] can be read as the cover's
     year."""
     head = text[:9000]
-    for pat in (
-        r"fiscal year ended[^0-9]{0,80}?(\d{4})",
-        r"for the year ended[^0-9]{0,40}?(\d{4})",
-        r"year ended[^0-9]{0,40}?(\d{4})",
-    ):
+    for pat in (r"fiscal year ended[^0-9]{0,80}?(\d{4})",
+                r"for the year ended[^0-9]{0,40}?(\d{4})",
+                r"year ended[^0-9]{0,40}?(\d{4})"):
         m = re.search(pat, head, re.I)
         if m:
             y = int(m.group(1))
@@ -474,13 +440,11 @@ def _bundle_text(subject, row, detail, sequence=None):
         if not isinstance(res, BundleExtraction):
             raise RuntimeError(
                 f"bundle selection failed for {acc_d}: {res.code} "
-                f"(matching sequences: {res.matching_sequences})"
-            )
+                f"(matching sequences: {res.matching_sequences})")
         detail.append(
             f"bundle selection: {res.selected.filename} "
             f"(type {res.selected.document_type}, sequence "
-            f"{res.selected.sequence}) of {res.document_count} documents"
-        )
+            f"{res.selected.sequence}) of {res.document_count} documents")
         return to_text(dst.read_bytes().decode("utf-8", "replace"))
     finally:
         src.unlink(missing_ok=True)
@@ -506,73 +470,59 @@ def fetch_primary(subject, row, detail):
     form = row["form"]
     doc = (row["primaryDocument"] or "").strip()
     stub = doc[1:] if doc.startswith("/") else doc
-    base = f"https://www.sec.gov/Archives/edgar/data/{int(subject)}/{acc}"
+    base = (f"https://www.sec.gov/Archives/edgar/data/"
+            f"{int(subject)}/{acc}")
     if doc and stub not in PLACEHOLDER_PRIMARY_FILENAMES:
-        return (
-            doc,
-            "acquisition submitted_primary: record primaryDocument pin",
-            to_text(fetch(archives_url(subject, acc, doc))),
-        )
+        return (doc,
+                "acquisition submitted_primary: record primaryDocument pin",
+                to_text(fetch(archives_url(subject, acc, doc))))
     if doc and row.get("_archive_url"):
         try:
             body = fetch(row["_archive_url"])
             detail.append(
                 f"placeholder primary {doc}: the record leg's "
-                f"constructed accession-qualified URL stands"
-            )
-            return (
-                stub,
-                "acquisition constructed direct_url: placeholder "
-                "primary, accession-qualified (record leg)",
-                to_text(body),
-            )
+                f"constructed accession-qualified URL stands")
+            return (stub,
+                    "acquisition constructed direct_url: placeholder "
+                    "primary, accession-qualified (record leg)",
+                    to_text(body))
         except Exception as e:
             detail.append(
                 f"placeholder primary {doc}: constructed URL failed "
-                f"({str(e)[:80]}); the selection route follows"
-            )
+                f"({str(e)[:80]}); the selection route follows")
     filing_year = _year(row["filingDate"]) or _year(row["reportDate"])
     if filing_year is not None and filing_year < 2000:
-        return (
-            f"{acc_d}.txt",
-            "acquisition bundle_scan: pre-2000 SGML type selection "
-            "(no index page fetched)",
-            _bundle_text(subject, row, detail),
-        )
+        return (f"{acc_d}.txt",
+                "acquisition bundle_scan: pre-2000 SGML type selection "
+                "(no index page fetched)",
+                _bundle_text(subject, row, detail))
     index_url = f"{base}/{acc_d}-index.html"
     acc_obj = AccessionNumber.from_any(acc_d)
-    outcome = parse_html_index(
-        IndexPageInput(acc_obj, index_url, fetch(index_url, binary=True))
-    )
+    outcome = parse_html_index(IndexPageInput(
+        acc_obj, index_url, fetch(index_url, binary=True)))
     if not isinstance(outcome, ParsedIndexPage):
         raise RuntimeError(
-            f"index page for {acc_d} not a parsed index page ({type(outcome).__name__})"
-        )
+            f"index page for {acc_d} not a parsed index page "
+            f"({type(outcome).__name__})")
     sel = select_index_entry(
-        outcome, accession=acc_obj, expected_form=form, optional=False
-    )
+        outcome, accession=acc_obj, expected_form=form, optional=False)
     detail.append(
         f"lazy-index selection for {acc_d}: result={sel.result}, "
         f"retrieval_mode={sel.retrieval_mode}, "
-        f"error_code={sel.error_code}"
-    )
+        f"error_code={sel.error_code}")
     if sel.result != "selected" or sel.entry is None:
         raise RuntimeError(
             f"lazy-index selection {sel.result} ({sel.error_code}) "
-            f"for {acc_d} form {form}"
-        )
+            f"for {acc_d} form {form}")
     if sel.retrieval_mode == "bundle_sequence":
-        return (
-            f"{acc_d}.txt",
-            "acquisition bundle_sequence: lazy-index selection "
-            "inside the complete submission text",
-            _bundle_text(subject, row, detail, sequence=sel.entry.sequence),
-        )
-    return (
-        sel.entry.filename,
-        "acquisition exact_form_with_lazy_index: index selection",
-        to_text(fetch(sel.selected_url)),
-    )
+        return (f"{acc_d}.txt",
+                "acquisition bundle_sequence: lazy-index selection "
+                "inside the complete submission text",
+                _bundle_text(subject, row, detail,
+                             sequence=sel.entry.sequence))
+    return (sel.entry.filename,
+            "acquisition exact_form_with_lazy_index: index selection",
+            to_text(fetch(sel.selected_url)))
 
 
 def derive_annual(cik, fy, detail):
@@ -589,16 +539,13 @@ def derive_annual(cik, fy, detail):
     for r in rows:
         if not is_annual(r["form"]):
             continue
-        years = {
-            y for y in (_year(r["reportDate"]), _year(r["filingDate"])) if y is not None
-        }
+        years = {y for y in (_year(r["reportDate"]), _year(r["filingDate"]))
+                 if y is not None}
         if years and not any(fy - 15 <= y <= fy + 20 for y in years):
             continue
         annual.append(r)
-    detail.append(
-        f"census: {len(rows)} rows, {len(annual)} annual-family "
-        f"rows inside the reference-year window"
-    )
+    detail.append(f"census: {len(rows)} rows, {len(annual)} annual-family "
+                  f"rows inside the reference-year window")
 
     def tier_of(r):
         rd, fd = _year(r["reportDate"]), _year(r["filingDate"])
@@ -616,13 +563,9 @@ def derive_annual(cik, fy, detail):
         if t is not None:
             tiers[t].append(r)
     for t in tiers:
-        tiers[t].sort(
-            key=lambda r: (
-                is_amendment(r["form"]),
-                r["filingDate"],
-                r["accessionNumber"],
-            )
-        )
+        tiers[t].sort(key=lambda r: (is_amendment(r["form"]),
+                                     r["filingDate"],
+                                     r["accessionNumber"]))
     subject = str(int(cik))
     for t in (0, 1, 2):
         first_of_tier = None
@@ -631,119 +574,67 @@ def derive_annual(cik, fy, detail):
             try:
                 doc, pin_source, text = fetch_primary(subject, r, detail)
             except Exception as e:
-                detail.append(
-                    f"candidate {acc_d} ({r['form']}): fetch failed: {str(e)[:80]}"
-                )
+                detail.append(f"candidate {acc_d} ({r['form']}): fetch "
+                              f"failed: {str(e)[:80]}")
                 continue
             cy = cover_year(text, fy)
             surf = has_surface(text)
             detail.append(
                 f"candidate {acc_d} ({r['form']}, period of report "
                 f"{r['reportDate'] or 'blank'}, filed {r['filingDate']}): "
-                f"cover_period_year={cy}, statements_surface={surf}"
-            )
+                f"cover_period_year={cy}, statements_surface={surf}")
             if first_of_tier is None:
                 first_of_tier = (r, doc, pin_source, text, cy, surf)
             if t == 0:
                 if surf:
-                    return (
-                        subject,
-                        r,
-                        "derived: period of report ends in the keyed fiscal year",
-                        doc,
-                        pin_source,
-                        text,
-                        cy,
-                    )
+                    return (subject, r, "derived: period of report ends "
+                            "in the keyed fiscal year", doc,
+                            pin_source, text, cy)
             else:
                 if cy is not None and cy != fy:
-                    detail.append(
-                        f"candidate {acc_d}: cover period year "
-                        f"{cy} != keyed fiscal year {fy}; "
-                        f"rejected"
-                    )
+                    detail.append(f"candidate {acc_d}: cover period year "
+                                  f"{cy} != keyed fiscal year {fy}; "
+                                  f"rejected")
                     continue
                 if surf and cy == fy:
-                    return (
-                        subject,
-                        r,
-                        "derived: period pairing "
-                        "established on the cover (record period "
-                        "field blank or shifted)",
-                        doc,
-                        pin_source,
-                        text,
-                        cy,
-                    )
+                    return (subject, r, "derived: period pairing "
+                            "established on the cover (record period "
+                            "field blank or shifted)", doc, pin_source,
+                            text, cy)
                 if cy is None:
-                    detail.append(
-                        f"candidate {acc_d}: cover period year "
-                        f"unreadable; rejected — a candidate "
-                        f"whose cover year cannot be read is "
-                        f"not accepted on surface alone"
-                    )
+                    detail.append(f"candidate {acc_d}: cover period year "
+                                  f"unreadable; rejected — a candidate "
+                                  f"whose cover year cannot be read is "
+                                  f"not accepted on surface alone")
         if t == 0 and first_of_tier is not None:
             r, doc, pin_source, text, cy, surf = first_of_tier
-            detail.append(
-                "period tier: no candidate carried a statements "
-                "surface; the first annual whose period of "
-                "report ends in the keyed fiscal year governs, "
-                "surface absence named"
-            )
-            return (
-                subject,
-                r,
-                "derived: period of report ends in the "
-                "keyed fiscal year (surface absent, named)",
-                doc,
-                pin_source,
-                text,
-                cy,
-            )
+            detail.append("period tier: no candidate carried a statements "
+                          "surface; the first annual whose period of "
+                          "report ends in the keyed fiscal year governs, "
+                          "surface absence named")
+            return (subject, r, "derived: period of report ends in the "
+                    "keyed fiscal year (surface absent, named)", doc,
+                    pin_source, text, cy)
         if t == 0 and tiers[0]:
             raise RuntimeError(
                 "every governing (period-tier) candidate's document leg "
                 "failed; the key fails — the walk does not step from a "
                 "failed governing candidate to a different-period "
-                "candidate"
-            )
-    detail.append(
-        "no annual candidate on the key CIK's own record inside the period tiers"
-    )
+                "candidate")
+    detail.append("no annual candidate on the key CIK's own record "
+                  "inside the period tiers")
     raise RuntimeError(
         "no annual filing whose period of report falls in the keyed "
         "fiscal year derivable on the filer's own submissions record "
-        "(census entire; period tiers exhausted)"
-    )
-
-
-def _read_battery(cls):
-    """The class battery extracts ride as flat Parquet datasets
-    (object documents: key/value rows, containers as JSON text in
-    the value column). The canonical dataset home is
-    families/dataset.py; this script is staged standalone with the
-    edgar package, so the read stands here in the same form."""
-    import pyarrow.parquet as pq
-
-    def restore(cell):
-        if isinstance(cell, str) and cell[:1] in "[{":
-            try:
-                value = json.loads(cell)
-            except ValueError:
-                return cell
-            if isinstance(value, (dict, list)):
-                return value
-        return cell
-
-    rows = pq.read_table(HERE / f"{cls}.parquet").to_pylist()
-    return {row["key"]: restore(row["value"]) for row in rows}
+        "(census entire; period tiers exhausted)")
 
 
 def main():
     keys = json.loads((HERE / "keys.json").read_text())
     batteries = {}
     for cls in ("ir", "fx", "cp", "cr", "eq"):
-        batteries[cls] = patterns(_read_battery(cls))
+        batteries[cls] = patterns(
+            json.loads((HERE / f"{cls}.json").read_text()))
     report, counts = [], []
     for k in keys:
         cik, year = str(k["cik"]), str(k["fiscal_year"])
@@ -761,56 +652,41 @@ def main():
                 if row is None:
                     raise RuntimeError(
                         "accession resolved on no submissions record "
-                        "(key CIK census + subject route exhausted)"
-                    )
-                doc, pin_source, text = fetch_primary(subject, row, detail)
+                        "(key CIK census + subject route exhausted)")
+                doc, pin_source, text = fetch_primary(subject, row,
+                                                       detail)
                 entry["cover_year"] = cover_year(text, fy)
             else:
-                (subject, row, route, doc, pin_source, text, cy) = derive_annual(
-                    cik, fy, detail
-                )
+                (subject, row, route, doc, pin_source, text,
+                 cy) = derive_annual(cik, fy, detail)
                 entry["resolution"] = route
                 entry["subject_cik"] = subject
                 entry["resolution_detail"] = detail
                 entry["cover_year"] = cy
             acc_d = row["accessionNumber"]
             acc = acc_d.replace("-", "")
-            entry.update(
-                {
-                    "accession": acc,
-                    "resolved_accession": acc_d,
-                    "record_form": row["form"],
-                    "record_filing_date": row["filingDate"],
-                    "record_report_date": row["reportDate"],
-                    "primary_document": doc,
-                    "pin_source": pin_source,
-                }
-            )
-            base = f"https://www.sec.gov/Archives/edgar/data/{int(subject)}/{acc}"
+            entry.update({
+                "accession": acc,
+                "resolved_accession": acc_d,
+                "record_form": row["form"],
+                "record_filing_date": row["filingDate"],
+                "record_report_date": row["reportDate"],
+                "primary_document": doc,
+                "pin_source": pin_source})
+            base = (f"https://www.sec.gov/Archives/edgar/data/"
+                    f"{int(subject)}/{acc}")
             try:
                 index_url = f"{base}/{acc_d}-index.html"
-                outcome = parse_html_index(
-                    IndexPageInput(
-                        AccessionNumber.from_any(acc_d),
-                        index_url,
-                        fetch(index_url, binary=True),
-                    )
-                )
+                outcome = parse_html_index(IndexPageInput(
+                    AccessionNumber.from_any(acc_d), index_url,
+                    fetch(index_url, binary=True)))
                 if isinstance(outcome, ParsedIndexPage):
-                    res = enumerate_index_targets(
-                        outcome,
-                        (
-                            TargetIntent(
-                                role="exhibit",
-                                type="EX-13*",
-                                optional=True,
-                                request_id="ex13",
-                            ),
-                        ),
-                    )
+                    res = enumerate_index_targets(outcome, (
+                        TargetIntent(role="exhibit", type="EX-13*",
+                                     optional=True, request_id="ex13"),))
                     entry["ex13_documents"] = sorted(
-                        {r.filename for r in res if r.target_url and r.filename}
-                    )
+                        {r.filename for r in res
+                         if r.target_url and r.filename})
             except Exception:
                 pass
             entry["chars"] = len(text)
@@ -818,19 +694,17 @@ def main():
             with open(os.path.join(OUT, f"{cik}_{year}.txt"), "w") as fh:
                 fh.write(text)
             low = text.lower()
-            c = {
-                "cik": cik,
-                "fiscal_year": year,
-                "battery_version": BATTERY_VERSION,
-                "ngram_counts": {n: low.count(n) for n in NGRAMS},
-                "total_hits": low.count("deriv") + low.count("hedg"),
-            }
+            c = {"cik": cik, "fiscal_year": year,
+                 "battery_version": BATTERY_VERSION,
+                 "ngram_counts": {n: low.count(n) for n in NGRAMS},
+                 "total_hits": low.count("deriv") + low.count("hedg")}
             for cls, pats in batteries.items():
                 c[f"{cls}_hits"] = sum(len(p.findall(text)) for p in pats)
             counts.append(c)
         except Exception as e:  # per-key error recorded, batch continues
             entry["status"] = f"error: {e}"
-            counts.append({"cik": cik, "fiscal_year": year, "error": str(e)})
+            counts.append({"cik": cik, "fiscal_year": year,
+                           "error": str(e)})
         report.append(entry)
     with open(os.path.join(OUT, "stage-report.json"), "w") as fh:
         json.dump(report, fh, indent=1)

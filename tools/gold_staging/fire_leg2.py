@@ -6,7 +6,6 @@ the escalation of that date): this script lives in tools/gold_staging/ in
 the lifecycle repo and fires from there. The extractor it seals is the
 pinned form named in this directory's README.
 """
-
 import json, shutil, subprocess, sys, time
 from pathlib import Path
 
@@ -19,30 +18,14 @@ VR = str(VENUE / "bin/venue-run")
 RESULTS = VENUE / "results"
 
 KEYS = [
-    ("25598", "2022"),
-    ("1442492", "2017"),
-    ("1288741", "2007"),
-    ("55604", "1999"),
-    ("1383394", "2009"),
-    ("1360474", "2007"),
-    ("1469510", "2013"),
-    ("1389545", "2021"),
-    ("740726", "1998"),
-    ("1040593", "2003"),
+    ("797544", "1999"), ("200406", "2009"), ("1084382", "2003"),
+    ("806168", "1996"), ("31107", "2015"), ("1114927", "2005"),
+    ("1954336", "2022"), ("848865", "1996"), ("1041803", "2008"),
+    ("1389050", "2016"),
 ]
 
-FILES = [
-    "stage_extract.py",
-    "run.sh",
-    "keys.json",
-    "ir.parquet",
-    "fx.parquet",
-    "cp.parquet",
-    "cr.parquet",
-    "eq.parquet",
-    "pkg.tar.gz",
-    "pkg-manifest.json",
-]
+FILES = ["stage_extract.py", "run.sh", "keys.json", "ir.json", "fx.json",
+         "cp.json", "cr.json", "eq.json", "pkg.tar.gz", "pkg-manifest.json"]
 
 
 def in_flight():
@@ -95,10 +78,9 @@ manifest = {
 (DEST / "job.json").write_text(json.dumps(manifest, indent=1))
 print("job dir rebuilt:", DEST)
 
-EV = "lane 13 gold register leg-2 staging fire (2026-12-07 15:04 EST cron): draw batch from refreshed queue seed 20261207 (queue refreshed 2026-12-06, commit 8cc23257d, and successors) - next ten unregistered filings in queue order, skipping every CIK x year already in knowns.csv (positions 407,408,409,410,411,412,413,414,415,416; no registered keys in that window), all ten unregistered at selection, verified this run against the refreshed register (store export, 57,909 entry events after this run's leg-1 deposit), and zero register filings lack cr/eq rows, so draw kind; leg 1 this run adjudicated the staged draw batch lane13-gold-stage-20261207T200007Z entire (10 filings, 50 rows: 790705/2000 fx ACTIVE_YE, 1015780/2016 ir ACTIVE_YE, 875316/1998 all UNRESOLVED at partial coverage (EX-13 not held), 7 filings all INACTIVE, plus counts) and committed it as 9991d376a before this fire; strata (fas133 3, asu2017 2, offsetting 2, pre133 2, fas161 1); the MSI local forwarder port 2222 was verified OPEN immediately before this fire; fired from the staging code's TRACKED home (tools/gold_staging in the lifecycle repo). stage_extract.py is the pinned acquisition re-route form (sha256 727b9775df44); pkg.tar.gz + pkg-manifest.json ride the uploads; the fire script bars its own reseal while a run of the job stands in flight."
-r = subprocess.run(
-    [VR, "--seal", JOB, "--evidence", EV], capture_output=True, text=True
-)
+EV = "lane 13 gold register leg-2 staging fire (2026-12-07 18:49 EST cron): draw batch from refreshed queue seed 20261207 (queue refreshed 2026-12-06, commit 8cc23257d, and successors) - next 10 filings in queue order, skipping every CIK x year already in knowns.csv, skipping 20388_1999 (position 255, body-not-readable) and skipping 877902_1999 (position 323, body-not-readable after two consecutive staged extraction failures) (positions 358,417,418,419,420,421,422,423,424,425), all ten unregistered at selection, verified this run against the refreshed register (store export, 58,029 entry events / 9,952 distinct keys), and zero register filings lack cr/eq rows, so draw kind; leg 1 this run reported staging_collection_short on staged draw batch lane13-gold-stage-20261207T233502Z (these same keys): that run is launch-lost (daemon log: local lease refused adopting local-main, its target's transport did not answer at fire time) and no products stand at its named results path (no results directory exists; all 10 texts, counts.json and stage-report.json missing), so no deposit and the old manifest was cleared; this is the sixth consecutive launch-lost fire of this batch (predecessors 222115Z, 223555Z, 225215Z, 230548Z and 232031Z likewise); these keys remain unregistered and are redrawn here in queue order; strata (pre133 3, fas133 3, offsetting 2, fas161 1, asu2017 1); the MSI local forwarder port 2222 was verified OPEN immediately before this fire; fired from the staging code's TRACKED home (tools/gold_staging in the lifecycle repo). stage_extract.py is the pinned acquisition re-route form (sha256 727b9775df44); pkg.tar.gz + pkg-manifest.json ride the uploads; the fire script bars its own reseal while a run of the job stands in flight."
+r = subprocess.run([VR, "--seal", JOB, "--evidence", EV],
+                   capture_output=True, text=True)
 print("SEAL rc=", r.returncode, (r.stdout + r.stderr)[:400])
 if r.returncode != 0:
     sys.exit(1)
@@ -106,11 +88,8 @@ r = subprocess.run([VR, "--verify-sealed", JOB], capture_output=True, text=True)
 print("VERIFY rc=", r.returncode, (r.stdout + r.stderr)[:400])
 if r.returncode != 0:
     sys.exit(1)
-r = subprocess.run(
-    [VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize"],
-    capture_output=True,
-    text=True,
-)
+r = subprocess.run([VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize"],
+                   capture_output=True, text=True)
 print("FIRE rc=", r.returncode, (r.stdout + r.stderr)[:800])
 if r.returncode != 0:
     sys.exit(1)

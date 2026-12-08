@@ -1,0 +1,22 @@
+# Catch-up 1712 — ENTRY WINDOW 42
+
+Faces (heads basis): 58,039 events / 9,952 registered / 9,750 decided / 202 stock. Distance to the 10,000 decided target: 250 (15,000 after). Window delta: +10 events over the post-window-41 store face (58,029 — the gold cron's batches since window 41, which brought registered 9,942 → 9,952 and decided 9,741 → 9,750), then +10 events this window; no new keys.
+
+Staging placement (owner ruling 2026-12-07): both local hosts are down until Saturday 2026-12-12; gold staging rides the Colab form (job lane13-gold-stage-colab, fire script tools/gold_staging/fire_leg2_colab.py) until then, and the register's week is planned on it. Placement is re-evaluated on the hosts' return on/after 2026-12-12, not on any restoration signal this week. The gold cron's body carries the Colab form entire (verified from the body text 2026-12-07); its first Colab batch read short on two extraction-failed keys (797544_1999, 200406_2009 — now body-not-readable skips) and the next batch stands fired as run lane13-gold-stage-colab-20261208T013816Z.
+
+## Entered (2 files, both supersede, hand-verified at this seat)
+
+- 764180_2008 (lane 08 completion read, accession 0001193125-09-041005, exhibit set store/ex13/764180-fy2008/): ir INACTIVE, fx EXITED_YE, cp/cr/eq INACTIVE. Supersedes lane 14's round-1a residue read, whose rows priced off the FY2007 exhibit (accession …-08-041586; its fx evidence is dated December 31, 2007). The completion read on the governing year's own set governs: the FX book (forwards against the euro-denominated debt) matured with the debt in Q2 2008 — EXITED_YE; no standalone interest-rate book stands in the FY2008 set — ir INACTIVE.
+- 777001_2005 (lane 08 completion read, accession 0001169232-06-000651, exhibit set store/ex13/777001-fy2005/): cp INACTIVE; ir/fx/cr/eq ACTIVE_YE stand as read. This closes the standing cp adjudication exception carried since catch-up 1553: the completion read on the landed EX-13 set (the primary incorporates Items 6–8 to it) prices cp INACTIVE on Item 7A's express exclusion of commodity risk from the VaR table for immateriality at November 30, 2005 and 2004, against the earlier residue read's ACTIVE_YE taken on the partial set. The fuller document set governs.
+
+## Census of the standing deposits population (1,819 files)
+
+The deposits tree stands partially restored by branch tracking after the 2026-12-07 conversion removal, plus new arrivals. Census (census3 form, against the fresh export): entered 1,811; enter_sup 2 (entered above); adjudicate 2 (below); record-only excluded 2; odd-form 1 (gold-draw-20261206-pos265-274-lane13.json — the gold cron's ten-key batch record, not a per-key deposit; its keys stand entered through the cron's own deposits); four files entered on cell equality with their accession not among the key's events (second reads agreeing with heads — no entry owed).
+
+Adjudicate, not entered: 1420720_2008-lane12.json (flips all five classes against standing heads — joins the adjudication queue as a new item, its form to be read at the batched pass); 1841258_2021-lane07.json (eq flip — already one of the standing eleven).
+
+The actuator's seventeen concordant hand-backs (passes 2026-12-08T00:51Z–01:21Z) stand as ZERO files in the deposits tree: that population was converted into scratch/staging-inputs.duckdb in the 2026-12-07 flat-form pass, and the passes' file enumeration reads a stale view. Their keys' register state is the census's entered population (e.g. 59558_2000 stands entered on lane 03's round-1a read). No entry is owed on their account; the actuator's designated-union loader defect of the same evening (its exclusion read empty after designated-union.json's conversion; cured at the coordinator's seat in two forms, verified) is the same conversion's blast radius, recorded here as the class lesson: a program-consumed JSON is an interface, and its conversion names its consumers first.
+
+## Standing after this window
+
+Adjudication queue: the eleven named single-cell divergences, plus 1420720_2008 (new), the bought-credit-insurance pair, the purchased-cap contrary, the Visa-swap pair, and the face-disclosed calls as carried. The 777001_2005 cp exception is closed by this window's entry. Gold staging continues on the Colab form; window 43 accumulates from the cron's leg-1 deposits, lane 02's tranche landings (t183 in authoring), and the completion reads as their enumerations land.
