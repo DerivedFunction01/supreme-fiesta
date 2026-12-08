@@ -16,6 +16,7 @@ tracked staging code of record (tools/gold_staging), unchanged.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -62,7 +63,42 @@ def broker_alive():
         return False
 
 
+# The broker bundle's pylibs are cp312-only (zstandard's and
+# charset_normalizer's compiled backends): under any other interpreter
+# generation the broker's import chain dies at import, before it can
+# bind the socket — the T120941Z standup failure's root (diagnosis of
+# 2026-12-08, the runner seat's read of record). The cure is the
+# bundle's own restore form (standup.sh): probe the imports before
+# launch and launch under the first interpreter that passes.
+IMPORT_TEST = ('import sys; sys.path.insert(0, "pylibs"); '
+               'sys.path.insert(0, "pkg"); '
+               'from edgar_sec.infra.broker.broker_server import SecBroker; '
+               'from edgar_sec.infra.sec_http.client import SecHttpClient; '
+               'print("imports ok")')
+BROKER_PY = None
+
+
+def pick_broker_python():
+    cands = [sys.executable, "/usr/bin/python3.12",
+             shutil.which("python3.12")]
+    seen = []
+    for c in cands:
+        if c and c not in seen:
+            seen.append(c)
+    for cand in seen:
+        r = subprocess.run([cand, "-c", IMPORT_TEST], cwd=BROKER_HOME,
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode == 0:
+            note(f"broker interpreter probe passed: {cand}")
+            return cand
+        tail = (r.stderr or r.stdout).strip().splitlines()
+        note(f"broker interpreter probe failed: {cand}: "
+             f"{tail[-1] if tail else 'no output'}")
+    return None
+
+
 def stand_broker():
+    global BROKER_PY
     if broker_alive():
         note("broker already standing")
         return True
@@ -74,8 +110,13 @@ def stand_broker():
         tf.extractall(BROKER_HOME, filter="data")
     for f in ("run_broker.py", "verify_colab.py"):
         (BROKER_HOME / f).write_bytes((here / f).read_bytes())
+    BROKER_PY = pick_broker_python()
+    if BROKER_PY is None:
+        note("broker standup failed: no interpreter passes the "
+             "bundle import probe")
+        return False
     proc = subprocess.Popen(
-        [sys.executable, "run_broker.py"], cwd=BROKER_HOME,
+        [BROKER_PY, "run_broker.py"], cwd=BROKER_HOME,
         stdout=open(BROKER_HOME / "broker.log", "w"),
         stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(60):
@@ -84,6 +125,12 @@ def stand_broker():
         time.sleep(2)
     if not SOCKET.exists():
         note("broker socket never appeared")
+        try:
+            tail = (BROKER_HOME / "broker.log").read_text(
+                errors="replace").strip().splitlines()[-20:]
+            note("broker.log tail: " + " | ".join(tail))
+        except Exception as e:
+            note(f"broker.log unreadable: {e}")
         return False
     note(f"broker launched pid {proc.pid}")
     return True
@@ -91,7 +138,8 @@ def stand_broker():
 
 def verify_broker():
     env = dict(os.environ, BROKER_HOME=str(BROKER_HOME))
-    r = subprocess.run([sys.executable, "verify_colab.py"], cwd=BROKER_HOME,
+    r = subprocess.run([BROKER_PY or sys.executable, "verify_colab.py"],
+                       cwd=BROKER_HOME,
                        capture_output=True, text=True, timeout=300, env=env)
     note("verify: " + (r.stdout.strip().splitlines() or [""])[-1])
     try:
