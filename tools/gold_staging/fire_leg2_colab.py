@@ -47,6 +47,29 @@ FILES += [(KIT, n) for n in (
     "run_broker.py", "verify_colab.py", "edgar_pkg.tar.gz", "pylibs.tar.gz")]
 
 
+def _terminal_evidence(rid):
+    # TERMINAL-EVIDENCE EXEMPTION (lane 13, 2026-12-08): a candidate
+    # whose run record carries a terminal state, or whose record shows
+    # a live state while its daemon_child_pid is dead on this face,
+    # does not bar the reseal — the T112057Z stale-record bar (a
+    # long-terminal dead fire named in-flight) is the specimen. No
+    # record at all is not evidence; the poll test decides then.
+    try:
+        d = json.loads((RESULTS / "runs" / (rid + ".json")).read_text())
+    except Exception:
+        return False
+    if d.get("state") not in ("starting", "polling", "running"):
+        return True
+    pid = d.get("daemon_child_pid")
+    if pid:
+        try:
+            os.kill(int(pid), 0)
+            return False
+        except (OSError, ValueError):
+            return True
+    return False
+
+
 def in_flight():
     # TWO-FACE test (cure landed 2026-12-07 after the stacked fires of
     # 01:53Z/02:09Z): the record face alone goes false-negative on a
@@ -71,6 +94,8 @@ def in_flight():
     if logs:
         candidates.append(logs[-1].name[:-len(".daemon.log")])
     for rid in dict.fromkeys(candidates):
+        if _terminal_evidence(rid):
+            continue
         try:
             r = subprocess.run([VR, "--poll", rid], capture_output=True,
                                text=True, timeout=120)
@@ -141,50 +166,31 @@ manifest = {
 (DEST / "job.json").write_text(json.dumps(manifest, indent=1))
 print("job dir rebuilt:", DEST)
 
-EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
-      "08:04 EST cron): leg 1 stood on the staged manifest for run "
-      "lane13-gold-stage-colab-20261208T125601Z, which failed at launch "
-      "(pin-unavailable: no lease record for keen-trail-22); no products "
-      "stood at its named results path — all 10 keys' texts, counts.json, "
-      "stage-report.json, stage-result.json and stage-wrap-log.txt "
-      "missing — reported as staging_collection_short, manifest cleared, "
-      "no deposit this run. This fire is the redraw, in queue order, of "
-      "that same earliest unregistered batch: queue "
-      "positions 255,323,358,417,464,465,466,467,468,469 (seed "
-      "20261207), all unregistered at selection against the store "
-      "export verified this run (58,884 entry events; zero register "
-      "filings lack cr/eq rows, so draw kind); strata (pre133 4, "
-      "fas161 2, fas133 2, asu2017 1, offsetting 1); the 470-479 "
-      "batch's keys stand unregistered behind this batch in queue "
-      "order for the next redraw. Session pin brisk-newt-39 in force "
-      "for this fire (the only live Colab lease of record); extractor pinned sha256 727b9775df44 (acquisition "
-      "re-route with the accession-route cure); the wrap stands the "
-      "session-local SecBroker up at /content/venue-broker from the "
-      "colab-broker-standup kit and verifies it before extracting.")
-# Seal-form finding (2026-12-07, read from the runner's own dispatch):
-# --seal / --verify-sealed are local-kind tokens in this runner
-# (sync/runner/entry_dispatch.py: a local-only token routes local), and
-# the seal machinery (sync/runner/local_seal.py) is the local kind's.
-# Colab jobs fire on their Colab-tree manifest + uploads with a wrap
-# entry — the derivative-gold-stream and colab-broker-standup form;
-# raceproof2's sealed payload was that job's own carriage choice, not
-# a Colab-kind requirement. This fire therefore carries no seal step;
-# the EV text above stands as the fire's evidence on its run record.
+EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08, "
+      "lane 13 direct, the re-formed fire): the LAUNCH-LEG HOLD is lifted "
+      "in this act — the broker class is cured at root in the staging wrap "
+      "(interpreter probe before launch in the bundle's own import-test "
+      "form, broker.log tailed into the wrap log on socket-wait expiry; "
+      "wrap_colab.py sha256 a327fd3e..., carried at origin 3e1a159e5), the "
+      "in_flight() terminal-evidence exemption landed in this script in "
+      "the same act, and the runner seat's disposition names the cured "
+      "wrap's clean fire as the hold's end. This fire is the redraw, in "
+      "queue order, of the earliest unregistered batch: queue positions "
+      "255,323,358,417,464,465,466,467,468,469 (seed 20261207), all "
+      "unregistered at selection; the 470-479 batch's keys stand behind "
+      "it in queue order. Session pin brisk-newt-39 (route-check at fire "
+      "time carried on the run's relay). Extractor pinned sha256 "
+      "727b9775df44 (acquisition route-cured form). Broker stands from "
+      "the uploaded standup bundle at /content/venue-broker under the "
+      "first interpreter passing the bundle import probe.")
 print("EVIDENCE:", EV)
-# LAUNCH-LEG HOLD (lane 13, 2026-12-08, on main's no-third-blind-re-fire
-# instruction; carried in the cron body so every authored face keeps
-# it): the staging launch leg is stood down — T112255Z died on a
-# channel stall at the edgar_pkg.tar.gz upload, T115322Z on a daemon
-# death inside the upload window, and T120941Z's payload ran and met
-# the broker-standup failure (socket never appeared, confirmed on
-# brisk). No fire issues until the upload leg is re-formed (chunked
-# transfer, or a runner-side cure for the daemon-death face) AND the
-# broker class is cured at root. The re-formed fire is the next
-# staging act. Lift by removing this block and the cron-body passage.
-print("HOLD: staging launch leg stood down (T112255Z channel stall, "
-      "T115322Z daemon death, T120941Z broker-standup failure); no "
-      "fire until the leg is re-formed and the broker class cured.")
-sys.exit(3)
+# LAUNCH-LEG HOLD LIFTED (lane 13, 2026-12-08): the broker class is
+# cured at root in the staging wrap (interpreter probe before launch +
+# broker.log tailed into the wrap log; wrap_colab.py sha256 a327fd3e…,
+# carried at origin 3e1a159e5), and the runner seat's disposition names
+# the cured wrap's clean fire as the hold's end — this fire is that
+# test. The in_flight() terminal-evidence exemption landed in the same
+# act. The hold block and the cron-body passage are removed herewith.
 r = subprocess.run([VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize",
                     "--session", SESSION_PIN],
                    capture_output=True, text=True)
