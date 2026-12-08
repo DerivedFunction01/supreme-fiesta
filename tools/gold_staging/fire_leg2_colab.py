@@ -11,7 +11,7 @@ seals the same pinned extractor into a Colab job (wrap entry per the
 raceproof2 precedent, the session-local broker stood up from the
 colab-broker-standup kit) and the gold cron's leg 2 fires this form.
 """
-import json, shutil, subprocess, sys, time
+import json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
@@ -24,10 +24,10 @@ VR = str(VENUE / "bin/venue-run")
 RESULTS = VENUE / "results"
 
 KEYS = [
-    ("1084382", "2003"), ("806168", "1996"), ("31107", "2015"),
-    ("1114927", "2005"), ("1954336", "2022"), ("848865", "1996"),
-    ("1041803", "2008"), ("1389050", "2016"), ("1443270", "2009"),
-    ("1126294", "2004"),
+    ("883943", "2017"), ("1127371", "2002"), ("931702", "1997"),
+    ("68589", "2002"), ("1068851", "2016"), ("83226", "1996"),
+    ("1302834", "2009"), ("1726173", "2023"), ("93566", "2001"),
+    ("868082", "1997"),
 ]
 
 # (source_dir, filename): staging code of record from the tracked home;
@@ -40,14 +40,18 @@ FILES += [(KIT, n) for n in (
 
 
 def in_flight():
-    # The runner's own verdict is the guard's ground: --poll exits 3
-    # while a run still runs (0 complete, 1 failed). The results-dir
-    # scan this replaced could not see a Colab run in its launch phase
-    # (no results directory exists until collection), so a reseal could
-    # land over a live run — the gap the 2026-12-07 20:19 EST cron cycle
-    # named. Poll the newest run id this home knows (run_id.txt) and
-    # the newest daemon log's run id; either polling "still running"
-    # bars the reseal.
+    # TWO-FACE test (cure landed 2026-12-07 after the stacked fires of
+    # 01:53Z/02:09Z): the record face alone goes false-negative on a
+    # live daemon in a silent upload window — --poll verdicted run
+    # 015320Z not-running once its 3-minute claim deadline passed,
+    # while its daemon (pid 18946) was alive and uploading; it launched
+    # at 02:16:15Z, seven minutes after the next fire's re-stage landed
+    # under its upload. So: (1) --poll exit 3 bars the reseal, and a
+    # poll that WAITS past the timeout is itself evidence of a live
+    # run and bars it too; (2) the venue-side face — the newest run
+    # records' daemon_child_pid liveness — bars the reseal regardless
+    # of the record verdict. The install/re-stage below runs only when
+    # both faces clear.
     candidates = []
     try:
         rid = (SRC / "run_id.txt").read_text().strip()
@@ -59,10 +63,31 @@ def in_flight():
     if logs:
         candidates.append(logs[-1].name[:-len(".daemon.log")])
     for rid in dict.fromkeys(candidates):
-        r = subprocess.run([VR, "--poll", rid], capture_output=True,
-                           text=True, timeout=120)
+        try:
+            r = subprocess.run([VR, "--poll", rid], capture_output=True,
+                               text=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            return rid
         if r.returncode == 3:
             return rid
+    runs_dir = RESULTS / "runs"
+    try:
+        records = sorted(runs_dir.glob(JOB + "-*.json"))[-3:]
+    except OSError:
+        records = []
+    for rec in records:
+        try:
+            d = json.loads(rec.read_text())
+        except Exception:
+            continue
+        if d.get("state") in ("starting", "polling", "running"):
+            pid = d.get("daemon_child_pid")
+            if pid:
+                try:
+                    os.kill(int(pid), 0)
+                    return d.get("run_id")
+                except (OSError, ValueError):
+                    pass
     return None
 
 
@@ -108,23 +133,22 @@ manifest = {
 (DEST / "job.json").write_text(json.dumps(manifest, indent=1))
 print("job dir rebuilt:", DEST)
 
-EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-07 "
-      "20:49 EST cron): leg 1 this run reported staging_collection_short "
-      "on staged draw batch lane13-gold-stage-colab-20261208T013816Z "
-      "(queue seed 20261207, positions 418-427): that Colab run record "
-      "stands failed, launch_lost / dispatch-blocked - its daemon driver "
-      "died before any launch began, session keen-trail-22 stuck in "
-      "uploading - and no products stand at its named results path at "
-      "all: all 10 texts, counts.json and stage-report.json missing; "
-      "no deposit, old manifest cleared. No extraction was attempted, "
-      "so no key gains body-not-readable status from this failure. "
-      "This fire re-stages in queue order the same next 10 unregistered "
-      "filings from the refreshed queue (positions 418-427), all "
-      "unregistered at selection against the store export verified this "
-      "run (58,029 entry events / 9,952 distinct keys; zero register "
-      "filings lack cr/eq rows, so draw kind); strata (fas133 4, "
-      "pre133 2, offsetting 2, asu2017 1, fas161 1); extractor pinned "
-      "sha256 727b9775df44 (acquisition re-route with the accession-route "
+EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
+      "00:34 EST cron): no staging manifest stood at this run's start, "
+      "so leg 1 did not run and no deposit was made. The prior fire "
+      "lane13-gold-stage-colab-20261208T051351Z (queue 464-473) has "
+      "since pulled a stage-result of ok:false at broker-standup "
+      "('broker socket never appeared'); its keys remain unregistered "
+      "and redraw in queue order in a later run. "
+      "This fire stages the next draw batch from the refreshed queue "
+      "in queue order, skipping registered keys: positions "
+      "474,475,476,477,478,479,480,481,487,489 (seed 20261207; "
+      "482,483,484,485,486,488 skipped as registered), all "
+      "unregistered at selection against the store export verified "
+      "this run (58,489 entry events; zero register filings lack "
+      "cr/eq rows, so draw kind); strata (fas133 3, pre133 3, "
+      "offsetting 2, fas161 1, asu2017 1); extractor pinned sha256 "
+      "727b9775df44 (acquisition re-route with the accession-route "
       "cure); the wrap stands the session-local SecBroker up at "
       "/content/venue-broker from the colab-broker-standup kit and "
       "verifies it before extracting.")
