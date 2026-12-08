@@ -18,11 +18,7 @@ CREEP_LINES = 700
 CODE_SUFFIXES = (".py", ".sh")
 
 # path -> reason the file stands over the cap at this landing.
-_SANCTIONED = {
-    "derivative_user/apps/generator2/atoms.py": (
-        "landed app module over the cap; the split is the app lane's follow-up"
-    ),
-}
+_SANCTIONED: dict[str, str] = {}
 
 
 def _is_suite(path: Path) -> bool:

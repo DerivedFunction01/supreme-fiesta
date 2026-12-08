@@ -19,16 +19,7 @@ MAX_FILES = 20
 CREEP_FILES = 16
 
 # folder -> reason the folder stands over the cap at this landing.
-_SANCTIONED = {
-    "derivative_user/apps/generator2": (
-        "the landed app is one flat module family; regrouping is the "
-        "app lane's follow-up"
-    ),
-    "derivative_user/apps/generator2/tests": (
-        "the landed app's suite mirrors its flat module family; "
-        "regrouping rides the same follow-up"
-    ),
-}
+_SANCTIONED: dict[str, str] = {}
 
 
 def _walked(root: Path) -> list[str]:
