@@ -1,0 +1,13 @@
+# Catch-up 1718 — entry window 48
+
+Register faces at this window's close: 58,859 events / 10,116 registered / 9,909 decided / 207 completion stock. (Faces are heads-basis: DECIDED = {ACTIVE_YE, INACTIVE, EXITED_YE} on all five classes.) 91 short of the 10,000 decided target; 2,591 short of 12,500. The target sequence counts accessions/filings, not primary + exhibit documents (owner clarification, 2026-12-08): a decided key is one CIK × fiscal year on its governing accession, and exhibits read into a key never increment the count — the faces above are filing counts entire.
+
+## Window 48 entry — one deposit, the t185 close
+
+Lane 08's completion read of 1559752_2012 (GE Equipment Transportation LLC, Series 2012-2; 10-K accession 0001144204-13-017835) entered INACTIVE ×5, coverage whole, supersede form. The read rested on the packet entire under the completion authorization recorded at this seat: the guard shell block was sustained as to the body (the pinned primary carries no financial-statements surface) and the capture is the filer's complete FY2012 annual as filed — a Regulation AB issuing entity's single-document 10-K, index entries matched 1, Part II / Item 15 / signatures entire (the 1992267_2025 form). Item 1115(b)(2) states no entity provides derivative instruments used to alter the payment characteristics of the issuing entity's cash flows; Item 1114(b)(2) states no enhancement or support provider is liable for 10 percent or more of the supporting cash flow. The authorization is marked consumed at this entry.
+
+Tranche t185 stands closed entire at this entry: 80 of 80 drawn keys issued and entered (59 main issuance, 13 cure-leg, 6 envelope-original completions at window 46, 773318_2008's override at window 44, and this key last).
+
+## Staging line — launch-leg hold
+
+The staging pin re-placed to brisk-newt-39 and fired (run lane13-gold-stage-colab-20261208T112255Z): the fire died in the launch leg on a channel stall at the edgar_pkg.tar.gz upload (616 s over its 600 s budget). The cron's re-fire (T115322Z) died in the same leg on a different face — its daemon driver died inside the upload window (launch_lost / dispatch-blocked, upload frozen at 40,977 B); no payload ran in either fire and the broker-standup test remains unexecuted. On main's no-third-blind-re-fire instruction, tools/gold_staging/fire_leg2_colab.py carries a LAUNCH-LEG HOLD at the fire point: no further fire issues until the upload leg is re-formed (chunked transfer per the payload-check form, or a runner-side cure for the daemon-death face). The redraw batch (queue positions 255, 323, 358, 417, 464–469) stands unregistered and in-queue behind the re-formed leg.
