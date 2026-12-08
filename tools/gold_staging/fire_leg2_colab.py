@@ -23,11 +23,20 @@ KIT = VENUE / "var/colab-broker-standup"
 VR = str(VENUE / "bin/venue-run")
 RESULTS = VENUE / "results"
 
+# Session pin (broker-standup cure, 2026-12-08): brisk-newt-39's
+# session-local broker never stood — four consecutive fires failed at
+# broker-standup ("broker socket never appeared") — and an unpinned
+# fire inherits the job record's previous binding, which is how the
+# fires kept stacking on brisk. keen-trail-22's broker stands verified
+# from the bundle of record. The pin is honoured or refused loudly by
+# the lease, never silently retargeted.
+SESSION_PIN = "keen-trail-22"
+
 KEYS = [
-    ("20388", "1999"), ("877902", "1999"), ("797544", "1999"),
-    ("200406", "2009"), ("1417192", "2010"), ("59527", "2023"),
-    ("744106", "2005"), ("717751", "1999"), ("44545", "2015"),
-    ("1358164", "2006"),
+    ("1058690", "1998"), ("1400891", "2009"), ("1082564", "2006"),
+    ("1636708", "2021"), ("883943", "2017"), ("1127371", "2002"),
+    ("931702", "1997"), ("68589", "2002"), ("1068851", "2016"),
+    ("83226", "1996"),
 ]
 
 # (source_dir, filename): staging code of record from the tracked home;
@@ -134,18 +143,21 @@ manifest = {
 print("job dir rebuilt:", DEST)
 
 EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
-      "01:19 EST cron): leg 1 this run was staging_collection_short on "
-      "run lane13-gold-stage-colab-20261208T060712Z (terminal failed at "
-      "broker-standup, stage-result ok:false 'broker socket never "
-      "appeared'; all 10 keys' texts, counts.json and stage-report.json "
-      "missing at its named results path) and its manifest was cleared "
-      "with no deposit. This fire re-stages the same draw batch from the "
-      "refreshed queue in queue order, skipping registered keys: "
-      "positions 255,323,358,417,464,465,466,467,468,469 (seed "
+      "01:49 EST cron): no staging manifest stood at this run's start, "
+      "so leg 2 only. The prior batch (queue positions 255,323,358,417,"
+      "464,465,466,467,468,469) failed terminally at broker-standup in "
+      "run lane13-gold-stage-colab-20261208T062339Z (stage-result "
+      "ok:false, 'broker socket never appeared'; all 10 keys' texts, "
+      "counts.json and stage-report.json missing at its results path, "
+      "no deposit); its keys stand unregistered and in-queue for a "
+      "later redraw. This fire stages the next draw batch prepared by "
+      "the predecessor run, from the refreshed queue in queue order, "
+      "skipping registered keys and the failed batch's keys: "
+      "positions 470,471,472,473,474,475,476,477,478,479 (seed "
       "20261207), all unregistered at selection against the store "
-      "export verified this run (58,489 entry events; zero register "
-      "filings lack cr/eq rows, so draw kind); strata (pre133 4, "
-      "fas133 2, fas161 2, asu2017 1, offsetting 1); "
+      "export verified this run (58,554 entry events; zero register "
+      "filings lack cr/eq rows, so draw kind); strata (pre133 3, "
+      "fas133 3, offsetting 2, fas161 1, asu2017 1); "
       "extractor pinned sha256 727b9775df44 (acquisition re-route with "
       "the accession-route cure); the wrap stands the session-local "
       "SecBroker up at /content/venue-broker from the "
@@ -160,7 +172,8 @@ EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
 # a Colab-kind requirement. This fire therefore carries no seal step;
 # the EV text above stands as the fire's evidence on its run record.
 print("EVIDENCE:", EV)
-r = subprocess.run([VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize"],
+r = subprocess.run([VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize",
+                    "--session", SESSION_PIN],
                    capture_output=True, text=True)
 print("FIRE rc=", r.returncode, (r.stdout + r.stderr)[:800])
 if r.returncode != 0:
