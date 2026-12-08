@@ -33,10 +33,10 @@ RESULTS = VENUE / "results"
 SESSION_PIN = "keen-trail-22"
 
 KEYS = [
-    ("1058690", "1998"), ("1400891", "2009"), ("1082564", "2006"),
-    ("1636708", "2021"), ("883943", "2017"), ("1127371", "2002"),
-    ("931702", "1997"), ("68589", "2002"), ("1068851", "2016"),
-    ("83226", "1996"),
+    ("20388", "1999"), ("877902", "1999"), ("797544", "1999"),
+    ("200406", "2009"), ("1417192", "2010"), ("59527", "2023"),
+    ("744106", "2005"), ("717751", "1999"), ("44545", "2015"),
+    ("1358164", "2006"),
 ]
 
 # (source_dir, filename): staging code of record from the tracked home;
@@ -143,21 +143,24 @@ manifest = {
 print("job dir rebuilt:", DEST)
 
 EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
-      "01:49 EST cron): no staging manifest stood at this run's start, "
-      "so leg 2 only. The prior batch (queue positions 255,323,358,417,"
-      "464,465,466,467,468,469) failed terminally at broker-standup in "
-      "run lane13-gold-stage-colab-20261208T062339Z (stage-result "
-      "ok:false, 'broker socket never appeared'; all 10 keys' texts, "
-      "counts.json and stage-report.json missing at its results path, "
-      "no deposit); its keys stand unregistered and in-queue for a "
-      "later redraw. This fire stages the next draw batch prepared by "
-      "the predecessor run, from the refreshed queue in queue order, "
-      "skipping registered keys and the failed batch's keys: "
-      "positions 470,471,472,473,474,475,476,477,478,479 (seed "
-      "20261207), all unregistered at selection against the store "
-      "export verified this run (58,554 entry events; zero register "
-      "filings lack cr/eq rows, so draw kind); strata (pre133 3, "
-      "fas133 3, offsetting 2, fas161 1, asu2017 1); "
+      "04:04 EST cron): leg 1 first - the staged batch (queue positions "
+      "255,323,358,417,464,465,466,467,468,469) failed terminally at "
+      "launch in run lane13-gold-stage-colab-20261208T085101Z "
+      "(pin-unavailable: session keen-trail-22, pin-lineage-unhealthy: "
+      "keen-trail-22-r1796711727 failed the bind probe, ConnectionResetError, outcome_class "
+      "launch, no payload ran); its named results path does not exist, "
+      "so all 10 keys' texts, counts.json and stage-report.json are "
+      "missing there, leg 1 reports staging_collection_short naming "
+      "those keys, no deposit, and the manifest is cleared. This fire "
+      "is the redraw, in queue order, of that same earliest "
+      "unregistered batch: queue positions "
+      "255,323,358,417,464,465,466,467,468,469 (seed 20261207), all "
+      "unregistered at selection against the store export verified "
+      "this run (58,584 entry events; zero register filings lack cr/eq "
+      "rows, so draw kind); strata (pre133 4, fas161 2, fas133 2, "
+      "asu2017 1, offsetting 1); the 470-479 batch's keys stand "
+      "unregistered behind this batch in queue order for the next "
+      "redraw. Session pin keen-trail-22 in force for this fire; "
       "extractor pinned sha256 727b9775df44 (acquisition re-route with "
       "the accession-route cure); the wrap stands the session-local "
       "SecBroker up at /content/venue-broker from the "
