@@ -142,17 +142,18 @@ manifest = {
 print("job dir rebuilt:", DEST)
 
 EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
-      "08:04 EST cron): leg 1 stood on the staged manifest for run "
-      "lane13-gold-stage-colab-20261208T125601Z, which failed at launch "
-      "(pin-unavailable: no lease record for keen-trail-22); no products "
-      "stood at its named results path — all 10 keys' texts, counts.json, "
-      "stage-report.json, stage-result.json and stage-wrap-log.txt "
-      "missing — reported as staging_collection_short, manifest cleared, "
-      "no deposit this run. This fire is the redraw, in queue order, of "
+      "08:19 EST cron): no staged manifest stood at this run's start, so "
+      "leg 1 made no deposit; the 08:04 EST run's leg 1 had cleared the "
+      "manifest for run lane13-gold-stage-colab-20261208T125601Z "
+      "(staging_collection_short: that run failed at launch, "
+      "pin-unavailable: no lease record for keen-trail-22, and no "
+      "products stood at its named results path), and its leg 2 ended "
+      "without firing when this script named 125601Z in-flight. This "
+      "fire is the redraw, in queue order, of "
       "that same earliest unregistered batch: queue "
       "positions 255,323,358,417,464,465,466,467,468,469 (seed "
       "20261207), all unregistered at selection against the store "
-      "export verified this run (58,884 entry events; zero register "
+      "export verified this run (58,919 entry events; zero register "
       "filings lack cr/eq rows, so draw kind); strata (pre133 4, "
       "fas161 2, fas133 2, asu2017 1, offsetting 1); the 470-479 "
       "batch's keys stand unregistered behind this batch in queue "
@@ -171,6 +172,20 @@ EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
 # a Colab-kind requirement. This fire therefore carries no seal step;
 # the EV text above stands as the fire's evidence on its run record.
 print("EVIDENCE:", EV)
+# LAUNCH-LEG HOLD (lane 13, 2026-12-08, on main's no-third-blind-re-fire
+# instruction; carried in the cron body so every authored face keeps
+# it): the staging launch leg is stood down — T112255Z died on a
+# channel stall at the edgar_pkg.tar.gz upload, T115322Z on a daemon
+# death inside the upload window, and T120941Z's payload ran and met
+# the broker-standup failure (socket never appeared, confirmed on
+# brisk). No fire issues until the upload leg is re-formed (chunked
+# transfer, or a runner-side cure for the daemon-death face) AND the
+# broker class is cured at root. The re-formed fire is the next
+# staging act. Lift by removing this block and the cron-body passage.
+print("HOLD: staging launch leg stood down (T112255Z channel stall, "
+      "T115322Z daemon death, T120941Z broker-standup failure); no "
+      "fire until the leg is re-formed and the broker class cured.")
+sys.exit(3)
 r = subprocess.run([VR, JOB, "--caller", "derivative-user:lane-13", "--daemonize",
                     "--session", SESSION_PIN],
                    capture_output=True, text=True)
