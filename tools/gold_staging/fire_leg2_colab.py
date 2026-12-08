@@ -24,10 +24,10 @@ VR = str(VENUE / "bin/venue-run")
 RESULTS = VENUE / "results"
 
 KEYS = [
-    ("883943", "2017"), ("1127371", "2002"), ("931702", "1997"),
-    ("68589", "2002"), ("1068851", "2016"), ("83226", "1996"),
-    ("1302834", "2009"), ("1726173", "2023"), ("93566", "2001"),
-    ("868082", "1997"),
+    ("20388", "1999"), ("877902", "1999"), ("797544", "1999"),
+    ("200406", "2009"), ("1417192", "2010"), ("59527", "2023"),
+    ("744106", "2005"), ("717751", "1999"), ("44545", "2015"),
+    ("1358164", "2006"),
 ]
 
 # (source_dir, filename): staging code of record from the tracked home;
@@ -134,24 +134,22 @@ manifest = {
 print("job dir rebuilt:", DEST)
 
 EV = ("lane 13 gold register leg-2 staging fire, COLAB FORM (2026-12-08 "
-      "00:34 EST cron): no staging manifest stood at this run's start, "
-      "so leg 1 did not run and no deposit was made. The prior fire "
-      "lane13-gold-stage-colab-20261208T051351Z (queue 464-473) has "
-      "since pulled a stage-result of ok:false at broker-standup "
-      "('broker socket never appeared'); its keys remain unregistered "
-      "and redraw in queue order in a later run. "
-      "This fire stages the next draw batch from the refreshed queue "
-      "in queue order, skipping registered keys: positions "
-      "474,475,476,477,478,479,480,481,487,489 (seed 20261207; "
-      "482,483,484,485,486,488 skipped as registered), all "
-      "unregistered at selection against the store export verified "
-      "this run (58,489 entry events; zero register filings lack "
-      "cr/eq rows, so draw kind); strata (fas133 3, pre133 3, "
-      "offsetting 2, fas161 1, asu2017 1); extractor pinned sha256 "
-      "727b9775df44 (acquisition re-route with the accession-route "
-      "cure); the wrap stands the session-local SecBroker up at "
-      "/content/venue-broker from the colab-broker-standup kit and "
-      "verifies it before extracting.")
+      "01:19 EST cron): leg 1 this run was staging_collection_short on "
+      "run lane13-gold-stage-colab-20261208T060712Z (terminal failed at "
+      "broker-standup, stage-result ok:false 'broker socket never "
+      "appeared'; all 10 keys' texts, counts.json and stage-report.json "
+      "missing at its named results path) and its manifest was cleared "
+      "with no deposit. This fire re-stages the same draw batch from the "
+      "refreshed queue in queue order, skipping registered keys: "
+      "positions 255,323,358,417,464,465,466,467,468,469 (seed "
+      "20261207), all unregistered at selection against the store "
+      "export verified this run (58,489 entry events; zero register "
+      "filings lack cr/eq rows, so draw kind); strata (pre133 4, "
+      "fas133 2, fas161 2, asu2017 1, offsetting 1); "
+      "extractor pinned sha256 727b9775df44 (acquisition re-route with "
+      "the accession-route cure); the wrap stands the session-local "
+      "SecBroker up at /content/venue-broker from the "
+      "colab-broker-standup kit and verifies it before extracting.")
 # Seal-form finding (2026-12-07, read from the runner's own dispatch):
 # --seal / --verify-sealed are local-kind tokens in this runner
 # (sync/runner/entry_dispatch.py: a local-only token routes local), and
