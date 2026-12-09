@@ -1,8 +1,6 @@
 """Step 5's leg-2 chains over specimen bodies, assembled exactly
-as the campaign assembles them (proof.build_batch + stage-b's
-run_chain): each priced family fires on its positive specimen
-and refuses its named trap.
-"""
+as the campaign assembles them: each priced family fires on its
+positive specimen and refuses its named trap."""
 
 from __future__ import annotations
 

@@ -1,25 +1,7 @@
 """Step 5's campaign library: the three oracle legs over the
-stores the call site supplies.
-
-Leg 1 reads a fresh counts fire (the standing harvest form's
-output, produced by the campaign job on the venue — no EFTS fire
-happens in this package) and runs the adapted plan through
-stage-b's execute_plan against it: the whole-leg counts exercise
-the plan's cap mechanics against the adapter's derived splits,
-and every emitted leaf's counts compare against the register's
-expectations in the counts master.
-
-Legs 2 and 3 share one evaluation form: bodies ingest into a
-hit cache as regex leaves (the slot vocabulary of proofchains
-plus every compiled leaf's leg slots) with their partition sets,
-in bounded batches; the span chains run through stage-b's
-run_chain over each batch's store, and the document tier
-evaluates the compiled compositions over leg document sets —
-the document arm of the same algebra. Leg 2's bodies are the
-held register bodies with the adjudicated register as truth;
-leg 3's are the generator's renders with their state records as
-truth. The faces never mix.
-"""
+stores the call site supplies. Leg 1 runs the adapted plan
+against a fresh counts fire; legs 2 and 3 evaluate span chains
+and document compositions over batch-ingested bodies."""
 
 from __future__ import annotations
 
@@ -111,11 +93,9 @@ def build_batch(
     *,
     cache_path: str = ":memory:",
 ) -> BatchStore:
-    """Ingest a batch of (doc_id, raw body) pairs: every slot
-    leaf over each body's canonical text, and the body's
-    partition sets. A body the partitioner refuses is named in
-    refused_bodies and carries no partition sets (its chains
-    read misses for partition sets, never a silent empty)."""
+    """Ingest a batch of (doc_id, raw body) pairs: every slot leaf
+    over each body's canonical text, and the body's partition
+    sets. A refused body is named in refused_bodies."""
     cache = HitCache(cache_path)
     index = PartitionIndex()
     stamp = datetime.now(UTC)
@@ -160,8 +140,7 @@ def run_span_chains(
 def leg_doc_sets(store: BatchStore, compiled: dict) -> dict[str, frozenset[str]]:
     """Each distinct leg's document set over the batch: phrase,
     token and or legs read their slot's postings; a NEAR leg
-    evaluates its join over the token slots' spans. A form leg
-    has no document set (None by omission)."""
+    evaluates its join over the token slots' spans."""
     out: dict[str, frozenset[str]] = {}
     legs: set[str] = set()
     for leaf in compiled["leaves"]:
@@ -253,9 +232,8 @@ def set_doc_sets(
 @dataclass
 class CompositionEvaluator:
     """The compiled compositions over document sets: and / or /
-    count-distinct members resolve recursively (leaf keys, named
-    sets, leg strings, composition names); any other kind is not
-    a document verdict and evaluates to None, named."""
+    count-distinct members resolve recursively; any other kind
+    is not a document verdict and evaluates to None, named."""
 
     compiled: dict
     leaf_docs: dict[str, frozenset[str] | None]
@@ -337,8 +315,7 @@ class Leg1Result:
 def leg1_counts_transport(fresh_counts: dict, split_log: list[str] | None = None):
     """The execute_plan transport over a fresh counts fire: the
     whole-leg count on part=None, the (form, year) cell count on
-    a split part. Counts only — leg 1's product is counts, and
-    the transport materializes no documents."""
+    a split part. Counts only — no documents materialize."""
 
     def fire(step, part):
         if part is not None and split_log is not None:
@@ -400,10 +377,7 @@ def run_leg1(
 ) -> Leg1Result:
     """Execute the adapted plan over the fresh leg counts and
     compare every emitted leaf's fresh count against the counts
-    master's standing total for the identical query text. The
-    comparison is the mechanism reading — zero against nonzero
-    is the disagreement; magnitude drift is reported, not
-    verdicted."""
+    master's standing total for the identical query text."""
     split_log: list[str] = []
     execution = execute_plan(
         adapted.plan, leg1_counts_transport(fresh_counts, split_log)
@@ -448,10 +422,9 @@ def run_leg1(
 def precision_recall(
     fires: dict[str, set[str]], truth: dict[str, str], target: str
 ) -> dict:
-    """fires: detector name -> doc ids credited. truth: doc id ->
-    register state for the cell's class. Per detector: precision
-    over credited docs with adjudicated truth, recall over the
-    target-state population."""
+    """Per detector: precision over credited docs with adjudicated
+    truth, recall over the target-state population. fires maps
+    detector name to credited doc ids; truth, doc id to state."""
     out: dict = {}
     population = {doc for doc, state in truth.items() if state == target}
     for name, docs in fires.items():

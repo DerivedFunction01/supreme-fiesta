@@ -1,8 +1,6 @@
 """Stage B execution tests: the firing plan's runner (order,
-reuse, the 10,000-hit cap and its priced splits), the set
-provider over the hit cache and the partition index, and the
-chain runner's detection shape.
-"""
+reuse, the hit cap and its priced splits), the set provider,
+and the chain runner's detection shape."""
 
 from __future__ import annotations
 
@@ -246,8 +244,7 @@ class ProviderRunnerTests(unittest.TestCase):
         self.assertTrue(result.evaluated)
         self.assertEqual(result.misses, ())
         # The stocked swap span (3, 4) stands in Item 1 on this
-        # body's axis; the second document's span has no
-        # section to stand in and drops.
+        # body's axis; the second document's span drops.
         self.assertEqual(result.value, frozenset({(DOC, 3, 4)}))
         self.assertEqual(result.documents, frozenset({DOC}))
 

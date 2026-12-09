@@ -1,17 +1,7 @@
 """Step 5's leg-2 detector chains: the priced state families of
-the detection matrix as chainspec detectors over the store's span
-sets, plus the translator that turns a compiled leaf into the
-chain expression its legs state — so the nonuse families verdict
-in the compiler's own compiled forms, not parallel inventions.
-
-Widths are the priced set's and the matrix records' stated widths
-(15 for the termination combination, 35 for the AOCI paragraph
-forms, 25 for the futures-stance markers, 20 for the MC-1 anchor
-pairs). A chain whose priced form the matrix records as a gap
-carries no detector here: the dedesignation family (gap by priced
-elimination) and NOT_DESIGNATED (a price gap) stand as named
-dispositions in the step record, not as invented chains.
-"""
+the detection matrix as chainspec detectors over the store's
+span sets, plus the translator turning a compiled leaf into the
+chain expression its legs state."""
 
 from __future__ import annotations
 
@@ -61,9 +51,8 @@ def _union(*exprs: ChainExpr) -> ChainExpr:
 
 
 # -- Slot vocabulary ------------------------------------------------
-# Each slot is one regex leaf over the canonical body text. The
-# patterns are the priced forms' vocabularies as the matrix and
-# the trap inventory state them.
+# Each slot is one regex leaf over the canonical body text; the
+# patterns are the priced forms' vocabularies.
 
 SLOT_PATTERNS: dict[str, str] = {
     "inst:swap": r"\bswaps?\b",
@@ -333,9 +322,7 @@ def aoci_live() -> ChainSpec:
 def aoci_residue() -> ChainSpec:
     """AOCI residue (R-D2's residue side): an amortization form
     bound to the AOCI phrase and a settled instrument, both
-    satisfied inside one paragraph — the distinct-count form
-    over the paragraph scope, since the two conditions share a
-    paragraph, not a span."""
+    inside one paragraph — the distinct-count form, scoped."""
     operands = (
         NearJoin(_ref("phrase:aoci"), _ref("word:amort"), 35),
         NearJoin(_instruments(), _ref("verb:settled"), 20),
@@ -371,9 +358,8 @@ def issuer_side() -> ChainSpec:
 
 def futures_stance() -> ChainSpec:
     """FUTURES_STANCE (R-B11): futures bound to a stance context,
-    fenced against CFTC/regulation mentions at the priced
-    ±25-token marker distance — the fence is the algebra's own
-    form, Difference(x, NearJoin(x, fence, w))."""
+    fenced against CFTC/regulation mentions at the priced marker
+    distance — Difference(x, NearJoin(x, fence, w))."""
     stance = NearJoin(_ref("inst:future"), _ref("phrase:party_verb"), 25)
     fence = NearJoin(stance, _ref("phrase:cftc"), 25)
     root = _sentence_scoped(Difference(stance, fence))
@@ -387,10 +373,8 @@ def futures_stance() -> ChainSpec:
 
 def npns_election() -> ChainSpec:
     """The NPNS election (R-B9): the election phrase itself,
-    sentence-scoped. Detection is the trap's disproof: the two
-    true elections are INACTIVE rows, and an ACTIVE detector
-    crediting them is the false positive this chain exists to
-    keep separate."""
+    sentence-scoped. The two true elections are INACTIVE rows;
+    an ACTIVE credit on them is the false positive separated."""
     root = _sentence_scoped(_ref("phrase:npns"))
     return ChainSpec(
         target_state=TargetState.NPNS_ELECTION,
@@ -402,8 +386,7 @@ def npns_election() -> ChainSpec:
 def mc1_ir() -> ChainSpec:
     """MC-1 (IR ACTIVE_YE): >= 2 distinct state anchors bound to
     the swap anchor at width 20, counted per sentence — the F2
-    distinct-count form over span operands with a sentence
-    scope."""
+    distinct-count form with a sentence scope."""
     operands = tuple(
         NearJoin(_ref("inst:swap"), _ref(state), 20)
         for state in (
@@ -458,8 +441,7 @@ def token_pattern(token: str) -> str:
 def translate_leaf(leaf: dict) -> tuple[ChainExpr, tuple[SlotSet, ...]] | None:
     """A compiled leaf as a chain expression over its legs: the
     legs intersect, the or-series unions. Returns None when the
-    leaf carries a form leg — no pattern stands in the artifact
-    for it, and the leaf is not chain-evaluable as emitted."""
+    leaf carries a form leg — not chain-evaluable as emitted."""
     slots: dict[str, SlotSet] = {}
 
     def add(name: str) -> SlotRef:

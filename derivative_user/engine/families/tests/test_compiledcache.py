@@ -1,8 +1,6 @@
 """Compiled-cache transport tests: a compiled leaf fires live
 once, lands through the harvest ingest form under its compiled
-expression, and serves from the cache from then on; the named
-boundaries (regex steps, uncomposed cap-split parts) refuse.
-"""
+expression, and serves from the cache from then on."""
 
 from __future__ import annotations
 

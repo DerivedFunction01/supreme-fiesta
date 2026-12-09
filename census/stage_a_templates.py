@@ -1,20 +1,7 @@
-"""The template populations of record for the Stage A run.
-
-Transcribes census lanes B and C's populations into the forms
-the lowering consumes: StructureTemplate records for the 36
-sentence structures (their probe forms from the structures
-record, their year components carried INSIDE the probe as
-YEAR_COMPARE nodes — the F1 amendment's consumption), and
+"""The template populations of record for the Stage A run:
+StructureTemplate records for the 36 sentence structures and
 PopulationEntry records for the anchor sets, matrices, class
-forms, and tree compositions the censuses disposition.
-
-Where a census prices a family rather than a form, the entry
-is grouped and carries the family's count; the step record
-reconciles on those counts. Where a form's text stands only in
-a pricing record this transcription does not carry (the EQ
-pass-1 phrase texts), the entry is material-only, named by its
-form id — the compiler does not invent a text.
-"""
+forms, and tree compositions the censuses disposition."""
 
 from __future__ import annotations
 
@@ -35,10 +22,8 @@ from derivative_user.engine.families.twostage import (
 T = TemplateNode
 
 # A structure probe's NEAR width: the structures record fixes
-# no numeric width (its window is the sentence); the node
-# carries the widest priced window as the sentence-scope
-# placeholder, and a structure probe never emits a leaf width —
-# it lowers to a probe composition over operand sets.
+# no numeric width (its window is the sentence); the node carries
+# the widest priced window as the sentence-scope placeholder.
 SENTENCE_WIDTH = 35
 
 

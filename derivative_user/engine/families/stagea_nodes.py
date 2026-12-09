@@ -1,15 +1,7 @@
-"""Stage A over TemplateIR: node lowering, the governed
-product, and the firing plan.
-
-The TemplateIR side of the lowering compiler (the battery side
-lives in `families.stagea`): a TemplateNode lowers to leaves
-plus compositions, evaluation-only forms (NOT, COUNT, REL) and
-the obligations flat leaves cannot carry (year comparisons,
-record-priced chain reads) riding the composition they belong
-to, named. The governed product construction and the
-dependency-ordered firing plan stand here as the step's two
-output forms.
-"""
+"""Stage A over TemplateIR: node lowering, the governed product,
+and the firing plan. A TemplateNode lowers to leaves plus
+compositions, evaluation-only forms and flat-leaf obligations
+riding the composition they belong to, named."""
 
 from __future__ import annotations
 
@@ -42,9 +34,7 @@ from derivative_user.engine.families.twostage import NodeKind, TemplateNode
 
 # -- TemplateIR lowering --------------------------------------------
 # A TemplateNode lowers to leaves plus compositions; evaluation-
-# only forms (NOT, COUNT, REL) and obligations the flat leaves
-# cannot carry (year comparisons, proximity the record prices
-# as a chain read) ride the composition they belong to, named.
+# only forms and obligations ride the composition, named.
 
 
 @dataclass(frozen=True, slots=True)
@@ -79,10 +69,7 @@ class _Lowerer:
         self.counter = 0
         # While lowering a compound's children, a child leaf
         # that refuses on anchor-missing alone is operand
-        # material of the compound (its priced use is as the
-        # compound's operand), not a refusal: it joins the
-        # composition as a material member. Standalone entries
-        # and NEAR pairs keep their refusals.
+        # material of the compound, not a refusal.
         self.material_mode = False
 
     def _name(self, base: str) -> str:
@@ -416,12 +403,8 @@ class _Lowerer:
 
     def _pair_form_applies(self, pair_name: str, part: NearPart) -> bool:
         """The anchor set's fair-value form: when the register-
-        pattern leaf refuses on anchor-missing alone (its NEAR
-        leg pairs an anchor token with a fragment/value token),
-        the priced form is the bare pair plus the phrase leg —
-        the pair rides as a Stage B NearJoin over the phrase-
-        bound spans, the phrase leg under AND. The refusal is
-        popped and the composition stands in its place."""
+        pattern leaf refuses on anchor-missing alone, the priced
+        form is the bare pair plus the phrase leg under AND."""
         if not self.refusals:
             return False
         last = self.refusals[-1]
@@ -480,16 +463,8 @@ def governed_product(
     provenance: str,
 ) -> tuple[tuple[Composition, ...], tuple[Refusal, ...]]:
     """The section-5 refusal's one scoped exception: a product
-    over STRICT cores only, each cell a full compound carrying
-    every leg and inheriting compound binding entire. `build_legs`
-    maps a core head token to the compound's legs with the head
-    at its core position. A cell is a chain compound: its legs
-    are links of one token path, so it compiles as a path
-    composition (the flat leaf form refuses — no single leg of
-    a chain anchors under the loose-anchor rule), its links
-    carried entire. A loose head refuses (it takes path forms,
-    fences, or individual pricing); an unmeasured head refuses
-    (no product cell is built on an unmeasured head)."""
+    over STRICT cores only, each cell a full compound inheriting
+    compound binding entire. A loose or unmeasured head refuses."""
     cells: list[Composition] = []
     refusals: list[Refusal] = []
     for head in core_heads:
@@ -551,14 +526,8 @@ def build_firing_plan(
     counts: dict,
 ) -> dict:
     """The dependency-ordered firing plan: every distinct leg
-    fires once, shared legs first (the legs every dependent
-    family reuses), then class legs by priced selectivity (the
-    leg whose dependent leaves' recorded counts are smallest —
-    the candidate set shrinks most per fire — runs earliest;
-    uncounted legs run last in their class). A leg feeding a
-    capped leaf prices its year x form cap-split into its fire,
-    once. Compositions never fire: they intersect from the
-    store, and stand after the legs they consume."""
+    fires once, shared legs first, then class legs by priced
+    selectivity; capped legs price their cap-splits in."""
     dependents: dict[str, list[str]] = {}
     leg_class: dict[str, str] = {}
     for compiled in leaves:
@@ -632,10 +601,8 @@ def build_firing_plan(
 
 
 # -- Structure lowering ----------------------------------------------
-# A sentence structure lowers to a probe composition over its
-# operand sets (its probe's widths are the sentence window, the
-# mining parameter — never a leaf width), a view composition
-# over member tags, or a refusal in the census's three classes.
+# A sentence structure lowers to a probe or view composition
+# over its sets, or a refusal in the census's three classes.
 
 _CONTINGENT_FACTS = {
     "TABLE": "syntax:table-structure-invisible",
@@ -664,11 +631,8 @@ def _operand_descriptors(node: TemplateNode) -> tuple[str, ...]:
 
 def lower_structure(template, *, obligations: tuple[str, ...] = ()) -> NodeResult:
     """Lower one StructureTemplate: contingent tags refuse with
-    their named facts; views compose over member tags; direct
-    and composite probes compose over their operand sets, the
-    year obligation read off the probe's YEAR_COMPARE node (the
-    F1 form carries it inside the tree — a probe lowered from
-    its node alone no longer drops its year component)."""
+    their named facts; views compose over member tags; probes
+    compose over their operand sets and year obligation."""
     from derivative_user.engine.families.twostage import StructureForm
 
     tag = template.tag

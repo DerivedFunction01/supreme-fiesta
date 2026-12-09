@@ -1,9 +1,6 @@
 """Partition ingest tests: section, paragraph/table-row, and
-sentence span sets over held bodies, on the store's token
-axis — the levels Stage B scopes by. Furniture (page lines,
-the contents run) lands in the furniture set and never in a
-section set; script content is not on the axis at all.
-"""
+sentence span sets over held bodies, on the store's token axis.
+Furniture lands in the furniture set, never in a section set."""
 
 from __future__ import annotations
 

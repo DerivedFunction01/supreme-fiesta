@@ -1,11 +1,6 @@
-"""The specimen demonstration: the machinery over the
-standing specimen stock — the census's convicted specimens
-must NOT fire in their span-bound forms, the emission-form
-and governed-product specimens must fire, and the token-path
-forms discriminate use from non-use by the path, as the
-inventory rules. Specimen sentences are the inventory's own
-(sections 2, 4, 5, 6) and the plan's named level specimens.
-"""
+"""The specimen demonstration: the machinery over the standing
+specimen stock — convicted specimens must NOT fire in span-bound
+form, the emission-form and governed-product specimens must."""
 
 from __future__ import annotations
 
@@ -39,9 +34,7 @@ DOC = "doc-1"
 
 def spans_of(text: str, phrase: str, doc: str = DOC) -> frozenset:
     """Token spans of a phrase's contiguous occurrences.
-    Specimen-local: trailing punctuation is stripped from
-    tokens before matching — the algebra under test is
-    unaffected by the specimen tokens' dress."""
+    Specimen-local: trailing punctuation is stripped first."""
 
     def norm(token: str) -> str:
         return token.strip(".,;:").lower()
@@ -69,10 +62,7 @@ def chain(root, names, target=TargetState.HOLDING) -> ChainSpec:
 
 class EmissionFormTests(unittest.TestCase):
     """Inventory section 4: the phrase-NEAR emission — two
-    OrderedJoin phrase chains bound by the cross-over
-    conjunct. Without the cross-over the emission is two
-    unbound chains in one document (the section-2 defect in
-    chain dress); the cross-over is load-bearing."""
+    OrderedJoin phrase chains bound by the cross-over conjunct."""
 
     SENTENCE = "The interest rate swap carried a notional amount at year end."
     DISTANT = (
@@ -110,9 +100,8 @@ class EmissionFormTests(unittest.TestCase):
 
 
 class CompoundBindingConvictTests(unittest.TestCase):
-    """Inventory section 2: the convicted compounds. At
-    document level the flat form credits them — that is the
-    conviction — and the span-bound chain refuses them."""
+    """Inventory section 2: the convicted compounds. At document
+    level the flat form credits them; the span-bound chain refuses."""
 
     def test_dedesignation_flag_form(self) -> None:
         distant = (
@@ -192,9 +181,8 @@ class CompoundBindingConvictTests(unittest.TestCase):
 
 
 class TokenPathTests(unittest.TestCase):
-    """The plan's token-path ruling and inventory section 8:
-    negation is a link IN the path; not + designate is the
-    undesignated flag, never non-use (R-B6)."""
+    """The plan's token-path ruling: negation is a link IN the
+    path; not + designate is the undesignated flag (R-B6)."""
 
     ABSENCE = "The Company does not currently use interest rate derivatives"
     NO_NEGATION = "The Company does currently use interest rate derivatives"
@@ -251,10 +239,8 @@ class TokenPathTests(unittest.TestCase):
 
 
 class PermissionFenceTests(unittest.TestCase):
-    """R-B8: a permission/practice form is never ACTIVE
-    evidence — the modal fence empties the position chain at
-    the sentence step; the potential form, modal in the path,
-    is the separate detector."""
+    """R-B8: a permission/practice form is never ACTIVE evidence
+    — the modal fence empties the position chain."""
 
     SENTENCE = "The Company may enter into interest rate swaps"
 
@@ -296,11 +282,8 @@ class PermissionFenceTests(unittest.TestCase):
 
 
 class GovernedProductTests(unittest.TestCase):
-    """Inventory section 6: the governed product over its
-    targeted sentence (mined-templates-cr T8, quoted in the
-    inventory) — fired through the hit cache's own evaluator,
-    the product's counts home; a scrambled doc whose third
-    leg stands out of width is not credited."""
+    """Inventory section 6: the governed product over its targeted
+    sentence, fired through the hit cache's own evaluator."""
 
     TARGETED = (
         "From time to time, we entered into certain derivative "
@@ -338,9 +321,8 @@ class GovernedProductTests(unittest.TestCase):
 
 
 class LevelSpecimenTests(unittest.TestCase):
-    """The plan's named level specimens: cross-section
-    co-occurrence, the cross-row table specimen, and the
-    header-only hit, each refused at its level."""
+    """The plan's named level specimens: cross-section, cross-row,
+    and header-only, each refused at its level."""
 
     def test_cross_section_cooccurrence_refused(self) -> None:
         body = (

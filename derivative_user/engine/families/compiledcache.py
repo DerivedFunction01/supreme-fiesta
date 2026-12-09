@@ -1,23 +1,7 @@
 """Compiled leaves on the hit cache: the firing plan's transport.
-
-This is the compiled-leaf route the pricing path runs: a step the
-cache already holds for the plan's snapshot resolves from the
-cache, and a step it does not hold fires live once through the
-row transport, its postings landing through the harvest ingest
-form (document grain, source on every row) under the step's
-compiled expression — the leaf set's provenance. From its first
-fire on, the leaf serves from the cache.
-
-Two boundaries are named refusals, never silent degradations. A
-regex step is never fired here: a regex leaf's ingest is the
-body-scan leg (harvest.ingest_regex_leaf) at the caller's body
-supply, so a regex step the cache does not hold refuses, naming
-that home. A cap-split part fires only through the caller's
-part-query composer (the endpoint's rendering of a partition
-value is call-site configuration, like the transport itself);
-without one the part refuses by name rather than firing the
-whole leaf over the cap the plan priced the split against.
-"""
+A step the cache holds resolves from it; a step it does not hold
+fires live once through the row transport and lands through the
+harvest ingest form under the step's compiled expression."""
 
 from __future__ import annotations
 

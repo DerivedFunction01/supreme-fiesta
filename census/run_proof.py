@@ -1,17 +1,7 @@
 """Step 5's campaign call site: the three oracle legs over the
 stores of record. All inputs arrive as arguments (the call-site
 configuration is untracked by design); all outputs land in the
-work directory the caller names.
-
-Modes:
-  leg1-prep   write the harvest leaves file (plan legs + leaf
-              queries) for the venue counts fire
-  leg1        run the adapted plan over a fresh counts fire and
-              compare leaf counts against the counts master
-  leg2        the register-face campaign over held packet bodies
-  leg2-report aggregate leg2's per-batch verdicts into cells
-  leg3        the generator-face render collection + bridge
-"""
+work directory the caller names."""
 
 from __future__ import annotations
 
@@ -117,8 +107,7 @@ def leg1(args: argparse.Namespace) -> dict:
 def load_register(args: argparse.Namespace):
     # The register input arrives as JSON rows (the call site's
     # staging converts its CSV interchange export; tracked code
-    # holds no CSV loader — tables of record are Parquet and the
-    # sanctioned CSV surfaces are named in the scanner's home).
+    # holds no CSV loader — tables of record are Parquet).
     rows = json.loads(Path(args.knowns).read_text())
     packets = Path(args.packets)
     truth: dict[str, dict[str, str]] = {}
@@ -262,9 +251,7 @@ def resolve_document_detectors(store, compiled, detectors, eras):
 def load_specimens(args: argparse.Namespace) -> dict:
     """The named failure specimens whose evidence spans leg 2
     records: a call-site input (label -> register doc id) supplied
-    untracked, per this file's standing form — the doc ids are
-    live specifics and stand in no tracked file. Absent the
-    input, no specimen evidence is recorded."""
+    untracked. Absent the input, no specimen evidence is recorded."""
     if not args.specimens:
         return {}
     return json.loads(Path(args.specimens).read_text())
@@ -387,12 +374,8 @@ def _norm(text: str) -> str:
 
 def bridge(compiled: dict, renders: list[dict]) -> dict:
     """The leaf-shape bridge: every distinct proposed shape read
-    against the compiled set. Correspondence classes: exact (the
-    shape stands as a compiled leg), phrase-chain / composition /
-    leaf-carried (the shape's pair or tokens stand together in
-    one compiled leaf or composition), head-token (a TERM whose
-    head token stands as a token leg), divergent (nothing in the
-    compiled set carries it)."""
+    against the compiled set — exact, phrase-chain / composition /
+    leaf-carried, head-token, or divergent (nothing carries it)."""
     token_legs: set[str] = set()
     phrase_legs: set[str] = set()
     near_pairs: set[tuple[str, str]] = set()

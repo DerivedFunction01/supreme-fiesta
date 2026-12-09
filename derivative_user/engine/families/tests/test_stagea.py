@@ -1,13 +1,6 @@
-"""Stage A lowering: pinning tests.
-
-The derivations (the section-4 chain, the register pattern),
-the refusal specimens the discipline names, the CSE canonical
-key's corrected payload, the governed product's strict-core
-gate, the firing plan's ordering, and the population run's
-reconciliation against the census tallies — read off the
-snapshot of record, so a population or engine change that
-moves a count fails here first.
-"""
+"""Stage A lowering: pinning tests. The derivations, the refusal
+specimens, the CSE canonical key, the governed product's gate,
+the firing plan's ordering, and the population reconciliation."""
 
 from __future__ import annotations
 
