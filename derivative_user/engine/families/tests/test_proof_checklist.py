@@ -1,9 +1,6 @@
 """The 14-condition specimen checklist, executed entire: one
 class per condition of the adopted evaluation, each pinning the
-machinery behavior its verdict in the step record cites. Where
-an owner ruling supersedes the evaluation's form (condition 4),
-the test pins the ruled form that stands in its place.
-"""
+behavior its verdict in the step record cites."""
 
 from __future__ import annotations
 
@@ -70,9 +67,8 @@ def spans_of(text: str, phrase: str, doc: str = "doc-1") -> frozenset:
 
 
 class Condition01IntentSeparation(unittest.TestCase):
-    """Actual vs modal vs negated intent read as different
-    states: the modal form fires the potential chain and no
-    ACTIVE chain; the negated form fires the nonuse chain."""
+    """Actual vs modal vs negated intent read as different states:
+    the modal form fires the potential chain, the negated nonuse."""
 
     def test_modal_is_not_active(self) -> None:
         body = para("The company may enter into interest rate swaps.")
@@ -88,8 +84,7 @@ class Condition01IntentSeparation(unittest.TestCase):
 
 class Condition02LocalNegation(unittest.TestCase):
     """Negation is a sentence-local fence, never a document-level
-    NOT: a body carrying both a negation sentence and a genuine
-    position sentence verdicts both, each from its own sentence."""
+    NOT: each sentence verdicts from its own sentence."""
 
     BODY = para("The company did not hold credit default swaps at year end.") + para(
         "The swap agreements had an aggregate notional amount and "
@@ -104,8 +99,7 @@ class Condition02LocalNegation(unittest.TestCase):
 
 class Condition03TemporalAnchors(unittest.TestCase):
     """The year obligation is a node form: a YEAR_COMPARE over a
-    year element under a stated relation, the bound-anchor floor
-    or a literal year operand."""
+    year element under a stated relation."""
 
     def test_year_compare_forms(self) -> None:
         node = TemplateNode.year_compare(
@@ -121,10 +115,7 @@ class Condition03TemporalAnchors(unittest.TestCase):
 
 class Condition04SpanCapSuperseded(unittest.TestCase):
     """No global span cap stands in the algebra: widths are
-    per-hop and priced, so a binding at distance 18 — beyond the
-    evaluation's global 14 — evaluates under its priced width.
-    The per-hop discipline is the ruled form that supersedes the
-    global cap."""
+    per-hop and priced, so a binding at distance 18 evaluates."""
 
     def test_binding_beyond_14_tokens_evaluates(self) -> None:
         filler = " ".join(["filler"] * 12)
@@ -136,9 +127,8 @@ class Condition04SpanCapSuperseded(unittest.TestCase):
             f"The swap {filler} carried a notional amount and was "
             "designated at year end."
         )
-        # The designated anchor stands at gap 18 from the swap —
-        # beyond the evaluation's global 14 — and evaluates under
-        # its per-hop priced width.
+        # The designated anchor stands at gap 18 from the swap and
+        # evaluates under its per-hop priced width.
         self.assertTrue(fires(proofchains.mc1_ir(), body2))
 
 
@@ -157,9 +147,8 @@ class Condition06TableRowIsolation(unittest.TestCase):
     does not bleed across rows."""
 
     def _chain(self) -> ChainSpec:
-        # The row-isolation form of record: an OrderedJoin's
-        # projected span is the joined span, so a join crossing
-        # a row boundary is contained in no row span.
+        # The row-isolation form of record: a join crossing a row
+        # boundary is contained in no row span.
         return ChainSpec(
             target_state=TargetState.HOLDING,
             root=Within(
@@ -184,9 +173,8 @@ class Condition06TableRowIsolation(unittest.TestCase):
 
 
 class Condition07CrossParagraphLinking(unittest.TestCase):
-    """Evidence links across paragraphs at the section scope:
-    the same join scoped to paragraphs refuses, scoped to the
-    section fires."""
+    """Evidence links across paragraphs at the section scope: the
+    same join scoped to paragraphs refuses."""
 
     BODY = (
         "<p>Item 7A. Market Risk</p>"
@@ -245,8 +233,7 @@ class Condition08MonotonicOrder(unittest.TestCase):
 
 class Condition09NearCseSuperset(unittest.TestCase):
     """NEAR operands canonicalize (operand order is not a
-    distinction) so common subexpressions share one key, and the
-    distinct-count form counts each probe once."""
+    distinction), and the distinct-count form counts once."""
 
     def test_operand_order_shares_a_canonical_key(self) -> None:
         left = EFTSLeafIR(legs=(NearLeg("swap", "notional", 20),))
@@ -272,15 +259,7 @@ class Condition10TokenizationEdges(unittest.TestCase):
 
 class Condition11ZeroSemantics(unittest.TestCase):
     """A stated zero is a nonuse form only: the B-zero shape
-    (zero operand bound to a value form) carries the nonuse
-    role requirement — under any other role it refuses
-    NONUSE_ROLE_REQUIRED. Under the nonuse role the role
-    requirement is met and the shape meets the anchoring rule,
-    which it fails: neither operand is an anchor token, and the
-    B-zero family stands in the compiled artifact as fence
-    material, its leaves refused anchor-missing at lowering
-    (gen.zero_not_* in the artifact's refusals). The condition
-    prices the role requirement, not leaf validity."""
+    carries the nonuse role requirement — any other role refuses."""
 
     def test_zero_value_shape_requires_nonuse_role(self) -> None:
         leaf = EFTSLeafIR(legs=(NearLeg("0", "value", 10),))
@@ -293,9 +272,8 @@ class Condition11ZeroSemantics(unittest.TestCase):
 
 
 class Condition12ComparativeYearChains(unittest.TestCase):
-    """The comparative-disappearance form: an instrument bound
-    to a none-word and a year token in one sentence fires the
-    s3 chain; the same sentence without the none-word refuses."""
+    """The comparative-disappearance form: an instrument bound to
+    a none-word and a year token in one sentence fires s3."""
 
     def test_s3_form(self) -> None:
         body = para(
@@ -308,8 +286,7 @@ class Condition12ComparativeYearChains(unittest.TestCase):
 
 class Condition13ClassDisambiguation(unittest.TestCase):
     """The class traps at chain level: CTA language is not an
-    AOCI-live reclassification, and a translation-adjustment
-    sentence fires no IR active chain."""
+    AOCI-live reclassification; translation fires no IR chain."""
 
     def test_cta_is_not_aoci_live(self) -> None:
         body = para(
@@ -322,8 +299,7 @@ class Condition13ClassDisambiguation(unittest.TestCase):
 
 class Condition14MultiParagraphComposition(unittest.TestCase):
     """Past exit, later negation, current active — each state
-    verdicts from its own paragraph; no document-level NOT
-    carries across them."""
+    verdicts from its own paragraph; no cross-paragraph NOT."""
 
     BODY = (
         para("In 2022 the company terminated its interest rate swap.")

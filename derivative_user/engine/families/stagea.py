@@ -1,55 +1,7 @@
-"""Stage A: the lowering compiler.
-
-Lowers templated queries — battery leaves in their flat query
-text and TemplateIR nodes — into minimal, deduplicated
-EFTSLeafIR sets under PHRASE-LOCK, plus the compositions and
-named sets the flat leaves feed. The compiler is set algebra's
-front end: it parses no filing text and fetches nothing; its
-inputs are the recorded query forms and the registers that
-price them.
-
-The lowering rules, as the census and the season's rulings
-state them:
-
-- A quoted phrase operand inside NEAR counts zero by mechanism,
-  so a quoted-operand leaf lowers by re-expression or refuses —
-  it never degrades to AND. Two re-expression forms stand on
-  the record: the register pattern (the phrase as an AND leg,
-  a bare NEAR over the phrase's head token and the other
-  operand, width retained — the standing registers' own form)
-  and the phrase-NEAR derivation (the phrase as an OrderedJoin
-  chain of gap-1 links plus the cross-over conjunct at the
-  source width — the inventory's section 4). The compiled form
-  is the register pattern wherever a register or the census
-  prices it; the chain form is computed for every quoted leaf
-  as its equivalence specimen.
-- Compound binding: a compound's legs share a span binding and
-  every leg carries the class anchor itself. Stage A emits the
-  leaf sets and records the composition; the span binding is
-  the composition's Stage B obligation, named on it.
-- The product form — a group-NEAR over both sides' token sets
-  — is a refused lowering shape, and a sentence form expands
-  to a token path, never to group crossings. The one scoped
-  exception is the governed product construction (strict cores
-  only, the compound inherited entire by every cell), built by
-  `governed_product` and by nothing else.
-- Temporal legs bind under the temporal rule: a year
-  comparison rides a compound bound to the class, the verb,
-  and the derivative core — all three — and a temporal leg
-  lowered on its own refuses, naming the missing bindings.
-- Role is a lowering assignment: a leaf whose office is a
-  non-use statement is emitted under the nonuse role (the
-  B-zero shapes validate only there), and a leaf whose office
-  is composition material is carried as a named set, not fired
-  as a leaf.
-
-Dedupe is common-subexpression elimination over a canonical
-key: the Gemini evaluation's technique (a hash of the leaf's
-canonical payload), with the payload corrected to carry what
-the evaluation's omitted — the leaf's phrase-lock state, its
-provenance, and its class x era — so two leaves that differ in
-any of them never merge.
-"""
+"""Stage A: the lowering compiler. Lowers templated queries —
+battery leaves in flat query text and TemplateIR nodes — into
+minimal, deduplicated EFTSLeafIR sets under PHRASE-LOCK, plus
+the compositions and named sets the flat leaves feed."""
 
 from __future__ import annotations
 
@@ -82,16 +34,14 @@ REGISTER_WIDTH_BASIS = {
 }
 # The battery's measured list-bridges (lane 14's minimal-gap
 # evidence, inventory section 3): not proximal pairs — their
-# Stage B binding is the set conjunction with intra-list chains
-# only, and cross-list distance is never widened into a width.
+# Stage B binding is the set conjunction, intra-list chains only.
 LIST_BRIDGE_IDS = frozenset(
     {"ir.near_swap_fv", "ir.nd_swap_near35_fv", "cp.near_comm_fv"}
 )
 
 # The lane-11 nonuse tranches derive their slot widths from the
 # instrument -> descriptor -> value span over the comparative
-# population, counted at corpus scale (the tranche-3 record):
-# the mining basis for the slot family's unpriced widths.
+# population: the mining basis for the family's unpriced widths.
 TRANCHE_WIDTH_BASIS = {
     width: (
         "pricing/nonuse-near-tranche3.md: the slot width derived "
@@ -106,9 +56,7 @@ TRANCHE_WIDTH_BASIS = {
 DROPPABLE_FILLER = frozenset({"a", "and", "the"})
 # Strict cores from the glue census as the inventory records
 # them: swap is the only head under the 1/3 generic-share line.
-# Loose heads (option .373, derivative .431, instrument .435,
-# forward .539, future .692, contract .722) and the unmeasured
-# heads (swaption, cap, floor, collar, fra) take no product cell.
+# Loose heads and the unmeasured heads take no product cell.
 STRICT_CORES = frozenset({"swap"})
 LOOSE_HEADS = frozenset(
     {"option", "derivative", "instrument", "forward", "future", "contract"}
@@ -126,10 +74,8 @@ class LoweringError(ValueError):
 
 
 # -- Query text parsing -------------------------------------------
-# The flat EFTS grammar only: AND-joined parts at the top level,
-# each a quoted phrase, a NEAR over two operands (bare or
-# quoted), or a bare token; a whole query may be one flat OR
-# series. Anything else is not a flat form and does not parse.
+# The flat EFTS grammar only: AND-joined parts, each a quoted
+# phrase, a NEAR over two operands, or a bare token; or one OR series.
 
 _NEAR_RE = re.compile(r"^(.+?)\s+NEAR\((\d+)\)\s+(.+)$")
 _TOKEN_SPLIT_RE = re.compile(r"[\s\-/]+")
@@ -226,11 +172,8 @@ def parse_query(query: str) -> ParsedQuery:
 
 def chain_legs(part: NearPart) -> tuple[NearLeg, ...]:
     """The section-4 derivation: each phrase operand becomes an
-    OrderedJoin chain of gap-1 links over its token path, and
-    the cross-over conjunct — the source NEAR at its width, from
-    the left path's last token to the right path's first — binds
-    the two chains into one span. A bare operand is a one-token
-    path. The quoted operand never reaches the emission."""
+    OrderedJoin chain of gap-1 links over its token path, and the
+    cross-over conjunct binds the two chains into one span."""
     legs: list[NearLeg] = []
     for path in (part.left, part.right):
         legs.extend(NearLeg(path[i], path[i + 1], 1) for i in range(len(path) - 1))
@@ -238,25 +181,18 @@ def chain_legs(part: NearPart) -> tuple[NearLeg, ...]:
     return tuple(legs)
 
 
-# Phrase heads that are function words (prepositions) are not
-# content operands: a phrase ending in one has no head-token
-# NEAR form — it binds by a NearJoin over the two sets instead
-# (the prefixed verb family's priced form).
+# Phrase heads that are function words are not content operands:
+# a phrase ending in one has no head-token NEAR form — it binds
+# by a NearJoin over the two sets instead.
 FUNCTION_HEADS = frozenset(
     {"into", "of", "for", "to", "in", "on", "at", "by", "with", "from"}
 )
 
 
 def register_pattern_legs(part: NearPart) -> tuple[Part, ...]:
-    """The standing registers' re-expression: the phrase as an
-    AND leg, and a bare NEAR over the phrase's head token (its
-    last token, filler already dropped) and the other operand,
-    width retained. Both operands quoted is the ndv shape — no
-    register pattern exists for it; it refuses here and the
-    family's register form carries it or nothing does. A phrase
-    whose head token is a function word likewise has no
-    head-token form and refuses here; its lowering is the
-    phrase-and-token form with the proximity as an obligation."""
+    """The standing registers' re-expression: the phrase as an AND
+    leg, and a bare NEAR over the phrase's head token and the
+    other operand, width retained. Both quoted refuses here."""
     if part.left_phrase is not None and part.right_phrase is not None:
         raise LoweringError(
             "both-operands-quoted",
@@ -297,9 +233,8 @@ def parsed_to_leaf(
     lock: PhraseLock | None = None,
 ) -> EFTSLeafIR:
     """Assemble a parsed flat query into a leaf. A quoted NEAR
-    operand in the parse is a mechanism-zero form: it is
-    refused here, never degraded — re-expression happens in the
-    derivations, not in assembly."""
+    operand in the parse is a mechanism-zero form: refused here,
+    never degraded — re-expression happens in the derivations."""
     legs: list[NearLeg | PhraseLeg | TokenLeg] = []
     for part in parsed.parts:
         if isinstance(part, NearPart):
@@ -338,12 +273,9 @@ def leg_key(leg: NearLeg | PhraseLeg | TokenLeg) -> str:
 def canonical_key(
     leaf: EFTSLeafIR, *, provenance: str, cls: str, eras: tuple[str, ...]
 ) -> str:
-    """The CSE canonical key: the evaluation's hash-of-canonical-
-    payload technique, the payload corrected to carry the
-    leaf's phrase-lock state and basis, its role, its
-    provenance, and its class x era beside its legs — two
-    leaves differing in any of them never share a key, so a
-    dedupe merge is always a true common subexpression."""
+    """The CSE canonical key: the hash-of-canonical-payload
+    technique, the payload carrying the leaf's phrase-lock state,
+    role, provenance, and class x era beside its legs."""
     payload = {
         "legs": sorted(leg_key(leg) for leg in leaf.legs),
         "or": sorted(term.lower() for term in leaf.or_series),
@@ -358,11 +290,9 @@ def canonical_key(
 
 
 def leaf_eras(leaf: EFTSLeafIR) -> tuple[str, ...]:
-    """A leaf's era set, read off the statement forms it binds:
-    designation language prices post-2001 only (the anchor
-    set's era bound), so a leaf carrying a designated leg —
-    token or phrase — excludes the pre-2001 era; every other
-    leaf prices all eras, notional being the pre-133 anchor."""
+    """A leaf's era set: a leaf carrying a designated leg excludes
+    the pre-2001 era (designation prices post-2001 only); every
+    other leaf prices all eras."""
     for leg in leaf.legs:
         if isinstance(leg, NearLeg):
             tokens = (leg.left.lower(), leg.right.lower())
@@ -473,9 +403,8 @@ def refusal_facts(
     leaf: EFTSLeafIR, *, width_basis: dict[int, str] | None = None
 ) -> tuple[str, ...]:
     """Every refusal fact a leaf carries, the validator's first
-    fact first: the validator raises on its first fact, and the
-    anchor arm is checked separately so a leaf refused on width
-    still records its anchor standing beside it."""
+    fact first; the anchor arm is checked separately so a leaf
+    refused on width still records its anchor standing."""
     facts: list[str] = []
     try:
         validate_leaf(leaf, width_basis=width_basis)
@@ -516,11 +445,8 @@ def _compile(
 
 
 # -- The battery lowering -------------------------------------------
-# Disposition precedence, from the source records: the source
-# module's own sets first (withdrawn, composition-only,
-# unanchored-composition), then the standing registers (a
-# successor is the leaf's compiled form), then the set-material
-# roles, then the plain evidence lowering.
+# Disposition precedence: the source module's own sets first,
+# then the standing registers, the set-material roles, the rest.
 
 _SET_ROLES = ("anchor", "context", "contamination")
 
@@ -591,9 +517,7 @@ class BatteryResult:
 def lower_battery(snapshot: dict) -> BatteryResult:
     """Lower the snapshot's battery population per its census
     dispositions, re-derived mechanically: every leaf is parsed,
-    lowered, and validated under the landed contracts, and its
-    disposition is the outcome — a divergence from the census
-    tally is data for the step record, not an input here."""
+    lowered, and validated, and its disposition is the outcome."""
     source_sets = snapshot["source_sets"]
     withdrawn_ids = set(source_sets["WITHDRAWN_NONUSE"])
     composition_only = set(source_sets["COMPOSITION_ONLY_NONUSE"])

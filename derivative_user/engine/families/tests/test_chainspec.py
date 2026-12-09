@@ -1,8 +1,6 @@
-"""ChainSpec contract tests: the chain is set algebra over
-named slot sets — pure set composition over supplied sets, no
-text input to the evaluator — and a refusal is an empty result
-at a named algebra step.
-"""
+"""ChainSpec contract tests: the chain is set algebra over named
+slot sets — pure set composition over supplied sets, no text
+input — and a refusal is an empty result at a named step."""
 
 from __future__ import annotations
 
@@ -105,8 +103,7 @@ class AlgebraFormTests(unittest.TestCase):
 class EvaluationTests(unittest.TestCase):
     def test_evaluator_takes_only_a_spec_and_a_sets_mapping(self) -> None:
         # The purity pin: no text, body, path, or fetch parameter
-        # exists on the evaluator — its inputs are the spec and
-        # the store's supplied sets, nothing else.
+        # exists on the evaluator — spec and sets only.
         params = list(inspect.signature(evaluate_chain).parameters)
         self.assertEqual(params, ["spec", "sets"])
 
@@ -153,9 +150,8 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(evaluate_chain(spec, reversed_sets).value, frozenset())
 
     def test_polarity_fence_is_a_difference_over_a_near_join(self) -> None:
-        # "entered" occurrences minus those within 4 of a
-        # negation fence occurrence: the surviving occurrence is
-        # the chain's evidence.
+        # "entered" occurrences minus those within 4 of a negation
+        # fence occurrence: the survivor is the chain's evidence.
         spec = ChainSpec(
             target_state=TargetState.INITIATION,
             root=Difference(
@@ -173,8 +169,7 @@ class EvaluationTests(unittest.TestCase):
 
     def test_partition_scoping_is_a_within_over_an_ingest_set(self) -> None:
         # The section partition is a supplied set, not something
-        # the chain computes: only the verb occurrence inside the
-        # notes-section span survives.
+        # the chain computes: only the in-section verb survives.
         spec = ChainSpec(
             target_state=TargetState.HOLDING,
             root=Within(SlotRef("verb"), SlotRef("section_notes")),
@@ -240,8 +235,7 @@ class EvaluationTests(unittest.TestCase):
 
 class CountDistinctTests(unittest.TestCase):
     """F2's evaluator arm: distinct-probe accumulation over
-    document sets — a document counts once per operand set it
-    stands in, and >= threshold distinct sets satisfy the form."""
+    document sets — a document counts once per operand set."""
 
     def _spec(self, threshold: int = 2) -> ChainSpec:
         docs = tuple(
@@ -257,8 +251,7 @@ class CountDistinctTests(unittest.TestCase):
     def test_distinct_sets_satisfy_same_set_twice_does_not(self) -> None:
         sets = {
             # "a" stands in two distinct anchor sets; "b" in one
-            # only (its second appearance would have to come from
-            # a second probe, and there is none); "c" in all three.
+            # only; "c" in all three.
             "notional": frozenset({"a", "b", "c"}),
             "designated": frozenset({"a", "c"}),
             "outstanding": frozenset({"c"}),
@@ -280,11 +273,7 @@ class CountDistinctTests(unittest.TestCase):
 
     def test_mixed_kind_operands_refused(self) -> None:
         # Re-pointed at the fan-in unification: the unified node
-        # carries the span arm on this same node (stage-b's
-        # form), so span operands as such are the node's span
-        # form; the kind discipline this pin protected survives
-        # as the like-kind rule — a document set and a span set
-        # do not accumulate into one count.
+        # carries the span arm, under the like-kind rule.
         docs = SlotSet("notional", SetKind.DOCUMENTS, Level.DOCUMENT)
         with self.assertRaises(ChainError):
             ChainSpec(

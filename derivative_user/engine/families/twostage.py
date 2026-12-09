@@ -1,50 +1,7 @@
-"""Two-stage compiler contracts: the templated-query IR.
-
-Stage A lowers templated queries to flat EFTS leaves (the leaf IR
-and its syntax validator live in `families.eftsleaf`); Stage B
-verifies a template's own slots against a candidate's spans (the
-chain form lives in `families.chainspec`). This module is the
-shared input form both stages read: one node type covering the
-boolean query tree's node kinds and the slot forms the program's
-templates are authored in.
-
-The query tree's kinds (QUERY-TREE-PLAN): TERM (one lemma's
-surface forms, OR'd in a single query), PHRASE (an exact quoted
-n-gram), NEAR (a proximity composition — its own query, never
-derived from separate TERM hits), AND / OR (local set algebra),
-NOT (evaluation-only, never at harvest), COUNT >= k (distinct-probe
-accumulation) and REL >= p% (share of the max sibling). The slot
-forms ride the same node type: a SLOT node carries one template
-slot, and a SEQUENCE node is an ordered slot array — the sentence
-template form (time prefix, year anchor, subject, aux/neg, verb,
-glue, instrument, derivative core) is one SEQUENCE among many, not
-the population's definition.
-
-Slot kinds align with generator2's atom vocabulary
-(`generator2.atoms.ATOM_KINDS`): the alignment is pinned by test,
-not by import — generator2 is this IR's lexical source, and
-nothing is ported from it. A verb slot carries a paradigm
-reference (lexeme, form slot, surface, attestation) in the
-`generator2.contracts.VerbParadigm` shape: the surface must be
-the paradigm's attested form for the slot, so an unattested
-crossing is unrepresentable here exactly as it is in the
-generator.
-
-Two node forms complete the contracts (the census's F1/F2
-amendment): a YEAR_COMPARE probe — a year element, a comparison
-relation, and a year operand (a literal year, or None for the
-bound year anchor the evaluation supplies) — so a template's
-year obligation lives inside its node tree instead of beside
-it; and a COUNT in its distinct form — a threshold over 2+
-probe children counted by distinct children satisfied, so the
-verdict-grade >=2-distinct-anchor combination is a contracts
-object, not an evaluator side-agreement. The year comparison
-reads the statement's bound year element under the temporal
-binding rule (a year element anchors only bound to the class,
-the verb, and the derivative core); it never reads document
-metadata, and the document-level filing year is its
-zero-binding case, not an operand.
-"""
+"""Two-stage compiler contracts: the templated-query IR. Stage A
+lowers templates to flat EFTS leaves (eftsleaf); Stage B verifies
+slots against candidate spans (chainspec). One node type covers
+the boolean tree's kinds and the template slot forms."""
 
 from __future__ import annotations
 
@@ -52,10 +9,8 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 # The atom vocabulary: the IR's own, pinned in full by test in
-# derivative_user/engine/families/tests/test_twostage.py. Its former
-# alignment home (the revival generator's atoms module) was disowned
-# with that build; the greenfield generator carries no lexical atom
-# vocabulary, so the set stands compiler-owned.
+# families/tests/test_twostage.py; its former alignment home was
+# disowned with the revival build, so the set stands compiler-owned.
 ATOM_KINDS = frozenset(
     {
         "subject",
@@ -76,9 +31,8 @@ ATOM_KINDS = frozenset(
 )
 
 # The paradigm form slots: the IR's own validation set, pinned in
-# full by test. The greenfield generator's paradigm stock attests
-# base/third_singular/past plus its negation pairs' present/plural;
-# the participle slots are the IR's, unattested there.
+# full by test; the greenfield paradigm stock attests fewer forms
+# (the participle slots are unattested there).
 FORM_SLOTS = (
     "base",
     "third_singular",
@@ -103,10 +57,9 @@ class NodeKind(StrEnum):
 
 
 class YearRelation(StrEnum):
-    """A year comparison's relation. The records' priced test is
-    the floor (AT_LEAST: the statement's year element at or after
-    the operand — a floor, not equality, and not a year-end
-    date); AT_MOST and EQUAL complete the form."""
+    """A year comparison's relation: AT_LEAST is the records' priced
+    floor test (the year element at or after the operand); AT_MOST
+    and EQUAL complete the form."""
 
     AT_LEAST = "at_least"
     AT_MOST = "at_most"
@@ -115,9 +68,8 @@ class YearRelation(StrEnum):
 
 class SlotRole(StrEnum):
     """The role a slot plays in its template, independent of the
-    atom kind of the material that fills it (an anchor slot is
-    filled by amount/designation/time material; the role is what
-    the chain scopes)."""
+    atom kind of the material filling it; the role is what the
+    chain scopes."""
 
     SUBJECT = "subject"
     VERB = "verb"
@@ -135,10 +87,9 @@ class TemplateError(ValueError):
 
 @dataclass(frozen=True, slots=True)
 class ParadigmRef:
-    """A verb slot's paradigm reference, in the VerbParadigm
-    shape: the lexeme, the paradigm form slot the template
-    crosses, the surface that crossing produces, and the
-    attestation source the paradigm's forms rest on."""
+    """A verb slot's paradigm reference: the lexeme, the form slot
+    the template crosses, the surface the crossing produces, and
+    the attestation source the paradigm's forms rest on."""
 
     lexeme: str
     form_slot: str
@@ -160,15 +111,9 @@ class ParadigmRef:
 
 @dataclass(frozen=True, slots=True)
 class Slot:
-    """One template slot: a name, an atom kind, a role.
-
-    `required` is False for the optional slots of the slot-array
-    form (aux/neg, modifier). `paradigm` is set on verb slots
-    whose surface is a paradigm crossing. `binds` names a
-    substitution variable: the anchor-set template's instrument
-    slot binds one, and `substitute` replaces every slot bound
-    to that name at draw time, the anchor set riding unchanged.
-    """
+    """One template slot: a name, an atom kind, a role. `paradigm`
+    is set on verb slots whose surface is a paradigm crossing;
+    `binds` names a substitution variable replaced at draw time."""
 
     name: str
     kind: str
@@ -354,9 +299,8 @@ class TemplateNode:
         year: int | None = None,
     ) -> TemplateNode:
         """A year-comparison probe: the statement's year element
-        compared under `relation` against `year`, or — with no
-        literal operand — against the bound year anchor the
-        evaluation supplies (the floor test of record)."""
+        compared under `relation` against `year`, or, with no
+        literal operand, against the bound year anchor supplied."""
         return cls(
             kind=NodeKind.YEAR_COMPARE,
             children=(element,),
@@ -381,12 +325,9 @@ class TemplateNode:
 
 
 def substitute(node: TemplateNode, bindings: dict[str, TemplateNode]) -> TemplateNode:
-    """Replace every SLOT node whose slot binds a name in
-    `bindings` with the bound node. This is the anchor-set
-    template's draw: the instrument slot is replaced by the
-    target instrument's node and the anchor set rides unchanged.
-    Unbound slots and all other nodes pass through structurally.
-    """
+    """Replace every SLOT node bound to a name in `bindings` with
+    the bound node — the anchor-set template's draw; unbound slots
+    and all other nodes pass through structurally."""
     if node.kind is NodeKind.SLOT:
         assert node.slot is not None
         if node.slot.binds is not None and node.slot.binds in bindings:
@@ -440,9 +381,8 @@ class YearComponent(StrEnum):
 
 class StructureForm(StrEnum):
     """The structure record's EFTS-form disposition: a direct form,
-    a composite form (three ends approximated as two NEAR hit sets
-    ANDed at filing level), or contingent-only (no EFTS form
-    exists; the record carries the reason)."""
+    a composite form (three ends approximated as two NEAR hit
+    sets), or contingent-only (no EFTS form; the record says why)."""
 
     DIRECT = "direct"
     COMPOSITE = "composite"
@@ -452,14 +392,9 @@ class StructureForm(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class StructureTemplate:
-    """One sentence-structure template in the structures record's
-    shape: a tag, a subject class, an anchor kind, a year
-    component, and its EFTS form as a TemplateNode probe — or,
-    for the contingent-only tags (TABLE, PNL_REC, UNCAT), no
-    probe and the reason no form exists. Paragraph views are
-    StructureTemplates whose probe is a tree node (OR/AND/COUNT)
-    over member tags' probes: a rollup, not a leaf.
-    """
+    """One sentence-structure template: a tag, a subject class, an
+    anchor kind, a year component, and its EFTS form as a probe —
+    or, for contingent-only tags, no probe and the reason."""
 
     tag: str
     subject_class: SubjectClass

@@ -1,43 +1,7 @@
 """Step 5's adapter: stage-a's emitted firing-plan artifact joined
-to stage-b's FiringPlan contract.
-
-The seam, as the steps fan-in record states it field by field:
-stage-a's plan entry carries `dependents` — the consumers reading a
-leg — where stage-b's FiringStep carries `depends_on` — the steps a
-step reads. The two are the same edges inverted, and the artifact's
-graph is strictly two-level: legs feed leaves and named sets, and
-compositions stand after the leaves and sets they consume
-(build_firing_plan's docstring of record: "Compositions never fire:
-they intersect from the store"). No leg reads another leg, so the
-adapter emits one FiringStep per plan entry, in the entry order the
-artifact prices (shared legs first, then class legs by selectivity),
-with `depends_on` empty for every step: the dependency order is the
-step sequence itself, which FiringPlan's construction (every
-dependency an earlier step) and execute_plan's sequential fire honor
-by construction. The inversion is not asserted but proved:
-`prove_inversion` rebuilds each consumer's leg list from the
-entries' dependents and requires it to equal the consumer's leg list
-as the compiled set itself states it, in both directions, before
-any step is emitted.
-
-The artifact's cap split is a priced note — basis, partitions
-("year x form"), priced_into — where the contract carries partition
-values (CapSplit parts). The adapter derives the parts from the
-counts master, the note's stated basis: the distinct (form, year)
-cells standing in the master for the entry's dependents. A capped
-entry no dependent of which stands in the master is a named
-adapter refusal, never an invented partition.
-
-Legs of the form `form(<name>)` are references into the template
-forms the stage-a templates compilation read; the emitted artifact
-carries no query text for them (their only consumers are the seven
-template sets). The adapter refuses them by name rather than
-inventing a fire: `form_leg_refusals` carries each one with its
-consumers, and `adapt` raises AdapterRefusal unless the caller
-carries the refusals explicitly (adapt(..., allow_form_refusals=
-True) emits the plan over the fireable legs only and reports the
-refused legs on the returned plan record).
-"""
+to stage-b's FiringPlan contract. The artifact's dependents edges
+invert to the steps' depends_on; the adapter proves the inversion,
+derives cap-split parts from the counts master, refuses form legs."""
 
 from __future__ import annotations
 
@@ -82,10 +46,9 @@ def load_compiled(path: str | Path) -> dict:
 
 
 def consumer_legs(compiled: dict) -> dict[str, tuple[str, ...]]:
-    """Each consumer's leg list as the compiled set states it:
-    a leaf's legs plus its or-series terms as or(<term>) legs, and
-    a named set's legs. Compositions consume members, not legs,
-    and stand outside the plan's two-level graph."""
+    """Each consumer's leg list as the compiled set states it: a
+    leaf's legs plus its or-series terms as or(<term>) legs, and
+    a named set's legs. Compositions stand outside the graph."""
     out: dict[str, tuple[str, ...]] = {}
     for leaf in compiled["leaves"]:
         legs = list(leaf["legs"])
@@ -161,9 +124,7 @@ def is_form_leg(leg: str) -> bool:
 def derive_cap_split(entry: dict, counts: dict) -> tuple[CapSplit | None, str | None]:
     """The priced note's partition values from the counts master:
     the distinct (form, year) cells of the entry's dependents.
-    Returns (split, None), (None, None) for an uncapped entry, or
-    (None, refusal) for a capped entry no dependent of which stands
-    in the master."""
+    Returns (split, None), (None, None) if uncapped, or a refusal."""
     if "cap_split" not in entry:
         return None, None
     cells: set[str] = set()
@@ -192,9 +153,8 @@ def adapt(
     allow_form_refusals: bool = False,
 ) -> AdaptedPlan:
     """The artifact joined to the contract. Raises AdapterRefusal
-    on a failed inversion, on a capped entry with no derivable
-    partition values, or — unless allow_form_refusals — on the
-    form legs, which carry no query text as emitted."""
+    on a failed inversion, an underivable cap split, or — unless
+    allow_form_refusals — on the form legs."""
     inversion = prove_inversion(compiled)
     if not inversion.ok:
         raise AdapterRefusal(

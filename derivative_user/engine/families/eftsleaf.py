@@ -1,54 +1,7 @@
 """Stage A output: the flat EFTS leaf IR and its syntax validator.
-
-An EFTSLeafIR is the most a single flat EFTS query can carry:
-legs joined by AND at the top level, where a leg is a bare-token
-NEAR pair, an exact phrase, or a single bare token — plus at most
-one flat OR series of alternative forms. Nothing nests: the
-verified grammar facts below are the whole shape.
-
-The facts are the harvest record's (`harvest/NEAR-COUNTS-REPORT.md`),
-verified against the live API, no exceptions in either direction:
-
-- NEAR takes exactly two bare single-token operands. A quoted
-  phrase in either operand returns zero on the API by mechanism:
-  of the battery's 181 NEAR leaves, the 63 with both operands
-  bare counted nonzero and the 118 carrying a quoted phrase in an
-  operand counted exactly zero. Those 118 stand unmeasured, not
-  zero — a leaf this validator refuses is refused, never weakened:
-  a NEAR that cannot be expressed as bare tokens does not become
-  AND (the hitcache provenance rule, carried here).
-- No nested parentheses: parentheses parse as literal terms.
-- Multi-word phrases join at top level only, with AND or one flat
-  OR series.
-- Smart/straight apostrophes and non-ASCII characters break
-  phrase matches.
-- Hyphens and slashes split tokens, so a hyphenated or slashed
-  string is not one bare token.
-- NEAR widths are the priced set (6/8/10/15/20/35 — the
-  generator's NEAR_WIDTHS, the fixture-mining parameter); a width
-  outside the set is admitted only with a named mining basis.
-
-Phrase-lock rides every leaf (PHRASE-LOCK): a zero-distance
-construction lowers to an exact phrase leaf first, NEAR only as
-the fallback for the interrupted construction; and a phrase
-without its present-usage lock — the filing's own year in the
-assertion's date position, or a present-usage word — is a
-population leaf, never a cascade leaf. The leaf records which,
-and a locked state without its basis named does not construct.
-
-Anchoring is a compile-time validity rule beside the syntax
-facts (owner ruling, 2026-12-06): every emitted leaf must carry
-at least one anchor leg — a leg carrying a derivative/hedging
-core term, a derivative instrument term, or a targeted
-risk-class term (the closed data sets below, the battery and
-harvest record's anchor vocabulary). A stance, negation, or
-context leg is evidence about derivatives only through its
-anchor: a leaf whose legs are all stance/negation/context legs
-("do not enter into" with no anchor leg) harvests every negation
-in the corpus, most of it about other subjects entirely, so it
-is refused with the missing anchor named. One anchor leg
-carries the leaf; its other legs ride.
-"""
+A leaf is AND-joined legs (bare-token NEAR pairs, exact phrases,
+single bare tokens) plus at most one flat OR series; the verified
+grammar facts, phrase-lock, and the anchoring rule govern it."""
 
 from __future__ import annotations
 
@@ -133,10 +86,9 @@ class PhraseLock:
 
 @dataclass(frozen=True, slots=True)
 class NearLeg:
-    """A NEAR pair over two bare single tokens at a priced
-    width. Operands are plain strings so an invalid form (a
-    multi-token phrase, an OR group) is representable — and is
-    refused by the validator, never re-expressed silently."""
+    """A NEAR pair over two bare single tokens at a priced width.
+    Operands are plain strings so an invalid form is representable
+    — and refused by the validator, never re-expressed silently."""
 
     left: str
     right: str
@@ -157,15 +109,8 @@ Leg = NearLeg | PhraseLeg | TokenLeg
 
 
 # --- The anchor vocabulary ---------------------------------------
-# Closed data sets: the terms that make a leg an anchor leg. The
-# derivative/hedging cores and the derivative instrument nouns
-# are single tokens; the class sets carry each class's targeted
-# terms as the battery's leaves use them, tokens and phrases
-# (a phrase matches as a contiguous token run inside a phrase
-# leg). Class attribution is not this rule's office — a generic
-# instrument leg anchors the leaf as derivative evidence, and
-# the algebra intersects with a class's context set to count it
-# toward that class.
+# Closed data sets: the terms that make a leg an anchor leg —
+# cores, instrument nouns, and each class's targeted terms.
 DERIVATIVE_CORE_TERMS = frozenset(
     {"derivative", "derivatives", "hedge", "hedges", "hedged", "hedging"}
 )
@@ -212,26 +157,13 @@ _ANCHOR_PHRASE_TERMS = frozenset(
     term for terms in CLASS_ANCHOR_TERMS.values() for term in terms if " " in term
 )
 
-# --- The loose-anchor refusal (owner ruling, restated 2026-12-06) --
+# --- The loose-anchor refusal (owner ruling) ----------------------
 # A NEAR leg anchors iff exactly one operand is an anchor token
-# and the other is a content operand. The second operand is weak
-# — never content — when it is itself an anchor token (two
-# generic cores chained), a fragment/value token (rate, value,
-# fair, amount: a magnitude or a piece of a phrase, never an
-# instrument or a state), or a bare year token. So the banned
-# shapes die by form: a year token as anchor leg; interest/rate
-# NEAR value or fair; swap NEAR rate; swap chained to another
-# derivative core. A phrase leg is prose-bearing and anchors as
-# before — the ban is on the chain, not the compound. Notional
-# is not a fragment/value token: it is derivative-specific
-# content (the owner's carve-back), so an anchor token against
-# notional anchors — NEAR(swap, notional) is a priced pair's
-# leg — while notional itself is no anchor term.
+# and the other a content operand; any other second is weak.
 _FRAGMENT_VALUE_TOKENS = frozenset({"rate", "value", "fair", "amount"})
-# Generic cores and class words (lane 14's loose-anchor census,
-# 2026-12-06): an operand from this set is never the content side
-# of a NEAR anchor — a chain of two such operands, or of an anchor
-# token against one, is the loose-anchor class itself.
+# Generic cores and class words (lane 14's loose-anchor census):
+# an operand from this set is never the content side of a NEAR
+# anchor — chaining two is the loose-anchor class itself.
 _GENERIC_OPERANDS = frozenset(
     {
         "interest",
@@ -250,12 +182,7 @@ _YEAR_TOKEN_RE = re.compile(r"\d{4}")
 
 # --- The B-zero polarity rule (lane 14's third form) ------------
 # A NEAR leg pairing a zero/none operand with a value form is a
-# non-use statement's shape — the gen.zero family: a stated zero
-# fair value is a non-use marker (the register's stated-zero
-# rule in its priced leaf form). It validates only on a leaf
-# carrying the nonuse role; under the default evidence role the
-# shape refuses, because as evidence it harvests ACTIVE cells
-# (its census prices inside ACTIVE filings run .307–.463).
+# non-use shape; it validates only under the nonuse role.
 _ZERO_OPERANDS = frozenset({"0", "zero", "none", "nil", "not", "never"})
 _VALUE_FORM_TOKENS = frozenset({"value", "values", "fv", "fair"})
 
@@ -279,10 +206,9 @@ def _near_anchor(leg: NearLeg) -> str | None:
 
 
 def _leg_anchor(leg: Leg) -> str | None:
-    """The anchor term a leg carries, or None. A NEAR leg anchors
-    through _near_anchor; a phrase leg anchors on any anchor token
-    it carries or any anchor phrase appearing as a contiguous
-    token run; a token leg anchors on its token."""
+    """The anchor term a leg carries, or None: a NEAR leg anchors
+    through _near_anchor; a phrase leg on any anchor token or
+    phrase it carries; a token leg on its token."""
     if isinstance(leg, NearLeg):
         return _near_anchor(leg)
     if isinstance(leg, TokenLeg):
@@ -316,12 +242,9 @@ def leaf_anchor(leaf: EFTSLeafIR) -> str | None:
 
 @dataclass(frozen=True, slots=True)
 class EFTSLeafIR:
-    """One flat leaf: AND-joined legs at the top level, at most
-    one flat OR series of alternative bare tokens or phrases,
-    and its phrase-lock state. `role` is the leaf's harvest
-    role: "evidence" by default; "nonuse" marks a leaf whose
-    office is a non-use statement — the B-zero shapes validate
-    only under it."""
+    """One flat leaf: AND-joined legs, at most one flat OR series,
+    and its phrase-lock state. `role` is the harvest role —
+    "evidence" by default; "nonuse" marks a non-use leaf."""
 
     legs: tuple[Leg, ...] = ()
     or_series: tuple[str, ...] = ()
@@ -380,12 +303,8 @@ def validate_leaf(
     leaf: EFTSLeafIR, *, width_basis: dict[int, str] | None = None
 ) -> None:
     """Refuse a leaf that violates a verified syntax fact, naming
-    the fact. `width_basis` maps an unpriced width to the mining
-    record that prices it; a width neither priced nor based is
-    refused. A syntactically valid leaf is then refused on the
-    anchoring rule when no leg anchors. Returns None on a valid,
-    anchored leaf.
-    """
+    the fact; a width neither priced nor based in `width_basis`
+    is refused, as is a valid leaf no leg anchors."""
     if not leaf.legs and not leaf.or_series:
         raise LeafRefusedError(
             SyntaxFact.EMPTY_LEAF, "a leaf carries at least one leg or OR term"

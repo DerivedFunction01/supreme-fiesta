@@ -1,50 +1,7 @@
-"""Stage B contracts: the chain as set algebra.
-
-The compiler never parses text, and chain evaluation never
-fetches or parses a body. A ChainSpec is an algebra expression
-over named slot sets — sets of spans or of documents, read from
-the store's postings and span sets, which are harvested and
-ingested before any chain runs. The operators are the algebra's
-whole repertoire:
-
-- intersection, union, difference over like-kind sets
-  (negation and polarity enter as a fence set subtracted within
-  a window: Difference(x, NearJoin(x, fence, w)) removes the
-  occurrences of x that stand within w of a fence occurrence);
-- NearJoin, the hitcache's two-pointer positional merge over
-  span sets (gap in token offsets <= width, overlaps gap 0),
-  projecting the left operand's spans that satisfy proximity;
-- OrderedJoin, the NEARCHAIN form: occurrences of 2+ operands in
-  written order, non-overlapping, each hop within its own
-  width, projecting the joined span;
-- Within, positional containment: the inner spans that fall
-  inside an outer span of the same document;
-- CountDistinct, the F2 amendment's distinct count (inventory
-  section 10): satisfaction counted over DISTINCT probe
-  operands — two hits on the same operand count once, so a
-  same-anchor double-count never satisfies a >=2-distinct-
-  anchor combination. Over document sets it projects the
-  documents standing in >= threshold of the operand sets (the
-  verdict tier); over span sets it projects the satisfying
-  operands' spans inside the units — documents, or scope spans
-  when a scope is given — that meet the threshold.
-
-Scoping down the hierarchy (document -> section ->
-paragraph/table -> sentence -> phrase -> word) is composition,
-not a procedure: section, paragraph/table, and sentence
-partitions are ingest-time span sets in the store — computed
-once when a body enters the store — and a chain consumes them
-as ordinary sets (Within(slot, section_set) restricts a slot to
-a section). Nothing in this module names a text, a body, or a
-fetch.
-
-Every ChainSpec names its target state: the register states and
-the priced semantics beneath them (the plan's Rulings read them
-from the records). A refusal is an empty result at a named
-algebra step: evaluation returns a trace of step sizes, and the
-first required step (or the root) that empties is the refusal,
-naming the step and the slot sets under it.
-"""
+"""Stage B contracts: the chain as set algebra over named slot
+sets (spans or documents) read from the store. Operators:
+intersection, union, difference, NearJoin, OrderedJoin, Within,
+and CountDistinct; every spec names its target state."""
 
 from __future__ import annotations
 
@@ -77,12 +34,8 @@ class SetKind(StrEnum):
 
 class TargetState(StrEnum):
     """The register's states and the priced semantics beneath
-    them, as the records name them. Rule citations ride the
-    member names: R-B5 programme-without-use, R-B6 dedesignation
-    as an event read (never the not-designated form), R-B8
-    permission, R-B9 NPNS, R-B11 stance, R-B2/R-B7 issuer-side
-    and bifurcated forms, R-D2 AOCI live vs residue, R-D3
-    policy/mechanics false-friend, R-D4 potential-only."""
+    them, as the records name them; rule citations ride the
+    member names (R-B5, R-B6, R-B8, R-B9, R-B11, R-D2–R-D4)."""
 
     ACTIVE_YE = "active_ye"
     INACTIVE = "inactive"
@@ -122,10 +75,9 @@ class ChainError(ValueError):
 
 @dataclass(frozen=True, slots=True)
 class SlotSet:
-    """One named set the store supplies: its name, its kind, and
-    the granularity it is taken at. A partition set (a section,
-    paragraph/table, or sentence partition) is a SlotSet like
-    any other — ingest computed it; the chain only names it."""
+    """One named set the store supplies: its name, kind, and
+    granularity. A partition set is a SlotSet like any other —
+    ingest computed it; the chain only names it."""
 
     name: str
     kind: SetKind
@@ -189,8 +141,7 @@ class NearJoin:
 class OrderedJoin:
     """Occurrences of the operands in written order,
     non-overlapping, each hop within its own width; projects
-    the joined span (first start to last end) per occurrence
-    chain."""
+    the joined span per occurrence chain."""
 
     operands: tuple[ChainExpr, ...]
     widths: tuple[int, ...]
@@ -207,20 +158,9 @@ class Within:
 
 @dataclass(frozen=True, slots=True)
 class CountDistinct:
-    """The distinct-probe count: >= `threshold` distinct
-    operands satisfied, each operand counting once — two hits
-    on the same operand never satisfy a >=2-distinct-anchor
-    combination, and a structurally repeated operand is one
-    probe stated twice, refused at validation. Operands are
-    like-kind probe sets. Over document sets the count
-    accumulates per document and projects the qualifying
-    documents (the verdict tier; a document count has no
-    scope — its units are the documents themselves). Over span
-    sets the count reads satisfaction per unit — a document,
-    or one scope span when `scope` is given — and projects the
-    satisfying operands' spans inside the qualifying units.
-    The threshold is 2+ by the form's office (1 is a union),
-    never above the operand count."""
+    """The distinct-probe count: >= `threshold` distinct operands
+    satisfied, each counting once; over document sets it projects
+    the qualifying documents, over span sets the satisfying spans."""
 
     operands: tuple[ChainExpr, ...]
     threshold: int
@@ -360,10 +300,9 @@ def _kind_of(expr: ChainExpr, declared: Mapping[str, SlotSet]) -> SetKind:
 
 @dataclass(frozen=True, slots=True)
 class ChainSpec:
-    """One target state's detector: an algebra expression over
-    the declared slot sets. Every referenced set is declared,
-    every declared set is referenced, and the expression's kind
-    is the chain's result kind."""
+    """One target state's detector: an algebra expression over the
+    declared slot sets; every referenced set is declared, every
+    declared set referenced, and the kind is the result kind."""
 
     target_state: TargetState
     root: ChainExpr
@@ -524,12 +463,9 @@ def _within(inner: frozenset, outer: frozenset) -> frozenset:
 
 
 def evaluate_chain(spec: ChainSpec, sets: Mapping[str, frozenset]) -> ChainResult:
-    """Evaluate a chain over the supplied sets — the only input
-    besides the spec. No text is read, fetched, or parsed: a
-    name in `sets` the spec does not declare, or a declared set
-    missing from `sets`, is a ChainError; a set whose members do
-    not match its declared kind is a ChainError.
-    """
+    """Evaluate a chain over the supplied sets. No text is read,
+    fetched, or parsed: an undeclared name, a missing declared
+    set, or a kind mismatch is a ChainError."""
     declared = {slot_set.name: slot_set for slot_set in spec.slot_sets}
     for name in sets:
         if name not in declared:

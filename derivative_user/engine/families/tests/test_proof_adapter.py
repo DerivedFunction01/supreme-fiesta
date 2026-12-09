@@ -16,12 +16,7 @@ COMPILED_PATH = Path(__file__).resolve().parents[4] / "census" / "stage-a-compil
 
 def synthetic_counts(compiled: dict) -> dict:
     """A counts master in the harvest form covering every capped
-    entry's dependents, so every priced split derives. The
-    standing master's keys are the register's leaf ids, and the
-    compiled artifact's named sets reuse those ids as their
-    names — 177 of the artifact's set names stand in the real
-    master as keys — so a set dependent carries a master row in
-    the same form as a leaf dependent."""
+    entry's dependents, so every priced split derives."""
     counts: dict = {}
     leaf_ids = {leaf["source"] for leaf in compiled["leaves"]}
     set_names = {named["name"] for named in compiled["sets"]}
@@ -167,8 +162,7 @@ if __name__ == "__main__":
 
 class DocumentTierTests(unittest.TestCase):
     """The compiled verdict gates over document sets, including
-    the pair-form member (the phrase / bare-pair NearJoin
-    equivalence pair) inside the IR >=2-anchor gate."""
+    the pair-form member inside the IR >=2-anchor gate."""
 
     def _evaluate(self, body: str, name: str):
         from derivative_user.engine.families import proof
@@ -201,10 +195,7 @@ class DocumentTierTests(unittest.TestCase):
 
     def test_self_near_set_evaluates(self) -> None:
         # The compiled set gen.nu_nil_nil carries near(nil,nil,4):
-        # both operands name the same token slot, so the leg's
-        # chain declares that slot set once. The whole compiled
-        # set's leg tier must construct, and the self-near set
-        # fires on two nil mentions within the width.
+        # the leg's chain declares that slot set once.
         from derivative_user.engine.families import proof
 
         compiled = proofplan.load_compiled(COMPILED_PATH)

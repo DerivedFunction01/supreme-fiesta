@@ -1,11 +1,6 @@
 """The CountDistinct span arm: the F2 amendment's distinctness
-semantics in the ChainSpec evaluator (inventory section 10,
-inherited by step 4 per section 11), on the unified count node
-the fan-in stands up (this file's form landed as DistinctCount
-on compiler/stage-b and was re-pointed to the survivor).
-Satisfaction counts DISTINCT probe children — two hits on the
-same anchor set never satisfy a >=2-distinct-anchor combination.
-"""
+semantics in the ChainSpec evaluator, on the unified count node.
+Satisfaction counts DISTINCT probe children."""
 
 from __future__ import annotations
 
@@ -110,8 +105,7 @@ class CountDistinctSatisfactionTests(unittest.TestCase):
             "sentences": sentences,
         }
         # The anchors stand in different sentences of one
-        # document: unscoped they satisfy, sentence-scoped
-        # they do not.
+        # document: unscoped they satisfy, scoped they do not.
         result = evaluate_chain(count_spec(2, scoped=True), base)
         self.assertEqual(result.value, frozenset())
         base["anchor_b"] = frozenset({span(4, 6)})

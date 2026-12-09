@@ -1,16 +1,7 @@
-"""The Stage A population run.
-
-Lowers the full census population through the Stage A engine
-— the battery (families.stagea.lower_battery), the 36 sentence
-structures, and the template populations transcribed in
-stage_a_templates — and writes the compiled set, the firing
-plan, and the phrase-NEAR equivalence specimen set. The run is
-data-in/data-out over the population snapshot; it is re-run
-whenever the population or the engine changes, and the step
-record's counts are read off its summary.
-
-Usage: run_stage_a.py [compiled-out] [specimens-out]
-"""
+"""The Stage A population run: lowers the full census population
+through the Stage A engine and writes the compiled set, the
+firing plan, and the phrase-NEAR equivalence specimen set.
+Usage: run_stage_a.py [compiled-out] [specimens-out]"""
 
 from __future__ import annotations
 
@@ -116,8 +107,7 @@ def lower_populations() -> tuple[list, list, list, list]:
 def _chain_fires(legs: tuple, sequence: list[str]) -> bool:
     """The flat chain emission read over a token sequence: every
     leg has at least one occurrence pair within its width
-    (intervening tokens <= width, either direction — NEAR is
-    symmetric)."""
+    (intervening tokens <= width, either direction)."""
     positions: dict[str, list[int]] = {}
     for index, token in enumerate(sequence):
         positions.setdefault(token, []).append(index)
@@ -136,15 +126,9 @@ def _chain_fires(legs: tuple, sequence: list[str]) -> bool:
 
 
 def build_specimens(snapshot: dict, battery) -> list[dict]:
-    """The section-4 equivalence specimens over the quoted-
-    operand population: for each leaf, the derived chain
-    emission and its mechanical equivalence evidence — the
-    chain fires on the canonical token path; it also fires on
-    an interrupted path (the priced width-1 looseness: the
-    phrase-exact reading dies, the chain read survives) and on
-    a permuted path (the priced permutation superset); and its
-    token content is compared against the compiled form the
-    population run produced for the same leaf."""
+    """The section-4 equivalence specimens over the quoted-operand
+    population: for each leaf, the derived chain emission and its
+    mechanical equivalence evidence, against the compiled form."""
     compiled_by_source = {leaf.source_id: leaf for leaf in battery.leaves}
     refused_by_source = {r.source_id: r for r in battery.refusals}
     composition_names = {c.name for c in battery.compositions}

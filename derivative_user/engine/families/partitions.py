@@ -1,47 +1,7 @@
-"""Stage B ingest: partition span sets over held bodies.
-
-The chain algebra consumes partitions as ordinary span sets —
-section, paragraph/table-row, and sentence sets in the same
-token offsets the hit cache's leaf spans carry. This module is
-where those sets are computed: once, when a body enters the
-store, over the body the store holds. Evaluation never comes
-here; nothing in the chain evaluator parses text.
-
-The token axis is the store's own: the whitespace-split token
-stream of the canonical conversion (`families.bodyread`'s
-html_to_text, collapse form) — the same stream
-`families.harvest.ingest_regex_leaf` records leaf spans
-against. The structural parse below mirrors the canonical
-extractor's data rules (script/style content dropped,
-character references converted) and the builder verifies its
-token stream against the canonical conversion token for
-token; a body whose streams diverge is refused with the
-divergence named, never partitioned on a misaligned axis.
-
-Structure read from the parse:
-
-- blocks: a span per block-level element (the canonical
-  extractor's block tag set; `br` is a line break inside a
-  block, never a frame), plus one implicit block for
-  character data standing outside any block element (a
-  tagless body is one implicit block). Nested blocks nest
-  their spans; containment consumers read any container.
-- table rows: a span per `tr` element, covering its cells —
-  the set a table leg is scoped by, so a joined span that
-  crosses a row boundary is contained in no row span.
-- sections: a block whose text opens an Item (Item 1,
-  Item 7A, ...), the notes-to-financial-statements heading,
-  or a numbered Note heading starts a section; the section
-  span runs to the next section heading or the body's end.
-- furniture: page-number blocks and the table-of-contents
-  run (its caption block and the listing blocks after it —
-  an item listing in a contents run is furniture, never a
-  section heading) land in the furniture set and in no
-  section set.
-- sentences: `families.spans.cut_sentences` over each
-  block's text, mapped back to token offsets inside the
-  block — the one sentence-cutting home, reused.
-"""
+"""Stage B ingest: partition span sets over held bodies, computed
+once when a body enters the store, on the store's own token axis
+(the canonical conversion's stream, verified token for token).
+Blocks, table rows, sections, furniture, and sentences."""
 
 from __future__ import annotations
 
@@ -81,13 +41,9 @@ class PartitionError(ValueError):
 
 
 class _StructureParser(HTMLParser):
-    """The canonical extractor's data rules, with block frames.
-
-    Character data accumulates in a buffer flushed at every
-    tag event, so a token never spans a tag — exactly the
-    canonical stream's property, whose block newlines are
-    whitespace on the token axis.
-    """
+    """The canonical extractor's data rules, with block frames:
+    character data accumulates in a buffer flushed at every tag
+    event, so a token never spans a tag."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)

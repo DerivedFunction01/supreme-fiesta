@@ -1,8 +1,6 @@
 """TemplateIR contract tests: the recorded template forms express
 without loss; the IR's vocabularies are pinned in full here, and
-the generator-side specimens construct against the greenfield
-generator's landed homes (never imported by the IR itself).
-"""
+the generator-side specimens construct against landed homes."""
 
 from __future__ import annotations
 
@@ -38,13 +36,8 @@ from derivative_user.engine.families.twostage import (
 
 
 class VocabularyStandingTests(unittest.TestCase):
-    """The two vocabularies' former alignment homes were the revival
-    generator's atoms/paradigms modules, disowned with that build.
-    The greenfield generator carries neither set (its paradigm stock
-    attests base/third_singular/past plus the negation pairs'
-    present/plural; its slot taxonomy is the fill-mechanism axis),
-    so both stand compiler-owned and are pinned in full here: any
-    change to either is a deliberate, visible act."""
+    """The two vocabularies' former alignment homes were disowned
+    with the revival build; both stand compiler-owned, pinned here."""
 
     def test_atom_kinds_pinned_in_full(self) -> None:
         self.assertEqual(
@@ -309,9 +302,7 @@ class StructureTemplateTests(unittest.TestCase):
 
 class CooccurrenceMirrorTests(unittest.TestCase):
     """A generator2 CooccurrenceSpec mirrors as a query form:
-    position legs are class leaves under AND, an absent leg is a
-    NOT over its class leaf, a mention leg contributes no node,
-    and a NearPair is a NEAR node whose operands are leaves."""
+    position legs are class leaves, an absent leg a NOT."""
 
     def test_spec_mirrors_without_loss(self) -> None:
         spec = CooccurrenceSpec(
@@ -354,9 +345,8 @@ class YearCompareTests(unittest.TestCase):
     """F1: the year obligation lives inside the node tree."""
 
     def test_floor_against_the_bound_year_anchor(self) -> None:
-        # The structures' priced form: the statement's year
-        # element at or after the bound year anchor (no literal
-        # operand — the anchor supplies the year at evaluation).
+        # The structures' priced form: the statement's year element
+        # at or after the bound year anchor.
         node = TemplateNode.year_compare(
             TemplateNode.term("2024", "2025"), YearRelation.AT_LEAST
         )

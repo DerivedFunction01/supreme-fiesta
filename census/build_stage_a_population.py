@@ -1,17 +1,7 @@
-"""Build the Stage A lowering population snapshot.
-
-Extracts the population of record from its sources in the main
-checkout (the finalized lineage does not carry harvest/ or
-pricing/): the battery's LEAVES and its composition sets from
-harvest/build_leaves.py, the two standing re-expression
-registers, and the counts master (per-leaf totals and capped
-cells). The snapshot is the lowering run's input of record;
-this builder is run once per population change, by hand, with
-the source checkout as its argument — the lowering itself never
-reaches outside this tree.
-
-Usage: build_stage_a_population.py <source-checkout> <output>
-"""
+"""Build the Stage A lowering population snapshot: the battery's
+leaves and composition sets, the two standing re-expression
+registers, and the counts master, extracted from their sources.
+Usage: build_stage_a_population.py <source-checkout> <output>"""
 
 from __future__ import annotations
 

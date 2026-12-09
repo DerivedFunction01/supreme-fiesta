@@ -1,44 +1,7 @@
-"""Stage B execution: the firing plan's runner, the set
-provider, and the chain runner.
-
-Stage A emits a dependency-ordered firing plan; this module
-is the execution side that consumes it. Three services:
-
-- the plan runner: fires the plan's leaves in dependency
-  order through an injected transport (the harvest seam's
-  form — the endpoint lives at the call site, never in this
-  package), materializing each leaf's document set once. A
-  leaf already fired under an earlier step is reused, never
-  re-fired: the shared legs the plan orders first are fired
-  once and every dependent step reads the stored set. The
-  10,000-hit cap executes here as the plan directs: a leaf
-  whose count breaches the cap fires its priced cap-split
-  (the plan's partition of the leaf) instead, each part
-  itself under the cap; a breach with no split priced, or a
-  split part still over the cap, refuses the plan at that
-  step with the count named — a capped leaf is never
-  silently truncated, and no later step runs on a partial
-  plan.
-- the set provider: assembles the `sets` mapping a ChainSpec
-  declares, in hierarchy order (documents, then section,
-  paragraph/table, sentence, phrase, word sets), from the
-  hit cache's postings and spans, the plan runner's
-  materialized sets, and the partition index. A set it
-  cannot supply is a named miss with its level and reason —
-  the chain does not evaluate on a partial mapping, and a
-  miss is never a silent empty.
-- the chain runner: evaluates the chain over the supplied
-  sets (the chainspec evaluator, (spec, sets) and nothing
-  else) and shapes the detection: the surviving spans are
-  the evidence, grouped by document; a refusal is the
-  evaluator's named algebra step.
-
-The plan form consumed here is this module's contract:
-ordered steps, each naming its leaf, its source, the
-earlier steps it depends on, and its priced cap-split when
-one is priced. Stage A's landed emission form reconciles
-against it at the fan-in.
-"""
+"""Stage B execution: the firing plan's runner, the set provider,
+and the chain runner. The plan runner fires leaves in dependency
+order through an injected transport; the provider assembles a
+chain's declared sets from the store; the runner evaluates."""
 
 from __future__ import annotations
 
@@ -139,8 +102,7 @@ class FireOutcome:
 
 # The transport seam: (step, split part or None) -> outcome.
 # The whole-leaf fire passes None; a cap-split part passes its
-# partition value. Counts come back on every fire — counts
-# first, sets after, in the program's probe discipline.
+# partition value. Counts come back on every fire.
 FireTransport = Callable[[FiringStep, str | None], FireOutcome]
 
 
@@ -172,11 +134,9 @@ class PlanExecution:
 
 
 def execute_plan(plan: FiringPlan, fire: FireTransport) -> PlanExecution:
-    """Fire the plan in its order. Each leaf fires once per
-    (leaf, source); a later step naming the same leaf reads
-    the stored set. A cap breach fires the step's priced
-    split in place of the whole leaf; an unpriced or
-    still-breaching breach refuses and halts the plan."""
+    """Fire the plan in its order; each leaf fires once per (leaf,
+    source). A cap breach fires the step's priced split; an
+    unpriced or still-breaching breach refuses, halting the plan."""
     materialized: dict[str, frozenset[str]] = {}
     fired: dict[tuple[str, str], tuple[frozenset[str], int]] = {}
     trace: list[PlanStepTrace] = []
@@ -279,14 +239,9 @@ class SetMiss:
 
 
 class StoreSetProvider:
-    """Assembles a chain's sets from the store: the plan
-    runner's materialized document sets by step name, leaf
-    postings and spans from the hit cache under the run's
-    snapshot, and partition sets from the partition index.
-    Resolution follows the cache's provenance discipline: a
-    leaf registered under both sources is a miss until a run
-    states its source, and a span set over an EFTS leaf is a
-    miss — EFTS postings carry no positions."""
+    """Assembles a chain's sets from the store: the plan runner's
+    materialized sets, leaf postings and spans from the hit cache
+    under the run's snapshot, and partition sets from the index."""
 
     def __init__(
         self,
@@ -367,10 +322,8 @@ class StoreSetProvider:
 @dataclass(frozen=True, slots=True)
 class StageBResult:
     """One chain's detection: the surviving spans grouped by
-    document are the evidence; for a document-kind chain the
-    document set itself is the result. `evaluated` is False
-    when the provider's misses stopped the run before
-    evaluation — the misses name what the store lacks."""
+    document are the evidence. `evaluated` is False when the
+    provider's misses stopped the run before evaluation."""
 
     target_state: str
     evaluated: bool

@@ -1,8 +1,6 @@
 """EFTSLeafIR + syntax validator contract tests: the validator
 accepts the recorded valid forms and refuses each named invalid
-form with the violated fact named — a refused NEAR is never
-degraded to AND.
-"""
+form with the violated fact named."""
 
 from __future__ import annotations
 
@@ -150,10 +148,8 @@ class PhraseLockTests(unittest.TestCase):
 
 
 class AnchorRuleTests(unittest.TestCase):
-    """The anchoring rule (owner ruling, 2026-12-06): every
-    emitted leaf carries a derivative/hedging leg or a targeted
-    risk-class leg; a stance/negation/context-only leaf refuses
-    with the missing anchor named."""
+    """The anchoring rule (owner ruling): every emitted leaf
+    carries an anchor leg; a stance-only leaf refuses, named."""
 
     def assert_refused_unanchored(self, leaf: EFTSLeafIR) -> None:
         with self.assertRaises(LeafRefusedError) as caught:
@@ -208,10 +204,8 @@ class AnchorRuleTests(unittest.TestCase):
         validate_leaf(EFTSLeafIR(legs=(NearLeg("hedged", "positions", 15),)))
 
     def test_loose_anchor_near_shapes_refused(self) -> None:
-        # The owner's banned shapes, one convicting specimen each
-        # (restated 2026-12-06). A NEAR width in the priced set
-        # keeps the syntax facts green so the refusal measured is
-        # the anchoring rule alone.
+        # The owner's banned shapes, one specimen each; a priced
+        # width keeps syntax green, isolating the anchoring rule.
         for leaf in (
             # swap NEAR rate — the ir.near_ir_swap form: a class
             # token against a phrase fragment.
@@ -226,17 +220,14 @@ class AnchorRuleTests(unittest.TestCase):
             # cores chained, no content operand.
             EFTSLeafIR(legs=(NearLeg("swap", "hedge", 20),)),
             EFTSLeafIR(legs=(NearLeg("forward", "options", 15),)),
-            # The bare-year specimen stood here under
-            # ANCHOR_MISSING; it moved to the dedicated
-            # year-operand test when the leaf-level year refusal
-            # landed with its own fact (ANCHOR_YEAR_OPERAND).
+            # The bare-year specimen moved to the dedicated
+            # year-operand test (ANCHOR_YEAR_OPERAND).
         ):
             self.assert_refused_unanchored(leaf)
 
     def test_generic_operand_chains_refused(self) -> None:
         # Lane 14's loose-anchor census form (iii): an anchor
-        # token against a generic core or a class word is the
-        # loose class, not a content pairing.
+        # token against a generic core is the loose class.
         for leaf in (
             EFTSLeafIR(legs=(NearLeg("swap", "agreement", 20),)),
             EFTSLeafIR(legs=(NearLeg("swap", "credit", 20),)),
@@ -246,8 +237,7 @@ class AnchorRuleTests(unittest.TestCase):
 
     def test_year_operand_near_refuses_the_leaf(self) -> None:
         # Lane 14's form (i): a bare year as any NEAR operand
-        # refuses the leaf at authoring time, even beside an
-        # anchored leg.
+        # refuses the leaf at authoring time.
         leaf = EFTSLeafIR(
             legs=(
                 PhraseLeg("interest rate swaps"),
@@ -265,27 +255,22 @@ class AnchorRuleTests(unittest.TestCase):
             EFTSLeafIR(legs=(NearLeg("swap", "designated", 20),)),
             EFTSLeafIR(legs=(NearLeg("swap", "outstanding", 20),)),
             EFTSLeafIR(legs=(NearLeg("hedged", "positions", 15),)),
-            # The carve-back pair's leg: notional is
-            # derivative-specific content, so swap anchors
-            # against it.
+            # The carve-back pair's leg: notional is derivative-
+            # specific content, so swap anchors against it.
             EFTSLeafIR(legs=(NearLeg("swap", "notional", 20),)),
         ):
             validate_leaf(leaf)
 
     def test_notional_is_content_never_an_anchor(self) -> None:
         # Notional contents an anchored leg; it is not itself
-        # an anchor term, so a leg of notional against a value
-        # token carries no anchor.
+        # an anchor term, so notional x value carries no anchor.
         self.assert_refused_unanchored(
             EFTSLeafIR(legs=(NearLeg("notional", "value", 20),))
         )
 
     def test_b_zero_shape_requires_the_nonuse_role(self) -> None:
-        # Lane 14's third form: a NEAR leg pairing a zero/none
-        # operand with a value form is a non-use statement's
-        # shape (the gen.zero family). Under the default
-        # evidence role it refuses with NONUSE_ROLE_REQUIRED;
-        # re-roled to nonuse, the same leaf validates.
+        # Lane 14's third form: a zero/none NEAR operand with a
+        # value form refuses as evidence; re-roled, it validates.
         legs = (
             NearLeg("swap", "designated", 20),
             NearLeg("zero", "value", 20),
