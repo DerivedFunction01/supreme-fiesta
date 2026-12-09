@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import unittest
 
+from generator2.cooccurrence import WIDTHS as GENERATOR_NEAR_WIDTHS
+
 from derivative_user.engine.families.eftsleaf import (
     PRICED_WIDTHS,
     EFTSLeafIR,
@@ -22,7 +24,6 @@ from derivative_user.engine.families.eftsleaf import (
     leaf_anchor,
     validate_leaf,
 )
-from generator2.cooccurrence import WIDTHS as GENERATOR_NEAR_WIDTHS
 
 
 class ValidFormTests(unittest.TestCase):
