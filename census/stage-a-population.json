@@ -1,0 +1,7530 @@
+{
+ "battery": [
+  {
+   "cls": "gen",
+   "id": "gen.derivative",
+   "kind": "term",
+   "query": "derivative OR derivatives",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.hedging",
+   "kind": "term",
+   "query": "hedging",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.hedge",
+   "kind": "term",
+   "query": "hedge OR hedges",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.forward",
+   "kind": "term",
+   "query": "forward OR forwards",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.futures",
+   "kind": "term",
+   "query": "future OR futures",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.option",
+   "kind": "term",
+   "query": "option OR options",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.deriv_instruments",
+   "kind": "phrase",
+   "query": "\"derivative instruments\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.deriv_contracts",
+   "kind": "phrase",
+   "query": "\"derivative contracts\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.deriv_fin_instruments",
+   "kind": "phrase",
+   "query": "\"derivative financial instruments\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.hedging_instruments",
+   "kind": "phrase",
+   "query": "\"hedging instruments\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.designated_hedging_instr",
+   "kind": "phrase",
+   "query": "\"designated as hedging instruments\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.not_designated_hedging_instr",
+   "kind": "phrase",
+   "query": "\"not designated as hedging instruments\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.cash_flow_hedges",
+   "kind": "phrase",
+   "query": "\"cash flow hedges\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.cash_flow_hedge",
+   "kind": "phrase",
+   "query": "\"cash flow hedge\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.deriv_liabilities",
+   "kind": "phrase",
+   "query": "\"derivative liabilities\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.deriv_assets",
+   "kind": "phrase",
+   "query": "\"derivative assets\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.hedge_accounting",
+   "kind": "phrase",
+   "query": "\"hedge accounting\"",
+   "role": "evidence",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.derivatives_and_hedging",
+   "kind": "phrase",
+   "query": "\"derivatives and hedging\"",
+   "role": "evidence",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.entered_into",
+   "kind": "phrase",
+   "query": "\"entered into\"",
+   "role": "evidence",
+   "source": "verb"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.risk_management",
+   "kind": "phrase",
+   "query": "\"risk management\"",
+   "role": "context",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.notional",
+   "kind": "term",
+   "query": "notional",
+   "role": "anchor",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.fair_value",
+   "kind": "phrase",
+   "query": "\"fair value\"",
+   "role": "anchor",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.designated",
+   "kind": "term",
+   "query": "designated",
+   "role": "anchor",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.outstanding",
+   "kind": "term",
+   "query": "outstanding",
+   "role": "anchor",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.counterparty",
+   "kind": "term",
+   "query": "counterparty OR counterparties",
+   "role": "anchor",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.oci",
+   "kind": "phrase",
+   "query": "\"other comprehensive income\"",
+   "role": "anchor",
+   "source": "disambiguation"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.zero_fv_none",
+   "kind": "near",
+   "query": "none NEAR(10) \"fair value\"",
+   "role": "evidence",
+   "source": "tag-template"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.zero_fv_nil",
+   "kind": "near",
+   "query": "nil NEAR(10) \"fair value\"",
+   "role": "evidence",
+   "source": "tag-template"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.zero_fv_0",
+   "kind": "near",
+   "query": "0 NEAR(10) \"fair value\"",
+   "role": "evidence",
+   "source": "tag-template"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.zero_not_none",
+   "kind": "near",
+   "query": "none NEAR(10) notional",
+   "role": "evidence",
+   "source": "tag-template"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.zero_not_nil",
+   "kind": "near",
+   "query": "nil NEAR(10) notional",
+   "role": "evidence",
+   "source": "tag-template"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.zero_not_0",
+   "kind": "near",
+   "query": "0 NEAR(10) notional",
+   "role": "evidence",
+   "source": "tag-template"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.swap",
+   "kind": "term",
+   "query": "swap OR swaps",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.cap",
+   "kind": "term",
+   "query": "cap OR caps",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.floor",
+   "kind": "term",
+   "query": "floor OR floors",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.collar",
+   "kind": "term",
+   "query": "collar OR collars",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.swaption",
+   "kind": "term",
+   "query": "swaption OR swaptions",
+   "role": "evidence",
+   "source": "worked-shape"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.interest_rate",
+   "kind": "phrase",
+   "query": "\"interest rate\"",
+   "role": "context",
+   "source": "glue"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.irs",
+   "kind": "phrase",
+   "query": "\"interest rate swap\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.irs_pl",
+   "kind": "phrase",
+   "query": "\"interest rate swaps\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ircap",
+   "kind": "phrase",
+   "query": "\"interest rate cap\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ircaps",
+   "kind": "phrase",
+   "query": "\"interest rate caps\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.irfloor",
+   "kind": "phrase",
+   "query": "\"interest rate floor\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.irfloors",
+   "kind": "phrase",
+   "query": "\"interest rate floors\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ircollar",
+   "kind": "phrase",
+   "query": "\"interest rate collar\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ircollars",
+   "kind": "phrase",
+   "query": "\"interest rate collars\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.swap_agreement",
+   "kind": "phrase",
+   "query": "\"swap agreement\"",
+   "role": "evidence",
+   "source": "pass1-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.swap_agreements",
+   "kind": "phrase",
+   "query": "\"swap agreements\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.irs_agreements",
+   "kind": "phrase",
+   "query": "\"interest rate swap agreements\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.treasury_lock",
+   "kind": "phrase",
+   "query": "\"treasury lock\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.treasury_locks",
+   "kind": "phrase",
+   "query": "\"treasury locks\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.treasury_rate_lock",
+   "kind": "phrase",
+   "query": "\"treasury rate lock\"",
+   "role": "battery",
+   "source": "tree-pass-treasury-locks"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.treasury_rate_locks",
+   "kind": "phrase",
+   "query": "\"treasury rate locks\"",
+   "role": "battery",
+   "source": "tree-pass-treasury-locks"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.forward_starting",
+   "kind": "phrase",
+   "query": "\"forward starting swap\"",
+   "role": "evidence",
+   "source": "generator"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.forward_starting_hyph",
+   "kind": "phrase",
+   "query": "\"forward-starting swap\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ir_futures",
+   "kind": "phrase",
+   "query": "\"interest rate futures\"",
+   "role": "evidence",
+   "source": "pass1-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ir_contracts",
+   "kind": "phrase",
+   "query": "\"interest rate contracts\"",
+   "role": "evidence",
+   "source": "pass1-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.basis_swap",
+   "kind": "phrase",
+   "query": "\"basis swap\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.fra",
+   "kind": "phrase",
+   "query": "\"forward rate agreement\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.pay_fixed",
+   "kind": "phrase",
+   "query": "\"pay fixed\"",
+   "role": "evidence",
+   "source": "generator"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.receive_fixed",
+   "kind": "phrase",
+   "query": "\"receive fixed\"",
+   "role": "evidence",
+   "source": "generator"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.near_ir_swap",
+   "kind": "near",
+   "query": "\"interest rate\" NEAR(6) swap",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.near_swap_notional",
+   "kind": "near",
+   "query": "swap NEAR(20) notional",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.near_swap_designated",
+   "kind": "near",
+   "query": "swap NEAR(20) designated",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.near_swap_outstanding",
+   "kind": "near",
+   "query": "swap NEAR(20) outstanding",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.near_swap_fv",
+   "kind": "near",
+   "query": "swap NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.foreign_exchange",
+   "kind": "phrase",
+   "query": "\"foreign exchange\"",
+   "role": "context",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.foreign_currency",
+   "kind": "phrase",
+   "query": "\"foreign currency\"",
+   "role": "context",
+   "source": "glue"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.currency",
+   "kind": "term",
+   "query": "currency OR currencies",
+   "role": "context",
+   "source": "glue"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.currency_swap",
+   "kind": "phrase",
+   "query": "\"currency swap\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.currency_swaps",
+   "kind": "phrase",
+   "query": "\"currency swaps\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cross_currency",
+   "kind": "phrase",
+   "query": "\"cross currency swap\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fx_contract",
+   "kind": "phrase",
+   "query": "\"foreign exchange contract\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fx_contracts",
+   "kind": "phrase",
+   "query": "\"foreign exchange contracts\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fx_forward",
+   "kind": "phrase",
+   "query": "\"foreign exchange forward\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fx_forwards",
+   "kind": "phrase",
+   "query": "\"foreign exchange forwards\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.currency_forward",
+   "kind": "phrase",
+   "query": "\"currency forward\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.currency_option",
+   "kind": "phrase",
+   "query": "\"currency option\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fcf_contracts",
+   "kind": "phrase",
+   "query": "\"foreign currency forward contracts\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fce_contracts",
+   "kind": "phrase",
+   "query": "\"foreign currency exchange contracts\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.forward_currency_exchange",
+   "kind": "phrase",
+   "query": "\"forward currency exchange contracts\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fc_derivatives",
+   "kind": "phrase",
+   "query": "\"foreign currency derivatives\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fc_hedge_contracts",
+   "kind": "phrase",
+   "query": "\"foreign currency hedge contracts\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf",
+   "kind": "phrase",
+   "query": "\"non-deliverable forward\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.fc_risk",
+   "kind": "phrase",
+   "query": "\"foreign currency risk\"",
+   "role": "context",
+   "source": "generator"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.exchange_rate_risk",
+   "kind": "phrase",
+   "query": "\"exchange rate risk\"",
+   "role": "context",
+   "source": "generator"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.near_currency_swap",
+   "kind": "near",
+   "query": "currency NEAR(15) swap",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.near_currency_forward",
+   "kind": "near",
+   "query": "currency NEAR(15) forward",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.near_currency_contract",
+   "kind": "near",
+   "query": "currency NEAR(15) contract",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.near_fx_notional",
+   "kind": "near",
+   "query": "\"foreign exchange\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity",
+   "kind": "term",
+   "query": "commodity OR commodities",
+   "role": "context",
+   "source": "glue"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_contract",
+   "kind": "phrase",
+   "query": "\"commodity contract\"",
+   "role": "evidence",
+   "source": "pass1-cp"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_contracts",
+   "kind": "phrase",
+   "query": "\"commodity contracts\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_derivative",
+   "kind": "phrase",
+   "query": "\"commodity derivative\"",
+   "role": "evidence",
+   "source": "pass1-cp"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_derivatives",
+   "kind": "phrase",
+   "query": "\"commodity derivatives\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_futures",
+   "kind": "phrase",
+   "query": "\"commodity futures\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_swap",
+   "kind": "phrase",
+   "query": "\"commodity swap\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_swaps",
+   "kind": "phrase",
+   "query": "\"commodity swaps\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_forwards",
+   "kind": "phrase",
+   "query": "\"commodity forwards\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.zero_cost_collar_hyph",
+   "kind": "phrase",
+   "query": "\"zero-cost collar\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.zero_cost_collars_hyph",
+   "kind": "phrase",
+   "query": "\"zero-cost collars\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.zero_cost_collar",
+   "kind": "phrase",
+   "query": "\"zero cost collar\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.commodity_price_risk",
+   "kind": "phrase",
+   "query": "\"commodity price risk\"",
+   "role": "context",
+   "source": "generator"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.near_comm_designated",
+   "kind": "near",
+   "query": "commodity NEAR(20) designated",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.near_comm_notional",
+   "kind": "near",
+   "query": "commodity NEAR(20) notional",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.near_comm_fv",
+   "kind": "near",
+   "query": "commodity NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.near_deriv_comm",
+   "kind": "near",
+   "query": "derivative NEAR(15) commodity",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.near_comm_contract",
+   "kind": "near",
+   "query": "commodity NEAR(10) contract",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.forward_freight",
+   "kind": "phrase",
+   "query": "\"forward freight agreements\"",
+   "role": "other",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.weather_derivatives",
+   "kind": "phrase",
+   "query": "\"weather derivatives\"",
+   "role": "other",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.cds",
+   "kind": "phrase",
+   "query": "\"credit default swap\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.cds_pl",
+   "kind": "phrase",
+   "query": "\"credit default swaps\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.credit_default",
+   "kind": "phrase",
+   "query": "\"credit default\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.credit_derivatives",
+   "kind": "phrase",
+   "query": "\"credit derivatives\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.cds_acronym",
+   "kind": "term",
+   "query": "cds",
+   "role": "evidence",
+   "source": "pass1-cr"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.basket_default_swap",
+   "kind": "phrase",
+   "query": "\"basket default swap\"",
+   "role": "evidence",
+   "source": "old"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.protection_contract",
+   "kind": "phrase",
+   "query": "\"protection contract\"",
+   "role": "evidence",
+   "source": "old"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.credit_linked",
+   "kind": "phrase",
+   "query": "\"credit-linked note\"",
+   "role": "evidence",
+   "source": "pass1-cr"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.credit_linked_pl",
+   "kind": "phrase",
+   "query": "\"credit-linked notes\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.credit_linked_unhyph",
+   "kind": "phrase",
+   "query": "\"credit linked notes\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.cds_index",
+   "kind": "phrase",
+   "query": "\"credit default swap index\"",
+   "role": "evidence",
+   "source": "battery-core"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.credit_risk",
+   "kind": "phrase",
+   "query": "\"credit risk\"",
+   "role": "context",
+   "source": "generator"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.near_credit_swap",
+   "kind": "near",
+   "query": "credit NEAR(15) swap",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.near_cds_notional",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(15) notional",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.near_cds_prot_sold",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(15) \"protection sold\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.near_cds_prot_bought",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(15) \"protection bought\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.near_ref_entity",
+   "kind": "near",
+   "query": "\"reference entity\" NEAR(15) credit",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.near_ref_obligation",
+   "kind": "near",
+   "query": "\"reference obligation\" NEAR(15) credit",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.equity_swap",
+   "kind": "phrase",
+   "query": "\"equity swap\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.equity_swaps",
+   "kind": "phrase",
+   "query": "\"equity swaps\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.equity_forward",
+   "kind": "phrase",
+   "query": "\"equity forward\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.equity_forwards",
+   "kind": "phrase",
+   "query": "\"equity forwards\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.equity_derivative",
+   "kind": "phrase",
+   "query": "\"equity derivative\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.equity_derivatives",
+   "kind": "phrase",
+   "query": "\"equity derivatives\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.total_return_swap",
+   "kind": "phrase",
+   "query": "\"total return swap\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.total_return_swaps",
+   "kind": "phrase",
+   "query": "\"total return swaps\"",
+   "role": "evidence",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.warrant_liability",
+   "kind": "phrase",
+   "query": "\"warrant liability\"",
+   "role": "issuer",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.warrant_liabilities",
+   "kind": "phrase",
+   "query": "\"warrant liabilities\"",
+   "role": "issuer",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.warrants_outstanding",
+   "kind": "phrase",
+   "query": "\"warrants outstanding\"",
+   "role": "issuer",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.equity_price_risk",
+   "kind": "phrase",
+   "query": "\"equity price risk\"",
+   "role": "context",
+   "source": "generator"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.near_equity_swap",
+   "kind": "near",
+   "query": "equity NEAR(15) swap",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.near_equity_forward",
+   "kind": "near",
+   "query": "equity NEAR(15) forward",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.near_equity_contract",
+   "kind": "near",
+   "query": "equity NEAR(15) contract",
+   "role": "evidence",
+   "source": "structures"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.near_warrant_deriv",
+   "kind": "near",
+   "query": "warrant NEAR(20) derivative",
+   "role": "issuer",
+   "source": "mined"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.accum_oci",
+   "kind": "phrase",
+   "query": "\"accumulated other comprehensive income\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.reclass_out_of_aoci",
+   "kind": "phrase",
+   "query": "\"reclassifications out of accumulated other comprehensive income\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.reclassed_out_of_aoci",
+   "kind": "phrase",
+   "query": "\"reclassified out of accumulated other comprehensive income\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.amounts_reclassed_aoci",
+   "kind": "phrase",
+   "query": "\"amounts reclassified out of accumulated other comprehensive income\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.reclass_adjustment",
+   "kind": "phrase",
+   "query": "\"reclassification adjustment\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.reclass_adjustments",
+   "kind": "phrase",
+   "query": "\"reclassification adjustments\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.near_reclass_aoci",
+   "kind": "near",
+   "query": "reclassification NEAR(20) \"accumulated other comprehensive income\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.risk_participation",
+   "kind": "phrase",
+   "query": "\"risk participation\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.risk_participations",
+   "kind": "phrase",
+   "query": "\"risk participations\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.swap_participation",
+   "kind": "phrase",
+   "query": "\"swap participation\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.swap_participations",
+   "kind": "phrase",
+   "query": "\"swap participations\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.near_participation_swap",
+   "kind": "near",
+   "query": "participation NEAR(20) swap",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.dedesignated",
+   "kind": "term",
+   "query": "dedesignated",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.dedesignation",
+   "kind": "term",
+   "query": "dedesignation",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.discontinued_hedge_acct",
+   "kind": "phrase",
+   "query": "\"discontinued hedge accounting\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.no_longer_designated",
+   "kind": "phrase",
+   "query": "\"no longer designated\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.near_dedesig_hedge",
+   "kind": "near",
+   "query": "dedesignated NEAR(20) hedge",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.bitcoin",
+   "kind": "term",
+   "query": "bitcoin OR bitcoins",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.ethereum",
+   "kind": "term",
+   "query": "ethereum",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.crypto_term",
+   "kind": "term",
+   "query": "crypto",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.cryptocurrency",
+   "kind": "term",
+   "query": "cryptocurrency OR cryptocurrencies",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.bitcoin_futures",
+   "kind": "phrase",
+   "query": "\"bitcoin futures\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.bitcoin_future",
+   "kind": "phrase",
+   "query": "\"bitcoin future\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.crypto_derivatives",
+   "kind": "phrase",
+   "query": "\"crypto derivatives\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.cryptocurrency_derivatives",
+   "kind": "phrase",
+   "query": "\"cryptocurrency derivatives\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.digital_assets",
+   "kind": "phrase",
+   "query": "\"digital assets\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.digital_asset",
+   "kind": "phrase",
+   "query": "\"digital asset\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.stablecoin",
+   "kind": "term",
+   "query": "stablecoin OR stablecoins",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.virtual_currency",
+   "kind": "phrase",
+   "query": "\"virtual currency\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.digital_currency",
+   "kind": "phrase",
+   "query": "\"digital currency\"",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.near_crypto_deriv",
+   "kind": "near",
+   "query": "crypto NEAR(20) derivative",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.near_bitcoin_futures",
+   "kind": "near",
+   "query": "bitcoin NEAR(10) futures",
+   "role": "evidence",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.blockchain",
+   "kind": "term",
+   "query": "blockchain",
+   "role": "context",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.distributed_ledger",
+   "kind": "phrase",
+   "query": "\"distributed ledger\"",
+   "role": "context",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.smart_contracts",
+   "kind": "phrase",
+   "query": "\"smart contracts\"",
+   "role": "context",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "crypto",
+   "id": "crypto.digital_tokens",
+   "kind": "phrase",
+   "query": "\"digital tokens\"",
+   "role": "context",
+   "source": "lane13-ask"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.stock_options",
+   "kind": "phrase",
+   "query": "\"stock options\"",
+   "role": "contamination",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.option_pricing_model",
+   "kind": "phrase",
+   "query": "\"option pricing model\"",
+   "role": "contamination",
+   "source": "mined"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.black_scholes",
+   "kind": "phrase",
+   "query": "\"black scholes\"",
+   "role": "contamination",
+   "source": "tag-template"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.monte_carlo",
+   "kind": "phrase",
+   "query": "\"monte carlo\"",
+   "role": "contamination",
+   "source": "mined"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_euro",
+   "kind": "phrase",
+   "query": "\"euro\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_japanese_yen",
+   "kind": "phrase",
+   "query": "\"Japanese yen\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_pound_sterling",
+   "kind": "phrase",
+   "query": "\"pound sterling\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_canadian_dollar",
+   "kind": "phrase",
+   "query": "\"Canadian dollar\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_australian_dollar",
+   "kind": "phrase",
+   "query": "\"Australian dollar\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_swiss_franc",
+   "kind": "phrase",
+   "query": "\"Swiss franc\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_mexican_peso",
+   "kind": "phrase",
+   "query": "\"Mexican peso\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_chinese_yuan",
+   "kind": "phrase",
+   "query": "\"Chinese yuan\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_renminbi",
+   "kind": "phrase",
+   "query": "\"renminbi\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_brazilian_real",
+   "kind": "phrase",
+   "query": "\"Brazilian real\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_korean_won",
+   "kind": "phrase",
+   "query": "\"Korean won\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.cur_indian_rupee",
+   "kind": "phrase",
+   "query": "\"Indian rupee\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_crude_oil",
+   "kind": "phrase",
+   "query": "\"crude oil\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_natural_gas",
+   "kind": "phrase",
+   "query": "\"natural gas\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_heating_oil",
+   "kind": "phrase",
+   "query": "\"heating oil\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_gasoline",
+   "kind": "phrase",
+   "query": "\"gasoline\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_gold",
+   "kind": "phrase",
+   "query": "\"gold\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_silver",
+   "kind": "phrase",
+   "query": "\"silver\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_copper",
+   "kind": "phrase",
+   "query": "\"copper\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_aluminum",
+   "kind": "phrase",
+   "query": "\"aluminum\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_corn",
+   "kind": "phrase",
+   "query": "\"corn\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_wheat",
+   "kind": "phrase",
+   "query": "\"wheat\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_soybeans",
+   "kind": "phrase",
+   "query": "\"soybeans\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_cattle",
+   "kind": "phrase",
+   "query": "\"cattle\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_coffee",
+   "kind": "phrase",
+   "query": "\"coffee\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_electricity",
+   "kind": "phrase",
+   "query": "\"electricity\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_coal",
+   "kind": "phrase",
+   "query": "\"coal\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.com_propane",
+   "kind": "phrase",
+   "query": "\"propane\"",
+   "role": "evidence",
+   "source": "spec7-specific"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_conv_option_liab",
+   "kind": "phrase",
+   "query": "\"conversion option liability\"",
+   "role": "conv_option_liability: conv_option_liab",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_conv_option_liabs",
+   "kind": "phrase",
+   "query": "\"conversion option liabilities\"",
+   "role": "conv_option_liability: conv_option_liab (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_conv_option_any",
+   "kind": "phrase",
+   "query": "\"conversion option\"",
+   "role": "conv_option_liability: conv_option_any",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_conv_option_anys",
+   "kind": "phrase",
+   "query": "\"conversion options\"",
+   "role": "conv_option_liability: conv_option_any (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_bifurcated_conv_option",
+   "kind": "phrase",
+   "query": "\"bifurcated conversion option\"",
+   "role": "bifurcated_conversion: bifurcated_conv_option",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_bifurcated_conv_options",
+   "kind": "phrase",
+   "query": "\"bifurcated conversion options\"",
+   "role": "bifurcated_conversion: bifurcated_conv_option (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_bifurcated_conv_deriv",
+   "kind": "near",
+   "query": "bifurcated NEAR(15) conversion",
+   "role": "bifurcated_conversion: bifurcated_conv_deriv (window form as NEAR(15) approximation)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_embedded_conv",
+   "kind": "phrase",
+   "query": "\"embedded conversion option\"",
+   "role": "bifurcated_conversion: embedded_conv",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_embedded_convs",
+   "kind": "phrase",
+   "query": "\"embedded conversion options\"",
+   "role": "bifurcated_conversion: embedded_conv (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_no_bifurcation",
+   "kind": "phrase",
+   "query": "\"no bifurcation\"",
+   "role": "bifurcated_conversion: no_bifurcation (negative window form as phrase approximation)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_call_warrant",
+   "kind": "phrase",
+   "query": "\"call warrant\"",
+   "role": "call_put_warrants: call_warrant",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_call_warrants",
+   "kind": "phrase",
+   "query": "\"call warrants\"",
+   "role": "call_put_warrants: call_warrant (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_put_warrant",
+   "kind": "phrase",
+   "query": "\"put warrant\"",
+   "role": "call_put_warrants: put_warrant",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_put_warrants",
+   "kind": "phrase",
+   "query": "\"put warrants\"",
+   "role": "call_put_warrants: put_warrant (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_call_spread",
+   "kind": "phrase",
+   "query": "\"call spread\"",
+   "role": "call_spreads: call_spread",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_call_spreads",
+   "kind": "phrase",
+   "query": "\"call spreads\"",
+   "role": "call_spreads: call_spread (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_capped_call",
+   "kind": "phrase",
+   "query": "\"capped call\"",
+   "role": "capped_calls: capped_call",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_capped_calls",
+   "kind": "phrase",
+   "query": "\"capped calls\"",
+   "role": "capped_calls: capped_call (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_asr",
+   "kind": "phrase",
+   "query": "\"accelerated share repurchase\"",
+   "role": "asr: asr",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_asrs",
+   "kind": "phrase",
+   "query": "\"accelerated share repurchases\"",
+   "role": "asr: asr (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_asr_completed",
+   "kind": "phrase",
+   "query": "\"completed accelerated share repurchase\"",
+   "role": "asr: asr_completed (window form as phrase approximation)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_margin_loan",
+   "kind": "phrase",
+   "query": "\"margin loan\"",
+   "role": "margin_loans: margin_loan",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_margin_loans",
+   "kind": "phrase",
+   "query": "\"margin loans\"",
+   "role": "margin_loans: margin_loan (plural)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_index_bare",
+   "kind": "phrase",
+   "query": "\"stock index\"",
+   "role": "market_index: index_bare (generic arm only - the named-index arms are not one EFTS phrase)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_index_instrument_opt",
+   "kind": "phrase",
+   "query": "\"index options\"",
+   "role": "market_index: index_instrument (options arm)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_index_instrument_fut",
+   "kind": "phrase",
+   "query": "\"index futures\"",
+   "role": "market_index: index_instrument (futures arm)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_margin_loan_near_deriv",
+   "kind": "near",
+   "query": "margin NEAR(20) derivative",
+   "role": "margin_loans: margin_loan_near_deriv (anchor-token approximation of the pass-2 NEAR pair)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_warrant_near_held",
+   "kind": "near",
+   "query": "warrant NEAR(20) held",
+   "role": "call_put_warrants: warrant_near_held (anchor-token approximation)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_index_near_deriv",
+   "kind": "near",
+   "query": "index NEAR(20) derivative",
+   "role": "market_index: index_near_deriv (anchor-token approximation)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_asr_near_outstanding",
+   "kind": "near",
+   "query": "accelerated NEAR(20) outstanding",
+   "role": "asr: asr_near_outstanding (anchor-token approximation)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_conv_option_any_near",
+   "kind": "near",
+   "query": "conversion NEAR(15) option",
+   "role": "conv_option_liability: conv_option_any NEAR companion (loose)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_call_warrant_near",
+   "kind": "near",
+   "query": "call NEAR(15) warrant",
+   "role": "call_put_warrants: call_warrant NEAR companion (loose)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_put_warrant_near",
+   "kind": "near",
+   "query": "put NEAR(15) warrant",
+   "role": "call_put_warrants: put_warrant NEAR companion (loose)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_margin_loan_near",
+   "kind": "near",
+   "query": "margin NEAR(15) loan",
+   "role": "margin_loans: margin_loan NEAR companion (loose)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_index_bare_near",
+   "kind": "near",
+   "query": "stock NEAR(15) index",
+   "role": "market_index: index_bare NEAR companion (loose)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "eq",
+   "id": "eq.gq_asr_near",
+   "kind": "near",
+   "query": "accelerated NEAR(15) repurchase",
+   "role": "asr: asr NEAR companion (loose)",
+   "source": "lane15-eq-queue"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_recognized_earnings",
+   "kind": "near",
+   "query": "recognized NEAR(8) earnings",
+   "role": "statement-location signature: recognized NEAR(8) earnings (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_recognized_income",
+   "kind": "near",
+   "query": "recognized NEAR(8) income",
+   "role": "statement-location signature: recognized NEAR(8) income (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_recognized_equity",
+   "kind": "near",
+   "query": "recognized NEAR(8) equity",
+   "role": "statement-location signature: recognized NEAR(8) equity (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_recorded_earnings",
+   "kind": "near",
+   "query": "recorded NEAR(8) earnings",
+   "role": "statement-location signature: recorded NEAR(8) earnings (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_recorded_income",
+   "kind": "near",
+   "query": "recorded NEAR(8) income",
+   "role": "statement-location signature: recorded NEAR(8) income (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_recorded_equity",
+   "kind": "near",
+   "query": "recorded NEAR(8) equity",
+   "role": "statement-location signature: recorded NEAR(8) equity (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_reflected_earnings",
+   "kind": "near",
+   "query": "reflected NEAR(8) earnings",
+   "role": "statement-location signature: reflected NEAR(8) earnings (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_reflected_income",
+   "kind": "near",
+   "query": "reflected NEAR(8) income",
+   "role": "statement-location signature: reflected NEAR(8) income (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_reflected_equity",
+   "kind": "near",
+   "query": "reflected NEAR(8) equity",
+   "role": "statement-location signature: reflected NEAR(8) equity (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_reported_earnings",
+   "kind": "near",
+   "query": "reported NEAR(8) earnings",
+   "role": "statement-location signature: reported NEAR(8) earnings (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_reported_income",
+   "kind": "near",
+   "query": "reported NEAR(8) income",
+   "role": "statement-location signature: reported NEAR(8) income (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_reported_equity",
+   "kind": "near",
+   "query": "reported NEAR(8) equity",
+   "role": "statement-location signature: reported NEAR(8) equity (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_included_earnings",
+   "kind": "near",
+   "query": "included NEAR(8) earnings",
+   "role": "statement-location signature: included NEAR(8) earnings (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_included_income",
+   "kind": "near",
+   "query": "included NEAR(8) income",
+   "role": "statement-location signature: included NEAR(8) income (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_included_equity",
+   "kind": "near",
+   "query": "included NEAR(8) equity",
+   "role": "statement-location signature: included NEAR(8) equity (BS_LOC_REGEX composition)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.aoci_accum_income",
+   "kind": "phrase",
+   "query": "\"accumulated other comprehensive income\"",
+   "role": "AOCI phrase form (tight)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.aoci_accum_loss",
+   "kind": "phrase",
+   "query": "\"accumulated other comprehensive loss\"",
+   "role": "AOCI phrase form (tight)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_comprehensive_income",
+   "kind": "phrase",
+   "query": "\"comprehensive income\"",
+   "role": "statement-location term (PnL/AOCI family)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.sig_statement_operations",
+   "kind": "phrase",
+   "query": "\"statement of operations\"",
+   "role": "statement-location term (PnL/AOCI family)",
+   "source": "tree-pass-pnl-aoci"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_strike_price",
+   "kind": "phrase",
+   "query": "\"strike price\"",
+   "role": "strike mechanism (tight)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_strike_prices",
+   "kind": "phrase",
+   "query": "\"strike prices\"",
+   "role": "strike mechanism (tight, plural)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_strike_near",
+   "kind": "near",
+   "query": "strike NEAR(10) option",
+   "role": "strike mechanism NEAR companion (loose, class context option)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_barrier_option",
+   "kind": "phrase",
+   "query": "\"barrier option\"",
+   "role": "barrier structure (tight)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_barrier_options",
+   "kind": "phrase",
+   "query": "\"barrier options\"",
+   "role": "barrier structure (tight, plural)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_barrier_near",
+   "kind": "near",
+   "query": "barrier NEAR(10) option",
+   "role": "barrier structure NEAR companion (loose)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_knockin_option",
+   "kind": "phrase",
+   "query": "\"knock-in option\"",
+   "role": "barrier structure family: knock-in",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_knockout_option",
+   "kind": "phrase",
+   "query": "\"knock-out option\"",
+   "role": "barrier structure family: knock-out",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_asian_option",
+   "kind": "phrase",
+   "query": "\"Asian option\"",
+   "role": "Asian structure (tight)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_asian_options",
+   "kind": "phrase",
+   "query": "\"Asian options\"",
+   "role": "Asian structure (tight, plural)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_asian_near",
+   "kind": "near",
+   "query": "asian NEAR(10) option",
+   "role": "Asian structure NEAR companion (loose)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_lookback_option",
+   "kind": "phrase",
+   "query": "\"lookback option\"",
+   "role": "lookback structure (tight)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_lookback_options",
+   "kind": "phrase",
+   "query": "\"lookback options\"",
+   "role": "lookback structure (tight, plural)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_lookback_near",
+   "kind": "near",
+   "query": "lookback NEAR(10) option",
+   "role": "lookback structure NEAR companion (loose)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_binary_option",
+   "kind": "phrase",
+   "query": "\"binary option\"",
+   "role": "digital/binary structure",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_binary_options",
+   "kind": "phrase",
+   "query": "\"binary options\"",
+   "role": "digital/binary structure (plural)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_digital_option",
+   "kind": "phrase",
+   "query": "\"digital option\"",
+   "role": "digital/binary structure",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.x_digital_options",
+   "kind": "phrase",
+   "query": "\"digital options\"",
+   "role": "digital/binary structure (plural)",
+   "source": "owner-exotic-check"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_futures",
+   "kind": "phrase",
+   "query": "\"special futures\"",
+   "role": "generator pool term (undrawn): special futures",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_futures_near",
+   "kind": "near",
+   "query": "special NEAR(10) futures",
+   "role": "special futures NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_other",
+   "kind": "phrase",
+   "query": "\"special other\"",
+   "role": "generator pool term (undrawn): special other",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_other_near",
+   "kind": "near",
+   "query": "special NEAR(10) other",
+   "role": "special other NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_swap",
+   "kind": "phrase",
+   "query": "\"special swap\"",
+   "role": "generator pool term (undrawn): special swap",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_swap_near",
+   "kind": "near",
+   "query": "special NEAR(10) swap",
+   "role": "special swap NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_spread",
+   "kind": "phrase",
+   "query": "\"special spread\"",
+   "role": "generator pool term (undrawn): special spread",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_special_spread_near",
+   "kind": "near",
+   "query": "special NEAR(10) spread",
+   "role": "special spread NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_trading_collar",
+   "kind": "phrase",
+   "query": "\"trading collar\"",
+   "role": "generator pool term (undrawn): trading collar",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_trading_collar_near",
+   "kind": "near",
+   "query": "trading NEAR(10) collar",
+   "role": "trading collar NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_trading_option",
+   "kind": "phrase",
+   "query": "\"trading option\"",
+   "role": "generator pool term (undrawn): trading option",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_trading_option_near",
+   "kind": "near",
+   "query": "trading NEAR(10) option",
+   "role": "trading option NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_core_option",
+   "kind": "phrase",
+   "query": "\"core option\"",
+   "role": "generator pool term (undrawn): core option",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_core_option_near",
+   "kind": "near",
+   "query": "core NEAR(10) option",
+   "role": "core option NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_derivative_activities",
+   "kind": "phrase",
+   "query": "\"derivative activities\"",
+   "role": "activities suffix, expanded: derivative activities",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_futures_activities",
+   "kind": "phrase",
+   "query": "\"futures activities\"",
+   "role": "activities suffix, expanded: futures activities",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_swap_activities",
+   "kind": "phrase",
+   "query": "\"swap activities\"",
+   "role": "activities suffix, expanded: swap activities",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_basis_swap",
+   "kind": "phrase",
+   "query": "\"basis swap\"",
+   "role": "tail specimen: basis swap",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_basis_swaps",
+   "kind": "phrase",
+   "query": "\"basis swaps\"",
+   "role": "tail specimen: basis swap (plural)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.tail_participating_forward",
+   "kind": "phrase",
+   "query": "\"participating forward\"",
+   "role": "tail specimen: participating forward",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.tail_participating_forwards",
+   "kind": "phrase",
+   "query": "\"participating forwards\"",
+   "role": "tail specimen: participating forward (plural)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_costless_collar",
+   "kind": "phrase",
+   "query": "\"costless collar\"",
+   "role": "tail specimen: costless collar",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_costless_collars",
+   "kind": "phrase",
+   "query": "\"costless collars\"",
+   "role": "tail specimen: costless collar (plural)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_contract_for_difference",
+   "kind": "phrase",
+   "query": "\"contract for difference\"",
+   "role": "tail specimen: CfD",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_contracts_for_difference",
+   "kind": "phrase",
+   "query": "\"contracts for difference\"",
+   "role": "tail specimen: CfD (plural)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_cfd_term",
+   "kind": "term",
+   "query": "CFD",
+   "role": "tail specimen: CfD acronym (loose - collisions priced by the count)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_spot_deferred_forward",
+   "kind": "phrase",
+   "query": "\"spot deferred forward\"",
+   "role": "tail specimen: spot deferred forward",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.tail_deferred_near_forward",
+   "kind": "near",
+   "query": "deferred NEAR(10) forward",
+   "role": "spot deferred forward NEAR companion (loose)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_swaption",
+   "kind": "term",
+   "query": "swaption",
+   "role": "tail specimen: swaption",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_swaptions",
+   "kind": "term",
+   "query": "swaptions",
+   "role": "tail specimen: swaption (plural)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_forward_starting_swap",
+   "kind": "phrase",
+   "query": "\"forward-starting swap\"",
+   "role": "tail specimen: forward-starting swap",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_forward_starting_swap_nh",
+   "kind": "phrase",
+   "query": "\"forward starting swap\"",
+   "role": "tail specimen: forward-starting swap (unhyphenated)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_amortizing_swap",
+   "kind": "phrase",
+   "query": "\"amortizing swap\"",
+   "role": "tail specimen: amortizing swap",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.tail_amortizing_swaps",
+   "kind": "phrase",
+   "query": "\"amortizing swaps\"",
+   "role": "tail specimen: amortizing swap (plural)",
+   "source": "owner-tail-search"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.nd_cds_near_notional",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.nd_cds_pl_near_notional",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.nd_cds_near_fv",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.nd_cds_pl_near_fv",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_swap",
+   "kind": "phrase",
+   "query": "\"callable swap\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_swaps",
+   "kind": "phrase",
+   "query": "\"callable swaps\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_swap",
+   "kind": "phrase",
+   "query": "\"cms swap\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_swaps",
+   "kind": "phrase",
+   "query": "\"cms swaps\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_swap",
+   "kind": "phrase",
+   "query": "\"constant maturity swap\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_swaps",
+   "kind": "phrase",
+   "query": "\"constant maturity swaps\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_deriv_act_near20_notional",
+   "kind": "near",
+   "query": "\"derivative activities\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_deriv_act_near8_notional",
+   "kind": "near",
+   "query": "\"derivative activities\" NEAR(8) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_deriv_act_near20_fv",
+   "kind": "near",
+   "query": "\"derivative activities\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_deriv_act_near8_fv",
+   "kind": "near",
+   "query": "\"derivative activities\" NEAR(8) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_futures_act_near20_notional",
+   "kind": "near",
+   "query": "\"futures activities\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_futures_act_near8_notional",
+   "kind": "near",
+   "query": "\"futures activities\" NEAR(8) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_futures_act_near20_fv",
+   "kind": "near",
+   "query": "\"futures activities\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_futures_act_near8_fv",
+   "kind": "near",
+   "query": "\"futures activities\" NEAR(8) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_swap_act_near20_notional",
+   "kind": "near",
+   "query": "\"swap activities\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_swap_act_near8_notional",
+   "kind": "near",
+   "query": "\"swap activities\" NEAR(8) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_swap_act_near20_fv",
+   "kind": "near",
+   "query": "\"swap activities\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nd_swap_act_near8_fv",
+   "kind": "near",
+   "query": "\"swap activities\" NEAR(8) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwd_near20_notional",
+   "kind": "near",
+   "query": "\"participating forward\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwd_near8_notional",
+   "kind": "near",
+   "query": "\"participating forward\" NEAR(8) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwd_near20_fv",
+   "kind": "near",
+   "query": "\"participating forward\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwd_near8_fv",
+   "kind": "near",
+   "query": "\"participating forward\" NEAR(8) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwds_near20_notional",
+   "kind": "near",
+   "query": "\"participating forwards\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwds_near8_notional",
+   "kind": "near",
+   "query": "\"participating forwards\" NEAR(8) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwds_near20_fv",
+   "kind": "near",
+   "query": "\"participating forwards\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nd_partfwds_near8_fv",
+   "kind": "near",
+   "query": "\"participating forwards\" NEAR(8) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near20_notional",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near35_notional",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(35) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near20_designated",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(20) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near35_designated",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(35) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near20_fv",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near35_fv",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(35) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near20_outstanding",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(20) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callable_near35_outstanding",
+   "kind": "near",
+   "query": "\"callable swap\" NEAR(35) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near20_notional",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near35_notional",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(35) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near20_designated",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(20) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near35_designated",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(35) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near20_fv",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near35_fv",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(35) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near20_outstanding",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(20) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_callables_near35_outstanding",
+   "kind": "near",
+   "query": "\"callable swaps\" NEAR(35) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near20_notional",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near35_notional",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(35) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near20_designated",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(20) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near35_designated",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(35) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near20_fv",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near35_fv",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(35) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near20_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(20) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cm_near35_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swap\" NEAR(35) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near20_notional",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(20) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near35_notional",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(35) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near20_designated",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(20) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near35_designated",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(35) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near20_fv",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(20) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near35_fv",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(35) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near20_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(20) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_cms_near35_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" NEAR(35) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_swap_near35_notional",
+   "kind": "near",
+   "query": "swap NEAR(35) notional",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_swap_near35_designated",
+   "kind": "near",
+   "query": "swap NEAR(35) designated",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_swap_near35_fv",
+   "kind": "near",
+   "query": "swap NEAR(35) \"fair value\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nd_swap_near35_outstanding",
+   "kind": "near",
+   "query": "swap NEAR(35) outstanding",
+   "role": "evidence",
+   "source": "spec7-near-draw-ir"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_enters_into_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company enters into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_enters_into_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company enters into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_purchases_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company purchases\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_purchases_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company purchases\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_we_purchase_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"we purchase\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_we_purchase_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"we purchase\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_uses_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company uses\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_uses_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company uses\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_has_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company has entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_has_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company has entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_holds_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company holds\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_holds_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company holds\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_has_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company has purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_has_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company has purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_sells_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company sells\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_sells_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company sells\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_sold_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_sold_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_has_sold_20",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(20) \"the Company has sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_company_has_sold_30",
+   "kind": "near",
+   "query": "\"credit default swap\" NEAR(30) \"the Company has sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_enters_into_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company enters into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_enters_into_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company enters into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_purchases_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company purchases\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_purchases_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company purchases\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_we_purchase_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"we purchase\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_we_purchase_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"we purchase\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_uses_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company uses\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_uses_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company uses\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_has_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company has entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_has_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company has entered into\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_holds_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company holds\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_holds_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company holds\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_has_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company has purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_has_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company has purchased\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_sells_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company sells\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_sells_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company sells\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_sold_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_sold_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_has_sold_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(20) \"the Company has sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndv_cds_pl_company_has_sold_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" NEAR(30) \"the Company has sold\"",
+   "role": "evidence",
+   "source": "spec7-near-draw-cr-verbs"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_none_outstanding",
+   "kind": "near",
+   "query": "none NEAR(10) outstanding",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nu_none_swaps",
+   "kind": "near",
+   "query": "none NEAR(10) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nu_none_forwards",
+   "kind": "near",
+   "query": "none NEAR(10) forwards",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "cp",
+   "id": "cp.nu_none_futures",
+   "kind": "near",
+   "query": "none NEAR(10) futures",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_none_contracts",
+   "kind": "near",
+   "query": "none NEAR(10) contracts",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_not_derivatives",
+   "kind": "near",
+   "query": "not NEAR(10) derivatives",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nu_not_swaps",
+   "kind": "near",
+   "query": "not NEAR(10) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nu_not_forwards",
+   "kind": "near",
+   "query": "not NEAR(10) forwards",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_never_derivatives",
+   "kind": "near",
+   "query": "never NEAR(10) derivatives",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_invest_derivatives",
+   "kind": "near",
+   "query": "invest NEAR(8) derivatives",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_invest_hedging",
+   "kind": "near",
+   "query": "invest NEAR(8) hedging",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_hedging_activities",
+   "kind": "near",
+   "query": "hedging NEAR(6) activities",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nu_date_used",
+   "kind": "near",
+   "query": "date NEAR(6) used",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.nu_date_entered",
+   "kind": "near",
+   "query": "date NEAR(8) entered",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.nu_participations_swaps",
+   "kind": "near",
+   "query": "participations NEAR(10) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.nu_cdx_index",
+   "kind": "near",
+   "query": "cdx NEAR(10) index",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.nu_cmbx_index",
+   "kind": "near",
+   "query": "cmbx NEAR(10) index",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_deferred_gains",
+   "kind": "near",
+   "query": "deferred NEAR(10) gains",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_deferred_hedging",
+   "kind": "near",
+   "query": "deferred NEAR(10) hedging",
+   "role": "evidence",
+   "source": "lane11-near-t1"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_zero_outstanding",
+   "kind": "near",
+   "query": "0 NEAR(10) outstanding",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_nil_outstanding",
+   "kind": "near",
+   "query": "nil NEAR(10) outstanding",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nu_zero_swaps",
+   "kind": "near",
+   "query": "0 NEAR(10) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nu_nil_swaps",
+   "kind": "near",
+   "query": "nil NEAR(10) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_nil_derivatives",
+   "kind": "near",
+   "query": "nil NEAR(10) derivatives",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_immaterial_derivatives",
+   "kind": "near",
+   "query": "immaterial NEAR(10) derivatives",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nu_immaterial_swaps",
+   "kind": "near",
+   "query": "immaterial NEAR(10) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_material_outstanding",
+   "kind": "near",
+   "query": "material NEAR(10) outstanding",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_not_material",
+   "kind": "near",
+   "query": "not NEAR(6) material",
+   "role": "evidence",
+   "source": "lane11-near-t2"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_nil_notional_first",
+   "kind": "near",
+   "query": "nil NEAR(5) notional",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_zero_notional_first",
+   "kind": "near",
+   "query": "zero NEAR(5) notional",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_nil_notional_last",
+   "kind": "near",
+   "query": "nil NEAR(12) notional",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_zero_notional_last",
+   "kind": "near",
+   "query": "zero NEAR(12) notional",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nu_nil_swaps_first",
+   "kind": "near",
+   "query": "nil NEAR(8) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.nu_nil_swaps_last",
+   "kind": "near",
+   "query": "nil NEAR(14) swaps",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_nil_nil",
+   "kind": "near",
+   "query": "nil NEAR(4) nil",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_zero_zero",
+   "kind": "near",
+   "query": "zero NEAR(4) zero",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_nil_respectively_last",
+   "kind": "near",
+   "query": "nil NEAR(10) respectively",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_zero_respectively_last",
+   "kind": "near",
+   "query": "zero NEAR(10) respectively",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_nil_respectively_first",
+   "kind": "near",
+   "query": "nil NEAR(20) respectively",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_zero_respectively_first",
+   "kind": "near",
+   "query": "zero NEAR(20) respectively",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_respectively_notional",
+   "kind": "near",
+   "query": "respectively NEAR(15) notional",
+   "role": "evidence",
+   "source": "lane11-near-t3"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_no_outstanding",
+   "kind": "near",
+   "query": "no NEAR(6) outstanding",
+   "role": "evidence",
+   "source": "lane11-near-t4"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_zero_previous",
+   "kind": "near",
+   "query": "zero NEAR(4) previous",
+   "role": "evidence",
+   "source": "lane11-near-t4"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_not_significant",
+   "kind": "near",
+   "query": "not NEAR(4) significant",
+   "role": "evidence",
+   "source": "lane11-near-t5"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.nu_significant_outstanding",
+   "kind": "near",
+   "query": "significant NEAR(10) outstanding",
+   "role": "evidence",
+   "source": "lane11-near-t5"
+  }
+ ],
+ "counts": {
+  "cp.aluminum_near_contracts": {
+   "capped": false,
+   "total": 4919
+  },
+  "cp.aluminum_near_forwards": {
+   "capped": false,
+   "total": 213
+  },
+  "cp.aluminum_near_futures": {
+   "capped": false,
+   "total": 2222
+  },
+  "cp.aluminum_near_options": {
+   "capped": false,
+   "total": 977
+  },
+  "cp.aluminum_near_swaps": {
+   "capped": false,
+   "total": 678
+  },
+  "cp.cattle_near_contracts": {
+   "capped": false,
+   "total": 712
+  },
+  "cp.cattle_near_forwards": {
+   "capped": false,
+   "total": 6
+  },
+  "cp.cattle_near_futures": {
+   "capped": false,
+   "total": 991
+  },
+  "cp.cattle_near_options": {
+   "capped": false,
+   "total": 182
+  },
+  "cp.cattle_near_swaps": {
+   "capped": false,
+   "total": 17
+  },
+  "cp.coal_near_contracts": {
+   "capped": false,
+   "total": 8804
+  },
+  "cp.coal_near_forwards": {
+   "capped": false,
+   "total": 580
+  },
+  "cp.coal_near_futures": {
+   "capped": false,
+   "total": 795
+  },
+  "cp.coal_near_options": {
+   "capped": false,
+   "total": 2793
+  },
+  "cp.coal_near_swaps": {
+   "capped": false,
+   "total": 983
+  },
+  "cp.coffee_near_contracts": {
+   "capped": false,
+   "total": 1397
+  },
+  "cp.coffee_near_forwards": {
+   "capped": false,
+   "total": 15
+  },
+  "cp.coffee_near_futures": {
+   "capped": false,
+   "total": 1703
+  },
+  "cp.coffee_near_options": {
+   "capped": false,
+   "total": 767
+  },
+  "cp.coffee_near_swaps": {
+   "capped": false,
+   "total": 115
+  },
+  "cp.com_aluminum": {
+   "capped": false,
+   "total": 38003
+  },
+  "cp.com_cattle": {
+   "capped": false,
+   "total": 8675
+  },
+  "cp.com_coal": {
+   "capped": false,
+   "total": 54358
+  },
+  "cp.com_coffee": {
+   "capped": false,
+   "total": 19665
+  },
+  "cp.com_copper": {
+   "capped": false,
+   "total": 41384
+  },
+  "cp.com_corn": {
+   "capped": false,
+   "total": 19771
+  },
+  "cp.com_crude_oil": {
+   "capped": false,
+   "total": 64532
+  },
+  "cp.com_electricity": {
+   "capped": false,
+   "total": 83447
+  },
+  "cp.com_gasoline": {
+   "capped": false,
+   "total": 41354
+  },
+  "cp.com_gold": {
+   "capped": false,
+   "total": 72707
+  },
+  "cp.com_heating_oil": {
+   "capped": false,
+   "total": 9704
+  },
+  "cp.com_natural_gas": {
+   "capped": false,
+   "total": 133315
+  },
+  "cp.com_propane": {
+   "capped": false,
+   "total": 17259
+  },
+  "cp.com_silver": {
+   "capped": false,
+   "total": 43040
+  },
+  "cp.com_soybeans": {
+   "capped": false,
+   "total": 6908
+  },
+  "cp.com_wheat": {
+   "capped": false,
+   "total": 12195
+  },
+  "cp.commodity": {
+   "capped": false,
+   "total": 328672
+  },
+  "cp.commodity_contract": {
+   "capped": false,
+   "total": 5304
+  },
+  "cp.commodity_contracts": {
+   "capped": false,
+   "total": 31353
+  },
+  "cp.commodity_derivative": {
+   "capped": false,
+   "total": 21269
+  },
+  "cp.commodity_derivatives": {
+   "capped": false,
+   "total": 18903
+  },
+  "cp.commodity_forwards": {
+   "capped": false,
+   "total": 1046
+  },
+  "cp.commodity_futures": {
+   "capped": false,
+   "total": 44389
+  },
+  "cp.commodity_price_risk": {
+   "capped": false,
+   "total": 59191
+  },
+  "cp.commodity_swap": {
+   "capped": false,
+   "total": 8880
+  },
+  "cp.commodity_swaps": {
+   "capped": false,
+   "total": 10866
+  },
+  "cp.copper_near_contracts": {
+   "capped": false,
+   "total": 4711
+  },
+  "cp.copper_near_forwards": {
+   "capped": false,
+   "total": 47
+  },
+  "cp.copper_near_futures": {
+   "capped": false,
+   "total": 2729
+  },
+  "cp.copper_near_options": {
+   "capped": false,
+   "total": 727
+  },
+  "cp.copper_near_swaps": {
+   "capped": false,
+   "total": 396
+  },
+  "cp.corn_near_contracts": {
+   "capped": false,
+   "total": 3849
+  },
+  "cp.corn_near_forwards": {
+   "capped": false,
+   "total": 117
+  },
+  "cp.corn_near_futures": {
+   "capped": false,
+   "total": 4449
+  },
+  "cp.corn_near_options": {
+   "capped": false,
+   "total": 1685
+  },
+  "cp.corn_near_swaps": {
+   "capped": false,
+   "total": 508
+  },
+  "cp.cotton_near_contracts": {
+   "capped": false,
+   "total": 799
+  },
+  "cp.cotton_near_forwards": {
+   "capped": false,
+   "total": 4
+  },
+  "cp.cotton_near_futures": {
+   "capped": false,
+   "total": 1356
+  },
+  "cp.cotton_near_options": {
+   "capped": false,
+   "total": 211
+  },
+  "cp.cotton_near_swaps": {
+   "capped": false,
+   "total": 31
+  },
+  "cp.crude_oil_near_contracts": {
+   "capped": false,
+   "total": 25723
+  },
+  "cp.crude_oil_near_forwards": {
+   "capped": false,
+   "total": 1413
+  },
+  "cp.crude_oil_near_futures": {
+   "capped": false,
+   "total": 12093
+  },
+  "cp.crude_oil_near_options": {
+   "capped": false,
+   "total": 8658
+  },
+  "cp.crude_oil_near_swaps": {
+   "capped": false,
+   "total": 11235
+  },
+  "cp.electricity_near_contracts": {
+   "capped": false,
+   "total": 13119
+  },
+  "cp.electricity_near_forwards": {
+   "capped": false,
+   "total": 1115
+  },
+  "cp.electricity_near_futures": {
+   "capped": false,
+   "total": 2504
+  },
+  "cp.electricity_near_options": {
+   "capped": false,
+   "total": 3107
+  },
+  "cp.electricity_near_swaps": {
+   "capped": false,
+   "total": 2555
+  },
+  "cp.gasoline_near_contracts": {
+   "capped": false,
+   "total": 3391
+  },
+  "cp.gasoline_near_forwards": {
+   "capped": false,
+   "total": 138
+  },
+  "cp.gasoline_near_futures": {
+   "capped": false,
+   "total": 2505
+  },
+  "cp.gasoline_near_options": {
+   "capped": false,
+   "total": 644
+  },
+  "cp.gasoline_near_swaps": {
+   "capped": false,
+   "total": 829
+  },
+  "cp.gold_near_contracts": {
+   "capped": false,
+   "total": 3270
+  },
+  "cp.gold_near_forwards": {
+   "capped": false,
+   "total": 341
+  },
+  "cp.gold_near_futures": {
+   "capped": false,
+   "total": 2705
+  },
+  "cp.gold_near_options": {
+   "capped": false,
+   "total": 2634
+  },
+  "cp.gold_near_swaps": {
+   "capped": false,
+   "total": 263
+  },
+  "cp.heating_oil_near_contracts": {
+   "capped": false,
+   "total": 5235
+  },
+  "cp.heating_oil_near_forwards": {
+   "capped": false,
+   "total": 595
+  },
+  "cp.heating_oil_near_futures": {
+   "capped": false,
+   "total": 3656
+  },
+  "cp.heating_oil_near_options": {
+   "capped": false,
+   "total": 1889
+  },
+  "cp.heating_oil_near_swaps": {
+   "capped": false,
+   "total": 2016
+  },
+  "cp.natural_gas_near_contracts": {
+   "capped": false,
+   "total": 51802
+  },
+  "cp.natural_gas_near_forwards": {
+   "capped": false,
+   "total": 3691
+  },
+  "cp.natural_gas_near_futures": {
+   "capped": false,
+   "total": 19702
+  },
+  "cp.natural_gas_near_options": {
+   "capped": false,
+   "total": 17160
+  },
+  "cp.natural_gas_near_swaps": {
+   "capped": false,
+   "total": 19786
+  },
+  "cp.near_comm_contract": {
+   "capped": false,
+   "total": 28752
+  },
+  "cp.near_comm_designated": {
+   "capped": false,
+   "total": 25238
+  },
+  "cp.near_comm_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "cp.near_comm_notional": {
+   "capped": false,
+   "total": 15165
+  },
+  "cp.near_deriv_comm": {
+   "capped": false,
+   "total": 73731
+  },
+  "cp.nu_none_futures": {
+   "capped": false,
+   "total": 666
+  },
+  "cp.propane_near_contracts": {
+   "capped": false,
+   "total": 1792
+  },
+  "cp.propane_near_forwards": {
+   "capped": false,
+   "total": 162
+  },
+  "cp.propane_near_futures": {
+   "capped": false,
+   "total": 769
+  },
+  "cp.propane_near_options": {
+   "capped": false,
+   "total": 703
+  },
+  "cp.propane_near_swaps": {
+   "capped": false,
+   "total": 1093
+  },
+  "cp.silver_near_contracts": {
+   "capped": false,
+   "total": 2065
+  },
+  "cp.silver_near_forwards": {
+   "capped": false,
+   "total": 112
+  },
+  "cp.silver_near_futures": {
+   "capped": false,
+   "total": 2009
+  },
+  "cp.silver_near_options": {
+   "capped": false,
+   "total": 799
+  },
+  "cp.silver_near_swaps": {
+   "capped": false,
+   "total": 214
+  },
+  "cp.soybeans_near_contracts": {
+   "capped": false,
+   "total": 912
+  },
+  "cp.soybeans_near_forwards": {
+   "capped": false,
+   "total": 52
+  },
+  "cp.soybeans_near_futures": {
+   "capped": false,
+   "total": 1196
+  },
+  "cp.soybeans_near_options": {
+   "capped": false,
+   "total": 222
+  },
+  "cp.soybeans_near_swaps": {
+   "capped": false,
+   "total": 52
+  },
+  "cp.wheat_near_contracts": {
+   "capped": false,
+   "total": 1455
+  },
+  "cp.wheat_near_forwards": {
+   "capped": false,
+   "total": 34
+  },
+  "cp.wheat_near_futures": {
+   "capped": false,
+   "total": 2274
+  },
+  "cp.wheat_near_options": {
+   "capped": false,
+   "total": 469
+  },
+  "cp.wheat_near_swaps": {
+   "capped": false,
+   "total": 90
+  },
+  "cp.zero_cost_collar": {
+   "capped": false,
+   "total": 1130
+  },
+  "cp.zero_cost_collar_hyph": {
+   "capped": false,
+   "total": 1130
+  },
+  "cp.zero_cost_collars_hyph": {
+   "capped": false,
+   "total": 2149
+  },
+  "cr.basket_default_swap": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.cds": {
+   "capped": false,
+   "total": 12942
+  },
+  "cr.cds_acronym": {
+   "capped": false,
+   "total": 21144
+  },
+  "cr.cds_index": {
+   "capped": false,
+   "total": 289
+  },
+  "cr.cds_pl": {
+   "capped": false,
+   "total": 13026
+  },
+  "cr.credit_default": {
+   "capped": false,
+   "total": 24606
+  },
+  "cr.credit_derivatives": {
+   "capped": false,
+   "total": 10877
+  },
+  "cr.credit_linked": {
+   "capped": false,
+   "total": 901
+  },
+  "cr.credit_linked_pl": {
+   "capped": false,
+   "total": 1551
+  },
+  "cr.credit_linked_unhyph": {
+   "capped": false,
+   "total": 1551
+  },
+  "cr.credit_risk": {
+   "capped": true,
+   "total": 580742
+  },
+  "cr.nd_cds_near_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.nd_cds_near_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.nd_cds_pl_near_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.nd_cds_pl_near_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.ndx_cds_near_fv": {
+   "capped": false,
+   "total": 8486
+  },
+  "cr.ndx_cds_near_notional": {
+   "capped": false,
+   "total": 4475
+  },
+  "cr.ndx_cds_pl_near_fv": {
+   "capped": false,
+   "total": 7367
+  },
+  "cr.ndx_cds_pl_near_notional": {
+   "capped": false,
+   "total": 4414
+  },
+  "cr.ndx_near_cds_notional": {
+   "capped": false,
+   "total": 4095
+  },
+  "cr.ndx_near_cds_prot_bought": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.ndx_near_cds_prot_sold": {
+   "capped": false,
+   "total": 126
+  },
+  "cr.ndx_near_ref_entity": {
+   "capped": false,
+   "total": 1371
+  },
+  "cr.ndx_near_ref_obligation": {
+   "capped": false,
+   "total": 1202
+  },
+  "cr.ndxv_cds_company_entered_into_20": {
+   "capped": false,
+   "total": 2436
+  },
+  "cr.ndxv_cds_company_entered_into_30": {
+   "capped": false,
+   "total": 2671
+  },
+  "cr.ndxv_cds_company_enters_into_20": {
+   "capped": false,
+   "total": 992
+  },
+  "cr.ndxv_cds_company_enters_into_30": {
+   "capped": false,
+   "total": 1253
+  },
+  "cr.ndxv_cds_company_has_entered_into_20": {
+   "capped": false,
+   "total": 2436
+  },
+  "cr.ndxv_cds_company_has_entered_into_30": {
+   "capped": false,
+   "total": 2671
+  },
+  "cr.ndxv_cds_company_has_purchased_20": {
+   "capped": false,
+   "total": 601
+  },
+  "cr.ndxv_cds_company_has_purchased_30": {
+   "capped": false,
+   "total": 743
+  },
+  "cr.ndxv_cds_company_has_sold_20": {
+   "capped": false,
+   "total": 564
+  },
+  "cr.ndxv_cds_company_has_sold_30": {
+   "capped": false,
+   "total": 667
+  },
+  "cr.ndxv_cds_company_holds_20": {
+   "capped": false,
+   "total": 134
+  },
+  "cr.ndxv_cds_company_holds_30": {
+   "capped": false,
+   "total": 160
+  },
+  "cr.ndxv_cds_company_purchased_20": {
+   "capped": false,
+   "total": 601
+  },
+  "cr.ndxv_cds_company_purchased_30": {
+   "capped": false,
+   "total": 743
+  },
+  "cr.ndxv_cds_company_purchases_20": {
+   "capped": false,
+   "total": 272
+  },
+  "cr.ndxv_cds_company_purchases_30": {
+   "capped": false,
+   "total": 302
+  },
+  "cr.ndxv_cds_company_sells_20": {
+   "capped": false,
+   "total": 236
+  },
+  "cr.ndxv_cds_company_sells_30": {
+   "capped": false,
+   "total": 263
+  },
+  "cr.ndxv_cds_company_sold_20": {
+   "capped": false,
+   "total": 564
+  },
+  "cr.ndxv_cds_company_sold_30": {
+   "capped": false,
+   "total": 667
+  },
+  "cr.ndxv_cds_company_uses_20": {
+   "capped": false,
+   "total": 919
+  },
+  "cr.ndxv_cds_company_uses_30": {
+   "capped": false,
+   "total": 1207
+  },
+  "cr.ndxv_cds_pl_company_entered_into_20": {
+   "capped": false,
+   "total": 2422
+  },
+  "cr.ndxv_cds_pl_company_entered_into_30": {
+   "capped": false,
+   "total": 2631
+  },
+  "cr.ndxv_cds_pl_company_enters_into_20": {
+   "capped": false,
+   "total": 1026
+  },
+  "cr.ndxv_cds_pl_company_enters_into_30": {
+   "capped": false,
+   "total": 1347
+  },
+  "cr.ndxv_cds_pl_company_has_entered_into_20": {
+   "capped": false,
+   "total": 2422
+  },
+  "cr.ndxv_cds_pl_company_has_entered_into_30": {
+   "capped": false,
+   "total": 2631
+  },
+  "cr.ndxv_cds_pl_company_has_purchased_20": {
+   "capped": false,
+   "total": 739
+  },
+  "cr.ndxv_cds_pl_company_has_purchased_30": {
+   "capped": false,
+   "total": 923
+  },
+  "cr.ndxv_cds_pl_company_has_sold_20": {
+   "capped": false,
+   "total": 611
+  },
+  "cr.ndxv_cds_pl_company_has_sold_30": {
+   "capped": false,
+   "total": 722
+  },
+  "cr.ndxv_cds_pl_company_holds_20": {
+   "capped": false,
+   "total": 127
+  },
+  "cr.ndxv_cds_pl_company_holds_30": {
+   "capped": false,
+   "total": 147
+  },
+  "cr.ndxv_cds_pl_company_purchased_20": {
+   "capped": false,
+   "total": 739
+  },
+  "cr.ndxv_cds_pl_company_purchased_30": {
+   "capped": false,
+   "total": 923
+  },
+  "cr.ndxv_cds_pl_company_purchases_20": {
+   "capped": false,
+   "total": 186
+  },
+  "cr.ndxv_cds_pl_company_purchases_30": {
+   "capped": false,
+   "total": 249
+  },
+  "cr.ndxv_cds_pl_company_sells_20": {
+   "capped": false,
+   "total": 152
+  },
+  "cr.ndxv_cds_pl_company_sells_30": {
+   "capped": false,
+   "total": 191
+  },
+  "cr.ndxv_cds_pl_company_sold_20": {
+   "capped": false,
+   "total": 611
+  },
+  "cr.ndxv_cds_pl_company_sold_30": {
+   "capped": false,
+   "total": 722
+  },
+  "cr.ndxv_cds_pl_company_uses_20": {
+   "capped": false,
+   "total": 1057
+  },
+  "cr.ndxv_cds_pl_company_uses_30": {
+   "capped": false,
+   "total": 1368
+  },
+  "cr.ndxv_cds_pl_we_purchase_20": {
+   "capped": false,
+   "total": 610
+  },
+  "cr.ndxv_cds_pl_we_purchase_30": {
+   "capped": false,
+   "total": 802
+  },
+  "cr.ndxv_cds_we_purchase_20": {
+   "capped": false,
+   "total": 646
+  },
+  "cr.ndxv_cds_we_purchase_30": {
+   "capped": false,
+   "total": 889
+  },
+  "cr.near_cds_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.near_cds_prot_bought": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.near_cds_prot_sold": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.near_credit_swap": {
+   "capped": false,
+   "total": 75500
+  },
+  "cr.near_participation_swap": {
+   "capped": false,
+   "total": 2815
+  },
+  "cr.near_ref_entity": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.near_ref_obligation": {
+   "capped": false,
+   "total": 0
+  },
+  "cr.nu_cdx_index": {
+   "capped": false,
+   "total": 326
+  },
+  "cr.nu_cmbx_index": {
+   "capped": false,
+   "total": 376
+  },
+  "cr.nu_participations_swaps": {
+   "capped": false,
+   "total": 435
+  },
+  "cr.protection_contract": {
+   "capped": false,
+   "total": 182
+  },
+  "cr.risk_participation": {
+   "capped": false,
+   "total": 5977
+  },
+  "cr.risk_participations": {
+   "capped": false,
+   "total": 3215
+  },
+  "cr.swap_participation": {
+   "capped": false,
+   "total": 51
+  },
+  "cr.swap_participations": {
+   "capped": false,
+   "total": 132
+  },
+  "crypto.bitcoin": {
+   "capped": false,
+   "total": 3747
+  },
+  "crypto.bitcoin_future": {
+   "capped": false,
+   "total": 23
+  },
+  "crypto.bitcoin_futures": {
+   "capped": false,
+   "total": 181
+  },
+  "crypto.blockchain": {
+   "capped": false,
+   "total": 6741
+  },
+  "crypto.crypto_derivatives": {
+   "capped": false,
+   "total": 21
+  },
+  "crypto.crypto_term": {
+   "capped": false,
+   "total": 4589
+  },
+  "crypto.cryptocurrency": {
+   "capped": false,
+   "total": 4639
+  },
+  "crypto.cryptocurrency_derivatives": {
+   "capped": false,
+   "total": 14
+  },
+  "crypto.digital_asset": {
+   "capped": false,
+   "total": 3757
+  },
+  "crypto.digital_assets": {
+   "capped": false,
+   "total": 5174
+  },
+  "crypto.digital_currency": {
+   "capped": false,
+   "total": 1818
+  },
+  "crypto.digital_tokens": {
+   "capped": false,
+   "total": 250
+  },
+  "crypto.distributed_ledger": {
+   "capped": false,
+   "total": 1061
+  },
+  "crypto.ethereum": {
+   "capped": false,
+   "total": 1747
+  },
+  "crypto.near_bitcoin_futures": {
+   "capped": false,
+   "total": 269
+  },
+  "crypto.near_crypto_deriv": {
+   "capped": false,
+   "total": 85
+  },
+  "crypto.smart_contracts": {
+   "capped": false,
+   "total": 542
+  },
+  "crypto.stablecoin": {
+   "capped": false,
+   "total": 614
+  },
+  "crypto.virtual_currency": {
+   "capped": false,
+   "total": 1606
+  },
+  "eq.black_scholes": {
+   "capped": true,
+   "total": 448627
+  },
+  "eq.equity_derivative": {
+   "capped": false,
+   "total": 4179
+  },
+  "eq.equity_derivatives": {
+   "capped": false,
+   "total": 5254
+  },
+  "eq.equity_forward": {
+   "capped": false,
+   "total": 2277
+  },
+  "eq.equity_forwards": {
+   "capped": false,
+   "total": 349
+  },
+  "eq.equity_price_risk": {
+   "capped": false,
+   "total": 20942
+  },
+  "eq.equity_swap": {
+   "capped": false,
+   "total": 1607
+  },
+  "eq.equity_swaps": {
+   "capped": false,
+   "total": 4598
+  },
+  "eq.gq_asr": {
+   "capped": false,
+   "total": 10027
+  },
+  "eq.gq_asr_completed": {
+   "capped": false,
+   "total": 26
+  },
+  "eq.gq_asr_near": {
+   "capped": false,
+   "total": 15860
+  },
+  "eq.gq_asr_near_outstanding": {
+   "capped": false,
+   "total": 79813
+  },
+  "eq.gq_asrs": {
+   "capped": false,
+   "total": 1950
+  },
+  "eq.gq_bifurcated_conv_deriv": {
+   "capped": false,
+   "total": 13626
+  },
+  "eq.gq_bifurcated_conv_option": {
+   "capped": false,
+   "total": 524
+  },
+  "eq.gq_bifurcated_conv_options": {
+   "capped": false,
+   "total": 321
+  },
+  "eq.gq_call_spread": {
+   "capped": false,
+   "total": 1360
+  },
+  "eq.gq_call_spreads": {
+   "capped": false,
+   "total": 479
+  },
+  "eq.gq_call_warrant": {
+   "capped": false,
+   "total": 1147
+  },
+  "eq.gq_call_warrant_near": {
+   "capped": false,
+   "total": 10602
+  },
+  "eq.gq_call_warrants": {
+   "capped": false,
+   "total": 1119
+  },
+  "eq.gq_capped_call": {
+   "capped": false,
+   "total": 5539
+  },
+  "eq.gq_capped_calls": {
+   "capped": false,
+   "total": 2713
+  },
+  "eq.gq_conv_option_any": {
+   "capped": false,
+   "total": 33045
+  },
+  "eq.gq_conv_option_any_near": {
+   "capped": false,
+   "total": 97045
+  },
+  "eq.gq_conv_option_anys": {
+   "capped": false,
+   "total": 14469
+  },
+  "eq.gq_conv_option_liab": {
+   "capped": false,
+   "total": 1014
+  },
+  "eq.gq_conv_option_liabs": {
+   "capped": false,
+   "total": 721
+  },
+  "eq.gq_embedded_conv": {
+   "capped": false,
+   "total": 10954
+  },
+  "eq.gq_embedded_convs": {
+   "capped": false,
+   "total": 6401
+  },
+  "eq.gq_index_bare": {
+   "capped": false,
+   "total": 17070
+  },
+  "eq.gq_index_bare_near": {
+   "capped": false,
+   "total": 189502
+  },
+  "eq.gq_index_instrument_fut": {
+   "capped": false,
+   "total": 5022
+  },
+  "eq.gq_index_instrument_opt": {
+   "capped": false,
+   "total": 2556
+  },
+  "eq.gq_index_near_deriv": {
+   "capped": false,
+   "total": 23244
+  },
+  "eq.gq_margin_loan": {
+   "capped": false,
+   "total": 4750
+  },
+  "eq.gq_margin_loan_near": {
+   "capped": false,
+   "total": 90787
+  },
+  "eq.gq_margin_loan_near_deriv": {
+   "capped": false,
+   "total": 22979
+  },
+  "eq.gq_margin_loans": {
+   "capped": false,
+   "total": 5129
+  },
+  "eq.gq_no_bifurcation": {
+   "capped": false,
+   "total": 449
+  },
+  "eq.gq_put_warrant": {
+   "capped": false,
+   "total": 389
+  },
+  "eq.gq_put_warrant_near": {
+   "capped": false,
+   "total": 3958
+  },
+  "eq.gq_put_warrants": {
+   "capped": false,
+   "total": 583
+  },
+  "eq.gq_warrant_near_held": {
+   "capped": false,
+   "total": 27966
+  },
+  "eq.monte_carlo": {
+   "capped": false,
+   "total": 67638
+  },
+  "eq.near_equity_contract": {
+   "capped": false,
+   "total": 66743
+  },
+  "eq.near_equity_forward": {
+   "capped": false,
+   "total": 51452
+  },
+  "eq.near_equity_swap": {
+   "capped": false,
+   "total": 22882
+  },
+  "eq.near_warrant_deriv": {
+   "capped": false,
+   "total": 30928
+  },
+  "eq.nt_accelerated_repurchase": {
+   "capped": false,
+   "total": 14640
+  },
+  "eq.nt_bifurcated_derivative": {
+   "capped": false,
+   "total": 16060
+  },
+  "eq.nt_black_scholes": {
+   "capped": true,
+   "total": 448795
+  },
+  "eq.nt_call_spread": {
+   "capped": false,
+   "total": 2148
+  },
+  "eq.nt_capped_call": {
+   "capped": false,
+   "total": 6175
+  },
+  "eq.nt_conversion_liability": {
+   "capped": false,
+   "total": 48433
+  },
+  "eq.nt_equity_forward": {
+   "capped": false,
+   "total": 35539
+  },
+  "eq.nt_equity_swap": {
+   "capped": false,
+   "total": 16340
+  },
+  "eq.nt_forward_purchase": {
+   "capped": false,
+   "total": 63993
+  },
+  "eq.nt_index_derivative": {
+   "capped": false,
+   "total": 23244
+  },
+  "eq.nt_margin_loan": {
+   "capped": false,
+   "total": 70456
+  },
+  "eq.nt_put_written": {
+   "capped": false,
+   "total": 6314
+  },
+  "eq.nt_stock_appreciation": {
+   "capped": false,
+   "total": 208666
+  },
+  "eq.nt_warrant_held": {
+   "capped": false,
+   "total": 18416
+  },
+  "eq.nt_warrant_liability": {
+   "capped": false,
+   "total": 48260
+  },
+  "eq.nt_warrants_liability": {
+   "capped": false,
+   "total": 52612
+  },
+  "eq.nt_warrants_received": {
+   "capped": false,
+   "total": 63814
+  },
+  "eq.nt_written_put": {
+   "capped": false,
+   "total": 6314
+  },
+  "eq.option_pricing_model": {
+   "capped": true,
+   "total": 284002
+  },
+  "eq.stock_options": {
+   "capped": true,
+   "total": 1081120
+  },
+  "eq.total_return_swap": {
+   "capped": false,
+   "total": 4700
+  },
+  "eq.total_return_swaps": {
+   "capped": false,
+   "total": 6327
+  },
+  "eq.warrant_liabilities": {
+   "capped": false,
+   "total": 20183
+  },
+  "eq.warrant_liability": {
+   "capped": false,
+   "total": 32509
+  },
+  "eq.warrants_outstanding": {
+   "capped": false,
+   "total": 74594
+  },
+  "fx.cross_currency": {
+   "capped": false,
+   "total": 8214
+  },
+  "fx.cur_australian_dollar": {
+   "capped": false,
+   "total": 30306
+  },
+  "fx.cur_brazilian_real": {
+   "capped": false,
+   "total": 16941
+  },
+  "fx.cur_canadian_dollar": {
+   "capped": false,
+   "total": 68016
+  },
+  "fx.cur_chinese_yuan": {
+   "capped": false,
+   "total": 15017
+  },
+  "fx.cur_euro": {
+   "capped": false,
+   "total": 135725
+  },
+  "fx.cur_indian_rupee": {
+   "capped": false,
+   "total": 10731
+  },
+  "fx.cur_japanese_yen": {
+   "capped": false,
+   "total": 43284
+  },
+  "fx.cur_korean_won": {
+   "capped": false,
+   "total": 9138
+  },
+  "fx.cur_mexican_peso": {
+   "capped": false,
+   "total": 19685
+  },
+  "fx.cur_pound_sterling": {
+   "capped": false,
+   "total": 31065
+  },
+  "fx.cur_renminbi": {
+   "capped": false,
+   "total": 26440
+  },
+  "fx.cur_swiss_franc": {
+   "capped": false,
+   "total": 14841
+  },
+  "fx.currency": {
+   "capped": true,
+   "total": 820664
+  },
+  "fx.currency_forward": {
+   "capped": false,
+   "total": 64329
+  },
+  "fx.currency_option": {
+   "capped": false,
+   "total": 9194
+  },
+  "fx.currency_swap": {
+   "capped": false,
+   "total": 22272
+  },
+  "fx.currency_swaps": {
+   "capped": false,
+   "total": 19331
+  },
+  "fx.exchange_rate_risk": {
+   "capped": false,
+   "total": 65326
+  },
+  "fx.fc_derivatives": {
+   "capped": false,
+   "total": 14186
+  },
+  "fx.fc_hedge_contracts": {
+   "capped": false,
+   "total": 1673
+  },
+  "fx.fc_risk": {
+   "capped": false,
+   "total": 77216
+  },
+  "fx.fce_contracts": {
+   "capped": false,
+   "total": 17210
+  },
+  "fx.fcf_contracts": {
+   "capped": false,
+   "total": 44687
+  },
+  "fx.foreign_currency": {
+   "capped": true,
+   "total": 674729
+  },
+  "fx.foreign_exchange": {
+   "capped": true,
+   "total": 335856
+  },
+  "fx.forward_currency_exchange": {
+   "capped": false,
+   "total": 3561
+  },
+  "fx.fx_contract": {
+   "capped": false,
+   "total": 6270
+  },
+  "fx.fx_contracts": {
+   "capped": false,
+   "total": 51187
+  },
+  "fx.fx_forward": {
+   "capped": false,
+   "total": 25900
+  },
+  "fx.fx_forwards": {
+   "capped": false,
+   "total": 2853
+  },
+  "fx.nd_partfwd_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nd_partfwd_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nd_partfwd_near8_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nd_partfwd_near8_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nd_partfwds_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nd_partfwds_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nd_partfwds_near8_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nd_partfwds_near8_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.ndf": {
+   "capped": false,
+   "total": 880
+  },
+  "fx.near_currency_contract": {
+   "capped": false,
+   "total": 50906
+  },
+  "fx.near_currency_forward": {
+   "capped": false,
+   "total": 125610
+  },
+  "fx.near_currency_swap": {
+   "capped": false,
+   "total": 55943
+  },
+  "fx.near_fx_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "fx.nu_date_entered": {
+   "capped": false,
+   "total": 145184
+  },
+  "fx.nu_date_used": {
+   "capped": false,
+   "total": 115001
+  },
+  "fx.nu_none_forwards": {
+   "capped": false,
+   "total": 239
+  },
+  "fx.nu_not_forwards": {
+   "capped": false,
+   "total": 22110
+  },
+  "fx.tail_participating_forward": {
+   "capped": false,
+   "total": 179
+  },
+  "fx.tail_participating_forwards": {
+   "capped": false,
+   "total": 71
+  },
+  "gen.accum_oci": {
+   "capped": true,
+   "total": 525118
+  },
+  "gen.amounts_reclassed_aoci": {
+   "capped": false,
+   "total": 25136
+  },
+  "gen.aoci_accum_income": {
+   "capped": true,
+   "total": 525118
+  },
+  "gen.aoci_accum_loss": {
+   "capped": false,
+   "total": 267284
+  },
+  "gen.cash_flow_hedge": {
+   "capped": false,
+   "total": 88410
+  },
+  "gen.cash_flow_hedges": {
+   "capped": false,
+   "total": 138961
+  },
+  "gen.counterparty": {
+   "capped": false,
+   "total": 308008
+  },
+  "gen.dedesignated": {
+   "capped": false,
+   "total": 2664
+  },
+  "gen.dedesignation": {
+   "capped": false,
+   "total": 2141
+  },
+  "gen.deriv_assets": {
+   "capped": false,
+   "total": 66718
+  },
+  "gen.deriv_contracts": {
+   "capped": false,
+   "total": 111211
+  },
+  "gen.deriv_fin_instruments": {
+   "capped": false,
+   "total": 245517
+  },
+  "gen.deriv_instruments": {
+   "capped": true,
+   "total": 434493
+  },
+  "gen.deriv_liabilities": {
+   "capped": false,
+   "total": 90820
+  },
+  "gen.derivative": {
+   "capped": true,
+   "total": 947224
+  },
+  "gen.derivatives_and_hedging": {
+   "capped": false,
+   "total": 111613
+  },
+  "gen.designated": {
+   "capped": true,
+   "total": 1156749
+  },
+  "gen.designated_hedging_instr": {
+   "capped": false,
+   "total": 70299
+  },
+  "gen.discontinued_hedge_acct": {
+   "capped": false,
+   "total": 2351
+  },
+  "gen.entered_into": {
+   "capped": true,
+   "total": 1458508
+  },
+  "gen.fair_value": {
+   "capped": true,
+   "total": 1160256
+  },
+  "gen.forward": {
+   "capped": true,
+   "total": 1292853
+  },
+  "gen.forward_freight": {
+   "capped": false,
+   "total": 394
+  },
+  "gen.futures": {
+   "capped": true,
+   "total": 1561140
+  },
+  "gen.hedge": {
+   "capped": true,
+   "total": 585967
+  },
+  "gen.hedge_accounting": {
+   "capped": false,
+   "total": 128310
+  },
+  "gen.hedging": {
+   "capped": true,
+   "total": 675534
+  },
+  "gen.hedging_instruments": {
+   "capped": false,
+   "total": 120284
+  },
+  "gen.nd_deriv_act_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_deriv_act_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_deriv_act_near8_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_deriv_act_near8_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_futures_act_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_futures_act_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_futures_act_near8_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_futures_act_near8_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_swap_act_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_swap_act_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_swap_act_near8_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.nd_swap_act_near8_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.near_dedesig_hedge": {
+   "capped": false,
+   "total": 1161
+  },
+  "gen.near_reclass_aoci": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.no_longer_designated": {
+   "capped": false,
+   "total": 1849
+  },
+  "gen.not_designated_hedging_instr": {
+   "capped": false,
+   "total": 55665
+  },
+  "gen.notional": {
+   "capped": false,
+   "total": 206427
+  },
+  "gen.nu_deferred_gains": {
+   "capped": false,
+   "total": 89725
+  },
+  "gen.nu_deferred_hedging": {
+   "capped": false,
+   "total": 14984
+  },
+  "gen.nu_hedging_activities": {
+   "capped": true,
+   "total": 255700
+  },
+  "gen.nu_immaterial_derivatives": {
+   "capped": false,
+   "total": 3180
+  },
+  "gen.nu_invest_derivatives": {
+   "capped": false,
+   "total": 3316
+  },
+  "gen.nu_invest_hedging": {
+   "capped": false,
+   "total": 1505
+  },
+  "gen.nu_material_outstanding": {
+   "capped": false,
+   "total": 46951
+  },
+  "gen.nu_never_derivatives": {
+   "capped": false,
+   "total": 113
+  },
+  "gen.nu_nil_derivatives": {
+   "capped": false,
+   "total": 355
+  },
+  "gen.nu_nil_nil": {
+   "capped": false,
+   "total": 48508
+  },
+  "gen.nu_nil_notional_first": {
+   "capped": false,
+   "total": 156
+  },
+  "gen.nu_nil_notional_last": {
+   "capped": false,
+   "total": 325
+  },
+  "gen.nu_nil_outstanding": {
+   "capped": false,
+   "total": 9581
+  },
+  "gen.nu_nil_respectively_first": {
+   "capped": false,
+   "total": 19107
+  },
+  "gen.nu_nil_respectively_last": {
+   "capped": false,
+   "total": 15898
+  },
+  "gen.nu_no_outstanding": {
+   "capped": true,
+   "total": 873488
+  },
+  "gen.nu_none_contracts": {
+   "capped": false,
+   "total": 14721
+  },
+  "gen.nu_none_outstanding": {
+   "capped": false,
+   "total": 157170
+  },
+  "gen.nu_not_derivatives": {
+   "capped": false,
+   "total": 157480
+  },
+  "gen.nu_not_material": {
+   "capped": true,
+   "total": 1803320
+  },
+  "gen.nu_not_significant": {
+   "capped": true,
+   "total": 781182
+  },
+  "gen.nu_respectively_notional": {
+   "capped": false,
+   "total": 29286
+  },
+  "gen.nu_significant_outstanding": {
+   "capped": false,
+   "total": 67862
+  },
+  "gen.nu_zero_notional_first": {
+   "capped": false,
+   "total": 767
+  },
+  "gen.nu_zero_notional_last": {
+   "capped": false,
+   "total": 1579
+  },
+  "gen.nu_zero_outstanding": {
+   "capped": false,
+   "total": 97804
+  },
+  "gen.nu_zero_previous": {
+   "capped": false,
+   "total": 296
+  },
+  "gen.nu_zero_respectively_first": {
+   "capped": false,
+   "total": 39928
+  },
+  "gen.nu_zero_respectively_last": {
+   "capped": false,
+   "total": 27893
+  },
+  "gen.nu_zero_zero": {
+   "capped": true,
+   "total": 439789
+  },
+  "gen.oci": {
+   "capped": true,
+   "total": 705572
+  },
+  "gen.option": {
+   "capped": true,
+   "total": 1547084
+  },
+  "gen.outstanding": {
+   "capped": true,
+   "total": 1604831
+  },
+  "gen.reclass_adjustment": {
+   "capped": false,
+   "total": 71655
+  },
+  "gen.reclass_adjustments": {
+   "capped": false,
+   "total": 39776
+  },
+  "gen.reclass_out_of_aoci": {
+   "capped": false,
+   "total": 14673
+  },
+  "gen.reclassed_out_of_aoci": {
+   "capped": false,
+   "total": 30584
+  },
+  "gen.risk_management": {
+   "capped": false,
+   "total": 242769
+  },
+  "gen.sig_comprehensive_income": {
+   "capped": true,
+   "total": 793985
+  },
+  "gen.sig_included_earnings": {
+   "capped": false,
+   "total": 236820
+  },
+  "gen.sig_included_equity": {
+   "capped": false,
+   "total": 160718
+  },
+  "gen.sig_included_income": {
+   "capped": true,
+   "total": 696232
+  },
+  "gen.sig_recognized_earnings": {
+   "capped": false,
+   "total": 181704
+  },
+  "gen.sig_recognized_equity": {
+   "capped": false,
+   "total": 108106
+  },
+  "gen.sig_recognized_income": {
+   "capped": true,
+   "total": 683100
+  },
+  "gen.sig_recorded_earnings": {
+   "capped": false,
+   "total": 144885
+  },
+  "gen.sig_recorded_equity": {
+   "capped": false,
+   "total": 175836
+  },
+  "gen.sig_recorded_income": {
+   "capped": true,
+   "total": 667932
+  },
+  "gen.sig_reflected_earnings": {
+   "capped": false,
+   "total": 57308
+  },
+  "gen.sig_reflected_equity": {
+   "capped": false,
+   "total": 103427
+  },
+  "gen.sig_reflected_income": {
+   "capped": false,
+   "total": 163570
+  },
+  "gen.sig_reported_earnings": {
+   "capped": false,
+   "total": 233384
+  },
+  "gen.sig_reported_equity": {
+   "capped": false,
+   "total": 120359
+  },
+  "gen.sig_reported_income": {
+   "capped": true,
+   "total": 486889
+  },
+  "gen.sig_statement_operations": {
+   "capped": true,
+   "total": 431896
+  },
+  "gen.tail_cfd_term": {
+   "capped": false,
+   "total": 1123
+  },
+  "gen.tail_contract_for_difference": {
+   "capped": false,
+   "total": 105
+  },
+  "gen.tail_contracts_for_difference": {
+   "capped": false,
+   "total": 208
+  },
+  "gen.tail_core_option": {
+   "capped": false,
+   "total": 39
+  },
+  "gen.tail_core_option_near": {
+   "capped": false,
+   "total": 1434
+  },
+  "gen.tail_costless_collar": {
+   "capped": false,
+   "total": 2663
+  },
+  "gen.tail_costless_collars": {
+   "capped": false,
+   "total": 4461
+  },
+  "gen.tail_deferred_near_forward": {
+   "capped": false,
+   "total": 35341
+  },
+  "gen.tail_derivative_activities": {
+   "capped": false,
+   "total": 16276
+  },
+  "gen.tail_futures_activities": {
+   "capped": false,
+   "total": 109
+  },
+  "gen.tail_special_futures": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.tail_special_futures_near": {
+   "capped": false,
+   "total": 488
+  },
+  "gen.tail_special_other": {
+   "capped": false,
+   "total": 88
+  },
+  "gen.tail_special_other_near": {
+   "capped": false,
+   "total": 178568
+  },
+  "gen.tail_special_spread": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.tail_special_spread_near": {
+   "capped": false,
+   "total": 617
+  },
+  "gen.tail_special_swap": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.tail_special_swap_near": {
+   "capped": false,
+   "total": 1056
+  },
+  "gen.tail_spot_deferred_forward": {
+   "capped": false,
+   "total": 8
+  },
+  "gen.tail_swap_activities": {
+   "capped": false,
+   "total": 376
+  },
+  "gen.tail_trading_collar": {
+   "capped": false,
+   "total": 2
+  },
+  "gen.tail_trading_collar_near": {
+   "capped": false,
+   "total": 503
+  },
+  "gen.tail_trading_option": {
+   "capped": false,
+   "total": 107
+  },
+  "gen.tail_trading_option_near": {
+   "capped": false,
+   "total": 26217
+  },
+  "gen.weather_derivatives": {
+   "capped": false,
+   "total": 1148
+  },
+  "gen.x_asian_near": {
+   "capped": false,
+   "total": 430
+  },
+  "gen.x_asian_option": {
+   "capped": false,
+   "total": 28
+  },
+  "gen.x_asian_options": {
+   "capped": false,
+   "total": 46
+  },
+  "gen.x_barrier_near": {
+   "capped": false,
+   "total": 364
+  },
+  "gen.x_barrier_option": {
+   "capped": false,
+   "total": 189
+  },
+  "gen.x_barrier_options": {
+   "capped": false,
+   "total": 38
+  },
+  "gen.x_binary_option": {
+   "capped": false,
+   "total": 188
+  },
+  "gen.x_binary_options": {
+   "capped": false,
+   "total": 98
+  },
+  "gen.x_digital_option": {
+   "capped": false,
+   "total": 41
+  },
+  "gen.x_digital_options": {
+   "capped": false,
+   "total": 113
+  },
+  "gen.x_knockin_option": {
+   "capped": false,
+   "total": 16
+  },
+  "gen.x_knockout_option": {
+   "capped": false,
+   "total": 2
+  },
+  "gen.x_lookback_near": {
+   "capped": false,
+   "total": 162
+  },
+  "gen.x_lookback_option": {
+   "capped": false,
+   "total": 49
+  },
+  "gen.x_lookback_options": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.x_strike_near": {
+   "capped": false,
+   "total": 11651
+  },
+  "gen.x_strike_price": {
+   "capped": false,
+   "total": 49542
+  },
+  "gen.x_strike_prices": {
+   "capped": false,
+   "total": 7461
+  },
+  "gen.zero_fv_0": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.zero_fv_nil": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.zero_fv_none": {
+   "capped": false,
+   "total": 0
+  },
+  "gen.zero_not_0": {
+   "capped": false,
+   "total": 1844
+  },
+  "gen.zero_not_nil": {
+   "capped": false,
+   "total": 285
+  },
+  "gen.zero_not_none": {
+   "capped": false,
+   "total": 494
+  },
+  "ir.basis_swap": {
+   "capped": false,
+   "total": 6397
+  },
+  "ir.cand_basis_swap_w10": {
+   "capped": false,
+   "total": 28665
+  },
+  "ir.cand_cap_designated_w20": {
+   "capped": false,
+   "total": 8553
+  },
+  "ir.cand_cap_notional_w20": {
+   "capped": false,
+   "total": 13719
+  },
+  "ir.cand_entered_swap_w10": {
+   "capped": false,
+   "total": 95102
+  },
+  "ir.cand_entered_swaps_w10": {
+   "capped": false,
+   "total": 45629
+  },
+  "ir.cand_floor_notional_w20": {
+   "capped": false,
+   "total": 5346
+  },
+  "ir.cand_forward_agreement_w6": {
+   "capped": false,
+   "total": 25539
+  },
+  "ir.cand_lock_notional_w20": {
+   "capped": false,
+   "total": 6271
+  },
+  "ir.cand_lock_swap_w20": {
+   "capped": false,
+   "total": 7549
+  },
+  "ir.cand_locks_commitment_w20": {
+   "capped": false,
+   "total": 720
+  },
+  "ir.cand_rate_lock_w10": {
+   "capped": false,
+   "total": 30335
+  },
+  "ir.cand_risk_notional_w20": {
+   "capped": false,
+   "total": 51960
+  },
+  "ir.cand_sensitivity_swap_w20": {
+   "capped": false,
+   "total": 4417
+  },
+  "ir.cand_swaption_notional_w20": {
+   "capped": false,
+   "total": 843
+  },
+  "ir.cand_swaptions_notional_w20": {
+   "capped": false,
+   "total": 1769
+  },
+  "ir.cand_utilize_swaps_w20": {
+   "capped": false,
+   "total": 13148
+  },
+  "ir.cand_utilizes_swaps_w20": {
+   "capped": false,
+   "total": 9051
+  },
+  "ir.cand_value_risk_w10": {
+   "capped": true,
+   "total": 373937
+  },
+  "ir.cap": {
+   "capped": false,
+   "total": 215872
+  },
+  "ir.collar": {
+   "capped": false,
+   "total": 56639
+  },
+  "ir.floor": {
+   "capped": false,
+   "total": 288686
+  },
+  "ir.forward_starting": {
+   "capped": false,
+   "total": 2241
+  },
+  "ir.forward_starting_hyph": {
+   "capped": false,
+   "total": 2241
+  },
+  "ir.fra": {
+   "capped": false,
+   "total": 881
+  },
+  "ir.interest_rate": {
+   "capped": true,
+   "total": 1106684
+  },
+  "ir.interest_rate_lock": {
+   "capped": false,
+   "total": 14158
+  },
+  "ir.interest_rate_lock_commitment": {
+   "capped": false,
+   "total": 2634
+  },
+  "ir.interest_rate_lock_commitments": {
+   "capped": false,
+   "total": 10409
+  },
+  "ir.interest_rate_locks": {
+   "capped": false,
+   "total": 4047
+  },
+  "ir.ir_contracts": {
+   "capped": false,
+   "total": 27072
+  },
+  "ir.ir_futures": {
+   "capped": false,
+   "total": 6334
+  },
+  "ir.ircap": {
+   "capped": false,
+   "total": 29558
+  },
+  "ir.ircaps": {
+   "capped": false,
+   "total": 25051
+  },
+  "ir.ircollar": {
+   "capped": false,
+   "total": 5855
+  },
+  "ir.ircollars": {
+   "capped": false,
+   "total": 2228
+  },
+  "ir.irfloor": {
+   "capped": false,
+   "total": 11469
+  },
+  "ir.irfloors": {
+   "capped": false,
+   "total": 12169
+  },
+  "ir.irs": {
+   "capped": false,
+   "total": 153019
+  },
+  "ir.irs_agreements": {
+   "capped": false,
+   "total": 74927
+  },
+  "ir.irs_pl": {
+   "capped": false,
+   "total": 142045
+  },
+  "ir.lock_agreement": {
+   "capped": false,
+   "total": 1662
+  },
+  "ir.lock_agreements": {
+   "capped": false,
+   "total": 5769
+  },
+  "ir.lock_nd_fv": {
+   "capped": false,
+   "total": 8736
+  },
+  "ir.lock_nd_notional": {
+   "capped": false,
+   "total": 3407
+  },
+  "ir.nd_callable_near20_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_near20_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_near35_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_near35_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_near35_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_near35_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callable_swap": {
+   "capped": false,
+   "total": 233
+  },
+  "ir.nd_callable_swaps": {
+   "capped": false,
+   "total": 359
+  },
+  "ir.nd_callables_near20_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callables_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callables_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callables_near20_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callables_near35_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callables_near35_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callables_near35_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_callables_near35_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near20_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near20_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near35_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near35_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near35_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_near35_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cm_swap": {
+   "capped": false,
+   "total": 393
+  },
+  "ir.nd_cm_swaps": {
+   "capped": false,
+   "total": 75
+  },
+  "ir.nd_cms_near20_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_near20_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_near20_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_near20_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_near35_designated": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_near35_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_near35_notional": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_near35_outstanding": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_swap": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_cms_swaps": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_swap_near35_designated": {
+   "capped": false,
+   "total": 75802
+  },
+  "ir.nd_swap_near35_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.nd_swap_near35_notional": {
+   "capped": false,
+   "total": 96052
+  },
+  "ir.nd_swap_near35_outstanding": {
+   "capped": false,
+   "total": 74317
+  },
+  "ir.ndvp_probe": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.near_ir_swap": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.near_swap_designated": {
+   "capped": false,
+   "total": 62942
+  },
+  "ir.near_swap_fv": {
+   "capped": false,
+   "total": 0
+  },
+  "ir.near_swap_notional": {
+   "capped": false,
+   "total": 86226
+  },
+  "ir.near_swap_outstanding": {
+   "capped": false,
+   "total": 56236
+  },
+  "ir.nu_immaterial_swaps": {
+   "capped": false,
+   "total": 1271
+  },
+  "ir.nu_nil_swaps": {
+   "capped": false,
+   "total": 276
+  },
+  "ir.nu_nil_swaps_first": {
+   "capped": false,
+   "total": 234
+  },
+  "ir.nu_nil_swaps_last": {
+   "capped": false,
+   "total": 357
+  },
+  "ir.nu_none_swaps": {
+   "capped": false,
+   "total": 1331
+  },
+  "ir.nu_not_swaps": {
+   "capped": false,
+   "total": 57888
+  },
+  "ir.nu_zero_swaps": {
+   "capped": false,
+   "total": 3107
+  },
+  "ir.pay_fixed": {
+   "capped": false,
+   "total": 20297
+  },
+  "ir.rate_lock": {
+   "capped": false,
+   "total": 19542
+  },
+  "ir.rate_lock_nd_fv": {
+   "capped": false,
+   "total": 10628
+  },
+  "ir.rate_lock_nd_notional": {
+   "capped": false,
+   "total": 4281
+  },
+  "ir.rate_locks": {
+   "capped": false,
+   "total": 6883
+  },
+  "ir.receive_fixed": {
+   "capped": false,
+   "total": 12235
+  },
+  "ir.swap": {
+   "capped": false,
+   "total": 322639
+  },
+  "ir.swap_agreement": {
+   "capped": false,
+   "total": 59618
+  },
+  "ir.swap_agreements": {
+   "capped": false,
+   "total": 98200
+  },
+  "ir.swaption": {
+   "capped": false,
+   "total": 8641
+  },
+  "ir.tail_amortizing_swap": {
+   "capped": false,
+   "total": 248
+  },
+  "ir.tail_amortizing_swaps": {
+   "capped": false,
+   "total": 211
+  },
+  "ir.tail_basis_swap": {
+   "capped": false,
+   "total": 6397
+  },
+  "ir.tail_basis_swaps": {
+   "capped": false,
+   "total": 11389
+  },
+  "ir.tail_forward_starting_swap": {
+   "capped": false,
+   "total": 2241
+  },
+  "ir.tail_forward_starting_swap_nh": {
+   "capped": false,
+   "total": 2241
+  },
+  "ir.tail_swaption": {
+   "capped": false,
+   "total": 3820
+  },
+  "ir.tail_swaptions": {
+   "capped": false,
+   "total": 7566
+  },
+  "ir.treasury_lock": {
+   "capped": false,
+   "total": 5143
+  },
+  "ir.treasury_locks": {
+   "capped": false,
+   "total": 3919
+  },
+  "ir.treasury_rate_lock": {
+   "capped": false,
+   "total": 1799
+  },
+  "ir.treasury_rate_locks": {
+   "capped": false,
+   "total": 1597
+  },
+  "t08.n1_cp_futures_open": {
+   "capped": false,
+   "total": 4913
+  },
+  "t08.n1_cp_loc_presented": {
+   "capped": false,
+   "total": 62752
+  },
+  "t08.n1_cp_loc_recognized": {
+   "capped": false,
+   "total": 79503
+  },
+  "t08.n1_cp_notional": {
+   "capped": false,
+   "total": 9047
+  },
+  "t08.n1_cp_swap_notional": {
+   "capped": false,
+   "total": 36564
+  },
+  "t08.n1_cr_loc_presented": {
+   "capped": false,
+   "total": 9944
+  },
+  "t08.n1_cr_loc_recognized": {
+   "capped": false,
+   "total": 12318
+  },
+  "t08.n1_cr_notional": {
+   "capped": false,
+   "total": 7259
+  },
+  "t08.n1_cr_offset_collateral": {
+   "capped": false,
+   "total": 11534
+  },
+  "t08.n1_cr_offset_gross": {
+   "capped": false,
+   "total": 9225
+  },
+  "t08.n1_eq_asr": {
+   "capped": false,
+   "total": 14640
+  },
+  "t08.n1_eq_loc_presented": {
+   "capped": false,
+   "total": 78620
+  },
+  "t08.n1_eq_loc_recognized": {
+   "capped": false,
+   "total": 92812
+  },
+  "t08.n1_eq_notional": {
+   "capped": false,
+   "total": 25025
+  },
+  "t08.n1_eq_warrant_liability": {
+   "capped": false,
+   "total": 52664
+  },
+  "t08.n1_fx_loc_presented": {
+   "capped": false,
+   "total": 71728
+  },
+  "t08.n1_fx_loc_recognized": {
+   "capped": false,
+   "total": 89212
+  },
+  "t08.n1_fx_notional": {
+   "capped": false,
+   "total": 39836
+  },
+  "t08.n1_fx_offset_collateral": {
+   "capped": false,
+   "total": 26842
+  },
+  "t08.n1_fx_offset_gross": {
+   "capped": false,
+   "total": 24923
+  },
+  "t08.n1_ir_libor_cessation": {
+   "capped": false,
+   "total": 4700
+  },
+  "t08.n1_ir_libor_transition": {
+   "capped": false,
+   "total": 17647
+  },
+  "t08.n1_ir_loc_presented": {
+   "capped": false,
+   "total": 46931
+  },
+  "t08.n1_ir_loc_recognized": {
+   "capped": false,
+   "total": 63562
+  },
+  "t08.n1_ir_notional": {
+   "capped": false,
+   "total": 78091
+  },
+  "t08.n1_ir_offset_collateral": {
+   "capped": false,
+   "total": 29045
+  },
+  "t08.n1_ir_offset_gross": {
+   "capped": false,
+   "total": 20636
+  },
+  "t08.n1_ir_sofr_swap": {
+   "capped": false,
+   "total": 6584
+  },
+  "term.t1.cp_commodity_terminated": {
+   "capped": false,
+   "total": 2505
+  },
+  "term.t1.cp_futures_settled": {
+   "capped": false,
+   "total": 7110
+  },
+  "term.t1.cr_cds_matured": {
+   "capped": false,
+   "total": 458
+  },
+  "term.t1.cr_cds_terminated": {
+   "capped": false,
+   "total": 191
+  },
+  "term.t1.eq_repurchase_completed": {
+   "capped": false,
+   "total": 17280
+  },
+  "term.t1.fx_currency_matured": {
+   "capped": false,
+   "total": 4787
+  },
+  "term.t1.fx_forward_settled": {
+   "capped": false,
+   "total": 14799
+  },
+  "term.t1.gen_discontinued_hedge": {
+   "capped": false,
+   "total": 16976
+  },
+  "term.t1.gen_expired_unexercised": {
+   "capped": false,
+   "total": 12817
+  },
+  "term.t1.gen_reclassified_discontinued": {
+   "capped": false,
+   "total": 32680
+  },
+  "term.t1.gen_settled_cash": {
+   "capped": false,
+   "total": 116193
+  },
+  "term.t1.gen_terminated_outstanding": {
+   "capped": false,
+   "total": 46785
+  },
+  "term.t1.ir_payoff_swap": {
+   "capped": false,
+   "total": 345
+  },
+  "term.t1.ir_rights_exercised": {
+   "capped": false,
+   "total": 69738
+  },
+  "term.t1.ir_swap_december": {
+   "capped": false,
+   "total": 77146
+  },
+  "term.t1.ir_swap_dedsg": {
+   "capped": false,
+   "total": 542
+  },
+  "term.t1.ir_swap_matured": {
+   "capped": false,
+   "total": 4185
+  },
+  "term.t1.ir_swap_settled": {
+   "capped": false,
+   "total": 9501
+  },
+  "term.t1.ir_swap_terminated": {
+   "capped": false,
+   "total": 20288
+  },
+  "term.t1.ir_swap_unwound": {
+   "capped": false,
+   "total": 795
+  }
+ },
+ "provenance": "harvest/build_leaves.py (LEAVES + composition sets); pricing/cr-near-reexpression.json; pricing/tuning-step0-nd-flat.json; harvest/efts-counts.json (counts section)",
+ "source_sets": {
+  "COMPOSITION_ONLY_NONUSE": [
+   "gen.nu_no_outstanding",
+   "gen.nu_none_contracts",
+   "gen.nu_none_outstanding"
+  ],
+  "UNANCHORED_COMPOSITION": [
+   "crypto.blockchain",
+   "crypto.digital_tokens",
+   "crypto.distributed_ledger",
+   "gen.counterparty",
+   "gen.entered_into",
+   "gen.fair_value",
+   "gen.oci",
+   "gen.outstanding"
+  ],
+  "WITHDRAWN_NONUSE": [
+   "fx.nu_date_entered",
+   "fx.nu_date_used",
+   "gen.nu_deferred_gains",
+   "gen.nu_material_outstanding",
+   "gen.nu_nil_nil",
+   "gen.nu_nil_outstanding",
+   "gen.nu_nil_respectively_first",
+   "gen.nu_nil_respectively_last",
+   "gen.nu_not_material",
+   "gen.nu_not_significant",
+   "gen.nu_significant_outstanding",
+   "gen.nu_zero_outstanding",
+   "gen.nu_zero_previous",
+   "gen.nu_zero_respectively_first",
+   "gen.nu_zero_respectively_last",
+   "gen.nu_zero_zero",
+   "gen.tail_special_other",
+   "gen.tail_special_other_near",
+   "gen.zero_fv_0",
+   "gen.zero_fv_nil",
+   "gen.zero_fv_none"
+  ]
+ },
+ "successors": [
+  {
+   "cls": "cr",
+   "id": "cr.ndx_near_cds_notional",
+   "kind": "near",
+   "query": "\"credit default swap\" AND swap NEAR(15) notional",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.near_cds_notional"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_near_cds_prot_sold",
+   "kind": "near",
+   "query": "\"credit default swap\" AND \"protection sold\" AND swap NEAR(15) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.near_cds_prot_sold"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_near_cds_prot_bought",
+   "kind": "near",
+   "query": "\"credit default swap\" AND \"protection bought\" AND swap NEAR(15) bought",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.near_cds_prot_bought"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_near_ref_entity",
+   "kind": "near",
+   "query": "\"reference entity\" AND entity NEAR(15) credit",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.near_ref_entity"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_near_ref_obligation",
+   "kind": "near",
+   "query": "\"reference obligation\" AND obligation NEAR(15) credit",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.near_ref_obligation"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_cds_near_notional",
+   "kind": "near",
+   "query": "\"credit default swap\" AND swap NEAR(20) notional",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.nd_cds_near_notional"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_cds_pl_near_notional",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND swap NEAR(20) notional",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.nd_cds_pl_near_notional"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_cds_near_fv",
+   "kind": "near",
+   "query": "\"credit default swap\" AND \"fair value\" AND swap NEAR(20) value",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.nd_cds_near_fv"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndx_cds_pl_near_fv",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND \"fair value\" AND swap NEAR(20) value",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.nd_cds_pl_near_fv"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_enters_into_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) enters AND swap NEAR(20) enters",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_enters_into_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_enters_into_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) enters AND swap NEAR(30) enters",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_enters_into_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_purchases_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) purchases AND swap NEAR(20) purchases",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_purchases_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_purchases_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) purchases AND swap NEAR(30) purchases",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_purchases_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_we_purchase_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND we NEAR(2) purchase AND swap NEAR(20) purchase",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_we_purchase_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_we_purchase_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND we NEAR(2) purchase AND swap NEAR(30) purchase",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_we_purchase_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_uses_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) uses AND swap NEAR(20) uses",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_uses_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_uses_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) uses AND swap NEAR(30) uses",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_uses_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) entered AND swap NEAR(20) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_entered_into_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) entered AND swap NEAR(30) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_entered_into_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_has_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) entered AND swap NEAR(20) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_has_entered_into_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_has_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) entered AND swap NEAR(30) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_has_entered_into_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_holds_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) holds AND swap NEAR(20) holds",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_holds_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_holds_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) holds AND swap NEAR(30) holds",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_holds_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) purchased AND swap NEAR(20) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_purchased_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) purchased AND swap NEAR(30) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_purchased_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_has_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) purchased AND swap NEAR(20) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_has_purchased_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_has_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) purchased AND swap NEAR(30) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_has_purchased_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_sells_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) sells AND swap NEAR(20) sells",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_sells_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_sells_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) sells AND swap NEAR(30) sells",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_sells_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_sold_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) sold AND swap NEAR(20) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_sold_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_sold_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) sold AND swap NEAR(30) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_sold_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_has_sold_20",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) sold AND swap NEAR(20) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_has_sold_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_company_has_sold_30",
+   "kind": "near",
+   "query": "\"credit default swap\" AND company NEAR(4) sold AND swap NEAR(30) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_company_has_sold_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_enters_into_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) enters AND swap NEAR(20) enters",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_enters_into_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_enters_into_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) enters AND swap NEAR(30) enters",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_enters_into_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_purchases_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) purchases AND swap NEAR(20) purchases",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_purchases_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_purchases_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) purchases AND swap NEAR(30) purchases",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_purchases_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_we_purchase_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND we NEAR(2) purchase AND swap NEAR(20) purchase",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_we_purchase_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_we_purchase_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND we NEAR(2) purchase AND swap NEAR(30) purchase",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_we_purchase_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_uses_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) uses AND swap NEAR(20) uses",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_uses_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_uses_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) uses AND swap NEAR(30) uses",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_uses_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) entered AND swap NEAR(20) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_entered_into_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) entered AND swap NEAR(30) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_entered_into_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_has_entered_into_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) entered AND swap NEAR(20) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_has_entered_into_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_has_entered_into_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) entered AND swap NEAR(30) entered",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_has_entered_into_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_holds_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) holds AND swap NEAR(20) holds",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_holds_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_holds_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) holds AND swap NEAR(30) holds",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_holds_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) purchased AND swap NEAR(20) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_purchased_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) purchased AND swap NEAR(30) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_purchased_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_has_purchased_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) purchased AND swap NEAR(20) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_has_purchased_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_has_purchased_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) purchased AND swap NEAR(30) purchased",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_has_purchased_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_sells_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) sells AND swap NEAR(20) sells",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_sells_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_sells_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) sells AND swap NEAR(30) sells",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_sells_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_sold_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) sold AND swap NEAR(20) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_sold_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_sold_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) sold AND swap NEAR(30) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_sold_30"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_has_sold_20",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) sold AND swap NEAR(20) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_has_sold_20"
+  },
+  {
+   "cls": "cr",
+   "id": "cr.ndxv_cds_pl_company_has_sold_30",
+   "kind": "near",
+   "query": "\"credit default swaps\" AND company NEAR(4) sold AND swap NEAR(30) sold",
+   "register": "cr-near-reexpression",
+   "role": "evidence",
+   "supersedes": "cr.ndv_cds_pl_company_has_sold_30"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_deriv_act_near20_notional",
+   "kind": "near",
+   "query": "\"derivative activities\" AND activities NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_deriv_act_near20_notional"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_deriv_act_near8_notional",
+   "kind": "near",
+   "query": "\"derivative activities\" AND activities NEAR(8) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_deriv_act_near8_notional"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_deriv_act_near20_fv",
+   "kind": "near",
+   "query": "\"derivative activities\" AND \"fair value\" AND activities NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_deriv_act_near20_fv"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_deriv_act_near8_fv",
+   "kind": "near",
+   "query": "\"derivative activities\" AND \"fair value\" AND activities NEAR(8) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_deriv_act_near8_fv"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_futures_act_near20_notional",
+   "kind": "near",
+   "query": "\"futures activities\" AND activities NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_futures_act_near20_notional"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_futures_act_near8_notional",
+   "kind": "near",
+   "query": "\"futures activities\" AND activities NEAR(8) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_futures_act_near8_notional"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_futures_act_near20_fv",
+   "kind": "near",
+   "query": "\"futures activities\" AND \"fair value\" AND activities NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_futures_act_near20_fv"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_futures_act_near8_fv",
+   "kind": "near",
+   "query": "\"futures activities\" AND \"fair value\" AND activities NEAR(8) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_futures_act_near8_fv"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_swap_act_near20_notional",
+   "kind": "near",
+   "query": "\"swap activities\" AND activities NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_swap_act_near20_notional"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_swap_act_near8_notional",
+   "kind": "near",
+   "query": "\"swap activities\" AND activities NEAR(8) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_swap_act_near8_notional"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_swap_act_near20_fv",
+   "kind": "near",
+   "query": "\"swap activities\" AND \"fair value\" AND activities NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_swap_act_near20_fv"
+  },
+  {
+   "cls": "gen",
+   "id": "gen.ndf_swap_act_near8_fv",
+   "kind": "near",
+   "query": "\"swap activities\" AND \"fair value\" AND activities NEAR(8) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "gen.nd_swap_act_near8_fv"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwd_near20_notional",
+   "kind": "near",
+   "query": "\"participating forward\" AND forward NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwd_near20_notional"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwd_near8_notional",
+   "kind": "near",
+   "query": "\"participating forward\" AND forward NEAR(8) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwd_near8_notional"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwd_near20_fv",
+   "kind": "near",
+   "query": "\"participating forward\" AND \"fair value\" AND forward NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwd_near20_fv"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwd_near8_fv",
+   "kind": "near",
+   "query": "\"participating forward\" AND \"fair value\" AND forward NEAR(8) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwd_near8_fv"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwds_near20_notional",
+   "kind": "near",
+   "query": "\"participating forwards\" AND forwards NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwds_near20_notional"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwds_near8_notional",
+   "kind": "near",
+   "query": "\"participating forwards\" AND forwards NEAR(8) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwds_near8_notional"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwds_near20_fv",
+   "kind": "near",
+   "query": "\"participating forwards\" AND \"fair value\" AND forwards NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwds_near20_fv"
+  },
+  {
+   "cls": "fx",
+   "id": "fx.ndf_partfwds_near8_fv",
+   "kind": "near",
+   "query": "\"participating forwards\" AND \"fair value\" AND forwards NEAR(8) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "fx.nd_partfwds_near8_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near20_notional",
+   "kind": "near",
+   "query": "\"callable swap\" AND swap NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near20_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near35_notional",
+   "kind": "near",
+   "query": "\"callable swap\" AND swap NEAR(35) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near35_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near20_designated",
+   "kind": "near",
+   "query": "\"callable swap\" AND swap NEAR(20) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near20_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near35_designated",
+   "kind": "near",
+   "query": "\"callable swap\" AND swap NEAR(35) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near35_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near20_fv",
+   "kind": "near",
+   "query": "\"callable swap\" AND \"fair value\" AND swap NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near20_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near35_fv",
+   "kind": "near",
+   "query": "\"callable swap\" AND \"fair value\" AND swap NEAR(35) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near35_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near20_outstanding",
+   "kind": "near",
+   "query": "\"callable swap\" AND swap NEAR(20) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near20_outstanding"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callable_near35_outstanding",
+   "kind": "near",
+   "query": "\"callable swap\" AND swap NEAR(35) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callable_near35_outstanding"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near20_notional",
+   "kind": "near",
+   "query": "\"callable swaps\" AND swaps NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near20_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near35_notional",
+   "kind": "near",
+   "query": "\"callable swaps\" AND swaps NEAR(35) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near35_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near20_designated",
+   "kind": "near",
+   "query": "\"callable swaps\" AND swaps NEAR(20) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near20_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near35_designated",
+   "kind": "near",
+   "query": "\"callable swaps\" AND swaps NEAR(35) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near35_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near20_fv",
+   "kind": "near",
+   "query": "\"callable swaps\" AND \"fair value\" AND swaps NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near20_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near35_fv",
+   "kind": "near",
+   "query": "\"callable swaps\" AND \"fair value\" AND swaps NEAR(35) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near35_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near20_outstanding",
+   "kind": "near",
+   "query": "\"callable swaps\" AND swaps NEAR(20) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near20_outstanding"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_callables_near35_outstanding",
+   "kind": "near",
+   "query": "\"callable swaps\" AND swaps NEAR(35) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_callables_near35_outstanding"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near20_notional",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND swap NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near20_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near35_notional",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND swap NEAR(35) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near35_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near20_designated",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND swap NEAR(20) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near20_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near35_designated",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND swap NEAR(35) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near35_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near20_fv",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND \"fair value\" AND swap NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near20_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near35_fv",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND \"fair value\" AND swap NEAR(35) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near35_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near20_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND swap NEAR(20) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near20_outstanding"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cm_near35_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swap\" AND swap NEAR(35) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cm_near35_outstanding"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near20_notional",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND swaps NEAR(20) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near20_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near35_notional",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND swaps NEAR(35) notional",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near35_notional"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near20_designated",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND swaps NEAR(20) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near20_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near35_designated",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND swaps NEAR(35) designated",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near35_designated"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near20_fv",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND \"fair value\" AND swaps NEAR(20) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near20_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near35_fv",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND \"fair value\" AND swaps NEAR(35) value",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near35_fv"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near20_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND swaps NEAR(20) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near20_outstanding"
+  },
+  {
+   "cls": "ir",
+   "id": "ir.ndf_cms_near35_outstanding",
+   "kind": "near",
+   "query": "\"constant maturity swaps\" AND swaps NEAR(35) outstanding",
+   "register": "tuning-step0-nd-flat",
+   "role": "evidence",
+   "supersedes": "ir.nd_cms_near35_outstanding"
+  }
+ ]
+}
