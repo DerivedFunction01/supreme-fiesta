@@ -1,0 +1,821 @@
+{
+ "job": "derivative-phase3-probe-fra",
+ "form": "duckdb-parquet (rebuilt)",
+ "corpus": {
+  "manifest": "/home/agent/phase3-input/parts.json",
+  "tip": "phase3-bodies-part12",
+  "branch": "main",
+  "relation": "bodies",
+  "parts": [
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part01.parquet",
+    "bytes": 170355839
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part02.parquet",
+    "bytes": 157418441
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part03.parquet",
+    "bytes": 205851950
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part04.parquet",
+    "bytes": 202891636
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part05.parquet",
+    "bytes": 194787136
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part06.parquet",
+    "bytes": 165676287
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part07.parquet",
+    "bytes": 155640514
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part08.parquet",
+    "bytes": 151303204
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part09.parquet",
+    "bytes": 138814736
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part10.parquet",
+    "bytes": 167618702
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part11.parquet",
+    "bytes": 180117133
+   },
+   {
+    "path": "/home/agent/phase3-input-derivative-phase3-probe-fra-20261209T034427Z/parts/bodies-part12.parquet",
+    "bytes": 95871651
+   }
+  ],
+  "frame_docs": 8671
+ },
+ "memory_ceiling": {
+  "duckdb_memory_limit": "5GB",
+  "rss_bound_bytes": 10737418240,
+  "rss_peak_bytes": 4734496768
+ },
+ "records": {
+  "P-01": {
+   "family": "fra",
+   "fired": true,
+   "hits": 950,
+   "docs_hit": 10
+  },
+  "P-02": {
+   "family": "fra",
+   "fired": true,
+   "hits": 0,
+   "docs_hit": 0
+  },
+  "P-11": {
+   "family": "fra",
+   "fired": true,
+   "hits": 7277,
+   "docs_hit": 211
+  },
+  "P-12::link-mod": {
+   "family": "fra",
+   "fired": true,
+   "hits": 351403,
+   "docs_hit": 7698
+  },
+  "P-12::link-class": {
+   "family": "fra",
+   "fired": true,
+   "hits": 533220,
+   "docs_hit": 7558
+  }
+ },
+ "outputs": {
+  "part-000--counts--delta-P-01.parquet": {
+   "bytes": 948,
+   "sha256": "14ef70a66ed14768fcf9735440ee50102fa3f9f3c909c3c196cf3d8b95ce1a2c"
+  },
+  "part-000--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-000--counts--delta-P-11.parquet": {
+   "bytes": 948,
+   "sha256": "82504a774a9ae9c7e7a43658b9f0b3f582d41d5ef28eb308c66df8bf2fbe72ce"
+  },
+  "part-000--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1008,
+   "sha256": "6470b018509c71e1c87d0919bdfbfd3c7b1fd45b0b0737620f34aae0b31ac773"
+  },
+  "part-000--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 998,
+   "sha256": "91ba34bde5c16c7d4b74a973feffd1f332aff2a1aaf798797204f977fe7a794e"
+  },
+  "part-000--postings--delta-P-01-legs.parquet": {
+   "bytes": 7619,
+   "sha256": "4771ea5991f19a22df8a71a6269ae132bb1951934b69454be8a5d288374daab1"
+  },
+  "part-000--postings--delta-P-01.parquet": {
+   "bytes": 40613,
+   "sha256": "3e8b7b035f5c3b78376c32d92575e8a4a961aaa42b20875b1fabd5dccae0802a"
+  },
+  "part-000--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-000--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-000--postings--delta-P-11-legs.parquet": {
+   "bytes": 16129,
+   "sha256": "7c0665246a510f7d006bff2dbcdb751afe901585bc0c04706041e770fc500222"
+  },
+  "part-000--postings--delta-P-11.parquet": {
+   "bytes": 73664,
+   "sha256": "736278ff95ccb5599fd989a8d0a4e485b76c81ce1f7b0b8e5360c293ec7bb7ed"
+  },
+  "part-000--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 532370,
+   "sha256": "2a4c1a501cd22ee9ca7ddcbefd3dfdb0345967b955e33ee4987188d64a6509a9"
+  },
+  "part-000--postings--delta-P-12__link-class.parquet": {
+   "bytes": 1430650,
+   "sha256": "8a1af13d60e2111fe33985a4880427393f64396d11c9b25c7980167996088392"
+  },
+  "part-000--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 357571,
+   "sha256": "db68b326f913f8efdeb91f7fd98fb1e7efff5812b50c57a0c807d07a32272f5a"
+  },
+  "part-000--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 979814,
+   "sha256": "3dc4e773076422ddca4137c4600f4480a60e903cdb3f02170ef9403363f38901"
+  },
+  "part-001--counts--delta-P-01.parquet": {
+   "bytes": 948,
+   "sha256": "1acdca06c38e318f15b5b62a4010856a8cf1d56362afde0b10e30f7a702f1f34"
+  },
+  "part-001--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-001--counts--delta-P-11.parquet": {
+   "bytes": 998,
+   "sha256": "f278437e5e087cb3aca17b6a07de31cff3e88957c1b22be79f29795f201385a4"
+  },
+  "part-001--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1056,
+   "sha256": "fc46d82313b244f126da1d9bb2fb499b683f5198964f10f68b18bea7d453552a"
+  },
+  "part-001--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1046,
+   "sha256": "efb14871a58b59f6ef7ca98aaaf41ac757e84b306eef8096494db56552f4bd52"
+  },
+  "part-001--postings--delta-P-01-legs.parquet": {
+   "bytes": 4859,
+   "sha256": "25cb962dcfc8c37dc9c4297d65fbe08b569e8d4d0ce894e1969445044d382c1b"
+  },
+  "part-001--postings--delta-P-01.parquet": {
+   "bytes": 17132,
+   "sha256": "4e226e48944c61a1c383de4775e522bca24125ba0057223661c00b694c9501a4"
+  },
+  "part-001--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-001--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-001--postings--delta-P-11-legs.parquet": {
+   "bytes": 20582,
+   "sha256": "56a4a4daf9202d31151c3bd67e2eeead5e253587edf1ea91ab4fa723a117050e"
+  },
+  "part-001--postings--delta-P-11.parquet": {
+   "bytes": 189664,
+   "sha256": "8c51066d1e1bfab8eb6e9d8970e9ad249fa49bf79c7604e441c04dd9756e711e"
+  },
+  "part-001--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 635673,
+   "sha256": "c67f8637169fb3a3c0ab28fe90deb84dec1654de5dd19d1c8e7d84f988924f8f"
+  },
+  "part-001--postings--delta-P-12__link-class.parquet": {
+   "bytes": 3500566,
+   "sha256": "7fb2de2b585a876882a74d390c7d802c75166abeecdea640f2969f0028e5d5f3"
+  },
+  "part-001--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 448464,
+   "sha256": "33bb86bc8468fac527e5d093948ca08f07e14e5b3409601927b6efeeb49a6a99"
+  },
+  "part-001--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 2745274,
+   "sha256": "58515976478bb0bce3eab0edbef67b75df458a2b43ad7482de13866f71ca93d0"
+  },
+  "part-002--counts--delta-P-01.parquet": {
+   "bytes": 948,
+   "sha256": "0fcc5f6d860228d6d74a0086802931849c962255eac9c2f5f182817a27b1f0f6"
+  },
+  "part-002--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-002--counts--delta-P-11.parquet": {
+   "bytes": 948,
+   "sha256": "c737aecdb2a1645b035ebfdfd1ebba51f4580654b08af7a59cd71e7faa64a484"
+  },
+  "part-002--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1008,
+   "sha256": "3ce47bf48b54aa4faef73dd78767894f2e6c4398714652c38540ef8ff375341d"
+  },
+  "part-002--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 998,
+   "sha256": "c317cf42ef72cacae028d46a1e6f2a9b21b1c5283bca2e8ddbb5e8d10a21867c"
+  },
+  "part-002--postings--delta-P-01-legs.parquet": {
+   "bytes": 9111,
+   "sha256": "b05ec101aac3d6c77036161780d2dcbfbc7cffa05879842979ff12e24f672a1b"
+  },
+  "part-002--postings--delta-P-01.parquet": {
+   "bytes": 160285,
+   "sha256": "9a7abddc17f54988ea41f2bfbb33c5b6d9b4e768ca1b5059756b4a12924b321f"
+  },
+  "part-002--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-002--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-002--postings--delta-P-11-legs.parquet": {
+   "bytes": 27644,
+   "sha256": "d0793da8c591f158caaaa0afb9474e1c323e71b14c3e5e174ea6f4d04cd39110"
+  },
+  "part-002--postings--delta-P-11.parquet": {
+   "bytes": 727635,
+   "sha256": "c7d1dbb4cf5579835d0a978979744040239de7d847102eb3dbc7bd3101082e87"
+  },
+  "part-002--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 1009734,
+   "sha256": "052a8aefa13f1f9f64da6d40c1153f84f69bbaa275ddc0570499428927ad32cd"
+  },
+  "part-002--postings--delta-P-12__link-class.parquet": {
+   "bytes": 7339122,
+   "sha256": "8a2c569e1fcd34f24dbf81d465f21aa801ae9e24eba3211178514324b87596f3"
+  },
+  "part-002--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 823571,
+   "sha256": "bf378adea6ee63191d5640cc3eb3560fc980689319effcd55cad8f91f8184ca2"
+  },
+  "part-002--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 6480958,
+   "sha256": "8166e3755f50d5874dec1db289e31d620a8a2fdbddd7bcc71725bfb103671d75"
+  },
+  "part-003--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-003--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-003--counts--delta-P-11.parquet": {
+   "bytes": 998,
+   "sha256": "14bd483f1f5972b83810c2e92e13c195d8f13b2b425a0470983f3e9d728c83ab"
+  },
+  "part-003--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1056,
+   "sha256": "849efb2cc6c687b3624e787f34ba37151d4acd3b787f0e82dde5b664de1873aa"
+  },
+  "part-003--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1046,
+   "sha256": "87aece33d5cee5213ec4f9b3fd2435b8bbd499fc36986acb785f3b59d3e6787e"
+  },
+  "part-003--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-003--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-003--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-003--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-003--postings--delta-P-11-legs.parquet": {
+   "bytes": 11449,
+   "sha256": "e9188660feddae191feb1beef832755c784fdac7481d1426e75d9bcd405d8b9d"
+  },
+  "part-003--postings--delta-P-11.parquet": {
+   "bytes": 106582,
+   "sha256": "67e39863916fa9f00e7087723ef5c3900c9699b3932a2db8aca2e64205fe3257"
+  },
+  "part-003--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 701398,
+   "sha256": "bb0ab5d8ff791c66c20c046b90788ef4c1552418df034bda0edf1dbae6ef705e"
+  },
+  "part-003--postings--delta-P-12__link-class.parquet": {
+   "bytes": 7090975,
+   "sha256": "6a26ef910cbdaf26bff4329fdd4c96758aba36bc21f22a07550b6568aafde3b9"
+  },
+  "part-003--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 635226,
+   "sha256": "d01b77216bab2581b374084c61ab1bd541fa7621982173e9c6811779515aacf7"
+  },
+  "part-003--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 6187420,
+   "sha256": "84a92558f1ba49cefa1a0ccd75904f2e2d6dd14625127346b1d609cab811cd8b"
+  },
+  "part-004--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-004--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-004--counts--delta-P-11.parquet": {
+   "bytes": 948,
+   "sha256": "523f35ddca7cb54d056c3e668a8695adc7477db8f444df7a434dd88f9a75d211"
+  },
+  "part-004--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1008,
+   "sha256": "92f5b032dfb951a7ad249cbaaee67d8a7e8eb7923cf9c01dd83186afa382b109"
+  },
+  "part-004--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 998,
+   "sha256": "beaa91e2aae0b271a9b04f19250046278d891ec83a619aa330a840d1e70c8906"
+  },
+  "part-004--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-004--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-004--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-004--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-004--postings--delta-P-11-legs.parquet": {
+   "bytes": 6193,
+   "sha256": "ce371cd3d6d14620e6261261b95e7aba50865b1db9614f9e4138940e99daa98f"
+  },
+  "part-004--postings--delta-P-11.parquet": {
+   "bytes": 19097,
+   "sha256": "1eb9426be3201ded9828fa59bbcc3b2e2d691a6d66135aa9356d7e65005111ec"
+  },
+  "part-004--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 661552,
+   "sha256": "c91f81f7be492daf2191a6125c00c92391bd8d7f8bb233a47e4aa50a4dd99d9b"
+  },
+  "part-004--postings--delta-P-12__link-class.parquet": {
+   "bytes": 2601509,
+   "sha256": "122b6d7c47759a2a882ccaaf5e32d71332fca5ca6bc798f3b76a9d14a161d926"
+  },
+  "part-004--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 618048,
+   "sha256": "5496096f66da48744aadd4b8b37311a9f82d705fffa85a1f47945c41db244dba"
+  },
+  "part-004--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 2691748,
+   "sha256": "aba8bd0dc739825197dde31366103e7502054f3d280c2d0a6ca70df0158b357d"
+  },
+  "part-005--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-005--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-005--counts--delta-P-11.parquet": {
+   "bytes": 1010,
+   "sha256": "5c0db02096e0376100d44ab80b88e9e23bef2a4827b244c69c6dbea6b177ef17"
+  },
+  "part-005--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1068,
+   "sha256": "fff760c0bda581bcf96deafd76f6872f05683edbb09071f9b80bc8ccca5b4176"
+  },
+  "part-005--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1058,
+   "sha256": "efcfa12e6431d5b27e6ebaa3bbaa082c97aa4dc0fd0211656639d6f3e62958f0"
+  },
+  "part-005--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-005--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-005--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-005--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-005--postings--delta-P-11-legs.parquet": {
+   "bytes": 10247,
+   "sha256": "2bc8265c44790962e3734a4dc301ee8fa6b7f3fa800cf6eb1354cb4549534d46"
+  },
+  "part-005--postings--delta-P-11.parquet": {
+   "bytes": 111680,
+   "sha256": "38b6e6adfbdcf0613879b84ec5377725e9f3fffcaec8731c9f3478143d1baad8"
+  },
+  "part-005--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 635324,
+   "sha256": "bfe68e6b8cd6822adb3134aa9d8575dcbc019dad139b92d5fe95d125acbc76b6"
+  },
+  "part-005--postings--delta-P-12__link-class.parquet": {
+   "bytes": 4331141,
+   "sha256": "5168d4a7cb960e0d33ea3712ce375a535bc6a34ec2003cba15a631c3dd1839d6"
+  },
+  "part-005--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 571711,
+   "sha256": "b4cc6ed102110106ef0d49ce21c47d3f7254b46651f9eacd312c1b0674b031f4"
+  },
+  "part-005--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 3890178,
+   "sha256": "336aef49745439cf8348dfa6b65a4207feea944d0d8b8db84188e212198e7ca4"
+  },
+  "part-006--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-006--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-006--counts--delta-P-11.parquet": {
+   "bytes": 968,
+   "sha256": "dc67265832f31203c0deeea4b88985f32dfe8f3fbd83e38fc09cac010fb55abc"
+  },
+  "part-006--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1028,
+   "sha256": "0d5247e59eb5a0b4ab3e7eabae17d072fd516e36f31183effd7421bed5d7365c"
+  },
+  "part-006--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1018,
+   "sha256": "90567256377fab0eba0bc72dd306a1fc3341c07cab279900c86fb95a93703d4d"
+  },
+  "part-006--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-006--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-006--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-006--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-006--postings--delta-P-11-legs.parquet": {
+   "bytes": 8101,
+   "sha256": "bda33b8a3d903565cc5b571f07167125c0151b9846ed994832a4ac8caa8a12c4"
+  },
+  "part-006--postings--delta-P-11.parquet": {
+   "bytes": 31534,
+   "sha256": "cf244864077071f0311c660e90435e852638e0f3d9d4f69f4dc5972685e32d63"
+  },
+  "part-006--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 480118,
+   "sha256": "e15d00e17ae2790e502e327e07268598e2067a1c2a3a17042cf6fbf2e6b780d0"
+  },
+  "part-006--postings--delta-P-12__link-class.parquet": {
+   "bytes": 4965012,
+   "sha256": "b6882adfb33dbc5c2820456f3c6b4b1ce7618321be78a31ce4647c8ca33c1ec2"
+  },
+  "part-006--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 426383,
+   "sha256": "96d1c4f96e8195f2486bd4f6bbbe7660059319079f62879e8bf5d98f6535faec"
+  },
+  "part-006--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 4524809,
+   "sha256": "f6b2758f61b2fb35d68ac8de68ea38810c19dda9df7cdb2bcc7af4c2b529af19"
+  },
+  "part-007--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-007--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-007--counts--delta-P-11.parquet": {
+   "bytes": 953,
+   "sha256": "085452acc6ecc761a180d47b45781d6408550f8681ae732df1014266c3a9f1d8"
+  },
+  "part-007--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1056,
+   "sha256": "28d9f946a7090d2f86cbe60aa6a5ab3ac1f8ab249e402255686a33b31464d2db"
+  },
+  "part-007--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1046,
+   "sha256": "00c38182aab4b3ab533436360a95b152c3ec2a1665f8d2053ca537ab34a6fa10"
+  },
+  "part-007--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-007--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-007--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-007--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-007--postings--delta-P-11-legs.parquet": {
+   "bytes": 9121,
+   "sha256": "a61a4f458b7e37e82c5f2854542f4016a413fb15ad02dfa3568e84b3dfa56cc1"
+  },
+  "part-007--postings--delta-P-11.parquet": {
+   "bytes": 525935,
+   "sha256": "75500c0fc8f03928bb0fc550be4a343616a92c2b5daccbec307ffd442a802312"
+  },
+  "part-007--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 403216,
+   "sha256": "28c8d5448c3474556553a364fc51708ea8af260a2f5e3aa299d11b1ff270ffbc"
+  },
+  "part-007--postings--delta-P-12__link-class.parquet": {
+   "bytes": 3931686,
+   "sha256": "4026133ad8f5318db586b298a222ab5559f8a2d5bd2792e5be1705ac6f89c74a"
+  },
+  "part-007--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 381510,
+   "sha256": "af702516150fb17fff6eca9e7f55646c1f2970cdeb1f09be04de4c18fe5a3b66"
+  },
+  "part-007--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 3800240,
+   "sha256": "d699441e00df2d44ecaf1b3b90917428123b74bfb3d57c8c97826612de0d7602"
+  },
+  "part-008--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-008--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-008--counts--delta-P-11.parquet": {
+   "bytes": 953,
+   "sha256": "0e700915f7f8bdb76917b26e2f6b6ddb4fd0598961e3aa29cb0acd5e0fed9e0e"
+  },
+  "part-008--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1013,
+   "sha256": "8df480d872821456cec2f2320773e789b5cbfa500be0b352ec33afb7c9a81260"
+  },
+  "part-008--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1003,
+   "sha256": "d7534a999ffc9af0460282bd6045951f1c4558cf5c52b2e63261e908cdf85a66"
+  },
+  "part-008--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-008--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-008--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-008--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-008--postings--delta-P-11-legs.parquet": {
+   "bytes": 5631,
+   "sha256": "aff2243dcf7bfdda1ea71691c6ac72008ee8bdfca6da171001022c3747c51390"
+  },
+  "part-008--postings--delta-P-11.parquet": {
+   "bytes": 19403,
+   "sha256": "d8876f58e3794824ac40c679a56809043b499868fae383119b9a8256137cd012"
+  },
+  "part-008--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 354812,
+   "sha256": "1ffacc0e8022247a69b8254795f20e48f01bec4cd630912df26e6b276d6f7be9"
+  },
+  "part-008--postings--delta-P-12__link-class.parquet": {
+   "bytes": 3323983,
+   "sha256": "fe0232e6f12cc3d0e0726b21c145c581e57695fc00f91cb2bb10476e5a3381a7"
+  },
+  "part-008--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 318444,
+   "sha256": "50d2c5089035cf99d5ed8bf1cda1989da4c0bd08df76ef1e3e4821699d21ed98"
+  },
+  "part-008--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 3455604,
+   "sha256": "84a7245bc4372fce9a4346ec3ab8dd3ae731594490b561539acac3c0e6246a68"
+  },
+  "part-009--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-009--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-009--counts--delta-P-11.parquet": {
+   "bytes": 953,
+   "sha256": "0c0f00f704ee0d8649c88e6f83faddc53596ab6fba55051a482001055d3b6027"
+  },
+  "part-009--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1013,
+   "sha256": "1e7a9752bb111a521de2a1a911480ee70f219683ca1972086ab4274f6ec4d537"
+  },
+  "part-009--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1003,
+   "sha256": "0507e314e38cfc403d6f8780656af0c79ba39bac2bea90424c88bbcf2ba087ce"
+  },
+  "part-009--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-009--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-009--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-009--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-009--postings--delta-P-11-legs.parquet": {
+   "bytes": 4715,
+   "sha256": "e5e97e69ce26adb05761da9a8505a87339f636fee970ab794aad33ed1e547c82"
+  },
+  "part-009--postings--delta-P-11.parquet": {
+   "bytes": 14429,
+   "sha256": "6eb73e0a65f7c094a5b30015d2599383adcf67fe78884ca1dcb4f4da0d1b5cec"
+  },
+  "part-009--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 372795,
+   "sha256": "2a0a42be16f53619a5d43f783455444b59b6006e03887d7ddd49691ec85162fd"
+  },
+  "part-009--postings--delta-P-12__link-class.parquet": {
+   "bytes": 1934488,
+   "sha256": "0672360bb6a7181f3643073d8e81732e322ee3435594481e372967a21f9e22cc"
+  },
+  "part-009--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 318316,
+   "sha256": "1b2bbdbd5d40a9605fa14ea8a9fc905f69a0235125de798c78201ee8063f9915"
+  },
+  "part-009--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 1953216,
+   "sha256": "2417d1a5e6293cf69aad32d36018b90ed70410da3f89c967c18cfa005af3b6f7"
+  },
+  "part-010--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-010--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-010--counts--delta-P-11.parquet": {
+   "bytes": 953,
+   "sha256": "aae8ef4448ebdaec368c04540aeb5130b827e4f604e48bad0bd107ff1115ffcd"
+  },
+  "part-010--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1013,
+   "sha256": "db28acd3de85eaa637e84a177fa266fe15d27c969f8d58f3d6cd8cf6310e4184"
+  },
+  "part-010--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1003,
+   "sha256": "b87c09c00ec5c6d76692a796726ae675ef9a63aba281ca5539a9aa87943eb08c"
+  },
+  "part-010--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-010--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-010--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-010--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-010--postings--delta-P-11-legs.parquet": {
+   "bytes": 8412,
+   "sha256": "e0da42356043bbaa267f787d5af21381fe49461d6dde6ccec38c1a0deee9eaad"
+  },
+  "part-010--postings--delta-P-11.parquet": {
+   "bytes": 31197,
+   "sha256": "bdc8399b8f029c14a4b4b5885513dfc45e47609414cd131a049b2b83516c2906"
+  },
+  "part-010--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 435523,
+   "sha256": "b55894c5b60dae5bc2bccfde479abbda7d5a795a6c68d2fd52840d7177e8e785"
+  },
+  "part-010--postings--delta-P-12__link-class.parquet": {
+   "bytes": 1304474,
+   "sha256": "d07c001b5f373802919b4e2e88cd2c59a290cd167d076b03e96a0204f0345543"
+  },
+  "part-010--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 368216,
+   "sha256": "7cbd6af8ebe09a32f5e84cb6922cae853f59ce6187d63ab63ce3b968add61b16"
+  },
+  "part-010--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 1310212,
+   "sha256": "b1a59cd9d6b33db3f5232295e1307667b8a0ac4919d371dff3d2b364bbd7d7c2"
+  },
+  "part-011--counts--delta-P-01.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-011--counts--delta-P-02.parquet": {
+   "bytes": 207,
+   "sha256": "6dd31b42e49e1b7c83830b2763dda03f0e7f8a8a62ca74a86a97900fc25772c3"
+  },
+  "part-011--counts--delta-P-11.parquet": {
+   "bytes": 953,
+   "sha256": "1d0807f7fa28cb72c6c271545d8241ce2fe2ba50b99b5b2270d32752ab5f74eb"
+  },
+  "part-011--counts--delta-P-12__link-class.parquet": {
+   "bytes": 1013,
+   "sha256": "d17351e73fd238efd9eb3a1a4df2cb7cff3fe591adad719453d321dc659eed1c"
+  },
+  "part-011--counts--delta-P-12__link-mod.parquet": {
+   "bytes": 1003,
+   "sha256": "83e95ae948af8131f586ba108532fbb102fa19a8af583b088c1ce56d10b9653c"
+  },
+  "part-011--postings--delta-P-01-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-011--postings--delta-P-01.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-011--postings--delta-P-02-legs.parquet": {
+   "bytes": 342,
+   "sha256": "a8e9fb52bb901a91d47d740bb0c6f6f21bd5239781cb228e66a8442e30d1569f"
+  },
+  "part-011--postings--delta-P-02.parquet": {
+   "bytes": 336,
+   "sha256": "f8d0e9fb3760ddeda2c5c8ad01449495149c88d4245854f77964bfae5f849ce3"
+  },
+  "part-011--postings--delta-P-11-legs.parquet": {
+   "bytes": 13384,
+   "sha256": "11f1fcf7fcde768bf4ef62c53c5b6bd43e1d974fe064d047cbf2be0ffda9a85c"
+  },
+  "part-011--postings--delta-P-11.parquet": {
+   "bytes": 54934,
+   "sha256": "41ef9181dea52d3c043990b9ae1c8667533f7c9656813b820a698c38730852f4"
+  },
+  "part-011--postings--delta-P-12__link-class-legs.parquet": {
+   "bytes": 279325,
+   "sha256": "57f2ecc3f6ed31709d0a47c2141a00f0145332b78324ed486ab8ba49c4428d4b"
+  },
+  "part-011--postings--delta-P-12__link-class.parquet": {
+   "bytes": 1000900,
+   "sha256": "896b7267fe9347b03e9c64f13bd4f1613d217728b1edeef01658683b0db6d575"
+  },
+  "part-011--postings--delta-P-12__link-mod-legs.parquet": {
+   "bytes": 229979,
+   "sha256": "64433edc3cbd3688af2821aa0a0edc9f454199a4de48fc08968c61688814dc8f"
+  },
+  "part-011--postings--delta-P-12__link-mod.parquet": {
+   "bytes": 1005852,
+   "sha256": "5445386a04b64e201bea0bdf89275fea7c193a06204d95f0f9707216c98f611c"
+  }
+ },
+ "elapsed_s": 3186.8
+}
