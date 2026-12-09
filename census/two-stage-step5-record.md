@@ -234,7 +234,7 @@ collector (last collector stamp 21:01:20Z), while the run's last
 evidence stands at 20:23:10Z.
 
 The owner fact closing the item is that both local hosts stay
-down until Saturday 2026-12-12, with no local-main restoration
+down until the Saturday return, with no local-main restoration
 in the intervening week. On that fact the run is **lost with
 the local-main node**: the still-running-under-collector
 disposition is superseded, no terminal record will land, and
@@ -262,7 +262,7 @@ standing formation: all nine staged legs PARTITIONED; the
 harness script and run.sh CONVERTIBLE on origin, the
 formation's standing faces, no leg changed since authoring.
 The sample bodies ride the HF clone route as formed
-(`open-edgar-sec/derivative-corpus-leg2-sample` at the pinned
+(`derivative-corpus-leg2-sample` at the pinned
 revision).
 
 The fire: run
@@ -333,7 +333,7 @@ outputs collected from the results branch
 result-manifests) and verified at this seat. The basis
 supersedes the one §8 named: §8's closing basis (cap 100;
 seed 20261208; drawn 3,553) was re-based by the owner's
-shorter-size ruling (2026-12-09 ~06:35 EST: "Step 5, if it
+shorter-size ruling ("Step 5, if it
 can run on a shorter size, should be done, and done now") —
 the measurement of record is the stratified sub-sample of
 the standing sample over the same 59 strata (per-stratum
@@ -432,7 +432,7 @@ streamed FIRST
 by the job, so its verified copies win the found-set over
 the corpus's divergent copies. That full-stream verification
 pass is named here as the RETIRED form under the owner's
-sample-verification ruling (2026-12-08): verification of a
+sample-verification ruling: verification of a
 migration or change reads a drawn sample sized to the
 claim, and a whole-corpus verification pass is a defect of
 the verification, not diligence. The correction it produced
@@ -452,8 +452,7 @@ packet-docs 9267 with every body hash-verified — then
 measured ~2.4 h and was ORPHANED with no shard outputs ever
 pulled; no verdict stands from it.
 
-**The sample steer and the sampled form.** The owner ruled
-(2026-12-08 ~00:24 EST): "You dont need the full corpus to
+**The sample steer and the sampled form.** The owner ruled: "You dont need the full corpus to
 find diversity" — the full-corpus form of leg 2 stood
 superseded by a sampled form. The sample: frame = the
 register's 9,254 adjudicated docs over the packet; strata =
@@ -481,8 +480,7 @@ session was reaper-cleared dead, mooting the approval
 entire. The owner then directed the measurement local
 ("Some documents can't you have samples locally?") and
 ruled LOCAL RUN ONLY, no brisk cross-check. The local form
-was convicted entire and killed by the owner (2026-12-08
-~10:30 EST): four attempts (the 8-shard run_proof form and
+was convicted entire and killed by the owner: four attempts (the 8-shard run_proof form and
 three doc_driver starts) over ~4 hours produced ZERO
 verdicts. Its four named defects: (1) it ran on the agent
 VM, a 4-process pool on a 1.5-shared-CPU cell under load
@@ -499,8 +497,7 @@ governs the form permanently: the measurement runs on a
 venue, in the campaign's native batch shape, no per-record
 fsync, and the local form never re-fires.
 
-**The column-pruning direction and its seam.** The owner
-directed (2026-12-08 ~10:41 EST): "You dont need 3.5K docs
+**The column-pruning direction and its seam.** The owner directed: "You dont need 3.5K docs
 in memory to sample; only use the required columns, payload
 joins in last." The seam, established first-hand: inside
 the campaign's machinery the direction cannot be staged
@@ -594,8 +591,8 @@ kill-and-renew directive then FORFEITED its verdicts entire:
 they died with the killed session, uncollected, and no
 verdict reads from them.
 
-**The workaround teal fire.** T011731Z (born 2026-12-09
-01:17:31Z on the old teal, daemonized, bind taken) died
+**The workaround teal fire.** T011731Z (born 2026-12-09T01:17:31Z
+on the old teal, daemonized, bind taken) died
 failed / launch at 01:28:36Z, verbatim: "runner script
 upload: channel stall: upload of
 runs/deriv-compiler-proof-leg2-sample-20261208-20261209T011731Z/shell_job.py
@@ -631,8 +628,7 @@ minutes before its probe, on a channel that completed execs
 and launches all evening under ordinary load — is a
 FLEET-LEVEL CHANNEL CONDITION.
 
-**The kill-and-renew.** The owner directed from main
-(2026-12-08 21:04 EST): "Well, then if each are down, kill
+**The kill-and-renew.** The owner directed from main: "Well, then if each are down, kill
 off their sessions and renew." Execution faces: teal's and
 hazel's assignments were lost server-side (~02:08–02:11Z)
 before any kill could reach them — the kills moot; both
@@ -687,7 +683,7 @@ tenants (episode opened 05:50:35Z); no death determination
 was made on that notice.
 
 **The subset fires — the measurement of record.** The
-owner ruled direct (2026-12-09 ~06:35 EST): "Step 5, if it
+owner ruled direct: "Step 5, if it
 can run on a shorter size, should be done, and done now."
 The basis re-formed as the cap-40 subset (draw and strata
 at this section's head): bodies derive from the published
@@ -724,7 +720,7 @@ confirmations (the payload's checkpoint seam — the campaign
 never advances its checkpoint face during compute) while
 hazel's liveness entered its pulse-failing episode
 (12:56:09Z). The determinations posted by the compiler seat
-(2026-12-09 ~13:3xZ, on its own first-hand branch read:
+(on its own first-hand branch read:
 results tip unmoved since 12:43:53Z, no directory under
 either run id): both runs UNKNOWN ON THE CHANNEL SEAM —
 not progressing on any readable face, not terminal, not
@@ -800,8 +796,8 @@ logs and verdict files on the results branch are the
 evidence of record, collected under the results-transport
 ruling below.
 
-**The results-transport ruling.** Program-wide (owner,
-2026-12-08 ~10:52 EST): one branch in supreme-fiesta is
+**The results-transport ruling.** Program-wide (owner):
+one branch in supreme-fiesta is
 dedicated to output results — results/derivative-user,
 stood up by the runner seat at 669b750c — venue runs push
 results to that branch on origin and consumers fetch from
