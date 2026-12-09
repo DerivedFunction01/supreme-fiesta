@@ -7,7 +7,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from derivative_user.engine.families import proof, proofchains, proofplan
+from derivative_user.engine.families.proof import proof, proofchains, proofplan
 from derivative_user.engine.families.stageb import run_chain
 
 COMPILED_PATH = Path(__file__).resolve().parents[4] / "census" / "stage-a-compiled.json"

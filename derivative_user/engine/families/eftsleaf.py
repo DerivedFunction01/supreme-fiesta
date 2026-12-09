@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from enum import StrEnum
+from pathlib import PurePosixPath
 
 # The priced NEAR widths: the fixture-mining parameter set,
 # generator2.cooccurrence.WIDTHS (pinned by test).
@@ -281,7 +282,7 @@ def _check_bare_token(token: str, where: str) -> None:
             f"{where} {token!r} carries a hyphen; hyphens split "
             "tokens, so it is not one bare token",
         )
-    if "/" in token:
+    if PurePosixPath(token).name != token:
         raise LeafRefusedError(
             SyntaxFact.TOKEN_SPLIT_SLASH,
             f"{where} {token!r} carries a slash; slashes split "

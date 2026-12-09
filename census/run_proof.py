@@ -8,11 +8,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from derivative_user.engine.families import proof, proofchains, proofplan  # noqa: E402
+from derivative_user.engine.families.proof import proof, proofchains, proofplan  # noqa: E402
+from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
+from derivative_user.foundation.paths import find_root  # noqa: E402
 from derivative_user.engine.families.stageb import run_chain  # noqa: E402
 
 BATCH_SIZE = 200
@@ -43,8 +45,10 @@ def leg1_prep(args: argparse.Namespace) -> dict:
             leaves.append({"id": leaf["source"], "query": query})
             kinds[leaf["source"]] = "leaf"
     out = Path(args.workdir) / "leaves.json"
-    out.write_text(json.dumps(leaves, indent=1))
-    (Path(args.workdir) / "leg1-kinds.json").write_text(json.dumps(kinds, indent=1))
+    write_text_atomic(out, json.dumps(leaves, indent=1))
+    write_text_atomic(
+        Path(args.workdir) / "leg1-kinds.json", json.dumps(kinds, indent=1)
+    )
     return {
         "legs": len(adapted.plan.steps),
         "form_leg_refusals": list(adapted.form_leg_refusals),
@@ -63,7 +67,9 @@ def leg1_convert(args: argparse.Namespace) -> dict:
         kind = kinds.get(leaf_id)
         if kind is not None:
             out[kind + "s"][leaf_id] = row
-    (Path(args.workdir) / "fresh-counts.json").write_text(json.dumps(out, indent=1))
+    write_text_atomic(
+        Path(args.workdir) / "fresh-counts.json", json.dumps(out, indent=1)
+    )
     return {"legs": len(out["legs"]), "leaves": len(out["leaves"])}
 
 
@@ -97,7 +103,9 @@ def leg1(args: argparse.Namespace) -> dict:
         "leaf_comparison": list(result.leaf_comparison),
         "zero_disagreements": list(result.zero_families),
     }
-    (Path(args.workdir) / "leg1.json").write_text(json.dumps(out, indent=1))
+    write_text_atomic(
+        Path(args.workdir) / "leg1.json", json.dumps(out, indent=1)
+    )
     return out
 
 
@@ -267,7 +275,7 @@ def leg2(args: argparse.Namespace) -> dict:
     packets = Path(args.packets)
     shard_k, shard_n = 0, 1
     if args.shard:
-        shard_k, shard_n = (int(part) for part in args.shard.split("/"))
+        shard_k, shard_n = (int(part) for part in PurePosixPath(args.shard).parts)
     suffix = f"-s{shard_k}" if args.shard else ""
     verdicts_path = Path(args.workdir) / f"leg2-verdicts{suffix}.jsonl"
     done: set[int] = set()
@@ -361,7 +369,9 @@ def leg2_report(args: argparse.Namespace) -> dict:
             out["population"]["by_state_class"][key] = (
                 out["population"]["by_state_class"].get(key, 0) + 1
             )
-    (Path(args.workdir) / "leg2.json").write_text(json.dumps(out, indent=1))
+    write_text_atomic(
+        Path(args.workdir) / "leg2.json", json.dumps(out, indent=1)
+    )
     return out
 
 
@@ -603,7 +613,9 @@ def leg3(args: argparse.Namespace) -> dict:
             for render in renders
         ],
     }
-    (Path(args.workdir) / "leg3.json").write_text(json.dumps(out, indent=1))
+    write_text_atomic(
+        Path(args.workdir) / "leg3.json", json.dumps(out, indent=1)
+    )
     return {"renders": len(renders), "fp_fires": len(fp_fires)}
 
 
@@ -621,7 +633,7 @@ def main() -> None:
         ),
     )
     parser.add_argument("--workdir", required=True)
-    parser.add_argument("--compiled", default="census/stage-a-compiled.json")
+    parser.add_argument("--compiled")
     parser.add_argument("--master")
     parser.add_argument("--fresh-counts")
     parser.add_argument("--knowns")
@@ -630,6 +642,8 @@ def main() -> None:
     parser.add_argument("--greenfield")
     parser.add_argument("--shard")
     args = parser.parse_args()
+    if args.compiled is None:
+        args.compiled = str(find_root() / "census" / "stage-a-compiled.json")
     Path(args.workdir).mkdir(parents=True, exist_ok=True)
     result = {
         "leg1-prep": leg1_prep,

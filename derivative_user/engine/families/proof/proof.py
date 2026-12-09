@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
-from derivative_user.engine.families import proofchains
+from derivative_user.engine.families.proof import proofchains
 from derivative_user.engine.families.bodyread import html_to_text
 from derivative_user.engine.families.chainspec import (
     ChainSpec,
@@ -19,7 +19,7 @@ from derivative_user.engine.families.chainspec import (
 )
 from derivative_user.engine.families.harvest import ingest_regex_leaf
 from derivative_user.engine.families.partitions import PartitionError, PartitionIndex
-from derivative_user.engine.families.proofplan import AdaptedPlan
+from derivative_user.engine.families.proof.proofplan import AdaptedPlan
 from derivative_user.engine.families.stageb import (
     FireOutcome,
     StageBResult,
@@ -344,7 +344,7 @@ def leaf_query_text(leaf: dict) -> str | None:
     """A compiled leaf's EFTS query text in the standing harvest
     form: legs AND-joined (phrases quoted), an or-series as its
     parenthesized group. None when the leaf carries a form leg."""
-    from derivative_user.engine.families.proofplan import leg_query_text as leg_text
+    from derivative_user.engine.families.proof.proofplan import leg_query_text as leg_text
 
     parts: list[str] = []
     for leg in leaf["legs"]:

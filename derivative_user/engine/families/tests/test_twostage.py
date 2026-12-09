@@ -300,6 +300,16 @@ class StructureTemplateTests(unittest.TestCase):
             )
 
 
+def _mirror_child(child: object, class_leaf: dict) -> TemplateNode | None:
+    """One cooccurrence child's mirror node, or None (mention legs)."""
+    if isinstance(child, LegExpr) and child.presence == "position":
+        return class_leaf[child.risk_class]
+    if isinstance(child, NotExpr):
+        assert isinstance(child.child, LegExpr)
+        return TemplateNode.not_(class_leaf[child.child.risk_class])
+    return None
+
+
 class CooccurrenceMirrorTests(unittest.TestCase):
     """A generator2 CooccurrenceSpec mirrors as a query form:
     position legs are class leaves, an absent leg a NOT."""
@@ -318,16 +328,14 @@ class CooccurrenceMirrorTests(unittest.TestCase):
         )
         classes = (RiskClass.IR, RiskClass.FX, RiskClass.CP, RiskClass.CR)
         class_leaf = {cls: TemplateNode.term(cls.value) for cls in classes}
-        parts: list[TemplateNode] = []
         assert isinstance(spec.root, AndExpr)
-        for child in spec.root.children:
-            if isinstance(child, LegExpr) and child.presence == "position":
-                parts.append(class_leaf[child.risk_class])
-            elif isinstance(child, NotExpr):
-                assert isinstance(child.child, LegExpr)
-                parts.append(TemplateNode.not_(class_leaf[child.child.risk_class]))
-            # A mention leg names its class without positioning it:
-            # it contributes no node to the mirror.
+        # A mention leg names its class without positioning it:
+        # it contributes no node to the mirror.
+        parts = [
+            node
+            for child in spec.root.children
+            if (node := _mirror_child(child, class_leaf)) is not None
+        ]
         parts += [
             TemplateNode.near(
                 TemplateNode.term(pair.a), TemplateNode.term(pair.b), pair.width

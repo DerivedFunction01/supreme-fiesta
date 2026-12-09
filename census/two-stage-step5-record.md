@@ -232,7 +232,7 @@ collector (last collector stamp 21:01:20Z), while the run's last
 evidence stands at 20:23:10Z.
 
 The owner fact closing the item is that both local hosts stay
-down until Saturday 2026-12-12, with no local-main restoration
+down until the Saturday return, with no local-main restoration
 in the intervening week. On that fact the run is **lost with
 the local-main node**: the still-running-under-collector
 disposition is superseded, no terminal record will land, and
@@ -260,7 +260,7 @@ standing formation: all nine staged legs PARTITIONED; the
 harness script and run.sh CONVERTIBLE on origin, the
 formation's standing faces, no leg changed since authoring.
 The sample bodies ride the HF clone route as formed
-(`open-edgar-sec/derivative-corpus-leg2-sample` at the pinned
+(`derivative-corpus-leg2-sample` at the pinned
 revision).
 
 The fire: run

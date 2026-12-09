@@ -43,7 +43,6 @@ from derivative_user.engine.families.twostage import (
     YearRelation,
 )
 
-T = TemplateNode
 SNAPSHOT = Path(__file__).resolve().parents[4] / "census" / "stage-a-population.json"
 
 
@@ -139,19 +138,19 @@ class CanonicalKeyTests(unittest.TestCase):
 
 class NodeLoweringTests(unittest.TestCase):
     def test_product_form_refuses(self):
-        node = T.near(T.or_(T.term("swap"), T.term("forward")), T.term("notional"), 20)
+        node = TemplateNode.near(TemplateNode.or_(TemplateNode.term("swap"), TemplateNode.term("forward")), TemplateNode.term("notional"), 20)
         result = lower_node(node, name="specimen", cls="ir")
         self.assertEqual(result.refusals[0].facts, ("product-form",))
 
     def test_temporal_leg_alone_refuses_subset_bound(self):
-        node = T.year_compare(T.term("year"), YearRelation.AT_LEAST)
+        node = TemplateNode.year_compare(TemplateNode.term("year"), YearRelation.AT_LEAST)
         result = lower_node(node, name="specimen", cls="ir")
         self.assertEqual(result.refusals[0].facts, ("temporal-subset-bound",))
 
     def test_year_compare_rides_its_compound(self):
-        node = T.and_(
-            T.near(T.term("swap"), T.term("notional"), 20),
-            T.year_compare(T.term("year"), YearRelation.AT_LEAST),
+        node = TemplateNode.and_(
+            TemplateNode.near(TemplateNode.term("swap"), TemplateNode.term("notional"), 20),
+            TemplateNode.year_compare(TemplateNode.term("year"), YearRelation.AT_LEAST),
         )
         result = lower_node(node, name="specimen", cls="ir")
         self.assertEqual(len(result.compositions), 1)
@@ -161,22 +160,22 @@ class NodeLoweringTests(unittest.TestCase):
 
     def test_distinct_count_composition(self):
         probes = [
-            T.near(T.term("swap"), T.term(anchor), 20)
+            TemplateNode.near(TemplateNode.term("swap"), TemplateNode.term(anchor), 20)
             for anchor in ("notional", "designated", "outstanding")
         ]
-        result = lower_node(T.count_distinct(probes, 2), name="gate", cls="ir")
+        result = lower_node(TemplateNode.count_distinct(probes, 2), name="gate", cls="ir")
         self.assertEqual(result.compositions[0].kind, "count-distinct")
         self.assertEqual(result.compositions[0].threshold, 2)
         self.assertEqual(len(result.leaves), 3)
 
     def test_unanchored_phrase_refuses(self):
         result = lower_node(
-            T.phrase("accelerated share repurchase"), name="specimen", cls="eq"
+            TemplateNode.phrase("accelerated share repurchase"), name="specimen", cls="eq"
         )
         self.assertEqual(result.refusals[0].facts, ("anchor-missing",))
 
     def test_nd3l_sequence_is_one_path(self):
-        node = T.sequence(
+        node = TemplateNode.sequence(
             Slot("negation", "clause", SlotRole.AUX_NEG),
             Slot("instrument", "instrument", SlotRole.INSTRUMENT),
             Slot("designation", "designation", SlotRole.ANCHOR),
@@ -189,7 +188,7 @@ class NodeLoweringTests(unittest.TestCase):
         self.assertIn("never distributed", " ".join(composition.obligations))
 
     def test_callable_cms_draw_leaf_for_leaf(self):
-        node = T.near(T.phrase("constant maturity swap"), T.term("notional"), 20)
+        node = TemplateNode.near(TemplateNode.phrase("constant maturity swap"), TemplateNode.term("notional"), 20)
         result = lower_node(node, name="cms", cls="ir")
         self.assertEqual(len(result.leaves), 1)
         self.assertEqual(
@@ -198,9 +197,9 @@ class NodeLoweringTests(unittest.TestCase):
         )
 
     def test_participating_forward_compound(self):
-        node = T.and_(
-            T.phrase("participating forward"),
-            T.near(T.term("forward"), T.term("notional"), 20),
+        node = TemplateNode.and_(
+            TemplateNode.phrase("participating forward"),
+            TemplateNode.near(TemplateNode.term("forward"), TemplateNode.term("notional"), 20),
         )
         result = lower_node(node, name="pf", cls="gen")
         self.assertEqual(len(result.leaves), 2)
@@ -295,9 +294,9 @@ class StructureLoweringTests(unittest.TestCase):
             anchor_kind=AnchorKind.VALUE_NOTIONAL,
             year=YearComponent.RELEVANT,
             form=StructureForm.DIRECT,
-            probe=T.and_(
-                T.near(T.term("swap"), T.term("notional"), 35),
-                T.year_compare(T.term("year"), YearRelation.AT_LEAST),
+            probe=TemplateNode.and_(
+                TemplateNode.near(TemplateNode.term("swap"), TemplateNode.term("notional"), 35),
+                TemplateNode.year_compare(TemplateNode.term("year"), YearRelation.AT_LEAST),
             ),
         )
         result = lower_structure(template)
