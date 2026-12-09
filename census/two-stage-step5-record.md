@@ -27,14 +27,16 @@
   product — the per-family register comparison — re-places on
   Colab as a fresh fire of a Colab-formed leg-1 job under a
   separate commission when the placement queue admits it (§7).
-- **Leg 2 (Stage B register campaign) is UNEXECUTED**: eight
-  fires across two lanes, every one a launch casualty on the
-  packet-parts upload (F8). No leg-2 verdict stands on any tree.
-  The successor job `deriv-compiler-proof-leg2s-20261207` stands
-  sealed with the cured inputs (register and specimens as
-  untracked JSON) and fires when the route sustains the upload.
-  The per-class P/R report is leg 2's product and is outstanding
-  with it.
+- **Leg 2 (Stage B register campaign) is COMPLETE** on the
+  owner-ruled cap-40 subset basis (§9): the two original hazel
+  subset fires (T114544Z, T120334Z) computed behind the frozen
+  channel and landed VERDICT GREEN entire — DERIVE
+  1826/1826/0 on both runs, all eight shard verdicts present,
+  manifest-hash-verified at collection. The aggregate
+  (`census/two-stage-step5-leg2.json`, 360 cells) carries the
+  per-class P/R report entire as stratified
+  Horvitz–Thompson estimates over the frame (9,254 docs;
+  59 strata; cap 40; seed 20261209; drawn 1,826).
 
 ## 1. The adapter and its proof
 
@@ -316,3 +318,554 @@ this amendment. The closing amendment — the full leg-2 account
 entire with the per-class P/R report on the sampled basis
 (frame 9,254; 59 strata; cap 100; seed 20261208; drawn 3,553)
 — remains owed and lands only on a measurement of record.
+
+## 9. Leg 2 — the closing amendment (the step closes)
+
+Leg 2 is COMPLETE, and step 5 closes on this amendment. The
+measurement of record is the cap-40 subset measurement carried
+by the two original hazel subset fires —
+`deriv-compiler-proof-leg2-subset-a-20261209-20261209T114544Z`
+(shards 0–3) and
+`deriv-compiler-proof-leg2-subset-b-20261209-20261209T120334Z`
+(shards 4–7) — both VERDICT GREEN on their own logs, their
+outputs collected from the results branch
+(`results/derivative-user`, per-run directories +
+result-manifests) and verified at this seat. The basis
+supersedes the one §8 named: §8's closing basis (cap 100;
+seed 20261208; drawn 3,553) was re-based by the owner's
+shorter-size ruling (2026-12-09 ~06:35 EST: "Step 5, if it
+can run on a shorter size, should be done, and done now") —
+the measurement of record is the stratified sub-sample of
+the standing sample over the same 59 strata (per-stratum
+SRS without replacement, cap 40, seed 20261209, strata
+at/under cap taken entire; drawn union 1,826 docs, 2,056
+memberships; per class cp 390 / cr 313 / eq 439 / fx 443 /
+ir 471; worst-case stratum-proportion standard error
+0.079). The prepared historical draft of this amendment
+(the olive-fire draft) is ADOPTED in its account entire and
+DISCARDED in its premise: it named the olive fire T052738Z
+as the measurement of record on the cap-100 basis; that
+fire was superseded-in-flight and landed nothing (§9,
+subset fires). Its historical passages stand below with
+the basis corrected where they touch the measurement.
+
+Sampling block, verified entire at collection: frame 9,254
+adjudicated docs; 59 strata (class × era × register state);
+cap 40; seed 20261209; drawn 1,826. Both runs' logs read
+identically on the derivation face: every staged input
+STAGE_OK at its pinned SHA (campaign tarball ad450856…,
+subset-draw dc76f0b3…, full-manifest 03354d8b…, full-register
+bacec6b8…); DOWNLOAD_OK attempts=1; DERIVE_DONE seen=3553
+found=1826 missing=0; DERIVE_OK (every body sha256-verified
+against the subset manifest); PROVISIONED workers=8;
+SHARD_EXITS s0=0 s1=0 s2=0 s3=0 (run a) and s4=0 s5=0 s6=0
+s7=0 (run b); VERDICT GREEN. All eight shard verdict files
+stand present and non-empty (85,603 / 51,179 / 49,668 /
+51,283 / 50,430 / 42,879 / 40,641 / 40,875 bytes), and every
+collected file's sha256 matches its result-manifest entry
+exactly. The aggregate `leg2.json` stands committed beside
+this record as `census/two-stage-step5-leg2.json`: 360
+priced cells (detector × class × era), per-cell
+precision/recall as stratified Horvitz–Thompson estimates
+(w = N/n per stratum, the draw carrying per-stratum frame
+n_population), recall against each cell's exact frame
+target population; refused_bodies 1,129 carried as measured
+(the tracked aggregate carries the count; the refused
+documents' keys stand in the shard verdict files of record
+on the results branch, per the live-specifics discipline).
+
+### The per-class P/R report (subset basis, era = all)
+
+Estimates are the aggregate's Horvitz–Thompson projections
+to the frame; sample counts are the drawn docs' own. The
+per-era cells stand entire in the committed aggregate.
+
+| class | detector | P | R | tp | fp | fn | frame target | sample tp/fp/fn |
+|---|---|---|---|---|---|---|---|---|
+| cp | cp_active_leaves | 0.5499 | 0.7247 | 812.4 | 665.0 | 308.6 | 1,121 | 115/49/45 |
+| cp | cp_prefix_family | None | 0.0000 | 0.0 | 0.0 | 1,121.0 | 1,121 | 0/0/160 |
+| cp | termination_combination | 0.0080 | 0.3286 | 23.0 | 2,868.7 | 47.0 | 70 | 23/111/47 |
+| cr | cr_active_leaves | 0.3022 | 0.7249 | 288.5 | 666.1 | 109.5 | 398 | 98/26/35 |
+| cr | termination_combination | 0.0007 | 0.1000 | 2.0 | 2,824.4 | 18.0 | 20 | 2/97/18 |
+| eq | eq_pairs | 0.1334 | 0.9017 | 1,043.3 | 6,779.0 | 113.7 | 1,157 | 141/241/19 |
+| eq | eq_active_leaves | 0.2489 | 0.7256 | 839.5 | 2,533.5 | 317.4 | 1,157 | 108/123/52 |
+| eq | termination_combination | 0.0098 | 0.1323 | 25.9 | 2,610.2 | 170.1 | 196 | 24/107/95 |
+| fx | fx_gate_any | 0.2492 | 0.9508 | 1,721.9 | 5,188.3 | 89.1 | 1,811 | 152/222/8 |
+| fx | fx_gate_ge2 | 0.2450 | 0.9026 | 1,634.6 | 5,038.1 | 176.4 | 1,811 | 144/217/16 |
+| fx | fx_active_leaves | 0.4216 | 0.8824 | 1,598.0 | 2,192.0 | 213.0 | 1,811 | 141/148/19 |
+| fx | termination_combination | 0.0184 | 0.3966 | 57.5 | 3,067.5 | 87.5 | 145 | 52/111/71 |
+| ir | ir_anchor_ge2 | 0.7137 | 0.6294 | 1,456.4 | 584.1 | 857.6 | 2,314 | 101/92/59 |
+| ir | tree_mc1_ir | 0.9281 | 0.2553 | 590.8 | 45.8 | 1,723.2 | 2,314 | 42/31/118 |
+| ir | mc1_ir | 0.7334 | 0.0896 | 207.3 | 75.4 | 2,106.7 | 2,314 | 17/9/143 |
+| ir | termination_combination | 0.0220 | 0.2731 | 57.6 | 2,559.2 | 153.4 | 211 | 51/107/100 |
+
+### How leg 2 got here — the account entire
+
+**The shipment form and its cause.** Leg 2's original form
+shipped the packet bodies themselves: eight local fires plus
+three Colab deaths on the full-corpus job, every one a
+transport casualty on the 1.37 GB packet-parts upload (the
+record's F8 class). The shipment form closed when the venue
+side was re-formed to derive the packet at the venue from
+pinned sources instead of receiving it.
+
+**The derivation form and the corrected accounting.** The
+derivation job reconstructs the packet venue-side from two
+pinned sources: the HF corpus dataset at a pinned revision,
+and the residue dataset carrying the docs the corpus cannot
+supply. The fallback lane's full-stream verification
+corrected the derivation accounting: the pinned corpus
+(the HF dataset derivative-corpus-phase3 @ a361558b066d,
+under the program's HF org)
+derives 8,255 of the packet's 9,267 docs — 8,085 body-form
+records plus 170 chunk-carried records whose body is the
+join of their primary-kind chunks in order (170/170
+hash-verified; the as-formed derive crashed on them and was
+cured to the join form) — and 75 body-form corpus records
+are divergent documents under the same keys (a different
+TYPE/SEQUENCE of the same submission) that derive under no
+decoding. The true local-only residue is therefore 1,012
+docs (937 absent + 75 divergent), published as the residue
+dataset (derivative-corpus-leg2-residue @
+34aa163125735455ba8c73c74da829d883c55740, same org) and
+streamed FIRST
+by the job, so its verified copies win the found-set over
+the corpus's divergent copies. That full-stream verification
+pass is named here as the RETIRED form under the owner's
+sample-verification ruling (2026-12-08): verification of a
+migration or change reads a drawn sample sized to the
+claim, and a whole-corpus verification pass is a defect of
+the verification, not diligence. The correction it produced
+stands; its method is not a precedent.
+
+**The derivation fires.** Fire 1 of the derive form
+(T022333Z) died at DERIVE_DOWNLOAD_RED: the corpus dataset
+was concurrently re-formed two minutes after launch (the
+JSONL files deleted as the Parquet conversion landed), so
+the named file no longer existed at main — not auth, not
+egress; the cure was pinning the corpus revision. Fire 2
+(T035409Z) staged clean and died at the corpus download
+(curl HTTP/2 stream reset at ~430 MB). The re-fire
+(T041005Z) proved the cured form entire — corpus and
+residue downloads OK on resumable retries, DERIVE_OK
+packet-docs 9267 with every body hash-verified — then
+measured ~2.4 h and was ORPHANED with no shard outputs ever
+pulled; no verdict stands from it.
+
+**The sample steer and the sampled form.** The owner ruled
+(2026-12-08 ~00:24 EST): "You dont need the full corpus to
+find diversity" — the full-corpus form of leg 2 stood
+superseded by a sampled form. The sample: frame = the
+register's 9,254 adjudicated docs over the packet; strata =
+class × era × register state, 59 strata; per-stratum SRS
+without replacement, cap 100, seed 20261208, strata at/under
+cap taken entire; drawn union 3,553 docs (351 residue-
+sourced); worst-case stratum-proportion standard error
+0.05. Sample bodies were built locally from the two pinned
+sources, every body hash-verified at build and round-trip,
+and published as the sample dataset
+(derivative-corpus-leg2-sample @
+e7d23524b0145cbc9be199616e040eb79bbe20ad, same org). The
+sampled job
+(deriv-compiler-proof-leg2-sample-20261208) runs the
+campaign tree's unmodified run_proof.py leg2 in eight
+shards over the sample packet and aggregates by
+sample_report.py on the Horvitz–Thompson basis.
+
+**The sampled dispatches and the local form.** Dispatch 1
+(T073022Z, brisk) died at session acquire, pin-unavailable.
+The re-fire (T074307Z, keen-trail-22) died failed / launch:
+pin-route-blocked on an approval outstanding for the
+session's host — a card that stood unanswered while the
+session was reaper-cleared dead, mooting the approval
+entire. The owner then directed the measurement local
+("Some documents can't you have samples locally?") and
+ruled LOCAL RUN ONLY, no brisk cross-check. The local form
+was convicted entire and killed by the owner (2026-12-08
+~10:30 EST): four attempts (the 8-shard run_proof form and
+three doc_driver starts) over ~4 hours produced ZERO
+verdicts. Its four named defects: (1) it ran on the agent
+VM, a 4-process pool on a 1.5-shared-CPU cell under load
+20+ — venue work under the standing rule; (2) its
+20-document units paid the campaign's per-call
+detector-resolution cost ten times more often than the
+native 200-document batch form; (3) flush+fsync per verdict
+record on the filesystem where fsync is the known-denied
+operation; (4) every restart resumed from an empty store,
+so nothing accumulated across attempts. One pool worker
+outlived the kill and exited on its own, producing nothing;
+the tree verified dead entire. The owner's kill order
+governs the form permanently: the measurement runs on a
+venue, in the campaign's native batch shape, no per-record
+fsync, and the local form never re-fires.
+
+**The column-pruning direction and its seam.** The owner
+directed (2026-12-08 ~10:41 EST): "You dont need 3.5K docs
+in memory to sample; only use the required columns, payload
+joins in last." The seam, established first-hand: inside
+the campaign's machinery the direction cannot be staged
+unmodified — census/run_proof.py:273-326 (leg2) has one
+unit, the 200-doc batch; each batch reads every document's
+whole body into a bodies list and proof.build_batch(bodies,
+patterns) derives the postings FROM the bodies;
+load_register supplies only the doc list and eras. There is
+no column side inside leg2 and no stage reduces the set
+before bodies are read. The formation's memory shape is
+batch-bounded, not a 3,553-hold: derive streams bodies to
+disk one record at a time, and leg2 holds 200 bodies plus
+the batch store. The reduction that stands is the sample
+draw itself — register columns only, 9,254 → sample before
+any body moved. Whether a column-side pre-pass (a postings
+artifact built outside the campaign tree, reducing the
+register before the campaign reads a body) gets built as
+its own act stands asked of the owner and unanswered; the
+measurement of record proceeded without it.
+
+**The venue re-form's fires.** T153626Z died pre-payload at
+session acquire on brisk (pin-route-blocked on the host
+approval its own bind attempt opened). T154156Z was born
+FOREGROUND — its launcher (pid 148046) killed by a VM
+restart at ~15:46Z after claiming the record, before the
+launch landed; terminal failed / launch / launch_lost at
+16:01:48Z, its record naming the remedy --resume. The first
+resume attempt was refused by venue-run before any birth,
+verbatim: "results: the manifest declares no results branch
+and no program default stands for derivative-user — name
+results {repo, branch} on the manifest or stand the program
+default in the repos registry; the pull form is retired for
+new fires" — cured by the runner seat standing the program
+default (results branch results/derivative-user at 669b750c
+plus the repos-registry default, verified through the real
+load path). The second resume was claimed (resumed=True at
+16:23:09Z) but its client was SIGTERM-killed at ~172 s with
+no detached child surviving — on the resume path the client
+still carries the launch through the upload leg — and the
+re-claimed record then stood outside every standing settle
+pass: T154156Z was closed BY HAND through the store's own
+write form (records.mark_terminal) at 2026-12-08T17:23:20Z,
+failed / dispatch-blocked, the class booked at the
+workhorse seat as a named follow-on. The ops-route
+fresh-fire attempt was refused at validation, in substance:
+"the standing of branch 'results/derivative-user' could not
+be verified: git ls-remote of the results home repo failed
+… Host key verification failed" — the scheduler server
+process's environment did not carry the git ssh wiring (and
+the commissioned sched exec --timeout 1800 was rejected
+client-side first: the cap is 600). The wiring cure landed
+at the runner seat the same day: the fire and settle paths
+carry GIT_SSH_COMMAND built from the machine's standing key
+home, proven through sched exec with the ambient wiring
+stripped (the bare form dies with the convicted error; the
+cured leg reads origin's heads clean). The sampler stall of
+the same hours — route-check reading brisk STALE on a
+growing file age — was a naming seam, cured in the probe:
+renewal-lineage resolution (brisk's successor name
+brisk-newt-39-r1796743076) plus the orphaned liveness file's
+deletion; and the route-check idle-capacity cure followed
+(idle-capacity alone, with no live trees and no runs in
+flight, resolves OK at any file age; idle never masks a
+non-idle finding). T170751Z, the daemonized teal fire,
+verified the daemonized form as the launcher class's cure
+(the daemon stood in its own session, survived its
+launching exec, carried the launch to the bind, wrote its
+own terminal) and died failed / launch / pin-unavailable —
+teal's kernel was executing lane 02's d3-pq job.
+
+**The brisk fire.** T171819Z (born 17:18:19Z on brisk,
+daemonized) launched (launch window 17:36:58Z) and computed:
+DERIVE_DONE seen=3553 found=3553 missing=0, DERIVE_OK,
+PROVISIONED workers=8, and ALL EIGHT shard verdicts written
+venue-side (s0–s7, 42–82 KB each, the set completing
+22:10:08Z). Its record's evidence froze at 21:30:20Z
+because the payload never advances its checkpoint face
+during the compute phase — checkpoint.json stood at
+{completed_units: 0, state: running} with its mtime at
+launch — so the determination sequence ran UNKNOWN (the
+sweep's pass, evidence ~44 min past the bound, no product
+on either collection route) → LIVE (the runner seat's
+resolving read: seven standing workers advancing ≈86–94 s
+CPU per 126 s, all eight verdicts written) → UNKNOWN again
+on a new seam (brisk's channels completing no payload at
+all: kernel execs and SSH launches timing out, a one-line
+probe cell unanswered for 560 s, a PULSE-FAILING episode
+open since 23:50:12Z). The owner's workaround commission
+superseded the run for step 5's purposes, and the
+kill-and-renew directive then FORFEITED its verdicts entire:
+they died with the killed session, uncollected, and no
+verdict reads from them.
+
+**The workaround teal fire.** T011731Z (born 2026-12-09
+01:17:31Z on the old teal, daemonized, bind taken) died
+failed / launch at 01:28:36Z, verbatim: "runner script
+upload: channel stall: upload of
+runs/deriv-compiler-proof-leg2-sample-20261208-20261209T011731Z/shell_job.py
+exceeded its 600s wall budget after 619s (phase: verify
+probe) — the session's exec channel is stalling; the launch
+failed fast instead of stacking retries". No payload ran.
+
+**The hazel gate stop.** The hazel fire's lane read
+route-check hazel-temple-76 --fresh = STALE twice, stable —
+a new pulse-failing episode open since 2026-12-08T21:29:03Z,
+its last pulse result 'busy' at 01:06:40Z — and stopped
+under its bound (proceed on OK/BUSY only). No fire, no
+record born. The positive-evidence override did NOT issue:
+hazel's green payloads all predate the episode, and the
+'busy' pulse inside it is the liveness machinery's own read
+— the same class that read brisk 'busy' while brisk's
+channel was dead; ruling hazel up on it would repeat the
+brisk error in reverse.
+
+**The fleet probe and the channel determination.** The
+fleet channel probe (one trivial exec per live session)
+returned NO QUALIFYING SESSION: teal STALE on a new episode
+opened 01:25:20Z (inside the probe window) with its probe
+unanswered at 300 s; hazel STALE, probe unanswered at 300 s
+— the first direct channel evidence on hazel, and its
+kernel does not answer a trivial exec either; brisk STALE,
+probe unanswered, as convicted. The runner seat's
+channel-class determination (per-session saturation, no
+fleet cause) was SUPERSEDED by its own caveat's terms:
+three of three sessions pulse-failing with channels that do
+not complete a one-line payload — teal's onset abrupt,
+minutes before its probe, on a channel that completed execs
+and launches all evening under ordinary load — is a
+FLEET-LEVEL CHANNEL CONDITION.
+
+**The kill-and-renew.** The owner directed from main
+(2026-12-08 21:04 EST): "Well, then if each are down, kill
+off their sessions and renew." Execution faces: teal's and
+hazel's assignments were lost server-side (~02:08–02:11Z)
+before any kill could reach them — the kills moot; both
+retired and superseded at 02:13:13.902Z by their
+r1796782393 successors; brisk gone entire (venue-state
+"gone" at 02:26:59Z) with no successor in its name — a
+fourth demand is main's call. The renewed teal and hazel
+stood planted (sibling-job plant fires; pushes ok) and
+probe-answered (teal ~03:19Z; hazel in 11.9 s), and
+olive-pilot-57 stood planted likewise (33a7eb41), carrying
+lane 02's re-fires and the gold stage. One defect face from
+the return: the reap-rebind records for all three standing
+sessions read coverage "disarmed", each carrying the same
+git_plant leg failure from the renewal hour (the tracked
+plant job refused dispatch — "tracked job files diverge
+from their committed state: job.json (modified)") — cured
+in effect by the sibling-job plant fires, the rebind
+records not rewritten; the tracked cure is the workhorse
+seat's.
+
+**The renewed-teal fire** is §8's account, incorporated by
+reference: T040252Z, five upload legs completed including
+the runner script in seconds, then the manifest upload's
+verify-probe stall on proof-specimens.json (655 s against
+the 600 s budget), terminal failed / launch 04:18:16Z, no
+payload. The class-8B determinations followed: the renewed
+teal NOT usable as a venue (its channel completing no read
+payload within 540/540/300 s bounds thereafter;
+session-level failure; re-entry on a fleet-form probe
+answering again) and the renewed hazel likewise not usable
+for new placement (pulse-failing since 05:03:53Z, no exec
+after one early read; re-entry on a pulse ok AND a probe
+answering) — with olive-pilot-57 the standing live venue on
+the current faces, its channel having completed launches
+all night.
+
+**The olive fire.** T052738Z (on olive-pilot-57, the
+standing live venue under the class-8B determinations):
+route-check OK at fire time; the manifest upload COMPLETED
+entire (all nine legs + the runner script, 9,349,846 B;
+proof-specimens.json clean at 05:37:56Z — the verify-probe
+seam did not convict this fire); launch confirmed
+05:41:09Z. A VM reboot at ~05:55Z killed the client daemon
+(one of three reboots during the watch, ~05:55Z / ~08:09Z /
+~09:50Z); the record never terminaled on any readable face
+— evidence frozen at the launch confirmation — and no
+outputs stood on the results branch at the closing read
+11:30:54Z. Disposition: SUPERSEDED-IN-FLIGHT under the
+basis ruling that follows; no verdict reads from it. Olive
+was then determined saturated-degraded under seven polling
+tenants (episode opened 05:50:35Z); no death determination
+was made on that notice.
+
+**The subset fires — the measurement of record.** The
+owner ruled direct (2026-12-09 ~06:35 EST): "Step 5, if it
+can run on a shorter size, should be done, and done now."
+The basis re-formed as the cap-40 subset (draw and strata
+at this section's head): bodies derive from the published
+sample dataset @ e7d23524 filtered to the subset keys,
+hash-verified against the frozen packet manifest; the job
+formed as deriv-compiler-proof-leg2-subset-20261209 in two
+shard-range runs (subset-a shards 0–3, subset-b shards 4–7;
+caller derivative-user; cpu-highram; timeout 28800).
+Placement followed the kill-and-replace return #2 (owner
+directive ~06:24 EST, relayed ~07:18 EST): olive-pilot-57
+and teal-mesa-87-r1796794825 determined DOWN on the
+usability bar and killed server-verified, no verdict read
+from any riding run; successors minted under the same
+callers — olive-pilot-57-r1796816188 (deadline 18:19:07Z)
+and teal-mesa-87-r1796816187 (deadline 16:07:43Z) — both
+probe-answered after the owner's grants of the two
+host-approval cards; plant verification stood UNACHIEVED on
+both (the olive successor's plant fires dying at the upload
+leg on the verify-probe seam, the teal successor's at
+bind). Hazel-temple-76-r1796794824 was the session that
+validated in fact (planted, probe-answered in 11.9 s), and
+the subset fires placed on it: subset-a T114544Z (launch
+confirmed 11:55:25Z) and subset-b T120334Z (launch
+confirmed 12:06:06Z), after subset-b's first fire T114941Z
+died failed / launch / launch_lost (terminal 12:09:25Z;
+birth launcher pid 406585 foreground, dead after claiming,
+no launch begun, no payload — its record's --resume text
+does not govern; a launch-lost relaunch is a fresh
+daemonized fire, and none was owed once T120334Z stood as
+the carriage).
+
+Both original records then froze at their launch
+confirmations (the payload's checkpoint seam — the campaign
+never advances its checkpoint face during compute) while
+hazel's liveness entered its pulse-failing episode
+(12:56:09Z). The determinations posted by the compiler seat
+(2026-12-09 ~13:3xZ, on its own first-hand branch read:
+results tip unmoved since 12:43:53Z, no directory under
+either run id): both runs UNKNOWN ON THE CHANNEL SEAM —
+not progressing on any readable face, not terminal, not
+convicted non-completing. The gap-closure sweep's class-8B
+order followed: a posted UNKNOWN satisfies no expectation;
+re-place all runs in the fleet-failover form on the first
+venue that validates at fire time, the fresh fires the runs
+of record, the frozen records terminalizing on their own
+clock — or post the per-run bind-refusal face from an
+attempted fire as the movement's record.
+
+The re-placement attempts, entire: rounds 1–2 (twelve
+attempts, six per range across teal/olive/hazel) and round
+3 (the predecessor lane's detached fire cycle, 15:03–15:36Z:
+subset-a teal T150351Z, olive T150747Z, hazel T151204Z;
+subset-b teal T151752Z, olive T152428Z, hazel T153228Z) —
+every attempt terminal failed / launch on the identical
+face, pin-unavailable / pin-busy: "cannot bind for a launch
+— its kernel is executing (bind probe busy), and a launch
+does not adopt a busy session". (One round-2 olive attempt
+died pre-birth at validation on a transient egress reset of
+the results-standing leg — "git ls-remote of the results
+home repo failed: Connection reset by 198.19.0.1 port
+3128" — retried in the same movement, pin-busy.) The direct
+fires that followed the cycle: T153930Z (hazel) and
+T155219Z (teal), both pin-busy at bind; T160209Z (olive) —
+its daemon (pid 183646, claim adopted 16:02:56Z, alive at
+08:17 elapsed) was killed by a VM restart at ~16:10Z before
+any bind outcome recorded; the record stands "starting"
+with no terminal face, the launcher-death class in its
+daemonized form; T161606Z (hazel, route-check BUSY — three
+live trees) — the bind HELD through the launcher's retry
+window (phase uploading from 16:21:31Z) and the fire died
+at 16:37:04Z on the venue-side run-dir leg, verbatim: "run
+dir: creating
+runs/deriv-compiler-proof-leg2-subset-a-20261209-20261209T161606Z
+timed out" (failed / launch; leg: run dir; no payload ran);
+T164201Z (olive's new successor olive-pilot-57-r1796832891,
+the fleet's first free bind probe of the day — result 'ok';
+four legs up in ~90 s, 6,397,736 B cumulative) died at
+16:47:30Z on the manifest group's first leg, verbatim:
+"manifest upload failed: ../../../../knowns-subset.json:
+channel stall: upload of knowns-subset.json exceeded its
+120s wall budget after 126s (phase: verify probe)";
+T164901Z (olive again) died on the identical leg at the
+identical phase (131 s against the 120 s budget) — the
+verify-probe seam's fourth and fifth convictions in the
+leg-2 line, and its first same-leg pair; T165807Z (teal)
+entered uploading at 16:59:26Z and crawled (zero legs
+completed in 16 minutes) — it was stopped at this seat
+when the range closed beneath it, and is recorded here as
+superseded, with the watch miss owned on this amendment's
+face: the fire issued at 16:58:07Z, after range a's outputs
+had already landed (16:27:49Z), because the seat's branch
+watch clone had been removed by the hourly trim and the
+fetch that should have read the landing errored — the
+attempt was redundant on that account and no payload ran
+from it.
+
+The ranges closed from the ORIGINAL fires, behind the
+seam, exactly as the determinations' caveat held open:
+subset-b's outputs pushed first (commit f0448c11,
+15:14:45Z) and subset-a's followed (commit 77e80d85,
+16:27:49Z) — both payloads had been computing on hazel's
+kernel through the frozen-channel hours (the 'busy' pulses
+were, in part, their own execution), and their results
+pushes landed as hazel's channel recovered (route-check
+hazel OK from ~15:37Z). Both runs stand VERDICT GREEN on
+their own logs (faces at this section's head). The frozen
+records' terminalization is the machinery's own clock; no
+verdict in this measurement reads from a record face — the
+logs and verdict files on the results branch are the
+evidence of record, collected under the results-transport
+ruling below.
+
+**The results-transport ruling.** Program-wide (owner,
+2026-12-08 ~10:52 EST): one branch in supreme-fiesta is
+dedicated to output results — results/derivative-user,
+stood up by the runner seat at 669b750c — venue runs push
+results to that branch on origin and consumers fetch from
+origin; transferring result files through the Muse VM is
+RETIRED as the results route. Payload/input transfer TO
+venues keeps the branch-transport form. T154156Z stands
+named under the exception class (runs formed and fired
+before the results-branch form collect under the form they
+were fired in; the exception does not extend to a run's own
+remedy — its resume was gated as a new fire for the results
+declaration, and refused until the default stood). The
+subset fires' outputs took the results-branch route entire:
+pushed venue-side to results/derivative-user under their
+run ids with result-manifest.json each, fetched from origin
+at this seat, every file sha256-verified against its
+manifest (the collection faces at this section's head).
+
+**The aggregator defect and its cure.** The aggregate ran
+centrally with the staged sample_report.py (sha256
+7e54e2a2…, the venue-staged face) over the eight collected
+verdict files. At its first end-to-end use on real verdicts
+— no prior run of either sampled form ever reached
+aggregation — it died at the weighted false-positive sum
+with a KeyError on a (document, 'ir') pair: a document
+drawn under one class's stratum (the specimen's only draw
+stratum: cp|pre2001|active_ye) that fires another class's
+detector is credited to
+that class's cell as a drawn doc, but carries no
+Horvitz–Thompson weight for that class, the weights being
+keyed per (doc, stratum class). The file's own documented
+estimator — "each cell is estimated from its own strata
+draws" — and its own sample-side block (which already
+restricts the sample counts to the cell's class×era strata
+draws) both determine the correction: the weighted credited
+set is the fired docs carrying the cell class's weight.
+Cure, one line (sample_report.py:89): `d in drawn_docs` →
+`(d, cls) in weight` in the credited comprehension; applied
+at the aggregator's staged homes (both standing copies,
+sha256 7e54e2a2… → 8ecb159b…) and carried in the run's
+aggregation copy. The verdicts — the measurement — are
+untouched; the cure binds the report leg only, to its
+documented estimator. On the cured aggregator:
+SAMPLE_REPORT_OK, 360 cells, drawn 1,826; the aggregate
+stands committed beside this record. Diagnosis scope,
+measured before the cure: 27 detectors carry fires; 1,767
+fired docs, every one a drawn doc (fired-not-drawn = 0).
+
+### Step-5 close-out state
+
+- Gate: GREEN (by re-proof; 195 passed, run
+  deriv-compiler-proof2-20261207-20261207T170657Z).
+- Leg 3: COMPLETE (877 renders, fp_fires zero, bridge
+  correspondence measured entire; §4).
+- Leg 1: CLOSED AS LOST (run T154645Z lost with the
+  local-main node; §7) — its product, the per-family
+  register comparison, re-places on Colab as a fresh fire
+  of a Colab-formed leg-1 job under a separate commission;
+  that fire's outputs are the comparison of record.
+- Leg 2: COMPLETE on the owner-ruled subset basis (this
+  section) — frame 9,254; 59 strata; cap 40; seed 20261209;
+  drawn 1,826; DERIVE 1826/1826/0 on both carrying runs;
+  eight shard verdicts, all SHARD_EXITS 0; the aggregate
+  committed beside this record
+  (census/two-stage-step5-leg2.json); the per-class P/R
+  report above.
+
+Step 5 is CLOSED.
