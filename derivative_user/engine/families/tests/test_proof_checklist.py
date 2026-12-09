@@ -7,7 +7,6 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from derivative_user.engine.families.proof import proof, proofchains, proofplan
 from derivative_user.engine.families.chainspec import (
     ChainSpec,
     Level,
@@ -28,6 +27,7 @@ from derivative_user.engine.families.eftsleaf import (
     TokenLeg,
     validate_leaf,
 )
+from derivative_user.engine.families.proof import proof, proofchains, proofplan
 from derivative_user.engine.families.stagea import canonical_key
 from derivative_user.engine.families.stageb import run_chain
 from derivative_user.engine.families.twostage import (
