@@ -15,7 +15,12 @@ import json
 import unittest
 from pathlib import Path
 
-from derivative_user.engine.families.eftsleaf import EFTSLeafIR, NearLeg, PhraseLeg, TokenLeg
+from derivative_user.engine.families.eftsleaf import (
+    EFTSLeafIR,
+    NearLeg,
+    PhraseLeg,
+    TokenLeg,
+)
 from derivative_user.engine.families.stagea import (
     LoweringError,
     canonical_key,

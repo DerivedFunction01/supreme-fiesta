@@ -139,9 +139,7 @@ class SlotFormTests(unittest.TestCase):
                 "third_singular": ParadigmForm("enters", "held fixture corpus"),
                 "past": ParadigmForm("entered", "held fixture corpus"),
                 "past_participle": ParadigmForm("entered", "held fixture corpus"),
-                "present_participle": ParadigmForm(
-                    "entering", "held fixture corpus"
-                ),
+                "present_participle": ParadigmForm("entering", "held fixture corpus"),
             },
         )
         prefixed = TemplateNode.sequence(

@@ -33,7 +33,11 @@ from derivative_user.engine.families.eftsleaf import (
 )
 from derivative_user.engine.families.stagea import canonical_key
 from derivative_user.engine.families.stageb import run_chain
-from derivative_user.engine.families.twostage import NodeKind, TemplateNode, YearRelation
+from derivative_user.engine.families.twostage import (
+    NodeKind,
+    TemplateNode,
+    YearRelation,
+)
 
 COMPILED_PATH = Path(__file__).resolve().parents[4] / "census" / "stage-a-compiled.json"
 

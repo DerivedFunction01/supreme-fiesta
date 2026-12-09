@@ -15,7 +15,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from derivative_user.engine.families.eftsleaf import EFTSLeafIR, NearLeg, PhraseLeg, TokenLeg
+from derivative_user.engine.families.eftsleaf import (
+    EFTSLeafIR,
+    NearLeg,
+    PhraseLeg,
+    TokenLeg,
+)
 from derivative_user.engine.families.stagea import (
     ERAS,
     LOOSE_HEADS,
