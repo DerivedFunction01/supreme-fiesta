@@ -8,7 +8,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from derivative_user.engine.families import proofplan
+from derivative_user.engine.families.proof import proofplan
 from derivative_user.engine.families.stageb import FireOutcome, execute_plan
 
 COMPILED_PATH = Path(__file__).resolve().parents[4] / "census" / "stage-a-compiled.json"
@@ -165,7 +165,7 @@ class DocumentTierTests(unittest.TestCase):
     the pair-form member inside the IR >=2-anchor gate."""
 
     def _evaluate(self, body: str, name: str):
-        from derivative_user.engine.families import proof
+        from derivative_user.engine.families.proof import proof
 
         compiled = proofplan.load_compiled(COMPILED_PATH)
         store = proof.build_batch([("doc-1", body)], proof.all_slot_patterns(compiled))
@@ -196,7 +196,7 @@ class DocumentTierTests(unittest.TestCase):
     def test_self_near_set_evaluates(self) -> None:
         # The compiled set gen.nu_nil_nil carries near(nil,nil,4):
         # the leg's chain declares that slot set once.
-        from derivative_user.engine.families import proof
+        from derivative_user.engine.families.proof import proof
 
         compiled = proofplan.load_compiled(COMPILED_PATH)
         body = "<p>The balance was nil and nil at year end.</p>"

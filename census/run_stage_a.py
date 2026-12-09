@@ -12,16 +12,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from stage_a_templates import (  # noqa: E402
-    STRUCTURE_OBLIGATIONS,
+from stage_a_populations import (  # noqa: E402
     cp_population,
     eq_population,
     fx_population,
     ir_anchor_set,
-    structures,
     tree_population,
 )
+from stage_a_templates import STRUCTURE_OBLIGATIONS, structures  # noqa: E402
 
+from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
 from derivative_user.engine.families.stagea import (  # noqa: E402
     CompiledLeaf,
     Composition,
@@ -259,9 +259,12 @@ def main() -> None:
         "withdrawn": list(battery.withdrawn),
         "plan": plan,
     }
-    compiled_out.write_text(json.dumps(compiled, indent=1, sort_keys=True) + "\n")
+    write_text_atomic(
+        compiled_out, json.dumps(compiled, indent=1, sort_keys=True) + "\n"
+    )
     specimens = build_specimens(snapshot, battery)
-    specimens_out.write_text(
+    write_text_atomic(
+        specimens_out,
         json.dumps(
             {
                 "population": "the 118 quoted-operand NEAR leaves of the battery",
@@ -271,7 +274,7 @@ def main() -> None:
             indent=1,
             sort_keys=True,
         )
-        + "\n"
+        + "\n",
     )
     from collections import Counter
 

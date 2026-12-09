@@ -81,7 +81,7 @@ the gate-scope suite reads 81 passed with them. Gate: per-lane
 venue replica job `deriv-compiler-stagea-amend-20261207`
 (own clone dir; the staged tree verified by module hash from
 the run record before any verdict was read). The first fire
-(`…T114840Z`) was launch-lost at the 2026-12-07 VM restart and
+(`…T114840Z`) was launch-lost at the VM restart and
 written off by the coordinator; the amendment was re-fired
 fresh as run `deriv-compiler-stagea-amend-20261207-20261207T115626Z`.
 

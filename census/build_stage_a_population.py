@@ -110,7 +110,10 @@ def main() -> None:
         "successors": successors,
         "counts": counts,
     }
-    output.write_text(json.dumps(snapshot, indent=1, sort_keys=True) + "\n")
+    payload = json.dumps(snapshot, indent=1, sort_keys=True) + "\n"
+    staging = output.with_name(output.name + ".tmp")
+    staging.write_text(payload)
+    staging.replace(output)
     print(
         f"battery={len(leaves)} successors={len(successors)} "
         f"counted={len(counts)} capped="
