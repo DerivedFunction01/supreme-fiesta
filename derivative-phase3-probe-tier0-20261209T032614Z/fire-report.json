@@ -1,0 +1,138 @@
+{
+ "job": "derivative-phase3-probe-tier0",
+ "form": "duckdb-parquet (rebuilt)",
+ "corpus": {
+  "manifest": "/home/agent/phase3-input/parts.json",
+  "tip": "probe-specimens",
+  "branch": "specimen-corpus",
+  "relation": "segments",
+  "parts": [
+   {
+    "path": "/home/agent/phase3-work/derivative-phase3-probe-tier0-out-derivative-phase3-probe-tier0-20261209T032614Z/tree/specimen-part.parquet",
+    "bytes": 3263
+   }
+  ],
+  "frame_docs": 11,
+  "docs_per_era": {
+   "fas161": 11
+  }
+ },
+ "memory_ceiling": {
+  "duckdb_memory_limit": "5GB",
+  "rss_bound_bytes": 10737418240,
+  "rss_peak_bytes": 72704000
+ },
+ "records": {
+  "P-02::tier0-control": {
+   "family": "tier0",
+   "fired": true,
+   "hits": 2,
+   "docs_hit": 1
+  },
+  "P-05::tier0-control": {
+   "family": "tier0",
+   "fired": true,
+   "hits": 7,
+   "docs_hit": 2
+  },
+  "P-13::tier0-control": {
+   "family": "tier0",
+   "fired": true,
+   "hits": 3,
+   "docs_hit": 3
+  },
+  "P-14::tier0-legA": {
+   "family": "tier0",
+   "fired": true,
+   "hits": 2,
+   "docs_hit": 2
+  },
+  "P-14::tier0-legB": {
+   "family": "tier0",
+   "fired": true,
+   "hits": 2,
+   "docs_hit": 2
+  },
+  "P-14::tier0-legB2": {
+   "family": "tier0",
+   "fired": true,
+   "hits": 15,
+   "docs_hit": 5
+  }
+ },
+ "outputs": {
+  "part-000--counts--delta-P-02__tier0-control.parquet": {
+   "bytes": 709,
+   "sha256": "ab0407fad3e5c00b06a69d8ddcedc42e498d002974abdd4040bce208a3d0a140"
+  },
+  "part-000--counts--delta-P-05__tier0-control.parquet": {
+   "bytes": 709,
+   "sha256": "66c293154200d576c8cf8e206b120748d9731e4f5a2c93ded97e76b525efc0f8"
+  },
+  "part-000--counts--delta-P-13__tier0-control.parquet": {
+   "bytes": 709,
+   "sha256": "4a9399a09ca67c82610f50bc042a1d6b40ec03ac17ec640af69e4783e44c3c10"
+  },
+  "part-000--counts--delta-P-14__tier0-legA.parquet": {
+   "bytes": 694,
+   "sha256": "3afdb3ee9809a11edcb907ff029fab3922bed5a47f9655117b4b8187688a64db"
+  },
+  "part-000--counts--delta-P-14__tier0-legB.parquet": {
+   "bytes": 694,
+   "sha256": "8cf3ae1d2c20bd083c05aafbc6bfda8f58b991329deab4a0bcb937a7aa00decc"
+  },
+  "part-000--counts--delta-P-14__tier0-legB2.parquet": {
+   "bytes": 699,
+   "sha256": "8af53504b12d7bb551469e9f716a36b3e64b29b7e134eff22b8108acff6adf94"
+  },
+  "part-000--postings--delta-P-02__tier0-control-legs.parquet": {
+   "bytes": 2047,
+   "sha256": "ecc786f7ac57f51d264cfa858dd2a2e3352831f53dd1abba58f85ce38f1aaff9"
+  },
+  "part-000--postings--delta-P-02__tier0-control.parquet": {
+   "bytes": 2280,
+   "sha256": "f3b0803bd48b8cf4f89803d8b12177bcc9b3101eef88edccdee76efcf4c1e2fd"
+  },
+  "part-000--postings--delta-P-05__tier0-control-legs.parquet": {
+   "bytes": 2586,
+   "sha256": "93ace7cdda2e1446ad9599c7986a62e10ab46cde2d982082d070c2f4e5cfaae4"
+  },
+  "part-000--postings--delta-P-05__tier0-control.parquet": {
+   "bytes": 2629,
+   "sha256": "ac500c852cc70d725fd1935120dc7b0628af6f945079bfd5d8f23428f3f9aefa"
+  },
+  "part-000--postings--delta-P-13__tier0-control-legs.parquet": {
+   "bytes": 2092,
+   "sha256": "8e9e75187a46ff02b6362ab2ce43901535773dbbd20ffac439dc038194a808d9"
+  },
+  "part-000--postings--delta-P-13__tier0-control.parquet": {
+   "bytes": 2385,
+   "sha256": "6a08f4d174b2e4d1f5a58650e6c7a84972521ea103968344ffcede6dc3d5e3c4"
+  },
+  "part-000--postings--delta-P-14__tier0-legA-legs.parquet": {
+   "bytes": 2021,
+   "sha256": "f857f91fcc1ad78047190d9492cbf13dd81e63b1ad3f3ae95cc416c65166b1b5"
+  },
+  "part-000--postings--delta-P-14__tier0-legA.parquet": {
+   "bytes": 2477,
+   "sha256": "0a14a33e5b0776cfa7d7f6c517fec7257ea94f2b4a6a7d77eeb88302b434c14e"
+  },
+  "part-000--postings--delta-P-14__tier0-legB-legs.parquet": {
+   "bytes": 2032,
+   "sha256": "aa3d2f5e8ee43bcd39fa73890b56d9acb13c07b149a254f4c723b57e6578a814"
+  },
+  "part-000--postings--delta-P-14__tier0-legB.parquet": {
+   "bytes": 2477,
+   "sha256": "82248de2035f317df0b0b142920d6fa78e84504dbef0db43f126e943b69eac5a"
+  },
+  "part-000--postings--delta-P-14__tier0-legB2-legs.parquet": {
+   "bytes": 2936,
+   "sha256": "a23a759ed85f52f3cdc7721d8c450c7876ca3c4bac9b45d59c14c1efca48a6a5"
+  },
+  "part-000--postings--delta-P-14__tier0-legB2.parquet": {
+   "bytes": 3154,
+   "sha256": "77515c9aa0472fd25a00c62d70a33eda398aca3a5a8e7e5291bd407b8db90ad2"
+  }
+ },
+ "elapsed_s": 0.5
+}
