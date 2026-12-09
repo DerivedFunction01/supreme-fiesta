@@ -8,6 +8,16 @@ from __future__ import annotations
 
 import unittest
 
+from generator2.contracts import RiskClass
+from generator2.cooccurrence import (
+    AndExpr,
+    CooccurrenceSpec,
+    LegExpr,
+    NearPair,
+    NotExpr,
+)
+from generator2.stock.paradigms import ParadigmForm, ParadigmRecord
+
 from derivative_user.engine.families.twostage import (
     ATOM_KINDS,
     FORM_SLOTS,
@@ -25,15 +35,6 @@ from derivative_user.engine.families.twostage import (
     YearRelation,
     substitute,
 )
-from generator2.contracts import RiskClass
-from generator2.cooccurrence import (
-    AndExpr,
-    CooccurrenceSpec,
-    LegExpr,
-    NearPair,
-    NotExpr,
-)
-from generator2.stock.paradigms import ParadigmForm, ParadigmRecord
 
 
 class VocabularyStandingTests(unittest.TestCase):
