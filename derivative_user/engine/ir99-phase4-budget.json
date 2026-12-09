@@ -1,0 +1,132 @@
+{
+  "record": "IR 0.9/0.9 Phase 4 - the FP budget re-derived on the frozen frame, and the decision layer's form faces",
+  "seat": "finalized",
+  "basis": {
+    "frame": "the frozen frame entire at catch-up 1675 (8,671 keys), sha256 25528ea08a48c02dd3c9e233780c3bc45b00a288942ae5545e9466aa0170bd0c",
+    "denominators": "the freeze record's 11 errata cells excluded from every denominator; 2,144 scored ACTIVE_YE",
+    "baseline": "the frozen baseline (status: struck): the persisted classifier bundle scored as-is over the frame's head accessions through the irscore harness, run derivative-irscore-validate-20261207T022832Z; parity pooled, threshold prob_active >= 0.5",
+    "budget_rule": "P >= .9 iff FP <= TP/9; R >= .9 iff TP >= ceil(.9 * scored ACTIVE_YE). The budget is a frontier, not a point: every TP above target buys FP room at 1 per 9 TP, per era and pooled.",
+    "binding_set": "the per-era budget set binds: its FP ceilings sum to 212 against the pooled ceiling's 214, because each era is held to the bar on its own face (the Phase 4 exit names the shortfall per form and era)"
+  },
+  "fp_budget": {
+    "pooled": {
+      "scored_active_ye": 2144,
+      "baseline_tp": 1167,
+      "baseline_fp": 233,
+      "tp_target_at_r90": 1930,
+      "tp_gap": 763,
+      "fp_ceiling_at_target": 214,
+      "fp_delta_required": -19,
+      "baseline_fp_inactive": 140,
+      "baseline_fp_exited": 93,
+      "baseline_fn": 977,
+      "baseline_precision": 0.8336,
+      "baseline_recall": 0.5443
+    },
+    "per_era": {
+      "pre133": {
+        "scored_active_ye": 506,
+        "baseline_tp": 55,
+        "baseline_fp": 7,
+        "tp_target_at_r90": 456,
+        "tp_gap": 401,
+        "fp_ceiling_at_target": 50,
+        "fp_delta_required": 43,
+        "baseline_fp_inactive": 6,
+        "baseline_fp_exited": 1,
+        "baseline_fn": 451,
+        "baseline_precision": 0.8871,
+        "baseline_recall": 0.1087
+      },
+      "fas133": {
+        "scored_active_ye": 596,
+        "baseline_tp": 407,
+        "baseline_fp": 64,
+        "tp_target_at_r90": 537,
+        "tp_gap": 130,
+        "fp_ceiling_at_target": 59,
+        "fp_delta_required": -5,
+        "baseline_fp_inactive": 39,
+        "baseline_fp_exited": 25,
+        "baseline_fn": 189,
+        "baseline_precision": 0.8641,
+        "baseline_recall": 0.6829
+      },
+      "fas161": {
+        "scored_active_ye": 258,
+        "baseline_tp": 176,
+        "baseline_fp": 62,
+        "tp_target_at_r90": 233,
+        "tp_gap": 57,
+        "fp_ceiling_at_target": 25,
+        "fp_delta_required": -37,
+        "baseline_fp_inactive": 33,
+        "baseline_fp_exited": 29,
+        "baseline_fn": 82,
+        "baseline_precision": 0.7395,
+        "baseline_recall": 0.6822
+      },
+      "offsetting": {
+        "scored_active_ye": 292,
+        "baseline_tp": 199,
+        "baseline_fp": 47,
+        "tp_target_at_r90": 263,
+        "tp_gap": 64,
+        "fp_ceiling_at_target": 29,
+        "fp_delta_required": -18,
+        "baseline_fp_inactive": 28,
+        "baseline_fp_exited": 19,
+        "baseline_fn": 93,
+        "baseline_precision": 0.8089,
+        "baseline_recall": 0.6815
+      },
+      "asu2017": {
+        "scored_active_ye": 492,
+        "baseline_tp": 330,
+        "baseline_fp": 53,
+        "tp_target_at_r90": 443,
+        "tp_gap": 113,
+        "fp_ceiling_at_target": 49,
+        "fp_delta_required": -4,
+        "baseline_fp_inactive": 34,
+        "baseline_fp_exited": 19,
+        "baseline_fn": 162,
+        "baseline_precision": 0.8616,
+        "baseline_recall": 0.6707
+      }
+    },
+    "per_era_ceiling_sum": 212,
+    "per_era_target_sum": 1932
+  },
+  "plan_figure_reconciliation": "the plan's Phase 4 line (FP budget <= ~177 at R .9) was priced on the superseded scoring-account population (1,768 reachable ACTIVE_YE of the census frame: TP target 1,592, FP ceiling 176). On the frozen frame entire the pooled ceiling at R .9 is 214 and the binding per-era set sums to 212. The frozen frame governs; the plan figure stands as a measurement over its subset.",
+  "exited_ye_fp_component": {
+    "pooled": 93,
+    "share_of_baseline_fp": 0.399,
+    "per_era": {
+      "pre133": 1,
+      "fas133": 25,
+      "fas161": 29,
+      "offsetting": 19,
+      "asu2017": 19
+    },
+    "note": "the mass the EXITED_YE fence/claim form prices against; fas161's baseline FP is majority EXITED_YE (29 of 62)"
+  },
+  "dedesignation_yardstick": {
+    "cells": 74,
+    "by_state": {
+      "ACTIVE_YE": 58,
+      "EXITED_YE": 15,
+      "INACTIVE": 1
+    },
+    "by_era": {
+      "pre133": 2,
+      "fas133": 25,
+      "fas161": 18,
+      "offsetting": 17,
+      "asu2017": 12
+    },
+    "errata_excluded": "the freeze record's errata block carries dedesignated = 0 among the 11 excluded cells, so the exclusion is vacuous on the flag population and the yardstick stands at the full 74",
+    "baseline_flag_claims": "none scored (the baseline instrument makes no flag claims); the flag layer is Phase 4's to stand up"
+  },
+  "feed_in": "lane 14's pricing of the landed Phase 3 members (d3-pq, d3-refire, d4-f18 on the 2,000 face) and the remaining members' cured re-fire prices enter as crediting evidence against this budget as they land; the budget does not move when they land - credits are fitted to it"
+}
