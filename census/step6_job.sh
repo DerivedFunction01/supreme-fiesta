@@ -1,0 +1,167 @@
+#!/usr/bin/env bash
+# Compiler step 6 pricing campaign (one shard-range replica).
+# Staging and transport only: inputs fetch from the pinned HF
+# dataset, bodies from their pinned datasets, every leg
+# sha256-verified; the campaign itself is census/step6_run.py
+# in the extracted tree, which prices shard by shard and
+# promotes each shard's verdicts as it completes.
+set -u
+TGZ_NAME="${1:?campaign tarball name arg required}"
+TGZ_SHA="${2:?campaign tarball sha256 arg required}"
+MANIFEST_SHA="${3:?packet manifest sha256 arg required}"
+DOC_COUNT="${4:?packet doc count arg required}"
+KNOWNS_SHA="${5:?register sha256 arg required}"
+COMPILED_SHA="${6:?compiled artifact sha256 arg required}"
+BODIES_SHA="${7:?bodies.jsonl.gz sha256 arg required}"
+RESIDUE_SHA="${8:?residue bodies.jsonl.gz sha256 arg required}"
+SHARDS="${9:?shard range arg required (e.g. 0,1,2/6)}"
+BODIES_URL="https://huggingface.co/datasets/open-edgar-sec/derivative-corpus-phase3/resolve/a361558b066d/bodies.jsonl.gz"
+RESIDUE_URL="https://huggingface.co/datasets/open-edgar-sec/derivative-corpus-leg2-residue/resolve/34aa163125735455ba8c73c74da829d883c55740/bodies.jsonl.gz"
+
+OUT="$(readlink -f "${SHELL_JOB_OUT:?SHELL_JOB_OUT unset}")"
+WORK="$OUT/work"
+mkdir -p "$WORK"
+LOG="$OUT/step6-run.log"
+: > "$LOG"
+say() { echo "$@" | tee -a "$LOG"; }
+
+find_upload() {
+  local name="$1" cand
+  for cand in "${SHELL_JOB_UPLOADS:-}/$name" \
+             "/content/runs/${SHELL_JOB_RUN_ID:-}/$name" \
+             "/content/$name"; do
+    if [ -f "$cand" ]; then
+      echo "$cand"
+      return 0
+    fi
+  done
+  return 1
+}
+need() {
+  local path
+  path="$(find_upload "$1")" || {
+    say "STAGE_MISSING upload $1 not found"
+    exit 2
+  }
+  echo "$path"
+}
+check_sha() {
+  local path="$1" want="$2" label="$3" actual
+  actual="$(sha256sum "$path" | awk '{print $1}')"
+  if [ "$actual" != "$want" ]; then
+    say "STAGE_SHA_MISMATCH $label $actual != $want"
+    exit 2
+  fi
+  say "STAGE_OK $label $actual"
+}
+fetch() {
+  local url="$1" dest="$2" want="$3" log="$4" attempt actual
+  for attempt in 1 2 3 4 5 6; do
+    curl -fL --http1.1 -C - --retry 3 --retry-delay 10 \
+      -o "$dest" "$url" > "$log" 2>&1 || true
+    if [ -f "$dest" ]; then
+      actual="$(sha256sum "$dest" | awk '{print $1}')"
+      if [ "$actual" = "$want" ]; then
+        say "DOWNLOAD_OK $dest attempts=$attempt"
+        return 0
+      fi
+    fi
+    say "DOWNLOAD_INCOMPLETE $dest attempt $attempt"
+  done
+  return 1
+}
+
+# -- inputs over HF (the clone-from-HF transport form) ------------
+INPUTS_REV="4024334814e831148cc56a3f7cb7c8bee2cc32d1"
+INPUTS_BASE="https://huggingface.co/datasets/open-edgar-sec/derivative-step6-inputs/resolve/$INPUTS_REV"
+fetch "$INPUTS_BASE/$TGZ_NAME" "/content/$TGZ_NAME" "$TGZ_SHA" \
+  "$WORK/fetch-tgz.log" || { say "INPUTS_DOWNLOAD_RED campaign"; exit 2; }
+fetch "$INPUTS_BASE/knowns-step6.json" "/content/knowns-step6.json" \
+  "$KNOWNS_SHA" "$WORK/fetch-knowns.log" || {
+  say "INPUTS_DOWNLOAD_RED register"; exit 2; }
+fetch "$INPUTS_BASE/stage-a-compiled.json" "/content/stage-a-compiled.json" \
+  "$COMPILED_SHA" "$WORK/fetch-compiled.log" || {
+  say "INPUTS_DOWNLOAD_RED compiled"; exit 2; }
+fetch "$INPUTS_BASE/frozen-packet-manifest.json" \
+  "/content/frozen-packet-manifest.json" "$MANIFEST_SHA" \
+  "$WORK/fetch-manifest.log" || {
+  say "INPUTS_DOWNLOAD_RED packet-manifest"; exit 2; }
+
+TGZ="$(need "$TGZ_NAME")"
+KNOWNS="$(need knowns-step6.json)"
+COMPILED="$(need stage-a-compiled.json)"
+MANIFEST="$(need frozen-packet-manifest.json)"
+check_sha "$TGZ" "$TGZ_SHA" campaign-tarball
+check_sha "$KNOWNS" "$KNOWNS_SHA" register
+check_sha "$COMPILED" "$COMPILED_SHA" compiled-artifact
+check_sha "$MANIFEST" "$MANIFEST_SHA" packet-manifest
+
+# -- bodies ---------------------------------------------------------
+fetch "$BODIES_URL" "$WORK/bodies.jsonl.gz" "$BODIES_SHA" \
+  "$WORK/download.log" || { say "DERIVE_DOWNLOAD_RED"; exit 2; }
+check_sha "$WORK/bodies.jsonl.gz" "$BODIES_SHA" bodies-corpus
+fetch "$RESIDUE_URL" "$WORK/residue.jsonl.gz" "$RESIDUE_SHA" \
+  "$WORK/download-residue.log" || {
+  say "DERIVE_DOWNLOAD_RED residue"; exit 2; }
+check_sha "$WORK/residue.jsonl.gz" "$RESIDUE_SHA" bodies-residue
+
+# -- provisioning ---------------------------------------------------
+UV=""
+for cand in "${COLAB_UV_BIN:-}" "$(command -v uv || true)" \
+            "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv"; do
+  if [ -n "$cand" ] && [ -x "$cand" ]; then
+    UV="$cand"
+    break
+  fi
+done
+if [ -z "$UV" ]; then
+  curl -LsSf https://astral.sh/uv/install.sh | sh > /dev/null 2>&1 || true
+  for cand in "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv"; do
+    if [ -x "$cand" ]; then
+      UV="$cand"
+      break
+    fi
+  done
+fi
+if [ -z "$UV" ]; then
+  say "PROVISIONING-RED uv unresolvable"
+  exit 1
+fi
+export TMPDIR="$WORK/tmp"
+mkdir -p "$TMPDIR"
+mkdir -p "$WORK/tree"
+tar -xzf "$TGZ" -C "$WORK/tree" || { say "STAGE_EXTRACT_RED campaign"; exit 2; }
+cd "$WORK/tree" || exit 2
+"$UV" venv "$WORK/var/venv" --python 3.12 > "$WORK/provision.log" 2>&1 || {
+  say "PROVISIONING-RED venv"
+  exit 1
+}
+"$UV" pip install --python "$WORK/var/venv/bin/python" ".[dev]" \
+  >> "$WORK/provision.log" 2>&1 || {
+  say "PROVISIONING-RED pip install"
+  exit 1
+}
+PY="$WORK/var/venv/bin/python"
+say "PROVISIONED python=$($PY --version 2>&1) workers=$(nproc)"
+
+# -- campaign ---------------------------------------------------------
+SHARD_LIST="${SHARDS%/*}"
+SHARD_N="${SHARDS##*/}"
+"$PY" census/step6_run.py \
+  --compiled "$COMPILED" \
+  --knowns "$KNOWNS" \
+  --manifest "$MANIFEST" \
+  --bodies "$WORK/bodies.jsonl.gz" \
+  --residue "$WORK/residue.jsonl.gz" \
+  --out "$OUT" \
+  --workdir "$WORK" \
+  --shards "$SHARD_LIST" \
+  --shard-n "$SHARD_N" \
+  --python "$PY" >> "$LOG" 2>&1
+RC=$?
+if [ "$RC" != "0" ]; then
+  say "VERDICT RED (campaign runner rc=$RC; promoted shards stand in OUT)"
+  exit 1
+fi
+say "CAMPAIGN DONE shards=$SHARDS docs=$DOC_COUNT"
+exit 0
