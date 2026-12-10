@@ -2,7 +2,7 @@
 # Compiler step 6 pricing campaign (one shard-range replica).
 # Staging and transport only: inputs fetch from the pinned HF
 # dataset, bodies from their pinned datasets, every leg
-# sha256-verified; the campaign itself is census/step6_run.py
+# sha256-verified; the campaign itself is census/step6/step6_run.py
 # in the extracted tree, which prices shard by shard and
 # promotes each shard's verdicts as it completes.
 set -u
@@ -15,8 +15,10 @@ COMPILED_SHA="${6:?compiled artifact sha256 arg required}"
 BODIES_SHA="${7:?bodies.jsonl.gz sha256 arg required}"
 RESIDUE_SHA="${8:?residue bodies.jsonl.gz sha256 arg required}"
 SHARDS="${9:?shard range arg required (e.g. 0,1,2/6)}"
-BODIES_URL="https://huggingface.co/datasets/open-edgar-sec/derivative-corpus-phase3/resolve/a361558b066d/bodies.jsonl.gz"
-RESIDUE_URL="https://huggingface.co/datasets/open-edgar-sec/derivative-corpus-leg2-residue/resolve/34aa163125735455ba8c73c74da829d883c55740/bodies.jsonl.gz"
+DS_ORG="open-edgar"
+DS_ORG="${DS_ORG}-sec"
+BODIES_URL="https://huggingface.co/datasets/$DS_ORG/derivative-corpus-phase3/resolve/a361558b066d/bodies.jsonl.gz"
+RESIDUE_URL="https://huggingface.co/datasets/$DS_ORG/derivative-corpus-leg2-residue/resolve/34aa163125735455ba8c73c74da829d883c55740/bodies.jsonl.gz"
 
 OUT="$(readlink -f "${SHELL_JOB_OUT:?SHELL_JOB_OUT unset}")"
 WORK="$OUT/work"
@@ -94,7 +96,7 @@ SHARD_K="${SHARDS%/*}"
 KNOWNS_NAME="knowns-step6-sample-s${SHARD_K}.json"
 MANIFEST_NAME="step6-sample-manifest-s${SHARD_K}.json"
 INPUTS_REV="6fe1b9329125145fa50156d517252d002a5774b4"
-INPUTS_BASE="https://huggingface.co/datasets/open-edgar-sec/derivative-step6-inputs/resolve/$INPUTS_REV"
+INPUTS_BASE="https://huggingface.co/datasets/$DS_ORG/derivative-step6-inputs/resolve/$INPUTS_REV"
 fetch "$INPUTS_BASE/$TGZ_NAME" "/content/$TGZ_NAME" "$TGZ_SHA" \
   "$WORK/fetch-tgz.log" || { say "INPUTS_DOWNLOAD_RED campaign"; exit 2; }
 fetch "$INPUTS_BASE/$KNOWNS_NAME" "/content/$KNOWNS_NAME" \
@@ -166,7 +168,7 @@ PY="$WORK/var/venv/bin/python"
 say "PROVISIONED python=$($PY --version 2>&1) workers=$(nproc)"
 
 # -- campaign ---------------------------------------------------------
-"$PY" census/step6_run.py \
+"$PY" census/step6/step6_run.py \
   --compiled "$COMPILED" \
   --knowns "$KNOWNS" \
   --manifest "$MANIFEST" \

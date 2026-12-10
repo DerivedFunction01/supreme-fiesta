@@ -1,7 +1,6 @@
 """Step 6 pricing: every compiled candidate fired over the gold
 register's held bodies, per batch, resumable. The population is
-the step-3 compiled artifact entire (leaves, sets, compositions,
-span detectors under three span caps); aggregation is the
+the step-3 compiled artifact entire; aggregation is the
 portfolio module's work over the register truth."""
 
 from __future__ import annotations
@@ -12,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from derivative_user.engine.families.chainspec import (  # noqa: E402
     ChainSpec,

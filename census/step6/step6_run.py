@@ -1,11 +1,7 @@
 """Step 6 campaign runner: derive the frozen packet, then price
-shard by shard with records the runner can read as it goes.
-
-Each shard's verdict file is promoted to the caller's OUT dir
-the moment its shard completes; OUT/checkpoint.json carries
-completed_units (docs priced) throughout, and OUT carries a
-progress log. A re-run stands on promoted shards: their
-verdict files seed the work dir and are not repriced.
+shard by shard, promoting each shard's verdict file to OUT the
+moment it completes. OUT/checkpoint.json carries completed_units
+throughout; a re-run stands on promoted shards, never repricing.
 """
 
 from __future__ import annotations
@@ -21,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
 

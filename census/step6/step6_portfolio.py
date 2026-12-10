@@ -1,17 +1,7 @@
 """Step 6 aggregate: merge the pricing campaign's fires, score
 every candidate in its cells against the register, and choose
-each cell's portfolio under the fire budget.
-
-The bar (named, the program's detection bar as the records
-price it): a cell is at the bar when its chosen portfolio
-reaches precision >= 0.90 and recall >= 0.90 on gold. The
-greedy choice maximizes recall subject to the precision floor;
-shared legs count once in every cost. Below-bar cells carry
-their binding constraint: precision floor, recall floor, or a
-missing leaf family routed back to step 3 or the census.
-
-Runs in the campaign tree (imports the campaign's own scoring
-home for era and precision/recall semantics).
+each cell's portfolio under the fire budget. A cell is at the
+bar at precision >= 0.90 and recall >= 0.90 on gold.
 """
 
 from __future__ import annotations
@@ -22,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from step6_candidates import (  # noqa: E402
@@ -35,18 +25,14 @@ from step6_candidates import (  # noqa: E402
 
 from derivative_user.engine.families.chainspec import Difference  # noqa: E402
 from derivative_user.engine.families.proof import proof, proofchains  # noqa: E402
+from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
 
 BAR = 0.90
 MIN_GAIN = 0.001
 
-# Owner ruling, 2026-12-09: a NEAR leg whose operand is the
-# quantity noun notional, paired with an instrument operand,
-# carries no class or position anchor and remains a false-
-# positive cause unless filtered out (the named forms: swaption
-# NEAR(20) notional; rate lock NEAR(20) commitment -- the
-# commitment form stands nowhere in the compiled population).
-# A candidate built only of such legs prices fenced, the fence
-# priced both signs, and never enters a portfolio unfenced.
+# Owner ruling: a NEAR leg whose operand is the quantity noun
+# notional, paired with an instrument operand, carries no class
+# or position anchor; such legs price fenced, never unfenced.
 LOOSE_RULING = (
     "owner ruling 2026-12-09: instrument x notional NEAR carries "
     "no class or position anchor; priced fenced both signs, "
@@ -228,10 +214,8 @@ def member_entry(cands: Candidates, span_info, name: str) -> dict:
 
 def greedy(cands: Candidates, pool: list[str], truth_map, target):
     """Maximize union recall subject to the precision floor.
-    Loose-anchor candidates (the 2026-12-09 ruling) are scored
-    and reported but never selected unfenced; their fence
-    variants are the selectable forms. Returns (members,
-    scored) with scored over the union."""
+    Loose-anchor candidates are scored and reported but never
+    selected unfenced; their fence variants are selectable."""
     scored = {}
     for name in pool:
         result = score(cands.fires.get(name), truth_map, target)
@@ -479,7 +463,7 @@ def main() -> None:
         "cells": cells,
         "totals": totals,
     }
-    Path(args.out).write_text(json.dumps(out, indent=1))
+    write_text_atomic(Path(args.out), json.dumps(out, indent=1))
     print(json.dumps(totals, indent=1))
 
 

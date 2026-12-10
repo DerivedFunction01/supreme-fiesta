@@ -2,8 +2,6 @@
 sample ruling — a stratified draw of each shard's population,
 not the corpus. Strata are (adjudicated state, era); allocation
 is proportional with a per-stratum floor, under a named seed.
-Outputs per shard: a sample manifest (seed, drawn ids, strata
-counts, body shas) and the register subset for the drawn docs.
 """
 
 from __future__ import annotations
@@ -14,7 +12,7 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from derivative_user.engine.families.proof.proof import era_of  # noqa: E402
 from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402

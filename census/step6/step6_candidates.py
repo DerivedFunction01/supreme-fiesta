@@ -1,22 +1,7 @@
 """Step 6 candidate attribution: which compiled forms price in
 which (state x class) cell, and what each candidate costs.
-
-The attribution rules are the census detection matrix's own
-reads, encoded: battery leaf families carry their office in
-their source names (nu_ = the nonuse forms, nd_/ndv_ = the
-not-designated forms, the zero sets = the none-at-anchor
-material), the probe compositions are the tag templates the
-matrix prices per class through a class leg, and the span
-detectors carry their target state on their face. A candidate
-may serve several cells; it is scored in each cell against that
-cell's register verdict.
-
-Costs are firing-plan legs: a leaf or set costs its legs, a
-composition the union of its members' legs, an intersection
-variant the union of both sides' legs, a fence variant the base
-candidate's legs plus the fence source's. Span chains cost
-their distinct slot sets (the harvested leaf sets their slots
-read); the chains' local evaluation is free, per the plan.
+Attribution follows the census detection matrix's own reads;
+costs are firing-plan legs, counted once per distinct leg.
 """
 
 from __future__ import annotations
@@ -61,11 +46,9 @@ FAMILIES = {
 }
 STATE_FAMILY = {state: fam for fam, states in FAMILIES.items() for state in states}
 
-# The register verdict each state's candidates score against.
-# Component states score against the verdict they serve (the
-# matrix's own pricing form: term legs at 12/15 EXITED, NU forms
-# as INACTIVE members). none_at_anchor carries a second read
-# against inactive, named in the record.
+# The register verdict each state's candidates score against:
+# component states score against the verdict they serve;
+# none_at_anchor carries a second read against inactive.
 VERDICT_HOME = {
     "active_ye": "active_ye",
     "holding": "active_ye",

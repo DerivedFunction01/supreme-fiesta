@@ -21,7 +21,7 @@ def _load(name: str, rel: str):
     return module
 
 
-step6_run = _load("step6_run", "census/step6_run.py")
+step6_run = _load("step6_run", "census/step6/step6_run.py")
 
 FAKE_ENGINE = """
 import argparse, json
