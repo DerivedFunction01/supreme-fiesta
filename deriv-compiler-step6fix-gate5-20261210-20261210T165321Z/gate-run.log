@@ -1,0 +1,84 @@
+[gate5] PROVISIONED python=Python 3.13.18 workers=8
+198 files already formatted
+All checks passed!
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.7.0
+rootdir: /content/deriv-compiler-step6fix-gate5-20261210-out-deriv-compiler-step6fix-gate5-20261210-20261210T165321Z/work/src
+configfile: pyproject.toml
+plugins: xdist-3.8.0, timeout-2.4.0, anyio-4.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+created: 8/8 workers
+8 workers [48 items]
+
+................................................                         [100%]
+============================= 48 passed in 22.26s ==============================
+==> ruff format check
+==> ruff lint check
+==> policy scanners
+==> infra-paths: 0 finding(s)
+==> denylist-literals: 0 finding(s)
+==> live-specifics: 0 finding(s)
+==> scratch-residue: 0 finding(s)
+==> csv-loader: 0 finding(s)
+==> whole-store-read: 0 finding(s)
+==> fire-materialization: 0 finding(s)
+notice fire-materialization/sanctioned: derivative_user/engine/families/chainspec.py:0
+notice fire-materialization/sanctioned: derivative_user/engine/families/harvest.py:0
+notice fire-materialization/sanctioned: derivative_user/engine/families/hitcache.py:0
+notice fire-materialization/sanctioned: derivative_user/engine/families/stageb.py:0
+notice fire-materialization/sanctioned: derivative_user/engine/hitcontext.py:0
+==> one-home: 0 finding(s)
+==> in-place-binary: 0 finding(s)
+==> layers: 0 finding(s)
+==> file-length: 0 finding(s)
+notice file-length/creep-band: census/stage_a_populations.py:0
+notice file-length/creep-band: derivative_user/apps/generator2/composer.py:0
+notice file-length/creep-band: derivative_user/apps/generator2/engine.py:0
+notice file-length/creep-band: derivative_user/engine/families/stagea.py:0
+notice file-length/creep-band: derivative_user/engine/families/stagea_nodes.py:0
+==> folder-density: 0 finding(s)
+notice folder-density/creep-band: census:0
+notice folder-density/creep-band: derivative_user/engine/families:0
+==> legacy-shims: 0 finding(s)
+==> no-reexport: 0 finding(s)
+==> path-discipline: 0 finding(s)
+notice path-discipline/root-climb: census/run_proof.py:13
+notice path-discipline/root-climb: census/run_proof.py:14
+notice path-discipline/root-climb: census/run_stage_a.py:13
+notice path-discipline/root-climb: census/run_stage_a.py:14
+notice path-discipline/file-chain: census/run_stage_a.py:42
+notice path-discipline/root-climb: census/step6/step6_portfolio.py:15
+notice path-discipline/root-climb: census/step6/step6_portfolio.py:16
+notice path-discipline/root-climb: census/step6/step6_pricing.py:14
+notice path-discipline/root-climb: census/step6/step6_pricing.py:15
+notice path-discipline/root-climb: census/step6/step6_run.py:20
+notice path-discipline/root-climb: census/step6/step6_run.py:21
+notice path-discipline/file-chain: census/step6/step6_run.py:25
+notice path-discipline/root-climb: census/step6/step6_sample.py:15
+notice path-discipline/root-climb: census/step6/step6_sample.py:16
+notice path-discipline/file-chain: check.py:15
+notice path-discipline/file-chain: derivative_user/domain/spec/data.py:10
+notice path-discipline/slash-literal: derivative_user/infra/stores/resources.py:15
+==> tests-tracked-only: 0 finding(s)
+==> living-dates: 0 finding(s)
+==> portability: 0 finding(s)
+==> literal: 0 finding(s)
+==> prose-length: 0 finding(s)
+==> restatement: 0 finding(s)
+==> skill-form: 0 finding(s)
+==> tracking: 0 finding(s)
+notice tracking/var-unchecked: -:0
+==> value-source: 0 finding(s)
+==> clean-exit: 0 finding(s)
+==> security-baseline: 0 finding(s)
+==> json-io: 0 finding(s)
+==> whole-file-read: 0 finding(s)
+==> uncompiled-regex: 0 finding(s)
+==> sql-interpolation: 0 finding(s)
+==> denylist-literals: UNPROVISIONED (no untracked denylist found; provisioning is an owed act)
+==> scanners passed.
+==> pytest
+==> gate passed.
+[gate5] DONE check_exit=0
