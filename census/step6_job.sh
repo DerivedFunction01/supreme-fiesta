@@ -72,29 +72,35 @@ fetch() {
 }
 
 # -- inputs over HF (the clone-from-HF transport form) ------------
+# The register and packet legs are this shard's SAMPLE files
+# (the owner's sample ruling): the drawn subset register and
+# the sample manifest naming the drawn docs and their shas.
+SHARD_K="${SHARDS%/*}"
+KNOWNS_NAME="knowns-step6-sample-s${SHARD_K}.json"
+MANIFEST_NAME="step6-sample-manifest-s${SHARD_K}.json"
 INPUTS_REV="4024334814e831148cc56a3f7cb7c8bee2cc32d1"
 INPUTS_BASE="https://huggingface.co/datasets/open-edgar-sec/derivative-step6-inputs/resolve/$INPUTS_REV"
 fetch "$INPUTS_BASE/$TGZ_NAME" "/content/$TGZ_NAME" "$TGZ_SHA" \
   "$WORK/fetch-tgz.log" || { say "INPUTS_DOWNLOAD_RED campaign"; exit 2; }
-fetch "$INPUTS_BASE/knowns-step6.json" "/content/knowns-step6.json" \
+fetch "$INPUTS_BASE/$KNOWNS_NAME" "/content/$KNOWNS_NAME" \
   "$KNOWNS_SHA" "$WORK/fetch-knowns.log" || {
   say "INPUTS_DOWNLOAD_RED register"; exit 2; }
 fetch "$INPUTS_BASE/stage-a-compiled.json" "/content/stage-a-compiled.json" \
   "$COMPILED_SHA" "$WORK/fetch-compiled.log" || {
   say "INPUTS_DOWNLOAD_RED compiled"; exit 2; }
-fetch "$INPUTS_BASE/frozen-packet-manifest.json" \
-  "/content/frozen-packet-manifest.json" "$MANIFEST_SHA" \
+fetch "$INPUTS_BASE/$MANIFEST_NAME" \
+  "/content/$MANIFEST_NAME" "$MANIFEST_SHA" \
   "$WORK/fetch-manifest.log" || {
-  say "INPUTS_DOWNLOAD_RED packet-manifest"; exit 2; }
+  say "INPUTS_DOWNLOAD_RED sample-manifest"; exit 2; }
 
 TGZ="$(need "$TGZ_NAME")"
-KNOWNS="$(need knowns-step6.json)"
+KNOWNS="$(need "$KNOWNS_NAME")"
 COMPILED="$(need stage-a-compiled.json)"
-MANIFEST="$(need frozen-packet-manifest.json)"
+MANIFEST="$(need "$MANIFEST_NAME")"
 check_sha "$TGZ" "$TGZ_SHA" campaign-tarball
-check_sha "$KNOWNS" "$KNOWNS_SHA" register
+check_sha "$KNOWNS" "$KNOWNS_SHA" register-sample
 check_sha "$COMPILED" "$COMPILED_SHA" compiled-artifact
-check_sha "$MANIFEST" "$MANIFEST_SHA" packet-manifest
+check_sha "$MANIFEST" "$MANIFEST_SHA" sample-manifest
 
 # -- bodies ---------------------------------------------------------
 fetch "$BODIES_URL" "$WORK/bodies.jsonl.gz" "$BODIES_SHA" \
@@ -145,8 +151,6 @@ PY="$WORK/var/venv/bin/python"
 say "PROVISIONED python=$($PY --version 2>&1) workers=$(nproc)"
 
 # -- campaign ---------------------------------------------------------
-SHARD_LIST="${SHARDS%/*}"
-SHARD_N="${SHARDS##*/}"
 "$PY" census/step6_run.py \
   --compiled "$COMPILED" \
   --knowns "$KNOWNS" \
@@ -155,8 +159,9 @@ SHARD_N="${SHARDS##*/}"
   --residue "$WORK/residue.jsonl.gz" \
   --out "$OUT" \
   --workdir "$WORK" \
-  --shards "$SHARD_LIST" \
-  --shard-n "$SHARD_N" \
+  --shards "0" \
+  --shard-n 1 \
+  --sample-manifest "$MANIFEST" \
   --python "$PY" >> "$LOG" 2>&1
 RC=$?
 if [ "$RC" != "0" ]; then

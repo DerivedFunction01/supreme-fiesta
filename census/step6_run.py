@@ -186,6 +186,11 @@ class Campaign:
     def run(self, args: argparse.Namespace) -> int:
         shard_list = [int(k) for k in args.shards.split(",")]
         shard_n = args.shard_n
+        if args.sample_manifest:
+            shutil.copyfile(
+                args.sample_manifest, self.out / "step6-sample-manifest.json"
+            )
+            self.progress({"phase": "sample", "manifest": "step6-sample-manifest.json"})
         self.checkpoint("derive", derive_found=0)
         packets = self.derive(args)
         for shard in shard_list:
@@ -209,6 +214,7 @@ def main() -> None:
     parser.add_argument("--workdir", required=True)
     parser.add_argument("--shards", required=True)
     parser.add_argument("--shard-n", type=int, required=True)
+    parser.add_argument("--sample-manifest", default="")
     parser.add_argument("--python", default=sys.executable)
     args = parser.parse_args()
     raise SystemExit(Campaign(args).run(args))
