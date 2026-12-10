@@ -44,7 +44,8 @@ trap 'kill "$HB_PID" 2>/dev/null' EXIT
 
 find_upload() {
   local name="$1" cand
-  for cand in "${SHELL_JOB_UPLOADS:-}/$name" \
+  for cand in "$WORK/$name" \
+             "${SHELL_JOB_UPLOADS:-}/$name" \
              "/content/runs/${SHELL_JOB_RUN_ID:-}/$name" \
              "/content/$name"; do
     if [ -f "$cand" ]; then
@@ -73,6 +74,14 @@ check_sha() {
 }
 fetch() {
   local url="$1" dest="$2" want="$3" log="$4" attempt actual
+  if [ -f "$dest" ]; then
+    actual="$(sha256sum "$dest" | awk '{print $1}')"
+    if [ "$actual" = "$want" ]; then
+      say "DOWNLOAD_OK $dest attempts=0 (standing)"
+      return 0
+    fi
+    rm -f "$dest"
+  fi
   for attempt in 1 2 3 4 5 6; do
     curl -fL --http1.1 -C - --retry 3 --retry-delay 10 \
       -o "$dest" "$url" > "$log" 2>&1 || true
@@ -97,16 +106,16 @@ KNOWNS_NAME="knowns-step6-sample-s${SHARD_K}.json"
 MANIFEST_NAME="step6-sample-manifest-s${SHARD_K}.json"
 INPUTS_REV="6fe1b9329125145fa50156d517252d002a5774b4"
 INPUTS_BASE="https://huggingface.co/datasets/$DS_ORG/derivative-step6-inputs/resolve/$INPUTS_REV"
-fetch "$INPUTS_BASE/$TGZ_NAME" "/content/$TGZ_NAME" "$TGZ_SHA" \
+fetch "$INPUTS_BASE/$TGZ_NAME" "$WORK/$TGZ_NAME" "$TGZ_SHA" \
   "$WORK/fetch-tgz.log" || { say "INPUTS_DOWNLOAD_RED campaign"; exit 2; }
-fetch "$INPUTS_BASE/$KNOWNS_NAME" "/content/$KNOWNS_NAME" \
+fetch "$INPUTS_BASE/$KNOWNS_NAME" "$WORK/$KNOWNS_NAME" \
   "$KNOWNS_SHA" "$WORK/fetch-knowns.log" || {
   say "INPUTS_DOWNLOAD_RED register"; exit 2; }
-fetch "$INPUTS_BASE/stage-a-compiled.json" "/content/stage-a-compiled.json" \
+fetch "$INPUTS_BASE/stage-a-compiled.json" "$WORK/stage-a-compiled.json" \
   "$COMPILED_SHA" "$WORK/fetch-compiled.log" || {
   say "INPUTS_DOWNLOAD_RED compiled"; exit 2; }
 fetch "$INPUTS_BASE/$MANIFEST_NAME" \
-  "/content/$MANIFEST_NAME" "$MANIFEST_SHA" \
+  "$WORK/$MANIFEST_NAME" "$MANIFEST_SHA" \
   "$WORK/fetch-manifest.log" || {
   say "INPUTS_DOWNLOAD_RED sample-manifest"; exit 2; }
 

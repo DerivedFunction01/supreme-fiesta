@@ -26,7 +26,7 @@ from derivative_user.engine.families.proof import (  # noqa: E402
 from derivative_user.engine.families.stageb import run_chain  # noqa: E402
 from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
 
-BATCH_SIZE = 200
+BATCH_SIZE = 25
 ADJUDICATED = {
     "ACTIVE_YE": "active_ye",
     "EXITED_YE": "exited_ye",
