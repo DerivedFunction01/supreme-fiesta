@@ -104,7 +104,7 @@ fetch() {
 SHARD_K="${SHARDS%/*}"
 KNOWNS_NAME="knowns-step6-sample-s${SHARD_K}.json"
 MANIFEST_NAME="step6-sample-manifest-s${SHARD_K}.json"
-INPUTS_REV="6fe1b9329125145fa50156d517252d002a5774b4"
+INPUTS_REV="7c2d10dbd52d0a65b91a6eb30eb4e20294892da1"
 INPUTS_BASE="https://huggingface.co/datasets/$DS_ORG/derivative-step6-inputs/resolve/$INPUTS_REV"
 fetch "$INPUTS_BASE/$TGZ_NAME" "$WORK/$TGZ_NAME" "$TGZ_SHA" \
   "$WORK/fetch-tgz.log" || { say "INPUTS_DOWNLOAD_RED campaign"; exit 2; }
