@@ -93,7 +93,7 @@ fetch() {
 SHARD_K="${SHARDS%/*}"
 KNOWNS_NAME="knowns-step6-sample-s${SHARD_K}.json"
 MANIFEST_NAME="step6-sample-manifest-s${SHARD_K}.json"
-INPUTS_REV="4024334814e831148cc56a3f7cb7c8bee2cc32d1"
+INPUTS_REV="6fe1b9329125145fa50156d517252d002a5774b4"
 INPUTS_BASE="https://huggingface.co/datasets/open-edgar-sec/derivative-step6-inputs/resolve/$INPUTS_REV"
 fetch "$INPUTS_BASE/$TGZ_NAME" "/content/$TGZ_NAME" "$TGZ_SHA" \
   "$WORK/fetch-tgz.log" || { say "INPUTS_DOWNLOAD_RED campaign"; exit 2; }
