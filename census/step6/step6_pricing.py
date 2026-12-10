@@ -8,7 +8,9 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -103,6 +105,43 @@ def batch_fires(store, compiled, span_variants) -> dict:
     return {"doc_fires": doc_fires, "span_fires": span_fires}
 
 
+_WORKER: dict = {}
+
+
+def _worker_init(compiled_path: str, packets_dir: str) -> None:
+    compiled = proofplan.load_compiled(compiled_path)
+    span_variants = []
+    for detector in proofchains.span_detectors(compiled):
+        for cap in SPAN_CAPS:
+            name = detector.name if cap is None else f"{detector.name}@cap{cap}"
+            span_variants.append((name, cap, capped_chain(detector.chain, cap)))
+    _WORKER.update(
+        compiled=compiled,
+        patterns=proof.all_slot_patterns(compiled),
+        span_variants=span_variants,
+        packets=Path(packets_dir),
+    )
+
+
+def _price_batch(task: tuple[int, list[str]]) -> dict:
+    index, batch_docs = task
+    bodies = []
+    for doc in batch_docs:
+        raw = (_WORKER["packets"] / doc / "primary.bin").read_bytes()
+        bodies.append((doc, raw.decode("utf-8", errors="replace")))
+    store = proof.build_batch(bodies, _WORKER["patterns"])
+    try:
+        fires = batch_fires(store, _WORKER["compiled"], _WORKER["span_variants"])
+        return {
+            "batch": index,
+            "docs": batch_docs,
+            "refused_bodies": list(store.refused_bodies),
+            **fires,
+        }
+    finally:
+        store.close()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiled", required=True)
@@ -114,13 +153,6 @@ def main() -> None:
     parser.add_argument("--progress", default="")
     args = parser.parse_args()
 
-    compiled = proofplan.load_compiled(args.compiled)
-    patterns = proof.all_slot_patterns(compiled)
-    span_variants = []
-    for detector in proofchains.span_detectors(compiled):
-        for cap in SPAN_CAPS:
-            name = detector.name if cap is None else f"{detector.name}@cap{cap}"
-            span_variants.append((name, cap, capped_chain(detector.chain, cap)))
     docs = load_universe(args)
     batches = [docs[i : i + BATCH_SIZE] for i in range(0, len(docs), BATCH_SIZE)]
     shard_k, shard_n = args.shard_k, args.shard_n
@@ -132,7 +164,6 @@ def main() -> None:
         for line in verdicts_path.read_text().splitlines():
             if line.strip():
                 done.add(json.loads(line)["batch"])
-    packets = Path(args.packets)
     shard_batches = [i for i in range(len(batches)) if i % shard_n == shard_k]
     progress_path = Path(args.progress) if args.progress else None
 
@@ -151,29 +182,32 @@ def main() -> None:
         print("PRICING_PROGRESS " + json.dumps(payload), flush=True)
 
     emit_progress()
-    with open(verdicts_path, "a") as sink:
-        for index, batch_docs in enumerate(batches):
-            if index % shard_n != shard_k:
-                continue
-            if index in done:
-                continue
-            bodies = []
-            for doc in batch_docs:
-                raw = (packets / doc / "primary.bin").read_bytes()
-                bodies.append((doc, raw.decode("utf-8", errors="replace")))
-            store = proof.build_batch(bodies, patterns)
-            fires = batch_fires(store, compiled, span_variants)
-            record = {
-                "batch": index,
-                "docs": batch_docs,
-                "refused_bodies": list(store.refused_bodies),
-                **fires,
-            }
-            sink.write(json.dumps(record) + "\n")
-            sink.flush()
-            store.close()
-            done.add(index)
-            emit_progress()
+    pending = [(index, batches[index]) for index in shard_batches if index not in done]
+    if pending:
+        workers = min(len(pending), os.cpu_count() or 1)
+        with open(verdicts_path, "a") as sink:
+
+            def take(record: dict) -> None:
+                sink.write(json.dumps(record) + "\n")
+                sink.flush()
+                done.add(record["batch"])
+                emit_progress()
+
+            if workers == 1:
+                _worker_init(args.compiled, args.packets)
+                for task in pending:
+                    take(_price_batch(task))
+            else:
+                with ProcessPoolExecutor(
+                    max_workers=workers,
+                    initializer=_worker_init,
+                    initargs=(args.compiled, args.packets),
+                ) as pool:
+                    futures = {
+                        task[0]: pool.submit(_price_batch, task) for task in pending
+                    }
+                    for index in sorted(futures):
+                        take(futures[index].result())
     print(
         json.dumps(
             {"batches": len(batches), "docs": len(docs), "shard": [shard_k, shard_n]}
