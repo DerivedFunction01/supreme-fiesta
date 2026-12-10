@@ -67,6 +67,7 @@ class Campaign:
         packets.mkdir(parents=True, exist_ok=True)
         found: set[str] = set()
         seen = 0
+        last_emit = time.monotonic()
         for gz_path in (args.residue, args.bodies):
             with gzip.open(gz_path, "rb") as stream:
                 for line in stream:
@@ -105,7 +106,8 @@ class Campaign:
                     doc_dir.mkdir(parents=True, exist_ok=True)
                     (doc_dir / "primary.bin").write_bytes(data)
                     found.add(doc)
-                    if len(found) % 250 == 0:
+                    if len(found) % 250 == 0 or time.monotonic() - last_emit >= 60:
+                        last_emit = time.monotonic()
                         self.progress(
                             {"phase": "derive", "found": len(found), "seen": seen}
                         )

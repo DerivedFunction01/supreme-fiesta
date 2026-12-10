@@ -25,6 +25,21 @@ LOG="$OUT/step6-run.log"
 : > "$LOG"
 say() { echo "$@" | tee -a "$LOG"; }
 
+# Declared heartbeat (the manifest names step6-heartbeat.txt):
+# rewritten every 60 s for the job's whole life, downloads
+# included, so the run record's evidence advances past launch.
+heartbeat() {
+  while true; do
+    printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      > "$OUT/step6-heartbeat.txt.tmp"
+    mv "$OUT/step6-heartbeat.txt.tmp" "$OUT/step6-heartbeat.txt"
+    sleep 60
+  done
+}
+heartbeat &
+HB_PID=$!
+trap 'kill "$HB_PID" 2>/dev/null' EXIT
+
 find_upload() {
   local name="$1" cand
   for cand in "${SHELL_JOB_UPLOADS:-}/$name" \
