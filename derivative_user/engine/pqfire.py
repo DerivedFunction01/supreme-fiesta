@@ -49,6 +49,7 @@ __all__ = [
     "part_files",
     "pat_key",
     "record_key",
+    "row_segments",
     "smoke",
     "stream_batches",
 ]
@@ -111,6 +112,18 @@ def contexts_from_spans(
                 sentence_count=last[0] - first[0] + 1,
             )
         yield hc._row(ctx)
+
+
+def row_segments(row: dict) -> Iterator[tuple[str, int, str, str, str]]:
+    """(doc_id, seg_index, seg_kind, text_raw, text_canon) per row."""
+    doc_id = str(row["doc_id"])
+    if "chunks" in row:
+        for i, c in enumerate(row["chunks"]):
+            raw = str(c["text"])
+            yield (doc_id, i, str(c.get("kind", "text")), raw, hc.html_to_text(raw))
+    else:
+        raw = str(row["body"])
+        yield (doc_id, 0, "body", raw, hc.html_to_text(raw))
 
 
 class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
