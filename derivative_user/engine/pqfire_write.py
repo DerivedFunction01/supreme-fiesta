@@ -11,7 +11,12 @@ from pathlib import Path
 
 from edgar_sec.infra.storage import duckdb as edgar_duckdb
 
-from derivative_user.engine.pqfire_base import query_rows, scalar
+from derivative_user.engine.pqfire_base import (
+    LEG_SCHEMA,
+    POSTING_SCHEMA,
+    query_rows,
+    scalar,
+)
 
 # The postings/legs output selects, defined once: the monolithic
 # write and the delta write issue identical column lists, so the
@@ -186,10 +191,11 @@ class FireWriteLeg:
         text_col: str,
         record_id: str,
         out_path: Path,
+        schema,
     ) -> None:
         """One face of one record's delta, written in bounded posting_seq batches
-        per source table: no ORDER BY in any COPY, each batch's order established
-        in pyarrow on the narrow keys, streamed through a staged ParquetWriter."""
+        per source table: no ORDER BY in any COPY, order established in pyarrow
+        on the narrow keys, streamed under the declared schema, chunks cast to it."""
         import pyarrow.parquet as _pq
 
         where = f" WHERE record_id = {edgar_duckdb.sql_literal(record_id)}"
@@ -226,6 +232,7 @@ class FireWriteLeg:
                 with _pq.ParquetFile(p) as pf:
                     chunk = pf.read()
                 chunk = chunk.sort_by([(c, "ascending") for c in key_cols])
+                chunk = chunk.cast(schema)
                 keys = list(
                     zip(
                         *(chunk.column(c).to_pylist() for c in key_cols),
@@ -240,9 +247,7 @@ class FireWriteLeg:
                 if keys:
                     prev_last = keys[-1]
                 if writer is None:
-                    writer = _pq.ParquetWriter(
-                        str(stage), chunk.schema, compression="zstd"
-                    )
+                    writer = _pq.ParquetWriter(str(stage), schema, compression="zstd")
                 writer.write_table(chunk)
                 p.unlink()
                 del chunk, keys
@@ -267,6 +272,7 @@ class FireWriteLeg:
             "unit_text",
             record_id,
             out_dir / f"{stem}.parquet",
+            POSTING_SCHEMA,
         )
         self._write_face_batched(
             ["legs"],
@@ -275,6 +281,7 @@ class FireWriteLeg:
             "text",
             record_id,
             out_dir / f"{stem}-legs.parquet",
+            LEG_SCHEMA,
         )
         lit = edgar_duckdb.sql_literal(record_id)
         if epochs:
