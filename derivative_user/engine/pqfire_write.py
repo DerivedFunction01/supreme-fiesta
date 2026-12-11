@@ -1,9 +1,11 @@
 """The output leg: counts, totals, and the postings/legs
 writes — the monolithic form and the per-record delta form
-whose windowed COPYs the write-shape cure shapes."""
+the write-shape re-form shapes (batched, epoch-staged)."""
 
 from __future__ import annotations
 
+import gc
+import os
 import shutil
 from pathlib import Path
 
@@ -35,6 +37,13 @@ _LEGS_SELECT = (
 WRITE_CHUNK_ROWS = 128_000
 WRITE_CHUNK_TEXT_BYTES = 256 << 20
 
+# The re-form's bounds: a write batch carries at most
+# WRITE_BATCH_ROWS rows and WRITE_BATCH_TEXT_BYTES of text;
+# staged postings rotate epochs at WRITE_EPOCH_TEXT_BYTES.
+WRITE_BATCH_ROWS = 32_768
+WRITE_BATCH_TEXT_BYTES = 32 << 20
+WRITE_EPOCH_TEXT_BYTES = 64 << 20
+
 
 class FireWriteLeg:
     """The engine's output writes, mixed into the fire
@@ -63,7 +72,8 @@ class FireWriteLeg:
             )
         edgar_duckdb.copy_query_to_parquet(
             self.con,
-            f"SELECT {cols} FROM postings p JOIN frame f "
+            f"SELECT {cols} FROM {self._postings_source()} p "
+            f"JOIN frame f "
             f"ON f.doc_id = p.doc_id{where} "
             f"GROUP BY p.record_id, f.era "
             f"ORDER BY p.record_id, f.era",
@@ -80,7 +90,7 @@ class FireWriteLeg:
             )
         totals_sql = (
             "SELECT record_id, count(*), count(DISTINCT doc_id) "
-            f"FROM postings{where} GROUP BY record_id"
+            f"FROM {self._postings_source()}{where} GROUP BY record_id"
         )
         return {
             r[0]: {"hits": r[1], "docs_hit": r[2]}
@@ -113,12 +123,26 @@ class FireWriteLeg:
             out_dir / f"{stem}-legs.parquet",
         )
 
+    def _postings_source(self) -> str:
+        """The staged postings face for the counts and totals reads:
+        the union of the record's epoch tables in staging order
+        while a record stands staged; else the base table."""
+        epochs = getattr(self, "_stage_epochs", None)
+        if epochs:
+            return "(" + " UNION ALL ".join(f"SELECT * FROM {t}" for t in epochs) + ")"
+        return "postings"
+
     def _seq_windows(
-        self, table: str, where: str, text_col: str
+        self,
+        table: str,
+        where: str,
+        text_col: str,
+        max_rows: int,
+        max_text_bytes: int,
     ) -> list[tuple[int, int]]:
-        """Posting-seq windows over one record's staged rows:
-        at most WRITE_CHUNK_ROWS rows each, halved by seq midpoint
-        while the text column exceeds WRITE_CHUNK_TEXT_BYTES."""
+        """Posting-seq ranges over one record's staged rows: at
+        most max_rows rows and max_text_bytes of the text column
+        each, halved by seq midpoint while the text bound binds."""
 
         def gen():
             bounds_sql = (
@@ -135,7 +159,7 @@ class FireWriteLeg:
                     " AND posting_seq >= ? ORDER BY posting_seq"
                     " LIMIT ?) _w"
                 )
-                end = scalar(self.con, end_sql, (start, WRITE_CHUNK_ROWS))
+                end = scalar(self.con, end_sql, (start, max_rows))
                 while end > start:
                     bytes_sql = (
                         f"SELECT coalesce(sum(length({text_col})), 0)"
@@ -143,7 +167,7 @@ class FireWriteLeg:
                         " AND posting_seq BETWEEN ? AND ?"
                     )
                     nbytes = scalar(self.con, bytes_sql, (start, end))
-                    if nbytes <= WRITE_CHUNK_TEXT_BYTES:
+                    if nbytes <= max_text_bytes:
                         break
                     end = (start + end) // 2
                 yield (start, end)
@@ -154,31 +178,32 @@ class FireWriteLeg:
 
         return list(gen())
 
-    def _write_face_chunked(
+    def _write_face_batched(
         self,
-        table: str,
+        sources: list[str],
         select_cols: str,
-        order_tail: str,
-        key_cols: str,
+        key_cols: tuple[str, ...],
         text_col: str,
         record_id: str,
         out_path: Path,
     ) -> None:
-        """One face of one record's delta, written in posting_seq windows:
-        each window's COPY carries only its window's rows, sorted on the
-        face's narrow keys; chunk files land first, then stream together."""
+        """One face of one record's delta, written in bounded posting_seq batches
+        per source table: no ORDER BY in any COPY, each batch's order established
+        in pyarrow on the narrow keys, streamed through a staged ParquetWriter."""
         import pyarrow.parquet as _pq
 
         where = f" WHERE record_id = {edgar_duckdb.sql_literal(record_id)}"
-        windows = self._seq_windows(table, where, text_col)
-        if len(windows) <= 1:
-            w = where
-            if windows:
-                a, b = windows[0]
-                w += f" AND posting_seq BETWEEN {a} AND {b}"
+        batches = [
+            (src, a, b)
+            for src in sources
+            for a, b in self._seq_windows(
+                src, where, text_col, WRITE_BATCH_ROWS, WRITE_BATCH_TEXT_BYTES
+            )
+        ]
+        if not batches:
             edgar_duckdb.copy_query_to_parquet(
                 self.con,
-                f"SELECT {select_cols} FROM {table}{w} ORDER BY {order_tail}",
+                f"SELECT {select_cols} FROM {sources[0]}{where}",
                 out_path,
             )
             return
@@ -186,67 +211,79 @@ class FireWriteLeg:
         if tmp.exists():
             shutil.rmtree(tmp)
         tmp.mkdir(parents=True)
-        paths = [tmp / f"chunk-{i:04d}.parquet" for i in range(len(windows))]
+        stage = out_path.parent / f".{out_path.name}.stage"
         try:
+            writer = None
             prev_last = None
-            for i, (a, b) in enumerate(windows):
-                p = paths[i]
+            for i, (src, a, b) in enumerate(batches):
+                p = tmp / f"chunk-{i:04d}.parquet"
                 edgar_duckdb.copy_query_to_parquet(
                     self.con,
-                    f"SELECT {select_cols} FROM {table}{where}"
-                    f" AND posting_seq BETWEEN {a} AND {b}"
-                    f" ORDER BY {order_tail}",
+                    f"SELECT {select_cols} FROM {src}{where}"
+                    f" AND posting_seq BETWEEN {a} AND {b}",
                     p,
                 )
-                keys_sql = f"SELECT {key_cols} FROM " + edgar_duckdb.sql_literal(str(p))
-                keys = [tuple(r) for r in query_rows(self.con, keys_sql)]
+                with _pq.ParquetFile(p) as pf:
+                    chunk = pf.read()
+                chunk = chunk.sort_by([(c, "ascending") for c in key_cols])
+                keys = list(
+                    zip(
+                        *(chunk.column(c).to_pylist() for c in key_cols),
+                        strict=True,
+                    )
+                )
                 if prev_last is not None and keys and not prev_last < keys[0]:
                     raise AssertionError(
-                        f"chunk order break at {out_path.name} "
-                        f"window {i}: {prev_last} !< {keys[0]}"
+                        f"batch order break at {out_path.name} "
+                        f"batch {i}: {prev_last} !< {keys[0]}"
                     )
                 if keys:
                     prev_last = keys[-1]
-            writer = None
-            try:
-                for p in paths:
-                    with _pq.ParquetFile(p) as pf:
-                        if writer is None:
-                            writer = _pq.ParquetWriter(
-                                out_path, pf.schema_arrow, compression="zstd"
-                            )
-                        for batch in pf.iter_batches(batch_size=WRITE_CHUNK_ROWS):
-                            writer.write_batch(batch)
-            finally:
-                if writer is not None:
-                    writer.close()
+                if writer is None:
+                    writer = _pq.ParquetWriter(
+                        str(stage), chunk.schema, compression="zstd"
+                    )
+                writer.write_table(chunk)
+                p.unlink()
+                del chunk, keys
+                gc.collect()
+            if writer is not None:
+                writer.close()
+            os.replace(stage, out_path)
         finally:
+            if stage.exists():
+                stage.unlink()
             shutil.rmtree(tmp, ignore_errors=True)
 
     def write_postings_delta(self, out_dir: Path, stem: str, record_id: str) -> None:
         """Delta form of the postings write: one record's postings
-        and legs land as its delta face under `stem`, and the
-        record's rows then leave the engine's tables."""
-        self._write_face_chunked(
-            "postings",
+        and legs land as its delta face under `stem`; the record's
+        epoch tables then drop and its legs rows leave the table."""
+        epochs = getattr(self, "_stage_epochs", None)
+        self._write_face_batched(
+            epochs if epochs else ["postings"],
             _POSTINGS_SELECT,
-            "record_id, posting_seq",
-            "posting_seq",
+            ("posting_seq",),
             "unit_text",
             record_id,
             out_dir / f"{stem}.parquet",
         )
-        self._write_face_chunked(
-            "legs",
+        self._write_face_batched(
+            ["legs"],
             _LEGS_SELECT,
-            "record_id, posting_seq, leg_index",
-            "posting_seq, leg_index",
+            ("posting_seq", "leg_index"),
             "text",
             record_id,
             out_dir / f"{stem}-legs.parquet",
         )
         lit = edgar_duckdb.sql_literal(record_id)
-        delete_postings = f"DELETE FROM postings WHERE record_id = {lit}"
+        if epochs:
+            for t in epochs:
+                drop_sql = f"DROP TABLE {t}"
+                self.con.execute(drop_sql)
+            self._stage_epochs = []
+        else:
+            delete_postings = f"DELETE FROM postings WHERE record_id = {lit}"
+            self.con.execute(delete_postings)
         delete_legs = f"DELETE FROM legs WHERE record_id = {lit}"
-        self.con.execute(delete_postings)
         self.con.execute(delete_legs)
