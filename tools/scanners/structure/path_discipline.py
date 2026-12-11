@@ -66,6 +66,12 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "memory-budget derivation: a system file, not a tree path",
     },
     {
+        "path": "derivative_user/engine/pqfire_base.py",
+        "kind": "a platform probe path (/proc/self/status) read by "
+        "the fire engine's RSS watchdog: a system file, not a "
+        "tree path",
+    },
+    {
         "path": "census/run_proof.py",
         "kind": "the step-5 campaign call site's own repo-root "
         "derivation: a direct-script call site whose bootstrap "
