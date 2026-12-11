@@ -1,0 +1,84 @@
+# Project metadata and tool configuration: the one tooling seam.
+#
+# Copied in form from the spec-driven starter's setup (owner ruling,
+# 2026-11-30): the repo is a source tree, not a distributable package —
+# its modules are imported from the repo root and never pip-installed.
+# This file declares the project, pins the dependencies and the
+# development toolchain, and holds the ruff + pytest config in one
+# place. ``init_venv.py`` at the repo root reads the pinned
+# dependencies from here and installs them into ``var/venv``.
+#
+# Why this file exists: venue jobs in this repo previously ran on the
+# venue's system python and failed on undeclared imports (zstandard
+# for the body stores; tqdm on the acct-cik prefilter path). Every
+# non-stdlib import repo code makes is declared here, so a fresh
+# venue builds the same environment from this file alone.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "derivative-user-lifecycle"
+version = "0.0.0"
+description = "Derivative-user front side: Campbell et al. (2023) replication panel (CIK x fiscal year x risk class)"
+requires-python = ">=3.12"
+# Runtime dependencies: the body stores are zstd-compressed sqlite
+# (mining/, pricing/ probes and store builders import zstandard);
+# census/enumeration over the published extracts is DuckDB
+# (pricing/store_bench.py and the census route); the mining/ML
+# passes import numpy and scipy (em_scorer, kmeans_extract,
+# hellinger_trees, forma_benchmark, peel_gates). tqdm is the
+# acct-cik prefilter's import (src/database_filter/
+# prefilter_evidence.py), carried here because lane jobs run that
+# path against this repo's register. pyarrow is the tables-of-
+# record loader's dependency (tools/convert_oracle.py; the
+# register's oracle panel reads Parquet only).
+dependencies = [
+    "pyarrow>=14",
+    "zstandard==0.23.0",
+    "duckdb==1.1.3",
+    "numpy==2.1.3",
+    "scipy==1.14.1",
+    "scikit-learn==1.9.1",
+    "tqdm==4.67.1",
+]
+
+# Pinned development toolchain. Exact pins, on purpose: tooling
+# must behave identically on every machine.
+[project.optional-dependencies]
+dev = [
+    "ruff==0.17.2",
+    "pytest==9.1.1",
+    "pytest-xdist==3.8.0",
+    "pytest-timeout==2.4.0",
+]
+
+[tool.setuptools]
+packages = []
+
+# ---------------------------------------------------------------------------
+# Ruff (format + lint). Config lives here, not in scattered noqa
+# comments; a suppression lands in this file with its rationale.
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# init_venv.py is a bootstrap script at the repo root: it
+# legitimately drives subprocesses and probes the machine.
+"init_venv.py" = []
+
+# ---------------------------------------------------------------------------
+# Pytest. This file lives at the repo root, so rootdir is the repo
+# root. Worker count is NOT set here: the gate owns it.
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+timeout = 60
