@@ -1,0 +1,298 @@
+{
+  "family": "context",
+  "scope": "fx",
+  "records": [
+    {
+      "id": "fx_ctx_translation_cta",
+      "skeleton": "The following is an analysis of changes in the foreign currency translation account: balance, beginning of year; foreign currency translation adjustments; balance, end of year. {subject} {include} realized gains and losses from foreign currency transactions in the statements of earnings.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "include": {
+          "kind": "paradigm",
+          "source": "include:usage"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "The following is an analysis of changes in the foreign currency translation account: balance, beginning of year; foreign currency translation adjustments; balance, end of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "year.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "realized gains and losses from foreign currency transactions in the statements of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "earnings.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T3 (translation adjustment rollforward prose)"
+      }
+    },
+    {
+      "id": "fx_ctx_exposure_only",
+      "skeleton": "{possessive} transactions consist primarily of cross-currency intercompany balances and trade receivables and payables. As a result, {subject} {be} exposed to changes in foreign currency exchange rates, and the outstanding amounts were not material.",
+      "slots": {
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "transactions consist primarily of cross-currency intercompany balances and trade receivables and payables. As a result,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T17"
+        },
+        {
+          "text": "exposed to changes in foreign currency exchange rates, and the outstanding amounts were not",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T17"
+        },
+        {
+          "text": "material.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T17"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T17 (exposure-only, immateriality-qualified)"
+      }
+    },
+    {
+      "id": "fx_ctx_denomination_debt",
+      "skeleton": "{subject} {hold} debt denominated in {currency}, and changes in the value of the {currency} affect the reported carrying amount of the debt.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "hold": {
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "currency": {
+          "kind": "entity",
+          "source": "currencies"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "debt denominated in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+        },
+        {
+          "text": ", and changes in the value of the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+        },
+        {
+          "text": "affect the reported carrying amount of the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+        },
+        {
+          "text": "debt.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:fx_regex.FX_CONTEXT_TERMS"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "defs/fx_regex.py FX context sets (currency as debt denomination role)"
+      }
+    },
+    {
+      "id": "fx_ctx_translation_operations",
+      "skeleton": "{possessive} foreign subsidiaries transact business in their local currencies, and their financial statements are translated into U.S. dollars for consolidation.",
+      "slots": {
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "foreign subsidiaries transact business in their local currencies, and their financial statements are translated into U.S. dollars for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-context-frames"
+        },
+        {
+          "text": "consolidation.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-context-frames"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "fx_data.py FXContextSentence/CurrencyExposure (translation role)"
+      }
+    },
+    {
+      "id": "fx_ctx_markets_sales",
+      "skeleton": "{subject} sells products in {currency} markets and collects revenues denominated in the currencies of the countries in which {subject} {operate}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "operate": {
+          "kind": "paradigm",
+          "source": "operate:usage"
+        },
+        "currency": {
+          "kind": "entity",
+          "source": "currencies"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "sells products in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-context-frames"
+        },
+        {
+          "text": "markets and collects revenues denominated in the currencies of the countries in which",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-context-frames"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-fx-context-frames"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "fx_data.py CurrencyExposure (currency as markets role)"
+      }
+    },
+    {
+      "id": "fx_ctx_valuation_bank_quotes",
+      "skeleton": "The fair values of foreign currency contracts used for hedging purposes are estimated by obtaining quotes from banks.",
+      "slots": {},
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "realizes": [],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "The fair values of foreign currency contracts used for hedging purposes are estimated by obtaining quotes from banks.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T8"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T8 (fair value by bank quote \u2014 valuation-source context form)"
+      }
+    },
+    {
+      "id": "fx_ctx_valuation_dealer_quotes",
+      "skeleton": "The foreign exchange contracts are measured at fair value using information quoted by foreign exchange dealers.",
+      "slots": {},
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [],
+      "grounds": "none",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "The foreign exchange contracts are measured at fair value using information quoted by foreign exchange dealers.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T18"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T18 (dealer-quote valuation source)"
+      }
+    }
+  ]
+}

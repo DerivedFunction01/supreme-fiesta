@@ -1,0 +1,360 @@
+{
+ "family": "fas161",
+ "records": [
+  {
+   "category": "standards",
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133"
+   ],
+   "fixed_spans": [
+    {
+     "citation": "grammar:clause-punctuation",
+     "reason": "GRAMMAR_FRAME",
+     "text": ","
+    },
+    {
+     "citation": "grammar:statement-terminator",
+     "reason": "GRAMMAR_FRAME",
+     "text": "."
+    }
+   ],
+   "grounds": "none",
+   "id": "sfas161-announcement-issuance",
+   "phase": "announcement",
+   "provenance": {
+    "evidence": "acct_std ACCOUNTING_STANDARDS_STRICT issuance forms, issuer and ID forms",
+    "source": "S4"
+   },
+   "realizes": [],
+   "skeleton": "{issuer} {issued} {citation} {number}, {title}.",
+   "slots": {
+    "citation": {
+     "kind": "era",
+     "source": "citation_forms"
+    },
+    "issued": {
+     "kind": "paradigm",
+     "source": "issue:transaction",
+     "filters": {
+      "form": "third_singular"
+     }
+    },
+    "issuer": {
+     "filters": {
+      "field": "issuer",
+      "id": "sfas-161"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    },
+    "number": {
+     "filters": {
+      "field": "number",
+      "id": "sfas-161"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    },
+    "title": {
+     "filters": {
+      "field": "title",
+      "id": "sfas-161"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    }
+   }
+  },
+  {
+   "category": "standards",
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133"
+   ],
+   "fixed_spans": [
+    {
+     "citation": "grammar:clause-punctuation",
+     "reason": "GRAMMAR_FRAME",
+     "text": "is"
+    },
+    {
+     "citation": "tagger:acct_std",
+     "reason": "ATTESTED_ONLY",
+     "text": "the pronouncement's effective date and enhances the disclosures required by"
+    },
+    {
+     "citation": "grammar:statement-terminator",
+     "reason": "GRAMMAR_FRAME",
+     "text": "."
+    }
+   ],
+   "grounds": "none",
+   "id": "sfas161-pending-effective-date",
+   "phase": "pending",
+   "provenance": {
+    "evidence": "acct_std ACCOUNTING_STANDARDS_STRICT effective-date forms",
+    "source": "S4"
+   },
+   "realizes": [],
+   "skeleton": "{citation} {number} is {eff} the pronouncement's effective date and enhances the disclosures required by {citation2} {number2}.",
+   "slots": {
+    "citation": {
+     "kind": "era",
+     "source": "citation_forms"
+    },
+    "citation2": {
+     "kind": "era",
+     "source": "citation_forms"
+    },
+    "eff": {
+     "kind": "era",
+     "source": "effective_date_forms"
+    },
+    "number": {
+     "filters": {
+      "field": "number",
+      "id": "sfas-161"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    },
+    "number2": {
+     "filters": {
+      "field": "number",
+      "id": "sfas-133"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    }
+   }
+  },
+  {
+   "category": "standards",
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas161"
+   ],
+   "fixed_spans": [
+    {
+     "citation": "tagger:acct_std",
+     "reason": "ATTESTED_ONLY",
+     "text": "Upon adoption of"
+    },
+    {
+     "citation": "grammar:clause-punctuation",
+     "reason": "GRAMMAR_FRAME",
+     "text": ","
+    },
+    {
+     "citation": "tagger:acct_std",
+     "reason": "ATTESTED_ONLY",
+     "text": "expanded"
+    },
+    {
+     "citation": "tagger:acct_std",
+     "reason": "ATTESTED_ONLY",
+     "text": "disclosures about"
+    },
+    {
+     "citation": "pronouncement:sfas-161",
+     "reason": "TERM_OF_ART",
+     "text": "derivative instruments"
+    },
+    {
+     "citation": "tagger:acct_std",
+     "reason": "ATTESTED_ONLY",
+     "text": "and hedging activities"
+    },
+    {
+     "citation": "grammar:statement-terminator",
+     "reason": "GRAMMAR_FRAME",
+     "text": "."
+    }
+   ],
+   "grounds": "none",
+   "id": "sfas161-adoption-application",
+   "phase": "adoption",
+   "provenance": {
+    "evidence": "acct_std ACCOUNTING_STANDARDS_STRICT adoption forms",
+    "source": "S4"
+   },
+   "realizes": [],
+   "skeleton": "Upon adoption of {citation} {number}, {subject} expanded {possessive} disclosures about derivative instruments and hedging activities.",
+   "slots": {
+    "citation": {
+     "kind": "era",
+     "source": "citation_forms"
+    },
+    "number": {
+     "filters": {
+      "field": "number",
+      "id": "sfas-161"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    },
+    "subject": {
+     "kind": "array",
+     "source": "subjects"
+    }
+   }
+  },
+  {
+   "category": "standards",
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas161"
+   ],
+   "fixed_spans": [
+    {
+     "citation": "pronouncement:sfas-161",
+     "reason": "TERM_OF_ART",
+     "text": "requires"
+    },
+    {
+     "citation": "pronouncement:sfas-161",
+     "reason": "TERM_OF_ART",
+     "text": "to provide tabular disclosures of the location and fair value of derivative instruments in the statement of financial position"
+    },
+    {
+     "citation": "grammar:statement-terminator",
+     "reason": "GRAMMAR_FRAME",
+     "text": "."
+    }
+   ],
+   "grounds": "none",
+   "id": "sfas161-adoption-tabular-requirement",
+   "phase": "adoption",
+   "provenance": {
+    "evidence": "acct_std ACCOUNTING_STANDARDS_STRICT adoption forms",
+    "source": "S4"
+   },
+   "realizes": [],
+   "skeleton": "{citation} {number} requires {subject} to provide tabular disclosures of the location and fair value of derivative instruments in the statement of financial position.",
+   "slots": {
+    "citation": {
+     "kind": "era",
+     "source": "citation_forms"
+    },
+    "number": {
+     "filters": {
+      "field": "number",
+      "id": "sfas-161"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    },
+    "subject": {
+     "kind": "array",
+     "source": "subjects"
+    }
+   }
+  },
+  {
+   "category": "standards",
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "fixed_spans": [
+    {
+     "text": "the enhanced disclosures about",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:acct_std"
+    },
+    {
+     "citation": "pronouncement:sfas-161",
+     "reason": "TERM_OF_ART",
+     "text": "derivative instruments"
+    },
+    {
+     "citation": "tagger:acct_std",
+     "reason": "ATTESTED_ONLY",
+     "text": "and hedging activities required by"
+    },
+    {
+     "citation": "grammar:statement-terminator",
+     "reason": "GRAMMAR_FRAME",
+     "text": "."
+    }
+   ],
+   "grounds": "none",
+   "id": "sfas161-post-standing-disclosure",
+   "phase": "post",
+   "provenance": {
+    "evidence": "acct_std ACCOUNTING_STANDARDS_SOFT reference and standalone phrase forms",
+    "source": "S4"
+   },
+   "realizes": [],
+   "skeleton": "{subject} {provide} the enhanced disclosures about {possessive} derivative instruments and hedging activities required by {citation} {number}.",
+   "slots": {
+    "citation": {
+     "kind": "era",
+     "source": "citation_forms"
+    },
+    "number": {
+     "filters": {
+      "field": "number",
+      "id": "sfas-161"
+     },
+     "kind": "entity",
+     "source": "pronouncements"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    },
+    "subject": {
+     "kind": "array",
+     "source": "subjects"
+    },
+    "provide": {
+     "kind": "paradigm",
+     "source": "provide:usage"
+    }
+   }
+  }
+ ],
+ "scope": "standards"
+}

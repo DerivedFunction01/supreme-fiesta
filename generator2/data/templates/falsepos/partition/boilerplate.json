@@ -1,0 +1,114 @@
+{
+  "family": "boilerplate",
+  "scope": "falsepos/partition",
+  "records": [
+    {
+      "id": "designation_boilerplate_quoted",
+      "skeleton": "\"Cash flow hedge\" and \"fair value hedge\" are types of hedge accounting.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:GEN_HEDGES",
+      "fixed_spans": [
+        {
+          "text": "\"Cash flow hedge\" and \"fair value hedge\" are types of hedge accounting",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:GEN_HEDGES"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: gen GEN_HEDGES cleaner strips"
+      }
+    },
+    {
+      "id": "aoci_reclassification_talk",
+      "skeleton": "Amounts reclassified from accumulated other comprehensive income are included in earnings.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D2",
+      "fixed_spans": [
+        {
+          "text": "Amounts reclassified from accumulated other comprehensive income are included in earnings",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:AOCI_NOISE_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: exclusion AOCI_NOISE_REGEX; register R-D2"
+      }
+    },
+    {
+      "id": "hedge_documentation_boilerplate",
+      "skeleton": "Formal documentation is prepared at inception for all hedging relationships.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:HEDGE_DOC_TERMS",
+      "fixed_spans": [
+        {
+          "text": "Formal documentation is prepared at inception for all hedging relationships",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:HEDGE_DOC_TERMS"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: stage-2 DOC gate, HEDGE_DOC_TERMS"
+      }
+    }
+  ]
+}

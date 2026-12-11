@@ -1,0 +1,3437 @@
+{
+  "family": "ir/positions",
+  "scope": "ir",
+  "records": [
+    {
+      "id": "pos_pay_fixed_conversion",
+      "skeleton": "{subject} {have} {verb_enter} an {instrument} related to {poss} {notional} note to reduce exposure to interest rate fluctuations. Under this arrangement, {subject} converted the variable {index}-rate debt into {rate}% fixed-rate debt. As of {anchor_date} the notional amount of the agreement was {notional_due}. The agreement expires in {maturity_date}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "notional_due": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "maturity_date": {
+          "kind": "state",
+          "source": "maturity_date"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "an",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "related to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "note to reduce exposure to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "interest rate fluctuations.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "Under this arrangement,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "converted the variable",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "-rate debt into",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "% fixed-rate debt. As of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "the notional amount of the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "agreement was",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": ". The agreement expires in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T3"
+      }
+    },
+    {
+      "id": "pos_two_way_mix_policy",
+      "skeleton": "{subject} {maintain} a percentage of fixed- and variable-rate debt within parameters set by management. Accordingly, {subject} {verb_enter} agreements to effectively convert variable-rate debt to fixed-rate debt and to effectively convert fixed-rate debt to variable-rate debt, principally indexed to {index}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "maintain": {
+          "kind": "paradigm",
+          "source": "maintain:usage"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "a percentage of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "fixed- and variable-rate",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "debt within parameters set",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "by management. Accordingly,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "agreements to effectively",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "convert variable-rate debt",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "to fixed-rate debt and to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "effectively convert",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "fixed-rate debt to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "variable-rate debt,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "principally indexed to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T4"
+      }
+    },
+    {
+      "id": "pos_basis_swap_conversion",
+      "skeleton": "{subject} {have} also {verb_enter} variable-to-variable {instrument} to convert the stated variable rates on {notional} of {poss} notes to an average rate slightly above {index}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "basis_swap"
+          }
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "also",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "variable-to-variable",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "to convert the stated",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "variable rates on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "of",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "notes to an average rate",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "slightly above",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T4"
+      }
+    },
+    {
+      "id": "pos_protection_ceiling",
+      "skeleton": "{subject} {maintain} {position_form}, which allows for a maximum interest rate of {rate}% on {notional} of notional principal debt.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "maintain": {
+          "kind": "paradigm",
+          "source": "maintain:usage"
+        },
+        "position_form": {
+          "kind": "state",
+          "source": "position_form",
+          "filters": {
+            "instrument": "interest_rate_cap"
+          }
+        },
+        "rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": ", which allows for a maximum",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": "interest rate of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": "% on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": "of notional principal debt.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T2"
+      }
+    },
+    {
+      "id": "pos_accrual_accounting",
+      "skeleton": "Net amounts payable or receivable under {position_form} are accrued as interest rates change and recognized over the life of the agreements as an adjustment to interest expense. The fair values of the agreements {neg_be} recognized in the financial statements because they are accounted for as hedges. The agreements expire at various dates through {fiscal_year}.",
+      "slots": {
+        "position_form": {
+          "kind": "state",
+          "source": "position_form",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "neg_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "Net amounts payable or",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "receivable under",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "are accrued as interest",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "rates change and recognized",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "over the life of the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "agreements as an adjustment",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "to interest expense. The",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "fair values of the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "agreements",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "recognized in the financial",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "statements because they are",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "accounted for as hedges. The",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "agreements expire at various",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "dates through",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T5"
+      }
+    },
+    {
+      "id": "pos_foreign_curve_collar",
+      "skeleton": "{subject} {have} {verb_enter} an {instrument} to hedge fluctuations in foreign interest rates. The {position_form} has a notional principal of {notional}, a cap of {cap_rate}% and a floor of {floor_rate}%.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_collar"
+          }
+        },
+        "position_form": {
+          "kind": "state",
+          "source": "position_form",
+          "filters": {
+            "instrument": "interest_rate_collar"
+          }
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "cap_rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "floor_rate": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "an",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "to hedge fluctuations in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "foreign interest rates. The",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "has a notional principal of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": ", a cap of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "% and a floor of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "%.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T6"
+      }
+    },
+    {
+      "id": "pos_cf_hedge_designated",
+      "skeleton": "The {instrument} has been {verb_designate} as a cash flow hedge.",
+      "slots": {
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "verb_designate": {
+          "kind": "paradigm",
+          "source": "designate:accounting",
+          "filters": {
+            "form": "past"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "The",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "has been",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T8"
+        },
+        {
+          "text": "as a cash flow hedge.",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T8"
+      }
+    },
+    {
+      "id": "pos_portfolio_designated_range",
+      "skeleton": "At {anchor_date}, {poss} {instrument} had a notional amount of {notional} and mature between {maturity_date} and {maturity_date_later}.",
+      "slots": {
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "maturity_date": {
+          "kind": "state",
+          "source": "maturity_date"
+        },
+        "maturity_date_later": {
+          "kind": "state",
+          "source": "maturity_date"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "At",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "had a notional amount of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "and mature between",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "and",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T11"
+      }
+    },
+    {
+      "id": "pos_fv_hedge_issued_notes",
+      "skeleton": "{subject} {have} {notional} of fixed-rate senior notes outstanding and has {verb_enter} an {instrument} with a single counterparty to hedge {poss} exposure to changes in the fair value of the notes resulting from fluctuations in interest rates.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "of fixed-rate senior notes",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "outstanding and has",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "an",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "with a single counterparty",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "to hedge",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "exposure to changes in the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "fair value of the notes",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "resulting from fluctuations",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "in interest rates.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T13"
+      }
+    },
+    {
+      "id": "pos_pay_fixed_counterparty",
+      "skeleton": "{subject} pays independent counterparties a fixed rate and the counterparties pay {obj} three-month {index}; these agreements effectively fix the interest rate at {rate}% through maturity, and their fair value of {amount} is included in other long-term liabilities.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "amount": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "pays independent",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "counterparties a fixed rate",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "and the counterparties pay",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "three-month",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "; these agreements",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "effectively fix the interest",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "rate at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "% through maturity, and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "their fair value of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "is included in other",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "long-term liabilities.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T13"
+      },
+      "attested_instruments": [
+        "interest_rate_swap"
+      ]
+    },
+    {
+      "id": "pos_bank_accommodation",
+      "skeleton": "{subject} {verb_use} {instrument} to help commercial loan borrowers {manage} their interest rate risk. The {position_form} with commercial loan borrowers allow them to convert floating rate loan payments to fixed rate loan payments. When {subject} {verb_enter} a {instrument} with a borrower, {subject} {verb_enter} an offsetting {instrument} with a dealer counterparty.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "position_form": {
+          "kind": "state",
+          "source": "position_form",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:transaction",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage",
+          "filters": {
+            "form": "base"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "to help commercial loan",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "borrowers",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "their",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "interest rate risk. The",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "with commercial loan",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "borrowers allow them to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "convert floating rate loan",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "payments to fixed rate loan",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "payments. When",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "a",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "with a borrower,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "an offsetting",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "with a dealer counterparty.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T14"
+      }
+    },
+    {
+      "id": "pos_nondesignated_pair_ccirs",
+      "skeleton": "To hedge the currency risk on the term loan, {subject} {verb_enter} an {instrument} and a {instrument_ccirs} designed to convert the outstanding {notional} {index} loan denominated in U.S. dollars to a Brazilian real CDI-based loan. {subject} {have} not {verb_designate} this agreement as a hedging instrument.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "instrument_ccirs": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "ccirs"
+          }
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "verb_designate": {
+          "kind": "paradigm",
+          "source": "designate:intent",
+          "filters": {
+            "form": "base"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "To hedge the currency risk",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "on the term loan,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "an",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "and a",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "designed to convert the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "outstanding",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "loan denominated in U.S.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "dollars to a Brazilian real",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "CDI-based loan.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "not",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "this agreement as a hedging",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "instrument.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T15; R-B1 v3"
+      }
+    },
+    {
+      "id": "pos_treasury_lock_held",
+      "skeleton": "{subject} {have} {verb_enter} {instrument} in anticipation of a forecasted issuance of fixed-rate debt. The locks hedge the benchmark interest rate on the anticipated issuance and are {verb_settle} at the issuance date.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "treasury_lock"
+          }
+        },
+        "verb_settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction",
+          "filters": {
+            "form": "past"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "in anticipation of a",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "forecasted issuance of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "fixed-rate debt. The locks",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "hedge the benchmark interest",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "rate on the anticipated",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "issuance and are",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "at the issuance date.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S4",
+        "evidence": "ir_regex TREASURY_RATE_LOCK"
+      }
+    },
+    {
+      "id": "pos_rate_lock_commitments",
+      "skeleton": "{subject} {verb_enter} {instrument} with borrowers who have locked an interest rate on a mortgage loan that is expected to close and be sold.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:transaction",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "rate_lock_commitment"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "with borrowers who have",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:irlc-pipeline"
+        },
+        {
+          "text": "locked an interest rate on a",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:irlc-pipeline"
+        },
+        {
+          "text": "mortgage loan that is",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:irlc-pipeline"
+        },
+        {
+          "text": "expected to close and be",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:irlc-pipeline"
+        },
+        {
+          "text": "sold.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:irlc-pipeline"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S9",
+        "evidence": "pipeline lock commitments as live positions"
+      }
+    },
+    {
+      "id": "pos_fra_holding",
+      "skeleton": "{subject} {have} {verb_enter} {instrument} under which {subject} will receive a payment if the {index} rate on the settlement date exceeds the agreed contract rate on a notional amount of {notional}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "fra"
+          }
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "under which",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:fra-form"
+        },
+        {
+          "text": "will receive a payment if",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:fra-form"
+        },
+        {
+          "text": "the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:fra-form"
+        },
+        {
+          "text": "rate on the settlement date",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:fra-form"
+        },
+        {
+          "text": "exceeds the agreed contract",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:fra-form"
+        },
+        {
+          "text": "rate on a notional amount of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:fra-form"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S10",
+        "evidence": "redo-census tail-true IR: FRA"
+      }
+    },
+    {
+      "id": "pos_swaption_holding",
+      "skeleton": "{subject} {have} {verb_purchase} {instrument} that give {obj} the right, but not the obligation, to {verb_enter} {instrument_swap} at a fixed rate on a future date.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_purchase": {
+          "kind": "paradigm",
+          "source": "purchase:transaction",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "swaption"
+          }
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "instrument_swap": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "that give",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:swaption-form"
+        },
+        {
+          "text": "the right, but not the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:swaption-form"
+        },
+        {
+          "text": "obligation, to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:swaption-form"
+        },
+        {
+          "text": "at a fixed rate on a future",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:swaption-form"
+        },
+        {
+          "text": "date.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:swaption-form"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "ir_data.py composition stock: swaption"
+      }
+    },
+    {
+      "id": "pos_floor_holding",
+      "skeleton": "{subject} {have} {verb_enter} {instrument} that establish a minimum interest rate on {poss} variable-rate borrowings. Under the agreements, {subject} receives a payment when the {index} rate falls below the floor rate on a notional amount of {notional}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_floor"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "that establish a minimum",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "interest rate on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "variable-rate borrowings.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "Under the agreements,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "receives a payment when the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "rate falls below the floor",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "rate on a notional amount of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "ir_data.py IRInstrument floor"
+      }
+    },
+    {
+      "id": "pos_menu_programme",
+      "skeleton": "{subject} interest rate risk management objectives are to limit the impact of interest rate changes on operations and cash flows and to lower overall borrowing costs. To achieve these objectives, {subject} may {verb_enter} derivative financial instruments such as {inst_a}, {inst_b} and/or {inst_c} to mitigate interest rate risk on a related variable-rate financial instrument.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "inst_a": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "inst_b": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_cap"
+          }
+        },
+        "inst_c": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "treasury_lock"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "interest rate risk",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "management objectives are to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "limit the impact of interest",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "rate changes on operations",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "and cash flows and to lower",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "overall borrowing costs. To",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "achieve these objectives,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "may",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "derivative financial",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "instruments such as",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "and/or",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "to mitigate interest rate",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "risk on a related",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "variable-rate financial",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        },
+        {
+          "text": "instrument.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T10"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T10"
+      }
+    },
+    {
+      "id": "pos_layered_coverage",
+      "skeleton": "Taken together, {poss} {instrument} result in an average blended fixed interest rate of {rate}% plus the applicable spread on {pct}% of the notional value of the unsecured term loan until {anchor_date}, and {rate_b}% thereafter on {pct_b}% of the notional until maturity in {maturity_date}. {subject} {have} concluded that each of these agreements is effective and qualifies for hedge accounting treatment.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "pct": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "rate_b": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "pct_b": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "maturity_date": {
+          "kind": "state",
+          "source": "maturity_date"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "Taken together,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "result in an average blended",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "fixed interest rate of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "% plus the applicable spread",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "% of the notional value of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "the unsecured term loan",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "until",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": ", and",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "% thereafter on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "% of the notional until",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "maturity in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "concluded that each of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "these agreements is",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "effective and qualifies for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        },
+        {
+          "text": "hedge accounting treatment.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T19"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T19"
+      }
+    },
+    {
+      "id": "pos_nondesignated_holding",
+      "skeleton": "{subject} {verb_enter} {instrument} that {neg_be} {verb_designate} as hedging instruments. The agreements are intended to {manage} {poss} exposure to fluctuations in interest rates on {poss} variable-rate debt.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "neg_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "verb_designate": {
+          "kind": "paradigm",
+          "source": "designate:accounting",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "that",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:nondesignated-holding"
+        },
+        {
+          "text": "as hedging instruments. The",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:nondesignated-holding"
+        },
+        {
+          "text": "agreements are intended to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:nondesignated-holding"
+        },
+        {
+          "text": "exposure to fluctuations in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:nondesignated-holding"
+        },
+        {
+          "text": "interest rates on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:nondesignated-holding"
+        },
+        {
+          "text": "variable-rate debt.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:nondesignated-holding"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T15; R-B6 v1"
+      }
+    },
+    {
+      "id": "pos_pay_fixed_split",
+      "skeleton": "{subject} pays independent counterparties a fixed rate, and the counterparties pay {obj} three-month {index}. These agreements effectively fix the interest rate at {rate}% through maturity, and their fair value of {amount} is included in other long-term liabilities.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "amount": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "pays independent counterparties a fixed rate, and the counterparties pay",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "three-month",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": ". These agreements effectively fix the interest rate at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "% through maturity, and their fair value of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "is included in other long-term liabilities.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (sentence-split) of pos_pay_fixed_counterparty; mined-templates-ir T13"
+      }
+    },
+    {
+      "id": "pos_pay_fixed_rate_led",
+      "skeleton": "These agreements effectively fix the interest rate at {rate}% through maturity. {subject} pays independent counterparties a fixed rate and the counterparties pay {obj} three-month {index}, and their fair value of {amount} is included in other long-term liabilities.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "amount": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "These agreements effectively fix the interest rate at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "% through maturity.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "pays independent counterparties a fixed rate and the counterparties pay",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "three-month",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": ", and their fair value of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "is included in other long-term liabilities.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (rate-led sentence swap) of pos_pay_fixed_counterparty; mined-templates-ir T13"
+      }
+    },
+    {
+      "id": "pos_treasury_lock_swap_led",
+      "skeleton": "The locks hedge the benchmark interest rate on the anticipated issuance and are {verb_settle} at the issuance date. {subject} {have} {verb_enter} {instrument} in anticipation of a forecasted issuance of fixed-rate debt.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "treasury_lock"
+          }
+        },
+        "verb_settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction",
+          "filters": {
+            "form": "past"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "The locks hedge the benchmark interest rate on the anticipated issuance and are",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "at the issuance date.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "in anticipation of a forecasted issuance of fixed-rate debt.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S4",
+        "evidence": "step-6 R1 frame variant (sentence-swap) of pos_treasury_lock_held; ir_regex TREASURY_RATE_LOCK"
+      }
+    },
+    {
+      "id": "pos_treasury_lock_purpose_led",
+      "skeleton": "{subject} {have} {verb_enter} {instrument} to hedge the benchmark interest rate on the anticipated issuance of fixed-rate debt, and the locks are {verb_settle} at the issuance date.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "treasury_lock"
+          }
+        },
+        "verb_settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction",
+          "filters": {
+            "form": "past"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "to hedge the benchmark interest rate on the anticipated issuance of fixed-rate debt, and the locks are",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        },
+        {
+          "text": "at the issuance date.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:TREASURY_RATE_LOCK"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S4",
+        "evidence": "step-6 R1 frame variant (purpose-led) of pos_treasury_lock_held; ir_regex TREASURY_RATE_LOCK"
+      }
+    },
+    {
+      "id": "pos_rate_lock_commitments_fronted",
+      "skeleton": "With borrowers who have locked an interest rate on a mortgage loan that is expected to close and be sold, {subject} {verb_enter} {instrument}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:transaction",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "rate_lock_commitment"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "With borrowers who have locked an interest rate on a mortgage loan that is expected to close and be sold,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:irlc-pipeline"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:irlc-pipeline"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S9",
+        "evidence": "step-6 R1 frame variant (fronted) of pos_rate_lock_commitments; pipeline lock commitments as live positions"
+      }
+    },
+    {
+      "id": "pos_floor_sentence_swap",
+      "skeleton": "Under the agreements, {subject} receives a payment when the {index} rate falls below the floor rate on a notional amount of {notional}. {subject} {have} {verb_enter} {instrument} that establish a minimum interest rate on {poss} variable-rate borrowings.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_floor"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "Under the agreements,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "receives a payment when the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "rate falls below the floor rate on a notional amount of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "that establish a minimum interest rate on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        },
+        {
+          "text": "variable-rate borrowings.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:ir-floor-form"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "step-6 R1 frame variant (sentence-swap) of pos_floor_holding; ir_data.py IRInstrument floor"
+      }
+    },
+    {
+      "id": "pos_cf_hedge_designated_poss",
+      "skeleton": "{poss} {instrument} has been {verb_designate} as a cash flow hedge.",
+      "slots": {
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "verb_designate": {
+          "kind": "paradigm",
+          "source": "designate:accounting",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "has been",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T8"
+        },
+        {
+          "text": "as a cash flow hedge.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T8"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (possessive-led) of pos_cf_hedge_designated; mined-templates-ir T8"
+      }
+    },
+    {
+      "id": "pos_cf_hedge_designated_active",
+      "skeleton": "{subject} {verb_designate} {poss} {instrument} as a cash flow hedge.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_designate": {
+          "kind": "paradigm",
+          "source": "designate:accounting",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "as a cash flow hedge.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T8"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "shared/designation cash-flow-hedge frame in active voice, ir-typed; mined-templates-ir T8"
+      }
+    },
+    {
+      "id": "pos_fv_hedge_separately",
+      "skeleton": "Separately, {subject} {have} {notional} of fixed-rate senior notes outstanding and has {verb_enter} an {instrument} with a single counterparty to hedge {poss} exposure to changes in the fair value of the notes resulting from fluctuations in interest rates.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "Separately,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "of fixed-rate senior notes outstanding and has",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "an",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "with a single counterparty to hedge",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        },
+        {
+          "text": "exposure to changes in the fair value of the notes resulting from fluctuations in interest rates.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T13"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T13 in the mined passage's own sentence order (Separately-led)"
+      }
+    },
+    {
+      "id": "pos_two_way_mix_reversed",
+      "skeleton": "{subject} {maintain} a percentage of fixed- and variable-rate debt within parameters set by management. Accordingly, {subject} {verb_enter} agreements to effectively convert fixed-rate debt to variable-rate debt and to effectively convert variable-rate debt to fixed-rate debt, principally indexed to {index}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "maintain": {
+          "kind": "paradigm",
+          "source": "maintain:usage"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "a percentage of fixed- and variable-rate debt within parameters set by management. Accordingly,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": "agreements to effectively convert fixed-rate debt to variable-rate debt and to effectively convert variable-rate debt to fixed-rate debt, principally indexed to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T4"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (conversion directions swapped) of pos_two_way_mix_policy; mined-templates-ir T4"
+      }
+    },
+    {
+      "id": "pos_mix_strategy_utilizes",
+      "skeleton": "{subject} utilizes a combination of fixed and variable rate debt to {manage} {poss} exposure to interest rate movements.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "utilizes a combination of fixed and variable rate debt to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        },
+        {
+          "text": "exposure to interest rate movements.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 ir_data.py debt_strategy_templates (combination-of-debt strategy frame)"
+      }
+    },
+    {
+      "id": "pos_pay_fixed_conversion_reordered",
+      "skeleton": "As of {anchor_date} the notional amount of the agreement was {notional_due}. {subject} {have} {verb_enter} an {instrument} related to {poss} {notional} note to reduce exposure to interest rate fluctuations. Under this arrangement, {subject} converted the variable {index}-rate debt into {rate}% fixed-rate debt. The agreement expires in {maturity_date}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "rate": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "notional_due": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "maturity_date": {
+          "kind": "state",
+          "source": "maturity_date"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "As of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "the notional amount of the agreement was",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "an",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "related to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "note to reduce exposure to interest rate fluctuations. Under this arrangement,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "converted the variable",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "-rate debt into",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": "% fixed-rate debt. The agreement expires in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T3"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "step-6 R1 frame variant (sentence-reorder) of pos_pay_fixed_conversion; mined-templates-ir T3"
+      }
+    },
+    {
+      "id": "pos_embedded_written_option",
+      "skeleton": "{subject} {verb_hold} an interest rate swap contract at {anchor_date} that contains an embedded written interest rate option.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_hold": {
+          "kind": "paradigm",
+          "source": "hold:usage",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "an interest rate swap contract at",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-1997"
+        },
+        {
+          "text": "that contains an",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-1997"
+        },
+        {
+          "text": "embedded written interest rate option",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S8",
+        "evidence": "register ir.embedded specimen: Reed Elsevier FY1997 \u2014 one interest rate swap contract in existence at December 31, 1997 contains an embedded written interest rate option"
+      }
+    },
+    {
+      "id": "pos_embedded_cap_floor_feature",
+      "skeleton": "{subject} {have} debt outstanding that contains an interest rate cap feature and an interest rate floor feature.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "debt outstanding that contains an",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:ir-embedded-cap-floor"
+        },
+        {
+          "text": "interest rate cap feature",
+          "reason": "TERM_OF_ART",
+          "citation": "tagger:ir-embedded-cap-floor"
+        },
+        {
+          "text": "and an",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "interest rate floor feature",
+          "reason": "TERM_OF_ART",
+          "citation": "tagger:ir-embedded-cap-floor"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs ir_regex: embedded cap/floor logic \u2014 a debt host containing rate cap/floor targets under contains/features/provisions connectors"
+      }
+    },
+    {
+      "id": "pos_embedded_identified",
+      "skeleton": "{subject} {have} identified embedded interest rate derivatives within certain debt instruments that require bifurcation and separate accounting under ASC 815.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "identified",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-identification"
+        },
+        {
+          "text": "embedded interest rate derivatives",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": "within certain",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-identification"
+        },
+        {
+          "text": "debt instruments",
+          "reason": "TERM_OF_ART",
+          "citation": "specimen:w-emb-host-contracts"
+        },
+        {
+          "text": "that require bifurcation and separate accounting under",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-identification"
+        },
+        {
+          "text": "ASC 815",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S3",
+        "evidence": "bert w_emb: embedded_identification, typed to the interest-rate host (debt instruments)"
+      }
+    },
+    {
+      "id": "pos_embedded_bifurcated_carried",
+      "skeleton": "Embedded interest rate derivative features within {poss} debt instruments have been bifurcated and recorded separately at fair value.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "Embedded",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-identification"
+        },
+        {
+          "text": "interest rate derivative features",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": "within",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-identification"
+        },
+        {
+          "text": "debt instruments have been bifurcated and recorded separately at fair value",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-identification"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S3",
+        "evidence": "bert w_emb: embedded_identification (bifurcated and recorded separately at fair value), typed to the interest-rate host"
+      }
+    },
+    {
+      "id": "pos_embedded_reset_features",
+      "skeleton": "Embedded interest rate reset features within {poss} debt instruments are carried at fair value with changes recorded in earnings.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "Embedded",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-type-descriptions"
+        },
+        {
+          "text": "interest rate reset features",
+          "reason": "TERM_OF_ART",
+          "citation": "specimen:w-emb-embedded-types"
+        },
+        {
+          "text": "within",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-type-descriptions"
+        },
+        {
+          "text": "debt instruments are carried at fair value with changes recorded in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-embedded-type-descriptions"
+        },
+        {
+          "text": "earnings",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:w-emb-fv-change-locations"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S3",
+        "evidence": "bert w_emb: embedded_type_descriptions x embedded_types (interest rate reset features)"
+      }
+    },
+    {
+      "id": "pos_embedded_modco_bifurcated",
+      "skeleton": "{subject} {have} modified coinsurance agreements under which interest on funds withheld is determined by reference to a pool of fixed maturity securities; the agreements contain embedded derivatives requiring bifurcation, which are recorded at fair value.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "modified coinsurance agreements under which interest on funds withheld is determined by reference to a pool of fixed maturity securities; the agreements contain",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:register-ir-embedded-modco"
+        },
+        {
+          "text": "embedded derivatives",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": "requiring bifurcation, which are recorded at fair value",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:register-ir-embedded-modco"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S8",
+        "evidence": "register ir.embedded specimen FY2005: bifurcated embedded derivatives in the modified coinsurance agreements \u2014 interest on funds withheld determined by reference to a pool of fixed maturity securities"
+      }
+    },
+    {
+      "id": "pos_embedded_forward_starting_options",
+      "skeleton": "{subject} bifurcated forward-starting options embedded in {poss} issued life and annuity contracts and carries the embedded derivatives at fair value.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "bifurcated forward-starting options embedded in",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-forward-starting"
+        },
+        {
+          "text": "issued life and annuity contracts and carries the",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-forward-starting"
+        },
+        {
+          "text": "embedded derivatives",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": "at fair value",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-forward-starting"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S8",
+        "evidence": "register ir.embedded specimen: bifurcated forward-starting options embedded in issued life and annuity contracts (combined Note 6 row, fair value through earnings)"
+      }
+    },
+    {
+      "id": "pos_embedded_reinsurance_premium",
+      "skeleton": "{subject} bifurcated the embedded derivatives in {poss} excess-of-loss reinsurance agreements, under which the reinsurance premium varies with one-month SOFR plus a constant spread, and {carry} them at fair value.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "carry": {
+          "kind": "paradigm",
+          "source": "carry:usage"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "bifurcated the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:register-ir-embedded-xol"
+        },
+        {
+          "text": "embedded derivatives",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": "in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:register-ir-embedded-xol"
+        },
+        {
+          "text": "excess-of-loss reinsurance agreements, under which the reinsurance premium varies with one-month SOFR plus a constant spread, and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:register-ir-embedded-xol"
+        },
+        {
+          "text": "them at fair value",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:register-ir-embedded-xol"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S8",
+        "evidence": "register ir.embedded specimen: bifurcated embedded derivatives in the Eagle Re excess-of-loss (XOL) reinsurance agreements \u2014 the reinsurance premium varies with one-month SOFR plus a constant spread"
+      }
+    },
+    {
+      "id": "pos_embedded_prepayment_feature",
+      "skeleton": "{subject} bifurcated the mandatory prepayment feature embedded in {poss} senior secured notes under ASC 815 and carries it at fair value through interest expense.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "bifurcated the mandatory prepayment feature embedded in",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-prepayment"
+        },
+        {
+          "text": "senior secured notes under",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-prepayment"
+        },
+        {
+          "text": "ASC 815",
+          "reason": "TERM_OF_ART",
+          "citation": "rule:R-B7"
+        },
+        {
+          "text": "and carries it at fair value through interest expense",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:register-ir-embedded-prepayment"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S8",
+        "evidence": "register ir.embedded specimen: mandatory prepayment feature in the PGC senior secured notes, bifurcated under ASC 815 and carried at fair value through interest expense"
+      }
+    },
+    {
+      "id": "pos_menu_list",
+      "skeleton": "{subject} {use} {instrument_list} to {manage} {possessive} exposure to changes in interest rates.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "use": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "instrument_list": {
+          "kind": "list",
+          "source": "same-class-list-conjunction-ir"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "fixed_spans": [
+        {
+          "text": "to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "exposure to changes in interest rates",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T1 (programme purpose frame) + T9/T10 (instrument-menu lists); menu construction per matrix M19"
+      }
+    }
+  ]
+}

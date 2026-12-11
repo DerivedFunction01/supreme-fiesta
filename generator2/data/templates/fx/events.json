@@ -1,0 +1,426 @@
+{
+  "family": "events",
+  "scope": "fx",
+  "records": [
+    {
+      "id": "fx_evt_terminated_early",
+      "skeleton": "During {fiscal_year}, {subject} {terminate} {instrument} prior to their scheduled maturity dates, and none remained outstanding at {anchor_date}.",
+      "slots": {
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "terminate": {
+          "kind": "paradigm",
+          "source": "terminate:transaction"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "During",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:period-opener"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:clause-separator"
+        },
+        {
+          "text": "prior to their scheduled maturity dates, and none remained outstanding at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "defs/verb_core.py termination builders (early exit stage)"
+      }
+    },
+    {
+      "id": "fx_evt_matured_on_time",
+      "skeleton": "{subject} {hold} {instrument} that matured and {settle} in full during {fiscal_year} in accordance with their original terms.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "hold": {
+          "kind": "paradigm",
+          "source": "hold:usage"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "that matured and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        },
+        {
+          "text": "in full during",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        },
+        {
+          "text": "in accordance with their original",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-timeline-forms"
+        },
+        {
+          "text": "terms.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-timeline-forms"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "notional_definitions.py TimelineSentence (on-time exit stage)"
+      }
+    },
+    {
+      "id": "fx_evt_novated",
+      "skeleton": "During {fiscal_year}, {subject} novated {instrument} to a new counterparty, and the original contracts were extinguished.",
+      "slots": {
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "During",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:period-opener"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:clause-separator"
+        },
+        {
+          "text": "novated",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        },
+        {
+          "text": "to a new counterparty, and the original contracts were",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        },
+        {
+          "text": "extinguished.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "defs/verb_core.py stage regexes (novated exit stage, plan lifecycle axis)"
+      }
+    },
+    {
+      "id": "fx_evt_settled_early",
+      "skeleton": "{subject} {settle} {instrument} before their scheduled maturities under negotiated close-out agreements.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "settle": {
+          "kind": "paradigm",
+          "source": "settle:transaction"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "before their scheduled maturities under negotiated close-out",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        },
+        {
+          "text": "agreements.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:verb_core.termination-builders"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "defs/verb_core.py termination builders (settled-before-term stage)"
+      }
+    },
+    {
+      "id": "fx_evt_acquisition_forward_realized",
+      "skeleton": "{subject} recognized transaction gains in {fiscal_year} relating to {instrument} that hedged the purchase price of an acquired business.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "recognized transaction gains in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "relating to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "that hedged the purchase price of an acquired",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "business.",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "mined:T15"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-fx T15 (acquisition forward, realized prior-year gain)"
+      }
+    },
+    {
+      "id": "fx_evt_discontinued",
+      "skeleton": "{subject} {discontinue} hedge accounting for {instrument} during {fiscal_year} when the forecasted transactions were no longer considered probable.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "discontinue": {
+          "kind": "paradigm",
+          "source": "discontinue:accounting"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DISCONTINUE"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "hedge accounting for",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": "during",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:connective"
+        },
+        {
+          "text": "when the forecasted transactions were no longer considered",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": "probable.",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "lane 14 designation event-form inventory (M18 discontinuation form)"
+      }
+    },
+    {
+      "id": "fx_evt_terminated_none_led",
+      "skeleton": "None remained outstanding at {anchor_date}. During {fiscal_year}, {subject} {terminate} {instrument} prior to their scheduled maturity dates.",
+      "slots": {
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "terminate": {
+          "kind": "paradigm",
+          "source": "terminate:transaction"
+        },
+        "instrument": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        }
+      },
+      "classes": [
+        "fx"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "EXIT"
+      ],
+      "grounds": "EXITED_YE",
+      "category": "fx",
+      "fixed_spans": [
+        {
+          "text": "None remained outstanding at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:termination-form"
+        },
+        {
+          "text": ". During",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:termination-form"
+        },
+        {
+          "text": ",",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:termination-form"
+        },
+        {
+          "text": "prior to their scheduled maturity dates.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:termination-form"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "step-6 R1 frame variant (sentence-swap) of fx_evt_terminated_early; defs/verb_core.py termination builders"
+      }
+    }
+  ]
+}

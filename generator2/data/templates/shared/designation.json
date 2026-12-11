@@ -1,0 +1,413 @@
+{
+ "family": "designation",
+ "scope": "shared",
+ "records": [
+  {
+   "id": "sh_des_cash_flow_hedge",
+   "skeleton": "{subject} {designate} {instrument} as a cash flow hedge.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "tagger-guard GEN_HEDGES"
+   },
+   "fixed_spans": [
+    {
+     "text": "as a",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "cash flow hedge",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_fair_value_hedge",
+   "skeleton": "{subject} {designate} {instrument} as a fair value hedge.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "tagger-guard GEN_HEDGES"
+   },
+   "fixed_spans": [
+    {
+     "text": "as a",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "fair value hedge",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_net_investment_hedge",
+   "skeleton": "{subject} {designate} {instrument} as a net investment hedge of a foreign operation.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "tagger-guard GEN_HEDGES"
+   },
+   "fixed_spans": [
+    {
+     "text": "as a",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "net investment hedge",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": "of a foreign operation",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:GEN_HEDGES"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_elect_hedge_accounting",
+   "skeleton": "{subject} {elect} hedge accounting for {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "elect": {
+     "kind": "paradigm",
+     "source": "elect:intent"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S4",
+    "evidence": "acct_std hedge documentation terms"
+   },
+   "fixed_spans": [
+    {
+     "text": "hedge accounting",
+     "reason": "TERM_OF_ART",
+     "citation": "pronouncement:sfas-133"
+    },
+    {
+     "text": "for",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_documentation",
+   "skeleton": "{subject} {use} formal hedge documentation for {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S4",
+    "evidence": "acct_std HEDGE_DOC_TERMS"
+   },
+   "fixed_spans": [
+    {
+     "text": "formal hedge documentation for",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:HEDGE_DOC_TERMS"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_not_designated",
+   "skeleton": "{subject} {hold} {instrument} that {neg_be} {designate} as hedges.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "neg_be": {
+     "kind": "paradigm",
+     "source": "negate_be:negation"
+    },
+    "designate": {
+     "kind": "paradigm",
+     "source": "designate:accounting"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S8",
+    "evidence": "register rule R-B6"
+   },
+   "fixed_spans": [
+    {
+     "text": "that",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:relativizer"
+    },
+    {
+     "text": "as hedges",
+     "reason": "ATTESTED_ONLY",
+     "citation": "rule:R-B6"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_des_pre2001_hedge_form",
+   "skeleton": "{subject} {use} {instrument} to hedge {possessive} exposure to changes in interest rates.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 hedging constructions"
+   },
+   "fixed_spans": [
+    {
+     "text": "to hedge",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:HEDGING_CONTEXT_TERMS"
+    },
+    {
+     "text": "exposure to changes in interest rates",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:HEDGING_CONTEXT_TERMS"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

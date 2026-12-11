@@ -1,0 +1,323 @@
+{
+ "family": "activity",
+ "scope": "gen",
+ "records": [
+  {
+   "id": "gen_act_enter",
+   "skeleton": "{subject} {enter} {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "enter": {
+     "kind": "paradigm",
+     "source": "enter:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "gen_regex GEN_DERIVATIVE_PATTERNS"
+   },
+   "fixed_spans": [
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_act_enter_opener",
+   "skeleton": "{opener} {subject} {enter} {instrument}.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "enter": {
+     "kind": "paradigm",
+     "source": "enter:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 generic constructions"
+   },
+   "fixed_spans": [
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_act_enter_risk_purpose",
+   "skeleton": "{subject} {enter} {instrument} as part of {possessive} risk management activities.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "enter": {
+     "kind": "paradigm",
+     "source": "enter:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "gen_regex RISK_MANAGEMENT_TERMS"
+   },
+   "fixed_spans": [
+    {
+     "text": "as part of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:RISK_MANAGEMENT_TERMS"
+    },
+    {
+     "text": "risk management activities",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:RISK_MANAGEMENT_TERMS"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_act_earnout_recorded",
+   "skeleton": "In connection with an acquisition, {subject} recorded an earnout liability of {amount}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "notional"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S3",
+    "evidence": "acct-cik alt w_emb earnout_recording: recorded an earnout liability in connection with an acquisition (target-name fill decomposed out; no name home in the stock)"
+   },
+   "fixed_spans": [
+    {
+     "text": "In connection with an acquisition",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": ",",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:clause-punctuation"
+    },
+    {
+     "text": "recorded an earnout liability of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_act_earnout_assumed",
+   "skeleton": "{subject} assumed earnout obligations valued at {amount} as part of an acquisition.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "notional"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S3",
+    "evidence": "acct-cik alt w_emb earnout_recording: assumed earnout obligations as part of an acquisition (target-name fill decomposed out)"
+   },
+   "fixed_spans": [
+    {
+     "text": "assumed earnout obligations valued at",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": "as part of an acquisition",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:w-emb-earnout"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_act_initiated_use",
+   "skeleton": "{subject} initiated the use of {instrument} during {fiscal_year}, with an outstanding notional amount of {amount}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "fiscal_year": {
+     "kind": "state",
+     "source": "fiscal_year"
+    },
+    "amount": {
+     "kind": "array",
+     "source": "amounts",
+     "filters": {
+      "context": "notional"
+     }
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 template_definitions NOTIONAL_SENTENCE_TEMPLATES[comparative_no_prior_outstanding]: initiated the use of, outstanding amount form"
+   },
+   "fixed_spans": [
+    {
+     "text": "initiated the use of",
+     "reason": "SPECIMEN_LITERAL",
+     "citation": "specimen:old2-notional-templates"
+    },
+    {
+     "text": "during",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:time-opener"
+    },
+    {
+     "text": ", with an outstanding notional amount of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "specimen:old2-notional-templates"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

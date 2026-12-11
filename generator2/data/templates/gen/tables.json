@@ -1,0 +1,125 @@
+{
+ "family": "tables",
+ "scope": "gen",
+ "records": [
+  {
+   "id": "gen_tbl_caption",
+   "skeleton": "Summary of {instrument} activity:",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "gen table forms build_table_regex"
+   },
+   "fixed_spans": [
+    {
+     "text": "Summary of",
+     "reason": "CAPTION",
+     "citation": "grammar:table-caption"
+    },
+    {
+     "text": "activity",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:table-caption"
+    },
+    {
+     "text": ":",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:caption-terminator"
+    }
+   ]
+  },
+  {
+   "id": "gen_tbl_row_position",
+   "skeleton": "{position} {notional} {maturity_date}",
+   "slots": {
+    "position": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "notional": {
+     "kind": "state",
+     "source": "notional"
+    },
+    "maturity_date": {
+     "kind": "state",
+     "source": "maturity_date"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "gen table forms build_table_regex"
+   },
+   "fixed_spans": []
+  },
+  {
+   "id": "gen_tbl_row_location",
+   "skeleton": "{position} {location} {notional}",
+   "slots": {
+    "position": {
+     "kind": "state",
+     "source": "position_form"
+    },
+    "location": {
+     "kind": "array",
+     "source": "locations"
+    },
+    "notional": {
+     "kind": "state",
+     "source": "notional"
+    }
+   },
+   "classes": [
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "gen",
+   "provenance": {
+    "source": "S4",
+    "evidence": "gen table forms build_table_regex"
+   },
+   "fixed_spans": []
+  }
+ ]
+}

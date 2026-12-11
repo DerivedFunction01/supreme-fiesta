@@ -1,0 +1,124 @@
+{
+  "family": "calls-puts",
+  "scope": "falsepos/wrong-sense",
+  "records": [
+    {
+      "id": "earnings_conference_call",
+      "skeleton": "{subject} hosted a conference call to discuss quarterly results.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:NON_DERIVATIVE_REGEX",
+      "fixed_spans": [
+        {
+          "text": "hosted a conference call to discuss quarterly results",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:NON_DERIVATIVE_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: M24 false-friend sense census, call base"
+      }
+    },
+    {
+      "id": "callable_notes",
+      "skeleton": "The notes are callable at par.",
+      "slots": {},
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:IR_DEBT_LOOKBEHIND_TERM",
+      "fixed_spans": [
+        {
+          "text": "The notes are callable at par",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:IR_DEBT_LOOKBEHIND_TERM"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: ir debt-context lookbehinds"
+      }
+    },
+    {
+      "id": "put_in_place_idiom",
+      "skeleton": "{subject} put in place new internal controls.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "specimen:put-in-place",
+      "fixed_spans": [
+        {
+          "text": "put in place new internal controls",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:put-in-place"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: M24 false-friend sense census, put base"
+      }
+    }
+  ]
+}

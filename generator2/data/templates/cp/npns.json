@@ -1,0 +1,284 @@
+{
+  "family": "cp/npns",
+  "scope": "cp",
+  "records": [
+    {
+      "id": "npns-scope-condition",
+      "skeleton": "Accounting guidance permits an exception for certain commodity contracts intended for normal purchases and normal sales for which physical delivery is probable under {citation_form} {pronouncement}.",
+      "slots": {
+        "citation_form": {
+          "kind": "era",
+          "source": "citation_forms"
+        },
+        "pronouncement": {
+          "kind": "entity",
+          "source": "pronouncements"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "Accounting guidance permits an exception for certain commodity contracts intended for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "normal purchases and normal sales",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": "for which physical delivery is probable under",
+          "reason": "ATTESTED_ONLY",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T11"
+      }
+    },
+    {
+      "id": "npns-presentation-factors",
+      "skeleton": "The presentation of settled derivative instruments on a gross or net basis depends on whether the instrument is held for trading, is financially settled, results in physical delivery, or qualifies for the normal purchase or sale exception under {citation_form} {pronouncement}.",
+      "slots": {
+        "citation_form": {
+          "kind": "era",
+          "source": "citation_forms"
+        },
+        "pronouncement": {
+          "kind": "entity",
+          "source": "pronouncements"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "The presentation of settled derivative instruments on a gross or net basis depends on whether the instrument is held for trading, is financially settled, results in physical delivery, or qualifies for the",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": "normal purchase or sale exception",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": "under",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T7"
+      }
+    },
+    {
+      "id": "npns-title-exchange",
+      "skeleton": "{subject} recognized the related liabilities incurred and assets acquired in the period associated with the exchange of title to the underlying {commodity}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "commodity": {
+          "kind": "entity",
+          "source": "commodities"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "recognized the related liabilities incurred and assets acquired in the period associated with the exchange of title to the underlying",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "mined:T11"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T11"
+      }
+    },
+    {
+      "id": "npns-policy-bar",
+      "skeleton": "{possessive} policy {negate_be} to {enter} contracts with terms that cannot be {designate} as normal purchases or sales.",
+      "slots": {
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "negate_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "designate": {
+          "kind": "paradigm",
+          "source": "designate:intent"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "policy",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "to",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "contracts with terms that cannot be",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "as normal purchases or sales.",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T15"
+      }
+    },
+    {
+      "id": "npns-applicability",
+      "skeleton": "The exception applies to contracts for which physical delivery is probable in the normal course of business.",
+      "slots": {},
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "The exception applies to contracts for which physical delivery is probable in the normal course of business",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T11 (NPNS probable-delivery condition, non-statement form)"
+      }
+    },
+    {
+      "id": "npns-delivery-accrual",
+      "skeleton": "Deliveries under {possessive} physical commodity contracts are recorded on an accrual basis in the period of the exchange of title.",
+      "slots": {
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "Deliveries under",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "physical commodity contracts are recorded on an accrual basis in the period of the exchange of title.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T11 (accrual-basis delivery recognition, non-statement form)"
+      }
+    }
+  ]
+}

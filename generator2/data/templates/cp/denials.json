@@ -1,0 +1,631 @@
+{
+  "family": "cp/denials",
+  "scope": "cp",
+  "records": [
+    {
+      "id": "den-none-at-anchor",
+      "skeleton": "There were no outstanding {position} as of {anchor_date}.",
+      "slots": {
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "There were no outstanding",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T14"
+        },
+        {
+          "text": "as of",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "mined:T14"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "mined:T14"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T14"
+      }
+    },
+    {
+      "id": "den-unhedged-year",
+      "skeleton": "{subject} {negate_do} hedge any of {possessive} {fiscal_year} {commodity} production.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "commodity": {
+          "kind": "entity",
+          "source": "commodities"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "hedge any of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "production.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T6"
+      }
+    },
+    {
+      "id": "den-do-not-hedge",
+      "skeleton": "{subject} {negate_do} hedge {possessive} {commodity} exposures.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "commodity": {
+          "kind": "entity",
+          "source": "commodities"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "hedge",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:cp_regex.CP_DO_NOT_MITIGATE_REGEX"
+        },
+        {
+          "text": "exposures.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:cp_regex.CP_DO_NOT_MITIGATE_REGEX"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/cp_regex.py CP_DO_NOT_MITIGATE_REGEX"
+      }
+    },
+    {
+      "id": "den-no-entry-year",
+      "skeleton": "{subject} {negate_do} {enter} any {commodity} derivative transactions during the year.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "commodity": {
+          "kind": "entity",
+          "source": "commodities"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "any",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:lane11-nonuse-absence"
+        },
+        {
+          "text": "derivative transactions during the year",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:lane11-nonuse-absence"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "specimen:lane11-nonuse-absence"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "lane 11 nonuse construction inventory, absence forms"
+      }
+    },
+    {
+      "id": "den-trading-denial",
+      "skeleton": "{subject} {negate_do} engage in trading or speculative activities in {commodity} markets.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_do": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "commodity": {
+          "kind": "entity",
+          "source": "commodities"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "engage in trading or speculative activities in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:shared_context.SPECULATIVE_PHRASES"
+        },
+        {
+          "text": "markets.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:shared_context.SPECULATIVE_PHRASES"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger defs/shared_context.py SPECULATIVE_PHRASES"
+      }
+    },
+    {
+      "id": "den-not-authorized",
+      "skeleton": "{subject} {negate_be} authorized to {enter} {commodity} derivative transactions.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "enter": {
+          "kind": "paradigm",
+          "source": "enter:intent"
+        },
+        "commodity": {
+          "kind": "entity",
+          "source": "commodities"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "authorized to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B8"
+        },
+        {
+          "text": "derivative transactions.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B8"
+        }
+      ],
+      "provenance": {
+        "source": "S8",
+        "evidence": "register R-B8, not-authorized denial forms"
+      }
+    },
+    {
+      "id": "npns-election-agreements",
+      "skeleton": "{subject} {elect} the normal purchases and normal sales exception for {possessive} {purchase} and sale agreements.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "elect": {
+          "kind": "paradigm",
+          "source": "elect:intent"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "purchase": {
+          "kind": "paradigm",
+          "source": "purchase:transaction",
+          "filters": {
+            "form": "base"
+          }
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "the normal purchases and normal sales exception",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": "for",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": "and sale agreements.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B9"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T7"
+      }
+    },
+    {
+      "id": "npns-election-physical",
+      "skeleton": "{subject} {elect} to treat {possessive} physical commodity contracts as normal purchases and normal sales.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "elect": {
+          "kind": "paradigm",
+          "source": "elect:intent"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "to treat",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "physical commodity contracts as",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T11"
+        },
+        {
+          "text": "normal purchases and normal sales",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T11"
+      }
+    },
+    {
+      "id": "npns-election-blanket",
+      "skeleton": "All other contracts that contain provisions meeting the definition of a derivative also meet the requirements for the normal purchases and normal sales scope exception.",
+      "slots": {},
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "All other contracts that contain provisions meeting the definition of a derivative also meet the requirements for the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T15"
+        },
+        {
+          "text": "normal purchases and normal sales scope exception",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T15"
+      }
+    },
+    {
+      "id": "den-no-such-outstanding",
+      "skeleton": "There were no such {position} outstanding at {anchor_date}.",
+      "slots": {
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "There were no such",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-no_instruments_templates"
+        },
+        {
+          "text": "outstanding at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-no_instruments_templates"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/template_definitions.py NO_INSTRUMENTS_TEMPLATES"
+      }
+    },
+    {
+      "id": "den-not-a-party",
+      "skeleton": "{subject} {negate_be} a party to any {position} during {fiscal_year}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "negate_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "a party to any",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-no_instruments_templates"
+        },
+        {
+          "text": "during",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:function-word"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/template_definitions.py NO_INSTRUMENTS_TEMPLATES"
+      }
+    },
+    {
+      "id": "den-npns-election-upon",
+      "skeleton": "{subject} {elect} the normal purchases and normal sales exception for {possessive} {purchase} and sale agreements that otherwise would be required to follow derivative accounting.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "elect": {
+          "kind": "paradigm",
+          "source": "elect:intent"
+        },
+        "possessive": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "purchase": {
+          "kind": "paradigm",
+          "source": "purchase:transaction",
+          "filters": {
+            "form": "base"
+          }
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "the normal purchases and normal sales exception for",
+          "reason": "TERM_OF_ART",
+          "citation": "mined:T7"
+        },
+        {
+          "text": "and sale agreements that otherwise would be required to follow derivative accounting.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T7"
+        }
+      ],
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-cp T7 (NPNS election, would-otherwise frame; R-B9 election statement, denials home)"
+      }
+    }
+  ]
+}

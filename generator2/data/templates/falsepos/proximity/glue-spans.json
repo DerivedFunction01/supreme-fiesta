@@ -1,0 +1,80 @@
+{
+  "family": "glue-spans",
+  "scope": "falsepos/proximity",
+  "records": [
+    {
+      "id": "ambiguous_distribution_list",
+      "skeleton": "The Company uses interest rate, currency and commodity swaps, options and forwards.",
+      "slots": {},
+      "classes": [
+        "ir",
+        "fx",
+        "cp"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-B12",
+      "fixed_spans": [
+        {
+          "text": "The Company uses interest rate, currency and commodity swaps, options and forwards",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:ambiguous-distribution"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S10",
+        "evidence": "plan compounded-list rule: ambiguous distribution is a falsepos proximity specimen"
+      }
+    },
+    {
+      "id": "enumerative_risk_glue",
+      "skeleton": "Risk factors include interest rates, exchange rates, commodity prices and the availability of credit.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-B12",
+      "fixed_spans": [
+        {
+          "text": "Risk factors include interest rates, exchange rates, commodity prices and the availability of credit",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:GENERIC_RISK_GLUE"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: shared_context GENERIC_RISK_GLUE"
+      }
+    }
+  ]
+}

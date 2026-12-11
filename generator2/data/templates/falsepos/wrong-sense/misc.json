@@ -1,0 +1,273 @@
+{
+  "family": "misc",
+  "scope": "falsepos/wrong-sense",
+  "records": [
+    {
+      "id": "inflation_rate_statement",
+      "skeleton": "The inflation rate increased during the year.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:misc suffix ban",
+      "fixed_spans": [
+        {
+          "text": "The inflation rate increased during the year",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:misc suffix ban"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: misc counter-cases, inflation rate NONE"
+      }
+    },
+    {
+      "id": "weather_conditions",
+      "skeleton": "Severe weather conditions disrupted operations at the plant.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:misc suffix restriction",
+      "fixed_spans": [
+        {
+          "text": "Severe weather conditions disrupted operations at the plant",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:misc suffix restriction"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: misc counter-cases, weather conditions NONE"
+      }
+    },
+    {
+      "id": "property_tax",
+      "skeleton": "{subject} property taxes increased following reassessment.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:misc PROPERTY configuration",
+      "fixed_spans": [
+        {
+          "text": "property taxes increased following reassessment",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:misc PROPERTY configuration"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: misc counter-cases, property tax NONE"
+      }
+    },
+    {
+      "id": "catastrophe_losses",
+      "skeleton": "{subject} recorded catastrophe losses from the hurricane.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:misc suffix ban",
+      "fixed_spans": [
+        {
+          "text": "recorded catastrophe losses from the hurricane",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:misc suffix ban"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: misc counter-cases, catastrophe loss NONE"
+      }
+    },
+    {
+      "id": "longevity_risk_assumption",
+      "skeleton": "{subject} pension obligation reflects longevity risk assumptions.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:misc suffix ban",
+      "fixed_spans": [
+        {
+          "text": "pension obligation reflects longevity risk assumptions",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:misc suffix ban"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: misc counter-cases, longevity risk NONE"
+      }
+    },
+    {
+      "id": "economic_growth_statement",
+      "skeleton": "Economic growth slowed in the region.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:misc suffix ban",
+      "fixed_spans": [
+        {
+          "text": "Economic growth slowed in the region",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:misc suffix ban"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: misc counter-cases, economic growth NONE"
+      }
+    },
+    {
+      "id": "energy_price_volatility",
+      "skeleton": "Volatility in energy prices affected operating results.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:VOLATILITY",
+      "fixed_spans": [
+        {
+          "text": "Volatility in energy prices affected operating results",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:VOLATILITY"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: misc VOLATILITY lookbehinds; counter-case of record"
+      }
+    }
+  ]
+}

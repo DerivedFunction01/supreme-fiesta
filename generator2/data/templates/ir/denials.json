@@ -1,0 +1,428 @@
+{
+  "family": "ir/denials",
+  "scope": "ir",
+  "records": [
+    {
+      "id": "den_express_nonuse",
+      "skeleton": "{subject} {neg} currently {verb_use} derivative financial instruments, such as {instrument}, to {manage} {poss} exposure to changes in interest rates for {poss} debt instruments and investment securities. As of {anchor_date} and {prior_date}, {subject} had {notional} and {amount} of debt and investment balances, respectively.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "neg": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "prior_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "notional": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "amount": {
+          "kind": "state",
+          "source": "notional"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "currently",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "derivative financial",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "instruments, such as",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": ", to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "exposure to changes in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "interest rates for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "debt instruments and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "investment securities. As of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "and",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "had",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "and",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "of debt and investment",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        },
+        {
+          "text": "balances, respectively.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T1"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T1"
+      }
+    },
+    {
+      "id": "den_did_not_hold",
+      "skeleton": "{subject} had no {instrument} outstanding as of {anchor_date}. {subject} {neg} {verb_hold} derivative positions at any time during {fiscal_year}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "neg": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        },
+        "verb_hold": {
+          "kind": "paradigm",
+          "source": "hold:usage",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "had no",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "outstanding as of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "derivative positions at any",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "time during",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:did_not_hold"
+      ],
+      "grounds": "INACTIVE",
+      "category": "ir",
+      "provenance": {
+        "source": "S9",
+        "evidence": "lane 11 nonuse construction inventory"
+      }
+    },
+    {
+      "id": "den_absence_mix",
+      "skeleton": "{subject} {manage} {poss} exposure to interest rate movements through the composition of {poss} borrowings, maintaining a mix of fixed-rate and floating-rate debt and adjusting that mix as market conditions change.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "exposure to interest rate",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "movements through the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "composition of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "borrowings, maintaining a",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "mix of fixed-rate and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "floating-rate debt and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "adjusting that mix as market",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        },
+        {
+          "text": "conditions change.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:absence-forms"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:absence"
+      ],
+      "grounds": "INACTIVE",
+      "category": "ir",
+      "provenance": {
+        "source": "S9",
+        "evidence": "lane 11 nonuse construction inventory"
+      }
+    },
+    {
+      "id": "den_trading_denial",
+      "skeleton": "{subject} {neg} engage in speculative or trading activities.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "neg": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "engage in speculative or",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:trading-denial"
+        },
+        {
+          "text": "trading activities.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:trading-denial"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "ir",
+      "provenance": {
+        "source": "S10",
+        "evidence": "mined-templates-ir T16; stance denial form"
+      }
+    },
+    {
+      "id": "den_not_authorized",
+      "skeleton": "{subject} {neg_be} authorized to {verb_enter} derivative transactions and has no policy permitting the {verb_use} of interest rate derivative instruments.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "neg_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "verb_enter": {
+          "kind": "paradigm",
+          "source": "enter:intent",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "verb_use": {
+          "kind": "paradigm",
+          "source": "use:usage",
+          "filters": {
+            "form": "base"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "authorized to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B8"
+        },
+        {
+          "text": "derivative transactions and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B8"
+        },
+        {
+          "text": "has no policy permitting the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B8"
+        },
+        {
+          "text": "of interest rate derivative",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B8"
+        },
+        {
+          "text": "instruments.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B8"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "NONUSE:denial"
+      ],
+      "grounds": "INACTIVE",
+      "category": "ir",
+      "provenance": {
+        "source": "S8",
+        "evidence": "R-B8 (permission is not use)"
+      }
+    }
+  ]
+}

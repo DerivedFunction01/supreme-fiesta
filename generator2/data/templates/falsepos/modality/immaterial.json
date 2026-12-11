@@ -1,0 +1,114 @@
+{
+  "family": "immaterial",
+  "scope": "falsepos/modality",
+  "records": [
+    {
+      "id": "immaterial_effect_dismissal",
+      "skeleton": "The effect of derivative instruments on the financial statements was immaterial.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D7",
+      "fixed_spans": [
+        {
+          "text": "The effect of derivative instruments on the financial statements was immaterial",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:IMMATERIAL_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: stage-2 tier 0 IMMATERIAL_REGEX; org-gaps G11"
+      }
+    },
+    {
+      "id": "immaterial_fair_value_dismissal",
+      "skeleton": "The fair value of the instruments was not material.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D7",
+      "fixed_spans": [
+        {
+          "text": "The fair value of the instruments was not material",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:IMMATERIAL_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: stage-2 tier 0 IMMATERIAL_REGEX; org-gaps G11"
+      }
+    },
+    {
+      "id": "immaterial_notional_dismissal",
+      "skeleton": "The notional amount was immaterial.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D7",
+      "fixed_spans": [
+        {
+          "text": "The notional amount was immaterial",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:IMMATERIAL_REGEX"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger verb_regex build_immaterial_regexes specimen: 'The notional amount was immaterial' (de minimis dismissal, R-D7)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "family": "proceedings",
+  "scope": "contexts",
+  "records": [
+    {
+      "id": "proc_pending_general",
+      "skeleton": "{subject} {be} involved in various legal proceedings, including product liability, employment, and commercial disputes, arising in the ordinary course of {poss} business.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py litigation_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "involved in various legal proceedings, including product liability, employment, and commercial disputes, arising in the ordinary course of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        },
+        {
+          "text": "business.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        }
+      ]
+    },
+    {
+      "id": "proc_defendant_dated",
+      "skeleton": "As of {anchor}, {subject} {be} a defendant in several lawsuits related to product liability and securities matters in the courts of the jurisdictions in which {obj} {operate}.",
+      "slots": {
+        "anchor": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        },
+        "operate": {
+          "kind": "paradigm",
+          "source": "operate:usage",
+          "filters": {
+            "form": "third_singular"
+          }
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py litigation_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "As of",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:date-opener"
+        },
+        {
+          "text": ",",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:clause-separator"
+        },
+        {
+          "text": "a defendant in several lawsuits related to product liability and securities matters in the courts of the jurisdictions in which",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        },
+        {
+          "text": ".",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        }
+      ]
+    },
+    {
+      "id": "proc_derivative_action_notice",
+      "skeleton": "All securities holders of {subject} are hereby notified that a settlement has been reached as to claims asserted in the above-captioned consolidated shareholder derivative action pending in the United States District Court for the District of Delaware (the \"Derivative Action\"), on behalf of {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py litigation_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "All securities holders of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        },
+        {
+          "text": "are hereby notified that a settlement has been reached as to claims asserted in the above-captioned consolidated shareholder derivative action pending in the United States District Court for the District of Delaware (the \"Derivative Action\"), on behalf of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:old2-legal-shareholder-derivative-notice"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "proc_assessment_material",
+      "skeleton": "Management {believe} that the ultimate resolution of these matters will not have a material adverse effect on {poss} financial position, results of operations, or cash flows of {obj}.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        },
+        "believe": {
+          "kind": "paradigm",
+          "source": "believe:usage",
+          "filters": {
+            "form": "third_singular"
+          }
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py litigation_assessment_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "Management",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": "that the ultimate resolution of these matters will not have a material adverse effect on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": "financial position, results of operations, or cash flows of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "proc_assessment_no_material_impact",
+      "skeleton": "While the outcome of these proceedings cannot be predicted with certainty, management does not believe they will have a material impact on the consolidated financial statements of {obj}.",
+      "slots": {
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py litigation_assessment_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "While the outcome of these proceedings cannot be predicted with certainty, management does not believe they will have a material impact on the consolidated financial statements of",
+          "reason": "TERM_OF_ART",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "proc_meritorious_defenses",
+      "skeleton": "{subject} {believe} it has meritorious defenses and intends to vigorously defend the claims asserted against {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "believe": {
+          "kind": "paradigm",
+          "source": "believe:usage"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py litigation_assessment_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "it has meritorious defenses and intends to vigorously defend the claims asserted against",
+          "reason": "TERM_OF_ART",
+          "citation": "mined:old2-legal_data-assessment"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    },
+    {
+      "id": "proc_outcome_dismissal",
+      "skeleton": "The court granted {poss} motion to dismiss the class action lawsuit in full, and the claims against {obj} were dismissed.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py lawsuit_outcome_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "The court granted",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        },
+        {
+          "text": "motion to dismiss the class action lawsuit in full, and the claims against",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        },
+        {
+          "text": "were dismissed.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:EXCLUDE_REGEX_LEGAL_LITIGATION"
+        }
+      ]
+    },
+    {
+      "id": "proc_outcome_settlement",
+      "skeleton": "{subject} reached a settlement agreement in the matter, agreeing to pay {notional} without admitting any wrongdoing in connection with {obj}.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "notional": {
+          "kind": "array",
+          "source": "amounts",
+          "filters": {
+            "context": "notional"
+          }
+        },
+        "obj": {
+          "kind": "array",
+          "source": "self_reference_object"
+        }
+      },
+      "classes": [
+        "ir",
+        "fx",
+        "cp",
+        "cr",
+        "eq"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "contexts",
+      "surface": "both",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/legal_data.py lawsuit_outcome_templates"
+      },
+      "fixed_spans": [
+        {
+          "text": "reached a settlement agreement in the matter, agreeing to pay",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-outcomes"
+        },
+        {
+          "text": "without admitting any wrongdoing in connection with",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-legal_data-outcomes"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ]
+    }
+  ]
+}

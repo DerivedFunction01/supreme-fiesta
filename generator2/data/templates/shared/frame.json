@@ -1,0 +1,350 @@
+{
+ "family": "frame",
+ "scope": "shared",
+ "records": [
+  {
+   "id": "sh_frm_enter",
+   "skeleton": "{subject} {enter} {instrument}.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "enter": {
+     "kind": "paradigm",
+     "source": "enter:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 16 frame forms"
+   },
+   "fixed_spans": [
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_frm_opener_use",
+   "skeleton": "{opener} {subject} {use} {instrument}.",
+   "slots": {
+    "opener": {
+     "kind": "array",
+     "source": "openers"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "use": {
+     "kind": "paradigm",
+     "source": "use:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 frame forms"
+   },
+   "fixed_spans": [
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_frm_passive_held",
+   "skeleton": "{instrument} are {hold} by {subject}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "matrix M17 entry-verb constructions"
+   },
+   "fixed_spans": [
+    {
+     "text": "are",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "by",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_frm_as_of_hold",
+   "skeleton": "As of {anchor_date}, {subject} {hold} {instrument}.",
+   "slots": {
+    "anchor_date": {
+     "kind": "state",
+     "source": "anchor_date"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "hold": {
+     "kind": "paradigm",
+     "source": "hold:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 15 anchor forms"
+   },
+   "fixed_spans": [
+    {
+     "text": "As of",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": ",",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:clause-separator"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_frm_during_year_enter",
+   "skeleton": "During the year ended {anchor_date}, {subject} {enter} {instrument}.",
+   "slots": {
+    "anchor_date": {
+     "kind": "state",
+     "source": "anchor_date"
+    },
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "enter": {
+     "kind": "paradigm",
+     "source": "enter:transaction"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "INITIATE"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 15 period forms"
+   },
+   "fixed_spans": [
+    {
+     "text": "During the year ended",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:period-form"
+    },
+    {
+     "text": ",",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:clause-separator"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_frm_employ",
+   "skeleton": "{subject} {employ} {instrument} in {possessive} risk management activities.",
+   "slots": {
+    "subject": {
+     "kind": "state",
+     "source": "subject_form"
+    },
+    "employ": {
+     "kind": "paradigm",
+     "source": "employ:usage"
+    },
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "possessive": {
+     "kind": "array",
+     "source": "self_reference_possessive"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [
+    "HOLD"
+   ],
+   "grounds": "ACTIVE_YE",
+   "category": "shared",
+   "provenance": {
+    "source": "S1",
+    "evidence": "old2 per-class sentence classes"
+   },
+   "fixed_spans": [
+    {
+     "text": "in",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": "risk management activities",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:RISK_MANAGEMENT_TERMS"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

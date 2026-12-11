@@ -1,0 +1,201 @@
+{
+  "family": "cp/dedesignation",
+  "scope": "cp",
+  "records": [
+    {
+      "id": "ded-event",
+      "skeleton": "{subject} {dedesignate} {position} during the year.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "dedesignate": {
+          "kind": "paradigm",
+          "source": "dedesignate:accounting"
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DEDESIGNATE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "during the year.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B6"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "lane 14 designation event-form inventory; register R-B6"
+      }
+    },
+    {
+      "id": "ded-event-pre2001-substance",
+      "skeleton": "{subject} ceased deferral accounting for {position} when the forecasted transaction was no longer probable.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "DEDESIGNATE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "ceased deferral accounting for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B6"
+        },
+        {
+          "text": "when the forecasted transaction was no longer probable",
+          "reason": "ATTESTED_ONLY",
+          "citation": "rule:R-B6"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "rule:R-B6"
+        }
+      ],
+      "provenance": {
+        "source": "S8",
+        "evidence": "register R-B6, pre-2001 substance forms"
+      }
+    },
+    {
+      "id": "ded-may-dedesignate",
+      "skeleton": "{subject} may {dedesignate} {position} at any time, at which point hedge accounting is {discontinue} prospectively.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "dedesignate": {
+          "kind": "paradigm",
+          "source": "dedesignate:accounting",
+          "filters": {
+            "form": "base"
+          }
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        },
+        "discontinue": {
+          "kind": "paradigm",
+          "source": "discontinue:accounting",
+          "filters": {
+            "form": "past"
+          }
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DEDESIGNATE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "may",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-hedge_discontinuation_templates"
+        },
+        {
+          "text": "at any time, at which point hedge accounting is",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-hedge_discontinuation_templates"
+        },
+        {
+          "text": "prospectively.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-hedge_discontinuation_templates"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/template_definitions.py hedge_discontinuation_templates (de-designation at any time)"
+      }
+    },
+    {
+      "id": "ded-no-longer-effective",
+      "skeleton": "{subject} {dedesignate} {position} because the hedge was no longer highly effective in offsetting changes in the fair value of the hedged item.",
+      "slots": {
+        "subject": {
+          "kind": "state",
+          "source": "subject_form"
+        },
+        "dedesignate": {
+          "kind": "paradigm",
+          "source": "dedesignate:accounting",
+          "filters": {
+            "form": "past"
+          }
+        },
+        "position": {
+          "kind": "state",
+          "source": "position_form"
+        }
+      },
+      "classes": [
+        "cp"
+      ],
+      "eras": [
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "DEDESIGNATE"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "cp",
+      "fixed_spans": [
+        {
+          "text": "because the hedge was no longer highly effective in offsetting changes in the fair value of the hedged item.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:old2-template_definitions-hedge_discontinuation_templates"
+        }
+      ],
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 defs/template_definitions.py hedge_discontinuation_templates (no-longer-highly-effective frame)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "family": "contextual",
+  "scope": "falsepos/proximity",
+  "records": [
+    {
+      "id": "senior_notes_title_year",
+      "skeleton": "The 2029 senior notes bear interest at a fixed rate.",
+      "slots": {},
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-A1",
+      "fixed_spans": [
+        {
+          "text": "The 2029 senior notes bear interest at a fixed rate",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:title_regex"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: cleaner target 7, title year chains; org-gaps G10"
+      }
+    },
+    {
+      "id": "debt_maturity_year",
+      "skeleton": "{subject} long-term debt matures in 2028.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-A1",
+      "fixed_spans": [
+        {
+          "text": "long-term debt matures in 2028",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:maturity_regex"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: cleaner target 8, maturity years; org-gaps G10"
+      }
+    },
+    {
+      "id": "pnl_quant_chain",
+      "skeleton": "Net income was {notional}.",
+      "slots": {
+        "notional": {
+          "kind": "array",
+          "source": "amounts",
+          "filters": {
+            "context": "notional"
+          }
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:pnl_regex",
+      "fixed_spans": [
+        {
+          "text": "Net income was",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:pnl_regex"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: cleaner target 10, P&L quant chains; org-gaps G10"
+      }
+    },
+    {
+      "id": "syndication_bank_list",
+      "skeleton": "The facility was arranged by a syndicate of banks and financial institutions.",
+      "slots": {},
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "tagger:BANK_ENTITIES",
+      "fixed_spans": [
+        {
+          "text": "The facility was arranged by a syndicate of banks and financial institutions",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:BANK_ENTITIES"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: ir BANK_ENTITIES density check; org-gaps G10"
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "family": "generic",
+  "scope": "falsepos/unanchored",
+  "records": [
+    {
+      "id": "modal_risk_programme",
+      "skeleton": "{subject} may, from time to time, engage in risk management activities.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D4",
+      "fixed_spans": [
+        {
+          "text": "may, from time to time, engage in risk management activities",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:POTENTIAL_INDICATORS"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: verb_core POTENTIAL_INDICATORS"
+      }
+    },
+    {
+      "id": "generic_hedging_no_instrument",
+      "skeleton": "{subject} {verb} hedging techniques as part of {poss} risk management programme.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb": {
+          "kind": "paradigm",
+          "source": "use:usage"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-B12",
+      "fixed_spans": [
+        {
+          "text": "hedging techniques as part of",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:HEDGING_CONTEXT_TERMS"
+        },
+        {
+          "text": "risk management programme",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:GENERIC_RISK_GLUE"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: shared_context GENERIC_RISK_GLUE"
+      }
+    },
+    {
+      "id": "unanchored_negation",
+      "skeleton": "{subject} {neg} engage in such transactions.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "neg": {
+          "kind": "paradigm",
+          "source": "negate_do:negation"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-B12",
+      "fixed_spans": [
+        {
+          "text": "engage in such transactions",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:unanchored-negation"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: gen bare-instrument restrictions"
+      }
+    }
+  ]
+}

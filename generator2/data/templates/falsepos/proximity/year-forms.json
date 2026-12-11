@@ -1,0 +1,133 @@
+{
+  "family": "year-forms",
+  "scope": "falsepos/proximity",
+  "records": [
+    {
+      "id": "founding_year_statement",
+      "skeleton": "{subject} {have} conducted operations since 1998.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "have": {
+          "kind": "state",
+          "source": "aux_have"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "specimen:founding-year",
+      "fixed_spans": [
+        {
+          "text": "conducted operations since 1998",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:founding-year"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: old year_deletion family; matrix M26"
+      }
+    },
+    {
+      "id": "year_over_year_pair",
+      "skeleton": "Revenues increased in 2024 compared with 2023.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "specimen:year-pair",
+      "fixed_spans": [
+        {
+          "text": "Revenues increased in 2024 compared with 2023",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:year-pair"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: cleaner contextual-year targets; matrix M26"
+      }
+    },
+    {
+      "id": "copyright_year_line",
+      "skeleton": "Copyright 2024. All rights reserved.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "specimen:copyright-year",
+      "fixed_spans": [
+        {
+          "text": "Copyright 2024",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:copyright-year"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        },
+        {
+          "text": "All rights reserved",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "specimen:copyright-year"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S9",
+        "evidence": "tagger guard inventory: old year_deletion family; matrix M26"
+      }
+    }
+  ]
+}

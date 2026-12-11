@@ -1,0 +1,266 @@
+{
+ "family": "time",
+ "scope": "shared",
+ "records": [
+  {
+   "id": "sh_time_as_of",
+   "skeleton": "As of {anchor_date},",
+   "slots": {
+    "anchor_date": {
+     "kind": "state",
+     "source": "anchor_date"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 15 time forms"
+   },
+   "fixed_spans": [
+    {
+     "text": "As of",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:function-word"
+    },
+    {
+     "text": ",",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:clause-separator"
+    }
+   ]
+  },
+  {
+   "id": "sh_time_year_ended",
+   "skeleton": "for the year ended {anchor_date}",
+   "slots": {
+    "anchor_date": {
+     "kind": "state",
+     "source": "anchor_date"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 15 time forms"
+   },
+   "fixed_spans": [
+    {
+     "text": "for the year ended",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:period-form"
+    }
+   ]
+  },
+  {
+   "id": "sh_time_months_ended",
+   "skeleton": "during the three months ended {anchor_date}",
+   "slots": {
+    "anchor_date": {
+     "kind": "state",
+     "source": "anchor_date"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S10",
+    "evidence": "matrix Intent 15 time forms"
+   },
+   "fixed_spans": [
+    {
+     "text": "during the three months ended",
+     "reason": "ATTESTED_ONLY",
+     "citation": "grammar:period-form"
+    }
+   ]
+  },
+  {
+   "id": "sh_time_tenor",
+   "skeleton": "{instrument} with maturities of {tenor}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "tenor": {
+     "kind": "array",
+     "source": "tenors"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "matrix M22 MAT_FUT"
+   },
+   "fixed_spans": [
+    {
+     "text": "with maturities of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:MAT_FUT forms"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_time_remaining_term",
+   "skeleton": "{instrument} have a remaining term of {rem_term}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "rem_term": {
+     "kind": "array",
+     "source": "rem_term"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "stage-3 check_remaining_term"
+   },
+   "fixed_spans": [
+    {
+     "text": "have a remaining term of",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:REM_TERM"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  },
+  {
+   "id": "sh_time_maturity_on",
+   "skeleton": "{instrument} mature on {maturity_date}.",
+   "slots": {
+    "instrument": {
+     "kind": "entity",
+     "source": "instruments"
+    },
+    "maturity_date": {
+     "kind": "state",
+     "source": "maturity_date"
+    }
+   },
+   "classes": [
+    "ir",
+    "fx",
+    "cp",
+    "cr",
+    "eq",
+    "gen"
+   ],
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "realizes": [],
+   "grounds": "none",
+   "category": "shared",
+   "provenance": {
+    "source": "S9",
+    "evidence": "matrix M22 MAT_FUT"
+   },
+   "fixed_spans": [
+    {
+     "text": "mature on",
+     "reason": "ATTESTED_ONLY",
+     "citation": "tagger:MAT_FUT forms"
+    },
+    {
+     "text": ".",
+     "reason": "GRAMMAR_FRAME",
+     "citation": "grammar:statement-terminator"
+    }
+   ]
+  }
+ ]
+}

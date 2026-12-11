@@ -1,0 +1,357 @@
+{
+  "family": "ir/tables",
+  "scope": "ir",
+  "records": [
+    {
+      "id": "tab_swaps_summary_pre133",
+      "skeleton": "A summary of {poss} {instrument} follows. {rows}",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "rows": {
+          "kind": "derived",
+          "source": "grouped_instruments"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "A summary of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        },
+        {
+          "text": "follows.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T5"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T5"
+      }
+    },
+    {
+      "id": "tab_wa_rates_119",
+      "skeleton": "Notional principal and weighted average rates for {poss} {instrument} were as follows: {rows}",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "rows": {
+          "kind": "derived",
+          "source": "grouped_instruments"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "Notional principal and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "weighted average rates for",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        },
+        {
+          "text": "were as follows:",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T6"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T6"
+      }
+    },
+    {
+      "id": "tab_terms_fair_values_133",
+      "skeleton": "The following table summarizes the terms and fair values of {poss} derivative financial instruments at {anchor_date}: {rows}",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "anchor_date": {
+          "kind": "state",
+          "source": "anchor_date"
+        },
+        "rows": {
+          "kind": "derived",
+          "source": "grouped_instruments"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "The following table",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T9"
+        },
+        {
+          "text": "summarizes the terms and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T9"
+        },
+        {
+          "text": "fair values of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T9"
+        },
+        {
+          "text": "derivative financial",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T9"
+        },
+        {
+          "text": "instruments at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T9"
+        },
+        {
+          "text": ":",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas133"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T9"
+      }
+    },
+    {
+      "id": "tab_location_fv_161",
+      "skeleton": "The following tables summarize the location and fair value of derivative instruments on {poss} consolidated balance sheets: {rows}",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "rows": {
+          "kind": "derived",
+          "source": "grouped_instruments"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "The following tables",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T12"
+        },
+        {
+          "text": "summarize the location and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T12"
+        },
+        {
+          "text": "fair value of derivative",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T12"
+        },
+        {
+          "text": "instruments on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T12"
+        },
+        {
+          "text": "consolidated balance sheets:",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T12"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T12"
+      }
+    },
+    {
+      "id": "tab_per_swap_detail_161",
+      "skeleton": "{rows} These derivative financial instruments are comprised of {instrument} {verb_designate} and qualifying as cash flow hedges.",
+      "slots": {
+        "rows": {
+          "kind": "derived",
+          "source": "grouped_instruments"
+        },
+        "instrument": {
+          "kind": "entity",
+          "source": "instruments",
+          "filters": {
+            "instrument": "interest_rate_swap"
+          }
+        },
+        "verb_designate": {
+          "kind": "paradigm",
+          "source": "designate:accounting",
+          "filters": {
+            "form": "past"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "These derivative financial",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T16"
+        },
+        {
+          "text": "instruments are comprised of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T16"
+        },
+        {
+          "text": "and qualifying as",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T16"
+        },
+        {
+          "text": "cash flow hedges.",
+          "reason": "TERM_OF_ART",
+          "citation": "pronouncement:sfas-133"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "fas161"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T16"
+      }
+    },
+    {
+      "id": "tab_offsetting_gross",
+      "skeleton": "The following table {presents} notional amounts and gross fair values of derivative assets and liabilities which {neg_be} offset in the consolidated balance sheets: {rows}",
+      "slots": {
+        "neg_be": {
+          "kind": "paradigm",
+          "source": "negate_be:negation"
+        },
+        "rows": {
+          "kind": "derived",
+          "source": "grouped_instruments"
+        },
+        "presents": {
+          "kind": "paradigm",
+          "source": "present:usage",
+          "filters": {
+            "form": "third_singular"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "The following table",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T17"
+        },
+        {
+          "text": "notional amounts and gross",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T17"
+        },
+        {
+          "text": "fair values of derivative",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T17"
+        },
+        {
+          "text": "assets and liabilities which",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T17"
+        },
+        {
+          "text": "offset in the consolidated",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T17"
+        },
+        {
+          "text": "balance sheets:",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T17"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "HOLD"
+      ],
+      "grounds": "ACTIVE_YE",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T17"
+      }
+    }
+  ]
+}

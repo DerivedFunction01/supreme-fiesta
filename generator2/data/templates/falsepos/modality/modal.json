@@ -1,0 +1,119 @@
+{
+  "family": "modal",
+  "scope": "falsepos/modality",
+  "records": [
+    {
+      "id": "sensitivity_analysis_disclosure",
+      "skeleton": "A sensitivity analysis of a hypothetical adverse change is presented for discussion purposes.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D4",
+      "fixed_spans": [
+        {
+          "text": "A sensitivity analysis of a hypothetical adverse change is presented for discussion purposes",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:HYPOTHETICAL_PHRASES"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: hypo sensitivity battery; census S2 spot form"
+      }
+    },
+    {
+      "id": "potential_future_use",
+      "skeleton": "{subject} may in the future enter into derivative contracts.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        }
+      },
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D4",
+      "fixed_spans": [
+        {
+          "text": "may in the future enter into derivative contracts",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:POTENTIAL_INDICATORS"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: verb_core POTENTIAL_INDICATORS; register R-D4"
+      }
+    },
+    {
+      "id": "counterfactual_would_have",
+      "skeleton": "Had the Company entered into such contracts, results would have differed.",
+      "slots": {},
+      "classes": [
+        "gen"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "fp-only",
+      "category": "falsepos",
+      "defeated_by": "R-D4",
+      "fixed_spans": [
+        {
+          "text": "Had the Company entered into such contracts, results would have differed",
+          "reason": "SPECIMEN_LITERAL",
+          "citation": "tagger:HYPOTHETICAL_STRICT"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:statement-terminator"
+        }
+      ],
+      "provenance": {
+        "source": "S4",
+        "evidence": "tagger guard inventory: hypo HYPOTHETICAL_STRICT forms"
+      }
+    }
+  ]
+}

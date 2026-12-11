@@ -1,0 +1,34 @@
+# Cell lifecycle states, as data. A state names where one
+# (entity, year, class) cell stands; terminal states end the cell's
+# lifecycle. Programmes may not add states locally: a new state is a
+# change here, reviewed as spec.
+states:
+  - id: pending
+    label: Pending
+    terminal: false
+    meaning: Named in scope, not yet queued for work.
+  - id: claimed
+    label: Claimed
+    terminal: false
+    meaning: Drawn into a work packet by a claim.
+  - id: open
+    label: Open
+    terminal: false
+    meaning: Under active work or review.
+  - id: decided
+    label: Decided
+    terminal: false
+    meaning: A decision is recorded; completion not yet authorized.
+  - id: done
+    label: Done
+    terminal: true
+    meaning: Complete under an authorization; the cell is closed.
+
+# Flags are orthogonal to states: a flag annotates a cell without
+# moving it. The dedesignated flag retires a class or cell from the
+# active scope while keeping its record.
+flags:
+  - id: dedesignated
+    label: Dedesignated
+    meaning: Retired from active scope by ruling; records remain
+      readable, no new work is drawn against the cell.

@@ -1,0 +1,517 @@
+{
+  "family": "ir/context",
+  "scope": "ir",
+  "records": [
+    {
+      "id": "ctx_facility_pricing",
+      "skeleton": "The revolving loan {carries} an interest rate equal to the lower of {index_a} plus {spread_a}, or the {index_b} rate plus {spread_b}.",
+      "slots": {
+        "index_a": {
+          "kind": "entity",
+          "source": "rates",
+          "filters": {
+            "underlying": "prime-rate"
+          }
+        },
+        "spread_a": {
+          "kind": "array",
+          "source": "amounts",
+          "filters": {
+            "context": "spread"
+          }
+        },
+        "index_b": {
+          "kind": "entity",
+          "source": "rates"
+        },
+        "spread_b": {
+          "kind": "array",
+          "source": "amounts",
+          "filters": {
+            "context": "spread"
+          }
+        },
+        "carries": {
+          "kind": "paradigm",
+          "source": "carry:usage",
+          "filters": {
+            "form": "third_singular"
+          }
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "The revolving loan",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": "an interest rate equal to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": "the lower of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": "plus",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": ", or the",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        },
+        {
+          "text": "rate plus",
+          "reason": "ATTESTED_ONLY",
+          "citation": "mined:T2"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S6",
+        "evidence": "mined-templates-ir T2"
+      }
+    },
+    {
+      "id": "ctx_mix_exposure",
+      "skeleton": "{subject} debt structure consists of a mix of fixed-rate and floating-rate borrowings, and {poss} exposure to interest rate movements arises from the floating-rate portion of that debt and from borrowings that will reprice or mature within {rem_term}.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "rem_term": {
+          "kind": "array",
+          "source": "rem_term"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "debt structure consists of a",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "mix of fixed-rate and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "floating-rate borrowings,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "exposure to interest rate",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "movements arises from the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "floating-rate portion of",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "that debt and from",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "borrowings that will reprice",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": "or mature within",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:debt-mix-context"
+        },
+        {
+          "text": ".",
+          "reason": "GRAMMAR_FRAME",
+          "citation": "grammar:frame"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "ir_data.py DebtMix exposure forms"
+      }
+    },
+    {
+      "id": "ctx_benchmark_pricing",
+      "skeleton": "{poss} borrowings bear interest at rates based on {index}, and changes in that benchmark affect {poss} interest expense on variable-rate debt as the borrowings reprice.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "index": {
+          "kind": "entity",
+          "source": "rates"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "borrowings bear interest at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "rates based on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": ", and changes in that",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "benchmark affect",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "interest expense on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "variable-rate debt as the",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "borrowings reprice.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S4",
+        "evidence": "ir_regex IR_CONTEXT_TERMS"
+      }
+    },
+    {
+      "id": "ctx_refinancing_exposure",
+      "skeleton": "{subject} {be} exposed to interest rate risk on borrowings scheduled to mature in {fiscal_year}, which will need to be refinanced at then-prevailing rates, and on {poss} investments in debt securities, whose values move inversely with changes in market interest rates.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "be": {
+          "kind": "state",
+          "source": "aux_be"
+        },
+        "fiscal_year": {
+          "kind": "state",
+          "source": "fiscal_year"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "exposed to interest rate",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "risk on borrowings scheduled",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "to mature in",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": ", which will need to be",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "refinanced at",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "then-prevailing rates, and",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "on",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "investments in debt",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "securities, whose values",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "move inversely with changes",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        },
+        {
+          "text": "in market interest rates.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "tagger:IR_CONTEXT_TERMS"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133",
+        "fas161",
+        "offsetting_asu"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S4",
+        "evidence": "ir_regex IR_CONTEXT_TERMS"
+      }
+    },
+    {
+      "id": "ctx_mix_strategy_portfolio",
+      "skeleton": "{subject} {maintain} a portfolio of both fixed and variable rate debt to {manage} {poss} exposure to interest rate movements.",
+      "slots": {
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "maintain": {
+          "kind": "paradigm",
+          "source": "maintain:usage"
+        },
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "a portfolio of both fixed and variable rate debt to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        },
+        {
+          "text": "exposure to interest rate movements.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 ir_data.py debt_strategy_templates (portfolio-of-debt strategy frame)"
+      }
+    },
+    {
+      "id": "ctx_mix_strategy_employs",
+      "skeleton": "To {manage} {poss} exposure to changes in interest rates, {subject} {verb_employ} a mix of fixed-rate and variable-rate debt instruments.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "subject": {
+          "kind": "array",
+          "source": "subjects"
+        },
+        "verb_employ": {
+          "kind": "paradigm",
+          "source": "employ:usage"
+        },
+        "manage": {
+          "kind": "paradigm",
+          "source": "manage:usage"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "To",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        },
+        {
+          "text": "exposure to changes in interest rates,",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        },
+        {
+          "text": "a mix of fixed-rate and variable-rate debt instruments.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 ir_data.py debt_strategy_templates (employs-a-mix frame)"
+      }
+    },
+    {
+      "id": "ctx_mix_natural_hedge",
+      "skeleton": "{poss} debt portfolio {include} both fixed and variable rate instruments to {provide} a natural hedge against interest rate movements.",
+      "slots": {
+        "poss": {
+          "kind": "array",
+          "source": "self_reference_possessive"
+        },
+        "include": {
+          "kind": "paradigm",
+          "source": "include:usage",
+          "filters": {
+            "form": "third_singular"
+          }
+        },
+        "provide": {
+          "kind": "paradigm",
+          "source": "provide:usage"
+        }
+      },
+      "fixed_spans": [
+        {
+          "text": "debt portfolio",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        },
+        {
+          "text": "both fixed and variable rate instruments to",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        },
+        {
+          "text": "a natural hedge against interest rate movements.",
+          "reason": "ATTESTED_ONLY",
+          "citation": "specimen:old2-debt-strategy"
+        }
+      ],
+      "classes": [
+        "ir"
+      ],
+      "eras": [
+        "pre2001",
+        "fas133"
+      ],
+      "realizes": [
+        "MENTION"
+      ],
+      "grounds": "none",
+      "category": "ir",
+      "provenance": {
+        "source": "S1",
+        "evidence": "old2 ir_data.py debt_strategy_templates (natural-hedge frame)"
+      }
+    }
+  ]
+}
