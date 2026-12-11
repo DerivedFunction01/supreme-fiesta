@@ -1,0 +1,44 @@
+"""Scanner proofs on constructed specimens.
+
+Forbidden strings are assembled from fragments in the tests, so this
+file does not carry the literals the scanners hunt.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from tools.scanners import infra_paths, live_specifics, run_all, scratch_residue
+
+
+def _tree(tmp_path: Path, files: dict[str, str]) -> Path:
+    for name, text in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    return tmp_path
+
+
+def test_clean_tree_passes(tmp_path: Path) -> None:
+    root = _tree(tmp_path, {"module.py": "VALUE = 1\n", "doc.md": "# Title\n"})
+    assert run_all.run_all(root) == 0
+
+
+def test_infra_path_flagged(tmp_path: Path) -> None:
+    bad = "/" + "ho" + "me" + "/someone/project/file.py"
+    root = _tree(tmp_path, {"module.py": f"P = '{bad}'\n"})
+    hits = infra_paths.scan(root)
+    assert hits and hits[0][2] == "infra-paths"
+
+
+def test_accession_flagged(tmp_path: Path) -> None:
+    accession = "0000320193" + "-23-" + "000106"
+    root = _tree(tmp_path, {"doc.md": f"see {accession}\n"})
+    hits = live_specifics.scan(root)
+    assert hits and hits[0][2] == "live-specifics"
+
+
+def test_scratch_residue_flagged(tmp_path: Path) -> None:
+    root = _tree(tmp_path, {"scratch/notes.md": "draft\n", "run.log": "x\n"})
+    hits = scratch_residue.scan(root)
+    assert len(hits) == 2

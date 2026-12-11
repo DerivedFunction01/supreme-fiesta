@@ -1,0 +1,13 @@
+# Eras, as data. An era is a named period resolved against a
+# boundary parameter the consuming programme supplies in its own
+# register; this file carries the generic shapes only, never a
+# programme's priced boundary.
+eras:
+  - id: early
+    label: Early era
+    rule: "year < boundary_year"
+    parameter: boundary_year
+  - id: late
+    label: Late era
+    rule: "year >= boundary_year"
+    parameter: boundary_year

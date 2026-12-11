@@ -1,0 +1,2921 @@
+{
+ "count": 118,
+ "population": "the 118 quoted-operand NEAR leaves of the battery",
+ "specimens": [
+  {
+   "chain_emission": [
+    "near(fair,value,1)",
+    "near(fair,none,10)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "set-material-or-withdrawn",
+    "form": null
+   },
+   "id": "gen.zero_fv_none",
+   "quoted_query": "none NEAR(10) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(fair,value,1)",
+    "near(fair,nil,10)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "set-material-or-withdrawn",
+    "form": null
+   },
+   "id": "gen.zero_fv_nil",
+   "quoted_query": "nil NEAR(10) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(fair,value,1)",
+    "near(0,fair,10)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "set-material-or-withdrawn",
+    "form": null
+   },
+   "id": "gen.zero_fv_0",
+   "quoted_query": "0 NEAR(10) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(interest,rate,1)",
+    "near(rate,swap,6)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "new-reexpression",
+    "form": "ir.near_ir_swap",
+    "legs": [
+     "phrase(interest rate)",
+     "near(rate,swap,6)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.near_ir_swap",
+   "quoted_query": "\"interest rate\" NEAR(6) swap"
+  },
+  {
+   "chain_emission": [
+    "near(fair,value,1)",
+    "near(fair,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "list-bridge-composition",
+    "form": "ir.near_swap_fv"
+   },
+   "id": "ir.near_swap_fv",
+   "quoted_query": "swap NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(exchange,foreign,1)",
+    "near(exchange,notional,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "new-reexpression",
+    "form": "fx.near_fx_notional",
+    "legs": [
+     "phrase(foreign exchange)",
+     "near(exchange,notional,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "fx.near_fx_notional",
+   "quoted_query": "\"foreign exchange\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(fair,value,1)",
+    "near(commodity,fair,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cp",
+   "compiled": {
+    "disposition": "list-bridge-composition",
+    "form": "cp.near_comm_fv"
+   },
+   "id": "cp.near_comm_fv",
+   "quoted_query": "commodity NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(notional,swap,15)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndx_near_cds_notional",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(notional,swap,15)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.near_cds_notional",
+   "quoted_query": "\"credit default swap\" NEAR(15) notional"
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(protection,sold,1)",
+    "near(protection,swap,15)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndx_near_cds_prot_sold",
+    "legs": [
+     "phrase(credit default swap)",
+     "phrase(protection sold)",
+     "near(sold,swap,15)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.near_cds_prot_sold",
+   "quoted_query": "\"credit default swap\" NEAR(15) \"protection sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(bought,protection,1)",
+    "near(protection,swap,15)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndx_near_cds_prot_bought",
+    "legs": [
+     "phrase(credit default swap)",
+     "phrase(protection bought)",
+     "near(bought,swap,15)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.near_cds_prot_bought",
+   "quoted_query": "\"credit default swap\" NEAR(15) \"protection bought\""
+  },
+  {
+   "chain_emission": [
+    "near(entity,reference,1)",
+    "near(credit,entity,15)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "refused",
+    "facts": [
+     "anchor-missing"
+    ],
+    "form": null
+   },
+   "id": "cr.near_ref_entity",
+   "quoted_query": "\"reference entity\" NEAR(15) credit"
+  },
+  {
+   "chain_emission": [
+    "near(obligation,reference,1)",
+    "near(credit,obligation,15)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "refused",
+    "facts": [
+     "anchor-missing"
+    ],
+    "form": null
+   },
+   "id": "cr.near_ref_obligation",
+   "quoted_query": "\"reference obligation\" NEAR(15) credit"
+  },
+  {
+   "chain_emission": [
+    "near(accumulated,other,1)",
+    "near(comprehensive,other,1)",
+    "near(comprehensive,income,1)",
+    "near(accumulated,reclassification,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "refused",
+    "facts": [
+     "anchor-missing"
+    ],
+    "form": null
+   },
+   "id": "gen.near_reclass_aoci",
+   "quoted_query": "reclassification NEAR(20) \"accumulated other comprehensive income\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(notional,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndx_cds_near_notional",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(notional,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.nd_cds_near_notional",
+   "quoted_query": "\"credit default swap\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(notional,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndx_cds_pl_near_notional",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(notional,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.nd_cds_pl_near_notional",
+   "quoted_query": "\"credit default swaps\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(fair,value,1)",
+    "near(fair,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndx_cds_near_fv",
+    "legs": [
+     "phrase(credit default swap)",
+     "phrase(fair value)",
+     "near(swap,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.nd_cds_near_fv",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(fair,value,1)",
+    "near(fair,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndx_cds_pl_near_fv",
+    "legs": [
+     "phrase(credit default swaps)",
+     "phrase(fair value)",
+     "near(swap,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.nd_cds_pl_near_fv",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(activities,derivative,1)",
+    "near(activities,notional,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_deriv_act_near20_notional",
+    "legs": [
+     "phrase(derivative activities)",
+     "near(activities,notional,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "gen.nd_deriv_act_near20_notional",
+   "quoted_query": "\"derivative activities\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(activities,derivative,1)",
+    "near(activities,notional,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_deriv_act_near8_notional",
+    "legs": [
+     "phrase(derivative activities)",
+     "near(activities,notional,8)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "gen.nd_deriv_act_near8_notional",
+   "quoted_query": "\"derivative activities\" NEAR(8) notional"
+  },
+  {
+   "chain_emission": [
+    "near(activities,derivative,1)",
+    "near(fair,value,1)",
+    "near(activities,fair,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_deriv_act_near20_fv",
+    "legs": [
+     "phrase(derivative activities)",
+     "phrase(fair value)",
+     "near(activities,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "gen.nd_deriv_act_near20_fv",
+   "quoted_query": "\"derivative activities\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(activities,derivative,1)",
+    "near(fair,value,1)",
+    "near(activities,fair,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_deriv_act_near8_fv",
+    "legs": [
+     "phrase(derivative activities)",
+     "phrase(fair value)",
+     "near(activities,value,8)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "gen.nd_deriv_act_near8_fv",
+   "quoted_query": "\"derivative activities\" NEAR(8) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(activities,futures,1)",
+    "near(activities,notional,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_futures_act_near20_notional",
+    "legs": [
+     "phrase(futures activities)",
+     "near(activities,notional,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "gen.nd_futures_act_near20_notional",
+   "quoted_query": "\"futures activities\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(activities,futures,1)",
+    "near(activities,notional,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_futures_act_near8_notional",
+    "legs": [
+     "phrase(futures activities)",
+     "near(activities,notional,8)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "gen.nd_futures_act_near8_notional",
+   "quoted_query": "\"futures activities\" NEAR(8) notional"
+  },
+  {
+   "chain_emission": [
+    "near(activities,futures,1)",
+    "near(fair,value,1)",
+    "near(activities,fair,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_futures_act_near20_fv",
+    "legs": [
+     "phrase(futures activities)",
+     "phrase(fair value)",
+     "near(activities,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "gen.nd_futures_act_near20_fv",
+   "quoted_query": "\"futures activities\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(activities,futures,1)",
+    "near(fair,value,1)",
+    "near(activities,fair,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_futures_act_near8_fv",
+    "legs": [
+     "phrase(futures activities)",
+     "phrase(fair value)",
+     "near(activities,value,8)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "gen.nd_futures_act_near8_fv",
+   "quoted_query": "\"futures activities\" NEAR(8) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(activities,swap,1)",
+    "near(activities,notional,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_swap_act_near20_notional",
+    "legs": [
+     "phrase(swap activities)",
+     "near(activities,notional,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "gen.nd_swap_act_near20_notional",
+   "quoted_query": "\"swap activities\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(activities,swap,1)",
+    "near(activities,notional,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_swap_act_near8_notional",
+    "legs": [
+     "phrase(swap activities)",
+     "near(activities,notional,8)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "gen.nd_swap_act_near8_notional",
+   "quoted_query": "\"swap activities\" NEAR(8) notional"
+  },
+  {
+   "chain_emission": [
+    "near(activities,swap,1)",
+    "near(fair,value,1)",
+    "near(activities,fair,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_swap_act_near20_fv",
+    "legs": [
+     "phrase(swap activities)",
+     "phrase(fair value)",
+     "near(activities,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "gen.nd_swap_act_near20_fv",
+   "quoted_query": "\"swap activities\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(activities,swap,1)",
+    "near(fair,value,1)",
+    "near(activities,fair,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "gen",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "gen.ndf_swap_act_near8_fv",
+    "legs": [
+     "phrase(swap activities)",
+     "phrase(fair value)",
+     "near(activities,value,8)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "gen.nd_swap_act_near8_fv",
+   "quoted_query": "\"swap activities\" NEAR(8) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(forward,participating,1)",
+    "near(forward,notional,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwd_near20_notional",
+    "legs": [
+     "phrase(participating forward)",
+     "near(forward,notional,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "fx.nd_partfwd_near20_notional",
+   "quoted_query": "\"participating forward\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(forward,participating,1)",
+    "near(forward,notional,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwd_near8_notional",
+    "legs": [
+     "phrase(participating forward)",
+     "near(forward,notional,8)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "fx.nd_partfwd_near8_notional",
+   "quoted_query": "\"participating forward\" NEAR(8) notional"
+  },
+  {
+   "chain_emission": [
+    "near(forward,participating,1)",
+    "near(fair,value,1)",
+    "near(fair,forward,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwd_near20_fv",
+    "legs": [
+     "phrase(participating forward)",
+     "phrase(fair value)",
+     "near(forward,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "fx.nd_partfwd_near20_fv",
+   "quoted_query": "\"participating forward\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(forward,participating,1)",
+    "near(fair,value,1)",
+    "near(fair,forward,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwd_near8_fv",
+    "legs": [
+     "phrase(participating forward)",
+     "phrase(fair value)",
+     "near(forward,value,8)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "fx.nd_partfwd_near8_fv",
+   "quoted_query": "\"participating forward\" NEAR(8) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(forwards,participating,1)",
+    "near(forwards,notional,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwds_near20_notional",
+    "legs": [
+     "phrase(participating forwards)",
+     "near(forwards,notional,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "fx.nd_partfwds_near20_notional",
+   "quoted_query": "\"participating forwards\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(forwards,participating,1)",
+    "near(forwards,notional,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwds_near8_notional",
+    "legs": [
+     "phrase(participating forwards)",
+     "near(forwards,notional,8)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "fx.nd_partfwds_near8_notional",
+   "quoted_query": "\"participating forwards\" NEAR(8) notional"
+  },
+  {
+   "chain_emission": [
+    "near(forwards,participating,1)",
+    "near(fair,value,1)",
+    "near(fair,forwards,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwds_near20_fv",
+    "legs": [
+     "phrase(participating forwards)",
+     "phrase(fair value)",
+     "near(forwards,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "fx.nd_partfwds_near20_fv",
+   "quoted_query": "\"participating forwards\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(forwards,participating,1)",
+    "near(fair,value,1)",
+    "near(fair,forwards,8)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "fx",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "fx.ndf_partfwds_near8_fv",
+    "legs": [
+     "phrase(participating forwards)",
+     "phrase(fair value)",
+     "near(forwards,value,8)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "fx.nd_partfwds_near8_fv",
+   "quoted_query": "\"participating forwards\" NEAR(8) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(notional,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near20_notional",
+    "legs": [
+     "phrase(callable swap)",
+     "near(notional,swap,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callable_near20_notional",
+   "quoted_query": "\"callable swap\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(notional,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near35_notional",
+    "legs": [
+     "phrase(callable swap)",
+     "near(notional,swap,35)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callable_near35_notional",
+   "quoted_query": "\"callable swap\" NEAR(35) notional"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(designated,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near20_designated",
+    "legs": [
+     "phrase(callable swap)",
+     "near(designated,swap,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callable_near20_designated",
+   "quoted_query": "\"callable swap\" NEAR(20) designated"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(designated,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near35_designated",
+    "legs": [
+     "phrase(callable swap)",
+     "near(designated,swap,35)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callable_near35_designated",
+   "quoted_query": "\"callable swap\" NEAR(35) designated"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(fair,value,1)",
+    "near(fair,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near20_fv",
+    "legs": [
+     "phrase(callable swap)",
+     "phrase(fair value)",
+     "near(swap,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_callable_near20_fv",
+   "quoted_query": "\"callable swap\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(fair,value,1)",
+    "near(fair,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near35_fv",
+    "legs": [
+     "phrase(callable swap)",
+     "phrase(fair value)",
+     "near(swap,value,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_callable_near35_fv",
+   "quoted_query": "\"callable swap\" NEAR(35) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(outstanding,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near20_outstanding",
+    "legs": [
+     "phrase(callable swap)",
+     "near(outstanding,swap,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callable_near20_outstanding",
+   "quoted_query": "\"callable swap\" NEAR(20) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swap,1)",
+    "near(outstanding,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callable_near35_outstanding",
+    "legs": [
+     "phrase(callable swap)",
+     "near(outstanding,swap,35)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callable_near35_outstanding",
+   "quoted_query": "\"callable swap\" NEAR(35) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(notional,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near20_notional",
+    "legs": [
+     "phrase(callable swaps)",
+     "near(notional,swaps,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callables_near20_notional",
+   "quoted_query": "\"callable swaps\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(notional,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near35_notional",
+    "legs": [
+     "phrase(callable swaps)",
+     "near(notional,swaps,35)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callables_near35_notional",
+   "quoted_query": "\"callable swaps\" NEAR(35) notional"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(designated,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near20_designated",
+    "legs": [
+     "phrase(callable swaps)",
+     "near(designated,swaps,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callables_near20_designated",
+   "quoted_query": "\"callable swaps\" NEAR(20) designated"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(designated,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near35_designated",
+    "legs": [
+     "phrase(callable swaps)",
+     "near(designated,swaps,35)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callables_near35_designated",
+   "quoted_query": "\"callable swaps\" NEAR(35) designated"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(fair,value,1)",
+    "near(fair,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near20_fv",
+    "legs": [
+     "phrase(callable swaps)",
+     "phrase(fair value)",
+     "near(swaps,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_callables_near20_fv",
+   "quoted_query": "\"callable swaps\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(fair,value,1)",
+    "near(fair,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near35_fv",
+    "legs": [
+     "phrase(callable swaps)",
+     "phrase(fair value)",
+     "near(swaps,value,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_callables_near35_fv",
+   "quoted_query": "\"callable swaps\" NEAR(35) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(outstanding,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near20_outstanding",
+    "legs": [
+     "phrase(callable swaps)",
+     "near(outstanding,swaps,20)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callables_near20_outstanding",
+   "quoted_query": "\"callable swaps\" NEAR(20) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(callable,swaps,1)",
+    "near(outstanding,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_callables_near35_outstanding",
+    "legs": [
+     "phrase(callable swaps)",
+     "near(outstanding,swaps,35)"
+    ],
+    "relation": "token-identical"
+   },
+   "id": "ir.nd_callables_near35_outstanding",
+   "quoted_query": "\"callable swaps\" NEAR(35) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(notional,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near20_notional",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "near(notional,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near20_notional",
+   "quoted_query": "\"constant maturity swap\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(notional,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near35_notional",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "near(notional,swap,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near35_notional",
+   "quoted_query": "\"constant maturity swap\" NEAR(35) notional"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(designated,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near20_designated",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "near(designated,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near20_designated",
+   "quoted_query": "\"constant maturity swap\" NEAR(20) designated"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(designated,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near35_designated",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "near(designated,swap,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near35_designated",
+   "quoted_query": "\"constant maturity swap\" NEAR(35) designated"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(fair,value,1)",
+    "near(fair,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near20_fv",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "phrase(fair value)",
+     "near(swap,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near20_fv",
+   "quoted_query": "\"constant maturity swap\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(fair,value,1)",
+    "near(fair,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near35_fv",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "phrase(fair value)",
+     "near(swap,value,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near35_fv",
+   "quoted_query": "\"constant maturity swap\" NEAR(35) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(outstanding,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near20_outstanding",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "near(outstanding,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near20_outstanding",
+   "quoted_query": "\"constant maturity swap\" NEAR(20) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swap,1)",
+    "near(outstanding,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cm_near35_outstanding",
+    "legs": [
+     "phrase(constant maturity swap)",
+     "near(outstanding,swap,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cm_near35_outstanding",
+   "quoted_query": "\"constant maturity swap\" NEAR(35) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(notional,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near20_notional",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "near(notional,swaps,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near20_notional",
+   "quoted_query": "\"constant maturity swaps\" NEAR(20) notional"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(notional,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near35_notional",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "near(notional,swaps,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near35_notional",
+   "quoted_query": "\"constant maturity swaps\" NEAR(35) notional"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(designated,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near20_designated",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "near(designated,swaps,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near20_designated",
+   "quoted_query": "\"constant maturity swaps\" NEAR(20) designated"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(designated,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near35_designated",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "near(designated,swaps,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near35_designated",
+   "quoted_query": "\"constant maturity swaps\" NEAR(35) designated"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(fair,value,1)",
+    "near(fair,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near20_fv",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "phrase(fair value)",
+     "near(swaps,value,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near20_fv",
+   "quoted_query": "\"constant maturity swaps\" NEAR(20) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(fair,value,1)",
+    "near(fair,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near35_fv",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "phrase(fair value)",
+     "near(swaps,value,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near35_fv",
+   "quoted_query": "\"constant maturity swaps\" NEAR(35) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(outstanding,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near20_outstanding",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "near(outstanding,swaps,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near20_outstanding",
+   "quoted_query": "\"constant maturity swaps\" NEAR(20) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(constant,maturity,1)",
+    "near(maturity,swaps,1)",
+    "near(outstanding,swaps,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "ir.ndf_cms_near35_outstanding",
+    "legs": [
+     "phrase(constant maturity swaps)",
+     "near(outstanding,swaps,35)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "ir.nd_cms_near35_outstanding",
+   "quoted_query": "\"constant maturity swaps\" NEAR(35) outstanding"
+  },
+  {
+   "chain_emission": [
+    "near(fair,value,1)",
+    "near(fair,swap,35)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "ir",
+   "compiled": {
+    "disposition": "list-bridge-composition",
+    "form": "ir.nd_swap_near35_fv"
+   },
+   "id": "ir.nd_swap_near35_fv",
+   "quoted_query": "swap NEAR(35) \"fair value\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,enters,1)",
+    "near(enters,into,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_enters_into_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,enters,4)",
+     "near(enters,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_enters_into_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company enters into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,enters,1)",
+    "near(enters,into,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_enters_into_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,enters,4)",
+     "near(enters,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_enters_into_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company enters into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,purchases,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_purchases_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,purchases,4)",
+     "near(purchases,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_purchases_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company purchases\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,purchases,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_purchases_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,purchases,4)",
+     "near(purchases,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_purchases_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company purchases\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(purchase,we,1)",
+    "near(swap,we,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_we_purchase_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(purchase,we,2)",
+     "near(purchase,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_we_purchase_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"we purchase\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(purchase,we,1)",
+    "near(swap,we,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_we_purchase_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(purchase,we,2)",
+     "near(purchase,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_we_purchase_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"we purchase\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,uses,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_uses_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,uses,4)",
+     "near(swap,uses,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_uses_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company uses\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,uses,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_uses_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,uses,4)",
+     "near(swap,uses,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_uses_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company uses\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,entered,1)",
+    "near(entered,into,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_entered_into_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,entered,4)",
+     "near(entered,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_entered_into_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,entered,1)",
+    "near(entered,into,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_entered_into_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,entered,4)",
+     "near(entered,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_entered_into_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,has,1)",
+    "near(entered,has,1)",
+    "near(entered,into,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_has_entered_into_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,entered,4)",
+     "near(entered,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_has_entered_into_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company has entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,has,1)",
+    "near(entered,has,1)",
+    "near(entered,into,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_has_entered_into_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,entered,4)",
+     "near(entered,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_has_entered_into_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company has entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,holds,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_holds_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,holds,4)",
+     "near(holds,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_holds_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company holds\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,holds,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_holds_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,holds,4)",
+     "near(holds,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_holds_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company holds\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,purchased,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_purchased_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_purchased_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,purchased,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_purchased_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_purchased_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,has,1)",
+    "near(has,purchased,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_has_purchased_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_has_purchased_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company has purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,has,1)",
+    "near(has,purchased,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_has_purchased_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_has_purchased_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company has purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,sells,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_sells_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,sells,4)",
+     "near(sells,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_sells_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company sells\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,sells,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_sells_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,sells,4)",
+     "near(sells,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_sells_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company sells\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,sold,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_sold_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,sold,4)",
+     "near(sold,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_sold_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,sold,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_sold_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,sold,4)",
+     "near(sold,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_company_sold_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,has,1)",
+    "near(has,sold,1)",
+    "near(company,swap,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_has_sold_20",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,sold,4)",
+     "near(sold,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_has_sold_20",
+   "quoted_query": "\"credit default swap\" NEAR(20) \"the Company has sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swap,1)",
+    "near(company,has,1)",
+    "near(has,sold,1)",
+    "near(company,swap,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_company_has_sold_30",
+    "legs": [
+     "phrase(credit default swap)",
+     "near(company,sold,4)",
+     "near(sold,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_company_has_sold_30",
+   "quoted_query": "\"credit default swap\" NEAR(30) \"the Company has sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,enters,1)",
+    "near(enters,into,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_enters_into_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,enters,4)",
+     "near(enters,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_enters_into_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company enters into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,enters,1)",
+    "near(enters,into,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_enters_into_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,enters,4)",
+     "near(enters,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_enters_into_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company enters into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,purchases,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_purchases_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,purchases,4)",
+     "near(purchases,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_purchases_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company purchases\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,purchases,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_purchases_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,purchases,4)",
+     "near(purchases,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_purchases_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company purchases\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(purchase,we,1)",
+    "near(swaps,we,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_we_purchase_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(purchase,we,2)",
+     "near(purchase,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_we_purchase_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"we purchase\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(purchase,we,1)",
+    "near(swaps,we,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_we_purchase_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(purchase,we,2)",
+     "near(purchase,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_we_purchase_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"we purchase\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,uses,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_uses_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,uses,4)",
+     "near(swap,uses,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_uses_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company uses\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,uses,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_uses_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,uses,4)",
+     "near(swap,uses,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_uses_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company uses\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,entered,1)",
+    "near(entered,into,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_entered_into_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,entered,4)",
+     "near(entered,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_entered_into_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,entered,1)",
+    "near(entered,into,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_entered_into_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,entered,4)",
+     "near(entered,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_entered_into_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,has,1)",
+    "near(entered,has,1)",
+    "near(entered,into,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_has_entered_into_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,entered,4)",
+     "near(entered,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_has_entered_into_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company has entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,has,1)",
+    "near(entered,has,1)",
+    "near(entered,into,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_has_entered_into_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,entered,4)",
+     "near(entered,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_has_entered_into_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company has entered into\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,holds,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_holds_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,holds,4)",
+     "near(holds,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_holds_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company holds\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,holds,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_holds_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,holds,4)",
+     "near(holds,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_holds_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company holds\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,purchased,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_purchased_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_purchased_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,purchased,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_purchased_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_purchased_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,has,1)",
+    "near(has,purchased,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_has_purchased_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_has_purchased_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company has purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,has,1)",
+    "near(has,purchased,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_has_purchased_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,purchased,4)",
+     "near(purchased,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_has_purchased_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company has purchased\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,sells,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_sells_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,sells,4)",
+     "near(sells,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_sells_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company sells\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,sells,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_sells_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,sells,4)",
+     "near(sells,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_sells_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company sells\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,sold,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_sold_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,sold,4)",
+     "near(sold,swap,20)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_sold_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,sold,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_sold_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,sold,4)",
+     "near(sold,swap,30)"
+    ],
+    "relation": "compiled-superset"
+   },
+   "id": "cr.ndv_cds_pl_company_sold_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,has,1)",
+    "near(has,sold,1)",
+    "near(company,swaps,20)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_has_sold_20",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,sold,4)",
+     "near(sold,swap,20)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_has_sold_20",
+   "quoted_query": "\"credit default swaps\" NEAR(20) \"the Company has sold\""
+  },
+  {
+   "chain_emission": [
+    "near(credit,default,1)",
+    "near(default,swaps,1)",
+    "near(company,has,1)",
+    "near(has,sold,1)",
+    "near(company,swaps,30)"
+   ],
+   "checks": {
+    "canonical_path_fires": true,
+    "interrupted_path_fires": true,
+    "permuted_path_fires": true
+   },
+   "class": "cr",
+   "compiled": {
+    "disposition": "via-successor",
+    "form": "cr.ndxv_cds_pl_company_has_sold_30",
+    "legs": [
+     "phrase(credit default swaps)",
+     "near(company,sold,4)",
+     "near(sold,swap,30)"
+    ],
+    "relation": "compiled-restructures"
+   },
+   "id": "cr.ndv_cds_pl_company_has_sold_30",
+   "quoted_query": "\"credit default swaps\" NEAR(30) \"the Company has sold\""
+  }
+ ]
+}

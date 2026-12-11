@@ -1,0 +1,31 @@
+# The model registry as data: one entry per model, consumed by the
+# seed loader (llm.config.seed_database accepts this fragment as a
+# seed with only the models section present). Candidacy facts are
+# columns, not prose: a model that cannot return typed decisions with
+# non-degenerate per-type probabilities fails candidacy whatever its
+# agreement is. Prices are per decision, in USD.
+models:
+  - id: jev
+    provider_model: typesafe/jev-router
+    tier: cheap
+    cost_per_decision_usd: 0.00041
+    typed_schema: true
+    per_type_probabilities: true
+    probabilities_degenerate: false
+    candidate: true
+  - id: deepseek-flash
+    provider_model: deepseek/deepseek-v4.1-flash-1017
+    tier: cheap
+    cost_per_decision_usd: 0.00031
+    typed_schema: true
+    per_type_probabilities: true
+    probabilities_degenerate: false
+    candidate: false
+  - id: schematron-turbo
+    provider_model: inference-net/schematron-v2-turbo
+    tier: cheap
+    cost_per_decision_usd: 0.00009
+    typed_schema: true
+    per_type_probabilities: true
+    probabilities_degenerate: true
+    candidate: false

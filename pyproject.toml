@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "derivative-user-finalized"
+version = "0.0.0"
+description = "Derivative-user front side: finalized deliverable tree"
+requires-python = ">=3.12"
+dependencies = [
+    "PyYAML>=6",
+    "duckdb>=1",
+    "edgartools>=6.5.0",
+    "numpy>=2",
+    "pyarrow>=14",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+    "zstandard>=0.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.17.2",
+    "pytest==9.1.1",
+    "pytest-xdist==3.8.0",
+    "pytest-timeout==2.4.0",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+timeout = 60

@@ -1,0 +1,1273 @@
+{
+ "vocab": {
+  "exchanges": [
+   "New York Mercantile Exchange",
+   "Chicago Mercantile Exchange",
+   "Intercontinental Exchange",
+   "London Metal Exchange",
+   "Chicago Board of Trade"
+  ],
+  "commodities": [
+   "crude oil",
+   "natural gas",
+   "copper",
+   "aluminum",
+   "gold",
+   "silver",
+   "corn",
+   "wheat",
+   "heating oil"
+  ],
+  "currencies": [
+   "euro",
+   "British pound",
+   "Japanese yen",
+   "Canadian dollar",
+   "Swiss franc",
+   "Australian dollar"
+  ],
+  "indices": [
+   "S&P 500",
+   "Dow Jones Industrial Average",
+   "Nasdaq Composite",
+   "Russell 2000"
+  ],
+  "provisions": [
+   "a provision obligating the Company to repurchase the warrants for cash in the event of a change of control",
+   "an adjustment to the exercise price upon certain dilutive issuances of common stock",
+   "a cash settlement amount determined by reference to the value of the Company's shares at settlement"
+  ]
+ },
+ "families": [
+  {
+   "family": "nu_cp_exchange_definition",
+   "target_class": "CP",
+   "eras": [
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "options on futures",
+    "futures contracts",
+    "options contracts"
+   ],
+   "source": "census/mined-templates-cp.md T13 (exchange-definitional form)",
+   "templates": [
+    "All references to \"options\" or \"options contracts\" in this document refer to options on futures contracts. References to the exchange's products include the exchange-traded products listed on its regulated exchanges, including futures contracts and options on futures contracts traded on the {exchange}.",
+    "In this report, \"options contracts\" means options on futures contracts, and \"futures contracts\" means the commodity futures contracts listed for trading on the {exchange}. The exchange provides the marketplace on which such contracts are traded and cleared."
+   ]
+  },
+  {
+   "family": "nu_cp_npns_physical",
+   "target_class": "CP",
+   "eras": [
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "normal purchases and normal sales",
+    "commodity contracts",
+    "derivative"
+   ],
+   "source": "census/mined-templates-cp.md T11 (NPNS physical-delivery election)",
+   "templates": [
+    "Accounting guidance permits an exception for certain commodity contracts intended for normal purchases and normal sales for which physical delivery is probable. The Company had elected to designate its physical commodity contracts as normal and record the deliveries on an accrual basis. As a result, the Company recognized the related liabilities incurred and assets acquired in the period associated with the exchange of title to the underlying {commodity}.",
+    "The Company's physical commodity contracts are designated as normal purchases and normal sales, as the contracts provide for physical delivery of {commodity} in quantities expected to be used in the Company's operations. Deliveries under the contracts are recorded on an accrual basis, and the contracts are not accounted for as derivative instruments."
+   ]
+  },
+  {
+   "family": "nu_cp_npns_blanket",
+   "target_class": "CP",
+   "eras": [
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "normal purchases and normal sales",
+    "definition of a derivative",
+    "commodity"
+   ],
+   "source": "census/mined-templates-cp.md T15 (blanket NPNS policy)",
+   "templates": [
+    "All other contracts that contain provisions meeting the definition of a derivative also meet the requirements for the normal purchases and normal sales scope exception. The Company's policy is not to enter into contracts with terms that cannot be designated as normal purchases or sales.",
+    "Contracts for the purchase and sale of {commodity} and other commodities that meet the definition of a derivative qualify for the normal purchases and normal sales exception, and the Company designates them as such at inception. The Company does not enter into commodity contracts that fail to qualify for the exception."
+   ]
+  },
+  {
+   "family": "nu_cp_physical_short",
+   "target_class": "CP",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "short positions",
+    "commodity"
+   ],
+   "source": "census/mined-templates-cp.md T5 (physical short position, no instrument)",
+   "templates": [
+    "The regulatory change required the Company to sell its {commodity} output into the regional pool. Accordingly, the Company's short positions in {commodity} were not covered by generation assets and were exposed to increases in pool prices during the period.",
+    "Because the Company is obligated to deliver {commodity} under its sales commitments in excess of its own production, it carries short positions in the physical commodity. These short positions arise from the Company's delivery obligations and not from any contract traded on an exchange."
+   ]
+  },
+  {
+   "family": "nu_cp_crypto_riskfactor",
+   "target_class": "CP",
+   "eras": [
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "cryptocurrency",
+    "bitcoin"
+   ],
+   "source": "census/mined-templates-cp.md T17 (crypto mention mass, risk-factor form)",
+   "templates": [
+    "The Company's most direct competition comes from established financial institutions and, more recently, from companies that rely heavily on technology, are moving to provide cryptocurrency products and offerings, and often target a younger demographic. The Company does not hold cryptocurrency and has no contracts referencing digital assets.",
+    "Fintech developments, such as bitcoin and other digital assets, have the potential to disrupt the financial services industry and the Company's business. The Company has not purchased, held, or entered into any contract referencing bitcoin or any other cryptocurrency."
+   ]
+  },
+  {
+   "family": "nu_cp_futures_reference",
+   "target_class": "CP",
+   "eras": [
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "futures contracts",
+    "settlement prices"
+   ],
+   "source": "census/mined-templates-cp.md T6 (futures as settlement reference only)",
+   "templates": [
+    "Under the Company's long-term supply contracts, the price of {commodity} delivered is determined by reference to the settlement prices of futures contracts quoted on the {exchange} for the month of delivery, plus a location differential. The contracts are physical delivery contracts for the Company's own production.",
+    "Amounts payable under the tolling agreement are indexed to the settlement prices of {commodity} futures contracts on the {exchange}. The agreement is a service arrangement for the processing of the Company's {commodity}; the Company is not a party to any futures contract under it."
+   ]
+  },
+  {
+   "family": "nu_cp_pension_trust",
+   "target_class": "CP",
+   "eras": [
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "commodity futures",
+    "futures contracts"
+   ],
+   "source": "census/mined-templates-cp.md era note (fas161 CP hits concentrate in pension-trust prose)",
+   "templates": [
+    "The assets of the Company's pension trusts are invested in diversified portfolios that include commodity futures and other futures contracts held through pooled investment funds. These investments are assets of the pension trusts, held for the benefit of plan participants, and are reported within the funded status of the Company's benefit plans.",
+    "Plan assets include allocations to real assets strategies that obtain exposure through commodity futures contracts held by the trusts' investment managers. The futures contracts are held in the pension trusts and are not positions of the Company."
+   ]
+  },
+  {
+   "family": "nu_cp_purchase_commitments",
+   "target_class": "CP",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "purchase commitments",
+    "supply contracts"
+   ],
+   "source": "owner checklist, step 6j (physical purchase-commitment / future-deliveries language)",
+   "templates": [
+    "The Company has purchase commitments under long-term supply contracts for the future delivery of {commodity} and other raw materials used in its production processes. The commitments specify quantities and pricing formulas and are entered into in the ordinary course of the Company's operations.",
+    "At the balance sheet date, the Company's unconditional purchase commitments for {commodity} deliveries in future periods totaled {quant}. The commitments arise under physical supply agreements for materials the Company expects to consume in its manufacturing operations."
+   ]
+  },
+  {
+   "family": "nu_cp_margin_loans",
+   "target_class": "CP",
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "margin loans",
+    "futures"
+   ],
+   "source": "census final pass M34 via owner checklist (margin loans beside futures accounts)",
+   "templates": [
+    "The Company provides margin loans to customers of its brokerage business, collateralized by securities and other assets held in customer accounts. Certain customers also maintain futures accounts, which are carried by an unaffiliated futures commission merchant. Margin loans are recorded as receivables and are not derivative instruments.",
+    "Margin loans extended to brokerage customers totaled {quant} at the balance sheet date. Customers who trade futures do so through accounts introduced to a clearing firm; the Company does not carry customer futures positions and does not enter into futures contracts for its own account."
+   ]
+  },
+  {
+   "family": "nu_eq_sold_puts",
+   "target_class": "EQ",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "put options"
+   ],
+   "source": "census/mined-templates-eq.md T1 (sold puts on own shares, repurchase program)",
+   "templates": [
+    "In connection with a stock repurchase program approved by the Board of Directors, the Company sold put options to a financial institution for proceeds totaling {quant}. Each put option entitled the holder to sell one share of the Company's common stock to the Company at a fixed price per share, exercisable only at maturity. The put options expired without being exercised, and the proceeds were recorded in stockholders' equity.",
+    "During the year, the Company sold put options on its own common stock under its share repurchase program. The put options were recorded as a component of stockholders' equity, and all of the outstanding put options expired unexercised during the period."
+   ]
+  },
+  {
+   "family": "nu_eq_prides_eps",
+   "target_class": "EQ",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "FELINE PRIDES",
+    "warrants",
+    "purchase contracts"
+   ],
+   "source": "census/mined-templates-eq.md T4 (PRIDES units in the antidilutive-equivalents table)",
+   "templates": [
+    "The following table summarizes the Company's outstanding common stock equivalents, which were antidilutive and therefore excluded from the computation of diluted earnings per share: stock options, warrants, convertible debt, FELINE PRIDES and Upper DECS. The FELINE PRIDES consist of a senior note and a purchase contract requiring the holder to purchase shares of the Company's common stock.",
+    "Common stock equivalents excluded from diluted earnings per share because their effect was antidilutive included warrants and the purchase contracts forming part of the Company's outstanding FELINE PRIDES units."
+   ]
+  },
+  {
+   "family": "nu_eq_prides_settlement",
+   "target_class": "EQ",
+   "eras": [
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "purchase contracts",
+    "shares of common stock were issued"
+   ],
+   "source": "census/mined-templates-eq.md T5 (PRIDES settlement in the equity rollforward)",
+   "templates": [
+    "During the year, shares of common stock were issued upon the settlement of the purchase contracts issued in conjunction with the Company's FELINE PRIDES financing. The purchase contracts were settled in accordance with their terms, and no purchase contracts remain outstanding.",
+    "The statement of changes in stockholders' equity reflects that shares of common stock were issued in settlement of the purchase contracts that formed part of the PRIDES units issued in a prior period."
+   ]
+  },
+  {
+   "family": "nu_eq_prides_not_derivative",
+   "target_class": "EQ",
+   "eras": [
+    "pre2001",
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "PRIDES",
+    "not derivative instruments"
+   ],
+   "source": "owner checklist, step 6j (PRIDES not-a-derivative statement; issuer.py carries the statement inside its issuer specimen — the standalone FP-side form is built here)",
+   "templates": [
+    "The purchase contracts forming part of the PRIDES units require settlement in shares of the Company's common stock and, in accordance with EITF 00-19, are not derivative instruments. The purchase contracts are recorded as a component of stockholders' equity.",
+    "The Company has evaluated the PRIDES purchase contracts and determined that they are not derivative instruments, as they are indexed to the Company's own stock and require physical settlement in its shares. The contracts are classified in stockholders' equity."
+   ]
+  },
+  {
+   "family": "nu_eq_asr",
+   "target_class": "EQ",
+   "eras": [
+    "fas133",
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "accelerated share repurchase"
+   ],
+   "source": "census/mined-templates-eq.md T6 and T13 (ASR program mechanics; collared ASR)",
+   "templates": [
+    "The program included purchases of shares under accelerated share repurchase programs. The accelerated share repurchase programs allowed the Company to purchase the shares immediately, with the counterparty purchasing the shares in the open market over the term of the agreement. The agreements are recorded as a component of stockholders' equity.",
+    "The Company entered into an accelerated share repurchase agreement to repurchase shares of its outstanding common stock. Under the agreement, the Company received an initial delivery of shares, representing the minimum number of shares to be received under a collared transaction in which a price range for the shares was established."
+   ]
+  },
+  {
+   "family": "nu_eq_forward_sale",
+   "target_class": "EQ",
+   "eras": [
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "forward sale agreements",
+    "forward contracts"
+   ],
+   "source": "census/mined-templates-eq.md T18 (equity forward sale agreements in a registered offering)",
+   "templates": [
+    "In conjunction with the offering, the Company entered into equity forward sale agreements under which the forward counterparty borrowed shares of the Company's common stock from third parties, and such borrowed shares were sold pursuant to the Company's registered public offering. The Company will issue and deliver shares only upon settlement of the forward sale agreements, and the agreements are classified as a component of stockholders' equity.",
+    "Under the equity forward sale agreements entered into in connection with the offering, the forward contracts will be settled by the issuance of new shares of the Company's common stock. Until settlement, no shares have been issued under the forward contracts, and the agreements are recorded in stockholders' equity."
+   ]
+  },
+  {
+   "family": "nu_eq_forward_equity_classification",
+   "target_class": "EQ",
+   "eras": [
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "forward contract",
+    "definition of a derivative"
+   ],
+   "source": "census/mined-templates-eq.md T19 (prepaid repurchase forward classified in equity)",
+   "templates": [
+    "The Company entered into a prepaid share repurchase forward contract and evaluated the characteristics of the forward contract to determine whether it met the definition of a derivative financial instrument. The Company determined the forward contract is an equity contract on the Company's own shares requiring physical settlement in common shares of the Company. As such, the transaction is recognized as a component of stockholders' equity, with a charge to additional paid-in capital equal to the prepayment amount.",
+    "A prepaid share repurchase forward contract allows the Company to buy from the counterparty a specified number of its common shares at a specific time at a given forward price. Because the forward contract requires physical settlement in the Company's own shares, it is not accounted for as a derivative and is recorded within stockholders' equity."
+   ]
+  },
+  {
+   "family": "nu_eq_eps_antidilutive",
+   "target_class": "EQ",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "antidilutive",
+    "warrants"
+   ],
+   "source": "census/mined-templates-eq.md T4 form generalized (EPS equivalents prose is regime-invariant)",
+   "templates": [
+    "Options and warrants to purchase shares of common stock were excluded from the computation of diluted earnings per share because the effect of their inclusion would have been antidilutive. The excluded securities are summarized in the earnings per share note.",
+    "The following securities were not included in the computation of diluted earnings per share because they were antidilutive: stock options, warrants, and shares issuable upon conversion of the Company's convertible notes."
+   ]
+  },
+  {
+   "family": "nu_eq_indexed_warrant_equity",
+   "target_class": "EQ",
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "indexed to",
+    "warrants",
+    "own stock"
+   ],
+   "source": "census/mined-templates-eq.md T16/T20 reasoning shape, passing conclusion (the register's priced pair to the failure forms)",
+   "templates": [
+    "The Company evaluated the warrants under the guidance for contracts in its own equity and determined that the warrants are indexed to the Company's own stock, as the settlement amount equals the difference between the fair value of a fixed number of shares of its common stock and a fixed exercise price. Accordingly, the warrants are classified as a component of stockholders' equity and are not accounted for as derivative liabilities.",
+    "Because the warrants are indexed to the Company's own stock and require settlement in its shares, the warrants are recorded in stockholders' equity. The warrants are not remeasured at fair value in subsequent periods."
+   ]
+  },
+  {
+   "family": "nu_eq_indexed_failure_expired",
+   "target_class": "EQ",
+   "eras": [
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "indexed to",
+    "warrants",
+    "derivative"
+   ],
+   "source": "census/mined-templates-eq.md T16 (indexed-to-own-stock failure, warrants expired unexercised — no position stands at the anchor)",
+   "templates": [
+    "The potential adjustment to the warrants' exercise price and number of underlying shares resulted in a settlement amount that did not equal the difference between the fair value of a fixed number of the Company's common stock and a fixed exercise price. Accordingly, the warrants were not considered indexed to the Company's own stock and were accounted for as a derivative during their term. The warrants all expired during the period, none of which were exercised, and no warrant liability remains outstanding.",
+    "The warrants contained {provision}. Due to this provision, the warrants did not meet the criteria to be considered indexed to the Company's own stock and were recorded as a derivative liability while outstanding. All of the warrants expired unexercised prior to the balance sheet date, and the Company has no outstanding warrants."
+   ]
+  },
+  {
+   "family": "nu_eq_stock_comp_options",
+   "target_class": "EQ",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "stock options",
+    "option awards"
+   ],
+   "source": "owner checklist, step 6j (stock-compensation option mass; fp_sense_option carries the comp sense at sense level — the plan-mass family is built here)",
+   "templates": [
+    "The Company maintains equity incentive plans under which stock options and other option awards may be granted to employees and directors. At the balance sheet date, options to purchase shares of common stock were outstanding under the plans, and additional shares were reserved for future grants. The option awards vest over service periods and are recorded as compensation cost in the financial statements.",
+    "During the year, the Company granted stock options to employees under its equity incentive plan. The stock options have a weighted-average exercise price per share and vest ratably over four years. Compensation cost for the option awards is recognized over the requisite service period."
+   ]
+  },
+  {
+   "family": "nu_eq_index_benchmark",
+   "target_class": "EQ",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "equity index",
+    "index futures"
+   ],
+   "source": "census final pass M34 via owner checklist (market-index forms; an index form classes by its underlying — the mention form classes nowhere)",
+   "templates": [
+    "The stock performance graph compares the cumulative total return of the Company's common stock with that of a broad equity index, the {index}, and an industry index over the periods presented. The comparison assumes an initial investment at the beginning of the period and reinvestment of dividends.",
+    "The Company's executive compensation program references the {index} equity index as a market benchmark. Certain of the Company's benefit plan assets are invested in pooled funds that seek to replicate the returns of equity index benchmarks; the Company does not trade index futures or hold positions referenced to the index for its own account."
+   ]
+  },
+  {
+   "family": "nu_cr_loan_credit_event",
+   "target_class": "CR",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "Credit Event",
+    "credit agreement"
+   ],
+   "source": "census/mined-templates-cr.md T6 (loan-agreement Credit Event = a borrowing event)",
+   "templates": [
+    "SECTION 2. Conditions to Each Credit Event. The obligation of each Lender to make a Loan on the occasion of each Credit Event under the credit agreement is subject to the satisfaction of the conditions precedent set forth in this Article, including the accuracy of the representations and warranties and the absence of any Default.",
+    "\"Credit Event\" shall have the meaning assigned to such term in the credit agreement, and refers to each borrowing, loan extension, or issuance of a letter of credit under the facility. Conditions to each Credit Event include delivery of a notice of borrowing and compliance with the covenants of the credit agreement."
+   ]
+  },
+  {
+   "family": "nu_cr_assignment_definition",
+   "target_class": "CR",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "credit derivatives transaction",
+    "physical settlement"
+   ],
+   "source": "census/mined-templates-cr.md T7 (credit derivatives inside a loan-assignment definition)",
+   "templates": [
+    "\"Eligible Assignee\" means any other Person approved by the Administrative Agent and, unless such Person is taking delivery of an assignment in connection with physical settlement of a credit derivatives transaction or an Event of Default has occurred and is continuing, the Company.",
+    "Assignments under the credit agreement may be made to an Eligible Assignee, which includes a Person taking delivery of an assignment in connection with physical settlement of a credit derivatives transaction. The Company is not a party to any credit derivatives transaction referenced in the definition."
+   ]
+  },
+  {
+   "family": "nu_cr_seller_standards",
+   "target_class": "CR",
+   "eras": [
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "credit derivatives",
+    "sellers of credit derivatives"
+   ],
+   "source": "census/mined-templates-cr.md T9 (FSP FAS 133-1 seller-disclosure standards prose)",
+   "templates": [
+    "The FASB issued FSP No. FAS 133-1 and FIN 45-4, Disclosures about Credit Derivatives and Certain Guarantees, intended to improve disclosures about credit derivatives by requiring more information about the potential adverse effects of changes in credit risk on the financial position, financial performance, and cash flows of the sellers of credit derivatives. This statement will not have an impact on the Company's financial statements.",
+    "FSP FAS 133-1 requires sellers of credit derivatives to disclose the maximum potential amount of future payments under their credit derivative contracts. The Company is not a seller of credit derivatives, and the adoption of the FSP had no effect on the Company's financial statements."
+   ]
+  },
+  {
+   "family": "nu_cr_credit_event_impairment",
+   "target_class": "CR",
+   "eras": [
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "credit events",
+    "credit event"
+   ],
+   "source": "census/mined-templates-cr.md T13 (credit events in the impairment sense)",
+   "templates": [
+    "The charges related to issuer-specific credit events that revolved around the performance of the underlying collateral, which had materially deteriorated; however, none of the credit events were bankruptcy related. The Company recognized other-than-temporary impairment charges on the affected asset-backed securities during the period.",
+    "Management evaluated the securities for credit events affecting the issuers' ability to make contractual payments, including deterioration in the performance of the underlying collateral. The resulting impairment charges relate to the Company's holdings of debt securities and not to any derivative contract."
+   ]
+  },
+  {
+   "family": "nu_cr_credit_event_cecl",
+   "target_class": "CR",
+   "eras": [
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "credit event",
+    "credit losses"
+   ],
+   "source": "census/mined-templates-cr.md T32 (CECL-era credit event, allowance sense)",
+   "templates": [
+    "The Company has evaluated debt securities that are in an unrealized loss position and has determined that the decline in value is not related to any issuer- or industry-specific credit event. The Company has not identified any expected credit losses on its debt securities as of the balance sheet date.",
+    "Under the current expected credit losses model, the Company recognizes an allowance for credit losses on its available-for-sale debt securities when a credit event or other deterioration indicates that expected cash flows will not be fully collected. No such allowance was recorded during the period."
+   ]
+  },
+  {
+   "family": "nu_cr_negated_contingent",
+   "target_class": "CR",
+   "eras": [
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "credit event triggers",
+    "credit event"
+   ],
+   "source": "census/mined-templates-cr.md T14 (negated credit-contingent feature)",
+   "templates": [
+    "The Company writes contracts with predictable maturity structures and without credit event triggers, cross default acceleration clauses, or premature surrender or redemption provisions. The absence of credit event triggers is a feature of the Company's product design.",
+    "The Company's annuity and insurance contracts are written without credit event triggers or cross-default acceleration provisions. Payments under the contracts depend on the contract terms and not on the occurrence of a credit event of any reference entity."
+   ]
+  },
+  {
+   "family": "nu_cr_cva_context",
+   "target_class": "CR",
+   "eras": [
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "credit valuation adjustment"
+   ],
+   "source": "census/mined-templates-cr.md T22 and T29 (CVA as valuation-policy context)",
+   "templates": [
+    "The Company incorporates a credit valuation adjustment to appropriately reflect both its own non-performance risk and the respective counterparty's non-performance risk in the fair value measurements of its derivative contracts. In adjusting for the credit valuation adjustment, the Company has considered the impact of netting and any applicable credit enhancements, such as collateral postings and thresholds.",
+    "Derivative counterparty exposure includes gross exposures, net of cumulative amounts recorded as a credit valuation adjustment. The credit valuation adjustment is a valuation input applied to the Company's interest rate and foreign currency contracts and does not represent a credit derivative position."
+   ]
+  },
+  {
+   "family": "nu_cr_netting_set",
+   "target_class": "CR",
+   "eras": [
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "credit default swaps",
+    "master netting agreements"
+   ],
+   "source": "census/mined-templates-cr.md T10 (CDS named in the OTC netting and collateral list)",
+   "templates": [
+    "For over-the-counter derivative transactions involving interest rate swaps, foreign currency swaps, interest rate caps, interest rate floor agreements, and credit default swaps, master netting agreements are used. These agreements allow the Company to net payments with the same counterparty, and when applicable, the Company is required to post collateral. As of the balance sheet date, counterparties had posted collateral to the Company under the master netting agreements.",
+    "The Company's master netting agreements cover its over-the-counter transactions, including any credit default swaps transacted with the counterparty. Collateral posted under the agreements is recorded as a receivable and is not an amount under any credit default swap."
+   ]
+  },
+  {
+   "family": "nu_cr_embedded_scope_asu",
+   "target_class": "CR",
+   "eras": [
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "embedded credit derivatives",
+    "credit derivatives"
+   ],
+   "source": "census/mined-templates-cr.md T23 (ASU 2010-11 embedded-credit scope prose)",
+   "templates": [
+    "The FASB issued Accounting Standards Update No. 2010-11, Derivatives and Hedging (Topic 815) — Scope Exception Related to Embedded Credit Derivatives. The updated guidance eliminates the scope exception for bifurcation of embedded credit derivatives in interests in securitized financial assets, unless they are created solely by subordination of one financial instrument to another. The adoption of the update did not have a material effect on the Company's financial statements.",
+    "ASU 2010-11 addresses the bifurcation of embedded credit derivatives in interests in securitized financial assets, including synthetic collateralized debt obligations and similar securitization structures. The Company evaluated its interests in securitized financial assets under the updated guidance and concluded that no bifurcation was required."
+   ]
+  },
+  {
+   "family": "nu_cr_cds_litigation",
+   "target_class": "CR",
+   "eras": [
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "credit default swap",
+    "credit events"
+   ],
+   "source": "census/mined-templates-cr.md T24 (CDS as litigation subject)",
+   "templates": [
+    "The lawsuit relates to a credit default swap referencing a collateralized debt obligation, which was structured by the counterparty. At issue is whether, as part of the swap agreement, the counterparty was obligated to obtain the Company's prior written consent before it exercised its rights to liquidate the reference entity upon the occurrence of certain contractually-defined credit events. The Company is seeking damages and other relief in the action.",
+    "In the legal proceedings described above, the plaintiff alleges claims arising out of a credit default swap transaction that was terminated prior to the period presented. The Company no longer has any position under the credit default swap, and the matter is reported solely as a pending legal proceeding."
+   ]
+  },
+  {
+   "family": "nu_cr_guarantee_loc",
+   "target_class": "CR",
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "letters of credit",
+    "guarantees"
+   ],
+   "source": "owner checklist, step 6j (guarantee / letter-of-credit credit-contingent vocabulary)",
+   "templates": [
+    "The Company provides guarantees and standby letters of credit in the ordinary course of business, including letters of credit supporting its insurance and reinsurance obligations. The guarantees and letters of credit are recorded at their estimated fair value at inception, and the Company's maximum exposure is the undiscounted amount it could be required to pay under them.",
+    "Outstanding letters of credit issued by financial institutions on the Company's behalf totaled {quant} at the balance sheet date, and the Company had issued guarantees of the obligations of certain of its subsidiaries. The letters of credit and guarantees support the Company's operations and are not credit derivative contracts."
+   ]
+  },
+  {
+   "family": "nu_fx_swap_definition",
+   "target_class": "FX",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "foreign exchange agreement",
+    "currency swap agreement",
+    "currency option"
+   ],
+   "source": "census/mined-templates-fx.md T2 (Swap Contract definition enumeration in a credit agreement; the enumeration is cross-class, filed under its FX mining home)",
+   "templates": [
+    "\"Swap Contract\" means any agreement that is an interest rate swap agreement, basis swap, forward rate agreement, commodity swap, commodity option, equity or equity index swap or option, bond option, interest rate option, foreign exchange agreement, rate cap, collar or floor agreement, currency swap agreement, cross-currency rate swap agreement, swaption, or currency option, or any other similar agreement.",
+    "As used in the credit agreement, \"Swap Contract\" includes any foreign exchange agreement, currency swap agreement, or currency option, in each case as defined in the agreement's definitions article. The definition applies whether or not any such agreement is outstanding."
+   ]
+  },
+  {
+   "family": "nu_fx_translation_rollforward",
+   "target_class": "FX",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "foreign currency translation",
+    "foreign currency transactions"
+   ],
+   "source": "census/mined-templates-fx.md T3 (translation adjustment rollforward)",
+   "templates": [
+    "The following is an analysis of changes in the foreign currency translation account: balance at the beginning of the year, foreign currency translation gains and losses for the year, and the balance at the end of the year. Realized gains and losses from foreign currency transactions included in the statements of earnings are reported within other income.",
+    "Accumulated other comprehensive income includes the cumulative foreign currency translation adjustment arising from the translation of the financial statements of the Company's foreign subsidiaries. Gains and losses from foreign currency transactions are included in net earnings as they occur."
+   ]
+  },
+  {
+   "family": "nu_fx_no_exposure_denial",
+   "target_class": "FX",
+   "eras": [
+    "fas161"
+   ],
+   "naive_query_terms": [
+    "currency risks",
+    "foreign currency"
+   ],
+   "source": "census/mined-templates-fx.md T13 (no-exposure denial, single-currency business)",
+   "templates": [
+    "The Company conducts business in U.S. dollars only, so it is not exposed to currency risks. Substantially all of the Company's revenues and expenses are denominated in U.S. dollars, and it holds no assets or liabilities in a foreign currency.",
+    "Because the Company's operations are conducted entirely in U.S. dollars, it has no exposure to foreign currency exchange rate fluctuations and is not subject to currency risks in its business."
+   ]
+  },
+  {
+   "family": "nu_fx_exposure_only",
+   "target_class": "FX",
+   "eras": [
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "cross-currency",
+    "foreign currency exchange rates"
+   ],
+   "source": "census/mined-templates-fx.md T17 (exposure-only statement, immateriality-qualified)",
+   "templates": [
+    "These transactions consist primarily of cross-currency intercompany balances and trade receivables and payables. As a result of these transactions, the Company has exposure to changes in foreign currency exchange rates that result in foreign currency transaction gains and losses, which are reported in other income (expense). These outstanding amounts were not material to the Company's financial position.",
+    "The Company's cross-currency balances arise from intercompany loans and trade activity with its foreign subsidiaries. Gains and losses from changes in foreign currency exchange rates on these balances are recognized in earnings; the Company does not hold derivative contracts against the balances."
+   ]
+  },
+  {
+   "family": "nu_fx_natural_offsets",
+   "target_class": "FX",
+   "eras": [
+    "pre2001"
+   ],
+   "naive_query_terms": [
+    "foreign exchange risk",
+    "foreign currency"
+   ],
+   "source": "census/mined-templates-fx.md T4 (natural-offsets-only market risk statement)",
+   "templates": [
+    "The Company is exposed to market risk from changes in foreign currency exchange rates. Foreign exchange risk arises because the Company's reporting currency is the United States dollar while a portion of its revenues and costs are denominated in other currencies. Management seeks to minimize the exposure to foreign currency fluctuations through natural internal offsets to the fullest extent possible.",
+    "The Company manages its foreign currency exposure by matching revenues and expenses denominated in the same foreign currency and by borrowing in the currencies of its foreign operations. These natural offsets are the Company's means of managing foreign exchange risk."
+   ]
+  },
+  {
+   "family": "nu_fx_functional_currency",
+   "target_class": "FX",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "functional currency"
+   ],
+   "source": "owner checklist, step 6j (functional-currency discussion)",
+   "templates": [
+    "The functional currency of the Company's foreign subsidiaries is the local currency of the country in which each subsidiary operates, except for subsidiaries in highly inflationary economies, whose functional currency is the U.S. dollar. Assets and liabilities of foreign subsidiaries are translated into U.S. dollars at period-end exchange rates.",
+    "Management has determined that the functional currency of the Company's principal foreign operations is the {currency}. The determination of functional currency is based on the currency of the primary economic environment in which each operation generates and expends cash."
+   ]
+  },
+  {
+   "family": "nu_fx_multicurrency_business",
+   "target_class": "FX",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "foreign currencies",
+    "currencies"
+   ],
+   "source": "owner checklist, step 6j (multi-currency business description with no instrument)",
+   "templates": [
+    "The Company sells its products in more than forty countries, and its revenues are denominated in a number of foreign currencies, including the {currency}. The Company's manufacturing operations are located in North America, Europe, and Asia, and its products are distributed through subsidiaries and independent distributors worldwide.",
+    "The Company conducts business in multiple currencies through its international operations. Sales outside the United States are made in the local currencies of the Company's customers, principally the {currency}, and operating expenses are incurred in the currencies of the countries in which the Company operates."
+   ]
+  },
+  {
+   "family": "nu_ir_treasury_lock_menu",
+   "target_class": "IR",
+   "eras": [
+    "fas133"
+   ],
+   "naive_query_terms": [
+    "treasury locks",
+    "interest rate swaps"
+   ],
+   "source": "census/mined-templates-ir.md T10 (treasury locks in the risk-management instrument menu)",
+   "templates": [
+    "The Company's interest rate risk management objectives are to limit the impact of interest rate changes on operations and cash flows and to lower overall borrowing costs. To achieve these objectives, the Company may enter into derivative financial instruments such as interest rate swaps, caps and treasury locks to mitigate interest rate risk on a related variable-rate financial instrument. The Company does not enter into derivatives for trading purposes.",
+    "Under its risk management policy, the Company is permitted to use interest rate swaps, caps, collars, and treasury locks in connection with its anticipated borrowings. No treasury locks or other instruments under the policy were outstanding at the balance sheet date."
+   ]
+  },
+  {
+   "family": "nu_ir_rate_lock_pipeline",
+   "target_class": "IR",
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "rate lock",
+    "interest rate lock"
+   ],
+   "source": "owner checklist, step 6j (rate-lock language in mortgage pipelines; the family carries locks that expired or attach to held-for-investment loans — live lock commitments on held-for-sale loans are derivative positions and are not this family)",
+   "templates": [
+    "The Company offers rate lock commitments to prospective borrowers under which the interest rate on a proposed mortgage loan is fixed for a period while the loan application is processed. Rate lock commitments that expire unexercised, and locks attaching to loans the Company holds for investment, are accounted for as loan origination activity and not as derivative positions.",
+    "During the period, interest rate lock commitments on loans held for investment expired or were withdrawn in the ordinary course of the Company's mortgage operations, and lock fees were recognized in loan origination income. The Company's pipeline of locked loans held for investment is managed through its pricing and hedging policies for the portfolio."
+   ]
+  },
+  {
+   "family": "nu_ir_swap_defined_term",
+   "target_class": "IR",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "Swap Agreement",
+    "interest rate swap"
+   ],
+   "source": "owner checklist, step 6j (loan-agreement defined-term swap; definitions-article boilerplate stands whether or not any swap exists)",
+   "templates": [
+    "\"Swap Agreement\" means an agreement in the form of the ISDA Master Agreement, or any other form, governing an interest rate swap, cap, collar, or similar transaction, as in effect between the Borrower and a counterparty. The definition applies for purposes of the covenants of the credit agreement.",
+    "As used herein, \"Swap Agreement\" refers to any interest rate swap agreement entered into in compliance with the credit agreement. No Swap Agreement is required to be outstanding for the definition to apply to the interpretation of the credit agreement."
+   ]
+  },
+  {
+   "family": "nu_guard_forward_looking",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "forward-looking statements",
+    "derivative"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #1 (EXCLUDE_REGEX_FORWARD_LOOKING)",
+   "templates": [
+    "This report contains forward-looking statements within the meaning of the federal securities laws, including statements regarding the Company's plans to manage market risks, which may include entering into derivative transactions, expanding its operations, and refinancing indebtedness. Actual results could differ materially from those contemplated by the forward-looking statements.",
+    "Statements in this report that are not historical facts are forward-looking statements. Such statements include the Company's expectations regarding commodity prices, interest rates, and the possible use of derivative instruments in future periods, and are subject to risks and uncertainties that could cause actual results to differ."
+   ]
+  },
+  {
+   "family": "nu_guard_filing_furniture",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "derivative financial instruments",
+    "derivative"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #2 (EXCLUDE_REGEX_FILING)",
+   "templates": [
+    "ITEM 7A. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK. Derivative financial instruments are discussed in Note 9 to the consolidated financial statements, which is incorporated herein by reference.",
+    "TABLE OF CONTENTS. Consolidated Financial Statements. Notes to Consolidated Financial Statements: Note 1 — Summary of Significant Accounting Policies; Note 8 — Derivative Financial Instruments and Hedging Activities; Note 12 — Fair Value Measurements."
+   ]
+  },
+  {
+   "family": "nu_guard_litigation",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "derivative action",
+    "derivative litigation"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #3 (EXCLUDE_REGEX_LEGAL_LITIGATION; the general litigation shape — the CR-keyed CDS instance is nu_cr_cds_litigation)",
+   "templates": [
+    "A shareholder derivative action was filed in the Court of Chancery against certain of the Company's directors and officers, alleging breaches of fiduciary duty in connection with the matters described above. The Company is named as a nominal defendant in the derivative action and does not expect the outcome to have a material effect on its financial position.",
+    "The derivative litigation pending against the Company's directors arises out of the same facts as the securities class action described in this note. No derivative contract of the Company is at issue in the derivative litigation, which concerns alleged breaches of fiduciary duty by individual defendants."
+   ]
+  },
+  {
+   "family": "nu_guard_bankruptcy",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "derivative contracts",
+    "bankruptcy"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #4 (EXCLUDE_BANKRUPTCY_REGEX)",
+   "templates": [
+    "Upon the commencement of the bankruptcy cases, the Company's counterparties exercised rights under the safe harbor provisions of the Bankruptcy Code to terminate derivative contracts and liquidate collateral. The derivative contracts were terminated in connection with the bankruptcy filing, and no such contracts remain outstanding.",
+    "The plan of reorganization treats claims arising under terminated derivative contracts as general unsecured claims. Since the bankruptcy filing, the Company has not entered into any derivative contracts, and its operations in bankruptcy have been conducted under the supervision of the Bankruptcy Court."
+   ]
+  },
+  {
+   "family": "nu_guard_competitor_mentions",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "derivative products",
+    "derivatives"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #5 (EXCLUDE_COMPETITOR_REGEX; the crypto instance is nu_cp_crypto_riskfactor)",
+   "templates": [
+    "The Company competes with large financial institutions that offer a broad range of derivative products and structured financial instruments to their customers. These competitors have substantially greater resources than the Company, and their derivative products compete with the Company's lending and deposit services.",
+    "Certain of the Company's competitors market derivatives and other structured products to the Company's customer base. The Company does not offer derivative products and competes on the basis of its lending relationships and local market knowledge."
+   ]
+  },
+  {
+   "family": "nu_guard_plan_assets",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "plan assets",
+    "401(k)"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #6 (EXCLUDE_PLAN_ASSETS_REGEX; the CP-keyed futures-in-trusts slice is nu_cp_pension_trust)",
+   "templates": [
+    "The Company's benefit plan assets are invested through master trust arrangements in diversified portfolios, which may include derivative contracts held by the plans' investment managers for the account of the plans. Plan assets are held for the benefit of participants in the Company's pension and 401(k) plans and are not assets of the Company.",
+    "Assets of the Company's 401(k) plan and its VEBA trust are invested in mutual funds, collective trusts, and hedge fund vehicles selected by the plans' fiduciaries. Any derivative positions within those vehicles are positions of the funds, held for plan participants, and are not positions of the Company."
+   ]
+  },
+  {
+   "family": "nu_guard_aoci_reclass_talk",
+   "target_class": "ALL",
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "accumulated other comprehensive income",
+    "reclassified",
+    "derivative"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #7 (AOCI_NOISE_REGEX; boundary: aoci.py's residue family is prose over the filer's own discontinued hedge — this family is reclassification talk and policy prose stating no position)",
+   "templates": [
+    "Amounts reclassified from accumulated other comprehensive income into earnings during the period relate to the amortization of prior service cost and net actuarial losses under the Company's benefit plans. The Company's accounting policy provides that gains and losses on derivative instruments designated as cash flow hedges, if any, are reclassified from accumulated other comprehensive income in the same period the hedged transaction affects earnings.",
+    "No amounts were reclassified out of accumulated other comprehensive income for derivative instruments during the periods presented. Reclassifications from accumulated other comprehensive income consisted solely of benefit plan amortization, as detailed in the benefit plans note."
+   ]
+  },
+  {
+   "family": "nu_guard_contract_boilerplate",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "shall mean",
+    "hereby",
+    "derivative"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #8 (defs/contract.py density boilerplate; distinct from the boil_* designation phrases and from fp_refer_definition's single-term definitions)",
+   "templates": [
+    "The Borrower hereby agrees that all obligations under the Loan Documents, including any obligations under a Derivative Agreement, shall be secured by the Collateral. \"Derivative Agreement\" shall mean any agreement between the Borrower and a counterparty governing derivative transactions, and the Borrower shall not amend any such agreement without the consent of the Administrative Agent, which consent shall not be unreasonably withheld.",
+    "Each Guarantor hereby guarantees the payment of all obligations of the Borrower, including obligations arising under any Derivative Agreement, and hereby waives presentment, demand, and protest. \"Obligations\" shall mean all indebtedness and liabilities of every kind, whether or not evidenced by any instrument, and the Guarantors shall remain liable hereunder notwithstanding any extension or modification of the Loan Documents."
+   ]
+  },
+  {
+   "family": "nu_ir_libor_transition",
+   "target_class": "IR",
+   "eras": [
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "LIBOR transition",
+    "LIBOR",
+    "interest rate swaps"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #9 (EXCLUDE_REGEX_LIBOR_TRANSITION)",
+   "templates": [
+    "The Company has evaluated the expected discontinuation of LIBOR and the LIBOR transition's effect on its contracts. The Company's outstanding indebtedness does not reference LIBOR, and the Company has no interest rate swaps or other derivative contracts indexed to LIBOR. The LIBOR transition is not expected to have a material effect on the Company's financial statements.",
+    "In connection with the LIBOR transition, the Company amended its revolving credit facility to replace LIBOR with a successor rate. The facility is the Company's only contract that referenced LIBOR; the Company holds no interest rate swaps and no other LIBOR-based derivative contracts requiring remediation."
+   ]
+  },
+  {
+   "family": "nu_guard_valuation_models",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "Black-Scholes",
+    "Monte Carlo"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #11 (VALUATION_MODELS, defs/shared_context.py; model names as standalone context)",
+   "templates": [
+    "The fair value of the Company's marketable securities is estimated using valuation techniques that may include discounted cash flow analyses and, for certain structured securities, Monte Carlo simulation. Option awards granted under the Company's equity plans are valued using the Black-Scholes option-pricing model, as described in the stock compensation note.",
+    "The Company estimates the fair value of its employee stock options using the Black-Scholes model and the fair value of its mortgage servicing rights using a Monte Carlo simulation of prepayment behavior. Neither model is used to value a derivative position of the Company."
+   ]
+  },
+  {
+   "family": "nu_guard_hypothetical_frames",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "hypothetical",
+    "basis point",
+    "value at risk"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #12 (defs/hypo.py hypothetical / sensitivity frames)",
+   "templates": [
+    "The following sensitivity analysis presents the hypothetical change in fair value of the Company's debt and investment portfolios assuming a parallel shift of 100 basis points in market interest rates. The analysis is hypothetical and does not represent management's view of future market movements; derivative instruments are excluded from the portfolios analyzed.",
+    "The Company measures market risk using a value at risk model over a one-day horizon. The value at risk computation is a hypothetical estimate of potential loss under normal market conditions and is not a record of any position; the portfolios measured consist of trading securities and do not include derivative contracts."
+   ]
+  },
+  {
+   "family": "nu_guard_routine_use",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "ordinary course",
+    "routinely",
+    "derivative"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #13 (ROUTINE_REGEX; routine-use statements state a practice, never a position — the register prices programme language without use as no position (R-B5))",
+   "templates": [
+    "In the ordinary course of its business, the Company routinely enters into contracts that may be considered derivative instruments, including forward purchase and sale commitments with its customers and suppliers. Such contracts arise routinely from the Company's commercial operations and are settled by delivery in the ordinary course.",
+    "The Company routinely uses derivative instruments in the ordinary course of managing the risks of its commercial operations. This statement describes the Company's general practice; the Company's derivative positions, if any, are those separately reported in the financial statements."
+   ]
+  },
+  {
+   "family": "nu_guard_potential_use",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "enter into derivative",
+    "may use derivative",
+    "interest rate swaps"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #14 (POTENTIAL_REGEX / VAGUE_TIMING_REGEX modal class; distinct from NU-4 (programme with specificity) and NU-5 (programme/permission/practice nonuse forms) — these are the bare modal shapes with vague timing)",
+   "templates": [
+    "The Company may enter into derivative transactions from time to time in the future to manage its exposure to interest rate and commodity price fluctuations. No decision has been made to enter into any such transaction, and there can be no assurance that the Company will do so.",
+    "Management may use derivative instruments at some point in the future if conditions warrant, and could enter into interest rate swaps or similar arrangements in connection with future financings. Any such use would be speculative as to timing and amount, and no arrangements are currently contemplated."
+   ]
+  },
+  {
+   "family": "nu_guard_nonderiv_treatment",
+   "target_class": "ALL",
+   "eras": [
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "not a derivative",
+    "definition of a derivative",
+    "not accounted for as a derivative"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #15 (NON_DERIVATIVE_TREATMENT_REGEX, 11 statement forms carried as template variants; distinct from fp_non_derivative_warrant/convertible (instrument shapes) and from the class-keyed classification families nu_eq_forward_equity_classification / nu_eq_prides_not_derivative)",
+   "templates": [
+    "The Company's contracts for the purchase and sale of goods in the ordinary course do not meet the definition of a derivative, as they provide for physical delivery and are not net settled. Accordingly, each such contract is not a derivative and is not accounted for as a derivative.",
+    "Management evaluated the agreement and concluded that it is not a derivative financial instrument. The agreement does not have an underlying and a notional amount with net settlement characteristics and therefore does not qualify as a derivative under the accounting standards.",
+    "The embedded features of the Company's service contracts are clearly and closely related to the host contracts and are not accounted for as a derivative. The contracts are not derivative instruments requiring separate accounting.",
+    "Insurance contracts issued by the Company transfer insurance risk and are not accounted for as a derivative. A contract that is not a derivative under the scope exceptions of the derivatives guidance is accounted for under the insurance contracts guidance.",
+    "The Company determined that its warranty obligations are not derivatives, as the obligations are contingent on the occurrence of defects in its own products and do not meet the definition of a derivative. The obligations are accrued as a cost of sales.",
+    "The lease agreements do not contain embedded derivatives requiring separate accounting. The leases are not a derivative and are not accounted for as a derivative, and rental expense is recognized on a straight-line basis over the lease terms."
+   ]
+  },
+  {
+   "family": "nu_cp_commercial_contracts",
+   "target_class": "CP",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "take-or-pay",
+    "requirements contract",
+    "physical delivery"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #16 (NPNS_REGEX / EXCLUDE_NON_DERIVATIVE_COMMERCIAL_REGEX, FP side; the election's user-side documentary forms are step 6m-CP's build and are not duplicated here)",
+   "templates": [
+    "The Company is party to take-or-pay and requirements contracts for the supply of {commodity} and other raw materials, under which it is obligated to purchase minimum quantities over the contract terms. The contracts are physical supply arrangements for the Company's own use in production.",
+    "Under a long-term requirements contract, the Company purchases its requirements of {commodity} from a single supplier at prices determined by a published index. The requirements contract is a commercial supply agreement and provides for physical delivery only."
+   ]
+  },
+  {
+   "family": "nu_guard_product_catalogue",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "options",
+    "futures"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #16 (EXCLUDE_PRODUCT_CATALOGUE_REGEX; product-catalogue instrument senses)",
+   "templates": [
+    "The Company's product catalogue lists available options for each model, including extended warranties, service plans, and accessory packages. Prices are as of the catalogue date, and the Company reserves the right to change specifications and options without notice. Future deliveries of catalogue items are subject to availability.",
+    "Optional equipment and configuration options are described in the product catalogue. References in the catalogue to futures concern scheduled future deliveries of ordered equipment and not financial instruments of any kind."
+   ]
+  },
+  {
+   "family": "nu_guard_nonfinancial_derivative",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "derivative works",
+    "plasma-derived",
+    "derivative"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #17 (EXCLUDE_NON_FINANCIAL_REGEX; non-financial derivative senses)",
+   "templates": [
+    "The Company's software is distributed in part under open-source licenses that permit the creation of derivative works. Licensees who prepare derivative works based on the software must preserve the copyright and permission notices, and the Company claims no rights in derivative works prepared by others except as provided in the licenses.",
+    "The Company's products include plasma-derived therapies manufactured from human plasma collected at its donation centers. Demand for plasma-derived products depends on the availability of plasma and on reimbursement policies for the therapies."
+   ]
+  },
+  {
+   "family": "nu_guard_bank_syndicate",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "lead arranger",
+    "syndication",
+    "administrative agent"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #18 (BANK_ENTITIES / is_bank_list_noise; a syndicate list of three or more named banks)",
+   "templates": [
+    "JPMorgan Chase Bank, N.A. acted as administrative agent, and Bank of America, N.A., Citibank, N.A., and Wells Fargo Bank, N.A. acted as co-syndication agents, for the credit facility. Goldman Sachs Bank USA and Morgan Stanley Bank, N.A. participated as lenders in the syndication. The lead arranger for the facility was J.P. Morgan Securities LLC.",
+    "The revolving credit facility was arranged by a syndicate of lenders for which Bank of America, N.A. serves as administrative agent. Citibank, N.A., Wells Fargo Bank, N.A., and JPMorgan Chase Bank, N.A. are lead arrangers under the facility, and the syndication includes nine additional financial institutions."
+   ]
+  },
+  {
+   "family": "nu_guard_settlement_mechanics",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "net settlement",
+    "settled in cash",
+    "settlement"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #19 (SETTLEMENT_MECHANICS_REGEX; settlement mechanics phrasing over non-derivative transactions)",
+   "templates": [
+    "The offering closed during the period, and the shares were settled in cash through the facilities of the clearing corporation on the settlement date. Trades in the Company's securities settle on a regular-way basis, and no net settlement feature applies to the issuance.",
+    "Amounts due under the settlement agreement were settled in cash in installments over the following year. The settlement mechanics provide for payment by wire transfer on each payment date, without net settlement against any other obligation of the Company."
+   ]
+  },
+  {
+   "family": "nu_cp_weather_business",
+   "target_class": "CP",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "weather derivatives",
+    "weather"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #20 (defs/misc_regex.py weather sense; the business-exposure sense — the written-product form is CP T8, a user form)",
+   "templates": [
+    "Certain energy companies and insurers use weather derivatives to manage temperature-related volume risk. The Company's results are affected by weather conditions in its service territories, including the effect of unseasonably warm or cold weather on demand for its products, and the Company manages that exposure through its operations rather than through weather derivatives.",
+    "Weather conditions, including hurricanes, drought, and severe winter weather, can materially affect the Company's operations and the demand for its products. References in industry publications to weather derivatives do not describe any instrument of the Company."
+   ]
+  },
+  {
+   "family": "nu_guard_inflation_cpi",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "consumer price index",
+    "inflation-indexed"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #20 (defs/misc_regex.py inflation/CPI sense)",
+   "templates": [
+    "Rental payments under the Company's leases escalate annually by the percentage change in the consumer price index. Certain of the Company's labor agreements also provide for cost-of-living adjustments indexed to the consumer price index. These escalation provisions are terms of the underlying contracts and are not inflation-indexed financial instruments of the Company.",
+    "The Company's regulated rates are adjusted for inflation under formulas approved by its regulators. Inflation-indexed adjustments to rates and to certain contract prices are recorded as they are billed and do not represent positions in any inflation derivative."
+   ]
+  },
+  {
+   "family": "nu_guard_mortality_tables",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "mortality",
+    "longevity"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #20 (defs/misc_regex.py longevity/mortality sense)",
+   "templates": [
+    "The Company's pension obligations are measured using mortality tables published by the Society of Actuaries, adjusted for expected mortality improvement. Changes in longevity assumptions affect the projected benefit obligation and are recognized in other comprehensive income as actuarial gains and losses.",
+    "The insurer's reserves reflect mortality and longevity assumptions based on its own experience studies. Longevity risk is retained as an underwriting risk of the annuity business and is managed through product design and reinsurance of mortality exposure."
+   ]
+  },
+  {
+   "family": "nu_guard_catastrophe_property",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "catastrophe",
+    "property index"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #20 (defs/misc_regex.py catastrophe and property senses)",
+   "templates": [
+    "The Company's insurance subsidiaries retain catastrophe exposure from hurricanes, earthquakes, and other natural catastrophes, which is managed through reinsurance purchased from third-party reinsurers. Catastrophe losses are an underwriting result of the insurance business and are accrued as claims are incurred.",
+    "Home price trends in the Company's markets are tracked against published property index measures for purposes of its market commentary. The property index is a statistical measure of housing prices; the Company holds no instrument referenced to the property index."
+   ]
+  },
+  {
+   "family": "nu_guard_trading_admission",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "trading activity",
+    "trading activities"
+   ],
+   "source": "census/tagger-guard-inventory.md cross-check #21 (is_trading_statement path D; the admission side — fp_exemplar_no_trading covers only the denial)",
+   "templates": [
+    "The Company engages in limited trading activity in the spot foreign exchange market in connection with its international operations, converting currencies to meet its operating needs. This trading activity consists of spot transactions for the Company's own account and does not include derivative contracts.",
+    "The Company's trading activities are conducted through its broker-dealer subsidiary, which makes markets in corporate and municipal securities for customers. Trading activities in cash securities are reported in principal transactions revenue; the subsidiary's trading activity does not state a derivative position of the Company."
+   ]
+  },
+  {
+   "family": "nu_guard_volatility_variance",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "volatility",
+    "variance"
+   ],
+   "source": "census/tagger-guard-inventory.md MISC register (defs/misc_regex.py VOLATILITY/VARIANCE lookbehinds; the rate/price/currency volatility sense — audit M3's misc remainder beside the #20 property family)",
+   "templates": [
+    "Market conditions during the year were characterized by heightened interest rate volatility and sharp movements in energy prices. Management's discussion describes this volatility as a condition of the markets in which the Company sells its products; the Company held no instrument referenced to volatility during the year.",
+    "The quarterly variance analysis compares actual results with the annual plan. Variances arose principally from volume and mix, and the discussion of variance in this report is an analysis of operating results, not a reference to any variance instrument."
+   ]
+  },
+  {
+   "family": "nu_guard_trading_book",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "trading securities",
+    "held for trading"
+   ],
+   "source": "census/tagger-guard-inventory.md TRADING register (defs/trading_regex.py; the trading-book side — cross-check #21's admission side is nu_guard_trading_admission)",
+   "templates": [
+    "The Company's trading securities consist of United States Treasury obligations and agency securities purchased for the investment portfolio and classified as held for trading under the applicable accounting guidance. The trading book holds debt and equity securities only; the Company holds no derivative contracts in its trading activities.",
+    "Securities held for trading are carried at fair value, with unrealized gains and losses reported in earnings. The portfolio traded in the ordinary course of the Company's treasury operations consists of marketable securities; no swaps, futures, or options are held in the trading account."
+   ]
+  },
+  {
+   "family": "nu_guard_regulatory_context",
+   "target_class": "ALL",
+   "eras": [
+    "pre2001",
+    "fas133",
+    "fas161",
+    "offsetting_asu"
+   ],
+   "naive_query_terms": [
+    "derivative contracts",
+    "swap dealer",
+    "regulations"
+   ],
+   "source": "census/tagger-guard-inventory.md exclusion battery (defs/regul.py is_regulatory_noise -> REG; Intent 8's regulatory-context exclusion family)",
+   "templates": [
+    "Federal regulations impose registration, clearing, and margin requirements on swap dealers and major swap participants, and prescribe capital treatment for derivative contracts entered into by regulated institutions. The Company is not a swap dealer or major swap participant, and the discussion of these regulations is a description of the legal framework applicable to the financial markets generally.",
+    "The Company is subject to regulations administered by federal and state agencies governing its operations, including rules that address derivative contracts used by participants in the energy markets. These regulations are described for context; the Company is a commercial end user and holds no positions under them."
+   ]
+  }
+ ]
+}
