@@ -34,7 +34,10 @@ from derivative_user.engine.pqfire_base import (
 )
 from derivative_user.engine.pqfire_cache import SpansCacheLeg
 from derivative_user.engine.pqfire_sql import SqlEngagementLeg
-from derivative_user.engine.pqfire_write import FireWriteLeg
+from derivative_user.engine.pqfire_write import (
+    WRITE_EPOCH_TEXT_BYTES,
+    FireWriteLeg,
+)
 from derivative_user.infra.stores.hitcache import HitCache
 
 __all__ = [
@@ -393,13 +396,39 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         pbatch: dict[str, list] = {f.name: [] for f in POSTING_SCHEMA}
         lbatch: dict[str, list] = {f.name: [] for f in LEG_SCHEMA}
         rows_written = 0
+        # Per-epoch postings staging (the re-form's staging
+        # member): postings land in epoch tables postings_e<k>,
+        # each holding at most WRITE_EPOCH_TEXT_BYTES of text.
+        epoch_tables: list[str] = []
+        epoch_bytes = 0
+        buf_bytes = 0
+
+        def open_epoch() -> str:
+            name = f"postings_e{len(epoch_tables)}"
+            drop_sql = f"DROP TABLE IF EXISTS {name}"
+            self.con.execute(drop_sql)
+            create_sql = f"CREATE TABLE {name} AS SELECT * FROM postings WHERE 0"
+            self.con.execute(create_sql)
+            epoch_tables.append(name)
+            return name
 
         def flush():
+            nonlocal epoch_bytes, buf_bytes
             if pbatch["record_id"]:
+                if not epoch_tables or (
+                    epoch_bytes > 0 and epoch_bytes + buf_bytes > WRITE_EPOCH_TEXT_BYTES
+                ):
+                    cur_epoch = open_epoch()
+                    epoch_bytes = 0
+                else:
+                    cur_epoch = epoch_tables[-1]
                 t = pa.Table.from_pydict(pbatch, schema=POSTING_SCHEMA)
                 self.con.register("post_batch", t)
-                self.con.execute("INSERT INTO postings SELECT * FROM post_batch")
+                insert_sql = f"INSERT INTO {cur_epoch} SELECT * FROM post_batch"
+                self.con.execute(insert_sql)
                 self.con.unregister("post_batch")
+                epoch_bytes += buf_bytes
+                buf_bytes = 0
                 for v in pbatch.values():
                     v.clear()
             if lbatch["record_id"]:
@@ -411,7 +440,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
                     v.clear()
 
         def emit(row: dict) -> None:
-            nonlocal rows_written
+            nonlocal rows_written, buf_bytes
             pbatch["record_id"].append(record_id)
             pbatch["posting_seq"].append(rows_written)
             pbatch["doc_id"].append(row["doc_id"])
@@ -427,6 +456,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
                 -1 if row["sentence_count"] is None else row["sentence_count"]
             )
             pbatch["unit_text"].append(row["unit_text"])
+            buf_bytes += len(row["unit_text"])
             pbatch["unit_start_tok"].append(row["unit_start_tok"])
             pbatch["unit_end_tok"].append(row["unit_end_tok"])
             for li, leg in enumerate(row["legs"]):
@@ -443,7 +473,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
                 lbatch["end_tok"].append(leg["end_tok"])
                 lbatch["text"].append(leg["text"])
             rows_written += 1
-            if len(pbatch["record_id"]) >= 8192:
+            if len(pbatch["record_id"]) >= 8192 or buf_bytes >= WRITE_EPOCH_TEXT_BYTES:
                 flush()
 
         cur_key = None
@@ -487,6 +517,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
             ):
                 emit(row)
         flush()
+        self._stage_epochs = list(epoch_tables)
         print(f"{record_id}: {rows_written} postings", flush=True)
         return rows_written
 
