@@ -1,0 +1,60 @@
+[
+  {
+    "accession": "0001564590-19-004831",
+    "cik": "1354327",
+    "fiscal_year": "2018",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "seen-pass1 hunt draw tranche 01 (hunt-t01), packet primary.bin only (10-K pgti-10k_20181229.htm, 4,739,285 B, sha256 f19979d8b266a0ac99221f26ae4ee3f928c82e815d3bc358d95b6fe03b51c76e), guard-clean per PACKET.md and sustained on the body: the primary is the complete 10-K (Items 1-9B, audited statements and Notes 1-21, Schedule II) with no delegation to any exhibit and no EX-13 designated. Cover designation 'For the fiscal year ended December 29, 2018' = packet key year 2018, no re-key (52/53-week filer, year designated by its ending year in the filer's own usage). Accession first segment 1564590 differs from the key CIK and is the filing agent's CIK; the cover names PGT Innovations, Inc., Commission File Number 001-37971; deposited under key CIK 1354327.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no interest rate swap, cap, collar, or cross-currency swap appears anywhere (stem sweep: 'swap' 0, 'interest rate swap' 0, 'cross-currency' 0, 'collar' 0, 'notional' 0). The firm's rate exposure is its own unhedged borrowings: the 2016 Credit Agreement term loan ($64.0M outstanding at December 29, 2018, LIBOR/base rate plus margin) and the fixed-rate 6.75% 2018 Senior Notes due 2026 ($315.0M). Item 7A's interest-rate paragraph is a sensitivity illustration only ($64.0M of variable-rate debt; a 100bp rise would add ~$0.6M of annual interest cost) - hypothetical prose with no contract stated. NAMED CALL with counter-reading: the term loan's LIBOR floor of 100bp and base-rate floor of 200bp (Note 10 / MD&A) are lender-protective rate terms inside the firm's own borrowing, not floor contracts the firm holds; the counter-reading (a stated floor is an ir position of the borrower) is not taken - the firm pays the floored rate as borrower, and no freestanding floor contract, premium, counterparty position, or fair-value carrying is stated anywhere. Item 6's footnote that 'other expense, net' includes fair value adjustments on derivative financial instruments attaches to the FY2015/FY2016 selected-data columns only, names no class or instrument, and Note 11 attests no derivative contracts outstanding at December 30, 2017; it states no FY2018 position of any class.",
+        "location": "Whole document read plus stem sweep; nearest text is Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 39) and Note 10 'Long-Term Debt' (pp. 65-67)",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no foreign currency contract, forward, option, or swap appears anywhere (stem sweep: 'currency' 0, 'foreign exchange' 0, 'cross-currency' 0). Note 1 records sales into the Caribbean, Canada, and South and Central America, but that is revenue exposure with no FX instrument, programme, notional, or carrying value stated in any period; Item 7A addresses only the aluminum forwards and interest-rate sensitivity and states no currency programme. Counter-reading (foreign-market sales imply an FX hedging programme) is not taken: exposure without a stated contract is not a position (permission/practice family, R-B8; the anchor test, R-D1). No CCIRS exists, so no fx.ccirs flag arises.",
+        "location": "Whole document read plus stem sweep; nearest text is Note 1 'Description of Business' (p. 47) and Item 7A (p. 39)",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Aluminum forward contracts outstanding at the December 29, 2018 anchor (Note 11): 38 outstanding aluminum forward contracts designated as cash flow hedges of forecasted purchases of aluminum extrusion, covering 36.6 million pounds of aluminum through December 2019 at an average price of $0.96/lb (excluding the Midwest premium), maturities of one to fifteen months - stated maturities after the anchor with no termination, settlement, or expiry stated (R-D1 present_use). Carried at fair value in a net liability position of $4,118K at the anchor ($3,907K in accrued liabilities, $211K in other liabilities; Note 9 carries the same $3,907K as 'Fair value of derivative financial instruments', nil at December 30, 2017). The contracts were entered during 2018 (Note 3: 'During the year ended December 29, 2018, we entered into aluminum forwards contracts which we have designated as cash flow hedges'; Note 11: 'We had no outstanding derivative contracts as of December 30, 2017'), with a $(4,357)K loss recognized in OCI in 2018 and $239K reclassified into cost of sales; the AOCI balance at the anchor is a live-hedge balance ($3,065K net of tax; ~$3.9M expected to reclassify to earnings within the next twelve months as the hedged purchases occur), corroborating present_use under R-D2 v2 rather than residue of a closed position. The firm is a party to the contracts throughout (its own purchases, margin-free forward commitments listed at $4,118K in the MD&A contractual-obligations table). Designated from inception; no dedesignation, discontinuation, or de-designation language appears anywhere in the filing (stem sweep: 'dedesignat' 0, 'discontinu' 0), so the flag is false. NAMED CALL 1 (NPNS counter-reading, not taken): the forwards are physical purchase contracts for aluminum the firm consumes, but R-B9's non-usage requires the filing's own NPNS election statement - none exists (sweep: 'normal purchase' 0, 'npns' 0) - and the filing affirmatively accounts for the contracts as derivative financial instruments designated as cash flow hedges under ASC 815 and carried at fair value; a contract the filing carries at fair value as a derivative is a position however physical its settlement. NAMED CALL 2: the Item 1A risk-factor sentence ('We may not be able to minimize our risk ... by entering into aluminum forward contracts to hedge these fluctuations in the purchase price of aluminum') is permission-form prose (R-B8) and is NOT the grounding for this row; the grounding is Note 11's outstanding book at the anchor. Note 2's policy sentence ('We do not enter into derivatives for speculative purposes') is a manner statement recorded here; it carries no verdict.",
+        "location": "Note 11 'Derivatives - Aluminum Forward Contracts' (p. 68), Item 7A (p. 39), Note 19 'Accumulated Other Comprehensive Loss' (p. 78), Note 9 'Accrued Liabilities' (p. 64), MD&A contractual obligations table (p. 34), Note 2 policy (p. 51) and Note 3 ASU 2017-12 adoption (p. 54)",
+        "features": {
+          "read.coverage": "whole",
+          "cp.instrument": "aluminum forward contracts - 38 outstanding at December 29, 2018, 36.6 million pounds through December 2019 at an average $0.96/lb excluding Midwest premium, maturities one to fifteen months",
+          "cp.designation": "designated as cash flow hedges under ASC 815 from inception in 2018 (ASU 2017-12 early-adopted); net liability fair value $4,118K at the anchor ($3,907K current / $211K non-current); AOCI loss balance $3,065K net of tax"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, or credit-protection contract appears anywhere (stem sweep: 'credit default' 0, 'credit deriv' 0). NAMED CALL with counter-reading: the 2018 Senior Notes are 'jointly and severally and fully and unconditionally guaranteed on a senior unsecured basis by each of the Company's existing and future restricted subsidiaries' and the 2016 Credit Agreement facilities are guaranteed by substantially all wholly-owned restricted subsidiaries (Note 10); the counter-reading (guarantees written for third-party noteholders class cr) is not taken - the guarantors sit inside the registrant's own consolidated group supporting the group's own obligations, no fee is earned by the registrant, no loss reserve is held, and no programme paying third-party holders on third-party credit events exists; this is own/group-obligation support. The $1.1M of standby letters of credit outstanding at the anchor (Note 14; MD&A) are issued under the firm's own revolving facility for its own workers' compensation insurance obligations - the firm is the applicant supporting its own obligation, not a protection writer. Note 2's 'Concentrations of credit risk' text is counterparty risk the firm bears on its own cash and trade receivables, not protection sold.",
+        "location": "Whole document read plus stem sweep; nearest text is Note 10 'Long-Term Debt' (pp. 65-66), Note 14 'Commitments and Contingencies' (p. 74), and Note 2 'Concentrations of credit risk' (p. 51)",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no equity swap, equity forward, purchased option, accelerated share repurchase, or warrant held on another firm's stock appears anywhere (stem sweep: 'swap' 0, 'convertib' 0; every 'warrant' hit in the filing is a product-warranty or representations-and-warranties sense - no warrant instrument exists). NAMED CALL with counter-reading: the Board-authorized share repurchase programme of up to $20M (approved October 28, 2015; Note 17) is programme/permission language - the counter-reading (an authorized buyback is an own-share forward programme under R-B10) is not taken, because R-B10 grounds eq present use only on a bilateral contract entered and outstanding at the anchor; no forward purchase contract or ASR is stated, no repurchases were made under the programme in 2017 or 2018, and the treasury purchases that did occur (2016 open-market purchases under the programme; 2017/2018 purchases from employees to satisfy tax withholding on vesting restricted awards) are completed spot purchases, not contracts outstanding at the anchor. Issuer-side content is recorded in the eq.issuer feature and grounds no state.",
+        "location": "Whole document read plus stem sweep; nearest text is Note 17 'Shareholders' Equity - Program for Repurchases of Company Common Stock' (p. 75), Note 18 'Stock-Based Compensation' (pp. 75-77), and Item 5 (p. 18)",
+        "features": {
+          "read.coverage": "whole",
+          "eq.issuer": "found-absent for warrants and conversion features: no warrants issued and none outstanding; the 2018 Senior Notes due 2026 are plain 6.75% notes with no conversion feature (their indenture's change-of-control repurchase offer at 101% is a term of the firm's own issued notes, issuer-side); preferred stock (10,000 shares authorized) none outstanding. Employee stock options under the 2006 and 2014 plans (1,035,081 outstanding at December 29, 2018) and restricted share awards are equity compensation, not issuer financing instruments. The $20M Board repurchase programme (2015) had no repurchases in 2017/2018 and no forward/ASR contract outstanding at the anchor."
+        }
+      }
+    }
+  }
+]

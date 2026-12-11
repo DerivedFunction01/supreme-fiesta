@@ -1,0 +1,66 @@
+[
+  {
+    "accession": "0001144204-09-045165",
+    "cik": "1437476",
+    "fiscal_year": "2009",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Staged packet queue/seen-pass1/packets/1437476_2009/primary.bin (Form 10-K, v158851_10k.htm) read whole: Parts I-IV present including Item 8 audited financial statements and Notes 1-7; Part III Items 10-14 and signature block excepted per read rules. Packet-face guard verdict BLOCKED (partial-part shell, Part II absent) is a false positive on the body: Part II Items 5-9B are present and were read in full. Accession first segment 0001144204 is the filing agent's CIK; the cover carries Commission File Number 000-1437476 matching the key CIK.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest-rate contract of any form anywhere in the filing: stem sweep returns zero hits for swap, notional, collar, LIBOR, 'interest rate', hedg-, derivative. Item 7A Quantitative and Qualitative Disclosures About Market Risk is 'Not Applicable'. The only rate-bearing item is the registrant's own related-party notes payable of $340,000 at a fixed 10% (Note 3) - own borrowing at a stated fixed rate, no rate-basis election, no freestanding contract, premium or notional.",
+        "location": "Item 7A; Note 3 (Notes to Financial Statements, Item 8)",
+        "features": {
+          "own_debt_fixed_rate": "related-party notes payable $340,000 at fixed 10%, due December 31, 2009 (Note 3)",
+          "market_risk_disclosure": "Item 7A: Not Applicable",
+          "swap_or_cap_floor": "none disclosed; zero stem hits"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No currency contract, exposure passage or policy language anywhere; operations are wholly domestic (East Texas oil field, Nevada offices). Zero hits for cross-currency and currency stems; no CCIRS question arises.",
+        "location": "Whole filing (Items 1-15, Notes 1-7)",
+        "features": {
+          "operations": "domestic only (Rusk County, Texas; Reno, Nevada)",
+          "currency_contracts": "none disclosed"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Exploration-stage oil and gas company with no production and no revenue in the period (Statement of Operations: oil sales $0); no commodity forward, futures or hedge book of any kind, no sales contracts disclosed, and no NPNS election - and no derivative forward book for an election to attach to. Zero hits for futures, hedg-, derivative, NPNS / 'normal purchase'. The 'options to lease' in the successful-efforts policy (Note 1) are mineral-lease acquisition costs, not commodity derivatives.",
+        "location": "Item 1 (Business); Item 8 Statement of Operations; Note 1 (Oil and Gas Rights)",
+        "features": {
+          "stage": "exploration stage; no production or revenue in period",
+          "commodity_book": "none disclosed",
+          "npns_election": "none stated; no forward book present"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit-contingent payout, guarantee, letter of credit or standby arrangement written anywhere: zero hits for guarante-, 'letter of credit', standby, 'credit default'. Balance sheet carries only accrued expenses and the related-party notes; MD&A states no off-balance sheet arrangements (Item 303(c)(2)). No fee-earned, loss-reserved guarantee programme to third-party holders exists.",
+        "location": "Item 7 (Off-Balance Sheet Arrangements); Item 8 Balance Sheet; Notes 1-7",
+        "features": {
+          "guarantees_written": "none disclosed",
+          "off_balance_sheet": "none per MD&A",
+          "letters_of_credit": "none disclosed"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Held side empty: the registrant holds no warrants or options over another firm's stock. The only equity-linked instrument is issuer-side: $340,000 of related-party notes the registrant ISSUED, convertible into its own common stock at $0.05/share through May 30, 2009 and thereafter at 80% of the 20-day average trading price (floor $0.20) (Note 3) - an issued convertible, carried whole as notes payable with no bifurcation or derivative-liability disclosure; eq.issuer non-usage. Item 11 states expressly the Company had no unexercised options, unvested restricted stock or equity incentive plans as of April 30, 2009. The 28,650,000 shares issued for the Eagle Oil acquisition (Item 5 / Note 1) are acquisition consideration in own shares, not a position. Note 7's post-anchor conversion of $110,000 of the notes into 2,200,000 shares (on/about May 20, 2009) is a subsequent event confirming issuer-side share settlement.",
+        "location": "Note 3; Note 7 (Subsequent Events); Item 5; Item 11 (Item 8 / Part II / Part III)",
+        "features": {
+          "eq.issuer": "issued convertible related-party notes $340,000, convertible into own common stock ($0.05/share to May 30, 2009; then 80% of 20-day average trading price, floor $0.20), carried whole as notes payable, non-bifurcated",
+          "held_warrants_options": "none; Item 11 states no unexercised options or equity incentive plans at April 30, 2009",
+          "warrant_stem_hits": "Rule 13d-3(d) boilerplate footnote (Item 12) and 'as circumstances warrant' only"
+        }
+      }
+    }
+  }
+]

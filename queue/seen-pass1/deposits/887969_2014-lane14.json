@@ -1,0 +1,57 @@
+{
+ "accession": "0000887969-15-000009",
+ "cik": 887969,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, futures contract or NPNS-elected physical contract anywhere in the filing; the commodit- stem's sole hit is 'commodity management' inside the Global Operations supply-chain prose (Item 1) - a procurement function, not a commodity position (R-B12). Purchase commitments with suppliers and contract manufacturers ($7.7M) are ordinary component purchase orders with no NPNS election named, so R-B9 is not engaged. Item 7A carries no commodity section. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, futures position or NPNS election named anywhere; the sole commodit- hit is 'commodity management' supply-chain prose in Item 1, and supplier purchase commitments are ordinary purchase orders"
+   },
+   "location": "Item 1 Business (Global Operations - commodity management); Item 7 MD&A Contractual Obligations (purchase commitments $7.7M); Item 7A (no commodity section); stem sweep over the whole body (commodit- 1 hit, procurement prose)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap or credit-contingent payout anywhere in the filing; 'credit default' and guarantee- stems return zero hits and R-B15 is not engaged. The credit content is concentration-of-credit-risk prose over the Company's own cash and customer receivables (Note 2: Telecom Italia 29% and Fastweb 5% of gross receivables) - counterparty exposure borne, not a credit position (R-B13). The Note 10 indemnification obligations (Source Photonics / CES / Interdata / Alcadon sale indemnities, officer/director indemnities) carry no credit-event trigger and no liabilities were recorded for them. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout and no filer-issued credit guarantee; credit content is Note 2 concentration prose over the filer's own cash and receivables, and Note 10 sale/officer indemnities carry no credit-event trigger"
+   },
+   "location": "Note 2 Concentration of Credit Risk, Accounts Receivable and Allowance for Doubtful Accounts; Note 10 Indemnification Obligations; stem sweep over the whole body ('credit default' and guarantee- zero hits)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: a freestanding liability-classified own-share instrument stood in-year and none stands at the anchor. Under the derivative-litigation Settlement Stipulation, 250,000 warrants to purchase Common Stock were awarded to plaintiffs' counsel on February 18, 2014 and were originally recorded as a LIABILITY; during 2014 the Company revalued them (Black-Scholes, $6.59 per warrant, $0.4 million expense recorded in Q1 2014), whereupon the warrants met the requirements for equity classification and were removed from liabilities into additional paid-in capital (Note 2, Fair Value of Financial Instruments). In Q4 2014 plaintiffs' counsel exercised 152,500 of the warrants cashless, leaving 97,500 outstanding at December 31, 2014 as equity-classified instruments - so the liability-classified (derivative) own-share position was held and remeasured in FY2014 and had exited liability classification before the anchor: EXITED_YE under the R-B2 freestanding exception. The rest of the own-share complex is issuer-side on the eq.issuer payload: 407,950 employee options outstanding at the anchor (Note 13), restricted stock, treasury shares, spot repurchase programmes (no shares repurchased in 2014 under the expired plan; the December 16, 2014 $8.0M programme had no settled repurchases at the anchor), and the December 31, 2014 broker arrangement to repurchase 179,168 shares that settled January 6, 2015 as a spot repurchase accounted for at settlement (Note 18) - no own-share forward or ASR outstanding, so R-B10 does not convert anything. No bifurcated embedded feature is named anywhere (bifurcat- zero hits), so R-B7 does not engage.",
+   "features": {
+    "eq.issuer": "Issuer complex, all issuer-side under R-B2 apart from the exited warrant liability: 7,386 thousand shares outstanding at December 31, 2014; 407,950 employee stock options outstanding (weighted average exercise price $22.12, Note 13) and 103,034 non-vested restricted shares, all equity-classified; treasury stock 856 thousand shares; spot repurchase programmes only (no 2014 settlements under the expired $7.0M plan; new $8.0M programme announced December 16, 2014 with no settled repurchases at the anchor; the 179,168-share December 31, 2014 broker repurchase settled January 6, 2015 and is accounted for at settlement, Note 18); 97,500 litigation-settlement warrants remain outstanding at the anchor as equity-classified APIC instruments after 152,500 were exercised cashless in Q4 2014"
+   },
+   "location": "Note 2 Fair Value of Financial Instruments (250,000 warrants originally recorded as a liability, revalued at $6.59 with $0.4M Q1 2014 expense, reclassified to APIC; 152,500 exercised cashless in Q4 2014, 97,500 remaining); Note 10 Litigation / Note 5 Accrued Liabilities (derivative litigation settlement); Note 12 Stockholders' Equity; Note 13 Share-Based Compensation; Note 18 Subsequent Event; Item 5 Equity Compensation Plan table",
+   "state": "EXITED_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency derivative contract, forward, option or cross-currency swap is held at the anchor or was used in-year. Item 7A states 'As of December 31, 2014, we did not have any such derivative financial instruments outstanding' and Item 1A states 'We currently do not have any hedging or swap agreements in place' (R-D5 form); the Company manages currency exposure by matching local-currency revenues, costs, assets and liabilities. The foreign currency amounts in the statements are remeasurement and translation only: a $473K net gain on foreign currency transactions in 2014 (Note 15) arises on settlement of non-functional-currency balances, and the AOCI balance is foreign currency translation adjustment ($(2,879)K at the anchor) - residue, not use (R-D2). No CCIRS is named anywhere (cross-currency zero hits), so R-B1 is not engaged. No position at the anchor and no in-year FX derivative use: INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency interest rate swap of any form is named anywhere in the filing",
+    "fx.nonuse": "no FX contract, forward or hedging agreement in place (Item 1A express; Item 7A: no derivative financial instruments outstanding at December 31, 2014); currency content is transaction remeasurement gains/losses and AOCI translation adjustment only"
+   },
+   "location": "Item 7A Foreign Exchange Rates; Item 1A Risk Factors (foreign exchange / interest rate fluctuation factor); Note 15 Other Income, Net (foreign currency transaction gain $473K); Consolidated Statements of Comprehensive Loss / Balance Sheets (AOCI translation $(2,879)K); stem sweep over the whole body (cross-currency zero hits)",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar, floor or other rate contract is held at the anchor, and none is evidenced in-year. Item 7A states expressly: 'Through certain foreign offices, and from time to time, we enter into interest rate swap contracts. As of December 31, 2014, we did not have any interest rate swap contracts outstanding.' The 'from time to time' sentence is programme/past-use language with no in-year position, trade or carrying amount anywhere in the filing, so under R-B5/R-B8 it prices INACTIVE, not EXITED. Borrowings are plain debt only: Tecnonet short-term lines of credit secured by accounts receivable ($5,402K at the anchor, rates 1.7%-2.4%, Note 7) and restricted time deposits securing standby letters of credit and bank lines. No CCIRS is named (R-B1 not engaged). The filer is a network equipment / integration company, not a lender: no interest rate lock commitments and no loans held for sale, so the bank-pipeline form does not arise. No position at the anchor and no in-year rate-derivative use: INACTIVE.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named anywhere in the filing",
+    "ir.nonuse": "no interest rate swap contracts outstanding at December 31, 2014 (Item 7A express); the only swap language is the 'from time to time' programme sentence for foreign offices, with no in-year position or carrying amount; borrowings are plain short-term receivable-secured lines at Tecnonet (1.7%-2.4%)"
+   },
+   "location": "Item 7A Interest Rates; Item 1A Risk Factors ('We currently do not have any hedging or swap agreements in place'); Note 7 Short-Term Debt; Note 2 Restricted Time Deposits; stem sweep over the whole body (swap- 4 hits, all Item 7A / Item 1A non-use and programme prose; notional/collar/dedesignat- zero hits)",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/887969_2014 (PACKET.md + primary.bin = Form 10-K mrv-20141231x10k.htm, 2,525,308 B, sha256 d1ee80bd948865ab4554862604bc0df15c8d88ab217b7962d75edafad1deb8d1 per PACKET.md); whole read entire and in order (cover, Part I, Part II in full including Item 7 MD&A, Item 7A and Item 8 with the complete audited financial statements and Notes 1-18, Part III Items 10-14 incorporated by reference to the proxy statement under the known-empty exclusion, Part IV Item 15 with the exhibit index, and the signature block) plus broad stem sweep with every substantive hit eyeballed; venue guard verdict: guard-clean per PACKET.md ('the primary passes clean - no alarms, no blocks'), sustained on the staged body itself - the body is the complete Form 10-K of MRV Communications, Inc. for the fiscal year ended December 31, 2014, cover (Commission file number 001-11174, accession 0000887969-15-000009) matching the key; the filing stands under the key CIK 887969 itself per PACKET.md's reconciled census, no subject-CIK resolution"
+}

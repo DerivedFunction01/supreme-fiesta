@@ -1,0 +1,52 @@
+- `cp.commodity_derivative` [precision/cp] arm-A: policy 1/60 (a:0 b:1) — query: `"commodity derivative"`
+- `cp.near_comm_designated` [recall/cp] arm-A: policy 11/60 (a:11 b:0) — query: `commodity NEAR(20) designated`
+- `cp.near_comm_fv` [recall/cp] arm-A: policy 2/60 (a:2 b:0) — query: `commodity NEAR(20) "fair value"`
+- `cp.near_deriv_comm` [recall/cp] arm-A: policy 2/60 (a:0 b:2) — query: `derivative NEAR(15) commodity`
+- `eq.equity_derivative` [recall/eq] arm-A: policy 1/60 (a:0 b:1) — query: `"equity derivative"`
+- `eq.equity_swap` [recall/eq] arm-A: policy 2/60 (a:0 b:2) — query: `"equity swap"`
+- `eq.near_equity_forward` [precision/eq] arm-A: policy 2/60 (a:0 b:2) — query: `equity NEAR(15) forward`
+- `eq.near_equity_swap` [precision/eq] arm-A: policy 3/60 (a:0 b:3) — query: `equity NEAR(15) swap`
+- `eq.nt_equity_forward` [precision/eq] arm-A: policy 1/60 (a:0 b:1) — query: `equity NEAR(10) forward`
+- `eq.nt_equity_swap` [precision/eq] arm-A: policy 3/60 (a:0 b:3) — query: `equity NEAR(10) swap`
+- `fx.currency_forward` [precision/fx] arm-A: policy 2/60 (a:0 b:2) — query: `"currency forward"`
+- `fx.currency_option` [precision/fx] arm-A: policy 2/60 (a:0 b:2) — query: `"currency option"`
+- `fx.currency_swap` [precision/fx] arm-A: policy 4/60 (a:0 b:4) — query: `"currency swap"`
+- `fx.near_currency_forward` [precision/fx] arm-A: policy 11/60 (a:0 b:11) — query: `currency NEAR(15) forward`
+- `fx.near_currency_swap` [precision/fx] arm-A: policy 5/60 (a:0 b:5) — query: `currency NEAR(15) swap`
+- `gen.cash_flow_hedge` [recall/gen] arm-A: policy 2/60 (a:2 b:0) — query: `"cash flow hedge"`
+- `gen.dedesignation` [precision/gen] arm-A: policy 1/60 (a:1 b:0) — query: `dedesignation`
+- `gen.deriv_contracts` [recall/gen] arm-A: policy 2/60 (a:0 b:2) — query: `"derivative contracts"`
+- `gen.deriv_instruments` [recall/gen] arm-A: pure 4/60 (a:0 b:4); policy 2/60 (a:0 b:2) — query: `"derivative instruments"`
+- `gen.derivative` [precision/gen] arm-A: pure 60/60 (a:0 b:60); policy 60/60 (a:0 b:60) — query: `derivative OR derivatives`
+- `gen.designated` [precision/gen] arm-A: policy 24/60 (a:24 b:0) — query: `designated`
+- `gen.forward` [precision/gen] arm-A: policy 30/60 (a:0 b:30) — query: `forward OR forwards`
+- `gen.futures` [precision/gen] arm-A: policy 11/60 (a:0 b:11) — query: `future OR futures`
+- `gen.hedge` [precision/gen] arm-A: pure 7/60 (a:7 b:0); policy 47/60 (a:47 b:0) — query: `hedge OR hedges`
+- `gen.hedge_accounting` [precision/gen] arm-A: policy 11/60 (a:11 b:0) — query: `"hedge accounting"`
+- `gen.hedging` [precision/gen] arm-A: pure 16/60 (a:16 b:0); policy 48/60 (a:48 b:0) — query: `hedging`
+- `gen.hedging_instruments` [recall/gen] arm-A: policy 29/60 (a:29 b:0) — query: `"hedging instruments"`
+- `gen.no_longer_designated` [precision/gen] arm-A: policy 2/60 (a:2 b:0) — query: `"no longer designated"`
+- `gen.nu_deferred_hedging` [precision/gen] arm-A: policy 1/60 (a:1 b:0) — query: `deferred NEAR(10) hedging`
+- `gen.nu_hedging_activities` [precision/gen] arm-A: pure 4/60 (a:4 b:0); policy 3/60 (a:3 b:0) — query: `hedging NEAR(6) activities`
+- `gen.nu_not_derivatives` [precision/gen] arm-A: pure 26/60 (a:0 b:26); policy 27/60 (a:0 b:27) — query: `not NEAR(10) derivatives`
+- `gen.option` [precision/gen] arm-A: policy 19/60 (a:0 b:19) — query: `option OR options`
+- `gen.tail_derivative_activities` [recall/gen] arm-A: pure 3/60 (a:0 b:3); policy 5/60 (a:0 b:5) — query: `"derivative activities"`
+- `ir.cand_cap_designated_w20` [precision/ir] arm-A: policy 5/60 (a:0 b:5) — query: `cap NEAR(20) designated`
+- `ir.cand_lock_swap_w20` [precision/ir] arm-A: policy 1/60 (a:0 b:1) — query: `lock NEAR(20) swap`
+- `ir.cand_rate_lock_w10` [precision/ir] arm-A: policy 3/60 (a:3 b:0) — query: `rate NEAR(10) lock`
+- `ir.cap` [precision/ir] arm-A: policy 11/60 (a:0 b:11) — query: `cap OR caps`
+- `ir.collar` [precision/ir] arm-A: policy 15/60 (a:0 b:15) — query: `collar OR collars`
+- `ir.floor` [precision/ir] arm-A: policy 15/60 (a:0 b:15) — query: `floor OR floors`
+- `ir.ircollar` [recall/ir] arm-A: policy 1/60 (a:0 b:1) — query: `"interest rate collar"`
+- `ir.irfloor` [recall/ir] arm-A: policy 2/60 (a:0 b:2) — query: `"interest rate floor"`
+- `ir.lock_agreements` [recall/ir] arm-A: policy 2/60 (a:2 b:0) — query: `"lock agreements"`
+- `ir.nd_swap_near35_designated` [precision/ir] arm-A: policy 3/60 (a:0 b:3) — query: `swap NEAR(35) designated`
+- `ir.nd_swap_near35_fv` [precision/ir] arm-A: policy 1/60 (a:0 b:1) — query: `swap NEAR(35) "fair value"`
+- `ir.near_swap_designated` [recall/ir] arm-A: policy 3/60 (a:0 b:3) — query: `swap NEAR(20) designated`
+- `ir.near_swap_fv` [recall/ir] arm-A: policy 1/60 (a:0 b:1) — query: `swap NEAR(20) "fair value"`
+- `ir.rate_lock` [recall/ir] arm-A: policy 3/60 (a:3 b:0) — query: `"rate lock"`
+- `ir.rate_lock_nd_fv` [recall/ir] arm-A: policy 1/60 (a:1 b:0) — query: `"rate lock" AND "fair value" AND lock NEAR(20) value`
+- `ir.swap` [precision/ir] arm-A: policy 15/60 (a:0 b:15) — query: `swap OR swaps`
+- `ir.swap_agreements` [recall/ir] arm-A: policy 2/60 (a:0 b:2) — query: `"swap agreements"`
+- `ir.swaption` [precision/ir] arm-A: policy 9/60 (a:0 b:9) — query: `swaption OR swaptions`
+- `ir.tail_swaption` [recall/ir] arm-A: policy 9/60 (a:0 b:9) — query: `swaption`

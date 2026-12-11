@@ -1,0 +1,87 @@
+[
+  {
+    "accession": "0001062993-09-003206",
+    "cik": "1409432",
+    "fiscal_year": "2009",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Blind first read, tranche t149, packet queue/seen-pass1/packets/1409432_2008/ (primary.bin = form10k.htm, 261,057 B, sha256 6e92d78aa0028349f65a33cb7277c24fb6423b6256cce357daf946f47d892feb, verified against the capture index-manifest at store/captures/dq-t149/caps/1409432_2008/). RE-KEY +1: the drawn key is FY2008, but the body designates by the ending year throughout (cover 'For the fiscal year ended May 31, 2009'; statements 'For the Years Ended May 31, 2009 and 2008'; Item 14 'fiscal year ended May 31, 2009, and for fiscal year ended May 31, 2008'), so the deposit stands under the body's designated FY2009 per the designation rule; the deposit file keeps the key name. PACKET.md names the drawn CIK 'National Graphite Corp' (a later CIK name per the census); the body's own cover names Sierra Ventures, Inc., which governs, and the discrepancy is recorded here. Accession first segment 1062993 is the filing agent's CIK (document filed by sedaredgar.com per its title line), not the registrant's and not the 9999999997 paper segment; the registrant CIK 1409432 is confirmed by the capture index URL (Archives/edgar/data/1409432/) and the packet census. The captured primary carries no SGML COMPANY DATA block; registrant identity rests on the cover (Sierra Ventures, Inc., Commission file number 333-146675, EIN 26-0665441). Guard: PACKET.md declares the primary guard-clean; evaluated on the body itself and SUSTAINED - a complete Form 10-K, Parts I-IV entire, audited statements whole in the primary at Item 8, Item 7A present in the smaller-reporting-company not-required form; not a paper stub, not truncated, nothing delegated to an absent exhibit (no EX-13 designated; Item 15's EX-10.3 is a material-contract exhibit whose terms are described entire at Note 6). Anchor: May 31, 2009.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express non-use governs: Note 3 states the Company 'does not hold or issue financial instruments for trading purposes, nor does it utilize derivative instruments in the management of foreign exchange, commodity price, or interest rate market risks.' No interest rate contract of any form in any presented period (swap stem zero, notional zero); the balance sheet at May 31, 2009 carries only cash of $5,351 against accrued expenses of $3,325 - no debt, no rate position. Item 7A is present in the smaller-reporting-company not-required form and states nothing. Counter-reading recorded and not taken: the Note 3 heading 'Fair value of financial instruments and derivative financial instruments' as a position surface - it is SFAS No. 107 policy/mechanics text (R-D3), and its operative sentence is the non-use statement itself. No CCIRS (cross-currenc stem zero).",
+        "location": "Note 3, 'Fair value of financial instruments and derivative financial instruments'; Balance Sheets at May 31, 2009; Item 7A",
+        "features": {
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "Note 3 (Summary of Significant Accounting Policies, 'Fair value of financial instruments and derivative financial instruments'): 'The Company does not hold or issue financial instruments for trading purposes.'",
+          "read.coverage": "whole",
+          "docform.branch": "none",
+          "ir.ccirs": "found-absent",
+          "ir.evidence": "express non-use statement (Note 3: the Company does not utilize derivative instruments in the management of interest rate market risks); no rate contract, notional, or debt on the whole read"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express non-use governs: the same Note 3 sentence names foreign exchange - the Company does not utilize derivative instruments in the management of foreign exchange market risks. No currency contract in any period (swap and cross-currenc stems zero); functional and reporting currency is the United States dollar; MD&A states 'Effect of Exchange Rate Changes: Nil' for both presented years. Named call (counter-reading recorded and not taken): the Statement of Changes in Stockholders' Equity carries a cumulative 'Currency exchange loss' of $59 within other comprehensive loss (a $61 gain in the year ended May 31, 2008, a $2 loss in the year ended May 31, 2007) - this is SFAS No. 52 translation adjustment on the Company's foreign operations, a non-derivative AOCI category; under R-D2 v2 translation AOCI is never derivative evidence in any direction, and no currency contract is stated anywhere. No CCIRS.",
+        "location": "Note 3, 'Fair value of financial instruments and derivative financial instruments' and 'Foreign currency translation'; Statement of Changes in Stockholders' Equity; MD&A, Cash Flows table",
+        "features": {
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "Note 3 (Summary of Significant Accounting Policies, 'Fair value of financial instruments and derivative financial instruments'): 'The Company does not hold or issue financial instruments for trading purposes.'",
+          "read.coverage": "whole",
+          "docform.branch": "none",
+          "fx.ccirs": "found-absent",
+          "fx.evidence": "express non-use statement (Note 3 names foreign exchange); SFAS 52 translation AOCI ($59 cumulative) is non-derivative and grounds nothing (R-D2 v2); no currency contract on the whole read"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express non-use governs: the Note 3 sentence names commodity price - the Company does not utilize derivative instruments in the management of commodity price market risks. No commodity position, futures book, or forward book in any period; the sole 'futures' hit is the name of the Commodity Futures Trading Commission in Item 10 legal-proceedings boilerplate - the CFTC frame with no filer stance as a party (R-B11), grounding nothing. Named call (counter-reading recorded and not taken): the Zhangjiafan Option to Purchase and Royalty Agreement as a commodity forward over gold - it is an executory agreement to acquire a 25% interest in mining property right and title (real property) on exploration expenditures and royalty terms, never market-carried or net-settled; the underlying is the property interest, not a commodity, and no NPNS question attaches because no derivative forward book exists. Gold-price exposure is business exposure without a contract, which prices nothing.",
+        "location": "Note 3, 'Fair value of financial instruments and derivative financial instruments'; Note 1 and Note 6 (Option to Purchase and Royalty Agreement); Item 10 (CFTC name in boilerplate)",
+        "features": {
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "Note 3 (Summary of Significant Accounting Policies, 'Fair value of financial instruments and derivative financial instruments'): 'The Company does not hold or issue financial instruments for trading purposes.'",
+          "read.coverage": "whole",
+          "docform.branch": "none",
+          "cp.crypto": "found-absent",
+          "cp.evidence": "express non-use statement (Note 3 names commodity price); sole futures hit is the CFTC's name in Item 10 boilerplate (frame, no stance, R-B11); the mineral property option is an executory real-property acquisition agreement, not a commodity contract"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no credit default swap ('credit default' stem zero), no credit-contingent payout instrument, and no guarantee written in any form. Item 11(h) states no director or executive officer is or has been indebted to the Company 'by way of guarantee, support agreement, letter of credit or other similar agreement or understanding currently outstanding.' Note 3's Concentration of Credit Risk passage is cash held with financial institutions - exposure borne, not protection written. Named call (counter-reading recorded and not taken): the Note 5 rescission obligation as a written credit/guarantee commitment - it is the Company's own securities-law rescission liability on its own issued shares (a liability of the Company, not a payout on a third-party credit event), and no fee-earned, loss-reserved guarantee programme paying on third-party credit events exists anywhere in the filing (R-B15 not met). The two remaining 'guarantee' hits are 'cannot guarantee future results' forward-looking boilerplate and China political-risk prose.",
+        "location": "Note 3, 'Concentration of Credit Risk'; Item 11(h) (Indebtedness of Directors, Senior Officers...); Note 5 (Common Stock Subject to Rescission)",
+        "features": {
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "Note 3 (Summary of Significant Accounting Policies, 'Fair value of financial instruments and derivative financial instruments'): 'The Company does not hold or issue financial instruments for trading purposes.'",
+          "read.coverage": "whole",
+          "docform.branch": "none",
+          "cr.evidence": "looked-and-absent on a whole read: no CDS, no guarantee written (Item 11(h) states none outstanding by way of guarantee/support/LC); credit-risk passage is cash exposure borne; the Note 5 rescission liability is the Company's own obligation, not an R-B15 programme"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity swap, own-share forward, purchased option, or ASR entered; no held warrant or option over another firm's shares. Note 3 (Stock Based Compensation): 'As of May 31, 2009, there were no options outstanding'; Item 11: no stock option plan exists and no options have been granted since inception - employee options are in any case compensation, expressly outside eq.issuer per FEATURES.md. Named call 1 (counter-reading recorded and not taken): the Zhangjiafan option as a held option under R-D6 - R-D6 is scoped to options over another firm's SHARES; this option is over mining property right and title (real property) held by Jiujiang, an executory acquisition agreement for a property interest, not an equity contract. Named call 2 (counter-reading recorded and not taken): the Note 5 rescission right as a freestanding written put over the Company's own shares under R-B2 v3 - it is not an instrument the Company issued or wrote; it is a statutory rescission remedy arising by operation of securities law on shares already sold, classified in temporary (mezzanine) equity under ASR No. 268 / EITF Topic D-98, the rescission offer closed April 24, 2009 with no shares tendered, and the balance-sheet line 'Common Stock Subject to Rescission' stands at zero at May 31, 2009 - never carried as a derivative liability at fair value through earnings. Recorded in eq.note for whole-document completeness. Issuer side: the Company has issued only common stock for cash (Notes 4-5); no warrants, conversion features, or other issued derivative-form instruments stand anywhere in the filing, so eq.issuer is found-absent.",
+        "location": "Note 3, 'Stock Based Compensation'; Note 5 (Common Stock Subject to Rescission); Note 1 and Note 6 (mineral property option); Item 11(c)-(e); Item 12 footnotes [2]",
+        "features": {
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "Note 3 (Summary of Significant Accounting Policies, 'Fair value of financial instruments and derivative financial instruments'): 'The Company does not hold or issue financial instruments for trading purposes.'",
+          "read.coverage": "whole",
+          "docform.branch": "none",
+          "eq.evidence": "looked-and-absent for contracts on a whole read: no equity swap/forward/purchased option/ASR, no held warrant or option over another firm's shares (the mineral option is over real property); no options outstanding and no option plan",
+          "eq.issuer": "found-absent - the Company has issued only common stock for cash; no issued warrants, conversion features, or other derivative-form issuer instruments stand in the filing",
+          "eq.note": "Non-class item recorded for whole-document completeness: common stock subject to rescission (Note 5) - 2,900,000 shares sold under the SB-2 before its effective date carried statutory rescission rights, classified in temporary equity under ASR No. 268 / EITF Topic D-98; the S-1 rescission offer closed April 24, 2009 with no shares tendered and the balance-sheet caption stands at zero at May 31, 2009. A statutory remedy on issued shares, not an instrument written by the Company; grounds no class."
+        }
+      }
+    }
+  }
+]

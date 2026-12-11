@@ -1,0 +1,55 @@
+{
+ "accession": "0001628280-23-005236",
+ "cik": 1455863,
+ "fiscal_year": 2022,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1455863_2022 (drawn as 1628280_2022; PACKET.md + primary.bin = Form 10-K art-20221231.htm, 9,172,606 B, sha256 4f990c8bd5f9fd40704503ea621ceab6ce7077a75f8d74a42ed1121994033e50 per PACKET.md); claims stand attached per the t59 issuance (actuator pass 2026-12-05 17:39 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Americold Realty Trust, Inc. Form 10-K for the fiscal year ended December 31, 2022 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "The derivatives note tabulates the interest rate swaps outstanding as of December 31, 2022 (aggregate fair value $15,572 thousand; including a CAD 250 million swap at a 3.59% fixed rate running to December 31, 2027), against no swaps outstanding at December 31, 2021; the 2020 swap terminations are prior-year history, not the anchor state: ACTIVE_YE. No dedesignation event is attested for the standing book and the flag is false.",
+   "features": {
+    "ir.swap": "interest rate swaps outstanding at December 31, 2022: aggregate fair value $15,572 thousand, including a CAD 250 million notional swap at 3.59% fixed to December 31, 2027"
+   },
+   "location": "Derivatives note (interest rate swaps outstanding table at December 31, 2022)"
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "The Company has entered into cross-currency swaps on its foreign denominated intercompany loans, receiving fixed USD amounts in exchange for payment of fixed AUD and NZD amounts over the life of the respective loans, designated against the cash flow variability of the intercompany loan interest and principal, and the book stands at December 31, 2022 (cross-currency swaps class fx under R-B1): ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "fx.ccirs": "cross-currency swaps outstanding at December 31, 2022 on AUD and NZD intercompany loans, receiving fixed USD against fixed AUD/NZD payments, hedging intercompany loan interest and principal"
+   },
+   "location": "Derivatives / foreign currency disclosures (cross-currency swaps on intercompany loans)"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative, no bifurcated embedded feature, no freestanding warrant outstanding at the anchor and no own convertible instrument carrying at the anchor. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

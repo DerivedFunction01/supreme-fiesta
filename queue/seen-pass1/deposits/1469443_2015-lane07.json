@@ -1,0 +1,75 @@
+[
+ {
+  "accession": "0001564590-16-014230",
+  "cik": "1469443",
+  "fiscal_year": "2015",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/1469443_2015 (hunt draw supply, hunt-t02); primary rkda-10k_20151231.htm (Form 10-K, Arcadia Biosciences, Inc.) read whole; PACKET.md guard-clean face sustained on the body - the staged primary is the complete 10-K with audited statements and Notes 1-17 in place, no substance delegated to any exhibit (no EX-13 designated; exhibit index carries only incorporated-by-reference forms and certifications). Accession first segment 1564590 is the filing agent's CIK; the cover names Arcadia Biosciences, Inc., Commission File No. 001-37383 - deposited under key CIK 1469443. Cover designates 'For the fiscal year ended December 31, 2015' - calendar-year filer, fiscal_year 2015 as keyed, no 52/53-week or +/-1 question.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked and absent over the whole read: no interest rate swap, cap, collar or purchased floor anywhere ('swap', 'collar', 'notional', 'hedg-' stems all zero in the post-read sweep). Every rate surface is a borrower term inside the Company's own debt: MCC related-party term note at prime plus 2%, amended to 11% (Note 9; repaid April 2015); unrelated-party promissory notes at 10% (repaid April 2015); Tennenbaum Term Loans at the greater of 9.0% and 3-month LIBOR plus 8.74% (April-December 2015) - the 9.0% LIBOR floor is a lender-protective term inside the Company's own borrowing, not a purchased floor; Silicon Valley Bank term loan at prime plus 0.90% (December 2015, outstanding at the anchor). Item 7A addresses only the available-for-sale investment portfolio's rate sensitivity (short duration, 1% movement not significant) - held securities, not a rate contract. NAMED CALL (counter-reading recorded): the Term Loans carried a bifurcated embedded derivative for the interest-rate adjustment upon non-occurrence of an IPO (initial fair value $81,000, recorded as a liability April 2015, relinquished and released to other income on IPO completion in May 2015, Note 9). Counter-reading: under R-B7's bifurcated limb a bifurcated embedded derivative classes by its underlying, which would price this rate feature ir EXITED_YE. Not taken: R-B7's carve-out places an embedded feature in the firm's OWN issued instruments on the issuer side (the firm is the writer, as financing) - the feature is a contingent repricing term of the Company's own borrowing, not a rate position entered to manage rate exposure; it is recorded in the eq.issuer payload. ir rests INACTIVE on looked-and-absent over the whole read.",
+    "location": "Item 7A (investment portfolio rate sensitivity only); Note 9 - Long-Term Debt (borrower rate terms; embedded IPO-contingent rate-adjustment derivative); post-read stem sweep",
+    "features": {
+     "ir.evidence": "found-absent: no rate contract of any form; all rate surface is borrower terms of the Company's own debt; the bifurcated embedded IPO-contingent rate-adjustment feature in the Term Loans is recorded issuer-side under the R-B7 carve-out (see eq.issuer)",
+     "ir.ccirs": "found-absent: no cross-currency swap of any kind ('cross-currenc-' stem zero hits)",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked and absent over the whole read: no foreign currency contract, forward, option or programme of any kind ('foreign currency' and 'cross-currenc-' stems zero hits; the sole 'exchange rate' hit is Item 1A risk-factor prose on revenues generated outside the United States). Foreign operations are revenue exposure only (Note 15 geographic revenues: India 12%, Africa 6%, UAE 4%, Belgium 2%, France 2%, Canada 1%) with foreign withholding taxes in the Note 13 provision - exposure without an instrument is not a position (R-B8). Item 7A names no currency risk. No CCIRS exists, so no double-grounding question arises.",
+    "location": "Item 1A (foreign-revenue risk prose); Item 7A (no currency section); Note 13 (foreign withholding taxes); Note 15 (geographic revenues); post-read stem sweep",
+    "features": {
+     "fx.evidence": "found-absent: no FX contract or programme; foreign-currency surface is revenue exposure and withholding taxes only",
+     "fx.ccirs": "found-absent: no cross-currency swap of any kind",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked and absent over the whole read: no commodity derivative, futures position or forward book of any kind ('futures', 'notional', 'normal purchase'/NPNS stems zero hits; the three 'commodit-' hits are the phrase 'commodity crops' in the agricultural sense in Item 1). The Company's only commodity-adjacent activity is physical: Sonova GLA safflower oil produced by contracted farmers in Idaho and processed under contract in California, sold as a physical product (Item 1; Note 2 inventory policy) - physical own-production and product sales, never market-carried or net-settled, and no NPNS election is stated; no market-carried forward book exists for an election or its absence to attach to. Item 7A names no commodity risk.",
+    "location": "Item 1 (Sonova physical production; 'commodity crops' phrase); Note 2 (inventories); Item 7A (no commodity section); post-read stem sweep",
+    "features": {
+     "cp.evidence": "found-absent: no commodity contract or forward book; safflower production is physical own-production with no NPNS election stated and no market-carried book for the absence rule to attach to",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked and absent over the whole read: no credit derivative, credit default swap or credit-contingent payout ('credit default' stem zero hits), and no guarantee written, letter of credit or standby of any kind ('letter of credit' and 'standby' stems zero hits; the four 'guarantee' hits are 'cannot guarantee' prose senses). No fee earned, no loss reserve, no third-party-holder programme - the R-B15 Farmer Mac form is not met on any element. NAMED CALL (counter-reading recorded): the Anawah acquisition contingent liability ($3.0 million carried in other noncurrent liabilities, Note 12) - amounts payable to Anawah's former stockholders on cash collected from commercial sales of products developed with the acquired technology. Counter-reading: a contingent payout whose amount varies with product revenues classes as a written position. Not taken: contingent consideration inside a completed acquisition is a sale/purchase term of that acquisition, not a credit-contingent payout and not a position in any class (R-B7 non-class underlying at most; recorded here for whole-document completeness). Government grant audit/refund exposure (Note 12) is the Company's own compliance obligation, not credit support of any third party.",
+    "location": "Note 12 - Commitments and Contingencies (Anawah contingent liability; government audits); Consolidated Balance Sheets (other noncurrent liabilities $3,000K); post-read stem sweep",
+    "features": {
+     "cr.evidence": "found-absent: no credit derivative or credit-contingent payout and no guarantee/LC programme written; the Anawah contingent liability is acquisition contingent consideration, a purchase term, not a credit position",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "EXITED_YE",
+    "dedesignated": false,
+    "evidence": "Two freestanding own-share instrument populations the filing itself liability-classifies as derivatives were live during FY2015 and none stood at the December 31, 2015 anchor. (1) Term Loan warrants (Note 9): warrants to purchase 1,503,760 shares at $5.32 issued to the Tennenbaum lenders in April 2015, exercisable only if an IPO was not completed by September 30, 2015; initially recorded as a LIABILITY at $356,000 fair value and subject to remeasurement until exercise or expiration; terminated on IPO completion in May 2015 and released to other income ($437,000 together with the embedded rate derivative). (2) Mahyco convertible-note derivative liabilities (Notes 5 and 9): freestanding derivative liabilities recorded for (a) Mahyco International's right to demand immediate settlement of a portion of the convertible promissory notes and (b) the Company's obligation to issue an additional $5.0 million of convertible promissory notes at the lender's option - Level 3 liabilities carried at fair value through other income (expense): $1,580,000 at December 31, 2014 (balance sheet line 'Derivative liabilities related to convertible promissory notes'), +$9,000 fair-value change in 2015, and derecognized in full ($1,589,000) in December 2015 when the notes were repaid and the additional-issuance option surrendered, the release recorded as a gain on extinguishment of debt; $0 at the anchor. Under R-B2 v2/v3 the filing's own liability classification governs freestanding own-share instruments, so both populations were eq positions while outstanding; in-year use with none held at year-end prices EXITED_YE (R-B5 form). COUNTER-READINGS recorded: (a) INACTIVE with all populations under eq.issuer on the v1 issuance-alone form - not taken, v2/v3 supersede it for liability-classified freestanding instruments; (b) as to the Mahyco pair only, that a settlement right and an additional-issuance obligation are terms of the issuer's own convertible financing rather than own-share instruments - recorded, but the row does not turn on it: the Term Loan warrant population grounds EXITED_YE independently, and the Mahyco pair is carried as an additional flagged grounding (freestanding, separately recorded, remeasured derivative liabilities whose value derives from the Company's own convertible notes). The conversion features of the Mahyco notes themselves are embedded and stay eq.issuer under the R-B7 carve-out. No held warrant or option over another firm's stock exists (R-D6 found-absent): the Company holds no investment securities of that kind (Note 6 LCS interest is a 35% equity-method JV interest carried at $0; Note 7 Bioceres S.A. shares were a cost-method funding holding, fully settled during 2015 - share holdings, not options or warrants).",
+    "location": "Note 9 - Long-Term Debt (Term Loan warrants and embedded derivative; Mahyco convertible promissory notes and derivative liabilities); Note 5 - Level 3 derivative liability rollforward; Consolidated Balance Sheets (derivative liabilities $1,580K at Dec 31, 2014, $0 at Dec 31, 2015); MD&A Other income (expense), net",
+    "features": {
+     "eq.evidence": "EXITED_YE on two liability-classified freestanding populations closed in-year: Term Loan warrants (liability $356K, Apr 2015, terminated on May 2015 IPO) and Mahyco convertible-note derivative liabilities (settlement obligation + additional-issuance obligation, $1,580K at Dec 31, 2014, derecognized Dec 2015); held side found-absent",
+     "eq.issuer": "found, sub-state mixed: (i) Mahyco warrant to purchase 75,666 shares at $16.52 (issued Dec 2013, vested immediately, proceeds allocated on a relative-fair-value basis as debt discount - equity-side; amended March 2015, $197,000 modification fair value recorded as a deemed dividend) - OUTSTANDING at the anchor, exercisable through the notes' original five-year term (Dec 2018); (ii) Series D warrants to purchase 1,227,783 shares at $18.16 - freestanding instruments expressly classified within equity (Note 10) - outstanding at the anchor (Note 16 anti-dilutive table: warrants to purchase common stock 1,336,894 at Dec 31, 2015, comprising the Mahyco, Series D and advisor warrants); (iii) advisor warrant 33,445 shares at $13.44, recorded within equity (Note 10); common stock warrants issued for services in 2014 ($93,000, equity); (iv) conversion features: Series A-D convertible and redeemable convertible preferred stock (converted to common at the May 2015 IPO) and the Mahyco convertible promissory notes' conversion right at $16.52 (notes repaid December 2015, never converted) - expired/converted before year end; (v) the bifurcated embedded IPO-contingent interest-rate-adjustment derivative in the Term Loans ($81,000 liability, April 2015, relinquished May 2015) recorded here under the R-B7 own-issued-instrument carve-out per the ir row's named call. Employee stock options (3,427,509 outstanding) and the ESPP are equity compensation, outside eq.issuer per FEATURES.md.",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]

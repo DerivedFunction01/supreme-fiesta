@@ -1,0 +1,87 @@
+[
+ {
+  "accession": "0001193125-06-041443",
+  "cik": "740260",
+  "fiscal_year": "2005",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/740260_2005 (PACKET.md + primary.bin, 2,836,694 B, Form 10-K d10k.htm), read whole at this seat (Items 1-9B, Item 15 exhibit index as a list, Schedule III; Part III Items 10-14 incorporated by reference to the proxy statement and signature block excluded per CORE), with post-read stem sweep over the full converted text. Guard face: PACKET.md records the part-shell block fired on the primary and was overridden on content verification at issuance (NOT guard-clean) \u2014 the override is SUSTAINED on the body: the primary is the complete Form 10-K of Ventas, Inc. for the fiscal year ended December 31, 2005 (cover so designates; calendar-year filer, no 52/53-week or +/-1 question), with Item 7A incorporated from Item 7's Asset/Liability Management section and the Item 8 statements and Notes 1-19 riding in the primary; no delegation of substance to any exhibit and no EX-13 designated. Accession first segment 1193125 is the filing agent's CIK; the cover names Ventas, Inc., Commission File Number 1-10989, matching key CIK 740260; deposited under cik 740260.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "An interest rate swap is held at the December 31, 2005 anchor. Note 8 (Derivatives and Hedging): the 2003-2008 Swap, entered in 2001 at $450.0m notional to hedge floating-rate debt for July 1, 2003-June 30, 2008, under which the Company pays fixed 5.385% and receives LIBOR, treated as a cash flow hedge. In December 2005 the notional was further reduced to $100.0m for the remaining term (payment of ~$2.3m to the counterparty) after the variable-rate CMBS loan was refinanced with fixed-rate notes. At December 31, 2005 the notional is $100.0m, the swap is scheduled to expire June 30, 2008, and it is carried at a fair value of $1.6m in the liabilities section of the Consolidated Balance Sheet (balance-sheet line 'Interest rate swap agreement' $1,580k at 2005 vs $16,550k at 2004), with the offsetting deferred loss in accumulated other comprehensive loss ($0.1m net unrealized loss on derivatives in AOCI at the anchor, Note 2). Item 7's Asset/Liability Management section (incorporated into Item 7A) carries the same anchor position with a sensitivity table, and $6.9m was paid under the Swap during 2005 with ~$0.6m estimated for 2006. Maturity after the anchor with no termination of the remaining swap stated: present_use under R-D1. No cross-currency swap exists ('cross-currency' zero hits), so ir.ccirs is false and no R-B1 leg is engaged. Dedesignated is false: the December 2003 and December 2005 notional reductions are partial terminations ('partial swap breakage'), not dedesignation events \u2014 the filing contains no dedesignation language ('dedesignat-' zero hits), the remaining swap continues to be treated as a cash flow hedge at the anchor, and the amounts recognized in income on the breakages were the breakage payments netted against accelerated recognition of the separate 1998 Swap's deferred gain, not a dedesignation reclassification of the live hedge. Counter-reading recorded, not taken: the December 2005 partial breakage (in-year, with a net gain recognized) as a partial dedesignation setting the flag \u2014 the flag records a dedesignation event under R-B6, and the filer's own framing is a notional reduction of a continuing designated hedge. The 1998 Swap is historical_only: entered 1998 at $800m, its maturity shortened in 1999 (deferred gain of $21.6m), amended expiration July 2003; only the deferred gain's residue ($1.4m remaining in AOCI, amortizing through December 2007) survives at the anchor \u2014 residue of a closed position under R-D2 v2, grounding nothing.",
+    "location": "Note 8-Borrowing Arrangements (Derivatives and Hedging); Item 7, Asset/Liability Management (incorporated into Item 7A); Consolidated Balance Sheets at December 31, 2005; Note 2 (Derivative Instruments); Note 9 (Fair Values of Financial Instruments)",
+    "features": {
+     "manner.trading_statement": "no_trading_stated",
+     "manner.designation": "designated",
+     "docform.branch": "B2",
+     "read.coverage": "whole",
+     "interest_rate_swap": "2003-2008 Swap: entered 2001, pay fixed 5.385% / receive LIBOR, cash flow hedge of floating-rate debt; notional USD 100m at Dec 31, 2005 (reduced from USD 450m in Dec 2003 to USD 330m and in Dec 2005 to USD 100m by partial breakage); expires June 30, 2008; fair value liability USD 1.58m at the anchor (Note 8; Item 7)",
+     "ir.ccirs": "false",
+     "historical_swap": "1998 Swap (USD 800m notional) shortened in 1999, amended expiration July 2003; deferred gain of USD 21.6m recorded in OCI, USD 1.4m remaining in AOCI at Dec 31, 2005 amortizing through Dec 2007 - residue of a closed position, historical only (Note 8)",
+     "no_trading": "express statements: derivatives are not used for speculative purposes (Item 7) and the use of derivative instruments for trading or speculative purposes is prohibited (Note 8)"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no foreign currency contract of any kind is stated anywhere - no FX forward, option or swap, no notional, no fair value, no anchor position ('currency' one hit; 'cross-currency' zero hits; no CCIRS question arises, fx.ccirs false). The Company is a domestic healthcare REIT: all 380 facilities are in 42 U.S. states and all revenues are U.S. dollar rents and loan interest. The sole currency-adjacent text is Item 1A risk-factor prose about hypothetical future investments outside the United States subjecting the Company to 'currency and tax risks' - forward-looking risk prose about investments not made, permission/potential language under R-B8 with no instrument, exposure programme or position, pricing nothing under R-B12/R-D3. The filing's derivative disclosures (Note 2, Note 8, Item 7) enumerate an interest-rate book only. Counter-reading recorded, not taken: the Item 1A sentence as an fx exposure statement - it names no position at the anchor and the anchor test (R-D1) is not met.",
+    "location": "Whole body (stem sweep: currency 1 hit, cross-currency 0 hits); Item 1A (risk-factor prose on hypothetical non-U.S. investment)",
+    "features": {
+     "manner.trading_statement": "no_trading_stated",
+     "manner.designation": "designated",
+     "docform.branch": "B2",
+     "read.coverage": "whole",
+     "fx.ccirs": "false",
+     "fx_position": "none - no foreign currency contract, notional or fair value stated anywhere in the document set; operations wholly domestic (42 U.S. states)"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no commodity contract, future, forward or option exists anywhere in the filing ('futures' hits are all 'future' prose senses; 'forward' hits are forward-looking-statement and forward-rate senses; no notional outside the interest rate swap). The business is owning and leasing healthcare real estate and holding mortgage loans; there is no commodity exposure, no forward book, and no NPNS election stated or needed - no market-carried forward book exists for the R-B9 absence question to attach to. No crypto-instrument position exists (R-B14 not engaged).",
+    "location": "Whole body (stem sweep)",
+    "features": {
+     "manner.trading_statement": "no_trading_stated",
+     "manner.designation": "designated",
+     "docform.branch": "B2",
+     "read.coverage": "whole",
+     "cp_position": "none - no commodity contract of any form; no forward book exists, so no NPNS election is stated or attaches",
+     "cp.crypto": "found-absent - no crypto-instrument position"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap or credit-contingent payout exists anywhere in the filing ('credit default' and 'standby' zero hits). The guarantee surface is own/group-obligation support, not the R-B15 financial-guarantee form: the Senior Notes are fully and unconditionally guaranteed, jointly and severally, by Ventas, Inc. and its wholly owned subsidiaries (Notes 8, 18, 19), and Ventas, Inc. is guarantor of its subsidiary Ventas Realty's revolving credit facility - support of the consolidated group's own debt, with no fee earned, no loss reserve carried, and no programme running to third-party holders paying on third-party credit events; the Farmer Mac form is not met on any element. The $0.2m of letters of credit outstanding under the revolving credit facility are bank-issued with the group as account party, not written credit protection. The guarantees running the other way - third-party and affiliate guarantees of the mortgage loans the Company holds (Note 7) - are protection received. Counter-reading recorded, not taken: the legacy third-party guarantee agreements assigned to Kindred in the 1998 spin-off (Note 12; Item 7 contractual obligations) as retained written credit support - the guarantees were assigned to and assumed by Kindred, the filing states the Company believes it has no material exposure under them, and Kindred indemnifies the Company; a legacy assigned obligation with no fee, no reserve and no programme is not the R-B15 form.",
+    "location": "Note 8 (Senior Notes; Revolving Credit Facility); Note 18 and Note 19 (guarantor consolidating information); Note 12 (Assumption of Certain Operating Liabilities); Note 7 (Loans Receivable)",
+    "features": {
+     "manner.trading_statement": "no_trading_stated",
+     "manner.designation": "designated",
+     "docform.branch": "B2",
+     "read.coverage": "whole",
+     "credit_derivative": "none - no CDS or credit-contingent payout anywhere in the filing",
+     "guarantees": "parent and wholly-owned-subsidiary guarantees of the group's own Senior Notes and revolving credit facility - own-group support, no fee earned, no loss reserve (Notes 8, 18, 19)",
+     "assigned_guarantees": "third-party guarantee agreements assigned to and assumed by Kindred in the 1998 spin-off; Company states no material exposure and is indemnified by Kindred (Note 12)",
+     "letters_of_credit": "USD 0.2m outstanding under the revolving credit facility, bank-issued, group as account party (Note 8)"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no equity swap, equity forward, purchased option over another firm's stock, or ASR exists. Held side is empty: the Kindred common stock received in Kindred's 2001 bankruptcy emergence was a plain shareholding, sold in full during 2003 (Note 12: 'We have not held any Kindred common stock since 2003'), and the mortgage loans and real estate are carried whole. Issuer side is found-absent under eq.issuer: no warrants are issued or outstanding and no convertible instrument exists - the Form S-3 shelf (Note 15; MD&A Equity Offerings) lists warrants only among the security types that may be offered under the registration statement, with ~$501m of capacity remaining and no warrant issued under it; preferred stock is authorized but unissued (balance sheet: 'Preferred stock, 10,000 shares authorized, unissued'); the Senior Notes are straight debt with make-whole redemption, no conversion feature. Employee and director stock options (1,341,420 outstanding at the anchor, Note 10) and the ESPP are equity compensation, expressly not issuer financing instruments under the eq.issuer boundary, and are recorded here as context only. No liability-classified freestanding own-share instrument exists, so the R-B2 v2/v3 split grounds nothing. Named non-class form considered: the Kindred Master Lease Reset Right (Item 1; Note 3) is a one-time contractual right to reset rent on the Company's own leased properties to fair market rent - a lease term over the registrant's own real estate, not a contract over any firm's shares, bifurcated nowhere, grounding no class.",
+    "location": "Whole body (stem sweep: warrant 6 hits, all shelf-registration or table-header senses); Note 12 (Kindred Common Stock); Note 15 (Capital Stock); Note 10 (Compensation Plans); Note 3 (Reset Right)",
+    "features": {
+     "manner.trading_statement": "no_trading_stated",
+     "manner.designation": "designated",
+     "docform.branch": "B2",
+     "read.coverage": "whole",
+     "eq.issuer": "found-absent - no warrants or conversion features issued or outstanding; the Form S-3 shelf lists warrants among security types that may be offered (~USD 501m capacity remaining) with none issued; preferred stock authorized but unissued",
+     "held_equity_derivative": "none - no equity swap, forward, purchased option or ASR; the Kindred common stock holding was sold in full in 2003 (plain shareholding, historical)",
+     "employee_options": "1,341,420 employee/director options outstanding at Dec 31, 2005 under the Plans (Note 10) - equity compensation, not issuer financing instruments"
+    }
+   }
+  }
+ }
+]

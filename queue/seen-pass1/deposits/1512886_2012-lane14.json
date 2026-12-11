@@ -1,0 +1,58 @@
+{
+ "accession": "0001161697-12-000352",
+ "cik": 1512886,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate instrument of any form. The balance sheet at the January 31, 2012 anchor carries cash of $28,852 as the only asset and total liabilities of $62,668 (accounts payable and accrued liabilities $15,463; advances payable $47,205). Note 5 prices the advances: non-interest bearing advances from third parties, not collateralized, due on demand - plain funding, no rate term, swap, cap or floor. Supplemental cash flow disclosure: cash paid for interest $0 in every period. Item 7A (Quantitative and Qualitative Disclosures About Market Risk) is 'Not applicable.' No CCIRS, so R-B1 is not engaged; the filer is a pre-revenue development-stage company, not a lender, so no IRLC / loans-held-for-sale pipeline form arises. No position and no programme language at all: INACTIVE.",
+   "location": "Balance Sheets; Note 5 Advances from Third Parties; Statements of Cash Flows supplemental disclosures; Item 7A; stem sweep over the whole body (swap-, notional, collar, floor zero hits)",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no interest rate instrument named anywhere; the only funding at the anchor is non-interest-bearing third-party advances payable of $47,205 due on demand (Note 5), cash paid for interest was $0, and Item 7A market risk is stated 'Not applicable'"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency content of any kind - no FX contract, forward, future or cross-currency instrument, no foreign operations, no currency exposure disclosure; Item 7A is 'Not applicable' and the business is a domestic (Sarasota, Florida) development-stage nutraceutical marketer with no revenues and no purchases to date. R-B1 not engaged (no CCIRS). Nothing grounds fx: INACTIVE.",
+   "location": "Whole filing read entire; stem sweep over the whole body (cross-currency zero hits; no currency instrument named anywhere)",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named; the FX book is empty in every form",
+    "fx.nonuse": "no foreign currency position, programme or exposure named anywhere in the filing"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, hedge or NPNS-elected physical contract (commodit- zero hits filing-wide). The filer is pre-revenue: Item 1 and Note 1 state no products have been selected or developed, manufacturing is only intended to be outsourced to a private-label contractor in the future, and no inventory or purchase commitments exist at the anchor. Intended future product lines (nutraceutical supplements) are business-plan prose with no contract in place (R-B5 form). Nothing grounds cp: INACTIVE.",
+   "location": "Item 1 Description of Business; Note 1 Background Information; Balance Sheets (no inventory); stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cp.nonuse": "no commodity derivative, physical purchase contract or NPNS election named anywhere; the filer had selected no products and made no purchases by the anchor"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' zero hits). The guarantee stem's only hits are 'cannot guarantee' forward-looking prose about future financing - no guarantee issued, no credit enhancement, no contingent payout obligation. The filer's liabilities are trade payables and the Note 5 demand advances, its own plain obligations. Nothing grounds cr: INACTIVE.",
+   "location": "Whole filing read entire; stem sweep over the whole body (guarantee hits are financing-availability prose only)",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative, guarantee or credit-contingent payout named anywhere in the filing"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no held equity derivative position and no freestanding liability-classified own-share instrument at the anchor. The Item 5 equity compensation plan table is all dashes - no securities issuable upon exercise of outstanding options, warrants or rights - and Item 12 states the Company has no stock option plan and has made no option grants since inception; Note 3 (EPS) states expressly: 'At January 31, 2012, the Company did not have any potentially dilutive common shares.' The warrant stem's hits are that empty table's headings and the EPS policy boilerplate only. The one derivative-adjacent item is post-anchor and issuer-side: Note 8 (Subsequent Events) - on May 1, 2012 the Company signed a Convertible Promissory Note refinancing the $47,205 advances (10% interest, due February 1, 2014, convertible at the holder's option at $0.01 per share); the Company evaluated the conversion feature under ASC 815-40, determined the underlying stock is indexed to its own stock, did NOT bifurcate the feature and did not account for it as a derivative liability, recognizing a $47,205 beneficial conversion feature in APIC instead - an embedded feature of the filer's own issued note, equity-classified, issuer-side under R-B2/R-B7, and in any event arising after the January 31, 2012 anchor. Nothing grounds eq at the anchor; the issuer complex is carried on the eq.issuer payload.",
+   "location": "Item 5 equity compensation plan table; Item 12; Note 3 Earnings (Loss) Per Share; Note 7 Common Stock; Note 8 Subsequent Events; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex, all issuer-side and none a derivative position at the January 31, 2012 anchor: (i) 9,000,000 common shares issued to founder Sarah Keck on January 11, 2011 at $0.001 per share; (ii) 3,000,000 common shares issued for cash on June 1, 2011 at $0.0137 per share ($41,000); 12,000,000 shares issued and outstanding at the anchor, 250,000,000 authorized, $0.0001 par; (iii) no stock option plan, no options, warrants or rights outstanding (Item 5 table all dashes; Item 12; Note 3: no potentially dilutive common shares at the anchor); (iv) post-anchor subsequent event (Note 8): May 1, 2012 Convertible Promissory Note refinancing the $47,205 third-party advances at 10%, convertible at $0.01 per share, conversion feature evaluated under ASC 815-40 as indexed to the Company's own stock, not bifurcated, no derivative liability, $47,205 beneficial conversion feature recorded in APIC."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2012,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1512886_2012 (PACKET.md + primary.bin = Form 10-K form_10-k.htm, 300,725 B, sha256 4fcbb658f7f562a622d59a25f6ca154b2a4d597757ecbb643a2077d29bb308ab per PACKET.md); whole read entire and in order (cover, Parts I, II and III, Item 15, signatures and certifications) plus broad stem sweep; venue guard verdict: BLOCKED - partial-part shell claim EVALUATED FALSE on the staged body: the packeted document is the complete Form 10-K of Neutra Corp. for the fiscal year ended January 31, 2012 (its own index runs pages 1-25 through signatures), with Part II present in full (Items 5-9B, MD&A, Item 7A, Item 8 financial statements with Notes 1-8) - the guard's 'Part II absent' premise does not hold on the body, so the read proceeds whole",
+ "supersede": true
+}

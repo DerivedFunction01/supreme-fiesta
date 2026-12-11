@@ -1,0 +1,55 @@
+{
+ "accession": "0001477932-15-002243",
+ "cik": 1102432,
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1102432_2014 (drawn as 1477932_2014; PACKET.md + primary.bin = Form 10-K vkin_10k.htm, 435,533 B, sha256 5375aa850665e69522c4ba20e47a8f2299ecd1af5ad2ef8be471682a27f3f866 per PACKET.md); claims stood attached to lane 14 at issuance under tranche t107 and verified by lane 13 at its seat (message of 2026-12-06 15:05 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Viking Energy Group, Inc. Form 10-K for the fiscal year ended December 31, 2014 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Convertible note accounting note: 'The conversion feature did not meet the definition of \"indexed to a company's own stock\" provided for in ASC 815 due to the down round protection feature. Therefore, the conversion feature requires bifurcation and liability classification. Additionally, the default put requires bifurcation because it is indexed to risks that are not associated with credit or interest risk. As a result, the compound embedded derivative comprises of (i) the embedded conversion feature and (ii) the default put. Rather than bifurcating and recording the compound embedded derivative as a derivative liability, the Company elected to initially and subsequently measure the convertible note in its entirety at fair value, with changes in fair value recognized in earnings in accordance with ASC 815-15-25-4.' The note (face value $58,000; fair value at inception $106,522) stands at December 31, 2014 carrying its compound embedded derivative at fair value: eq ACTIVE_YE under R-B7, the fair-value election named on the face. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.bifurcated": "compound embedded derivative (down-round conversion feature plus default put) in the convertible note outstanding at December 31, 2014 (face value $58,000), the note measured in its entirety at fair value under the ASC 815-15-25-4 election in lieu of recording the bifurcated derivative liability separately"
+   },
+   "location": "Convertible note / embedded derivative accounting note (ASC 815 evaluation and fair value election)"
+  }
+ }
+}

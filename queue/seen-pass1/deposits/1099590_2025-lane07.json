@@ -1,0 +1,77 @@
+[
+  {
+    "accession": "0001099590-26-000006",
+    "cik": "1099590",
+    "classes": {
+      "cp": {
+        "dedesignated": false,
+        "evidence": "No commodity derivative surface anywhere in the filing (post-read stem sweep: no commodity, collar, or forward-book hits outside the FX forward programme). Crypto surface adjudicated: (i) the Mercado Pago digital-assets feature is users' own buy/hold/sell activity through a third-party custodian, not a firm position; (ii) the firm's own spot Bitcoin and Ether holdings (Note 7) were sold during 2025 and none were held at December 31, 2025 — spot asset holdings ground nothing and no crypto derivative instrument is stated (R-B14); (iii) USDC is held as a financial instrument at fair value, a holding; (iv) the Meli Dolar stablecoin is issued by the company (liability at fair value), an issued instrument, not a cp position. Coverage whole licenses INACTIVE.",
+        "features": {
+          "cp.crypto_derivative": "false",
+          "cp.crypto_spot_holdings": "true",
+          "read.coverage": "whole"
+        },
+        "location": "Whole filing read; Note 7 (digital assets), Note 2 (USDC), Note 9 (Meli Dolar liability), Item 1 (users' digital assets feature)",
+        "state": "INACTIVE"
+      },
+      "cr": {
+        "dedesignated": false,
+        "evidence": "No credit default swap, credit-contingent payout, or written credit protection anywhere (stem sweep empty for 'credit default', 'standby'). The credit surface is the firm's own originated lending book (loans receivable with CECL allowance) — retained own-asset risk, not credit derivatives. Guarantees adjudicated under the R-B15 distinguishing test: the Subsidiary Guarantors' guarantees of the registrant's own 2026/2031/2033 Notes and of the revolving credit agreement are support of the registrant's own/group obligations (stand-ready form), not a fee-earned, loss-reserved programme to third-party holders paying on third-party credit events. The Buyer Protection Program is the company's own customer-protection provision ($19 million accrued at December 31, 2025 against a stated $7,953 million maximum exposure) — the company's own obligation to its marketplace buyers, not written cover of third-party credit risk. Central-bank 'mandatory guarantee' items are deposits/reserves the company holds or posts, not written guarantee cover. Coverage whole licenses INACTIVE.",
+        "features": {
+          "cr.cds": "false",
+          "cr.guarantee.own_group_support": "true",
+          "cr.guarantee_programme.third_party": "false",
+          "read.coverage": "whole"
+        },
+        "location": "Whole filing read; Note 14 Commitments and Contingencies (Buyer Protection Program); Note 16 (Subsidiary Guarantees, revolving credit guarantors); Note 5/Note 2 (loans receivable, CECL)",
+        "state": "INACTIVE"
+      },
+      "eq": {
+        "dedesignated": false,
+        "evidence": "No equity swap, own-share forward or ASR, purchased option, or held warrant/option over another firm's stock at the anchor (stem sweep empty). Issuer complex on the eq.issuer face: the 2028 Convertible Notes ($880 million, 2.00%, issued August 2018) were fully converted or redeemed in November 2023, and the capped call transactions over the Company's own common stock entered into in connection with those notes were settled in 2023 (consolidated statement of equity: 'Capped call settlement', 2023) — prior-period purchased own-share instruments, nothing outstanding at and nothing used in FY2025, so history on the eq.issuer face, not EXITED_YE (no in-year exit) and not ACTIVE_YE. Named call (LTRP): the Long Term Retention Program variable awards are a cash-settled employee compensation obligation indexed to the Company's own stock price ($548 million contractual obligation, $176 million accrued at December 31, 2025); Note 15 states no hedging contract for it and no total return swap or other equity contract is entered into — compensation content, not an entered equity position. Equity compensation plan options/RSUs are compensation, outside eq.issuer. Stock repurchases in 2025 were spot purchases only ($1 million). Note 11: no preferred stock issued at December 31, 2025. Coverage whole licenses INACTIVE.",
+        "features": {
+          "eq.issuer": "true",
+          "eq.issuer.capped_calls": "entered with the 2028 Notes, settled 2023; none outstanding at FY2025 anchor",
+          "eq.issuer.convertible_notes": "2028 Notes $880M 2.00% issued Aug 2018, fully converted or redeemed Nov 2023",
+          "eq.ltrp_cash_settled_compensation": "true",
+          "read.coverage": "whole"
+        },
+        "location": "Whole filing read; Note 2 / EPS note and consolidated statement of equity (2028 Notes, capped calls); Note 15 Long Term Retention Program; Note 12 Equity Compensation Plan; Note 11 Redeemable Convertible Preferred Stock",
+        "state": "INACTIVE"
+      },
+      "fx": {
+        "dedesignated": false,
+        "evidence": "Item 7A: 'We use foreign currency exchange forward contracts and cross currency swaps to protect our foreign currency exposure and our investment in a foreign subsidiary... We designate these contracts as cash flow, net investment and fair value hedges.' Note 21 notional table at December 31, 2025: foreign exchange contracts designated as hedging instruments $789 million; cross currency swap contracts designated $611 million; foreign exchange contracts not designated $100 million. Note 21 cash flow hedges: foreign currency exchange contracts hedging forecasted USD purchases/payments of Brazilian and Mexican subsidiaries outstanding at December 31, 2025 (fair values: assets $4 million, liabilities $36 million), plus a currency swap contract designated as a cash flow hedge of non-functional currency financial debt of a Brazilian subsidiary. Note 21 net investment hedge: cross currency swap contracts designated as net investment hedges of the Brazilian subsidiaries investment. Cross currency swap contracts designated as fair value hedges carried at December 31, 2025: assets $4 million, liabilities $12 million. Non-designated foreign exchange contracts carried as a $7 million liability at December 31, 2025 (Argentine subsidiary USD debt securities book). Named call (table vs narrative): the not-designated narrative sentence states no outstanding non-designated FX derivatives, against the notional table's $100 million and the $7 million liability; the sentence belongs to the Brazil/Mexico transaction book, the tables govern the anchor census, and the designated book grounds fx ACTIVE_YE independently. No dedesignation event; 'not designated' is never dedesignation (R-B6).",
+        "features": {
+          "fx.ccirs": "true",
+          "fx.currency_swap.cash_flow_hedge": "true",
+          "fx.forward.cash_flow_hedge": "true",
+          "fx.forward.not_designated": "true",
+          "read.coverage": "whole",
+          "fx.ccirs.named_call": "Flags TRUE: the filing's own words frame the cross currency swaps by interest rate risk (Note 21 net investment hedge: used 'to reduce the foreign currency exchange risk related to its investment in its Brazilian foreign subsidiaries and the interest rate risk'; Note 21 fair value hedges: the swap contracts, carried in the fair value table as cross currency swap contracts designated as fair value hedge, hedge 'the interest rate and the foreign currency exposure' of fixed-rate foreign currency debt). Counter-reading recorded: no rate is stated for either leg of any cross currency swap anywhere in the filing, which under the bare no-rate defeat (Kingfisher/PPL form) would price the flags FALSE; defeated here because those specimens carried no filer interest-rate framing for the swaps, whereas this filer frames them by interest rate risk/exposure twice in its own words (framing-carries form).",
+          "fx.currency_swap.named_call": "The single contract Note 21 names only a 'currency swap contract', designated a cash flow hedge of the foreign exchange effects of non-functional currency debt of a Brazilian subsidiary, classes fx only under the R-B1 v2 named form: no interest rate swap function is stated for that contract. Counter-reading (an interest-rate reading from the hedged debt's coupons) rejected: the filing states the contract hedges foreign exchange effects, nothing more."
+        },
+        "location": "Item 7A (Foreign currency exchange rate risk); Note 2 derivative policy; Note 21 Derivative Instruments (cash flow hedges, net investment hedge, notional and fair value tables)",
+        "state": "ACTIVE_YE"
+      },
+      "ir": {
+        "dedesignated": false,
+        "evidence": "Item 7A: 'We have entered into swap and future contracts to hedge the interest rate fluctuation of $923 million notional amount, $807 million of which have been designated as hedging instruments. See Note 21.' Note 21 notional table at December 31, 2025: future contracts designated as hedging instruments $328 million; interest rate swap contracts not designated as hedging instruments $116 million. Note 21 fair value hedges: swap contracts hedging the interest rate and foreign currency exposure of fixed-rate foreign currency financial debt of Brazilian subsidiaries, designated fair value hedges (carrying amount of hedged items $486 million at December 31, 2025); futures contracts hedging the interest rate exposure of the Brazilian asset-backed loan portfolio, designated fair value hedges under the portfolio layer method. Note 21: 'Finally, as of December 31, 2025, the Company entered into swap contracts to hedge the interest rate fluctuation of certain portion of its financial debt in its Brazilian subsidiaries and VIEs. These transactions were not designated as hedges' — fair values at December 31, 2025 for non-designated interest rate swaps: assets $14 million current + $19 million non-current, liabilities $23 million current + $5 million non-current. Cross currency swaps also ground ir via ir.ccirs (see named call). No dedesignation event anywhere in the filing; the statement that no derivatives hedging interest rate fluctuation of financial debt designated as cash flow hedges are outstanding is an absence statement (no such book stood in 2024 either per the OCI effects tables), not an in-year dedesignation, and 'not designated' language is never dedesignation (R-B6).",
+        "features": {
+          "ir.ccirs": "true",
+          "ir.futures.portfolio_layer": "true",
+          "ir.swap.fair_value_hedge": "true",
+          "ir.swap.not_designated": "true",
+          "read.coverage": "whole",
+          "ir.ccirs.named_call": "Flag TRUE on the filer's own interest-rate framing of the cross currency swaps (Note 21, quoted on the fx face), with the no-leg-rates counter-reading recorded and defeated there. ir ACTIVE_YE does not depend on this flag: it stands independently on the fair value hedge swaps and futures and the non-designated interest rate swaps outstanding at December 31, 2025."
+        },
+        "location": "Item 7A (Interest rate risk); Note 2 derivative policy; Note 21 Derivative Instruments (fair value hedges, not-designated section, notional and fair value tables)",
+        "state": "ACTIVE_YE"
+      }
+    },
+    "coverage": "whole",
+    "fiscal_year": "2025",
+    "reader": "lane07",
+    "source": "queue/seen-pass1/packets/1099590_2025/ (PACKET.md + primary.bin meli-20251231.htm, Form 10-K for the fiscal year ended December 31, 2025; guard-clean face sustained on the body: complete 10-K with audited consolidated statements and Notes 1-21 riding in the primary itself, Item 15 designates no EX-13, accession first segment 1099590 is the registrant's own CIK per the cover and ix header entity id, not a paper stub and not truncated)"
+  }
+]

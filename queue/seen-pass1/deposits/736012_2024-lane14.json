@@ -1,0 +1,55 @@
+{
+ "accession": "0001683168-25-001272",
+ "cik": 736012,
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/736012_2024 (drawn as 1683168_2024; PACKET.md + primary.bin = Form 10-K intrusion_i10k-123124.htm, 1,044,830 B, sha256 03049cab493e2bd1a8f43bb3705dcf7fe56020099d3733b7f00aeddb54890520 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the t63 issuance (actuator pass 2026-12-05 20:19 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Intrusion Inc. Form 10-K for the fiscal year ended December 31, 2024 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Warrant disclosures: 'On December 31, 2024, the Company had 3,198,083 warrants outstanding with a weighted average exercise price of $3.26 per share and average remaining term of 4.4 years' \u2014 freestanding warrants outstanding at the anchor under R-B2's freestanding exception: ACTIVE_YE on the eq.issuer payload. The exercised and newly issued warrants of the year's warrant transactions are stated equity classified. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at December 31, 2024: 3,198,083 warrants, weighted average exercise price $3.26, average remaining term 4.4 years, equity classified"
+   },
+   "location": "Warrants note (warrants outstanding at December 31, 2024)"
+  }
+ }
+}

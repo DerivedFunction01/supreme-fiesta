@@ -1,0 +1,58 @@
+{
+ "accession": "0001547903-14-000029",
+ "cik": 1547903,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, forward, futures or NPNS-elected physical contract anywhere in the filing; commodit- and futures stems zero hits filing-wide. The filer is a mortgage insurer with no physical commodity contract to carry an NPNS election (R-B9 not engaged). No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, hedge or NPNS election named anywhere; commodit- and futures stems zero hits over the whole body"
+   },
+   "location": "Stem sweep over the whole body; Item 7A (investment portfolio market risk only)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits; no CDS, total return swap or credit-linked note is named). The filer's mortgage insurance is its insurance business - credit risk borne on the loans it insures (Item 1 credit risk profile; Item 1A), which is exposure borne, not a credit position (R-B13). Every guarante- hit is legislative/housing-finance prose about government or GSE guarantees of mortgage-backed securities, or the GSE Eligibility Requirements restriction that the filer not enter capital support agreements or guarantees for affiliates without GSE approval (Note 2 / Item 1) - a restriction on the filer, not an instrument of the filer. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; credit content is mortgage-insurance risk borne on insured loans and GSE/government guarantee legislative prose"
+   },
+   "location": "Item 1 (credit risk profile; GSE eligibility guarantee restriction); Item 1A; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "ACTIVE_YE on the R-B2 freestanding exception: the filer carries freestanding liability-classified warrants on its own shares, outstanding at the anchor. In conjunction with the MAC Acquisition and start-up funding the filer issued warrants to FBR (approximately 314,000, issued April 24, 2012 as consideration for the FBR line of credit) and to MAC Financial Ltd. (approximately 678,000; now held by its former stockholders after liquidation), each exercisable for one share of common stock at $10.00, expiring on the 10th anniversary of issuance (8.3 years remaining at the anchor) (Note 12). The exercise price and number of warrants are subject to anti-dilution pricing-protection provisions that may adjust in excess of any dilution suffered, so the warrants fail equity classification and 'are classified as a liability' under ASC 815-40 (Note 2, Warrants). They are revalued at each reporting period with changes in fair value in earnings: the anchor balance sheet carries 'Warrant liability, at fair value' of $6,371 thousand at December 31, 2013 (Level 3; $4,842 thousand at December 31, 2012; the Level 3 rollforward records a $1,529 thousand change in fair value included in earnings for FY2013). Note 12 states expressly: 'For the year ended December 31, 2013 all issued warrants are outstanding.' A freestanding liability-classified own-share instrument held at the anchor grounds eq under the R-B2 exception; the rest of the issuer complex rides the eq.issuer payload. No hedge designation ever existed, so the flag is false.",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2013 anchor, issuer-side under R-B2 apart from the liability-classified warrants grounding the state: (i) Class A common stock, $0.01 par: 58,052,480 shares issued and outstanding at December 31, 2013 (55,250,100 at December 31, 2012; 58,065,326 shares outstanding at March 7, 2014), 250,000,000 authorized; the filer completed its IPO in November 2013 (Class A listed on NASDAQ); (ii) Class B common stock: 250,000 shares outstanding at December 31, 2012 and none at December 31, 2013 (converted during 2013); (iii) the 2012 Stock Incentive Plan (approved April 16, 2012): 5,500,000 shares reserved, 3,850,000 for stock options and 1,650,000 for RSU grants, with options and RSUs outstanding at the anchor (share-based compensation only, no liability-classified award). No convertible debt is outstanding (no borrowings at the anchor) and no bifurcated embedded derivative is carried (the single bifurcat- hit is the ASU 2011-11 offsetting-scope prose at Note 2, R-B7 not engaged)."
+   },
+   "location": "Note 12 Warrants; Note 2 Summary of Significant Accounting Policies - Warrants; Consolidated Balance Sheets (Warrant liability, at fair value $6,371 thousand); Note 3 Fair Value (Level 3 warrant liability rollforward); MD&A fair value of warrants",
+   "state": "ACTIVE_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, programme or position of any form; foreign- stem zero hits and cross-currency stem zero hits, so R-B1 is not engaged. The currenc- hits are the OCC's name in regulatory prose, the emerging-growth-company 'non-convertible debt' threshold, and qualified-mortgage prose - no FX instrument is named anywhere and Item 7A carries no currency risk section. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named anywhere in the filing",
+    "fx.nonuse": "no foreign currency contract, programme or exposure named anywhere; currency content is regulatory and qualified-mortgage prose only"
+   },
+   "location": "Item 7A (no currency section); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar, floor contract or rate lock held or used in any period; swap, notional and collar stems zero hits filing-wide, so R-B1 is not engaged. Item 7A's rate content is exposure prose over the investment portfolio (fixed income duration 3.15 years including cash at the anchor; 100 bp parallel shift = 3.15% fair value change) - holdings exposure borne with no instrument named, which grounds nothing (R-B12). The filer has no borrowings outstanding at the anchor: the only credit facility in the filing, FBR's $1.5 million uncommitted line of credit, was paid off on April 24, 2012 (Note 12) - pre-year plain debt, never a derivative, and its payoff is a debt extinguishment, not a derivative exit, so INACTIVE not EXITED. Bank-pipeline form tested and does not arise: the filer is a mortgage insurer, not a lender or originator - there are no interest rate lock commitments and no loans held for sale, and the filer nowhere classes any commitment as a derivative. No hedge designation ever existed (dedesignat- stem zero hits; hedg- hits are ASC 815-40 topic titles in the warrant accounting prose), so the flag is false.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no interest rate swap, cap, collar, floor or lock named as held or used anywhere; rate content is investment-portfolio duration exposure prose in Item 7A and the plain FBR line of credit paid off April 24, 2012; no borrowings outstanding at the anchor"
+   },
+   "location": "Item 7A Quantitative and Qualitative Disclosures About Market Risk; Note 12 Warrants (FBR line of credit); Consolidated Balance Sheets (no borrowings); stem sweep over the whole body",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2013,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1547903_2013 (PACKET.md + primary.bin = Form 10-K nmih201310k.htm, 2,470,048 B, sha256 c02f4d7c680008af9eea0f5f9e291653e72df7320a946302328d5a467afc50c8 per PACKET.md, verified on disk); whole read entire and in order (cover, Part I, Part II in full, financial statements and Notes 1-22 in Part II Item 8 read in full, Part IV Item 15 exhibit index closing the document; Part III Items 10-14 under the known-empty exclusion, incorporated by reference to the proxy statement) plus broad stem sweep with every hit eyeballed; venue guard verdict: guard-clean per PACKET.md ('the primary passes clean, no alarms, no blocks') - no BLOCKED verdict stands to evaluate, and the staged body itself is the complete Form 10-K of NMI Holdings, Inc. for the fiscal year ended December 31, 2013, cover matching the key (accession 0001547903-14-000029, Commission file number 001-36174)",
+ "supersede": true
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "accession": "0001567619-17-000434",
+    "cik": "1290677",
+    "fiscal_year": "2016",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Staged packet queue/seen-pass1/packets/1290677_2016 (primary.bin = Form 10-K h10042130x1_10k.htm, 4,579,073 B, sha256 75cdeb2a91e0845a659f8a7ac0ac320ce8caa9899d646f09c5be7f7900f32461; no exhibit.bin or exhibit2.bin in the packet). GUARD DISPOSITION: the packet declares guard-clean and the face is SUSTAINED on the body itself. The landed primary is the complete Form 10-K of Turning Point Brands, Inc. for the fiscal year ended December 31, 2016, read entire in place: cover, Part I Items 1-4, Part II Items 5-9B (Item 7 MD&A, Item 7A, Item 8 audited consolidated financial statements with Notes 1-23 and the auditor's report), Part III Items 10-14 incorporated by reference to the proxy statement (known-empty carve-out), Part IV Item 15 exhibit index, running through the signature block dated March 13, 2017 to the exhibit index at p. 100. The document is not a paper stub (accession segment 1567619, not 9999999997), not truncated (ends at the exhibit index), and no statements are delegated to an exhibit - Item 15 designates no EX-13 statements carrier and the audited statements ride in Item 8 of the primary. The packet stands re-keyed from drawn key 1567619_2016 to subject key 1290677_2016 (t57 subject-route cure): the accession's first segment 1567619 is the filing agent's CIK with no submissions record of its own (per the packet census), and the filing stands under subject CIK 1290677 resolved by subject census and catalog row; deposited under subject CIK 1290677, the registrant named on the cover (TURNING POINT BRANDS, INC., Delaware corporation, Commission File Number 001-37763). Year verification: cover designates 'For the fiscal year ended December 31, 2016' - calendar-year filer, FY2016 exactly as keyed, no re-key. Post-read stem sweep run over the full converted text (deriv 14, hedg 29, swap 0, notional 0, cross-currenc 0, 'credit default' 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0, futures 0, standby 0, warrant 49, guarante 19, forward 36, option 91); every hit eyeballed and resolved in the class rows below.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over the whole read: no interest rate swap, cap, floor, collar, or cross-currency interest rate swap anywhere - the 'swap' and 'cross-currenc' stem sweeps return 0 hits and no notional is stated. All debt is the registrant's own borrowings (the 2016 and 2017 First and Second Lien facilities, the revolving facility, the VaporBeast installment note) priced at stated margins over LIBOR - borrower rate terms, not entered positions. The LIBOR floors inside those facilities (1.25% on the First and Second Lien facilities at the anchor; a 1.00% floor inside the undrawn Standard General line of credit, which expired December 8, 2016) are lender-protective terms of the registrant's own borrowings, not purchased floors. Item 7A 'Interest Rate Sensitivity' is exposure prose carrying a hypothetical 1% sensitivity and states no contract; the 2017 facilities' covenant restricting the registrant from entering 'certain hedging agreements' is a restriction, not a position. The euro forward book (see fx) carries no rate term and no interest-rate framing, so no ir leg and no ccirs flag arises on either row. Counter-reading recorded and not taken: variable-rate debt plus a rate-sensitivity disclosure could be read as interest-rate risk management - under R-B8/R-D3, exposure prose without an entered contract prices INACTIVE.",
+        "location": "Item 7A (Interest Rate Sensitivity); Notes 3 and 12 (debt terms); whole-document sweep",
+        "features": {
+          "ir.evidence": "Looked-and-absent: no interest rate contract of any kind; all rate surface is the pricing of the registrant's own borrowings and a hypothetical sensitivity disclosure.",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "true",
+          "docform.branch": "none",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Note 5 (Foreign Exchange Contracts): during 2016 the Company entered into various forward contracts, none of which met hedge accounting, for the purchase of EUR 5.6 million with maturity dates from January 26, 2017 to July 17, 2017; as of December 31, 2016, contracts for the purchase of EUR 4.9 million were outstanding. Note 6 carries the forwards at fair value - an insignificant liability at December 31, 2016 and an insignificant asset at December 31, 2015 - and under R-D7 size never decides: the anchor-dated position decides. Item 7A repeats the anchor statement (EUR 4.9 million) and Item 6 records a $125 thousand non-cash foreign exchange hedging loss in 2016. Maturities run past the anchor with no termination stated, so the book is present_use under R-D1. No cross-currency swap is present, so no fx.ccirs flag arises. Designation: Note 5 states none of the 2016 contracts met hedge accounting - the anchor book is undesignated (manner.designation none_designated); the statement of comprehensive income carries no derivative component in AOCI (pension/postretirement and unrealized investment loss only), consistent with non-designation and with fair-value changes running through income. Dedesignated FALSE under R-B6: 'not designated' is never dedesignated, and no dedesignation event is stated. Counter-readings recorded and not taken: (i) Item 7A's 'nor do we hedge our foreign currency exposure in a manner that offsets the effects of changes in foreign exchange rates' - hedging-policy prose read against the expressly stated EUR 4.9 million anchor position; a position stated at the anchor decides regardless of the language around it (R-B8 boundary). (ii) The Bollore distribution agreements' 'contractual hedge against catastrophic currency fluctuation' - a pricing feature inside the registrant's own supply agreement, not an entered derivative contract, and not bifurcated or stated as a derivative. (iii) The MD&A/Note 2 policy text describing designated-hedge mechanics (qualifying forwards adjusted through other comprehensive income) - programme form; Note 5's express statement for the 2016 contracts governs the anchor book.",
+        "location": "Note 5 (Foreign Exchange Contracts); Note 6 (fair value hierarchy); Item 7A (Foreign Currency Exchange Rate Risk); Item 6 footnote (d)",
+        "features": {
+          "fx.evidence": "Undesignated euro purchase forwards entered in 2016, EUR 4.9 million outstanding at December 31, 2016, carried at fair value (insignificant liability); Item 7A corroborates the anchor position.",
+          "manner.designation": "none_designated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "true",
+          "docform.branch": "none",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over the whole read: no commodity derivative, futures contract (futures stem 0 hits; no CFTC frame anywhere in the filing), collar, or forward purchase book is stated. The registrant buys leaf tobacco and finished goods under ordinary supply and contract-manufacturing arrangements (Swedish Match, Bollore, Durfort, JJA) and carries $31,964 thousand of purchase obligations in the Item 7 contractual-obligations table - physical own-supply purchasing, never market-carried, never fair-value carried, never stated as derivatives; it is not a derivative forward book, so no NPNS question attaches (no NPNS election is stated, and the absence rule reaches only a fair-value-carried derivative book, which does not exist here). Counter-readings recorded and not taken: (i) the euro forward book hedges inventory purchases - classed by underlying under R-D8 as fx, not cp; (ii) supplier production and sourcing terms in Item 1 are operating terms of suppliers, not contracts of the registrant.",
+        "location": "Item 1 (supply and manufacturing arrangements); Item 7 contractual obligations table; whole-document sweep",
+        "features": {
+          "cp.evidence": "Looked-and-absent: purchasing is physical own-supply under ordinary supply agreements, never market-carried; the only forwards in the filing are the euro FX contracts, classed fx by underlying.",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "true",
+          "docform.branch": "none",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over the whole read: no credit default swap ('credit default' stem 0 hits), no credit-contingent payout, and no written guarantee programme. The guarantee surface is own-group support only: all of NATC's subsidiaries guarantee the registrant group's own First Lien and Second Lien facilities on a full, unconditional, joint and several basis, and the Form of Guaranty to Vapor Beast shareholders (Exhibit 10.52) supports the registrant's own acquisition notes - stand-ready support of the group's own obligations, not a fee-earned, loss-reserved programme paying third-party holders on third-party credit events, so the R-B15 financial-guarantee form is not met. The pension plan's Guaranteed Deposit Account is a plan asset, not a position of the registrant. Item 7A 'Credit Risk' is deposit and receivable concentration prose. Counter-reading recorded and not taken: the subsidiary guarantees are credit support - they support the registrant's own consolidated debt, carry no fee, and run to the group's own lenders under its own facilities, not to third-party holders under a written programme.",
+        "location": "Notes 3 and 12 (facility guarantees); Item 7A (Credit Risk); Part IV Item 15 Exhibit 10.52; whole-document sweep",
+        "features": {
+          "cr.evidence": "Looked-and-absent: guarantees run only to the registrant group's own credit facilities and its own acquisition notes; no CDS, no credit-contingent payout, no fee-earned third-party guarantee programme.",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "true",
+          "docform.branch": "none",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity swap, equity forward, purchased option over another firm's stock, or accelerated share repurchase; no held warrants or options over another firm's stock; no liability-classified freestanding own-share instrument appears on either balance sheet presented. Issuer instruments, carried under eq.issuer: (i) Standard General warrants to purchase 442,558 shares of the registrant's common stock at $0.01 per share, issued January 13, 2014 with the PIK Toggle Notes and carried in additional paid-in capital at $1,689 thousand - exercised in full in August 2016 (Note 3 share roll: 442,558 voting shares issued from exercise of warrants); none outstanding at December 31, 2016. (ii) Intrepid Warrants to purchase 11,000,000 units of Intrepid Brands LLC at $1.00 per unit, issued in January 2014 with the 7% Senior Notes and carried in APIC at $2,750 thousand - repurchased and retired in full in May 2016 for approximately $5.5 million in connection with the IPO (Notes 3 and 17); none outstanding at the anchor. Both classes were equity-classified throughout (APIC carrying, never remeasured, no derivative liability caption), so they stay in the issuer complex under R-B2 v2/v3 and ground no eq usage; their in-year exercise and retirement are issuer-complex events, not EXITED_YE usage. The 7% Senior Notes and PIK Toggle Notes themselves are plain issuer debt exchanged and redeemed at the IPO, with no conversion feature stated. Employee stock options under the 2006 and 2015 Plans (1,637,762 outstanding at the anchor) are compensation, outside eq.issuer per FEATURES.md. Counter-readings recorded and not taken: (a) freestanding issued warrants that are liability-classified ground eq - defeated on the filing's own classification (APIC carrying at both year-ends presented, no remeasurement, no derivative liability); (b) the November 25, 2016 SDOI Contribution and Exchange Agreement, under which stockholders holding approximately 52% of the registrant's stock agreed to contribute it to Standard Discovery Opportunities I, Inc. - a shareholder-level agreement to which the registrant is neither holder nor writer, not a registrant position; (c) Swedish Match's right of first refusal over the chewing-tobacco manufacturing plant and unit - an executory acquisition right over business assets, not an option over another firm's stock.",
+        "location": "Note 3 (share roll: warrants exercised; Intrepid warrants redeemed); Note 12 (PIK Toggle Notes and Standard General Warrants; 7% Senior Notes); Note 17 (Intrepid Warrants); Note 16 (employee options)",
+        "features": {
+          "eq.evidence": "Looked-and-absent for usage: no held option or warrant over another firm's stock and no liability-classified own-share instrument; the only equity-linked instruments are the registrant's own issued warrants, both gone by exercise or retirement before the anchor.",
+          "eq.issuer": "Standard General warrants (442,558 shares at $0.01, issued with the 2014 PIK Toggle Notes, APIC-carried $1,689K) exercised in full August 2016; Intrepid Warrants (11,000,000 Intrepid units at $1.00, issued with the 2014 7% Senior Notes, APIC-carried $2,750K) repurchased and retired in full May 2016 for ~$5.5M; neither outstanding at December 31, 2016; employee options are compensation, outside eq.issuer.",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "true",
+          "docform.branch": "none",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

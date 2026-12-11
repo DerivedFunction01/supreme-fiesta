@@ -1,0 +1,70 @@
+[
+ {
+  "accession": "0001585219-15-000018",
+  "cik": "1585219",
+  "fiscal_year": "2014",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet queue/seen-pass1/packets/1585219_2014 (draw-queue tranche t27 supply, dq-t27), claimed to lane 07 before the read; packet guard-clean and sustained on the body \u2014 the primary (star1231201410k.htm, 1,955,798 B) carries the complete Form 10-K including the audited consolidated financial statements (F-1\u2013F-34) and Schedule III; no EX-13 is designated in the Item 15 index and no statement substance is delegated to an exhibit. Accession first segment 1585219 is the registrant's own CIK (cover: Steadfast Apartment REIT, Inc., Commission file number 333-191049); the body designates the fiscal year ended December 31, 2014, matching the packet key \u2014 no re-key.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Seven purchased interest rate cap agreements in effect at December 31, 2014, aggregate notional $196,930,600 \u2014 one per property, each capping one-month LIBOR on the Company's variable-rate mortgage notes (Note 10 table: effective dates May 22\u2013December 19, 2014; cap rates stepping 2.00% to 3.50%, McGinnis Ferry to 5.44%; final cap maturities in 2018\u20132019, all after the anchor). Purchased in 2014 for $1,226,428 (consolidated statement of cash flows, 'Purchase of interest rate cap agreements'); carried at fair value $648,414 at the anchor within deferred financing costs and other assets (Note 4; Note 2 fair-value note, Level 2), the $578,014 unrealized loss for 2014 recorded in interest expense. All seven caps remain in effect at year-end and none terminated in-year, so ACTIVE_YE, not EXITED_YE. Note 10: 'The interest rate cap agreements are not designated as effective cash flow hedges'; Note 2: 'the Company did not have any derivatives designated as cash flow or fair value hedges' \u2014 the caps were never designated, so no dedesignation event exists and the flag is false (R-B6).",
+    "location": "Note 10 'Derivative Financial Instruments' (F-30); Note 2 'Derivative Financial Instruments' and 'Fair Value Measurements' (F-11\u2013F-12); Note 4 'Deferred Financing Costs and Other Assets' (F-17)",
+    "features": {
+     "read.coverage": "whole",
+     "ccirs": "false",
+     "no_trading": "stated \u2014 Note 2 (F-11): 'nor are derivatives being used for trading or speculative purposes'",
+     "named_call": "Non-designation counter-reading, not taken: the caps' express non-designation as cash flow hedges does not price non-use \u2014 designation is a hedge-accounting election, not a condition of holding; the purchased contracts are held at the anchor with stated notionals, cap rates, post-anchor maturities and a year-end fair value (R-D1). ir rests on the caps alone: Item 7A's 'interest rate caps, collars, floors and swap agreements' menu and the Item 1A sentence 'We use derivative financial instruments, such as interest rate cap or collar agreements and interest rate swap agreements' state no swap, collar or floor position anywhere in the document set (sweep: 'swap' fires only in those two passages), so no other ir instrument is recorded (R-B8/R-B12)."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign currency contract, programme, or foreign operation anywhere in the document set (sweep: 'cross-currenc' 0; 'currenc' fires only in the Item 7 MFFO definition's boilerplate list 'hedges, foreign exchange, derivatives or securities holdings' and in 'we rely on our advisor for managing interest rate, hedge and foreign exchange risk'). The Company owns seven U.S. multifamily properties and reports in U.S. dollars; no CCIRS exists, so no double-grounding arises. The MFFO/advisor sentences are generic risk-management prose naming no instrument, exposure, or position (R-D3/R-B8).",
+    "location": "Whole document read plus stem sweep; nearest text is Item 7 'Funds From Operations and Modified Funds From Operations' (pp. 40\u201341)",
+    "features": {
+     "read.coverage": "whole",
+     "ccirs": "false",
+     "no_trading": "stated \u2014 Note 2 (F-11): 'nor are derivatives being used for trading or speculative purposes'",
+     "named_call": "Counter-reading, not taken: the advisor sentence ('we rely on our advisor for managing interest rate, hedge and foreign exchange risk') read as a stated fx programme \u2014 it names no instrument class held, no exposure amount and no position, and no FX surface exists anywhere in the filing; practice language without an anchor position is INACTIVE (R-B8)."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, futures position, forward purchase or sale book, or NPNS/normal-purchase statement anywhere (sweep: 'commodit' 0, 'futures' 0, 'normal purchase' 0, 'NPNS' 0). The registrant is a U.S. multifamily REIT whose contracts are property acquisitions, residential leases of twelve months or less, and mortgage financings; no market-carried forward book exists for an NPNS-absence question to attach to.",
+    "location": "Whole document read plus stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "no_trading": "stated \u2014 Note 2 (F-11): 'nor are derivatives being used for trading or speculative purposes'",
+     "named_call": "No named call: no commodity surface of any kind; the only forward-shaped content is the forward-looking-statements cautionary note and real-estate purchase agreements, neither a market-carried forward book."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or credit-contingent payout anywhere (sweep: 'credit default' 0). The only guaranties in the filing are the registrant's own Guaranties of Non-Recourse Obligations (and two plain Guaranties) given to the mortgage lenders of its wholly-owned property subsidiaries (Item 15 exhibit index, Exhibits 10.12, 10.23, 10.39, 10.45, 10.54, 10.64, 10.73) \u2014 carve-out support of the consolidated group's own mortgage debt: no fee earned, no loss reserve, and no programme running to third-party holders paying on third-party credit events, so the R-B15 guarantee-programme form is not met. Note 9 (Commitments and Contingencies) states no guarantee programme and no letters of credit (sweep: 'letter of credit' 0, 'standby' 0); its 'Concentration of Credit Risk' passage is geographic-concentration prose about the Company's own portfolio.",
+    "location": "Note 9 'Commitments and Contingencies' (F-29); Item 15 exhibit index (pp. 60\u201363)",
+    "features": {
+     "read.coverage": "whole",
+     "no_trading": "stated \u2014 Note 2 (F-11): 'nor are derivatives being used for trading or speculative purposes'",
+     "named_call": "Counter-reading, not taken: the exhibit-index guaranties read as a written credit-protection programme \u2014 they run to the lenders of the registrant's own wholly-owned subsidiaries on the group's own mortgage loans (own/group-obligation support, the standing stand-ready form), not a fee-earned, loss-reserved programme to third-party holders paying on third-party credit events (R-B15)."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for contracts on a whole read: no equity swap, equity forward, purchased option, ASR, or held warrant/option over another firm's stock anywhere (sweep: 'warrant' fires only in the Part III Item 12 equity-compensation plan table headers; 'option' only in the Incentive Award Plan, residential-lease extension, and accounting-standards senses). The issuer side is recorded under eq.issuer: 1,000 shares of convertible stock issued to the Advisor for $1,000 and outstanding at the anchor (Note 6) \u2014 a conversion feature in the Company's own issued stock, carried in stockholders' equity and never liability-classified or remeasured as a derivative, so it stays under eq.issuer on the filing's own classification and grounds no eq position (R-B2 v2/v3). The share repurchase plan is a standing redemption programme (2,239 shares requested at year-end, none redeemed during 2014); no forward purchase contract or ASR was entered, so no R-B10 entered-contract position exists \u2014 programme language with none outstanding is INACTIVE, not EXITED_YE (R-B5/R-B8). Restricted stock grants to the independent directors are equity compensation, not issuer financing instruments.",
+    "location": "Note 6 'Stockholders' Equity \u2014 Convertible Stock' (F-19) and 'Share Repurchase Plan and Redeemable Common Stock' (F-20\u2013F-21); Note 8 'Incentive Award Plan' (F-28); Item 5 (pp. 28\u201329)",
+    "features": {
+     "read.coverage": "whole",
+     "no_trading": "stated \u2014 Note 2 (F-11): 'nor are derivatives being used for trading or speculative purposes'",
+     "eq.issuer": "conversion feature \u2014 1,000 shares of convertible stock issued to Steadfast Apartment Advisor, LLC for $1,000 (Note 6), outstanding at December 31, 2014; converts into common stock upon (A) total distributions equalling the original issue price plus a 6.0% cumulative non-compounded annual return, (B) listing of the common stock on a national securities exchange, or (C) termination or non-renewal of the Advisory Agreement other than for cause (on a for-cause termination the shares are redeemed for $1.00); equity-classified in stockholders' equity, no derivative liability carried \u2014 sub-state: outstanding at year end",
+     "named_call": "Counter-reading, not taken: the convertible stock as a freestanding own-share instrument grounding eq under the R-B2 v3 classification split \u2014 defeated on the filing's own classification: the stock is carried in stockholders' equity at par/APIC with no derivative-liability caption and no fair-value remeasurement, so the split leaves it under eq.issuer (R-B2 v2/v4)."
+    }
+   }
+  }
+ }
+]

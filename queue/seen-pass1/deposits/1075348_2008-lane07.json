@@ -1,0 +1,82 @@
+[
+  {
+    "accession": "0000914317-08-002713",
+    "cik": "1075348",
+    "fiscal_year": "2008",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "lane 07 blind first read, tranche t145 held-key OVERRIDE. Packet primary.bin = form10k-95446_ffsx.htm, the complete Form 10-K of First Federal Bankshares, Inc. (Commission File No. 0-25509) for the fiscal year ended June 30, 2008; no exhibit.bin in the packet and no EX-13 designated. Guard disposition: the issuance guard BLOCKED the packet as a 'partial-part shell' (Part II absent); lane 13 ruled the block NOT SUSTAINED (heading-form subclass: the guard's Part II heading pattern requires the perioded form 'ITEM 7.', which scores zero occurrences on this body, whose Part II headings stand in comma-and-quote form). READER CONCURS INDEPENDENTLY: the body read entire is the complete filing unit - Part I Items 1-4, Part II entire (Item 5, Item 6, Item 7 MD&A, Item 7A, Item 8 audited consolidated statements with Notes 1-19 and the McGladrey & Pullen audit report), Part III (proxy-incorporated, known-empty), Part IV Item 15 and signatures. Not a shell, not truncated, not a paper stub. Year verification: cover designates 'for the Fiscal Year Ended June 30, 2008' - ending-year designator of a June 30 fiscal-year filer; keyed FY2008 stands, no re-key, no collision. CIK verification: accession first segment 914317 is the filing agent's CIK, not the registrant's and not the 9999999997 paper segment; registrant is CIK 1075348 per the packet census and the body's cover (First Federal Bankshares, Inc., File No. 0-25509); deposit stands under key CIK 1075348. Anchor: June 30, 2008. All evidence from the primary (evidence_document=primary on every row).",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on the whole read: the stem 'swap' scores zero occurrences in the entire body - no interest rate swap, cap, collar, floor or any freestanding rate contract is stated in any period. Item 7A states the firm's interest-rate-risk strategies entire and they are balance-sheet actions only (loan mix, deposit pricing/maturity, FHLB advances, brokered deposits, retail repurchase agreements); the balance sheet carries no derivative asset or liability and Note 1 carries no derivative accounting policy. Named calls, each with its counter-reading recorded in ir.note: FHLB convertible advances; the structured repurchase agreement's buyer termination right; rate-locked loan origination commitments; ARM caps/floors and prepayment options embedded in held mortgage loans; the mortgage-servicing-rights 'natural hedge' passage; the CMO tranche policy.",
+        "location": "Item 7A (market-risk strategies); Note 9 (FHLB convertible advances; structured repurchase agreement); Notes 14-15 and Item 1 'Loan Commitments' (commitments to extend credit); Item 1 'Investment and Mortgage-Related Securities' (CMO policy)",
+        "features": {
+          "manner.trading_statement": "silent",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "read.coverage": "whole",
+          "ir.ccirs": "found-absent",
+          "ir.evidence": "no rate contract of any form stated; 'swap' zero hits body-wide; Item 7A strategies are balance-sheet actions only",
+          "ir.note": "Convertible advances (Note 9: $6.0M at June 30, 2008, callable quarterly by the FHLB) - counter-reading as an interest-rate option not taken: the call is the lender's embedded term of the firm's own borrowing; the firm holds no contract. Structured repurchase agreement ($3.0M, 4.68%, matures Sept 25, 2013, terminable by the buyer on/after Sept 25, 2009) - a secured financing, the termination right is the counterparty's; no rate position entered. Rate-locked standby loan origination commitments (Item 1: locks up to 90 days; Notes 14/15: commitments to extend credit $25.9M notional, fair value zero) - held-for-sale rate-lock counter-reading not taken: the commitments described are standby commitments to originate portfolio loans, the filing classifies no commitment as a derivative, states off-balance-sheet items carry zero fair value, and carries no derivative policy or balance. ARM caps/floors and prepayment options (Item 7A NPV text) are features contained in mortgage loans the firm holds as lender - borrower-side terms of originated loan assets, not contracts the firm entered. MSR 'natural hedge' (Item 1; MD&A Mortgage Banking Revenue) is an economic-offset description of the servicing asset, no contract - R-D3 policy/mechanics form. CMO policy (Item 1): the firm invests only in sequential-pay, PAC and TAC tranches 'not considered to be high-risk derivative securities' and does not invest in interest-only, principal-only or inverse-floating-rate tranches - express non-investment in the derivative-security forms; the CMO/MBS/CDO holdings themselves are investment securities, not entered contracts."
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on the whole read: no currency instrument, foreign-currency exposure, or cross-currency surface of any form; 'cross-currenc' scores zero and 'swap' scores zero body-wide. The firm is a domestic Iowa/Nebraska/South Dakota thrift with no foreign operations.",
+        "location": "whole filing (looked-and-absent); Item 1 Business (domestic market area)",
+        "features": {
+          "manner.trading_statement": "silent",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "read.coverage": "whole",
+          "fx.ccirs": "found-absent",
+          "fx.evidence": "no currency contract or exposure stated in any period; no CCIRS (no swap of any kind stated)"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on the whole read: no commodity contract of any form - 'futures', 'NPNS'/'normal purchase' and 'forward' (beyond forward-looking-statements boilerplate and tax carryforwards) all score zero instrument hits. The firm's ethanol and bio-diesel plant exposures are loans to borrowers in those industries (MD&A classified-assets discussion), not commodity positions of the firm; no forward book exists for an NPNS question to attach to.",
+        "location": "whole filing (looked-and-absent)",
+        "features": {
+          "manner.trading_statement": "silent",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "read.coverage": "whole",
+          "cp.evidence": "no commodity position, futures book, or forward book stated; industry exposure runs through the loan portfolio only"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on the whole read: no credit default swap ('credit default' zero hits), no credit-contingent payout instrument, and no R-B15 fee-earned, loss-reserved guarantee programme written by the firm. Every guarantee surface in the filing runs TO the firm or supports its own lending: FHA/VA/SBA and agency guarantees on loans it originates, personal guarantees by borrowers supporting its loans, agency guarantees on MBS it holds - protection received, not written. Named calls with counter-readings in cr.note: the trust-preferred CDO holdings; the Note 15 'Commercial lines and letters of credit' caption.",
+        "location": "Note 2 and Item 1 (trust-preferred CDO holdings); Item 1 Lending Activities (government-guaranteed loans; personal guarantees); Notes 14-15 (unused commercial lines; letters-of-credit caption)",
+        "features": {
+          "manner.trading_statement": "silent",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "read.coverage": "whole",
+          "cr.evidence": "no CDS and no guarantee programme written; all guarantee surface is protection received on the firm's own lending and holdings",
+          "cr.note": "Trust-preferred CDOs (Note 2; MD&A): participation interests in pooled trust-preferred securities held as available-for-sale investment securities at fair value ($39.4M at the anchor; $9.2M OTTI in FY2008) - held securities are investments, not credit-derivative contracts written or purchased by the firm; the firm's exposure is as a security holder, and no credit-contingent payout contract is stated. Letters of credit (Note 15 caption 'Commercial lines and letters of credit', $22.5M notional, zero unrealized gain/loss): the standby-LC-as-guarantee-written counter-reading recorded and not taken - no letter of credit outstanding is itemized anywhere in the filing; Note 14 glosses the identical $22.5M total as 'approved, but unused, commercial lines of credit' alone, an unused line is a commitment to lend rather than a guarantee written, and no fee, loss reserve, or guarantee-programme statement stands on the face."
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity contract entered: no equity swap, own-share forward, ASR, purchased option, or held warrant/option over another firm's stock is stated ('warrant' scores only verb uses body-wide). Issuer side recorded under eq.issuer: the December 2005 share repurchase plan (346,000 shares, extended October 2007, expired October 2008) with 87,000 shares repurchased spot as treasury stock in FY2008 - R-B10 programme form, no forward or ASR entered. Employee stock options (76,750 outstanding) and stock appreciation rights (93,831) under the 1999 and 2006 plans are equity compensation, expressly outside eq.issuer per FEATURES.md and not contracts the firm entered. Preferred stock is authorized with none issued; no warrants or conversion features have been issued.",
+        "location": "Item 5 (share repurchase plan; no repurchase activity in Q4 FY2008); Note 11 (employee stock options and SARs); Consolidated Statements of Stockholders' Equity (87,000 treasury shares acquired in FY2008)",
+        "features": {
+          "manner.trading_statement": "silent",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "read.coverage": "whole",
+          "eq.issuer": "found: share repurchase programme only - December 2005 plan authorizing 346,000 shares, extended October 2007, expired October 2008; 87,000 shares repurchased in FY2008 at an average $18.96 and held as treasury stock; spot open-market purchases, no forward purchase contract or ASR entered and none outstanding at the anchor. Warrants issued: found-absent. Conversion features issued: found-absent (preferred stock authorized, none issued).",
+          "eq.evidence": "no equity-derivative contract entered or held; repurchase programme is spot purchases only (R-B10); options/SARs are employee compensation"
+        }
+      }
+    }
+  }
+]

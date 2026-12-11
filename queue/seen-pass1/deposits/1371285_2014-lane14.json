@@ -1,0 +1,58 @@
+{
+ "accession": "0001371285-15-000006",
+ "cik": 1371285,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, futures position or NPNS-elected physical contract anywhere in the filing; the commodit- and futures stems return zero hits over the whole body. The filer is a pet medical insurer; it holds no physical commodity contract to carry an NPNS election (R-B9 not engaged). No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, futures position or NPNS election named anywhere; commodit- and futures stems zero hits filing-wide"
+   },
+   "location": "Stem sweep over the whole body; Item 1 Business; Item 8 Notes 1-16",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits; no CDS, total return swap or credit-linked note is named). Guarantee content is non-usage throughout: forward-looking 'cannot guarantee' prose, the insurance guaranty association / residual market risk factor, and a municipal bond the filer holds as an investment whose future payments are insured by a financial guarantee insurer (Notes 5/6) - a guarantee running TO the filer on an asset it holds, non-usage under R-B13. The filer's pet-insurance claims exposure is underwriting risk borne, not a credit position. INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; guarantee content is prose, guaranty-association risk language, and a financial-guarantee-insured bond held as an investment (guarantee running to the filer)"
+   },
+   "location": "Notes 5/6 (investments; insured municipal bond); Item 1A insurance guaranty association risk factor; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "The filer's freestanding warrants on its own shares were liability-classified derivative instruments during FY2014 and none is held at the anchor: EXITED_YE on the R-B2 freestanding exception. Note 6 warrant-liability rollforward (in thousands): balance at January 1, 2014 $4,900; issued in conjunction with the 2014 debt issuance $1,124; remeasurement change in fair value $(1,574); settlement upon exercise $(1,270) - the cashless net exercise of the preferred stock warrants in April 2014 (86,956 Series A preferred shares issued, 13,044 withheld for the $1.50 exercise price; Item 5); reclassification to stockholders' equity $(3,180); balance at December 31, 2014 $-, agreeing to the balance sheet's warrant liabilities line ($4,900 at December 31, 2013; nil at the anchor). Note 12 states the common stock warrants carried provisions modifying both strike price and shares issuable upon an IPO, which caused the liability classification; upon the July 2014 IPO closing the underlying shares were adjusted to 869,999 at a $10.00 exercise price, the warrants were revalued (a $2.0 million gain in other (income) expense, net) and immediately reclassified from liability to equity classification, so at the anchor the surviving warrants are equity-classified issuer warrants only, carried on the eq.issuer payload and not a derivative position. In-year use of the liability-classified instrument with none held at the anchor is EXITED_YE. No hedge designation ever existed (dedesignat- stem zero hits), so the flag is false. The FY2012 'settlement of forward contract' ($52 thousand, consolidated statements of cash flows / changes in equity) is a pre-year, class-unspecified caption that grounds nothing for FY2014 (R-B12).",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2014 anchor, all issuer-side: (i) 27,830,941 shares of common stock outstanding; the July 2014 IPO sold 8,193,750 shares at $10.00 for net proceeds of $72.8 million, and on the IPO closing all redeemable convertible preferred stock (Series A, B and C) and the exchangeable shares automatically converted into 14,944,945 and 2,247,130 shares of common stock respectively, leaving no preferred outstanding; (ii) warrants to purchase 869,999 shares of common stock at $10.00 outstanding at the anchor, equity-classified since the July 2014 IPO reclassification (including warrants for 510,000 shares issued in July 2014 to accredited purchasers, Item 5) - no warrant liability is carried at the anchor; (iii) stock options for 5,112,556 shares and 592,625 restricted stock awards/units outstanding (Note 2 EPS antidilutive table). No convertible debt is outstanding."
+   },
+   "location": "Note 6 Fair Value Measurements (warrant liability Level 3 rollforward; balance sheet warrant liabilities line); Note 12 Stockholders' Equity (warrant modification provisions, IPO adjustment to 869,999 shares at $10.00, reclassification to equity); Note 1/Note 2 warrant accounting policy; Item 5 (April 2014 cashless exercise of preferred stock warrants; July 2014 warrant issuance); Consolidated Statements of Cash Flows (noncash warrant items)",
+   "state": "EXITED_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract or position of any form. Item 7A states expressly, at the anchor: 'To date, we have not entered into any material foreign currency hedging contracts although we may do so in the future' - an express statement of non-use to date (R-D5), the forward-looking clause being permission language only (R-B5/R-B8), so INACTIVE, not EXITED. No FX instrument is named anywhere and the cross-currency stem returns zero hits, so R-B1 is not engaged. The Canadian operation (25% of 2014 revenue) is currency exposure borne on consolidation (R-B13), and the other comprehensive income foreign currency translation adjustments ($65 thousand in 2014) are translation residue, not use (R-D2). The hedg- stem's only substantive hit is the Item 7A non-use statement. INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named anywhere in the filing",
+    "fx.nonuse": "Item 7A express statement that the filer has not entered into any material foreign currency hedging contracts to date; currency content otherwise is Canadian-operations exposure borne and translation adjustments in OCI"
+   },
+   "location": "Item 7A Foreign Currency Exchange Risk; Consolidated Statements of Comprehensive Loss (translation adjustments); Note 1 Foreign Currency policy; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar, floor contract or rate lock held or used in any period; the swap, notional, collar and floor stems return zero hits over the whole body. Item 7A's interest rate risk section is exposure prose only - borrowings bear interest 'based on a formula tied to certain market rates at the time of incurrence' and the filer states it does not expect changes in prevailing rates to have a material impact - naming no instrument. The filer's borrowings are plain and unhedged: a revolving line of credit and term loans (2014 proceeds $17.0 million, repayments $32.0 million including repayment in full of the term loan that had carried the $3.0 million restricted-cash pledge; current and long-term debt of $14,900 thousand at the anchor), and the December 31, 2014 balance sheet carries no derivative line. No CCIRS is named (R-B1 not engaged). Bank-pipeline form tested and does not arise: the filer is a pet medical insurer, not a mortgage originator - no interest rate lock commitments or loans held for sale exist, and the filer nowhere classes any commitment as a derivative. No hedge designation ever existed (dedesignat- stem zero hits), so the flag is false. INACTIVE.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no interest rate swap, cap, collar, floor or lock named as held or used anywhere; rate content is Item 7A exposure prose over the plain revolving line of credit and term loans"
+   },
+   "location": "Item 7A Interest Rate Risk; MD&A Liquidity and Capital Resources / Long-Term Debt; Note 1 Restricted Cash (term loan repaid in 2014); Consolidated Balance Sheets (no derivative line); stem sweep over the whole body",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2014,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1371285_2014 (PACKET.md + primary.bin = Form 10-K a10-kq42014.htm, 3,111,512 B, sha256 bda7da32ec9907a372275277156305d28401d014bf15a4713c67d03a729281d2 per PACKET.md, verified on disk); whole read entire and in order (cover, Part I, Part II in full including MD&A, Item 7A and the financial statements with Notes 1-16 at Item 8, Part IV and the parent company financials; Part III Items 10-14 incorporated by reference to the proxy statement and the signature block under the known-empty exclusion) plus broad stem sweep with every hit eyeballed; venue guard verdict: guard-clean per PACKET.md ('the primary passes clean, no alarms, no blocks') - no BLOCKED verdict stands to evaluate, and the staged body itself is the complete Form 10-K of Trupanion, Inc. for the fiscal year ended December 31, 2014 (Commission File Number 001-36537), cover matching the key",
+ "supersede": true
+}

@@ -1,0 +1,59 @@
+{
+ "accession": "0001361658-26-000009",
+ "cik": 1361658,
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1361658_2025 (PACKET.md + primary.bin = Form 10-K tnl-20251231.htm, 3,171,795 B, sha256 eee7031145c0f39529dcaea457c4f5684c21c142ee85858730d83d54008bcd2f per PACKET.md); claimed by this seat under reg.py claim (CLAIMED 1361658 FY2025 for lane 14); venue guard verdict: part-shell block fired on the primary, overridden at issuance on content verification \u2014 evaluated FALSE on the staged body itself at this seat: the body stands entire, cover (Travel + Leisure Co., Form 10-K for the fiscal year ended December 31, 2025) through Part IV, exhibit index and signatures dated February 18, 2026, with Item 7A and Item 8 present in full; whole read entire plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Note 18 (Financial Instruments, Interest Rate Risk): the Company uses interest rate swaps as fair value hedges and 'interest rate caps (undesignated hedges) to manage the overall interest cost'; Item 7A states in the present tense, 'We use various financial instruments, particularly interest rate caps, to manage and reduce the interest rate risk related to our debt,' and the fair-value note measures the position at the anchor: 'The impact of interest rate caps was immaterial as of December 31, 2025 and 2024.' That is an anchor-dated assertion of a live, undesignated cap book \u2014 immaterial in size, but a position carried at the anchor under R-D1: ACTIVE_YE. The designated leg is empty at the anchor ('As of December 31, 2025, the Company had no interest rate derivatives designated as fair value or cash flow hedges'; no losses on derivatives recognized in AOCL for 2023-2025), and no dedesignation or discontinuation event is attested \u2014 the discontinuation language is policy prose only \u2014 so the flag is false. No cap notional or fair-value line is disclosed; the position is priced on the use-and-impact assertions named here, and its thinness is stated on this face.",
+   "features": {
+    "ir.cap": "interest rate caps held as undesignated hedges of variable-rate debt cost; anchor-dated impact measured as immaterial at December 31, 2025 and 2024; no notional or fair-value line disclosed (Note 18; Item 7A)",
+    "ir.swap": "interest rate swaps named as the fair-value-hedge instrument class (convert fixed-rate debt to variable); no swap designated or standing at December 31, 2025 \u2014 'no interest rate derivatives designated as fair value or cash flow hedges' at the anchor"
+   },
+   "location": "Note 18 - Financial Instruments (Interest Rate Risk; fair-value discussion of interest rate caps); Item 7A - Quantitative and Qualitative Disclosures About Market Risk"
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Item 7A: 'As of December 31, 2025 and 2024, the absolute notional amount of our outstanding foreign exchange hedging instruments was $75 million and $72 million' \u2014 an anchor-dated outstanding assertion: ACTIVE_YE. Note 18: the Company uses freestanding foreign currency forward contracts over foreign-currency receivables, payables and forecasted earnings of foreign subsidiaries, and has used forwards designated as cash flow hedges over forecasted vendor payments; at December 31, 2025 the FX contracts stand at no asset and less than $1 million of liabilities (accrued expenses), remeasured at Level 2 fair value, with a $2 million loss on non-designated FX contracts in 2025 income; no gains or losses on cash-flow-hedge-designated FX contracts sit in AOCL at the anchor. Exposure currencies: Euro, British pound, Australian and Canadian dollars, Mexican peso. These are single-currency forwards, not cross-currency swaps, so the position prices fx directly and R-B1 is not engaged.",
+   "features": {
+    "fx.forward": "freestanding foreign currency forward contracts (and spots/swaps per Item 7A) over foreign-currency receivables, payables and forecasted subsidiary earnings; absolute notional outstanding $75 million at December 31, 2025 ($72 million at 2024); carried at less than $1 million liability, Level 2, at the anchor; 2025 income impact a $2 million loss on non-designated contracts",
+    "fx.cf_hedge_forwards": "foreign currency forwards designated as cash flow hedges over forecasted foreign-currency vendor payments (used in the period; no designated-contract gains or losses in AOCL at December 31, 2025)"
+   },
+   "location": "Item 7A (foreign exchange notional $75 million at December 31, 2025); Note 18 - Financial Instruments (Foreign Currency Risk; freestanding derivatives income table; fair-value paragraph)"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap anywhere; the filer's businesses are vacation ownership and travel membership, and no commodity exposure or contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep ('futures', 'commodit' derivative contexts absent)"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout book anywhere; 'credit default' returns zero hits and no R-B15 form stands. The credit-support content is non-grounding: $81 million of irrevocable standby letters of credit outstanding at December 31, 2025 stand under the Company's own facilities with the Company as account party (supporting VOCR securitization fundings, insurance policies and development activity), and the corporate guarantees run to the Company's own operating business units for merchant credit-card processing and deposits \u2014 parent support inside the R-B13 attribution boundary. Note 18's counterparty-credit-risk passage is exposure management over the derivative book, not a credit position. No position at the anchor and no in-year credit-derivative use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative, CDS or sold protection anywhere; 'credit default' zero hits",
+    "cr.credit_products": "standby letters of credit outstanding $81 million at December 31, 2025 as account party under own facilities; corporate guarantees of own operating units' merchant-processing obligations (R-B13)"
+   },
+   "location": "Note 19 - Commitments and Contingencies (Letters of Credit; Surety Bonds); Part I covenants/guarantees passages; whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no freestanding warrant, convertible instrument, own-share forward or bifurcated equity derivative stands anywhere; 'warrant' hits are warranty prose, 'convertib-' returns no instrument of the filer, and there are no own-share forwards or repurchase contracts, so neither R-B2's freestanding exception, R-B7 nor R-B10 is engaged. The own-share complex (common stock, RSUs, PSUs and non-qualified stock options) is issuer-side share compensation under R-B2. No derivative position at the anchor and none in-year: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no warrants, convertibles or own-share forwards; 'warrant' hits are warranty prose",
+    "eq.issuer": "RSUs, PSUs and non-qualified stock options \u2014 issuer-side share compensation under R-B2"
+   },
+   "location": "Whole body stem sweep (warrant-, convertib- hits eyeballed); stock compensation disclosures"
+  }
+ }
+}

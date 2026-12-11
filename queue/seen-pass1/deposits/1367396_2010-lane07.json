@@ -1,0 +1,80 @@
+[
+  {
+    "accession": "0001104659-11-009485",
+    "cik": "1367396",
+    "fiscal_year": "2010",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "primary",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate position held at December 31, 2010 and no swap use in FY2010. The Predecessor's interest rate swaps (designated cash flow hedges) defaulted on the March 31, 2009 Chapter 11 petition, became liabilities subject to compromise (derivative liabilities, net $496M inside the $9,690M liabilities subject to compromise), and were settled/discharged under the Amended Plan at emergence on December 31, 2009 ($9M of the $617M emergence payments was on the swap agreements; a $279M fair value adjustment and a $145M write-off of deferred AOCI losses were recorded as 2009 reorganization items). FY2010 comprehensive income shows nil cash flow hedge activity and the December 31, 2010 AOCI balance is wholly pension-related; Note 1's fair value note lists only money market funds as recurring fair value items; the balance sheet carries no derivative asset or liability; Item 7A discloses only variable-rate term loan exposure ($2,171M, ABR/LIBOR plus margin with floors) with no hedging instrument, and the Loan Agreement covenants restrict swap transactions.",
+        "location": "Note 3 (Fresh Start Accounting and Reorganization Items); Note 4 (Comprehensive Income); Note 1 (Fair Values of Financial Instruments); Item 7A",
+        "features": {
+          "ir.evidence": "historical_only: predecessor cash flow hedge swaps closed before the anchor year — defaulted March 2009, settled/discharged at the December 31, 2009 emergence; no FY2010 entry, holding, payment, or AOCI reclassification; anchor exposure is unhedged variable-rate term loan debt only",
+          "ir.note": "Counter-reading EXITED_YE not taken: EXITED requires in-year use, and the exit events (petition-date default and plan settlement) fall in FY2009, the year before the anchor year; FY2010 carries no swap transaction of any kind. Counter-reading ACTIVE_YE on the pension Master Trust's interest rate swaps ($13M Level 2 fair value at December 31, 2010, 2% of plan assets; Note 10 states the plans use swaps to offset pension liability value changes) not taken: those swaps are assets of the pension plans' master trust, not positions of the registrant, which is not a party to them — plan-asset content is false_friend for the class (R-D5); the same frame covers the hedge funds' derivative positions inside the trust. Dedesignated flag false: no dedesignation event in FY2010; the 2009 AOCI deferred losses were written off as reorganization items on the bankruptcy settlement, not dedesignated in the anchor year.",
+          "read.coverage": "whole",
+          "manner.designation": "designated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "B2"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent on the whole read: no foreign currency contract, exposure programme, or cross-currency instrument anywhere in the filing; operations and borrowings are U.S. dollar only; Item 7A names interest rate variability as the sole market risk. No CCIRS, so no fx.ccirs flag arises.",
+        "location": "Item 7A; whole read (cross-currenc sweep 0 hits)",
+        "features": {
+          "fx.evidence": "looked-and-absent: no FX instrument, position, or programme stated in any period presented",
+          "read.coverage": "whole",
+          "manner.designation": "designated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "B2"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express non-use plus looked-and-absent: the filing states 'We do not engage in hedging activities to limit our exposure to increases in paper prices' (Item 1A). Paper — the principal raw material — is bought from several suppliers under agreements obligating them to supply up to 100% of forecast requirements at prices negotiated each year on prevailing market rates; these are physical own-supply arrangements, never market-carried or fair-valued, and no NPNS election is stated or needed because no derivative forward book exists. No futures, forwards, or commodity contracts of any kind; futures/NPNS/collar sweep stems all zero.",
+        "location": "Item 1A (Risk Factors — paper); Item 1 (Publishing, Production and Distribution — paper supply agreements)",
+        "features": {
+          "cp.evidence": "explicit non-use statement for commodity (paper price) hedging; physical paper supply agreements at annually negotiated market prices are own-supply procurement, not a derivative forward book (R-B9 form not engaged — no election stated and no contract carried as a derivative)",
+          "read.coverage": "whole",
+          "manner.designation": "designated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "B2"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative, credit default swap, or credit-contingent payout anywhere in the filing ('credit default' and 'credit deriv' sweeps zero). Guarantee surface is own-obligation or received protection only: the Company's domestic subsidiaries guarantee the Company's own Loan Agreement obligations (stand-ready support of the registrant's own debt), and the Company requires personal guarantees from clients' business owners as protection received on its receivables. Neither is a fee-earned, loss-reserved guarantee programme paying on third-party credit events.",
+        "location": "Note 7 (Debt Obligations — subsidiary guarantors); Item 1 (Billing and Credit Control — personal guarantees received); whole read",
+        "features": {
+          "cr.evidence": "looked-and-absent: no CDS or credit-contingent instrument; guarantees present are subsidiary guarantees of the registrant's own term loans and guarantees received from clients' owners",
+          "cr.note": "Counter-reading on the SuperGuarantee programme not taken: the programme (Item 1) is a marketing guarantee of the services performed by certain advertiser clients, paying on service performance, not on any credit event, default, or spread movement — its payout is not credit-contingent, so R-B15 does not class it cr.",
+          "read.coverage": "whole",
+          "manner.designation": "designated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "B2"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity swap, forward, purchased option, or held warrant over any firm's stock; no equity position at the anchor. The only option surface is employee/director compensation under the 2009 Long-Term Incentive Plan (150,000 stock options granted to the CEO in December 2010, restricted stock and RSUs) — compensation, not an equity-derivative position and not issuer financing. The Company made only spot share acquisitions from employees for tax withholding on vesting restricted stock (28,795 shares, October 2010) under no announced repurchase programme.",
+        "location": "Note 12 (Stock-Based Compensation); Item 5 (Issuer Purchases of Equity Securities); Note 9 (Stockholders' Equity)",
+        "features": {
+          "eq.evidence": "looked-and-absent: no entered equity contract of any kind; own-share surface is compensation awards only",
+          "eq.issuer": "found-absent as a position: no warrants issued (the Item 5 table's 'warrants and rights' column is the standard equity-compensation header; none outstanding), no convertible instruments (debt is plain senior secured term loans), 5M preferred shares authorized and none issued. Recorded for completeness: the Item 15 exhibit index lists a Standby Purchase Agreement with Paulson & Co., Inc. dated November 18, 2009 (Exhibits 10.8/10.9, amended December 31, 2009) — a pre-emergence reorganization financing commitment by a third party to purchase the registrant's shares, named in the index only, with no terms, position, or outstanding commitment stated in the body; it is an issuer-side financing arrangement of the prior (Predecessor) period, not an entered equity contract of the registrant.",
+          "read.coverage": "whole",
+          "manner.designation": "designated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "B2"
+        }
+      }
+    }
+  }
+]

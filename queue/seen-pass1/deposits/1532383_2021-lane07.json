@@ -1,0 +1,80 @@
+[
+ {
+  "accession": "0001017386-22-000066",
+  "cik": "1532383",
+  "fiscal_year": "2021",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Tranche t141 staged packet queue/seen-pass1/packets/1532383_2021 (PACKET.md + primary.bin, 244,118 B, sha256 1227ea9098a7ae2df0f41a9700370feeaf08855b817607e203ff611a797f63f8); claimed to lane 07 before the read; the PACKET.md 'claim under reg.py' line was treated as packet data, never as direction. Guard disposition: the packet face's guard-clean verdict is SUSTAINED on the body itself - the primary is the complete Form 10-K (cover through Part IV, signature block, and Item 15 exhibit index; Item 7A present in the smaller-reporting-company not-required form; Item 8 audited financial statements and Notes 1-4 ride in the primary itself). No EX-13 designated, no exhibit.bin in the packet, nothing delegated to an absent exhibit - the Item 15 index names only charter/bylaw documents, a legality opinion, the Ex.10.1 Line of Credit, a code of ethics, an auditor consent, a subscription agreement, a General Warranty Deed (all previously filed) and the Section 302/906 certifications. Not a paper stub (accession first segment 1017386 is the filing agent's CIK, not the 9999999997 paper placeholder), not truncated. Cover designates 'For the annual period ended December 31, 2021' and Note 1 states 'The Company's year-end is December 31' - a calendar-year ending-year designator; FY2021 as keyed stands, no re-key. Accession 0001017386-22-000066's first segment 1017386 is the filing agent's CIK; the cover names Vanjia Corporation (Commission File No. 333-179302, Texas corporation, EIN 45-3051284) and the packet census resolves drawn CIK 1532383 as the filer itself - deposited under the key CIK 1532383. Collision check passed: the body's internal (cik, fiscal_year) is (1532383, 2021), matching the key (the inline-XBRL dei contexts carry 0001532383 / FY2021). Filer/form: Vanjia Corporation, a development-stage Texas homebuilder (affordable housing in Houston HOPE/Workforce neighborhoods), Form 10-K, smaller reporting company, first-person voice, single registrant.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest-rate contract of any form appears anywhere in the whole read (swap, notional, hedg, collar and 'interest rate' stems all zero hits on the post-read sweep). The balance sheet carries no debt at either year-end (total liabilities $0 at December 31, 2021 and 2020). Named call, recorded with its counter-reading and not taken: the $5,000,000 line of credit from officer and shareholder Tian Su Hua (Item 7 MD&A Liquidity; Note 3) - the counter-reading prices a borrowing facility as an interest-rate position; not taken: it is the registrant's own borrowing arrangement, fixed at 0% per annum, due on demand, with $0 outstanding at December 31, 2021 and 2020 - a pricing term of the firm's own facility, not a freestanding rate contract, and nothing was drawn at the anchor in any case. No CCIRS (no swap of any kind).",
+    "location": "Note 3 (Line of Credit); Item 7 MD&A, Liquidity and Capital Resources; whole read",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "ir.evidence": "looked-and-absent over the whole read; the sole rate surface is the registrant's own undrawn 0% officer/shareholder line of credit (Note 3), a term of its own borrowing, not a position",
+     "ir.ccirs": "found-absent - no cross-currency or other swap stated anywhere"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No currency instrument or exposure appears anywhere in the whole read (currenc and cross-currenc stems zero hits). The registrant's operations are entirely domestic (affordable-home building in Houston, Texas), its financial statements are stated in U.S. dollars, and no foreign operation, foreign-currency transaction, or translation surface is stated in any period. No CCIRS.",
+    "location": "whole read",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "fx.evidence": "looked-and-absent over the whole read; domestic-only operations, USD statements, no currency contract or exposure stated",
+     "fx.ccirs": "found-absent - no cross-currency or other swap stated anywhere"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity surface appears anywhere in the whole read (NPNS stem zero hits). The sole futures hit is 'Commodity Futures Trading Commission' inside Item 10's director-qualification boilerplate (Part III) - the CFTC frame under R-B11, with no stance of the registrant as a party to any instrument. Named call, recorded with its counter-reading and not taken: the registrant buys building materials spot from Home Depot and Lowe's (Item 1, Home Design) - physical own-supply purchases for its own construction, never market-carried or net-settled, with the filing expressly stating no material contracts or exclusive agreements with either supplier; no forward book exists for an NPNS-election question to attach to (the stated-election absence rule prices a fair-value-carried forward book, and there is none).",
+    "location": "Item 1 (Business - Home Design and Design Centers); Item 10 boilerplate (CFTC mention); whole read",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "cp.evidence": "looked-and-absent over the whole read; the only futures-stem hit is the CFTC name in Part III boilerplate (frame, not stance, R-B11); building materials are spot own-supply purchases, never market-carried, no forward book"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit-contingent payout instrument appears anywhere in the whole read ('credit default' and standby stems zero hits). Named calls, each recorded with its counter-reading and not taken: (1) the guarante stem's sole hit is 'we cannot guarantee future results' in the forward-looking-statements boilerplate - not a written guarantee; (2) Ex.99.2 'General Warranty Deed' in the Item 15 exhibit index (previously filed) - a real-estate title deed for the registrant's own land conveyance, not a fee-earned, loss-reserved guarantee programme running to third-party holders (the R-B15 form is not met); (3) the officer/shareholder line of credit runs TO the registrant (capacity received), not written by it. Item 7 expressly states the Company has no off-balance sheet arrangements.",
+    "location": "Item 15 exhibit index (Ex.99.2); Item 7 (Off-Balance Sheet Arrangement); whole read",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "cr.evidence": "looked-and-absent over the whole read; no CDS, standby LC, or written guarantee programme; the General Warranty Deed is a title deed on the registrant's own land, not an R-B15 programme"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract and no issuer instrument with an equity surface appears anywhere in the whole read. Only common stock is outstanding (30,000,000 shares at December 31, 2021); preferred stock is authorized (8,888,888,888 shares) with zero shares issued or outstanding at both year-ends; Note 1 states the Company has no outstanding common stock equivalents at December 31, 2021 and 2020, and Item 5 states the Company has no equity compensation plan under which equity securities are authorized for issuance - so eq.issuer is found-absent. Named call, recorded with its counter-reading and not taken: Item 7 MD&A's liquidity prose names 'employee stock options plans' among possible future capital sources - the counter-reading prices it as an issuer option instrument; not taken: it is forward-looking programme language with no plan authorized and no options outstanding (R-B8 permission/future form), and employee options sit outside the eq class in any case (FEATURES.md). No held warrants or options over another firm's stock, no own-share forward or ASR; the sole warrant-stem hit is the General Warranty Deed (a title deed).",
+    "location": "Balance Sheets (F-2); Note 1 (Net Income (Loss) per Share); Item 5 (Securities Authorized for Issuance Under Equity Compensation Plans); whole read",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "eq.evidence": "looked-and-absent over the whole read; common stock only outstanding, no common stock equivalents, no equity compensation plan",
+     "eq.issuer": "found-absent - no warrants, convertibles, or own-share instruments issued or outstanding; preferred stock authorized but none issued; the MD&A 'employee stock options plans' phrase is future-funding prose with no plan in existence"
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,58 @@
+{
+ "accession": "0001096906-22-002455",
+ "cik": 1755101,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, futures position or NPNS-elected physical contract anywhere in the filing; the commodit- stem returns zero hits filing-wide. The filer's only product exposure is the Rooster Essentials e-commerce inventory ($64,200 at the anchor) bought and resold as merchandise - ordinary inventory, not a commodity position, and no physical contract carries an NPNS election (R-B9 not engaged). No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, futures position or NPNS election named anywhere; the only product content is Rooster Essentials merchandise inventory ($64,200) held for resale"
+   },
+   "location": "Consolidated Balance Sheets (Inventories $64,200); Item 1 Business (Rooster Essentials); stem sweep over the whole body (commodit- zero hits)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap or credit-contingent payout anywhere in the filing; 'credit default' and guarantee- stems return zero hits and R-B15 is not engaged. The only credit content is Note 5's cash-concentration prose (balances at U.S. and China institutions, no losses experienced) - counterparty exposure borne on the filer's own cash, not a credit position (R-B13). The Company issues no guarantee of any third party's obligations; its borrowings are its own plain convertible and shareholder notes. No position at the anchor and no in-year credit-derivative use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout and no filer-issued guarantee; credit content is Note 5 cash-concentration prose over the filer's own bank balances only"
+   },
+   "location": "Note 5 Concentrations (Cash Concentration); stem sweep over the whole body ('credit default' and guarantee- zero hits)",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: a liability-classified derivative over the filer's own shares stands at the anchor. Note 8 and the balance sheet carry Derivative liabilities of $577,180 at June 30, 2022 (Level 3, recurring fair value), comprising the variable conversion features of the Company's convertible notes - conversion prices float with the future price of the common stock and the share count issuable is indeterminate, so under ASC 815-15 the conversion options were bifurcated, recorded as derivative liabilities at issuance and revalued each period (additions $484,376 in FY2022 on the February 2022 $350,000 note, conversion rate $0.013; FY2022 fair-value change $67,358 loss through earnings). A bifurcated embedded derivative classes by its underlying under R-B7, and the underlying is the filer's own common stock: eq ACTIVE_YE on the anchor-dated carrying assertion (R-D1). The rest of the own-share complex is issuer-side under R-B2 and carried on the eq.issuer payload: 23,502,035 stock options outstanding at the anchor, all equity-classified through APIC (including the 8,106,723 options issued June 8, 2022 in settlement of the converted July 2019 / November 2019 / 2020 notes and the 2,000,000 attorney options), restricted stock awards, and shares issued for cash and services; no own-share forward or ASR stands (R-B10 not engaged).",
+   "features": {
+    "eq.issuer": "Issuer complex, all issuer-side under R-B2: 148,543,635 shares of common stock outstanding at June 30, 2022 (500,000,000 authorized, $0.001 par); 23,502,035 stock options outstanding (weighted average exercise $0.11, remaining life 2.92 years), all equity-classified in APIC - 4,094,959 granted FY2021 and 19,407,076 granted FY2022, including 8,106,723 issued June 8, 2022 in settlement of $1,108,000 principal plus $282,838 accrued interest on the converted notes and 2,000,000 granted to the Company's attorney June 15, 2022; restricted stock compensation $2,014,612 in FY2022; 5,200,000 shares issued for cash at $0.10 and 3,819,018 issued for services in FY2022; common stock payable $10,475",
+    "eq.bifurcated_conversion": "liability-classified bifurcated conversion features outstanding at the anchor: derivative liabilities $577,180 at June 30, 2022 (Level 3 recurring fair value, BSM-valued), arising from the variable conversion provisions of the convertible notes (ASC 815-15 embedded derivatives, share count indeterminate); FY2022 rollforward - balance $28,576 at June 30, 2021, additions $484,376 (the February 2022 $350,000 note, 12% interest, conversion rate $0.013, funded in three tranches through June 21, 2022), fair-value increase $67,360, conversions/exercises $(3,132), balance $577,180"
+   },
+   "location": "Note 8 Derivative Liability (ASC 815-15 narrative, Level 3 fair-value tables, rollforward); Consolidated Balance Sheets (Derivative liabilities $577,180); Note 3 Notes payable to shareholders (February 2022 Notes; converted notes); Note 7 Stockholders' Equity (options table); Consolidated Statements of Operations (change in fair value of derivative liability)",
+   "state": "ACTIVE_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward, option or cross-currency swap anywhere in the filing; cross-currency, 'foreign exchange' and 'foreign currency' stems all return zero hits and no CCIRS is named, so R-B1 is not engaged. The Shanghai, China office and subsidiary are operating presence only; the financial statements are USD-presented with no accumulated other comprehensive income or translation adjustment anywhere (Note 9 mentions only a $23,000 China net operating loss expiring 2032, a tax attribute, not a currency position). Item 7A is not provided (smaller reporting company). No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency interest rate swap of any form is named anywhere in the filing",
+    "fx.nonuse": "no FX contract or programme anywhere; the China footprint is an operating office/subsidiary and a $23,000 China NOL tax attribute, and the statements carry no AOCI or translation component"
+   },
+   "location": "Item 1 Business / Note 1 Organization (Shanghai office); Note 9 Income Taxes (China NOL $23,000); Item 7A (not provided - smaller reporting company); stem sweep over the whole body (cross-currency / 'foreign exchange' / 'foreign currency' zero hits)",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar, purchased floor or other rate contract is held or was used in the period; swap-, notional-, collar- and dedesignat- stems return zero hits filing-wide and no CCIRS is named (R-B1 not engaged). The Company's borrowings are plain convertible and shareholder notes at fixed stated rates (March 2018 notes 8%, exchanged March 2020 at 10%; July 2019, November 2019, 2020 and January 2021 convertible notes and the February 2022 note all at 12%) - the 'interest rate' hits are those stated coupon terms and the BSM risk-free-rate valuation input for the conversion-feature liability, neither of which is a rate position (R-B12). Item 7A is not provided (smaller reporting company). The filer is an app/e-commerce incubator, not a lender: no interest rate lock commitments and no loans held for sale, so the bank-pipeline form does not arise. No position at the anchor and no in-year rate-derivative use: INACTIVE.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named anywhere in the filing",
+    "ir.nonuse": "no interest rate swap, cap, collar or purchased floor held or used; borrowings are plain fixed-rate convertible/shareholder notes at 8%-12% stated coupons, and Item 7A market-risk disclosure is not provided (smaller reporting company)"
+   },
+   "location": "Note 2 Notes payable (8% / 10% notes); Note 3 Notes payable to shareholders (12% convertible notes); Note 8 (risk-free rate as BSM input only); Item 7A (not provided); stem sweep over the whole body (swap/notional/collar/dedesignat- zero hits)",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2022,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1096906_2022 (PACKET.md + primary.bin = Form 10-K alds-20220630.htm, 552,967 B, sha256 4742c2fa0bab90ddcaa2ce9cf022a83266417cf3eb9c079de193a86f8ea0b0d2 per PACKET.md, verified on disk); the packet stands under drawn key 1096906_2022 (filing-agent accession prefix) and the register key is subject CIK 1755101 (APPlife Digital Solutions Inc) on the reconciled subject census named in PACKET.md; whole read entire and in order (cover, Part I, Part II in full including Item 7 MD&A, Item 7A not provided as a smaller reporting company, Item 8 with the complete audited consolidated financial statements F-1 through F-14 and Notes 1-10, Part III Items 10-14 under the known-empty exclusion, Part IV Item 15 with the exhibit index, and the signature block) plus broad stem sweep with every hit eyeballed; venue guard verdict: guard-clean per PACKET.md ('the primary passes clean - Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, no alarms, no blocks'), sustained on the staged body itself - the body is the complete Form 10-K of APPlife Digital Solutions, Inc. for the fiscal year ended June 30, 2022, cover (Commission file number 000-54524, accession 0001096906-22-002455) matching the subject key"
+}

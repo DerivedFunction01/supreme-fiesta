@@ -1,0 +1,79 @@
+[
+ {
+  "accession": "0001012870-01-500031",
+  "cik": "1082038",
+  "fiscal_year": "2000",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1082038_2000 (primary.bin = complete Form 10-K d10k.txt, 318,171 B); t77 subject-route cure: drawn key 1012870_2000, accession first segment 1012870 is the filing-agent prefix (no submissions record for that CIK); registrant verified from the cover and filing header as DURECT Corporation, subject CIK 1082038, Commission file number 000-31615 \u2014 deposited under the key CIK. Cover designates 'For the fiscal year ended December 31, 2000' \u2014 calendar-year filer designating by ending year, FY2000 as keyed, no re-key. Guard-clean face SUSTAINED on the body: complete 10-K, Parts I/II/IV present, Item 7A and Item 8 markers present, audited statements with Notes 1-11 in the primary; Item 14 exhibit index designates no EX-13 (contract/plan exhibits only) and the packet carries no exhibit.bin \u2014 primary-only document set, no delegated or missing carrier, not a paper stub (accession segment is not 9999999997), not truncated. No target.json form-typing discrepancy applies (domestic Form 10-K on its face). FY2000 is the pre-FAS 133 era (SFAS 107/119 regime; the filing states SFAS 133 is effective for its year ending December 31, 2001).",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use stated twice: MD&A, Recent Accounting Pronouncements (SFAS 133): 'we currently do not invest in derivative instruments or engage in hedging activities'; Note 1, Recent Accounting Pronouncements: 'The Company does not currently hold any derivatives.' Item 7A is interest-rate sensitivity disclosure over the investment portfolio (AFS securities maturity/rate tables) and the firm's own variable-rate bank equipment loan ($189,000 outstanding at Dec 31, 2000; average rates 10.63% in 2000) \u2014 exposure disclosure and borrower terms, not a rate contract. Stem sweep: swap 0, notional 0, collar 0, 'interest rate swap' 0. Named call: the Item 7A rate tables and the variable-rate loan as an ir position \u2014 NOT taken (the tables list the firm's own securities and debt; a borrower rate term inside the firm's own facility is not a purchased rate position). Counter-reading recorded: none available on the body \u2014 no rate instrument is named anywhere. No hedge was ever designated, so no dedesignation event is possible.",
+    "location": "MD&A 'Recent Accounting Pronouncements' (p. 24); Note 1 'Recent Accounting Pronouncements' (p. 49); Item 7A 'Interest Rate Sensitivity' (pp. 37-38); Note 6 Equipment Financing Obligations (p. 54)",
+    "features": {
+     "ir.evidence": "express non-use statements in MD&A and Note 1; Item 7A sensitivity tables over own portfolio and own variable-rate equipment loan only; no rate contract in any period",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No FX contract, forward, or cross-currency instrument anywhere in the document set; stem sweep: 'foreign currency' 0, cross-currenc 0, 'forward contract' 0. The only foreign surface is revenue by geography (Japan $443K, Europe $371K, Other $180K of $3,155K FY2000 revenue) and non-U.S. distribution of the ear-catheter and ALZET products \u2014 exposure with no instrument stated. The filing's two express non-use statements ('do not invest in derivative instruments or engage in hedging activities'; 'does not currently hold any derivatives') cover the class. Named call: undisclosed FX hedging of foreign-currency revenues \u2014 NOT taken; the counter-reading would require a contract the whole read does not contain, and the express statements defeat it. No CCIRS exists, so no fx.ccirs flag arises.",
+    "location": "Whole document read plus stem sweep; revenue-by-geography table, MD&A (p. 19) and Note 1 'Customer Concentrations' (p. 46)",
+    "features": {
+     "fx.evidence": "looked-and-absent on a whole read; foreign sales exposure only, no FX instrument; express non-use statements cover the class; no CCIRS",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, futures position, or forward purchase book anywhere; stem sweep: futures 0, NPNS 0, 'normal purchase' 0, collar 0. Named call: the supply agreement with Mallinckrodt, Inc. for sufentanil requirements (Item 5 / exhibit 10.25, expiring September 2004) as a commodity forward book attracting the NPNS-absence rule \u2014 NOT taken: it is a physical own-supply purchase arrangement for the firm's own product input, never market-carried, never carried at fair value, and no derivative forward book exists for the election-absence rule to attach to; no NPNS election is stated either. Counter-reading (unstated NPNS on an entered forward = ACTIVE) recorded and defeated on the own-supply ground. Raw-material inventory of $190K is physical stock, not a position.",
+    "location": "Whole document read plus stem sweep; supply agreement references at Item 1 'Manufacturing' (p. 8) and Risk Factors (p. 32); exhibit index Item 14, Exhibit 10.25 (p. 73)",
+    "features": {
+     "cp.evidence": "looked-and-absent on a whole read; sole commodity-adjacent surface is the Mallinckrodt physical supply agreement, own-supply form, no forward book and no NPNS election stated",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit default swap, credit derivative, written guarantee, or credit-contingent payout anywhere; stem sweep: 'credit default' 0, standby 0, guarante 1 (the forward-looking-statements phrase 'not guarantees of future performance'). Note 1 'Concentrations of Credit Risk' is exposure prose over the firm's own interest-bearing investments and trade receivables \u2014 own-asset risk, not a written credit position. Product liability insurance ($5M aggregate, purchased) and key-man life insurance ($1M each on two officers, firm as beneficiary) are insurance the firm buys, not credit protection it writes; no fee-earned, loss-reserved guarantee programme to third-party holders exists (R-B15 form absent). Named call: the credit-risk concentration note as a cr position \u2014 NOT taken (disclosure of the firm's own counterparty exposure, no payout obligation of the firm on any credit event).",
+    "location": "Whole document read plus stem sweep; Note 1 'Concentrations of Credit Risk' (p. 45); product liability insurance at Risk Factors (p. 36); key-man policies at Item 11 (p. 67)",
+    "features": {
+     "cr.evidence": "looked-and-absent on a whole read; no CDS, no written guarantee, no credit-contingent payout; credit text is own-asset concentration prose and purchased insurance only",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, equity forward, purchased option, ASR, or held warrant/option over another firm's stock anywhere; the eq state prices contracts only and none was entered. The own-share surface is entirely issuer-side (see eq.issuer): the ALZA warrant and the Silicon Valley Bank warrant, both equity-classified and carried in additional paid-in capital with no derivative or warrant liability on either balance sheet, and the conversion features of the Series A/B/C convertible preferred (all converted to common at the September 2000 IPO). Named call: the R-B2 v2 counter-reading \u2014 a liability-classified issued warrant grounds eq \u2014 NOT taken: neither warrant is liability-classified; both are recorded in equity (ALZA warrant fair value $6,480,000 within the $13.5M APIC/deferred-royalties entry; bank warrant $190,000 in APIC as debt discount), so the classification split leaves both under eq.issuer. Employee, director and consultant stock options are compensation, outside eq.issuer per FEATURES.md. ALZA's option to distribute DUROS sufentanil in the U.S. and Canada is a commercial licence option over product rights, not an equity contract. No dedesignation concept applies.",
+    "location": "Note 8 Stockholders' Equity (pp. 55-59); Note 6 Equipment Financing Obligations (bank warrant, p. 54); Note 2 Agreements with ALZA (ALZA warrant, pp. 50-51); shares-reserved table (p. 56)",
+    "features": {
+     "eq.evidence": "no entered equity contract of any form; own-share surface is issuer instruments only, both warrants equity-classified in APIC with no derivative liability carried",
+     "eq.issuer": "found \u2014 (1) warrant issued to ALZA Corporation, April 2000, to purchase 1,000,000 shares of common stock at $12.00 per share (IPO price), four-year term, issued as consideration for the Development and Commercialization Agreement amendments; outstanding at December 31, 2000 (shares reserved for issuance: warrants 1,000,000); fair value $6,480,000 recorded in equity. (2) Warrant issued to Silicon Valley Bank (equipment lender) to purchase 31,395 shares of Series B-1 preferred stock at $2.15 per share, fair value $190,000 recorded in APIC; exercised in November 2000 (27,126 shares of common stock issued) \u2014 exercised before year end. (3) Conversion features of Series A-1/A-2/B/B-1/C convertible preferred stock \u2014 all shares converted one-to-one into common stock at the September 2000 IPO. Sub-state: ALZA warrant outstanding at year end; bank warrant and preferred conversion features closed before year end.",
+     "eq.note": "R-B2 v2 liability-classification counter-reading considered and not taken: both warrants are equity-classified on the filing's own accounting (carried in APIC, no warrant liability), so neither grounds the eq row.",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   }
+  }
+ }
+]

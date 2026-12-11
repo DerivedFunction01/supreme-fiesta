@@ -1,0 +1,80 @@
+[
+  {
+    "accession": "0001558370-16-006343",
+    "cik": "1009759",
+    "fiscal_year": "2016",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Packet 1009759_2015 primary.bin (10-K cpst-20160331x10k.htm), read entire except Part III Items 10-14 and signature block. Drawn key 1558370_2015 is a filing-agent accession prefix (accession 0001558370-16-006343; key CIK 1558370 has no submissions record); filing stands under subject CIK 1009759, Capstone Turbine Corporation (cover, Commission file 001-15957). +1 re-key: keyed FY2015, but the filer designates by ending year - cover 'For the fiscal year ended March 31, 2016' and the body calls that year 'Fiscal 2016' throughout - so the deposit carries fiscal_year 2016. PACKET.md's registrant name 'Capstone Energy Plus, Inc.' does not match the body; the cover's Capstone Turbine Corporation governs. Guard-clean face sustained on the body: complete 10-K with statements and Notes 1-15 in the primary, no EX-13 designated, no delegation, not a paper stub, not truncated.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep (swap 0, notional 0, collar 0, dedesignat 0). Item 7A Interest is exposure prose only: rate exposure 'results primarily from our credit facility borrowings' ($9.5M outstanding at March 31, 2016) with a hypothetical 100bp LIBOR sensitivity of $0.1M - no swap, cap, floor or any rate contract stated anywhere. Note 10 states expressly: 'The Company does not enter into speculative derivative agreements and does not enter into derivative agreements for the purpose of hedging risks.' Named call: the Credit Agreements' $66,000-per-quarter minimum interest and LIBOR-plus-margin pricing are borrower terms of the registrant's own facility, not a purchased floor or any freestanding position - counter-reading (a lender-protective minimum-rate term as an ir position) recorded and not taken.",
+        "location": "Item 7A (Interest); Note 10 - Fair Value Measurements; Note 11 - Revolving Credit Facility",
+        "features": {
+          "read.coverage": "whole",
+          "manner.trading_statement": "no_trading_stated",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "no_trading": "found",
+          "ir.ccirs": "found-absent"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep (cross-currenc 0). Item 7A Foreign Currency states expressly: 'As all of our sales and purchases are currently made in U.S. dollars, we do not utilize foreign exchange contracts to reduce our exposure to foreign currency fluctuations' - explicit non-use (R-D5). Named call: the following sentence ('In the future... we may enter into transactions that are denominated in foreign currencies') is permission language under R-B8, not use; international revenue and ruble/USD exposure prose in Items 1/1A/7 states no contract - counter-readings recorded and not taken. No CCIRS anywhere.",
+        "location": "Item 7A (Foreign Currency)",
+        "features": {
+          "read.coverage": "whole",
+          "manner.trading_statement": "no_trading_stated",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "no_trading": "found",
+          "fx.ccirs": "found-absent"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep (NPNS 0, 'normal purchase' 0, futures 0). No commodity derivative or market-carried forward book exists. Named call: the firm commitments to purchase inventories of approximately $23.8 million through Fiscal 2019 (Note 12; MD&A Contractual Obligations) are physical own-supply purchase commitments for the registrant's own production, never fair-value-carried and never stated as derivatives - no NPNS election is stated, but the NPNS-absence rule attaches only to a fair-value-carried derivative forward book, which does not exist here (physical own-supply form); counter-reading recorded and not taken. Item 1A's 'Commodity market factors impact our costs and availability of materials' is cost-exposure prose over metals inputs, no contract stated.",
+        "location": "Note 12 - Commitments and Contingencies (Purchase Commitments); Item 1A - Risk Factors (commodity market factors)",
+        "features": {
+          "read.coverage": "whole",
+          "manner.trading_statement": "no_trading_stated",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "no_trading": "found"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep ('credit default' 0, standby 0 as a written programme). No CDS or credit-contingent payout and no guarantee written in any form. MD&A states: 'We do not have any material off-balance sheet arrangements.' Named calls: (1) the Credit Facility's 1.5% interest term on letters of credit issued by Wells Fargo makes the registrant the applicant/account party supporting its own obligations - not a fee-earned, loss-reserved programme written to third-party holders (R-B15 Farmer Mac form not met); counter-reading recorded and not taken. (2) Note 2's credit-risk concentration passage is exposure over the registrant's own receivables and bank balances, not a written credit position.",
+        "location": "MD&A - Off-Balance Sheet Arrangements; Note 11 - Revolving Credit Facility; Note 2 - Risk Concentrations",
+        "features": {
+          "read.coverage": "whole",
+          "manner.trading_statement": "no_trading_stated",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "no_trading": "found"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read plus sweep (warrant 48 hits, all eyeballed: product warranties, compensation, and the issuer history below). No equity swap, forward, purchased option, ASR, or held warrant/option over another firm's stock. Note 10: 'no warrants were outstanding as of March 31, 2016' and 'The Company does not enter into speculative derivative agreements and does not enter into derivative agreements for the purpose of hedging risks'; the balance sheets at March 31, 2016 and 2015 carry no warrant or derivative liability. NAMED CALL - issued warrants: the warrants issued in the September 23, 2008 registered direct placement (4.0M shares) were liability-classified and fair-value-carried (the warrant-liability line; FY2014 change-in-fair-value benefit of ~$10K on reversal). Counter-reading under R-B2 v2 - a liability-classified freestanding issued warrant grounds eq ACTIVE_YE - NOT TAKEN at this anchor: those warrants expired September 23, 2013 and all then-outstanding warrants were exercised or expired October 31, 2013 (FY2014), two fiscal years before the anchor, with no entry, holding or settlement in Fiscal 2016 and express non-use in the anchor year - the historical-only form, and EXITED_YE is not met because EXITED requires in-year use. The specimen is recorded under eq.issuer instead. NAMED CALL - NOL Rights Agreement (Note 9/Note 15): its clause treating third parties' synthetic interests 'created by derivative positions' as beneficial ownership prices other persons' positions for Section 382 purposes, not a registrant position; the rights themselves are issuer instruments under eq.issuer. Employee stock options, RSUs/PRSUs and the ESPP are compensation, outside eq.issuer per FEATURES.md.",
+        "location": "Note 10 - Fair Value Measurements; Note 9 - Stockholders' Equity; Note 15 - Subsequent Events; Consolidated Statements of Stockholders' Equity",
+        "features": {
+          "read.coverage": "whole",
+          "manner.trading_statement": "no_trading_stated",
+          "manner.designation": "not_stated",
+          "docform.branch": "none",
+          "no_trading": "found",
+          "eq.issuer": "found: issued warrants of the September 23, 2008 registered direct placement (4.0M shares), liability-classified and carried at fair value while outstanding, expired September 23, 2013; all remaining outstanding warrants exercised (4.7M shares, ~$6.0M proceeds) or expired effective October 31, 2013 - none outstanding at the March 31, 2016 anchor. Issuance of common stock upon exercise of a put option in Fiscal 2014 (236,250 shares, $5,954K, equity statement). Series A Junior Participating Preferred Stock purchase rights under the July 7, 2005 Rights Agreement outstanding during Fiscal 2016 (agreement terminated May 6, 2016, after the anchor). Post-anchor subsequent events (Note 15): Series A warrants (4.1M shares) and pre-funded Series B warrants (up to 5.5M shares) issued in the April 22, 2016 underwritten public offering, and the May 6, 2016 NOL Rights Agreement's Series B rights - all issuer instruments issued after the anchor."
+        }
+      }
+    }
+  }
+]

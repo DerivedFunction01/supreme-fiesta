@@ -1,0 +1,11 @@
+# Packet 71337 FY1997 — draw-queue tranche t149 supply (derivative-capture-ex13-envbatch-t149)
+
+Accession 0000071297-98-000026 (report date 1997-12-31). Captured by derivative-capture-ex13-envbatch-t149, run derivative-capture-ex13-envbatch-t149-20261207T073916Z; store at store/captures/dq-envbatch-t149/caps/71337_1997/.
+
+Filing identity: drawn cell 71337_1997 from the oracle-frame pool (data/oracle/derivatives_data.parquet — a sampling frame only, sampled blind to its label columns; the pool census and refresh of 2026-12-06). The drawn CIK is the filer itself (NEW ENGLAND POWER CO); its census (run in this tranche's census leg: 130 submissions rows = 130 Archives dirs, set-equal entire) resolves the FY1997 annual to 10-K accession 0000071297-98-000026 with census primary (none in the submissions record — resolved on the capture leg index face).
+
+- primary.bin — 10-K 0000071297-98-000026.txt, 1553009 B, sha256 1515c3969cc6c65bce64b1303fd61be40fd55e97bfda58fc653525ff1c98015c
+Shas verified against the capture’s index-manifest.json at issuance.
+Guard: the primary passes clean (Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) — this packet is guard-clean.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

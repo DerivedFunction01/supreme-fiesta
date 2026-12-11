@@ -1,0 +1,55 @@
+{
+ "accession": "0001393905-23-000404",
+ "cik": 772263,
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/772263_2023 (subject key for drawn 1393905_2023; PACKET.md + primary.bin = Form 10-K nich-20230831.htm, 604,869 B, sha256 fd3320c6772dd5dc728b41da1cb50a317ffa7b85c16ab9e2b76e1027dcfeb104 per PACKET.md); claimed by this seat under reg.py claim (CLAIMED 772263 FY2023 for lane 14); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Nitches, Inc. Form 10-K for the fiscal year ended August 31, 2023 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Note 9 (Derivative Liabilities): the Company bifurcates the embedded conversion options of its convertible loan notes under ASC 815-40 (the notes carry reset provisions \u2014 conversion at an initial fixed price or 50% of the lowest market price over the prior 30 days) and carries them as derivative liabilities at fair value. The Level 3 rollforward closes at a balance of $384,524 at August 31, 2023 (additions $606,801 across the October 2022, December 2022, March 2023 and July 2023 note issues; a $222,277 mark-to-market gain for the year) \u2014 a bifurcated conversion-feature derivative liability carried at the anchor under R-B7: ACTIVE_YE. The 2020 Series A Preferred Stock's beneficial conversion feature was evaluated at $5,000,000 and posted to additional paid-in capital in fiscal 2021; it is not the anchor position. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.bifurcated_conversion_feature": "embedded conversion options bifurcated from convertible loan notes (reset conversion: initial price or 50% of lowest market price over prior 30 days), derivative liability $384,524 at August 31, 2023, Level 3; additions $606,801 in fiscal 2023 across four note issues; $222,277 fair-value gain in the year"
+   },
+   "location": "Note 9 - Derivative Liabilities (ASC 815-40 discussion; note-by-note embedded derivative valuations; Level 3 rollforward to August 31, 2023)"
+  },
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere; the convertible loan notes are fixed-face instruments whose derivative content is the equity conversion feature priced on the eq face, and no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "accession": "0001121781-10-000126",
+ "cik": 936446,
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/936446_2009 (drawn as 1121781_2009; PACKET.md + primary.bin = Form 10-K paos10k123109.htm, 1,110,721 B, sha256 7151f4462697e9bd049bb40b0d22d4952eecc22200637fb92f614d1061fa0855 per PACKET.md); claimed by lane 14 in the canonical register store (fresh CLAIMED on every key in this pass) per the actuator commission of 2026-12-06 10:10 EST; venue guard verdict: guard-clean per PACKET.md; whole read entire of the Precision Aerospace Components, Inc. Form 10-K for the fiscal year ended December 31, 2009 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Financing arrangement disclosure: the Investors under the Securities Purchase Agreement 'purchased and as of December 31, 2009 held: (a) 6,123,301 shares of the Company's series A convertible preferred stock which are convertible into 9,515,611 shares of the Company's common stock; (b) warrants to purchase 962,437 shares of the Company's common stock at $0.677 per share; and (c) 962,437 shares of the Company's common stock' (the last an issued share position, not a derivative). Freestanding warrants outstanding at the anchor price eq ACTIVE_YE under R-B2, with the convertible preferred standing on the issuer payload. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants to purchase 962,437 shares at $0.677 per share held by the financing investors at December 31, 2009, alongside 6,123,301 shares of Series A convertible preferred stock then held, convertible into 9,515,611 shares of common stock"
+   },
+   "location": "Risk factors / financing arrangement disclosure (Securities Purchase Agreement holdings as of December 31, 2009)"
+  }
+ }
+}

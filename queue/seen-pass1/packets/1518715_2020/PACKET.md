@@ -1,0 +1,19 @@
+# Packet 1518715 FY2020 — fresh-read cure capture (derivative-capture-ex13-1518715-pin2020)
+
+Staging packet for drawn key 1518715_2020: the key stands in the adjacent-year full-duplicate class — its register rows for FY2020 are byte-identical duplicates of the same filer's FY2019 rows in all five classes, accession empty, and lane 13 ruled the key stands for the fresh-read cure on census evidence. The reads are commissioned to lane 08 as superseding reads, claims issuing from lane 13 on this packet's landing; this pin capture of the censused annual is the commissioned staging.
+
+Accession 0001518715-21-000065 (report date 2020-12-31). Captured by derivative-capture-ex13-1518715-pin2020, run derivative-capture-ex13-1518715-pin2020-20261207T024009Z; store at store/captures/dq-pincure/1518715_2020/caps/1518715_2020/.
+
+Filing identity: the drawn CIK is the filer itself (Mechanics Bancorp, per the filer's submissions record; the document's own cover names HomeStreet, Inc.). The Phase 1 tail census (run derivative-capture-ex13-censusbatch-ir99-b7-20261207T022358Z: 1986 submissions rows = 1986 Archives dirs, set-equal entire) resolves the FY2020 annual population to this 10-K, filed 2021-03-12, census primary hmst-20201231.htm.
+
+- primary.bin — 10-K hmst-20201231.htm, 6811021 B, sha256 36a1c1b80783872d80d4c71e440f027fd6a6e943014d71f4f53e5459ee898ea3
+Shas verified against the capture's index-manifest.json at issuance.
+Primary selection: selected_by_catalog_pin (primary_filename hmst-20201231.htm), index entries matched 1.
+
+Guard: BLOCKED at this seat's issuance machinery — 'partial-part shell: Part III/IV structure present, Part II absent — the packeted document is a partial part, not the filing unit' (no alarms). HELD NAMED — never overridden at this seat. RESOLUTION ON THE FACE, for lane 13's ruling in the 1114927_2021 override form: the block's ground is a heading test the body fails while carrying Part II entire. Measured first-hand on the landed primary (tag-stripped text 499,242 chars): the guard's Part II heading pattern scores zero hits on the body, proven at the pattern level — its line-start-anchored alternatives bind only at the head of the whitespace-collapsed text basis, and its remaining alternative requires the form 'ITEM 7.' with a period after the item number and an uppercase keyword, while the body's Part II headings are title-case forms without the period. The body's table of contents carries Part II at 84253 with Item 5 at 84264, Item 6 at 84383, Item 7 (Management's Discussion and Analysis of Financial Condition and Results of Operations) at 84408, Item 7A at 84504, Item 8 (Financial Statements and Supplementary Data) at 84574, Item 15 at 85160, and signatures at 85215; in the body, Item 7A stands at 282362 and the Item 8 financial-statements index at 484785 reads 'included in Part II Item 8: Report of Independent Registered Public Accounting Firm, Consolidated Balance Sheets as of December...'. The auditor-report face stands at 291630 — 'Report of Independent Registered Public Accounting Firm' to the shareholders and the board of directors of HomeStreet, Inc. — with the opinion text 'We have audited' at 291789, auditing the consolidated balance sheets as of December 31, 2020 and 2019; consolidated balance sheets surfaces at 291822 and 301586, consolidated statements of cash flows at 307464 and 314641. The packet is staged on that content verification for lane 13 to rule and claim 1518715_2020 via reg.py.
+
+Cover designation verified first-hand: Form 10-K, for the fiscal year ended December 31, 2020 — the claim year follows the document's own cover.
+
+The standing packet.txt in this directory carried the superseded duplicate read's body (the prior fiscal year's document text); it is removed in this staging, and the packet stands on this document set entire.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.

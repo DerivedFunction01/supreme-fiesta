@@ -1,0 +1,69 @@
+[
+  {
+    "accession": "0001047469-10-001956",
+    "cik": "1039828",
+    "fiscal_year": "2009",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "primary.bin (Form 10-K, a2197093z10-k.htm, 2,754,656 B) read entire in place; no exhibit.bin in packet. PACKET.md guard-clean face (Part II structure, ITEM 7A and ITEM 8 markers present, statements substance present, no alarms, no blocks) SUSTAINED on the body: complete Form 10-K with audited consolidated statements and Notes 1-16 whole (KPMG opinion dated March 9, 2010), no delegating exhibit - Item 8 statements stand in the primary and the Item 15 index names no EX-13. Packet-face vs body discrepancy recorded: PACKET.md census names the drawn CIK's filer 'American National Group Inc.' (a later name for this CIK); the body cover and audited statements name American Equity Investment Life Holding Company (Commission File Number 001-31911) - the body governs; same CIK and same FY2009 annual, no collision. Accession first segment 1047469 is the filing agent's CIK; the cover names the registrant itself, CIK 1039828, so the deposit stands under the key CIK. Cover designates 'For the fiscal year ended December 31, 2009' - calendar year-end, FY2009 as keyed stands, no re-key. Anchor December 31, 2009.",
+    "classes": {
+      "ir": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Note 5 and MD&A (Liabilities): the Company entered into eight interest rate swaps to manage interest rate risk on the floating-rate component of certain subordinated debentures and the revolving line of credit - pay fixed, receive LIBOR (one-month and three-month; two Bank of America legs subject to a 4.25% LIBOR floor). Six swaps stand outstanding at December 31, 2009 with maturities after the anchor (September 15, 2010 $20,000K pay 5.19%; April 7, 2011 $20,000K pay 5.23%; October 15, 2011 $15,000K pay 1.54%; October 31, 2011 $30,000K pay 1.51%, $30,000K pay 1.61%, $75,000K pay 1.77%), carried at an aggregate fair value liability of $(1,891)K in other liabilities at the anchor (Note 2 hierarchy table and Note 5 balance-sheet table). Item 7A corroborates: $40 million of the $144.5 million floating-rate trust preferred balance had been swapped to fixed at the anchor, and in 2009 the floating rate on $150.0 million of revolver borrowings was swapped to fixed. The two swaps that matured during 2009 (April 29 and December 15, 2009) are maturities inside a book that stands at the anchor, not an exit. Note 5 states none of the derivatives qualify for hedge accounting and the swaps 'are not effective hedges' - the never-designated / non-qualification form, so no dedesignation event stands (R-B6; the U.S. Bancorp documentation-failure specimen). No CCIRS anywhere (cross-currenc stem zero). Counter-reading recorded and not taken: the floor inside two of the firm's own swap legs is a term of the swaps themselves, already the ir ground, not a separate purchased floor.",
+        "location": "Item 7 (MD&A - Liabilities, interest rate swap table); Item 8, Note 5 (Derivative Instruments), Note 1 (Derivative Instruments policy), Note 2 (fair value table); Item 7A (Quantitative and Qualitative Disclosures About Market Risk)",
+        "features": {
+          "ir.swap": "found",
+          "ir.ccirs": "not_found",
+          "ir.cap_floor": "not_found"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No FX forward, swap, option or CCIRS anywhere in the body: the currenc stem returns a single hit ('occurrence' in Note 9's conversion conditions) and cross-currenc zero. The filer's operations are USD-only (Iowa life insurer; annuity and life products in 50 states); the derivative population Note 5 itemizes entire is call options and interest rate swaps. The one foreign counterparty surface, the Athene Life Re Ltd (Bermuda) funds-withheld coinsurance agreements, is a USD reinsurance arrangement with deposits held in trust - no currency contract is stated. Exposure language alone prices nothing (R-B8).",
+        "location": "Whole body; Item 8, Note 5 (derivative population confined to call options and interest rate swaps); Item 1 (Reinsurance - Athene agreements)",
+        "features": {
+          "fx.ccirs": "not_found",
+          "fx.forward": "not_found",
+          "fx.swap": "not_found"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity forward, futures, swap or option position, book or programme anywhere in the body: commodity stem hits are zero, futures zero, collar zero, NPNS/'normal purchase' zero. The registrant is a fixed index and fixed rate annuity underwriter; its only purchase commitments are commercial mortgage loan fundings ($18.8 million at fixed rates of 6.50%-7.00%, Note 4 / Item 7) - lending commitments, not a commodity book, and no NPNS election question attaches. The purchased index options include options on bond indices, which class with the purchased index-option book under eq (see eq row), not cp.",
+        "location": "Whole body; Item 8, Note 4 (mortgage loan commitments); Item 7 (Financial Condition - Mortgage Loans on Real Estate)",
+        "features": {
+          "cp.futures": "not_found",
+          "cp.forward": "not_found",
+          "cp.npns": "not_stated"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit default swap position and no R-B15 guarantee programme. Every 'credit default' token in the body is a measurement input, not a position: counterparty one-year credit default swap rates are used to adjust the fair value of the purchased call options for nonperformance risk (MD&A risk factors; MD&A Derivative Instruments; Notes 2 and 5), and default probabilities 'derived from the credit default swaps markets' feed the OTTI credit-loss model for corporate bonds (Note 3). No fee-earned, loss-reserved guarantee book running to third-party holders on third-party credit events exists: the only guarantees are (i) the holding company's full and unconditional guarantee of payments due under the trust preferred securities, which are its own subordinated debentures held by its own subsidiary trusts - own-group support of the registrant's own obligations (Note 10; Exhibit 4.x guarantee agreements) - and (ii) statutory life and health guaranty association assessments for insolvent insurers ($0.6 million liability accrued, Note 13), a regulatory levy, not a written programme. Standby LC stem zero; the only letter-of-credit surface is Athene's contingent obligation to establish one in the registrant's favour on a funds-withheld shortfall - protection received, direction reversed. Reinsurance ceded (EquiTrust, Athene, Hannover) transfers the registrant's own policy risk; it is not written credit protection.",
+        "location": "Item 8, Note 10 (subordinated debentures - trust guarantee), Note 13 (guaranty fund assessments), Notes 2, 3 and 5 (CDS rates as valuation/OTTI inputs); Item 1 (Reinsurance)",
+        "features": {
+          "cr.cds": "not_found",
+          "cr.guarantee_programme": "not_found",
+          "cr.own_group_support_only": "found",
+          "cr.standby_lc": "not_found"
+        }
+      },
+      "eq": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Note 5 / MD&A (Derivative Instruments): the Company purchases call options on the applicable market indices to fund the annual index credits on its fixed index annuities - derivative instruments carried as an asset at fair value $479,272K at December 31, 2009 (December 31, 2008: $58,358K), with aggregate notional $7,997,133K at the anchor itemized by counterparty (Credit Suisse $2,711,027K, BNP Paribas $1,647,627K, J.P. Morgan $1,648,394K, Wells Fargo $1,189,234K, SunTrust $427,572K, Barclays $258,853K, Bank of New York $112,193K, others). A substantial portion are based on the S&P 500 Index with the remainder on other equity and bond market indices; substantially all are one-year options, and new options are purchased at each policy anniversary - an anchor-dated held position under R-D1, the purchased OTC index options form (850141 FY2016; 1057706 FY2004; 1012771 FY2005). Change in fair value of call options in 2009 was +$219,275K, including changes for open positions. Two counter-readings recorded on the face and not taken: (1) a minority of the book is written on bond indices (Lehman Brothers U.S. Aggregate and U.S. Treasury indices) - the book is purchased, itemized and carried as one index-option population and classes eq under the standing purchased-index-options form; ir rests independently on the swap book, so the bond-index options are not double-counted into ir. (2) The bifurcated embedded derivatives inside the firm's own issued fixed index annuity contracts ($1,375,866K liability at the anchor, Note 5 / policy benefit reserves) are NOT the eq ground: under the R-B7 carve-out an embedded feature in the firm's own issued instruments stays under eq.issuer - the firm is the writer of the index-credit option it issues to policyholders, and the purchased calls are the freestanding hedge of that issued exposure. eq.issuer found: the 5.25% contingent convertible senior notes due 2024 ($81,152K principal outstanding at the anchor; equity component $22,637K in APIC) and due 2029 ($115,839K issued December 2009; equity component $15,586K), the convertible American Equity Capital Trust I trust preferred securities, and the 1997 Restated Stock Option and Warrant Agreement with D.J. Noble (Exhibit 10.3; net issuance of 622,779 shares in 2007 - historical). The 10,000,000-share repurchase programme (3,845,296 shares repurchased, suspended August 2008, spot purchases only, no forward or ASR stated) prices nothing under the R-B10 programme form. Employee and agent stock options (Notes 11 and 15) are compensation, expressly outside eq.issuer. No warrants or options held over another firm's stock (warrant stem: the Noble agreement and 'circumstances so warrant' prose only).",
+        "location": "Item 8, Note 5 (Derivative Instruments - call option notional/fair value table), Note 1 (Derivative Instruments policy), Note 9 (convertible notes), Note 10 (Trust I convertibles), Note 11 (compensation options); Item 7 (MD&A - Derivative Instruments); Item 7A",
+        "features": {
+          "eq.issuer": "found",
+          "eq.purchased_index_options": "found",
+          "eq.held_warrant": "not_found",
+          "eq.warrant_liability": "not_found"
+        }
+      }
+    }
+  }
+]

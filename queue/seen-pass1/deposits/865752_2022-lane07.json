@@ -1,0 +1,79 @@
+[
+ {
+  "accession": "0001104659-23-027245",
+  "cik": "865752",
+  "fiscal_year": "2022",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/865752_2022 (primary.bin = Form 10-K mnst-20221231x10k.htm, 3,984,375 B, sha256 83b2e88f8ed7b03f85dc5ef516846291dcbee34e00a950ecd4b4bda318deae48; no exhibit.bin); key already claimed to lane 07 before the read (subject key for drawn 1104659_2022, packeted under lane 13's subject-route ruling). Guard disposition: PACKET.md records a partial-part shell BLOCK on the primary, overridden at issuance on content verification under lane 13's ruling; the override is SUSTAINED on the body itself - the primary is the complete Form 10-K of Monster Beverage Corporation (Part I Items 1-4, Part II Items 5-9C including Item 7A, Part IV Item 15, signatures, and the full audited consolidated financial statements with Notes 1-22 and Schedule II riding after the signature block at the document end) - not a paper stub (accession first segment 1104659 is the filing agent's CIK, Toppan Merrill/FA, not the paper-filing placeholder 9999999997), not a truncated capture, and no statements are delegated to an exhibit outside the packet (Part III Items 10-14 are proxy-incorporated stubs, the CORE.md known-empty carve-out; no EX-13 is designated). Year verification: cover designates 'For the fiscal year ended December 31, 2022' - calendar-year filer, FY2022 exactly as keyed, no re-key. CIK verification: accession 0001104659-23-027245, first segment 1104659 is the filing agent's accession prefix per the packet face; the registrant of record is subject CIK 865752 (Monster Beverage Corporation, Commission File No. 001-18761; the body's inline-XBRL contexts carry entity 0000865752 throughout and the cover names Monster Beverage Corporation) - deposit under the key CIK 865752. Read entire except Part III Items 10-14 and the signature block, plus post-read stem sweep (deriv 24, hedg 17, swap 1, cross-currenc 0, credit default 0, collar 1, bifurcat 0, dedesignat 0, NPNS/normal purchase 0, warrant 2, guarante 2, standby 2, notional 3, futures 1) with every hit eyeballed and resolved on the class faces below.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use at the anchor: Item 7A states 'We do not use derivative financial instruments to protect ourselves from fluctuations in interest rates.' Note 7 (Derivative Instruments and Hedging Activities) is the filing's entire derivative census and carries foreign currency exchange contracts only; no interest rate swap, cap, floor or collar appears anywhere in the document set. The firm's only borrowings are two revolving facilities (Note 12: Comerica line, undrawn at December 31, 2022, priced at prime minus 1.00-1.50% or LIBOR plus 1.25-1.75% at the borrower's election; HSBC Bank (China) line, $7.8 million outstanding at 5.5%) - borrower rate terms inside the firm's own facilities, not entered rate contracts. Named call: the counterparty-default risk factor's instrument menu ('forward contracts, commodity futures contracts, option contracts, collars and swaps') read as an ir position - NOT taken: it is hypothetical 'as part of any hedging activities that we may conduct' risk-factor prose, generic terms with no class context, no notional, no counterparty and no anchor position (R-B12, R-B8), against Item 7A's express non-use and Note 7's FX-only census. Named call: the embedded put options in the held variable rate demand notes (Note 5) read as an ir derivative - NOT taken: the puts are liquidity features of held available-for-sale municipal securities, not bifurcated and not carried as derivatives; a held security is a holding, not an entered rate position. Named call: the FX forwards read as cross-currency swaps grounding ir - NOT taken: Note 7's contracts are plain deliverable currency forwards exchanging principal amounts at spot-derived rates with terms of three months or less; no interest streams are exchanged and no rate is stated for either leg, so no CCIRS arises (R-B1 v3).",
+    "location": "Part II, Item 7A (Quantitative and Qualitative Disclosures About Market Risk); Notes 7 and 12 to the Consolidated Financial Statements; full-text stem sweep",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none",
+     "ir.ccirs": "false - no cross-currency interest rate swap exists; the FX book is plain deliverable forwards with no interest stream exchanged and no rate stated for either leg",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "ir.nonuse": "express statement - Item 7A: the Company does not use derivative financial instruments to protect itself from fluctuations in interest rates",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Anchor-dated position table: Note 7 itemizes foreign currency exchange contracts outstanding at December 31, 2022, all not designated as hedging instruments under ASC 815 - assets: eight receive/pay forwards (SGD, CAD, MXN, GBP, RSD, COP pairs) with aggregate notional $160.5 million and fair value +$965 thousand carried in accounts receivable, net; liabilities: seven forwards (CLP, EUR, CNY, NZD, AUD, ZAR pairs) with aggregate notional $139.3 million and fair value -$4,698 thousand carried in accrued liabilities; Note 6's fair value hierarchy table carries the same book at a net Level 2 fair value of -$3,733 thousand at the anchor. Item 7A and Note 1 corroborate present use: 'During the year ended December 31, 2022, we entered into forward currency exchange contracts with financial institutions to create an economic hedge to specifically manage a portion of the foreign exchange risk exposure associated with certain consolidated subsidiaries' non-functional currency denominated assets and liabilities'; all contracts outstanding at December 31, 2022 have terms of three months or less; the net loss recognized on the contracts in 2022 was $6,893 thousand (Note 7) within aggregate foreign currency transaction losses of $37.9 million. Named call: the contracts' 'economic hedge' label read as designated hedge accounting setting up a dedesignation question - NOT taken: the filing states expressly 'The Company has not designated its foreign currency exchange contracts as hedge transactions under FASB ASC 815', so the book was never designated and no dedesignation event is possible (R-B6); dedesignated flag false. Named call: the contracts read as cross-currency interest rate swaps - NOT taken: they are short-dated deliverable forwards exchanging principal only, no interest streams exchanged, no rate stated for either leg; no fx.ccirs flag (R-B1 v3). Named call: the 2021 comparative book (net fair value -$278 thousand) read as the position - not the basis: the row rests on the December 31, 2022 table (R-D1 anchor).",
+    "location": "Note 7 (Derivative Instruments and Hedging Activities) - notional/fair value table at December 31, 2022; Note 6 fair value table; Part II, Item 7A; Note 1 (Foreign Currency Translation and Transactions)",
+    "features": {
+     "anchor_position": "foreign currency exchange contracts outstanding at December 31, 2022 - assets notional $160.5M / fair value +$965K (accounts receivable, net); liabilities notional $139.3M / fair value -$4,698K (accrued liabilities); net Level 2 fair value -$3,733K (Note 6)",
+     "instrument_class": "deliverable foreign currency forward contracts (receive/pay currency pairs), terms of three months or less",
+     "fx.ccirs": "false - no cross-currency interest rate swap; the contracts exchange principal only, no interest stream is exchanged and no rate is stated for either leg",
+     "manner": "not held for speculation or trading (Item 7A / Note 7 express statement); designation=not designated under ASC 815 - economic hedges only, never designated, so no dedesignation event (R-B6)",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use of commodity derivatives at the anchor: Item 7A states the Company 'generally do[es] not use hedging agreements or alternative instruments to manage the risks associated with securing sufficient ingredients or raw materials' and 'generally do[es] not hedge against fluctuations in commodity prices'; Item 1A states 'We do not use derivative instruments to manage this risk' for packaging and commodity input costs. The commodity surface is physical supply only: purchase agreements for aluminum entered into through the Company's aluminum can suppliers and purchase agreements for portions of anticipated requirements of glucose, sugar and sucralose (Item 1A), and $328.0 million of purchase commitments to raw-material suppliers generally satisfied within one year (Note 13) - physical own-supply requirements contracts for the firm's own production, never market-carried and never carried at fair value as derivatives, so no derivative forward book exists for the NPNS-absence inference to attach to (R-B9 line: no stated NPNS election appears, and none is needed where no market-carried book exists). Named call: the counterparty-default risk factor's menu ('commodity futures contracts, option contracts, collars and swaps') read as cp usage - NOT taken: hypothetical 'may conduct' prose, generic terms without class context or any anchor position (R-B12, R-B8, R-B11 stance test fails - the filer is never stated as a party to any futures contract), against the express non-use statements and Note 7's FX-only derivative census. Named call: the aluminum purchase agreements read as commodity forwards - NOT taken: they are physical purchase agreements for cans and ingredients delivered into the firm's own manufacturing, the requirements-contract form, with no fair-value carrying, no net settlement and no derivative statement anywhere.",
+    "location": "Part II, Item 7A; Part I, Item 1A (raw materials and packaging cost risk factors); Note 13 (Purchase Commitments); full-text stem sweep",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none",
+     "cp.nonuse": "express statements - Item 7A (generally no hedging agreements for ingredients/raw materials; generally no hedging against commodity price fluctuations) and Item 1A ('We do not use derivative instruments to manage this risk')",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative of any kind: no credit default swap, no sold credit protection, no credit-contingent payout anywhere in the document set (stem sweep 'credit default' zero hits); Note 7's derivative census is FX forwards only. The guarantee surface is Note 13's indemnification contracts - the Company contingently indemnifies (i) its officers, directors and employees for liabilities arising out of their employment relationship, (ii) customers under distribution/purchase agreements against claims arising from consumption or purchase of the Company's products or use of its trademarks, and (iii) property owners under real estate leases for claims arising from the Company's use of the premises - with no maximum obligation stated and insurance relied on. Named call: the Note 13 indemnities read as a written guarantee programme grounding cr under R-B15 - NOT taken: no fee is earned, no loss reserve is carried, no cover runs to third-party holders and no payout is contingent on a third-party credit event; these are own-obligation indemnities of the registrant's own conduct, products and premises, not stand-ready credit cover. Named call: the standby letter of credit capacity under the Comerica facility (up to $4.0 million, Note 12) read as cr - NOT taken: no standby Letters of Credit were outstanding at December 31, 2022, and an applicant-side LC on the firm's own facility would be own-obligation support in any case. The Credit Risk policy passage (Note 1) concerns collectability of the firm's own trade receivables - protection borne, not written.",
+    "location": "Note 13 (Guarantees); Note 12 (standby Letters of Credit - none outstanding); Note 1 (Credit Risk); full-text stem sweep",
+    "features": {
+     "anchor_position": "none",
+     "guarantee_direction": "own-obligation indemnities only (officers/directors/employees, customer product/trademark indemnities, lease indemnities) - no cover written to third-party holders",
+     "guarantee_programme": "none - no fee earned, no loss reserve, no third-party credit-event payout (R-B15 form not met)",
+     "instrument_class": "none",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract of any kind: no equity swap, own-share forward, purchased option, ASR or held warrant over another firm's stock appears anywhere in the document set (stem sweep: 'warrant' hits are the word 'warranted' in risk-factor prose; 'accelerated share' and 'prepaid forward' zero hits). Share repurchases in 2022 were open-market spot purchases under Board authorizations (March 2020 plan exhausted at $441.5 million; June 2022 plan $317.2 million purchased; November 2022 plan authorized, none purchased) with $682.8 million of aggregate authorization remaining at March 1, 2023. Named call: the repurchase authorizations read as eq present use under R-B10 - NOT taken: the plans are Board programme authority executed as spot purchases; no bilateral forward purchase contract or accelerated share repurchase with a named counterparty was entered or outstanding at the anchor (R-B10's programme limb prices INACTIVE; R-B8). Employee and director stock options, RSUs and PSUs (Note 16) are compensation awards, outside the eq class and outside eq.issuer per FEATURES.md. TCCC's approximately 19.5% shareholding is another firm's holding of the registrant's stock, not a registrant position. eq.issuer: found-absent - the Company has issued no warrants and no convertible instruments; its capital is a single class of common stock with no conversion features.",
+    "location": "Part II, Item 5 (issuer purchases of equity securities; repurchase plans); Note 15 (Treasury Stock Purchase); Note 16 (Stock-Based Compensation); full-text stem sweep",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none",
+     "eq.issuer": "found-absent - no warrants issued and no conversion features outstanding; single class of common stock; share repurchases are Board-authorized spot open-market purchases (no forward or ASR entered), and employee/director equity awards are compensation, not issuer financing instruments",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]

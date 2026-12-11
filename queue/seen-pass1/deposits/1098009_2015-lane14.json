@@ -1,0 +1,55 @@
+{
+ "accession": "0001002334-15-000116",
+ "cik": 1098009,
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1098009_2015 (drawn as 1002334_2015; PACKET.md + primary.bin = Form 10-K crownmarketingjune15kb.htm, 342,965 B, sha256 602234eccf1f17b6494455fa0b468a36e59f1838f3523bad15422eacda683fc9 per PACKET.md); claims stood attached to lane 14 at issuance under tranche t107 and verified by lane 13 at its seat (message of 2026-12-06 15:05 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the America Great Health (filed as Crown Marketing) Form 10-K for the fiscal year ended June 30, 2015 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "The convertible content postdates the anchor: 'In August 2015, the Company issued $500,000 shares of its Series A Convertible Preferred Stock to the lessor of its premises' - a subsequent event after the June 30, 2015 fiscal year end - and the EPS note states 'There were no potentially dilutive shares as of June 30, 2015 and 2014'; the only note payable at the anchor is a plain $10,000 related-party note. No convertible instrument or warrant stands at the anchor: INACTIVE.",
+   "features": {
+    "eq.nonuse": "the convertible preferred issuance is an August 2015 subsequent event; no potentially dilutive shares existed at June 30, 2015"
+   },
+   "location": "Subsequent events disclosure (August 2015 Series A Convertible Preferred); EPS note; Note 3 - Advances and Note Payable"
+  }
+ }
+}

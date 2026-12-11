@@ -1,0 +1,58 @@
+[
+ {
+  "accession": "0001117480-23-000006",
+  "cik": "1117480",
+  "fiscal_year": "2022",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1117480_2022 (draw-queue tranche t27 supply, dq-t27), claimed to lane 07 before the read; packet guard: part-shell block fired on the primary and overridden at issuance on content verification \u2014 sustained on the body in this read: the primary is the complete Form 10-K (Items 1-9B and 15, audited consolidated financial statements and Notes 1-11 in Item 8, exhibit index designating no EX-13 and delegating no statement substance, signatures present), not a paper stub (accession first segment 1117480 is the registrant's own CIK, not 9999999997) and not truncated; primary-only document set read entire except Part III Items 10-14 and the signature block, plus post-read stem sweep; document designation year 2022 (cover: 'For the Fiscal Year Ended December 31, 2022'; calendar-year filer) matches the packet key, no re-key",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. Item 7A addresses market risk solely as interest-income sensitivity of the investment portfolio ('Our primary exposure to market risk is interest income sensitivity... an immediate 10.0% change in interest rates would not have a material effect on the fair market value of our portfolio') and names no rate contract of any kind. The balance sheet carries no derivative asset or liability at December 31, 2022 or 2021, and Note 1's recurring fair-value tables carry only money market funds, commercial paper, corporate bonds and U.S. Treasury securities. The only debt surface is the Silicon Valley Bank Loan and Security Agreement (Jan 31, 2022): a $50.0M revolving facility the filing states was never drawn ('has not drawn down any amount as of December 31, 2022'), with availability suspended in September 2022 \u2014 an undrawn borrower facility whose prime-based pricing is the facility's own rate term, not a position; the $14.0M Oncoceutics promissory note was paid in January 2022 and was plain acquisition debt. Stem sweep: swap 0, hedg- 0, notional 0, 'cash flow hedge' 0, 'fair value hedge' 0. No CCIRS exists, so no ir.ccirs flag. No designation or dedesignation language anywhere (sweep: dedesignat- 0), so the flag is false.",
+    "location": "Item 7A 'Quantitative and Qualitative Disclosures About Market Risk' (p. 67); Note 1 'Deferred Loan Costs' / Loan Agreement (pp. 79-80); Consolidated Balance Sheets (p. 72)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign-exchange contract, programme, or policy statement appears anywhere (sweep: cross-currenc- 0, swap 0, hedg- 0). The foreign-currency surfaces are transaction exposure without an instrument: the PHAC contract priced at approximately $25.3 million (CAD $33.0 million) for TEMBEXA deliveries (a product-sale contract, assigned to Emergent in November 2022), the 15%/20% TEMBEXA royalty streams on Emergent's ex-U.S./U.S. sales, and the Ohara (Japan) and CR Sanjiu (China/Hong Kong/Macau/Taiwan) licence royalties \u2014 revenue entitlements, not FX positions. Item 7A names no currency exposure. No CCIRS, so no fx.ccirs flag. No dedesignation event (sweep: dedesignat- 0).",
+    "location": "Whole document read plus stem sweep; nearest text Item 7A (p. 67) and Note 7 'Significant Agreements' (pp. 93-95)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity contract, future, forward book, or hedging programme of any kind (sweep: futures 0, collar 0, hedg- 0, 'normal purchas' 0, NPNS 0). The firm's purchase and sale contracts are executory product arrangements for its own drug (TEMBEXA procurement/supply agreements; CRO and manufacturer service contracts) \u2014 physical own-supply/own-product arrangements, not a market-carried forward book, so no NPNS-absence question attaches and no election is stated or needed. No dedesignation event.",
+    "location": "Whole document read plus stem sweep; nearest text Note 4 'Commitments and Contingencies' (pp. 86-87)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or credit-contingent payout contract (sweep: 'credit default' 0). NAMED CALL \u2014 the BARDA novation performance guarantee is not a cr position. Note 7 and Item 1: on the December 2022 novation of the BARDA Agreement to Emergent, federal regulations require the transferor to 'guarantee the performance of all obligations transferred to Emergent should Emergent not have the ability to deliver on the terms of the BARDA Agreement', so BARDA may require Chimerix to perform the delivery obligations itself. Counter-reading (a guarantee running to a third party, BARDA, of another firm's \u2014 Emergent's \u2014 obligations, as written credit protection under R-B15) recorded and not taken: the obligation is performance in kind of the firm's own originally-held contract obligations transferred in its own asset sale, not a cash payout contingent on a credit event; it is not fee-earned, carries no loss reserve and no guarantee liability on the balance sheet, and is not a programme written to third-party holders \u2014 it is own-obligation support in substance, the standing stand-ready form. The remaining credit text is Note 1's concentration-of-credit-risk policy for the firm's own cash and investments (own assets, protection side) and a $0.1M provision for potential refundable amounts under government contract audits (Note 4) \u2014 neither a written credit position. No dedesignation event.",
+    "location": "Note 7 'BARDA 2022 Procurement and Development Contract' (p. 93); Item 1 '2022 BARDA Procurement and Development Contract' (pp. 11-12) and Item 1A Emergent-performance risk factor (p. 35); Note 1 'Concentration of Credit Risk' (p. 77)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no equity swap, forward, purchased option, ASR, or held warrant over another firm's stock appears anywhere (sweep: warrant 2 hits, both shelf-registration boilerplate; 'put option' 0, 'call option' 0). The firm purchased none of its own securities in 2022 (Item 5) and sold none under the unused Jefferies ATM agreement. Issuer side recorded under eq.issuer as found-absent: the May 2021 shelf registration statement authorizes future offerings of 'common stock, preferred stock, debt securities, warrants, rights and/or units' but 'no sales have been made under the shelf registration statement' as of December 31, 2022 \u2014 authorization/permission form under R-B8, with no warrant or convertible issued or outstanding at the anchor; shares reserved (Note 5) cover only employee options, RSUs and ESPP. Considered and rejected as an eq position: the Oncoceutics merger's contingent payments (up to $360.0M of development/regulatory/commercial milestones plus tiered royalties, Note 9) are acquisition consideration payable by the acquirer, expensed under ASC 730 when paid or payable \u2014 a purchase-price obligation, not an equity-derivative contract entered for equity exposure. Employee stock options (15,076,365 outstanding), RSUs and ESPP purchase rights are compensation content, outside eq.issuer per FEATURES.md. No liability-classified freestanding own-share instrument exists (no derivative liability caption on either balance sheet), so the R-B2 v2 split has nothing to reach. No dedesignation event.",
+    "location": "Note 5 'Stockholders' Equity (Deficit)' (pp. 87-90); Item 5 'Purchases of Equity Securities by the Issuer' (p. 51); Note 9 'Oncoceutics Acquisition' (pp. 95-96)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "found-absent \u2014 no warrants or conversion features issued or outstanding at December 31, 2022; the 2021 shelf registration statement authorizes future issuance of warrants/rights/units among other securities but no sales have been made under it; shares reserved cover employee options, RSUs and ESPP only"
+    }
+   }
+  }
+ }
+]

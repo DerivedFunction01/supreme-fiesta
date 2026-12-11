@@ -1,0 +1,55 @@
+{
+ "accession": "0000909567-04-000367",
+ "cik": 49996,
+ "fiscal_year": 2003,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/49996_2003 (drawn as 909567_2003; PACKET.md + primary.bin = Form 10-K t12234e10vk.htm, 2,551,900 B, sha256 dfe1680ff192f4ab2f125fef206de4bce17038c8655a28ef621a4ce12e456932 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 06:34 EST (tranche t86, draw order as issued); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Inco Limited Form 10-K for the fiscal year ended December 31, 2003 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Same positions table as at December 31, 2003: 'Interest Rate Swaps (notional principal amount in $ millions) (maturity 2012) 400; (maturity 2015) 300', fair value +$2 million / -$1 million. Interest rate swaps with $700 million aggregate notional standing at the anchor: ir ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "ir.swaps": "interest rate swaps outstanding at December 31, 2003 with notional principal of $400 million maturing 2012 and $300 million maturing 2015"
+   },
+   "location": "Derivative Instrument Positions table as at December 31, 2003 (Interest Rate Swaps)"
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Same positions table, Currencies section, as at December 31, 2003: Cdn.$ forward contracts C$85 million (contract amount $61 million, fair value +$4 million); Aus.$ forward contracts A$66 million (fair value +$22 million); Euro forward contracts EUR40 million (fair value +$21 million). Currency forwards standing at the anchor: fx ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "fx.forwards": "foreign currency forward contracts at December 31, 2003: Canadian dollar forwards C$85M (FV +$4M), Australian dollar forwards A$66M (FV +$22M), euro forwards EUR40M (FV +$21M)"
+   },
+   "location": "Derivative Instrument Positions table as at December 31, 2003 (Currencies)"
+  },
+  "cp": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Derivative Instrument Positions table 'as at December 31, 2003': LME Forward Nickel Purchase Contracts 9,048 tonnes (contract amount $111 million, fair value +$33 million) and LME Forward Nickel Sell Contracts 4,104 tonnes ($65 million, fair value -$3 million); Palladium Fixed Price Swaps 9,390 troy ounces; Platinum Fixed Price Swaps 82,428 troy ounces (fair value -$11 million); Gold Fixed Price Swaps 60,604 troy ounces; Platinum range forward options 60,317 troy ounces; Gold range forward options 15,324 troy ounces; Fuel Oil Swaps 120,000 tonnes ($16 million, fair value +$4 million). A full commodity derivative book standing at the anchor: cp ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "cp.metals_energy": "commodity derivative positions at December 31, 2003: LME nickel forward purchase contracts 9,048 tonnes ($111M, FV +$33M) and sell contracts 4,104 tonnes ($65M); palladium swaps 9,390 oz, platinum swaps 82,428 oz, gold swaps 60,604 oz; platinum range forward options 60,317 oz and gold range forwards 15,324 oz; fuel oil swaps 120,000 tonnes ($16M)"
+   },
+   "location": "Derivative Instrument Positions table as at December 31, 2003 (Metals; Fuel Oil Swaps)"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Note 14, Convertible debt: on March 29, 2001 the Company issued zero-coupon convertible notes (LYON Notes), aggregate amount payable at maturity $438 million, due March 29, 2021, convertible at the holder's option at a fixed conversion rate of 26.5530 Common Shares per note (initial conversion price $19.76), with special conversion rights in 2007, 2011 and 2016 and issuer redemption from March 29, 2007; the notes accrete over their 20-year term and stand outstanding at December 31, 2003 (the April 2002 special conversion right went unexercised; the 5 3/4% Convertible Debentures due 2004 were redeemed May 1, 2003 and do not stand). Convertible notes outstanding at the anchor price eq ACTIVE_YE on the issuer payload under R-B2. Common Share Purchase Warrants are also a registered, exchange-listed class of the registrant; no outstanding warrant count is stated in the filing and none is asserted here. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "own zero-coupon convertible notes (LYON Notes) outstanding at December 31, 2003: $438 million payable at maturity (March 29, 2021), issued March 29, 2001, convertible at 26.5530 common shares per note; Common Share Purchase Warrants are additionally a registered exchange-listed class with no outstanding count stated"
+   },
+   "location": "Note 14 - Convertible debt (LYON Notes)"
+  }
+ }
+}

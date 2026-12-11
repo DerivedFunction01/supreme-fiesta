@@ -1,0 +1,82 @@
+[
+  {
+    "accession": "0001564590-23-002371",
+    "cik": "1353613",
+    "fiscal_year": "2022",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "seen-pass1 tranche t57 draw position 7: drawn key 1564590_2022 re-keyed to subject key 1353613_2022 on the t57 subject-route cure (accession first segment 1564590 is the filing agent's CIK, no submissions record of its own); registrant verified on the body — cover and inline-XBRL header name Invesco CurrencyShares Japanese Yen Trust under CIK 1353613, Commission File No. 001-33298; claimed to lane 07 before the read; packet guard-clean, sustained on the body: complete Form 10-K, audited statements in Item 8 of the primary, Item 15 index designates no EX-13, primary-only document set; body designates the fiscal year ended December 31, 2022, matching the key — no re-key",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read, with express non-use anchors: Item 1 states the Trust \"does not hold or use derivative products\" and Item 7A states \"The Trust does not hold securities and does not invest in derivative instruments.\" No interest rate swap, cap, floor, collar, or treasury lock appears anywhere (sweep: swap 0, hedg- 1 — the \"hedge funds\" risk-factor list word, collar 0, notional 0, dedesignat- 0). The only rate surface is the Depository's rate on the Trust's own Japanese Yen demand deposits (an annual nominal rate of -0.20% in effect at December 31, 2022; Note 4), and the resulting \"interest expense on currency deposits\" ($354,458 for 2022) is negative interest charged on the deposit balance — the pricing terms of the Trust's sole asset, not a rate contract. No designation language exists, so no dedesignation event is possible.",
+        "location": "Item 7A (p. 12); Item 1 Business — Overview (p. 1); Note 4 — Japanese Yen Deposits (p. 23)",
+        "features": {
+          "read.coverage": "whole",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "none",
+          "ir.evidence": "express anchor-dated non-use of derivative products (Item 1) and of derivative instruments (Item 7A); sole rate surface is the depository rate on the Trust's own yen deposits, -0.20% at December 31, 2022",
+          "ir.note": "Named call: the -0.20% deposit rate and the 'interest expense on currency deposits' line read as an interest-rate position — not taken: both are the terms of the Trust's own cash deposit at the Depository (the rate the Depository pays or charges on the balance), with no counterparty contract exchanging rate streams; a deposit's own pricing is not a purchased or written rate instrument."
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read, with express non-use anchors (Item 1: the Trust \"does not hold or use derivative products\"; Item 7A: \"does not invest in derivative instruments\"). The Trust's sole asset is Japanese Yen held outright on demand deposit (JPY 24,734,614,533 = $187,461,552 at December 31, 2022; Statements of Financial Condition carry no other asset) — a spot holding of the currency itself, not an FX contract. No forward, swap, option, or cross-currency instrument appears anywhere (sweep: swap 0, cross-currenc- 0, forward hits all forward-looking-statements boilerplate). NAV translation at the WM Closing Spot Rate (Note 3C) and the Trustee's spot conversion of excess interest into USD for distribution are translation/spot mechanics, not positions. No CCIRS — no ccirs flag arises on either row.",
+        "location": "Item 1 Business — Overview (p. 1); Item 7A (p. 12); Note 3C — Foreign Currency Translation (p. 22); Statements of Financial Condition (p. 17)",
+        "features": {
+          "read.coverage": "whole",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "none",
+          "fx.evidence": "express non-use of derivative products/instruments; the Trust's only currency surface is its spot Japanese Yen deposit holding ($187,461,552 at December 31, 2022), the underlying asset itself",
+          "fx.note": "Named call: the Japanese Yen holding itself read as an fx position — not taken: an outright spot holding of a currency on deposit is the asset, not a contract on it; the Trust states it \"does not engage in any activities designed to obtain profit from, or ameliorate losses caused by, changes in the price of the Japanese Yen\" (Item 1). Counter-reading recorded: the cash-flow statement's \"effect of exchange rate on cash\" (-$22,697,227) is translation of the yen cash balance under Note 3C, and translation is never derivative evidence (R-D2 v2)."
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no commodity surface of any kind — no commodity contract, futures, or forward book exists in the document set (sweep: futures 0, NPNS 0, 'normal purchase' 0). The registrant is a passive grantor trust whose only asset is Japanese Yen on deposit; with no market-carried forward book in existence, no NPNS-absence question attaches.",
+        "location": "Whole document read plus stem sweep; nearest text is Item 1 Business — Overview (p. 1)",
+        "features": {
+          "read.coverage": "whole",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "none",
+          "cp.evidence": "looked-and-absent on a whole read; no commodity or forward surface exists in the filing"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: no credit default swap, credit derivative, or credit-contingent payout instrument appears anywhere (sweep: 'credit default' 0, standby 0, guarante- hits all \"guarantee of future performance\" / \"no guarantee\" prose). The Trust writes no guarantee of any kind; Note 5's concentration text is counterparty exposure borne on its Depository balances, not a credit position held or written.",
+        "location": "Whole document read plus stem sweep; Note 8 — Commitments and Contingencies (p. 25); Note 5 — Concentration Risk (pp. 23-24)",
+        "features": {
+          "read.coverage": "whole",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "none",
+          "cr.evidence": "looked-and-absent on a whole read; no CDS, guarantee, or credit-contingent instrument stated anywhere",
+          "cr.note": "Named call: Note 8's organizational-document indemnification of the Sponsor and its service-providing affiliates read as a written guarantee programme — not taken: it is a standard indemnity of the Trust's own service providers (no fee earned, no loss reserve, no claims or losses to date, payout not contingent on any third party's credit event), not the fee-earned, loss-reserved programme running to third-party holders of the R-B15 Farmer Mac form."
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read for equity-derivative contracts: no equity swap, forward, purchased option, ASR, or held warrant appears anywhere (sweep: warrant 0, option 0). The only equity surface is the Trust's own Shares — Redeemable Capital Shares (Common Units of Beneficial Interest) issued and redeemed in 50,000-share Baskets solely against spot deposits and distributions of Japanese Yen at NAV; 2,650,000 Shares outstanding at December 31, 2022. That is the issuer mechanism itself, recorded under eq.issuer; the Trust enters no contract over its own or any other firm's shares and holds no option over another firm's stock.",
+        "location": "Item 1 Business — The Shares; Creation and Redemption of Shares (pp. 2-3); Item 5 (p. 9); Statements of Financial Condition (p. 17)",
+        "features": {
+          "read.coverage": "whole",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "docform.branch": "none",
+          "eq.evidence": "looked-and-absent on a whole read for equity-derivative contracts; issuer share issuance/redemption mechanism present and recorded under eq.issuer",
+          "eq.issuer": "Redeemable Capital Shares (Common Units of Beneficial Interest, NYSE Arca: FXY) issued and redeemed only in Baskets of 50,000 Shares, against deposits/distributions of Japanese Yen at trade-date NAV (two-day settlement); 2,650,000 Shares outstanding at December 31, 2022 (3,600,000 at January 31, 2023). Warrants, conversion features, and equity compensation plans found-absent: Item 5 states \"No Shares are authorized for issuance by the Trust under equity compensation plans\" and Item 12 states the same.",
+          "eq.note": "Named call: Basket creations and redemptions read as forward contracts over the Shares — not taken: they are issuances and redemptions of the Trust's own shares against delivery of the underlying Japanese Yen at NAV under the Depositary Trust Agreement, the issuer complex under R-B2/R-B10, not bilateral contracts the Trust enters as a position; no ASR or entered repurchase contract exists (Item 5(c) redemptions are Basket redemptions by Authorized Participants, not issuer purchases)."
+        }
+      }
+    }
+  }
+]

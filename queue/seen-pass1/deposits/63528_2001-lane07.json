@@ -1,0 +1,97 @@
+[
+  {
+    "accession": "0000914760-02-000048",
+    "cik": "63528",
+    "fiscal_year": "2001",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Packet queue/seen-pass1/packets/63528_2001: PACKET.md + primary.bin only (no exhibit.bin). primary.bin is the single 10-K405 document m32257k02.txt (126,633 B, sha256 26fe275d5a75742a6c176d1eebf3b37d1536ecb987945f2c8b00ff3ef142d346 per PACKET.md), accession 0000914760-02-000048, report date 2001-12-31, captured by derivative-capture-ex13-63528-pin2001-orig (store/captures/dq-pincure/63528_2001/caps/63528_2001). CIK verification: the accession's first segment 914760 is the filing agent's CIK, not the registrant's and not the 9999999997 paper segment; the captured document carries no SGML COMPANY DATA block, so registrant identity rests on the cover (MAYNARD OIL COMPANY, Delaware corporation, Commission file number 0-5704, EIN 75-1362284) and the packet census, which resolves the drawn CIK as the filer itself; deposit under key CIK 63528. Guard face: PACKET.md declares the primary guard-clean (Part II structure, ITEM 7A and ITEM 8 markers, statements substance present, no alarms, no blocks); evaluated on the body itself and SUSTAINED - the primary is a complete Form 10-K405 (cover through Part IV; audited consolidated statements, Notes 1-12 and Schedule II carried in the primary itself; Part III incorporated by reference to the proxy statement under the known-empty carve-out; the Item 14 exhibit index designates no EX-13 and nothing is delegated to an absent exhibit), not a paper stub, not truncated. Year: cover designates 'for the fiscal year ended December 31, 2001' - calendar year-end, ending-year designator; keyed FY2001 stands, no re-key, no collision - the body's internal (cik, fiscal_year) matches the key. Read entire except Part III Items 10-14 (incorporated by reference to the proxy statement) and the signature block; post-read stem sweep run over the whole text (deriv, hedg, swap, notional, cross-currenc, credit default, collar, bifurcat, dedesignat, designat, NPNS, normal purchase, futures, standby, warrant, guarante, forward, option) and every hit eyeballed in full context.",
+    "classes": {
+      "cp": {
+        "state": "EXITED_YE",
+        "dedesignated": false,
+        "evidence": "In-year commodity hedge use with none held at the December 31, 2001 anchor. Note 2 (Risk Management): two collars entered in 2000 ran into the anchor year - 1,000 barrels of daily production hedged September 1, 2000 through February 28, 2001 (ceiling $36.50/bbl, floor $24.00/bbl, monthly WTI settlement; no monies exchanged) and a second collar effective October 1, 2000 through March 31, 2001 (ceiling $37.20, floor $25.00; no cash exchanged) - both expiring by their terms during 2001. Effective March 1, 2001 the Company entered a further collar over 2,000 barrels of daily production (ceiling $28.18/bbl, floor $24.00/bbl, due to expire February 28, 2002) and exercised its ability to terminate it during March 2001 via payment of $803,000, which reduced first-quarter 2001 oil and gas revenues (Note 2; Item 7A Commodity Risk). SFAS 133 was adopted January 1, 2001 with a cumulative-effect adjustment of approximately $87,000 to earnings (Note 2); the equity statement carries the $86,757 AOCI cumulative effect and an equal reclassification adjustment 'for contract settlements' inside 2001. At the anchor both Item 7A and Note 1 state: 'The Company is not currently a party to any derivative instrument.' In-year transactions with no position at year-end price EXITED_YE under R-B5's exit form.",
+        "evidence_document": "primary",
+        "location": "Note 2 (pp. 31-32); Part II, Item 7A Commodity Risk (p. 17); Note 1 Derivative Financial Instruments policy (pp. 29-30); Consolidated Statements of Changes in Shareholders' Equity (p. 26)",
+        "features": {
+          "docform.branch": "none",
+          "manner.designation": "silent",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "found - Note 1 (Derivative Financial Instruments): the Company's derivative financial instruments 'are not leveraged and are held for purposes other than trading'",
+          "read.coverage": "whole",
+          "cp.evidence": "Commodity collars used inside FY2001 and none held at the anchor: two 2000 collars expiring Feb 28 and Mar 31, 2001, and a Mar 1, 2001 collar (2,000 bbl/day, $28.18 ceiling / $24.00 floor) terminated in March 2001 for an $803,000 payment; 'The Company is not currently a party to any derivative instrument' at Dec 31, 2001 (Item 7A; Note 1; Note 2)",
+          "cp.note": "Dedesignation counter-reading recorded, not taken: the voluntary early termination of the March 2001 collar while the hedged production programme continued is the shape that set the flag in the 1074433 specimen, but this filing states no SFAS 133 designation for the collar and no discontinuation of a designated relationship anywhere (dedesignat/designat stems zero); the termination ran through the filing's stated settlement mechanics (the $803,000 payment recognized against oil and gas revenue, and the adoption-date AOCI reclassified on 'contract settlements'), and the two 2000 collars closed by expiry at maturity, which is not a dedesignation event - flag FALSE under R-B6. Note 1's standing practice passage ('periodically enters into commodity hedge contracts, including caps and floors') is practice language; the row rests on the itemized 2000/2001 contracts, not on the passage. The collars are cash-settled financial instruments ('without the exchange of underlying volumes', Note 1), so no NPNS election question attaches.",
+          "cp.npns": "found-absent"
+        }
+      },
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over the whole document set, with an express non-use statement for the class: Item 7A (Interest Rate Risk) states the Company has interest rate risk associated with its outstanding borrowing as of December 31, 2001 but 'does not hedge against interest rate risk exposure.' No interest rate swap, cap, floor, or other rate contract appears anywhere (swap stem zero hits; no CCIRS). The only rate surface is the Bank One term note itself, whose interest rate changes with market rates (Note 2 fair-value passage; Note 6).",
+        "evidence_document": "primary",
+        "location": "Part II, Item 7A Interest Rate Risk (p. 17); Note 6 Long-term Debt (p. 34)",
+        "features": {
+          "docform.branch": "none",
+          "manner.designation": "silent",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "found - Note 1 (Derivative Financial Instruments): the Company's derivative financial instruments 'are not leveraged and are held for purposes other than trading'",
+          "read.coverage": "whole",
+          "ir.evidence": "Express non-use of interest-rate hedging at Item 7A ('does not hedge against interest rate risk exposure') and no rate contract of any form in the whole filing",
+          "ir.note": "Counter-reading recorded, not taken: Note 6's term note permits the Company to choose among three interest rate options (bank prime, bank CD rate, Eurodollar) and to specify the portion of the loan and funding period each covers - borrower rate-basis elections inside the registrant's own loan facility, not freestanding option contracts (the standing borrower-election form). The note's floating coupon is the borrowing itself, not a rate position.",
+          "ir.ccirs": "found-absent"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over the whole document set: the Company's oil and gas operations are conducted exclusively in the United States (Item 1; Note 1 - all properties and the single reportable segment are in the United States), all sales are domestic, and no currency contract, currency forward, or cross-currency swap appears anywhere (cross-currenc stem zero hits; no CCIRS). A filing of this form would have disclosed a currency position in Item 7A or the notes; none stands.",
+        "evidence_document": "primary",
+        "location": "Whole document set; Item 1 Business and Note 1 Segment Information",
+        "features": {
+          "docform.branch": "none",
+          "manner.designation": "silent",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "found - Note 1 (Derivative Financial Instruments): the Company's derivative financial instruments 'are not leveraged and are held for purposes other than trading'",
+          "read.coverage": "whole",
+          "fx.evidence": "Looked-and-absent: exclusively domestic operations and no currency instrument of any form in the whole filing",
+          "fx.ccirs": "found-absent"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over the whole document set, with an express statement against the written-guarantee form: MD&A states 'Maynard Oil has no off-balance sheet financing arrangements or any other such unrecorded obligations, and the Company has not guaranteed the debt of any other party.' No credit default swap, no standby letter of credit issued by the Company, and no fee-earned, loss-reserved guarantee programme appears anywhere. Note 2's Concentration of Credit Risks passage prices trade-receivable exposure borne (oil and gas sales and joint interest billings, with a $259,949 bad-debt allowance recorded in 2001), not protection written; Note 10's litigation and environmental contingencies are the Company's own obligations.",
+        "evidence_document": "primary",
+        "location": "MD&A Liquidity and Capital Resources (p. 12); Note 2 Concentration of Credit Risks (p. 32); Note 10 Contingencies and Commitments (p. 37)",
+        "features": {
+          "docform.branch": "none",
+          "manner.designation": "silent",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "found - Note 1 (Derivative Financial Instruments): the Company's derivative financial instruments 'are not leveraged and are held for purposes other than trading'",
+          "read.coverage": "whole",
+          "cr.evidence": "Express non-guarantee statement in MD&A ('the Company has not guaranteed the debt of any other party'; no off-balance sheet financing arrangements) and no credit-contingent payout instrument in the whole filing",
+          "cr.note": "Counter-readings recorded, not taken: (1) Note 2's concentration-of-credit-risk passage is exposure borne on the Company's own receivables, the reverse direction from a written programme. (2) The Exhibit 10.4 form of Director Indemnification Agreement is an own-conduct indemnity with no fee, no loss reserve, and no third-party credit-event payout - not the R-B15 form. (3) The employee retention/incentive contracts of Note 3 (approximately $5.1 million payable on a merger agreement) are compensation commitments, not credit protection written.",
+          "cr.guarantee_written": "found-absent"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent for entered equity contracts over the whole document set: no equity swap, own-share forward, purchased own-share option, or accelerated share repurchase; no liability-classified freestanding own-share instrument; no held warrant or option over another firm's shares (warrant stem zero hits). Note 1 (Income per Common Share) states 'the Company has no potentially dilutive securities'; the balance sheet shows preferred stock authorized (1,000,000 shares) with none issued, and the only own-share activity is small spot purchase-and-retirements of common stock (148 shares in 2001). No issuer warrant or conversion feature stands to record, so eq.issuer is found-absent.",
+        "evidence_document": "primary",
+        "location": "Note 1 Income per Common Share (p. 30); Consolidated Balance Sheets (p. 24); Note 7 Employee Incentive Plans (p. 35)",
+        "features": {
+          "docform.branch": "none",
+          "manner.designation": "silent",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "found - Note 1 (Derivative Financial Instruments): the Company's derivative financial instruments 'are not leveraged and are held for purposes other than trading'",
+          "read.coverage": "whole",
+          "eq.evidence": "Looked-and-absent: no equity-derivative contract entered, no potentially dilutive securities (Note 1), preferred authorized with none issued, own-share activity limited to spot purchase-and-retirements",
+          "eq.issuer": "found-absent",
+          "eq.note": "Counter-reading recorded, not taken: the 1989/1993 stock participation (phantom stock) units of Note 7 - cash-settled employee incentive awards whose remaining 11,000 units were exercised in 2001 ($230,313 paid; $93,500 charged to 2001 G&A; no remaining liability) - are employee compensation instruments, expressly outside eq.issuer per FEATURES.md, and are not equity contracts the firm entered as a position. The merger-contingent employee incentive payments of Note 3 (approximately $5.1 million) are likewise compensation commitments, not held options.",
+          "eq.warrants_held": "found-absent"
+        }
+      }
+    }
+  }
+]

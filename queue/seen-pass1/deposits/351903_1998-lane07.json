@@ -1,0 +1,80 @@
+[
+ {
+  "accession": "0000351903-98-000009",
+  "cik": "351903",
+  "fiscal_year": "1998",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Packet queue/seen-pass1/packets/351903_1998 (PACKET.md + primary.bin, 225,816 B), tranche t145. Primary is the complete Form 10-K full submission (6 documents: 10-K, EX-10 license agreements, EX-21, EX-23, EX-27), read entire except Part III Items 10-14 (proxy-incorporated stubs) and the signature block; post-read stem sweep run, every hit eyeballed. Packet-face name discrepancy: PACKET.md names the drawn CIK under its later name EPOCH HOLDING CORP; the body's own header/cover names JACKPOT ENTERPRISES, INC. - the body of record governs. Guard face guard-clean sustained on the body: Part II structure, Item 7A and Item 8 markers present, audited statements carried in the primary document set at the Item 14 F-pages; not a paper stub (accession segment is the registrant's own CIK, not 9999999997), not truncated, nothing delegated to an absent exhibit (no EX-13 designated).",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use: MD&A Recently Issued Accounting Standards and Note 1 state management does not believe the Company has any derivative instruments or that Jackpot participates in hedging activities (SFAS 133 passage). Whole read found no rate contract: no long-term debt outstanding at June 30, 1998 (balance sheet long-term debt $0; interest expense $0 in 1998), Item 7A states available cash is invested in marketable municipal bonds and money market funds with no trading portfolios - spot holdings only. Swap/notional/collar stems zero.",
+    "location": "Item 7 MD&A (Recently Issued Accounting Standards); Note 1 (SFAS 133 passage); Item 7A; Consolidated Balance Sheets",
+    "features": {
+     "ir.evidence": "looked, express non-use statement filing-wide; no interest-rate contract, notional, or rate exposure programme stated in any period",
+     "ir.ccirs": "found-absent",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on the whole read, corroborated by the filing-wide express non-use statement (no derivative instruments, no hedging activities). Operations are entirely domestic (Nevada gaming route and casino operations, USD); no currency contract, exposure passage, or translation surface in any period. Cross-currenc stem zero; no CCIRS.",
+    "location": "Item 1 Business; Item 7 MD&A (SFAS 133 passage); Note 1",
+    "features": {
+     "fx.evidence": "looked-and-absent; no currency instrument or exposure stated anywhere in the document set",
+     "fx.ccirs": "found-absent",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on the whole read, corroborated by the filing-wide express non-use statement. No commodity surface of any form: gaming machines are purchased outright from IGT with no contractual commitment for future purchases (Item 1 Suppliers) - spot purchases, never market-carried; no forward book exists for an NPNS question to attach to. Futures/NPNS stems zero.",
+    "location": "Item 1 Business (Suppliers); Item 7 MD&A (SFAS 133 passage); Note 1",
+    "features": {
+     "cp.evidence": "looked-and-absent; no commodity contract, forward book, or futures stance stated in any period",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No CDS, standby LC, or fee-earned/loss-reserved written guarantee programme. Named call: the GUARANTY appended to the Albertson's license agreement (EX-10) - Jackpot Enterprises unconditionally guarantees performance by its wholly-owned subsidiary Cardivan Company of Cardivan's obligations under its own gaming-device license agreement. The R-B15 written-guarantee counter-reading is recorded and not taken: stand-ready support of the consolidated group's own operating obligations, no fee earned, no loss reserve, payout is performance of the group's own obligations, not a third-party credit event. Note 8's concentration-of-credit-risk passage prices exposure borne (cash, receivables, security deposits), not a programme written.",
+    "location": "EX-10 Albertson's License Agreement (Guaranty); Note 8 (Financial instruments with concentration of credit risk)",
+    "features": {
+     "cr.evidence": "looked; only credit surface is the parent's guaranty of its wholly-owned subsidiary's own license obligations (own-group stand-ready support) and counterparty exposure borne on deposits/receivables",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract entered: no equity swap, forward, purchased option, ASR, held warrant/option over another firm's stock, or liability-classified freestanding own-share instrument. Issuer content under eq.issuer: the 1994 Stockholder Rights Plan (one Preferred Stock purchase right per common share, exercisable only on a 15% accumulation / 30% offer trigger; 150,000 Series A Junior Preferred shares reserved at the anchor). Named call: Note 5's antidilutive 'options and warrants' counts (159,000 / 743,000 / 1,512,000 for 1998/1997/1996) - the issued-warrant counter-reading recorded and not taken: no warrant instrument is described, issued, or reserved anywhere in the filing (Note 6's reserved-shares table lists only the stock option plans and other nonqualified options); the phrase is generic SFAS 128 EPS boilerplate. Employee/director stock options (1990 and 1992 plans; other nonqualified options) are compensation, expressly outside eq.issuer per FEATURES.md. Board-authorized share repurchases are spot market purchases only (338,414 shares in FY1998) - R-B10 programme form, no forward/ASR entered.",
+    "location": "Note 6 (Rights plan; Stock option plans; Shares reserved for issuance; Common stock in treasury); Note 5 (EPS antidilutive sentence); Item 7 MD&A (repurchase authorization)",
+    "features": {
+     "eq.evidence": "looked-and-absent for contracts; issuer content is the 1994 Stockholder Rights Plan only",
+     "eq.issuer": "found - Stockholder Rights Plan (July 1994): one Preferred Stock purchase right per outstanding common share, exercisable only on a 15% accumulation or 30% tender-offer trigger, expiring July 15, 2004; 150,000 shares of Series A Junior Preferred Stock authorized and reserved for issuance upon exercise at June 30, 1998; no preferred shares issued",
+     "read.coverage": "whole",
+     "manner.trading_statement": "silent",
+     "manner.designation": "not_stated",
+     "docform.branch": "none"
+    }
+   }
+  }
+ }
+]

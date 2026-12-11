@@ -1,0 +1,72 @@
+[
+  {
+    "accession": "0001022321-97-000005",
+    "cik": "1022321",
+    "fiscal_year": "1996",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Form 10-K405 for the fiscal year ended December 31, 1996 (Genesis Energy, L.P.), complete 18-document submission read whole: Items 1-9, 13, 14, consolidated financial statements and Notes 1-16, exhibits (partnership agreement, contribution agreement, Master Credit Support Agreement) swept in place. Guard-clean packet face sustained on the body - not a shell. Accession first segment is the registrant's own CIK (self-filed); header COMPANY DATA names GENESIS ENERGY LP, CENTRAL INDEX KEY 0001022321, matching the key.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest-rate contract of any form anywhere in the filing. The Partnership had no debt outstanding at the anchor: the December 31, 1996 balance sheet carries no borrowings (current liabilities are trade/related-party payables and accruals only) and Note 2 states the Partnership had no long-term debt as of the closing of the public offering. The only facility is Basis' Working Capital Facility (to May 31, 1997), priced at Basis' own cost of borrowings, with no direct cash advances outstanding at December 31, 1996 - a related-party borrowing pricing term, not a freestanding rate position. The Master Credit Support Agreement exhibits define 'Hedging Agreement' to include interest rate protection agreements definitionally, with no such position itemized anywhere - definitional form only.",
+        "location": "Consolidated Balance Sheet; Note 2 (Basis of Presentation); Note 8 (Credit Resources and Liquidity - Working Capital Facility); exhibit definitions of Hedging Agreement",
+        "features": {
+          "debt_at_anchor": "none outstanding",
+          "facility_pricing": "Basis cost of borrowings (related-party facility), undrawn at anchor",
+          "rate_contracts": "none",
+          "definitional_pickup": "Hedging Agreement definition in credit exhibits - no position itemized"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No currency contract, exposure passage or cross-currency instrument anywhere; the business is wholly domestic U.S. crude oil gathering, marketing and pipelines, all USD-denominated. Stem sweep: cross-currency and LIBOR zero hits; no CCIRS question arises.",
+        "location": "Whole filing (Item 1 Nature of Operations; Notes 1-16)",
+        "features": {
+          "currency_exposure": "none - domestic USD operations only",
+          "ccirs": "none"
+        }
+      },
+      "cp": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Itemized anchor book in Note 15: at December 31, 1996 the Partnership had commitments to purchase 13,967,000 barrels of crude oil at fixed prices $20.30-$26.85 extending to January 1998 and to sell 11,541,000 barrels at fixed prices $22.00-$28.00 extending to June 1997, plus market-price-related contracts to purchase 32,742,000 barrels extending to December 1998 and to sell 7,696,000 barrels extending to June 1997. Note 3's Financial Instruments policy: the Partnership 'routinely utilizes forward contracts, swaps, options and futures contracts' to hedge inventories and contractual commitments, with gains/losses on contracts hedging future purchases of unpriced crude deferred under SFAS No. 80 until the hedged item's margin is recognized - unrecognized income of $355,000 was deferred on these contracts at December 31, 1996 (open hedge book at the anchor). Item 1 confirms the standing practice: purchases are balanced by sales or NYMEX futures delivery obligations as a matter of policy. Named call 1: the Note 15 fixed-price commitments priced as the registrant's derivative forward book, not physical own-supply requirements contracts (SJW form) - the Partnership is a crude marketer, the commitments are its trading/hedging book, hedge-accounted with deferred gains at the anchor and grouped by the filer with its futures/options/swaps programme; no NPNS election is stated anywhere, and Note 14's settlement-by-delivery remark goes only to fair-value-table scope. Named call 2: Note 14's written option contracts stood at $557 carrying at December 31, 1995 and $- at December 31, 1996 - that sub-book closed in-year, but the class state is set by the forward/futures book open at the anchor, so cp is ACTIVE_YE, not EXITED_YE.",
+        "location": "Note 15 (Commitments and Contingencies); Note 3 (Summary of Significant Accounting Policies - Financial Instruments); Note 14 (Financial Instruments); Item 1 (Business - marketing and NYMEX hedging)",
+        "features": {
+          "underlying": "crude oil (WTI, Cushing / NYMEX)",
+          "instruments": "forward contracts, NYMEX futures, options, swaps",
+          "deferral_mechanic": "SFAS No. 80 - gains/losses deferred until margin on hedged item recognized",
+          "deferred_unrecognized_income_at_anchor": "$355,000",
+          "anchor_commitments_bbl": "purchase 13,967,000 fixed-price to Jan 1998; sell 11,541,000 fixed-price to Jun 1997; purchase 32,742,000 market-price to Dec 1998; sell 7,696,000 market-price to Jun 1997",
+          "npns_election": "none stated",
+          "written_options_at_anchor": "$- carrying/fair value (Note 14 table; $557 thousand at Dec 31, 1995)"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit-contingent payout is written by the registrant and no fee-earned, loss-reserved guarantee programme runs from it to third-party holders. The credit support in the filing runs TO the registrant: Salomon Inc provides the Guaranty Facility under the Master Credit Support Agreement (obligations covered by guarantees of $459.6 million at December 31, 1996, including $199.0 million of estimated January 1997 crude purchase obligations), and the Partnership PAYS the guarantee fee ($102,000 for December 1996). Letters of credit of $2.2 million outstanding at the anchor were issued under Basis' Working Capital Facility for GCOLP's own ordinary-course business - bank-issued, registrant as applicant supporting its own obligations (stand-ready own-obligation form). Item 1's statement that Genesis is at times 'required to furnish guarantees or letters of credit' in crude purchases/exchanges is performed through Salomon's facility on the applicant side. Note 14's credit-risk passage is holder-side management of the registrant's own trade receivables (credit approvals, limits, collateral, rights of offset; LCs/prepayments/guarantees received as protection).",
+        "location": "Note 8 (Credit Resources and Liquidity - Guaranty Facility, Working Capital Facility); Note 10 (Transactions with Related Parties - Credit Facilities); Note 14 (Financial Instruments - Credit Risk); Item 1 (Credit)",
+        "features": {
+          "guarantee_direction": "received - Salomon Inc guarantees the registrant's crude purchase/sale/exchange obligations",
+          "covered_obligations_at_anchor": "$459.6 million",
+          "guarantee_fee": "paid by the registrant ($102,000, December 1996)",
+          "letters_of_credit": "$2.2 million outstanding, applicant-side for own obligations",
+          "programme_written_to_third_parties": "none"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Equity surface is entirely the registrant's own unit capital (eq.issuer): 8,625,000 Common Units issued in the December 1996 IPO; the underwriters' overallotment option over the registrant's own units (exercised December 1996); Subordinated OLP Units in consolidated GCOLP and their conversion into Common OLP Units / redemption mechanics (interests in the consolidated operating partnership, issuer-side); the General Partner's Restricted Unit Plan rights to receive Common Units; and Salomon Inc's commitment to purchase Additional Partnership Interests for distribution support (a third party's commitment to buy the registrant's equity, not a registrant position). Held side empty: no warrants or options over another firm's stock are held, no liability-classified freestanding own-share instrument exists, and all 'warrant' sweep hits are representations-and-warranties prose and partnership-agreement boilerplate on future issuances. NYMEX seats ($1,203 thousand, Note 7) are exchange memberships carried in other assets, not options.",
+        "location": "Note 1 (Formation and Offering); Note 8 (Distributions - APIs); Note 9 (Partnership Equity - Conversion of Subordinated OLP Units); Note 12 (Restricted Unit Plan)",
+        "features": {
+          "eq.issuer": "Common Units IPO; underwriters' overallotment option (exercised Dec 1996); Subordinated OLP Unit conversion/redemption mechanics; Restricted Unit Plan rights; Salomon API purchase commitment",
+          "held_positions": "none"
+        }
+      }
+    }
+  }
+]

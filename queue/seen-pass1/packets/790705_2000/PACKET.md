@@ -1,0 +1,11 @@
+# Packet 790705 FY2000 — draw-queue tranche t170 supply (derivative-capture-dq-t170)
+
+Accession 0000891554-01-501880 (report date 2000-12-31). Captured by derivative-capture-dq-t170, run derivative-capture-dq-t170-20261207T145417Z; store at store/captures/dq-t170/caps/790705_2000/.
+
+Filing identity: drawn cell 790705_2000 from the oracle-frame pool (data/oracle/derivatives_data.parquet — a sampling frame only, sampled blind to its label columns; the pool census and refresh of 2026-12-06). The drawn CIK is the filer itself (TEKELEC); its census (run in this tranche's census leg: 968 submissions rows = 968 Archives dirs, set-equal entire) resolves the FY2000 annual to 10-K accession 0000891554-01-501880 with census primary d25239_10k.txt.
+
+- primary.bin — 10-K d25239_10k.txt, 258463 B, sha256 e48090a06a2d04a2aa46b63f3f7427d441b0bd73e64ba274cc871f83f174c2b6
+Shas verified against the capture’s index-manifest.json at issuance.
+Guard: the primary passes clean (Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) — this packet is guard-clean.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

@@ -1,0 +1,68 @@
+[
+ {
+  "accession": "0001021231-02-000070",
+  "cik": "217410",
+  "fiscal_year": "2001",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/217410_2001 (PACKET.md + primary.bin, unilever_plc20f.htm, 3,412,103 B) read whole at this seat. Packet-face discrepancy recorded: PACKET.md carries a guard BLOCKED verdict ('partial-part shell: Part II absent'), which is NOT sustained on the body \u2014 the staged primary is the complete combined Annual Report and Accounts 2001 and Form 20-F: Item 18 financial statements and notes ride in the body entire, and the Part II items are satisfied by the cross-reference table to annual-report pages present in the body (the FY2009 false-positive pattern). Accession first segment 1021231 is the filing agent's CIK; the cover names UNILEVER PLC, Commission file number 1-4546, matching the key CIK; deposited under cik 217410. Fiscal year as designated on the cover: year ended 31 December 2001 \u2014 as keyed, no re-key.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 15 (Financial instruments) nominal table: interest rate swaps nominal EUR 21,360 million outstanding at 31 December 2001 (2000: EUR 19,603 million); fair-value table carries interest rate swaps as assets EUR 151 million / liabilities EUR (293) million at the anchor; derivatives are primarily used to swap floating-rate mid-term debt into fixed. Accounting policy: interest payments and receipts on swaps and forward rate agreements are matched to the underlying debt and investment positions (hedge accounting). Cross-currency interest swap also outstanding at the anchor (see fx.ccirs call).",
+    "location": "Note 15, Financial instruments (p. 68-69); Accounting policies, Derivative financial instruments (p. 53); Note 14 interest rate profile (p. 67-68)",
+    "features": {
+     "ir.ccirs": "true",
+     "instrument": "interest rate swaps; forward rate agreements named in policy",
+     "notional_eur_m": "21360",
+     "anchor": "31 December 2001",
+     "ccirs_call": "See fx.ccirs_call \u2014 same instrument, flags true on both classes."
+    }
+   },
+   "fx": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 15: foreign exchange contracts nominal EUR 19,865 million at 31 December 2001 (buy 6,053 / sell 13,812); fair-value table carries foreign exchange contracts as assets EUR 190 million / liabilities EUR (347) million at the anchor; transaction exposures hedged through forward foreign exchange contracts under the Group foreign exchange policy, with a recognised unrealised loss of EUR 157 million at end-2001. Financial Review: taking into account the various cross currency swaps and other derivatives, 74% of borrowings were in US dollars at end-2001.",
+    "location": "Note 15, Financial instruments (p. 68-69); Financial Review, borrowings and treasury (p. 30-32)",
+    "features": {
+     "fx.ccirs": "true",
+     "instrument": "forward foreign exchange contracts; cross currency swaps",
+     "notional_eur_m": "19865",
+     "anchor": "31 December 2001",
+     "ccirs_call": "Note 14 footnote (a): the 11.0% rate on EUR 806 million of Euro fixed-rate assets 'relates to one leg of a cross-currency interest swap of an intercompany loan; a corresponding interest charge is included in US dollar fixed rate liabilities.' The instrument is expressly named a cross-currency interest swap (interest-rate framing in the name) and a rate is stated for one leg, so the no-rate-stated defeat (which requires no rate stated for either leg \u2014 the TJX / 850918 form) does not attach; ccirs flags stand true on both fx and ir. Counter-reading recorded: the corresponding leg's rate is not separately stated (it sits inside the US dollar fixed-rate bucket, weighted average 6.7%), and the named swap hedges an intercompany loan; neither class state turns on the flags (ir ACTIVE on the EUR 21,360M swap book, fx ACTIVE on the EUR 19,865M contract book)."
+    }
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Item 11 (Supply risk and commodities contracts): 'We may also use futures contracts to hedge future price movements; however, the amounts are not material. The total value of open futures contracts at the end of 2001 was not material... We had no material outstanding futures contracts at the end of 2001.' Open futures contracts at the anchor are referred to as existing; only their value is characterised as not material \u2014 under R-B3 v2 a filer-stated not-material characterisation is not absence, so the futures leg grounds cp ACTIVE_YE. Named call: the oil forward contracts (bean, rape, sunflower, palm, coconut and palm kernel oils) and the plantations palm oil/tea forwards are NOT the grounding \u2014 they are purchase/sale forwards almost always for physical delivery of the registrant's own manufacturing requirements and plantation output, never market-carried or net-settled on the face, priced physical own-supply contracts (the SJW form), not a derivative forward book; no NPNS election is stated, but the absence rule does not attach because no derivative forward book exists on the physical leg. Counter-reading recorded: the futures sentences are qualified negations ('not material' / 'no material outstanding') and under the First Busey counter-form could stand INACTIVE if no position were independently evidenced; not taken \u2014 the passage affirmatively speaks of open futures contracts at the year-end date, which is an evidenced position whose size alone is negated.",
+    "location": "Item 11, Quantitative and qualitative disclosures about market risk \u2014 Supply risk and commodities contracts (p. 31-32)",
+    "features": {
+     "instrument": "commodity futures contracts (open at anchor, value not material); physical-delivery oil and palm oil/tea forwards priced non-usage",
+     "anchor": "31 December 2001"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Note 23: contingent liabilities EUR 443 million at the anchor, of which EUR 202 million relates to guarantees, 'not expected to give rise to any material loss'; guarantees of liabilities already in the consolidated accounts are excluded from that figure. Parent-company statements: guarantees given for group companies EUR 11,033 million (NV) / GBP 8,526 million (PLC) \u2014 own-group support. The NV/PLC mutual guarantee of borrowings is an arrangement between the two parents of the same combined group. Named call: the EUR 202 million of guarantees is priced stand-ready support, not the fee-earned financial-guarantee form \u2014 no fee earned, no loss reserve, no programme running to third-party holders is disclosed anywhere, and the recipients are unspecified. Counter-reading recorded: a written guarantee paying on a third party's credit event classes cr by underlying risk (R-B15); not taken on the Farmer Mac distinguishing test (fee-earned, loss-reserved programme to third-party holders), which is not met. No credit derivative, no CDS, no LC/standby book written to third parties anywhere in the body.",
+    "location": "Note 23, Commitments and contingent liabilities (p. 75-76); parent company contingent liabilities (p. 103-104); Mutual guarantee of borrowings (p. 109)",
+    "features": {
+     "instrument": "guarantees (own-group and unspecified stand-ready); no credit derivatives",
+     "anchor": "31 December 2001"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "All equity-instrument surface is issuer-side: the Group's equity-based compensation plans grant options over ordinary shares of NV and PLC (note 28; shares held in connection with share options carried in other reserves); NV's EUR 0.05 preference shares are convertible into NV ordinary shares at the Company's option after 9 June 2004; PLC guarantees the dividend and conversion rights of the special shares. Held side empty: no warrants (zero hits), no held options over any third party's shares; joint ventures are negligible (retained profits EUR 11 million) with no option over any JV interest disclosed. Named call: the November 2001 forward purchase contract \u2014 NV contracted with a counterparty bank to buy 10,000,000 PLC shares at 559p per share in November 2006, with cash collateral payable if the price falls more than 5% below 559p, entered to hedge the employee share option programme's own-share-price exposure and outstanding at the anchor \u2014 is priced eq.issuer, not a held equity position: the underlying is the registrant's own shares within the combined NV/PLC reporting entity, and no liability classification of the contract is stated anywhere (it is disclosed in note 15 but is not carried in the derivatives fair-value table, which lists only interest rate swaps and foreign exchange contracts). Counter-reading recorded: a freestanding forward over shares with a stated price and term outstanding at the anchor is the held-forward form and would ground eq if the underlying were another firm's shares or if the contract were liability-classified; neither condition is met on the face.",
+    "location": "Note 15 (forward purchase contract, p. 69); Financial Review treasury passage (p. 31); Note 20 share capital and Note 28 share options (p. 74-75, 79); Control of Unilever (p. 107-110)",
+    "features": {
+     "eq.issuer": "share option plans over NV/PLC own shares; NV forward purchase of 10,000,000 PLC own shares at 559p to November 2006 (own-share hedge of the option programme); NV preference shares convertible at the Company's option",
+     "anchor": "31 December 2001"
+    }
+   }
+  }
+ }
+]

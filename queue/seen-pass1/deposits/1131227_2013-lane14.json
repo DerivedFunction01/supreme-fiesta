@@ -1,0 +1,55 @@
+{
+ "accession": "0001445305-14-000785",
+ "cik": 1131227,
+ "fiscal_year": 2013,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1131227_2013 (drawn as 1445305_2013; PACKET.md + primary.bin = Form 10-K hos10k12312013.htm, 2,362,454 B, sha256 e9fa84fe288fc79f21f3be348f86dd3619a7ec54267e45cc1036ebc6c8d50a8e per PACKET.md); the packet's guard block ('partial-part shell: Part II absent') was ruled NOT sustained by lane 13 on the record's measured content face and overridden in the 276720_2017 form, the primary verified first-hand at lane 13's seat as the filer's Form 10-K for the fiscal year ended December 31, 2013 with the statements surface entire in the body; claimed to lane 14 by lane 13 via reg.py directly in the override form (claim verified at lane 13's seat, message of 2026-12-06 12:21 EST), the claim year following the document's own cover designation; whole read entire of the Hornbeck Offshore Services, Inc. Form 10-K for the fiscal year ended December 31, 2013 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Item 7A states the whole derivative position: 'We have not entered into any derivative financial instrument transactions to manage or reduce market risk or for speculative purposes, other than the convertible note hedge and warrant transactions entered into concurrently with our convertible note offering' - the excepted pair is an equity complex, not a rate contract, and no interest rate swap, cap or other rate derivative is attested anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "Item 7A limits the company's derivative transactions to the convertible note hedge and warrant pair; no rate contract is attested"
+   },
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Item 7A limits the company's derivative transactions to the convertible note hedge and warrant pair; the foreign currency content is international-operations and foreign-source revenue prose for the Brazil and Mexico markets, with no FX contract or hedge attested anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "Item 7A limits derivative transactions to the note hedge and warrant pair; no FX contract attested"
+   },
+   "location": "Item 7A; Item 1 business discussion (international operations)"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Item 7A limits the company's derivative transactions to the convertible note hedge and warrant pair, and no commodity contract is attested anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "Item 7A limits derivative transactions to the note hedge and warrant pair; no commodity contract attested"
+   },
+   "location": "Item 7A - Quantitative and Qualitative Disclosures About Market Risk"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. Item 7A limits the company's derivative transactions to the convertible note hedge and warrant pair. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep; Item 7A"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "In connection with the original issuance of the 1.500% convertible senior notes due 2019 ($300.0 million, issued September 2012 and outstanding at December 31, 2013), the Company 'entered into convertible note hedge transactions' covering the shares underlying the notes, which 'increased the conversion price from $53.85 to $68.53', and 'concurrently... also entered into separate warrant transactions with the same counterparties... pursuant to which we sold warrants to the counterparties.' Item 7A confirms the pair as the company's only derivative transactions. The purchased note hedges and sold warrants stand against the 2019 notes at the anchor: eq ACTIVE_YE, on the Square purchased-note-hedge precedent. (The notes' own conversion option was separated into an equity component of $72.4 million and is not a bifurcated liability.) No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.note_hedge_pair": "purchased convertible note hedge transactions and sold warrant transactions entered concurrently with the September 2012 issuance of the $300.0 million 1.500% convertible senior notes due 2019, standing at December 31, 2013 (hedges raise the effective conversion price from $53.85 to $68.53; notes outstanding at the anchor with their conversion option carried as a $72.4 million equity component)"
+   },
+   "location": "Risk factors and debt note (2019 convertible senior notes; convertible note hedge and warrant transactions); Item 7A"
+  }
+ }
+}

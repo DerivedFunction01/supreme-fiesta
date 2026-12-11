@@ -1,0 +1,58 @@
+{
+ "accession": "0001255294-13-000101",
+ "cik": 1557376,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, forward contract, or NPNS-elected physical contract anywhere in the filing. The commodit- stem's only hits are the Part III Item 10 director-disqualification boilerplate ('the SEC or the Commodities Futures Trading Commission ... violated a federal or state securities or commodities law') and the futures stem's only hit is that same CFTC line - regulatory boilerplate, not a position. The filer manufactures and sells vending tricycles; its only physical flows are tricycle inventory purchases and sales in the ordinary course, with no NPNS election named (R-B9 not engaged). No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, hedge or NPNS election named anywhere; commodity content is CFTC/securities-law boilerplate in Part III Item 10 only"
+   },
+   "location": "Part III Item 10 (CFTC boilerplate); Item 1 Business; Note 4 Inventories; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits; guarantee stem zero hits; no CDS, total return swap or credit-linked note is named). The only credit content is Note 2's Concentrations of Credit Risk policy - cash held in bank deposit accounts that may exceed insured limits, with the filer stating it believes it is not exposed to any significant credit risk on cash and cash equivalents - exposure borne on its own deposits, non-usage under R-B13. Note 7 Commitments and Contingencies names no guarantee, letter of credit or indemnity running from the filer. INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; credit content is bank-deposit concentration exposure borne only"
+   },
+   "location": "Note 2 Concentrations of Credit Risk; Note 7 Commitments and Contingencies; Consolidated Balance Sheets (accounts payable only); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative position - no held warrants, no equity swap, forward or purchased option on any shares, and no freestanding liability-classified own-share instrument. Note 2's EPS policy states there are no common stock equivalents outstanding as of October 31, 2012, and the stock-compensation policies (ASC 718 for employees; ASC 505-50 for non-employees, whose warrant language is policy prose only) each close with the express statement that no stock-based compensation has been issued. Item 5 states the filer has no equity compensation plans. Debt is nil - the balance sheet carries accounts payable only - so no convertible and no bifurcated conversion feature arises (R-B7 not engaged). Nothing grounds eq; the issuer complex is carried on the eq.issuer payload.",
+   "features": {
+    "eq.issuer": "Issuer complex at the October 31, 2012 anchor, all issuer-side and none a derivative position: (i) 7,500,000 shares of common stock issued and outstanding ($0.001 par; 90,000,000 authorized), comprising 5,000,000 shares issued in August 2011 to acquire Bespoke Tricycles, Ltd. from the filer's officer/director and 2,500,000 shares issued September 2, 2011 for cash proceeds of $25,000; no shares were issued during FY2012 (Note 6); (ii) preferred stock $0.001 par, 10,000,000 authorized, none issued or outstanding; (iii) no equity compensation plan exists and no options or warrants are outstanding (Item 5; Note 2 EPS and stock-compensation policies); (iv) no dividends declared and none planned. Post-anchor (Note 10 Subsequent Events): 265,000 registered shares sold at $0.05 per share for $13,250 - a subsequent event, not an anchor position."
+   },
+   "location": "Note 6 Capital Stock; Note 2 (EPS and stock-based compensation policies); Item 5 (equity compensation plans: none); Consolidated Balance Sheets; Note 10 Subsequent Events; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, programme or position of any form; cross-currency stem zero hits and no FX instrument (forward, option, swap) is named anywhere, so R-B1 is not engaged. The filer's functional currency is British pounds (Note 2 Foreign Currency Translation: the operating subsidiary is based in England; statements are translated to USD at period-end rates for assets/liabilities and average rates for revenues/expenses), and the only currency amounts in the filing are the resulting translation mechanics: the $(997) change in cumulative translation adjustment in other comprehensive loss and the $(997) effect of exchange rate changes on cash (Statements of Other Comprehensive Loss and Cash Flows) - translation residue, not use, under R-D2. International sales (Germany, Spain, Ireland, US) are exposure borne on ordinary trade, non-usage under R-B13. Item 7A is not provided (smaller reporting company). INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named anywhere in the filing",
+    "fx.nonuse": "no foreign currency contract or programme named anywhere; currency content is GBP functional-currency translation mechanics only (cumulative translation adjustment $(997))"
+   },
+   "location": "Note 2 Foreign Currency Translation; Consolidated Statements of Other Comprehensive Loss; Consolidated Statements of Cash Flows (effect of exchange rate changes on cash); Item 1 Business (international sales); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar, floor contract or rate lock held or used in any period - swap, collar, floor, notional and hedg- stems all zero hits, and the cap stem's hits are 'capital/capacity/capable' only. The filer carries no debt of any kind: the October 31, 2012 balance sheet's total liabilities are accounts payable of $18,624 (auditors, attorneys, suppliers - Note 5), and supplemental cash flow disclosure shows cash paid for interest of $0 in both years. No CCIRS is named (R-B1 not engaged). Bank-pipeline form tested and does not arise: the filer is a tricycle manufacturer, not a lender - there are no interest rate lock commitments, no loans held for sale, and no lending activity of any kind. No hedge designation ever existed (dedesignat- stem zero hits), so the flag is false. INACTIVE.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no interest rate swap, cap, collar, floor or lock named as held or used anywhere; the filer carries no debt - total liabilities are accounts payable of $18,624 and cash paid for interest is $0"
+   },
+   "location": "Consolidated Balance Sheets (accounts payable only); Consolidated Statements of Cash Flows (supplemental interest paid $0); Note 5 Accounts Payable; stem sweep over the whole body",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2012,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1557376_2012 (PACKET.md + primary.bin = Form 10-K mainbody.htm, 288,774 B, sha256 e83db8767746d492841e795582ac584892094d6faf4d951ea4ca9d1bd7369453 per PACKET.md, verified on disk); whole read entire and in order (cover, Parts I and II in full, financial statements and Notes 1-10 at Item 8 read in full, Part IV Item 15 and signature block; Part III Items 10-14 under the known-empty exclusion) plus broad stem sweep with every hit eyeballed; PACKET.md declares the packet guard-clean (no alarms, no blocks) and the staged body proves whole on its own form - Parts I-IV stand entire in sequence, so the body is the complete Form 10-K of Bespoke Tricycles, Inc. for the fiscal year ended October 31, 2012 (Commission file 333-183710), cover matching the key",
+ "supersede": true
+}

@@ -1,0 +1,55 @@
+{
+ "accession": "0001477932-24-007529",
+ "cik": 1437750,
+ "fiscal_year": 2024,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1437750_2024 (drawn as 1477932_2024; PACKET.md + primary.bin = Form 10-K trex_10k.htm, 930,908 B, sha256 3202f5f3a2578744b64df8a035e45cccf81265ad3191e25f5625010279f31c7d per PACKET.md); claims stand attached per the t54 issuance (actuator pass 2026-12-05 13:49 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the T-REX Acquisition Corp. Form 10-K for the fiscal year ended June 30, 2024 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative position stands anywhere; the futures hits are CFTC regulatory prose ('bitcoin derivatives are not excluded from the definition of a commodity future') about the classification of bitcoin, and the Company holds and mines bitcoin itself rather than holding futures or swaps on it. No position at the anchor and none in-year: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract held; 'commodity future' hits are CFTC classification prose about bitcoin"
+   },
+   "location": "Part I risk factors (CFTC/bitcoin classification passages); whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Subsequent-events and equity disclosures show a freestanding warrant complex outstanding at June 30, 2024: PIPE Warrants of 747,837 warrants at a $1.50 exercise price (May 2023); Class C warrants issued with 400,001 Units in 2022 at $1.50 for three years; warrants issued with the December 6, 2023 sale of 20,000 Units at $1.50 exercisable until December 6, 2026; and a Pre-Funded Common Stock Purchase Warrant accepted February 8, 2024 to purchase 3,000,000 shares at $0.01 per share until exercised in full (issued for the surrender of 1.9 million Founders shares) \u2014 freestanding issued warrants outstanding at the anchor under R-B2's freestanding exception: ACTIVE_YE on the eq.issuer payload. The October 2, 2023 180-day Senior Secured Convertible Promissory Note ($25,000, 10%) had run its term before the anchor and is not the standing position. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at June 30, 2024: pre-funded warrant for 3,000,000 shares at $0.01 (February 2024, until exercised in full); PIPE warrants 747,837 at $1.50; Class C warrants from 400,001 units at $1.50 (2022, three-year term); unit warrants at $1.50 to December 6, 2026"
+   },
+   "location": "Note 8 / equity and subsequent events disclosures (PIPE Warrants; Class C warrants; December 2023 unit sale; February 2024 pre-funded warrant)"
+  }
+ }
+}

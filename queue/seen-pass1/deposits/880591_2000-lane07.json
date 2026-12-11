@@ -1,0 +1,73 @@
+[
+ {
+  "accession": "0000880591-02-000004",
+  "cik": "880591",
+  "fiscal_year": "2001",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/880591_2000/ (PACKET.md + primary.bin = tenk2001c.txt, 92,097 B, International Thermal Packaging, Inc. Form 10-K, accession 0000880591-02-000004, Commission File No. 0-19625, for the fiscal year ended January 31, 2001); guard-clean face on PACKET.md sustained on the body - the primary is the complete filing (Items 1-9, audited financial statements with Notes 1-11 riding in the primary, Item 14 exhibit index designating only Ex. 23.1, the auditor consent, which itself rides in the body after Item 14; document runs through the signature block to </TEXT></DOCUMENT>); not a paper-filing stub (accession first segment 880591 is the registrant's own CIK, not 9999999997), not truncated, statements not delegated to any exhibit outside the packet; read entire except Part III Items 10-14 and the signature block; post-read stem sweep completed (swap 0, warrant 0, futures 0, notional 0, guarantee 0, standby 0, letter of credit 0, credit default 0, cross-currenc- 0, collar 0, bifurcat- 0, dedesignat- 0, NPNS/normal purchase 0, convertible 0; deriv-/hedg- 1 hit each = the SFAS 133 pronouncement sentence in Note 2(k); forward 5 hits all 'carryforward(s)'; fair value 2 hits = Note 2(j) boilerplate; option 33 hits all resolved to the employee/director stock option plan and the FUTECH technology licence option, below). YEAR RE-KEY (+1): the packet is keyed FY2000 but the body designates FY2001 throughout - cover 'For the fiscal year ended January 31, 2001', Item 1 heading 'GENERAL DESCRIPTION OF BUSINESS DURING FY 2001', Item 6 table column 'FY 2001', statements 'Years Ended January 31, 2001 and 2000' - an ending-year designation, so the deposit carries fiscal_year 2001 under the body's own designation. Counter-reading (commencement-year designation: the Feb 1, 2000 - Jan 31, 2001 year commences in 2000 and would key FY2000) not taken: the filer's own designation on the cover, Item 1, Item 6 and the statements is uniformly FY2001. CIK: accession first segment 880591 is the registrant's own CIK (cover names International Thermal Packaging, Inc.); deposited under the key CIK.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any kind anywhere in the body on a whole read plus stem sweep (swap 0, notional 0). Note 2(k) states SFAS 133/137/138 'will have no financial impact on the Company's financial statements', and Note 2(l) states the Company has no other comprehensive income. The only interest surfaces are borrower/lender plain terms: accrued payroll-tax interest and penalties ($635,290 liability, Note 5(d)) and the 10% per annum note receivable from CRT Company (Note 8) - an originated loan the firm made, not a rate derivative. No CCIRS (no currency swap of any form). Named call: the SFAS 133 sentence is standards-adoption boilerplate; it corroborates but does not alone ground the INACTIVE - the whole read does.",
+    "location": "Notes 2(k), 2(l), 5(d), 8",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "ir.evidence": "looked-and-absent on a whole read; no swap/cap/floor/forward named or carried; SFAS 133 no-impact statement at Note 2(k)"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign currency contract, programme, or exposure-management instrument anywhere (cross-currenc- 0, swap 0). Item 1 states all revenue for the last three fiscal years is attributable to U.S. sources; the worldwide licensing strategy prose (Item 1) is prospective business description with no currency contract, notional, or carrying value behind it. No CCIRS.",
+    "location": "Item 1 (Business); whole-body sweep",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "fx.evidence": "looked-and-absent on a whole read; U.S.-only revenue; no FX instrument named or carried"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, forward, future, or purchase book of any kind (futures 0, collar 0, NPNS/normal purchase 0). The Company is a development-stage R&D firm that manufactures nothing and carries no inventory (Item 1: 'We carry no inventory'); raw-materials language is about licensees' future manufacturing, not a market-carried forward book of the registrant, so no NPNS-absence question attaches.",
+    "location": "Item 1 (Business); whole-body sweep",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "cp.evidence": "looked-and-absent on a whole read; no commodity surface of any kind; no forward book exists"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, CDS, or guarantee programme anywhere (credit default 0, guarantee 0, standby 0, letter of credit 0). Note 7 'Concentration of Credit Risk' is prose about the firm's own license-fee receivables from FUTECH, fully reserved - retained own-asset risk, not written credit protection; no fee earned, no loss-reserved programme to third-party holders, no third-party credit-event payout, so the R-B15 form is not met. Named calls: (1) the CRT Company note (Note 8) is a loan the firm made, secured by an assignment of CRT's partnership interest in Delran Associates, L.L.C. - a held loan with collateral, not a credit-contingent payout instrument; (2) the Note 5(a) securities-rescission contingency on the firm's own past share sales is a legal contingency on its own issuance, counsel-assessed remote, not a written guarantee programme.",
+    "location": "Notes 5(a), 7, 8",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "cr.evidence": "looked-and-absent on a whole read; own-receivable concentration prose only; no written credit protection"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held warrant or option over another firm's stock and no equity swap/forward/ASR anywhere (warrant 0, convertible 0). Named calls: (1) the FUTECH 'exclusive option and license agreement' (Note 5(b)) is a commercial licence option over the registrant's own patent/technology rights, granted BY the registrant to its licensee - the underlying is technology rights, not another firm's shares, and the registrant is grantor, not holder; not an eq position. (2) The Delran Associates partnership interest reaches the firm only as collateral assigned to secure the CRT note (Note 8) - loan collateral, not a held option. (3) All option hits resolve to the Stock Option Plan (Note 9: 2,750,000 shares authorized; 2,250,000 granted to employees, 500,000 to outside counsel; 2,350,000 1990 grants to the President and CFO cancelled and reinstated to May 1, 2004; 400,000 granted to former directors Nov 13, 2000) - equity compensation, outside eq.issuer per FEATURES.md, none liability-classified.",
+    "location": "Notes 5(b), 8, 9; Items 11-12",
+    "features": {
+     "read.coverage": "whole",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "eq.evidence": "looked-and-absent on a whole read; held side empty; licence option and compensation options priced out on the face",
+     "eq.issuer": "found-absent - no warrants or conversion features issued; the firm issued common stock only, sold spot in private placements (Notes 4, 5(a)); employee/director stock options are compensation and are not issuer financing instruments"
+    }
+   }
+  }
+ }
+]

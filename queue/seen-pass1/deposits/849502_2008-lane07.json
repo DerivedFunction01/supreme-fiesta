@@ -1,0 +1,60 @@
+[
+ {
+  "accession": "0000849502-09-000004",
+  "cik": "849502",
+  "fiscal_year": "2008",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/849502_2008 (draw-queue tranche t24 supply dq-t24; primary f10k-123108.txt = Ramtron International Corporation Form 10-K for the fiscal year ended December 31, 2008, read entire except Part III Items 10-14 and the signature block; audited consolidated statements and Notes 1-15 ride in the primary; no exhibit.bin; no EX-13 designated - Part III is incorporated by reference to the 2009 proxy statement only)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep (swap 0 hits, notional 0, collar 0, cross-currenc- 0). Item 7A express non-use: 'We do not use derivative financial instruments in our investment portfolio.' No interest rate contract of any form. Debt is plain borrower terms: mortgage note fixed at 6.17% (Note 6), National Semiconductor settlement promissory note discounted at 5.75%, Silicon Valley Bank term loan repaid during 2008, and the $4M revolving facility undrawn at December 31, 2008 priced at prime + 0.50% with a 6% minimum rate - a borrower rate-basis term inside the firm's own facility, not a purchased floor or any freestanding contract. No CCIRS exists, so no ir.ccirs flag.",
+    "location": "Item 7A (Interest Rate Risk); Note 6 (long-term debt terms)",
+    "features": {
+     "ir.ccirs": "found-absent - no cross-currency swap or any swap in the filing",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use stated twice. Item 1A: 'At this time, we do not use financial derivatives to hedge our prices, therefore, we have some exposure to foreign currency price fluctuations' (the sentence repeated verbatim in the same passage). Item 7A: 'We do not use financial derivatives to hedge our prices; therefore, we have some exposure to foreign currency price fluctuations,' and the firm 'will continue to evaluate during 2009 the decision not to engage in currency hedging.' Yen-denominated wafer purchases from Fujitsu (partly offset by yen receipts from Japanese customers, ~49% of wafer purchase costs) and limited Canadian-dollar payables/receivables are natural exposure - no contract, notional or programme is stated anywhere; accumulated other comprehensive income is foreign currency translation adjustments only (non-derivative AOCI, R-D2). Named call: express non-use prices INACTIVE, not EXITED_YE - counter-reading (an FX book used and closed in-year) not taken: no position in the anchor year or any prior year is stated anywhere in the document set, and the 'may adjust our policy if deemed warranted' tail is R-B8 permission language. No CCIRS.",
+    "location": "Item 1A (international operations risk factor); Item 7A (Foreign Currency Exchange Rate Risk)",
+    "features": {
+     "fx.ccirs": "found-absent - no cross-currency swap or any currency contract in the filing",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity surface of any kind in the whole read or the sweep (futures 0 hits, forward contract 0 hits, normal purchase / NPNS 0 hits). Fabless semiconductor firm; the $4,852K of purchase obligations at the anchor are physical own-supply commitments under the Fujitsu and Texas Instruments manufacturing agreements at negotiated prices, never market-carried - no forward book exists for an NPNS-absence question to attach to, and no NPNS election is stated.",
+    "location": "Whole filing; Note 7 Commitments (manufacturing alliances); Item 7 contractual obligations table (purchase obligations)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or credit-contingent payout anywhere (credit default 0 hits, standby 0, letter of credit 0, guaranty 0). The sole 'guarantee' hit is risk-factor prose ('There is no guarantee that we will be successful'). The Silicon Valley Bank facility is secured by the firm's own assets and intellectual property - support of the firm's own obligations, not a programme written to third-party holders; no fee earned and no loss reserve stands for any guarantee. The Item 1A statement that the firm 'may be required to indemnify our licensees' against third-party infringement claims is contingent litigation prose, not the fee-earned, loss-reserved guarantee-programme form. The $815K product warranty accrual (Note 14) is an own-product loss contingency, not a credit position.",
+    "location": "Whole filing; Item 1A (IP indemnity prose); Note 6 (secured facility); Note 14 (contingencies)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held warrant or option over another firm's stock, no equity swap, forward or ASR, and no liability-classified freestanding own-share instrument: neither balance sheet carries a warrant or derivative liability caption. Issued warrants are eq.issuer non-usage: one warrant to purchase 100,000 shares at $1.42 outstanding and exercisable at December 31, 2008 (Note 8, Warrants; the National Electrical Benefit Fund warrant, expiring August 2009), equity-classified on the filing's face; 1,153,000 shares were issued on warrant exercises during 2008 and warrants over 353,000 shares were cancelled. Named call: the anchor-outstanding issued warrant does not ground ACTIVE_YE - counter-reading (the R-B2 v2/v3 classification split grounds the row) not taken: the split reaches only liability-classified freestanding instruments, and this filing liability-classifies none (no warrant liability, no fair-value remeasurement through earnings). Employee stock options, restricted stock and restricted stock units under the 1999/2005 plans are equity compensation, not issuer financing instruments (FEATURES.md). The EITF 07-5 passage in Note 1 is accounting-standards boilerplate for a standard not yet effective, naming no instrument of the firm (R-D3).",
+    "location": "Note 8 (Warrants; stock-based compensation); Consolidated Balance Sheets (p. F-1); Item 5",
+    "features": {
+     "eq.issuer": "issued warrants outstanding at year end - one warrant to purchase 100,000 shares at $1.42, expiring August 2009 (Note 8); equity-classified, no warrant liability carried; 1,153,000 shares issued on warrant exercises during 2008",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]

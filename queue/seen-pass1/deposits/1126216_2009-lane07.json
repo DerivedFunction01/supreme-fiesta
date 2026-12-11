@@ -1,0 +1,81 @@
+[
+ {
+  "accession": "0001108017-10-000052",
+  "cik": "1126216",
+  "fiscal_year": "2009",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1126216_2009 (PACKET.md + primary.bin only; no exhibit.bin or exhibit2.bin in the packet). Primary = xfone10k.htm, 7,013,603 B, sha256 ccd0a463f3708e2aa146ee61b976dae769a62e0998976e10d54506a88770acf8, selected by catalog pin after the packet-leg capture failed index_entry_unaddressable (t94 subject-route cure: drawn key 1108017_2009; key CIK 1108017 is a filing-agent accession prefix with no submissions record - key-CIK census HTTP 404; the accession resolves under subject CIK 1126216, Xfone, Inc.). GUARD DISPOSITION: PACKET.md declares the primary guard-clean (Part II structure, ITEM 7A marker, ITEM 8 marker, statements substance, no alarms, no blocks) and the clean face is SUSTAINED on the body itself: the landed primary is the COMPLETE Form 10-K - cover, Part I Items 1-4, Part II Items 5-9B including Item 8 audited consolidated statements with Notes 1-23 riding in the primary (read entire), Part III Items 10-14 (excluded under the CORE.md known-empty carve-out), Part IV Item 15 exhibit index and signature block (excluded). Item 7A is present but states 'Not applicable' (smaller reporting company). Not a paper stub (accession first segment 1108017, not 9999999997), not truncated (runs through Note 23 and Item 9B to the Part IV index, the document's own end), and no substance is delegated to an uncaptured exhibit: the Item 15 index designates no EX-13 and the packet carries no exhibit because none is needed - the full statements stand in the primary. YEAR VERIFICATION - NO RE-KEY: the cover designates 'For the fiscal year ended December 31, 2009'; calendar-year filer designating by ending year; statements are as of December 31, 2009 and 2008. The anchor is December 31, 2009 and the deposit carries fiscal_year 2009 as keyed. CIK VERIFICATION: accession 0001108017-10-000052's first segment 1108017 differs from the subject CIK and is the filing agent's prefix (packet census: that CIK has no submissions record; the subject-CIK census resolves the accession under 1126216); the body cover names the registrant Xfone, Inc., Commission File No. 001-32521, a Nevada corporation. PACKET-FACE NAME NOTE: PACKET.md names subject CIK 1126216 as 'NTS, INC.'; the body's own cover carries Xfone, Inc. and governs - the discrepancy is recorded here. Deposited under subject CIK 1126216. Post-read stem sweep run over the full converted primary text (deriv 23, hedg 9, swap 0, notional 0, cross-currenc 0, 'credit default' 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0, futures 0, standby 0, warrant 159, guarante 67, forward 18, option 224); every hit eyeballed and resolved in the class rows - the deriv/hedg mass is Note 2Q's derivative-instruments policy plus the FY2009 FX forward passage and the March 2008 FASB derivative-disclosure pronouncement text; the forward hits are the Note 2Q contracts, forward-looking-statement boilerplate, call forwarding and tax carryforwards; the warrant/option hits are the issued-warrant complex of Notes 11 and 16 and the compensation plans; the guarante hits are the Note 15 / MD&A own-group guarantee complex.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent over the whole read: no interest rate contract in any period (swap and notional stems zero across the converted text; no CCIRS - cross-currenc stem zero). The only rate surfaces are the pricing terms of the firm's own borrowings: the Series A Bonds (9% to the November 2008 listing, 8% thereafter, principal and interest linked to the Israeli CPI), the WSJ Prime credit line and bank loans, the RUS/USDA notes at the average Treasury yield (3.74% weighted average at the anchor), Bank Hapoalim at 3.55% and Bank Leumi (UK) at LIBOR + 1%. Note 2Q's derivative-instruments policy states no interest rate position. Item 7A is 'Not applicable' (smaller reporting company).",
+    "location": "Note 2Q (Significant Accounting Policies - Derivative instruments); Notes 9, 10 and 11 (debt terms); MD&A Liquidity and Capital Resources (Xfone, Inc. bonds passage); Item 7A",
+    "features": {
+     "docform.branch": "B2",
+     "manner.designation": "designated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "ir.evidence": "No rate contract anywhere; all rate surfaces are own-borrowing pricing terms (Series A Bonds 9%/8% CPI-linked, WSJ Prime facilities, RUS Treasury-yield loan at 3.74%, Bank Leumi LIBOR + 1%); swap/notional/cross-currenc sweeps zero; no CCIRS."
+    }
+   },
+   "fx": {
+    "state": "EXITED_YE",
+    "dedesignated": false,
+    "evidence": "In-year use with none held at the anchor. Note 2Q: 'To protect against the increase in value of forecasted foreign currency cash flows resulting from bond liability in New Israeli Shekel (NIS) during 2009, the Company instituted a foreign currency cash flow hedging transaction. The Company hedges portions of the anticipated bond payment in NIS for a period of 3 months with forward contracts. These forward contracts were designated as cash flow hedges and are all effective as hedges of these expenses. The amount recorded in financing expenses in the Consolidated Statements of Operations for the year ended December 31, 2009 that resulted from the above referenced hedging transactions was $5,374. As of December 31, 2009, there are no outstanding forward contracts.' FX forwards were entered and settled during FY2009 against the NIS Series A Bond payments; no forward position stands at December 31, 2009, so the row prices EXITED_YE under R-B5's in-year-use form.",
+    "location": "Note 2Q (Significant Accounting Policies - Derivative instruments), Item 8; MD&A 'Impact of Inflation and Currency Fluctuations' (permission-language counter-reading)",
+    "features": {
+     "docform.branch": "B2",
+     "manner.designation": "designated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "fx.evidence": "FY2009 FX forward contracts hedging portions of anticipated NIS Series A Bond payments over 3-month periods, designated cash flow hedges, all effective; $5,374 recorded in FY2009 financing expenses from the hedging transactions; express statement of no outstanding forward contracts at December 31, 2009 - in-year use, none at anchor.",
+     "fx.note": "Named calls, each with its counter-reading: (1) R-D3 policy-note placement - the passage sits inside Note 2's accounting-policy text, whose first paragraph is hedge-accounting mechanics; NOT taken as the row's disposition, because the passage goes on to state an instituted FY2009 transaction with a recognised FY2009 earnings amount ($5,374 in financing expenses) - a stated in-year transaction, not mechanics alone. (2) The MD&A permission form - 'We may use foreign currency exchange contracts and other derivatives instruments to be the appropriate tool for managing such exposure' is R-B8 permission language and alone would price INACTIVE under R-B5; the Note 2Q in-year transactions govern over it. (3) ACTIVE_YE counter-reading defeated by the filer's express anchor statement: 'As of December 31, 2009, there are no outstanding forward contracts.' (4) dedesignated FALSE: no dedesignation event is stated anywhere (dedesignat stem zero); the 3-month forwards ran to their terms within the year, and expiry/settlement at term is not a dedesignation event (R-B6). AOCI carries only the foreign currency translation adjustment (-$2,860,983); no hedge AOCI balance is stated, consistent with short-tenor forwards settled inside the year."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent over the whole read: no commodity surface of any kind in a telecommunications services filing (futures, NPNS and collar stems all zero; no forward book exists, so no NPNS election question attaches). Item 1's business is voice/video/data services; nothing in the notes or MD&A states a commodity contract, purchase commitment priced as a derivative, or energy/fuel hedge.",
+    "location": "Whole read (Item 1 Business; Item 7 MD&A; Item 8 Notes 1-23)",
+    "features": {
+     "docform.branch": "B2",
+     "manner.designation": "designated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "cp.evidence": "No commodity surface; futures/NPNS/collar sweeps zero; no forward book, so no NPNS question attaches."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent for the R-B15 form: no credit default swap, credit-contingent payout, or written guarantee programme running to third-party holders for a fee with a loss reserve ('credit default' stem zero). The guarantee surfaces are stand-ready support of the registrant's own consolidated group or protection received: the parent's Letter of Guarantee of Xfone 018's obligations under its Tikshoov Digital service contract (Note 15C.5); the Company and Swiftnet's unlimited Letter of Guarantee of Xfone 018's debts to Bank Hapoalim (Note 15C.1(f)); the parent/subsidiary guarantees of Xfone USA's BellSouth interconnection debts and of Xfone 018's premises leases. Guarantees received: FIBI London's guarantee supporting the Bank Leumi (UK) credit facility (based on Iddo Keinan's GBP 150,000 deposit) and the Minority Partner's NIS 10,000,000 bank guarantee to the Ministry of Communications for Xfone 018's licence, which the Company indemnifies. Bank Hapoalim's own guarantees to the Ministry (NIS 322,500 and NIS 202,000) are the bank's instruments with Xfone 018 as indemnifier/applicant.",
+    "location": "Note 15 (Contingent Liabilities, Commitments and Guarantees - Liens and guarantees items 1-5); MD&A Liquidity and Capital Resources (Tikshoov Guarantee; Bank Leumi Credit Facility; Israeli subsidiary facilities)",
+    "features": {
+     "docform.branch": "B2",
+     "manner.designation": "designated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "cr.evidence": "No CDS or credit-contingent payout; guarantee surfaces are own-group stand-ready support (Tikshoov contract guarantee, Bank Hapoalim letter of guarantee, BellSouth and lease guarantees) or protection received (FIBI guarantee behind the Bank Leumi facility; Minority Partner's NIS 10M Ministry guarantee indemnified by the Company).",
+     "cr.note": "Named call - the Tikshoov Letter of Guarantee as an R-B15 financial-guarantee position: the Company agreed to pay Tikshoov Digital Ltd. directly, on first demand, any amounts Xfone 018 fails to pay under its own service contract (NIS 358,698 owed at the anchor, paid February 1, 2010). NOT taken: the distinguishing test is whose obligation is supported - this guarantee stands behind the consolidated subsidiary's own obligations under its own contract, with no fee earned and no loss reserve carried; it prices stand-ready own-group support, not the fee-earned third-party programme form (Farmer Mac line)."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract entered: the held side is empty (no warrants or options held over another firm's stock, no purchased own-share calls, no equity swap/forward/ASR), and no freestanding own-share instrument is liability-classified - neither balance sheet carries a warrant or derivative liability, and the bondholder warrants' value is presented in additional paid-in capital. All own-share surface is the eq.issuer complex recorded in the eq.issuer feature. Employee and director options under the 2004 and 2007 plans are compensation, outside eq.issuer per FEATURES.md.",
+    "location": "Note 16 (Capital Structure, Stock Options - warrants table); Note 11 (Bonds payable - Stock Purchase Warrants); Item 5 (Recent Sales of Unregistered Securities); Consolidated Balance Sheets (no derivative/warrant liability caption)",
+    "features": {
+     "docform.branch": "B2",
+     "manner.designation": "designated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "eq.evidence": "Held side empty; no liability-classified freestanding own-share instrument (no warrant/derivative liability on either balance sheet; bond warrant value carried in APIC); all own-share surface is eq.issuer.",
+     "eq.issuer": "Issued warrants outstanding at the anchor: 6,361,151 warrants outstanding and exercisable at December 31, 2009 (weighted average exercise price $3.36) per the Note 16 rollforward - comprising the February 2008 Unit warrants (1,300,000 at $3.10, five-year term, issued with the XFN-RLSI/Gagnon units), the March 25, 2008 bondholder warrants (956,020 non-tradable at $3.50, four-year term from September 2, 2008; Black-Scholes value $973,306 presented as part of Additional Paid-in Capital, Note 11), acquisition warrants (I-55 Internet 603,939 at $3.31; I-55 Telecommunications 79,029 plus 81,968 creditor warrants at $3.38; Canufly 24,053 plus 14,364 earn-out warrants at $2.98; Equitalk 281,872 at $3.025), the Laurus Master Fund warrants (157,500 at $3.80), and the separation warrants issued April 30, 2009 to Wade Spooner (321,452) and Ted Parsons (160,727). The Series A Bonds are expressly non-convertible. Conversion feature: the Laurus convertible term note (September 2005, prime + 1.5%, initial conversion price $3.48) was fully paid off in cash on September 26, 2008 - an own-issued embedded feature, prior-period context only. Sub-state: warrants outstanding at year end; conversion feature expired/paid off before the anchor year.",
+     "eq.note": "Named call - the R-B2 v2/v3 liability-classification grounding: NOT taken. The split grounds eq only where the filing itself liability-classifies a freestanding own-share instrument and carries it as a derivative/warrant liability at fair value; here the filing carries no warrant or derivative liability on either balance sheet, presents the bond warrants' $973,306 value inside additional paid-in capital, and states no liability classification or fair-value remeasurement of any issued warrant - the warrants are equity-classified on the filing's own presentation and stay under eq.issuer. The post-anchor Burlingame warrant (950,000 at $2.00, March 23, 2010, Note 23) is a subsequent event and prices nothing at the FY2009 anchor."
+    }
+   }
+  }
+ }
+]

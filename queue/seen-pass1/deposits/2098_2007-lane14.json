@@ -1,0 +1,55 @@
+{
+ "accession": "0001026608-08-000057",
+ "cik": 2098,
+ "fiscal_year": 2007,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/2098_2007 (drawn as 1026608_2007; PACKET.md + primary.bin = Form 10-K acme_10k07.txt, 160,531 B, sha256 0b6acfb1009e6999250e5e7d26db1415c2232c19b341a99236c01bac7bde4af7 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 06:34 EST (tranche t86, draw order as issued); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Acme United Corporation Form 10-K for the fiscal year ended December 31, 2007 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "The only rate content is SFAS 133 accounting-policy boilerplate naming 'interest rate swap contracts' as an example of instruments the policy would recognize, and Item 7A's statement that the Company 'periodically evaluates alternative interest rate arrangements'. No swap or other rate contract is attested anywhere, at the anchor or in-year: INACTIVE.",
+   "features": {
+    "ir.nonuse": "policy boilerplate and evaluation prose only; no rate contract attested"
+   },
+   "location": "Derivatives accounting policy; Item 7A interest rate risk"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "The only FX content is the same SFAS 133 policy boilerplate (forward foreign exchange contracts and foreign currency option contracts named as examples) and Item 7A: 'At times, the Company utilizes forward foreign exchange contracts to hedge specific transactions... The Company's Canadian subsidiary previously entered into a forward foreign exchange contract.' Past-tense program prose with no contract, notional or balance attested at December 31, 2007: INACTIVE.",
+   "features": {
+    "fx.nonuse": "policy boilerplate and past-tense program prose only; no FX contract attested at the anchor"
+   },
+   "location": "Derivatives accounting policy; Item 7A foreign currency risk"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative, no bifurcated embedded feature, no freestanding warrant outstanding at the anchor and no own convertible instrument carrying at the anchor. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

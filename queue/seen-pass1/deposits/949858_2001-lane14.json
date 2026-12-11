@@ -1,0 +1,55 @@
+{
+ "accession": "0000891020-02-000206",
+ "cik": 949858,
+ "fiscal_year": 2001,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/949858_2001 (drawn as 891020_2001; PACKET.md + primary.bin = Form 10-K v79547e10-k.htm, 483,870 B, sha256 9e6ceb85a4235e8101b1d4988bff70bb1c5e991d0ce8707cb27e510ea585643b per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 07:19 EST (tranche t90, issued order as commissioned); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Sonus Pharmaceuticals, Inc. Form 10-K for the fiscal year ended December 31, 2001 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Shareholders' equity note: in the June 2001 private placement 'the Company issued warrants to purchase 174,500 shares of common stock. The warrants are exercisable at $3.36 per share and expire in June 2006... As of December 31, 2001 all of these warrants were outstanding', and the shares-reserved table carries 'Warrants outstanding 174,500' at the anchor. Freestanding placement warrants outstanding at December 31, 2001 price eq ACTIVE_YE under R-B2. (The January 18, 2002 warrant issuance over 385,800 shares at $9.40 is a subsequent event after the anchor and is not counted.) No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at December 31, 2001: warrants to purchase 174,500 shares at $3.36 per share, issued in the June 2001 private placement, expiring June 2006, all outstanding at the anchor"
+   },
+   "location": "Shareholders' equity note (June 2001 placement warrants; shares reserved for future issuance)"
+  }
+ }
+}

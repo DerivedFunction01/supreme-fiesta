@@ -1,0 +1,55 @@
+{
+ "accession": "0001683168-24-002276",
+ "cik": 1945619,
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1945619_2023 (drawn as 1683168_2023; PACKET.md + primary.bin = Form 10-K kinetic_i10k-123123.htm, 617,113 B, sha256 13982cd7f9e6210fe02d04c532378883360ff110f9034dc9a5cde516063ae2bd per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the t63 issuance (actuator pass 2026-12-05 20:19 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Kinetic Seas Incorporated Form 10-K for the fiscal year ended December 31, 2023 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Warrants note: 'The Company has outstanding 500,000 Class A Warrants and 500,000 Class B Warrants. The Class A Warrants are exercisable at $1.00 per share until June 20, 2026 and the Class B Warrants are exercisable at $2.50 per share until June 20, 2026' \u2014 freestanding issued warrants outstanding at December 31, 2023 under R-B2's freestanding exception: ACTIVE_YE on the eq.issuer payload. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at December 31, 2023: 500,000 Class A Warrants at $1.00 and 500,000 Class B Warrants at $2.50, each exercisable until June 20, 2026, on a cash or cashless basis"
+   },
+   "location": "Warrants note (Class A and Class B Warrants outstanding)"
+  }
+ }
+}

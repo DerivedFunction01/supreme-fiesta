@@ -1,0 +1,63 @@
+[
+ {
+  "accession": "0001524777-13-000374",
+  "cik": "1493712",
+  "fiscal_year": "2013",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/1493712_2012 primary (form10k.htm, 10-K); t55 subject-route cure \u2014 drawn key 1524777_2012 re-keyed to subject key 1493712_2012 at lane 13's seat; accession first segment 1524777 is the filing agent's CIK (document head: 'Licensed to: Filer Support Services Inc'; key-CIK census in PACKET.md: no submissions record under 1524777). Registrant named in the body: Plandel Resources, Inc., Commission file no. 000-54500 (the CIK's current name per the packet census is Stimcell Energetics Inc.). RE-KEY +1: keyed FY2012, but the body designates FY2013 \u2014 cover 'For the fiscal year ended May 31, 2013', statements for the year ended May 31, 2013, anchor May 31, 2013. Counter-reading (commencement-year designation: the fiscal year began June 1, 2012, so FY2012) not taken: the filer designates by the ending year on its own cover and statement headings, and the deposit follows the body's designation. Guard: packet declares guard-clean; sustained on the body \u2014 complete 10-K in the primary itself (810,913 B), Item 7A marker present ('None'), Item 8 statements F-1..F-9 ride in the primary, no EX-13 designated in the Item 15 index (99.1/99.2 are previously filed geological/legal documents, not statement carriers), not a paper stub (accession segment is not 9999999997), not truncated (runs through the signature block).",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no interest rate contract of any kind appears anywhere (stem sweep: 'interest rate' 0, swap 0, hedg- 0, notional 0). Item 7A (Quantitative and Qualitative Disclosures about Market Risk) reads 'None'. The only borrowing is the related-party advance of $12,847, expressly non-interest bearing and payable on demand (Note 4) \u2014 a borrower's own funding term, not a rate position. Balance sheet carries cash only; no derivative asset or liability line in either period. No hedge relationship exists, so no dedesignation event is possible.",
+    "location": "Whole document read plus stem sweep; Item 7A (p. 24); Note 4 (F-9); Balance Sheets (F-3)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.evidence": "looked-and-absent: no rate contract, no Item 7A disclosure ('None'), sole borrowing a non-interest-bearing related-party advance payable on demand"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No FX contract, forward, or option appears anywhere (sweep: cross-currenc 0, swap 0, hedg- 0; 'foreign exchange' 1 hit). NAMED CALL \u2014 FX exposure prose: Item 1's 'Foreign Currency' paragraph ('If the U.S. dollar loses strength to the PHP this may adversely affected the Company's operations'), Item 1A's international-operations risk factor ('Exchange rate changes between the PHP and the U.S. Dollar may also adversely affect success'), and MD&A's naming of foreign exchange rates among factors beyond the Company's control. Counter-reading: Philippine operations with stated currency exposure could be read as an fx practice/programme grounding fx. Not taken: no instrument, position, notional, or transaction is stated anywhere in the document set; exposure prose without a position is non-use (R-B8 permissive/practice family, R-D3), and Item 7A \u2014 the market-risk disclosure \u2014 reads 'None'. No CCIRS, so no fx.ccirs flag.",
+    "location": "Item 1 'Foreign Currency' (p. 5); Item 1A (p. 16); Item 7 MD&A (p. 22); Item 7A 'None' (p. 24)",
+    "features": {
+     "read.coverage": "whole",
+     "fx.evidence": "exposure prose only (PHP/USD exchange-rate risk named in Item 1, Item 1A, MD&A) with no instrument or position stated; Item 7A 'None' \u2014 R-B8/R-D3 non-use"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, forward sale, futures position, or hedging programme appears anywhere (sweep: hedg- 0, collar 0, NPNS 0, 'normal purchase' 0). The Company is a pre-exploration shell: no exploration conducted, no production, no products, no revenues in any period; 'Royalty Obligations and Other Underlying Agreements: None'. No forward book exists, market-carried or otherwise, so no NPNS question attaches. NAMED CALL \u2014 the three 'futures' hits are the Item 10 legal-proceedings boilerplate ('futures commission merchant', 'Commodity Futures Trading Commission' in the Item 401(f) catalogue): the CFTC frame, the filer not a party to any instrument (R-B11). 'Future prices of gold' in the forward-looking-statements note is price-risk prose, not a position.",
+    "location": "Whole document read plus stem sweep; Item 1 Business (pp. 5-6); Item 2 Properties (pp. 18-19); Item 10 boilerplate (p. 26)",
+    "features": {
+     "read.coverage": "whole",
+     "cp.evidence": "looked-and-absent: pre-exploration shell with no production, sales, or contracts; futures hits are Item 401(f) CFTC-frame boilerplate (R-B11), not the filer as party"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit derivative, credit default swap, guarantee written by the firm, or credit-contingent payout appears anywhere (sweep: 'credit default' 0, standby 0, 'letter of credit' 0; all six guarante- hits are the 'no guarantee' prose sense \u2014 'There is no guarantee that gold of significant value will be found' and kin). Note 2 states 'The Company has no financial or concentration risk.' No fee-earned, loss-reserved guarantee programme running to third-party holders exists; the firm writes nothing and holds no credit protection. No R-B15 instrument: no payout in the filing is contingent on a credit event.",
+    "location": "Whole document read plus stem sweep; Note 2 'Financial and Concentrations Risk' (F-7)",
+    "features": {
+     "read.coverage": "whole",
+     "cr.evidence": "looked-and-absent: no credit-contingent instrument or written guarantee; guarante- hits are all 'no guarantee' prose; Note 2 states no financial or concentration risk"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, forward, purchased option, or held warrant appears anywhere, and no issued warrant or conversion feature exists. Express absence statements: Note 2 (EPS) \u2014 'There are no common stock equivalents outstanding as of May 31, 2013 and 2012'; Item 11 \u2014 'Equity Compensation Plans, Stock Options, Bonus Plans: No such plans or options exist'; Item 12 footnote (2) \u2014 'None of our officers or director has options, warrants, rights or conversion privileges outstanding'. The only equity instruments are plain common shares issued for cash (30,000,000 in the March 31, 2010 Regulation S placement; 1,000,000 on February 21, 2012). NAMED CALL \u2014 MD&A's 'we may have to make a share offering to obtain an option on a property': counter-reading (an option position) not taken \u2014 it is a hypothetical, unentered future avenue (permission/intent, R-B8), over a mineral property rather than another firm's stock, and no option was entered into. eq.issuer is found-absent: no warrants or conversion features issued in any period.",
+    "location": "Note 2 EPS (F-8); Item 11 (p. 28); Item 12 footnote (2) (p. 28); Note 5 Common Stock (F-9); Item 7 MD&A (p. 22)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.evidence": "looked-and-absent with express absence statements (no common stock equivalents outstanding at either anchor; no options/warrants/rights/conversion privileges outstanding; no equity plans); MD&A property-option sentence is unentered hypothetical intent (R-B8)",
+     "eq.issuer": "found-absent \u2014 no warrants or conversion features issued in any period; only plain common shares issued for cash (30,000,000 Reg S placement 2010-03-31; 1,000,000 on 2012-02-21)"
+    }
+   }
+  }
+ }
+]

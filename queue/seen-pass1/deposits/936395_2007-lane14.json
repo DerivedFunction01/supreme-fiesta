@@ -1,0 +1,55 @@
+{
+ "accession": "0000950133-07-005124",
+ "cik": 936395,
+ "fiscal_year": 2007,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/936395_2007 (drawn as 950133_2007; PACKET.md + primary.bin = Form 10-K w44618e10vk.htm, 1,123,912 B, sha256 7c552d20e23aefec1283ee8b2081532054a6e615b981a3be8479146e80f55dd7 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 07:19 EST (tranche t90, issued order as commissioned); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Ciena Corporation Form 10-K for the fiscal year ended October 31, 2007 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "On June 11, 2007 Ciena completed a $500.0 million public offering of 0.875% Convertible Senior Notes due June 15, 2017 and used $42.5 million of the proceeds 'to purchase a call spread option on our common stock. The call spread option is intended to mitigate our exposure to potential dilution from the conversion of the notes.' The purchased call spread options on the Company's own stock stand against the 2017 notes at October 31, 2007, alongside the convertible complex then outstanding (the April 2006 0.25% convertible senior notes, the June 2007 0.875% notes, and the 3.75% convertible notes with $542.3 million remaining principal due February 1, 2008). A purchased own-stock call spread is a freestanding equity derivative position: eq ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.call_spread": "purchased call spread options on the Company's common stock bought in June 2007 for $42.5 million to mitigate dilution from the $500.0 million 0.875% Convertible Senior Notes due 2017, standing at October 31, 2007; convertible notes also outstanding at the anchor: 0.25% notes (April 2006), 0.875% notes (June 2007) and 3.75% notes with $542.3 million remaining principal due February 1, 2008"
+   },
+   "location": "Liquidity and Capital Resources (June 2007 notes offering and call spread purchase); Notes 11 and 13 (convertible notes and call spread options)"
+  }
+ }
+}

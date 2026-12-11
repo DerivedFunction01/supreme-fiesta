@@ -1,0 +1,55 @@
+{
+ "accession": "0001628280-20-002303",
+ "cik": 1512673,
+ "fiscal_year": 2019,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1512673_2019 (drawn as 1628280_2019; PACKET.md + primary.bin = Form 10-K sq-20191231.htm, 5,163,728 B, sha256 6c5ac56f0efc3dc82dd48ab18b472ac2a82ab3d1c0721a7b11e34896bbafe3b8 per PACKET.md); claims stand attached per the t59 issuance (actuator pass 2026-12-05 17:39 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Square, Inc. Form 10-K for the fiscal year ended December 31, 2019 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Indebtedness disclosures at December 31, 2019: $211.7 million aggregate principal of 2022 convertible senior notes and $862.5 million of 2023 convertible senior notes outstanding, the notes carrying a separated equity component whose debt discount the Company amortizes to non-cash interest expense, and in connection with the 2022 and 2023 note issuances the Company entered into convertible note hedge transactions (purchased calls on its own Class A common stock) and sold warrants on its own stock to the option counterparties, both equity-classified, with a pro-rata portion of the 2022 note hedges exercised in December 2019 against conversions. Own convertible instruments outstanding at the anchor with equity-classified conversion and own-share option features price eq ACTIVE_YE on the eq.issuer payload under R-B2. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "convertible senior notes outstanding at December 31, 2019: 2022 Notes $211.7 million and 2023 Notes $862.5 million aggregate principal, with separated equity components amortized as debt discount; purchased convertible note hedges and sold warrants on own Class A common stock outstanding under the note hedge/warrant transactions"
+   },
+   "location": "Note 13 - Indebtedness (convertible senior notes and note hedge/warrant transactions at December 31, 2019); risk factors (note hedge and warrant transactions)"
+  }
+ }
+}

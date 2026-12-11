@@ -1,0 +1,58 @@
+{
+ "accession": "0001047469-14-001914",
+ "cik": 1070081,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, forward, swap or NPNS-elected physical contract anywhere in the filing - the commodit- and futures stems return zero hits over the whole body. The filer is a development-stage biopharmaceutical company whose only physical arrangements are office/laboratory leases and ordinary-course research contracts; it holds no physical commodity contract to carry an NPNS election (R-B9 not engaged). No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, hedge or NPNS election named anywhere; commodit- and futures stems zero hits over the whole body"
+   },
+   "location": "Stem sweep over the whole body (commodit-, futures zero hits); Item 1 Business; Note 13 Commitments (leases only)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits; no CDS, total return swap or credit-linked note is named). The only credit content is Note 2's concentration-of-risks prose (cash accounts that may exceed the federally insured limit, with no credit losses experienced or anticipated) - counterparty exposure borne, non-usage under R-B13 - and the contingent milestone/royalty payment obligations under the Wellcome Trust funding agreements and the SMA Foundation agreement (Note 13), which are development/commercialisation payment obligations of the filer, not payouts triggered by a credit event. No guarantee runs to or from the filer as a credit position (guarantee stem hits are 'cannot guarantee' prose in the intellectual property and fast-track risk factors). INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; credit content is cash-concentration exposure borne (Note 2) and commercialisation milestone/royalty contingencies (Note 13), neither a credit position"
+   },
+   "location": "Note 2 Concentration of risks; Note 13 Commitments and contingencies (Wellcome Trust / SMA Foundation payment contingencies); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Note 7 (Warrants) prices the keeper: 'All of the Company's outstanding warrants are classified as liabilities as of December 31, 2013 and 2012 because they contain either non-standard antidilution provisions or they were exercisable into preferred shares that include a put feature.' The Note 7 table carries common stock warrants outstanding at December 31, 2013: 1,428 shares at $128.00 expiring 2014; 6,250 at $128.00 expiring 2017; 7,030 at $128.00 expiring 2019 and 2020; and 452 at $2,520.00 expiring 2014 - 15,160 warrant shares in total, the lender warrants originally issued on Series F-2 preferred with the 2009 secured debt facility and carried through the 2012 and 2013 recapitalizations into common stock warrants at the IPO. Note 3 carries the warrant liability at $58,154 at December 31, 2013 (Level 3; $95,661 at December 31, 2012), classified in Other long-term liabilities and marked to market each reporting period with the change in fair value recorded in Other income (2013 change in fair value of $(37,507); the cash flow statement carries the same 'Change in valuation of warrant liability' line). These are freestanding liability-classified own-share instruments outstanding at the anchor, so the R-B2 exception grounds eq ACTIVE_YE rather than the issuer payload alone; the $58,154 carrying amount is a size figure and does not decide (R-D6). The warrants were never hedge-designated, so no dedesignation event exists and the flag is false. The rest of the own-share complex (the converted preferred, the converted bridge notes and exercised penny warrants, plan options and restricted stock) is issuer-side and carried on the eq.issuer payload.",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2013 anchor, all issuer-side and none a derivative position apart from the liability-classified warrants priced in the evidence: (i) 23,803,282 shares of common stock issued and outstanding ($0.001 par; 125,000,000 authorized), including 9,627,800 shares issued in the June 2013 IPO at $15.00 and 14,170,956 shares issued on conversion of all outstanding Series Four (5,374,954 shares) and Series Five (8,796,002 shares) convertible preferred stock at the IPO closing - no preferred stock is outstanding at the anchor; (ii) the January/February 2013 bridge financing: $6.0 million of convertible promissory notes converted into 502,919 shares of Series Four in the March 2013 recapitalization, and the accompanying penny warrants to purchase 2,527,675 shares of Series One and Series Two preferred stock at $0.01 were exercised into 2,095,515 shares of Series Five in that recapitalization - all pre-anchor and issuer-side; (iii) 2,095,592 stock options outstanding at a weighted-average exercise price of $20.24 (146,340 exercisable) and 1,110,226 unvested restricted shares under the 1998/2009/2013 equity plans; (iv) no issuer purchases of equity securities in FY2013 (Item 5) and no dividends declared or paid."
+   },
+   "location": "Note 7 Capital structure (Warrants table and liability classification); Note 3 Fair value of financial instruments (warrant liability Level 3 rollforward); Note 2 Warrant liability policy; Balance Sheet at December 31, 2013 (Other long-term liabilities); Note 6 Long-term debt (facility warrants' origin); Item 5",
+   "state": "ACTIVE_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, programme or position of any form. The cross-currency stem returns zero hits and no FX instrument is named anywhere, so R-B1 is not engaged. Item 7A carries an interest-rate-only market risk discussion (investment portfolio sensitivity) with no currency risk section. Every foreign- hit is patent or regulatory prose (foreign patent counterparts, foreign regulatory approvals, foreign price controls), and the Roche/SMA collaboration is a USD-denominated licence and revenue arrangement under which the filer receives upfront, milestone and royalty payments (Note 11) - no FX forward, option or swap is named and no currency exposure is stated to be hedged. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named anywhere in the filing",
+    "fx.nonuse": "no foreign currency contract, programme or hedged exposure named anywhere; foreign content is patent/regulatory jurisdiction prose and the USD Roche collaboration only"
+   },
+   "location": "Item 7A Quantitative and Qualitative Disclosures about Market Risk (interest rates only); Note 11 Collaborations and grants (Roche); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar, floor contract or rate lock held or used in any period - the swap, collar and hedg- stems return zero hits over the whole body. The filer's borrowings were plain and fixed-rate: the September 2009 $25.0 million secured debt facility carried a fixed interest rate of 13.65% and was paid in full in July 2013 (Note 6; MD&A), and its repayment is a debt extinguishment (loss of $129,963 on write-off of deferred financing costs and prepayment premium), not the exit of a derivative position, so INACTIVE, not EXITED. The only debt at the December 31, 2013 anchor is a capital lease for a laboratory instrument at an 8.2% implied rate (approximately $48,622 current portion; Note 6). Item 7A's market risk disclosure addresses only the interest-rate sensitivity of the filer's short-term investment portfolio. No CCIRS is named (R-B1 not engaged). Bank-pipeline form does not arise: the filer is a development-stage biopharmaceutical company, not a lender or mortgage originator - there are no interest rate lock commitments or loans held for sale, and the filer nowhere classes any commitment as a derivative. No hedge designation ever existed (dedesignat- stem zero hits), so the flag is false.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no interest rate swap, cap, collar, floor or lock named as held or used anywhere; borrowings were the plain fixed-rate (13.65%) secured facility, repaid July 2013, and an 8.2% capital lease; rate content otherwise is Item 7A investment-portfolio sensitivity prose"
+   },
+   "location": "Note 6 Long-term debt; Item 7A Quantitative and Qualitative Disclosures about Market Risk; MD&A Interest expense, net and Loss on extinguishment of debt; Balance Sheet at December 31, 2013; stem sweep over the whole body",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2013,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1070081_2013 (PACKET.md + primary.bin = Form 10-K a2218675z10-k.htm, 1,692,615 B, sha256 5356733004c9d46b4fa9562bbf99b95990a5738d565a0ac110596cbba1a7387e per PACKET.md, verified on disk); whole read entire and in order (cover, Part I Items 1-4, Part II Items 5-9B in full, financial statements and Notes 1-16 at Item 8 read in full, Part IV Item 15 exhibit index; Part III Items 10-14 incorporated by reference to the 2014 proxy statement and the signature block under the known-empty exclusion) plus broad stem sweep with every hit eyeballed; venue guard verdict: PACKET.md declares the packet guard-clean ('the primary passes clean (declared , role , no alarms, no blocks)') - no BLOCKED or partial-part verdict stands to evaluate, and the staged body itself is the complete Form 10-K of PTC Therapeutics, Inc. for the fiscal year ended December 31, 2013 (cover: Form 10-K, for the fiscal year ended December 31, 2013, Commission file number 001-35969; accession 0001047469-14-001914 per PACKET.md), matching the key",
+ "supersede": true
+}

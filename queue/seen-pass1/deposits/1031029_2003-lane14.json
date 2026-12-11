@@ -1,0 +1,55 @@
+{
+ "accession": "0000950134-04-003096",
+ "cik": 1031029,
+ "fiscal_year": 2003,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1031029_2003 (drawn as 950134_2003; PACKET.md + primary.bin = Form 10-K d13193e10vk.htm, 815,684 B, sha256 5e29da5295f4cc7da9da78ee2adb7b2c5f3c406363d581e00bfc10587bac5036 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the t67 issuance (actuator pass 2026-12-05 21:34 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the StarTek, Inc. Form 10-K for the fiscal year ended December 31, 2003 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: 'In the past, we have not hedged against interest rate changes' and no rate contract is named anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "express statement that interest rate changes have not been hedged"
+   },
+   "location": "Market risk disclosures"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract stands at the anchor and none was used in the year - 'Prior to March 2004, we did not hedge our exposure to exchange rate fluctuations'; the Canadian dollar hedging program began in March 2004, after the December 31, 2003 anchor, and is a subsequent development, not an anchor or in-year position. INACTIVE.",
+   "features": {
+    "fx.nonuse": "express statement that no exchange rate exposure was hedged before March 2004, after the anchor"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Investment portfolio disclosures: 'As of December 31, 2003, we had sold call options for a total of 33,000 shares of US equity securities, and sold put options for a total of 44,500 shares of US equity securities' - written (sold) options on third-party equity securities held as trading securities and outstanding at the anchor ('we may write option contracts on equity securities'; 'We have partially hedged against some equity price changes'). A written equity option position standing at December 31, 2003 prices eq ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.written_options": "written options on third-party US equity securities outstanding at December 31, 2003 in the trading portfolio: sold call options on 33,000 shares and sold put options on 44,500 shares"
+   },
+   "location": "Investments / trading securities disclosures and Item 7A market risk (options sold at December 31, 2003)"
+  }
+ }
+}

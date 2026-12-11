@@ -1,0 +1,83 @@
+[
+ {
+  "accession": "0001019687-10-002461",
+  "cik": "1360564",
+  "fiscal_year": "2010",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/1360564_2009/primary.bin (10-K goldbag_10k-022810.htm, selected by catalog pin)",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest-rate contract of any kind anywhere in the body (swap 0, hedg- 0, notional 0, 'interest rate' 0 hits on the post-read sweep). The only borrowing in the filing is Note 3(a): a loan from the former President received during the year ended February 28, 2010 and repaid before that year-end, expressly 'unsecured, non-interest bearing and due on demand' (cash-flow statement: $10,000 proceeds and $10,000 repayments of stockholder and officer loans in the anchor year) - borrower funding terms, not a rate position. The anchor balance sheet carries no debt at all, only accounts payable and accrued liabilities of $8,596; there is no AOCI (Note 2(d): no comprehensive loss items) and no designation language, so no dedesignation event is possible. Item 7A is not required for a smaller reporting company and carries no rate surface.",
+    "location": "Note 3(a) (related party loan); Balance Sheet F-3; Statement of Cash Flows F-6; Item 7A",
+    "features": {
+     "anchor_position": "none",
+     "dedesignation_event": "none - no designated hedge exists anywhere in the filing; 'not designated' is never dedesignated (R-B6)",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Named call - Note 2(f) historical Canada FX exposure: the policy note states the Company's operations 'were formerly in Canada, which resulted in exposure to market risks from changes in foreign currency rates' and that it 'relocated to the United States during the fiscal year ended February 28, 2010 and no longer has this exposure.' No FX contract, forward, swap or option is stated in any period presented - the passage is exposure prose over past operations, never a position. Counter-reading: the formerly-held exposure prices fx EXITED_YE as past use - not taken: EXITED_YE requires a derivative position used in-year or earlier; no contract is ever named, and exposure without an instrument is not derivative evidence (R-B8; translation/exposure prose prices nothing). No CCIRS exists, so no ccirs flag arises on either row.",
+    "location": "Note 2(f) (Financial Instruments); Item 1 / Note 1 (relocation to the United States, April 2009)",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none - foreign-currency exposure prose only, no contract stated in any period",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Named call - the planned scrap-gold purchase/resale model: the business plan is to buy gold coins and broken jewelry from the general public at scrap value and sell the refined metal to a refinery at spot ('We estimate that we will be paid 93% of the daily gold spot value'). No contract exists: the Company has never commenced the activity - no customers, no items purchased, no revenues since inception, and 'We currently have no formal agreement' with any refinery. A stated intention to transact spot purchases in the future is permission/plan language, not an entered forward book (R-B8), and with no contract of any kind the NPNS-absence rule has nothing to attach to. The sole futures hit is Item 10's legal-proceedings boilerplate (a CFTC violation finding among the standard director-disqualification list items) - the CFTC frame, the filer not a party to any instrument (R-B11 stance not met). No commodity derivative, forward, or futures position is stated anywhere.",
+    "location": "Item 1 (Business; Marketing Strategy); Item 1A (risk factors); Item 10 (CFTC boilerplate)",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none - planned spot purchases of scrap precious metals under a business plan never commenced; no contract entered",
+     "npns_election": "not stated; not required - no forward contract or derivative book exists",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit default swap, written guarantee, or credit-contingent payout of any kind (sweep: 'credit default' 0, standby 0; every guarante- hit is the 'not guarantees of future performance' forward-looking sense). MD&A states expressly 'We do not have any off balance sheet arrangements.' Note 2(f) confines the financial-instrument population to cash and accounts payable. The Articles' indemnification of directors, officers, employees and agents is charter/governance prose running to the firm's own fiduciaries, not a fee-earned, loss-reserved guarantee programme to third-party holders - the R-B15 Farmer Mac form is not met.",
+    "location": "MD&A (Off Balance Sheet Arrangements); Note 2(f); Item 1B/Item 3 (no proceedings); Disclosure of Commission Position on Indemnification",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none - no guarantee written in any form",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "eq.issuer found-absent, recorded in the eq.issuer feature: Item 5 states 'None of our Common Stock is subject to outstanding options or rights to purchase, nor do we have any securities that are convertible into our Common Stock' and that the Company has no equity compensation plans and no outstanding options; MD&A states 'To date the Company has not issued any stock options or warrants'; Note 2(c) states 'As at February 28, 2010, the Company did not have any potentially dilutive securities outstanding'; Preferred Stock is authorized (100,000,000 shares) with none issued or outstanding. Held side empty: no warrant, option or forward over another firm's stock is stated anywhere. Named calls: (1) the Noel/Ayers and Ayers/Azure Seas share purchase agreements are shareholder-level transactions in already-issued shares - the registrant neither holds nor wrote them, so they are not a registrant position; (2) the 10:1 Forward Split is a corporate action on the firm's own shares, not a forward contract; (3) the post-anchor Weed & Company fee agreement's annual payment of 100,000 shares (effective March 1, 2010) is a service-fee term payable in stock, not an equity derivative contract.",
+    "location": "Item 5 (Market; Description of Securities; Securities Authorized for Issuance under Equity Compensation Plans); MD&A Critical Accounting Policies; Note 2(c); Note 6 (fee agreement)",
+    "features": {
+     "anchor_position": "none",
+     "eq.issuer": "found-absent - no warrants, options, rights or conversion features issued or outstanding at the anchor (Item 5; MD&A; Note 2(c)); preferred authorized, none issued",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]

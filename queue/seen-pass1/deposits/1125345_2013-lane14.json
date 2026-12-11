@@ -1,0 +1,58 @@
+{
+ "accession": "0001193125-14-108048",
+ "cik": 1125345,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, forward, future or NPNS-elected physical contract anywhere in the filing (commodit- and futures stems zero hits filing-wide). The filer is a clinical-stage biopharmaceutical company whose only contracts are collaboration/license agreements, operating leases and purchase obligations for research services; it holds no physical commodity contract to carry an NPNS election (R-B9 not engaged). No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, future or NPNS election named anywhere; commodity and futures stems return zero hits over the whole body"
+   },
+   "location": "Stem sweep over the whole body; Item 1 Business; Note 9 Commitments and Contingencies (operating leases only)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits; no CDS, total return swap or credit-linked note is named). The guarantee stem's four hits are ordinary prose ('cannot guarantee future results' and like) - no guarantee instrument is issued by the filer. The Note 2 'Concentration of Credit Risk' passage is counterparty and receivables exposure borne on cash and collaborator receivables (R-B13), not a credit position. The contingent consideration under the Tolerance asset purchase agreement and the Raven purchase agreement (milestone and sales-level payments, recorded as additional purchase price / R&D expense when probable, Notes 7 and 10) is acquisition consideration contingent on development and sales events, not a credit-trigger payout, and nothing is carried for it at the anchor. INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; credit content is counterparty/receivables exposure borne and acquisition contingent consideration on development and sales milestones"
+   },
+   "location": "Note 2 Concentration of Credit Risk; Note 7 Lease Exit Liability (Raven contingent consideration); Note 10 Product Milestone Payments and Royalty Agreements (Tolerance); MD&A Contractual Obligations; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: the filer carried one freestanding own-share derivative instrument in-year - the Series D-2 convertible preferred stock warrants (warrants to purchase 2,875,327 shares issued September 2008 plus a warrant for 518,708 shares issued May 2010, exercise price $0.65, expiring on an IPO), which 'due to certain provisions in the Series D-2 convertible preferred stock warrant agreement... were required to be classified as a liability' (Note 4) and were carried at fair value (Level 3) through earnings: $52,947 at December 31, 2012, an FY2013 unrealized loss of $626,349, and a settlement of $679,296 leaving a nil balance at December 31, 2013 (Note 2 rollforward; balance sheet line 'Preferred stock warrant liability' is $52,947 at 2012 and blank at 2013). 'Immediately prior to the Company's IPO in October 2013, all the preferred stock warrants were exercised and converted into shares of Series D-2 preferred stock, which were subsequently converted to common stock.' A freestanding liability-classified own-share instrument grounds eq under the R-B2 exception (the warrants are not within the eq.issuer issuer-side rule); the instrument was outstanding and marked to market during FY2013 and none was held at the December 31, 2013 anchor, so EXITED_YE, not ACTIVE_YE. No hedge designation ever existed (dedesignat- stem zero hits), so the flag is false. Everything else equity in the filing is issuer-side and rides the eq.issuer payload: the six series of convertible preferred stock (which converted to common at the IPO), the stock option plans, and the treasury shares; embedded/bifurcat- stems are zero hits, so no bifurcated conversion feature arises (R-B7 not engaged).",
+   "features": {
+    "eq.issuer": "Issuer complex: (i) at the December 31, 2013 anchor, 25,177,597 shares of common stock outstanding ($0.01 par; 125,000,000 authorized) and no preferred stock outstanding - all shares of Series A-1, A-2, B, C, D and D-2 convertible preferred stock automatically converted to common stock on the October 16, 2013 IPO (17,060,634 common shares issued on conversion), at which the Company also sold 5,750,000 common shares at $16.00 for net proceeds of $83.8 million; (ii) the Series D-2 preferred stock warrants that ground the EXITED_YE state were exercised in full immediately prior to the IPO and none is outstanding at the anchor; (iii) stock options outstanding at the anchor total 3,200,958 shares under the 2000, 2003 and 2013 equity plans (weighted average exercise price $4.90), with 1,268,049 shares issued on FY2013 option exercises; (iv) treasury stock of 14,381 shares at cost $57,742; (v) a 1-for-18.7739 reverse stock split effective September 26, 2013, reflected retroactively. The February 2014 follow-on offering (2,250,000 shares at $36.50) is a post-anchor subsequent event (Note 13)."
+   },
+   "location": "Note 4 Stockholders' Equity (Deficit) (warrant terms and liability classification); Note 2 Fair Value Measurements (preferred stock warrant liability rollforward) and Consolidated Balance Sheets (warrant liability line); Consolidated Statements of Cash Flows (fair value adjustment of warrant liability $626,349); MD&A Other Income (Expense); Note 5 Shared-Based Payments; EPS anti-dilutive table (warrants to purchase Series D-2 Preferred Stock 180,784 at 2012, nil at 2013)",
+   "state": "EXITED_YE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward, option or swap of any form (cross-currency stem zero hits; no FX instrument is named anywhere), so R-B1 is not engaged. The currenc-/foreign- hits are the Item 1A international-operations risk factor listing 'changes in non-U.S. currency exchange rates and currency controls' among risks of conducting business internationally - exposure borne and risk prose with no position attested at the anchor and no in-year FX use (R-B5/R-B13), plus foreign regulatory/patent prose. Item 7A addresses interest rate risk on cash only and carries no currency section. INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named anywhere in the filing",
+    "fx.nonuse": "no foreign currency contract or programme named anywhere; currency content is international-operations risk-factor prose only"
+   },
+   "location": "Item 1A international operations risk factor; Item 7A Quantitative and Qualitative Disclosures About Market Risk (interest rates only); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar, floor, futures contract or rate lock held or used in any period (swap, notional, collar, floor and hedg- stems all zero hits filing-wide), and no CCIRS is named (R-B1 not engaged). Item 7A states the filer's only market risk is interest rate movement on its cash and cash equivalents ($116.5 million, of which $26.0 million in money market funds; policy is deposits and U.S. government/agency securities) - an exposure statement with no instrument, and the December 31, 2013 balance sheet carries no debt and no derivative line. The filer is a research-stage issuer, not a lender: there are no interest rate lock commitments or loans held for sale, so the bank-pipeline form does not arise. No hedge designation ever existed, so the flag is false. INACTIVE.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no interest rate swap, cap, collar, floor or lock named as held or used anywhere; rate content is Item 7A exposure prose over cash and money market funds, and the filer carries no debt"
+   },
+   "location": "Item 7A Quantitative and Qualitative Disclosures About Market Risk; Consolidated Balance Sheets (no borrowings, no derivative line); stem sweep over the whole body",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2013,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1125345_2013 (PACKET.md + primary.bin = Form 10-K d644794d10k.htm, 1,158,534 B, sha256 08d1010e4e5f2e354e121f681909a7def35771c147dd10db23d600f7308e2497 per PACKET.md, verified on disk); whole read entire and in order (cover, Part I, Part II in full including Item 7A and the financial statements and Notes 1-13 at Item 8 (pages F-1 to F-35), Part IV and exhibit index; Part III Items 10-14 incorporated by reference to the proxy statement and the signature block under the known-empty exclusion) plus broad stem sweep with every hit eyeballed; venue guard verdict: BLOCKED partial-part shell per PACKET.md ('Part III/IV structure present, Part II absent') - evaluated FALSE on the staged body itself: Part II (Items 5, 6, 7, 7A, 8, 9, 9A, 9B) stands entire in sequence between Part I and Part III, with the complete financial statements and Notes 1-13 at Item 8, so the body is the complete Form 10-K of MacroGenics, Inc. for the fiscal year ended December 31, 2013, cover matching the key (accession 0001193125-14-108048, Commission File Number 001-36112)",
+ "supersede": true
+}

@@ -1,0 +1,55 @@
+{
+ "accession": "0000930413-11-002297",
+ "cik": 1483386,
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1483386_2010 (drawn as 930413_2010; PACKET.md + primary.bin = Form 10-K c64627_10-k.htm, 331,798 B, sha256 b69e2503dbcf2e6e6c61f9cce51bd30fa23e7e23903feeffc5409f39a46925f1 per PACKET.md); claims stood attached to lane 14 at issuance and the claim run in this pass read 'already claimed by lane 14' on every key, per the actuator issuance of 2026-12-06 08:24 EST (tranche t93; the fifth drawn key 1010412_2011 is guard-held and was not read); venue guard verdict: guard-clean per PACKET.md; whole read entire of the ETFS Precious Metals Basket Trust Form 10-K for the fiscal year ended December 31, 2010 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Express statement: 'The Trust does not engage in transactions in foreign currencies which could expose the Trust or holders of Shares to any foreign currency related market risk', together with 'The Trust invests in no derivative financial instruments'. No position at the anchor: INACTIVE.",
+   "features": {
+    "fx.nonuse": "express statement that the trust engages in no foreign currency transactions and invests in no derivative financial instruments"
+   },
+   "location": "Item 7A - market risk disclosure"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Express statements: 'The Trust does and will not hold or trade in commodities futures contracts regulated by the Commodity Exchange Act' and 'The Trust invests in no derivative financial instruments and has no foreign operations or long-term debt instruments.' The Trust holds physical bullion; the derivatives mentions in the filing are contrasts with other products. No position at the anchor: INACTIVE.",
+   "features": {
+    "cp.nonuse": "express statements that the trust invests in no derivative financial instruments and does not hold or trade commodity futures contracts"
+   },
+   "location": "Trust description; Item 7A market risk disclosure"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative, no bifurcated embedded feature, no freestanding warrant outstanding at the anchor and no own convertible instrument carrying at the anchor. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "accession": "0001775734-24-000029",
+    "cik": "1775734",
+    "fiscal_year": "2024",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "seen-pass1 packet 1775734_2023 (primary.bin = ben-20240331.htm, Form 10-K, no exhibit.bin); key already claimed to lane 07 before the read. Packet guard-clean face sustained on content verification: the primary carries the complete 10-K (Items 1-9C and 15, full audited consolidated statements with Notes 1-22 riding in the primary, document runs to Item 16 and signatures) - not a paper stub (accession first segment 1775734 is the registrant's own CIK, not 9999999997), not truncated, no EX-13 designated and no statement substance delegated to an exhibit. +1 RE-KEY: the packet is keyed FY2023 but the body designates the fiscal year ended March 31, 2024 and names it 'fiscal 2024' throughout (cover, DEI DocumentFiscalYearFocus 2024, MD&A and notes) - a March 31 year-end filer designating by the ending year; deposit carries fiscal_year 2024 in the drawn key's file. Accession first segment 1775734 is the registrant's own CIK (Beneficient, Commission File No. 001-41715) per the packet's reconciled key-CIK census and the cover; deposit under the key CIK.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest-rate derivative position anywhere in the complete filing: whole-body stem sweep returns cross-currenc 0, dedesignat 0, notional only in the put-options disclosure, and every 'swap' hit resolves to the 'Collateral Swap' (a September 2020 asset contribution/exchange transaction name, not a swap contract) or the Item 1A may-use menu. Item 7A is omitted as a smaller reporting company, so no Item 7A position surface exists. The only rate surface is the registrant's own borrowings: First and Second Lien Credit Agreements at 1-month LIBOR plus 8.0% with a maximum rate of 9.5%, amended July 2023 to a fixed 9.5% (Note 11), and the HH-BDH Term Loan at an elected SOFR basis plus margin (Note 11). Named calls: (1) the 9.5% maximum rate inside the Second A&R Agreements is a lender-protective term of the registrant's own borrowing, not a purchased cap; (2) the SOFR/base-rate election under the HH-BDH Credit Agreement is a borrower rate-basis election inside its own loan facility, not a freestanding option; (3) the Item 1A sentence 'we may make use of forward contracts, options, swaps, caps, collars and floors ... including changes in prevailing interest rates' is permission language (R-B8 permissive form) with no named programme position, notional, carrying value, or deferral mechanic for this class - counter-reading (stated-practice ACTIVE) recorded and not taken. AOCI ($276K) is unrealized gains on available-for-sale debt securities only, not derivative AOCI. No CCIRS in any form.",
+        "location": "Item 1A (derivative-instruments risk factor, may-use menu); Note 11 (First/Second Lien terms, HH-BDH Term Loan); consolidated statements of financial condition (AOCI composition); whole-body stem sweep",
+        "features": {
+          "ir.ccirs": "false",
+          "ir.swap": "false",
+          "ir.cap_floor": "false - the 9.5% maximum rate is a term of the registrant's own HCLP borrowings, not a purchased cap or floor",
+          "ir.borrower_election": "HH-BDH Term Loan SOFR/base-rate election is borrower rate terms inside the registrant's own facility",
+          "ir.permission_language": "Item 1A may-use menu (forwards/options/swaps/caps/collars/floors) - R-B8 permissive form, no anchor position or deferral mechanic for ir",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No currency instrument, forward, or cross-currency contract anywhere (stem sweep: cross-currenc 0, 'currency swap' 0). The only currency surface is exposure inside held investments: Note 19 states the Customer ExAlt Trusts' alternative assets are 'primarily denominated in the U.S. dollar, Euro, and Canadian dollar', and MD&A records downward foreign-currency impacts on the NAV of foreign-denominated fund investments ($0.3M in fiscal 2024, $2.9M in fiscal 2023) inside investment income (loss), net - holdings exposure of consolidated trusts' fund interests, not a contract position of the registrant. The Item 1A may-use menu names 'currency exchange rates' among the market developments the firm may hedge with derivative instruments, but states no FX position, programme position, notional, or deferral mechanic (R-B8 permissive form; counter-reading as stated practice recorded and not taken). No CCIRS, so no fx.ccirs grounding arises.",
+        "location": "Item 1A (may-use menu); Note 19 (portfolio currency denomination); Item 7 MD&A (foreign-currency NAV impacts in investment income); whole-body stem sweep",
+        "features": {
+          "fx.ccirs": "false",
+          "fx.forward": "false",
+          "fx.exposure_only": "EUR/CAD-denominated alternative-asset holdings inside the consolidated Customer ExAlt Trusts - holdings exposure, no FX contract",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity contract, futures position, or forward book anywhere (stem sweep: futures 0, NPNS/normal purchase 0; the single 'commodity' hit is macroeconomic risk-factor prose; 'collar' hits are only the Item 1A may-use menu). The Customer ExAlt Trusts' portfolio carries a 'Natural Resources' asset class of alternative investments ($17.6M at March 31, 2024) - limited partnership interests in funds held as investments, not commodity contracts entered by the registrant, and the filer's stance toward them is holder of fund interests, not party to a commodity instrument (R-B11 form). No crypto-instrument position (R-B14): no bitcoin/crypto derivative is stated anywhere. No market-carried forward book exists, so the NPNS-absence rule has nothing to attach to.",
+        "location": "Item 1A (may-use menu; macro 'commodity' prose); Note 5 / Item 7 (Natural Resources fund-interest asset class); whole-body stem sweep",
+        "features": {
+          "cp.futures": "false",
+          "cp.forward": "false",
+          "cp.crypto": "false",
+          "cp.npns": "no market-carried forward book; absence rule does not attach",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit default swap or credit-contingent payout contract written anywhere (stem sweep: 'credit default' 0). Named call - the Farmer Mac fee-earned, loss-reserved guarantee programme form (R-B15) is not met on any surface: (1) subsidiary guaranties under the HCLP First/Second Lien Credit Agreements and BCH's guaranty of the HH-BDH Term Loan are support of the registrant group's own borrowings (own/group-obligation stand-ready); (2) director/officer and Bradley Capital indemnifications (Notes 16, 20) are own-obligation indemnities, not payouts on third-party credit events to third-party holders; (3) Ben Insurance Services / Beneficient Insurance Company is a planned captive insurer for affiliates' own risks, not yet operational in the anchor year, with no policies written - own-risk retention in formation, not a third-party programme; (4) the Customer ExAlt Trusts' $47.8M unfunded limited-partner capital commitments (Note 20) are the trusts' own funding commitments as limited partners, and Ben's obligation is to lend to the trusts (added to ExAlt Loan balances), a lending commitment, not written credit protection. The provision for credit losses (CECL allowances on ExAlt Loans and receivables) is credit loss recognition on the registrant's own assets, the protection-bearer side, not a cr position. Counter-reading (the group's guarantee web as a written programme) recorded and not taken: no fee earned from third-party holders, no loss reserve for a guarantee book, no third-party credit-event trigger.",
+        "location": "Note 11 (subsidiary guaranties; BCH guaranty of HH-BDH Term Loan); Note 16 (indemnifications); Note 20 (unfunded LP capital commitments; legal contingencies); Item 1 (Ben Insurance Services captive, not yet operational); whole-body stem sweep",
+        "features": {
+          "cr.cds": "false",
+          "cr.guarantee_programme": "false - guaranties are own/group-obligation support under the group's own credit agreements; no fee-earned, loss-reserved third-party-holder programme",
+          "cr.protection_received": "D&O insurance reimbursements received; indemnities run in the registrant's favour in the Bradley Capital arrangements in part",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "ACTIVE_YE on liability-classified issued Warrants (R-B2 v2/v3 classification split): Note 4 - the Company assumed 194,063 Public Warrants and 101,250 Private Warrants in the June 2023 de-SPAC Business Combination; 308,747 Warrants were outstanding at March 31, 2024 with a fair value of $0.2M, carried in the warrant liability line item of the consolidated statements of financial condition ($178K, Level 1), exercisable at $920.00 until June 7, 2028. Note 2 states in the filer's own words that under ASC 815 the warrants 'do not meet the criteria for equity treatment and must be recorded as a liability', remeasured at fair value each period ($2.5M gain recognized in fiscal 2024) - freestanding own-share instruments the filing liability-classifies ground the eq row. Two further eq positions were held during the anchor year and exited in-year, recorded here rather than as the row state: (a) purchased S&P 500 Index put options held through consolidated subsidiary CT Risk Management, L.L.C. (Note 5) - purchased April 2022 for $7.5M aggregate, notional $141.3M, fair value $4.0M at March 31, 2023, sold September 2023 for $1.0M; 'No options were held as of March 31, 2024' - the EXITED_YE form for the held book (in-year use, none at the anchor); (b) the bifurcated contingent interest embedded derivative in the Customer ExAlt Trust loan payable (Notes 6, 10) - fair value $3.5M at March 31, 2023, extinguished October 18, 2023 when the host loan payable was repaid; classed eq by underlying under R-B7 (payout driven by enhanced-return cash flows of the collateral portfolio of alternative assets, valued on equity-market inputs: equity market risk premiums, alternative asset beta to public equities, NAV volatilities). Its extinguishment rode the payoff of the host debt and it was never a designated hedge, so no dedesignation event arises (R-B6). eq.issuer payload (non-usage): the Prepaid Forward Purchase Agreement with RiverNorth (Note 4) - see eq.note; the SEPA equity line with Yorkville (Note 13) is an issuance facility with spot sales recorded as issuances; Series A and Series B convertible preferred stock conversion features are embedded in own issued instruments and not bifurcated (no liability recorded); BCH Preferred A.0/A.1 conversion and redemption rights are temporary-equity issuer instruments; the tax-liability put right over BCH Preferred A.1 granted to BHI grant recipients (Note 11) is an issuer-side redemption arrangement over subsidiary units with no liability recorded at either anchor. Employee equity awards (BMP/2018/2023 plans, Note 12) are share-based compensation, expressly outside eq.issuer.",
+        "location": "Note 4 (Common Stock Warrants; Forward Purchase Agreement); Note 2 (warrant liability accounting policy); Note 5 (Put Options); Notes 6 and 10 (contingent interest derivative liability and extinguishment); consolidated statements of financial condition (warrant liability $178K at March 31, 2024); Note 13 (SEPA, preferred stock)",
+        "features": {
+          "eq.issuer": "Prepaid Forward Purchase Agreement (RiverNorth): 23,651 Prepaid Forward Shares outstanding at March 31, 2024, no sales occurred, maturity June 8, 2025, Reserve Amount carried as stock receivable in equity; embedded put option in the Prepaid Forward Shares bifurcated and liability-classified at $14K (prepaid forward liability, Note 6) - recorded here under the R-B7 own-issued-instrument carve-out; SEPA equity line with Yorkville ($250M, spot issuances only); Series A/B convertible preferred conversion features (embedded, not bifurcated); BCH Preferred A.0/A.1 conversion/redemption rights (temporary equity); BHI-grant tax-liability put over BCH Preferred A.1 (no liability recorded)",
+          "eq.held_warrants": "false - no warrants or options over another firm's stock are held; the S&P 500 puts below are the held book",
+          "eq.held_options_exited": "purchased S&P 500 Index put options via consolidated CT Risk Management, L.L.C.: $141.3M notional, FV $4.0M at March 31, 2023, sold September 2023 for $1.0M, none held at March 31, 2024 - EXITED form inside an ACTIVE row",
+          "eq.embedded": "bifurcated contingent interest feature in the Customer ExAlt Trust loan payable (Note 10): not clearly and closely related to the host, recognized as a derivative liability at FV $3.5M (March 31, 2023), extinguished October 18, 2023 on payoff of the host debt; underlying is the enhanced-return cash flows of the collateral portfolio of alternative assets (equity interests), valued on equity-market inputs - classed eq by underlying under R-B7",
+          "eq.note": "Named calls with counter-readings: (1) FPA - counter-reading (R-B10 entered-contract form: a bilateral forward over own shares with a named counterparty, outstanding at the anchor with no sales, grounds eq present use; and the PepsiCo 77476 form: a prepaid forward over own stock carried at fair value through earnings grounds eq) recorded and not taken: the Company stands on the issuer side of this forward - the Prepaid Forward Shares are the Company's own issued shares held by the Purchaser as a sales conduit, the $20.0M Reserve Amount is carried as a stock receivable within equity, unsold shares return to the Company at maturity, and the only derivative carried is the put embedded in those own issued shares, which R-B7's carve-out keeps on the eq.issuer face (the R-B2 v3 classification split governs freestanding instruments, not embedded features in own issued shares); the forward-sale specimens (72741 Eversource; 1460702 Ritter prepaid forward sale) price this side eq.issuer, and PepsiCo's grounding was a prepaid forward PURCHASE carried as a derivative asset, the opposite side. The row is ACTIVE_YE regardless on the liability-classified Warrants, so the call prices the FPA's face only. (2) Contingent interest - counter-reading (non-class underlying: a participation in a mixed portfolio's cash flows is not itself one of the five class underlyings, the Veru/Humacyte form) recorded and not taken: the collateral is primarily limited partnership interests in private equity funds (equity interests) and the filer's own valuation model drives the feature off equity market risk premiums, beta to public equities and NAV volatilities, so the underlying is equity in the filer's own framing. (3) Warrants - the equity-classified counter-reading fails on the filer's own ASC 815 liability classification (Note 2).",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,14 @@
+# Packet 1654954 FY2017 — draw-queue tranche t61 supply (derivative-capture-ex13-276720-pin2017)
+
+Re-keyed from drawn key 1654954_2017 (the t61 subject-route cure, the standing re-key form): this packet stands under subject key 276720_2017; the drawn key's designation stands to lane 08 under tranche t61 and the subject key's claim attaches at lane 13's seat in the same form as the t35/t37 re-keys.
+
+Accession 0001654954-17-010721 (report date 2017-08-31). Captured by derivative-capture-ex13-276720-pin2017, run derivative-capture-ex13-276720-pin2017-20261205T232216Z; landed primary at pipeline/venue/results/derivative-capture-ex13-276720-pin2017-20261205T232216Z/captures.tar.gz (caps/276720_2017/doc-1.bin).
+
+Filing identity: the filing stands under subject CIK 276720 (PURE CYCLE CORP), NOT under the key CIK 1654954 — the key CIK is a filing-agent accession prefix for this filing: the key-CIK census fire derivative-capture-ex13-census1654954-20261205T231253Z FAILED exit 1 on the submissions base fetch (HTTP 404 on CIK0001654954.json — the key CIK has no submissions record), venue-verified on the fire's output, while the subject-CIK census (747 rows vs 747 Archives dirs, set-equal entire) resolves the accession exact with primary pcy10_k83117.htm, matching the fixture store catalog_direct row named by the storeprobe (run derivative-capture-ex13-storeprobe-t61-20261205T231411Z). Cure face: the t61 packet-leg capture (run derivative-capture-dq-t61-20261205T231044Z) failed with primary_selection error_code 'index_entry_unaddressable' — the catalog pin names the census primary explicitly.
+
+- primary.bin — 10-K pcy10_k83117.htm, 1999307 B, sha256 a3c9c4298963a8a7987f6b9e1f52565760d39f9a8b13b07d42929586227c0a2e
+Shas verified against the capture's index-manifest.json at issuance.
+Primary selection: selected_by_catalog_pin (primary_filename pcy10_k83117.htm), index entries matched 1.
+Guard: BLOCKED at lane 02's cure and again at this seat's issuance machinery — 'partial-part shell: Part III/IV structure present, Part II absent'. **RULING AT LANE 13 (2026-12-05), in the 1365388_2019 / 1601712_2024 form: the block is NOT sustained on the body and is overridden.** The landed primary was verified first-hand at this seat: sha256 matches the capture manifest; the document is the filer's Form 10-K for the fiscal year ended August 31, 2017; tag-stripped text measures ~291,900 chars with Part II present (headings at offsets 4287, 118920, 126176 in this seat's stripping; the t61 record's measured face reads part ii offsets [4286, 118866, 126040, 277960]), balance sheets at 21791, statements of operations at 160941, and the independent auditor's report present. The packet issues over the block on that content verification.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet's document set.

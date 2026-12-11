@@ -1,0 +1,55 @@
+{
+ "accession": "0001477932-20-003845",
+ "cik": 1096938,
+ "fiscal_year": 2019,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1096938_2019 (drawn as 1477932_2019; PACKET.md + primary.bin = Form 10-K ueec_10k.htm, 1,223,288 B, sha256 792e95fdb348ff7956e680130a5b674c9b25c2893f06bfa266acbd0e00320eda per PACKET.md); claims stand attached per the t54 issuance (actuator pass 2026-12-05 13:49 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the United Health Products, Inc. Form 10-K for the fiscal year ended December 31, 2019 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Related-party note: 'As of December 31, 2019, 2018, 2017, convertible loans payable - related parties totaled $365,785, $0 and $0, respectively' \u2014 demand loans from the Chief Executive Officer convertible at his sole discretion at $0.50 per share (loans made on or before April 15, 2019) and $0.65 per share (later loans), with beneficial conversion features of $193,137 and $315,046 recorded to interest expense on the 2019 advances, and $205,000 of loans converted into 410,000 shares during the year. Convertible instruments outstanding at the anchor with equity-classified beneficial conversion features price eq ACTIVE_YE on the eq.issuer payload under R-B2. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "convertible loans payable - related parties $365,785 at December 31, 2019 (CEO demand loans, no interest), convertible at $0.50/$0.65 per share at the holder's discretion; beneficial conversion features $193,137 and $315,046 recorded in 2019; $205,000 converted to 410,000 shares in the year"
+   },
+   "location": "Related party transactions note (convertible loans payable - related parties at December 31, 2019)"
+  }
+ }
+}

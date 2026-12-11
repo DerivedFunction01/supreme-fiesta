@@ -1,0 +1,58 @@
+{
+  "accession": "0000950123-09-014424",
+  "cik": 1409970,
+  "classes": {
+    "ir": {
+      "dedesignated": false,
+      "evidence": "Whole read: no interest rate derivative of any form anywhere in the filing (swap-/notional/collar/floor/hedg- stems zero hits filing-wide; the only deriv- hits are 'derives/derived' prose). The filer's complete instrument set is plain fixed-rate paper: borrowings are the SVB growth capital term loan at a fixed 8.5% ($2,704,571 at the March 31, 2009 anchor), the Gold Hill financing term loan at a fixed 10.0% ($3,697,067) and private placement notes at 12% ($3,726,731) (Note 8), plus 8% convertible notes converted into Series A preferred on September 29, 2008 (Note 9, own-issued). Assets are fixed-rate three-year member loans - held for investment at amortized cost (Note 2/Note 4) and CM Loans carried at fair value solely under the SFAS 159 fair value option (Note 5) - loans, not derivatives. Bank-pipeline form: the filer funds member loans itself and holds them for investment; it has no interest rate lock commitments and no loans held for sale, and no commitment is classed as a derivative by the filer anywhere (Note 2's policy set names no derivative instrument). Item 7A is 'Not applicable for smaller reporting companies', so no market-risk derivative disclosure stands. No hedge accounting exists in the filing, so no dedesignation event can arise (R-B6). No in-year position and none at the anchor: INACTIVE, not EXITED.",
+      "location": "Note 8 Loans Payable; Note 9 Convertible Notes Payable; Note 2 and Note 5 (CM Loans and Notes at fair value); Item 7A; stem sweep over the whole body",
+      "state": "INACTIVE",
+      "features": {
+        "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing, so R-B1 is not engaged",
+        "ir.nonuse": "no interest rate contract named anywhere; the filer's borrowings are fixed-rate term loans and notes (8.5%, 10.0%, 12%) and its assets are fixed-rate member loans, with no rate lock, cap, swap or forward commitment of any kind"
+      }
+    },
+    "fx": {
+      "dedesignated": false,
+      "evidence": "Whole read: no foreign currency contract, position or exposure of any kind. The filer operates only in the United States - Item 1 (Foreign Laws and Regulations) states it does not permit non-U.S. residents to register as members and does not operate outside the United States - and every balance is USD. The 'foreign' hits are the foreign-laws section and ECOA national-origin prose; there is no translation adjustment or AOCI component anywhere in the statements (accumulated deficit only), so no R-D2 residue arises. No FX instrument in-year or at the anchor: INACTIVE.",
+      "location": "Item 1 Business (Foreign Laws and Regulations); financial statements (no AOCI/translation component); stem sweep over the whole body",
+      "state": "INACTIVE",
+      "features": {
+        "fx.nonuse": "no foreign currency contract or exposure; operations are U.S.-only and all amounts are USD",
+        "fx.ccirs": "found-absent - no cross-currency swap is named, so no R-B1 double-grounding arises"
+      }
+    },
+    "cp": {
+      "dedesignated": false,
+      "evidence": "Whole read: no commodity surface of any kind (commodit- stem zero hits filing-wide). The filer is an internet consumer-lending platform with no physical supply, purchase or sale contracts, so no NPNS election arises (R-B9 not engaged) and no party stance arises (R-B11 not engaged). INACTIVE.",
+      "location": "Stem sweep over the whole body; Item 1 Business",
+      "state": "INACTIVE",
+      "features": {
+        "cp.nonuse": "no commodity instrument, exposure or physical contract of any kind is named anywhere in the filing"
+      }
+    },
+    "cr": {
+      "dedesignated": false,
+      "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere ('credit default' stem zero hits; R-B15 not engaged). The guarantee surface is entirely negations: member loans are 'not guaranteed or insured by any third party' and the filer 'disclaimed any obligation to guarantee the promissory notes or support the credit risk' of member loans (Item 1A); third-party purchased member loans carry 'no recourse to LendingClub in the event of default' (Note 2). The filer's one contingent undertaking - repurchase of Notes from lender members in cases of confirmed identity fraud - runs to its OWN issued Notes and is triggered by fraud, not by a credit event of any reference entity: an issuer-side own-obligation, not a credit position (R-B13; R-B15 trigger substance not met). Remaining credit content is credit risk borne on the filer's own member-loan portfolio, carried as an SFAS 114/SFAS 5 allowance for loan losses ($1,110,726 at the anchor) - exposure borne, not protection sold. INACTIVE.",
+      "location": "Item 1A Risk Factors (guarantee negations; identity-fraud repurchase of own Notes); Note 2 (no recourse on sold loans); Note 4/Note 2 allowance for loan losses; stem sweep over the whole body",
+      "state": "INACTIVE",
+      "features": {
+        "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; the filer expressly disclaims guaranteeing member loans, sold loans are without recourse to it, and its only repurchase undertaking covers its own issued Notes on confirmed identity fraud"
+      }
+    },
+    "eq": {
+      "dedesignated": false,
+      "evidence": "Whole read: no held equity contract and no freestanding liability-classified own-share instrument. Every warrant and option in the filing is issuer-issued and equity-classified - recorded in additional paid-in capital or capitalized as debt discounts amortized to interest expense - and the March 31, 2009 balance sheet carries no warrant or derivative liability line, so the R-B2 freestanding exception does not engage. The filer's Member Payment Dependent Notes ($8,238,597 at fair value at the anchor) are its own issued obligations, and the convertible notes converted in-year (September 29, 2008) are own-issued instruments whose beneficial conversion feature was accounted for under EITF 98-5/00-27 and never bifurcated as a derivative liability (Note 9) - issuer-side under the R-B2/R-B7 carve-out, so the conversion is not an EXITED eq leg. No share repurchase programme or own-share forward stands (Item 5 records no issuer purchases; R-B10 not engaged). Nothing grounds eq; the issuer complex is carried on the eq.issuer payload. INACTIVE.",
+      "location": "Note 8 Loans Payable (lender warrants as debt discounts); Note 9 Convertible Notes Payable (BCF); Note 11 Preferred Stock (preferred stock warrants); Note 12 Stockholders' Deficit (common stock warrants); Note 13 Stock-Based Compensation; Balance Sheet at March 31, 2009",
+      "state": "INACTIVE",
+      "features": {
+        "eq.issuer": "Issuer complex at the March 31, 2009 anchor, all issuer-side and none a derivative position: (i) Series A convertible preferred stock 15,740,285 shares outstanding (aggregate liquidation preference $16,763,404) and Series B convertible preferred stock 16,036,346 shares issued March 13, 2009 ($11,999,998), both own-issued convertibles; (ii) convertible notes payable ($1,000,000 principal plus $54,575 accrued interest) converted into 990,212 Series A shares on September 29, 2008, BCF of $178,755 under EITF 98-5/00-27 amortized to interest expense, never bifurcated; (iii) issuer warrants outstanding, all equity-classified - Series A preferred warrants of 1,265,990 shares reserved at the anchor (SVB growth capital warrants 98,592 + 37,558 + 28,170; Gold Hill financing warrants 328,637 in aggregate including 39,436 issued in FY2009; private placement note warrants 514,817; convertible note warrants 234,742; an investor warrant for 23,474), each recorded as a debt discount or in APIC, plus 325,000 common stock warrants issued to non-employees for services in 2007 (247,000 and 78,000); (iv) 2007 Stock Incentive Plan options - 1,878,550 outstanding at $0.27 at the anchor (756,312 exercisable), ASC 718 throughout; (v) the Member Payment Dependent Notes issued by the filer itself, $9,110,175 principal sold from October 13, 2008 and $8,238,597 carried at fair value at the anchor, the filer's own limited-recourse obligations corresponding to CM Loans."
+      }
+    }
+  },
+  "coverage": "whole",
+  "fiscal_year": 2009,
+  "reader": "lane14",
+  "source": "staged packet queue/seen-pass1/packets/1409970_2009 (PACKET.md + primary.bin = Form 10-K c86710e10vk.htm, 1,155,788 B, sha256 78cd0d60a5a0f202c73afee6711ed508e71a29448fb3a19d781a98b2944ae712 per PACKET.md); whole read entire and in order (cover, Parts I, II, III Items 10-14 excluded as known-empty, Part IV with Item 15 and the financial statements F-1 to F-26 read in full) plus over-broad stem sweep with every hit eyeballed (swap-/notional/collar/floor/embedded/bifurcat-/dedesignat-/'credit default'/cross-currency/commodit-/futures/hedg- all zero hits; deriv- hits are 'derives/derived' prose only; guarantee hits are negations and prose); venue guard verdict: BLOCKED partial-part shell claiming Part II absent per PACKET.md - FALSE on the body judged on its own form: the staged body carries Part II entire (Items 5, 6, 7 MD&A, 7A, 8, 9, 9A(T), 9B) and Item 8's financial statements are bound inside the same primary at Item 15 beginning at page F-1, read there under R-B4, so the body proves whole",
+  "supersede": true
+}

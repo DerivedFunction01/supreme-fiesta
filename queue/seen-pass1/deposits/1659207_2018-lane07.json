@@ -1,0 +1,80 @@
+[
+ {
+  "accession": "0001640334-18-002303",
+  "cik": "1659207",
+  "fiscal_year": "2018",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1659207_2018 (PACKET.md + primary.bin only; no exhibit.bin or exhibit2.bin in the packet). Primary = fllz_10k.htm, 231,680 B, sha256 b92cbe0be0b79c6ab415d4d73573fc02b12059b50094bbb02a822def840bd219, verified against the capture's index-manifest.json at issuance (t102 subject-route cure supply, captured by derivative-capture-ex13-1659207-pin2018, run derivative-capture-ex13-1659207-pin2018-20261206T165625Z; store at store/captures/dq-pincure/1640334_2018/caps/1659207_2018/; primary selected by catalog pin after the packet-leg capture failed with primary_selection 'index_entry_unaddressable'). GUARD DISPOSITION: PACKET.md declares the primary guard-clean (Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) and the clean face is SUSTAINED on the body itself: the landed primary is the COMPLETE Form 10-K - cover, Parts I-IV, Item 7A present (stating 'None'), Item 8 audited financial statements with Notes 1-8 riding in the primary, running through the Item 15 exhibit index and the signature block. Not a paper stub (accession first segment 1640334, not 9999999997), not truncated, and no substance is delegated to an exhibit: the Item 15 index designates no EX-13 (exhibits 3.1/3.2/31.1/32.1 only), so the document set is whole on the primary alone. Part III Items 10-14 and the signature block excluded under the CORE.md known-empty carve-out. YEAR VERIFICATION - NO RE-KEY: the body designates the period by its ending year throughout: cover 'For the fiscal year ended August 31, 2018'; Note 4 'The Company's year-end is as at August 31st'; August 31 year-end filer, no 52/53-week question; the deposit carries fiscal_year 2018 as keyed; anchor August 31, 2018. CIK VERIFICATION: accession first segment 1640334 differs from the subject CIK and is the filing agent's CIK prefix - the packet census records that CIK 1640334 has no submissions record of its own (data.sec.gov lookup 404) while the subject-CIK census (65 rows vs 65 Archives dirs, set-equal entire) and the fixture-store catalog_direct row resolve the accession under subject CIK 1659207 with this primary; the registrant is verified from the body's own cover: 'FELLAZO CORP.', Nevada corporation, Commission file number 333-208237, IRS Employer Identification Number 30-0840869. Post-read stem sweep run over the full converted primary text (deriv 0, hedg 0, swap 0, notional 0, cross-currenc 0, 'credit default' 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0, futures 4, standby 0, warrant 1, guarante 0, forward 2, option 2); every hit eyeballed and resolved in the class rows - the futures mass is CFTC-frame legal-proceedings boilerplate in Items 3 and 10; the warrant/option mass is Item 5's express absence statement and Item 12's beneficial-ownership boilerplate; the forward mass is net-operating-loss carryforwards.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "looked-and-absent over a whole read; Item 7A states 'None'; no interest rate contract of any kind in any period; the only rate surfaces are the interest-free amount due to the Management Agent (Note 8: 'this outstanding amount is interest free') and the settled/waived director loan - no rate position exists; no CCIRS (cross-currenc stem zero)",
+    "location": "Item 7A (p.7); Note 4 'Fair Value Of Financial Instruments'; Note 8 (1)-(2)",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "ir.evidence": "looked-and-absent over a whole read; Item 7A 'None'; no rate contract; related-party balances expressly interest free; no CCIRS"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "looked-and-absent over a whole read; Item 7A states 'None'; no foreign currency contract, forward, or CCIRS in any period; the Malaysian operations produce only a realized exchange difference in the expense table (MD&A 'Gain/Loss in Exchange' $(4,573) within general and administrative expenses), which is a transaction/translation result, not an FX contract",
+    "location": "Item 7A (p.7); Item 7 MD&A expense table (p.6)",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "fx.evidence": "looked-and-absent over a whole read; Item 7A 'None'; no FX contract; no CCIRS",
+     "fx.note": "Counter-reading recorded and not taken: the MD&A 'Gain/Loss in Exchange' line ($(4,573) gain inside FY2018 G&A) as evidence of FX activity - it is a realized exchange difference on the Malaysian office's operations, no instrument is named, entered, or held, and the class prices contracts, not exposure results (R-B8 anchor test)"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "looked-and-absent over a whole read; no commodity position, forward book, or futures position of the filer in any period; the only futures hits are CFTC-frame mentions in the legal-proceedings boilerplate (Items 3 and 10: 'the commodities futures trading commission' / 'Commodity Futures Trading Commission' in the standard director-history questionnaire) - the filer's stance is never that of a party to a futures contract (R-B11); no forward book exists, so no NPNS question attaches",
+    "location": "Item 3 (p.4); Part III Item 10 legal-proceedings list (pp.20-21); Item 7A (p.7)",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "cp.evidence": "looked-and-absent over a whole read; futures hits are CFTC frame only, no party stance (R-B11); no commodity surface; no NPNS question"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "looked-and-absent over a whole read; guarante stem zero - no guarantee written by the Company in any form; no credit default swap, credit-contingent payout, or fee-earned/loss-reserved guarantee programme; Note 6 commitments are the Management Agent service appointment and terminated escrow-agent/consultant appointments; Item 7 states no off-balance sheet arrangements",
+    "location": "Note 6 - Commitments and Contingencies (p.17); Item 7 'Off-Balance Sheet Arrangements' (p.7)",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "cr.evidence": "looked-and-absent over a whole read; no CDS, no credit-contingent payout, no written guarantee programme; commitments are service appointments only"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "looked-and-absent over a whole read, with an express anchor absence: Item 5 states 'There are no outstanding options or warrants or securities that are convertible into shares of common stock'; held side empty - no equity swap, forward, purchased option, or held warrant over another firm's stock; no liability-classified freestanding own-share instrument exists",
+    "location": "Item 5 'Market Information' (p.5); Note 5 - Stockholders Equity (p.16)",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "eq.evidence": "express anchor absence in Item 5 (no outstanding options, warrants, or convertible securities); held side empty; no liability-classified freestanding own-share instrument",
+     "eq.issuer": "found-absent: no issued warrants and no conversion features - the capital is plain common stock only (75,000,000 shares of $0.001 par common issued and outstanding at August 31, 2018, including the 70,115,000-share private placement of July 4, 2017 at $0.001 for cash); no preferred issued; employee/director compensation is salary only, no equity awards stated",
+     "eq.note": "Counter-reading recorded and not taken: the May 25, 2018 Share Purchase Agreement (Yap Kit Chuan / Wong Kong Yew, 70,414,500 restricted shares for $250) as an equity contract - it is a shareholder-to-shareholder transfer of already-issued shares between two individuals; the Company is not a party, no instrument was created, and nothing was held or written by the registrant at the anchor"
+    }
+   }
+  }
+ }
+]

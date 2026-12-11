@@ -1,0 +1,66 @@
+[
+ {
+  "accession": "0001144204-11-055331",
+  "cik": "1386301",
+  "fiscal_year": "2011",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/1386301_2011/primary.bin (v235815_10k.htm), Form 10-K for the fiscal year ended June 30, 2011. PACKET.md names subject CIK 1386301 as Research Solutions, Inc.; the body of record is Derycz Scientific, Inc. throughout (cover, audited statements, signature blocks) and the body governs \u2014 Research Solutions is the CIK's later name. Accession first segment 1144204 is the filing agent's CIK (Vintage Filings, per the document header); registrant verified from the cover as Derycz Scientific, Inc., Commission File No. 000-53501, deposited under the key CIK. Packet guard-clean and the clean face is sustained on the body: complete Form 10-K, Part II structure present, Item 7A present ('Not required'), Item 8 audited consolidated statements with Notes 1-15 entire in the primary, Item 15 index designates no EX-13 and the packet carries no exhibit file; not a paper stub (accession segment is not 9999999997) and not truncated (document runs through the exhibit index). Document designation year 2011 matches the packet key, no re-key.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any form appears anywhere in the filing (stem sweep: swap 0, notional 0, collar 0, dedesignat 0). The only rate surface is the pricing of the registrant's own borrowings: the Silicon Valley Bank line of credit at prime plus 2% in Streamline Periods and prime plus 4% otherwise (Note 7; $1,436,233 outstanding at June 30, 2011), TAAG bank loans at 4.7% to 6.11% (Note 11), capital lease obligations at 2.63% to 10.25% (Note 12), and factor financing at Euribor plus 1.2% (Note 10) \u2014 borrower rate terms inside the firm's own debt, not entered rate positions. Item 7A is 'Not required' and carries no rate position; no hedge designation is stated anywhere in the filing, so no dedesignation event is possible. Counter-reading recorded and not taken: the SVB prime-plus spread as an interest rate position \u2014 it is a pricing term of the registrant's own borrowing, not a contract the firm entered to take rate exposure.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 7 'Line of Credit', Note 11 'Notes payable' and Note 12 (capital lease rates)",
+    "features": {
+     "ir.ccirs": "false",
+     "ir.evidence": "no interest rate contract in any period; rate surface is the pricing terms of the registrant's own SVB line (prime +2%/+4%), TAAG bank loans (4.7%-6.11%), capital leases (2.63%-10.25%) and factor financing (Euribor +1.2%)",
+     "ir.note": "SVB prime-plus spread priced as a borrower rate term of the firm's own debt, not an entered position; no hedge designation stated anywhere, so the dedesignated flag cannot arise"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use at the anchor: Note 2(j) 'Foreign currency translation' states 'We currently do not engage in any currency hedging activities.' The registrant carries real Euro exposure through TAAG (revenues and costs in Euro; Euro-denominated cash of $636,324 at June 30, 2011 per Note 2(e); a currency gain (loss) line of $(23,363) in FY2011; a foreign currency translation loss of $(11,590) in other comprehensive income) \u2014 exposure and translation accounting, never derivative evidence \u2014 and no FX contract of any form is stated in any period (sweep: cross-currenc 0, swap 0, notional 0). No cross-currency swap exists, so no CCIRS double-grounding arises. Named call with counter-reading: the SVB borrowing-base formula in MD&A's Liquidity section deducts 'amounts then committed under letters of credit and foreign exchange contracts' from availability \u2014 a credit agreement's definitional pick-up of derivative obligations inside the bank's availability formula, stating no position of the registrant; the ACTIVE counter-reading is recorded and not taken, the express non-use statement governs.",
+    "location": "Note 2(j) 'Foreign currency translation'; Item 7 MD&A 'Liquidity and Capital Resources' (SVB facility borrowing-base description)",
+    "features": {
+     "fx.ccirs": "false",
+     "fx.evidence": "express non-use at the anchor (Note 2(j): 'We currently do not engage in any currency hedging activities'); Euro exposure via TAAG is translation/exposure only; no FX contract in any period",
+     "fx.note": "SVB borrowing-base mention of 'foreign exchange contracts' is a credit-agreement definitional pick-up stating no registrant position; the express non-use statement governs \u2014 counter-reading recorded on the face and not taken"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity contract, forward book, or futures position in any period. The only 'futures' hits (4) are the Item 10 legal-proceedings boilerplate listing CFTC-regulated capacities (futures commission merchant, commodity pool operator, and kin) among activities no director or officer has been enjoined from \u2014 the CFTC frame under R-B11, the filer not a party to any instrument. The registrant's purchase commitments are the publisher content agreements (Note 12: $22,245,000 of fixed payments over fiscal 2012-2016 for exclusive reprint rights, with prepaid copyright fees) \u2014 physical/content own-supply commitments for the firm's own operations, never market-carried or net-settled, so no NPNS election question attaches. No crypto instrument of any form.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 10 (CFTC legal-proceedings boilerplate) and Note 12 'Publisher Agreements'",
+    "features": {
+     "cp.evidence": "no commodity contract or forward book in any period; 'futures' hits are Item 10 CFTC-frame legal boilerplate only; publisher content purchase commitments are own-supply/content-rights commitments, never market-carried",
+     "cp.note": "NPNS absence rule does not attach: there is no fair-value-carried forward book for an election to be absent from (R-B11 stance test also fails \u2014 the filer is a party to no futures instrument)"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap, or credit-contingent payout contract appears anywhere (sweep: 'credit default' 0, standby 0). Named calls, each with its counter-reading on the face: (1) TAAG's factoring agreements (Note 10) sell trade receivables WITH recourse, and Item 7's Off-Balance Sheet Arrangements section states the Company 'is contingently liable to the factor for merchandise disputes and other customer claims' \u2014 recourse retained on the registrant's own sold receivables is retained own-asset risk, not a written credit position; the R-B15 Farmer Mac counter-reading (a fee-bearing arrangement touching third-party credit) is recorded and not taken: the factor's commission (0.26% of invoice at ABN Amro; 3.5% at Credit Cooperatif) is paid BY the registrant TO the factor for purchasing and financing its receivables \u2014 the registrant earns no fee, holds no loss reserve, and pays on no third-party credit event. (2) The 'Certain Publisher Guaranteed Payments' (CPGPs) are fixed payment commitments the registrant owes publishers under content agreements \u2014 payouts are not contingent on any credit event. (3) Note 2(e) concentration-of-credit-risk text is exposure disclosure over the firm's own cash and receivables.",
+    "location": "Note 10 'Factor Agreements'; Item 7 'Off-Balance Sheet Arrangements'; Note 2(e) 'Concentration of credit risk'",
+    "features": {
+     "cr.evidence": "no credit derivative or credit-contingent payout in any period; guarantee surface is recourse on the registrant's own factored receivables and fixed publisher payment commitments (CPGPs)",
+     "cr.note": "Farmer Mac counter-reading on the face and not taken: the factor fees flow from the registrant to the factors for purchasing/financing its own receivables \u2014 no fee earned, no loss reserve, no third-party credit-event payout by the registrant (R-B15)",
+     "creditdq.context": "found-absent: no collateral, netting, ISDA or ratings-trigger language over any derivative book; the only counterparty surface is the TAAG factoring agreements (Note 10), priced in cr.evidence"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract the firm enters appears anywhere: no equity swap, forward, purchased option, or held warrant over another firm's stock in any period. The entire own-share complex is issuer-side and is recorded under eq.issuer: 2,894,684 issued common stock purchase warrants outstanding at June 30, 2011 (weighted average exercise price $1.34), all carried in additional paid-in capital at grant-date fair value \u2014 equity-classified on the filing's own accounting, with no warrant or derivative liability on either balance sheet (Note 2(c): 'The Company has no fair value items required to be disclosed as of June 30, 2011 or 2010'; sweep: bifurcat 0), so the R-B2 v2/v3 liability-classification split grounds nothing. In-year warrant activity (2,412,250 exercised, 81,750 expired December 22, 2010, 2,533,675 granted) is issuance, exercise and expiry of the firm's own instruments \u2014 eq.issuer non-usage, not EXITED_YE. Employee stock options (1,439,000 outstanding under the 2007 Equity Compensation Plan) are compensation and outside eq.issuer per FEATURES.md. Named call: the TAAG earnout \u2014 a $359,338 'Liability for estimated earnout' for contingent consideration payable over the five years ending December 31, 2011-2015 on TAAG income-before-taxes targets, payable in cash or the Company's common stock at the SELLER's option (Note 3) \u2014 is contingent consideration inside a completed acquisition, a purchase-price term owed by the registrant, not a held equity option and not a freestanding own-share instrument the filing derivative-classifies; the held-option counter-reading is recorded and not taken.",
+    "location": "Note 6 'Stockholders' Equity \u2014 Warrants'; Consolidated Balance Sheets at June 30, 2011 and 2010; Note 3 'Acquisition of TAAG' (earnout)",
+    "features": {
+     "eq.evidence": "no entered equity-derivative contract in any period; issued warrants are equity-classified in APIC with no derivative liability carried; no held warrant or option over another firm's stock",
+     "eq.issuer": "issued warrants outstanding at June 30, 2011: 2,894,684 at weighted average exercise price $1.34, equity-classified in additional paid-in capital \u2014 the December 22, 2006 placement warrants as exercised and reloaded (993,675 new warrants at $2.00 issued November 2010 upon the cash exercise of 1,987,350), consultant warrants (600,000 issued October 29, 2010 at $1.25/$1.75; 400,000 issued December 21, 2010 at $1.75/$2.25), director warrants (150,000 issued November 5, 2010 at $1.25, expiring November 5, 2015), and investor warrants (300,000 at $3.00 issued February 14, 2011, expiring February 14, 2014); 81,750 warrants expired December 22, 2010 and 2,412,250 were exercised during FY2011; no convertible debt outstanding; employee options under the 2007 Equity Compensation Plan are compensation, outside this key",
+     "eq.note": "TAAG earnout liability ($359,338) priced as contingent consideration inside a completed acquisition \u2014 a purchase-price term, not a held option; post-anchor warrant events in Note 15 (July 1, 2011 consultant grant; July 14, 2011 extension of 200,009 warrants; August 4, 2011 cashless exercise) are subsequent events outside the anchor year"
+    }
+   }
+  }
+ }
+]

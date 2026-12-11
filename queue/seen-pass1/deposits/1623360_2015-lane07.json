@@ -1,0 +1,79 @@
+[
+  {
+    "accession": "0001640334-15-000261",
+    "cik": "1623360",
+    "coverage": "whole",
+    "fiscal_year": "2015",
+    "reader": "lane07",
+    "source": "Staged packet queue/seen-pass1/packets/1623360_2015 (PACKET.md + primary.bin only; no exhibit.bin or exhibit2.bin in the packet). Primary = 2015july31-bwpi_10k.htm, 447,060 B, sha256 89ad9ae475a9236c8ad148cdcede9c1213d620358aef31101a59bc6a48e73952, verified against the capture's index-manifest.json at issuance (t102 subject-route cure supply, captured by derivative-capture-ex13-1623360-pin2015, run derivative-capture-ex13-1623360-pin2015-20261206T165541Z; store at store/captures/dq-pincure/1640334_2015/caps/1623360_2015/; primary selected by catalog pin after the packet-leg capture failed with primary_selection 'index_entry_unaddressable'). GUARD DISPOSITION: PACKET.md declares the primary guard-clean (Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) and the clean face is SUSTAINED on the body itself: the landed primary is the COMPLETE Form 10-K - cover, Parts I-IV, Item 7A present (stating the smaller-reporting-company not-required form), Item 8 audited financial statements with Notes 1-7 riding in the primary, running through the signature block. Not a paper stub (accession first segment 1640334, not 9999999997), not truncated, and no substance is delegated to an uncaptured exhibit: the Item 15 index designates no EX-13 (exhibits 31.1/32.1 and the 101 XBRL set only), so the document set is whole on the primary alone. Part III Items 10-14 and the signature block excluded under the CORE.md known-empty carve-out. YEAR VERIFICATION - NO RE-KEY: the body designates the period by its ending year throughout: cover 'For the fiscal year ended July 31, 2015'; Note 1 states the fiscal year end is July 31; no 52/53-week question; the deposit carries fiscal_year 2015 as keyed. CIK VERIFICATION: accession first segment 1640334 differs from the subject CIK and is the filing agent's CIK prefix - the packet census records that CIK 1640334 has no submissions record of its own (data.sec.gov lookup 404) while the subject-CIK census (79 rows vs 79 Archives dirs, set-equal entire) and the fixture-store catalog_direct row resolve the accession under subject CIK 1623360 with this primary; the registrant is verified from the body's own cover. PACKET-FACE NAME DISCREPANCY recorded: PACKET.md names subject CIK 1623360 'Mirage Energy Corp', a name the body does not carry; the body's own cover governs - 'BRIDGEWATER PLATFORMS INC.', Nevada corporation, Commission file number 333-199582, I.R.S. Employer Identification No. 33-1231170 - and the deposit stands under the body of record. Post-read stem sweep run over the full converted primary text (deriv 4, hedg 0, swap 0, notional 0, cross-currenc 0, 'credit default' 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0, futures 4, standby 0, warrant 4, guarante 1, forward 12, option 13); every hit eyeballed and resolved in the class rows - the deriv mass is ASC 820 'model-derived valuations' hierarchy prose and recent-pronouncement standards text; the futures mass is CFTC-frame legal-proceedings boilerplate in Part III; the warrant mass is the Note 2 no-dilutive-securities statement and Item 15 'representations and warranties' exhibit boilerplate; the guarante hit is the verb sense in going-concern prose; the forward mass is forward-looking-statements boilerplate and tax-loss carryforwards; the option mass is ASC 718 standards prose and compensation-plan absence statements.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over a whole read: no interest rate swap, cap, floor, or rate contract anywhere (sweep: swap 0, notional 0, collar 0, dedesignat 0, hedg 0). Item 7A states the smaller-reporting-company not-required form, so the filing carries no market-risk position disclosure of any kind. The registrant carries no interest-bearing debt at all: total liabilities are accounts payable and accrued liabilities ($2,050) and an other payable ($10,000) at July 31, 2015; supplemental cash flow disclosure records cash paid for interest of $nil in both periods. The only rate-adjacent text is the ASC 820 fair-value hierarchy policy prose (Note 2 / MD&A critical accounting policies), which is valuation-methodology boilerplate over cash, receivables and payables - no position. No dedesignation event stated.",
+        "location": "Whole document read plus stem sweep; nearest text is Item 7A (not required, smaller reporting company) and the consolidated balance sheet at Item 8 (liabilities: accounts payable/accrued and other payable only)",
+        "features": {
+          "ir.evidence": "looked-and-absent over a whole read; no rate contract of any kind; no interest-bearing debt on the balance sheet (accounts payable/accrued and an other payable only); cash paid for interest $nil; Item 7A carries the smaller-reporting-company not-required form",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over a whole read: no foreign currency contract, forward, or hedge anywhere (sweep: cross-currenc 0, swap 0, hedg 0); no CCIRS. The registrant's Canadian subsidiary (Bridgewater Construction Ltd.) has the Canadian dollar as its functional currency and its statements are translated under ASC 830, producing an $830 foreign currency translation adjustment in accumulated other comprehensive loss at July 31, 2015 and an $(830) 'Effects on changes in foreign exchange rate' line in the cash flow statement; Note 2's foreign currency policy describes translation and transaction re-measurement mechanics only. Named call: the $830 AOCI translation adjustment as an fx position - not taken: translation of a consolidated subsidiary's financial statements is an accounting conversion of the group's own results, not an FX contract or position; no instrument, counterparty, notional, or hedge is stated anywhere. No dedesignation event stated.",
+        "location": "Note 2 'Foreign Currency Translation and Re-measurement'; consolidated statements of operations and comprehensive loss (foreign currency translation adjustments $830); consolidated statement of cash flows (effects of exchange rate changes)",
+        "features": {
+          "fx.evidence": "looked-and-absent over a whole read; no FX contract or hedge in any period; the only currency surface is ASC 830 translation of the Canadian subsidiary's CAD-functional statements ($830 translation adjustment in AOCI) - translation mechanics, not a position; no CCIRS",
+          "fx.note": "Counter-reading recorded: the translation adjustment and the exchange-rate-effects cash flow line evidence currency exposure of the consolidated group, but exposure without a contract prices nothing under the anchor test; the row rests on looked-and-absent over the whole document set.",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over a whole read: zero commodity contract surface (sweep: NPNS 0, collar 0, 'normal purchase' 0; no forward book exists, so no NPNS question attaches). The registrant is a development-stage landscape design and construction services business (through its Ontario subsidiary) developing a pool-covering platform product; it buys physical materials and labour for its projects and states it has entered into no vendor agreements or contracts giving rise to obligations or concessions (Item 1, 'Patents, Trademarks, Licenses, Agreements or Contracts'). The only futures-stem hits in the document are CFTC-frame legal-proceedings boilerplate in Part III Item 10 ('futures commission merchant', 'Commodity Futures Trading Commission') - the regulatory frame with no filer stance as a party to any instrument (R-B11), in a known-empty item in any case. No dedesignation event stated.",
+        "location": "Whole document read plus stem sweep; nearest text is Item 1 'Patents, Trademarks, Licenses, Agreements or Contracts' (no vendor agreements or contracts) and Note 7 'Commitments and Contingencies' (none)",
+        "features": {
+          "cp.evidence": "looked-and-absent over a whole read; zero commodity contract surface; no forward book exists so no NPNS question attaches; the only futures hits are CFTC-frame boilerplate (R-B11 frame, no party stance)",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over a whole read: no credit default swap, credit-contingent payout, or written guarantee anywhere (sweep: 'credit default' 0, standby 0; the single guarante hit is the verb sense 'We cannot guarantee we will be successful' in the MD&A limited-operating-history prose). Note 7 states the Company has no commitments or contingencies as of July 31, 2015 and 2014, and MD&A states there are no off-balance sheet arrangements. Note 2's 'Concentrations of Credit Risk' passage covers the Company's own cash and accounts receivable exposure and its practice of requesting deposits from customers - own-asset exposure disclosure, not a fee-earned, loss-reserved programme paying on third-party credit events (not the R-B15 form). No dedesignation event stated.",
+        "location": "Whole document read plus stem sweep; nearest text is Note 2 'Concentrations of Credit Risk' and Note 7 'Commitments and Contingencies' (none); MD&A 'Off-Balance Sheet Arrangements' (none)",
+        "features": {
+          "cr.evidence": "looked-and-absent over a whole read; no CDS, credit-contingent payout, or guarantee of any kind; Note 7 records no commitments or contingencies; the credit-risk-concentration passage is own cash/receivables exposure disclosure, not the R-B15 written programme form",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent over a whole read: no equity swap, forward, purchased option, or held warrant/option over another firm's stock anywhere; the held side is empty, and the issuer side is empty too (see eq.issuer). The registrant's entire equity history is common shares issued for cash: 2,500,000 shares to an officer/director at inception, 2,500,000 further shares to an officer/director in September 2014, and 3,333,346 shares to 29 unaffiliated investors in the IPO closed June 8, 2015 (Note 4). Item 5 states the Company has no compensation plans under which equity securities are authorized for issuance and no outstanding stock options; Part III's 'share options may be granted at the discretion of our board of directors in the future' is permission language over compensation, which is outside eq.issuer in any case. No dedesignation event stated.",
+        "location": "Note 2 'Net Loss Per Share' (no potentially dilutive securities); Item 5 'Equity Compensation Plan Information'; Note 4 'Equity' (share issuances for cash only)",
+        "features": {
+          "eq.evidence": "looked-and-absent over a whole read; held side empty and issuer side empty - no equity contract entered and no warrant, option, or conversion feature issued; the equity history is common shares issued for cash only",
+          "eq.issuer": "found-absent: Note 2 states 'The Company has no potentially dilutive securities, such as options or warrants, currently issued and outstanding'; Item 5 states no compensation plans are in effect and there are no outstanding stock options; no convertible instrument of any kind is recorded in Note 4 or elsewhere in the document set",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

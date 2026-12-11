@@ -1,0 +1,55 @@
+{
+ "accession": "0001477932-18-003614",
+ "cik": 1440799,
+ "fiscal_year": 2017,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1440799_2017 (drawn as 1477932_2017; PACKET.md + primary.bin = Form 10-K mmex_10k.htm, 662,451 B, sha256 c3a6aed79c0af39318a8caaf51d5fbce17bff796376e7e0962c9549f9c833a84 per PACKET.md); claims stand attached per the t54 issuance (actuator pass 2026-12-05 13:49 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the MMEX Resources Corporation Form 10-K for the fiscal year ended April 30, 2018 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere; the crack-spread passages are refining-industry terminology for the proposed refinery project, not contracts, and no hedging program stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere; crack spreads are industry margin terminology"
+   },
+   "location": "Industry Terminology (Crack Spreads); whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "The fair-value note measures derivative liabilities at $996,603 at April 30, 2018 (Level 3; $6,610,001 at April 30, 2017): the liabilities are the warrants issued under the subscription agreements whose anti-dilution provisions the Company identified as derivatives, and the variable conversion feature of its convertible debt \u2014 both carried as derivative liabilities at fair value through earnings (a $4,604,471 gain on derivative liabilities in fiscal 2018, driven primarily by the exercise of substantially all warrants, against a $6,105,727 loss in fiscal 2017 on issuance). A derivative liability carried at the anchor under R-B7/R-B2: ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.derivative_liability": "derivative liabilities of $996,603 at April 30, 2018 (Level 3), comprising anti-dilution warrant liabilities and the variable conversion feature of convertible debt; $4,604,471 fair-value gain in fiscal 2018"
+   },
+   "location": "Fair value measurements note (derivative liabilities at April 30, 2018 and 2017); MD&A results of operations (derivative liabilities gain/loss discussion)"
+  }
+ }
+}

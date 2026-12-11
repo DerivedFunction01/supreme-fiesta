@@ -1,0 +1,108 @@
+- `cp.aluminum_near_contracts` [recall/cp, cascade-eligible] B 1/120 — query: `aluminum NEAR(15) contracts`
+- `cp.aluminum_near_options` [recall/cp, cascade-eligible] B 1/120 — query: `aluminum NEAR(15) options`
+- `cp.aluminum_near_swaps` [recall/cp, cascade-eligible] B 1/120 — query: `aluminum NEAR(15) swaps`
+- `cp.coffee_near_swaps` [recall/cp, cascade-eligible] B 1/120 — query: `coffee NEAR(15) swaps`
+- `cp.com_aluminum` [precision/cp, cascade-eligible] B 4/120 — query: `"aluminum"`
+- `cp.com_coffee` [precision/cp, cascade-eligible] B 3/120 — query: `"coffee"`
+- `cp.com_copper` [precision/cp, cascade-eligible] B 2/120 — query: `"copper"`
+- `cp.com_corn` [precision/cp, cascade-eligible] B 1/120 — query: `"corn"`
+- `cp.com_crude_oil` [precision/cp, cascade-eligible] B 6/120 — query: `"crude oil"`
+- `cp.com_electricity` [precision/cp, cascade-eligible] B 11/120 — query: `"electricity"`
+- `cp.com_gasoline` [precision/cp, cascade-eligible] B 9/120 — query: `"gasoline"`
+- `cp.com_natural_gas` [precision/cp, cascade-eligible] B 2/120 — query: `"natural gas"`
+- `cp.com_soybeans` [precision/cp, cascade-eligible] B 1/120 — query: `"soybeans"`
+- `cp.commodity_price_risk` [precision/cp, context/population] B 66/120 — query: `"commodity price risk"`
+- `cp.copper_near_futures` [recall/cp, cascade-eligible] B 1/120 — query: `copper NEAR(15) futures`
+- `cp.copper_near_swaps` [recall/cp, cascade-eligible] B 1/120 — query: `copper NEAR(15) swaps`
+- `cp.corn_near_options` [recall/cp, cascade-eligible] B 1/120 — query: `corn NEAR(15) options`
+- `cp.crude_oil_near_contracts` [recall/cp, cascade-eligible] B 1/120 — query: `"crude oil" AND oil NEAR(15) contracts`
+- `cp.crude_oil_near_futures` [recall/cp, cascade-eligible] B 1/120 — query: `"crude oil" AND oil NEAR(15) futures`
+- `cp.gasoline_near_contracts` [recall/cp, cascade-eligible] B 1/120 — query: `gasoline NEAR(15) contracts`
+- `cp.gasoline_near_forwards` [recall/cp, cascade-eligible] B 1/120 — query: `gasoline NEAR(15) forwards`
+- `cp.gasoline_near_futures` [recall/cp, cascade-eligible] B 1/120 — query: `gasoline NEAR(15) futures`
+- `cp.natural_gas_near_futures` [recall/cp, cascade-eligible] B 1/120 — query: `"natural gas" AND gas NEAR(15) futures`
+- `cp.near_comm_contract` [recall/cp, cascade-eligible] B 3/120, M 2/60 — query: `commodity NEAR(10) contract`
+- `cp.near_comm_notional` [recall/cp, cascade-eligible] B 11/120 — query: `commodity NEAR(20) notional`
+- `eq.black_scholes` [precision/eq, cascade-eligible] B 5/120, M 1/60 — query: `"black scholes"`
+- `eq.equity_derivatives` [recall/eq, cascade-eligible] B 7/120 — query: `"equity derivatives"`
+- `eq.equity_forward` [recall/eq, cascade-eligible] B 3/120, M 3/60 — query: `"equity forward"`
+- `eq.gq_index_bare_near` [precision/eq, cascade-eligible] B 2/120 — query: `stock NEAR(15) index`
+- `eq.gq_index_near_deriv` [precision/eq, cascade-eligible] B 4/120 — query: `index NEAR(20) derivative`
+- `eq.monte_carlo` [recall/eq, cascade-eligible] B 6/120, M 1/60 — query: `"monte carlo"`
+- `eq.near_equity_contract` [precision/eq, cascade-eligible] B 16/120, M 5/60 — query: `equity NEAR(15) contract`
+- `eq.near_warrant_deriv` [recall/eq, cascade-eligible] B 1/120 — query: `warrant NEAR(20) derivative`
+- `eq.nt_black_scholes` [precision/eq, cascade-eligible] B 5/120, M 1/60 — query: `black NEAR(5) scholes`
+- `eq.nt_forward_purchase` [precision/eq, cascade-eligible] B 1/120, M 1/60 — query: `forward NEAR(15) purchase`
+- `eq.nt_index_derivative` [precision/eq, cascade-eligible] B 4/120 — query: `index NEAR(20) derivative`
+- `eq.stock_options` [recall/eq, cascade-eligible] B 46/120, M 5/60 — query: `"stock options"`
+- `eq.warrants_outstanding` [recall/eq, cascade-eligible] B 3/120, M 2/60 — query: `"warrants outstanding"`
+- `fx.cross_currency` [precision/fx, cascade-eligible] B 2/120 — query: `"cross currency swap"`
+- `fx.cur_australian_dollar` [precision/fx, cascade-eligible] B 14/120 — query: `"Australian dollar"`
+- `fx.cur_brazilian_real` [precision/fx, cascade-eligible] B 10/120 — query: `"Brazilian real"`
+- `fx.cur_canadian_dollar` [precision/fx, cascade-eligible] B 11/120 — query: `"Canadian dollar"`
+- `fx.cur_chinese_yuan` [precision/fx, cascade-eligible] B 14/120 — query: `"Chinese yuan"`
+- `fx.cur_euro` [precision/fx, cascade-eligible] B 20/120 — query: `"euro"`
+- `fx.cur_indian_rupee` [precision/fx, cascade-eligible] B 10/120 — query: `"Indian rupee"`
+- `fx.cur_japanese_yen` [precision/fx, cascade-eligible] B 16/120 — query: `"Japanese yen"`
+- `fx.cur_korean_won` [precision/fx, cascade-eligible] B 10/120 — query: `"Korean won"`
+- `fx.cur_mexican_peso` [precision/fx, cascade-eligible] B 10/120 — query: `"Mexican peso"`
+- `fx.cur_swiss_franc` [precision/fx, cascade-eligible] B 10/120 — query: `"Swiss franc"`
+- `fx.currency_swaps` [recall/fx, cascade-eligible] B 1/120 — query: `"currency swaps"`
+- `fx.fc_derivatives` [recall/fx, cascade-eligible] B 11/120 — query: `"foreign currency derivatives"`
+- `fx.fc_risk` [precision/fx, context/population] B 108/120 — query: `"foreign currency risk"`
+- `fx.fx_forward` [precision/fx, cascade-eligible] B 1/120 — query: `"foreign exchange forward"`
+- `fx.near_currency_contract` [precision/fx, cascade-eligible] B 16/120, M 3/60 — query: `currency NEAR(15) contract`
+- `fx.near_fx_notional` [precision/fx, cascade-eligible] B 15/120 — query: `"foreign exchange" NEAR(20) notional`
+- `gen.accum_oci` [precision/gen, cascade-eligible] B 58/120, M 4/60 — query: `"accumulated other comprehensive income"`
+- `gen.cash_flow_hedges` [recall/gen, cascade-eligible] B 34/120, M 2/60 — query: `"cash flow hedges"`
+- `gen.deriv_fin_instruments` [recall/gen, cascade-eligible] B 120/120 — query: `"derivative financial instruments"`
+- `gen.designated_hedging_instr` [recall/gen, cascade-eligible] B 6/120 — query: `"designated as hedging instruments"`
+- `gen.not_designated_hedging_instr` [recall/gen, cascade-eligible] B 2/120 — query: `"not designated as hedging instruments"`
+- `gen.notional` [precision/gen, cascade-eligible] B 114/120 — query: `notional`
+- `gen.nu_respectively_notional` [precision/gen, cascade-eligible] B 32/120 — query: `respectively NEAR(15) notional`
+- `gen.nu_zero_notional_first` [precision/gen, cascade-eligible] B 2/120 — query: `zero NEAR(5) notional`
+- `gen.nu_zero_notional_last` [precision/gen, cascade-eligible] B 2/120 — query: `zero NEAR(12) notional`
+- `gen.zero_not_0` [precision/gen, cascade-eligible] B 80/120 — query: `0 NEAR(10) notional`
+- `gen.zero_not_none` [precision/gen, cascade-eligible] B 1/120 — query: `none NEAR(10) notional`
+- `ir.cand_basis_swap_w10` [precision/ir, cascade-eligible] B 2/120 — query: `basis NEAR(10) swap`
+- `ir.cand_cap_notional_w20` [precision/ir, cascade-eligible] B 16/120 — query: `cap NEAR(20) notional`
+- `ir.cand_floor_notional_w20` [precision/ir, cascade-eligible] B 13/120 — query: `floor NEAR(20) notional`
+- `ir.cand_forward_agreement_w6` [precision/ir, cascade-eligible] B 11/120, M 2/60 — query: `forward NEAR(6) agreement`
+- `ir.cand_lock_notional_w20` [precision/ir, cascade-eligible] B 16/120 — query: `lock NEAR(20) notional`
+- `ir.cand_risk_notional_w20` [precision/ir, cascade-eligible] B 11/120 — query: `risk NEAR(20) notional`
+- `ir.cand_swaption_notional_w20` [precision/ir, cascade-eligible] B 12/120 — query: `swaption NEAR(20) notional`
+- `ir.cand_swaptions_notional_w20` [precision/ir, cascade-eligible] B 7/120 — query: `swaptions NEAR(20) notional`
+- `ir.interest_rate_lock` [recall/ir, cascade-eligible] B 7/120, M 1/60 — query: `"interest rate lock"`
+- `ir.interest_rate_lock_commitment` [recall/ir, cascade-eligible] B 1/120 — query: `"interest rate lock commitment"`
+- `ir.interest_rate_locks` [recall/ir, cascade-eligible] B 3/120 — query: `"interest rate locks"`
+- `ir.ir_contracts` [precision/ir, cascade-eligible] B 7/120 — query: `"interest rate contracts"`
+- `ir.ir_futures` [precision/ir, cascade-eligible] B 4/120 — query: `"interest rate futures"`
+- `ir.ircap` [recall/ir, cascade-eligible] B 9/120, M 1/60 — query: `"interest rate cap"`
+- `ir.irfloors` [recall/ir, cascade-eligible] B 4/120 — query: `"interest rate floors"`
+- `ir.irs` [recall/ir, cascade-eligible] B 7/120, M 2/60 — query: `"interest rate swap"`
+- `ir.irs_pl` [recall/ir, cascade-eligible] B 4/120 — query: `"interest rate swaps"`
+- `ir.lock_agreement` [recall/ir, cascade-eligible] B 4/120, M 2/60 — query: `"lock agreement"`
+- `ir.lock_nd_fv` [recall/ir, cascade-eligible] B 6/120 — query: `"interest rate lock" AND "fair value" AND lock NEAR(20) value`
+- `ir.lock_nd_notional` [recall/ir, cascade-eligible] B 5/120 — query: `"interest rate lock" AND lock NEAR(20) notional`
+- `ir.nd_swap_near35_notional` [precision/ir, cascade-eligible] B 12/120 — query: `swap NEAR(35) notional`
+- `ir.nd_swap_near35_outstanding` [precision/ir, cascade-eligible] B 8/120, M 1/60 — query: `swap NEAR(35) outstanding`
+- `ir.near_ir_swap` [recall/ir, cascade-eligible] B 7/120, M 2/60 — query: `"interest rate" NEAR(6) swap`
+- `ir.near_swap_notional` [recall/ir, cascade-eligible] B 10/120 — query: `swap NEAR(20) notional`
+- `ir.near_swap_outstanding` [recall/ir, cascade-eligible] B 5/120 — query: `swap NEAR(20) outstanding`
+- `ir.nu_zero_swaps` [precision/ir, cascade-eligible] B 6/120 — query: `0 NEAR(10) swaps`
+- `ir.rate_lock_nd_notional` [recall/ir, cascade-eligible] B 11/120 — query: `"rate lock" AND lock NEAR(20) notional`
+- `ir.rate_locks` [recall/ir, cascade-eligible] B 4/120 — query: `"rate locks"`
+- `ir.swap_agreement` [precision/ir, cascade-eligible] B 1/120, M 2/60 — query: `"swap agreement"`
+- `ir.tail_swaptions` [recall/ir, cascade-eligible] B 10/120 — query: `swaptions`
+- `t08.n1_cp_futures_open` [precision/cp, cascade-eligible] B 3/120 — query: `"commodity" AND futures NEAR(15) outstanding`
+- `t08.n1_cp_loc_recognized` [precision/cp, cascade-eligible] B 1/120 — query: `"commodity" AND recognized NEAR(10) balance`
+- `t08.n1_cp_notional` [precision/cp, cascade-eligible] B 7/120 — query: `"commodity" AND futures NEAR(20) notional`
+- `t08.n1_cp_swap_notional` [precision/cp, cascade-eligible] B 9/120 — query: `"commodity" AND swap NEAR(20) notional`
+- `t08.n1_eq_notional` [precision/eq, cascade-eligible] B 7/120 — query: `"warrant" AND derivative NEAR(20) notional`
+- `t08.n1_fx_loc_recognized` [precision/fx, cascade-eligible] B 1/120 — query: `"foreign exchange" AND recognized NEAR(10) balance`
+- `t08.n1_fx_notional` [precision/fx, cascade-eligible] B 49/120 — query: `"foreign exchange" AND derivative NEAR(20) notional`
+- `t08.n1_ir_loc_recognized` [precision/ir, cascade-eligible] B 1/120 — query: `"interest rate swap" AND recognized NEAR(10) balance`
+- `t08.n1_ir_notional` [precision/ir, cascade-eligible] B 5/120 — query: `"interest rate swap" AND swap NEAR(20) notional`
+- `term.t1.fx_currency_matured` [precision/fx, cascade candidate] B 2/120 — query: `currency NEAR(15) matured`
+- `term.t1.fx_forward_settled` [precision/fx, cascade candidate] B 1/120 — query: `forward NEAR(10) settled`
+- `term.t1.ir_swap_december` [precision/ir, context/population] B 5/120, M 1/60 — query: `swap NEAR(20) december`

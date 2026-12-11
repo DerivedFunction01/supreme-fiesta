@@ -1,0 +1,108 @@
+{
+ "seed": 202612096,
+ "refresh": "oracle-frame refresh 2026-12-09, seventeenth in the series (seed 202612096) under the supply commission with the GOLD PAUSE LIFTED (owner's word in main 2026-12-08 21:34 EST \u2014 'if the gold set is still ongoing, then it might as well resume'; the gold cron re-enabled at main in that movement, the register standing at 10,016 decided at the lift), issued by the coordinator chair executing the t263 refresh act on the t262 pricing: t262's authoring booked the trajectory face on the seed-202612095 queue (five draws t258\u2013t262 standing entire on it, its 100-row tail behind them; the refresh act pricing next on the t262-close face) and t262's close landed on the priced face (100 unconsumed rows \u2014 the queue's tail entire; depths pre133 24 / fas133 33 / fas161 13 / offsetting 17 / asu2017 13 \u2014 fas161, offsetting and asu2017 below the 20 buffer line) and this refresh restores every stratum at once, landing before the t263 draw as one refresh act in the standing form, superseding the plain t263 draw on the seed-202612095 queue (a sixth draw on that queue stands impossible entire \u2014 only its 100-row tail remains unconsumed, no full draw stands entire on it); the sixteenth refresh (seed 202612095, commit c9c1ece5fc3d7111f3bdb0f04a373a0780af2adc, summary written in the completed form from the start) is the form and immediate predecessor; the register face is read FROM THE STORE (register/register.duckdb entries dumped at authoring \u2014 a checkout's knowns.csv is never a face, per the disposal's standing rule, the t224 re-pointing carried into the refresh form); the refresh designates nothing, claims nothing, and issues nothing",
+ "frame_source": "data/oracle/derivatives_data.parquet \u2014 cik x year DISTINCT cells only; the label columns (user, ir_user, fx_user, cp_user, dm) were never read; the dataset is a sampling frame only and nothing is written back into the panel (the 2026-12-05 no-oracle-expansion ruling stands untouched)",
+ "frame_cells": 261481,
+ "frame_ciks": 37573,
+ "register_face": {
+  "events": 59709,
+  "registered": 10284,
+  "decided": 10073,
+  "completion_stock": 211
+ },
+ "exclusions": {
+  "registered_incl_decided": 8911,
+  "of_which_decided": 8801,
+  "prior_designated": 6168,
+  "claimed_deposits_plus_ledger": 118,
+  "held_set": 13,
+  "held_set_composition": "audit UNCERTAIN keyed pairs (30) + the twelve guard-held keys + the ruled keys 1571049_2012 / 1010412_2014 / 1445305_2013 / 1140361_2021 + 712534_2020 + the standing held-named keys + the live held set (incl. the t185 pin-cure key 1559752_2012 and the t186/t187 guard-held keys) \u2014 the tranche walk's held construction entire"
+ },
+ "pool_census_by_era": {
+  "pre133": 57270,
+  "fas133": 83180,
+  "fas161": 31534,
+  "offsetting": 40968,
+  "asu2017": 33319
+ },
+ "pool_total": 246271,
+ "queued": 500,
+ "queued_by_era": {
+  "pre133": 116,
+  "fas133": 167,
+  "fas161": 65,
+  "offsetting": 84,
+  "asu2017": 68
+ },
+ "queue_form": "era-stratified in the frame's proportions (frame era counts pre133 60345 / fas133 87328 / fas161 34098 / offsetting 43990 / asu2017 35720 over 261481); strata are era-only \u2014 no panel reading is carried, the frame's label columns never consulted; accession/filing_date/report_date stand blank on frame cells and resolve at capture on the filer's own submissions record (the census leg of the tranche form)",
+ "buffer_line": 20,
+ "depth_by_era_after_refresh": {
+  "pre133": 57270,
+  "fas133": 83180,
+  "fas161": 31534,
+  "offsetting": 40968,
+  "asu2017": 33319
+ },
+ "queue_depth_by_stratum": {
+  "form": "strata as the queue of record carries them \u2014 era-only: the stratum column equals the era on all 500 rows and no panel reading is carried (the frame's label columns never consulted, per the queue_form note); depth per the contract = queue rows for the stratum, minus rows consumed or since registered",
+  "buffer_line": 20,
+  "at_refresh": {
+   "pre133": 116,
+   "fas133": 167,
+   "fas161": 65,
+   "offsetting": 84,
+   "asu2017": 68
+  },
+  "consumed_since_refresh": {
+   "by": "none \u2014 stated at the refresh",
+   "pre133": 0,
+   "fas133": 0,
+   "fas161": 0,
+   "offsetting": 0,
+   "asu2017": 0
+  },
+  "since_registered": 0,
+  "remaining": {
+   "pre133": 116,
+   "fas133": 167,
+   "fas161": 65,
+   "offsetting": 84,
+   "asu2017": 68
+  },
+  "buffer_check": "every stratum's depth at the refresh stands above the 20 buffer line (minimum fas161 at 65, 45 above the line); no refresh is owed on depth \u2014 computed from register/draw-queue.csv's own face at this refresh (seed 202612096)"
+ },
+ "queue_depth_by_shard": {
+  "form": "shard = cik mod 8 per the contract (the refreshed CSV carries no shard column; the shard derives from cik)",
+  "at_refresh": {
+   "0": 73,
+   "1": 63,
+   "2": 61,
+   "3": 62,
+   "4": 67,
+   "5": 61,
+   "6": 61,
+   "7": 52
+  },
+  "consumed_since_refresh": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "remaining": {
+   "0": 73,
+   "1": 63,
+   "2": 61,
+   "3": 62,
+   "4": 67,
+   "5": 61,
+   "6": 61,
+   "7": 52
+  }
+ },
+ "depth_note": "depth_by_era_after_refresh above states the drawable POOL census per era behind the queue (the same figures as pool_census_by_era), not the queue's own remaining depth; the queue's depths per stratum and per shard stand in queue_depth_by_stratum / queue_depth_by_shard, computed from register/draw-queue.csv's own face \u2014 this summary is written in the completed form from the start (the t193 lesson: the seed-20261208 refresh's summary as first committed restated the pool census as its depth figure with no per-shard depths and was completed afterward at ad8e46741)"
+}

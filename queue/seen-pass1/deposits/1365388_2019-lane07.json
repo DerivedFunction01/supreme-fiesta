@@ -1,0 +1,80 @@
+[
+ {
+  "accession": "0001548123-20-000070",
+  "cik": "1365388",
+  "fiscal_year": "2019",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1365388_2019 (primary.bin = Form 10-K f129110cleantoedgarize.htm, 531,265 B, sha256 bc812125d5db96a68b2771b4c567a36526d0db7313cd15d9423c123a09f96c00; no exhibit.bin or exhibit2.bin in the packet). GUARD DISPOSITION: the packet issued over a part-shell guard block ('partial-part shell: Part III/IV structure present, Part II absent') under lane 13's ruling; the block is NOT sustained on the body itself. The landed primary is the complete Form 10-K of High Sierra Technologies, Inc. for the fiscal year ended December 31, 2019, read entire in place: cover, Part I Items 1-4, Part II Items 5-9B (Item 7 MD&A, Item 7A not required for smaller reporting companies, Item 8 audited consolidated financial statements with Notes 1-11 and the auditor's report), Part IV Item 15 exhibit index and Item 16, running through the signature block dated June 3, 2020. Part II is fully present with the audited statements inside it; the document is not a paper stub (accession segment 1548123, not 9999999997), not truncated (ends at the signature block, p. 49), and no statements are delegated to an exhibit - Item 15 designates no EX-13 statements carrier and the statements ride in Item 8 of the primary. The guard's 'Part II absent' reading is a structure/heading-detection false face on a complete capture. The packet stands re-keyed from drawn key 1548123_2019 to subject key 1365388_2019 (t55 subject-route cure): the accession's first segment 1548123 is the filing agent's prefix with no submissions record of its own (per the packet census), and the filing stands under subject CIK 1365388; deposited under subject CIK 1365388, the registrant named on the cover (HIGH SIERRA TECHNOLOGIES, INC., Commission File Number 000-52036, Colorado corporation, formerly Gulf & Orient Steamship Company, Ltd.). Year verification: cover designates 'For the fiscal year ended: December 31, 2019' - calendar-year filer, FY2019 exactly as keyed, no re-key. Post-read stem sweep run over the full converted text (deriv 3, hedg 0, swap 0, notional 0, cross-currenc 0, 'credit default' 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0, futures 4, standby 0, warrant 8, guarante 1, forward 23, option 28, 'interest rate' 31, currency 0); every hit eyeballed and resolved in the class rows below.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent over the whole read: no interest rate swap, cap, floor, collar, treasury lock, or any rate contract; swap/hedg-/notional stem sweeps all 0 hits. The only interest-rate surface is the firm's own fixed-rate borrowings - third-party unsecured promissory notes of $350,000 at 9-14% (Note 6) and related-party notes of $34,557 at 1.69-12% (Note 7) - borrower terms of the firm's own debt, not positions. Item 7A is 'Not required for smaller reporting companies'; MD&A's forward-looking reference to 'changes in the interest rate environment' is generic risk-factor language with no instrument, programme, or amount stated (R-D3/R-B8). No hedge designation is stated anywhere, so no dedesignation event is possible.",
+    "location": "Note 6 (Notes Payable), Note 7 (Notes Payable-Related Party), Item 7 MD&A forward-looking statements; balance sheet at Item 8 carries no derivative asset or liability line",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "ir.evidence": "Looked-and-absent: no rate contract of any kind; the filing's only rate content is the fixed coupon terms (9-14% / 1.69-12%) of the firm's own promissory notes payable. No designation or dedesignation language anywhere in the document set."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent over the whole read: no foreign currency contract, forward, option, or cross-currency instrument of any kind; the 'currency' stem sweep returns 0 hits and cross-currenc 0. The sole 'foreign' hit is Item 1's statement that the firm will determine in which foreign countries to file additional utility patent applications - patent-prosecution geography, not an FX exposure or contract. Operations, revenues (none), and all borrowings are domestic USD; the Belgian lender Biored, N.V.'s loan was a USD financing converted into common shares on December 31, 2018 (see eq.issuer), with no currency term stated. No CCIRS form is present, so no ccirs flag arises on either row.",
+    "location": "Item 1 (Intellectual Property / PCT filings); whole-document sweep",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "fx.evidence": "Looked-and-absent: zero currency surface in the filing; no FX instrument, exposure programme, or translation account is stated anywhere."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent over the whole read: no commodity derivative, forward sale or purchase contract, futures position, or NPNS-elected contract is stated anywhere; NPNS and 'normal purchase'/'normal sales' sweeps return 0 hits. The firm's hemp farming is physical operations (200-acre McDermitt, Nevada grow; crop failed, $246,914 crop loss in Note 3 / Item 7) with no forward sales book stated, so no NPNS-absence question attaches. The 4 'futures' hits are all CFTC-frame boilerplate in Item 10's legal-proceedings questionnaire ('futures commission merchant... regulated by the Commodity Futures Trading Commission'; a CFTC-violation finding item) - the filer is not stated as a party to any futures instrument (R-B11 stance not met). The commodity-linked participation terms in the firm's own notes and land lease are priced in cp.note and do not ground the class.",
+    "location": "Note 3 (Investment in Growing Crops), Note 6 footnotes (1) and item (c), Note 10 (Agricultural Lease), Item 10 legal-proceedings boilerplate",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "cp.evidence": "Looked-and-absent: physical hemp farming operations only; no commodity contract or forward book exists in the document set. Futures hits are CFTC frame only (R-B11).",
+     "cp.note": "Named call - the Gross Crop Yield participations: one $50,000 note carries 'as an additional return on the debt a 3% interest in the Gross Crop Yield' from the McDermitt hemp crop (Note 6 fn (1)), the Martineau $50,000 note 'contains an assignment of a 3.0% interest in the Gross Crop Yield' (Note 6 item (c)), and the agricultural lease's rent is a participation bonus of 15% of gross crop yield (Note 10). Counter-reading (a crop-yield participation is a commodity-linked embedded derivative classing cp by underlying under R-B7's first limb) NOT taken: the filing nowhere bifurcates these features or carries them as derivatives - Note 6 states no accrual was even made for the yield interest - so under R-B7 the non-bifurcated form is non-usage; in substance the participations are return/rent terms over the firm's OWN crop output inside its own borrowings and its own land lease (production-payment form), and the firm holds no commodity position, long or short, under them. The verdict rests on the form (no bifurcation, issuer-side financing/lease terms), not on the fact that the failed crop produced no proceeds (R-B3 v2: a zero outcome is not absence evidence)."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent over the whole read: no credit default swap, credit-linked note, risk participation, standby letter of credit, or any credit-contingent payout; 'credit default' and standby sweeps return 0 hits. The single guarante- hit is forward-looking-statements boilerplate ('Forward-looking statements are not a guarantee of future performance'). Item 7 states expressly: 'We had no off-balance sheet arrangements of any kind for the year ended December 31, 2019.' Note 10 records management's diligent search concluding no commitments, contingencies, or legal matters pending other than the disclosed agricultural lease. The firm writes no guarantee of any kind; its notes payable are its own obligations, so the fee-earned, loss-reserved guarantee programme form (R-B15) is not met in any part.",
+    "location": "Item 7 (Off-Balance Sheet Arrangements), Note 10 (Contingencies and Commitments), forward-looking statements preamble",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "cr.evidence": "Looked-and-absent with an express anchor: no off-balance sheet arrangements of any kind at December 31, 2019 (Item 7); no CDS, guarantee, or credit-contingent instrument stated anywhere."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent over the whole read: no equity swap, forward, purchased option, ASR, or held warrant/option over another firm's stock. Item 12 states twice, expressly: 'At the present time there are no outstanding options or warrants'; the equity compensation plan tables in Item 5 and Item 12 are 'None' in every column; Note 1 (Loss Per Share) states 'There were no potentially dilutive shares outstanding as of December 31, 2019 and 2018.' The warrant stem hits are the equity-plan table headers and the Rule 13d-3 boilerplate carrying that express absence statement; the option hits are ASC 718 option-pricing-model policy text, JOBS Act 'opt out' prose, and the all-None compensation tables. Issuer instruments are recorded under eq.issuer and do not set the state (R-B2).",
+    "location": "Item 12 (Security Ownership - express no-outstanding-options-or-warrants statements), Item 5 and Item 12 equity compensation plan tables, Note 1 (Loss Per Share), Note 9 (Capital Changes)",
+    "features": {
+     "docform.branch": "none",
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "read.coverage": "whole",
+     "eq.evidence": "Looked-and-absent with express anchors: no outstanding options or warrants at the anchor (Item 12, stated twice); no potentially dilutive shares at December 31, 2019 or 2018 (Note 1); no held equity contract of any kind.",
+     "eq.issuer": "Conversion feature, converted before the anchor year: Biored, N.V. loaned the Company $500,000 in early June 2018 at 5.0% per annum and on the December 31, 2018 Closing converted the $500,000 principal plus approximately $14,500 of accrued interest into 1,800,000 shares of common stock at approximately $0.2858 per share (Item 1 Business Development; Item 5 Recent Sales of Unregistered Securities item 2; Note 9). An embedded conversion feature in the firm's own issued note, exercised at the prior year-end - issuer financing under R-B2, recorded here and not classed by underlying under R-B7's carve-out. Found-absent for the anchor year itself: no warrants, options, or conversion features were issued or outstanding during or at the end of FY2019; the May 26, 2019 issuances of 100,000 shares for consulting services and 100,000 shares for product (seeds) were plain common shares, rescinded and cancelled December 30, 2019 (Note 9).",
+     "eq.note": "Named call - the rescinded S-1 offering (Note 9, 'Offering of Securities'): the Company filed an S-1 on June 10, 2019 offering up to 3,500,000 primary shares plus resale of 2,500,500 selling-stockholder shares at $2.50, rescinded by post-effective amendment dated December 5, 2019. An unconsummated primary offering is issuance activity, not an entered equity contract - no ASR, forward, or option arises from it, and no shares were issued under it. Recorded for whole-document completeness; grounds nothing."
+    }
+   }
+  }
+ }
+]

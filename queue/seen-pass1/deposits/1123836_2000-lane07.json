@@ -1,0 +1,67 @@
+[
+  {
+    "accession": "0000950123-01-002876",
+    "cik": "1123836",
+    "fiscal_year": "2000",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "queue/seen-pass1/packets/1123836_2000/primary.bin \u2014 Diamond Discoveries International Corp. Form 10-KSB (y47226e10ksb.txt, 81,729 B), single-document set; no exhibit.bin rides in the packet and none is needed \u2014 the audited financial statements and Notes 1\u20138 stand in the primary itself (Item 7), so no R-B4 delegation arises. Guard-clean face SUSTAINED on the body: the staged document is the complete 10-KSB (Parts I\u2013III, Item 7 statements entire, exhibit index, signatures), read entire except Part III Items 9\u201312 governance/compensation content and the signature block under the known-empty carve-out, plus post-read stem sweep (deriv 0, hedg 0, swap 0, notional 0, warrant 0, guarante 0, standby 0, futures 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0; 'forward' 6 all forward-looking-statement boilerplate; 'option' 9 all the Tandem joint-venture option and stock-option-absence statements). Accession first segment 950123 is the filing agent's CIK; the drawn CIK 1123836 is the filer itself per the packet census (Diamond Discoveries International Corp.), and the cover names that registrant \u2014 deposited under the key CIK. Cover designates 'for the fiscal year ended December 31, 2000' \u2014 calendar year-end, FY2000 as keyed stands, no re-key.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest-rate contract of any form anywhere in the whole read and stem sweep (swap/hedg/deriv/notional all zero hits). The only interest-bearing instruments are the Company's own financing items: advances from stockholders of $271,771, expressly noninterest bearing and due on demand (Note 4), and the 10% promissory note received from the share purchaser Louis Lilling (Note 7) \u2014 a held subscription receivable carried in stockholders' deficiency, i.e. lender terms on the Company's own share sale, not a freestanding rate contract entered as a position. No CCIRS exists, so no double-grounding question arises. Looked-and-absent over the whole body.",
+        "location": "Note 4, Advances from stockholders; Note 7, Stock subscription receivable; whole body (stem sweep)",
+        "features": {
+          "interest_rate_contracts": "none \u2014 no swap, cap, floor or rate forward stated anywhere",
+          "ir.ccirs": "false",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No foreign-exchange contract of any kind is stated. The only currency surface is the Item 1 'Currency Fluctuation' passage: the Company's exposure 'is primarily to the Canadian dollar as the properties are located in the Ungava Bay area in Northern Quebec' and such fluctuations 'may materially affect' results \u2014 exposure prose with no contract, forward, option or hedge stated (R-B8: exposure language is not a position), plus the mechanical statement that USD/CAD translations are made at the average rate for the year. Canadian-dollar amounts in the filing (permit consideration, the Tandem option exercise price) are transaction denominations, not FX positions. No CCIRS. Looked-and-absent over the whole body.",
+        "location": "Item 1, Description of Business \u2014 Currency Fluctuation; whole body (stem sweep)",
+        "features": {
+          "fx_contracts": "none \u2014 Canadian-dollar exposure prose only, no forward/option/swap stated",
+          "fx.ccirs": "false",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity derivative surface anywhere: 'futures' zero hits, no commodity forward, swap or option book, and no purchases of any kind \u2014 the Company is an exploration-stage issuer with $0 revenues that has conducted no operations beyond contracting exploration services. No NPNS election is stated and no forward book exists for an election or its absence to attach to. The option granted to Tandem Resources Ltd. is over mineral rights / a joint-venture interest in the Company's own properties, not a commodity contract (see the eq row for its full treatment). Looked-and-absent over the whole body.",
+        "location": "Whole body (stem sweep); Item 1, Description of Business",
+        "features": {
+          "commodity_surface": "none \u2014 no commodity contract, forward book or NPNS question anywhere in the filing",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative or credit-contingent payout instrument exists ('credit default' zero hits; guarante 0; standby 0; no letters of credit). Note 2's 'Concentrations of credit risk' passage prices only the Company's own cash deposits in bank accounts that may exceed Federal insurance limits \u2014 counterparty exposure borne on its own deposits, not credit protection written; the R-B15 fee-earned, loss-reserved guarantee programme form is absent entire. No guarantee of any third party's obligation is written anywhere in the filing. Looked-and-absent over the whole body.",
+        "location": "Note 2, Summary of significant accounting policies \u2014 Concentrations of credit risk; whole body (stem sweep)",
+        "features": {
+          "credit_derivative": "none",
+          "guarantee_programme": "none \u2014 no guarantee, standby LC or credit-contingent payout written",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity-derivative contract the firm enters: no equity swap, forward, or purchased/written option over any firm's shares, and no warrant held or issued ('warrant' zero hits). Issuer side is empty as well: preferred stock is authorized (20,000,000 shares) but none issued (Note 5; balance sheet), no convertible instrument exists, and Item 10 states 'Stock Option Agreements: None' with Note 2 confirming no potentially dilutive shares outstanding \u2014 eq.issuer found-absent. CONTESTED CALL, counter-reading recorded and not taken: under the Acquisition Agreement (Item 1; Note 3; Item 12; Exhibit 10.4) the Company GRANTED Tandem Resources Ltd. an option to purchase a 40% interest in a joint venture to be formed between the Company and Tandem to operate the permit properties, exercisable for $2,000,000 Canadian once the Company has expended $5,000,000 Canadian on exploration. Read as a written call it still grounds no eq state: the underlying is an interest in the Company's own mineral properties / a venture not yet formed, not shares of another firm (R-D6's held/written-option ground is scoped to options over another firm's shares), and the instrument is an executory joint-venture-formation term of the permit acquisition, not a freestanding equity-derivative position; it is unexercised and contingent at the anchor. The companion 1% Net Smelter Returns assignment to Messrs. Ferderber and Hawkins is a royalty interest in the property's production revenues, not an equity instrument. The Company's 21-day right to negotiate financing for Tandem's exercise price is a negotiation right, not a position.",
+        "location": "Item 1, Acquisition Agreement; Note 3, Permits; Note 5, Preferred stock; Item 10, Stock Option Agreements; Item 12, Certain Relationships and Related Transactions",
+        "features": {
+          "eq.issuer": "found-absent \u2014 no warrants, conversion features or other issuer instruments; preferred stock authorized but none issued; stock option agreements: none",
+          "held_equity_derivative": "none",
+          "tandem_jv_option": "option GRANTED to Tandem Resources Ltd. to purchase a 40% interest in a joint venture to be formed over the Company's own permit properties (exercise price $2,000,000 Canadian, contingent on the Company expending $5,000,000 Canadian on exploration) \u2014 executory JV-formation term over own mineral rights, not an option over another firm's shares; grounds no eq state, counter-reading recorded on this row",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

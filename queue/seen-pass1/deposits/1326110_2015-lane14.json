@@ -1,0 +1,55 @@
+{
+ "accession": "0001564590-16-015596",
+ "cik": 1326110,
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1326110_2015 (drawn as 1564590_2015; PACKET.md + primary.bin = Form 10-K nk-10k_20151231.htm, 5,971,099 B, sha256 fb01402add79bd2c4b7bdbe6209bcbe3389b7ab65b6bb1a0385ad141fd4a1af7 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the t56 issuance (actuator pass 2026-12-05 16:04 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the NantKwest, Inc. Form 10-K for the fiscal year ended December 31, 2015 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Common stock equivalents table at December 31, 2015: 'Outstanding warrants 17,819,616' (1,850,937 at December 31, 2014) \u2014 freestanding warrants outstanding at the anchor, comprising the Common Stock Purchase Warrant Agreement warrant to the Chairman and Chief Executive Officer (8,331,750 warrant shares vested on the second-quarter 2015 financing milestone; $141.9 million of 2015 stock compensation relates to the Warrant Agreement) and the March 2015 Inex Bio acquisition warrants to purchase 3,202,593 shares at $2.00 per share. Freestanding issued warrants outstanding at the anchor under R-B2's freestanding exception: ACTIVE_YE on the eq.issuer payload. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at December 31, 2015: 17,819,616 shares issuable, including the Warrant Agreement warrant (8,331,750 shares vested in 2015) and the Inex Bio acquisition warrants (3,202,593 shares at $2.00)"
+   },
+   "location": "Common stock equivalents table at December 31, 2015 (outstanding warrants); MD&A stock compensation discussion (Warrant Agreement)"
+  }
+ }
+}

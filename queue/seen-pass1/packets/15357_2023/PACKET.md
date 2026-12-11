@@ -1,0 +1,11 @@
+# Packet 15357 FY2023 — draw-queue tranche t178 supply (derivative-capture-dq-t178)
+
+Accession 0001558370-23-016037 (report date 2023-06-30). Captured by derivative-capture-dq-t178, run derivative-capture-dq-t178-20261207T191900Z; store at store/captures/dq-t178/caps/15357_2023/.
+
+Filing identity: drawn cell 15357_2023 from the oracle-frame pool (data/oracle/derivatives_data.parquet — a sampling frame only, sampled blind to its label columns; the pool census and refresh of 2026-12-06). The drawn CIK is the filer itself (CHASE GENERAL CORP); its census (run in this tranche's census leg: 144 submissions rows = 144 Archives dirs, set-equal entire) resolves the FY2023 annual to 10-K accession 0001558370-23-016037 with census primary csgn-20230630x10k.htm.
+
+- primary.bin — 10-K csgn-20230630x10k.htm, 1330319 B, sha256 63622d32eb0688a7a021542ce5749c66ddb13e41c1442b95cc01ec7508bac3e7
+Shas verified against the capture’s index-manifest.json at issuance.
+Guard: the primary passes clean (Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) — this packet is guard-clean.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

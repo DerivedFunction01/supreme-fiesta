@@ -1,0 +1,55 @@
+{
+ "accession": "0001387131-19-001471",
+ "cik": 25743,
+ "fiscal_year": 2018,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/25743_2018 (subject key for drawn 1387131_2018; PACKET.md + primary.bin = Form 10-K txmd-10k_123118.htm, 1,686,365 B, sha256 2adfa36f71ba4f229b62653a3cc06f3e2bb03a356f02b7dc9e932486cdffe2c8 per PACKET.md); claimed by this seat under reg.py claim (CLAIMED 25743 FY2018 for lane 14); venue guard verdict: guard-clean per PACKET.md; whole read entire of the TherapeuticsMD Form 10-K for the fiscal year ended December 31, 2018 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "'Warrants to Purchase Common Stock' (F-22): 'As of December 31, 2018, we had warrants outstanding to purchase an aggregate of 3,007,571 shares of Common Stock with a weighted-average contractual remaining life of approximately 1.6 years, and exercise prices ranging from $0.24 to $8.20 per share, resulting in a weighted average exercise price of $2.78 per share' \u2014 freestanding issued warrants outstanding at the anchor, valued under the Black-Scholes model: ACTIVE_YE on the eq.issuer payload under R-B2's freestanding-warrant exception. During 2018 the Company also granted warrants to purchase 175,000 shares to outside consultants at $5.16 (grant-date fair value $2.79 per share, five-year term, vesting ratably over 12 months). No dedesignation concept attaches and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants to purchase common stock; shares 3007571; exercise prices $0.24-$8.20 per share; weighted-average exercise price $2.78; weighted-average contractual remaining life approximately 1.6 years; granted in year: 175,000 shares to outside consultants at $5.16, grant-date fair value $2.79 per share (Black-Scholes)"
+   },
+   "location": "Financial statements - Warrants to Purchase Common Stock (F-22); stock compensation disclosures"
+  },
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere; the Credit Agreement borrowings are plain debt and no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep (deriv-, swap- hits are pharmaceutical 'derivative' and prose)"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

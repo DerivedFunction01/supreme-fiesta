@@ -1,0 +1,73 @@
+[
+ {
+  "accession": "0001145197-26-000028",
+  "cik": "1145197",
+  "fiscal_year": "2025",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1145197_2025 (primary.bin = Form 10-K podd-20251231.htm, 2,085,357 B, sha256 58884e61def9d93ed2dc7bb1dca0dc12fc61781ef4b2ce416c4b0fd686030c06; no exhibit.bin). Guard-clean face SUSTAINED on the body: the primary is the complete Form 10-K of Insulet Corporation for the fiscal year ended December 31, 2025, read entire in place (Items 1-9B, Item 15 exhibit index, Item 16; audited consolidated statements and Notes 1-22 ride in Item 8 of the primary), running through the signature block; not a paper stub (accession first segment 1145197 is the registrant's own CIK, matching the cover registrant block, Commission File No. 001-33462), not truncated, and no statements are delegated to an exhibit - Item 15 designates no EX-13 (Part III Items 10-14 incorporate the proxy statement, the CORE.md known-empty carve-out). Year verification: cover designates 'For the fiscal year ended December 31, 2025' - calendar-year filer, FY2025 exactly as keyed, no re-key.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Note 15: in April 2025 the Company's previous interest rate swaps expired and were replaced with interest rate swaps in which the Company receives variable-rate interest payments and pays fixed interest at a weighted average rate of 3.47% on a total notional value of $460.0 million of the Term Loan B, designated as cash flow hedges. Note 14 carries the swaps at December 31, 2025 at a $1.0 million Level 2 asset (other assets) and a $0.8 million Level 2 liability (other liabilities). Item 7A corroborates in anchor-dated terms ('In April 2025, we entered into interest rate swap agreements to effectively convert $460.0 million of our Term Loan B from a variable rate to a fixed rate... qualify for hedge accounting treatment as cash flow hedges'). Note 18: the AOCI cash flow hedge component stands at $5.3 million at December 31, 2025 with $(24.4) million of current-period OCI recognition and $20.3 million reclassified into earnings during 2025 - a live hedge with current-period recognition, defeating the R-D2 v2 residue reading. Note 2 policy: 'Risks that relate to interest rate exposure are managed by using interest rate swaps... The Company has designated its interest rate swap contracts as cash flow hedges.' Named call - dedesignated FALSE: the prior swaps 'expired' in April 2025 (Note 15) - expiry at maturity and replacement, not a dedesignation event; no dedesignation, discontinuation, or termination language appears anywhere in the filing (stem sweep 'dedesignat-' zero hits).",
+    "location": "Note 15 Derivative Instruments; Note 14 Financial Instruments and Fair Value (recurring fair value table at December 31, 2025); Item 7A Interest Rate Risk; Note 18 AOCI; Note 2 Derivative Instruments policy",
+    "features": {
+     "anchor_position": "interest rate swaps outstanding at December 31, 2025: receive variable / pay fixed at 3.47% weighted average on $460.0 million notional of Term Loan B; fair value $1.0M asset / $0.8M liability (Level 2)",
+     "instrument_class": "interest rate swaps (single-currency, USD)",
+     "manner": "trading_statement=silent; designation=designated cash flow hedges",
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign currency derivative of any kind anywhere in the whole read: Item 7A's Foreign Currency Exchange Risk section is exposure prose only (foreign subsidiaries, foreign-currency-denominated revenue at 28% of total, intercompany receivables/payables principally in Chinese yuan renminbi) and states no forward, option, or swap position; net realized and unrealized foreign currency transaction gains of $1.8 million in other income (expense), net are transaction/remeasurement effects on balances, not contract results. Note 2's derivative policy names interest rate swaps as the Company's only derivative instruments ('Risks that relate to interest rate exposure are managed by using interest rate swaps'), and Note 15's derivative census is interest-rate only. The AOCI foreign currency translation component ($7.5 million at December 31, 2025, Note 18) is translation of foreign subsidiaries' financial statements under Note 2's translation policy - not derivative evidence in any direction (R-D2). No cross-currency swap exists (stem sweep 'cross-currenc-' zero hits), so no fx.ccirs flag is carried. Named call: the multi-currency notional cash pooling arrangement (Note 2) is a bank liquidity arrangement over the subsidiaries' own cash balances, not an FX contract.",
+    "location": "Item 7A Foreign Currency Exchange Risk; Note 2 (Derivative Instruments policy; Foreign Currency Translation); Note 15; Note 18 (translation component); full-text stem sweep",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity instrument, forward book, futures position, or commodity hedging surface anywhere in the whole read (stem sweep: 'futures' zero hits, 'NPNS'/'normal purchase' zero hits, no commodity contract named with any notional, amount, or fair value). The Company's purchase obligations of $467.2 million (MD&A contractual obligations table) are executory own-supply commitments - purchase orders and supplier contracts for product components and manufacturing capacity in the normal course of business - never carried at fair value and never stated to be a derivative book, so no market-carried forward book exists for an NPNS-absence reading to attach to. Item 1A's semiconductor/component price-increase prose is input-cost exposure, not a position.",
+    "location": "Full-text stem sweep; Item 7 MD&A Commitments and Contingencies (purchase obligations); Item 1 Business (Raw Materials, Components, and Sub-Assemblies)",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit default swap, credit derivative, or credit-contingent payout anywhere in the whole read (stem sweep 'credit default' zero hits), and no fee-earned, loss-reserved guarantee programme running to third-party holders - the R-B15 Farmer Mac form is not met. Guarantee surfaces are own/consolidated-group support only: Note 13 - 'Borrowings under the Credit Agreement are guaranteed by certain wholly owned domestic subsidiaries of the Company' (the group's own debt). Named call: Note 5's outsourced insurance-claims arrangement, under which a third-party service provider that took transferred receivables 'had recourse to the Company' and the arrangement is accounted for as a secured borrowing ($0.8 million of pledged receivables at December 31, 2025), is retained risk on the Company's own receivables - recourse on its own sold/transferred assets, not protection written on a third party's credit. The Credit Agreement's letter-of-credit references are the administrative agent's/lenders' LC-issuer role in the exhibit-index amendment titles; no LC written by the Company and no standby programme is stated.",
+    "location": "Note 13 Debt (Credit Agreement guarantees); Note 5 Accounts Receivable, Net (secured borrowing); full-text stem sweep",
+    "features": {
+     "anchor_position": "none",
+     "instrument_class": "none",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity swap, own-share forward or ASR, purchased option over another firm's stock, or held warrant is stated anywhere in the whole read; the held side is empty (the Company's strategic equity investments are plain cost-method holdings in other assets, Note 10 - holdings, not contracts). Issuer complex, recorded under eq.issuer and never setting the state: (1) the 0.375% Convertible Senior Notes due 2026 ($800.0 million at December 31, 2024) - issued conversion feature; fully extinguished in 2025 ($419.9 million repurchased for $541.5 million cash; the remaining $380.1 million redeemed in August 2025). (2) Purchased capped call options over the Company's own shares associated with the Convertible Senior Notes, settled in 2025 for $164.6 million of proceeds credited to additional paid-in capital (statement of stockholders' equity: 'Settlement of capped call options' +$164.6 million in APIC; Note 13) - the filing equity-classifies them. Named call: the R-B10/R-D6 entered-contract counter-reading (purchased calls entered as a party, settled in-year, hence eq EXITED_YE) is recorded and NOT taken - under R-B2 v4's purchased-side classification split, a freestanding purchased call over the firm's own shares that the filing equity-classifies is the issuer complex under eq.issuer, and R-D6's held-option ground is scoped to options over another firm's shares (specimen 1560327 FY2019 on all fours). (3) Named call - the bifurcated redemption derivative (Note 15): the Company's election to redeem the remaining Convertible Notes for cash based on its volume-weighted average stock price over the redemption period created an embedded derivative that 'required bifurcation from the host debt instrument', whose fair-value changes were recognized in earnings ($12.5 million gain in 2025) and which was de-recognized on settlement in August 2025. The R-B7 first-limb counter-reading (bifurcated, therefore classed by its underlying - the firm's own share price - hence eq created and extinguished in-year) is recorded and NOT taken: R-B7's express carve-out keeps an embedded feature in the firm's OWN issued instruments under eq.issuer, the firm being the option's writer as financing, and the host here is the Company's own issued convertible debt. (4) Held-investment embedded forms ground nothing: the $2.0 million debt security 'with embedded derivatives' (Note 10) is carried whole under the fair value option with no bifurcation and no underlying specified - non-bifurcated is non-usage under R-B7 - and had no fair value remaining at either anchor; the $5.0 million held convertible debt security's conversion feature is embedded in a held security, not bifurcated and not a held option, and the security itself was fully reserved ($4.7 million credit-loss allowance, zero fair value at December 31, 2025). Employee stock options, RSUs, PSUs and the ESPP are compensation, outside eq.issuer per FEATURES.md; the $125 million share repurchase programme is Board authority executed as spot purchases (R-B8/R-B10 not met).",
+    "location": "Note 13 Debt (Convertible Senior Notes; capped call settlement); Note 15 Derivative Instruments (bifurcated redemption derivative); Consolidated Statements of Stockholders' Equity (Settlement of capped call options); Note 10 Investments; Note 17 Equity",
+    "features": {
+     "anchor_position": "none",
+     "eq.issuer": "conversion feature of the 0.375% Convertible Senior Notes due 2026 - outstanding at December 31, 2024 ($800.0M), extinguished in-year 2025 (repurchase plus August 2025 cash redemption); purchased capped call options over own shares associated with the notes - equity-classified by the filing, settled in 2025 for $164.6M credited to APIC (R-B2 v4 purchased-side split: issuer complex, not a held eq position); bifurcated embedded derivative arising on the cash-redemption election over the remaining notes - own-share-price underlying inside the firm's own issued convertible debt, $12.5M gain recognized in 2025 earnings, de-recognized on the August 2025 settlement - held under eq.issuer per the R-B7 own-issued-instrument carve-out, not classed by underlying",
+     "instrument_class": "none (contracts); issuer instruments recorded under eq.issuer",
+     "manner": "trading_statement=silent; designation=not_stated",
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]

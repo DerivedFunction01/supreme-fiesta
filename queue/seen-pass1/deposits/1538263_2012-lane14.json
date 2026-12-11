@@ -1,0 +1,60 @@
+{
+ "accession": "0000927089-12-000281",
+ "cik": 1538263,
+ "classes": {
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity contract, futures position, forward purchase contract or NPNS election anywhere in the filing (commodit- and futures stems zero hits). The filer is a North Carolina thrift; its physical-asset surface is real estate owned and premises only. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract, hedge, futures position or NPNS election named anywhere in the filing"
+   },
+   "location": "Whole filing read entire; stem sweep over the whole body (commodit- / futures zero hits)",
+   "state": "INACTIVE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' stem zero hits; no CDS, total return swap or credit-linked note is named). The guarantee surface is Note 13's standby letters of credit: financial standby LCs obligating the Bank to meet customers' obligations on the borrower's failure to perform, total commitments $75 thousand at June 30, 2012 ($1,301 thousand at June 30, 2011), no liability recorded at the 2012 anchor - ordinary-course ASC 460 guarantee instruments of the lending business, not credit derivatives or credit-contingent payout instruments, and the Bank's loan-book and commitment exposure is credit risk borne on its own lending (R-B13). 'Credit' elsewhere is the loan portfolio, allowance and regulatory capital complex, plain lending only. INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; standby letters of credit ($75K committed at June 30, 2012) are ordinary-course ASC 460 guarantees of customer performance in the lending business, and remaining credit content is loan-book exposure borne"
+   },
+   "location": "Note 13 Commitments and Contingencies (Guarantees - standby letters of credit); Item 1 lending and classified-asset discussion; stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative position - no held warrants, no equity swap, forward or purchased option on any shares, and no freestanding liability-classified own-share instrument. The warrant stem's five hits are all the verb 'warrant' in credit-quality prose (nonaccrual placement, classified-asset definitions). The own-share complex is issuer-side entire and is carried on the eq.issuer payload: the mutual-to-stock Conversion (completed July 10, 2012, after the anchor) and the shareholder rights plan adopted September 2012 (also post-anchor) are issuer-side events under R-B2, and a rights-plan instrument is never an eq position. No convertible debt is outstanding (funding is deposits, FHLB advances and retail repurchase agreements), so no bifurcated conversion feature arises (R-B7 not engaged). INACTIVE.",
+   "features": {
+    "eq.issuer": "Issuer complex, all issuer-side and none a derivative position: (i) HomeTrust Bank's mutual-to-stock Conversion, completed July 10, 2012 (post-anchor), in which HomeTrust Bancshares issued 21,160,000 shares of common stock at $10.00 per share for gross proceeds of $211.6 million, $104.2 million of net proceeds contributed to HomeTrust Bank; at the June 30, 2012 anchor the registrant was the newly formed Maryland holding company for the mutual bank; (ii) the shareholder rights plan adopted September 2012 (post-anchor), a 4.99% ownership-threshold tax-preservation rights plan, whose Preferred Share Purchase Rights are registered under Section 12(g) - an issuer-side rights instrument; (iii) no warrants, options or convertible securities of the registrant are outstanding at the anchor and no equity compensation instrument is carried as a liability."
+   },
+   "location": "Cover (Conversion and share count); Item 1 Business (Conversion); Item 1A Risk Factors (Rights Plan adopted September 2012); Note 17 subsequent events (Conversion); stem sweep over the whole body",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, programme or exposure of any form. Operations are wholly domestic (nine North Carolina counties); the foreign- and cross-currency stems return zero filing-wide and the currenc- hits are the OCC's name ('Office of the Comptroller of the Currency') and forward-looking boilerplate. No CCIRS is named, so R-B1 is not engaged. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "fx.nonuse": "no foreign currency contract, programme or exposure named anywhere; wholly domestic North Carolina thrift operations"
+   },
+   "location": "Whole filing read entire; stem sweep over the whole body (foreign- / cross-currency zero hits)",
+   "state": "INACTIVE"
+  },
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Bank-pipeline form, positive on the filer's own classification. Note 1 (Derivative Instruments and Hedging policy) states: 'Loan commitments related to the origination or acquisition of mortgage loans that will be held for sale must be accounted for as derivative instruments. The Bank enters into commitments to originate loans whereby the interest rate on the loan is determined prior to funding (rate lock commitments). The Bank also enters into forward sales commitments for the mortgage loans underlying the rate lock commitments.' Note 13 prices the same instruments at the anchor: 'The Bank has freestanding derivative instruments consisting of commitments to originate fixed rate conforming loans and commitments to sell fixed rate conforming loans on a best efforts basis. The fair value of these commitments was not material at June 30, 2012 or June 30, 2011.' The pipeline is live at the anchor: loans held for sale of $10,787 thousand stand on the June 30, 2012 balance sheet ($4,570 thousand at June 30, 2011), loans held for sale are valued off outstanding investor commitments on a best-efforts basis (Note 1), and mortgage banking is an operating business (originate and sell one- to four-family loans; gain on sale of loans held for sale and mortgage banking income of $3.8 million in FY2012). The filer itself classes its rate locks as derivatives, so the pipeline grounds ir ACTIVE_YE; the 'not material' / 'collectively insignificant' fair value language is a size statement and does not defeat the position (R-D6, R-D7). The Item 1 statement that the Bank 'do[es] not currently participate in hedging programs, interest rate caps, floors or swaps, or other activities involving the use of off-balance sheet derivative financial instruments' defeats any swap/cap/floor reading and is consistent with the verdict: the only ir derivatives are the freestanding pipeline instruments, which are not hedge-designated, so no dedesignation event exists and the flag is false. No CCIRS is named (R-B1 not engaged).",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.forward_sales_commitments": "commitments to sell fixed rate conforming loans on a best efforts basis, held as freestanding derivative instruments at June 30, 2012 (Note 13); Note 1: forward sales commitments for the mortgage loans underlying the rate lock commitments",
+    "ir.rate_lock_commitments": "commitments to originate fixed rate conforming loans (interest rate lock commitments) classed by the filer itself as derivative instruments - Note 1: loan commitments for loans held for sale 'must be accounted for as derivative instruments'; Note 13: freestanding derivative instruments at June 30, 2012 and 2011; loans held for sale $10,787K at the June 30, 2012 anchor",
+    "ir.swaps_nonuse": "Item 1 states expressly the Bank does not participate in hedging programs, interest rate caps, floors or swaps and has no present intention to do so - no swap, cap or floor position of any form"
+   },
+   "location": "Note 1 Derivative Instruments and Hedging and Loans Held for Sale policies; Note 13 Commitments and Contingencies (Loan Commitments); consolidated balance sheet (Loans held for sale $10,787K at June 30, 2012); Item 1 Investment Activities (no caps/floors/swaps statement); Item 1A and MD&A mortgage banking discussion",
+   "state": "ACTIVE_YE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2012,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1538263_2012 (PACKET.md + primary.bin = Form 10-K htbi-10k063012.htm, 5,492,751 B, sha256 e0e216e89fd5d836d76794ae5192245b40de3c41ed9547533cf8ebe57116d0dc per PACKET.md, verified on disk); whole read entire and in order (cover, Part I Items 1-4, Part II Items 5-9B, financial statements and Notes read in full; Part III Items 10-14 and the signature block under the known-empty exclusion) plus broad stem sweep with every hit eyeballed; venue guard verdict: guard-clean per PACKET.md (primary passes clean, no alarms, no blocks) - no guard verdict fired, and the staged body is the complete Form 10-K of HomeTrust Bancshares, Inc. (HomeTrust Bank) for the fiscal year ended June 30, 2012, cover matching the key",
+ "supersede": true
+}

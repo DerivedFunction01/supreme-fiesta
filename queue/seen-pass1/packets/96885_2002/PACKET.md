@@ -1,0 +1,11 @@
+# Packet 96885 FY2002 — draw-queue tranche t180 supply (derivative-capture-dq-t180)
+
+Accession 0000891092-03-001479 (report date 2003-03-31). Captured by derivative-capture-dq-t180, run derivative-capture-dq-t180-20261207T193549Z; store at store/captures/dq-t180/caps/96885_2002/.
+
+Filing identity: drawn cell 96885_2002 from the oracle-frame pool (data/oracle/derivatives_data.parquet — a sampling frame only, sampled blind to its label columns; the pool census and refresh of 2026-12-06). The drawn CIK is the filer itself (TEL INSTRUMENT ELECTRONICS CORP); its census (run in this tranche's census leg: 716 submissions rows = 716 Archives dirs, set-equal entire) resolves the FY2002 annual to 10-K accession 0000891092-03-001479 with census primary e15113_10k.txt.
+
+- primary.bin — 10-K e15113_10k.txt, 154791 B, sha256 dea6082e2562ce8aa417d88a152cb8dae01dd983906138d98d8dbaa251835344
+Shas verified against the capture’s index-manifest.json at issuance.
+Guard: the primary passes clean (Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) — this packet is guard-clean.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

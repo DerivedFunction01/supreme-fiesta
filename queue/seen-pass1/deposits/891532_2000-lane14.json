@@ -1,0 +1,55 @@
+{
+ "accession": "0000948600-01-500020",
+ "cik": 891532,
+ "fiscal_year": 2000,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/891532_2000 (drawn as 948600_2000; PACKET.md + primary.bin = Form 10-K form10k.htm, 458,746 B, sha256 6e0a223f97f6b066060e44e67af6e15c92c1773d0235704c2265cbb05a16fc22 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 03:34 EST; venue guard verdict: guard-clean per PACKET.md; whole read entire of the Perma-Fix Environmental Services, Inc. Form 10-K for the fiscal year ended December 31, 2000 plus broad stem sweep with every hit eyeballed. Deposit held locally at this seat under the register freeze window opened 2026-12-06 (lane 13 relay); not handed back for entry until the unfreeze.",
+ "classes": {
+  "ir": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Interest Rate Swap note: 'The Company entered into an interest rate swap agreement effective December 22, 2000, to modify the interest characteristics of its outstanding debt from a floating basis to a fixed rate... This agreement involves the receipt of floating rate amounts in exchange for fixed rate interest payments over the life of the agreement without an exchange of the underlying principal amount.' A pay-fixed swap entered nine days before the anchor and standing at December 31, 2000: ir ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "ir.swap": "interest rate swap entered effective December 22, 2000 converting floating rate debt to fixed (receive floating, pay fixed, no exchange of principal), outstanding at December 31, 2000"
+   },
+   "location": "Interest Rate Swap note (swap effective December 22, 2000)"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Warrant issuances in the anchor year to RBB Bank as agent for the lending investors, three-year terms: '(i) on August 29, 2000, Warrants were issued for the purchase of up to 150,000 shares of the Company's Common Stock at an exercise price of $1.50 per share, with Warrants containing a cashless exercise provision, (ii) on October 30, 2000, additional Warrants were issued for the purchase of up to 150,000 shares of Common Stock, at an exercise price of $1.625 per share' - freestanding financing warrants outstanding at December 31, 2000 under R-B2: eq ACTIVE_YE. (The 1998 Liviakis and Prag warrants over 2,500,000 shares were exchanged for 200,000 shares of common stock in March 1999 and do not stand.) No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at December 31, 2000: warrants over 150,000 shares at $1.50 issued August 29, 2000 and warrants over 150,000 shares at $1.625 issued October 30, 2000, each with a three-year term and cashless exercise, issued to RBB Bank as agent for the lending investors"
+   },
+   "location": "Warrants disclosures (RBB Bank warrant issuances of August and October 2000)"
+  }
+ }
+}

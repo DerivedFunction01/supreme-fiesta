@@ -1,0 +1,65 @@
+[
+ {
+  "accession": "0000950133-98-003424",
+  "cik": "1017526",
+  "fiscal_year": "1998",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1017526_1998/ (PACKET.md + primary.bin, 345,846 B), read whole at this seat with post-read stem sweep. Guard face: PACKET.md declares the packet guard-clean and the body sustains it \u2014 the staged primary is the complete submission text of ACE*COMM Corporation's Form 10-K for the fiscal year ended June 30, 1998, all seven documents riding in the primary (10-K with audited financial statements F-1 to F-18 in the primary; EX-10.17 Collateral Assignment/Patent Mortgage; EX-10.18 Crestar Loan and Security Agreement; EX-10.19 Revolving Note; EX-23 consent; EX-27.1 financial data schedule; EX-99.1 separation agreement), read entire except Part III Items 10-14 (incorporated by reference to the proxy statement; known-empty) and the signature blocks. No delegation of substance to any exhibit: the financial statements ride in the primary and there is no EX-13. Capture store (store/captures/hunt-cure1/caps/1017526_1998/) holds only doc-1.bin, byte-size identical to the staged primary \u2014 no additional documents exist. Accession 0000950133-98-003424: first segment 950133 is the filing agent's CIK; the SEC header COMPANY DATA and the cover name ACE COMM CORP / ACE*COMM Corporation, CIK 0001017526, Commission file number 0-21059, matching the key CIK; deposited under the key CIK. Year: cover designates 'FOR THE FISCAL YEAR ENDED JUNE 30, 1998', fiscal year end 0630 \u2014 fiscal_year 1998 as keyed, no 52/53-week or +/-1 question. NAMED CALL (ir and fx): the only swap surface in the entire document set is the Crestar Loan and Security Agreement's Section 1 definition of 'Debt', clauses (e) ('obligations under interest rate swap, cap or collar agreements or similar agreements or arrangements designed to protect that Person against fluctuations in interest rates') and (f) ('obligations under any foreign exchange contract, currency swap or other similar agreements or arrangements designed to protect that Person against fluctuations in currency values'). Priced definitional/programme form, grounding neither class: a credit agreement's definition enumerates obligation categories whether or not any exist, and no swap, cap, collar, FX contract or currency swap is itemized anywhere in the filing \u2014 Note 7 and the balance sheet enumerate the whole debt book (Crestar installment notes at prime / prime+1%, a capital lease at 10.03%, the LIBOR+2.5% line of credit drawn $100,000, and letters of credit). Counter-reading recorded, not taken: that the definition contemplates the borrower owing such obligations \u2014 not taken because a definition is not a position, the Section 4.9 representation states the Borrower is not obligated on any Debt not permitted by the Agreement, and looked-and-absent over the whole read finds no such obligation stated.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no interest-rate derivative position of any kind. 'swap' has exactly two hits in the document set, both inside the Crestar Loan and Security Agreement's Section 1 'Debt' definition (clauses (e)/(f)) \u2014 a definitional pick-up of swap/cap/collar obligations as a category of Debt, with no position, notional, counterparty or rate stated (see the named call on the face of the source field). The actual debt book is plain bank debt at borrower rate bases: Crestar installment notes at the bank's prime rate (8.5% at June 30, 1998) and prime+1%, a capital lease at 10.03%, and the revolving line at LIBOR (5.66% at June 30, 1998) plus 2.5% with a $100,000 draw at the anchor (Note 7) \u2014 borrower rate-basis terms of the firm's own loans, not freestanding rate positions; 'LIBOR' hits (8) are all the line's pricing term and the Business Day definition. No cap, floor, collar, FRA or swaption anywhere ('hedg-', 'notional', 'dedesignat-' zero hits). Looked-and-absent over a filing whose notes enumerate its borrowings in full.",
+    "location": "Whole body (stem sweep); EX-10.18 Section 1 'Debt' definition clauses (e)/(f); Note 7 Borrowings (F-10) and MD&A Liquidity (line of credit at LIBOR plus 2 1/2%)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.ccirs": "false \u2014 no cross-currency swap exists anywhere in the document set ('cross-currency' zero hits)",
+     "definitional_pickup": "Loan Agreement Section 1 'Debt' clause (e) names interest rate swap/cap/collar obligations as a Debt category \u2014 definitional form, no position stated, priced non-grounding on the source face"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no foreign-exchange contract of any kind. The sole currency-swap surface is the same Loan Agreement 'Debt' definition, clause (f) (foreign exchange contract / currency swap as a Debt category) \u2014 definitional form, no position (see the named call on the source face). The operating surface affirmatively negates an FX book: substantially all revenue is derived from dollar-denominated sales and customers are usually contractually obligated to pay in U.S. dollars (MD&A Overview); Note 15 records export sales by geography with no foreign operations and no currency contract, forward, option or hedge named anywhere ('forward' hits are forward-looking-statement and carryforward senses only). No CCIRS question arises.",
+    "location": "Whole body (stem sweep); EX-10.18 Section 1 'Debt' definition clause (f); Item 7 MD&A Overview (dollar-denominated sales); Note 15 Export Sales (F-18)",
+    "features": {
+     "read.coverage": "whole",
+     "fx.ccirs": "false \u2014 no cross-currency swap exists anywhere in the document set",
+     "definitional_pickup": "Loan Agreement Section 1 'Debt' clause (f) names foreign exchange contracts and currency swaps as a Debt category \u2014 definitional form, no position stated, priced non-grounding on the source face"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no commodity surface of any kind \u2014 the registrant is a telecom OSS software/hardware vendor; 'commodit-' has no position sense anywhere, no futures ('futures' zero hits), no commodity forward, swap or option book is itemized, and inventories are purchased materials for its own production (Note 4). No forward book exists, so no NPNS election is stated and none is needed \u2014 no election question attaches (no 'NPNS' / 'normal purchase' hits). Looked-and-absent.",
+    "location": "Whole body (stem sweep); Note 4 Inventories (F-9); Item 1 Business (products are OSS hardware/software)",
+    "features": {
+     "read.coverage": "whole",
+     "commodity_surface": "none \u2014 no commodity contract, forward book or NPNS question anywhere in the filing"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no credit derivative exists ('credit default' zero hits; no CDS, credit-contingent payout or written credit protection) and no fee-earned, loss-reserved guarantee programme running to third-party holders \u2014 the R-B15 financial-guarantee form is not met. The guarantee/LC surface is own-obligation support and protection received throughout: (i) Crestar letters of credit totalling $743,000 at June 30, 1998 issued under the company's own line of credit \u2014 a $450,000 LC naming the headquarters landlord as beneficiary for the company's own lease obligation and $293,000 of LCs guaranteeing the company's own performance under its customer contracts (Notes 7 and 14) \u2014 the registrant is applicant/account party supporting its own obligations, not a writer of credit protection; (ii) a $1,175,000 performance bond under which the company is contingently liable as principal for its own long-term contract performance (Note 14); (iii) CEO George T. Jimenez's unconditional guarantee runs TO the company (it guarantees the company's reimbursement obligation on the lease LC, fully secured by his cash/securities, and his separate commitment to lend or guarantee up to $3.5 million of working capital) \u2014 protection received, not written. The Loan Agreement's Section 6.8 negative covenant in fact prohibits the borrower from guaranteeing any other Person's obligations.",
+    "location": "Whole body (stem sweep); Note 7 Line of Credit (F-11); Note 14 Commitments and Contingencies (F-17); EX-10.18 Section 6.8 (guaranty prohibition)",
+    "features": {
+     "read.coverage": "whole",
+     "guarantee_surface": "own-obligation support only \u2014 bank LCs where the registrant is account party ($450k lease LC; $293k performance LCs), a $1,175,000 own-performance bond, and a CEO guarantee received by the registrant; no fee earned, no loss reserve, no third-party-holder programme"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus stem sweep: no equity-derivative contract the firm enters \u2014 no equity swap, forward, purchased option or ASR, and no warrants held or issued ('warrant' hits are all warranty / represents-and-warrants senses in the loan documents). Held side empty: the balance sheet carries no investment in another firm's shares with any option attached (assets are receivables, a secured promissory note receivable from a prime contractor at prime+1% \u2014 a loan, not an option \u2014 inventories, property and capitalized software). Issuer side is recorded under eq.issuer and never sets the state: the Class C mandatorily redeemable convertible preferred (340,211 shares sold 1991) converted into 1,530,950 common shares at the August 1996 IPO and the Class B preferred was redeemed for $308,000 the same month \u2014 both closed before FY1998 began, and the June 30, 1998 balance sheet shows zero preferred shares issued and outstanding. Employee and director stock options (1,142,282 outstanding at the anchor, incl. 8,082 phantom stock options) are equity compensation under the Omnibus and Directors' Plans, not issuer financing instruments, and EX-99.1's amended option agreements for a departing officer are the same compensation complex. No liability-classified freestanding own-share instrument exists, so the R-B2 classification split grounds nothing.",
+    "location": "Whole body (stem sweep); Note 11 Mandatorily Redeemable Preferred Stock (F-15) and Note 13 IPO (F-16); Note 10 Stockholders' Equity / stock option plans (F-13 to F-15); Balance Sheet F-3 (preferred stock: 0 shares issued and outstanding)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "Class C mandatorily redeemable convertible preferred stock (340,211 shares, sold Oct 1991) \u2014 converted into 1,530,950 common shares upon the August 1996 IPO, before FY1998; Class B preferred redeemed for $308,000 August 1996; zero preferred shares issued and outstanding at June 30, 1998. Sub-state: converted/redeemed before the anchor period; recorded as issuer instruments, never an eq position",
+     "equity_compensation": "Omnibus Plan and Directors' Plan options (1,142,282 outstanding at June 30, 1998, incl. 8,082 phantom stock options) and the EX-99.1 officer option agreements \u2014 equity compensation, not issuer financing instruments and not eq positions"
+    }
+   }
+  }
+ }
+]

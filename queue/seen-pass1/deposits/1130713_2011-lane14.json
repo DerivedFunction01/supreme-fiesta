@@ -1,0 +1,55 @@
+{
+ "accession": "0001047469-12-002034",
+ "cik": 1130713,
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1130713_2011 (drawn as 1047469_2011; PACKET.md + primary.bin = Form 10-K a2207595z10-k.htm, 1,747,862 B, sha256 b11f625e21eccc5043fa74ec56ca7d51da444c1a33f7b80ac54374d11cb42b53 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the t70 issuance (actuator pass 2026-12-05 22:34 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Overstock.com, Inc. Form 10-K for the fiscal year ended December 31, 2011 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Financing Agreement disclosures: 'We have also entered into an interest rate cap agreement with U.S. Bank with an effective date of October 1, 2011 limiting our exposure for one-month LIBOR at 0.5% for the term of the Financing Agreement' - a purchased interest rate cap standing at December 31, 2011. Item 7A confirms the position by exception: 'We do not use derivative financial instruments in our investment portfolio, except for an interest rate cap agreement on our line of credit, and we have no foreign exchange contracts.' A rate cap outstanding at the anchor prices ir ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "ir.cap": "purchased interest rate cap agreement with U.S. Bank effective October 1, 2011, capping one-month LIBOR at 0.5% for the term of the Financing Agreement, outstanding at December 31, 2011"
+   },
+   "location": "Financing Agreement note (interest rate cap agreement); Item 7A market risk disclosures"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: the 3.75% Convertible Senior Notes due December 1, 2011 ($120.0 million issued November 2004) were redeemed during 2011 with Financing Agreement advances and do not stand at December 31, 2011; no bifurcated conversion feature is attested for them, and no freestanding warrant is outstanding at the anchor. No position at the anchor: INACTIVE.",
+   "features": {
+    "eq.nonuse": "convertible notes redeemed within the year and absent at the anchor; no bifurcated feature attested"
+   },
+   "location": "3.75% Convertible Senior Notes note"
+  }
+ }
+}

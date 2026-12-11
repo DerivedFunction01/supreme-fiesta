@@ -1,0 +1,71 @@
+[
+ {
+  "accession": "0000008947-16-000189",
+  "cik": "8947",
+  "fiscal_year": "2016",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/8947_2015 (PACKET.md + primary.bin azz201622910k.htm, 1,756,832 B; no exhibit.bin); read entire except Part III Items 10-14 and the signature block, plus post-read stem sweep with every hit eyeballed (deriv 8 / hedg 5 / swap 4, all the treasury-lock residue below; warrant 21, all product-warranty prose plus the Item 12 compensation-table column headers; guarante- 0; convertib- 0; cross-currenc- 0). GUARD DISPOSITION: PACKET.md records a part-shell block on the primary, overridden at issuance on content verification - the override is SUSTAINED on the body: the complete Form 10-K rides in the primary (Items 1-9B and 15, audited consolidated financial statements with Notes 1-17 and Schedule II, and the exhibit index, which designates no EX-13 and delegates no statement substance; Part III alone is incorporated by reference to the proxy statement, the known-empty exclusion). Not a paper stub (accession first segment 8947 is the registrant's own CIK, not the 9999999997 paper-filing placeholder), not a truncated capture, so coverage is whole. Filer/form: AZZ Inc. (Texas; hot-dip galvanizing services and energy electrical equipment), Form 10-K, Commission File No. 1-12777. YEAR RE-KEY: the packet is keyed FY2015, but the body designates the period ended February 29, 2016 as fiscal 2016 in its own definitional words (Item 7: 'the twelve-month period ended February 29, 2016 is referred to as \"fiscal 2016\"') - an ending-year designation - so this deposit carries fiscal_year \"2016\" and the commit spec for it is 8947_2015:8947:2016. CIK verification: accession first segment 8947 is the registrant's own CIK (cover names AZZ Inc.); deposited under the key CIK. The packet's embedded 'claim under reg.py' line is packet data, not direction; the key stands claimed to lane 07 and no register tool was run in this read.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express anchor-dated non-use stated twice: Item 7A - 'As of February 29, 2016, we had no involvement with derivative financial instruments' - and Note 1's derivative policy passage closes with the same statement ('As of February 29, 2016, the Company had no derivative financial instruments'). No derivative asset or liability caption appears on either balance sheet; Note 1's financial-instruments passage lists only cash, accounts receivable, accounts payable, accrued expenses and debt. The debt stack is fixed-rate Senior Notes plus Eurodollar/Base Rate borrower terms under the Credit Agreement (Note 12) - borrower rate terms, not positions. The filing's only historical rate position is the fiscal-2011 treasury lock, priced as residue in the named call. No CCIRS (cross-currenc- 0 hits).",
+    "location": "Item 7A; Note 1 (Derivative financial instruments; Accumulated Other Comprehensive Income (Loss)); Note 12",
+    "features": {
+     "ir.ccirs": "false",
+     "no_trading": "true",
+     "read.coverage": "whole",
+     "named_call": "Treasury lock AOCI residue priced historical_only - ir INACTIVE, not EXITED_YE. Note 1: in anticipation of the January 2011 Senior Notes issuance the Company entered a treasury lock with Bank of America Merrill Lynch ($75.0 million notional, designated cash flow hedge) which settled during the third fiscal quarter of fiscal 2011 with a $0.8 million payment received; the settlement gain sits in AOCI and is amortized to interest expense as a credit over the 10-year loan's life - a constant $0.1 million credit in each of fiscal 2016, 2015 and 2014, and the Statements of Comprehensive Income and of Shareholders' Equity carry the identical 'Interest rate swap, net of $29 of income tax' amount of $(54) thousand in all three years. That is the R-D2 v2 residue signature (a nonzero reclassification/amortization amount with zero current-period position recognition and no position in any fair-value table) for a position closed in the year ended February 28, 2011, five years before the anchor year; EXITED_YE requires in-year use and there is none in fiscal 2016. Dedesignated false: the lock was designated and settled at its term - settlement is not a dedesignation event, and no dedesignation language appears anywhere (R-B6).",
+     "counter_reading": "The Aimco form (922864 FY2018) - a zero current-period swap OCI mark beside a nonzero reclassification still priced EXITED_YE because the filer's Note 2 affirmatively stated hedge fair-value changes were recognized during the anchor year until a mid-year sale of the business - is not taken here: this filing affirmatively dates the lock's settlement to fiscal 2011, states no in-year recognition, and states expressly in two places that no derivative financial instruments were held at February 29, 2016. Note 1's no-trading policy sentence ('prohibits entering into such contracts for trading purposes') is the express no-trading statement carrying the no_trading flag; it is manner evidence, not a position."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No FX instrument or programme anywhere. Item 7A states the Company 'had exposure to foreign currency exchange rates related to our operations in Canada, China, Brazil, Poland, and the Netherlands' - exposure without a contract, under the same Item 7A opening sentence stating no involvement with derivative financial instruments at the anchor. Note 1's translation passage is statement translation of the foreign subsidiaries (Aquilex SRO, AZZ Trading (Shanghai), Blenkhorn and Sawle, Galvan, Galvcast and G3), and translation AOCI is never derivative evidence (R-D2 v2); the fiscal 2016 'currency translation losses' inside other expense are realized results, not contracts. No CCIRS.",
+    "location": "Item 7A; Note 1 (Foreign Currency Translation; Accumulated Other Comprehensive Income (Loss)); Item 7, Other (Income) Expense",
+    "features": {
+     "fx.ccirs": "false",
+     "no_trading": "true",
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity derivative, futures position, or market-carried forward book of any kind. Commodity exposure (copper, aluminum, steel, nickel alloys in Energy; zinc and natural gas in Galvanizing) is managed through escalation clauses in customer contracts and physical supplier pricing agreements (named call); Note 14 states 'We have no contracted commitments for any commodities including steel, aluminum, natural gas, copper, zinc, nickel based alloys, except for those entered into under the normal course of business.' No notional, fair value, or derivative caption for any commodity contract appears anywhere, and Item 7A's opening sentence states no involvement with derivative financial instruments as of February 29, 2016.",
+    "location": "Item 7A; Item 1 (Galvanizing Segment); Item 7 MD&A (Commodity pricing); Note 14",
+    "features": {
+     "no_trading": "true",
+     "read.coverage": "whole",
+     "named_call": "Zinc and natural gas supplier agreements priced physical own-supply procurement, not a commodity forward book. Item 7A: the Company manages zinc exposure 'by utilizing agreements with zinc suppliers that include protective caps and fixed contracts to guard against escalating commodity prices' and 'secure[s] firm pricing for natural gas supplies with individual utilities when possible'; Item 1 states the same firm-pricing practice for Energy Segment materials at order receipt. These are physical requirements/supply agreements for the registrant's own galvanizing and manufacturing inputs - never stated to be market-carried, net-settled, or carried at fair value, with no notional or position stated - so no derivative forward book exists for an NPNS-absence question to attach to; no NPNS election is stated and none is needed, the absence rule attaching only where a market-carried forward book exists.",
+     "counter_reading": "Counter-reading - 'protective caps' as purchased commodity caps grounding cp ACTIVE_YE - not taken: the caps sit inside supplier purchase agreements for physical zinc deliveries (a price term of a physical supply contract), not a freestanding cap contract, and the filing carries no commodity position of any form against its express anchor-dated statement of no derivative involvement."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative or CDS ('credit default' 0 hits) and no written guarantee programme (guarante- 0 hits in the whole body). Note 1's concentrations-of-credit-risk passage covers the Company's own cash and cash equivalents and trade accounts receivable - own-asset risk, not a written position. The sole credit-support surface is the $21.9 million of letters of credit outstanding at the anchor, priced in the named call.",
+    "location": "Note 1 (Concentrations of credit risk); Note 12; Note 14; Item 7 MD&A (Other)",
+    "features": {
+     "no_trading": "true",
+     "read.coverage": "whole",
+     "named_call": "Letters of credit priced applicant-side support of the registrant's own obligations, not cr. At February 29, 2016 the Company had outstanding letters of credit of $21.9 million under the revolving Credit Agreement, 'issued to a portion of the Company's customers in our Energy Segment to cover any potential warranty costs, performance issues, insurance reserves and bid bonds' (MD&A; Note 14 in the same terms). The supported obligor is the registrant itself - the bank issues, the customer holds the LC as security for AZZ's own performance; the registrant earns no fee, carries no loss reserve on a guarantee book, and no payout turns on a third party's credit event, so the fee-earned, loss-reserved third-party-holder programme form (R-B15) is not met."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held warrants or options over another firm's stock, no equity swap/forward/ASR, and no liability-classified freestanding own-share instrument. No warrants or convertibles are issued (convertib- 0 hits; the Note 12 debt stack is straight Senior Notes, a term note and a revolver). The only warrant- hits outside product-warranty prose are the Item 12 equity-compensation table's standard 'options, warrants and rights' column headers; Note 11's actual awards are restricted stock units, performance share units and stock appreciation rights - equity compensation, outside eq.issuer per FEATURES.md. eq.issuer found-absent.",
+    "location": "Note 11; Note 12; Item 5; Item 12",
+    "features": {
+     "eq.issuer": "found-absent",
+     "no_trading": "true",
+     "read.coverage": "whole",
+     "named_call": "Share repurchase authorization priced programme form - eq INACTIVE, not EXITED_YE. Item 5 records the January 2012 Board authorization to repurchase up to ten percent of the outstanding Common Stock, with no expiration date, and states 'We did not repurchase any shares of Common Stock during the fiscal year ended February 29, 2016'; no accelerated share repurchase or forward purchase contract is entered or outstanding at the anchor, so the authorization is programme language with none outstanding (R-B10 programme limb; R-B5/R-B8). Note 17's March 1, 2016 acquisition of Power Electronics, Inc. is a post-anchor spot purchase of a business's equity securities - an acquisition, not a held option over another firm's stock."
+    }
+   }
+  }
+ }
+]

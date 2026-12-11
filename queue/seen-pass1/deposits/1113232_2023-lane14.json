@@ -1,0 +1,55 @@
+{
+ "accession": "0001558370-24-001628",
+ "cik": 1113232,
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1113232_2023 (drawn as 1558370_2023; PACKET.md + primary.bin = Form 10-K acls-20231231x10k.htm, 2,702,283 B, sha256 9c4026f13f69bc5fe0e0bd4965015aadd32d083859b2f5b98c9325f179e4f47e per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the t56 issuance (actuator pass 2026-12-05 16:04 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Axcelis Technologies, Inc. Form 10-K for the fiscal year ended December 31, 2023 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read states the nonuse on its face: 'We do not use derivative financial instruments in managing our investment portfolio.' No rate contract is named anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "express nonuse statement for the investment portfolio; no rate derivative anywhere"
+   },
+   "location": "Item 7A market risk disclosures"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read states the nonuse on its face: 'We currently do not use derivative financial instruments in managing our foreign currency exchange risk'; substantially all sales are billed in U.S. dollars and the foreign currency content is translation exposure and a translation loss, not contracts. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "express nonuse statement: 'We currently do not use derivative financial instruments in managing our foreign currency exchange risk'"
+   },
+   "location": "Item 7A foreign currency exchange risk disclosure"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative and no freestanding warrant outstanding at the anchor; every warrant hit in the body is product warranty prose. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere; warrant hits are warranty prose"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

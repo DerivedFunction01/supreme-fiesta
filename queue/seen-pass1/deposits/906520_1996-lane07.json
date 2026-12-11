@@ -1,0 +1,80 @@
+[
+ {
+  "accession": "0000906280-97-000045",
+  "cik": "906520",
+  "fiscal_year": "1996",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "queue/seen-pass1/packets/906520_1996 (PACKET.md + primary.bin; fresh capture of the original FY1996 Form 10-K, complete submission text, PUBLIC DOCUMENT COUNT 5, all documents read)",
+  "supersede": true,
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. No interest rate contract of any form is stated anywhere in the filing: no swap, cap, floor, or rate hedge; the stem sweep records swap/notional/hedg/collar/dedesignat all zero. The debt the filing itemizes is plain borrowing only - a prime-rate (8.25% at December 31, 1996) revolving line of credit (Note 7), a fixed 7.90% bank note secured by 11 vessels (Note 8), a 6% purchase note (Note 7), and non-interest-bearing government assistance notes (Note 8). Named call: the floating prime-rate line as an interest rate position - not taken; unhedged floating-rate debt is rate exposure, not a derivative position (R-B8 / R-D1 anchor test), and no contract exchanging or capping that rate is stated.",
+    "location": "Notes 7 and 8 (short-term borrowings, line of credit, long-term debt); MD&A Liquidity and Capital Resources; whole-document stem sweep",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "ir.evidence": "looked-and-absent: debt itemized in full in Notes 7-8 is plain fixed/floating bank borrowing; no rate contract, notional, or hedge language anywhere in the document set"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. No foreign currency contract, forward, or cross-currency swap is stated in any period; cross-currenc stem zero, no CCIRS. The only currency surface is translation of the foreign subsidiaries (Nigeria, Dubai, Canada): Note 1's foreign currency translation policy and the translation adjustment carried in stockholders' equity ($(98) thousand at December 31, 1996). Named call: the translation adjustment and the Item 1 risk-factor prose on currency fluctuations/revaluations in international operations as fx use - not taken; translation AOCI is never derivative evidence (R-D2 v2) and exposure language without a stated contract or programme is not a position (R-B8).",
+    "location": "Note 1 (Foreign Currency Translation policy); Consolidated Balance Sheets and Statements of Changes in Stockholders' Equity (translation adjustments); Item 1 risk factors (International Operations); Note 12 geographic data",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "fx.evidence": "looked-and-absent: foreign operations and translation accounting only; no FX contract or programme stated anywhere in the document set"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. No commodity contract, forward book, futures position, or NPNS/normal-purchase statement exists; futures and NPNS stems zero. The Company sells diving and subsea services to oil and gas customers under call-out (day rate) and turnkey (fixed price) service contracts (Item 1) - operating contracts for its own services, never market-carried or fair-valued, so no derivative forward book exists for an election question to attach to. Named call: the Company's dependence on oil and gas prices through customer capital expenditures, and its concrete storage barges holding up to 350,000 barrels of produced oil, as commodity positions - not taken; business exposure to a commodity price is not a contract (R-B8), and physical oil storage is an asset/service, not a derivative.",
+    "location": "Item 1 Business (Customers and Competition; Subsea Products - Concrete Storage Barges); Item 1 risk factors (Cyclical Demand); whole-document stem sweep",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "cp.evidence": "looked-and-absent: no commodity instrument or forward book; service contracts are the firm's own operating contracts, physical oil storage an asset, neither market-carried"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. No credit default swap, standby letter of credit, or written guarantee programme; credit default and standby stems zero, and no fee-earned, loss-reserved programme paying on third-party credit events exists. Named call (governing): Note 1 records that the notes receivable of $3,386,000 received in the October 31, 1994 sale of American Corrosion Services assets 'were sold, with recourse, in April 1995, and have a balance outstanding of $1,365,789 at December 31, 1996.' Counter-reading: the with-recourse sale as a written guarantee of the receivable obligor's credit, grounding cr - not taken; recourse retained on the registrant's own sold receivables is retained own-asset risk on its own asset, not a written credit-protection programme over third-party obligations. The Company's insurance (Note 13; Item 1 Insurance) is purchased coverage - protection received, not written.",
+    "location": "Note 1 (Company and Principles of Consolidation - American Corrosion Services sale and with-recourse notes receivable); Note 13 Commitments and Contingencies; Item 1 Insurance",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "cr.evidence": "looked-and-absent with one named surface: with-recourse sale of the firm's own notes receivable (Note 1), priced retained own-asset risk, not a written guarantee programme; no CDS, standby LC, or credit-contingent payout anywhere",
+     "cr.note": "Counter-reading recorded and not taken: the April 1995 with-recourse receivable sale as a written credit guarantee. The recourse runs to the firm's own sold asset; no third-party credit-event payout programme, fee, or loss reserve is stated."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read for equity-derivative contracts: no equity swap, forward, purchased option, ASR, or held warrant/option over another firm's stock is stated anywhere. The filing's only option surface is its own-share compensation plans (Note 10): the 1993 Incentive Compensation Plan (207,813 options outstanding at December 31, 1996), the Director Plan (12,000 outstanding), the Employee Stock Option Plan (68,195 outstanding), and the July 16, 1996 employment-agreement grant of 375,000 options (225,000 subject to 1997 shareholder approval). Employee and director stock options are compensation instruments, not issuer financing instruments and not eq positions. Named call: the November 1996 tender-offer acquisition of 97% of Hard Suits Inc. and the stated intent to acquire the remaining shares as an equity forward/option - not taken; a completed cash purchase of a subsidiary's stock plus acquisition intent (R-B8) is not a held option or forward contract.",
+    "location": "Note 10 Stockholders' Equity (Incentive Compensation Plan, Director Plan, Employee Stock Option Plan, employment-agreement grant); Note 2 Acquisition (Hard Suits Inc.); Consolidated Balance Sheets (preferred stock authorized, none issued)",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "eq.evidence": "looked-and-absent: no equity contract entered by the firm; the only option surface is own-share employee/director compensation plans, which are not eq positions",
+     "eq.issuer": "Own-share compensation plans only: 1993 Incentive Compensation Plan (207,813 options outstanding at Dec 31, 1996, exercise $5.67-$9.00), Director Plan (12,000 outstanding), Employee Stock Option Plan (68,195 outstanding; first tranche expired in FY1996), and a 375,000-option employment-agreement grant (July 16, 1996; 225,000 subject to shareholder approval in 1997). No warrants issued; preferred stock authorized 5,000,000 shares, none issued. Compensation options are recorded here for completeness; per FEATURES.md they are not issuer financing instruments."
+    }
+   }
+  }
+ }
+]

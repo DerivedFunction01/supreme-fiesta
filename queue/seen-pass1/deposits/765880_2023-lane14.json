@@ -1,0 +1,55 @@
+{
+ "accession": "0001628280-24-004094",
+ "cik": 765880,
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/765880_2023 (drawn as 1628280_2023; PACKET.md + primary.bin = Form 10-K peak-20231231.htm, 7,426,235 B, sha256 e62b8ceb052a44a47929d4502fb6820b240e90c4d90cc9c0dc82822cf3792c38 per PACKET.md); claims stand attached per the t59 issuance (actuator pass 2026-12-05 17:39 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Healthpeak Properties, Inc. Form 10-K for the fiscal year ended December 31, 2023 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "The debt note tabulates the Company's interest rate swap instruments at December 31, 2023, all designated as cash flow hedges and in an asset position: swaps entered April 2022 maturing May 2026 with notionals of $51.1 million (pay 4.99%) and $91.0 million (pay 4.54%) on the $142 million variable-rate mortgage debt, and swaps entered August 2022 maturing February and August 2027 with $250.0 million notionals (pay 2.60% and 2.54%), among further tabulated instruments: ACTIVE_YE. The January 2024 forward-starting swaps are a subsequent event, not the anchor position. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "ir.swap": "interest rate swaps outstanding at December 31, 2023, all designated cash flow hedges and in an asset position: notionals including $51.1 million and $91.0 million (May 2026) and $250.0 million tranches (February and August 2027)"
+   },
+   "location": "Debt note - interest rate swap instruments table at December 31, 2023"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative, no bifurcated embedded feature, no freestanding warrant outstanding at the anchor and no own convertible instrument carrying at the anchor. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

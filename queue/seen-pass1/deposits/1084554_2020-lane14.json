@@ -1,0 +1,55 @@
+{
+ "accession": "0001477932-21-001671",
+ "cik": 1084554,
+ "fiscal_year": 2020,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1084554_2020 (drawn as 1477932_2020; PACKET.md + primary.bin = Form 10-K ltbr_10k.htm, 1,371,848 B, sha256 57a04c620a7c833d4c867821ee1da8c8f3acc0c5f74e32af0472b26df9a019e8 per PACKET.md); claims stand attached per the t54 issuance (actuator pass 2026-12-05 13:49 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Lightbridge Corporation Form 10-K for the fiscal year ended December 31, 2020 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Equity note (January 30, 2018 Securities Purchase Agreement): alongside the Series B Preferred Stock, warrants were issued to the introducing investment bank (transferred to its principal) entitling the holder to purchase 11,119 shares of common stock at an exercise price of $18 per share 'up to and including January 30, 2021' \u2014 freestanding issued warrants still within their exercise window at December 31, 2020: ACTIVE_YE on the eq.issuer payload under R-B2's freestanding exception. The position is small and is priced on that named instrument; the larger Series B investor warrants (55,555 shares at $22.50) expired on July 30, 2018 and do not stand at the anchor, and the Non-Voting Series A and Series B Convertible Preferred Stock are terms of the issuer's own equity under R-B2, not derivative positions. The ASC 815 warrant-accounting passage in the policies is conditional classification prose. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at December 31, 2020: 11,119 shares at $18.00 exercise price, exercisable through January 30, 2021 (investment bank warrants from the January 2018 Series B financing); Series B investor warrants (55,555 at $22.50) expired July 30, 2018; Series A/B convertible preferred stock is issuer-side equity under R-B2"
+   },
+   "location": "Equity note - Securities Purchase Agreement (January 30, 2018) warrant terms; significant accounting policies (warrant classification prose)"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "accession": "0001047469-08-002048",
+ "cik": 1051512,
+ "fiscal_year": 2007,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1051512_2007 (drawn as 1047469_2007; PACKET.md + primary.bin = Form 10-K a2182847z10-k.htm, 1,458,106 B, sha256 9e95fdc7a4aac0a6bd4f15f4ac2c1bd4a268716792b716ba8ade78ecabbec357 per PACKET.md; exhibit.bin = EX-13 a2182847zex-13.htm, 2,525,352 B, sha256 8171f46f8635862a4e2a1783873d81b32263520c5c389eb4048a2111cd637a34); claimed under the subject key by lane 14 in the canonical register store per the t70 issuance (actuator pass 2026-12-05 22:34 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Telephone and Data Systems, Inc. (TDS) Form 10-K for the fiscal year ended December 31, 2007 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": true,
+   "evidence": "Variable prepaid forward contracts over marketable equity securities (Deutsche Telekom ordinary shares, Vodafone ADRs, VeriSign shares) with bifurcated embedded collars. The filing states TDS holds 85,969,689 Deutsche Telekom ordinary shares 'and has a derivative liability of $711.7 million under the related forward contracts at December 31, 2007', with settlement in shares or cash at TDS's election closer to maturity - the Deutsche Telekom forwards stand outstanding at the anchor (the Vodafone forwards matured and were settled by share delivery in May and October 2007). DEDESIGNATION: 'TDS originally designated the embedded collars within its Deutsche Telekom and Vodafone variable prepaid forward contracts as cash flow hedges of marketable equity securities... Subsequently, upon contractual adjustments to the collars in September 2002, the embedded collars no longer qualified for the hedge accounting treatment' - an attested dedesignation event under R-B6, so the dedesignated flag is true. A bifurcated embedded-collar forward complex carrying a $711.7 million derivative liability at the anchor prices eq ACTIVE_YE under R-B7.",
+   "features": {
+    "eq.prepaid_forwards": "variable prepaid forward contracts on third-party equity securities outstanding at December 31, 2007 with bifurcated embedded collars; derivative liability $711.7 million under the Deutsche Telekom forward contracts at the anchor (85,969,689 shares); embedded collars originally designated as cash flow hedges and dedesignated on contractual adjustment in September 2002"
+   },
+   "location": "Derivative instruments / marketable equity securities notes (forward contracts and embedded collars; derivative liability at December 31, 2007; September 2002 dedesignation)"
+  }
+ }
+}

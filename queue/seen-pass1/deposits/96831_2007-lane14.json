@@ -1,0 +1,55 @@
+{
+ "accession": "0000950124-08-001236",
+ "cik": 96831,
+ "fiscal_year": 2007,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/96831_2007 (drawn as 950124_2007; PACKET.md + primary.bin = Form 10-K k24815e10vk.txt, 339,038 B, sha256 858f997e56bb751ab521e61bcb355237afeda80d1dfeca8c36574845d95ee52e per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 06:34 EST (tranche t86, draw order as issued); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Tecumseh Products Company Form 10-K for the fiscal year ended December 31, 2007 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Market risk disclosure: 'At December 31, 2007 and 2006, we held foreign currency forward contracts with a total notional value of $232.7 million and $130.4 million, respectively.' The MD&A describes the program: forward purchases hedging Brazilian export sales denominated in U.S. dollars and euros, and to a lesser extent Indian rupee exposure, over three-to-fifteen-month horizons. Forwards held at the anchor with stated notional: fx ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "fx.forwards": "foreign currency forward contracts held at December 31, 2007 with total notional value $232.7 million (hedging Brazilian real export sales in USD and EUR and Indian rupee exposure)"
+   },
+   "location": "Item 7A market risk disclosure (foreign currency forward contracts held at December 31, 2007)"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Selected financial data footnote: 'In 2007, we issued a warrant to a lender to purchase 1,390,944 shares of our Class A Common Stock, which is equivalent to 7% of our fully diluted common stock (including both Class A and Class B shares). This warrant is not included in diluted earnings per share for the year ended December 31, 2007, as the effect would be antidilutive.' A freestanding lender warrant issued in the anchor year and outstanding at December 31, 2007 prices eq ACTIVE_YE under R-B2. (The remaining warrant-stem hits are product warranty accrual prose.) No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrant issued to a lender in 2007 to purchase 1,390,944 shares of Class A Common Stock (7% of fully diluted common stock), outstanding at December 31, 2007"
+   },
+   "location": "Selected financial data footnote (2007 lender warrant)"
+  }
+ }
+}

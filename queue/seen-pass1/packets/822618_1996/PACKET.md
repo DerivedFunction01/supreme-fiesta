@@ -1,0 +1,11 @@
+# Packet 822618 FY1996 — draw-queue tranche t181 supply (derivative-capture-ex13-envbatch-t181)
+
+Accession 0001021890-97-000085 (report date 1996-12-31). Captured by derivative-capture-ex13-envbatch-t181, run derivative-capture-ex13-envbatch-t181-20261207T200601Z; store at store/captures/dq-envbatch-t181/caps/822618_1996/.
+
+Filing identity: drawn cell 822618_1996 from the oracle-frame pool (data/oracle/derivatives_data.parquet — a sampling frame only, sampled blind to its label columns; the pool census and refresh of 2026-12-06). The drawn CIK is the filer itself (UMEMBER COM INC /CO/); its census (run in this tranche's census leg: 34 submissions rows = 34 Archives dirs, set-equal entire) resolves the FY1996 annual to 10-K405 accession 0001021890-97-000085 with census primary (none in the submissions record — resolved on the capture leg index face).
+
+- primary.bin — 10-K405 0001021890-97-000085.txt, 45844 B, sha256 e5fcdd1ad3584d8971b293cd6da248a9cef26be3b16adec187bd1c249a1c685c
+Shas verified against the capture’s index-manifest.json at issuance.
+Guard: the primary passes clean (Part II structure present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) — this packet is guard-clean.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

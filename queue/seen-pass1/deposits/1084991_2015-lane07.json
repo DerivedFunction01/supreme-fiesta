@@ -1,0 +1,75 @@
+[
+  {
+    "accession": "0001084991-16-000045",
+    "cik": "1084991",
+    "fiscal_year": "2015",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "primary (Form 10-K, accession 0001084991-16-000045, ngs-2015x10k.htm, 1,532,188 B) read entire except Part III Items 10-14 and signature blocks; no exhibit.bin in the packet and no EX-13 designated (Part III incorporated by reference to the proxy statement, known-empty); post-read stem sweep run over the converted body. The PACKET.md part-shell guard block was overridden on content verification at issuance and is sustained as a false positive on the body: Item 7A and Item 8 markers are present and the complete audited financial statements (F-1 to F-18, Notes 1-11) ride in the staged primary itself; the filing delegates no substance to any exhibit, so it is not a shell in either form. Accession first segment 1084991 is the registrant's own CIK (cover: Natural Gas Services Group, Inc., Commission file number 1-31398), matching the key CIK; deposit under key CIK 1084991. Fiscal year verified on the body: the cover designates 'For the fiscal year ended December 31, 2015', a calendar-year filer - FY2015 as keyed, no +/-1 question.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent over the whole read: no interest rate contract of any form (post-read stem sweep: swap 0, notional 0, collar 0 hits). The registrant's only debt at the anchor is a $417,000 draw on its $30.0 million JPMorgan Chase revolving credit facility (Note 5; Balance Sheets F-2, line of credit due 2017). The facility's LIBOR-based / CB Floating Rate selection is a borrower rate-basis election inside the registrant's own loan agreement, not a freestanding rate position. Item 7A's Financial Instruments passage lists the Company's financial instruments as cash and cash equivalents, trade receivables, accounts payable and the line of credit only. No cross-currency instrument exists.",
+        "location": "Item 7A (Financial Instruments and Debt Maturities); Note 5 (Credit Facility); Balance Sheets F-2; post-read stem sweep",
+        "features": {
+          "manner.designation": "not_stated: no designation or dedesignation language anywhere in the filing; no derivative position exists to be designated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole",
+          "ir.ccirs": "false: no cross-currency swap; no swap of any kind in the filing",
+          "ir.evidence": "found-absent: no rate contract; sole debt is a $417k revolver draw whose LIBOR/prime election is a term of the registrant's own borrowing"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent over the whole read: no currency contract, programme or foreign-currency debt of any kind. Operations are entirely domestic (U.S. producing regions); engineered products are also sold to international customers, but those are ordinary sales with no FX instrument stated against them. Stem sweep: every 'currenc-' hit is the word 'currently'; cross-currency 0 hits. No CCIRS exists.",
+        "location": "Item 1 (Business); Item 7A; post-read stem sweep",
+        "features": {
+          "manner.designation": "not_stated: no designation or dedesignation language anywhere in the filing; no derivative position exists to be designated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole",
+          "fx.ccirs": "false: no cross-currency swap or any two-currency instrument in the filing",
+          "fx.evidence": "found-absent: no currency contract or programme; domestic USD operations only"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity contract, futures position or forward book of any kind (stem sweep: futures 0, collar 0, 'normal purchase'/NPNS 0 hits; the filing's only 'hedg-' hit is MD&A prose that customers' shale projects are driven 'typically by hedged prices' - third parties' hedging, with no registrant stance as a party to any instrument). Named call 1: Item 7A's Commodity Risk passage - counter-reading (commodity exposure language as stated practice) not taken: the passage prices the commodity-price exposure of the registrant's customers' production and the demand consequences for the registrant's equipment; no instrument class, anchor position or deferral mechanic of the registrant is stated anywhere (R-B8/R-B12). Named call 2: the July 2008 exclusive paint-and-coating purchase agreement (up to $4.8M of the registrant's requirements; $2.7M fulfilled at the anchor; $129,000 vendor-fee liability remaining, Note 6) - counter-reading (a forward purchase book on which no NPNS election is stated, so the absence form prices usage) not taken: it is a physical requirements contract for the registrant's own fabrication supply, never market-carried or net-settled, so no market-carried forward book exists for an NPNS election or its absence to attach to; the registrant's other component purchases are spot purchase orders with no formal continuing supply contracts (Item 1, Suppliers and Raw Materials).",
+        "location": "Item 7A (Commodity Risk); Item 7 MD&A (Results of Operations, 2015 vs 2014); Note 6 (Other Long-term Liabilities); Item 1 (Suppliers and Raw Materials); post-read stem sweep",
+        "features": {
+          "manner.designation": "not_stated: no designation or dedesignation language anywhere in the filing; no derivative position exists to be designated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole",
+          "cp.evidence": "found-absent: no commodity contract or forward book; Item 7A commodity passage prices customers' production exposure, and the sole purchase agreement is a physical own-supply requirements contract"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative or credit-contingent payout contract ('credit default' 0 hits; the sole guarante- hit is 'cannot guarantee' in the allowance-for-doubtful-accounts discussion). Named call: letters of credit under the Amended Credit Agreement - the filing states only the fee basis for LCs the registrant requests under its own facility and that outstanding LCs must be cash collateralized at maturity (Note 5; MD&A Senior Bank Borrowings); the registrant is the applicant supporting its own obligations, no LC amount is stated outstanding, no fee is earned by the registrant and no loss reserve is held - no fee-earned, loss-reserved guarantee programme running to third-party holders and paying on third-party credit events, so the Farmer Mac form (R-B15) is not met. The rental and sales contracts' knock-for-knock indemnification provisions (Item 1A) are own-operations indemnities, not written credit protection, and the $103,000 warranty reserve (Note 1) is a product-warranty accrual on the registrant's own equipment.",
+        "location": "Note 5 (Credit Facility); Item 7 MD&A (Senior Bank Borrowings); Item 1A (warranties and indemnification risk factor); Note 1 (Warranty); Note 10 (Commitments and Contingencies)",
+        "features": {
+          "manner.designation": "not_stated: no designation or dedesignation language anywhere in the filing; no derivative position exists to be designated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole",
+          "cr.evidence": "found-absent: no credit-contingent derivative; LC surface is applicant-side under the registrant's own facility, and indemnities are own-operations knock-for-knock terms"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity swap, forward, purchased option, accelerated share repurchase or held warrant over any firm's stock (stem sweep: every 'warrant' hit is a product-warranty or representations-and-warranties sense; no put/call option hits). The registrant holds no investment securities - its assets are cash and money market funds, receivables, inventory and equipment. No repurchases of its securities were made in 2015 (Item 5) and no own-share forward contract or ASR is stated. Issuer side recorded under eq.issuer: preferred stock authorized but none issued, and no warrants or convertible instruments issued. The Board's bare authority to fix preferred-stock terms - and Item 1A's observation that preferred could be used in a shareholders' rights plan - is permission form with no instrument in existence (R-B8). Employee stock options (414,769 outstanding under the 1998 Stock Option Plan, Note 9) and restricted stock under the 2009 Restricted Stock/Unit Plan are equity compensation, expressly outside eq.issuer per register/FEATURES.md.",
+        "location": "Item 5 (Repurchase of Equity Securities); Note 8 (Stockholders' Equity); Note 9 (Stock-Based Compensation); Balance Sheets F-2; post-read stem sweep",
+        "features": {
+          "manner.designation": "not_stated: no designation or dedesignation language anywhere in the filing; no derivative position exists to be designated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole",
+          "eq.evidence": "found-absent: no held equity contract of any form and no liability-classified freestanding own-share instrument",
+          "eq.issuer": "found-absent: no warrants or conversion features issued; preferred stock 5,000,000 shares authorized, none issued or outstanding at December 31, 2015 or 2014; no own-share forward or ASR stated; no repurchases in 2015"
+        }
+      }
+    }
+  }
+]

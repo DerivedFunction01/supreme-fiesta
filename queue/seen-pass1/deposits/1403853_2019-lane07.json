@@ -1,0 +1,57 @@
+[
+ {
+  "accession": "0001403853-20-000016",
+  "cik": "1403853",
+  "fiscal_year": "2019",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "seen-pass1 packet 1403853_2019 (draw-queue tranche t27 supply, dq-t27), claimed to lane 07 before the read; packet guard: primary passes clean (no alarms, no blocks) \u2014 sustained on the body in this read: the primary is the complete Form 10-K (Items 1-9B and 15, audited consolidated financial statements and Notes 1-27 filed in Item 15, exhibit index designating no EX-13 and delegating no statement substance), not a paper stub (accession first segment 1403853 is the registrant's own CIK, not 9999999997) and not truncated; primary-only document set read entire except Part III Items 10-14 and the signature block, plus post-read stem sweep; document designation year 2019 (cover: 'For the fiscal year ended: December 31, 2019'; calendar-year filer, no 52/53-week question) matches the packet key, no re-key; accession first segment 1403853 verified as the registrant's own CIK (cover and Item 1 name Nuverra Environmental Solutions, Inc., a Delaware corporation, Commission File No. 001-33816; the packet document carries no separate submission-header COMPANY DATA block, identity taken from the cover/Item 1 face), deposit under the key CIK",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read. No interest rate swap, cap, floor, collar or other rate contract is named or carried anywhere (stem sweep: swap 0, notional 0, 'interest rate cap' 0, collar 0, floor 0). Item 7A's 'Interest Rates' passage addresses only exposure on the firm's own variable-rate borrowings (Successor Revolving Facility at LIBOR + 5.25%, Successor First Lien Term Loan at LIBOR + 7.25%; a hypothetical 1% rise would add ~$0.5M of interest expense) \u2014 borrower rate terms of the firm's own facilities, not a position. Note 12's debt stack is plain term debt and finance leases; the balance sheet carries no derivative asset or liability caption for any rate instrument, and Note 13's only recurring fair-value liability is the derivative warrant liability (an eq instrument). No CCIRS exists, so no ir.ccirs flag. Counter-reading recorded and not taken: the Item 7A sensitivity analysis is exposure quantification over the firm's own debt, with no contract, counterparty, notional or carrying value stated \u2014 it prices no position under the anchor test. No designation or dedesignation language anywhere (sweep: dedesignat- 0), so the flag is false.",
+    "location": "Item 7A 'Interest Rates' (p. 47); Note 12 - Debt; Consolidated Balance Sheets (p. 58); Note 13 - Fair Value Measurements",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no foreign-exchange contract, programme, or policy statement appears anywhere (stem sweep: currency 0, cross-currenc- 0, swap 0). The registrant's operations are entirely domestic \u2014 water logistics and oilfield services in the U.S. shale basins (Bakken, Marcellus/Utica, Haynesville) \u2014 and Item 7A carries no currency section (Inflation, Commodity Risk, Interest Rates only). No CCIRS exists, so no fx.ccirs flag. No designation or dedesignation language anywhere, so the flag is false.",
+    "location": "Item 1 - Business (domestic operations); Item 7A (no currency disclosure); whole-read attestation",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no commodity derivative, forward book, futures position, or NPNS/normal-purchase statement appears anywhere (stem sweep: 'forward contract' 0, 'normal purchase' 0, NPNS 0, collar 0; futures 1 hit, resolved below). Item 7A's 'Commodity Risk' section is exposure prose only \u2014 declines in oil and natural gas prices reduce customer drilling activity and demand for the firm's services; it names no instrument, programme, position, notional, or deferral mechanic, so it is permission/exposure language without an anchor position (R-B8 / R-D3 form), not a stated-practice position. The single 'futures' hit (Item 1A industry-conditions factor: 'the level and effect of trading in commodity futures markets, including by commodity price speculators and others') is third-party market trading named as an industry condition \u2014 the CFTC/market frame, with the filer not a party to any instrument (R-B11), so it grounds nothing. No market-carried forward book exists (fuel and materials are consumed in the firm's own service operations and no forward book is stated), so no NPNS-absence question attaches. No designation or dedesignation language anywhere, so the flag is false.",
+    "location": "Item 7A 'Commodity Risk' (p. 47); Item 1A industry-conditions risk factor (p. 11); whole-read attestation",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Looked-and-absent on a whole read: no credit default swap, credit-contingent payout, or written guarantee programme to third-party holders appears anywhere (stem sweep: 'credit default' 0, standby 0). The credit-shaped surfaces are all own-obligation forms: (i) the First Lien and Second Lien Guaranty and Security Agreements (exhibit index; Note 27's guarantor-subsidiary presentation) are the consolidated group's guarantees of the registrant's own credit facilities \u2014 own/group-obligation support; (ii) Note 19's surety bonds (~$6.4M at Dec 31, 2019) support the firm's own financial-assurance obligations for its landfill and disposal wells, and its irrevocable letters of credit (~$3.2M) support its own agreements, leases and insurance policies \u2014 applicant-side support of the firm's own obligations, with no fee-earned, loss-reserved programme paying third-party holders on third-party credit events (the R-B15 form is not met); (iii) the lease residual-value guarantee (~$2.5M, Note 5) is a term inside the firm's own leases; (iv) the Ideal Settlement contingent consideration (Note 19) is a fixed acquisition-settlement obligation, not a credit-contingent payout; (v) self-insurance accruals are retention of the firm's own risks. Counter-reading (the surety/LC complex as a written credit programme) recorded and not taken on the grounds above. No designation or dedesignation language anywhere, so the flag is false.",
+    "location": "Note 19 - Commitments and Contingencies ('Surety Bonds and Letters of Credit'); Note 5 - Leases (residual value guarantee); Note 27 - Subsidiary Guarantors; Item 15 exhibit index (Guaranty and Security Agreements)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "NAMED CALL \u2014 liability-classified freestanding issued warrants ground the eq row (R-B2 v2/v3 classification split). On emergence from chapter 11 (Effective Date Aug 7, 2017), the registrant issued 118,137 freestanding warrants (exercise price $39.82, seven-year term expiring Aug 2024) to holders of the 2018 Notes and certain lease/executory-contract claimants. Note 14 states the filing's own classification: 'the Successor warrants were ineligible for equity classification as the warrants are not indexed to our common stock. As such, the warrants were recorded as derivative liabilities at fair value on the consolidated balance sheet,' remeasured at each quarter end through earnings. The position stands at the anchor: Note 14's activity table shows 118 (thousand) warrants outstanding at Dec 31, 2019 with none exercised during 2019; Note 14 carries a full Dec 31, 2019 model-inputs column for the liability (exercise price $39.82, closing stock price $2.90, risk-free rate 1.66%, volatility 39.18%); MD&A and the cash-flow statement record a 2019 fair-value change in the derivative warrant liability. Counter-reading recorded and not taken: the CORE headline boundary files issued warrants under eq.issuer, and Note 13's thousands-denominated table prints the Dec 31, 2019 liability as '\u2014' \u2014 but the classification split governs freestanding instruments by the filing's own classification (liability-classified = an eq position the issuer itself reports, per R-B2 v2/v3 and FEATURES.md's eq.issuer amendment), and the '\u2014' is rounding: Note 13 footnote (a) states the liability's fair value was $354 at Dec 31, 2019 (Note 2 likewise carries $354 in Accrued and other current liabilities at that date), and amount size never decides a stated position (R-D7; a filer-stated near-zero is not absence, R-B3 v2). The warrants are therefore not recorded under eq.issuer. History on the face: the Predecessor's 26.4M warrants (issued 2016, $0.01 exercise) were canceled under the Plan on the Aug 7, 2017 Effective Date \u2014 pre-anchor, no 2019 use, grounding nothing here; employee stock options and restricted stock under the 2017 Long Term Incentive Plan are equity compensation, outside the class and outside eq.issuer per FEATURES.md (the 709K Successor options were forfeited during 2019 \u2014 compensation content only). No held warrants or options over another firm's stock (R-D6 negative leg: none stated; the balance sheet's $39K equity investments are a plain shareholding), no equity swap/forward/ASR. No hedge designation exists for this instrument, so dedesignated is false.",
+    "location": "Note 14 - Derivative Warrants (classification statement, activity table, Dec 31, 2019 model inputs); Note 13 - Fair Value Measurements ('Derivative Warrant Liability', incl. footnote (a)); Note 2 (reclassification into Accrued and other current liabilities); Note 25 - Emergence from Chapter 11 Reorganization",
+    "features": {
+     "read.coverage": "whole"
+    }
+   }
+  }
+ }
+]

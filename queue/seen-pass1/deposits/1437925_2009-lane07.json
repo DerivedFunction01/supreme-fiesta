@@ -1,0 +1,68 @@
+[
+  {
+    "accession": "0001255294-09-000725",
+    "cik": "1437925",
+    "fiscal_year": "2009",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Staged packet queue/seen-pass1/packets/1437925_2009/primary.bin (10-K mainbody.htm, 528,747 B) read whole: Parts I, II and IV in the body and the Item 8 audited financial statements (F-1 to F-17) annexed after the signature block, read in place; Part III Items 10-14 and the signature block excepted per the read rules, with the post-read stem sweep run over the full text including Part III. Packet face carries a guard BLOCKED 'partial-part shell: Part II absent' verdict; the verdict is a FALSE POSITIVE on the body - Part II Items 5-9B are present in the body and Item 8's statements and Notes 1-8 ride annexed to the report - so the key is decided whole, not deposited as a shell. Accession first segment 1255294 differs from the key CIK; it is the filing agent's CIK (the staged body is the mainbody document only and carries no SGML header block; the cover names the registrant Source Gold Corp., formerly Ibex Resources Corp., commission file number 333-153881). Deposited under the key CIK 1437925.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate contract of any form anywhere in the filing (sweep: swap 0, notional 0, collar 0, floor 0, LIBOR 0, hedg- 1 hit only in the SFAS 161 pronouncement title). The registrant's only liabilities at the July 31, 2009 anchor are accounts payable of $4,690, a promissory note payable of $1,842 that is expressly unsecured and NON-interest bearing (Note 8), and $1,000 due to a related party that is unsecured, non-interest bearing and has no repayment terms (Note 4). Note 3 states the Company's financial instruments consist of cash, accounts payable and the promissory note, and that in management's opinion the Company is not exposed to significant interest risk arising from them. Item 7A is not required (smaller reporting company) and no Item 7A substitute disclosure names any rate instrument.",
+        "location": "Note 3 'Financial Instruments' (F-12/F-13); Note 8 'Promissory note payable' (F-17); Note 4 'Related Party Transactions' (F-13); Consolidated Balance Sheets (F-2); whole-document stem sweep",
+        "features": {
+          "instrument": "none; no swap, cap, floor, collar or rate election exists",
+          "borrowings": "promissory note payable $1,842 non-interest bearing, due on or before January 31, 2010 (Note 8); due to related party $1,000 non-interest bearing (Note 4)",
+          "sweep": "swap 0, notional 0, collar 0, floor 0, LIBOR 0; no rate-basis election menu in any facility - there is no credit facility"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No currency contract, forward, option or swap anywhere (sweep: cross-currency 0, swap 0; every 'forward' hit is forward-looking-statement boilerplate, the post-anchor 4-for-1 forward stock split, or tax loss carryforwards). Note 2 'Foreign Currency Translation': the functional currency is the Canadian dollar and the reporting currency the U.S. dollar under SFAS 52; the foreign exchange loss of $3,280 cumulative since inception ($14 in FY2009) in the statements of operations is a transaction/translation result on the Company's own Canadian-dollar balances - exposure only, with no instrument, no policy passage and no deferral mechanic. Note 3 states management's opinion that the Company is not exposed to significant exchange risk from its financial instruments. No CCIRS question arises.",
+        "location": "Note 2 'Foreign Currency Translation' (F-7/F-8); Note 3 'Financial Instruments' (F-12/F-13); Consolidated Statements of Operations (F-3); whole-document stem sweep",
+        "features": {
+          "ccirs": "none; no swap of any kind exists in the filing",
+          "exposure": "Canadian-dollar functional currency with U.S.-dollar reporting; Queen Claim option consideration denominated in Canadian dollars (Note 7) - operating/translation exposure only",
+          "instrument": "none",
+          "sweep": "cross-currency 0, swap 0, forward hits all boilerplate (forward-looking statements, forward stock split, loss carryforwards)"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity book of any kind. The registrant is an exploration-stage company with no revenue, no production and no sales (Item 1; MD&A Results of Operations); it holds no futures, forwards or options over gold or any other commodity (sweep: futures 1 hit only in the Item 10 CFTC boilerplate phrase 'Commodities Futures Trading Commission'; NPNS 0, 'normal purchase' 0). Item 1's discussion of world mineral prices and marketability is price-exposure prose, not a position. The Property Option Agreement over the Queen Claim is an option over a mineral property interest, classed at eq, not a commodity forward book, so no NPNS-election question arises.",
+        "location": "Item 1 'Business' and 'Competition' (pp. 3, 9-10); MD&A (p. 15); Note 7 'Commitments' (F-17); whole-document stem sweep",
+        "features": {
+          "instrument": "none; no commodity futures, forwards or options held or written",
+          "npns": "no election stated and no derivative forward book for one to attach to; exploration expenditures are physical work on the claim, expensed as incurred (Note 2 'Mineral Property')",
+          "sweep": "futures 1 hit (CFTC name in Item 10 boilerplate), NPNS 0, normal purchase 0"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative, guarantee, letter of credit, standby commitment or credit-contingent payout written anywhere in the filing (sweep: 'credit default' 0, guarante- 0, 'letter of credit' 0, standby 0). Note 3 states the Company's financial instruments are cash, accounts payable and the promissory note, and that in management's opinion the Company is not exposed to significant credit risk arising from them. There is no fee-earned, loss-reserved guarantee programme running to third-party holders (the financial-guarantee form is absent) and no stand-ready support of any third party's obligations; Item 9B states there were no off-balance-sheet arrangements as of July 31, 2009 (MD&A 'Off Balance Sheet Arrangements').",
+        "location": "Note 3 'Financial Instruments' (F-12/F-13); MD&A 'Off Balance Sheet Arrangements' (p. 16); whole-document stem sweep",
+        "features": {
+          "instrument": "none; no guarantee, LC, standby or credit-contingent payout written",
+          "sweep": "credit default 0, guarante- 0, letter of credit 0, standby 0"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No held warrant or option over another firm's stock and no bifurcated embedded derivative. The issuer side is empty of derivative instruments: the balance sheet carries only common stock (44,400,000 shares issued for cash, Note 5) with preferred stock authorized but none outstanding; Item 5 states 'We do not have any equity compensation plans'; Item 11 states no stock options have been granted to executive officers or directors since inception; Item 12 states no stock option plan was in place as of July 31, 2009. The 'warrant' hits are generic boilerplate (the EPS policy's reference to common stock equivalents and the beneficial-ownership definition's 'options or warrants to purchase our common stock'); the 'convertib-' hit is the cash definition 'readily convertible to cash'; the EITF 07-5 passage in Note 2 is newly-issued-pronouncement boilerplate, and the Company states it does not expect it to affect the financial statements. The one option the group actually holds - the Queen Claim Property Option Agreement - is classed in the named call in features and does not ground eq.",
+        "location": "Note 5 'Capital Stock' (F-14); Item 5 (p. 14); Item 11 'Stock Option Grants' (Part III); Item 12 'Stock Option Plans' (Part III); Note 7 'Commitments' (F-17); whole-document stem sweep",
+        "features": {
+          "eq.issuer": "none outstanding: common shares issued for cash only (24,000,000 at $0.002 to the president and 20,400,000 at $0.0035 in a private placement, Note 5); preferred authorized 20,000,000, none outstanding; no warrants, options or convertibles issued; post-anchor 4-for-1 forward split and name change (Item 9B) are corporate actions, not instruments at the anchor",
+          "held_side": "empty of equity positions; no held warrants/options over another firm's stock",
+          "property_option_named_call": "IRC Exploration Ltd., the wholly-owned consolidated subsidiary, holds an option under the August 11, 2008 Property Option Agreement to earn up to an 85% interest in the Queen mineral claim (Omineca Mining Division, B.C.) from Barry Price, for cash payments totalling CDN$54,000 plus CDN$241,000 of exploration expenditures, exercisable through July 31, 2011 (Item 1; Note 7). Counter-reading: a held option over an interest, held at the anchor and unexpired, grounds eq, and a position at a wholly-owned consolidated subsidiary flows up to the parent. Not taken: the underlying is a mineral claim - a real-property/mineral interest owned by an individual - not equity securities of another firm; the agreement is an executory property-acquisition (earn-in) agreement, and the interest to be earned is a direct property interest (with a joint venture to be formed only after exercise). It is not an option over any firm's stock, so eq does not ground; the CDN denomination is exposure only and does not make it an fx contract either",
+          "sweep": "warrant 5 hits all boilerplate (EPS policy, beneficial-ownership definition, 'warrant them' prose); convertib- 1 hit (cash definition); option hits resolve to the Queen Claim Property Option Agreement, the Item 11/12 no-grant/no-plan statements, and boilerplate"
+        }
+      }
+    }
+  }
+]

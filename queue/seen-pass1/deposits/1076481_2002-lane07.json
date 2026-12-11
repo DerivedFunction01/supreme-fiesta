@@ -1,0 +1,62 @@
+[
+  {
+    "accession": "0000898430-03-002265",
+    "cik": "1076481",
+    "fiscal_year": "2002",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "primary.bin (10-K d10k.htm, 1,532,984 B) read entire except Part III Items 10-14 (incorporated by reference to proxy) and signature block; no exhibit.bin in packet and no EX-13 designated - financial statements and notes F-1 to F-28 plus Schedule II ride in the primary itself. PACKET.md census name SEQUENOM INC matches the body cover (Sequenom, Inc.); no packet-face vs body name discrepancy. PACKET.md guard-clean face sustained on the body.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest-rate contract of any form anywhere in the document set: swap and notional stems return zero hits on the whole read plus sweep. Item 7A addresses only the rate sensitivity of the investment portfolio ('Due to the short-term nature of these investments, we believe we have no material exposure to interest rate risk arising from our investments'). Note 5 debt is plain borrowings (bank credit agreement at reference rate less 0.5%; asset-backed loan at a blended 9%) - the firm's own debt terms, not contracts entered as positions. No SFAS 133 derivatives note and no hedge-accounting policy appear in Note 2. Counter-reading not taken: the Item 7A interest-rate-risk heading implies rate management - it names no instrument, amount or programme; exposure prose over securities held is not usage (R-B8/R-D1). No CCIRS, so no ir.ccirs ground.",
+        "location": "Item 7A (Short-term investments); Note 5 Long-Term Debt; Note 2 Summary of Significant Accounting Policies",
+        "features": {
+          "ir.ccirs": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express non-use in Item 7A: 'We have not taken any action to reduce our exposure to changes in foreign currency exchange rates, such as options or futures contracts, with respect to transactions with our subsidiaries or transactions with our customers where the invoicing currency is not the US dollar.' Item 7A further states: 'We had no off balance sheet, or unrecognized, gains and losses in respect of financial instruments used as hedges at the beginning or end of the year ended December 31, 2002. We had no deferred gains or losses during the year covered.' Note 2's foreign currency passage is SFAS 52 translation/transaction mechanics only (transaction gains/losses 'not material'); the statements of stockholders' equity show AOCI composed solely of available-for-sale unrealized amounts and translation adjustments - no hedge AOCI (R-D2: translation AOCI is never derivative evidence). Counter-reading not taken: the Item 7A currency-exposure table and GBP/EUR functional-currency subsidiaries state exposure, not positions, and the express non-use statement defeats any programme inference. No CCIRS.",
+        "location": "Item 7A (Foreign currency rate fluctuations); Note 2 Foreign Currency Translation and Transactions; Consolidated Statements of Stockholders' Equity",
+        "features": {
+          "fx.ccirs": "found-absent",
+          "fx.nonuse": "found",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent on the whole read: no commodity position, forward book, futures position or purchase contract of any kind. The only futures hit in the filing is the Item 7A sentence naming futures contracts as an action not taken for currency exposure; the only 'commodity' hit is the business phrase 'commodity service revenue marketplace' in MD&A. No NPNS/normal-purchase statement exists because no physical forward book exists for an election to attach to.",
+        "location": "Whole document (Item 7A; MD&A Results of Operations); no commodity note exists",
+        "features": {
+          "cp.npns": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative, written guarantee, or standby letter of credit anywhere. The guarante- hits are risk-factor prose ('We cannot guarantee...') and 'guaranteed bankers acceptance' named as a type of investment security held. Letters of credit appear only in Note 2 (Concentration of Risks) as security received from customers' banks for the firm's own sales - protection received, direction reversed from a written programme. Restricted cash ($12.9M) supports the firm's own operating lease obligations and borrowing agreements. The R-B15 counter-reading (a fee-earned, loss-reserved guarantee programme paying on third-party credit events) is not met: no fee earned, no loss reserve, no credit-event payout written by the registrant. Officer/director indemnification agreements (Exhibits 10.7/10.8) are governance indemnities, not credit-contingent payouts.",
+        "location": "Note 2 Concentration of Risks and Restricted Cash; Item 1 Risks and Uncertainties; Item 15 exhibit index (Exhibits 10.7/10.8)",
+        "features": {
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Issuer complex only, recorded under eq.issuer: warrants issued by the firm - Series C Preferred Stock warrants (35,083 of 106,508 outstanding at December 31, 2002, $3.15 strike, expire May 2007), an assumed Axiom warrant (4,604 shares at $16.73) and an assumed Gemini warrant (8,000 shares at $0.35, expires February 21, 2003) - plus the October 2001 stockholder rights plan (preferred share purchase rights) and employee stock options/ESPP (compensation). Counter-reading priced and not taken: under the R-B2 v2/v3 classification split, freestanding issued warrants liability-classified at fair value through earnings would ground eq ACTIVE_YE - this filing carries no warrant or derivative liability on either balance sheet, records the warrants in equity (additional paid-in capital), and states no liability classification or remeasurement, so the instruments stay under eq.issuer. Held side absent: no warrant or option over another firm's stock; the $1.0 million investee stake is a plain equity-method investment (spot holding, $1.0 million equity share of loss), not a held option. No equity swap, own-share forward or ASR; no repurchase programme (the 2001 repurchase of unvested stock was a spot forfeiture mechanic).",
+        "location": "Note 7 Stockholders' Equity (Warrants; Stockholder Rights Plan; Stock Compensation Plans); Consolidated Balance Sheets; Item 12 equity compensation plan table",
+        "features": {
+          "eq.issuer": "found",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

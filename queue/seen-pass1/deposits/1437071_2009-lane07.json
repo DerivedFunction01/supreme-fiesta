@@ -1,0 +1,70 @@
+[
+  {
+    "accession": "0000914208-10-000237",
+    "cik": "1437071",
+    "fiscal_year": "2009",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Staged packet queue/seen-pass1/packets/1437071_2009 (form10k-123109.htm, complete submission text). Packet face guard verdict BLOCKED 'partial-part shell: Part II absent' is a false positive on the body: the staged document is the complete 93-page Form 10-K with Parts I, II, III and IV all present and the audited financial statements and Notes 1-13 carried under Item 15 (pp. 71-91). Read whole except Part III Items 10-14 and signatures; post-read stem sweep run with every hit eyeballed. Accession first segment 914208 is the filing agent's CIK; the cover names the registrant Invesco Mortgage Capital Inc. (Commission file no. 001-34385), matching the keyed filer; deposited under key CIK 1437071. Fiscal year ended December 31, 2009 per cover and header; calendar-year filer; no +/-1 re-key.",
+    "classes": {
+      "ir": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Three interest rate swap agreements outstanding at December 31, 2009, aggregate notional $375.0 million, entered to fix the floating rates on a portion of the Company's repurchase agreement borrowings and designated as cash flow hedges: Bank of New York Mellon $175.0M at fixed 2.07% maturing 08/05/2012; SunTrust Bank $100.0M at fixed 2.79% maturing 07/15/2014; Credit Suisse International $100.0M at fixed 3.26% maturing 02/24/2015 (weighted average fixed 2.58%, indexed off one-month LIBOR). Balance sheet carries a derivative liability at fair value of $3,782K at the anchor, entirely these swaps; $6,420K loss recognized in OCI on the swaps in 2009 with $2,638K reclassified into interest expense and no ineffectiveness recorded. Swaps remain designated at year-end; no dedesignation event.",
+        "location": "Item 1 (Financing Strategy); Item 7 MD&A (Hedging Instruments, swap table); Note 6 - Derivatives and Hedging Activities; Consolidated Balance Sheets (Derivative liability, at fair value)",
+        "features": {
+          "instrument": "interest rate swaps, pay fixed / receive variable (one-month LIBOR)",
+          "notional": "375000000 USD aggregate (175.0M / 100.0M / 100.0M)",
+          "fixed_rate": "weighted average 2.58% (2.07% / 2.79% / 3.26%)",
+          "maturities": "2012-08-05; 2014-07-15; 2015-02-24",
+          "designation": "designated cash flow hedges of repurchase agreement borrowings; still designated at year-end",
+          "fair_value": "derivative liability 3782000 USD at December 31, 2009",
+          "counterparties": "The Bank of New York Mellon; SunTrust Bank; Credit Suisse International"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No foreign currency contract, exposure position or currency hedge anywhere in the filing; operations and portfolio are U.S. dollar mortgage assets only. The sole currency-adjacent text is generic hedge-accounting policy boilerplate in Note 2 noting derivatives may be designated as hedges of the foreign currency exposure of a net investment in a foreign operation - no such operation or contract exists. No cross-currency swap; no ccirs question arises.",
+        "location": "Whole filing read and stem sweep (currenc-/foreign hits resolve to Note 2 boilerplate and TALF eligibility prose only)",
+        "features": {
+          "ccirs": "none",
+          "contracts": "none held or entered",
+          "note": "Note 2 generic policy sentence on net-investment hedges is boilerplate, not a position"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity contract, futures or forward book of any kind; the registrant is a mortgage REIT whose assets are Agency/non-Agency RMBS, CMBS and an LP interest in a mortgage PPIF. No NPNS election and no derivative forward book for one to attach to.",
+        "location": "Whole filing read and stem sweep (no commodity surface)",
+        "features": {
+          "contracts": "none held or entered",
+          "npns": "no election stated; no forward book"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative and no written credit-contingent payout. Named call: Note 6's credit-risk-related contingent features (cross-default on the Company's indebtedness, net-asset-value and shareholders'-equity decline triggers, $100M minimum equity/market value) are default provisions inside the interest rate swap agreements themselves - they accelerate the Company's own swap obligations and any settlement remains rate-determined; they are not a written credit-contingent payout programme (counter-reading: credit-contingent features class cr by underlying risk - not taken, the features attach to an ir instrument and no payout is written to any third party on a third party's credit event). Agency guarantees on the held RMBS run to the Company as holder, not from it. TALF borrowings are non-recourse; FRBNY recourse runs only for breach of the Company's own eligibility representations. No guarantee, standby or letter of credit written by the Company appears anywhere (letter-of-credit hits are credit-enhancement forms inside underlying CMBS collateral descriptions).",
+        "location": "Note 6 (Credit-risk-related Contingent Features); Item 1 and Note 3 (agency guarantees, holder-side); whole filing read and stem sweep",
+        "features": {
+          "credit_derivatives": "none",
+          "guarantees_written": "none",
+          "named_call": "swap-agreement contingent features priced as terms of the ir swaps, not a cr position"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Held side empty: no warrants or options over another firm's stock are held. Named call: the $25.0 million commitment to the Invesco PPIP Fund / Mortgage Recovery Loans AIV (of which $4.1 million called) and the resulting unconsolidated limited partnership interests carried at fair value ($4,128K) are direct LP interests plus an executory capital-funding commitment, not a held option over an investee interest (counter-reading: a capital commitment over an unconsolidated investee grounds eq - not taken, subscriptions are obligations to fund, not elections to acquire at set terms). Issuer-side only (eq.issuer): the 2009 Equity Incentive Plan (restricted stock issued; forms of stock option and restricted stock unit award agreements), OP Units of IAS Operating Partnership LP redeemable for cash or, at the Company's sole election, one share of common stock per unit, and the underwriters' over-allotment option over the Company's own shares.",
+        "location": "Note 4 - Investments in Unconsolidated Limited Partnerships; Note 9 - Shareholders' Equity; Note 11 - Non-controlling Interest; Item 15 exhibit index (Ex. 10.4-10.7)",
+        "features": {
+          "eq.issuer": "2009 Equity Incentive Plan awards; OP Unit redemption into own shares at Company election; underwriters' over-allotment option over own shares",
+          "held_options": "none",
+          "named_call": "PPIP Fund/AIV LP interests and unfunded commitment priced direct interests plus executory funding commitment, not held options"
+        }
+      }
+    }
+  }
+]

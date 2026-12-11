@@ -1,0 +1,55 @@
+{
+ "accession": "0001354488-10-000166",
+ "cik": 1354488,
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "blind residue packet queue/seen-pass1/packets/1354488_2009/packet.txt (d1.2 restart residue; packet header: CIK 1354488 FY2009, Form 10-K jva_10k.htm); claim stood attached to lane 14 under residue wave 1 and verified by lane 13 at its seat (message of 2026-12-06 17:04 EST); cover-checked at this seat: the document's cover designates the fiscal year ended October 31, 2009 for Coffee Holding Co., Inc., matching the key; whole blind read entire of the packet text plus broad stem sweep with every hit eyeballed; the stage's labels were not consulted.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "'The Company has open position contracts held by a broker which includes primarily cash and commodities for futures and options in the amount of $482,746 and $342,269, at October 31, 2009 and 2008, respectively, net of unrealized gains of $77,306 at October 31, 2009' - the company acquires futures and options contracts to hedge green coffee prices and to secure supply, holds them as trading securities, and held favorable positions in both throughout fiscal 2009. Open commodity futures and options at the anchor: cp ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "cp.futures_options": "open green coffee futures and options contracts held by a broker at October 31, 2009 (broker account $482,746 net of unrealized gains of $77,306), hedging coffee prices and supply"
+   },
+   "location": "Derivative / hedging disclosures (open position contracts at October 31, 2009)"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative, no bifurcated embedded feature, no freestanding warrant outstanding at the anchor and no own convertible instrument carrying at the anchor. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

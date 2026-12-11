@@ -1,0 +1,53 @@
+{
+ "accession": "0001753926-24-000723",
+ "cik": 1753926,
+ "fiscal_year": 2023,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "residue wave 4 packet queue/seen-pass1/packets/1753926_2023/packet.txt (accession 0001753926-24-000723, SEP Acquisition Corp Form 10-K for FYE 2023-12-31, extracted text incl. XBRL contexts, 442,794 chars); claim stood attached to lane 14 at issuance (lane 13 ledger); accession collision check run against every entered deposit \u2014 no match; read whole at this seat",
+ "classes": {
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "No commodity derivative contract, future or position is attested anywhere in the filing.",
+   "features": {},
+   "location": ""
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "No credit derivative is attested; Item 1114-style credit content is absent and no CDS or credit-linked position is named.",
+   "features": {},
+   "location": ""
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Two forms stand at the anchor. (1) Freestanding issued warrants carried as derivative liabilities under ASC 815-40: \"As of December 31, 2023, there were 9,020,742 Public Warrants and 8,012,450 Private Placement Warrants outstanding\", each exercisable at $11.50, and because the warrants do not meet the criteria for equity treatment each warrant is recorded as a liability and remeasured. (2) A bifurcated derivative liability on the Sponsor Convertible Promissory Note under the Sponsor Debt Conversion Agreement of August 23, 2023: \"At December 31, 2023 and December 31, 2022, the fair value of the derivative liability was $79,027 and $0, respectively\" (inception fair value $127,097; the note itself carried at fair value $757,517 at the anchor).",
+   "features": {
+    "public_warrants_outstanding_2023-12-31": "9020742",
+    "private_placement_warrants_outstanding_2023-12-31": "8012450",
+    "warrant_exercise_price_usd": "11.50",
+    "warrant_classification": "derivative liabilities under ASC 815-40, remeasured at fair value",
+    "bifurcated_derivative": "conversion feature of the Sponsor Convertible Promissory Note (Sponsor Debt Conversion Agreement, 2023-08-23), separately measured at fair value",
+    "derivative_liability_fv_2023-12-31_usd": "79027",
+    "derivative_liability_fv_at_inception_usd": "127097"
+   },
+   "location": "Warrant accounting note and convertible promissory note note (Derivative Financial Instruments policy; Level 3 rollforward to December 31, 2023)"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Express policy statement: \"The Company does not use derivative instruments to hedge exposures to cash flow, market, or foreign currency risks\"; the single foreign currency reference is that statement. No FX contract attested.",
+   "features": {},
+   "location": ""
+  },
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "The same express statement covers interest rate exposure; the swap hits are lock-up agreement transfer-restriction prose (no swap or other arrangement transferring the economic consequences of ownership of Company restricted securities), not positions. No interest rate contract attested.",
+   "features": {},
+   "location": ""
+  }
+ }
+}

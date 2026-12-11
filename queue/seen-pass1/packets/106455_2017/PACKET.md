@@ -1,0 +1,12 @@
+# Packet 106455 FY2017 — draw-queue tranche t33 supply (derivative-capture-ex13-106455-pin2017)
+
+Accession 0000106455-18-000028 (report date 2017-12-31). Captured by derivative-capture-ex13-106455-pin2017, run derivative-capture-ex13-106455-pin2017-20261205T080513Z; store at store/captures/dq-pincure/106455_2017/caps/106455_2017/.
+
+Filing identity: the filing stands under the key CIK 106455 (WESTMORELAND COAL Co) itself on the reconciled key-CIK census (run derivative-capture-ex13-census106455-20261205T075415Z: 1489 rows vs 1489 Archives dirs, set-equal entire; the accession directory stands under CIK 106455 and the census primary wlb201710-k.htm matches the fixture store catalog_direct selected primary, probe run derivative-capture-ex13-storeprobe-t3334-20261205T075453Z — the store case row carries the filing under the key CIK itself, no filing-agent prefix). Cure face: the t33 packet-leg capture (run derivative-capture-dq-t33-20261205T073127Z) failed at the index GET stage (HTTP 404 on the accession -index.html page after retries; no index page, no manifest, no primary) — the catalog pin names the census primary explicitly.
+
+- primary.bin — 10-K wlb201710-k.htm, 3785811 B, sha256 61ffcbc62003125dc588f344edf76cf4959802e2e0348ac9ba89fc9c574df1a7
+Shas verified against the capture’s index-manifest.json at issuance.
+Primary selection: selected_by_catalog_pin (primary_filename wlb201710-k.htm), index entries matched 1.
+Guard: the block fired on the primary ('partial-part shell: Part III/IV structure present, Part II absent — the packeted document is a partial part, not the filing unit') and is overridden on content verification under lane 13's ruling — the landed bytes are the store-verified whole document, byte-identical to the fixture store's body_sha256 61ffcbc62003125dc588f344edf76cf4959802e2e0348ac9ba89fc9c574df1a7 (delta 0); the block is the guard's structure/heading-detection face on a complete capture (the 1052918_2020 class), not an absent filing body: on the document's own text (520702 chars, tag-stripped) the filing body stands, with 'part ii' headings at text offsets 4344 and 242409, balance sheet at 13231, statements of operations at 58915, the independent auditor's report at 318993, Item 15 at 319912, signatures at 5260 — issued over the block, NOT guard-clean; the override and lane 13's ruling as its basis are recorded here on the packet's face.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

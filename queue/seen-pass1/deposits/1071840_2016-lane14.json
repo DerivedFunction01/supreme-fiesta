@@ -1,0 +1,55 @@
+{
+ "accession": "0001477932-16-013701",
+ "cik": 1071840,
+ "fiscal_year": 2016,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1071840_2016 (drawn as 1477932_2016; PACKET.md + primary.bin = Form 10-K wndw_10k.htm, 637,656 B, sha256 18a9418c2c59c7f71c777230b0d698cb00d1791175cbc5b79541d7a5bf11c8c2 per PACKET.md); claims stand attached per the t54 issuance (actuator pass 2026-12-05 13:49 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the SolarWindow Technologies, Inc. Form 10-K for the fiscal year ended August 31, 2016 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Warrant table at August 31, 2016: warrants outstanding to purchase 11,586,631 shares of common stock across Series I-R (Series I 921,875 at $1.37; J 3,110,378 at $1.12; K 3,110,378 at $1.20; L 500,000 at $1.20; M 375,000 at $2.34; N 767,000 at $3.38; O 618,000 at $3.10; P 309,000 at $3.70; Q 937,500 at $3.20; R 937,500 at $4.00, expiries running to June 2021) \u2014 freestanding issued warrants outstanding at the anchor under R-B2's freestanding exception: ACTIVE_YE on the eq.issuer payload. Note 5 separately carried the Offering's Reset Adjustment feature as a derivative liability during the year (initial valuation $1,714,395, Level 3 Monte Carlo), but the Company determined the Reset Adjustment had no value as of August 31, 2016 and the Level 3 rollforward closes at a $0 balance at the anchor, so the ACTIVE_YE rests on the warrant complex, not on the reset feature. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding warrants outstanding at August 31, 2016: 11,586,631 shares issuable across Series I-R, exercise prices $1.12-$4.00, expiries to June 20, 2021; Reset Adjustment derivative liability under Note 5 valued at $0 at the anchor (initial $1,714,395 fully reversed in the year)"
+   },
+   "location": "Note 6 - Common Stock and Warrants (warrants outstanding table at August 31, 2016); Note 5 - Derivative Liability related to the PPM Units"
+  }
+ }
+}

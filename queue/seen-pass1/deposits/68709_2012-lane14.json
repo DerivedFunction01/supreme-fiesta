@@ -1,0 +1,55 @@
+{
+ "accession": "0000897101-12-002045",
+ "cik": 68709,
+ "fiscal_year": 2012,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/68709_2012 (drawn as 897101_2012; PACKET.md + primary.bin = Form 10-K mts124889_10k.htm, 1,330,913 B, sha256 fdb2c6e0b296fd1529397fd4960680b644678dbf7c65f939f07af10fdfc99c78 per PACKET.md); claims stood attached to lane 14 at issuance and the claim run in this pass read 'already claimed by lane 14' on every key, per the coordinator commission of 2026-12-06 09:26 EST; venue guard verdict: guard-clean per PACKET.md; whole read entire of the MTS Systems Corporation Form 10-K for the fiscal year ended September 29, 2012 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "EXITED_YE",
+   "dedesignated": false,
+   "evidence": "Derivatives note: 'In January 2011, the Company entered into forward interest rate swaps with a total notional amount of $27.0 million effective December 2011 to pay fixed interest rates ranging from 1.02% to 1.08% in exchange for interest received at monthly U.S. LIBOR', the swaps ran during fiscal 2012, and the note then states the arrangements 'expired and, as a result, the Company had no outstanding interest rate swap arrangements at September 29, 2012' (at October 1, 2011 outstanding swaps had total notional of $24.0 million). A rate position held in the anchor year and exited by expiry before the anchor: ir EXITED_YE. Expiry is not a dedesignation and the flag is false.",
+   "features": {
+    "ir.exited": "interest rate swaps held during fiscal 2012 (forward swaps of $27.0 million notional effective December 2011, pay fixed 1.02% to 1.08% against monthly LIBOR) that expired before September 29, 2012, leaving no swap arrangements outstanding at the anchor"
+   },
+   "location": "Derivatives note (interest rate swap arrangements expired; none outstanding at September 29, 2012)"
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Derivatives note: 'At September 29, 2012 and October 1, 2011, the Company had outstanding cash flow hedge currency exchange contracts with gross notional U.S. dollar equivalent amounts of $60.4 million and $54.7 million, respectively... the net notional U.S. dollar equivalent amount of contracts outstanding were $49.7 million and $46.8 million at September 29, 2012 and October 1, 2011... At September 29, 2012, the net market value of the foreign currency exchange contracts was a net liability of $0.7 million.' Currency exchange contracts designated as cash flow hedges standing at the anchor: fx ACTIVE_YE. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "fx.forwards": "foreign currency exchange contracts outstanding at September 29, 2012, designated cash flow hedges, gross notional $60.4 million (net notional $49.7 million), net market value a liability of $0.7 million"
+   },
+   "location": "Note 1 / derivatives disclosure (currency exchange contracts outstanding at September 29, 2012)"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative, no bifurcated embedded feature, no freestanding warrant outstanding at the anchor and no own convertible instrument carrying at the anchor. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

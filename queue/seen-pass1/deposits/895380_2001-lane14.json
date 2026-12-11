@@ -1,0 +1,55 @@
+{
+ "accession": "0001045969-02-000521",
+ "cik": 895380,
+ "fiscal_year": 2001,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/895380_2001 (drawn as 1045969_2001; PACKET.md + primary.bin = Form 10-K d10k.txt, 187,697 B, sha256 0ab1c17bb287017b90cd862a05c347e0e2c05efa466a538b441729401daf1c0c per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 07:19 EST (tranche t90, issued order as commissioned); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Diametrics Medical, Inc. Form 10-K for the fiscal year ended December 31, 2001 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Express statement in the market risk discussion: 'The Company does not use derivative financial instruments to manage interest rate risk', with the line of credit and bank loan balances under $1 million and under $50,000 respectively and all other debt at fixed rates. No rate position at the anchor: INACTIVE.",
+   "features": {
+    "ir.nonuse": "express statement that the company does not use derivative financial instruments to manage interest rate risk"
+   },
+   "location": "Item 7A / market risk discussion (interest rate risk)"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Warrant note: 'At December 31, 2001, stock purchase warrants representing 1,406,667 shares were exercisable', with a rollforward table of warrants outstanding under the arrangements (1,414,667 shares outstanding at the beginning of 2001 at exercise prices of $4.53 to $8.40). Freestanding stock purchase warrants exercisable and outstanding at the anchor price eq ACTIVE_YE under R-B2. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "freestanding stock purchase warrants exercisable at December 31, 2001 representing 1,406,667 shares (exercise prices $4.53 to $8.40 in the rollforward table)"
+   },
+   "location": "Warrants note (stock purchase warrants exercisable at December 31, 2001)"
+  }
+ }
+}

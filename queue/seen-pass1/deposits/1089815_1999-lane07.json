@@ -1,0 +1,66 @@
+[
+ {
+  "accession": "0001005477-00-002653",
+  "cik": "1089815",
+  "fiscal_year": "1999",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1089815_1999/primary.bin read whole: Form 10-K of U.S. Neurosurgical, Inc. for the fiscal year ended December 31, 1999 (filed 2000-03-30), including audited consolidated financial statements and Notes A-K at Item 14 (F-1 to F-13) and EX-27 read in place; Part III Items 10-14 and signature block excepted per read rules (Item 13 read for the settlement/repurchase facts). Guard-clean packet face sustained on the body - the staged body is the complete 10-K with statements in the primary, not a shell. Header COMPANY DATA names US NEUROSURGICAL INC, CENTRAL INDEX KEY 0001089815, matching the key CIK; accession first segment 0001005477 is the filing agent's CIK. Cover and conformed period (19991231) agree: fiscal year ended December 31, 1999, calendar-year filer - fiscal_year 1999 as keyed, no re-key. Post-read stem sweep over the full text, every hit eyeballed: swap/notional/collar/cross-currency/credit default/bifurcat-/embedded/NPNS/normal purchase/dedesignat-/hedg-/derivative/futures/floor/letter of credit/standby/warrant/convertib-/LIBOR all zero hits; option (7) resolves to lease renewal options, NYU's equipment purchase option and employment termination options; guarante- (2) is the uptime guarantee in the equipment agreements; forward (3) is forward-looking boilerplate; interest rate (3) is the fair-value note and capital-lease implicit rates; cap hits are capital/caption/capacity substrings only.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest-rate contract of any form anywhere in the filing: zero sweep hits for swap, notional, collar, LIBOR, hedg-, derivative. The whole rate surface is the registrant's own financing: DVI capital leases (Knife 1 at an implicit rate of approximately 10.4% after the March 1997 refinancing; Knife 2 lease below), DVI loans at 12.0% and between 12% and 12.9%, and the May 1999 Settlement Notes at a fixed 6% per annum (Notes D, G; Item 13). Note A[9] fair values: lease and loan rates approximate market rates - no derivative instrument is listed among the Company's financial instruments.",
+    "location": "Note D (F-9/F-10); Note A[9] (F-8); Item 7 Liquidity; Note K (F-13)",
+    "features": {
+     "anchor_position": "none - no swap, cap, floor, fixing or rate option held or written at December 31, 1999",
+     "named_call_1": "Knife 2 capital lease rate term: lease payments provide for interest at the higher of 12.0% or that rate adjusted for any increase in the thirty month Treasury Note rate (Note D). Counter-reading - a 12% floor plus Treasury indexation as a rate derivative grounding ir. Not taken: it is a pricing term inside the registrant's own capital-lease borrowing - the registrant is the lessee/payer and holds no option, cap or floor; a lender-protective minimum rate and index pass-through in the registrant's own financing is not a freestanding position (borrower-side rate terms in own facilities are not positions).",
+     "named_call_2": "Cobalt reloading financing at prime plus one percent (Note K). Counter-reading - a floating-rate borrowing as rate usage. Not taken: the agreement is dated February/March 2000, a post-anchor subsequent event that cannot ground FY1999, and a prime-based pricing term in the registrant's own borrowing in any event."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No currency contract, exposure passage or foreign operation anywhere in the filing: zero sweep hits for swap, cross-currency, hedg-, derivative, forward (other than forward-looking boilerplate). Operations are wholly domestic (Gamma Knife centers at Kansas City, MO and New York, NY; offices in Rockville, MD); all revenue is U.S. hospital reimbursement. Item 7A Quantitative and Qualitative Disclosures About Market Risk reads 'None'. No cross-currency swap exists, so no CCIRS question arises.",
+    "location": "Item 1 Business; Item 7A; whole-body sweep",
+    "features": {
+     "anchor_position": "none - no FX forward, option or swap at December 31, 1999",
+     "ccirs": "none - no swap of any form named anywhere in the filing"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity, futures or forward book of any kind: zero sweep hits for futures, hedg-, derivative, NPNS, normal purchase. The only commodity-adjacent surface is cobalt-60 for the Gamma Knives, supplied by Elekta Instruments under purchase and maintenance agreements for the registrant's own treatment centers - physical supply for its own operations, never market-carried or net-settled, so no derivative forward book exists for the NPNS-absence rule to attach to.",
+    "location": "Item 1 (Gamma Knife Supply and Servicing); Note K (F-13); whole-body sweep",
+    "features": {
+     "anchor_position": "none - no commodity contract held or written at December 31, 1999",
+     "named_call_1": "Cobalt reloading agreement with Elekta, $650,000 (Note K; Item 1 Gamma Knife Financing). Counter-reading - a forward purchase of cobalt as a commodity forward book with no NPNS election stated. Not taken: the agreement was entered February 8, 2000, post-anchor, and is in any event a physical purchase of a source for the registrant's own equipment, physically settled - the physical own-supply form, not a derivative forward book."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative and no fee-earned, loss-reserved guarantee programme running to third-party holders: zero sweep hits for credit default, letter of credit, standby, derivative. The registrant purchases professional and general liability insurance (Item 1, Liability Insurance) - it writes no insurance or guarantee. The only guarante- hits are the uptime guarantee in the RMC/NYU equipment agreements. The Settlement Notes are the registrant's own promissory notes, secured by a second-priority security interest in its own receivables - the registrant is the obligor, not a credit supporter of a third party.",
+    "location": "Item 1 (Liability Insurance); Notes A[1], B, C, G (F-7/F-8, F-11/F-12); Item 13",
+    "features": {
+     "anchor_position": "none - no credit-contingent payout written at December 31, 1999",
+     "named_call_1": "Spin-off indemnity: U.S. Neuro agreed to indemnify GHS with respect to liabilities and claims attributable to events occurring before May 27, 1999 (Note A[1]). Counter-reading - a written contingent payout classing cr by underlying risk. Not taken: a transaction indemnity to the former parent inside the separation agreements - no fee earned, no loss reserve, no programme running to third-party holders; own-group/transaction support, not the financial-guarantee form.",
+     "named_call_2": "Uptime guarantee in the RMC equipment agreement and NYU agreement (Notes B[1], C). Counter-reading - a guarantee written by the registrant classing cr. Not taken: a service-performance undertaking on the registrant's own equipment services, payable in service performance, not a payout on any third party's credit event."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No held or written option, warrant or convertible over any firm's stock: zero sweep hits for warrant, convertib-, derivative. Basic and diluted EPS are identical and the statements carry no dilutive securities; the only equity events of 1999 are the spin-off issuance of the registrant's own common stock and GHS capital contributions (Statement of Changes in Stockholders' Equity, F-5) - eq.issuer side only. Held side empty: the Company holds no investment securities (EX-27 securities 0).",
+    "location": "Item 5; Statement of Changes in Stockholders' Equity (F-5); Notes C, G; Item 13; EX-27",
+    "features": {
+     "anchor_position": "none - no held warrant/option over another firm's stock at December 31, 1999",
+     "eq.issuer": "common stock issued in the September 17, 1999 spin-off distribution from GHS; no options, warrants or convertibles over own shares disclosed outstanding",
+     "named_call_1": "USN Agreement repurchase right: the Company possessed the right to repurchase the aggregate 20% interest in USN held by Brown and Kirshenbaum, exercisable during the third through sixth years of the 1993 agreement, and exercised it in 1996 (Item 13; Note G). Counter-reading - a held call option over an equity interest grounding eq, with the May 1999 settlement an in-year closure (EXITED_YE). Not taken: the underlying interest is the registrant's OWN equity (an interest in USN itself), so the right is issuer-side (eq.issuer non-usage), and the exercise was in 1996, pre-period for FY1999 in any event; the 1999 settlement merely paid for the earlier repurchase through GHS stock and plain 6% promissory notes - no option was exercised or closed in 1999.",
+     "named_call_2": "NYU's option to purchase the Gamma Knife equipment at an appraised market value price, and NYU's renewal options (Note C; Item 2). Counter-reading - a written option outstanding at the anchor grounding eq. Not taken: the underlying is physical equipment owned by the registrant under a facility agreement, not another firm's equity securities, and the options are held by the counterparty, not the registrant."
+    }
+   }
+  }
+ }
+]

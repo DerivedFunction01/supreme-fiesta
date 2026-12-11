@@ -1,0 +1,55 @@
+{
+ "accession": "0001204459-11-002760",
+ "cik": 1375576,
+ "fiscal_year": 2011,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1375576_2011 (drawn as 1204459_2011; PACKET.md + primary.bin = Form 10-K form10k.htm, 364,262 B, sha256 4d0aeef61ab3cdf668a21ba6d6bf3bc12a735be7aed31688bfe085a1ba8dc729 per PACKET.md); claims stood attached to lane 14 at issuance and the claim run in this pass read 'already claimed by lane 14' on every key, per the actuator issuance of 2026-12-06 08:24 EST (tranche t93; the fifth drawn key 1010412_2011 is guard-held and was not read); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Lithium Exploration Group, Inc. Form 10-K for the fiscal year ended June 30, 2011 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Subsequent-events / financing disclosure: 'On June 29, 2011 we entered into a securities purchase agreement with one investor. Pursuant to the terms of the agreement, the investor acquired convertible debentures with an aggregate total principal of $1,500,000. We received the initial $1,000,000 on June 29, 2011 and the remaining $500,000 on July 13, 2011.' The debentures are convertible at the lesser of 65% of the lowest reported sale price over the twenty trading days before conversion or $0.83 per share, with anti-dilution protection; 'Along with the debentures, we also issued warrants to acquire a total of 1,807,229 shares of our common stock for a period of five years at a price of $0.913 per share', with cashless exercise provisions. The debentures (funded tranche received June 29, 2011) and the five-year warrants stand at June 30, 2011: eq ACTIVE_YE on the issuer payload under R-B2. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "convertible debentures sold June 29, 2011 (aggregate principal $1,500,000; $1,000,000 funded at June 30, 2011, the balance funded July 13, 2011) convertible at the lesser of 65% of the lowest 20-day sale price or $0.83 per share, and freestanding warrants over 1,807,229 shares at $0.913 for five years with cashless exercise, both standing at June 30, 2011"
+   },
+   "location": "Financing / securities purchase agreement disclosure (June 29, 2011 convertible debentures and warrants)"
+  }
+ }
+}

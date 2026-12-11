@@ -1,0 +1,60 @@
+{
+ "accession": "0000016160-16-000061",
+ "cik": 16160,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Item 7A and Note 15 state expressly, anchor-dated at May 28, 2016: \"Under our current policies, we do not use interest rate derivative instruments to manage our exposure to interest rate changes\" and \"We maintain all of our debt as fixed rate in nature\" (R-D5); Note 9 debt is plain fixed-rate notes payable at 5.40%-6.40% and the 5.45% Series A Senior Secured Notes (repaid in fiscal 2016); the swap stem returns zero hits filing-wide and no cap, collar, floor or CCIRS is named anywhere. No position at the anchor and no in-year rate-derivative use: INACTIVE.",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap is named anywhere in the filing (R-B1 not engaged)",
+    "ir.nonuse": "express anchor-dated non-use statement in Item 7A and Note 15; all borrowings are plain fixed-rate notes payable (5.40%-6.40%) and senior secured notes (5.45%, repaid in-year); swap/notional/collar stems zero hits filing-wide; not a lender (no IRLC/LHFS, bank-pipeline form not engaged)"
+   },
+   "location": "Item 7A Interest Rate Risk; Note 15 Fair Value Measures (debt fair value passage); Note 9 Credit Facilities and Long-Term Debt",
+   "state": "INACTIVE"
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "No foreign-exchange contract or cross-currency instrument of any form is named anywhere in the filing - the foreign exchange and cross-currency stems return zero hits filing-wide, and no CCIRS stands to engage R-B1; operations are domestic (U.S. regions only), and accumulated other comprehensive income carries only available-for-sale securities marks and postretirement benefit amounts, with no translation component (R-D2). The foreign government obligations in the investment portfolio are available-for-sale debt securities, not FX derivatives. No position at the anchor and no in-year FX use: INACTIVE.",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency interest rate swap is named anywhere (R-B1 not engaged)",
+    "fx.nonuse": "no spot, forward, swap or option on any currency pair held or used; foreign exchange / cross-currency stems zero hits filing-wide; AOCI holds no translation component (AFS marks and postretirement only)"
+   },
+   "location": "Whole body; stem sweep over the whole filing (foreign exchange / cross-currency zero hits); Consolidated Statements of Comprehensive Income; Note 16 Investment Securities",
+   "state": "INACTIVE"
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "Note 15's recurring fair-value table at May 30, 2015 - the opening balance sheet of the fiscal year this report covers - carries \"Commodity contracts\" as a Level 2 asset of $82K measured at fair value on a recurring basis; the corresponding table at the anchor, May 28, 2016, carries no commodity contracts line and no commodity contract asset or liability stands anywhere on the anchor balance sheet. A commodity contract position therefore stood at the opening of the year and none stands at the anchor: EXITED_YE (the $82K size does not decide, R-D6). Item 7A states the Company generally does not enter into long-term contracts to purchase corn and soybean meal or hedge against increases in their price, and no commodity contract activity is narrated for the year; the contracts were never designated as hedges, so no dedesignation event exists. The forward commodity price curves named in Note 15 are valuation inputs for the Maxim contingent consideration, not a held commodity position.",
+   "features": {
+    "cp.contracts_fv": "commodity contracts carried as a Level 2 recurring fair-value asset of $82K at May 30, 2015 (opening balance sheet of the reported fiscal year) and absent entire from the May 28, 2016 fair-value table and balance sheet - held into the year, none at the anchor",
+    "cp.nonuse_anchor": "Item 7A: the Company generally does not enter into long-term contracts to purchase corn and soybean meal or hedge against increases in the price of corn and soybean meal; no NPNS election is named anywhere"
+   },
+   "location": "Note 15 Fair Value Measures (recurring fair-value tables at May 30, 2015 and May 28, 2016); Item 7A Commodity Price Risk; Consolidated Balance Sheets",
+   "state": "EXITED_YE"
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "No credit default swap is bought or sold and no credit-contingent payout programme stands - the credit default stem returns zero hits filing-wide and no sold credit protection, securitization credit support or financial-guarantee book is carried, so R-B15 is not engaged. Note 13: the Company maintains standby letters of credit with a bank totaling $3.7M at May 28, 2016, collateralized with its own cash and issued for the benefit of certain insurance companies - the Company is the account party supported by the bank, not a protection seller, and ordinary-course standby letters of credit price cr INACTIVE in any case under lane 13's line. The Maxim contingent consideration (Level 3 earn-out, $1,024K at May 30, 2015, paid in full during fiscal 2016) pays on the acquired business's performance, not on any credit event - class-unspecified acquisition consideration under R-B12. No credit position at the anchor and no in-year credit-derivative use: INACTIVE.",
+   "features": {
+    "cr.cds": "found-absent - no credit default swap bought or sold; credit default stem zero hits filing-wide; no protection/guarantee programme form carried as a book (R-B15 not engaged)",
+    "cr.standby_lc": "standby letters of credit $3.7M maintained by the Company with a bank at May 28, 2016, cash-collateralized, for the benefit of certain insurance companies (Note 13) - the Company is the account party, not the protection seller; ordinary-course standby LCs price cr INACTIVE"
+   },
+   "location": "Note 13 Contingencies - Financial Instruments (standby letters of credit); Note 15 Fair Value Measures (contingent consideration rollforward); MD&A Capital Resources and Liquidity",
+   "state": "INACTIVE"
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "The entire own-share complex is issuer-side under R-B2 on the eq.issuer payload: employee stock options under the equity plans (none outstanding at May 28, 2016 or May 30, 2015; the last 46,000 were exercised in fiscal 2015), 288,900 shares of restricted stock outstanding under the 2012 Omnibus Plan, and cash-settled stock appreciation rights under the 2005 SAR Plan - ASC 718 compensation awards under the issuer's own plans, liability-classified as awards (obligation $1.4M at May 30, 2015; the remaining 26,900 rights were exercised in fiscal 2016 and the obligation is zero at the anchor), not freestanding instruments issued to capital providers, so the R-B2 freestanding exception does not engage. The Class A common stock's conversion into Common Stock is a feature of the issuer's own two-class capital structure (Note 14), carried on the eq.issuer payload. Item 12 states expressly there were no outstanding options, warrants or rights as of May 28, 2016; no warrant is outstanding, no own-share forward or ASR stands (treasury shares arise only from plan funding and spot activity, R-B10 not engaged), and no derivative liability stands on the anchor balance sheet. No eq position at the anchor and no freestanding in-year eq use: INACTIVE.",
+   "features": {
+    "eq.freestanding": "found-absent - no freestanding liability-classified own-share instrument (warrant, convertible or forward) issued to a capital provider is carried at the anchor or used in-year; Item 12 states no options, warrants or rights outstanding at May 28, 2016",
+    "eq.issuer": "employee stock options (none outstanding at either anchor), restricted stock (288,900 shares) under the 2012 Omnibus Plan, cash-settled SARs under the 2005 Rights Plan (ASC 718 liability awards, fully exercised in fiscal 2016, obligation zero at the anchor), and the Class A convertible common stock capital structure - all issuer-side share compensation / own capital structure under R-B2"
+   },
+   "location": "Note 11 Stock Compensation Plans; Note 14 Capital Structure; Item 5 / Item 12 equity compensation plan table; Consolidated Balance Sheets",
+   "state": "INACTIVE"
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2015,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/16160_2015 (PACKET.md + primary.bin = Form 10-K calm-20160528x10k.htm, 3,319,869 B, sha256 1c4e339170a2dd0f767f21424642187b2e085356c2e34fbc87b062be018b787b per PACKET.md, verified on disk); the packet carries no exhibit files, so the packet's document set is PACKET.md + primary.bin entire. Whole read entire and in order: cover (Cal-Maine Foods, Inc., Commission file number 000-04892, fiscal year ended May 28, 2016 - the filer's fiscal 2016, keyed FY2015 at the register), Part I Items 1-4, Part II Items 5-9B including Item 7 MD&A, Item 7A and Item 8 (audited consolidated financial statements with Notes 1-17), Part III Items 10-14 incorporated by reference to the definitive proxy statement under the known-empty exclusion, Part IV Item 15 with the exhibit index, and the signature block; broad stem sweep run after the read (swap, notional, collar, floor, cap, forward, futur, option, warrant, convertib, embedded, bifurcat, hedg, dedesignat, commodit, credit default, guarantee, cross-currency, foreign exchange) with every hit eyeballed. Guard: PACKET.md records the part-shell block fired on the primary and overridden on content verification at issuance (not guard-clean on its face) - evaluated on the staged body itself, the body proves whole: Parts I-IV stand entire in sequence with Item 7A and Item 8 markers and the complete statements substance present, so coverage is whole."
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "accession": "0001144204-09-042647",
+    "cik": "1440799",
+    "fiscal_year": "2009",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Form 10-K for the fiscal year ended April 30, 2009, staged packet primary.bin read whole (Parts I, II, III, IV, signatures, and the Item 8 financial statements with Notes 1-9 on F-pages F-1 to F-16 riding after the signature block). Packet guard face reads BLOCKED partial-part shell (Part II absent) - not sustained on the body: Part II Items 5-9B and the full audited statements and notes are present in the staged document. Accession first segment 1144204 differs from the key CIK and is the filing agent's CIK; the staged document carries no SEC submission header / COMPANY DATA block (single-document capture), so header verification was not available on the body; the cover names the registrant Management Energy, Inc., Commission File Number 333-152608; deposited under the key CIK 1440799.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate contract of any form anywhere in the filing; stem sweep swap/notional/collar/floor/LIBOR all zero. Balance sheet at April 30, 2009 carries no debt at all (liabilities are accounts payable $41,295 and accrued expenses $100,917 only). MD&A market-risk disclosure: 'Our note payables are at a fixed rate and, thus, are not exposed to interest rate risk.' Item 7 also states no significant off-balance sheet arrangements.",
+        "location": "Item 7 (Quantitative and Qualitative Disclosures About Market Risk; Off-Balance Sheet Arrangements); Balance Sheets F-3",
+        "features": {
+          "instruments": "none",
+          "debt_at_anchor": "none outstanding",
+          "rate_disclosure": "note payables described as fixed rate, not exposed to interest rate risk"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No currency contract, cross-currency instrument or foreign-currency exposure disclosed; operations are a single Montana coal leasehold with no revenues; sweep cross-currency zero and no currency position language anywhere. No CCIRS question arises.",
+        "location": "Whole filing; Notes 1-9 (F-7 to F-16)",
+        "features": {
+          "instruments": "none",
+          "ccirs": "none"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Exploration-stage company: no coal produced, sold or under contract; no revenues from continuing operations; no futures, forwards or commodity contracts (sweep futures zero; 'forward' hits are forward-looking-statement boilerplate and NOL carryforwards only). The Bridger Lease is an operating mining lease (minimum annual payment $62,541 plus 12.5% royalty on coal if mined), a physical leasehold commitment, not a derivative forward book, so no NPNS election question attaches.",
+        "location": "Item 1 (Description of Business); Item 7 (Results of Operations); Note 4 Commitments and Contingencies (F-12)",
+        "features": {
+          "instruments": "none",
+          "npns_election": "none stated and no derivative forward book for an election to attach to",
+          "operations": "exploration stage; no production or sales"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No guarantee, letter of credit, standby commitment or credit-contingent payout written by the registrant (sweep guarante- sole hit is 'cannot guarantee that any employee will remain employed'; letter of credit and standby zero). Note 2 concentration-of-credit-risk language is holder-side exposure on the company's own cash. The January 14, 2009 asset sale had the buyer assume the company's liabilities - a sale term / support received, not a written credit-contingent payout by the registrant.",
+        "location": "Note 2 (Concentration of Credit Risk) F-8; Note 7 Discontinued Operations F-15",
+        "features": {
+          "instruments": "none",
+          "guarantees_written": "none"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Held side empty: no warrants, options or convertible securities held over any other firm's stock, and no dilutive securities outstanding at April 30, 2009 or 2008. All equity-linked surface is issuer-side: plain common stock issuances only; Note 2 states 'The Company has not issued any stock options' and Item 5 states there is no equity compensation plan. Named calls: (1) the Monarch Bay placement agreement promises warrants equal to 3%/5% of shares issued in a future financing - no financing occurred in FY2009, no expense was incurred under the agreement and no warrants were issued or outstanding at the anchor; counter-reading (a written freestanding warrant commitment grounding eq) not taken: unissued and contingent, and in any event the registrant's own issued warrants, i.e. eq.issuer non-usage. (2) PRCC's exclusive option to acquire two land parcels in fee simple (expired January 26, 2009) - counter-reading (a held option) not taken: the option was PRCC's, the registrant never acquired PRCC (Acquisition Agreement terminated March 31, 2009), and an option over real property is not an option over another firm's equity securities.",
+        "location": "Note 2 (Stock-Based Compensation; Net Loss Per Share) F-9/F-10; Item 5; Item 13 and Note 3 (Monarch Bay agreement; PRCC option)",
+        "features": {
+          "eq.issuer": "common stock only; no stock options issued; no equity compensation plan; no dilutive securities at April 30, 2009",
+          "contingent_warrants": "Monarch Bay placement-agent warrants at 3%/5% of shares issued in a future financing; none issued, none outstanding at the anchor"
+        }
+      }
+    }
+  }
+]

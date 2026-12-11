@@ -1,0 +1,65 @@
+[
+  {
+    "accession": "0001193125-22-092006",
+    "cik": "1841258",
+    "fiscal_year": "2021",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "primary.bin (Form 10-K, d262792d10k.htm) read entire except Part III Items 10-14 and signature block; no exhibit.bin/exhibit2.bin in packet and no EX-13 designated. Packet census names the drawn CIK as the filer itself (European Biotech Acquisition Corp.); body cover agrees - no packet-face vs body discrepancy. Accession first segment 1193125 is the filing agent's CIK; dei EntityCentralIndexKey 0001841258 confirms the registrant is the key CIK.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express non-use stated twice (MD&A Critical Accounting Policies and Note 2): 'We do not use derivative instruments to hedge exposures to cash flow, market, or foreign currency risks.' Whole read plus stem sweep: swap 0, notional 0, cross-currenc 0 hits; the only interest-rate hits are negative-rates risk prose about U.S. Treasury bills held in the Trust Account - exposure prose, no rate contract of any form in any period. No CCIRS, so no ir.ccirs double-grounding arises.",
+        "location": "MD&A - Critical Accounting Policies, Derivative Warrant Liabilities; Note 2 - Derivative warrant liabilities policy; Item 1A negative-interest-rate risk factor",
+        "features": {
+          "ir.ccirs": "found-absent",
+          "ir.nonuse": "found",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Same express non-use sentence covers foreign currency risks. No currency contract, forward, or swap anywhere (swap 0, cross-currenc 0); the foreign-currency hits are the non-use sentence and hypothetical prose about a future non-U.S. target's revenues. Dutch tax-residency / EUR discussion is tax prose, not a currency position. No CCIRS.",
+        "location": "MD&A - Critical Accounting Policies, Derivative Warrant Liabilities; Note 2; Item 1A foreign-operations risk factors",
+        "features": {
+          "fx.ccirs": "found-absent",
+          "fx.nonuse": "found",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent on a whole read: commodit 0, futures 0, collar 0, NPNS/'normal purchase' 0 hits; the registrant is a pre-combination SPAC with no operations, no commodity book, and no forward contracts, so no NPNS election question attaches to any contract.",
+        "location": "Whole filing (Items 1-9B and Notes 1-10); stem sweep over the full body",
+        "features": {
+          "cp.npns": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit derivative, CDS, standby letter of credit, or written guarantee programme: 'credit default' 0, standby 0, 'letter of credit' 0 hits; all 5 guarante hits are the colloquial 'no guarantee that' in risk-factor prose. Note 2's Concentration of Credit Risk passage prices counterparty exposure borne on the Company's own cash/Trust accounts, not protection written. The Sponsor's agreement to be liable for third-party claims reducing the Trust Account is support of the registrant's own offering structure - no fee earned by the Company, no loss-reserved programme paying on third-party credit events - so the R-B15 counter-reading is recorded and not taken.",
+        "location": "Note 2 - Concentration of Credit Risk; Item 1/Item 1A sponsor-indemnity passages; whole read",
+        "features": {
+          "cr.guarantee_written": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Governing call - R-B2 v2/v3 classification split: the filing liability-classifies BOTH freestanding warrant classes under ASC 815-40. Note 2 / MD&A: 'The 4,251,595 warrants issued in connection with the Initial Public Offering (the Public Warrants) and the 151,699 Private Placement Warrants are recognized as derivative liabilities in accordance with ASC 815-40... the Company recognizes the warrant instruments as liabilities at fair value and adjusts the instruments to fair value at each reporting period... any change in fair value is recognized in the statement of operations.' Balance sheet at December 31, 2021 carries Derivative warrant liabilities $2,641,980; Note 9 splits it Public warrants $2,550,960 (Level 1) / Private placement warrants $91,020 (Level 2); Note 8 states both classes outstanding at December 31, 2021; FY2021 earnings carry a $2,884,910 gain on change in fair value of derivative warrant liabilities. Counter-reading recorded and not taken: under the v1 issuance-alone form, warrants the firm issues are financing instruments carried under eq.issuer only (the Galena/Humacyte panel shape) - defeated because R-B2 as amended makes the filing's own classification govern freestanding own-share instruments, and here both classes are liability-classified, so the ACTIVE rests on both classes (contrast the one-filing-two-classes form where only the private class is liability-classified). Second counter-reading recorded and not taken: the Item 1A phrase 'derivative liabilities related to embedded features contained within our warrants' as an R-B7 embedded-feature carve-out - the warrants are freestanding instruments and Notes 2/8 treat the warrants themselves as the ASC 815-40 derivative liabilities, not a bifurcated feature of a host contract. No hedge designation exists, so no dedesignation event; flag FALSE. Class A shares subject to possible redemption are temporary equity under ASC 480, not an eq derivative position; no held warrant/option over another firm's stock and no entered equity swap/forward/ASR.",
+        "location": "Note 8 - Derivative Warrant Liabilities; Note 9 - Fair Value Measurements; Note 2 - Derivative warrant liabilities policy; Balance Sheet (F-3); MD&A - Critical Accounting Policies",
+        "features": {
+          "eq.issuer": "found",
+          "eq.warrants_held": "found-absent",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

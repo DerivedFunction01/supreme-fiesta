@@ -1,0 +1,60 @@
+[
+ {
+  "accession": "0001165527-14-000161",
+  "cik": "1569340",
+  "fiscal_year": "2013",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "primary (Form 10-K, g7318.txt, complete submission text; audited financial statements and Notes 1-7 in the primary; no exhibit.bin in the packet and no EX-13 designated -- Item 15 exhibits are charter documents, SOX certifications and XBRL data files, none carrying financial-statement substance; Part III Items 10-14 and signature block excluded per protocol as known-empty). Guard-clean face SUSTAINED on the body: the staged primary (129,716 B, sha256 verified against PACKET.md) is the complete 10-K of a development-stage shell company with the audited statements in place -- no delegation to any uncaptured exhibit, no paper stub, not a shell in the document-set sense (the registrant's 'shell company' checkbox is its Rule 12b-2 status, not a document form). Fiscal year verification: the cover designates 'For the fiscal year ended December 31, 2013' -- calendar-year filer, no 52/53-week or plus-or-minus-one question; fiscal_year 2013 as keyed. Accession 0001165527-14-000161: first segment 1165527 differs from the key CIK and is the filing agent's segment (the staged text carries no SGML header block; the cover names Ticket To See, Inc., Commission file number 333-187049, and the capture manifest keys the filing to CIK 1569340) -- deposited under cik 1569340. Coverage whole: full read (Items 1-9B, 15, statements and all notes) plus post-read stem sweep -- deriv-/hedg-/swap-/notional/futures/collar/cross-currency/'credit default'/'normal purchase'/NPNS/embedded/bifurcat-/dedesignat-/standby/'letter of credit' all zero hits; every forward hit is forward-looking-statements boilerplate or NOL carryforwards; every guarante- hit is the 'cannot guarantee' prose sense; the sole warrant hit is Note 2's express absence statement.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest rate contract of any form anywhere in the filing: 'swap' zero hits on the sweep, no cap/floor/collar/FRA, no notional. The registrant's only borrowing is a $1,099 non-interest bearing, unsecured, due-on-demand loan payable to its sole officer/director (Note 3; balance sheet 'Note payable - Related party'); cash paid for interest is $-- in all periods (cash flow statement supplemental disclosure). No Item 7A appears (smaller reporting company) and no rate-risk programme or policy passage is stated anywhere.",
+    "location": "Whole filing; Note 3 (Loan Payable - Related Party); Balance Sheet at December 31, 2013",
+    "features": {
+     "read.coverage": "whole",
+     "ir.ccirs": "found-absent: no cross-currency swap or any swap exists in the document set"
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No currency contract, programme, or foreign-currency debt of any kind: 'currenc-' surface is confined to the statement that financial statements are presented in US dollars; operations are a planned US online ticketing platform (the sole officer operates from Ireland, an operating fact with no FX instrument, exposure programme, or contract stated). Looked-and-absent over the whole read and sweep.",
+    "location": "Whole filing; Item 1 (Business) and Note 1 (Basis of Presentation)",
+    "features": {
+     "read.coverage": "whole",
+     "fx.ccirs": "found-absent: no cross-currency swap exists in the document set"
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity surface of any kind: no commodity contract, futures position, or forward book ('futures' and 'commodit-' zero hits on the sweep apart from industry prose); the registrant is a pre-revenue development-stage company with no operations, no customers, and no purchase commitments stated. No forward book exists, so no NPNS election is stated and the absence rule does not attach.",
+    "location": "Whole filing; Item 1 (Business) and Item 7 (MD&A)",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit-contingent payout, guarantee written, standby letter of credit, or letter of credit of any kind: 'credit default'/'standby'/'letter of credit' zero hits; every guarante- hit is the 'cannot guarantee' prose sense in forward-looking and business-plan text. Off-balance sheet arrangements are expressly negated (Item 7: 'We do not have any off-balance sheet arrangements'). No fee earned, no loss reserve, no third-party-holder programme -- the R-B15 Farmer Mac form is not met on any element.",
+    "location": "Whole filing; Item 7 (Off-Balance Sheet Arrangements); Notes 1-7",
+    "features": {
+     "read.coverage": "whole"
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract entered or held: no equity swap, forward, purchased option, ASR, or warrant/option held on another firm's stock. Issuer side under eq.issuer: the only own-share instruments ever issued are plain common stock -- 5,500,000 shares to the founder on October 5, 2012 for $22,000 and 2,000,000 shares to 27 investors under the Form S-1 in 2013 for $20,000; 7,500,000 shares outstanding at December 31, 2013. Note 2 states expressly: 'There were no outstanding stock options or warrants.' Item 5: 'We do not have any equity compensation plans.' EPS note: 'The Company has no potential dilutive instruments.' Named call: the Item 1A dilution risk factor ('we expect it will be necessary for us to issue additional equity or convertible debt securities') is hypothetical future-issuance prose -- counter-reading (a stated convertible-issuance programme as an issuer position) not taken: no convertible instrument is issued or outstanding anywhere in the filing, the balance sheet carries common stock and additional paid-in capital only, and permission/intent language is not an instrument (R-B8); eq.issuer is therefore recorded as a payload describing plain common stock only, with warrants/convertibles/options found-absent.",
+    "location": "Note 2 (Capital Stock); Item 5 (Recent Sales of Unregistered Securities; Equity Compensation Plans); Balance Sheet at December 31, 2013; Item 1A dilution risk factor",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "found: plain common stock only -- 5,500,000 founder shares issued Oct 5, 2012 ($22,000) and 2,000,000 S-1 shares issued in 2013 ($20,000); 7,500,000 shares outstanding at Dec 31, 2013; no warrants, options, or convertible instruments issued or outstanding (Note 2 express statement); no equity compensation plans"
+    }
+   }
+  }
+ }
+]

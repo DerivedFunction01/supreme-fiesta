@@ -1,0 +1,85 @@
+[
+ {
+  "accession": "000101287001500031",
+  "cik": "1012870",
+  "fiscal_year": "2000",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Residue packet queue/seen-pass1/packets/1012870_2000/packet.txt (single text body; header line 'CIK 1012870 FY2000 accession 000101287001500031'). Accession first segment 1012870 equals the key CIK exactly - the accession is the registrant's own, not a filing-agent prefix and not the paper-filing placeholder 9999999997; registrant verified on the body cover: DURECT CORPORATION, Commission File No. 000-31615. Cover designates 'For the fiscal year ended December 31, 2000' - a calendar-year filer designating by the ending year; FY2000 as keyed, NO re-key. Anchor December 31, 2000. GUARD DISPOSITION: the body is the complete Form 10-K (d10k.txt): cover, Parts I-IV, Item 7A, Item 8 with audited financial statements and Notes 1-11 riding in the primary, Schedule II, document running through the signature block (p. 76). The Item 14 exhibit index designates no EX-13 - the financial statements are filed in the primary itself ('submitted in a separate section beginning on page F-1 of this report'), so nothing is delegated to an absent carrier; not a paper stub, not truncated. Read entire except Part III Items 10-14 and the signature block. Post-read stem sweep (hit counts): deriv 20, hedg 8 (both stems confined to the two SFAS 133 passages, each carrying an express non-use statement, plus 'derive' verb forms), swap 0, notional 0, cross-currenc 0, credit default 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0, futures 0, standby 0, warrant 30, guarante 1 (forward-looking boilerplate), forward 18 (tax carryforwards / 'carried forward' only), option 161 (stock compensation plans) - every hit eyeballed.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Express non-use stated twice: MD&A (Recent Accounting Pronouncements): 'we currently do not invest in derivative instruments or engage in hedging activities'; Note 1: 'The Company does not currently hold any derivatives and does not expect the adoption of SFAS 133 to materially impact the results of its operations.' No rate contract anywhere on the whole read (swap / notional / collar sweeps all zero). Item 7A is exposure prose over the available-for-sale investment portfolio and the variable-rate equipment loan (Note 6: bank base rate plus 0.5%-1.25%); no swap, cap, collar, or lock is stated in any period.",
+    "location": "MD&A 'Recent Accounting Pronouncements' (p. 24); Note 1 'Recent Accounting Pronouncements' (p. 49); Item 7A (pp. 37-38); Note 6 (p. 54)",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "ir.evidence": "Express non-use at the anchor in two places (MD&A and Note 1 SFAS 133 passages); no interest-rate contract named in any period; Item 7A carries portfolio and borrowing exposure only.",
+     "ir.ccirs": "false",
+     "ir.note": "Named call: the variable-rate equipment loan (base rate plus spread, $189K outstanding at the anchor per Item 7A) as an ir position - the counter-reading prices floating-rate borrowing as rate exposure requiring a contract; NOT taken: borrower repricing terms inside the firm's own loan facility are not a freestanding cap/swap/collar, and no rate contract is stated. dedesignated FALSE: nothing was ever designated and no dedesignation event is stated (R-B6)."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No FX contract of any kind: cross-currenc sweep zero, no forward/option/swap text, and the filing-wide express non-use statements (MD&A and Note 1) cover derivative instruments generally. Foreign sales exist (fiscal 2000 revenue: Japan $443K, Europe $371K of $3,155K) but are transaction exposure only - no hedging instrument, programme, or position is stated in any period. No CCIRS exists.",
+    "location": "Whole document read plus stem sweep; nearest text is the MD&A geographic revenue table (p. 19) and the two SFAS 133 non-use passages (pp. 24, 49)",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "fx.evidence": "Looked-and-absent on a whole read under a filing-wide express non-use statement; foreign-currency revenue is exposure, not a position.",
+     "fx.ccirs": "false",
+     "fx.note": "Named call: non-U.S. sales (Japan / Europe) as an fx programme - the counter-reading prices foreign revenue as an FX book; NOT taken: no contract, notional, or position is stated, and programme/exposure language without an anchor position is INACTIVE in any case (R-B8). dedesignated FALSE: nothing designated, no dedesignation event (R-B6)."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No commodity surface anywhere: futures and NPNS sweeps zero, no forward book, no commodity contract named in any period. The only supply arrangement is the Mallinckrodt, Inc. supply agreement for sufentanil requirements (Item 1; Exhibit 10.25) - a physical own-supply purchase arrangement for the firm's own product input, never carried at fair value or market-settled, so it is not a derivative forward book and no NPNS question attaches to it.",
+    "location": "Whole document read plus stem sweep; nearest text is Item 1 'Key components ... sole or limited numbers of suppliers' (Mallinckrodt supply agreement) and the Item 14 exhibit index entry 10.25",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "cp.evidence": "Looked-and-absent on a whole read; no commodity contract or forward book exists in any period.",
+     "cp.note": "Named call: the Mallinckrodt sufentanil supply agreement as a commodity forward book whose unstated NPNS election would price cp ACTIVE under the absence-of-election form - NOT taken on both limbs: the agreement is a physical requirements/supply arrangement for the firm's own manufacturing input, never market-carried or net-settled, so there is no derivative forward book for the absence rule to attach to (the SJW physical own-supply form); and no NPNS election is needed where no derivative book exists (R-B9's election question arises only over a book). dedesignated FALSE: nothing designated (R-B6)."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap, standby letter of credit, or credit-contingent payout anywhere: 'credit default' and standby sweeps zero, guarante 1 (the forward-looking-statements sentence 'are not guarantees of future performance'). Note 1's 'Concentrations of Credit Risk' passage is the firm's own exposure on its interest-bearing investments and trade receivables - protection-side context, not a written credit position. No fee-earned, loss-reserved guarantee programme running to third-party holders exists; the firm issues no guarantees.",
+    "location": "Whole document read plus stem sweep; nearest text is Note 1 'Concentrations of Credit Risk' (p. 45)",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "cr.evidence": "Looked-and-absent on a whole read: no CDS, no standby LC, no guarantee issued, no credit-contingent payout in any period.",
+     "cr.note": "Named call: Note 1's concentration-of-credit-risk passage as cr evidence - the counter-reading prices counterparty/credit prose as a credit-derivative surface; NOT taken: it states the firm's own exposure on cash, investments and receivables, with no contract whose payout is contingent on a credit event (R-B15's trigger test) and no written guarantee programme. dedesignated FALSE: nothing designated (R-B6)."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No grounding eq contract: no equity swap, forward purchase contract, purchased option, or held warrant over another firm's stock anywhere. The own-share surface is issuer instruments only, all equity-classified: the ALZA warrant (1,000,000 shares of common at $12.00, issued April 2000, outstanding at the anchor) and the bank equipment-financing warrants (31,395 Series B-1 preferred shares at $2.15, exercised November 2000), plus the Series A/B/C convertible preferred conversion features (all converted to common at the September 2000 IPO). Neither balance sheet carries a warrant or derivative liability.",
+    "location": "Note 8 'Stockholders' Equity' (pp. 55-59); Note 6 (p. 54); Note 2 (pp. 50-51); Item 5 'Recent Sales of Unregistered Securities' (p. 15)",
+    "features": {
+     "manner.designation": "not_stated",
+     "manner.trading_statement": "silent",
+     "docform.branch": "none",
+     "read.coverage": "whole",
+     "eq.evidence": "No entered equity-derivative contract and no held position over another firm's stock; the whole own-share surface is equity-classified issuer instruments recorded under eq.issuer.",
+     "eq.issuer": "found, two instruments: (1) warrant issued to ALZA Corporation (April 2000, as consideration for the amended ALZA agreement) to purchase 1,000,000 shares of common stock at $12.00 per share - OUTSTANDING at December 31, 2000 (Note 8 reserved-shares table: 'Warrants to purchase common stock 1,000,000'); fair value $6,480,000 recorded in additional paid-in capital within the $13.5M stock-and-warrant value carried as deferred royalties and commercial rights (contra-equity) - equity-classified, no derivative liability carried. (2) warrants issued to the equipment-financing bank to purchase 31,395 shares of Series B-1 preferred stock at $2.15 - fair value $190,000 recorded as APIC and debt discount; EXERCISED in November 2000 (27,126 common shares issued), so not outstanding at the anchor. Plus the conversion features of the Series A-1/A-2/B/B-1/C convertible preferred stock - embedded features in the firm's own issued instruments, equity-classified, all converted one-to-one into common stock at the IPO (R-B7 carve-out). Employee, director and consultant stock options under the 1998/2000 plans are compensation, not issuer financing instruments, and are not recorded here.",
+     "eq.note": "Named calls, each with its counter-reading: (1) The ALZA warrant as an eq position under R-B2 v2/v3 - the counter-reading prices a freestanding issued warrant outstanding at the anchor as grounding eq; NOT taken: the split turns on the filing's own classification, and this filing equity-classifies the warrant (fair value in APIC / contra-equity deferred royalties; no warrant or derivative liability on either balance sheet), so it stays under eq.issuer. (2) The bank warrants - same analysis; equity-classified (APIC and debt discount) and in any case exercised before the anchor. (3) ALZA's exclusive option to distribute DUROS sufentanil in the U.S. and Canada as a held/written eq option - NOT taken: it is a commercial distribution option over product rights, not an option over shares. (4) The founders' shares repurchase right (316,000 shares subject at the anchor, at original issue price on termination) as an R-B10 entered own-share forward - NOT taken: the right is a vesting term of the original share issuances themselves (the shares are carried as subject-to-repurchase in the share-count mechanics), not a bilateral contract the firm entered as a party for share-price exposure. (5) dedesignated FALSE: nothing designated, no dedesignation event (R-B6)."
+    }
+   }
+  }
+ }
+]

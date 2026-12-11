@@ -1,0 +1,55 @@
+{
+ "accession": "0000921895-09-000898",
+ "cik": 106618,
+ "fiscal_year": 2008,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/106618_2008 (drawn as 921895_2008; PACKET.md + primary.bin = Form 10-K form10k06447_12312008.htm, 3,242,112 B, sha256 cf22ed7d7119c9b0ec29bc64ccf1ede119ae3ae4558a062c6614d597a4cba079 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 06:34 EST (tranche t86, draw order as issued); venue guard verdict: guard-clean per PACKET.md; whole read entire of the WHX Corporation (Handy & Harman) Form 10-K for the fiscal year ended December 31, 2008 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Derivatives note for the Precious Metal segment: 'contracts to sell or buy precious metal are the derivatives used for this objective... As of December 31, 2008 and 2007, the Company had contracted for $4.6 million and $11.6 million, respectively, of forward contracts with a counter party rated A by Standard & Poors, and the future contracts are exchange traded contracts through a third party broker.' Precious metal forward contracts and exchange-traded futures standing at the anchor: cp ACTIVE_YE. The derivatives are stated not designated as hedges in the following paragraph. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "cp.forwards_futures": "precious metal forward contracts contracted at December 31, 2008 in the amount of $4.6 million plus exchange-traded futures contracts through a third party broker (Handy & Harman Precious Metal segment; gold, silver, palladium and base metals)"
+   },
+   "location": "Derivatives / market risk note (forward contracts contracted as of December 31, 2008)"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative, no bifurcated embedded feature, no freestanding warrant outstanding at the anchor and no own convertible instrument carrying at the anchor. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no equity derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  }
+ }
+}

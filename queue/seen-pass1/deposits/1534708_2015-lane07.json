@@ -1,0 +1,78 @@
+[
+  {
+    "accession": "0001615774-16-004925",
+    "cik": "1534708",
+    "fiscal_year": "2015",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Staged packet queue/seen-pass1/packets/1534708_2015 (PACKET.md + primary.bin only; no exhibit.bin or exhibit2.bin in the packet). Primary = s103002_10k.htm, 659,502 B, sha256 26ee5a16c063a8be8e9f074c8a90ecd73f5ff6ab0c6f799db9dcec867e972afd, verified against the capture's index-manifest at issuance (t57 subject-route cure supply, captured by derivative-capture-ex13-1534708-pin2015, run derivative-capture-ex13-1534708-pin2015-20261205T214905Z; store at store/captures/dq-pincure/1615774_2015/caps/1534708_2015/). GUARD DISPOSITION: PACKET.md declares the primary guard-clean - SUSTAINED on the body itself. The landed primary is the complete Form 10-K of Eastside Distilling, Inc. for the fiscal year ended December 31, 2015, read entire in place (converted text 222,552 chars): cover, Part I Items 1-4, Part II Items 5-9B (Item 7 MD&A entire, Item 7A not required for a smaller reporting company, Item 8 audited consolidated financial statements with Notes 1-14), Part IV Item 15 exhibit index, running through the signature block dated April 13, 2016. Part III Items 10-14 stand under the CORE known-empty carve-out. Not a paper stub (accession segment 1615774, not 9999999997), not truncated, and no statements are delegated to an exhibit - Item 15 designates no EX-13 and the audited statements ride in Item 8 of the primary. Year verification: cover designates 'For the fiscal year ended December 31, 2015' - calendar-year filer, FY2015 exactly as keyed, no re-key. CIK verification: the packet stands re-keyed from drawn key 1615774_2015 under the t57 subject-route cure; the accession's first segment (1615774, the drawn key CIK) is the filing agent's prefix with no submissions record of its own (the packet census records the key-CIK submissions fetch at HTTP 404), while the subject-CIK census and the fixture-store catalog row resolve accession 0001615774-16-004925 under subject CIK 1534708 with this primary; the body's own cover names the registrant Eastside Distilling, Inc. (Nevada), Commission File No. 000-30291, EIN 20-3937596 - deposited under subject CIK 1534708. Packet-face name note: PACKET.md names CIK 1534708 under its later name 'Beeline Holdings, Inc.'; the body of record is Eastside Distilling, Inc. throughout (cover, statements, signatures) and the cover governs. Post-read stem sweep run over the full converted text (deriv 1, hedg 0, swap 0, notional 0, cross-currenc 0, 'credit default' 0, collar 0, bifurcat 0, dedesignat 0, NPNS 0, 'normal purchase' 0, futures 2, standby 0, warrant 36, guarante 3, forward 21, option 99, 'interest rate' 5, 'foreign currenc' 0, 'letter of credit' 0, embedded 0, 'fair value' 40, commodit 3); every hit eyeballed and resolved in the class rows below - deriv hit is 'derived from' in the Black-Scholes policy, futures/commodit hits are Item 401(f) CFTC-frame boilerplate, guarante hits are forward-looking boilerplate and the CEO's guarantee of the Company's own lease, 'interest rate' hits are all Black-Scholes risk-free-rate inputs, forward hits are 'going forward'/carryforward prose.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 6 (Note Payable) and Note 7 (Convertible Notes Payable); whole-document read - no interest-rate contract anywhere in the document set",
+        "evidence": "Looked-and-absent over the whole read: no swap, cap, floor, collar, treasury lock, or hedge relationship of any kind. The only debt is the firm's own fixed-rate borrowings - a 7.99% vehicle note (Note 6) and the 5% / 14% / 0% convertible notes (Note 7) - whose rates are borrower terms, not positions. The five 'interest rate' sweep hits are all Black-Scholes risk-free-rate inputs in the stock-compensation policy. No designation language exists anywhere, so no dedesignation event is possible; the flag is FALSE. No CCIRS is present, so no ir.ccirs flag arises.",
+        "features": {
+          "docform.branch": "none",
+          "ir.evidence": "No interest-rate contract of any kind; all rate surface is the fixed coupons of the firm's own borrowings (borrower terms) and Black-Scholes risk-free-rate inputs.",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole-document read - zero foreign-currency surface (Item 1 business description; Note 3 policies)",
+        "evidence": "Looked-and-absent over the whole read: zero 'foreign currenc' hits and no FX forward, option, or cross-currency instrument of any description. The firm is a domestic USD distiller; its only foreign element is authorization to distribute in Ontario, Canada (Item 1) - a sales permission, not a currency position (R-B8 permission form). Note 3 states the Company has no reconciling other comprehensive income items, so no translation AOCI stands as evidence either. No CCIRS is present, so no fx.ccirs flag arises.",
+        "features": {
+          "docform.branch": "none",
+          "fx.evidence": "No FX instrument anywhere; domestic USD operator; Ontario distribution authorization is a sales permission (R-B8), and no translation AOCI exists (Note 3: no OCI items).",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Whole-document read; Item 1 (Production and supply); Item 10 CFTC-frame passage in Part III",
+        "evidence": "Looked-and-absent over the whole read: no commodity derivative, no forward book, and no futures position. Production inputs (grain, cane, agave) are bought physically for the firm's own distilling and are never market-carried or stated as derivatives, so no NPNS question attaches - no election is stated, but the NPNS-absence rule attaches only to a fair-value-carried forward book and none exists. The futures/commodit sweep hits (3) are the Item 401(f) director legal-proceedings boilerplate naming the CFTC frame, with the filer not a party to any instrument (R-B11 stance test not met).",
+        "features": {
+          "docform.branch": "none",
+          "cp.evidence": "No commodity contract or forward book; physical own-supply purchasing only, never market-carried; futures hits are CFTC-frame boilerplate (R-B11).",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 3 (Accounts Receivable Factoring Program); Item 2 (Properties - CEO lease guarantee); Item 7 (Off-Balance Sheet Arrangements: None)",
+        "evidence": "No credit default swap, credit-contingent payout, or written guarantee programme anywhere in the whole read. NAMED CALL - the accounts receivable factoring programme (Note 3): the firm factored $99,258 of invoices in FY2015 with $17,601 outstanding at December 31, 2015, WITH RECOURSE, recording factored amounts as its own liability until the customer pays. Counter-reading (the recourse obligation pays on customer default, a credit-contingent payout classing cr under R-B15) not taken: this is the firm's own receivables financing with retained own-asset risk, booked as the firm's own liability - no fee is earned, no loss reserve is held, and no programme runs to third-party holders, so the fee-earned loss-reserved guarantee form is not met. The only guarantee in the body runs the other way: the chief executive officer guarantees the Company's own premises lease (Item 2) - protection received / own-obligation support. Item 7 states Off-Balance Sheet Arrangements: None.",
+        "features": {
+          "docform.branch": "none",
+          "cr.evidence": "No CDS or written credit programme; the with-recourse factoring of the firm's own receivables is own-asset financing recorded as a liability (named call, counter-reading on the face), and the CEO's lease guarantee is protection received.",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "location": "Note 7 (Convertible Notes Payable); Note 12 / Item 5 (stock options); Note 14 and Item 1 Recent Developments (Series A offering, subsequent)",
+        "evidence": "No equity swap, forward, purchased option, ASR, or held warrant/option over another firm's stock anywhere in the whole read. The 2,200,000 stock options outstanding at December 31, 2015 (1,200,000 under the 2015 Stock Incentive Plan and a 1,000,000-share non-plan option granted to a consultant for services; Note 12, Item 5) are compensation awards - under the FEATURES.md eq.issuer boundary, employee stock options and equity-compensation awards are not issuer financing instruments, and they are not held positions either. Issuer instruments are recorded under eq.issuer and ground no state.",
+        "features": {
+          "docform.branch": "none",
+          "eq.evidence": "No entered equity contract of any kind; held side empty; the only equity-linked surface is the firm's own issued convertible notes (eq.issuer) and compensation stock options (outside eq.issuer).",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole",
+          "eq.issuer": "Conversion features of the firm's own issued convertible notes outstanding at December 31, 2015 (Note 7; $472,708 gross, carried net of original-issue discount): (i) Crystal Falls Investments, LLC 5% note, $150,000, convertible at a fixed $0.40 per share, maturity extended to May 31, 2016 after year end; (ii) WWOD Holdings, LLC secured note, $275,000 at 14%, initially convertible at a $1.00 fixed conversion price, becoming from March 10, 2016 or on an event of default the lesser of $1.00 or 65% of the lowest trading price of the common stock over the 5 trading days prior to conversion; (iii) 0% note, $50,000, converted into the Company's preferred equity financing on April 4, 2016 (after year end). Sub-state: outstanding at year end. No feature is bifurcated and no derivative or warrant liability is carried at either anchor - the balance sheet carries the notes as debt net of discount - so under R-B2 v3 and the R-B7 carve-out the features stay eq.issuer. NAMED CALL on the WWOD note: counter-reading (a conversion price set at 65% of the lowest trading price would ordinarily fail ASC 815-40 equity classification and be liability-carried, grounding eq under R-B2 v2) not taken - the filing's own classification governs under R-B2 v3, and this filing bifurcates nothing, carries no derivative liability, and states no liability classification. Post-anchor issuer instruments recorded for completeness, grounding nothing at the anchor: Series A Convertible Preferred Stock and 3-year warrants issued in the 880-unit offering whose initial closing was April 4, 2016, plus 5-year placement-agent warrants over 71,400 shares issued at the same closing (Note 14, Item 1 Recent Developments); the balance sheet confirms no preferred shares were issued or outstanding at December 31, 2015 or 2014."
+        }
+      }
+    }
+  }
+]

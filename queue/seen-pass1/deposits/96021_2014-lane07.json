@@ -1,0 +1,76 @@
+[
+ {
+  "accession": "0000096021-14-000040",
+  "cik": "96021",
+  "fiscal_year": "2014",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/96021_2014 (primary.bin = Form 10-K syy-20140628x10k.htm, 7,823,572 B, sha256 33578ba1edfe41f600593fc7c6455b73316556d8ceef8dcc87a61c1d7faeab38; no exhibit.bin). Guard-clean face SUSTAINED on the body: the primary is the complete Form 10-K of Sysco Corporation for the fiscal year ended June 28, 2014, read entire in place including Item 8 audited consolidated financial statements and Notes 1-23; not a paper stub (accession first segment 96021 is the registrant's own CIK, not 9999999997), not truncated (text runs through the Item 15 exhibit index), and no statements are delegated to an exhibit outside the packet (Part III Items 10-14 incorporate the proxy statement, the CORE.md known-empty carve-out). Year verification: cover designates 'For the fiscal year ended June 28, 2014'; Note 1 states the fiscal year ends the Saturday nearest June 30 and names the 52-week year ended June 28, 2014 fiscal 2014 - the filer designates by the ending year, so FY2014 exactly as keyed, no re-key. The commencement-year counter-reading (the year commenced June 30, 2013, which under a commencement designation would key FY2013) is recorded and not taken: the body's own designation is fiscal 2014. CIK verification: accession first segment 0000096021 equals the key CIK; the cover names Sysco Corporation as registrant (Commission File No. 1-6544); deposited under the key CIK.",
+  "classes": {
+   "ir": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Item 7A and Note 9: in August 2013 the company entered an interest rate swap converting $500.0 million of fixed rate debt maturing in fiscal 2018 to floating, designated a fair value hedge, recognized at June 28, 2014 as an asset at fair value $4.8 million in other assets (Note 5 table: $4,828 thousand, Level 2). In January 2014 the company entered two forward starting swap agreements, notional amounts totaling $2.0 billion, designated cash flow hedges of the variability in expected interest payments on 10-year and 30-year debt expected to be issued in fiscal 2015, recognized at June 28, 2014 as a liability at fair value $133.5 million in accrued expenses (Note 5 table: $133,466 thousand); fiscal 2014 OCI carries a $(133,466) thousand pre-tax change in fair value of cash flow hedges. Item 7A's notional table at June 28, 2014 lists both books outstanding at the anchor.",
+    "location": "Part II Item 7A, Interest Rate Risk; Note 9, Derivative Financial Instruments; Note 5, Fair Value Measurements; Note 17, Comprehensive Income",
+    "features": {
+     "read.coverage": "whole",
+     "ir.ccirs": "found-absent - no cross-currency swap anywhere in the body (stem sweep: cross-currenc 0 hits); both swap books are single-currency USD interest rate swaps",
+     "anchor_position": "$500.0M pay-variable/receive-fixed swap (fair value hedge, FV asset $4,828K) plus $2.0B forward-starting pay-fixed swaps (cash flow hedges, FV liability $133,466K), both outstanding at June 28, 2014",
+     "manner": "designation=fair value hedge (fiscal 2018 swap) and cash flow hedges (forward starting swaps); trading_statement=express non-trading ('does not use derivative financial instruments for trading or speculative purposes', Note 9)",
+     "named_call_fiscal2014_swap": "The fiscal 2010 $200.0M swap was 'settled upon maturity of the senior notes in March 2014' (Note 9) - termination on maturity/payoff of the hedged debt, not a dedesignation event; dedesignated flag FALSE. The class is in any case ACTIVE on the two live books.",
+     "named_call_treasury_lock_residue": "The May 2012 $200.0M treasury lock was settled in June 2012 on issuance of the 2022 notes; its $0.7M gain amortizes through interest expense ($625K reclassified in fiscal 2014) with the balance in AOCI - R-D2 v2 residue of a position closed two years before the anchor, historical only; it grounds nothing and is not an in-year exit."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: Item 7A's Foreign Currency Exchange Rate Risk section states 'We do not routinely enter into material agreements to hedge foreign currency exchange rate risks' and describes translation exposure only; Note 9's derivative census at both year-ends is interest rate swaps alone; the fair-value tables (Note 5) carry no FX contract; no FX forward, option, or cross-currency swap appears anywhere (cross-currenc stem 0 hits). Foreign-currency content is subsidiary translation (CTA in AOCI) and foreign-denominated borrowings under the EUR multicurrency revolver and CAD facilities, which are debt, not FX derivatives.",
+    "location": "Part II Item 7A, Foreign Currency Exchange Rate Risk; Note 9, Derivative Financial Instruments; Note 5, Fair Value Measurements",
+    "features": {
+     "read.coverage": "whole",
+     "fx.ccirs": "found-absent - no cross-currency instrument of any kind",
+     "named_call_qualified_negation": "Item 7A's negation is qualified ('material agreements'), which under the immateriality doctrine would price a position as held IF one were independently evidenced; the counter-form governs here because no FX position, programme, notional, fair value, or policy passage is evidenced anywhere in the whole read - the qualified negation therefore stands and the row is INACTIVE on looked-and-absent, not on the sentence alone.",
+     "named_call_plan_assets": "Foreign currency contracts named in Note 14 are assets of the Retirement Plan (plan-asset valuation text and the plan's derivatives footnote), not positions of the registrant - false_friend for this class.",
+     "named_call_borrowings": "EUR/CAD-denominated debt and the multicurrency revolver are borrowings denominated in foreign currencies, not entered FX contracts; exposure is not a position."
+    }
+   },
+   "cp": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Note 1 (Derivative Financial Instruments policy): 'In the normal course of business, Sysco enters into forward purchase agreements for the procurement of fuel and electricity. Certain of these agreements meet the definition of a derivative. However, the company elected to use the normal purchase and sale exemption available under derivatives accounting literature; therefore, these agreements are not recorded at fair value.' Note 20 and Item 7A (Fuel Price Risk) state forward diesel fuel commitments of approximately $187.2 million outstanding at June 28, 2014 through June 2015, locking roughly 60-65% of fuel needs for the contracted periods - physical own-supply procurement for the delivery fleet. No commodity contract is carried at fair value anywhere; Note 9's derivative census is interest rate only.",
+    "location": "Note 1, Summary of Accounting Policies (Derivative Financial Instruments); Note 20, Commitments and Contingencies (Fuel Commitments); Part II Item 7A, Fuel Price Risk",
+    "features": {
+     "read.coverage": "whole",
+     "cp.npns": "elected - the filing states its own normal purchase and sale exemption election for the fuel and electricity forward purchase agreements (R-B9: NPNS-elected physical contracts are non-usage, and the stated election is the deciding fact)",
+     "anchor_position": "forward diesel fuel commitments of ~$187.2M through June 2015 outstanding at the anchor, NPNS-elected and not fair-value-carried",
+     "named_call_avoided_costs": "Counter-reading not taken: MD&A quantifies estimated avoided fuel costs from the fixed-price contracts ($17.8M fiscal 2013, $20.2M fiscal 2012), an economic-hedge effect; under R-B9 the filer's stated NPNS election, not the economics, decides - the contracts are executory own-supply purchases, never market-carried, so the NPNS-absence rule does not attach.",
+     "named_call_purchase_obligations": "The ~$2,830.0M minimum product purchase commitments (Note 20) and $4,603.9M purchase obligations table are executory resale/own-supply procurement in the normal course, not a derivative forward book."
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: no credit default swap, sold credit protection, or credit-contingent payout held by the registrant; Note 9 states 'The interest rate swaps do not contain credit-risk-related contingent features.' The only credit-default text is valuation-input language (credit default swap rates as inputs to the swap valuation model, Note 5) and Retirement Plan asset content (Note 14), neither a firm position. Guarantee surfaces are own/group only: wholly-owned U.S. Broadline subsidiaries guarantee the parent's own senior notes, debentures, commercial paper and bridge facility (Note 22), and Sysco guarantees its own subsidiaries' facility borrowings; letters of credit of $45.7M outstanding are applicant-side (vendor, insurance and tax-appeal postings). No fee-earned, loss-reserved guarantee programme to third-party holders exists.",
+    "location": "Note 9, Derivative Financial Instruments; Note 22, Supplemental Guarantor Information; Note 11, Debt and Other Financing Arrangements (Other - letters of credit)",
+    "features": {
+     "read.coverage": "whole",
+     "named_call_guarantees": "Subsidiary guarantees of the registrant's own debt and parent guarantees of subsidiaries' borrowings are own/consolidated-group obligation support, priced stand-ready, not the R-B15 fee-earned, loss-reserved third-party programme form - no fee earned, no loss reserve, beneficiaries are the group's own lenders.",
+     "named_call_cds_inputs": "'Credit default swap rates' in Note 5 are a market input to valuing the interest rate swaps (R-B12 generic-input form), and credit default swaps inside Retirement Plan assets are plan assets, not registrant positions.",
+     "named_call_self_insurance": "The self-insurance programme (Note 10) is the registrant's own-risk retention for its own claims, not written credit protection."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "Whole read plus sweep: no equity swap, own-share forward, ASR, purchased option, or held warrant over another firm's stock anywhere; the sole 'warrant' stem hit is 'warranties' in the merger risk factors. No warrants or convertible instruments are outstanding - the debt stack is plain senior notes and debentures (Note 11). Share repurchases in fiscal 2014 were spot open-market/treasury purchases under the Board authorization (10,059,000 shares, $332.4M), with no entered forward or ASR contract stated. Employee and director stock options, RSUs and the ESPP (Note 18) are share-based compensation, outside eq.issuer per FEATURES.md.",
+    "location": "Note 18, Share-Based Compensation; Note 11, Debt and Other Financing Arrangements; Part II Item 5, Issuer Purchases of Equity Securities",
+    "features": {
+     "read.coverage": "whole",
+     "eq.issuer": "found-absent - no warrants issued and no conversion features in any outstanding instrument; the exhibit index carries the legacy Series A Junior Participating Preferred Stock certificate of designation (Ex. 3.3, 1996) by reference only, with no rights stated outstanding, issued, or exercised anywhere in the body",
+     "named_call_repurchase_programme": "The Board repurchase authorization (20,000,000 shares / $720M, 11,655,197 shares remaining) and Rule 10b5-1 agreement permission are programme authority (R-B8/R-B10); no bilateral forward, ASR, or prepaid forward was entered, so no eq position grounds.",
+     "named_call_merger_shares": "The ~87M shares to be issued to US Foods holders at the pending merger's closing are merger consideration under an unconsummated agreement, not an entered equity derivative position of the registrant at the anchor."
+    }
+   }
+  }
+ }
+]

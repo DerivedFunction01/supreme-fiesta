@@ -1,0 +1,62 @@
+[
+  {
+    "accession": "0000859911-97-000018",
+    "cik": "859911",
+    "fiscal_year": "1996",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "primary.bin \u2014 full SGML submission of Form 10-K accession 0000859911-97-000018 (10-K body + EX-27 Financial Data Schedule), read entire except Part III Items 10-14 and signature block; PACKET.md census name SOUTHWEST ROYALTIES INSTITUTIONAL INCOME FUND X-B LP matches the body cover and the header COMPANY CONFORMED NAME \u2014 no packet-face vs body discrepancy; no EX-13 designated, nothing delegated to an absent exhibit",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Whole read + stem sweep: swap/notional/hedg/deriv stems zero hits. The Partnership carries no debt at all \u2014 the Dec 31, 1996 balance sheet's only liability is a distribution payable of $0 (1995: $8); revenues are net-profits-interest income and 'Interest from operations' ($4,833, interest earned on cash). No rate contract, cap, floor, or swap in any period. No CCIRS.",
+        "location": "Balance Sheet (Item 8); Statements of Operations (Item 8); whole-document stem sweep",
+        "features": {
+          "ir.ccirs": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Item 1: 'All activities of the Partnership are confined to the continental United States'; all production sold to domestic third-party purchasers in USD. currenc stem zero hits document-wide; no currency contract or exposure hedge in any period. No CCIRS.",
+        "location": "Item 1 Business \u2014 Principal Products, Marketing and Distribution; whole-document stem sweep",
+        "features": {
+          "fx.ccirs": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked-and-absent. The Partnership sells its own oil and gas production 'either through contracts in place or on the spot market at the then prevailing spot market price' (Item 1, Seasonality) \u2014 physical-delivery sales of own production at prevailing prices, never market-carried or net-settled, so no derivative forward book exists for an NPNS election question to attach to; NPNS/'normal purchase' stems zero hits. futures stem zero hits (no party-stance futures mention, R-B11); no fixed-price book stated. Note 1's gas-balancing arrangement (sales method; under-produced 2,195 mcf at Dec 31, 1996) is an operational balancing amount, not a contract position.",
+        "location": "Item 1 Business \u2014 Seasonality of Business; Note 1 (Gas Balancing); whole-document stem sweep",
+        "features": {
+          "cp.npns": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "guarante stem zero hits document-wide; no CDS, no standby letter of credit, no guarantee written by the registrant. Note 4's contingencies are environmental-compliance exposure on the Partnership's own operations; the possible recoveries 'from insurance or indemnifications from prior owners' are protection received, not a written programme \u2014 no fee earned, no loss reserve, no third-party credit-event payout trigger (R-B15 form absent).",
+        "location": "Note 4 Commitments and Contingent Liabilities; whole-document stem sweep",
+        "features": {
+          "cr.guarantee_written": "found-absent",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Issuer complex only, recorded under eq.issuer: the registrant's own limited partnership units (11,181 outstanding at the anchor). Item 5: the Managing General Partner 'has the right, but not the obligation, to purchase limited partnership units should an investor desire to sell' at a formula value (current assets less liabilities plus PV of proved-reserve revenues discounted at no more than NationsBank prime + 1%, less a risk-factor discount of up to one-third in the GP's sole discretion); 208 units were spot-purchased in 1996 at an average $207.91. The entered-own-share-forward counter-reading is recorded and not taken: a standing partnership-agreement repurchase term exercisable at the GP's discretion at a formula value is not a bilateral contract entered as a position, and no liability-classified freestanding own-share instrument exists (R-B10/R-B2). warrant stem zero hits; no held warrant/option over another firm's stock; no equity swap, forward, or ASR entered.",
+        "location": "Item 5 Market for Registrant's Common Equity \u2014 Market Information; Note 1 (Number of Limited Partner Units)",
+        "features": {
+          "eq.issuer": "found",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

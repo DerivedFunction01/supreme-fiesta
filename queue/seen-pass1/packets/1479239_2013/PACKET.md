@@ -1,0 +1,14 @@
+# Packet 1372167 FY2013 — draw-queue tranche t40 supply (derivative-capture-ex13-1479239-pin2013)
+
+Drawn-key standing: this packet was drawn as 1372167_2013 in draw-queue tranche t40, designating lane 14, and stands packeted under the subject key 1479239_2013 — the filing stands under subject CIK 1479239, not under the key CIK 1372167; the subject key's claim attaches at lane 13's seat to lane 14 as t40 designates.
+
+Accession 0001372167-14-000022. Captured by derivative-capture-ex13-1479239-pin2013, run derivative-capture-ex13-1479239-pin2013-20261205T093952Z; store at store/captures/dq-pincure/1372167_2013/caps/1479239_2013/.
+
+Filing identity: the filing stands under subject CIK 1479239, NOT under the key CIK 1372167 — the key CIK is a filing-agent accession prefix for this filing: the key-CIK census (run derivative-capture-ex13-census1372167-20261205T093051Z) carries no row for the accession, while the subject-CIK census (run derivative-capture-ex13-census1479239-20261205T093324Z: 83 rows vs 83 Archives dirs, set-equal entire) resolves it, and the fixture store catalog_direct row for the accession (probe run derivative-capture-ex13-storeprobe-t3840-20261205T093120Z) names subject CIK 1479239 with selected primary kama201310k.htm, matching the subject census primary. Cure face: the t40 packet-leg capture (run derivative-capture-dq-t40-20261205T091319Z) failed with primary_selection error_code 'index_entry_unaddressable' — the catalog pin names the census primary explicitly.
+
+- primary.bin — 10-K kama201310k.htm, 249844 B, sha256 8cf73f9ba082d46ff733609a481b2891571b743f6c49c40d1f9ef3beffb6c691
+Shas verified against the capture’s index-manifest.json at issuance.
+Primary selection: selected_by_catalog_pin (primary_filename kama201310k.htm), index entries matched 1.
+Guard: the block fired on the primary ('partial-part shell: Part III/IV structure present, Part II absent — the packeted document is a partial part, not the filing unit') and is overridden on content verification under lane 13's ruling — the landed bytes are the store-verified whole document, byte-identical to the fixture store's body_sha256 8cf73f9ba082d46ff733609a481b2891571b743f6c49c40d1f9ef3beffb6c691 (delta 0); the block is the guard's structure/heading-detection face on a complete capture (the 1052918_2020 class), not an absent filing body: on the document's own text (109441 chars, tag-stripped) the filing body stands, with a 'part ii' heading at text offset 58744, balance sheet at 65778, statements of operations at 90752, auditor report at 90620, Item 15 at 4792, signatures at 4847 — issued over the block, NOT guard-clean; the override and lane 13's ruling as its basis are recorded here on the packet's face.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

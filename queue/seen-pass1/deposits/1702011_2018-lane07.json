@@ -1,0 +1,85 @@
+[
+  {
+    "accession": "0001144204-19-016133",
+    "cik": "1702011",
+    "fiscal_year": "2018",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "Tranche t125 packet queue/seen-pass1/packets/1702011_2018 (PACKET.md + primary.bin, 74,832 B, sha256 bb573fda...; capture derivative-capture-dq-t125, run derivative-capture-dq-t125-20261207T014719Z); claimed to lane 07 before the read. The packet carries the complete Form 10-K (cover through Part IV, signature block, and exhibit index) in the Regulation AB General Instruction J form. Guard disposition: the packet face's guard-clean verdict is SUSTAINED on the body itself - the document is the complete General Instruction J form for a passive issuing entity; Items 1-9A and the other 'Not applicable' items are omitted by the form itself, and the substitute Regulation AB items (1112(b), 1114(b)(2), 1115(b), 1117, 1119, 1122, 1123) are the filing's designated disclosure surface, not missing carriers. Not a paper stub (accession first segment 1144204 is the filing agent's CIK, not the 9999999997 paper placeholder), not truncated (runs through signatures and the exhibit index), nothing delegated to an absent exhibit - the Item 15 index names the Underwriting Agreement, the Depositor's formation documents, the Sale and Servicing Agreement, the Indenture, the Trust Agreement, certifications, servicing-compliance exhibits, the Receivables Purchase Agreement, the Administration Agreement and the Asset Representations Review Agreement, and no derivative contract of any kind; no EX-13 is designated and no exhibit.bin rides in the packet. Cover designates 'For the fiscal year ended December 31, 2018' - a calendar-year ending-year designator; FY2018 as keyed, no re-key. Accession first segment 1144204 differs from the key CIK and is the filing agent's CIK (the drawn key's census face records the drawn CIK as the filer itself under this accession); the cover itself states 'Central Index Key Number of issuing entity: 0001702011' and names World Omni Auto Receivables Trust 2017-A as the issuing entity (depositor World Omni Auto Receivables LLC, CIK 0001083199; sponsor World Omni Financial Corp., CIK 0001004150), so the deposit stands under the key CIK 1702011. Collision check: the body's internal (cik, fiscal_year) is (1702011, 2018), matching the key.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate contract of any kind appears anywhere in the whole read (swap, notional, hedg, collar, bifurcat, dedesignat, forward and option stems all zero hits; the only deriv hits in the filing are the Item 1114(b)(2) heading and the Item 1115(b) heading and statement). The filing's designated derivative surface is the substitute Item 1115(b) of Regulation AB: 'Based on the standards set forth in Item 1115(b) of Regulation AB, no information is required in response to this item.' Item 1114(b)(2) affirmatively states that no entity or group of affiliated entities provides any external credit enhancement or other support with respect to payment on the pool assets or on the Notes or Certificates. The Item 15 exhibit index names no interest rate swap or cap agreement - it lists the transaction agreements (Sale and Servicing Agreement, Indenture, Trust Agreement), certifications and servicing-compliance exhibits only. The registrant is a passive auto-receivables issuing entity whose only assets are the trust's receivables pool and whose only obligations are the Notes and Certificates; it has no Item 7A or financial-statements surface by the form's own design, and no rate position is stated in any presented item.",
+        "location": "Item 1115(b) of Regulation AB (substitute information, Part I); Item 1114(b)(2) of Regulation AB; Item 15 exhibit index (Part IV); whole read",
+        "features": {
+          "ir.ccirs": "found-absent - no cross-currency swap exists (cross-currenc and swap stems zero hits)",
+          "ir.evidence": "looked-and-absent over the whole read; the substitute Item 1115(b) requires no derivative information, Item 1114(b)(2) states no entity provides any external credit enhancement or other support, and no swap or cap contract is named anywhere in the document set",
+          "ir.note": "Named calls, each with its counter-reading: (1) The threshold-statement counter-reading - that the Item 1115(b) answer's 'Based on the standards set forth in Item 1115(b)' phrasing is a threshold statement about providers (no provider meeting Item 1115's significance standards), not an absence statement, so the 1356795_2006 HSI distinction attaches - NOT taken as a ground for UNRESOLVED or ACTIVE: the HSI form grounds a class only where the Item 15 index names executed derivative contracts of the entity's own trust (there, the Supplemental Interest Trust swap and cap agreements), and here the index names no derivative contract of any kind; Item 1114(b)(2) affirmatively states no entity provides any external credit enhancement or other support; and the whole read found no derivative surface. The short-form 1115(b) answer is priced as the no-provider form on this document set (the 1805574_2022 'Not applicable' wording variant, t117, is the closest specimen). (2) The narrow-scoping counter-reading - that Item 1115(b) speaks only to provider-supplied instruments and does not reach a hypothetical off-item book of the trust itself - NOT taken: a passive issuing entity has no capacity for an off-item derivative book (the 1512970_2012 Honda Auto Receivables form). (3) Guard-clean face sustained on the body: the General Instruction J omissions are the form itself, not a shell.",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No FX contract, currency swap, forward, or position appears anywhere in the whole read (cross-currenc, swap, forward, option and currency stems all zero hits). The substitute Item 1115(b) statement covers any currency instrument a provider might have supplied, Item 1114(b)(2) states no entity provides any external credit enhancement or other support, and the Item 15 index names no currency contract. The trust's assets and obligations are US-dollar auto receivables and US-dollar Notes and Certificates; no currency surface of any kind is stated.",
+        "location": "whole read; Item 1115(b) of Regulation AB (substitute information, Part I); Item 15 exhibit index (Part IV)",
+        "features": {
+          "fx.ccirs": "found-absent - no cross-currency swap exists",
+          "fx.evidence": "looked-and-absent over the whole read; no currency instrument or programme in any period",
+          "fx.note": "Counter-reading considered: a currency swap supplied at the April 2017 closing by a swap provider outside the Item 1115(b) sentence's scope - not taken, for the reasons on the ir face: the Item 15 index names no swap agreement among the transaction documents it does list, Item 1114(b)(2) negates support, and a passive trust cannot hold an off-item book. No CCIRS, so no fx/ir double-grounding arises under R-B1.",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity contract, futures position, or forward book appears anywhere in the whole read (futures, NPNS, collar, bifurcat and forward stems all zero hits). The registrant is a passive auto-receivables securitization trust; it buys and sells no commodities and carries no physical supply contract at market or fair value, so no NPNS question attaches. The substitute Item 1115(b) statement covers the derivative surface entire.",
+        "location": "whole read; Item 1115(b) of Regulation AB (substitute information, Part I)",
+        "features": {
+          "cp.evidence": "looked-and-absent over the whole read; no commodity surface of any kind",
+          "npns_election": "not stated - no derivative forward book exists for the absence rule to attach to; no forward book of any kind is carried",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No credit default swap, credit-contingent payout, standby letter of credit, or written guarantee programme appears anywhere in the whole read ('credit default', standby and guarante stems all zero hits). The substitute Item 1114(b)(2) of Regulation AB states: 'No entity or group of affiliated entities provides any external credit enhancement or other support with respect to either payment on the pool assets held by the Trust or payments on the notes (the \"Notes\") or certificates (the \"Certificates\") issued by the Trust.' The trust writes no credit protection: no fee earned, no loss reserve, no third-party holders of a guarantee. The Item 1117 legal-proceedings disclosure concerns litigation against U.S. Bank National Association in its capacity as indenture trustee under other (RMBS) trusts, not any credit instrument of this issuing entity.",
+        "location": "Item 1114(b)(2) of Regulation AB (substitute information, Part I); Item 1117 of Regulation AB; whole read",
+        "features": {
+          "cr.evidence": "looked-and-absent over the whole read; Item 1114(b)(2) affirmatively states no external credit enhancement or other support is provided, and no written credit protection, fee, or loss reserve stands anywhere",
+          "cr.note": "Counter-reading considered: the Item 1117 U.S. Bank trustee-capacity RMBS litigation as registrant credit exposure - not taken: it is litigation against a transaction party in its trustee capacity across other trusts, not a credit-contingent payout instrument of this issuing entity (the t117 specimens' form); Item 1114(b)(2) affirmatively negates support.",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No equity swap, forward, purchased option, or held warrant over another firm's stock appears anywhere in the whole read (option and forward stems zero hits; the single warrant-stem hit is the word 'warranties' in Item 1117's trustee-litigation prose - 'breaches of representations and warranties concerning loan quality' - a transaction-document term, not an instrument). The trust issues Notes and Certificates, not shares; it holds no equity instruments and writes none. No liability-classified freestanding own-share instrument exists, and no embedded feature is bifurcated or carried anywhere in the document set (bifurcat stem zero hits).",
+        "location": "whole read; Item 1117 of Regulation AB (the 'warranties' hit); Item 15 exhibit index (Part IV)",
+        "features": {
+          "eq.evidence": "looked-and-absent over the whole read; no equity contract entered, held, or written in any period",
+          "eq.issuer": "found-absent - the issuing entity issues asset-backed Notes and Certificates under the Indenture and Trust Agreement; it issues no warrants, convertible shares, or other own-share instruments, and no conversion feature is stated anywhere in the document set",
+          "eq.note": "Counter-reading considered: the Notes/Certificates as issuer instruments carrying an equity surface - not taken: they are debt of the trust secured by the auto-receivables pool, with no conversion, warrant, or share-linked term stated anywhere in the filing; there is no eq.issuer specimen to record beyond the found-absent entry.",
+          "docform.branch": "none",
+          "manner.designation": "not_stated",
+          "manner.trading_statement": "silent",
+          "read.coverage": "whole"
+        }
+      }
+    }
+  }
+]

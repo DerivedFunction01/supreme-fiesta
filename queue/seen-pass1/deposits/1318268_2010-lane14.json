@@ -1,0 +1,55 @@
+{
+ "accession": "0001108078-11-000094",
+ "cik": 1318268,
+ "fiscal_year": 2010,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1318268_2010 (drawn as 1108078_2010; PACKET.md + primary.bin = Form 10-K k.htm, 644,773 B, sha256 f82a0a27403d2b494bc76599d6a76deb6719b495b1ad1c7edda97c82839141a9 per PACKET.md); claims stood attached to lane 14 at issuance and the claim run in this pass read 'already claimed by lane 14' on every key, per the coordinator commission of 2026-12-06 09:26 EST; venue guard verdict: guard-clean per PACKET.md; whole read entire of the Madison Explorations, Inc. Form 10-K for the fiscal year ended December 31, 2010 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Note 5, Convertible Note Payable: 'There are two convertible notes payable. The notes are non-interest bearing, unsecured and payable on demand. At any time prior to repayment any portion or the entire note may be converted into common stock at the discretion of the holder on the basis of $.01 of debt to 1 share.' The balance sheet carries convertible notes payable of $24,000 at December 31, 2010 ($14,000 at December 31, 2009). Convertible notes outstanding at the anchor price eq ACTIVE_YE on the issuer payload under R-B2, at the small size stated. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.issuer": "two own convertible notes payable outstanding at December 31, 2010 in the aggregate amount of $24,000, non-interest bearing, unsecured, payable on demand, convertible at the holder's option at $0.01 of debt per share"
+   },
+   "location": "Note 5 - Convertible Note Payable; balance sheet (convertible notes payable $24,000 at December 31, 2010)"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "accession": "0001213900-14-001949",
+ "cik": 948426,
+ "fiscal_year": 2013,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/948426_2013 (drawn as 1213900_2013; PACKET.md + primary.bin = Form 10-K f10k2013_coatesinternational.htm, 1,747,108 B, sha256 1aa58e4d9dc8c6afd251985092ccab9de3bdac57de7c4262d1dc07d999c023ad per PACKET.md); claims stood attached to lane 14 at issuance under tranche t103 and verified by lane 13 at its seat (message of 2026-12-06 12:18 EST); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Coates International, Ltd. Form 10-K for the fiscal year ended December 31, 2013 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Significant estimates note and MD&A: the Company carries convertible promissory notes 'containing embedded derivatives as a result of variable conversion rate provisions'; 'the estimated fair value of the embedded derivative liability related to the Convertible Notes is required to be remeasured at each balance sheet date' on the promissory notes outstanding; other income for 2013 includes a $210,390 change in the estimated fair value of the embedded derivative liability and the cash flow statement records a $231,327 net increase in the derivative liability related to convertible promissory notes during 2013. The bifurcated variable-conversion derivative liability stands against notes outstanding at December 31, 2013: eq ACTIVE_YE under R-B7. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.bifurcated": "bifurcated embedded derivative liability on the variable conversion rate provisions of convertible promissory notes outstanding at December 31, 2013, remeasured at each balance sheet date (2013 fair value change $210,390; net increase in the liability during 2013 of $231,327)"
+   },
+   "location": "Significant accounting policies / estimates note; MD&A other income and liquidity discussions (embedded derivative liability on convertible promissory notes)"
+  }
+ }
+}

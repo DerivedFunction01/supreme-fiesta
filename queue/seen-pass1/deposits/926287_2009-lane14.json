@@ -1,0 +1,55 @@
+{
+ "accession": "0001010412-10-000088",
+ "cik": 926287,
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/926287_2009 (drawn as 1010412_2009; PACKET.md + primary.bin = Form 10-K sanguine10kdec2009.htm, 755,085 B, sha256 7ba28fefeca3b4d8baa15fda1616fe0fe673672cef363aa5e9a5204f5fa26190 per PACKET.md); claimed by lane 14 in the canonical register store (fresh CLAIMED on every key in this pass) per the actuator commission of 2026-12-06 10:10 EST; venue guard verdict: guard-clean per PACKET.md; whole read entire of the Sanguine Corporation Form 10-K for the fiscal year ended December 31, 2009 plus broad stem sweep with every hit eyeballed.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "The warrants in the filing are the 97,156 warrants at $1.60 per share whose expiration dates were extended in January 2007 'to March, 2008' - expired before the anchor - and the equity compensation plan table reports 0 securities to be issued upon exercise of outstanding options, warrants and rights. The 2009 Series A Convertible Preferred Stock was authorized in 2009 with 250,000 shares reserved for issuance, but the filing states 'No shares of preferred stock have been issued.' No warrant stands at the anchor and no convertible instrument was issued: INACTIVE.",
+   "features": {
+    "eq.nonuse": "warrants expired March 2008 and the equity compensation table reports zero outstanding; the convertible preferred class was authorized but no shares were issued"
+   },
+   "location": "Developmental information disclosure (warrant extension to March 2008); equity compensation plan table; preferred stock note"
+  }
+ }
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "accession": "0001144204-09-049470",
+    "cik": "1422892",
+    "fiscal_year": "2009",
+    "coverage": "whole",
+    "reader": "lane07",
+    "source": "queue/seen-pass1/packets/1422892_2009/primary.bin \u2014 Form 10-K of Sino-Global Shipping America, Ltd. for the fiscal year ended June 30, 2009, read whole in place (Parts I-IV; audited consolidated financial statements and Notes 1-14 follow the signature pages per Item 8). PACKET.md guard verdict BLOCKED (partial-part shell, Part II absent) is NOT sustained on the body: the complete filing unit is present. No SEC header block rides in the staged .htm; accession first segment 1144204 is the filing agent's CIK pattern; deposited under the key CIK.",
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No interest rate contract of any form anywhere in the filing; stem sweep zero hits for swap/notional/collar/floor/LIBOR. The only debt is an equipment bank loan at a fixed 8.18% (Note 8), fully repaid during FY2009 \u2014 repayment of plain borrowing, not the exit of a rate position.",
+        "location": "Note 8 (Long-Term Debt), F-17; Consolidated Balance Sheets, F-3",
+        "features": {
+          "eq.issuer": "false",
+          "instruments": "none",
+          "debt": "equipment bank loans, fixed 8.18%, repaid in full during FY2009; no borrowings outstanding at June 30, 2009"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No currency contract, forward, option or hedging programme anywhere; sweep zero hits for cross-currency/swap and no hedging passage beyond the Off-Balance Sheet negation. The extensive RMB material is exposure and translation only: revenues billed in USD, costs paid in RMB, SFAS 52 translation to OCI, and a foreign currency translation loss of $107,594 inside financial income (Note 12). Off-Balance Sheet section expressly states the Company has not entered into any arrangement with an unconsolidated entity engaging in hedging with it.",
+        "location": "Item 7 MD&A (Costs of Revenues; Translation of Foreign Currency); Note 2(d); Note 12, F-19; Off-Balance Sheet Commitments and Arrangements, Item 7",
+        "features": {
+          "instruments": "none",
+          "exposure_only": "RMB functional-currency subsidiaries; USD revenue / RMB cost mismatch disclosed as a margin risk, unhedged on the face of the filing",
+          "ccirs": "false"
+        }
+      },
+      "cp": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "No commodity position or forward book; the registrant is a shipping agency service provider that does not own or carry cargo as principal. Iron ore, crude oil and other cargoes named in Item 1 are customers' cargoes. Sweep zero hits for futures/NPNS/normal purchase.",
+        "location": "Item 1 (Business); stem sweep over full text",
+        "features": {
+          "instruments": "none"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Express anchor-dated non-use statement: 'We have not entered into any financial guarantees or other commitments to guarantee the payment obligations of any third parties' and no retained/contingent interest serving as credit support to an unconsolidated entity. No letter of credit, standby or credit-contingent payout anywhere (sweep zero hits for letter of credit/standby/credit default). The EITF 99-19 statement that the Company 'assumes all credit risk for the amounts billed to customers' is holder-side risk on its own receivables (allowance for doubtful accounts $723,640), not a written credit-contingent payout.",
+        "location": "Off-Balance Sheet Commitments and Arrangements, Item 7; Note 2(g)/(h), F-9/F-10",
+        "features": {
+          "instruments": "none",
+          "guarantees_written": "none \u2014 expressly negated"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Held side empty: no warrants or options over another firm's stock. All equity-linked items are the registrant's own issued instruments, equity-carried: 128,000 stock options outstanding under the 2008 Stock Incentive Plan at $7.75 (25,600 exercisable at June 30, 2009) and 139,032 underwriter warrants at $9.30 issued in the May 2008 IPO; the 100,000-share open-market repurchase is an issuer purchase of own shares. Off-Balance Sheet section expressly negates derivative contracts indexed to the Company's own shares. Named call: the VIE 'Exclusive Equity Interest Purchase Agreement' (Ex. 10.5) over Sino-China's equity interests does not ground eq \u2014 Sino-China is consolidated in these statements (VIE, Company as primary beneficiary), the agreement is part of the VIE control structure, and no exercise terms are stated in the body (agreement incorporated by reference only).",
+        "location": "Note 7 (Stock-Based Compensation), F-15/F-16; Note 11 (Capital Stock), F-18; Item 12 equity compensation table; Off-Balance Sheet, Item 7; Exhibit Index Ex. 10.5",
+        "features": {
+          "eq.issuer": "true",
+          "issuer_instruments": "2008 Stock Incentive Plan options (128,000 outstanding at $7.75); underwriter warrants (139,032 at $9.30, IPO compensation)",
+          "held_positions": "none"
+        }
+      }
+    }
+  }
+]

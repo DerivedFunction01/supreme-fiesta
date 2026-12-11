@@ -1,0 +1,11 @@
+# Packet 1488139 FY2020 — draw-queue tranche t181 supply (derivative-capture-dq-t181)
+
+Accession 0001488139-21-000036 (report date 2020-12-31). Captured by derivative-capture-dq-t181, run derivative-capture-dq-t181-20261207T200146Z; store at store/captures/dq-t181/caps/1488139_2020/.
+
+Filing identity: drawn cell 1488139_2020 from the oracle-frame pool (data/oracle/derivatives_data.parquet — a sampling frame only, sampled blind to its label columns; the pool census and refresh of 2026-12-06). The drawn CIK is the filer itself (Ameresco, Inc.); its census (run in this tranche's census leg: 1157 submissions rows = 1157 Archives dirs, set-equal entire) resolves the FY2020 annual to 10-K accession 0001488139-21-000036 with census primary amrc-20201231.htm.
+
+- primary.bin — 10-K amrc-20201231.htm, 3575662 B, sha256 cc7283d76efb0433cf89c839c711f689a1af4003691a5d7961d81b1f59b919c3
+Shas verified against the capture’s index-manifest.json at issuance.
+Guard: the primary passes clean (Part II structure present, ITEM 7A marker present, ITEM 8 marker present, statements substance present, declared undeclared, no alarms, no blocks) — this packet is guard-clean.
+
+Read instruction: claim under reg.py claim in claim order; the read rests on this packet’s document set.

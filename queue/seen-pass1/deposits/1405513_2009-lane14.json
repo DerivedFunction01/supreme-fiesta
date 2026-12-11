@@ -1,0 +1,58 @@
+{
+ "accession": "0001144204-10-016721",
+ "cik": 1405513,
+ "classes": {
+  "ir": {
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate derivative of any form. The filing's derivative population is exhaustively disclosed as commodity futures only - the Schedule of Investments at December 31, 2009 lists solely NYMEX natural gas futures, the ASC 815 fair value table (Note 8) carries only 'Futures - Commodity Contracts', and the statement of financial condition's only derivative line is 'Unrealized gain on open commodity futures contracts' ($1,662,670). No interest rate swap, cap, floor or collar is named anywhere (swap- hits are prospective programme language about cleared/OTC commodity swaps and generic market description; collar zero hits); no CCIRS, so R-B1 is not engaged. The filer has no debt and no borrowings; 'interest rate' content is interest income earned on cash, Treasuries and money market funds and a generic market-risk factor sentence in MD&A ('the volatility of interest rates and foreign exchange rates'). The filer is a commodity pool, not a lender, so no IRLC / loans-held-for-sale pipeline form arises. Whole-coverage absence across an exhaustively disclosed derivative population: INACTIVE.",
+   "location": "Schedule of Investments (December 31, 2009); Note 8 ASC 815 tables; Statements of Financial Condition; Item 7A; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "ir.ccirs": "found-absent - no cross-currency interest rate swap of any form is named in the filing",
+    "ir.nonuse": "no interest rate instrument named anywhere; the filer's exhaustively disclosed derivative book is commodity futures only, and it carries no debt"
+   }
+  },
+  "fx": {
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, position or exposure of any kind. The sole 'foreign currency' / 'foreign exchange' hits are a generic MD&A market-risk factor sentence ('the volatility of interest rates and foreign exchange rates') and CFTC regulatory prose about the interbank forward foreign currency market in the Item 1A risk factors - neither is a position of the filer. All holdings are USD-denominated NYMEX natural gas futures, cash and U.S. money market funds; the Fund's statements carry no translation adjustment or AOCI (R-D2 not engaged). No FX forward, option or swap is named; no CCIRS, so R-B1 is not engaged. Whole-coverage absence: INACTIVE.",
+   "location": "Schedule of Investments; Note 8 ASC 815 tables; MD&A Market Risk; Item 1A; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "fx.ccirs": "found-absent - no cross-currency swap is named; no FX instrument of any form appears",
+    "fx.nonuse": "no foreign currency contract or exposure; holdings are USD NYMEX natural gas futures and U.S. money market funds only"
+   }
+  },
+  "cp": {
+   "dedesignated": false,
+   "evidence": "The filer's entire business is a commodity position: United States 12 Month Natural Gas Fund, LP is a commodity pool whose Schedule of Investments at December 31, 2009 lists 641 open long NYMEX natural gas futures contracts (NG contracts expiring February 2010 through January 2011, the 12-month Benchmark strip) with aggregate unrealized gain of $1,662,670 (4.42% of partners' capital), carried on the statement of financial condition as 'Unrealized gain on open commodity futures contracts' within equity in UBS Securities LLC trading accounts. Note 8's ASC 815 tables class the book expressly as 'Futures - Commodity Contracts', 'Derivatives not Accounted for as Hedging Instruments', fair value asset $1,662,670 at December 31, 2009, with FY2009 realized gain on closed futures contracts of $934,900 and change in unrealized gain on open contracts of $1,662,670 in income. Item 7A confirms the anchor portfolio: 'On December 31, 2009, US12NG's portfolio consisted of 641 Natural Gas NG Futures Contracts traded on NYMEX and 0 Natural Gas NN Futures Contracts.' Note 1 states the Fund held 641 Futures Contracts traded on the NYMEX as of December 31, 2009. Futures class by underlying (natural gas) grounds cp; the Fund is itself the party to the contracts (R-B11). The contracts are exchange-traded investment futures closed out before delivery, not physical-delivery purchase contracts, and no NPNS election is stated or applicable (R-B9 not engaged). No other commodity instrument was held at the anchor: Note 5 states that as of December 31, 2009 the Fund 'has not entered into any over-the-counter transactions', and Item 1 states it held no natural gas cleared-swap contracts traded on the ICE at December 31, 2009 - the swap/forward/options-on-futures surface elsewhere is prospective programme language and generic market description only (R-B5). The derivatives were never designated as hedging instruments (ASC 815 tables; Item 7A: 'During the period ended December 31, 2009, US12NG did not employ any hedging methods'), so no dedesignation event arises and the flag stays false (R-B6). Anchor-dated open positions decide ACTIVE_YE (R-D1).",
+   "location": "Schedule of Investments (December 31, 2009); Statements of Financial Condition and Operations; Note 1; Note 5; Note 8 ASC 815 tables; Item 7A",
+   "state": "ACTIVE_YE",
+   "features": {
+    "cp.futures": "641 open long NYMEX natural gas futures contracts (the 12-month Benchmark strip, expiries February 2010 - January 2011) held at December 31, 2009, unrealized gain $1,662,670, not designated as hedging instruments; FY2009 realized gain $934,900 on closed contracts"
+   }
+  },
+  "cr": {
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative and no credit-contingent payout instrument anywhere in the filing (R-B15 not engaged; 'credit default' zero hits; no CDS contract, total return swap over a credit reference, or credit-linked note is named). MD&A's Off Balance Sheet Financing section states expressly: 'As of December 31, 2009, US12NG has no loan guarantee, credit support or other off-balance sheet arrangements of any kind' other than ordinary-course service-provider indemnification provisions. The credit surface is counterparty and clearinghouse credit risk borne on the Fund's own futures positions and custodial/broker financial-failure risk (Note 5, MD&A Credit Risk) - exposure borne, not a credit position written or held (R-B13). Note 9's mention of 'credit-risk-related contingent features in derivative agreements' is a description of the ASC 815 disclosure standard itself, not a feature of any contract of the filer. Whole-coverage absence: INACTIVE.",
+   "location": "MD&A Off Balance Sheet Financing; Note 5; Note 9; MD&A Credit Risk; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "cr.nonuse": "no credit derivative or credit-contingent payout named anywhere; express statement of no loan guarantee, credit support or other off-balance sheet arrangements at December 31, 2009"
+   }
+  },
+  "eq": {
+   "dedesignated": false,
+   "evidence": "Whole read: no equity derivative position - no held warrants (the sole warrant- hit is 'warranted' prose), no equity swap, forward or purchased/written option on any shares or units, no convertible instrument, and no freestanding liability-classified own-share instrument. The Fund's own equity is limited partnership units listed on NYSE Arca (ticker UNL): creations and redemptions of 100,000-unit baskets at net asset value with Authorized Purchasers are spot issuance/redemption mechanics of the pool, not own-share forwards or a repurchase programme (R-B10 not engaged). Nothing grounds eq; the issuer complex is carried on the eq.issuer payload.",
+   "location": "Note 1; Statements of Changes in Partners' Capital; Item 5; stem sweep over the whole body",
+   "state": "INACTIVE",
+   "features": {
+    "eq.issuer": "Issuer complex at the December 31, 2009 anchor, all issuer-side and none a derivative position: United States 12 Month Natural Gas Fund, LP, a Delaware limited partnership and commodity pool managed by United States Commodity Funds LLC as General Partner; units listed on NYSE Arca under ticker UNL from November 18, 2009 (initial NAV $50.00 per unit). During 2009 the Fund issued 800,000 limited partner units in 8 Creation Baskets of 100,000 units ($40,652,357) to Authorized Purchasers at NAV and redeemed 100,000 units ($5,588,081), leaving 700,000 limited partner units outstanding at December 31, 2009 (NAV $53.77 per unit; partners' capital $37,637,148); the General Partner held no units at the anchor and its $20 capital interest was redeemed in-year. 30,000,000 units were registered on Form S-1 in November 2009. No warrants, options, convertibles or other own-share instruments were issued or outstanding."
+   }
+  }
+ },
+ "coverage": "whole",
+ "fiscal_year": 2009,
+ "reader": "lane14",
+ "source": "staged packet queue/seen-pass1/packets/1405513_2009 (PACKET.md + primary.bin = Form 10-K v178357_10k.htm, 2,573,707 B, sha256 7a2ac18eb4de7c724df3975e7204abd3bdb4ef265f7f916336c9598edd457f8b per PACKET.md); whole read entire and in order (cover, Parts I, II and IV, the Fund's financial statements with Notes 1-10, and the appended United States Commodity Funds LLC consolidated financial statements - whose own balance sheet carries no derivative positions and whose fund-activity policy notes add nothing attributable to the registrant beyond its own statements; Part III Items 10-14 and signature block excluded as known-empty) plus over-broad stem sweep with every hit eyeballed (swap 67, deriv 49, hedg 56, option 98, forward 63, guarantee 5, notional 2, warrant 1, floor 3 - all programme/generic/investor prose except the priced passages; collar/embedded/bifurcat/dedesignat/'credit default'/cross-currency zero hits); venue guard verdict: guard-clean per PACKET.md (primary passes clean, no alarms, no blocks) - consistent with the body, which is the complete Form 10-K for the fiscal year ended December 31, 2009",
+ "supersede": true
+}

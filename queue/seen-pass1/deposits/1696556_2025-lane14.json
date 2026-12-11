@@ -1,0 +1,55 @@
+{
+ "accession": "0001696556-26-000004",
+ "cik": 1696556,
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1696556_2025 (PACKET.md + primary.bin = Form 10-K ofrm_10-k_2025.htm, 3,381,494 B, sha256 4c52c15bc12d1eb6ec73d3ddf9f367f4bf490d93c533f5363baed0796f3724b7 per PACKET.md); read directly per the actuator issuance of 2026-12-05 19:49 EST (key emitted by reg.py commission-list this pass, not audit-held); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Once Upon a Farm, PBC Form 10-K for the fiscal year ended December 31, 2025 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; the Revolving Credit Facility and Term Loan Facility are borrowings only and no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no commodity derivative, future, forward or swap position anywhere; the co-manufacturer and ingredients content is supply-chain prose, not contracts. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cp.nonuse": "no commodity contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Two liability-carried own-equity derivative forms stand at December 31, 2025. (i) The Convertible Notes (Note 9) contain conversion features that are embedded derivatives requiring bifurcation, carried as a derivative liability at fair value with remeasurement through earnings; the fair-value assumption table is stated as of December 31, 2025 (risk-free 3.58%, expected term 0.10 years, volatility), and the liability was eliminated only on the notes' conversion at the February 2026 initial public offering, a subsequent event. (ii) The freestanding warrants to purchase convertible preferred stock are carried as a convertible preferred stock warrant liability at fair value (assumption table likewise dated December 31, 2025), with 7,586 convertible preferred stock warrants tabulated outstanding at December 31, 2025 (Series B-1 and Series D warrants, exercise prices $58.38 and $183.03, expirations September 2032), likewise eliminated only on exercise following the IPO. A bifurcated conversion-feature liability and a liability-classified warrant complex carried at the anchor price eq ACTIVE_YE under R-B7/R-B2. No dedesignation event is attested and the flag is false.",
+   "features": {
+    "eq.derivative_liability": "bifurcated conversion-feature derivative liability on the Convertible Notes carried at fair value at December 31, 2025 (eliminated on conversion at the February 2026 IPO); convertible preferred stock warrant liability carried at fair value at December 31, 2025, with 7,586 preferred warrants outstanding (exercise prices $58.38/$183.03, expirations September 2032)"
+   },
+   "location": "Note 9 - Convertible Notes and Derivative Liability disclosures (assumption tables at December 31, 2025); convertible preferred stock warrant liability note (warrants outstanding table at December 31, 2025)"
+  }
+ }
+}

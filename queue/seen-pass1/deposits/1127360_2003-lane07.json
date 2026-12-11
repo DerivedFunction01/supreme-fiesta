@@ -1,0 +1,95 @@
+[
+  {
+    "accession": "0001127360-04-000001",
+    "cik": "1127360",
+    "fiscal_year": "2003",
+    "coverage": "whole",
+    "reader": "lane07",
+    "key": "1127360_2003",
+    "source": "queue/seen-pass1/packets/1127360_2003/ (PACKET.md + primary.bin = pdc10k00c03.htm, 162,888 bytes, sha256 decf47a5205555cdeadbf07f497dacb5e76ae93146e411581b2a0b7f7bce3e58; Form 10-K of PDC 2000-C Limited Partnership, accession 0001127360-04-000001, fiscal year ended December 31, 2003); primary read entire except Part III Items 10-14 and the signature block; no exhibit.bin in the packet and none needed - the audited financial statements and Notes 1-8 ride in the primary itself (F-1 through F-14)",
+    "guard_disposition": "PACKET.md guard face is clean (Part II structure present, ITEM 7A and ITEM 8 markers present, statements substance present, declared undeclared, no alarms, no blocks) and the face is verified on the body itself, not taken on trust: the primary is the complete Form 10-K - Items 1-9A and 15, the exhibit index, and the full audited financial statements with Notes 1-8 riding in the primary, running through Note 8's standardized measure at F-14 to the document's end. Not a paper stub (accession first segment 1127360, not the 9999999997 paper-filing placeholder), not a truncated capture, and not a delegating shell (no EX-13 is designated and no statement substance is delegated to any exhibit outside the packet). Coverage whole.",
+    "year_verification": "Cover designates the report 'For the fiscal year ended December 31, 2003' - a calendar-year filer; the body's designated year is FY2003, exactly as keyed. No 52-53-week designation question arises and no re-key is taken.",
+    "cik_verification": "Accession first segment 0001127360 is the key CIK itself: the cover names the registrant PDC 2000-C Limited Partnership (Commission File Number 333-41977-11), and the packet face records the filing standing under CIK 1127360 on the reconciled key-CIK census with no filing-agent prefix (the store case row carries the filing under the key CIK itself). No filing-agent segment is present. Deposit under the key CIK 1127360. Naming note: PACKET.md styles the registrant 'Colorado 2000C Limited Partnership'; the body itself names the registrant PDC 2000-C Limited Partnership (a West Virginia limited partnership) throughout - the body governs; the discrepancy is a packet-face naming face only, recorded here.",
+    "named_calls": [
+      "cp ACTIVE_YE against the oil-scoped non-outstanding counter-reading: Item 1 states 'There are no hedge contracts outstanding as of December 31, 2003 related to oil production' - read in isolation that sentence could be taken as no hedges at the anchor. Not taken: the sentence is expressly oil-scoped, and the natural gas book is separately and expressly stated outstanding at the anchor in Item 7A (option contracts for the sale of 81,721 Mmbtu at an average ceiling of $4.99 and 85,620 Mmbtu at an average floor of $3.48; fair value of open contracts at December 31, 2003 of ($4,003)), corroborated by the ($4,003) accumulated other comprehensive loss balance in the Partnership's own partners' equity statement at the same date. The oil sentence prices only the oil sub-book (none at the anchor; oil hedge contracts were entered subsequent to year-end for 2004 - a subsequent event, not an anchor position).",
+      "cp ACTIVE_YE against the NPNS / physical counter-reading: the collars and option contracts hedge the Partnership's own natural gas production sales, which could be read as physical own-supply contracts outside derivative usage. Not taken under R-B9: no normal purchases and normal sales election is stated anywhere in the filing (stem sweep: 'normal purchase' 0, NPNS 0), and the election must be the filing's own statement about the contract; the contracts are instead carried at fair value on the Partnership's balance sheet as SFAS No. 133 derivatives designated as cash flow hedges (Note 1) - a contract the filing carries at fair value as a derivative is a position however physical its settlement, and the absence of a stated election on a derivative-carried book is itself the deciding fact.",
+      "cp attribution: the hedge contracts are entered by the Managing General Partner (Petroleum Development Corporation), through its subsidiary Riley Natural Gas, which could be read as the manager's positions rather than the registrant's. Not taken: the instruments hedge the Partnership's own production, Note 1 states 'All derivatives are recognized on the Partnership's balance sheet at their fair value', and the hedge AOCI sits in the Partnership's own statement of partners' equity. This is a single-registrant filing, not a combined filing, so R-B13 is not engaged; the positions are the Partnership's on its own statements.",
+      "cp futures stance (R-B11): the filing's two 'futures' mentions ground nothing - Item 1's statement that the Managing General Partner 'does not hold natural gas futures or options for speculative purposes' is a no-speculation statement about the programme, and Item 7A's 'the NYMEX futures reflect a market expectation of gas prices' is market-price prose (the frame, not the filer's stance as a party). The cp grounding rests on the costless collars and option contracts themselves, which the filer holds as a party with volumes, prices and fair value stated at the anchor.",
+      "cp dedesignated FALSE: Note 1's derivative policy text describes the circumstances in which hedge accounting is discontinued prospectively and a derivative is 'dedesignated' - hedge-accounting mechanics language (R-D3), not an event. The filing expressly states 'No hedging activities were discontinued during 2003.' Under R-B6 no dedesignation event occurred in the anchor year; the 2003 reclassification adjustment of ($3,247) for settled contracts is the ordinary settlement of maturing cash flow hedges in a live book, not a dedesignation.",
+      "ir INACTIVE against the generic-language counter-reading: MD&A's Critical Accounting Policies passage states 'The Partnership uses derivative instruments to manage its commodity and financial market risks' - the words 'financial market risks' could be read toward an interest-rate surface. Not taken under R-B12: generic language with no class context, no rate instrument named anywhere (stem sweep: swap 0, 'interest rate' 0, notional 0), no debt of any kind on either balance sheet (sole liabilities are accrued expenses of $16,479 and an asset retirement obligation of $9,417), MD&A states 'No bank borrowings are anticipated', and Item 7A names commodity price risk as 'the Partnership's primary market risk exposure' and discusses no other market risk. Looked and absent over the whole read."
+    ],
+    "classes": {
+      "ir": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent over the whole read plus stem sweep: no interest rate swap, cap, floor or any rate contract is named or carried anywhere (sweep: swap 0, 'interest rate' 0, notional 0, cross-currency 0). The Partnership carries no debt at either balance-sheet date - total liabilities are accrued expenses of $16,479 and an asset retirement obligation of $9,417 at December 31, 2003 - and MD&A states 'No bank borrowings are anticipated.' Item 7A (Quantitative and Qualitative Disclosure About Market Risk) names commodity price risk as 'the Partnership's primary market risk exposure' and carries no rate-risk surface. The only candidate text, MD&A's statement that the Partnership uses derivatives 'to manage its commodity and financial market risks', is generic language with no class context and is priced in named_calls. AOCI is cash-flow-hedge (commodity) AOCI only.",
+        "location": "Item 7A (Market-Sensitive Instruments and Risk Management); MD&A Critical Accounting Policies (Accounting for Derivatives Contracts at Fair Value); Balance Sheets F-4",
+        "features": {
+          "read.coverage": "whole",
+          "instruments": "none held - no rate contract of any kind is stated in the filing",
+          "manner.designation": "designated",
+          "manner.trading_statement": "no_trading_stated",
+          "ir.evidence": "No rate instrument, rate notional or rate fair value appears anywhere in a filing whose only derivative complex is the commodity hedge book; the registrant has no borrowings for a rate position to attach to"
+        }
+      },
+      "fx": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent over the whole read plus stem sweep: no foreign currency instrument, programme or exposure of any kind (sweep: 'foreign currenc' 0, cross-currenc 0). All of the Partnership's oil and gas operations, production and sales are onshore domestic (Michigan and the Rocky Mountain Region, Item 1 and Note 2), priced off U.S. indices (NYMEX and the Colorado Interstate Gas index). No CCIRS or currency swap exists, so no fx.ccirs / ir.ccirs grounding arises.",
+        "location": "Item 1 (Business - General); Item 7A; Note 2 (Organization)",
+        "features": {
+          "read.coverage": "whole",
+          "fx.ccirs": "false",
+          "instruments": "none held",
+          "manner.designation": "designated",
+          "manner.trading_statement": "no_trading_stated",
+          "fx.evidence": "Domestic-only producer with U.S.-index pricing; no currency surface appears in any item or note of the whole read"
+        }
+      },
+      "cp": {
+        "state": "ACTIVE_YE",
+        "dedesignated": false,
+        "evidence": "Anchor-dated commodity hedge book outstanding at December 31, 2003 (Item 7A, Commodity Price Risk): 'The Partnership has commodity price hedging contracts for natural gas production from January 2004 through October 2004'; 'Through October of 2004 the Partnership has in place a series of costless collars and option contracts' - floors at $3.50-$4.45 on 8,116 Mmbtu of monthly production with ceilings at $5.00-$5.40 on 6,816 Mmbtu for January-March 2004, and floors at $3.20-$4.00 with ceilings at $4.70-$5.65 on 8,753 Mmbtu monthly for April-October 2004; 'As of December 31, 2003 the Partnership had option contracts for the sale of 81,721 Mmbtu of natural gas with an average ceiling price of $4.99 and for the sale of 85,620 Mmbtu of natural gas with an average floor price of $3.48. The fair value of open contracts as of December 31, 2003 is ($4,003).' Note 1 (Derivative Financial Instruments): the instruments 'consist of costless collars and option contracts traded on the New York Mercantile Exchange and on the CIG (Colorado Interstate Gas Index)', are designated as cash flow hedges of committed and anticipated natural gas sales, and 'All derivatives are recognized on the Partnership's balance sheet at their fair value.' The Statement of Partners' Equity carries accumulated other comprehensive loss of ($4,003) at December 31, 2003 - exactly the open contracts' fair value - with a 2003 current-period 'Change in fair value of outstanding hedging positions' of ($3,497) and a reclassification adjustment for settled contracts of ($3,247): a live hedge book held at the anchor with current-period OCI recognition, not residue (R-D2 v2). Item 1 (Hedging Activities) describes the same programme: CIG-based contracts for Colorado production and costless collars and option contracts traded on the NYMEX for Michigan production. The small fair value does not decide (R-D7). No dedesignation: Note 1 states 'No hedging activities were discontinued during 2003' - see named_calls.",
+        "location": "Item 1 (Hedging Activities); Item 7A (Commodity Price Risk); Note 1 (Derivative Financial Instruments); Statement of Partners' Equity F-6 (AOCI)",
+        "features": {
+          "read.coverage": "whole",
+          "instruments": "costless collars and option contracts over natural gas (NYMEX-traded and CIG-index-based), designated cash flow hedges of committed and anticipated natural gas sales",
+          "volumes_at_anchor": "option contracts for the sale of 81,721 Mmbtu (average ceiling $4.99) and 85,620 Mmbtu (average floor $3.48); collar floors/ceilings itemized for January-October 2004 production",
+          "fair_value_at_anchor": "($4,003) - fair value of open contracts at December 31, 2003, equal to the AOCI balance at the same date",
+          "manner.designation": "designated",
+          "manner.trading_statement": "no_trading_stated",
+          "no_trading": "Note 1 (Derivative Financial Instruments): 'The Partnership does not hold or issue derivatives for trading or speculative purposes'; Item 1 states the same for the Managing General Partner's hedging",
+          "cp.evidence": "Item 7A states the open contracts, volumes, floor/ceiling prices and fair value as of December 31, 2003; Note 1 designates them cash flow hedges carried at fair value; the equity statement's AOCI corroborates a live book at the anchor"
+        }
+      },
+      "cr": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent over the whole read plus stem sweep: no credit default swap, sold credit protection or credit-contingent payout of any kind (sweep: 'credit default' 0, guarantee 0, 'letter of credit' 0), and no fee-earned, loss-reserved guarantee programme running to third-party holders. The only credit surfaces are the two counter-readings priced here: Note 1's credit-risk passage describes counterparty credit risk borne BY the Partnership on its own derivative contracts ('When the fair value of a derivative contract is positive, the counterparty owes the Partnership, which creates credit risk') - exposure held on its own book, not protection written; and Item 1's state-regulation passage names reclamation bonds among the regulatory requirements for the Partnership's own well operations - own-obligation operational bonding, not a programme sold to third-party holders. Neither meets the R-B15 form.",
+        "location": "Note 1 (Derivative Financial Instruments - credit risk passage); Item 1 (State Regulations)",
+        "features": {
+          "read.coverage": "whole",
+          "instruments": "none held",
+          "cds_surface": "none - no credit default swap, sold protection or credit derivative position is stated anywhere in the filing",
+          "manner.designation": "designated",
+          "manner.trading_statement": "no_trading_stated",
+          "cr.evidence": "No written credit protection or guarantee programme appears; the filing's credit language is counterparty exposure on the registrant's own commodity hedges and regulatory bonding for its own operations"
+        }
+      },
+      "eq": {
+        "state": "INACTIVE",
+        "dedesignated": false,
+        "evidence": "Looked and absent over the whole read plus stem sweep: no held warrants or options over another firm's stock (sweep: warrant 0), no equity swap, forward or purchased option over any shares, and no liability-classified freestanding own-share instrument. The registrant is a limited partnership whose own interests are the issuer complex recorded under eq.issuer. Note 4(7)'s repurchase provision - Petroleum Development Corporation may voluntarily repurchase units from investor partners (0.75 units purchased during 2003) - is the Managing General Partner's own purchase arrangement over the Partnership's units, not a derivative contract entered by the registrant, and grounds no eq row. The Partnership has no employees and no equity compensation plan.",
+        "location": "Item 5 (Market for the Registrant's Common Equity); Note 2 (Organization); Note 4(7) (repurchase provision)",
+        "features": {
+          "read.coverage": "whole",
+          "eq.issuer": "Limited and additional general partnership interests issued under the PDC 2000 Drilling Program - 700.4128 units at $20,000 per unit outstanding at December 31, 2003 (553 limited partners and the Managing General Partner); issuer interests, outstanding at year end",
+          "instruments": "none held over another firm's shares; no liability-classified freestanding own-share instruments",
+          "manner.designation": "designated",
+          "manner.trading_statement": "no_trading_stated",
+          "eq.evidence": "No equity-derivative contract of any kind is stated; the only equity surfaces are the registrant's own partnership interests and the Managing General Partner's voluntary unit-repurchase provision"
+        }
+      }
+    }
+  }
+]

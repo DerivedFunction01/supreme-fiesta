@@ -1,0 +1,70 @@
+[
+ {
+  "accession": "0001108827-08-000009",
+  "cik": "1108827",
+  "fiscal_year": "2007",
+  "coverage": "whole",
+  "reader": "lane07",
+  "source": "Staged packet queue/seen-pass1/packets/1108827_2007 (primary.bin only, no exhibit.bin): Form 10-K of Questar Market Resources, Inc. (Utah; Commission File No. 0-30321), file qmr10k4q2007.htm, 682,203 B, accession 0001108827-08-000009, fiscal year ended December 31, 2007; read entire except Part III Items 10-14 (omitted by the filer as a wholly-owned subsidiary) and the signature block; post-read stem sweep completed. PACKET.md declares the packet guard-clean; the face is sustained on the body - the staged primary carries the complete 10-K, audited consolidated statements and Notes 1-15 in place, the Item 15 index designates no EX-13 and no statement substance is delegated to any exhibit. Not a shell in either form.",
+  "classes": {
+   "ir": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No interest-rate contract of any form is named anywhere in the body. Item 7A's Interest-Rate Risk section addresses only the fair value of the Company's $400.0 million of fixed-rate long-term debt; Note 6's financial-instruments census carries derivative fair values ($85.9 million assets / $31.4 million liabilities at December 31, 2007) attributed entirely to gas-price derivatives ('Gas derivatives are structured as fixed-price swaps into regional pipelines'); Note 5's debt is plain 7.5% notes due 2011, 6.05% notes due 2016, short-term notes payable to Questar at 5.36%, and a variable-rate revolving term loan at 5.55% - borrower terms, not positions. Stem sweep: 'interest rate swap' / 'interest-rate swap' / cross-currency / cap / collar / floor all zero hits (the single 'cap' hit is cap-and-trade climate prose). The only rate-derivative sentence in the filing is Item 1A's permissive 'From time to time the Company may use interest-rate derivatives to fix the rate on a portion of its variable-rate debt' - permission language under R-B8, no position at the anchor and none in-year.",
+    "location": "Item 1A (Risk Factors - interest-rate derivative permission sentence); Item 7A (Interest-Rate Risk); Note 5 (Debt); Note 6 (Financial Instruments and Risk Management)",
+    "features": {
+     "read.coverage": "whole",
+     "ir.ccirs": "false: no cross-currency interest rate swap named anywhere in the body",
+     "ir.evidence": "found-absent: no interest-rate derivative position named anywhere in the body; the filing's entire derivative census (Item 7A tables, Note 6) is gas- and oil-price contracts only",
+     "ir.note": "Named call recorded: Item 1A 'may use interest-rate derivatives' sentence vs ir INACTIVE under R-B8 (permissive form) - a stated power to enter in the future with no position claimed at the anchor or in-year; counter-reading (the $100 million variable-rate revolver outstanding at the anchor plus the stated practice implies a rate swap inside the derivative balances) rejected on Note 6, which attributes the whole derivative fair value to gas-price fixed-price swaps, and on Item 7A, whose only position tables are gas and oil. INACTIVE, not EXITED_YE: no in-year use is stated either."
+    }
+   },
+   "fx": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No foreign-currency contract, programme, or exposure position appears anywhere in the body. All reserves and operations are located in the United States (Item 2: 'All reported reserves are located in the United States'); the stem sweep returns zero currency content - the only 'currenc' hits in the converted text are the word 'occurrence' in the litigation boilerplate of Item 3 and Note 8. No CCIRS in either class.",
+    "location": "Item 2 (Properties - US-only reserves); whole-body stem sweep",
+    "features": {
+     "read.coverage": "whole",
+     "fx.ccirs": "false: no cross-currency interest rate swap named anywhere in the body",
+     "fx.evidence": "found-absent: no foreign-currency instrument, contract, or hedging programme named anywhere in the body; no foreign operations"
+    }
+   },
+   "cp": {
+    "state": "ACTIVE_YE",
+    "dedesignated": false,
+    "evidence": "Item 7A's summary of derivative positions for equity production as of December 31, 2007: fixed-price swaps outstanding covering gas of 101.1 Bcf (2008), 71.6 Bcf (2009) and 20.5 Bcf (2010) at weighted-average prices of $7.30/$7.24/$7.37 per Mcf, and oil of 1,281 Mbbl (2008) and 730 Mbbl (2009); basis-only swaps on an additional 40.8 Bcf of natural gas; in total contracts covering about 245.0 million MMBtu of natural gas, 2.0 million barrels of oil and 5.0 million gallons of NGL held at the anchor. Net fair value of gas- and oil-derivative contracts outstanding at December 31, 2007 was a $54.5 million asset ($50.7 million fixed-price swaps, $3.8 million basis-only swaps); Note 6 carries derivative fair values of $85.9 million assets / $31.4 million liabilities at the anchor, and the offset recorded in accumulated other comprehensive income was a $31.0 million unrealized gain on derivatives for the live cash-flow hedge book (R-D2 v2 live-hedge corroboration). The book is the consolidated registrant's own (Questar E&P, Energy Trading and Gas Management are wholly-owned consolidated subsidiaries; R-B13 flow-up). Gas Management's forward sales contracts over NGL under keep-whole processing agreements ride in the same book.",
+    "location": "Item 7A (Commodity-Price Risk Management - position tables and fair-value rollforward); Note 6 (Financial Instruments and Risk Management); Note 1 (Derivative Instruments; Physical Contracts; Financial Contracts); MD&A (Questar E&P and Gas Management hedging discussion)",
+    "features": {
+     "read.coverage": "whole",
+     "cp.evidence": "present_use: fixed-price swaps and basis-only swaps outstanding at December 31, 2007 with stated volumes, prices and a $54.5 million net fair value (Item 7A); derivative assets/liabilities carried on the anchor-date balance sheet (Note 6)",
+     "cp.note": "Named calls recorded: (1) dedesignated FALSE against the Item 7A rollforward line 'Contracts redesignated as fixed-price swaps' ($0.4 million moving between the fixed-price and basis-only columns) - counter-reading (a designation change is a dedesignation event) rejected: the contracts continued outstanding as derivative positions in the same commodity book, basis-only swaps are marked to market and were never designated cash-flow hedges (Note 1), and no dedesignation or hedge-termination language appears anywhere (stem sweep: 'dedesignat-' zero hits); R-B6's event test is not met. (2) No futures position: the body's two 'futures' hits are the glossary definition of a futures contract and the rollforward label 'Change in gas and oil prices on futures markets' - market/CFTC frame under R-B11 with no party stance; the ACTIVE rests on the swap book, whose filer stance as a party is stated throughout Item 7A and Note 6. (3) Note 1's physical contracts (fixed-price physical purchase and sales contracts settling monthly, recorded as revenues and cost of sales on settlement) are physical-delivery contracts, not fair-value-carried positions; no NPNS election is stated anywhere in the filing and none is needed - the row rests on the financial swap book.",
+     "npns_election": "not stated - and not load-bearing: no NPNS election appears anywhere in the body; the anchor position is the fair-value-carried fixed-price and basis-only swap book, and Note 1's physical-delivery contracts are recorded on settlement as revenues/cost of sales, not carried as derivatives"
+    }
+   },
+   "cr": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No credit derivative, credit default swap, or written guarantee programme appears anywhere in the body (stem sweep: 'credit default' zero hits; no standby letters of credit). Item 7A's Credit Risk section and Note 1's Credit Risk passage concern counterparty and customer credit exposure on sales and hedging contracts, credit support and prepayment the Company requests from counterparties, and loss reserves on receivables - protection received and ordinary-course credit management, not credit protection written. The one guarantee-form sentence runs in the registrant's favour: Questar E&P 'may require financial guarantees from parties that fail to meet its credit criteria' (Item 1). No fee-earned, loss-reserved guarantee programme to third-party holders exists; the remaining 'guarantee' hits are forward-looking-statement boilerplate and transportation-cost prose.",
+    "location": "Item 7A (Credit Risk); Note 1 (Credit Risk); Item 1 (counterparty financial guarantees required from others)",
+    "features": {
+     "read.coverage": "whole",
+     "cr.evidence": "found-absent: no credit derivative or written credit-protection programme named anywhere in the body; credit passages state exposure to counterparties and credit support demanded of them",
+     "cr.note": "Named call recorded: Item 1's 'may require financial guarantees from parties' vs cr INACTIVE - the guarantees run in the registrant's favour as counterparty credit support (protection received), the opposite direction from the R-B15 fee-earned, loss-reserved programme written to third-party holders; no fee, no loss reserve, and no payout obligation of the registrant is stated."
+    }
+   },
+   "eq": {
+    "state": "INACTIVE",
+    "dedesignated": false,
+    "evidence": "No equity-derivative contract appears anywhere in the body: no equity swap, forward, or purchased option; no warrant of any kind (stem sweep: 'warrant' zero hits); no convertible instrument (long-term debt is plain 7.5% and 6.05% notes and a revolving term loan, Note 5). All of the registrant's common stock (4.3 million shares) is held by Questar Corporation, and no own-share contract is stated. The only equity-linked content is Note 2's disclosure of stock options and restricted shares granted to Market Resources employees under Questar's Long-Term Stock Incentive Plan - parent-plan employee compensation, which is neither an eq contract nor an issuer financing instrument.",
+    "location": "Note 2 (Share-Based Compensation); Note 5 (Debt); cover and Item 5 (all shares held by Questar)",
+    "features": {
+     "read.coverage": "whole",
+     "eq.evidence": "found-absent: no held warrant or option over another firm's stock, no equity swap/forward, and no liability-classified freestanding own-share instrument anywhere in the body",
+     "eq.issuer": "found-absent: the registrant issues no warrants and no conversion features - its debt is plain fixed-rate notes and a variable-rate revolver (Note 5), and its only outstanding shares are the common shares held by its parent",
+     "eq.note": "Named call recorded: Note 2's LTSIP stock options (1,323,614 outstanding at December 31, 2007) and restricted shares vs eq INACTIVE - these are options over the PARENT Questar's stock granted as employee compensation under the parent's plan; per register/FEATURES.md employee stock options and equity-compensation plan tables are not issuer financing instruments, they are not contracts the registrant entered for equity exposure, and they price as compensation content (false_friend for eq under R-D5), recorded here for whole-document completeness."
+    }
+   }
+  }
+ }
+]

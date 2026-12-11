@@ -1,0 +1,57 @@
+{
+ "accession": "0001376986-25-000056",
+ "cik": 1376986,
+ "fiscal_year": 2025,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/1376986_2025 (PACKET.md + primary.bin = Form 10-K tve-20250930.htm, 5,325,250 B, sha256 5d6f5e1df01e46e803c235891b38df81f3dce3c3a874e7866327e34ba54a0ce3 per PACKET.md); claimed by this seat under reg.py claim (CLAIMED 1376986 FY2025 for lane 14); venue guard verdict: guard-clean per PACKET.md; whole read entire of the Form 10-K for the fiscal year ended September 30, 2025 plus broad stem sweep with every hit eyeballed",
+ "classes": {
+  "ir": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Note 16 (Risk Management Activities and Derivative Transactions), fair-values table at September 30, 2025: two interest rate swaps outstanding, $1.0 billion notional carried at a $(526) million balance and $476 million notional at $(172) million \u2014 combined $(698) million of swap liabilities at the anchor (presented across accounts payable and accrued liabilities, accrued interest, and $643 million in other long-term liabilities) \u2014 anchor-dated carrying assertions under R-D1: ACTIVE_YE. The swaps fix variable short-term debt to a fixed rate; they do not receive hedge accounting \u2014 mark-to-market gains and losses are deferred as regulatory assets/liabilities and realized amounts run through interest expense ($45 million gain recognized in 2025). Because the swaps are undesignated, no dedesignation event arises and the flag is false.",
+   "features": {
+    "ir.swap": "two interest rate swaps outstanding at September 30, 2025, notionals $1.0 billion and $476 million, combined fair value $(698) million (liability); fixed-for-floating form fixing variable short-term debt; regulatory deferral of mark-to-market, not hedge accounting"
+   },
+   "location": "Note 16 - Risk Management Activities and Derivative Transactions (Fair Values of TVA Derivatives table at September 30, 2025; Derivatives Not Receiving Hedge Accounting Treatment - Interest Rate Derivatives); Other Long-Term Liabilities note (interest rate swap liabilities $643 million)"
+  },
+  "fx": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Note 16, currency swaps outstanding at September 30, 2025: a \u00a3250 million sterling swap (effective 2001, expiring 2032, overall effective cost 6.587%) carried at $(47) million and a \u00a3150 million sterling swap (effective 2003, expiring 2043, 4.962%) carried at $(68) million \u2014 cross-currency swaps hedging the cash flows of TVA's British pound sterling denominated bond issues, designated as cash flow hedges with unrealized gains and losses in AOCI reclassified to interest expense against the hedged bonds' exchange gains and losses ($1 million of mark-to-market gain recognized in AOCI in 2025; approximately $14 million of AOCI gains expected to reclassify within the next 12 months). Under R-B1 a cross-currency swap classes fx: ACTIVE_YE. No dedesignation or early termination is attested, so the flag is false.",
+   "features": {
+    "fx.ccirs": "two cross-currency (sterling) swaps outstanding at September 30, 2025: \u00a3250 million (2001-2032) at $(47) million fair value and \u00a3150 million (2003-2043) at $(68) million, cash flow hedges of sterling-denominated bond issues, AOCI-carried with reclassification to interest expense"
+   },
+   "location": "Note 16 - Risk Management Activities and Derivative Transactions (Fair Values of TVA Derivatives table; Cash Flow Hedging Strategy for Currency Swaps; hedge-accounting summary tables); Other Long-Term Liabilities note (currency swap liabilities $108 million long-term)"
+  },
+  "cp": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Note 16, fair-values table at September 30, 2025: commodity contract derivatives stand at a net $10 million balance (assets $14 million current / $2 million long-term against $2 million / $4 million of liabilities) and commodity derivatives under the FHP (Financial Hedging Program) stand at a net $(57) million balance ($8 million long-term assets against $57 million current and $8 million long-term liabilities) \u2014 commodity derivative positions carried at the anchor: ACTIVE_YE. The FHP contracts hedge fluctuations in market prices of purchased commodities (natural gas, fuel and purchased power); mark-to-market is deferred under regulatory accounting and realized amounts run to fuel expense and purchased power expense ($(93) million recognized in 2025, $77 million fuel / $16 million purchased power). The other-long-term-liabilities table separately carries $12 million of commodity contract derivative liabilities at the anchor.",
+   "features": {
+    "cp.fhp": "commodity derivatives under the Financial Hedging Program (natural gas, fuel and purchased power price hedges) outstanding at September 30, 2025 at a net $(57) million fair value; regulatory deferral of mark-to-market, realized amounts to fuel and purchased power expense",
+    "cp.commodity_contracts": "other commodity contract derivatives outstanding at September 30, 2025 at a net $10 million fair value ($16 million of assets against $6 million of liabilities across current and long-term presentation)"
+   },
+   "location": "Note 16 - Risk Management Activities and Derivative Transactions (Fair Values of TVA Derivatives table at September 30, 2025; non-hedge-accounting summary - Commodity derivatives under the FHP); Other Long-Term Liabilities note (commodity contract derivative liabilities $12 million)"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout book stands in TVA's own accounts; no R-B15 form stands. The single 'credit default' hit sits inside the pension plan's fair-value note \u2014 credit default swaps named as a pricing category among the pension plan's invested assets, which are plan assets held for beneficiaries, not a position of the registrant (the plan-asset shape this program prices as a false fire for the filer's own book). TVA's own credit content is counterparty mechanics over its derivative book: the interest rate swaps, currency swaps and FHP commodity derivatives contain collateral-posting provisions triggered when a party's liability balance exceeds a threshold, and credit valuation adjustments are applied (a $3 million CVA decrease to liability fair values at September 30, 2025) \u2014 exposure management, not a credit position. No position at the anchor and no in-year credit-derivative use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative, CDS or sold protection in the registrant's own book; the 'credit default swaps' mention is pension-plan asset pricing prose",
+    "cr.counterparty": "collateral-posting provisions and credit valuation adjustments over TVA's own derivative contracts \u2014 counterparty mechanics, not a credit position"
+   },
+   "location": "Note 16 (Collateral; CVA passages); pension plan fair-value note (credit default swaps as a plan-asset pricing category); whole body stem sweep"
+  },
+  "eq": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no warrant, convertible instrument, own-share forward or other equity derivative stands anywhere; 'warrant' has a single prose hit, 'convertib-' returns no instrument of the registrant, and TVA is a wholly owned corporate agency of the United States with no equity complex of its own \u2014 no shares, options or own-share contracts exist to carry an eq position, so neither R-B2's freestanding exception, R-B7 nor R-B10 is engaged. The equity index swaps named in the pension plan's fair-value note are plan-asset investments, not positions of the registrant. No derivative position at the anchor and none in-year: INACTIVE.",
+   "features": {
+    "eq.nonuse": "no warrants, convertibles or own-share forwards; the registrant has no equity complex (federal corporate agency); equity index swaps appear only as pension plan assets"
+   },
+   "location": "Whole body stem sweep (warrant-, convertib- hits eyeballed); pension plan fair-value note"
+  }
+ }
+}

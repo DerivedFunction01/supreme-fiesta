@@ -1,0 +1,55 @@
+{
+ "accession": "0000743530-01-500019",
+ "cik": 887724,
+ "fiscal_year": 2000,
+ "reader": "lane14",
+ "coverage": "whole",
+ "source": "staged packet queue/seen-pass1/packets/887724_2000 (drawn as 743530_2000; PACKET.md + primary.bin = Form 10-K printed.txt, 52,169 B, sha256 eccd1923d7519c0f455c3bf2bf398a0a266d75f0e7850a9e9c359c5a3778f43 per PACKET.md); claimed under the subject key by lane 14 in the canonical register store per the actuator issuance of 2026-12-06 03:34 EST; venue guard verdict: guard-clean per PACKET.md; whole read entire of the the Partnership (a commodity futures trading partnership) Form 10-K for the fiscal year ended December 31, 2000 plus broad stem sweep with every hit eyeballed. Deposit held locally at this seat under the register freeze window opened 2026-12-06 (lane 13 relay); not handed back for entry until the unfreeze.",
+ "classes": {
+  "ir": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no interest rate swap, cap, collar or other rate derivative anywhere in the filing; no rate contract is named. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "ir.nonuse": "no rate derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "fx": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no foreign currency contract, forward or exposure hedging anywhere. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "fx.nonuse": "no foreign currency contract of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "cp": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "The Partnership 'engages in the speculative trading of U.S. and foreign futures contracts, options on U.S. and foreign future contracts, and forward contracts (collectively, derivatives)... both financial and nonfinancial contracts held as part of a diversified trading strategy.' The statement of financial condition at December 31, 2000 carries 'Unrealized gain on open contracts 17,228' within equity in broker trading accounts - contracts stand open at the anchor. Management's discussion attributes the year's profits principally to 'long positions in stock market indices as well as long positions in the energy complex'. The filing gives no sector attribution of the open book itself; the energy complex is one of the two named trading complexes and the open book is priced ACTIVE on that combined attestation, with the limitation stated here on the face. No dedesignation concept applies and the flag is false.",
+   "features": {
+    "cp.futures": "open futures and forward contracts at December 31, 2000 in a diversified speculative trading program (unrealized gain on open contracts $17,228 at the anchor); the energy complex is one of the two trading complexes named for the year"
+   },
+   "location": "Market and Credit Risk disclosure; statements of financial condition at December 31, 2000 (unrealized gain on open contracts)"
+  },
+  "cr": {
+   "state": "INACTIVE",
+   "dedesignated": false,
+   "evidence": "Whole read: no credit derivative, credit default swap, sold credit protection or credit-contingent payout anywhere; no R-B15 form stands. No position at the anchor and no in-year use: INACTIVE.",
+   "features": {
+    "cr.nonuse": "no credit derivative of any form anywhere"
+   },
+   "location": "Whole body stem sweep"
+  },
+  "eq": {
+   "state": "ACTIVE_YE",
+   "dedesignated": false,
+   "evidence": "Same attestation as the cp class: open futures and forward contracts stand at December 31, 2000 (unrealized gain on open contracts $17,228), and management's discussion attributes the year's profits principally to 'long positions in stock market indices as well as long positions in the energy complex' - stock index futures are the other named trading complex. The filing gives no sector attribution of the open book itself; eq is priced ACTIVE on that combined attestation, with the limitation stated here on the face. No dedesignation concept applies and the flag is false.",
+   "features": {
+    "eq.index_futures": "open futures and forward contracts at December 31, 2000 in a diversified speculative trading program (unrealized gain on open contracts $17,228 at the anchor); stock market indices are one of the two trading complexes named for the year"
+   },
+   "location": "Market and Credit Risk disclosure; statements of financial condition at December 31, 2000 (unrealized gain on open contracts)"
+  }
+ }
+}
