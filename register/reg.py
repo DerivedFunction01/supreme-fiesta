@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""Register CLI — the gold register's working store and sync surface.
+
+The register's state lives in one DuckDB database at a canonical path
+(register/register.duckdb beside this file's repo root, overridable with
+REG_DB). Lanes never grep a checkout for register state again: every
+question and every append goes through this CLI against the one store.
+
+    reg.py import                 build/rebuild the store from knowns.csv
+    reg.py export                 write knowns.csv back from the store
+    reg.py check CIK FY           register + claim state for one filing
+    reg.py claim CIK FY --lane N  atomic claim; first claim wins
+    reg.py audit-claim CIK FY --lane N
+                                  claim a REGISTERED filing for a blind
+                                  audit read; prints no register states
+    reg.py blind-check CIK FY     claim state only; never prints states
+    reg.py release CIK FY         drop a claim without depositing
+    reg.py deposit FILE           validate + append one deposit file
+    reg.py census                 era x class counts of current states
+    reg.py open-head              residue filings neither registered nor claimed
+
+Entries are append-only events; the current state is the latest event
+per (cik, fiscal_year, risk_class) — the supersession-chain semantics
+knowns.csv carries by file order. The CSV stays the tracked artifact:
+export reproduces it, and import rebuilds the store from it, so the
+published repo carries everything needed (this CLI, the schema below,
+and the CSVs) with no binary in git.
+
+Deposit validation is the register's door: schema, state enum, and
+payload form are checked before append, and a filing already in the
+register is refused unless the deposit is an explicit supersession.
+"""
+import csv
+import json
+import os
+import sys
+def _binding_root(key):
+    # Sibling roots resolve through the untracked binding file, never a tracked literal.
+    import json as _json
+    from pathlib import Path as _Path
+
+    for _parent in _Path(__file__).resolve().parents:
+        _f = _parent / "bindings.local.json"
+        if _f.exists():
+            return _Path(_json.loads(_f.read_text())[key])
+    raise SystemExit(f"untracked binding {key!r} missing: plant bindings.local.json at the repo root")
+
+try:
+    import duckdb
+except ImportError:  # re-exec into the workspace venv that carries duckdb
+    venv = str(_binding_root("edgar_root") / ".venv")
+    venv_py = os.path.join(venv, "bin", "python")
+    if os.path.exists(venv_py) and os.path.realpath(sys.prefix) != os.path.realpath(venv):
+        os.execv(venv_py, [venv_py] + sys.argv)
+    raise
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.environ.get("REG_DB", os.path.join(REPO, "register", "register.duckdb"))
+CSV_PATH = os.path.join(REPO, "register", "knowns.csv")
+RESIDUE_PATH = os.path.join(REPO, "queue", "seen-pass1", "residue.jsonl")
+CLASSES = ["ir", "fx", "cp", "cr", "eq"]
+STATES = {"ACTIVE_YE", "INACTIVE", "EXITED_YE", "UNRESOLVED"}
+COLUMNS = ["cik", "fiscal_year", "risk_class", "state", "dedesignated", "accession",
+           "document", "evidence_document", "location_in_filing", "panel_reading",
+           "tree_reading", "resolving_lane", "resolver", "resolution_date",
+           "supersedes", "features"]
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS entries (
+    entry_id BIGINT, cik VARCHAR, fiscal_year INTEGER, risk_class VARCHAR,
+    state VARCHAR, dedesignated VARCHAR, accession VARCHAR, document VARCHAR,
+    evidence_document VARCHAR, location_in_filing VARCHAR, panel_reading VARCHAR,
+    tree_reading VARCHAR, resolving_lane VARCHAR, resolver VARCHAR,
+    resolution_date VARCHAR, supersedes VARCHAR, features VARCHAR,
+    entered_at TIMESTAMP DEFAULT current_timestamp
+);
+CREATE SEQUENCE IF NOT EXISTS entry_seq START 1;
+CREATE TABLE IF NOT EXISTS claims (
+    cik VARCHAR, fiscal_year INTEGER, lane VARCHAR,
+    kind VARCHAR DEFAULT 'residue',
+    claimed_at TIMESTAMP DEFAULT current_timestamp,
+    PRIMARY KEY (cik, fiscal_year)
+);
+ALTER TABLE claims ADD COLUMN IF NOT EXISTS kind VARCHAR DEFAULT 'residue';
+CREATE OR REPLACE VIEW current_state AS
+SELECT * EXCLUDE (rn) FROM (
+    SELECT *, row_number() OVER (
+        PARTITION BY cik, fiscal_year, risk_class ORDER BY entry_id DESC) AS rn
+    FROM entries) WHERE rn = 1;
+"""
+
+
+def connect(read_only=False):
+    con = duckdb.connect(DB_PATH, read_only=read_only)
+    if not read_only:
+        con.execute(SCHEMA)
+    return con
+
+
+def cmd_import(_):
+    rows = list(csv.DictReader(open(CSV_PATH)))
+    con = connect()
+    con.execute("DELETE FROM entries")
+    con.execute("CREATE OR REPLACE SEQUENCE entry_seq START 1")
+    with con.cursor() as cur:
+        for i, r in enumerate(rows, 1):
+            cur.execute(
+                f"INSERT INTO entries (entry_id, {', '.join(COLUMNS)}) VALUES (?, {', '.join('?' * len(COLUMNS))})",
+                [i] + [r[c] for c in COLUMNS])
+    n = con.execute("SELECT count(*) FROM entries").fetchone()[0]
+    con.execute(f"CREATE OR REPLACE SEQUENCE entry_seq START {n + 1}")
+    keys = con.execute("SELECT count(*) FROM current_state").fetchone()[0]
+    print(f"imported {n} entry events; current state holds {keys} keys")
+    con.close()
+
+
+def cmd_export(_):
+    con = connect(read_only=True)
+    rows = con.execute(
+        f"SELECT {', '.join(COLUMNS)} FROM entries ORDER BY entry_id").fetchall()
+    con.close()
+    with open(CSV_PATH, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(COLUMNS)
+        w.writerows(rows)
+    print(f"exported {len(rows)} entry events to {CSV_PATH}")
+
+
+def filing_state(con, cik, fy):
+    reg = con.execute(
+        "SELECT risk_class, state FROM current_state WHERE cik = ? AND fiscal_year = ?",
+        [cik, int(fy)]).fetchall()
+    claim = con.execute(
+        "SELECT lane FROM claims WHERE cik = ? AND fiscal_year = ?",
+        [cik, int(fy)]).fetchone()
+    return reg, claim
+
+
+def cmd_check(args):
+    con = connect(read_only=True)
+    reg, claim = filing_state(con, args[0], args[1])
+    con.close()
+    if reg:
+        print("REGISTERED:", ", ".join(f"{c}={s}" for c, s in sorted(reg)))
+    else:
+        print("not in register")
+    print("CLAIMED by lane", claim[0]) if claim else print("unclaimed")
+
+
+def cmd_claim(args):
+    lane = args[args.index("--lane") + 1]
+    cik, fy = args[0], int(args[1])
+    con = connect()
+    reg, claim = filing_state(con, cik, fy)
+    if reg:
+        print(f"REFUSED: {cik} FY{fy} is already in the register")
+        sys.exit(1)
+    if claim:
+        print(f"REFUSED: {cik} FY{fy} is already claimed by lane {claim[0]}")
+        sys.exit(1)
+    con.execute("INSERT INTO claims (cik, fiscal_year, lane) VALUES (?, ?, ?)", [cik, fy, lane])
+    con.close()
+    print(f"CLAIMED {cik} FY{fy} for lane {lane}")
+
+
+def cmd_audit_claim(args):
+    """Claim a REGISTERED filing for a blind audit read.
+
+    The residue claim verb refuses registered filings by construction,
+    and check discloses register states — both wrong for the audit
+    rotation, whose readers must not see a filing's row before reading
+    it. This verb records the assignment and prints nothing but the
+    claim line: no states, in either direction."""
+    lane = args[args.index("--lane") + 1]
+    cik, fy = args[0], int(args[1])
+    con = connect()
+    reg, claim = filing_state(con, cik, fy)
+    if not reg:
+        print(f"REFUSED: {cik} FY{fy} is not in the register "
+              f"(unregistered filings claim via claim)")
+        sys.exit(1)
+    if claim:
+        print(f"REFUSED: {cik} FY{fy} is already claimed by lane {claim[0]}")
+        sys.exit(1)
+    con.execute(
+        "INSERT INTO claims (cik, fiscal_year, lane, kind) VALUES (?, ?, ?, 'audit')",
+        [cik, fy, lane])
+    con.close()
+    print(f"AUDIT-CLAIMED {cik} FY{fy} for lane {lane}")
+
+
+def cmd_blind_check(args):
+    """Claim state only — never register states. Safe before a blind read."""
+    con = connect(read_only=True)
+    row = con.execute(
+        "SELECT lane FROM claims WHERE cik = ? AND fiscal_year = ?",
+        [args[0], int(args[1])]).fetchone()
+    con.close()
+    print("CLAIMED by lane", row[0]) if row else print("unclaimed")
+
+
+def cmd_release(args):
+    con = connect()
+    con.execute("DELETE FROM claims WHERE cik = ? AND fiscal_year = ?", [args[0], int(args[1])])
+    con.close()
+    print(f"released {args[0]} FY{args[1]}")
+
+
+def load_panel():
+    panel = {}
+    path = os.path.join(REPO, "data", "oracle", "derivatives_data.csv")
+    for r in csv.DictReader(open(path)):
+        panel[(r["cik"], r["year"])] = "user=%s fx=%s ir=%s cp=%s" % (
+            r["user"], r["fx_user"], r["ir_user"], r["cp_user"])
+    return panel
+
+
+LANE_NAMES = {"03": "03-fixture-mining", "06": "06-cp-cascade", "09": "09-boil",
+              "11": "11-nonuse", "14": "14-cr-cascade", "15": "15-eq-cascade"}
+
+
+def cmd_deposit(args):
+    path = args[0]
+    data = json.loads(open(path).read())
+    entries_in = data if isinstance(data, list) else [data]
+    panel = load_panel()
+    import datetime
+    today = datetime.date.today().isoformat()
+    file_lane = ""
+    base = os.path.basename(path)
+    if "-lane" in base:
+        file_lane = base.rsplit("-lane", 1)[1].split(".")[0]
+    con = connect()
+    for entry in entries_in:
+        cik, fy = str(entry["cik"]), int(entry["fiscal_year"])
+        reg, claim = filing_state(con, cik, fy)
+        if reg and not entry.get("supersede"):
+            print(f"REFUSED: {cik} FY{fy} already registered (name supersede to replace)")
+            sys.exit(1)
+        missing = [c for c in CLASSES if c not in entry.get("classes", {})]
+        if missing:
+            print(f"REFUSED: deposit missing classes {missing}")
+            sys.exit(1)
+        for cls in CLASSES:  # validate the whole filing before any append
+            v = entry["classes"][cls]
+            if v["state"] not in STATES:
+                print(f"REFUSED: {cls} state {v['state']} not in the register enum")
+                sys.exit(1)
+            for key in ("ccirs", "issuer"):
+                if v.get(key) and not isinstance(v[key], str):
+                    print(f"REFUSED: {cls}.{key} payload must be a string")
+                    sys.exit(1)
+            feats_in = v.get("features")
+            if feats_in is not None and (
+                    not isinstance(feats_in, dict)
+                    or any(not isinstance(x, str) for x in feats_in.values())):
+                print(f"REFUSED: {cls}.features must be a dict of strings")
+                sys.exit(1)
+        for cls in CLASSES:
+            v = entry["classes"][cls]
+            feats = {cls: {"evidence": v["evidence"], "read.coverage": "whole"}}
+            if v.get("note"):
+                feats[cls]["evidence"] += " Note: " + v["note"]
+            for key in ("ccirs", "issuer"):
+                if v.get(key):
+                    feats[cls][key] = v[key]
+            if isinstance(v.get("features"), dict):
+                feats[cls].update(v["features"])
+            con.execute(
+                f"INSERT INTO entries (entry_id, {', '.join(COLUMNS)}) VALUES (nextval('entry_seq'), {', '.join('?' * len(COLUMNS))})",
+                [cik, fy, cls, v["state"], "true" if v.get("dedesignated") else "false",
+                 entry["accession"].replace("-", ""), entry.get("document") or "10-K",
+                 entry.get("document") or "10-K", v.get("location", "see features evidence"),
+                 panel.get((cik, str(fy)), "not in panel"), "not run",
+                 entry.get("resolving_lane") or (
+                     f"{LANE_NAMES.get(file_lane, 'lane' + file_lane)} "
+                     "(seen-pass1 round 1a residue read)"),
+                 entry.get("resolver") or f"lane{file_lane}-reader",
+                 entry.get("resolution_date") or today,
+                 f"{cik},{fy}" if entry.get("supersede") else "",
+                 json.dumps(feats)])
+        con.execute("DELETE FROM claims WHERE cik = ? AND fiscal_year = ?", [cik, fy])
+        print(f"DEPOSITED {cik} FY{fy}: " +
+              ", ".join(f"{c}={entry['classes'][c]['state']}" for c in CLASSES))
+    con.close()
+
+
+def cmd_census(_):
+    con = connect(read_only=True)
+    rows = con.execute("""
+        SELECT CASE WHEN fiscal_year <= 2000 THEN 'pre-133'
+                    WHEN fiscal_year <= 2008 THEN 'FAS 133'
+                    WHEN fiscal_year <= 2012 THEN 'FAS 161'
+                    WHEN fiscal_year <= 2018 THEN 'offsetting'
+                    ELSE 'ASU' END AS era,
+               risk_class, state, count(*)
+        FROM current_state GROUP BY era, risk_class, state
+        ORDER BY era, risk_class, state""").fetchall()
+    con.close()
+    for era, cls, state, n in rows:
+        print(f"{era:11s} {cls:3s} {state:10s} {n}")
+
+
+def cmd_open_head(_):
+    residue = [json.loads(l) for l in open(RESIDUE_PATH)]
+    want = {(r["cik"], str(r["fy"])) for r in residue}
+    con = connect(read_only=True)
+    reg = {(r[0], str(r[1])) for r in con.execute(
+        "SELECT DISTINCT cik, fiscal_year FROM current_state").fetchall()}
+    claimed = {(r[0], str(r[1])): r[2] for r in con.execute(
+        "SELECT cik, fiscal_year, lane FROM claims").fetchall()}
+    con.close()
+    deposited = set()
+    dep_dir = os.path.join(REPO, "queue", "seen-pass1", "deposits")
+    if os.path.isdir(dep_dir):
+        for name in os.listdir(dep_dir):
+            if name.endswith(".json"):
+                try:
+                    d = json.loads(open(os.path.join(dep_dir, name)).read())
+                    for e in (d if isinstance(d, list) else [d]):
+                        deposited.add((str(e["cik"]), str(e["fiscal_year"])))
+                except Exception:
+                    pass
+    for cik, fy in sorted(want - reg, key=lambda k: (int(k[1]), int(k[0]))):
+        cells = [r["cls"] for r in residue if (r["cik"], str(r["fy"])) == (cik, fy)]
+        if (cik, fy) in claimed:
+            tag = f"CLAIMED by lane {claimed[(cik, fy)]}"
+        elif (cik, fy) in deposited:
+            tag = "DEPOSITED, awaiting entry"
+        else:
+            tag = "OPEN"
+        print(f"{cik}_{fy} ({','.join(cells)}) — {tag}")
+
+
+if __name__ == "__main__":
+    cmds = {"import": cmd_import, "export": cmd_export, "check": cmd_check,
+            "claim": cmd_claim, "release": cmd_release, "deposit": cmd_deposit,
+            "census": cmd_census, "open-head": cmd_open_head,
+            "audit-claim": cmd_audit_claim, "blind-check": cmd_blind_check}
+    if len(sys.argv) < 2 or sys.argv[1] not in cmds:
+        print(__doc__)
+        sys.exit(2)
+    cmds[sys.argv[1]](sys.argv[2:])

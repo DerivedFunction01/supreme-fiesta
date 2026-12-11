@@ -1,0 +1,178 @@
+{
+ "form": "formC-gated \u2014 rule-text gating over the register v6 assembly",
+ "baseline": "form C + AOCI: state = scratch/stream/bakeoff/fixed/system-assembled.txt (register v6) + per-span user text; payloads replayed from payload-cache/formC-aoci (fixed panel) and enlarged/payload-cache/jev114 (Regions)",
+ "matching": "case-insensitive regex/stem match of each trigger pattern against the span excerpt text only (never the user header)",
+ "always_on": [
+  {
+   "block_id": "FRAMING+TYPES",
+   "source_lines": "0-7",
+   "content": "core task framing + the five decision-type definitions",
+   "reason": "the outcome enum and class definitions the lean criteria reference; no span is decidable without them"
+  },
+  {
+   "block_id": "RULES-MECHANICS",
+   "source_lines": "9-14",
+   "content": "judge-only-the-excerpt, comparative-tables line, deciding_span / state_implication / risk_class output contract",
+   "reason": "response contract and judging discipline; the comparative-tables line rides here (one line, not separately gateable)"
+  },
+  {
+   "block_id": "ANCHOR",
+   "source_lines": "16",
+   "content": "ANCHOR RULE (binding) \u2014 read every date relative to the fiscal year-end anchor",
+   "reason": "the anchor instruction is part of the priced form contract; every span carries dates or date-relative content"
+  },
+  {
+   "block_id": "RULES-HEADER",
+   "source_lines": "18",
+   "content": "\"Decision rules (binding, apply in order):\" scaffold line",
+   "reason": "structural header for whichever rule blocks open"
+  }
+ ],
+ "blocks": [
+  {
+   "block_id": "R1",
+   "source_line": 19,
+   "title": "Year-end anchor decides present_use (position-evidence rule)",
+   "triggers": [
+    "outstanding",
+    "notional",
+    "fair value",
+    "year[- ]end",
+    "balance sheet",
+    "at (january|february|march|april|may|june|july|august|september|october|november|december) \\d{1,2}",
+    "matur"
+   ]
+  },
+  {
+   "block_id": "R2",
+   "source_line": 20,
+   "title": "historical_only / exit language + R-D2 AOCI categorisation (ASC)",
+   "triggers": [
+    "aoci",
+    "accumulated other comprehensive",
+    "other comprehensive income",
+    "reclassif",
+    "terminat",
+    "settle",
+    "expir",
+    "unwound",
+    "unwind",
+    "dedesignat",
+    "discontinu",
+    "amorti[sz]",
+    "prior[- ]year",
+    "comparative",
+    "run[- ]?off"
+   ]
+  },
+  {
+   "block_id": "R3",
+   "source_line": 21,
+   "title": "Policy and mechanics language is false_friend (hedge-accounting boilerplate)",
+   "triggers": [
+    "designat",
+    "effectiv",
+    "hedge accounting",
+    "hierarchy",
+    "valuation",
+    "accounted for",
+    "accounting polic",
+    "accounting treatment",
+    "methodolog",
+    "level [123]\\b",
+    "derivative accounting"
+   ]
+  },
+  {
+   "block_id": "R4",
+   "source_line": 22,
+   "title": "potential_only reserved for a stated forward programme or intent",
+   "triggers": [
+    "may enter",
+    "may use",
+    "may utilize",
+    "may employ",
+    "from time to time",
+    "risk management",
+    "hypothetical",
+    "sensitivity",
+    "intend",
+    "intention"
+   ]
+  },
+  {
+   "block_id": "R5",
+   "source_line": 23,
+   "title": "Explicit non-use is non_use",
+   "triggers": [
+    "does not use",
+    "do not use",
+    "does not utilize",
+    "does not enter into",
+    "has not entered into",
+    "have not entered into",
+    "no derivative contracts",
+    "no derivatives",
+    "never entered",
+    "does not hold any",
+    "held no derivative"
+   ]
+  },
+  {
+   "block_id": "R6",
+   "source_line": 24,
+   "title": "Warrants and equity (held vs issued; carries the issued-instrument / conversion boundary)",
+   "triggers": [
+    "warrant",
+    "convertib",
+    "conversion",
+    "embedded",
+    "bifurcat",
+    "own stock",
+    "own common stock"
+   ]
+  },
+  {
+   "block_id": "R7",
+   "source_line": 25,
+   "title": "Amount size never decides",
+   "triggers": [
+    "\\$",
+    "de minimis",
+    "immaterial",
+    "million",
+    "billion",
+    "thousand"
+   ]
+  },
+  {
+   "block_id": "R8",
+   "source_line": 26,
+   "title": "Judge the retrieved class only (cross-class discipline)",
+   "triggers": [
+    "swap",
+    "forward contract",
+    "futures",
+    "option contract",
+    "credit default",
+    "\\bcaps?\\b",
+    "\\bfloors?\\b",
+    "collar"
+   ]
+  }
+ ],
+ "pending": [
+  {
+   "block_id": "R-CR-PARTICIPATION",
+   "triggers": [
+    "participation"
+   ],
+   "status": "PENDING \u2014 the candidate CR participation form (Regions 1193125 FY2010 specimen) is not yet a named register rule; this row opens no text in the gated runs priced here. Once the rule is named, spans matching the trigger gain its text under the same gating."
+  }
+ ],
+ "notes": [
+  "embedded/bifurcat* (owner example) maps to R6: the v6 assembly carries no dedicated embedded-derivatives block; the issued-instrument/conversion boundary text lives in R6 (and in the false_friend decision-type definition, always-on). The trigger is recorded on R6.",
+  "aoci/reclassif* (owner example) opens R2, which carries the R-D2 ASC AOCI categorisation; dedesignat*/terminat* (owner example) opens the same block \u2014 the exit language and the AOCI text are one numbered rule in the v6 assembly.",
+  "Gated assembly preserves the baseline byte-for-byte apart from excised rule lines: unopened numbered rules are dropped, always-on text and opened rules keep their original wording and order (original rule numbers retained)."
+ ]
+}

@@ -1,0 +1,16 @@
+# Regenerable payloads and run scratch stay untracked; sources of record are
+# tracked per TRACKING.md.
+store/
+scratch/
+tmp/
+*.tmp
+__pycache__/
+
+register.duckdb
+
+# Repo venv (init_venv.py output); runtime state, never tracked
+var/
+bindings.local.json
+
+# Repo trim: materialized results-branch faces (cache home for _face readers)
+.trim-faces/
