@@ -11,7 +11,7 @@ from pathlib import Path
 from derivative_user.engine.families.proof import proofplan
 from derivative_user.engine.families.stageb import FireOutcome, execute_plan
 
-COMPILED_PATH = Path(__file__).resolve().parents[4] / "census" / "stage-a-compiled.json"
+COMPILED_PATH = Path(__file__).resolve().parent / "stage-a-compiled.json"
 
 
 def synthetic_counts(compiled: dict) -> dict:
