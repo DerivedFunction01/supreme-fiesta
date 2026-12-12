@@ -83,30 +83,6 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "derivations: the bootstrap climb for its imports and the "
         "script-directory anchor for its sibling census artifacts",
     },
-    {
-        "path": "census/step6/step6_pricing.py",
-        "kind": "the step-6 pricing call site's own repo-root "
-        "derivation: a direct-script call site whose bootstrap "
-        "climb puts the tree root on sys.path for its imports",
-    },
-    {
-        "path": "census/step6/step6_portfolio.py",
-        "kind": "the step-6 aggregate call site's own repo-root "
-        "derivation: a direct-script call site whose bootstrap "
-        "climb puts the tree root on sys.path for its imports",
-    },
-    {
-        "path": "census/step6/step6_run.py",
-        "kind": "the step-6 campaign runner's own location "
-        "derivations: the bootstrap climb for its imports and "
-        "the script-directory anchor for its sibling engine",
-    },
-    {
-        "path": "census/step6/step6_sample.py",
-        "kind": "the step-6 sample draw call site's own repo-root "
-        "derivation: a direct-script call site whose bootstrap "
-        "climb puts the tree root on sys.path for its imports",
-    },
 )
 
 
