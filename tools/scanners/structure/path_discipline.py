@@ -72,18 +72,6 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "tree path",
     },
     {
-        "path": "census/run_proof.py",
-        "kind": "the step-5 campaign call site's own repo-root "
-        "derivation: a direct-script call site whose bootstrap "
-        "climb puts the tree root on sys.path for its imports",
-    },
-    {
-        "path": "census/run_stage_a.py",
-        "kind": "the Stage A population run's own location "
-        "derivations: the bootstrap climb for its imports and the "
-        "script-directory anchor for its sibling census artifacts",
-    },
-    {
         "path": "census/step6/step6_pricing.py",
         "kind": "the step-6 pricing call site's own repo-root "
         "derivation: a direct-script call site whose bootstrap "
