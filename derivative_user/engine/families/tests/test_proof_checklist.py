@@ -36,7 +36,7 @@ from derivative_user.engine.families.twostage import (
     YearRelation,
 )
 
-COMPILED_PATH = Path(__file__).resolve().parents[4] / "census" / "stage-a-compiled.json"
+COMPILED_PATH = Path(__file__).resolve().parent / "stage-a-compiled.json"
 
 
 def para(*sentences: str) -> str:

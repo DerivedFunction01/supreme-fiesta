@@ -10,7 +10,7 @@ from pathlib import Path
 from derivative_user.engine.families.proof import proof, proofchains, proofplan
 from derivative_user.engine.families.stageb import run_chain
 
-COMPILED_PATH = Path(__file__).resolve().parents[4] / "census" / "stage-a-compiled.json"
+COMPILED_PATH = Path(__file__).resolve().parent / "stage-a-compiled.json"
 
 
 def evaluate(chain, body: str) -> bool:

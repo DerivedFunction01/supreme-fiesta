@@ -43,7 +43,7 @@ from derivative_user.engine.families.twostage import (
     YearRelation,
 )
 
-SNAPSHOT = Path(__file__).resolve().parents[4] / "census" / "stage-a-population.json"
+SNAPSHOT = Path(__file__).resolve().parent / "stage-a-population.json"
 
 
 def _snapshot() -> dict:
