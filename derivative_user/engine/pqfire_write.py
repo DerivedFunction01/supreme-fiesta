@@ -14,6 +14,7 @@ from edgar_sec.infra.storage import duckdb as edgar_duckdb
 from derivative_user.engine.pqfire_base import (
     LEG_SCHEMA,
     POSTING_SCHEMA,
+    checkpoint,
     query_rows,
     scalar,
 )
@@ -294,3 +295,7 @@ class FireWriteLeg:
             self.con.execute(delete_postings)
         delete_legs = f"DELETE FROM legs WHERE record_id = {lit}"
         self.con.execute(delete_legs)
+        # The record's rows have left the tables: fold the
+        # churn now, so the WAL is reclaimed per record, not
+        # accumulated to a clean close that may never come.
+        checkpoint(self.con)

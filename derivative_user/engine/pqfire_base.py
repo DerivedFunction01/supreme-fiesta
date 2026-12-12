@@ -93,14 +93,82 @@ class RssWatchdog:
         threading.Thread(target=self.run, daemon=True).start()
 
 
+# The engine's disk discipline: its database, WAL and spill
+# are per-part scratch, bounded while it lives and removed
+# when its engine closes; the products are the Parquet faces.
+TEMP_DIRECTORY_SIZE_FACTOR = 8
+
+_LIMIT_UNITS = {
+    "b": 1,
+    "kb": 1000,
+    "mb": 1000**2,
+    "gb": 1000**3,
+    "tb": 1000**4,
+    "kib": 1 << 10,
+    "mib": 1 << 20,
+    "gib": 1 << 30,
+    "tib": 1 << 40,
+}
+
+
+def _limit_bytes(memory_limit: str) -> int:
+    text = str(memory_limit).strip().lower().replace(" ", "")
+    for unit in sorted(_LIMIT_UNITS, key=len, reverse=True):
+        if text.endswith(unit):
+            return int(float(text[: -len(unit)]) * _LIMIT_UNITS[unit])
+    return int(float(text))
+
+
+def scratch_paths(workdir: Path) -> list[Path]:
+    """Every file and directory the engine creates inside its
+    workdir: both databases, their WALs, both temp dirs."""
+    return [
+        workdir / "fire.db",
+        workdir / "fire.db.wal",
+        workdir / "hitcache-sql.db",
+        workdir / "hitcache-sql.db.wal",
+        workdir / "ducktmp",
+        workdir / "sqltmp",
+    ]
+
+
+def remove_scratch(workdir: Path) -> None:
+    """Remove the engine's scratch from a workdir; anything
+    else in the workdir is not the engine's and stays."""
+    import shutil
+
+    for path in scratch_paths(workdir):
+        if path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+        elif path.exists():
+            path.unlink()
+
+
+def checkpoint(con) -> None:
+    """Fold the WAL into the database file and truncate it; a
+    checkpoint that cannot run is skipped, never fatal."""
+    try:
+        con.execute("FORCE CHECKPOINT")
+    except Exception:
+        pass
+
+
 def open_db(workdir: Path, memory_limit: str, threads: int):
     workdir.mkdir(parents=True, exist_ok=True)
-    return edgar_duckdb.connect(
+    # A fire database standing in the workdir is a dead
+    # engine's residue: never resumed, so removed, not adopted.
+    remove_scratch(workdir)
+    con = edgar_duckdb.connect(
         database=str(workdir / "fire.db"),
         threads=threads,
         memory_limit=memory_limit,
         temp_directory=str(workdir / "ducktmp"),
     )
+    # Spill is the memory limit's overflow, not a second,
+    # disk-sized memory: bound it at a fixed multiple of it.
+    spill_cap = TEMP_DIRECTORY_SIZE_FACTOR * _limit_bytes(memory_limit)
+    con.execute("SET max_temp_directory_size = ?", [f"{spill_cap}B"])
+    return con
 
 
 def stream_batches(con, sql: str, batch_size: int):
