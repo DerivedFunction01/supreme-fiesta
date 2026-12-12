@@ -12,7 +12,7 @@ import pyarrow as pa
 from edgar_sec.infra.storage import duckdb as edgar_duckdb
 
 from derivative_user.engine import hitcache_sql
-from derivative_user.engine.pqfire_base import stream_batches
+from derivative_user.engine.pqfire_base import checkpoint, stream_batches
 from derivative_user.infra.stores.hitcache import HitCache
 
 
@@ -32,6 +32,9 @@ class SqlEngagementLeg:
         store_path = self.workdir / "hitcache-sql.db"
         if store_path.exists():
             store_path.unlink()
+        store_wal = store_path.with_name(store_path.name + ".wal")
+        if store_wal.exists():
+            store_wal.unlink()
         cache = HitCache(store_path)
         cache._con.execute("SET memory_limit='2GB'")
         set_temp = "SET temp_directory=" + edgar_duckdb.sql_literal(
@@ -180,6 +183,7 @@ class SqlEngagementLeg:
                 counts.get(leaf_id, 0),
             )
         self.sql_cache = cache
+        checkpoint(cache._con)
         print(
             f"sql engagement: store built in "
             f"{round(time.time() - t0, 3)}s: {nspans} spans, "
