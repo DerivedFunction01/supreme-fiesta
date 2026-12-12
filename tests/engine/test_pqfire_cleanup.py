@@ -1,9 +1,5 @@
-"""The fire engine's disk discipline: its database, WAL and
-spill are per-part scratch, bounded while the engine lives
-and removed when it closes, so one part's churn cannot
-accumulate into a venue's disk exhaustion.
-
-Synthetic part only; all tests run offline.
+"""The fire engine's disk discipline: scratch bounded while
+the engine lives, removed when it closes. Synthetic only.
 """
 
 from __future__ import annotations

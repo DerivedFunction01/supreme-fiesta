@@ -296,9 +296,6 @@ class FireWriteLeg:
         delete_legs = f"DELETE FROM legs WHERE record_id = {lit}"
         self.con.execute(delete_legs)
         # The record's rows have left the tables: fold the
-        # churn now, while the part is still running, so the
-        # WAL and the deleted pages are reclaimed per record
-        # instead of accumulating to the part's clean close —
-        # a part whose close never comes (a kill, a watchdog
-        # exit) otherwise leaves its whole churn standing.
+        # churn now, so the WAL is reclaimed per record, not
+        # accumulated to a clean close that may never come.
         checkpoint(self.con)

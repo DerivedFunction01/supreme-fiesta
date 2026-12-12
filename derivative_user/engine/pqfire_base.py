@@ -94,12 +94,8 @@ class RssWatchdog:
 
 
 # The engine's disk discipline: its database, WAL and spill
-# are per-part scratch, never a product — the products are the
-# Parquet faces written out of it. Scratch left standing is a
-# dead run's residue, and an unbounded spill or an
-# uncheckpointed WAL converts one part's churn into a venue's
-# disk exhaustion, so the scratch is bounded while it lives
-# and removed when its engine closes.
+# are per-part scratch, bounded while it lives and removed
+# when its engine closes; the products are the Parquet faces.
 TEMP_DIRECTORY_SIZE_FACTOR = 8
 
 _LIMIT_UNITS = {
@@ -125,8 +121,7 @@ def _limit_bytes(memory_limit: str) -> int:
 
 def scratch_paths(workdir: Path) -> list[Path]:
     """Every file and directory the engine creates inside its
-    workdir: the fire database and its WAL, the SQL store and
-    its WAL, and both temp directories."""
+    workdir: both databases, their WALs, both temp dirs."""
     return [
         workdir / "fire.db",
         workdir / "fire.db.wal",
@@ -138,9 +133,8 @@ def scratch_paths(workdir: Path) -> list[Path]:
 
 
 def remove_scratch(workdir: Path) -> None:
-    """Remove the engine's scratch from a workdir, standing or
-    live-closed; anything else in the workdir is not the
-    engine's and is left alone."""
+    """Remove the engine's scratch from a workdir; anything
+    else in the workdir is not the engine's and stays."""
     import shutil
 
     for path in scratch_paths(workdir):
@@ -151,12 +145,8 @@ def remove_scratch(workdir: Path) -> None:
 
 
 def checkpoint(con) -> None:
-    """Fold the WAL into the database file and truncate it.
-    DuckDB's autocheckpoint cannot run while a leg holds the
-    connection's churn open, so the legs checkpoint explicitly
-    at their boundaries; a checkpoint that cannot run (a
-    result still open) is skipped, never fatal — the next
-    boundary retries it."""
+    """Fold the WAL into the database file and truncate it; a
+    checkpoint that cannot run is skipped, never fatal."""
     try:
         con.execute("FORCE CHECKPOINT")
     except Exception:
@@ -165,10 +155,8 @@ def checkpoint(con) -> None:
 
 def open_db(workdir: Path, memory_limit: str, threads: int):
     workdir.mkdir(parents=True, exist_ok=True)
-    # A fire database standing in the workdir is a previous,
-    # dead engine's residue: this engine never resumes one, so
-    # it is removed, not adopted — residue adopted is how a
-    # killed run's WAL and spill enter the next run's disk face.
+    # A fire database standing in the workdir is a dead
+    # engine's residue: never resumed, so removed, not adopted.
     remove_scratch(workdir)
     con = edgar_duckdb.connect(
         database=str(workdir / "fire.db"),
@@ -177,12 +165,9 @@ def open_db(workdir: Path, memory_limit: str, threads: int):
         temp_directory=str(workdir / "ducktmp"),
     )
     # Spill is the memory limit's overflow, not a second,
-    # disk-sized memory: bound the temp directory at a fixed
-    # multiple of the limit the fire was priced under, so a
-    # sort that would spill without bound fails its own part
-    # instead of filling the venue.
+    # disk-sized memory: bound it at a fixed multiple of it.
     spill_cap = TEMP_DIRECTORY_SIZE_FACTOR * _limit_bytes(memory_limit)
-    con.execute(f"SET max_temp_directory_size = '{spill_cap}B'")
+    con.execute("SET max_temp_directory_size = ?", [f"{spill_cap}B"])
     return con
 
 

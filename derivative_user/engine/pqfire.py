@@ -233,14 +233,9 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         checkpoint(self.con)
 
     def close(self) -> None:
-        """Close the engine and remove its scratch: both
-        connections close, then the workdir's database, WAL,
-        SQL store and temp directories are deleted. The
-        engine's products are the Parquet faces already
-        written out; nothing in the workdir is a product, so
-        a closed engine leaves no disk behind it — and a
-        driver that never calls close leaves only what the
-        next engine's open removes."""
+        """Close both connections and remove the engine's
+        scratch; the products are the Parquet faces written
+        out, so a closed engine leaves no disk behind it."""
         if self.sql_cache is not None:
             self.sql_cache.close()
             self.sql_cache = None
