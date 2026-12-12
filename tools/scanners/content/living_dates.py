@@ -230,9 +230,20 @@ def _scan_code(root: Path, path: Path, text: str) -> list[tuple[str, int, str]]:
     return hits
 
 
+# Sanctioned dated records, by exact path: the consolidated docs
+# record carries verdict and ruling dates as data.
+_SANCTIONED_PATHS = {
+    "docs/CHECKLIST.md",
+    "docs/INDEX.md",
+    "docs/SPEC.md",
+}
+
+
 def scan(root: Path) -> list[tuple[str, int, str]]:
     hits: list[tuple[str, int, str]] = []
     for path in _population(root):
+        if rel_posix(root, path) in _SANCTIONED_PATHS:
+            continue
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
