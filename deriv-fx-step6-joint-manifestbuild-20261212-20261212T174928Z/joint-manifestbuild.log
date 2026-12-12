@@ -1,0 +1,11 @@
+STAGE_OK doc-list <venue-workdir>/joint-doc-list.json
+STAGE_OK seeds <venue-workdir>/seed-fx-packet-manifest.json <venue-workdir>/seed-cr-packet-manifest.json
+DOWNLOAD_OK <venue-workdir>/work/bodies.jsonl.gz attempts=1
+STAGE_OK bodies-corpus 5fddc7f54137cd37a091a737266da1dbc2ca9e7d32e310e2179307082ef4113c
+DOWNLOAD_OK <venue-workdir>/work/residue.jsonl.gz attempts=1
+STAGE_OK bodies-residue cb3c76e98af78b3762ab242f7e0c73e66fba5294b410a0106a563d3fe288cca5
+SCAN python=Python 3.13.18 workers=8
+SCAN_PHASE residue seen=1012 found=577
+SCAN_PHASE bodies seen=8330 found=5305
+SCAN_DONE found=5305 missing=300 seed_verified=3172
+MANIFEST BUILD DONE
