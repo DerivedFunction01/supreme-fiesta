@@ -24,11 +24,13 @@ from derivative_user.engine.pqfire_base import (
     POSTING_SCHEMA,
     SEGMENT_SCHEMA,
     RssWatchdog,
+    checkpoint,
     delta_slug,
     open_db,
     part_files,
     pat_key,
     record_key,
+    remove_scratch,
     scalar,
     stream_batches,
 )
@@ -43,9 +45,11 @@ from derivative_user.infra.stores.hitcache import HitCache
 __all__ = [
     "FireEngine",
     "RssWatchdog",
+    "checkpoint",
     "contexts_from_spans",
     "delta_slug",
     "open_db",
+    "remove_scratch",
     "part_files",
     "pat_key",
     "record_key",
@@ -226,6 +230,29 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
             f"cache_home {self.cache_home}",
             flush=True,
         )
+        checkpoint(self.con)
+
+    def close(self) -> None:
+        """Close the engine and remove its scratch: both
+        connections close, then the workdir's database, WAL,
+        SQL store and temp directories are deleted. The
+        engine's products are the Parquet faces already
+        written out; nothing in the workdir is a product, so
+        a closed engine leaves no disk behind it — and a
+        driver that never calls close leaves only what the
+        next engine's open removes."""
+        if self.sql_cache is not None:
+            self.sql_cache.close()
+            self.sql_cache = None
+        checkpoint(self.con)
+        self.con.close()
+        remove_scratch(self.workdir)
+
+    def __enter__(self) -> FireEngine:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
 
     # -- the spans cache (hit-cache wiring) ---------------------------
 
@@ -348,6 +375,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         }
         print(f"spans leg: {json.dumps(self.spans_leg)}", flush=True)
         self._build_sql_store(union)
+        checkpoint(self.con)
 
     def fire_record(
         self, record_id: str, expression: str, leaf_patterns: dict[str, str]
