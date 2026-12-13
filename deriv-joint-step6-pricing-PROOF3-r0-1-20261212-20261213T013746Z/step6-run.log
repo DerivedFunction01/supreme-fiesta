@@ -1,0 +1,32 @@
+DOWNLOAD_OK <venue-workdir>/work/step6-campaign-proof3-r0-1.tgz attempts=1
+DOWNLOAD_OK <venue-workdir>/work/stage-a-compiled.json attempts=1
+STAGE_OK campaign-tarball b7b71b795d7aa738916e577c726cb3f7836e88146d24594ddb8fef0f2fb3d711
+STAGE_OK compiled-artifact 7f7bdcf77c3516347fe5beb572daa8b057c67d7b9db81043995f44fe660d9671
+DOWNLOAD_OK <venue-workdir>/work/bodies.jsonl.gz attempts=1
+STAGE_OK bodies-corpus 5fddc7f54137cd37a091a737266da1dbc2ca9e7d32e310e2179307082ef4113c
+DOWNLOAD_OK <venue-workdir>/work/residue.jsonl.gz attempts=1
+STAGE_OK bodies-residue cb3c76e98af78b3762ab242f7e0c73e66fba5294b410a0106a563d3fe288cca5
+PROVISIONED python=Python 3.12.3 workers=8
+DOWNLOAD_OK <venue-workdir>/work/knowns-step6-joint-sample-s0.json attempts=1
+DOWNLOAD_OK <venue-workdir>/work/step6-joint-sample-manifest-s0.json attempts=1
+STAGE_OK register-sample shard=0 6199d840dd900544a1d094d3bab9896a635f6e7e0fb28a2d6786544067ef3b0e
+STAGE_OK sample-manifest shard=0 0302cd0c36374fa6201e79dbb77786374cd66717eb2afbd35fdb4fae24aa90b5
+2026-12-13T01:42:34Z DERIVE_OK packet-docs 200
+2026-12-13T02:32:33Z SHARD_OK shard=0 units=200
+2026-12-13T02:32:33Z VERDICT GREEN shards=0 of 1
+2026-12-13T01:42:34Z DERIVE_OK packet-docs 200
+2026-12-13T02:32:33Z SHARD_OK shard=0 units=200
+2026-12-13T02:32:33Z VERDICT GREEN shards=0 of 1
+SHARD_PROMOTED shard=0
+DOWNLOAD_OK <venue-workdir>/work/knowns-step6-joint-sample-s1.json attempts=1
+DOWNLOAD_OK <venue-workdir>/work/step6-joint-sample-manifest-s1.json attempts=1
+STAGE_OK register-sample shard=1 cd07df16e211aab9763c4ca33f91cc7b72b2944aeafe8159318d87d63b1601ef
+STAGE_OK sample-manifest shard=1 7e24ec71caca947346802bbe9212be910d7e9894455fad65d4db99e3abc63658
+2026-12-13T02:42:59Z DERIVE_OK packet-docs 200
+2026-12-13T05:05:20Z SHARD_OK shard=0 units=200
+2026-12-13T05:05:20Z VERDICT GREEN shards=0 of 1
+2026-12-13T02:42:59Z DERIVE_OK packet-docs 200
+2026-12-13T05:05:20Z SHARD_OK shard=0 units=200
+2026-12-13T05:05:20Z VERDICT GREEN shards=0 of 1
+SHARD_PROMOTED shard=1
+CAMPAIGN DONE shards=0-1/27 docs=400
