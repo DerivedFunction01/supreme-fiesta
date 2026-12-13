@@ -45,7 +45,9 @@ def para(*sentences: str) -> str:
 
 def fires(chain, body: str) -> bool:
     compiled = proofplan.load_compiled(COMPILED_PATH)
-    store = proof.build_batch([("doc-1", body)], proof.all_slot_patterns(compiled), disk_limit="1GiB")
+    store = proof.build_batch(
+        [("doc-1", body)], proof.all_slot_patterns(compiled), disk_limit="1GiB"
+    )
     try:
         return "doc-1" in run_chain(chain, store.provider()).documents
     finally:
