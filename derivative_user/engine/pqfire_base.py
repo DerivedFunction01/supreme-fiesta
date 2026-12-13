@@ -17,8 +17,8 @@ from typing import Any
 import pyarrow as pa
 from edgar_sec.infra.storage import duckdb as edgar_duckdb
 
-from derivative_user.engine.diskterm import limit_bytes as _limit_bytes
-from derivative_user.engine.diskterm import require_disk_bytes
+from derivative_user.infra.diskterm import limit_bytes as _limit_bytes
+from derivative_user.infra.diskterm import require_disk_bytes
 
 SEGMENT_SCHEMA = pa.schema(
     [
