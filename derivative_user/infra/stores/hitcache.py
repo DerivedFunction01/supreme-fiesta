@@ -110,7 +110,7 @@ class HitCache:
         if disk_limit is not None:
             # A supplied job disk term caps this connection's
             # temp face through the fire path's one helper.
-            from derivative_user.engine.diskterm import apply_temp_cap
+            from derivative_user.infra.diskterm import apply_temp_cap
 
             apply_temp_cap(self._con, disk_limit)
         self._con.execute(_SCHEMA)

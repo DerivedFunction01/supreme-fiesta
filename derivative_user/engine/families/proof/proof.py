@@ -96,9 +96,7 @@ def build_batch(
 ) -> BatchStore:
     """Ingest a batch of (doc_id, raw body) pairs: every slot leaf
     over each body's canonical text, and the body's partition
-    sets. A refused body is named in refused_bodies. The job's
-    disk term is required: the batch store's connection takes
-    its temp cap from it."""
+    sets. A refused body is named in refused_bodies."""
     cache = HitCache(cache_path, disk_limit=disk_limit)
     index = PartitionIndex()
     stamp = datetime.now(UTC)

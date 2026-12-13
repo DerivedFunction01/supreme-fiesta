@@ -12,18 +12,15 @@ import pyarrow as pa
 from edgar_sec.infra.storage import duckdb as edgar_duckdb
 
 from derivative_user.engine import hitcache_sql
-from derivative_user.engine.diskterm import TEMP_CAP_DIVISOR, apply_temp_cap
 from derivative_user.engine.pqfire_base import (
     checkpoint,
     stream_batches,
 )
+from derivative_user.infra.diskterm import TEMP_CAP_DIVISOR, apply_temp_cap
 from derivative_user.infra.stores.hitcache import HitCache
 
-# The SQL store's temp allowance as a fraction of the job's
-# disk term: its spill is one consumer of the run's priced
-# footprint, never a free-disk percentage face. The divisor
-# is the disk-term helper's one value, kept under this name
-# for the standing tests.
+# The SQL store's temp allowance: the disk-term helper's
+# one divisor, kept under this name for the standing tests.
 SQL_TEMP_FRACTION = TEMP_CAP_DIVISOR
 
 

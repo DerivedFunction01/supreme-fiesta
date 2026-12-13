@@ -115,7 +115,7 @@ def _duckdb_form(
 ) -> dict:
     import duckdb
 
-    from derivative_user.engine.diskterm import apply_temp_cap
+    from derivative_user.infra.diskterm import apply_temp_cap
 
     path = base / "baseline-duck.db"
     con = duckdb.connect(str(path))

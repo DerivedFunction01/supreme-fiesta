@@ -1,10 +1,7 @@
 """The job's disk term, read once for every connect in the
 fire path: the byte parser, the required-term check, and the
-temp-cap sub-term. A connect that is not supplied the term
-does not fall back to a free-disk face: the term is required,
-and every DuckDB connection a run opens (the engine's main
-connection, the SQL store, the proof and bakeoff stores)
-takes its temp cap from this one helper."""
+temp-cap sub-term. The term is required — a connect that is
+not supplied it takes no free-disk fallback."""
 
 from __future__ import annotations
 
