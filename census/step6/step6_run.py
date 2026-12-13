@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -23,6 +24,10 @@ from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
 
 KEY_FORM = re.compile(r"^[0-9]+_[0-9]+$")
 ENGINE = Path(__file__).resolve().parent / "step6_pricing.py"
+
+
+def utcnow() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 class Campaign:
@@ -37,18 +42,35 @@ class Campaign:
         self.units_done = 0
         self.units_done_base = 0
         self.shards_done: list[int] = []
+        self.stamps_path = self.out / "step6-compute-stamps.json"
+        self.compute_stamps: list[dict] = []
+        if self.stamps_path.exists():
+            # A re-run in the same OUT stands on the stamps already
+            # promoted there (the range form runs each sub-shard in
+            # its own staging OUT and promotes the stamps file under
+            # the sub-shard's name, so this binds single fires and
+            # re-runs, never a sibling sub-shard).
+            try:
+                prior = json.loads(self.stamps_path.read_text())
+                if isinstance(prior, list):
+                    self.compute_stamps = prior
+            except (ValueError, OSError):
+                pass
 
     def say(self, line: str) -> None:
+        stamped = f"{utcnow()} {line}"
         with open(self.log_path, "a") as sink:
-            sink.write(line + "\n")
-        print(line, flush=True)
+            sink.write(stamped + "\n")
+        print(stamped, flush=True)
 
     def progress(self, payload: dict) -> None:
+        payload = {"ts": utcnow(), **payload}
         with open(self.progress_path, "a") as sink:
             sink.write(json.dumps(payload) + "\n")
 
     def checkpoint(self, phase: str, **extra: object) -> None:
         payload: dict = {
+            "ts": utcnow(),
             "completed_units": self.units_done,
             "phase": phase,
             "shards_done": self.shards_done,
@@ -56,7 +78,15 @@ class Campaign:
         payload.update(extra)
         write_text_atomic(self.checkpoint_path, json.dumps(payload))
 
+    def stamp(self, entry: dict) -> None:
+        self.compute_stamps.append(entry)
+        write_text_atomic(
+            self.stamps_path, json.dumps(self.compute_stamps, indent=1)
+        )
+
     def derive(self, args: argparse.Namespace) -> Path:
+        derive_started = utcnow()
+        derive_t0 = time.monotonic()
         manifest = json.loads(Path(args.manifest).read_text())
         want: dict[str, str] = manifest["docs"]
         packets = self.work / "packets"
@@ -116,6 +146,15 @@ class Campaign:
             self.say(f"DERIVE_MISSING {len(missing)}")
             raise SystemExit(2)
         self.say(f"DERIVE_OK packet-docs {len(found)}")
+        self.stamp(
+            {
+                "phase": "derive",
+                "started_at": derive_started,
+                "ended_at": utcnow(),
+                "duration_s": round(time.monotonic() - derive_t0, 3),
+                "docs_found": len(found),
+            }
+        )
         return packets
 
     def shard_units(self, shard: int) -> int:
@@ -127,6 +166,8 @@ class Campaign:
     def price_shard(
         self, args: argparse.Namespace, packets: Path, shard: int, shard_n: int
     ) -> bool:
+        shard_started = utcnow()
+        shard_t0 = time.monotonic()
         priceout = self.work / "priceout"
         priceout.mkdir(parents=True, exist_ok=True)
         name = f"step6-verdicts-s{shard}.jsonl"
@@ -164,6 +205,18 @@ class Campaign:
                 time.sleep(5)
             rc = proc.returncode
         self.units_done = self.units_done_base + self.shard_units(shard)
+        self.stamp(
+            {
+                "phase": "pricing",
+                "shard": shard,
+                "shard_n": shard_n,
+                "started_at": shard_started,
+                "ended_at": utcnow(),
+                "duration_s": round(time.monotonic() - shard_t0, 3),
+                "rc": rc,
+                "docs_priced": self.units_done - self.units_done_base,
+            }
+        )
         if rc != 0:
             tail = log_path.read_text().splitlines()[-30:]
             for line in tail:

@@ -14,7 +14,12 @@ KNOWNS_SHA="${5:?register sha256 arg required}"
 COMPILED_SHA="${6:?compiled artifact sha256 arg required}"
 BODIES_SHA="${7:?bodies.jsonl.gz sha256 arg required}"
 RESIDUE_SHA="${8:?residue bodies.jsonl.gz sha256 arg required}"
-SHARDS="${9:?shard range arg required (e.g. 0,1,2/6)}"
+SHARDS="${9:?shard range arg required (e.g. 0/27, 0-8/27, 0,1,2/27)}"
+# Optional arg 10: per-sub-shard input shas, comma-separated
+# "manifest_sha:knowns_sha" pairs in SHARDS list order. Required
+# for a multi-sub-shard fire; a single-sub-shard fire falls back
+# to args 3/5, exactly the legacy form.
+SHARD_SUMS="${10:-}"
 DS_ORG="open-edgar"
 DS_ORG="${DS_ORG}-sec"
 BODIES_URL="https://huggingface.co/datasets/$DS_ORG/derivative-corpus-phase3/resolve/a361558b066d/bodies.jsonl.gz"
@@ -98,35 +103,49 @@ fetch() {
 }
 
 # -- inputs over HF (the clone-from-HF transport form) ------------
-# The register and packet legs are this shard's SAMPLE files
+# The register and packet legs are each sub-shard's SAMPLE files
 # (the owner's sample ruling): the drawn subset register and
 # the sample manifest naming the drawn docs and their shas.
-SHARD_K="${SHARDS%/*}"
-KNOWNS_NAME="knowns-step6-sample-s${SHARD_K}.json"
-MANIFEST_NAME="step6-sample-manifest-s${SHARD_K}.json"
+# SHARDS form: "<list>/<total>" where <list> is "K" (legacy
+# single sub-shard), "K1-K2" (inclusive range), or "K1,K2,..."
+# (explicit list). SUB=200 stays the checkpoint unit, not the
+# fire unit: downloads, provisioning and the derive corpora are
+# paid ONCE per fire (below), and the campaign loop prices one
+# sub-shard per step6_run invocation — the identical invocation
+# a single-sub-shard fire made — promoting that sub-shard's
+# verdict file under its own name before the next one starts.
+SHARD_LIST_RAW="${SHARDS%/*}"
+SHARD_N_TOTAL="${SHARDS##*/}"
+SHARD_LIST=()
+if [[ "$SHARD_LIST_RAW" == *","* ]]; then
+  IFS=',' read -ra SHARD_LIST <<< "$SHARD_LIST_RAW"
+elif [[ "$SHARD_LIST_RAW" == *"-"* ]]; then
+  for ((k = ${SHARD_LIST_RAW%-*}; k <= ${SHARD_LIST_RAW#*-}; k++)); do
+    SHARD_LIST+=("$k")
+  done
+else
+  SHARD_LIST=("$SHARD_LIST_RAW")
+fi
+SUM_PAIRS=()
+if [ -n "$SHARD_SUMS" ]; then
+  IFS=',' read -ra SUM_PAIRS <<< "$SHARD_SUMS"
+  if [ "${#SUM_PAIRS[@]}" != "${#SHARD_LIST[@]}" ]; then
+    say "STAGE_RED shard-sums count ${#SUM_PAIRS[@]} != shard list ${#SHARD_LIST[@]}"
+    exit 2
+  fi
+fi
 INPUTS_REV="7c2d10dbd52d0a65b91a6eb30eb4e20294892da1"
 INPUTS_BASE="https://huggingface.co/datasets/$DS_ORG/derivative-step6-inputs/resolve/$INPUTS_REV"
 fetch "$INPUTS_BASE/$TGZ_NAME" "$WORK/$TGZ_NAME" "$TGZ_SHA" \
   "$WORK/fetch-tgz.log" || { say "INPUTS_DOWNLOAD_RED campaign"; exit 2; }
-fetch "$INPUTS_BASE/$KNOWNS_NAME" "$WORK/$KNOWNS_NAME" \
-  "$KNOWNS_SHA" "$WORK/fetch-knowns.log" || {
-  say "INPUTS_DOWNLOAD_RED register"; exit 2; }
 fetch "$INPUTS_BASE/stage-a-compiled.json" "$WORK/stage-a-compiled.json" \
   "$COMPILED_SHA" "$WORK/fetch-compiled.log" || {
   say "INPUTS_DOWNLOAD_RED compiled"; exit 2; }
-fetch "$INPUTS_BASE/$MANIFEST_NAME" \
-  "$WORK/$MANIFEST_NAME" "$MANIFEST_SHA" \
-  "$WORK/fetch-manifest.log" || {
-  say "INPUTS_DOWNLOAD_RED sample-manifest"; exit 2; }
 
 TGZ="$(need "$TGZ_NAME")"
-KNOWNS="$(need "$KNOWNS_NAME")"
 COMPILED="$(need stage-a-compiled.json)"
-MANIFEST="$(need "$MANIFEST_NAME")"
 check_sha "$TGZ" "$TGZ_SHA" campaign-tarball
-check_sha "$KNOWNS" "$KNOWNS_SHA" register-sample
 check_sha "$COMPILED" "$COMPILED_SHA" compiled-artifact
-check_sha "$MANIFEST" "$MANIFEST_SHA" sample-manifest
 
 # -- bodies ---------------------------------------------------------
 fetch "$BODIES_URL" "$WORK/bodies.jsonl.gz" "$BODIES_SHA" \
@@ -177,22 +196,100 @@ PY="$WORK/var/venv/bin/python"
 say "PROVISIONED python=$($PY --version 2>&1) workers=$(nproc)"
 
 # -- campaign ---------------------------------------------------------
-"$PY" census/step6/step6_run.py \
-  --compiled "$COMPILED" \
-  --knowns "$KNOWNS" \
-  --manifest "$MANIFEST" \
-  --bodies "$WORK/bodies.jsonl.gz" \
-  --residue "$WORK/residue.jsonl.gz" \
-  --out "$OUT" \
-  --workdir "$WORK" \
-  --shards "0" \
-  --shard-n 1 \
-  --sample-manifest "$MANIFEST" \
-  --python "$PY" >> "$LOG" 2>&1
-RC=$?
-if [ "$RC" != "0" ]; then
-  say "VERDICT RED (campaign runner rc=$RC; promoted shards stand in OUT)"
-  exit 1
-fi
+# One step6_run invocation per sub-shard in the fire's list, with
+# the sub-shard's own sample manifest/knowns and --shards "0"
+# --shard-n 1: the exact invocation, universe and batching a
+# single-sub-shard fire used, so each sub-shard's verdict rows are
+# produced by the identical computation. The runner promotes the
+# verdict file as step6-verdicts-s0.jsonl; it is renamed to the
+# sub-shard's own name immediately, before the next sub-shard
+# starts, so a venue loss mid-fire costs at most the in-flight
+# sub-shard. A re-fire skips sub-shards whose promoted verdict
+# file already stands in OUT.
+for idx in "${!SHARD_LIST[@]}"; do
+  k="${SHARD_LIST[$idx]}"
+  if [ -f "$OUT/step6-verdicts-s${k}.jsonl" ]; then
+    say "SHARD_SKIP shard=$k (promoted verdicts stand in OUT)"
+    continue
+  fi
+  if [ -n "$SHARD_SUMS" ]; then
+    PAIR="${SUM_PAIRS[$idx]}"
+    K_MANIFEST_SHA="${PAIR%%:*}"
+    K_KNOWNS_SHA="${PAIR##*:}"
+  else
+    K_MANIFEST_SHA="$MANIFEST_SHA"
+    K_KNOWNS_SHA="$KNOWNS_SHA"
+  fi
+  KNOWNS_NAME="knowns-step6-sample-s${k}.json"
+  MANIFEST_NAME="step6-sample-manifest-s${k}.json"
+  fetch "$INPUTS_BASE/$KNOWNS_NAME" "$WORK/$KNOWNS_NAME" \
+    "$K_KNOWNS_SHA" "$WORK/fetch-knowns-s${k}.log" || {
+    say "INPUTS_DOWNLOAD_RED register shard=$k"; exit 2; }
+  fetch "$INPUTS_BASE/$MANIFEST_NAME" \
+    "$WORK/$MANIFEST_NAME" "$K_MANIFEST_SHA" \
+    "$WORK/fetch-manifest-s${k}.log" || {
+    say "INPUTS_DOWNLOAD_RED sample-manifest shard=$k"; exit 2; }
+  KNOWNS="$(need "$KNOWNS_NAME")"
+  MANIFEST="$(need "$MANIFEST_NAME")"
+  check_sha "$KNOWNS" "$K_KNOWNS_SHA" "register-sample shard=$k"
+  check_sha "$MANIFEST" "$K_MANIFEST_SHA" "sample-manifest shard=$k"
+  # Per-sub-shard workdir AND per-sub-shard staging OUT. Both are
+  # load-bearing, and the second is the subtler one: the engine's
+  # priceout verdicts file and its per-batch resume-skip are
+  # workdir-scoped, and its promoted verdict path in OUT is always
+  # the s0 name — which is also sub-shard 0's final name. A shared
+  # workdir lets sub-shard k+1 "resume" on sub-shard k's verdicts
+  # and price nothing; a shared OUT lets the next invocation seed
+  # its priceout from the s0 file standing in OUT, with the same
+  # effect (proof fire T220126Z convicted this form: s1 priced in
+  # 5.0 s and its verdict file came back byte-identical to s0's).
+  # So each invocation runs entirely in its own staging OUT, and
+  # the promote step below moves its products into the shared OUT
+  # under the sub-shard's own names before the next starts: a
+  # venue loss mid-fire costs at most the in-flight sub-shard.
+  mkdir -p "$WORK/s${k}" "$OUT/.stage-s${k}"
+  STAGE="$OUT/.stage-s${k}"
+  "$PY" census/step6/step6_run.py \
+    --compiled "$COMPILED" \
+    --knowns "$KNOWNS" \
+    --manifest "$MANIFEST" \
+    --bodies "$WORK/bodies.jsonl.gz" \
+    --residue "$WORK/residue.jsonl.gz" \
+    --out "$STAGE" \
+    --workdir "$WORK/s${k}" \
+    --shards "0" \
+    --shard-n 1 \
+    --sample-manifest "$MANIFEST" \
+    --python "$PY" >> "$LOG" 2>&1
+  RC=$?
+  if [ "$RC" != "0" ]; then
+    say "VERDICT RED (campaign runner rc=$RC shard=$k; promoted shards stand in OUT)"
+    exit 1
+  fi
+  mv "$STAGE/step6-verdicts-s0.jsonl" "$OUT/step6-verdicts-s${k}.jsonl"
+  if [ -f "$STAGE/progress-s0.json" ]; then
+    mv "$STAGE/progress-s0.json" "$OUT/progress-s${k}.json"
+  fi
+  if [ -f "$STAGE/step6-compute-stamps.json" ]; then
+    mv "$STAGE/step6-compute-stamps.json" \
+      "$OUT/step6-compute-stamps-s${k}.json"
+  fi
+  if [ -f "$STAGE/step6-run.log" ]; then
+    cat "$STAGE/step6-run.log" >> "$OUT/step6-run.log"
+  fi
+  if [ -f "$STAGE/step6-progress.jsonl" ]; then
+    cat "$STAGE/step6-progress.jsonl" >> "$OUT/step6-progress.jsonl"
+  fi
+  if [ -f "$STAGE/checkpoint.json" ]; then
+    cp "$STAGE/checkpoint.json" "$OUT/checkpoint.json"
+  fi
+  if [ -f "$STAGE/step6-sample-manifest.json" ]; then
+    cp "$STAGE/step6-sample-manifest.json" \
+      "$OUT/step6-sample-manifest.json"
+  fi
+  cp "$MANIFEST" "$OUT/step6-sample-manifest-s${k}.json"
+  rmdir "$STAGE" 2>/dev/null || rm -rf "$STAGE"
+  say "SHARD_PROMOTED shard=$k"
+done
 say "CAMPAIGN DONE shards=$SHARDS docs=$DOC_COUNT"
 exit 0
