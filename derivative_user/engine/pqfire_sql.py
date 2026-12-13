@@ -12,8 +12,17 @@ import pyarrow as pa
 from edgar_sec.infra.storage import duckdb as edgar_duckdb
 
 from derivative_user.engine import hitcache_sql
-from derivative_user.engine.pqfire_base import checkpoint, stream_batches
+from derivative_user.engine.pqfire_base import (
+    _limit_bytes,
+    checkpoint,
+    stream_batches,
+)
 from derivative_user.infra.stores.hitcache import HitCache
+
+# The SQL store's temp allowance as a fraction of the job's
+# disk term: its spill is one consumer of the run's priced
+# footprint, never a free-disk percentage face.
+SQL_TEMP_FRACTION = 4
 
 
 class SqlEngagementLeg:
@@ -36,11 +45,15 @@ class SqlEngagementLeg:
         if store_wal.exists():
             store_wal.unlink()
         cache = HitCache(store_path)
-        cache._con.execute("SET memory_limit='2GB'")
+        set_memory = "SET memory_limit=" + edgar_duckdb.sql_literal(self.memory_limit)
+        cache._con.execute(set_memory)
         set_temp = "SET temp_directory=" + edgar_duckdb.sql_literal(
             str(self.workdir / "sqltmp")
         )
         cache._con.execute(set_temp)
+        if self.disk_limit is not None:
+            sql_cap = _limit_bytes(self.disk_limit) // SQL_TEMP_FRACTION
+            cache._con.execute("SET max_temp_directory_size = ?", [f"{sql_cap}B"])
         snapshot = self.part_digest
         stamp = datetime(1970, 1, 1, tzinfo=UTC)
 
