@@ -153,7 +153,9 @@ def checkpoint(con) -> None:
         pass
 
 
-def open_db(workdir: Path, memory_limit: str, threads: int):
+def open_db(
+    workdir: Path, memory_limit: str, threads: int, spill_limit: str | None = None
+):
     workdir.mkdir(parents=True, exist_ok=True)
     # A fire database standing in the workdir is a dead
     # engine's residue: never resumed, so removed, not adopted.
@@ -165,8 +167,12 @@ def open_db(workdir: Path, memory_limit: str, threads: int):
         temp_directory=str(workdir / "ducktmp"),
     )
     # Spill is the memory limit's overflow, not a second,
-    # disk-sized memory: bound it at a fixed multiple of it.
-    spill_cap = TEMP_DIRECTORY_SIZE_FACTOR * _limit_bytes(memory_limit)
+    # disk-sized memory: the spec's spill limit when carried,
+    # else a fixed multiple of the memory limit.
+    if spill_limit is not None:
+        spill_cap = _limit_bytes(spill_limit)
+    else:
+        spill_cap = TEMP_DIRECTORY_SIZE_FACTOR * _limit_bytes(memory_limit)
     con.execute("SET max_temp_directory_size = ?", [f"{spill_cap}B"])
     return con
 

@@ -134,11 +134,18 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
     """One engine per corpus part: the segments import, the
     spans pass, and the per-record fires over them."""
 
-    def __init__(self, parquet_path, workdir: Path, memory_limit: str, threads: int):
+    def __init__(
+        self,
+        parquet_path,
+        workdir: Path,
+        memory_limit: str,
+        threads: int,
+        spill_limit: str | None = None,
+    ):
         self.workdir = workdir
         self.sql_cache: HitCache | None = None
         self.sql_universe_n = 0
-        self.con = open_db(workdir, memory_limit, threads)
+        self.con = open_db(workdir, memory_limit, threads, spill_limit)
         # The import's discipline: chunk sizing by bytes, no
         # ORDER BY at import (order is established at query
         # time), gc between chunks and parts, bounded batches.
