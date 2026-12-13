@@ -26,6 +26,48 @@ _STAGING_ANCHOR = "phase3-input"
 _CACHE_DIRNAME = "phase3-spans-cache"
 
 
+def _generation_face(gen: Path) -> tuple[int, float]:
+    """A cache generation's (size, newest mtime) in one walk."""
+    size = 0
+    newest = gen.stat().st_mtime
+    for dirpath, _dirs, files in os.walk(gen):
+        for name in files:
+            try:
+                st = os.stat(os.path.join(dirpath, name))
+            except OSError:
+                continue
+            size += st.st_size
+            newest = max(newest, st.st_mtime)
+    return size, newest
+
+
+def evict_spans_cache(home: Path, limit_bytes: int) -> int:
+    """Evict whole part_digest generations, least-recently-
+    touched first, until the cache home stands under its
+    limit; returns the evicted count."""
+    import shutil
+
+    if not home.exists():
+        return 0
+    total = sum(_generation_face(gen)[0] for gen in home.iterdir() if gen.is_dir())
+    evicted = 0
+    while total > limit_bytes:
+        oldest: tuple[Path, float, int] | None = None
+        for gen in home.iterdir():
+            if not gen.is_dir():
+                continue
+            size, newest = _generation_face(gen)
+            if oldest is None or newest < oldest[1]:
+                oldest = (gen, newest, size)
+        if oldest is None:
+            break
+        gen, _newest, size = oldest
+        shutil.rmtree(gen, ignore_errors=True)
+        total -= size
+        evicted += 1
+    return evicted
+
+
 class SpansCacheLeg:
     """The hit-cache wiring's read side, mixed into the
     fire engine."""
