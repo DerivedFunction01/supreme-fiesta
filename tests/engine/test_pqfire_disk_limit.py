@@ -195,12 +195,80 @@ def test_engine_construction_runs_the_spans_cache_census(tmp_path, monkeypatch):
         "64MB",
         1,
         spans_cache_limit="4KB",
+        disk_limit="1GiB",
     )
     try:
         assert not (home / "gen-old").exists()
         assert (home / "gen-new").exists()
     finally:
         engine.close()
+
+
+def test_open_db_requires_the_disk_term(tmp_path):
+    try:
+        open_db(tmp_path / "work", "64MB", 1)
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("open_db accepted an unsupplied disk term")
+
+
+def test_sql_leg_refuses_an_unsupplied_disk_term(tmp_path):
+    from derivative_user.engine.pqfire_sql import SqlEngagementLeg
+
+    leg = object.__new__(SqlEngagementLeg)
+    leg.workdir = tmp_path
+    leg.memory_limit = "64MB"
+    leg.disk_limit = None
+    try:
+        leg._build_sql_store({})
+    except ValueError as exc:
+        assert "disk_limit" in str(exc)
+    else:
+        raise AssertionError("the SQL leg built its store without a disk term")
+
+
+def test_no_unsupplied_fallback_remains_in_the_sql_leg():
+    text = (REPO_ROOT / "derivative_user/engine/pqfire_sql.py").read_text()
+    assert "if self.disk_limit is not None" not in text
+    base = (REPO_ROOT / "derivative_user/engine/pqfire_base.py").read_text()
+    assert "if disk_limit is not None" not in base
+
+
+def test_hitcache_supplied_term_caps_its_temp_face(tmp_path):
+    from derivative_user.infra.stores.hitcache import HitCache
+
+    cache = HitCache(tmp_path / "cache.db", disk_limit="1GiB")
+    try:
+        assert _temp_cap(cache._con) == (1 << 30) // SQL_TEMP_FRACTION
+    finally:
+        cache.close()
+
+
+def test_proof_build_batch_caps_its_store_from_the_term():
+    from derivative_user.engine.families.proof import proof
+
+    store = proof.build_batch([], {}, disk_limit="1GiB")
+    try:
+        assert _temp_cap(store.cache._con) == (1 << 30) // SQL_TEMP_FRACTION
+    finally:
+        store.close()
+
+
+def test_bakeoff_requires_and_applies_the_disk_term(tmp_path):
+    from derivative_user.infra.stores.bakeoff import run_bakeoff
+
+    try:
+        run_bakeoff(tmp_path / "unsupplied", specimens=2, body_chars=10)
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("run_bakeoff accepted an unsupplied disk term")
+    report = run_bakeoff(
+        tmp_path / "supplied", specimens=4, body_chars=100, disk_limit="64MiB"
+    )
+    assert report["duckdb"]["fetch_ok"]
+    assert report["duckdb"]["streamed_rows"] == 4
 
 
 _FIRE_ENGINE_CALL = re.compile(r"FireEngine\(")
