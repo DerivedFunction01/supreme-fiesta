@@ -2288,3 +2288,180 @@ the finding surface.
   (hard-phrase-checklist-20261212.md): superseded by this set as
   the finding surface; its §1/§2 entries stand consolidated at
   §1/§2 here, at their strongest measured faces.
+
+## 10. Binding, derivation-standard, and scanner faces (2026-12-13)
+
+Source: the binding audit of the derived battery, the sentence →
+template → query method amendment, the re-derivation sequence,
+and the Gemini loop's delta accounts and error-census audits
+(v1–v225, text-read only; their numbers are their frame's, the
+behaviors are the program's). This section is the synced surface
+both lines check against: a behavior learned on either side lands
+here in the same movement it is learned. The deterministic gate
+over every entry in this section is the validation path
+(ir99-research/validation_path.py): scanners A–E (binding),
+L (leaf validity), R (positional root), S (strict core, product
+emissions), Y (fy-pin), G (undefined registry), O (specimen
+patch). A candidate form runs the path before it prices; a hard
+verdict refuses it.
+
+### Binding defect classes (this side, priced)
+
+- **10.1 The two-proximities compound (D3-F11)**: refuses by
+  form. `(fv.value NEAR(10) zero.operand) AND (inst.ir_set
+  NEAR(10) fv.value)` — instrument and zero intersect only over
+  the banned leaf; a zero fair-value statement about anything
+  satisfies the shape beside any IR mention near "value."
+  Standing face 479 docs, P .7724, separates-on-nothing (§1.1).
+  Bound re-derivation (instrument — fair-value phrase — zero in
+  one chain): W=2 prices 11 TP / 1 FP, P .9167, OOS gate fails;
+  no width passes the M-b gate. Retired; the shape survives in
+  no variant.
+- **10.2 The list-form two-proximities (D4-F12)**:
+  `(inst.ir_swap NEAR(10) amt.aggregate) AND amt.notional AND
+  amt.fair_value` — the 10.1 shape in list form; amt.aggregate is
+  the bare words aggregate|total. Retired in current shape.
+- **10.3 Disjoint chains ANDed (D1-F20)**: the not-designated
+  path binds to generic "this agreement as hedging instruments"
+  while the interest-rate-swap chain floats free in the span.
+  Two statements, no binding between them. Retired pending a
+  pricing fire for the bound re-derivation.
+- **10.4 State evidence carried by presence (D1-F13 standing
+  form)**: the designation state — the form's claim element —
+  rode bare presence conjuncts (verb.designate, state.hedge_type)
+  beside the instrument chain. Standing face P .7249. Bound
+  re-derivation (head — designate — hedge type in one path)
+  prices at the bar standalone: W=2 70 TP / 7 FP, P .9091, gate
+  pass; W=10 88/9, P .9072, gate pass. The presence form's other
+  ~226 TP were the unbound mass. Re-entered bound only.
+- **10.5 A state verb as a presence leg (D1-F7 swap-contract
+  variant)**: verb.hold beside the chain. Retired pending a
+  pricing fire. **10.6 A modal as a presence leg (D3-F15)**:
+  op.may as a bare conjunct in a sentence path; the modal binds
+  at its auxiliary position or the form is context. Demoted to
+  the policy/context office permanently.
+- **10.7 The single-instrument head (D1-F5 standing form)**:
+  head chain (interest NEAR(1) rate AND rate NEAR(1) swap) makes
+  swap load-bearing for the class while forwards/caps ride as
+  presence filler (chain_head/chain_tail legs). Mis-templated:
+  swap is one filler of the derivative-core slot. Re-derived
+  over the set {swap, cap, floor, collar, lock} + the forward
+  shape: priced delta zero on the drawn face (411 docs under
+  both heads); the head's FN cost at the class template level is
+  5 TP (lock 3, cap 1, collar 1), all outside F5's leg universe
+  and covered by sibling forms' set heads. The re-derived form
+  governs; the scope-flag disposition for the battery's other 14
+  flagged records is name+price the scope or re-derive the head.
+- **10.8 Presence legs are for co-presence context, never for
+  the state claim; a bare value word is never a NEAR operand at
+  width > 1** (the notional carve-back and width-1 adjacency
+  inside an ordered statement path aside — the D3-F12 shape,
+  instrument and immaterial/zero co-bound in one adjacency path,
+  is the admitted form of a zero claim).
+
+### The derivation standard (owner direction, 2026-12-13)
+
+- **10.9 Sentence → template → query**: every derived form
+  begins from a fixture sentence, templated into named slots
+  (subject/polarity, adverb/modality, verb, risk prefix / class
+  anchor, derivative core, suffix / instrument detail, context)
+  with instrument/amount/date/name as slot fillers; the template
+  compiles to ordered/near joins over the slots, span-bound
+  Within sentences, the source sentence carried as provenance.
+  No fixture sentence, no battery entry. The standard stands in
+  the plan's records as the 2026-12-13 amendment.
+
+### Gemini-line behaviors (distilled from the delta accounts)
+
+- **10.10 The undefined-registry compliance shape**:
+  JUSTIFIED_LOOSE_PHRASES is referenced as a compliance
+  condition ("every doc-scoped rule must stand in it") across
+  the rebased versions and defined in none beyond an empty
+  assignment in two copies — compliance against an empty
+  registry is vacuous. Scanner G refuses a form or rule whose
+  validity condition names a registry no file defines. This
+  side's battery: 8 D4 records reference named sets the battery
+  does not carry (NOTIONAL_SET ×3, BORROWER_LOAN_SET,
+  FACILITY_PRICING_SET, DEBT_MIX_SET ×2, BENCH_SET) — define
+  them in the battery or inline them; none is a stack carrier,
+  frontier delta zero.
+- **10.11 Width ceilings are invariants, not tuning**: the
+  Gemini line's ENear ≤ 8 hard ceiling across every operand
+  including quantity/scale nouns stands as their priced
+  invariant; this side's widths are declared from cited
+  geometry and priced in kind (plan discipline) — a width
+  asserted without its basis fails the derivation standard.
+- **10.12 The fy-pin**: every positive query carries a dynamic
+  {fy} pin on their side; on this side the year discipline is
+  reference-year-relative validation only, and scanner Y refuses
+  a leaf pattern pinning a fixed calendar year as a filter.
+  Zero findings on this battery.
+- **10.13 Paragraph-level year binding (eq_para_year_bind)**:
+  their largest recurring EQ FP form across the v110–v118
+  censuses (126 FP standing) — a year bound at paragraph scope
+  binds the wrong sentences. The rule: temporal legs bind
+  three ways (class + verb + core) inside the statement's own
+  span, or are absent.
+- **10.14 The numeric-cell isolation (bzero_nonzero_cell)**:
+  a nonzero-cell matcher shared across families leaked numeric
+  FPs across CR/IR/EQ in v110 and was cured by isolating it to
+  the one fence builder that owns it. The rule: a shared
+  matcher with family-specific semantics is homed to its owning
+  form, never shared by reference across families.
+- **10.15 Verb-only fences (RE_USE_PRES)**: a use-verb matcher
+  firing on the noun phrase "with the use of" — part-of-speech
+  is part of the leaf. The rule: a verb leaf matches the verb's
+  forms only; a leaf that cannot state its part of speech does
+  not carry a verb claim.
+- **10.16 sent_ends regression (v226, as referenced)**: a whole
+  battery re-emitted on a retired span form (351 rules on
+  sent_ends) — a form-class regression is a battery event, not
+  a per-form one; the checklist is the anti-regression surface
+  and a drop is checked against it before its deltas price.
+
+### Overfit as a scanner class, and the targeting rules
+
+- **10.17 Specimen patches refuse (scanner O)**: a query that
+  patches a specimen — a proper-noun literal, a single contract
+  or commodity surface — without the class targeting rule
+  behind it fails the scan. The owner's specimen: futures and
+  commodities patches accreting instrument by instrument on the
+  Gemini line without deriving how to target the class.
+- **10.18 Futures/commodities targeting rule**: the instrument
+  slot is filled by the class's contract set (futures, options
+  on futures) bound in one statement path to a position/exit
+  verb and the class's risk prefix; the commodity noun is a
+  context leg, never the head. A query keyed on the commodity
+  name alone is a specimen patch under 10.17.
+- **10.19 IR targeting rule (measured, this side)**: the core
+  slot is the measured instrument set (swap the one certified
+  strict head, glue generic share .306; cap/floor/collar/lock/
+  forward/fra carried as path forms until a glue extension
+  measures them); the class anchor is the interest-rate prefix
+  bound to the core in the statement path; state verbs bind in
+  the path (10.4–10.6), amounts bind as figures in the path,
+  and no value word binds anything (10.1, 10.8).
+- **10.20 First application of the validation path** (the
+  current battery, 103 records): A 2 records (10.1, 10.2),
+  B-via-banned 2, B-disjoint 1 (10.3), C 3 (10.4–10.6),
+  D scope flags 16 records (10.7 class), G 8 records (10.10),
+  L/R/S/Y/O zero hard findings. Convicted forms are out of the
+  composed stack; the frontier after re-entry of bound F13
+  stands 446 TP / 211 FP, P .6788 / R .8352.
+- **10.21 An unsupplied parameter does not bind**: a mechanism
+  that exists in-tree is not in force until a production caller
+  supplies it. Gemini-line specimen (v63): a decoupled
+  spill_limit stands in-tree with no production caller supplying
+  it; the default (None) falls back to the coupled form, so the
+  decoupled bound governs nothing. The check is the caller, not
+  the parameter's existence — the same vacuous-mechanism genus
+  as 10.10's empty registry. A rule face claimed from a
+  parameter's presence alone does not stand.
+- **10.22 Per-run reclamation is a partial cache form**:
+  cleanup scoped to the run's own created tables reaps within
+  the run only; it is not cross-generation eviction, and
+  orphaned generations stand. Gemini-line specimen (v63):
+  hitcache_sql's cleanup_nodes drops only the run's own tables.
+  A cache-correctness claim priced on within-run cleanup alone
+  does not stand; the eviction face is the cross-generation
+  census.
