@@ -1,0 +1,200 @@
+start shell_job cwd=/content t=1797128385.4
+/home/agent/phase3-stage-fetch/tree.tar.gz: OK
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: /home/agent/phase3-stage-fetch/.venv
+Activate with: source /home/agent/phase3-stage-fetch/.venv/bin/activate
+fetched bodies-part01.parquet: 94109326 bytes (attempt 1)
+band 01: converted slice -> 1000 segment rows over 1000 docs
+fetched bodies-part02.parquet: 88029752 bytes (attempt 1)
+band 02: converted slice -> 1034 segment rows over 1000 docs
+fetched bodies-part03.parquet: 122874630 bytes (attempt 1)
+band 03: converted slice -> 1035 segment rows over 1000 docs
+fetched bodies-part04.parquet: 125176409 bytes (attempt 1)
+band 04: converted slice -> 1048 segment rows over 1000 docs
+fetched bodies-part05.parquet: 119765072 bytes (attempt 1)
+band 05: converted slice -> 982 segment rows over 976 docs
+fetched bodies-part06.parquet: 104344676 bytes (attempt 1)
+band 06: converted slice -> 664 segment rows over 647 docs
+fetched bodies-part07.parquet: 155640514 bytes (attempt 1)
+fetched bodies-part08.parquet: 151303204 bytes (attempt 1)
+fetched bodies-part09.parquet: 138814736 bytes (attempt 1)
+fetched bodies-part10.parquet: 167618702 bytes (attempt 1)
+fetched bodies-part11.parquet: 180117133 bytes (attempt 1)
+fetched bodies-part12.parquet: 95871651 bytes (attempt 1)
+band 01: 1000 rows, 1000 docs (of record 1000)
+band 02: 1034 rows, 1000 docs (of record 1000)
+band 03: 1035 rows, 1000 docs (of record 1000)
+band 04: 1048 rows, 1000 docs (of record 1000)
+band 05: 982 rows, 976 docs (of record 976)
+band 06: 664 rows, 647 docs (of record 647)
+band 07: 567 rows, 547 docs (of record 547)
+band 08: 537 rows, 525 docs (of record 525)
+band 09: 410 rows, 397 docs (of record 397)
+band 10: 470 rows, 468 docs (of record 468)
+band 11: 510 rows, 509 docs (of record 509)
+band 12: 263 rows, 261 docs (of record 261)
+assembled: 8520 segment rows, 8330 documents over 12 parts
+parts manifest written: /home/agent/phase3-input-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/parts.json
+/home/agent/phase3-stage-fetch/tree/drawn-docs-2000.json: OK
+corpus: 8330 distinct doc_ids over 12 parts
+excluded (drawn set of record): 2000; remainder: 6330
+scoped bodies-part01.parquet: 754 docs, 754 rows
+scoped bodies-part02.parquet: 765 docs, 790 rows
+scoped bodies-part03.parquet: 770 docs, 797 rows
+scoped bodies-part04.parquet: 768 docs, 796 rows
+scoped bodies-part05.parquet: 723 docs, 728 rows
+scoped bodies-part06.parquet: 496 docs, 510 rows
+scoped bodies-part07.parquet: 430 docs, 446 rows
+scoped bodies-part08.parquet: 401 docs, 411 rows
+scoped bodies-part09.parquet: 277 docs, 286 rows
+scoped bodies-part10.parquet: 362 docs, 364 rows
+scoped bodies-part11.parquet: 386 docs, 387 rows
+scoped bodies-part12.parquet: 198 docs, 198 rows
+remainder face: 6330 of 8330 corpus docs; scoped manifest written: /home/agent/phase3-input-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/parts.json
+tree.tar.gz: OK
+d2.json: OK
+d4.json: OK
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+smoke [{'record': 'D2-F6', 'contexts': 16, 'docs_hit': 4, 'specimen_bodies': 4}]
+union leaves: 48
+part 1/12 skipped: outside the completion part window [3, 4, 5, 6, 7, 8, 9, 10, 11]
+part 2/12 skipped: outside the completion part window [3, 4, 5, 6, 7, 8, 9, 10, 11]
+part 3/12 skipped: outside the completion part window [3, 4, 5, 6, 7, 8, 9, 10, 11]
+segments imported: 796
+segments import: 1 part(s), Arrow-batch streamed, gc per chunk, no sort
+part digest: 768 docs
+spans cache: part_digest 57bfa441031f0e48 cache_home /home/agent/phase3-spans-cache
+spans pass done: 4103084 spans computed, 0 spans loaded from 0 shards
+spans leg: {"total_s": 566.364, "load_s": 0.001, "compute_s": 561.182, "shard_write_s": 5.174, "leaves_covered": 0, "leaves_computed": 48, "spans_loaded": 0, "spans_computed": 4103084, "part_digest": "57bfa441031f0e48650afbbb54bc6721cd61cf68a190fc6d66b181ef9b29d242", "cache_home": "/home/agent/phase3-spans-cache"}
+sql engagement: store built in 69.306s: 4103084 spans, 16638 postings, 796 segments, 48 leaves, snapshot 57bfa441031f0e48
+D2-F6: sql engagement: {"materialized": 15, "reused": 0}; admitted 6 of 796 segments
+D2-F6: 168 postings
+D2-F7: sql engagement: {"materialized": 16, "reused": 15}; admitted 11 of 796 segments
+D2-F7: 197 postings
+D2-F8: sql engagement: {"materialized": 6, "reused": 3}; admitted 1 of 796 segments
+D2-F8: 65 postings
+D2-F9: sql engagement: {"materialized": 6, "reused": 9}; admitted 1 of 796 segments
+D2-F9: 65 postings
+D2-F10: sql engagement: {"materialized": 0, "reused": 15}; admitted 1 of 796 segments
+D2-F10: 65 postings
+D2-F11: sql engagement: {"materialized": 5, "reused": 0}; admitted 0 of 796 segments
+D2-F11: 0 postings
+D2-F12: sql engagement: {"materialized": 16, "reused": 1}; admitted 0 of 796 segments
+D2-F12: 0 postings
+D2-F13: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 796 segments
+D2-F13: 0 postings
+D2-F14: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 796 segments
+D2-F14: 0 postings
+D4-F1: sql engagement: {"materialized": 3, "reused": 0}; admitted 3 of 796 segments
+D4-F1: 24 postings
+D4-F2: sql engagement: {"materialized": 5, "reused": 0}; admitted 2 of 796 segments
+D4-F2: 13 postings
+D4-F4: sql engagement: {"materialized": 5, "reused": 0}; admitted 0 of 796 segments
+D4-F4: 0 postings
+D4-F7: sql engagement: {"materialized": 7, "reused": 0}; admitted 0 of 796 segments
+D4-F7: 0 postings
+D4-F12: sql engagement: {"materialized": 5, "reused": 0}; admitted 69 of 796 segments
+D4-F12: 11967 postings
+D4-F14: sql engagement: {"materialized": 7, "reused": 0}; admitted 379 of 796 segments
+D4-F14: 2207689 postings
+D4-F16: sql engagement: {"materialized": 1, "reused": 0}; admitted 147 of 796 segments
+D4-F16: 673 postings
+part 4/12 done: /home/agent/phase3-input-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/scoped/bodies-part04.parquet
+segments imported: 728
+segments import: 1 part(s), Arrow-batch streamed, gc per chunk, no sort
+part digest: 723 docs
+spans cache: part_digest 964772e357f19120 cache_home /home/agent/phase3-spans-cache
+spans pass done: 3725878 spans computed, 0 spans loaded from 0 shards
+spans leg: {"total_s": 627.824, "load_s": 0.002, "compute_s": 625.811, "shard_write_s": 2.011, "leaves_covered": 0, "leaves_computed": 48, "spans_loaded": 0, "spans_computed": 3725878, "part_digest": "964772e357f19120ad23c4eaae8e0389bf8243fded143524e0fdb59040046ea4", "cache_home": "/home/agent/phase3-spans-cache"}
+sql engagement: store built in 22.836s: 3725878 spans, 15314 postings, 728 segments, 48 leaves, snapshot 964772e357f19120
+D2-F6: sql engagement: {"materialized": 15, "reused": 0}; admitted 11 of 728 segments
+D2-F6: 288 postings
+D2-F7: sql engagement: {"materialized": 16, "reused": 15}; admitted 11 of 728 segments
+D2-F7: 292 postings
+D2-F8: sql engagement: {"materialized": 6, "reused": 3}; admitted 3 of 728 segments
+D2-F8: 127 postings
+D2-F9: sql engagement: {"materialized": 6, "reused": 9}; admitted 3 of 728 segments
+D2-F9: 127 postings
+D2-F10: sql engagement: {"materialized": 0, "reused": 15}; admitted 3 of 728 segments
+D2-F10: 127 postings
+D2-F11: sql engagement: {"materialized": 5, "reused": 0}; admitted 1 of 728 segments
+D2-F11: 1 postings
+D2-F12: sql engagement: {"materialized": 16, "reused": 1}; admitted 0 of 728 segments
+D2-F12: 0 postings
+D2-F13: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 728 segments
+D2-F13: 0 postings
+D2-F14: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 728 segments
+D2-F14: 0 postings
+D4-F1: sql engagement: {"materialized": 3, "reused": 0}; admitted 1 of 728 segments
+D4-F1: 4 postings
+D4-F2: sql engagement: {"materialized": 5, "reused": 0}; admitted 7 of 728 segments
+D4-F2: 101 postings
+D4-F4: sql engagement: {"materialized": 5, "reused": 0}; admitted 0 of 728 segments
+D4-F4: 0 postings
+D4-F7: sql engagement: {"materialized": 7, "reused": 0}; admitted 0 of 728 segments
+D4-F7: 0 postings
+D4-F12: sql engagement: {"materialized": 5, "reused": 0}; admitted 54 of 728 segments
+D4-F12: 7521 postings
+D4-F14: sql engagement: {"materialized": 7, "reused": 0}; admitted 364 of 728 segments
+D4-F14: 1981510 postings
+D4-F16: sql engagement: {"materialized": 1, "reused": 0}; admitted 151 of 728 segments
+D4-F16: 690 postings
+part 5/12 done: /home/agent/phase3-input-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/scoped/bodies-part05.parquet
+segments imported: 510
+segments import: 1 part(s), Arrow-batch streamed, gc per chunk, no sort
+part digest: 496 docs
+spans cache: part_digest b96a12e070bbef7c cache_home /home/agent/phase3-spans-cache
+spans pass done: 3499780 spans computed, 0 spans loaded from 0 shards
+spans leg: {"total_s": 587.993, "load_s": 0.001, "compute_s": 586.241, "shard_write_s": 1.751, "leaves_covered": 0, "leaves_computed": 48, "spans_loaded": 0, "spans_computed": 3499780, "part_digest": "b96a12e070bbef7cdc91bb427b07a8024d7f1fb029f1f1a6f8b8c43336bd755d", "cache_home": "/home/agent/phase3-spans-cache"}
+sql engagement: store built in 21.423s: 3499780 spans, 11668 postings, 510 segments, 48 leaves, snapshot b96a12e070bbef7c
+D2-F6: sql engagement: {"materialized": 15, "reused": 0}; admitted 17 of 510 segments
+D2-F6: 363 postings
+D2-F7: sql engagement: {"materialized": 16, "reused": 15}; admitted 21 of 510 segments
+D2-F7: 399 postings
+D2-F8: sql engagement: {"materialized": 6, "reused": 3}; admitted 7 of 510 segments
+D2-F8: 601 postings
+D2-F9: sql engagement: {"materialized": 6, "reused": 9}; admitted 7 of 510 segments
+D2-F9: 601 postings
+D2-F10: sql engagement: {"materialized": 0, "reused": 15}; admitted 7 of 510 segments
+D2-F10: 601 postings
+D2-F11: sql engagement: {"materialized": 5, "reused": 0}; admitted 4 of 510 segments
+D2-F11: 8 postings
+D2-F12: sql engagement: {"materialized": 16, "reused": 1}; admitted 0 of 510 segments
+D2-F12: 0 postings
+D2-F13: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 510 segments
+D2-F13: 0 postings
+D2-F14: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 510 segments
+D2-F14: 0 postings
+D4-F1: sql engagement: {"materialized": 3, "reused": 0}; admitted 2 of 510 segments
+D4-F1: 17 postings
+D4-F2: sql engagement: {"materialized": 5, "reused": 0}; admitted 1 of 510 segments
+D4-F2: 5 postings
+D4-F4: sql engagement: {"materialized": 5, "reused": 0}; admitted 0 of 510 segments
+D4-F4: 0 postings
+D4-F7: sql engagement: {"materialized": 7, "reused": 0}; admitted 0 of 510 segments
+D4-F7: 0 postings
+D4-F12: sql engagement: {"materialized": 5, "reused": 0}; admitted 58 of 510 segments
+D4-F12: 11069 postings
+D4-F14: sql engagement: {"materialized": 7, "reused": 0}; admitted 328 of 510 segments
+Traceback (most recent call last):
+  File "/home/agent/phase3-work/derivative-phase3-d2d4-remainder-pq-out-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/tree/fire_driver.py", line 364, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/agent/phase3-work/derivative-phase3-d2d4-remainder-pq-out-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/tree/fire_driver.py", line 223, in main
+    return part_worker(Path(sys.argv[2]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/phase3-work/derivative-phase3-d2d4-remainder-pq-out-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/tree/fire_driver.py", line 199, in part_worker
+    engine.fire_record(key, rec['expression'],
+  File "/home/agent/phase3-work/derivative-phase3-d2d4-remainder-pq-out-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/tree/pqfire.py", line 517, in fire_record
+    emit(row)
+  File "/home/agent/phase3-work/derivative-phase3-d2d4-remainder-pq-out-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/tree/pqfire.py", line 490, in emit
+    flush()
+  File "/home/agent/phase3-work/derivative-phase3-d2d4-remainder-pq-out-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/tree/pqfire.py", line 441, in flush
+    self.con.execute(insert_sql)
+_duckdb.IOException: IO Error: Could not write file "/home/agent/phase3-work/derivative-phase3-d2d4-remainder-pq-out-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/tree/work/part-005/ducktmp/duckdb_temp_214267_0_block-4611686018427840124.block": No space left on device
+part 6/12 worker failed: exit 1 on /home/agent/phase3-input-derivative-phase3-d2d4-remainder-pq-20261213T021722Z/scoped/bodies-part06.parquet
+complete exit_code=1 t=1797150434.7
