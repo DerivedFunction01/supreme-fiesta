@@ -46,10 +46,8 @@ class Campaign:
         self.compute_stamps: list[dict] = []
         if self.stamps_path.exists():
             # A re-run in the same OUT stands on the stamps already
-            # promoted there (the range form runs each sub-shard in
-            # its own staging OUT and promotes the stamps file under
-            # the sub-shard's name, so this binds single fires and
-            # re-runs, never a sibling sub-shard).
+            # promoted there (per-sub-shard staging OUTs keep this
+            # binding single fires and re-runs, never a sibling).
             try:
                 prior = json.loads(self.stamps_path.read_text())
                 if isinstance(prior, list):
