@@ -144,8 +144,9 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         memory_limit: str,
         threads: int,
         spill_limit: str | None = None,
-        disk_limit: str | None = None,
         spans_cache_limit: str | None = None,
+        *,
+        disk_limit: str,
     ):
         self.workdir = workdir
         self.memory_limit = memory_limit

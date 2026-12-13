@@ -110,11 +110,16 @@ def _sqlite_form(base: Path, specimens: list[tuple[str, str]], fetch_key: str) -
     }
 
 
-def _duckdb_form(base: Path, specimens: list[tuple[str, str]], fetch_key: str) -> dict:
+def _duckdb_form(
+    base: Path, specimens: list[tuple[str, str]], fetch_key: str, disk_limit: str
+) -> dict:
     import duckdb
+
+    from derivative_user.engine.diskterm import apply_temp_cap
 
     path = base / "baseline-duck.db"
     con = duckdb.connect(str(path))
+    apply_temp_cap(con, disk_limit)
     con.execute("CREATE TABLE bodies (key VARCHAR, body VARCHAR)")
     con.executemany("INSERT INTO bodies VALUES (?, ?)", [(k, b) for k, b in specimens])
 
@@ -144,8 +149,12 @@ def _duckdb_form(base: Path, specimens: list[tuple[str, str]], fetch_key: str) -
     }
 
 
-def run_bakeoff(base: Path, *, specimens: int = 24, body_chars: int = 8000) -> dict:
-    """Build all three forms over one specimen set and measure them."""
+def run_bakeoff(
+    base: Path, *, specimens: int = 24, body_chars: int = 8000, disk_limit: str
+) -> dict:
+    """Build all three forms over one specimen set and measure
+    them. The job's disk term is required: the DuckDB baseline's
+    connection takes its temp cap from it."""
     base.mkdir(parents=True, exist_ok=True)
     data = [
         (f"specimen-{i:04d}", f"body-of-{i:04d}-" + "x" * body_chars)
@@ -156,5 +165,5 @@ def run_bakeoff(base: Path, *, specimens: int = 24, body_chars: int = 8000) -> d
         "specimens": specimens,
         "dag": _dag_form(base, data, fetch_key),
         "zstd-sqlite": _sqlite_form(base, data, fetch_key),
-        "duckdb": _duckdb_form(base, data, fetch_key),
+        "duckdb": _duckdb_form(base, data, fetch_key, disk_limit),
     }

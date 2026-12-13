@@ -17,6 +17,9 @@ from typing import Any
 import pyarrow as pa
 from edgar_sec.infra.storage import duckdb as edgar_duckdb
 
+from derivative_user.engine.diskterm import limit_bytes as _limit_bytes
+from derivative_user.engine.diskterm import require_disk_bytes
+
 SEGMENT_SCHEMA = pa.schema(
     [
         ("doc_id", pa.string()),
@@ -155,25 +158,7 @@ class DiskWatchdog:
 # when its engine closes; the products are the Parquet faces.
 TEMP_DIRECTORY_SIZE_FACTOR = 8
 
-_LIMIT_UNITS = {
-    "b": 1,
-    "kb": 1000,
-    "mb": 1000**2,
-    "gb": 1000**3,
-    "tb": 1000**4,
-    "kib": 1 << 10,
-    "mib": 1 << 20,
-    "gib": 1 << 30,
-    "tib": 1 << 40,
-}
 
-
-def _limit_bytes(memory_limit: str) -> int:
-    text = str(memory_limit).strip().lower().replace(" ", "")
-    for unit in sorted(_LIMIT_UNITS, key=len, reverse=True):
-        if text.endswith(unit):
-            return int(float(text[: -len(unit)]) * _LIMIT_UNITS[unit])
-    return int(float(text))
 
 
 def scratch_paths(workdir: Path) -> list[Path]:
@@ -215,7 +200,8 @@ def open_db(
     memory_limit: str,
     threads: int,
     spill_limit: str | None = None,
-    disk_limit: str | None = None,
+    *,
+    disk_limit: str,
 ):
     workdir.mkdir(parents=True, exist_ok=True)
     # A fire database standing in the workdir is a dead
@@ -234,14 +220,13 @@ def open_db(
         spill_cap = _limit_bytes(spill_limit)
     else:
         spill_cap = TEMP_DIRECTORY_SIZE_FACTOR * _limit_bytes(memory_limit)
-    if disk_limit is not None:
-        # The spill allowance is a sub-term of the job's disk
-        # term: a spec whose spill alone exceeds its disk
-        # bound fails at this construction, not at the venue.
-        disk_bytes = _limit_bytes(disk_limit)
-        assert spill_cap <= disk_bytes, (
-            f"spill cap {spill_cap}B exceeds the job's disk limit {disk_bytes}B"
-        )
+    # The disk term is required, and the spill allowance is
+    # a sub-term of it: a spec whose spill alone exceeds its
+    # disk bound fails at this construction, not at the venue.
+    disk_bytes = require_disk_bytes(disk_limit)
+    assert spill_cap <= disk_bytes, (
+        f"spill cap {spill_cap}B exceeds the job's disk limit {disk_bytes}B"
+    )
     con.execute("SET max_temp_directory_size = ?", [f"{spill_cap}B"])
     return con
 

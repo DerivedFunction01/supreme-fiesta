@@ -16,7 +16,7 @@ COMPILED_PATH = Path(__file__).resolve().parent / "stage-a-compiled.json"
 def evaluate(chain, body: str) -> bool:
     compiled = proofplan.load_compiled(COMPILED_PATH)
     patterns = proof.all_slot_patterns(compiled)
-    store = proof.build_batch([("doc-1", body)], patterns)
+    store = proof.build_batch([("doc-1", body)], patterns, disk_limit="1GiB")
     try:
         result = run_chain(chain, store.provider())
     finally:

@@ -103,8 +103,16 @@ class HitCache:
     sorted (postings by doc_id, spans by (doc_id, start_tok)) for the merges.
     """
 
-    def __init__(self, path: str | Path = ":memory:") -> None:
+    def __init__(
+        self, path: str | Path = ":memory:", *, disk_limit: str | None = None
+    ) -> None:
         self._con = duckdb.connect(str(path))
+        if disk_limit is not None:
+            # A supplied job disk term caps this connection's
+            # temp face through the fire path's one helper.
+            from derivative_user.engine.diskterm import apply_temp_cap
+
+            apply_temp_cap(self._con, disk_limit)
         self._con.execute(_SCHEMA)
 
     def close(self) -> None:
