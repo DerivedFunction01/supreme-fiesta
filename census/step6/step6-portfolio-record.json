@@ -3992,7 +3992,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -4001,7 +4001,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -4010,7 +4010,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     }
    ],
    "portfolio": {
@@ -4109,7 +4109,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -4118,7 +4118,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -4127,7 +4127,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -4226,7 +4226,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -4235,7 +4235,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -4244,7 +4244,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -4335,7 +4335,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -4344,7 +4344,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -4353,7 +4353,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     }
    ],
    "portfolio": {
@@ -6860,168 +6860,6 @@
    "portfolio": {
     "members": [
      {
-      "name": "set:gen.nu_not_significant\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(not,significant,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_zero_outstanding\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(0,outstanding,10)",
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_nil_nil\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
       "name": "leaf:f69d7f09b5ededf0@fx",
       "kind": "leaf@class",
       "required_links": [
@@ -7059,67 +6897,13 @@
       ],
       "forbidden_links": [],
       "fire_cost": 31
-     },
-     {
-      "name": "set:gen.nu_not_material\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(material,not,6)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
      }
     ],
-    "precision": 0.9,
-    "recall": 0.02654867256637168,
-    "tp": 9,
-    "fp": 1,
-    "fire_cost_legs": 76
+    "precision": 1.0,
+    "recall": 0.0029498525073746312,
+    "tp": 1,
+    "fp": 0,
+    "fire_cost_legs": 31
    },
    "at_bar": false,
    "constraint": "recall floor"
@@ -7143,6 +6927,15 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_not_material\\f:position",
+     "tp": 301,
+     "fp": 13,
+     "fn": 81,
+     "precision": 0.9585987261146497,
+     "recall": 0.7879581151832461,
+     "fire_cost": 22
+    },
+    {
      "name": "set:gen.nu_zero_outstanding",
      "tp": 322,
      "fp": 51,
@@ -7161,6 +6954,24 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_zero_outstanding\\f:position",
+     "tp": 266,
+     "fp": 8,
+     "fn": 116,
+     "precision": 0.9708029197080292,
+     "recall": 0.6963350785340314,
+     "fire_cost": 22
+    },
+    {
+     "name": "set:gen.nu_not_significant\\f:position",
+     "tp": 256,
+     "fp": 9,
+     "fn": 126,
+     "precision": 0.9660377358490566,
+     "recall": 0.6701570680628273,
+     "fire_cost": 22
+    },
+    {
      "name": "set:gen.nu_no_outstanding",
      "tp": 252,
      "fp": 50,
@@ -7168,6 +6979,15 @@
      "precision": 0.8344370860927153,
      "recall": 0.6596858638743456,
      "fire_cost": 1
+    },
+    {
+     "name": "set:gen.nu_no_outstanding\\f:position",
+     "tp": 209,
+     "fp": 10,
+     "fn": 173,
+     "precision": 0.954337899543379,
+     "recall": 0.5471204188481675,
+     "fire_cost": 22
     },
     {
      "name": "set:gen.zero_fv_0",
@@ -7186,46 +7006,42 @@
      "precision": 0.8063063063063063,
      "recall": 0.468586387434555,
      "fire_cost": 1
-    },
-    {
-     "name": "set:gen.nu_none_outstanding",
-     "tp": 126,
-     "fp": 13,
-     "fn": 256,
-     "precision": 0.9064748201438849,
-     "recall": 0.3298429319371728,
-     "fire_cost": 1
-    },
-    {
-     "name": "set:fx.nu_date_used",
-     "tp": 77,
-     "fp": 15,
-     "fn": 305,
-     "precision": 0.8369565217391305,
-     "recall": 0.20157068062827224,
-     "fire_cost": 1
-    },
-    {
-     "name": "set:gen.nu_significant_outstanding",
-     "tp": 56,
-     "fp": 13,
-     "fn": 326,
-     "precision": 0.8115942028985508,
-     "recall": 0.14659685863874344,
-     "fire_cost": 1
-    },
-    {
-     "name": "set:gen.nu_nil_nil",
-     "tp": 46,
-     "fp": 5,
-     "fn": 336,
-     "precision": 0.9019607843137255,
-     "recall": 0.12041884816753927,
-     "fire_cost": 1
     }
    ],
    "portfolio": {
     "members": [
+     {
+      "name": "set:gen.nu_zero_respectively_first\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "near(respectively,zero,20)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
      {
       "name": "set:gen.nu_nil_outstanding",
       "kind": "set",
@@ -7244,168 +7060,6 @@
       ],
       "forbidden_links": [],
       "fire_cost": 2
-     },
-     {
-      "name": "set:gen.nu_not_significant\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(not,significant,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_zero_outstanding\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(0,outstanding,10)",
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_nil_nil\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
      },
      {
       "name": "leaf:db37ff1ff3e67aa2@cp",
@@ -7447,6 +7101,327 @@
       "fire_cost": 1
      },
      {
+      "name": "set:gen.nu_nil_notional_first\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(nil,notional,5)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_none_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(none,outstanding,10)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:fx.nu_date_entered\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(date,entered,8)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_material_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(material,outstanding,10)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_zero_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(0,outstanding,10)",
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_nil_nil\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(nil,nil,4)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.zero_fv_0\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(0,fair,10)",
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(fair,value,1)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 23
+     },
+     {
+      "name": "set:gen.nu_not_significant\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(not,significant,4)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_zero_zero\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "near(zero,zero,4)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_not_material\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(material,not,6)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
       "name": "set:gen.nu_none_outstanding",
       "kind": "set",
       "required_links": [
@@ -7456,23 +7431,58 @@
       "fire_cost": 1
      },
      {
-      "name": "set:gen.nu_nil_respectively_first",
+      "name": "set:gen.nu_nil_nil",
       "kind": "set",
       "required_links": [
-       "near(nil,respectively,20)"
+       "near(nil,nil,4)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:gen.nu_material_outstanding",
+      "kind": "set",
+      "required_links": [
+       "near(material,outstanding,10)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:eq.gq_asr_near_outstanding",
+      "kind": "set",
+      "required_links": [
+       "near(accelerated,outstanding,20)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:fx.nu_date_entered",
+      "kind": "set",
+      "required_links": [
+       "near(date,entered,8)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:gen.nu_zero_respectively_first",
+      "kind": "set",
+      "required_links": [
+       "near(respectively,zero,20)"
       ],
       "forbidden_links": [],
       "fire_cost": 1
      }
     ],
-    "precision": 0.9038461538461539,
-    "recall": 0.36910994764397903,
-    "tp": 141,
-    "fp": 15,
-    "fire_cost_legs": 73
+    "precision": 0.9056122448979592,
+    "recall": 0.9293193717277487,
+    "tp": 355,
+    "fp": 37,
+    "fire_cost_legs": 38
    },
-   "at_bar": false,
-   "constraint": "recall floor"
+   "at_bar": true
   },
   "inactive|cr": {
    "state": "inactive",
@@ -7493,6 +7503,15 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_not_material\\f:position",
+     "tp": 371,
+     "fp": 4,
+     "fn": 51,
+     "precision": 0.9893333333333333,
+     "recall": 0.8791469194312796,
+     "fire_cost": 16
+    },
+    {
      "name": "set:gen.nu_zero_outstanding",
      "tp": 351,
      "fp": 22,
@@ -7500,6 +7519,15 @@
      "precision": 0.9410187667560321,
      "recall": 0.8317535545023697,
      "fire_cost": 1
+    },
+    {
+     "name": "set:gen.nu_zero_outstanding\\f:position",
+     "tp": 321,
+     "fp": 4,
+     "fn": 101,
+     "precision": 0.9876923076923076,
+     "recall": 0.7606635071090048,
+     "fire_cost": 16
     },
     {
      "name": "set:gen.nu_not_significant",
@@ -7511,6 +7539,15 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_not_significant\\f:position",
+     "tp": 304,
+     "fp": 3,
+     "fn": 118,
+     "precision": 0.990228013029316,
+     "recall": 0.7203791469194313,
+     "fire_cost": 16
+    },
+    {
      "name": "set:gen.nu_no_outstanding",
      "tp": 281,
      "fp": 21,
@@ -7518,6 +7555,15 @@
      "precision": 0.9304635761589404,
      "recall": 0.6658767772511849,
      "fire_cost": 1
+    },
+    {
+     "name": "set:gen.nu_no_outstanding\\f:position",
+     "tp": 256,
+     "fp": 4,
+     "fn": 166,
+     "precision": 0.9846153846153847,
+     "recall": 0.6066350710900474,
+     "fire_cost": 16
     },
     {
      "name": "set:gen.nu_zero_zero",
@@ -7529,53 +7575,95 @@
      "fire_cost": 1
     },
     {
-     "name": "set:gen.zero_fv_0",
-     "tp": 189,
-     "fp": 23,
-     "fn": 233,
-     "precision": 0.8915094339622641,
-     "recall": 0.44786729857819907,
-     "fire_cost": 2
-    },
-    {
-     "name": "set:gen.nu_none_outstanding",
-     "tp": 135,
-     "fp": 4,
-     "fn": 287,
-     "precision": 0.9712230215827338,
-     "recall": 0.31990521327014215,
-     "fire_cost": 1
-    },
-    {
-     "name": "set:fx.nu_date_used",
-     "tp": 84,
-     "fp": 8,
-     "fn": 338,
-     "precision": 0.9130434782608695,
-     "recall": 0.1990521327014218,
-     "fire_cost": 1
-    },
-    {
-     "name": "set:gen.nu_deferred_gains",
-     "tp": 84,
-     "fp": 16,
-     "fn": 338,
-     "precision": 0.84,
-     "recall": 0.1990521327014218,
-     "fire_cost": 1
-    },
-    {
-     "name": "set:gen.nu_significant_outstanding",
-     "tp": 63,
-     "fp": 6,
-     "fn": 359,
-     "precision": 0.9130434782608695,
-     "recall": 0.14928909952606634,
-     "fire_cost": 1
+     "name": "set:gen.nu_zero_zero\\f:position",
+     "tp": 184,
+     "fp": 3,
+     "fn": 238,
+     "precision": 0.983957219251337,
+     "recall": 0.43601895734597157,
+     "fire_cost": 16
     }
    ],
    "portfolio": {
     "members": [
+     {
+      "name": "set:gen.nu_none_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(none,outstanding,10)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "set:gen.nu_material_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(material,outstanding,10)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "set:gen.nu_zero_respectively_first\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(respectively,zero,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
      {
       "name": "set:gen.nu_nil_outstanding",
       "kind": "set",
@@ -7595,60 +7683,6 @@
       "fire_cost": 1
      },
      {
-      "name": "set:gen.nu_not_material\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(material,not,6)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
       "name": "set:gen.zero_fv_nil",
       "kind": "set",
       "required_links": [
@@ -7659,67 +7693,30 @@
       "fire_cost": 2
      },
      {
-      "name": "set:gen.nu_nil_nil\\f:position",
+      "name": "set:gen.nu_nil_notional_last\\f:position",
       "kind": "set",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "near(bought,swap,15)",
+       "near(nil,notional,12)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_nil_notional_first",
-      "kind": "set",
-      "required_links": [
-       "near(nil,notional,5)"
-      ],
-      "forbidden_links": [],
-      "fire_cost": 1
+      "fire_cost": 16
      },
      {
       "name": "leaf:2b41a51df86d6c31",
@@ -7729,6 +7726,84 @@
       ],
       "forbidden_links": [],
       "fire_cost": 1
+     },
+     {
+      "name": "set:gen.nu_not_significant\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(not,significant,4)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "set:gen.nu_not_material\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(material,not,6)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "set:gen.nu_nil_nil\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(nil,nil,4)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
      },
      {
       "name": "set:gen.nu_none_outstanding",
@@ -7744,15 +7819,6 @@
       "kind": "set",
       "required_links": [
        "near(date,entered,8)"
-      ],
-      "forbidden_links": [],
-      "fire_cost": 1
-     },
-     {
-      "name": "set:gen.nu_nil_nil",
-      "kind": "set",
-      "required_links": [
-       "near(nil,nil,4)"
       ],
       "forbidden_links": [],
       "fire_cost": 1
@@ -7774,31 +7840,13 @@
       ],
       "forbidden_links": [],
       "fire_cost": 1
-     },
-     {
-      "name": "set:gen.nu_not_material",
-      "kind": "set",
-      "required_links": [
-       "near(material,not,6)"
-      ],
-      "forbidden_links": [],
-      "fire_cost": 1
-     },
-     {
-      "name": "set:gen.nu_not_significant",
-      "kind": "set",
-      "required_links": [
-       "near(not,significant,4)"
-      ],
-      "forbidden_links": [],
-      "fire_cost": 1
      }
     ],
-    "precision": 0.9389140271493213,
+    "precision": 0.9474885844748858,
     "recall": 0.9834123222748815,
     "tp": 415,
-    "fp": 27,
-    "fire_cost_legs": 56
+    "fp": 23,
+    "fire_cost_legs": 29
    },
    "at_bar": true
   },
@@ -7908,55 +7956,107 @@
       "name": "set:gen.nu_not_material\\f:position",
       "kind": "set",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(held,warrant,20)",
        "near(material,not,6)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
        "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
        "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "token(warrant)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 44
+      "fire_cost": 43
+     },
+     {
+      "name": "set:gen.nu_not_significant\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(held,warrant,20)",
+       "near(not,significant,4)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
+       "phrase(fair value)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
+       "token(swap)",
+       "token(warrant)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 43
      },
      {
       "name": "leaf:db37ff1ff3e67aa2@eq",
@@ -8013,55 +8113,54 @@
       "name": "set:gen.nu_nil_nil\\f:position",
       "kind": "set",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(held,warrant,20)",
        "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
        "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
        "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "token(warrant)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 44
+      "fire_cost": 43
      },
      {
       "name": "set:gen.nu_nil_notional_first",
@@ -8124,21 +8223,62 @@
       "fire_cost": 43
      },
      {
-      "name": "set:gen.zero_fv_nil",
-      "kind": "set",
+      "name": "leaf:50b66f17795b6c29@eq",
+      "kind": "leaf@class",
       "required_links": [
-       "near(fair,nil,10)",
-       "near(fair,value,1)"
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(derivatives,invest,8)",
+       "near(held,warrant,20)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
+       "phrase(fair value)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
+       "token(swap)",
+       "token(warrant)"
       ],
       "forbidden_links": [],
-      "fire_cost": 2
+      "fire_cost": 43
      }
     ],
-    "precision": 0.9,
-    "recall": 0.048,
-    "tp": 18,
-    "fp": 2,
-    "fire_cost_legs": 90
+    "precision": 0.9375,
+    "recall": 0.04,
+    "tp": 15,
+    "fp": 1,
+    "fire_cost_legs": 49
    },
    "at_bar": false,
    "constraint": "recall floor"
@@ -11382,6 +11522,33 @@
    "candidates_scored": 24,
    "top_candidates": [
     {
+     "name": "span:nu_absence\\f:position",
+     "tp": 148,
+     "fp": 7,
+     "fn": 234,
+     "precision": 0.9548387096774194,
+     "recall": 0.387434554973822,
+     "fire_cost": 36
+    },
+    {
+     "name": "span:nu_absence@cap20\\f:position",
+     "tp": 148,
+     "fp": 7,
+     "fn": 234,
+     "precision": 0.9548387096774194,
+     "recall": 0.387434554973822,
+     "fire_cost": 36
+    },
+    {
+     "name": "span:nu_absence@cap15\\f:position",
+     "tp": 148,
+     "fp": 7,
+     "fn": 234,
+     "precision": 0.9548387096774194,
+     "recall": 0.387434554973822,
+     "fire_cost": 36
+    },
+    {
      "name": "span:nu_absence",
      "tp": 180,
      "fp": 56,
@@ -11443,24 +11610,6 @@
      "precision": 0.3,
      "recall": 0.007853403141361256,
      "fire_cost": 22
-    },
-    {
-     "name": "leaf:50b66f17795b6c29@cp",
-     "tp": 0,
-     "fp": 1,
-     "fn": 382,
-     "precision": 0.0,
-     "recall": 0.0,
-     "fire_cost": 22
-    },
-    {
-     "name": "leaf:d0f37613dadec75d@cp",
-     "tp": 0,
-     "fp": 2,
-     "fn": 382,
-     "precision": 0.0,
-     "recall": 0.0,
-     "fire_cost": 22
     }
    ],
    "portfolio": {
@@ -11494,13 +11643,89 @@
       ],
       "forbidden_links": [],
       "fire_cost": 22
+     },
+     {
+      "name": "span:nu_absence@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "slot:tok:0",
+       "slot:tok:activities",
+       "slot:tok:deferred",
+       "slot:tok:derivatives",
+       "slot:tok:forwards",
+       "slot:tok:futures",
+       "slot:tok:hedging",
+       "slot:tok:immaterial",
+       "slot:tok:invest",
+       "slot:tok:never",
+       "slot:tok:nil",
+       "slot:tok:none",
+       "slot:tok:not",
+       "slot:tok:participations",
+       "slot:tok:swaps",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 36
+     },
+     {
+      "name": "leaf:8696bfa6aa1056c0@cp",
+      "kind": "leaf@class",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(deferred,hedging,10)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 22
      }
     ],
-    "precision": 1.0,
-    "recall": 0.002617801047120419,
-    "tp": 1,
-    "fp": 0,
-    "fire_cost_legs": 22
+    "precision": 0.9156626506024096,
+    "recall": 0.39790575916230364,
+    "tp": 152,
+    "fp": 14,
+    "fire_cost_legs": 23
    },
    "at_bar": false,
    "constraint": "recall floor"
@@ -11542,6 +11767,33 @@
      "fire_cost": 15
     },
     {
+     "name": "span:nu_absence\\f:position",
+     "tp": 189,
+     "fp": 2,
+     "fn": 233,
+     "precision": 0.9895287958115183,
+     "recall": 0.44786729857819907,
+     "fire_cost": 30
+    },
+    {
+     "name": "span:nu_absence@cap20\\f:position",
+     "tp": 189,
+     "fp": 2,
+     "fn": 233,
+     "precision": 0.9895287958115183,
+     "recall": 0.44786729857819907,
+     "fire_cost": 30
+    },
+    {
+     "name": "span:nu_absence@cap15\\f:position",
+     "tp": 189,
+     "fp": 2,
+     "fn": 233,
+     "precision": 0.9895287958115183,
+     "recall": 0.44786729857819907,
+     "fire_cost": 30
+    },
+    {
      "name": "leaf:14faf93c87a48be4@cr",
      "tp": 20,
      "fp": 19,
@@ -11574,33 +11826,6 @@
      "fp": 0,
      "fn": 421,
      "precision": 1.0,
-     "recall": 0.002369668246445498,
-     "fire_cost": 16
-    },
-    {
-     "name": "leaf:50b66f17795b6c29@cr",
-     "tp": 1,
-     "fp": 2,
-     "fn": 421,
-     "precision": 0.3333333333333333,
-     "recall": 0.002369668246445498,
-     "fire_cost": 16
-    },
-    {
-     "name": "leaf:d0f37613dadec75d@cr",
-     "tp": 1,
-     "fp": 2,
-     "fn": 421,
-     "precision": 0.3333333333333333,
-     "recall": 0.002369668246445498,
-     "fire_cost": 16
-    },
-    {
-     "name": "leaf:8696bfa6aa1056c0@cr",
-     "tp": 1,
-     "fp": 5,
-     "fn": 421,
-     "precision": 0.16666666666666666,
      "recall": 0.002369668246445498,
      "fire_cost": 16
     }
@@ -11639,6 +11864,46 @@
       ],
       "forbidden_links": [],
       "fire_cost": 16
+     },
+     {
+      "name": "span:nu_absence@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "slot:tok:0",
+       "slot:tok:activities",
+       "slot:tok:deferred",
+       "slot:tok:derivatives",
+       "slot:tok:forwards",
+       "slot:tok:futures",
+       "slot:tok:hedging",
+       "slot:tok:immaterial",
+       "slot:tok:invest",
+       "slot:tok:never",
+       "slot:tok:nil",
+       "slot:tok:none",
+       "slot:tok:not",
+       "slot:tok:participations",
+       "slot:tok:swaps",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 30
      },
      {
       "name": "span:nu_absence",
@@ -12185,6 +12450,33 @@
    "candidates_scored": 24,
    "top_candidates": [
     {
+     "name": "span:nu_absence\\f:position",
+     "tp": 148,
+     "fp": 7,
+     "fn": 234,
+     "precision": 0.9548387096774194,
+     "recall": 0.387434554973822,
+     "fire_cost": 36
+    },
+    {
+     "name": "span:nu_absence@cap20\\f:position",
+     "tp": 148,
+     "fp": 7,
+     "fn": 234,
+     "precision": 0.9548387096774194,
+     "recall": 0.387434554973822,
+     "fire_cost": 36
+    },
+    {
+     "name": "span:nu_absence@cap15\\f:position",
+     "tp": 148,
+     "fp": 7,
+     "fn": 234,
+     "precision": 0.9548387096774194,
+     "recall": 0.387434554973822,
+     "fire_cost": 36
+    },
+    {
      "name": "span:nu_absence",
      "tp": 180,
      "fp": 56,
@@ -12246,24 +12538,6 @@
      "precision": 0.3,
      "recall": 0.007853403141361256,
      "fire_cost": 22
-    },
-    {
-     "name": "leaf:50b66f17795b6c29@cp",
-     "tp": 0,
-     "fp": 1,
-     "fn": 382,
-     "precision": 0.0,
-     "recall": 0.0,
-     "fire_cost": 22
-    },
-    {
-     "name": "leaf:d0f37613dadec75d@cp",
-     "tp": 0,
-     "fp": 2,
-     "fn": 382,
-     "precision": 0.0,
-     "recall": 0.0,
-     "fire_cost": 22
     }
    ],
    "portfolio": {
@@ -12297,13 +12571,89 @@
       ],
       "forbidden_links": [],
       "fire_cost": 22
+     },
+     {
+      "name": "span:nu_absence@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "slot:tok:0",
+       "slot:tok:activities",
+       "slot:tok:deferred",
+       "slot:tok:derivatives",
+       "slot:tok:forwards",
+       "slot:tok:futures",
+       "slot:tok:hedging",
+       "slot:tok:immaterial",
+       "slot:tok:invest",
+       "slot:tok:never",
+       "slot:tok:nil",
+       "slot:tok:none",
+       "slot:tok:not",
+       "slot:tok:participations",
+       "slot:tok:swaps",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 36
+     },
+     {
+      "name": "leaf:8696bfa6aa1056c0@cp",
+      "kind": "leaf@class",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(deferred,hedging,10)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 22
      }
     ],
-    "precision": 1.0,
-    "recall": 0.002617801047120419,
-    "tp": 1,
-    "fp": 0,
-    "fire_cost_legs": 22
+    "precision": 0.9156626506024096,
+    "recall": 0.39790575916230364,
+    "tp": 152,
+    "fp": 14,
+    "fire_cost_legs": 23
    },
    "at_bar": false,
    "constraint": "recall floor"
@@ -12345,6 +12695,33 @@
      "fire_cost": 15
     },
     {
+     "name": "span:nu_absence\\f:position",
+     "tp": 189,
+     "fp": 2,
+     "fn": 233,
+     "precision": 0.9895287958115183,
+     "recall": 0.44786729857819907,
+     "fire_cost": 30
+    },
+    {
+     "name": "span:nu_absence@cap20\\f:position",
+     "tp": 189,
+     "fp": 2,
+     "fn": 233,
+     "precision": 0.9895287958115183,
+     "recall": 0.44786729857819907,
+     "fire_cost": 30
+    },
+    {
+     "name": "span:nu_absence@cap15\\f:position",
+     "tp": 189,
+     "fp": 2,
+     "fn": 233,
+     "precision": 0.9895287958115183,
+     "recall": 0.44786729857819907,
+     "fire_cost": 30
+    },
+    {
      "name": "leaf:14faf93c87a48be4@cr",
      "tp": 20,
      "fp": 19,
@@ -12377,33 +12754,6 @@
      "fp": 0,
      "fn": 421,
      "precision": 1.0,
-     "recall": 0.002369668246445498,
-     "fire_cost": 16
-    },
-    {
-     "name": "leaf:50b66f17795b6c29@cr",
-     "tp": 1,
-     "fp": 2,
-     "fn": 421,
-     "precision": 0.3333333333333333,
-     "recall": 0.002369668246445498,
-     "fire_cost": 16
-    },
-    {
-     "name": "leaf:d0f37613dadec75d@cr",
-     "tp": 1,
-     "fp": 2,
-     "fn": 421,
-     "precision": 0.3333333333333333,
-     "recall": 0.002369668246445498,
-     "fire_cost": 16
-    },
-    {
-     "name": "leaf:8696bfa6aa1056c0@cr",
-     "tp": 1,
-     "fp": 5,
-     "fn": 421,
-     "precision": 0.16666666666666666,
      "recall": 0.002369668246445498,
      "fire_cost": 16
     }
@@ -12442,6 +12792,46 @@
       ],
       "forbidden_links": [],
       "fire_cost": 16
+     },
+     {
+      "name": "span:nu_absence@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "slot:tok:0",
+       "slot:tok:activities",
+       "slot:tok:deferred",
+       "slot:tok:derivatives",
+       "slot:tok:forwards",
+       "slot:tok:futures",
+       "slot:tok:hedging",
+       "slot:tok:immaterial",
+       "slot:tok:invest",
+       "slot:tok:never",
+       "slot:tok:nil",
+       "slot:tok:none",
+       "slot:tok:not",
+       "slot:tok:participations",
+       "slot:tok:swaps",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 30
      },
      {
       "name": "span:nu_absence",
@@ -13068,176 +13458,23 @@
    "portfolio": {
     "members": [
      {
-      "name": "set:gen.nu_not_significant\\f:position",
+      "name": "set:gen.nu_nil_outstanding",
       "kind": "set",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(not,significant,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "near(nil,outstanding,10)"
       ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_zero_outstanding\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(0,outstanding,10)",
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_nil_nil\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
+      "forbidden_links": [],
+      "fire_cost": 1
      }
     ],
-    "precision": 1.0,
-    "recall": 0.014749262536873156,
-    "tp": 5,
-    "fp": 0,
-    "fire_cost_legs": 46
+    "precision": 0.8461538461538461,
+    "recall": 0.032448377581120944,
+    "tp": 11,
+    "fp": 2,
+    "fire_cost_legs": 1
    },
    "at_bar": false,
-   "constraint": "recall floor"
+   "constraint": "precision floor"
   },
   "nonuse_did_not_hold|cp": {
    "state": "nonuse_did_not_hold",
@@ -13258,6 +13495,15 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_not_material\\f:position",
+     "tp": 301,
+     "fp": 13,
+     "fn": 81,
+     "precision": 0.9585987261146497,
+     "recall": 0.7879581151832461,
+     "fire_cost": 22
+    },
+    {
      "name": "set:gen.nu_zero_outstanding",
      "tp": 322,
      "fp": 51,
@@ -13276,6 +13522,24 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_zero_outstanding\\f:position",
+     "tp": 266,
+     "fp": 8,
+     "fn": 116,
+     "precision": 0.9708029197080292,
+     "recall": 0.6963350785340314,
+     "fire_cost": 22
+    },
+    {
+     "name": "set:gen.nu_not_significant\\f:position",
+     "tp": 256,
+     "fp": 9,
+     "fn": 126,
+     "precision": 0.9660377358490566,
+     "recall": 0.6701570680628273,
+     "fire_cost": 22
+    },
+    {
      "name": "set:gen.nu_no_outstanding",
      "tp": 252,
      "fp": 50,
@@ -13283,6 +13547,15 @@
      "precision": 0.8344370860927153,
      "recall": 0.6596858638743456,
      "fire_cost": 1
+    },
+    {
+     "name": "set:gen.nu_no_outstanding\\f:position",
+     "tp": 209,
+     "fp": 10,
+     "fn": 173,
+     "precision": 0.954337899543379,
+     "recall": 0.5471204188481675,
+     "fire_cost": 22
     },
     {
      "name": "set:gen.zero_fv_0",
@@ -13301,46 +13574,42 @@
      "precision": 0.8063063063063063,
      "recall": 0.468586387434555,
      "fire_cost": 1
-    },
-    {
-     "name": "span:none_at_anchor",
-     "tp": 141,
-     "fp": 26,
-     "fn": 241,
-     "precision": 0.844311377245509,
-     "recall": 0.36910994764397903,
-     "fire_cost": 16
-    },
-    {
-     "name": "span:none_at_anchor@cap20",
-     "tp": 141,
-     "fp": 26,
-     "fn": 241,
-     "precision": 0.844311377245509,
-     "recall": 0.36910994764397903,
-     "fire_cost": 16
-    },
-    {
-     "name": "span:none_at_anchor@cap15",
-     "tp": 141,
-     "fp": 26,
-     "fn": 241,
-     "precision": 0.844311377245509,
-     "recall": 0.36910994764397903,
-     "fire_cost": 16
-    },
-    {
-     "name": "set:gen.nu_none_outstanding",
-     "tp": 126,
-     "fp": 13,
-     "fn": 256,
-     "precision": 0.9064748201438849,
-     "recall": 0.3298429319371728,
-     "fire_cost": 1
     }
    ],
    "portfolio": {
     "members": [
+     {
+      "name": "set:gen.nu_zero_respectively_first\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "near(respectively,zero,20)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
      {
       "name": "set:gen.nu_nil_outstanding",
       "kind": "set",
@@ -13361,168 +13630,6 @@
       "fire_cost": 2
      },
      {
-      "name": "set:gen.nu_not_significant\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(not,significant,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_zero_outstanding\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(0,outstanding,10)",
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
-      "name": "set:gen.nu_nil_nil\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
       "name": "set:cr.nu_cdx_index",
       "kind": "set",
       "required_links": [
@@ -13530,6 +13637,374 @@
       ],
       "forbidden_links": [],
       "fire_cost": 1
+     },
+     {
+      "name": "set:gen.nu_nil_notional_first\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(nil,notional,5)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_none_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(none,outstanding,10)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:fx.nu_date_entered\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(date,entered,8)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_material_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(material,outstanding,10)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_zero_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(0,outstanding,10)",
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_nil_nil\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(nil,nil,4)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.zero_fv_0\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(0,fair,10)",
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(fair,value,1)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 23
+     },
+     {
+      "name": "set:gen.nu_not_significant\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(not,significant,4)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_zero_zero\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "near(zero,zero,4)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "set:gen.nu_not_material\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(material,not,6)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 22
+     },
+     {
+      "name": "span:none_at_anchor@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "slot:inst:cap",
+       "slot:inst:cds",
+       "slot:inst:cds_phrase",
+       "slot:inst:collar",
+       "slot:inst:commodity_phrase",
+       "slot:inst:credit_protection",
+       "slot:inst:derivative",
+       "slot:inst:floor",
+       "slot:inst:forward",
+       "slot:inst:future",
+       "slot:inst:fx_phrase",
+       "slot:inst:option",
+       "slot:inst:swap",
+       "slot:inst:warrant",
+       "slot:partition:sentences",
+       "slot:word:none",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 37
      },
      {
       "name": "set:gen.nu_none_outstanding",
@@ -13541,23 +14016,58 @@
       "fire_cost": 1
      },
      {
-      "name": "set:gen.nu_nil_respectively_first",
+      "name": "set:gen.nu_nil_nil",
       "kind": "set",
       "required_links": [
-       "near(nil,respectively,20)"
+       "near(nil,nil,4)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:gen.nu_material_outstanding",
+      "kind": "set",
+      "required_links": [
+       "near(material,outstanding,10)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:eq.gq_asr_near_outstanding",
+      "kind": "set",
+      "required_links": [
+       "near(accelerated,outstanding,20)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:fx.nu_date_entered",
+      "kind": "set",
+      "required_links": [
+       "near(date,entered,8)"
+      ],
+      "forbidden_links": [],
+      "fire_cost": 1
+     },
+     {
+      "name": "set:gen.nu_zero_respectively_first",
+      "kind": "set",
+      "required_links": [
+       "near(respectively,zero,20)"
       ],
       "forbidden_links": [],
       "fire_cost": 1
      }
     ],
-    "precision": 0.9038461538461539,
-    "recall": 0.36910994764397903,
-    "tp": 141,
-    "fp": 15,
-    "fire_cost_legs": 52
+    "precision": 0.905852417302799,
+    "recall": 0.9319371727748691,
+    "tp": 356,
+    "fp": 37,
+    "fire_cost_legs": 37
    },
-   "at_bar": false,
-   "constraint": "recall floor"
+   "at_bar": true
   },
   "nonuse_did_not_hold|cr": {
    "state": "nonuse_did_not_hold",
@@ -13578,6 +14088,15 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_not_material\\f:position",
+     "tp": 371,
+     "fp": 4,
+     "fn": 51,
+     "precision": 0.9893333333333333,
+     "recall": 0.8791469194312796,
+     "fire_cost": 16
+    },
+    {
      "name": "set:gen.nu_zero_outstanding",
      "tp": 351,
      "fp": 22,
@@ -13585,6 +14104,15 @@
      "precision": 0.9410187667560321,
      "recall": 0.8317535545023697,
      "fire_cost": 1
+    },
+    {
+     "name": "set:gen.nu_zero_outstanding\\f:position",
+     "tp": 321,
+     "fp": 4,
+     "fn": 101,
+     "precision": 0.9876923076923076,
+     "recall": 0.7606635071090048,
+     "fire_cost": 16
     },
     {
      "name": "set:gen.nu_not_significant",
@@ -13596,6 +14124,15 @@
      "fire_cost": 1
     },
     {
+     "name": "set:gen.nu_not_significant\\f:position",
+     "tp": 304,
+     "fp": 3,
+     "fn": 118,
+     "precision": 0.990228013029316,
+     "recall": 0.7203791469194313,
+     "fire_cost": 16
+    },
+    {
      "name": "set:gen.nu_no_outstanding",
      "tp": 281,
      "fp": 21,
@@ -13603,6 +14140,15 @@
      "precision": 0.9304635761589404,
      "recall": 0.6658767772511849,
      "fire_cost": 1
+    },
+    {
+     "name": "set:gen.nu_no_outstanding\\f:position",
+     "tp": 256,
+     "fp": 4,
+     "fn": 166,
+     "precision": 0.9846153846153847,
+     "recall": 0.6066350710900474,
+     "fire_cost": 16
     },
     {
      "name": "set:gen.nu_zero_zero",
@@ -13614,53 +14160,95 @@
      "fire_cost": 1
     },
     {
-     "name": "set:gen.zero_fv_0",
-     "tp": 189,
-     "fp": 23,
-     "fn": 233,
-     "precision": 0.8915094339622641,
-     "recall": 0.44786729857819907,
-     "fire_cost": 2
-    },
-    {
-     "name": "span:none_at_anchor",
-     "tp": 154,
-     "fp": 13,
-     "fn": 268,
-     "precision": 0.9221556886227545,
-     "recall": 0.36492890995260663,
+     "name": "set:gen.nu_zero_zero\\f:position",
+     "tp": 184,
+     "fp": 3,
+     "fn": 238,
+     "precision": 0.983957219251337,
+     "recall": 0.43601895734597157,
      "fire_cost": 16
-    },
-    {
-     "name": "span:none_at_anchor@cap20",
-     "tp": 154,
-     "fp": 13,
-     "fn": 268,
-     "precision": 0.9221556886227545,
-     "recall": 0.36492890995260663,
-     "fire_cost": 16
-    },
-    {
-     "name": "span:none_at_anchor@cap15",
-     "tp": 154,
-     "fp": 13,
-     "fn": 268,
-     "precision": 0.9221556886227545,
-     "recall": 0.36492890995260663,
-     "fire_cost": 16
-    },
-    {
-     "name": "set:gen.nu_none_outstanding",
-     "tp": 135,
-     "fp": 4,
-     "fn": 287,
-     "precision": 0.9712230215827338,
-     "recall": 0.31990521327014215,
-     "fire_cost": 1
     }
    ],
    "portfolio": {
     "members": [
+     {
+      "name": "set:gen.nu_none_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(none,outstanding,10)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "set:gen.nu_material_outstanding\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(material,outstanding,10)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "set:gen.nu_zero_respectively_first\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(respectively,zero,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
      {
       "name": "set:gen.nu_nil_outstanding",
       "kind": "set",
@@ -13680,60 +14268,6 @@
       "fire_cost": 1
      },
      {
-      "name": "set:gen.nu_not_material\\f:position",
-      "kind": "set",
-      "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(material,not,6)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
-      ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 44
-     },
-     {
       "name": "set:gen.zero_fv_nil",
       "kind": "set",
       "required_links": [
@@ -13744,67 +14278,149 @@
       "fire_cost": 2
      },
      {
-      "name": "set:gen.nu_nil_nil\\f:position",
+      "name": "set:gen.nu_nil_notional_last\\f:position",
       "kind": "set",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "near(bought,swap,15)",
+       "near(nil,notional,12)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 44
+      "fire_cost": 16
      },
      {
-      "name": "set:gen.nu_nil_notional_first",
+      "name": "set:gen.nu_not_significant\\f:position",
       "kind": "set",
       "required_links": [
-       "near(nil,notional,5)"
+       "near(bought,swap,15)",
+       "near(not,significant,4)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
       ],
-      "forbidden_links": [],
-      "fire_cost": 1
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "set:gen.nu_not_material\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(material,not,6)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
+     },
+     {
+      "name": "span:none_at_anchor@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "slot:inst:cap",
+       "slot:inst:cds",
+       "slot:inst:cds_phrase",
+       "slot:inst:collar",
+       "slot:inst:commodity_phrase",
+       "slot:inst:credit_protection",
+       "slot:inst:derivative",
+       "slot:inst:floor",
+       "slot:inst:forward",
+       "slot:inst:future",
+       "slot:inst:fx_phrase",
+       "slot:inst:option",
+       "slot:inst:swap",
+       "slot:inst:warrant",
+       "slot:partition:sentences",
+       "slot:word:none",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 31
+     },
+     {
+      "name": "set:gen.nu_nil_nil\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(bought,swap,15)",
+       "near(nil,nil,4)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "token(cds)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 16
      },
      {
       "name": "set:gen.nu_none_outstanding",
@@ -13820,15 +14436,6 @@
       "kind": "set",
       "required_links": [
        "near(date,entered,8)"
-      ],
-      "forbidden_links": [],
-      "fire_cost": 1
-     },
-     {
-      "name": "set:gen.nu_nil_nil",
-      "kind": "set",
-      "required_links": [
-       "near(nil,nil,4)"
       ],
       "forbidden_links": [],
       "fire_cost": 1
@@ -13850,56 +14457,13 @@
       ],
       "forbidden_links": [],
       "fire_cost": 1
-     },
-     {
-      "name": "set:gen.nu_not_material",
-      "kind": "set",
-      "required_links": [
-       "near(material,not,6)"
-      ],
-      "forbidden_links": [],
-      "fire_cost": 1
-     },
-     {
-      "name": "set:gen.nu_not_significant",
-      "kind": "set",
-      "required_links": [
-       "near(not,significant,4)"
-      ],
-      "forbidden_links": [],
-      "fire_cost": 1
-     },
-     {
-      "name": "span:none_at_anchor",
-      "kind": "span",
-      "required_links": [
-       "inst:cap",
-       "inst:cds",
-       "inst:cds_phrase",
-       "inst:collar",
-       "inst:commodity_phrase",
-       "inst:credit_protection",
-       "inst:derivative",
-       "inst:floor",
-       "inst:forward",
-       "inst:future",
-       "inst:fx_phrase",
-       "inst:option",
-       "inst:swap",
-       "inst:warrant",
-       "partition:sentences",
-       "word:none"
-      ],
-      "forbidden_links": [],
-      "span_cap": null,
-      "fire_cost": 16
      }
     ],
-    "precision": 0.9390519187358917,
+    "precision": 0.9476082004555809,
     "recall": 0.985781990521327,
     "tp": 416,
-    "fp": 27,
-    "fire_cost_legs": 55
+    "fp": 23,
+    "fire_cost_legs": 28
    },
    "at_bar": true
   },
@@ -14009,109 +14573,228 @@
       "name": "set:gen.nu_not_material\\f:position",
       "kind": "set",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(held,warrant,20)",
        "near(material,not,6)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
        "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
        "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "token(warrant)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 44
+      "fire_cost": 43
+     },
+     {
+      "name": "set:gen.nu_not_significant\\f:position",
+      "kind": "set",
+      "required_links": [
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(held,warrant,20)",
+       "near(not,significant,4)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
+       "phrase(fair value)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
+       "token(swap)",
+       "token(warrant)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 43
+     },
+     {
+      "name": "span:none_at_anchor@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(held,warrant,20)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
+       "phrase(fair value)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "slot:inst:cap",
+       "slot:inst:cds",
+       "slot:inst:cds_phrase",
+       "slot:inst:collar",
+       "slot:inst:commodity_phrase",
+       "slot:inst:credit_protection",
+       "slot:inst:derivative",
+       "slot:inst:floor",
+       "slot:inst:forward",
+       "slot:inst:future",
+       "slot:inst:fx_phrase",
+       "slot:inst:option",
+       "slot:inst:swap",
+       "slot:inst:warrant",
+       "slot:partition:sentences",
+       "slot:word:none",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
+       "token(swap)",
+       "token(warrant)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 58
      },
      {
       "name": "set:gen.nu_nil_nil\\f:position",
       "kind": "set",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
+       "near(call,warrant,15)",
+       "near(conversion,option,15)",
+       "near(derivative,index,20)",
+       "near(derivative,margin,20)",
+       "near(held,warrant,20)",
        "near(nil,nil,4)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
+       "near(put,warrant,15)",
+       "phrase(bifurcated conversion option)",
+       "phrase(bifurcated conversion options)",
+       "phrase(call warrant)",
+       "phrase(call warrants)",
+       "phrase(conversion option liabilities)",
+       "phrase(conversion option liability)",
+       "phrase(conversion option)",
+       "phrase(conversion options)",
+       "phrase(embedded conversion option)",
+       "phrase(embedded conversion options)",
+       "phrase(equity derivative)",
+       "phrase(equity derivatives)",
+       "phrase(equity forward)",
+       "phrase(equity forwards)",
+       "phrase(equity swap)",
+       "phrase(equity swaps)",
        "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
+       "phrase(index futures)",
+       "phrase(index options)",
+       "phrase(level 3)",
+       "phrase(put warrant)",
+       "phrase(put warrants)",
+       "phrase(stock options)",
+       "phrase(total return swap)",
+       "phrase(total return swaps)",
+       "phrase(warrant liabilities)",
+       "phrase(warrant liability)",
+       "phrase(warrants outstanding)",
+       "token(convertible)",
+       "token(derivative)",
+       "token(equity)",
+       "token(hedge)",
+       "token(liability)",
+       "token(options)",
        "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "token(warrant)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 44
+      "fire_cost": 43
      },
      {
       "name": "set:gen.nu_nil_notional_first",
@@ -14124,8 +14807,8 @@
      }
     ],
     "precision": 1.0,
-    "recall": 0.029333333333333333,
-    "tp": 11,
+    "recall": 0.02666666666666667,
+    "tp": 10,
     "fp": 0,
     "fire_cost_legs": 46
    },
@@ -14315,10 +14998,84 @@
      "precision": 0.9142857142857143,
      "recall": 0.08376963350785341,
      "fire_cost": 16
+    },
+    {
+     "name": "span:nu_permission\\f:position",
+     "tp": 28,
+     "fp": 0,
+     "fn": 354,
+     "precision": 1.0,
+     "recall": 0.07329842931937172,
+     "fire_cost": 37
+    },
+    {
+     "name": "span:nu_permission@cap20\\f:position",
+     "tp": 28,
+     "fp": 0,
+     "fn": 354,
+     "precision": 1.0,
+     "recall": 0.07329842931937172,
+     "fire_cost": 37
+    },
+    {
+     "name": "span:nu_permission@cap15\\f:position",
+     "tp": 28,
+     "fp": 0,
+     "fn": 354,
+     "precision": 1.0,
+     "recall": 0.07329842931937172,
+     "fire_cost": 37
     }
    ],
    "portfolio": {
     "members": [
+     {
+      "name": "span:nu_permission@cap15\\f:position",
+      "kind": "span",
+      "required_links": [
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "slot:inst:cap",
+       "slot:inst:cds",
+       "slot:inst:cds_phrase",
+       "slot:inst:collar",
+       "slot:inst:commodity_phrase",
+       "slot:inst:credit_protection",
+       "slot:inst:derivative",
+       "slot:inst:floor",
+       "slot:inst:forward",
+       "slot:inst:future",
+       "slot:inst:fx_phrase",
+       "slot:inst:option",
+       "slot:inst:swap",
+       "slot:inst:warrant",
+       "slot:partition:sentences",
+       "slot:phrase:permission",
+       "token(commodity)"
+      ],
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 37
+     },
      {
       "name": "span:nu_permission",
       "kind": "span",
@@ -14364,6 +15121,33 @@
    "candidates_scored": 6,
    "top_candidates": [
     {
+     "name": "span:nu_permission\\f:position",
+     "tp": 32,
+     "fp": 0,
+     "fn": 390,
+     "precision": 1.0,
+     "recall": 0.07582938388625593,
+     "fire_cost": 31
+    },
+    {
+     "name": "span:nu_permission@cap20\\f:position",
+     "tp": 32,
+     "fp": 0,
+     "fn": 390,
+     "precision": 1.0,
+     "recall": 0.07582938388625593,
+     "fire_cost": 31
+    },
+    {
+     "name": "span:nu_permission@cap15\\f:position",
+     "tp": 32,
+     "fp": 0,
+     "fn": 390,
+     "precision": 1.0,
+     "recall": 0.07582938388625593,
+     "fire_cost": 31
+    },
+    {
      "name": "span:nu_permission",
      "tp": 32,
      "fp": 3,
@@ -14394,35 +15178,51 @@
    "portfolio": {
     "members": [
      {
-      "name": "span:nu_permission",
+      "name": "span:nu_permission@cap15\\f:position",
       "kind": "span",
       "required_links": [
-       "inst:cap",
-       "inst:cds",
-       "inst:cds_phrase",
-       "inst:collar",
-       "inst:commodity_phrase",
-       "inst:credit_protection",
-       "inst:derivative",
-       "inst:floor",
-       "inst:forward",
-       "inst:future",
-       "inst:fx_phrase",
-       "inst:option",
-       "inst:swap",
-       "inst:warrant",
-       "partition:sentences",
-       "phrase:permission"
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "slot:inst:cap",
+       "slot:inst:cds",
+       "slot:inst:cds_phrase",
+       "slot:inst:collar",
+       "slot:inst:commodity_phrase",
+       "slot:inst:credit_protection",
+       "slot:inst:derivative",
+       "slot:inst:floor",
+       "slot:inst:forward",
+       "slot:inst:future",
+       "slot:inst:fx_phrase",
+       "slot:inst:option",
+       "slot:inst:swap",
+       "slot:inst:warrant",
+       "slot:partition:sentences",
+       "slot:phrase:permission",
+       "token(cds)"
       ],
-      "forbidden_links": [],
-      "span_cap": null,
-      "fire_cost": 16
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 31
      }
     ],
-    "precision": 0.9142857142857143,
+    "precision": 1.0,
     "recall": 0.07582938388625593,
     "tp": 32,
-    "fp": 3,
+    "fp": 0,
     "fire_cost_legs": 0
    },
    "at_bar": false,
@@ -14742,115 +15542,44 @@
      "precision": 0.6666666666666666,
      "recall": 0.1415929203539823,
      "fire_cost": 16
-    },
-    {
-     "name": "span:nu_potential\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 338,
-     "precision": 1.0,
-     "recall": 0.0029498525073746312,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap20\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 338,
-     "precision": 1.0,
-     "recall": 0.0029498525073746312,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap15\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 338,
-     "precision": 1.0,
-     "recall": 0.0029498525073746312,
-     "fire_cost": 59
     }
    ],
    "portfolio": {
     "members": [
      {
-      "name": "span:nu_potential@cap15\\f:position",
+      "name": "span:nu_potential",
       "kind": "span",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "slot:inst:cap",
-       "slot:inst:cds",
-       "slot:inst:cds_phrase",
-       "slot:inst:collar",
-       "slot:inst:commodity_phrase",
-       "slot:inst:credit_protection",
-       "slot:inst:derivative",
-       "slot:inst:floor",
-       "slot:inst:forward",
-       "slot:inst:future",
-       "slot:inst:fx_phrase",
-       "slot:inst:option",
-       "slot:inst:swap",
-       "slot:inst:warrant",
-       "slot:partition:sentences",
-       "slot:phrase:potential",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "inst:cap",
+       "inst:cds",
+       "inst:cds_phrase",
+       "inst:collar",
+       "inst:commodity_phrase",
+       "inst:credit_protection",
+       "inst:derivative",
+       "inst:floor",
+       "inst:forward",
+       "inst:future",
+       "inst:fx_phrase",
+       "inst:option",
+       "inst:swap",
+       "inst:warrant",
+       "partition:sentences",
+       "phrase:potential"
       ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 59
+      "forbidden_links": [],
+      "span_cap": null,
+      "fire_cost": 16
      }
     ],
-    "precision": 1.0,
-    "recall": 0.0029498525073746312,
-    "tp": 1,
-    "fp": 0,
+    "precision": 0.6666666666666666,
+    "recall": 0.1415929203539823,
+    "tp": 48,
+    "fp": 24,
     "fire_cost_legs": 0
    },
    "at_bar": false,
-   "constraint": "recall floor"
+   "constraint": "precision floor"
   },
   "nonuse_potential_only|cp": {
    "state": "nonuse_potential_only",
@@ -14861,6 +15590,33 @@
    "universe": 450,
    "candidates_scored": 6,
    "top_candidates": [
+    {
+     "name": "span:nu_potential\\f:position",
+     "tp": 54,
+     "fp": 4,
+     "fn": 328,
+     "precision": 0.9310344827586207,
+     "recall": 0.14136125654450263,
+     "fire_cost": 37
+    },
+    {
+     "name": "span:nu_potential@cap20\\f:position",
+     "tp": 54,
+     "fp": 4,
+     "fn": 328,
+     "precision": 0.9310344827586207,
+     "recall": 0.14136125654450263,
+     "fire_cost": 37
+    },
+    {
+     "name": "span:nu_potential@cap15\\f:position",
+     "tp": 54,
+     "fp": 4,
+     "fn": 328,
+     "precision": 0.9310344827586207,
+     "recall": 0.14136125654450263,
+     "fire_cost": 37
+    },
     {
      "name": "span:nu_potential",
      "tp": 58,
@@ -14887,33 +15643,6 @@
      "precision": 0.8055555555555556,
      "recall": 0.1518324607329843,
      "fire_cost": 16
-    },
-    {
-     "name": "span:nu_potential\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 381,
-     "precision": 1.0,
-     "recall": 0.002617801047120419,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap20\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 381,
-     "precision": 1.0,
-     "recall": 0.002617801047120419,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap15\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 381,
-     "precision": 1.0,
-     "recall": 0.002617801047120419,
-     "fire_cost": 59
     }
    ],
    "portfolio": {
@@ -14922,46 +15651,26 @@
       "name": "span:nu_potential@cap15\\f:position",
       "kind": "span",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
        "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
        "slot:inst:cap",
        "slot:inst:cds",
        "slot:inst:cds_phrase",
@@ -14978,20 +15687,18 @@
        "slot:inst:warrant",
        "slot:partition:sentences",
        "slot:phrase:potential",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "token(commodity)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 59
+      "fire_cost": 37
      }
     ],
-    "precision": 1.0,
-    "recall": 0.002617801047120419,
-    "tp": 1,
-    "fp": 0,
+    "precision": 0.9310344827586207,
+    "recall": 0.14136125654450263,
+    "tp": 54,
+    "fp": 4,
     "fire_cost_legs": 0
    },
    "at_bar": false,
@@ -15007,6 +15714,33 @@
    "candidates_scored": 6,
    "top_candidates": [
     {
+     "name": "span:nu_potential\\f:position",
+     "tp": 61,
+     "fp": 2,
+     "fn": 361,
+     "precision": 0.9682539682539683,
+     "recall": 0.14454976303317535,
+     "fire_cost": 31
+    },
+    {
+     "name": "span:nu_potential@cap20\\f:position",
+     "tp": 61,
+     "fp": 2,
+     "fn": 361,
+     "precision": 0.9682539682539683,
+     "recall": 0.14454976303317535,
+     "fire_cost": 31
+    },
+    {
+     "name": "span:nu_potential@cap15\\f:position",
+     "tp": 61,
+     "fp": 2,
+     "fn": 361,
+     "precision": 0.9682539682539683,
+     "recall": 0.14454976303317535,
+     "fire_cost": 31
+    },
+    {
      "name": "span:nu_potential",
      "tp": 62,
      "fp": 10,
@@ -15032,33 +15766,6 @@
      "precision": 0.8611111111111112,
      "recall": 0.14691943127962084,
      "fire_cost": 16
-    },
-    {
-     "name": "span:nu_potential\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 421,
-     "precision": 1.0,
-     "recall": 0.002369668246445498,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap20\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 421,
-     "precision": 1.0,
-     "recall": 0.002369668246445498,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap15\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 421,
-     "precision": 1.0,
-     "recall": 0.002369668246445498,
-     "fire_cost": 59
     }
    ],
    "portfolio": {
@@ -15067,46 +15774,20 @@
       "name": "span:nu_potential@cap15\\f:position",
       "kind": "span",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
        "slot:inst:cap",
        "slot:inst:cds",
        "slot:inst:cds_phrase",
@@ -15123,20 +15804,18 @@
        "slot:inst:warrant",
        "slot:partition:sentences",
        "slot:phrase:potential",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "token(cds)"
       ],
       "forbidden_links": [
        "fence:position"
       ],
-      "fire_cost": 59
+      "fire_cost": 31
      }
     ],
-    "precision": 1.0,
-    "recall": 0.002369668246445498,
-    "tp": 1,
-    "fp": 0,
+    "precision": 0.9682539682539683,
+    "recall": 0.14454976303317535,
+    "tp": 61,
+    "fp": 2,
     "fire_cost_legs": 0
    },
    "at_bar": false,
@@ -15177,115 +15856,44 @@
      "precision": 0.7916666666666666,
      "recall": 0.152,
      "fire_cost": 16
-    },
-    {
-     "name": "span:nu_potential\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 374,
-     "precision": 1.0,
-     "recall": 0.0026666666666666666,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap20\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 374,
-     "precision": 1.0,
-     "recall": 0.0026666666666666666,
-     "fire_cost": 59
-    },
-    {
-     "name": "span:nu_potential@cap15\\f:position",
-     "tp": 1,
-     "fp": 0,
-     "fn": 374,
-     "precision": 1.0,
-     "recall": 0.0026666666666666666,
-     "fire_cost": 59
     }
    ],
    "portfolio": {
     "members": [
      {
-      "name": "span:nu_potential@cap15\\f:position",
+      "name": "span:nu_potential",
       "kind": "span",
       "required_links": [
-       "near(designated,swap,20)",
-       "near(designated,swap,35)",
-       "near(designated,swaps,20)",
-       "near(designated,swaps,35)",
-       "near(notional,swap,20)",
-       "near(notional,swap,35)",
-       "near(notional,swaps,20)",
-       "near(notional,swaps,35)",
-       "near(outstanding,swap,20)",
-       "near(outstanding,swap,35)",
-       "near(outstanding,swaps,20)",
-       "near(outstanding,swaps,35)",
-       "near(rate,swap,6)",
-       "nearjoin(fair,value,20)",
-       "nearjoin(fair,value,35)",
-       "phrase(amortizing swap)",
-       "phrase(amortizing swaps)",
-       "phrase(basis swap)",
-       "phrase(basis swaps)",
-       "phrase(callable swap)",
-       "phrase(constant maturity swap)",
-       "phrase(entered into)",
-       "phrase(fair value)",
-       "phrase(forward rate agreement)",
-       "phrase(forward starting swap)",
-       "phrase(forward-starting swap)",
-       "phrase(interest rate cap)",
-       "phrase(interest rate caps)",
-       "phrase(interest rate collar)",
-       "phrase(interest rate collars)",
-       "phrase(interest rate contracts)",
-       "phrase(interest rate floor)",
-       "phrase(interest rate floors)",
-       "phrase(interest rate futures)",
-       "phrase(interest rate swap agreements)",
-       "phrase(interest rate swap)",
-       "phrase(interest rate swaps)",
-       "phrase(interest rate)",
-       "phrase(swap agreement)",
-       "phrase(swap agreements)",
-       "slot:inst:cap",
-       "slot:inst:cds",
-       "slot:inst:cds_phrase",
-       "slot:inst:collar",
-       "slot:inst:commodity_phrase",
-       "slot:inst:credit_protection",
-       "slot:inst:derivative",
-       "slot:inst:floor",
-       "slot:inst:forward",
-       "slot:inst:future",
-       "slot:inst:fx_phrase",
-       "slot:inst:option",
-       "slot:inst:swap",
-       "slot:inst:warrant",
-       "slot:partition:sentences",
-       "slot:phrase:potential",
-       "token(swap)",
-       "token(swaption)",
-       "token(swaptions)"
+       "inst:cap",
+       "inst:cds",
+       "inst:cds_phrase",
+       "inst:collar",
+       "inst:commodity_phrase",
+       "inst:credit_protection",
+       "inst:derivative",
+       "inst:floor",
+       "inst:forward",
+       "inst:future",
+       "inst:fx_phrase",
+       "inst:option",
+       "inst:swap",
+       "inst:warrant",
+       "partition:sentences",
+       "phrase:potential"
       ],
-      "forbidden_links": [
-       "fence:position"
-      ],
-      "fire_cost": 59
+      "forbidden_links": [],
+      "span_cap": null,
+      "fire_cost": 16
      }
     ],
-    "precision": 1.0,
-    "recall": 0.0026666666666666666,
-    "tp": 1,
-    "fp": 0,
+    "precision": 0.7916666666666666,
+    "recall": 0.152,
+    "tp": 57,
+    "fp": 15,
     "fire_cost_legs": 0
    },
    "at_bar": false,
-   "constraint": "recall floor"
+   "constraint": "precision floor"
   },
   "nonuse_programme|ir": {
    "state": "nonuse_programme",
@@ -15445,6 +16053,33 @@
    "candidates_scored": 6,
    "top_candidates": [
     {
+     "name": "span:nu_programme\\f:position",
+     "tp": 65,
+     "fp": 6,
+     "fn": 317,
+     "precision": 0.9154929577464789,
+     "recall": 0.17015706806282724,
+     "fire_cost": 37
+    },
+    {
+     "name": "span:nu_programme@cap20\\f:position",
+     "tp": 65,
+     "fp": 6,
+     "fn": 317,
+     "precision": 0.9154929577464789,
+     "recall": 0.17015706806282724,
+     "fire_cost": 37
+    },
+    {
+     "name": "span:nu_programme@cap15\\f:position",
+     "tp": 65,
+     "fp": 6,
+     "fn": 317,
+     "precision": 0.9154929577464789,
+     "recall": 0.17015706806282724,
+     "fire_cost": 37
+    },
+    {
      "name": "span:nu_programme",
      "tp": 70,
      "fp": 19,
@@ -15475,39 +16110,61 @@
    "portfolio": {
     "members": [
      {
-      "name": "span:nu_programme",
+      "name": "span:nu_programme@cap15\\f:position",
       "kind": "span",
       "required_links": [
-       "inst:cap",
-       "inst:cds",
-       "inst:cds_phrase",
-       "inst:collar",
-       "inst:commodity_phrase",
-       "inst:credit_protection",
-       "inst:derivative",
-       "inst:floor",
-       "inst:forward",
-       "inst:future",
-       "inst:fx_phrase",
-       "inst:option",
-       "inst:swap",
-       "inst:warrant",
-       "partition:sentences",
-       "phrase:programme"
+       "near(commodity,designated,20)",
+       "near(commodity,notional,20)",
+       "near(gold,options,8)",
+       "near(gold,swaps,15)",
+       "near(gold,swaps,8)",
+       "near(oil,swaps,15)",
+       "phrase(commodity contract)",
+       "phrase(commodity contracts)",
+       "phrase(commodity derivative)",
+       "phrase(commodity derivatives)",
+       "phrase(commodity forwards)",
+       "phrase(commodity futures)",
+       "phrase(commodity swap)",
+       "phrase(commodity swaps)",
+       "phrase(crude oil)",
+       "phrase(enter into)",
+       "phrase(fair value)",
+       "phrase(zero cost collar)",
+       "phrase(zero-cost collar)",
+       "phrase(zero-cost collars)",
+       "slot:inst:cap",
+       "slot:inst:cds",
+       "slot:inst:cds_phrase",
+       "slot:inst:collar",
+       "slot:inst:commodity_phrase",
+       "slot:inst:credit_protection",
+       "slot:inst:derivative",
+       "slot:inst:floor",
+       "slot:inst:forward",
+       "slot:inst:future",
+       "slot:inst:fx_phrase",
+       "slot:inst:option",
+       "slot:inst:swap",
+       "slot:inst:warrant",
+       "slot:partition:sentences",
+       "slot:phrase:programme",
+       "token(commodity)"
       ],
-      "forbidden_links": [],
-      "span_cap": null,
-      "fire_cost": 16
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 37
      }
     ],
-    "precision": 0.7865168539325843,
-    "recall": 0.18324607329842932,
-    "tp": 70,
-    "fp": 19,
+    "precision": 0.9154929577464789,
+    "recall": 0.17015706806282724,
+    "tp": 65,
+    "fp": 6,
     "fire_cost_legs": 0
    },
    "at_bar": false,
-   "constraint": "precision floor"
+   "constraint": "recall floor"
   },
   "nonuse_programme|cr": {
    "state": "nonuse_programme",
@@ -15519,6 +16176,33 @@
    "candidates_scored": 6,
    "top_candidates": [
     {
+     "name": "span:nu_programme\\f:position",
+     "tp": 77,
+     "fp": 1,
+     "fn": 345,
+     "precision": 0.9871794871794872,
+     "recall": 0.18246445497630331,
+     "fire_cost": 31
+    },
+    {
+     "name": "span:nu_programme@cap20\\f:position",
+     "tp": 77,
+     "fp": 1,
+     "fn": 345,
+     "precision": 0.9871794871794872,
+     "recall": 0.18246445497630331,
+     "fire_cost": 31
+    },
+    {
+     "name": "span:nu_programme@cap15\\f:position",
+     "tp": 77,
+     "fp": 1,
+     "fn": 345,
+     "precision": 0.9871794871794872,
+     "recall": 0.18246445497630331,
+     "fire_cost": 31
+    },
+    {
      "name": "span:nu_programme",
      "tp": 79,
      "fp": 10,
@@ -15549,39 +16233,55 @@
    "portfolio": {
     "members": [
      {
-      "name": "span:nu_programme",
+      "name": "span:nu_programme@cap15\\f:position",
       "kind": "span",
       "required_links": [
-       "inst:cap",
-       "inst:cds",
-       "inst:cds_phrase",
-       "inst:collar",
-       "inst:commodity_phrase",
-       "inst:credit_protection",
-       "inst:derivative",
-       "inst:floor",
-       "inst:forward",
-       "inst:future",
-       "inst:fx_phrase",
-       "inst:option",
-       "inst:swap",
-       "inst:warrant",
-       "partition:sentences",
-       "phrase:programme"
+       "near(bought,swap,15)",
+       "near(notional,swap,15)",
+       "near(participation,swap,20)",
+       "near(sold,swap,15)",
+       "phrase(basket default swap)",
+       "phrase(credit default swap index)",
+       "phrase(credit default swap)",
+       "phrase(credit default swaps)",
+       "phrase(credit default)",
+       "phrase(credit derivatives)",
+       "phrase(protection bought)",
+       "phrase(protection sold)",
+       "phrase(swap participation)",
+       "phrase(swap participations)",
+       "slot:inst:cap",
+       "slot:inst:cds",
+       "slot:inst:cds_phrase",
+       "slot:inst:collar",
+       "slot:inst:commodity_phrase",
+       "slot:inst:credit_protection",
+       "slot:inst:derivative",
+       "slot:inst:floor",
+       "slot:inst:forward",
+       "slot:inst:future",
+       "slot:inst:fx_phrase",
+       "slot:inst:option",
+       "slot:inst:swap",
+       "slot:inst:warrant",
+       "slot:partition:sentences",
+       "slot:phrase:programme",
+       "token(cds)"
       ],
-      "forbidden_links": [],
-      "span_cap": null,
-      "fire_cost": 16
+      "forbidden_links": [
+       "fence:position"
+      ],
+      "fire_cost": 31
      }
     ],
-    "precision": 0.8876404494382022,
-    "recall": 0.1872037914691943,
-    "tp": 79,
-    "fp": 10,
+    "precision": 0.9871794871794872,
+    "recall": 0.18246445497630331,
+    "tp": 77,
+    "fp": 1,
     "fire_cost_legs": 0
    },
    "at_bar": false,
-   "constraint": "precision floor"
+   "constraint": "recall floor"
   },
   "nonuse_programme|eq": {
    "state": "nonuse_programme",
@@ -16435,7 +17135,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -16444,7 +17144,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -16453,7 +17153,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     }
    ],
    "portfolio": {
@@ -16570,7 +17270,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -16579,7 +17279,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -16588,7 +17288,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -16705,7 +17405,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -16714,7 +17414,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -16723,7 +17423,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -16834,7 +17534,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -16843,7 +17543,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -16852,7 +17552,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     }
    ],
    "portfolio": {
@@ -17098,7 +17798,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -17107,7 +17807,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -17116,7 +17816,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     }
    ],
    "portfolio": {
@@ -17227,7 +17927,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -17236,7 +17936,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -17245,7 +17945,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -17356,7 +18056,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -17365,7 +18065,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -17374,7 +18074,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -17485,7 +18185,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -17494,7 +18194,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -17503,7 +18203,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     }
    ],
    "portfolio": {
@@ -17749,7 +18449,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -17758,7 +18458,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -17767,7 +18467,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     }
    ],
    "portfolio": {
@@ -17884,7 +18584,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -17893,7 +18593,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -17902,7 +18602,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -18019,7 +18719,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -18028,7 +18728,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -18037,7 +18737,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     }
    ],
    "portfolio": {
@@ -18154,7 +18854,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -18163,7 +18863,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -18172,7 +18872,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     }
    ],
    "portfolio": {
@@ -18433,7 +19133,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -18442,7 +19142,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -18451,7 +19151,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 67
     },
     {
      "name": "span:termination_s3\\f:nonuse",
@@ -18460,7 +19160,7 @@
      "fn": 6,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 66
+     "fire_cost": 61
     }
    ],
    "portfolio": {
@@ -18571,7 +19271,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -18580,7 +19280,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -18589,7 +19289,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_s3\\f:nonuse",
@@ -18598,7 +19298,7 @@
      "fn": 3,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 66
+     "fire_cost": 60
     }
    ],
    "portfolio": {
@@ -18709,7 +19409,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -18718,7 +19418,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -18727,7 +19427,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 66
     },
     {
      "name": "span:termination_s3\\f:nonuse",
@@ -18736,7 +19436,7 @@
      "fn": 1,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 66
+     "fire_cost": 60
     }
    ],
    "portfolio": {
@@ -18853,7 +19553,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap20\\f:nonuse",
@@ -18862,7 +19562,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_combination@cap15\\f:nonuse",
@@ -18871,7 +19571,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 72
+     "fire_cost": 65
     },
     {
      "name": "span:termination_s3\\f:nonuse",
@@ -18880,7 +19580,7 @@
      "fn": 20,
      "precision": 0.0,
      "recall": 0.0,
-     "fire_cost": 66
+     "fire_cost": 59
     }
    ],
    "portfolio": {
@@ -18926,8 +19626,8 @@
   "plan_distinct_legs": 478,
   "chosen_distinct_legs": 217,
   "chosen_legs_within_plan": false,
-  "chosen_span_slots": 107,
-  "cells_at_bar": 2,
-  "cells_below_bar": 135
+  "chosen_span_slots": 182,
+  "cells_at_bar": 4,
+  "cells_below_bar": 133
  }
 }

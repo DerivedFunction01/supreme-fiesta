@@ -154,6 +154,7 @@ class Candidates:
         self.fires = dict(fires)
         self.legs: dict[str, frozenset] = {}
         self.kind: dict[str, str] = {}
+        self._fence_cls: dict[str, str] = {}
         self.leaves = {leaf["key"]: leaf for leaf in compiled["leaves"]}
         self.sets = {s["name"]: s for s in compiled["sets"]}
         self.comps = {c["name"]: c for c in compiled["compositions"]}
@@ -306,13 +307,15 @@ class Candidates:
         else:
             return None
         variant = f"{name}\\f:{fence}"
-        if variant not in self.fires:
-            base = self.fires.get(name)
-            if base is None:
-                return None
-            self._derive(
-                variant, base - fdocs, self.legs[name] | flegs, "fence-variant"
-            )
+        # Fence material is per-class: a variant built for one
+        # class is rebuilt when another class requests it.
+        if variant in self.fires and self._fence_cls.get(variant) == cls:
+            return variant
+        base = self.fires.get(name)
+        if base is None:
+            return None
+        self._derive(variant, base - fdocs, self.legs[name] | flegs, "fence-variant")
+        self._fence_cls[variant] = cls
         return variant
 
     # -- cell attribution --------------------------------------
