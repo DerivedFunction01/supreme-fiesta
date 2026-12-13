@@ -1,20 +1,8 @@
 #!/usr/bin/env python3
-"""Collect one joint step6 shard's outputs from the results
-branch into fx-front-scratch/collection/<run_id>/, verify shas against
-the in-tree result-manifest.json, and count priced docs against the
-shard's sample manifest. Data files only; nothing is executed.
-
+"""Collect one joint step6 shard's outputs from the results branch,
+verify shas against the in-tree result-manifest.json, and count
+priced docs against the shard's sample manifest. Data files only.
 Usage: collect_shard.py <run_id> <shard_index> [verdict_file] [--checkpoint]
-
-verdict_file defaults to step6-verdicts-s0.jsonl (the single-shard
-fire's promoted name); a range fire's per-sub-shard harvest passes
-step6-verdicts-s<k>.jsonl. The git fetch is checked: a failed fetch
-exits 3 immediately instead of silently harvesting a stale branch.
---checkpoint is the incremental-harvest form, callable while the run
-is still live: sha failures still exit 2, but a verdict file whose
-priced docs are a proper subset of the sample is a partial harvest
-(exit 0, "partial": true in the summary), not a failure; the final
-terminal collection re-runs without the flag and must match entire.
 """
 import hashlib
 import json

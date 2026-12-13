@@ -1,34 +1,11 @@
 #!/usr/bin/env python3
 """Watcher for the joint step6 pricing formation (27 shards), v2.
-
-Placement order for every new fire / re-drive (class-8 determinations,
-15:07 + 15:22 EST, as amended by the restart-reconcile dispositions):
-  1. msi-hx18 (local form, --target msi-hx18; cap 4 concurrent joint)
-  2. hp-envy  (local form, --target hp-envy;  cap 9)
-  3. marble-tower-85 (colab form, --daemonize; cap 9)
-Never teal. One live attempt per shard across all forms. msi is
-probed once per pass (ssh through its forwarder); a failed probe or a
-dispatch refusal falls to the next venue in the same pass order.
-
-Write-off handling:
-- s9 run T192413Z is WRITTEN OFF (coordinator disposition): never
-  collected, never counted live; the shard re-drives only once the
-  written-off run's remote tree is verified dead (ssh pgrep check).
-- s19 run T195338Z: LIVE venue-side (coordinator correction —
-  heartbeat and DOWNLOAD_OK/STAGE_OK read on the venue at ~20:21Z;
-  the record's frozen last_evidence is collector lag). NO write-off
-  and NO re-fire for s19 under any record-face predicate; it stands
-  driver-managed and is collected from T195338Z on completion.
-- Any other shard whose attempts all sit past the evidence clock
-  (15m colab / 30m local) re-drives fresh in the same order.
-- s1: verdicts are taken ONLY from the re-placement run T192512Z;
-  the original attempt is never collected.
-
-Collection: completed runs are collected via collect_shard.py
-(results-branch route, sha-verified, doc counts vs shard manifest).
-State: watch-state.json; log: watch-log.jsonl.
+Placement order: msi-hx18 (cap 4), hp-envy (cap 9), marble (cap 9);
+never teal; one live attempt per shard. Written-off, hands-off and
+collect-only dispositions stand in the tables below.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -36,9 +13,13 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-VENUE = Path.home() / "workspace/supreme-octo-robot/pipeline/venue"
-RUNS = VENUE / "results/runs"
-JOINT = Path.home() / "workspace/fx-front-scratch/joint"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
+
+VENUE = Path(os.environ["STEP6_VENUE_DIR"])
+RUNS = VENUE / "results" / "runs"
+JOINT = Path(os.environ["STEP6_JOINT_DIR"])
 CALLER = "derivative-user:gen2"
 TERMINAL = {"complete", "failed"}
 S1_COLLECT_RUN = "deriv-joint-step6-pricing-s1-20261212-20261212T192512Z"
@@ -46,8 +27,8 @@ WO_RUNS = {
     9: "deriv-joint-step6-pricing-s9-local-20261212-20261212T192413Z",
 }
 # Duplicate attempts birthed by watcher v3's misread board at
-# 20:38-20:44Z and killed at their trees in the same movement:
-# never collected, never counted live, never a fire basis.
+# 20:38-20:44Z, killed at their trees in the same movement: never
+# collected, never counted live, never a fire basis.
 DEAD_RUNS = {
     "deriv-joint-step6-pricing-s19-local-20261212-20261212T204040Z",
     "deriv-joint-step6-pricing-s18-local-20261212-20261212T204040Z",
@@ -60,13 +41,8 @@ DEAD_RUNS = {
     "deriv-joint-step6-pricing-s13-local-20261212-20261212T204139Z",
 }
 # Shards this watcher never fires: s1 (priced, collected); s19
-# (stands driver-managed on T195338Z per the coordinator correction);
-# s6 (attempt set settled by coordinator disposition — T203315Z is
-# the live attempt of record; T205125Z stood beside it until it was
-# killed in this chain's duplicate cure at 21:19Z, minutes before
-# the coordinator's face update naming it standing arrived);
-# s9 (re-drive owned by a separate builder at the coordinator's
-# seat; the leg's T204929Z attempt is hands-off here).
+# (driver-managed on T195338Z); s6 (attempt set settled, T203315Z
+# of record); s9 (re-drive owned by a separate builder).
 NEVER_FIRE = {1, 6, 9, 19}
 # Shards collected from exactly one named attempt:
 COLLECT_ONLY = {
@@ -86,17 +62,13 @@ HANDS_OFF_RUNS = {
 CAPS = {"msi-hx18": 4, "hp-envy": 9, "marble-tower-85": 9}
 DEADLINE = time.time() + 4 * 3600
 PASS_SLEEP = 180
-# Confirmed launch (rewrite target 3): a fire is not counted as
-# launched until its run record is born AND carries
-# launch_confirmed_at / root_pid (or a terminal state). The
-# confirmation deadline is the venue write-off clock — 15 min
-# Colab / 30 min local — polled every 15 s. No record birth inside
-# the clock is a fire_dead, logged in the same pass with the
-# venue-run output tail, not discovered 600 s / 3 fires later.
+# Confirmed launch: a fire counts as launched only when its run
+# record is born AND carries launch_confirmed_at / root_pid (or a
+# terminal state), inside the venue write-off clock, polled 15 s.
 CONFIRM_POLL_S = 15
 CONFIRM_DEADLINE_S = {"colab": 900, "local": 1800}
 RUN_ID_RE = re.compile(r"deriv-[A-Za-z0-9\-]+-\d{8}T\d{6}Z")
-SSH_KEY = str(Path.home() / "workspace/.keys/id_ed25519_venue")
+SSH_KEY = str(Path.home() / "workspace" / ".keys" / "id_ed25519_venue")
 
 
 def now():
@@ -160,10 +132,11 @@ def ssh_probe(port, remote_cmd, timeout=25):
 
 def msi_validates():
     """msi validates only on the lease's own fresh pulse face:
-    last pulse ok and <5 min old. (An ssh banner read is not the
-    runner's verdict — dispatch refused STALE while ssh answered.)"""
+    last pulse ok and <5 min old (an ssh banner read is not the
+    runner's verdict)."""
     try:
-        lease = json.loads((VENUE / "var/lease-local-main.json").read_text())
+        lease = json.loads(
+            (VENUE / "var" / "lease-local-main.json").read_text())
         if lease.get("last_pulse_result") != "ok":
             return False
         age = (now() - datetime.fromisoformat(lease["last_pulse_at"])) \
@@ -180,11 +153,8 @@ def remote_tree_alive(run_id, port):
 
 def confirm_launch(run_id, form, out_text, k, venue, job):
     """Poll the run record until launch is confirmed, inside the
-    write-off clock for the form. Returns True on confirmation;
-    on no record birth / no confirmation inside the clock, logs
-    fire_dead with the captured venue-run output tail and returns
-    False — the silent mid-launch death (s5 teal form) now
-    surfaces in the firing pass, not ~1,464 s later."""
+    write-off clock for the form; on no confirmation inside the
+    clock, log fire_dead with the venue-run output tail."""
     deadline = time.time() + CONFIRM_DEADLINE_S[form]
     born = False
     while time.time() < deadline:
@@ -208,10 +178,9 @@ def confirm_launch(run_id, form, out_text, k, venue, job):
 
 
 def fire(k, venue):
-    """Confirmed launch: capture the venue-run reply (never a
-    bare Popen into an unread .out file), parse the run_id, and
-    confirm the launch against the run record before returning.
-    Returns the run_id on a confirmed launch, else None."""
+    """Confirmed launch: capture the venue-run reply, parse the
+    run_id, and confirm the launch against the run record before
+    returning it; else None."""
     if venue in ("msi-hx18", "hp-envy"):
         job = job_names(k)[1]
         argv = ["bin/venue-run", job, "--caller", CALLER, "--target", venue]
@@ -317,14 +286,9 @@ def main():
                 else:
                     log("collect_failed", shard=k, run_id=r["run_id"],
                         rc=res.returncode, tail=(res.stdout + res.stderr)[-400:])
-        # --- incremental harvest on checkpoint evidence (rewrite
-        # target 2): a live run whose record carries checkpoint
-        # evidence (progress/checkpoint units >= 1) is collected in
-        # --checkpoint mode, at most every 900 s per run. Promoted
-        # verdict files already pulled to the results branch are
-        # sha-verified and harvested then, so a venue loss costs at
-        # most the in-flight sub-shard, never the promoted ones.
-        # The terminal collection above remains the closing form.
+        # --- incremental harvest on checkpoint evidence: a live
+        # run with checkpoint units >= 1 is collected in
+        # --checkpoint mode, at most every 900 s per run.
         for k in range(27):
             if k in collected or k == 9:
                 continue
@@ -461,7 +425,8 @@ def main():
             "wo_blocked": sorted(wo_blocked),
             "live": [r["run_id"] for r in live],
         }
-        (JOINT / "watch-state.json").write_text(json.dumps(state, indent=1))
+        write_text_atomic(JOINT / "watch-state.json",
+                          json.dumps(state, indent=1))
         if len(collected) == 27:
             log("all_collected")
             return 0

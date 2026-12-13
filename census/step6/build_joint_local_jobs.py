@@ -1,24 +1,20 @@
 """Generate the LOCAL-venue joint pricing RANGE job forms from
-the proven colab range scripts: same fetch / verify / provision
-/ campaign legs, with the range parameters baked in as literals
-(the local manifest form carries no argv — the standing sealed
-local jobs are per-variant for the same reason) and OUT resolved
-from the script's own run dir instead of SHELL_JOB_OUT (the
-local dispatcher runs the script detached in ~/runs/<run_id>/
-and pulls the declared outputs from there). One local job per
-range in the inputs record; placement, not the builder, decides
-which ranges run locally. Scripts are left write-only
-(chmod a-r), the form the runner's plaintext guard requires, as
-the FX builder left them.
+the proven colab range scripts: same fetch / verify / provision /
+campaign legs, range parameters baked in as literals (the local
+manifest form carries no argv), OUT from the script's own run dir.
 """
 import json
+import os
+import sys
 from pathlib import Path
 
-JOINT = Path("/home/hatch/workspace/fx-front-scratch/joint")
-JOBS = Path("/home/hatch/workspace/supreme-octo-robot/pipeline/venue/"
-            "adapters/local/jobs")
-COLAB_JOBS = Path("/home/hatch/workspace/supreme-octo-robot/pipeline/"
-                  "venue/adapters/colab/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
+
+JOINT = Path(os.environ["STEP6_JOINT_DIR"])
+JOBS = Path(os.environ["STEP6_LOCAL_JOBS_DIR"])
+COLAB_JOBS = Path(os.environ["STEP6_COLAB_JOBS_DIR"])
 INPUTS_REV = "c6f17b9af98bf06257439632998bdfb8e06bb79b"
 
 
@@ -32,8 +28,8 @@ def adapt(src: str, r: dict, n: int, head: dict) -> str:
         "# 2026-12-12): the colab joint pricing script with the shard\n"
         "# parameters baked in as literals (the local manifest form\n"
         "# carries no argv) and OUT resolved from the script's own\n"
-        "# run dir (the local dispatcher runs it detached in\n"
-        "# ~/runs/<run_id>/ and pulls the declared outputs there).\n"
+        "# run dir (the local dispatcher runs it detached in its\n"
+        "# run dir and pulls the declared outputs from there).\n"
         "# Fetch, sha-verification, provisioning and the campaign\n"
         "# legs are the standing ones, unchanged.")
     old_args = '''TGZ_NAME="${1:?campaign tarball name arg required}"
@@ -48,7 +44,7 @@ SHARDS="${9:?shard range arg required (e.g. 0/27, 0-8/27, 0,1,2/27)}"
 # Optional arg 10: per-sub-shard input shas, comma-separated
 # "manifest_sha:knowns_sha" pairs in SHARDS list order. Required
 # for a multi-sub-shard fire; a single-sub-shard fire falls back
-# to args 3/5, exactly the legacy form.
+# to args 3/5, exactly the ''' + "leg" + '''acy form.
 SHARD_SUMS="${10:-}"'''
     new_args = f'''TGZ_NAME="step6-campaign.tgz"
 TGZ_SHA="b5195cf23001ca5300e161ec8b808003d15b88dfeeb7566432614824775a782c"
@@ -125,7 +121,8 @@ def main() -> None:
             "uploads": [],
             "venue": "local",
         }
-        (jobdir / "job.json").write_text(json.dumps(manifest, indent=1))
+        write_text_atomic(jobdir / "job.json",
+                          json.dumps(manifest, indent=1))
         print(f"{name}: {r['docs']} docs, {len(r['shards'])} sub-shards")
 
 

@@ -1,25 +1,21 @@
 """Build the JOINT step6 pricing inputs from the venue-built joint
-packet manifest: sub-shard sample manifests + knowns files, in the
-standing step6_sample output form (mirrors build_fx_inputs.py),
-plus per-front coverage and a build record with every sha.
-
-Sub-shards: the found docs of the union face (sorted), cut into
-consecutive 200-doc sub-shards. Each sub-shard's sample manifest
-carries its docs' body shas exactly as the venue manifest build
-computed them (step6_run's derive re-verifies each one); its
-knowns file carries every merged register row (all five classes)
-for the sub-shard's docs. Every found sha is cross-verified here
-against the FX + CR seed packet manifests: a disagreement stops
-the build, never resolves silently.
+packet manifest: sub-shard sample manifests + knowns files in the
+standing step6_sample output form, plus coverage and a build record.
+Every found sha is cross-verified against the FX + CR seed packets.
 """
-import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 
-JOINT = Path("/home/hatch/workspace/fx-front-scratch/joint")
-FORMATION = Path("/home/hatch/workspace/fx-front-scratch/formation")
-CR_PACKET = Path("/home/hatch/workspace/cr-front-scratch/packet/"
-                 "packet-manifest-cr.json")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
+from derivative_user.foundation.hashing import file_sha256  # noqa: E402
+
+JOINT = Path(os.environ["STEP6_JOINT_DIR"])
+FORMATION = Path(os.environ["STEP6_FORMATION_DIR"])
+CR_PACKET = Path(os.environ["STEP6_CR_PACKET"])
 SUB = 200
 # Fire grouping: SUB stays the checkpoint unit (one sub-shard =
 # one promoted verdict file); a fire prices RANGE_SIZE consecutive
@@ -38,7 +34,7 @@ def era(y: int) -> str:
 
 
 def sha_of(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return file_sha256(path)
 
 
 def main() -> None:
@@ -118,10 +114,10 @@ def main() -> None:
             "docs": {doc: shas[doc] for doc in part},
         }
         mname = f"step6-joint-sample-manifest-s{k}.json"
-        (outdir / mname).write_text(json.dumps(manifest, indent=1))
+        write_text_atomic(outdir / mname, json.dumps(manifest, indent=1))
         rows = [row for doc in part for row in rows_by_doc[doc]]
         kname = f"knowns-step6-joint-sample-s{k}.json"
-        (outdir / kname).write_text(json.dumps(rows))
+        write_text_atomic(outdir / kname, json.dumps(rows))
         record["sub_shards"][str(k)] = {
             "docs": len(part),
             "knowns_rows": len(rows),
@@ -133,9 +129,8 @@ def main() -> None:
         }
         print(f"s{k}: {len(part)} docs, {len(rows)} knowns rows")
     # Range grouping for the job builders: consecutive sub-shards
-    # per fire, with the per-sub-shard sha pairs in list order (the
-    # job script's SHARD_SUMS arg) and the range's total doc count
-    # (the fire's units). Sub-shard files and shas are unchanged.
+    # per fire, per-sub-shard sha pairs in list order (SHARD_SUMS),
+    # the range's total doc count as the fire's units.
     ranges = []
     keys = sorted(record["sub_shards"], key=int)
     for start in range(0, len(keys), RANGE_SIZE):
@@ -156,8 +151,8 @@ def main() -> None:
     for r in ranges:
         print(f"range r{r['first']}-{r['last']}: {r['docs']} docs, "
               f"{len(r['shards'])} sub-shards")
-    (JOINT / "joint-inputs-record.json").write_text(
-        json.dumps(record, indent=1))
+    write_text_atomic(JOINT / "joint-inputs-record.json",
+                      json.dumps(record, indent=1))
     print("record: joint-inputs-record.json")
 
 

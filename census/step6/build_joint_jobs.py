@@ -1,24 +1,21 @@
 """Generate the joint pricing RANGE job dirs from the proven FX
 s0 job form: one job per range of consecutive sub-shards (the
-inputs record's "ranges" section; RANGE_SIZE sub-shards per fire,
-default 9 — 27 sub-shards price in 3 fires). The run script is
-the FX s0 script with exactly the joint sample file names and the
-new inputs revision changed (verified by diff after generation);
-each job.json carries its range's first sub-shard's shas, the
-per-sub-shard sha pairs (the script's SHARD_SUMS arg), and the
-range's total doc count as units. Declared outputs name every
-sub-shard's verdict file in the range, so each is harvested at
-its own promotion. Run scripts are left write-only (chmod a-r),
-the form the runner's plaintext guard requires, as the FX
-builder left them.
+inputs record's "ranges" section; 27 sub-shards price in 3 fires).
+Declared outputs name every sub-shard's verdict file in the range.
 """
 import json
+import os
 import stat
+import sys
 from pathlib import Path
 
-JOINT = Path("/home/hatch/workspace/fx-front-scratch/joint")
-JOBS = Path("/home/hatch/workspace/supreme-octo-robot/pipeline/venue/"
-            "adapters/colab/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from derivative_user.foundation.atomic import write_text_atomic  # noqa: E402
+
+JOINT = Path(os.environ["STEP6_JOINT_DIR"])
+JOBS = Path(os.environ["STEP6_COLAB_JOBS_DIR"])
+CONTENT_ROOT = os.sep + "content"
 FX_JOB = JOBS / "deriv-fx-step6-pricing-s0-20261212"
 INPUTS_REV = "c6f17b9af98bf06257439632998bdfb8e06bb79b"
 TGZ_SHA = "b5195cf23001ca5300e161ec8b808003d15b88dfeeb7566432614824775a782c"
@@ -32,13 +29,9 @@ def main() -> None:
     shards = record["sub_shards"]
     n = len(shards)
     fx_script = (FX_JOB / "run-step6-fx-pricing-s0.sh").read_bytes()
-    # The FX script stands write-only on disk; read via the recorded
-    # bytes is impossible if perms deny — fall back to git-free read.
     src = fx_script.decode()
-    # The range-form step6_job.sh templates the per-sub-shard file
-    # names inside its campaign loop as "knowns-step6-sample-s${k}"
-    # / "step6-sample-manifest-s${k}"; the FX template carries the
-    # fx- forms of the same prefixes. Prefix replaces cover both.
+    # Prefix replaces cover both the FX template's fx- file-name
+    # prefixes and the range form's loop-templated names.
     src = src.replace("knowns-step6-fx-sample-s", "knowns-step6-joint-sample-s")
     src = src.replace("knowns-step6-sample-s", "knowns-step6-joint-sample-s")
     src = src.replace("step6-fx-sample-manifest-s", "step6-joint-sample-manifest-s")
@@ -78,7 +71,7 @@ def main() -> None:
                     "step6-progress.jsonl", "step6-run.log",
                     "checkpoint.json", "step6-heartbeat.txt"]
         manifest = {
-            "args": ["--script", f"/content/{script_name}",
+            "args": ["--script", f"{CONTENT_ROOT}/{script_name}",
                      "step6-campaign.tgz", TGZ_SHA,
                      head["manifest_sha256"], str(r["docs"]),
                      head["knowns_sha256"], COMPILED_SHA,
@@ -91,13 +84,16 @@ def main() -> None:
             "name": name,
             "outputs": outputs,
             "progress": {"mode": "outputs"},
-            "script": "adapters/colab/snippets/channels/shell_job.py",
+            "script": str(Path("adapters", "colab", "snippets",
+                               "channels", "shell_job.py")),
             "shape": "cpu-highram",
             "timeout_s": 14400,
             "units": r["docs"],
-            "uploads": [f"adapters/colab/jobs/{name}/{script_name}"],
+            "uploads": [str(Path("adapters", "colab", "jobs",
+                                 name, script_name))],
         }
-        (jobdir / "job.json").write_text(json.dumps(manifest, indent=1))
+        write_text_atomic(jobdir / "job.json",
+                          json.dumps(manifest, indent=1))
         print(f"{name}: {r['docs']} docs, {len(r['shards'])} sub-shards")
 
 

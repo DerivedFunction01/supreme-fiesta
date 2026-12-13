@@ -107,6 +107,30 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "derivation: a direct-script call site whose bootstrap "
         "climb puts the tree root on sys.path for its imports",
     },
+    {
+        "path": "census/step6/build_joint_inputs.py",
+        "kind": "the step-6 joint inputs builder's own repo-root "
+        "derivation: a direct-script call site whose bootstrap "
+        "climb puts the tree root on sys.path for its imports",
+    },
+    {
+        "path": "census/step6/build_joint_jobs.py",
+        "kind": "the step-6 joint job builder's own repo-root "
+        "derivation: a direct-script call site whose bootstrap "
+        "climb puts the tree root on sys.path for its imports",
+    },
+    {
+        "path": "census/step6/build_joint_local_jobs.py",
+        "kind": "the step-6 joint local job builder's own repo-root "
+        "derivation: a direct-script call site whose bootstrap "
+        "climb puts the tree root on sys.path for its imports",
+    },
+    {
+        "path": "census/step6/watch_joint.py",
+        "kind": "the step-6 joint watcher's own repo-root "
+        "derivation: a direct-script call site whose bootstrap "
+        "climb puts the tree root on sys.path for its imports",
+    },
 )
 
 
