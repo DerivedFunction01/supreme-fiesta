@@ -168,7 +168,9 @@ class DocumentTierTests(unittest.TestCase):
         from derivative_user.engine.families.proof import proof
 
         compiled = proofplan.load_compiled(COMPILED_PATH)
-        store = proof.build_batch([("doc-1", body)], proof.all_slot_patterns(compiled), disk_limit="1GiB")
+        store = proof.build_batch(
+            [("doc-1", body)], proof.all_slot_patterns(compiled), disk_limit="1GiB"
+        )
         try:
             leg_docs = proof.leg_doc_sets(store, compiled)
             universe = frozenset(store.doc_ids)
@@ -200,7 +202,9 @@ class DocumentTierTests(unittest.TestCase):
 
         compiled = proofplan.load_compiled(COMPILED_PATH)
         body = "<p>The balance was nil and nil at year end.</p>"
-        store = proof.build_batch([("doc-1", body)], proof.all_slot_patterns(compiled), disk_limit="1GiB")
+        store = proof.build_batch(
+            [("doc-1", body)], proof.all_slot_patterns(compiled), disk_limit="1GiB"
+        )
         try:
             leg_docs = proof.leg_doc_sets(store, compiled)
             universe = frozenset(store.doc_ids)
