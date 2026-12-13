@@ -93,6 +93,63 @@ class RssWatchdog:
         threading.Thread(target=self.run, daemon=True).start()
 
 
+def tree_size(root: Path) -> int:
+    """Summed file sizes under a root; a root that does not
+    stand reads 0, and a file that vanishes mid-walk is
+    skipped, never fatal."""
+    total = 0
+    for dirpath, _dirs, files in os.walk(root):
+        for name in files:
+            try:
+                total += os.path.getsize(os.path.join(dirpath, name))
+            except OSError:
+                continue
+    return total
+
+
+class DiskWatchdog:
+    """Abort the process if the run's charged disk roots cross
+    the stated bound: the job-level disk term, enforced at
+    write time inside the run."""
+
+    def __init__(
+        self,
+        bound_bytes: int,
+        roots: list[Path],
+        growth_roots: list[Path] | None = None,
+    ):
+        self.bound = bound_bytes
+        self.roots = [Path(r) for r in roots]
+        self.growth_roots = [Path(r) for r in (growth_roots or [])]
+        # Roots charge at their summed size; growth roots (a
+        # venue-shared cache) charge only their increase over
+        # the baseline read here, at arming.
+        self.baseline = {r: tree_size(r) for r in self.growth_roots}
+        self.stop = False
+        self.peak = 0
+
+    def usage(self) -> int:
+        total = sum(tree_size(r) for r in self.roots)
+        for root in self.growth_roots:
+            total += max(0, tree_size(root) - self.baseline[root])
+        return total
+
+    def run(self) -> None:
+        while not self.stop:
+            usage = self.usage()
+            self.peak = max(self.peak, usage)
+            if usage > self.bound:
+                print(
+                    f"DISK BOUND EXCEEDED: {usage} > {self.bound}",
+                    flush=True,
+                )
+                os._exit(3)
+            time.sleep(2.0)
+
+    def start(self) -> None:
+        threading.Thread(target=self.run, daemon=True).start()
+
+
 # The engine's disk discipline: its database, WAL and spill
 # are per-part scratch, bounded while it lives and removed
 # when its engine closes; the products are the Parquet faces.
@@ -154,7 +211,11 @@ def checkpoint(con) -> None:
 
 
 def open_db(
-    workdir: Path, memory_limit: str, threads: int, spill_limit: str | None = None
+    workdir: Path,
+    memory_limit: str,
+    threads: int,
+    spill_limit: str | None = None,
+    disk_limit: str | None = None,
 ):
     workdir.mkdir(parents=True, exist_ok=True)
     # A fire database standing in the workdir is a dead
@@ -173,6 +234,14 @@ def open_db(
         spill_cap = _limit_bytes(spill_limit)
     else:
         spill_cap = TEMP_DIRECTORY_SIZE_FACTOR * _limit_bytes(memory_limit)
+    if disk_limit is not None:
+        # The spill allowance is a sub-term of the job's disk
+        # term: a spec whose spill alone exceeds its disk
+        # bound fails at this construction, not at the venue.
+        disk_bytes = _limit_bytes(disk_limit)
+        assert spill_cap <= disk_bytes, (
+            f"spill cap {spill_cap}B exceeds the job's disk limit {disk_bytes}B"
+        )
     con.execute("SET max_temp_directory_size = ?", [f"{spill_cap}B"])
     return con
 

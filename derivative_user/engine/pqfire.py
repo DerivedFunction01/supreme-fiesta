@@ -23,7 +23,9 @@ from derivative_user.engine.pqfire_base import (
     LEG_SCHEMA,
     POSTING_SCHEMA,
     SEGMENT_SCHEMA,
+    DiskWatchdog,
     RssWatchdog,
+    _limit_bytes,
     checkpoint,
     delta_slug,
     open_db,
@@ -34,7 +36,7 @@ from derivative_user.engine.pqfire_base import (
     scalar,
     stream_batches,
 )
-from derivative_user.engine.pqfire_cache import SpansCacheLeg
+from derivative_user.engine.pqfire_cache import SpansCacheLeg, evict_spans_cache
 from derivative_user.engine.pqfire_sql import SqlEngagementLeg
 from derivative_user.engine.pqfire_write import (
     WRITE_EPOCH_TEXT_BYTES,
@@ -43,6 +45,7 @@ from derivative_user.engine.pqfire_write import (
 from derivative_user.infra.stores.hitcache import HitCache
 
 __all__ = [
+    "DiskWatchdog",
     "FireEngine",
     "RssWatchdog",
     "checkpoint",
@@ -141,11 +144,17 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         memory_limit: str,
         threads: int,
         spill_limit: str | None = None,
+        disk_limit: str | None = None,
+        spans_cache_limit: str | None = None,
     ):
         self.workdir = workdir
+        self.memory_limit = memory_limit
+        self.disk_limit = disk_limit
         self.sql_cache: HitCache | None = None
         self.sql_universe_n = 0
-        self.con = open_db(workdir, memory_limit, threads, spill_limit)
+        self.con = open_db(
+            workdir, memory_limit, threads, spill_limit, disk_limit=disk_limit
+        )
         # The import's discipline: chunk sizing by bytes, no
         # ORDER BY at import (order is established at query
         # time), gc between chunks and parts, bounded batches.
@@ -231,6 +240,19 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         # imported segments (the same content the pass will read).
         self.part_digest = self._compute_part_digest()
         self.cache_home = self._spans_cache_home(parquet_path)
+        if self.cache_home is not None and spans_cache_limit is not None:
+            # The cross-generation census runs before this
+            # part's spans pass adds its own generation:
+            # orphaned generations are evicted by census.
+            evicted = evict_spans_cache(
+                self.cache_home, _limit_bytes(spans_cache_limit)
+            )
+            if evicted:
+                print(
+                    f"spans cache census: evicted {evicted} "
+                    f"generation(s) over the spec's cache limit",
+                    flush=True,
+                )
         self.spans_leg: dict[str, Any] | None = None
         print(
             f"spans cache: part_digest {self.part_digest[:16]} "
