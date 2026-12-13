@@ -159,8 +159,6 @@ class DiskWatchdog:
 TEMP_DIRECTORY_SIZE_FACTOR = 8
 
 
-
-
 def scratch_paths(workdir: Path) -> list[Path]:
     """Every file and directory the engine creates inside its
     workdir: both databases, their WALs, both temp dirs."""
