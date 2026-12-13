@@ -72,6 +72,33 @@ def test_open_db_bounds_the_temp_directory(tmp_path):
         con.close()
 
 
+def test_open_db_honours_a_spec_spill_limit(tmp_path):
+    con = open_db(tmp_path / "work", "64MB", 1, spill_limit="2GiB")
+    try:
+        value = con.execute(
+            "SELECT value FROM duckdb_settings() WHERE name = 'max_temp_directory_size'"
+        ).fetchone()[0]
+        # The spec's own disk term, not the 8x coupling
+        # (8 x 64MB renders in MiB).
+        assert _limit_bytes(value) == 2 * (1 << 30)
+    finally:
+        con.close()
+    engine = FireEngine(
+        _part(tmp_path / "part.parquet"),
+        tmp_path / "work2",
+        "64MB",
+        1,
+        spill_limit="2GiB",
+    )
+    try:
+        value = engine.con.execute(
+            "SELECT value FROM duckdb_settings() WHERE name = 'max_temp_directory_size'"
+        ).fetchone()[0]
+        assert _limit_bytes(value) == 2 * (1 << 30)
+    finally:
+        engine.close()
+
+
 def test_engine_close_removes_its_scratch(tmp_path):
     engine = FireEngine(_part(tmp_path / "part.parquet"), tmp_path / "work", "64MB", 1)
     assert (tmp_path / "work" / "fire.db").exists()
