@@ -1,0 +1,108 @@
+start shell_job cwd=/content t=1797206956.1
+/home/agent/phase3-stage-fetch/tree.tar.gz: OK
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: /home/agent/phase3-stage-fetch/.venv
+Activate with: source /home/agent/phase3-stage-fetch/.venv/bin/activate
+fetched bodies-part01.parquet: 94109326 bytes (attempt 1)
+band 01: converted slice -> 1000 segment rows over 1000 docs
+fetched bodies-part02.parquet: 88029752 bytes (attempt 1)
+band 02: converted slice -> 1034 segment rows over 1000 docs
+fetched bodies-part03.parquet: 122874630 bytes (attempt 1)
+band 03: converted slice -> 1035 segment rows over 1000 docs
+fetched bodies-part04.parquet: 125176409 bytes (attempt 1)
+band 04: converted slice -> 1048 segment rows over 1000 docs
+fetched bodies-part05.parquet: 119765072 bytes (attempt 1)
+band 05: converted slice -> 982 segment rows over 976 docs
+fetched bodies-part06.parquet: 104344676 bytes (attempt 1)
+band 06: converted slice -> 664 segment rows over 647 docs
+fetched bodies-part07.parquet: 155640514 bytes (attempt 1)
+fetched bodies-part08.parquet: 151303204 bytes (attempt 1)
+fetched bodies-part09.parquet: 138814736 bytes (attempt 1)
+fetched bodies-part10.parquet: 167618702 bytes (attempt 1)
+fetched bodies-part11.parquet: 180117133 bytes (attempt 1)
+fetched bodies-part12.parquet: 95871651 bytes (attempt 1)
+band 01: 1000 rows, 1000 docs (of record 1000)
+band 02: 1034 rows, 1000 docs (of record 1000)
+band 03: 1035 rows, 1000 docs (of record 1000)
+band 04: 1048 rows, 1000 docs (of record 1000)
+band 05: 982 rows, 976 docs (of record 976)
+band 06: 664 rows, 647 docs (of record 647)
+band 07: 567 rows, 547 docs (of record 547)
+band 08: 537 rows, 525 docs (of record 525)
+band 09: 410 rows, 397 docs (of record 397)
+band 10: 470 rows, 468 docs (of record 468)
+band 11: 510 rows, 509 docs (of record 509)
+band 12: 263 rows, 261 docs (of record 261)
+assembled: 8520 segment rows, 8330 documents over 12 parts
+parts manifest written: /home/agent/phase3-input-derivative-phase3-d2d4-completion-colab-pq-20261213T235552Z/parts.json
+corpus: 8330 distinct doc_ids over 12 parts
+scoped bodies-part01.parquet: 246 docs, 246 rows
+scoped bodies-part02.parquet: 235 docs, 244 rows
+scoped bodies-part03.parquet: 230 docs, 238 rows
+scoped bodies-part04.parquet: 232 docs, 252 rows
+scoped bodies-part05.parquet: 253 docs, 254 rows
+scoped bodies-part06.parquet: 151 docs, 154 rows
+scoped bodies-part07.parquet: 117 docs, 121 rows
+scoped bodies-part08.parquet: 124 docs, 126 rows
+scoped bodies-part09.parquet: 120 docs, 124 rows
+scoped bodies-part10.parquet: 106 docs, 106 rows
+scoped bodies-part11.parquet: 123 docs, 123 rows
+scoped bodies-part12.parquet: 63 docs, 65 rows
+draw face: seed=phase3-2000pass-step1 drawn=2000 of 8330 corpus docs; scoped manifest written: /home/agent/phase3-input-derivative-phase3-d2d4-completion-colab-pq-20261213T235552Z/parts.json
+tree.tar.gz: OK
+d2.json: OK
+d4.json: OK
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+smoke [{'record': 'D2-F6', 'contexts': 16, 'docs_hit': 4, 'specimen_bodies': 4}]
+union leaves: 48
+part 1/12 skipped: outside the completion part window [8, 9, 10, 11]
+part 2/12 skipped: outside the completion part window [8, 9, 10, 11]
+part 3/12 skipped: outside the completion part window [8, 9, 10, 11]
+part 4/12 skipped: outside the completion part window [8, 9, 10, 11]
+part 5/12 skipped: outside the completion part window [8, 9, 10, 11]
+part 6/12 skipped: outside the completion part window [8, 9, 10, 11]
+part 7/12 skipped: outside the completion part window [8, 9, 10, 11]
+part 8/12 skipped: outside the completion part window [8, 9, 10, 11]
+segments imported: 124
+segments import: 1 part(s), Arrow-batch streamed, gc per chunk, no sort
+part digest: 120 docs
+spans cache: part_digest 3107159bcb1843fc cache_home /home/agent/phase3-spans-cache
+spans pass done: 1096171 spans computed, 0 spans loaded from 0 shards
+spans leg: {"total_s": 103.058, "load_s": 0.001, "compute_s": 102.413, "shard_write_s": 0.643, "leaves_covered": 0, "leaves_computed": 48, "spans_loaded": 0, "spans_computed": 1096171, "part_digest": "3107159bcb1843fc2f78e651c7f10aa0c80c940411da7c8a8e0856c13580f6ff", "cache_home": "/home/agent/phase3-spans-cache"}
+sql engagement: store built in 3.689s: 1096171 spans, 2891 postings, 124 segments, 48 leaves, snapshot 3107159bcb1843fc
+D2-F6: sql engagement: {"materialized": 15, "reused": 0}; admitted 2 of 124 segments
+D2-F6: 36 postings
+D2-F7: sql engagement: {"materialized": 16, "reused": 15}; admitted 3 of 124 segments
+D2-F7: 41 postings
+D2-F8: sql engagement: {"materialized": 6, "reused": 3}; admitted 0 of 124 segments
+D2-F8: 0 postings
+D2-F9: sql engagement: {"materialized": 6, "reused": 9}; admitted 0 of 124 segments
+D2-F9: 0 postings
+D2-F10: sql engagement: {"materialized": 0, "reused": 15}; admitted 0 of 124 segments
+D2-F10: 0 postings
+D2-F11: sql engagement: {"materialized": 5, "reused": 0}; admitted 1 of 124 segments
+D2-F11: 2 postings
+D2-F12: sql engagement: {"materialized": 16, "reused": 1}; admitted 0 of 124 segments
+D2-F12: 0 postings
+D2-F13: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 124 segments
+D2-F13: 0 postings
+D2-F14: sql engagement: {"materialized": 0, "reused": 17}; admitted 0 of 124 segments
+D2-F14: 0 postings
+D4-F1: sql engagement: {"materialized": 3, "reused": 0}; admitted 0 of 124 segments
+D4-F1: 0 postings
+D4-F2: sql engagement: {"materialized": 5, "reused": 0}; admitted 0 of 124 segments
+D4-F2: 0 postings
+D4-F4: sql engagement: {"materialized": 5, "reused": 0}; admitted 0 of 124 segments
+D4-F4: 0 postings
+D4-F7: sql engagement: {"materialized": 7, "reused": 0}; admitted 0 of 124 segments
+D4-F7: 0 postings
+D4-F12: sql engagement: {"materialized": 5, "reused": 0}; admitted 11 of 124 segments
+D4-F12: 2105 postings
+D4-F14: sql engagement: {"materialized": 7, "reused": 0}; admitted 89 of 124 segments
+DISK BOUND EXCEEDED: 206380577117 > 206158430208
+DISK BOUND EXCEEDED: 206398378493 > 206158430208
+complete exit_code=3 t=1797209676.9
