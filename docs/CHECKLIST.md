@@ -2465,3 +2465,228 @@ verdict refuses it.
   A cache-correctness claim priced on within-run cleanup alone
   does not stand; the eviction face is the cross-generation
   census.
+- **10.23 Context vocabulary is not claim evidence**: a counting
+  or scoring form that sums a battery's context terms and named
+  lists (benchmarks, currencies, commodities, units, entities)
+  as standalone class evidence refuses. Specimen (the deleted
+  counts layer, postmortem at ir99-research/
+  counts-postmortem-20261214.md): the battery's sections were
+  flattened into one presence counter — CP fired on every
+  specimen row at a median 4,534 hits, IR at 902, against
+  decided populations in the hundreds. Context accompanies a
+  claim inside a bound form or it does not count.
+- **10.24 A battery's metadata is not its pattern set**: a
+  flattener that walks a structured battery's every string
+  counts its bookkeeping — the deleted layer's walk made the
+  backing value "loose" a pattern 310× in IR, 1,433× in CP,
+  each textual occurrence multiplied by the duplication. A
+  counting form reads entries' term fields only, with token
+  boundaries on; a pattern set that contains the battery's own
+  metadata strings refuses on its face.
+- **10.25 Raw counts without the decision rule are not a
+  register face**: Campbell's counts serve a stated threshold
+  (USER ≥20 occurrences, class ≥3); a stored count face with no
+  rule, at a scale where the rule passes ~99% of rows, does not
+  discriminate and does not land. The rule is part of the face
+  or the face does not stand.
+
+## 11. Query procedure — testing, modification, retrospective
+
+The binding instantiation of the query-procedure rules register
+(register of record: ir99-research/
+query-procedure-rules-register-20261214.md, Pole T pass,
+2026-12-14; the generic procedure text lives in the
+retrospective_analysis skill, routed to the spec seat — this
+section carries the programme's binding form and its specimens,
+and is cited from SPEC §7). Motivating defect, of record:
+unsteered, the work narrows to IR swaps and ever-narrower
+rules, discards queries instead of modifying them, and never
+decides on its own to try a different shape. A claim priced
+against §§1–10 that was produced in violation of this section
+does not stand until re-priced under it.
+
+### Testing — a result counts only when all six hold
+
+- **11.T1 Untouched partition**: the price is struck on
+  material the mining did not touch (OOS, or ALL with the OOS
+  line stated separately). A delta on the mining partition is
+  a hypothesis, never a result; a change selected for zero
+  loss on the mining partition has that property by
+  construction and it is inadmissible as the change's evidence.
+  Specimen: fork v80–v84 prune campaign — five versions
+  DEV-priced, EQ OOS R 0.5132→0.4787 against ALL precision
+  gains ≤ +0.004; v82 EQ DEV P 0.9974 coexisting with OOS R
+  0.4868.
+- **11.T2 Execution face declared and verified**: the scope
+  actually executed (API-only vs local sentence index, sentence
+  ends present or absent) is part of the result; a score under
+  a silently degraded or different scope is void, not
+  discounted. Specimen: 647 of 679 fork v225 rules rely on a
+  local sent_ends cache; with it absent, rules degrade to
+  doc-wide conjunction.
+- **11.T3 Instrument and baseline first**: the assembly
+  reproduces the frozen baseline face exactly, and the
+  measuring instrument (extraction form, battery membership)
+  is verified, before any price is struck; an assembly
+  correction voids prices struck on the defective assembly
+  until re-struck. Specimens: the composition strike's
+  instrument check (baseline 471 TP / 348 FP reproduced only
+  after the fn_features POS correction); the counts postmortem
+  D-C/D-D.
+- **11.T4 Unique contribution**: a new leaf is tested only
+  with its unique contribution (uTP/uFP against the standing
+  set) reported beside the aggregate delta; zero unique TPs is
+  untested accretion regardless of the aggregate line.
+  Specimen: fork v178 deep audit — 155 of 451 active rules
+  with zero unique TPs.
+- **11.T5 Coverage census**: before a class's test, the report
+  carries the instrument-family coverage of the scoring path
+  and names the blind set (instruments the path cannot see).
+  Specimen: fork r3 — act_ir checks 6 stems, missing floor,
+  swaption, treasury lock, fra, irlc, basis swap, futures.
+- **11.T6 Independent form review before the run**: the
+  query's exact form (question translation, operators and
+  widths, anchors, limits) is reviewed by a fresh context
+  before its first price counts. Precedent: PRESS 2015;
+  Cochrane Handbook ch. 4 (error prevalence in unreviewed
+  strategies 90%+, recall-affecting 78.1%).
+- **Carried, as the gate's checklist form (not new rules)**:
+  the anchor precondition (SPEC §7, retroactive); the decision
+  rule travels with the count (10.25); the three-legged test —
+  counts + stored hit sets + scored readings (SPEC §7); the
+  fixed drawn proof face (ir-nine-nine plan amendments,
+  2026-12-12).
+
+### Modification — before any write-off
+
+- **11.M1 Diagnose from the misses first**: no verdict on a
+  failing query until its false negatives are read and its
+  false positives classified by state and mechanism; candidate
+  terms are harvested from the missed records themselves.
+  Specimen: fork v85 — tested cures targeted the EXITED
+  minority while INACTIVE boilerplate stood at 74–92% of DEV
+  FPs by class.
+- **11.M2 The modification ladder**: write-off is permitted
+  only after each rung has been tried and separately priced,
+  in order: (i) bind — presence legs carrying the claim's
+  state are bound into the path; (ii) re-leg — replace a leg,
+  keep the concept; (iii) re-scope — document to sentence
+  scope; (iv) re-gate — min_hits / quorum change with attached
+  negatives; (v) condition on the failing slice (era, form
+  type, evidence location) where the failure census
+  concentrates; (vi) demote office — re-price as fence (both
+  signs), context / population leaf, signal leaf;
+  (vii) combination price — in combination and as a
+  restriction inside its carriers. Each modification changes
+  one coordinate and prices only that delta; a wholesale
+  rewrite is a new query, not a modification attempt.
+  Specimens: D1-F13 bound at W=2 prices P .9091 against
+  standing .7249 (10.4); fork v123 re-legging; fork v150 scope
+  conversion at zero DEV TP loss; D3-F15 demoted to context
+  office; packet-1 separators worthless standalone, .94–1.00
+  as restrictions.
+- **11.M3 Anti-narrowing step**: after two consecutive
+  modifications that only narrow (tighten width, raise
+  min_hits, add negation legs, prune), the next modification
+  must expand the space — a new anchor family, the slot's
+  measured filler set, an era or class split, a scope change,
+  or an unpriced slot-product cell — and its price is recorded
+  before any further narrowing counts. A segment of
+  narrowing-only moves is a stalled search, reported as such,
+  never as convergence. Specimens: fork v80–v84 (36 drops, 32
+  tightenings, zero new leaves, recall down at every step)
+  against fork v75 (the segment's entire IR gain from the one
+  relaxation step); this side's binding-audit D-flag census
+  (15 single-instrument heads, swap load-bearing for the
+  class).
+- **11.M4 Negation discipline**: a negative added without
+  sentence scope, quorum gating, or an active-position guard
+  is a disguised write-off of everything it touches and is
+  forbidden as a modification form; every shipped negative
+  carries its TP:FP removal ratio measured on the untouched
+  partition. Specimen: fork v225 — sent_neg("settled") removes
+  9 IR FP at a cost of 26 IR TP; termination vetoes hit 12
+  ACTIVE_YE TPs against 3 EXITED_YE FPs.
+- **11.M5 Binding before blame**: when a mechanism
+  underperforms, its binding is inspected before its rules are
+  discarded — dead wiring (assigns or fires on nothing),
+  self-neutralization (a guard firing on nearly everything),
+  self-blocking (a fence blocking its own rule). Specimen:
+  fork v64–v69 register — 5-tier/S_conflict assigns 0 rules;
+  s_active_cls fires on ~95% of IR/FX DEV FPs, neutralizing
+  S_zero; the v70 cure tightened the binding rather than
+  dropping rules.
+- **11.M6 Progressive or degenerating**: a modification counts
+  as progress only if it predicts something the prior form did
+  not — a novel capture or a priced frontier move —
+  corroborated on untouched material. Accommodation-only
+  changes are recorded as degenerating steps and count toward
+  M3's narrowing tally. Specimen: fork v179 — the series'
+  first P > 0.9 bought by trading R 0.8365→0.8009; motion
+  along the frontier recorded as if it were frontier movement.
+- **Carried, restated (not new)**: combination pricing
+  precedes rejection, and single-feature rejections are
+  provisional and revivable (SPEC §7/§8); slot re-derivation
+  over the measured set or a named priced scope (10.7);
+  both-signs pricing before either sign is used (composition
+  strike Act 2).
+
+### Retrospective — inspection and analysis
+
+- **11.R1 Anatomy before conclusion**: the retrospective
+  decomposes the error and residue mass by prose type, state
+  (ACTIVE_YE / EXITED_YE / INACTIVE), and kill mechanism
+  before any conclusion; a cure aimed at a minority error
+  class must be justified against the majority class's price.
+  Specimen: the FN heterogeneous-conjunction strike — 63 FN
+  re-sorted (debt-type 52, trade-sector 50, tabular 26)
+  changed the verdict from conjunction deficit to shared prose
+  types.
+- **11.R2 Untouched-partition headline**: the retrospective
+  prices the segment on the untouched partition and states the
+  mining/untouched divergence as a headline number; a verdict
+  with no untouched line in it is invalid and is redone.
+  Specimen: fork v225 prices below v224 on ALL while DEV shows
+  the series' only 0.9 recall; fork v178's DEV-to-OOS decay
+  figures (IR −10 pts, EQ −27 pts) as the correct form.
+- **11.R3 Never-tried inventory**: before any exhaustion or
+  diminishing conclusion, the retrospective inventories what
+  was never tried — unwired mechanisms, uninspected sources,
+  uncovered instruments, frozen modules. Exhaustion may be
+  claimed only over the tried set. Specimens: fork r3 —
+  generator2, SPEC, and CHECKLIST uninspected by the fork's
+  own sessions through v84; v225 gap audit — 341 frozen forms
+  never wired into the verifier.
+- **11.R4 Re-derive from the artifact**: counts are re-derived
+  from the artifact (code face), never restated from the runs'
+  own audits; where audit and code disagree, the disagreement
+  is the finding and is settled by the artifact before any
+  conclusion; the retrospective's own instrument is re-verified
+  in the same pass (joins 11.T3). Specimen: fork v59-r2 —
+  audit EQ 101/399 against first-release code EQ 90/388,
+  settled by the code read.
+- **11.R5 Register, not narrative; removals are not
+  rejections**: every conclusion lands as a named rejection
+  with its surviving form, a candidate with its price, or a
+  mechanism defect with its specimen. A removal (prune,
+  contraction, rebuild deletion) is never recorded as a
+  rejection, because no pricing occurred. Any standing claim
+  the retrospective changes is named as superseded in the same
+  record. Specimen: fork v225 contraction deleted the ASR
+  family (a standing candidate, expanded at v223) with no
+  per-form verdict. Carried in part: supersession naming (§9);
+  reconciliation before novelty (SPEC §7).
+- **11.R6 Ex-ante judgment**: decisions inside the
+  retrospective are judged on the information recorded at the
+  time they were made, stated before outcomes are discussed;
+  outcome knowledge is named as a bias source in the record.
+  Precedent: Baron & Hershey 1988; Fischhoff 1975; the
+  after-action review form (intended / actual / why / next).
+- **11.R7 Series-level stopping**: a line is declared
+  degenerating or exhausted only at series level, against a
+  target or gain-curve knee set in advance — never from a
+  single result or a felt sense of diminishing returns.
+  Precedent: Lakatos; Cormack & Grossman 2016 (knee method);
+  Li & Kanoulas 2020 (pre-specified target, transparent stop).
+  The ladder at 11.M2 is this programme's operationalisation
+  of the criterion.
