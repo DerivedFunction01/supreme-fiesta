@@ -157,8 +157,8 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
             workdir, memory_limit, threads, spill_limit, disk_limit=disk_limit
         )
         # The import's discipline: chunk sizing by bytes, no
-        # ORDER BY at import (order is established at query
-        # time), gc between chunks and parts, bounded batches.
+        # sort at import (the merge orders in Python), gc
+        # between chunks and parts, bounded batches.
         self.con.execute(
             "CREATE TABLE segments (doc_id VARCHAR, seg_index INTEGER, "
             "seg_kind VARCHAR, text_raw VARCHAR, text_canon VARCHAR)"
@@ -333,8 +333,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
             t = time.time()
             reader = stream_batches(
                 self.con,
-                "SELECT doc_id, seg_index, text_canon FROM segments "
-                "ORDER BY doc_id, seg_index",
+                "SELECT doc_id, seg_index, text_canon FROM segments",
                 256,
             )
             done = 0
@@ -416,48 +415,13 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         # the admitted segments' spans and text stream into the
         # context assembly below (see _build_sql_store).
         admitted, sql_stats = self._sql_admitted(node)
-        self.con.execute(
-            "CREATE OR REPLACE TABLE admitted_segs (doc_id VARCHAR, seg_index INTEGER)"
-        )
-        if admitted:
-            table = pa.table(
-                {
-                    "doc_id": [d for d, _s in sorted(admitted)],
-                    "seg_index": [s for _d, s in sorted(admitted)],
-                }
-            )
-            self.con.register("admitted_batch", table)
-            self.con.execute("INSERT INTO admitted_segs SELECT * FROM admitted_batch")
-            self.con.unregister("admitted_batch")
+        admitted_keys = sorted(admitted)
         print(
             f"{record_id}: sql engagement: "
             f"{json.dumps(sql_stats)}; admitted "
             f"{len(admitted)} of {self.sql_universe_n} segments",
             flush=True,
         )
-        spans_reader = stream_batches(
-            self.con,
-            "SELECT s.pat_key, s.leaf_id, s.doc_id, s.seg_index, "
-            "s.start_tok, s.end_tok FROM spans s "
-            "JOIN admitted_segs a ON a.doc_id = s.doc_id "
-            "AND a.seg_index = s.seg_index "
-            "WHERE s.pat_key IN ("
-            + ",".join(edgar_duckdb.sql_literal(k) for k in key_list)
-            + ") "
-            "ORDER BY s.doc_id, s.seg_index, s.leaf_id, s.start_tok",
-            4096,
-        )
-        seg_reader = stream_batches(
-            self.con,
-            "SELECT g.doc_id, g.seg_index, g.seg_kind, "
-            "g.text_canon FROM segments g "
-            "JOIN admitted_segs a ON a.doc_id = g.doc_id "
-            "AND a.seg_index = g.seg_index "
-            "ORDER BY g.doc_id, g.seg_index",
-            64,
-        )
-        seg_iter = _rows_of(seg_reader)
-        cur_seg = next(seg_iter, None)
 
         pbatch: dict[str, list] = {f.name: [] for f in POSTING_SCHEMA}
         lbatch: dict[str, list] = {f.name: [] for f in LEG_SCHEMA}
@@ -542,58 +506,77 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
             if len(pbatch["record_id"]) >= 8192 or buf_bytes >= WRITE_EPOCH_TEXT_BYTES:
                 flush()
 
-        cur_key = None
-        cur_spans: dict[str, list[tuple[int, int]]] = {}
-        for rb in spans_reader:
-            for _pk, leaf_id, doc_id, seg_index, s, e in zip(
-                rb.column("pat_key").to_pylist(),
-                rb.column("leaf_id").to_pylist(),
-                rb.column("doc_id").to_pylist(),
-                rb.column("seg_index").to_pylist(),
-                rb.column("start_tok").to_pylist(),
-                rb.column("end_tok").to_pylist(),
-                strict=True,
-            ):
-                key = (doc_id, seg_index)
-                if key != cur_key:
-                    if cur_key is not None:
-                        cur_seg = self._advance(seg_iter, cur_seg, cur_key)
-                        for row in contexts_from_spans(
-                            cur_key[0],
-                            cur_key[1],
-                            cur_seg[2],
-                            cur_seg[3],
-                            node,
-                            cur_spans,
-                            patterns,
-                        ):
-                            emit(row)
-                    cur_key, cur_spans = key, {}
-                cur_spans.setdefault(leaf_id, []).append((s, e))
-        if cur_key is not None:
-            cur_seg = self._advance(seg_iter, cur_seg, cur_key)
-            for row in contexts_from_spans(
-                cur_key[0],
-                cur_key[1],
-                cur_seg[2],
-                cur_seg[3],
-                node,
-                cur_spans,
-                patterns,
-            ):
-                emit(row)
+        # Chunk-lockstep merge, never a sorted stream: the
+        # admitted keys sort once in Python, each chunk reads
+        # its spans and segment rows through unsorted joins.
+        pat_in = ",".join(edgar_duckdb.sql_literal(k) for k in key_list)
+        for start in range(0, len(admitted_keys), 512):
+            chunk = admitted_keys[start : start + 512]
+            self.con.execute(
+                "CREATE OR REPLACE TABLE chunk_segs "
+                "(doc_id VARCHAR, seg_index INTEGER)"
+            )
+            table = pa.table(
+                {
+                    "doc_id": [d for d, _s in chunk],
+                    "seg_index": [s for _d, s in chunk],
+                }
+            )
+            self.con.register("chunk_batch", table)
+            self.con.execute("INSERT INTO chunk_segs SELECT * FROM chunk_batch")
+            self.con.unregister("chunk_batch")
+            spans_by_key: dict[tuple[str, int], list] = {}
+            span_rows = stream_batches(
+                self.con,
+                "SELECT s.leaf_id, s.doc_id, s.seg_index, "
+                "s.start_tok, s.end_tok FROM spans s "
+                "JOIN chunk_segs c ON c.doc_id = s.doc_id "
+                "AND c.seg_index = s.seg_index "
+                "WHERE s.pat_key IN (" + pat_in + ")",
+                4096,
+            )
+            for rb in span_rows:
+                for leaf_id, doc_id, seg_index, s, e in zip(
+                    rb.column("leaf_id").to_pylist(),
+                    rb.column("doc_id").to_pylist(),
+                    rb.column("seg_index").to_pylist(),
+                    rb.column("start_tok").to_pylist(),
+                    rb.column("end_tok").to_pylist(),
+                    strict=True,
+                ):
+                    spans_by_key.setdefault((doc_id, seg_index), []).append(
+                        (leaf_id, s, e)
+                    )
+            seg_by_key: dict[tuple[str, int], tuple] = {}
+            seg_rows = stream_batches(
+                self.con,
+                "SELECT g.doc_id, g.seg_index, g.seg_kind, "
+                "g.text_canon FROM segments g "
+                "JOIN chunk_segs c ON c.doc_id = g.doc_id "
+                "AND c.seg_index = g.seg_index",
+                64,
+            )
+            for doc_id, seg_index, seg_kind, canon in _rows_of(seg_rows):
+                seg_by_key[(doc_id, seg_index)] = (seg_kind, canon)
+            for key in chunk:
+                rows = spans_by_key.get(key)
+                if not rows:
+                    continue
+                rows.sort(key=lambda r: (r[0], r[1], r[2]))
+                cur_spans: dict[str, list[tuple[int, int]]] = {}
+                for leaf_id, s, e in rows:
+                    cur_spans.setdefault(leaf_id, []).append((s, e))
+                seg = seg_by_key.get(key)
+                if seg is None:
+                    raise AssertionError(f"segment not found for {key}")
+                for row in contexts_from_spans(
+                    key[0], key[1], seg[0], seg[1], node, cur_spans, patterns
+                ):
+                    emit(row)
         flush()
         self._stage_epochs = list(epoch_tables)
         print(f"{record_id}: {rows_written} postings", flush=True)
         return rows_written
-
-    @staticmethod
-    def _advance(seg_iter, cur_seg, key):
-        while cur_seg is not None and (cur_seg[0], cur_seg[1]) < key:
-            cur_seg = next(seg_iter, None)
-        if cur_seg is None or (cur_seg[0], cur_seg[1]) != key:
-            raise AssertionError(f"segment not found for {key}")
-        return cur_seg
 
     # -- frame + counts ------------------------------------------------
     def load_frame(self, rows: list[tuple[str, str, Any]]) -> None:
