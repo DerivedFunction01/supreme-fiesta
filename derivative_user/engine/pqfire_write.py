@@ -1,6 +1,5 @@
-"""The output leg: counts, totals, and the postings/legs
-writes — the monolithic form and the per-record delta form
-the write-shape re-form shapes (batched, epoch-staged)."""
+"""The output leg: counts, totals, and the per-record
+delta write of postings and legs (batched, epoch-staged)."""
 
 from __future__ import annotations
 
@@ -19,9 +18,8 @@ from derivative_user.engine.pqfire_base import (
     scalar,
 )
 
-# The postings/legs output selects, defined once: the monolithic
-# write and the delta write issue identical column lists, so the
-# two forms' landed faces carry the same schema by construction.
+# The postings/legs output selects for the delta write's
+# faces, so the landed faces carry the stated schema.
 _POSTINGS_SELECT = (
     "record_id, posting_seq, doc_id, unit_kind, chunk_kind, "
     "nullif(chunk_index, -1) AS chunk_index, "
@@ -104,31 +102,6 @@ class FireWriteLeg:
         }
 
     # -- outputs ------------------------------------------------------
-    def write_postings(
-        self, out_dir: Path, stem: str = "postings", record_ids: list[str] | None = None
-    ) -> None:
-        where = ""
-        if record_ids is not None:
-            where = (
-                " WHERE record_id IN ("
-                + ",".join(edgar_duckdb.sql_literal(r) for r in record_ids)
-                + ")"
-            )
-        edgar_duckdb.copy_query_to_parquet(
-            self.con,
-            f"SELECT {_POSTINGS_SELECT} FROM postings"
-            + where
-            + " ORDER BY record_id, posting_seq",
-            out_dir / f"{stem}.parquet",
-        )
-        edgar_duckdb.copy_query_to_parquet(
-            self.con,
-            f"SELECT {_LEGS_SELECT} FROM legs"
-            + where
-            + " ORDER BY record_id, posting_seq, leg_index",
-            out_dir / f"{stem}-legs.parquet",
-        )
-
     def _postings_source(self) -> str:
         """The staged postings face for the counts and totals reads:
         the union of the record's epoch tables in staging order

@@ -59,7 +59,7 @@ class SqlEngagementLeg:
 
         reader = stream_batches(
             self.con,
-            "SELECT doc_id, seg_index FROM segments ORDER BY doc_id, seg_index",
+            "SELECT doc_id, seg_index FROM segments",
             8192,
         )
         seg_keys = [
@@ -114,8 +114,7 @@ class SqlEngagementLeg:
 
         reader = stream_batches(
             self.con,
-            "SELECT DISTINCT leaf_id, doc_id, seg_index FROM spans "
-            "ORDER BY leaf_id, doc_id, seg_index",
+            "SELECT DISTINCT leaf_id, doc_id, seg_index FROM spans",
             8192,
         )
         for rb in reader:
@@ -163,8 +162,7 @@ class SqlEngagementLeg:
         reader = stream_batches(
             self.con,
             "SELECT leaf_id, doc_id, seg_index, start_tok, end_tok "
-            "FROM spans ORDER BY leaf_id, doc_id, seg_index, "
-            "start_tok",
+            "FROM spans",
             8192,
         )
         for rb in reader:
