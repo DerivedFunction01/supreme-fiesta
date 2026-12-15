@@ -63,10 +63,12 @@ entire in the register's own shape (.gitattributes, README.md,
 accession_bridge.parquet, catalog.json, cells.parquet, filings.parquet,
 flags.parquet, provenance.json) at the dataset's last register head
 `80a184fa62e7dd3d04c3c01627ea31cd691bfbb2`, read back byte-identical file
-by file (8 of 8) at the move. The dataset is retired as store of record
-and carries a `RETIRED.md` marker (commit
+by file (8 of 8) at the move. The dataset was retired as store of record
+with a `RETIRED.md` marker (commit
 `1767d68968db6f13328901e8c504790ebb5cbd0a`) naming the bucket as the
-register's home; the catalog wrapper (`register/gold_catalog.py`) reads
+register's home, and the dataset repo was deleted entire on the owner's
+order of 2026-12-15, the bucket verified standing entire (8 files) at
+the deletion; the catalog wrapper (`register/gold_catalog.py`) reads
 the bucket.
 
 The register store's working life is closed: `register/register.duckdb` and
