@@ -2489,6 +2489,15 @@ verdict refuses it.
   rule, at a scale where the rule passes ~99% of rows, does not
   discriminate and does not land. The rule is part of the face
   or the face does not stand.
+- **10.26 ENear bridging is the sanctioned positive form**:
+  a multi-word gap is crossed by overlapping ENear hops
+  sharing a bridge term (anchor ~ bridge, bridge ~ target),
+  never by width growth on a single leg and never by
+  doc-wide EAnd. Each hop stands within the width ceiling,
+  and the bridge term is instrument-bound — a bridge that
+  carries no instrument anchor is a loose leg in two pieces.
+  Specimen: the fork's v129 bridging leaf, the shipped form
+  of the rule.
 
 ## 11. Query procedure — testing, modification, retrospective
 
@@ -2624,6 +2633,15 @@ does not stand until re-priced under it.
   M3's narrowing tally. Specimen: fork v179 — the series'
   first P > 0.9 bought by trading R 0.8365→0.8009; motion
   along the frontier recorded as if it were frontier movement.
+- **11.M7 No rejection from a stripped fragment**: a query or
+  form family may not be rejected on a 1–2-leg fragment price
+  alone. Rejection requires the ladder at 11.M2 priced over
+  the family's branches — the branch-and-expand forms the
+  ladder names, each tried and separately priced — with every
+  tested branch logged; the never-tried remainder stands
+  under 11.R3, and an unlogged branch is an untried one. A
+  fragment price is a candidate's first reading, never its
+  verdict.
 - **Carried, restated (not new)**: combination pricing
   precedes rejection, and single-feature rejections are
   provisional and revivable (SPEC §7/§8); slot re-derivation
