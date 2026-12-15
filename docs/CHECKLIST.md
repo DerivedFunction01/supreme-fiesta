@@ -2559,6 +2559,14 @@ does not stand until re-priced under it.
   before its first price counts. Precedent: PRESS 2015;
   Cochrane Handbook ch. 4 (error prevalence in unreviewed
   strategies 90%+, recall-affecting 78.1%).
+- **11.T7 Slice faces (companion to 11.T4)**: a take-up
+  price reports its uTP/uFP on the era slices (pre133
+  FY≤2000, fas133 2001–2008, modern 2009+) and on the
+  lifecycle FP split (uFP_inactive against uFP_exited_ye)
+  beside the aggregate, with fold balance inside the mining
+  partition stated. A candidate whose aggregate passes
+  while a named slice collapses is priced on the slice;
+  the aggregate does not carry it.
 - **Carried, as the gate's checklist form (not new rules)**:
   the anchor precondition (SPEC §7, retroactive); the decision
   rule travels with the count (10.25); the three-legged test —
@@ -2642,6 +2650,15 @@ does not stand until re-priced under it.
   under 11.R3, and an unlogged branch is an untried one. A
   fragment price is a candidate's first reading, never its
   verdict.
+- **11.M8 Neg-bloat budget**: a negation patch eliminating
+  ≤1 DEV FP is not a cure at any TP cost and does not ship.
+  A negation set that clears the floor ships only factored —
+  shared legs factored out, per-rule negs_tot stated in the
+  rule's pricing beside its yield — and every change reports
+  its negs_tot delta per class. A rule whose negation mass
+  grows while its yield stands still is bloat, priced as a
+  degenerating step under 11.M6. Specimen: fork v146 — 45
+  rTP=0 neg patches bought −5 DEV IR and −4 DEV FX FPs.
 - **Carried, restated (not new)**: combination pricing
   precedes rejection, and single-feature rejections are
   provisional and revivable (SPEC §7/§8); slot re-derivation
@@ -2708,3 +2725,12 @@ does not stand until re-priced under it.
   Li & Kanoulas 2020 (pre-specified target, transparent stop).
   The ladder at 11.M2 is this programme's operationalisation
   of the criterion.
+- **11.R8 The exhaustion proof is a structured artifact**:
+  an exhaustion claim ships as a record carrying its
+  surface_id, the checklist entries tested, the combinations
+  grid (legs, or-series, width, era, negation cascade,
+  result per cell), and an explicit unpriced_remaining
+  list. A non-empty unpriced_remaining means the claim is
+  not earned, by construction rather than by review; the
+  inventory at 11.R3 is the artifact's input, not its
+  substitute.
