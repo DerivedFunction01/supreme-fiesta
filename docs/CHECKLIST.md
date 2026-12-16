@@ -2388,9 +2388,19 @@ verdict refuses it.
 - **10.11 Width ceilings are invariants, not tuning**: the
   Gemini line's ENear ≤ 8 hard ceiling across every operand
   including quantity/scale nouns stands as their priced
-  invariant; this side's widths are declared from cited
-  geometry and priced in kind (plan discipline) — a width
+  invariant. This side's ceiling is 8 for every new form. A
+  wider hop stands only as a named exception: the width is
+  stated in the form's own pricing, the form passes the M-b
+  gate at that width, and the exception is listed here; an
+  exception whose price is struck loses the exception with
+  it, and bridging under 10.26 is the cure path. A width
   asserted without its basis fails the derivation standard.
+  Standing exceptions, each at its standing gold price:
+  D1-F12 (20), D2-F7 (20), D4-F1 (15), D4-F3 (15),
+  D4-F11 (15), D4-F13 (15), D2-F12 (12), D2-F13 (12),
+  D2-F14 (12), D2-F2 (10), D2-F3 (10), D2-F4 (10),
+  D2-F6 (10), D3-F16 (10), D4-F8 (10), D4-F9 (10),
+  D2-F11 (9). Retired forms carry no exception.
 - **10.12 The fy-pin**: every positive query carries a dynamic
   {fy} pin on their side; on this side the year discipline is
   reference-year-relative validation only, and scanner Y refuses
