@@ -39,6 +39,11 @@ def main() -> None:
     parser.add_argument("--fast", action="store_true")
     parser.add_argument("--scan", action="store_true")
     parser.add_argument("--test", action="store_true")
+    parser.add_argument("--battery", action="store_true",
+                        help="run the battery gate leg over the paths "
+                             "named (battery JSON files); the leg "
+                             "convicts on findings and never passes "
+                             "vacuously")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("paths", nargs="*")
     args = parser.parse_args()
@@ -47,6 +52,13 @@ def main() -> None:
     if args.scan:
         run_scanners()
         print("==> scan passed.")
+        return
+
+    if args.battery:
+        run_cmd("battery gate",
+                [python, str(ROOT / "tools" / "battery_gate.py"),
+                 *args.paths])
+        print("==> battery gate passed.")
         return
 
     if not args.test:
