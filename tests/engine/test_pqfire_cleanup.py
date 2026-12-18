@@ -88,7 +88,8 @@ def test_open_db_honours_a_spec_spill_limit(tmp_path):
         tmp_path / "work2",
         "64MB",
         1,
-        spill_limit="2GiB", disk_limit="4GiB",
+        spill_limit="2GiB",
+        disk_limit="4GiB",
     )
     try:
         value = engine.con.execute(
@@ -100,13 +101,25 @@ def test_open_db_honours_a_spec_spill_limit(tmp_path):
 
 
 def test_engine_close_removes_its_scratch(tmp_path):
-    engine = FireEngine(_part(tmp_path / "part.parquet"), tmp_path / "work", "64MB", 1, disk_limit="4GiB")
+    engine = FireEngine(
+        _part(tmp_path / "part.parquet"),
+        tmp_path / "work",
+        "64MB",
+        1,
+        disk_limit="4GiB",
+    )
     assert (tmp_path / "work" / "fire.db").exists()
     engine.close()
     for path in scratch_paths(tmp_path / "work"):
         assert not path.exists(), path
     # A fresh engine over the same workdir starts clean.
-    engine = FireEngine(_part(tmp_path / "part.parquet"), tmp_path / "work", "64MB", 1, disk_limit="4GiB")
+    engine = FireEngine(
+        _part(tmp_path / "part.parquet"),
+        tmp_path / "work",
+        "64MB",
+        1,
+        disk_limit="4GiB",
+    )
     engine.close()
 
 
@@ -119,7 +132,13 @@ def test_remove_scratch_leaves_other_files(tmp_path):
 
 
 def test_delta_write_reclaims_the_records_rows(tmp_path):
-    engine = FireEngine(_part(tmp_path / "part.parquet"), tmp_path / "work", "64MB", 1, disk_limit="4GiB")
+    engine = FireEngine(
+        _part(tmp_path / "part.parquet"),
+        tmp_path / "work",
+        "64MB",
+        1,
+        disk_limit="4GiB",
+    )
     try:
         engine.con.execute(
             "INSERT INTO postings VALUES "
