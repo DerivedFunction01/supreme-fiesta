@@ -513,8 +513,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         for start in range(0, len(admitted_keys), 512):
             chunk = admitted_keys[start : start + 512]
             self.con.execute(
-                "CREATE OR REPLACE TABLE chunk_segs "
-                "(doc_id VARCHAR, seg_index INTEGER)"
+                "CREATE OR REPLACE TABLE chunk_segs (doc_id VARCHAR, seg_index INTEGER)"
             )
             table = pa.table(
                 {

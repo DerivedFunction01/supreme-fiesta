@@ -161,8 +161,7 @@ class SqlEngagementLeg:
 
         reader = stream_batches(
             self.con,
-            "SELECT leaf_id, doc_id, seg_index, start_tok, end_tok "
-            "FROM spans",
+            "SELECT leaf_id, doc_id, seg_index, start_tok, end_tok FROM spans",
             8192,
         )
         for rb in reader:
