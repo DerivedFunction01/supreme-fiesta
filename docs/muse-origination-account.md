@@ -1,4 +1,4 @@
-# Claude Origination Account — IR 0.9/0.9
+# Muse Origination Account — IR 0.9/0.9
 
 Versioned account of forms originated by this side from its own evidence, priced standalone on the drawn face under the full M-b gate (DEV P >= .9 AND OOS P >= .9 AND ALL TP >= 8). Originated forms are reported when they clear the gate, never adopted by the pricer.
 
