@@ -6,19 +6,17 @@ Adding a feature is adding an entry (or a file inside this package)
 and registering it in the matching slot below, never appending to a
 shared class file.
 
-Data source for the skeleton: the tranche-1 verified per-class
-catalog slice for this class only. This module loads nothing from
-any other class module.
+Data source: this class module's own catalog.json, re-homed
+into the module by the Gate 10 self-containment cure (F5). This
+module loads nothing from any other class module and nothing
+outside its own package.
 """
 import json
 from collections import Counter
 from pathlib import Path
 
 CLASS_NAME = "ir"
-_CATALOG_FILE = (
-    Path(__file__).resolve().parents[3]
-    / "catalog" / "by-class" / "catalog_ir.json"
-)
+_CATALOG_FILE = Path(__file__).resolve().parent / "catalog.json"
 
 # Sub-registry: typed slots. Future work registers into a slot;
 # a slot holds named entries, each entry its own record/file.

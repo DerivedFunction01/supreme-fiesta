@@ -163,12 +163,15 @@ breaks the loop is a defect, not a landing.
 - [ ] F4. Postings-scan helper: extract the streaming postings scan
   recurring across the census/sweep harnesses into shared_helpers,
   migrate two consumers as the proof pair, equivalence on counts.
-- [ ] F5. Class data re-homing: each class module's candidates
-  source moves from the tranche-1 loose per-class files into the
-  class module itself (registered data entries under its
-  sub-registry), so the loose catalog/by-class files retire and the
-  modules are self-contained; registry.verify() stays green
-  through the move, one class per act.
+- [~] F5. Class data re-homing: PARTIALLY LANDED by the Gate 10
+  cure (2026-12-18). Each class module now carries its own slice
+  at classes/<class>/catalog.json in both homes and its
+  sub-registry loads from inside its own package;
+  registry.verify() is slice-internal against
+  detection/catalog-manifest.json (per-class counts + canonical
+  slice hashes, total 1748) and passes in a git-archive tree in
+  isolation. Remaining: the loose catalog/by-class files in the
+  live home retire once no live consumer reads them (L1).
 
 ### Landing
 
@@ -197,12 +200,18 @@ The working home is ir99-research (not a git tree). The synced home
 of record, visible to the fork on origin/finalized, is this repo
 under `research/`: `research/detection/` mirrors
 `ir99-research/detection/`, with `research/catalog/by-class/` and
-`research/fireable/by-class/` beside it, so the class modules'
-relative data paths resolve identically. Per-class catalog JSON
-slices are regenerable data and are not synced;
-`research/detection/regenerate_catalog_slices.py` rebuilds them
-from a pooled catalog file, and
-`research/catalog/by-class/verify_partition.py` verifies them.
+`research/fireable/by-class/` beside it. Gate 10 cure
+(2026-12-18): the class modules are self-contained — each carries
+its slice inside its own package
+(`research/detection/classes/<class>/catalog.json`, synced as
+module source data, not regenerable data) and
+`research/detection/catalog-manifest.json` records the counts and
+canonical slice hashes `registry.verify()` checks, so the
+archived tree verifies with no pooled catalog present. The pooled
+catalog file itself stays live-home-only;
+`research/detection/regenerate_catalog_slices.py` is a
+live-home-only refresh tool that rewrites the module slices and
+the manifest from it.
 
 ## Out of scope
 
