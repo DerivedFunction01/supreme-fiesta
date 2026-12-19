@@ -13,6 +13,7 @@ from derivative_user.engine.families.hitcache import (
     AmbiguityError,
     NearRefusedError,
     ProvenanceError,
+    _within_width,
     evaluate,
     parse,
     project_keys,
@@ -321,6 +322,64 @@ class ProvenanceTest(unittest.TestCase):
         )
         with self.assertRaises(AmbiguityError):
             evaluate(self.cache, "MIX a AND b", source="efts", snapshot_id=SNAP)
+
+
+class SpanGapWidthTest(unittest.TestCase):
+    """ENear span width, band 7-10 (G2G-006): span gap over token spans,
+    caught iff gap <= width; a gap in 7-10 misses 6, is caught at 10."""
+
+    def test_gaps_7_to_10_miss_6_and_hit_10(self) -> None:
+        for gap in (7, 8, 9, 10):
+            a = [(0, 1)]
+            b = [(1 + gap, 2 + gap)]
+            self.assertFalse(_within_width(a, b, 6), f"gap {gap} at width 6")
+            self.assertTrue(_within_width(a, b, 10), f"gap {gap} at width 10")
+
+    def test_gap_boundaries_6_and_11(self) -> None:
+        self.assertTrue(_within_width([(0, 1)], [(7, 8)], 6))
+        self.assertFalse(_within_width([(0, 1)], [(12, 13)], 10))
+        self.assertTrue(_within_width([(0, 1)], [(12, 13)], 15))
+
+    def test_start_distance_10_span_gap_9(self) -> None:
+        # Lane E's discriminating pair: start-distance 10, span gap 9.
+        # Missed at widths 6 and 8, caught at 10.
+        a = [(0, 1)]
+        b = [(10, 11)]
+        self.assertEqual(max(0, max(0, 10) - min(1, 11)), 9)
+        for width in (6, 8):
+            self.assertFalse(_within_width(a, b, width))
+        self.assertTrue(_within_width(a, b, 10))
+
+    def test_start_distance_8_span_gap_within_6(self) -> None:
+        # Converse: starts 8 apart (start-distance misses at width 6)
+        # but gap only 3, so span gap catches it at 6; the metrics differ.
+        a = [(0, 5)]
+        b = [(8, 9)]
+        self.assertEqual(8 - 0, 8)
+        self.assertEqual(max(0, max(0, 8) - min(5, 9)), 3)
+        self.assertTrue(_within_width(a, b, 6))
+
+    def test_public_near_over_gap_9_spans(self) -> None:
+        # The gap-9 pair through the public NEAR form: NEAR(6) and
+        # NEAR(8) miss the document, NEAR(10) catches it.
+        cache = HitCache(":memory:")
+        body = " ".join(["alpha"] + [f"f{i}" for i in range(9)] + ["beta"])
+        bodies = [("doc-1", body)]
+        ingest_regex_leaf(
+            cache, "x", r"alpha", bodies, snapshot_id=SNAP, harvested_at=STAMP
+        )
+        ingest_regex_leaf(
+            cache, "y", r"beta", bodies, snapshot_id=SNAP, harvested_at=STAMP
+        )
+        self.assertEqual(cache.fetch_spans("x", "regex", SNAP), [("doc-1", 0, 1)])
+        self.assertEqual(cache.fetch_spans("y", "regex", SNAP), [("doc-1", 10, 11)])
+        for width in (6, 8):
+            result = evaluate(
+                cache, f"x NEAR({width}) y", source="regex", snapshot_id=SNAP
+            )
+            self.assertEqual(result.documents, frozenset())
+        result = evaluate(cache, "x NEAR(10) y", source="regex", snapshot_id=SNAP)
+        self.assertEqual(result.documents, frozenset({"doc-1"}))
 
 
 class ProjectKeysTest(unittest.TestCase):
