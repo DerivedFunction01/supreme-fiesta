@@ -8,11 +8,15 @@ no consumer globs per-class files.
 
 The pooled catalog is a GENERATED VIEW assembled here from the
 class modules: the modules are the source of truth, the pooled
-shape is derived. During the staged transition the assembled view
-is verified set-equal against the pooled source file the executor
-loop still reads (cascade-catalog-20261217.json), so
-stage_next_batch.py and queue_price3.py keep working at every step
-until they are re-pointed at this registry.
+shape is derived. verify() is slice-internal (Gate 10 cure): it
+assembles the catalog from the class modules' own catalog.json
+slices and checks per-class counts and slice hashes against
+catalog-manifest.json inside this package; it never reads the
+pooled catalog file, so a fresh clone verifies standalone. The
+pooled file the executor loop still reads
+(cascade-catalog-20261217.json) is cross-checked only by the
+optional verify_against_pooled(), in the live home where it
+exists.
 
 Asymmetry is a registry query, not a bespoke harness: coverage()
 answers per class x anchor_family x era x lifecycle from the
@@ -20,6 +24,7 @@ assembled view, so an under-tested class is visible and can be
 staged, priced, and generated against alone (load_class(name))
 without loading or touching any other class.
 """
+import hashlib
 import importlib
 import json
 import sys
@@ -29,6 +34,14 @@ from pathlib import Path
 CLASS_NAMES = ["ir", "fx", "cp", "cr", "eq", "general"]
 
 _POOLED_SOURCE = Path(__file__).resolve().parent.parent / "cascade-catalog-20261217.json"
+_MANIFEST = Path(__file__).resolve().parent / "catalog-manifest.json"
+
+
+def _slice_hash(candidates):
+    """Canonical slice hash, as defined in catalog-manifest.json."""
+    ordered = sorted(candidates, key=lambda c: c["candidate_id"])
+    blob = json.dumps(ordered, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode()).hexdigest()
 
 _cache = {}
 
@@ -71,17 +84,67 @@ def coverage():
     return {name: load_class(name).coverage() for name in CLASS_NAMES}
 
 
-def verify(pooled_path=None):
-    """Set-equality of the assembled view against the pooled source.
+def verify():
+    """Slice-internal self-containment check (the default verify).
 
-    Returns (ok, report). Compares candidate_id sets, per-class
-    counts, and full records candidate by candidate.
+    Assembles the catalog from the class modules' own data and
+    asserts, against catalog-manifest.json: per-class counts,
+    per-class slice hashes, candidate_id uniqueness across
+    classes, and the recorded total. Reads no pooled catalog
+    file and nothing outside this package, so it passes in a
+    fresh clone / git-archive tree in isolation.
+    Returns (ok, report).
+    """
+    manifest = json.loads(_MANIFEST.read_text())
+    assembled = catalog()
+    cands = assembled["candidates"]
+    ids = [c["candidate_id"] for c in cands]
+    per_class = {}
+    ok = True
+    for name in CLASS_NAMES:
+        slice_cands = load_class(name).candidates()
+        entry = manifest["per_class"][name]
+        match = (
+            len(slice_cands) == entry["count"]
+            and _slice_hash(slice_cands) == entry["sha256"]
+        )
+        per_class[name] = {
+            "count": len(slice_cands),
+            "manifest_count": entry["count"],
+            "hash_match": _slice_hash(slice_cands) == entry["sha256"],
+        }
+        ok = ok and match
+    report = {
+        "mode": "slice-internal",
+        "assembled_total": len(cands),
+        "manifest_total": manifest["total"],
+        "unique_ids": len(set(ids)),
+        "ids_unique": len(set(ids)) == len(ids),
+        "per_class": per_class,
+    }
+    report["ok"] = bool(
+        ok
+        and report["ids_unique"]
+        and report["assembled_total"] == report["manifest_total"]
+    )
+    return report["ok"], report
+
+
+def verify_against_pooled(pooled_path=None):
+    """Optional live-home cross-check against the pooled catalog.
+
+    Set-equality of the assembled view against the pooled source
+    file (candidate_id sets, per-class counts, full records).
+    Only meaningful where the pooled file exists (the live ir99
+    home); not part of the self-contained verify path.
+    Returns (ok, report).
     """
     pooled = json.loads((pooled_path or _POOLED_SOURCE).read_text())
     pooled_by_id = {c["candidate_id"]: c for c in pooled["candidates"]}
     assembled = catalog()
     asm_by_id = {c["candidate_id"]: c for c in assembled["candidates"]}
     report = {
+        "mode": "against-pooled",
         "pooled_total": len(pooled_by_id),
         "assembled_total": len(asm_by_id),
         "per_class": dict(Counter(c["risk_class"] for c in assembled["candidates"])),
@@ -103,11 +166,16 @@ def _main(argv):
         print(json.dumps(report, indent=2, sort_keys=True))
         print("VERIFY:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
+    if cmd == "verify-pooled":
+        ok, report = verify_against_pooled()
+        print(json.dumps(report, indent=2, sort_keys=True))
+        print("VERIFY-POOLED:", "PASS" if ok else "FAIL")
+        return 0 if ok else 1
     if cmd == "coverage":
         from detection.coverage_report import main
 
         return main()
-    print(f"usage: python3 -m detection.registry [verify|coverage]", file=sys.stderr)
+    print(f"usage: python3 -m detection.registry [verify|verify-pooled|coverage]", file=sys.stderr)
     return 2
 
 

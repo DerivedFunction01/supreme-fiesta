@@ -49,3 +49,29 @@ run, zero modules of any other class were loaded.
 AST parse green for stage_next_batch.py and queue_price3.py
 (unmodified in this tranche). The tranche-1 stage_next_batch
 dry-run result (stages 0 on the exhausted catalog) stands.
+
+## Gate 10 cure — slice-internal verify (2026-12-18)
+
+Defect: the archived mirror's registry verify failed in isolation —
+registry.py reached for research/cascade-catalog-20261217.json,
+excluded from the sync as regenerable data, while
+regenerate_catalog_slices.py rebuilt slices from that same pooled
+file. A fresh clone could not run registry verify.
+
+Cure (F5, partially landed): each class module now carries its own
+slice at classes/<class>/catalog.json; each sub-registry loads its
+slice from inside its own package. detection/catalog-manifest.json
+records per-class counts (cp 872 / fx 508 / general 204 / ir 68 /
+eq 56 / cr 40, total 1748) and a sha256 per slice over the
+canonical form (candidates sorted by candidate_id, JSON sorted
+keys, compact separators). registry.verify() is slice-internal:
+assembled counts and slice hashes against the manifest,
+candidate_id uniqueness across classes, total 1748; it reads no
+pooled file. verify_against_pooled() remains as the optional
+live-home cross-check (verify-pooled). regenerate_catalog_slices.py
+is now a live-home-only source-refresh tool that rewrites the
+class-module slices and the manifest from the pooled catalog.
+
+Live result: slice-internal verify PASS at 1748 (all six slice
+hashes match); verify-pooled PASS. Archive-isolation proof is
+recorded with the sync commit for this cure.
