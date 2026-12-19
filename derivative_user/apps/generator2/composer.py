@@ -111,7 +111,7 @@ def expand_persona(
     fiscal_year: int | None = None,
 ) -> Persona:
     """A pinned Persona stands as supplied; an archetype id expands under the seed —
-    name from the EDGAR population, anchor in the era register's span, subject form
+    name from the registrant population, anchor in the era register's span, subject form
     from the archetype's era forms, exposures and stance from the archetype record."""
     if isinstance(request.persona, Persona):
         return request.persona

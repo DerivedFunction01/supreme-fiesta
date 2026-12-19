@@ -1,6 +1,6 @@
 """Requirements-first backward derivation (plan Rulings: two construction directions,
 one contract set; spec §3.1, §3.3). Works backward from a Request's required facts:
-each fact forces antecedents, pinned persona fields are derived, and the DERIVED
+each fact forces precursors, pinned persona fields are derived, and the DERIVED
 plan is verified against a computed StateRecord; unsatisfiable sets refuse named."""
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ _BEHAVIOR_KINDS = {
 def _draw_instrument(
     inventory: Inventory, risk_class: RiskClass, era: EraId, rng: random.Random
 ) -> str:
-    """The antecedent instrument for one fact: drawn from attested stock for
+    """The precursor instrument for one fact: drawn from attested stock for
     class x era. GEN's stock is generic compositions only — the only instrument
     a gen leg may name (R-B12), the composer's own GEN draw."""
     if risk_class is RiskClass.GEN:
@@ -65,7 +65,7 @@ def _draw_instrument(
         if not pool:
             raise Refusal(
                 f"no attested generic compositions for gen x {era.value} "
-                "fill this antecedent"
+                "fill this precursor"
             )
         return rng.choice(pool).id
     return inventory.draw(rng, risk_class, era).id
@@ -79,8 +79,8 @@ def _template_index() -> dict:
 def _dedesignation_instrument(
     fact: RequiredFact, inventory: Inventory, era: EraId, rng: random.Random
 ) -> str:
-    """Antecedent instrument for a dedesignation fact, drawn against the
-    dedesignation stock: a carrier pinning a composition binds the antecedent to
+    """Precursor instrument for a dedesignation fact, drawn against the
+    dedesignation stock: a carrier pinning a composition binds the precursor to
     the pinned set; unpinned allows any drawn instrument; no carrier refuses."""
     risk_class = fact.risk_class
     assert risk_class is not None  # guarded by the caller
@@ -146,20 +146,20 @@ def _derive_legs(
     legs: list[ActionLeg],
     none_at_anchor: set[RiskClass],
 ) -> None:
-    """Append one fact's antecedent chain. The instrument is drawn
+    """Append one fact's precursor chain. The instrument is drawn
     from the attested stock for the fact's class x era; a class the
     stock cannot serve in the era is the contradiction, named."""
     risk_class = fact.risk_class
     if risk_class is None:
         raise Refusal(
             f"{_fact_label(fact)}: a fact with no class names no "
-            "antecedent this derivation can construct"
+            "precursor this derivation can construct"
         )
     drawn: list[str] = []
 
     def leg(kind: ActionKind, **kwargs: object) -> ActionLeg:
         if not drawn:
-            # The instrument is drawn only where an antecedent leg
+            # The instrument is drawn only where an precursor leg
             # places one: non-use and absence facts need none.
             try:
                 drawn.append(_draw_instrument(inventory, risk_class, era, rng))
@@ -190,7 +190,7 @@ def _derive_legs(
         )
         return
     if behavior == "absence":
-        # No-mention is its own evidence class: the antecedent is
+        # No-mention is its own evidence class: the precursor is
         # the absence itself — no leg is placed for the class.
         return
     if behavior == "mention":
@@ -347,7 +347,7 @@ def _discharge_cooccurrence(
     pinned: set[str],
     persona: Persona,
 ) -> None:
-    """Derive antecedents for the co-occurrence demand alongside the facts: a position
+    """Derive precursors for the co-occurrence demand alongside the facts: a position
     job forces an exposure-anchored holding; an absent job stays positionless
     (non-use leg or absence-fact silence); a mention job adds a leg if unspoken."""
     for job in describe_jobs(spec):

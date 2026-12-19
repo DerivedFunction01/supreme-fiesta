@@ -8,7 +8,7 @@ import os
 import shutil
 from pathlib import Path
 
-from edgar_sec.infra.storage import duckdb as edgar_duckdb
+from edgar_sec.infra.storage import duckdb as storage_duckdb
 
 from derivative_user.engine.pqfire_base import (
     LEG_SCHEMA,
@@ -60,7 +60,7 @@ class FireWriteLeg:
         if record_ids is not None:
             where = (
                 " WHERE p.record_id IN ("
-                + ",".join(edgar_duckdb.sql_literal(r) for r in record_ids)
+                + ",".join(storage_duckdb.sql_literal(r) for r in record_ids)
                 + ")"
             )
         cols = (
@@ -74,7 +74,7 @@ class FireWriteLeg:
                 "count(DISTINCT CASE WHEN f.ir_state = 'ACTIVE_YE' "
                 "THEN p.doc_id END) AS active_docs_hit"
             )
-        edgar_duckdb.copy_query_to_parquet(
+        storage_duckdb.copy_query_to_parquet(
             self.con,
             f"SELECT {cols} FROM {self._postings_source()} p "
             f"JOIN frame f "
@@ -89,7 +89,7 @@ class FireWriteLeg:
         if record_ids is not None:
             where = (
                 " WHERE record_id IN ("
-                + ",".join(edgar_duckdb.sql_literal(r) for r in record_ids)
+                + ",".join(storage_duckdb.sql_literal(r) for r in record_ids)
                 + ")"
             )
         totals_sql = (
@@ -172,7 +172,7 @@ class FireWriteLeg:
         on the narrow keys, streamed under the declared schema, chunks cast to it."""
         import pyarrow.parquet as _pq
 
-        where = f" WHERE record_id = {edgar_duckdb.sql_literal(record_id)}"
+        where = f" WHERE record_id = {storage_duckdb.sql_literal(record_id)}"
         batches = [
             (src, a, b)
             for src in sources
@@ -181,7 +181,7 @@ class FireWriteLeg:
             )
         ]
         if not batches:
-            edgar_duckdb.copy_query_to_parquet(
+            storage_duckdb.copy_query_to_parquet(
                 self.con,
                 f"SELECT {select_cols} FROM {sources[0]}{where}",
                 out_path,
@@ -197,7 +197,7 @@ class FireWriteLeg:
             prev_last = None
             for i, (src, a, b) in enumerate(batches):
                 p = tmp / f"chunk-{i:04d}.parquet"
-                edgar_duckdb.copy_query_to_parquet(
+                storage_duckdb.copy_query_to_parquet(
                     self.con,
                     f"SELECT {select_cols} FROM {src}{where}"
                     f" AND posting_seq BETWEEN {a} AND {b}",
@@ -257,7 +257,7 @@ class FireWriteLeg:
             out_dir / f"{stem}-legs.parquet",
             LEG_SCHEMA,
         )
-        lit = edgar_duckdb.sql_literal(record_id)
+        lit = storage_duckdb.sql_literal(record_id)
         if epochs:
             for t in epochs:
                 drop_sql = f"DROP TABLE {t}"

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 import pyarrow as pa
-from edgar_sec.infra.storage import duckdb as edgar_duckdb
+from edgar_sec.infra.storage import duckdb as storage_duckdb
 
 from derivative_user.engine import hitcontext as hc
 from derivative_user.engine.families import hitcache as famcache
@@ -183,7 +183,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         for part in parts:
             part_sql = (
                 "SELECT doc_id, seg_index, seg_kind, text_raw, "
-                "text_canon FROM " + edgar_duckdb.sql_literal(str(part))
+                "text_canon FROM " + storage_duckdb.sql_literal(str(part))
             )
             reader = stream_batches(self.con, part_sql, 512)
             for rb in reader:
@@ -297,7 +297,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
                 if self._shard_stands(key, manifest):
                     load_sql = (
                         "INSERT INTO spans SELECT * FROM "
-                        + edgar_duckdb.sql_literal(str(self._shard_path(key)))
+                        + storage_duckdb.sql_literal(str(self._shard_path(key)))
                     )
                     self.con.execute(load_sql)
                     covered[key] = todo.pop(key)
@@ -371,11 +371,11 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
             (self.cache_home / self.part_digest).mkdir(parents=True, exist_ok=True)
             written: dict[str, int] = {}
             for key in todo:
-                written[key] = edgar_duckdb.copy_query_to_parquet(
+                written[key] = storage_duckdb.copy_query_to_parquet(
                     self.con,
                     "SELECT pat_key, leaf_id, doc_id, seg_index, "
                     "start_tok, end_tok FROM spans WHERE pat_key = "
-                    + edgar_duckdb.sql_literal(key),
+                    + storage_duckdb.sql_literal(key),
                     self._shard_path(key),
                 )
             mpath, standing = self._cache_manifest()
@@ -509,7 +509,7 @@ class FireEngine(SpansCacheLeg, SqlEngagementLeg, FireWriteLeg):
         # Chunk-lockstep merge, never a sorted stream: the
         # admitted keys sort once in Python, each chunk reads
         # its spans and segment rows through unsorted joins.
-        pat_in = ",".join(edgar_duckdb.sql_literal(k) for k in key_list)
+        pat_in = ",".join(storage_duckdb.sql_literal(k) for k in key_list)
         for start in range(0, len(admitted_keys), 512):
             chunk = admitted_keys[start : start + 512]
             self.con.execute(

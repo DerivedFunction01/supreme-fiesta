@@ -47,16 +47,16 @@ class RootPaths:
         return self.var_dir / "stores" / name
 
     @property
-    def edgar_pkg_archive(self) -> Path:
-        """The vendored edgar exposure archive, at the root."""
+    def vendored_pkg_archive(self) -> Path:
+        """The vendored exposure archive, at the root."""
         return self.root / "pkg.tar.gz"
 
     @property
-    def edgar_pkg_manifest(self) -> Path:
-        """The vendored edgar exposure manifest, at the root."""
+    def vendored_pkg_manifest(self) -> Path:
+        """The vendored exposure manifest, at the root."""
         return self.root / "pkg-manifest.json"
 
     @property
-    def edgar_pkg_dir(self) -> Path:
-        """The vendored edgar extraction root, under var/."""
-        return self.var_dir / "edgar-pkg"
+    def vendored_pkg_dir(self) -> Path:
+        """The vendored extraction root, under var/."""
+        return self.var_dir / "vendored-pkg"

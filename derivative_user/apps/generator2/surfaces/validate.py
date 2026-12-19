@@ -495,7 +495,7 @@ def name_form(root: Path) -> tuple[Finding, ...]:
                 Finding(
                     "name-form",
                     override.name,
-                    "EDGAR population unavailable: override cannot be verified",
+                    "registrant population unavailable: override cannot be verified",
                 )
             )
             continue
@@ -504,7 +504,7 @@ def name_form(root: Path) -> tuple[Finding, ...]:
                 Finding(
                     "name-form",
                     override.name,
-                    "persona override name is not in the EDGAR population",
+                    "persona override name is not in the registrant population",
                 )
             )
     return tuple(findings)
