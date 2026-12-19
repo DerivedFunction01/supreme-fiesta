@@ -1,7 +1,7 @@
 # Branch model — transition states, era requirements, and conditional burden
 
 Status: DRAFT, unadopted. A design proposal for the cascade's next form, written for owner review and extension. Nothing in this spec displaces gold production, the register's read-based states, or the standing cascade until a section prices to the register's bar under §7.
-Companions: SPEC.md (states, eras, sequence), QUERY-TREE-PLAN.md (the boolean tree this model restructures), pricing/precision-pricing-rule.md (bare instrument names price as recall only), mining/sliding-window-pass1.md and the template emission (phrases as [INSTRUMENT] templates), lanes/10-termination.md and lanes/11-nonuse.md (the exit and nonuse sets), acct-cik's evidence taxonomy (`defs/prefiltered_lib.py`, `defs/verb_core.py`, `defs/acct_std.py`) as the branch grammar's seed — every shape derived from it enters loose, under SPEC.md §1's provenance rule.
+Companions: STRATEGY-SPEC.md (states, eras, sequence), QUERY-TREE-PLAN.md (the boolean tree this model restructures), the precision-pricing rule (bare instrument names price as recall only), the sliding-window pass account and the template emission (phrases as [INSTRUMENT] templates), the termination and nonuse lane records (the exit and nonuse sets), acct-cik's evidence taxonomy (`defs/prefiltered_lib.py`, `defs/verb_core.py`, `defs/acct_std.py`) as the branch grammar's seed — every shape derived from it enters loose, under STRATEGY-SPEC §1's provenance rule.
 
 ## 0. The claim
 
@@ -15,7 +15,7 @@ This side of the model is neither recall-shaped nor precision-shaped: a branch i
 
 ## 1. The transition model
 
-States per CIK × class × fiscal year, as in SPEC.md §1: INACTIVE / ACTIVE_YE / EXITED_YE, with the DEDESIGNATED flag orthogonal. Four marker families, each an EFTS-bindable form:
+States per CIK × class × fiscal year are STRATEGY-SPEC §1's (INACTIVE / ACTIVE_YE / EXITED_YE, with the DEDESIGNATED flag orthogonal); this model binds transition evidence to them. Four marker families, each an EFTS-bindable form:
 
 - **Entry** — instrument + entry verbs (entered into, executed, purchased) bound to a year: a transition into holding.
 - **Held at the anchor** — instrument + a quantified position (notional / fair value) bound to the fiscal year-end date: the amount+anchor construction the tagger credits as position evidence.
@@ -42,11 +42,11 @@ Boilerplate is a detectable class with stable per-era signatures, not a residual
 
 ## 3. Era requirement inventories — the slot sets
 
-Per SPEC.md §3's era boundaries. Each era's slot set is the disclosure its standards require of a holder; X/Y/Z are not invented categories, they are the era's checklist.
+Era boundaries are STRATEGY-SPEC §3's; this section states each era's slot set, not the framework. Each era's slot set is the disclosure its standards require of a holder; X/Y/Z are not invented categories, they are the era's checklist.
 
 - **Pre-FAS 133 (before FY2001)** — SFAS 105/107/119: fair value disclosure (107); notional/contract amounts encouraged, not required (119). The slot set is thin by construction: the burden tree is genuinely weak in this era, positions surface in prose and in odd locations (debt footnotes, commitments), and the model's output must say so rather than borrow later eras' strength.
 - **FAS 133 (FY2001–FY2008)** — ¶44–45: objectives and strategies; the designation category (fair value / cash flow / foreign currency hedge); notional and fair value; gains and losses and where they are reported; AOCI amounts for cash flow hedges. The first full slot set.
-- **FAS 161 (FY2009–FY2012)** — the slots change medium: fair values and gains/losses in required tabular form by category; credit-risk contingent features. Slot evidence becomes table shapes and captions — EFTS spots presence, the slot check itself is read-stage over linearized table evidence (SPEC.md §2: no table geometry anywhere in this programme).
+- **FAS 161 (FY2009–FY2012)** — the slots change medium: fair values and gains/losses in required tabular form by category; credit-risk contingent features. Slot evidence becomes table shapes and captions — EFTS spots presence, the slot check itself is read-stage over linearized table evidence (STRATEGY-SPEC §2: no table geometry anywhere in this programme).
 - **Offsetting (FY2013–FY2018)** — ASU 2011-11 / 2013-01: the gross / offset / net table for positions under master netting. The slot is arithmetic in form (gross = offset + net) — the strongest slot shape, because boilerplate cannot fake a footing table.
 - **ASU 2017-12 (FY2019– )** — hedge presentation and disclosure amendments; cumulative-basis-adjustment and de-designation language changes shape, and the exit branch's vocabulary changes with it.
 
@@ -94,16 +94,16 @@ Every branch condition and slot carries one of three dispositions, stated on its
 - **R5 — Venue compute only.** All counting runs on the venue fleet over stored bodies and the harvest store; nothing runs on the Muse VM.
 - **R6 — Table slots.** FAS 161-and-later tabular slots are checked over linearized table evidence in captured fixtures; no geometry is preserved or required.
 - **R7 — Sequence.** Noise inventory + conditional-burden pricing first (pre-133 cell), requirement inventories per era second, transition composition third. Nothing in this spec displaces gold production; the branch build staffs alongside it.
-- **R8 — Provenance.** Every acct-cik-derived shape enters loose (SPEC.md §1) and is promoted only on stored counts and adjudicated specimens, as elsewhere in the programme.
+- **R8 — Provenance.** Every acct-cik-derived shape enters loose (STRATEGY-SPEC §1) and is promoted only on stored counts and adjudicated specimens, as elsewhere in the programme.
 - **R9 — Depth discipline.** Tree depth grows only where a node prices a split (§7, node value); no level is added by symmetry, completeness, or analogy to another era's tree. Each era's tree is built to that era's inventories and measured population, independently.
 
 ## 9. Open questions — extension points
 
-- **In-year dating.** 10-Q filings date entries and exits inside the year (SPEC.md §4 names 10-Q for in-year initiation/termination dating): does the transition model run at quarter grain, with the 10-K as the year-end anchor read?
+- **In-year dating.** 10-Q filings date entries and exits inside the year (STRATEGY-SPEC §4 names 10-Q for in-year initiation/termination dating): does the transition model run at quarter grain, with the 10-K as the year-end anchor read?
 - **DEDESIGNATED as its own state machine.** Designation state and position state are coupled but distinct (a contract can outlive its designation; AOCI can outlive the contract). Two coupled transition models, or one model with the flag as a sub-state?
-- **Comparative-column disappearance** as an exit signal (SPEC.md §1 names it as candidate EXITED evidence): a position present in the prior-year column and absent in the current — a transition read from table structure, priced how?
+- **Comparative-column disappearance** as an exit signal (STRATEGY-SPEC §1 names it as candidate EXITED evidence): a position present in the prior-year column and absent in the current — a transition read from table structure, priced how?
 - **Firm-level boilerplate profile.** Genre presence is a property of the filing, not of the class: compute the noise-context map once per filing and share it across all five classes, rather than detecting per class.
 - **Graded burden.** The burden rule as stated is binary per genre (present → full slots; absent → weak form). Should partial slot sets grade the disposition (route-to-read thresholds) instead?
 - **Industry strata.** Financial firms' disclosure regimes differ inside every era (SFAS 119's population was largely financial): does the noise inventory split by industry stratum, and does the burden rule follow the split?
 - **Zero-leg forms beyond negation words.** Zero-valued and dashed table rows, "none" in amount columns, and comparative columns that zero out — which of these are EFTS-spottable, and which are read-stage only?
-- **Scope-exception kinds.** NPNS physical contracts, equity-compensation sentences, and legal senses of "derivative" (SPEC.md §1's candidate non-evidence): branch kinds of their own, or noise genres inside §4?
+- **Scope-exception kinds.** NPNS physical contracts, equity-compensation sentences, and legal senses of "derivative" (STRATEGY-SPEC §1's candidate non-evidence): branch kinds of their own, or noise genres inside §4?
