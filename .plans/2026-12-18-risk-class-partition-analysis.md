@@ -1,7 +1,7 @@
 # Risk-Class Partition — Two-Side Structural Analysis
 
-Status: findings, 2026-12-18. Companion plan:
-2026-12-18-risk-class-partition.md. Fork material read as text only;
+Status: findings. Companion plan:
+`2026-12-18-risk-class-partition.md`. Fork material read as text only;
 nothing run, imported, or copied from any fork drop.
 
 ## Findings
@@ -116,7 +116,7 @@ truth until each consumer is re-pointed in the same act that proves
 its per-class replacement equal. Form and order are in the companion
 plan.
 
-## Target architecture — registry/module form (owner direction, 2026-12-18 17:41 EST)
+## Target architecture — registry/module form (owner direction)
 
 Neither a bunch of loose per-class files nor a monolith: one entry
 file registers each risk class, and each class is itself a module
