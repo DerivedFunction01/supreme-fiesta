@@ -30,10 +30,10 @@ PATTERNS = [
 ]
 RULE = "live-specifics"
 
-# Sanctioned data carries, by exact path: the frozen IR frame,
-# its freeze record, the vendored manifest, the docs record.
+# Sanctioned data carries, by exact path: the frozen IR frame's
+# freeze record, the vendored manifest, the docs record. (The frame
+# itself stands in the gold bucket, outside the scanned tree.)
 _SANCTIONED_PATHS = {
-    "derivative_user/engine/ir99-frozen-frame-1675.csv",
     "derivative_user/engine/irscore-freeze.json",
     "pkg-manifest.json",
     "docs/CHECKLIST.md",
