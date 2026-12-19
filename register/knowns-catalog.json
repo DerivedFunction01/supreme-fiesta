@@ -1,0 +1,19 @@
+{
+  "catalog": "register-knowns",
+  "home": "hf bucket open-edgar-sec/derivatives-bridge",
+  "parts": [
+    {
+      "path": "register/knowns/base.parquet",
+      "kind": "base",
+      "format": "parquet",
+      "rows": 66214,
+      "bytes": 12694227,
+      "sha256": "b0ff7c2c9941b47bebf91b83157fe7659f845f1cffe9d2e43ea332fd2e6cb62a",
+      "source_csv_sha256": "8137d0eae1f3538ae7cbff71f710e1c6dd5cf544f570f1d021f4cca0d6f462f2",
+      "source_csv_bytes": 66972420,
+      "source_csv_lines": 66215
+    }
+  ],
+  "total_rows": 66214,
+  "read": "Materialize the parts in order (base first, then delta parts in name order) to rebuild the knowns register; each catch-up appends one delta part and updates this manifest in the same landing. The CSV monolith does not return to git in any form."
+}

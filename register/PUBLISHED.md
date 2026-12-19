@@ -73,10 +73,13 @@ the bucket.
 
 The register store's published life stands as above. In this tree,
 `register/` carries this doc, the catalog wrapper
-(`register/gold_catalog.py`), and the working register faces
-`register/knowns.csv` and `register/counts.csv` in their current forms,
-landed under the Step 1B closure (owner ruling of 2026-12-18: no
-local-only substance, no permanent exceptions).
+(`register/gold_catalog.py`), and `register/counts.csv`. The knowns
+register does not ride git as a monolith in any form: it rides the dag
+catalog method on the Hugging Face bucket
+**open-edgar-sec/derivatives-bridge** — a parquet base part plus one
+part file per delta/catch-up — under the manifest at
+`register/knowns-catalog.json` (per-part sha256 and row counts), and
+readers resolve the register through that manifest.
 `register/register.duckdb` is not carried in this tree.
 
 ## Freeze face (owner ruling, 2026-12-11)
