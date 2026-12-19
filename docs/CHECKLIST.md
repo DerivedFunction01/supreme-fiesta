@@ -81,7 +81,7 @@ the program's research area.
   presence; absence carries the positive mass). No role.
 - **1.13 P-11 at its standing width**: separates-below-bar: doc
   precision .872 at NEAR(35), carried with the .872 named (executor
-  ruling 2026-12-09).
+  ruling).
 - **1.14 P-01's presence-leg scaffolding**: separates-below-bar as
   shipped: 928 of 950 postings are presence-leg-only; the pair leg
   stands re-priced at NEAR(20), 10 docs all ACTIVE_YE.
@@ -970,7 +970,7 @@ USER_ANY.
   1 unreadable-by-disclosure; no cell open): it fires only on
   Darling 916540 FY2012 ir (all four legs) and the Intuit tail.
   Intuit 896878 FY2009 ir is the boundary fire (signature fires on
-  a case closed Mar 2007, register truth INACTIVE: the
+  a case already closed at filing, register truth INACTIVE: the
   anchor-window binding must come from outside the signature).
   Home Depot 354950 FY2013 fx is unreadable-by-disclosure, closed
   as a property of the filing. The AOCI phrase/NEAR forms cannot
@@ -1002,7 +1002,7 @@ USER_ANY.
   forward prose under a dedicated note heading; the window did not
   separate, the whole filing did: resolved at the register:
   panel INACTIVE confirmed on the express zero-position statement
-  at the fiscal year-end, January 1, 2005; the pass-2 disposition
+  at the fiscal year-end; the pass-2 disposition
   sustained in full). The fxstmt tier NEAR20 prices P .875
   post-2001, era-bound; pre-2001 FX leaves ride the notional/
   fair-value anchors. The exchange family is carried as context
@@ -1858,7 +1858,7 @@ Items the read set answers or closes stand in §9, not here.
   read), FF-3 1490906_2010 (delegate-to-EX-13; capture commissioned
   to lane 02, completion on landing plus re-issuance), FF-5
   23738_1999 (CNG; waits on lane 02's capture of Exhibit I to CNG's
-  Form 8-K filed January 27, 2000: verified not in the landed
+  Form 8-K: verified not in the landed
   10-K405 bundle; five rows stand UNRESOLVED meanwhile, at lane 14
   for the re-read and at lane 13 as a standing item). FF-4
   16875_2000 is terminal (§9). 60714 FY2002 resolves the day its
@@ -1874,7 +1874,7 @@ Items the read set answers or closes stand in §9, not here.
   accessions; 7 keys stand in the parser-link cure; packets issue to
   lane 14's pool reads in tranches as they land (166 issued keys are
   claimed and read in pool form, tranches 1–5 deposited). Lane 14's
-  stop on this item stands since 2026-11-30.
+  stop on this item stands.
 - **8.32 Coverage backfill and the blind re-read audit**: INACTIVE
   heads lacking a whole-coverage read attestation (89 keys / 55
   INACTIVE heads on the register basis; 43 rows carrying the NU-0
@@ -1944,7 +1944,7 @@ Items the read set answers or closes stand in §9, not here.
   return into store/efts with per-cell completeness verified against
   merged counts; the draw-queue buffer refresh (strata below the
   20-unconsumed line; the refresh is owed before the next batch
-  needs it, not at exhaustion; the queue of record is the 2026-12-06
+  needs it, not at exhaustion; the queue of record is the standing
   refresh, 500 rows, seed 20261207); the EQ seed growth queue; the
   payload_pruned_export_debt stop (c01l, c04l, c24l, c27l landed and
   verified; the stop discharges when all seven tranches stand
@@ -2149,8 +2149,8 @@ stands in §8 (36 entries).
    batch accounts verify d1.2 at $0.000044–0.000048 realized against
    its $0.000046/decision price; decision-model Tier Full at $78;
    Leg A binds on 4,000 firm-years processed or $8.00 of Leg A stage
-   spend, ~$0.73 reserved for Leg B). This entry (2026-11-30)
-   post-dates and supersedes RECONCILIATION §5(e)'s OPEN reading.
+   spend, ~$0.73 reserved for Leg B). This entry
+   supersedes RECONCILIATION §5(e)'s OPEN reading.
 2. The §5 EX-13 decision (exclude-as-duplicate vs
    name-as-sole-carrier): answered by the overlap census:
    sole-carrier (§7.14).
@@ -2201,9 +2201,9 @@ stands in §8 (36 entries).
     class-rows in one lane-07 deposit).
 18. 230498 FY1999: TERMINAL at partial coverage on a verified
     double absence (no EX-13 block in acc 0000950144-99-014253; no
-    exhibit-only accession in the 1999-09-01 → 2000-09-30
-    submissions index); its five UNRESOLVED rows are the terminal
-    state on EDGAR evidence.
+    exhibit-only accession in the submissions index over the
+    filer's fiscal-year window); its five UNRESOLVED rows are the
+    terminal state on EDGAR evidence.
 19. FF-4 16875_2000: terminal (paper-filed 40-F; no electronic
     carrier exists; a completion read stands only if a carrier
     designation on the 732485 pattern is made and a landing
@@ -2226,8 +2226,7 @@ stands in §8 (36 entries).
     joint record (final account stands with no cell open; the
     Santander single-cell re-fire landed on both sides).
 25. Lane 10's term v1 body price and the t+1 collapse item:
-    closed (t+1 collapse eliminated as an input, priced
-    2026-11-30).
+    closed (t+1 collapse eliminated as an input, as priced).
 26. Lane 14's pass-3 register-basis leg and pass-2-edition joint
     leg: discharged in pricing/cr-pass3.md and its addendum.
 27. Lane 15's growth-queue pricing, tree pass 2, and collision
@@ -2289,7 +2288,7 @@ the finding surface.
   the finding surface; its §1/§2 entries stand consolidated at
   §1/§2 here, at their strongest measured faces.
 
-## 10. Binding, derivation-standard, and scanner faces (2026-12-13)
+## 10. Binding, derivation-standard, and scanner faces
 
 Source: the binding audit of the derived battery, the sentence →
 template → query method amendment, the re-derivation sequence,
@@ -2359,7 +2358,7 @@ verdict refuses it.
   instrument and immaterial/zero co-bound in one adjacency path,
   is the admitted form of a zero claim).
 
-### The derivation standard (owner direction, 2026-12-13)
+### The derivation standard (owner direction)
 
 - **10.9 Sentence → template → query**: every derived form
   begins from a fixture sentence, templated into named slots
@@ -2369,7 +2368,7 @@ verdict refuses it.
   compiles to ordered/near joins over the slots, span-bound
   Within sentences, the source sentence carried as provenance.
   No fixture sentence, no battery entry. The standard stands in
-  the plan's records as the 2026-12-13 amendment.
+  the plan's records as the standing amendment.
 
 ### Gemini-line behaviors (distilled from the delta accounts)
 
@@ -2513,8 +2512,8 @@ verdict refuses it.
 
 The binding instantiation of the query-procedure rules register
 (register of record: ir99-research/
-query-procedure-rules-register-20261214.md, Pole T pass,
-2026-12-14; the generic procedure text lives in the
+query-procedure-rules-register-20261214.md, Pole T pass;
+the generic procedure text lives in the
 retrospective_analysis skill, routed to the spec seat — this
 section carries the programme's binding form and its specimens,
 and is cited from SPEC §7). Motivating defect, of record:
@@ -2581,8 +2580,7 @@ does not stand until re-priced under it.
   the anchor precondition (SPEC §7, retroactive); the decision
   rule travels with the count (10.25); the three-legged test —
   counts + stored hit sets + scored readings (SPEC §7); the
-  fixed drawn proof face (ir-nine-nine plan amendments,
-  2026-12-12).
+  fixed drawn proof face (ir-nine-nine plan amendments).
 
 ### Modification — before any write-off
 
