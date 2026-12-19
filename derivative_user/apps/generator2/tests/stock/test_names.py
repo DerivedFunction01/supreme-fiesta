@@ -1,4 +1,4 @@
-"""Names seam over the program's EDGAR population (census S11, §7.4):
+"""Names seam over the program's filings population (census S11, §7.4):
 snapshot 91a826d83fc79d1e company_profiles, ticker listings only,
 baked at data/entities/population.parquet: 10,439 rows, 8,032 registrants."""
 

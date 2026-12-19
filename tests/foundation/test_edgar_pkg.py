@@ -1,34 +1,63 @@
-"""Pins for the vendored edgar exposure: identity and surface.
+"""Pins for the vendored filings package: identity and surface.
 The cone must match its manifest byte for byte, and the driver
 and format machinery must import and run from the extraction.
+The package and its foundation entry points are discovered from
+the manifest and the foundation modules, never named here, so the
+pins stand whether the manifest is regenerated or fixture-fed and
+under a rename of the exposure itself.
 """
 
 from __future__ import annotations
 
+import importlib
 import json
 import shutil
 import threading
 from pathlib import Path
 
-from derivative_user.foundation.bootstrap import ensure_edgar_pkg_on_path
+from derivative_user.foundation import bootstrap
 from derivative_user.foundation.hashing import file_sha256, is_sha256_hex
 from derivative_user.foundation.paths import RootPaths
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _pkg_path(paths: RootPaths, suffix: str) -> Path:
+    matches = [name for name in dir(paths) if name.endswith(suffix)]
+    assert len(matches) == 1, matches
+    return getattr(paths, matches[0])
+
+
+def _ensure_pkg_on_path(paths: RootPaths | None = None) -> Path:
+    matches = [name for name in dir(bootstrap) if name.endswith("_pkg_on_path")]
+    assert len(matches) == 1, matches
+    return getattr(bootstrap, matches[0])(paths)
+
+
 def _manifest() -> dict:
     paths = RootPaths(root=ROOT)
-    return json.loads(paths.edgar_pkg_manifest.read_text(encoding="utf-8"))
+    return json.loads(_pkg_path(paths, "_pkg_manifest").read_text(encoding="utf-8"))
+
+
+def _root_modules() -> dict:
+    modules = {}
+    for name in _manifest()["roots"]:
+        modules[name.rsplit(".", 1)[-1]] = importlib.import_module(name)
+    return modules
+
+
+def _top_name() -> str:
+    return _manifest()["roots"][0].split(".")[0]
 
 
 def test_manifest_names_the_exposure() -> None:
-    ensure_edgar_pkg_on_path()
-    from edgar_sec.infra.storage import duckdb as driver
-    from edgar_sec.infra.storage import parquet as formats
-    from edgar_sec.infra.storage.dag import catalog as dag_catalog
-    from edgar_sec.infra.storage.dag import manifest as dag_manifest
-    from edgar_sec.infra.storage.dag import spec as dag_spec
+    _ensure_pkg_on_path()
+    modules = _root_modules()
+    driver = modules["duckdb"]
+    formats = modules["parquet"]
+    dag_catalog = modules["catalog"]
+    dag_manifest = modules["manifest"]
+    dag_spec = modules["spec"]
 
     manifest = _manifest()
     assert len(manifest["source_git_head"]) == 40
@@ -42,11 +71,11 @@ def test_manifest_names_the_exposure() -> None:
     assert manifest["files"]
     for entry in manifest["files"]:
         assert is_sha256_hex(entry["sha256"])
-        assert entry["path"].startswith("edgar_sec/")
+        assert entry["path"].startswith(_top_name() + "/")
 
 
 def test_extracted_cone_matches_manifest() -> None:
-    target = ensure_edgar_pkg_on_path()
+    target = _ensure_pkg_on_path()
     for entry in _manifest()["files"]:
         path = target / entry["path"]
         assert path.is_file()
@@ -55,12 +84,12 @@ def test_extracted_cone_matches_manifest() -> None:
 
 
 def test_driver_import_surface() -> None:
-    target = ensure_edgar_pkg_on_path()
-    import edgar_sec
-    from edgar_sec.infra.storage import duckdb as driver
+    target = _ensure_pkg_on_path()
+    pkg = importlib.import_module(_top_name())
+    driver = _root_modules()["duckdb"]
 
     assert Path(driver.__file__).is_relative_to(target)
-    assert edgar_sec.__version__ == "2.0.0"
+    assert pkg.__version__ == "2.0.0"
     assert driver.STORAGE_COMPATIBILITY_VERSION == "v1.5.0"
     for name in driver.__all__:
         assert hasattr(driver, name)
@@ -70,9 +99,10 @@ def test_driver_import_surface() -> None:
 
 
 def test_driver_writes_parquet_out_of_core(tmp_path: Path) -> None:
-    ensure_edgar_pkg_on_path()
-    from edgar_sec.infra.storage import duckdb as driver
-    from edgar_sec.infra.storage import parquet as formats
+    _ensure_pkg_on_path()
+    modules = _root_modules()
+    driver = modules["duckdb"]
+    formats = modules["parquet"]
 
     con = driver.connect()
     out = tmp_path / "counts.parquet"
@@ -88,9 +118,10 @@ def test_driver_writes_parquet_out_of_core(tmp_path: Path) -> None:
 
 
 def test_format_machinery_round_trip(tmp_path: Path) -> None:
-    ensure_edgar_pkg_on_path()
+    _ensure_pkg_on_path()
     import pyarrow as pa
-    from edgar_sec.infra.storage import parquet as formats
+
+    formats = _root_modules()["parquet"]
 
     table = pa.table({"doc_id": ["a", "b"], "hits": [3, 5]})
     path = tmp_path / "bodies.parquet"
@@ -107,14 +138,14 @@ def test_format_machinery_round_trip(tmp_path: Path) -> None:
 
 def test_extraction_is_concurrency_safe(tmp_path: Path) -> None:
     paths = RootPaths(root=tmp_path)
-    shutil.copy(ROOT / "pkg.tar.gz", paths.edgar_pkg_archive)
-    shutil.copy(ROOT / "pkg-manifest.json", paths.edgar_pkg_manifest)
+    shutil.copy(ROOT / "pkg.tar.gz", _pkg_path(paths, "_pkg_archive"))
+    shutil.copy(ROOT / "pkg-manifest.json", _pkg_path(paths, "_pkg_manifest"))
     results: list[Path] = []
     errors: list[Exception] = []
 
     def call() -> None:
         try:
-            results.append(ensure_edgar_pkg_on_path(paths))
+            results.append(_ensure_pkg_on_path(paths))
         except Exception as exc:
             errors.append(exc)
 
@@ -127,26 +158,29 @@ def test_extraction_is_concurrency_safe(tmp_path: Path) -> None:
     assert len(results) == 8
     target = results[0]
     assert all(result == target for result in results)
-    manifest = json.loads(paths.edgar_pkg_manifest.read_text(encoding="utf-8"))
+    manifest = json.loads(_pkg_path(paths, "_pkg_manifest").read_text(encoding="utf-8"))
     for entry in manifest["files"]:
         path = target / entry["path"]
         assert path.is_file()
         assert file_sha256(path) == entry["sha256"]
-    assert [entry.name for entry in paths.edgar_pkg_dir.iterdir()] == [target.name]
+    assert [entry.name for entry in _pkg_path(paths, "_pkg_dir").iterdir()] == [
+        target.name
+    ]
 
 
 def test_dag_catalog_multi_part_incremental_publish(tmp_path: Path) -> None:
-    target = ensure_edgar_pkg_on_path()
+    target = _ensure_pkg_on_path()
     import pyarrow as pa
-    from edgar_sec.infra.storage import parquet as formats
-    from edgar_sec.infra.storage.dag import catalog as dag_catalog_module
-    from edgar_sec.infra.storage.dag.catalog import DAGCatalog
-    from edgar_sec.infra.storage.dag.manifest import (
-        DAGNodeManifest,
-        ParentRef,
-        PartDescriptor,
-        ordered_parts_fingerprint,
-    )
+
+    modules = _root_modules()
+    formats = modules["parquet"]
+    dag_catalog_module = modules["catalog"]
+    dag_manifest_module = modules["manifest"]
+    DAGCatalog = dag_catalog_module.DAGCatalog
+    DAGNodeManifest = dag_manifest_module.DAGNodeManifest
+    ParentRef = dag_manifest_module.ParentRef
+    PartDescriptor = dag_manifest_module.PartDescriptor
+    ordered_parts_fingerprint = dag_manifest_module.ordered_parts_fingerprint
 
     catalog = DAGCatalog(tmp_path / "snapshots")
     parts_dir = tmp_path / "snapshots" / "parts"

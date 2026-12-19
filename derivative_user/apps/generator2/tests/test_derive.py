@@ -1,4 +1,4 @@
-"""derive.py: backward derivation — requirements derive antecedents
+"""derive.py: backward derivation — requirements derive precursors
 (persona pins, plan legs, anchor), verified against the state
 channel; unsatisfiable sets refuse named; absence ≠ explicit non-use."""
 
@@ -23,7 +23,7 @@ def _origin_value(plan) -> str:
     return getattr(plan.origin, "value", plan.origin)
 
 
-def test_expired_requirement_derives_antecedents() -> None:
+def test_expired_requirement_derives_precursors() -> None:
     req = Request(
         era=EraId.OFFSETTING_ASU,
         persona="manufacturer",
@@ -109,9 +109,9 @@ def test_nonuse_and_absence_stay_distinct() -> None:
     assert all(p.risk_class is not RiskClass.CR for p in absence.state.positions)
 
 
-def test_ir_dedesignated_requirement_derives_swap_antecedent() -> None:
+def test_ir_dedesignated_requirement_derives_swap_precursor() -> None:
     # IR dedesignation stock speaks only of the swap (carriers pin it):
-    # the antecedent draws against that stock; the position dedesignates.
+    # the precursor draws against that stock; the position dedesignates.
     req = Request(
         era=EraId.FAS161,
         persona="manufacturer",
@@ -150,7 +150,7 @@ def test_ir_dedesignated_pre2001_names_the_carrier_gap() -> None:
 
 
 def test_gen_requirements_derive_all_four_states() -> None:
-    # GEN four states, requirements-first: antecedent draw is the generic
+    # GEN four states, requirements-first: precursor draw is the generic
     # pool; a nonuse leg fills no instrument; event forms stand generic.
     held = generate.generate(
         Request(
