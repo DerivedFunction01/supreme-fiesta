@@ -82,10 +82,10 @@ def test_entities_load_and_class_by_underlying() -> None:
 
 
 def test_templates_tree_carries_the_step_4_stock() -> None:
-    # Pin history: 542 at step 4 (21 table records load elsewhere), +144 step-6
-    # top-ups, +188 build-out, -1 N5 M2, +7 R-1, +240 G-17, +5 Step 2, +3 cap = 1128.
+    # Pin history: 542 at step 4, +144 step-6 top-ups, +188 build-out, -1 N5
+    # M2, +7 R-1, +240 G-17, +5 Step 2, +3 cap = 1128, +10 G2G-008 Step 2 = 1138.
     loaded = templates.load_templates()
-    assert len(loaded) == 1128
+    assert len(loaded) == 1138
     assert {key.split("/")[0] for key in loaded} == {
         "contexts",
         "cp",

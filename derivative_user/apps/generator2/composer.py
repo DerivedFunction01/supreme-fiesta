@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import PurePosixPath
 
-from generator2 import derive, engine, quantities, sections, table_engine
+from generator2 import companion, derive, engine, quantities, sections, table_engine
 from generator2.contracts import (
     ActionKind,
     ActionLeg,
@@ -457,6 +457,8 @@ def _fix_position_facts(
     ctx.position_facts = facts
 
 
+# `companion_renders` (G2G-009 form 1a): opt-in, default off, population-changing.
+# False: no companion path runs, rng unchanged; True: joins `renders` only.
 def assemble(
     request: Request,
     seed: int,
@@ -464,6 +466,7 @@ def assemble(
     list_pattern_override: str | None = None,
     document: str = "doc-1",
     deck: sections.DrawDeck | None = None,
+    companion_renders: bool = False,
 ) -> Specimen:
     """Assemble a specimen: persona, plan (derived where requirements are carried, else
     projected), sections via the one engine, computed StateRecord, any co-occurrence
@@ -592,6 +595,28 @@ def assemble(
             renders.append(naming)
             leg_renders.append((leg, naming))
             note_corroborations(naming, leg.risk_class)
+        if (
+            companion_renders
+            and leg.kind in USE_KINDS
+            and leg.risk_class is not RiskClass.GEN
+        ):
+            # Companion positions render (G2G-009 form 1a): a second positions-family
+            # render for this leg, distinct record, `renders` only — state untouched.
+            extra = companion.pos_companion(
+                data,
+                leg,
+                ctx,
+                seed=seed,
+                renders_count=len(renders),
+                era=persona.era.value,
+                issuer_side=leg.instrument in issuer_instruments,
+                standing_pairs=len(standing),
+                glue_ready=glue_ready,
+                deck=deck,
+                leg_renders=leg_renders,
+            )
+            if extra is not None:
+                renders.append(extra)
     for risk_class in {
         leg.risk_class for leg in plan.legs if leg.kind is ActionKind.MENTION
     }:
@@ -636,6 +661,20 @@ def assemble(
             )
             renders.append(result)
             classification_renders.append((leg, result))
+            if companion_renders:
+                # Companion designation render (G2G-009 form 1a): a second designation
+                # render, distinct record, `renders` only — not classification_renders.
+                extra = companion.des_companion(
+                    data,
+                    probe,
+                    ctx,
+                    seed=seed,
+                    era=persona.era.value,
+                    drawn=result,
+                    deck=deck,
+                )
+                if extra is not None:
+                    renders.append(extra)
     # Futures stance (R-B11): a stance-family render over a futures leg grounds stance —
     # party-frame records ground "party"; CFTC-frame records are mention-form, grounding
     # nothing. No such records: positions keep the ungrounded value.
