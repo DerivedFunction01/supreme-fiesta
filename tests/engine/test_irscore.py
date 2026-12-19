@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from derivative_user.engine.frozen_frame import ensure_frozen_frame
 from derivative_user.engine.irscore import (
     Cell,
     Claim,
@@ -229,7 +230,7 @@ def test_errata_excluded_and_named():
 
 
 def test_landed_frozen_frame_integrity():
-    frame_path = ENGINE / "ir99-frozen-frame-1675.csv"
+    frame_path = ensure_frozen_frame()
     freeze = json.loads((ENGINE / "irscore-freeze.json").read_text("utf-8"))
     assert file_sha256(frame_path) == freeze["frame"]["sha256"]
     assert freeze["frame"]["sha256"] == (
@@ -365,7 +366,7 @@ def test_landed_frozen_frame_integrity():
 
 def test_window16_errata_and_census_note():
     freeze = json.loads((ENGINE / "irscore-freeze.json").read_text("utf-8"))
-    cells, _meta = load_frame(ENGINE / "ir99-frozen-frame-1675.csv")
+    cells, _meta = load_frame(ensure_frozen_frame())
     by_key = {(c.cik, c.fiscal_year): c for c in cells}
     errata_keys = load_errata(ENGINE / "irscore-freeze.json")
     assert len(freeze["errata"]) == 78
