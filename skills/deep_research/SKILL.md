@@ -124,4 +124,4 @@
 
 ## External services
 
-- External services (such as GitHub) are reached through your harness's connectors and integrations, in whatever form that harness exposes them.
+- Connector access follows `coding_implementation` (External services).
