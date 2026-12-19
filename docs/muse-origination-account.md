@@ -15,3 +15,19 @@ Source: drawn-face FN set (63 ACTIVE_YE docs, fn_features.json); derivative-bear
 | o-0005 | interest rate protection agreement [use] | 0/0 (0/0) | 0/0 (0/3) | 0/0 (0/3) | priced_not_adopted — fails DEV P, OOS P, ALL TP>=8 |
 
 Headline: o-0002 is this side's first originated form to clear the M-b gate.
+
+## 2026-12-19 — second origination pass (o-0006 to o-0012)
+
+Source: same drawn-face FN derivative-bearing sentences (fn-deriv-units-20261218.json), forms mined this run by originate_20261219.py; every form's anchor + lifecycle absent from cascade-catalog-20261217.json, all gemini-delta-account-*.md accounts, and the prior origination ledger. Full faces in origination-pricing-20261219.json; self-audit recompute from saved doc sets: clean, gate re-verified.
+
+| id | form [lifecycle] | DEV P/R (TP/FP) | OOS P/R (TP/FP) | ALL P/R (TP/FP) | disposition |
+|---|---|---|---|---|---|
+| o-0006 | rate lock agreements [use] | 1.0/.0077 (2/0) | 1.0/.0145 (4/0) | 1.0/.0112 (6/0) | priced_not_adopted — fails ALL TP>=8 |
+| o-0007 | prime rate swap [use] | 0/0 (0/0) | 1.0/.0036 (1/0) | 1.0/.0019 (1/0) | priced_not_adopted — fails DEV P, ALL TP>=8 |
+| o-0008 | interest rate caps [use] | .925/.1429 (37/3) | .913/.1527 (42/4) | .9186/.1479 (79/7) | adoption_ready — clears full M-b gate; reported only, not adopted |
+| o-0009 | interest rate contracts [use] | .8788/.1120 (29/4) | .8140/.1273 (35/8) | .8421/.1199 (64/12) | priced_not_adopted — fails DEV P, OOS P |
+| o-0010 | libor interest rate forwards [use] | 1.0/.0039 (1/0) | 0/0 (0/0) | 1.0/.0019 (1/0) | priced_not_adopted — fails OOS P, ALL TP>=8 |
+| o-0011 | derivatives interest rate lock [use] | 1.0/.0154 (4/0) | 1.0/.0145 (4/0) | 1.0/.0150 (8/0) | adoption_ready — clears full M-b gate; reported only, not adopted |
+| o-0012 | derivatives interest rate lock commitments [use] | 1.0/.0154 (4/0) | 1.0/.0145 (4/0) | 1.0/.0150 (8/0) | adoption_ready — clears full M-b gate; reported only, not adopted |
+
+Headline: o-0008 is this side's second distinct originated gate-clearer (79 TP at P .9186). o-0011 and o-0012 are one nested family on the identical 8-doc claim set, counted once as a family.
