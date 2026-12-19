@@ -7,7 +7,7 @@ Objective (owner): with high precision, find the firm-years with **at least acti
 Four forms, in the order they are tried:
 
 1. **Phrase leaf.** A grammatically zero-distance construction is an exact phrase: "the notional value of interest rate swaps", "had interest rate swaps outstanding", "foreign currency cash flow hedge". No NEAR is spent on a contiguous construction.
-2. **NEAR leg.** The fallback for the interrupted construction — grammar inserts material between frame and instrument (a list of instruments is the named case; auxiliaries, articles, and objects in closure constructions are the same case). The width prices the measured interruption, not the relationship. Every NEAR operand is derivative-anchored (SPEC §7 anchor rule).
+2. **NEAR leg.** The fallback for the interrupted construction — grammar inserts material between frame and instrument (a list of instruments is the named case; auxiliaries, articles, and objects in closure constructions are the same case). The width prices the measured interruption, not the relationship. Every NEAR operand is derivative-anchored (STRATEGY-SPEC §7 anchor rule).
 3. **The lock composition (AND + NEAR).** A good contiguous phrase is locked in by a present-usage anchor — the filing's own year in the assertion's date position, or a present-usage word (now, currently, presently, kin). The lock does not live inside the phrase's own query (a quoted phrase cannot be a NEAR operand); it composes at the set level: `phrase-leaf AND (lock-token NEAR(w) phrase-head-token)`, both legs bare-valid EFTS forms, intersected as hit sets. The year leg and the present-usage-word leg are the two lock kinds; the register marks which lock a composed set carries.
 4. **The still-active leg.** A second NEAR/phrase statement over the same filing, testing whether a live position assertion stands. It is the composition partner for closure sets (§3), and a standing activity probe in its own right.
 
@@ -38,7 +38,7 @@ Admission is per level, per era × class, on the activity boolean: the level's *
 
 ## Evaluation
 
-The composed sets price against gold per era × class on the **activity boolean only**: precision first (the design's claim is precision), recall stated beside it, J ranking per SPEC §7 where a cell stands at its floor. A set that cannot beat its own unlocked phrase leaf on precision does not compose; a level prices on its residue, per the levels section. The trio's adjudication stays with the decision stage; nothing in this plan relabels a firm-year except a level's lock-in on the activity boolean, recorded as such.
+The composed sets price against gold per era × class on the **activity boolean only**: precision first (the design's claim is precision), recall stated beside it, J ranking per STRATEGY-SPEC §7 where a cell stands at its floor. A set that cannot beat its own unlocked phrase leaf on precision does not compose; a level prices on its residue, per the levels section. The trio's adjudication stays with the decision stage; nothing in this plan relabels a firm-year except a level's lock-in on the activity boolean, recorded as such.
 
 ## Seed, then think, then mine (owner)
 

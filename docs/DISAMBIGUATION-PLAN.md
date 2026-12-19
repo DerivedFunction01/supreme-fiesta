@@ -1,10 +1,10 @@
 # Loose-variant optimisation — disambiguation plan
 
-Status: draft plan, part of the front-side spec (SPEC.md §6 step 2). No harvest runs before this plan is adopted with the spec.
+Status: draft plan, part of the front-side spec (STRATEGY-SPEC.md §6 step 2). No harvest runs before this plan is adopted with the spec.
 
 ## Stage boundary: the harvest does not disambiguate
 
-The harvest stage collects **hits only**: every filing with a derivative-term hit, stored unfiltered — non-use mentions, boilerplate, and policy text included, because which hits are which is a later stage's determination, and a hit excluded at harvest is evidence destroyed. A firm-year with no hits is a non-user by construction and needs no further work. Disambiguation in this plan is therefore **not a harvest gate**: it is an attribute layer computed over the stored hits, used to organise sampling and to price terms — never to drop a hit from the store.
+The harvest rule is STRATEGY-SPEC §2's — the harvest collects **hits only**, stored unfiltered, and a firm-year with no hits is a non-user by construction; this plan carries the pointer, not the rule. Disambiguation in this plan is therefore **not a harvest gate**: it is an attribute layer computed over the stored hits, used to organise sampling and to price terms — never to drop a hit from the store.
 
 ## The problem this layer solves
 
