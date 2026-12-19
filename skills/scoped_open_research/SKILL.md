@@ -29,49 +29,31 @@
 
 ## Census the material before naming categories
 
-- Count and cluster the material first, reporting population size, concentrations, residuals, outliers and the unclassified mass before proposing any category.
+- Census before categories follows `deep_research` (Gather at Pole T — test): the count and clustering, the taxonomy held as one hypothesis among others, the unclassified and residual mass checked first, and the running residual count.
 
 - Derive each candidate hypothesis from what the census shows, and state the specimens or counts that suggested it beside the hypothesis itself.
 
-- Treat an existing taxonomy as one hypothesis among others, and check the unclassified and residual mass first, because new categories hide there rather than inside the classes that already have names.
-
 - Cluster split/merge follows `deep_research` (Gather at Pole T).
-
-- Keep a running residual count as the census proceeds, so the pass always knows how much of the population no hypothesis yet explains.
 
 ## Price each hypothesis against its population
 
-- Price each hypothesis against the whole population it claims, sized in the caller's named buckets, with the count it captures and the count it wrongly touches stated per hypothesis.
-
-- Price hypotheses in combination as well as singly wherever their populations overlap, because a hypothesis that fails alone may separate cleanly once another is applied first, and one that prices well alone may be redundant beside a stronger one.
-
-- Draw the pricing population from material the hypothesis was not derived from where the corpus allows it, and say plainly when the price is in-sample only.
+- Pricing follows `deep_research` (Test and price at Pole T): the whole claimed population, the caller's named buckets, captures and wrongly-touched counts, combination pricing where populations overlap, and the pricing population drawn from material the hypothesis was not derived from where the corpus allows it.
 
 - Zero-price findings follow `deep_research` (Test and price).
 
 ## Grade the evidence
 
-- Grade each hypothesis with the evidence vocabulary from `research_basis_before_landing`, adapted to material rather than precedent, as matched by specimens, plausible but not matched, contradicted, or no analogue in the material.
-
-- Cite the evidence for each grade to named specimens or counts, and leave a hypothesis ungraded rather than grading it from plausibility alone.
-
-- Downgrade a hypothesis whose supporting specimens all come from one source, firm or cluster, and name that concentration beside the grade.
-
-- Correct any earlier grade the pricing contradicts, in the register itself, so the delivered grades are the final ones.
+- Grading follows `deep_research` (Grade the evidence), in the vocabulary stated there, adapted to material rather than precedent.
 
 ## Deliver the priced register
 
-- Deliver one register holding every hypothesis with its grade, its price per bucket, the specimens that suggested it, and the population it was priced against.
-
-- Name the residual explicitly at the end of the register, as the specimens and counts no surviving hypothesis explains, with the feature each residual group seems to share if one is visible.
-
-- State what a follow-up pass at the next depth would take, in specimens, venue and time, and which residual groups it would attack first.
+- The register's contents, its residual naming, and its next-depth statement follow `deep_research` (Deliver the register).
 
 - Build nothing, land nothing and commission nothing under this skill, and return the register to the commissioning coordinator, who adopts or rejects each hypothesis as separate work.
 
 ## Run the pass in lanes
 
-- Fan the census and pricing out over the material when it partitions into independent slices, using `wide_research` as the fan-out engine with one lane per slice and one shared register shape across lanes.
+- Fan the census and pricing out over the material when it partitions into independent slices, one lane per slice and one shared register shape across lanes, under `deep_research` (Run the pass in lanes).
 
 - Venue discipline: `deep_research` (Run the pass in lanes).
 
