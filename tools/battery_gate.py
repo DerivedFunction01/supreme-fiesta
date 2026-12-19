@@ -1,36 +1,8 @@
-#!/usr/bin/env python3
 """Battery gate leg: the derived-form battery's mechanical checks.
 
-Runs the expression-form convictions over every battery record:
-WIDTH against the landed 10.11 ceiling (8 for new forms; a
-wider hop stands only under a named exception in the register
-given by --exceptions), NEGS_TOT against the per-rule budget,
-FRAGMENT (a trivial positive fragment with no OR series),
-BARE_FY (a positive leaf pinning a bare fiscal year), FORM (a
-firing record with no expression), and PROVENANCE (a record
-with no fixture specimens). Records declaring themselves not a
-firing form are skipped.
-
-B5 step 2 ports the validation path's nine remaining scanners
-into this leg, expression-form over the same record shape:
-A (banned NEAR operand: a bare value word bound at width > 1),
-B (claim elements not co-bound: disjoint NEAR components, or
-intersecting only over a banned leaf), C (a presence leg
-carrying state evidence), D (single-instrument scope: a flag,
-not a conviction), E (bag of words in a claim-bearing kind),
-L (leaf validity: every referenced leaf is defined and its
-pattern compiles), R (positional root: no NEAR leg in a
-claim-bearing prose kind), S (strict core: a governed product
-whose core is not the certified strict head), and G (a registry
-name referenced in the record's note/source/flags/composes_with
-text that no battery file named on the command line defines).
-The path's Y and O scanners stand covered by BARE_FY and
-PROVENANCE above. Flags print apart from convictions and never
-fail the gate on their own.
-
-Usage: battery_gate.py [--exceptions REGISTER.json] BATTERY.json...
-Exit 0 clean, 2 convictions. The battery's home is named by the
-caller; this leg carries no workspace path.
+Runs the expression-form convictions (WIDTH, NEGS_TOT, FRAGMENT,
+BARE_FY, FORM, PROVENANCE, and the B5 validation-path scanners)
+over every battery record. Exit 0 clean, 2 convictions.
 """
 
 import ast
@@ -44,13 +16,17 @@ LEAF = re.compile(
     r"\b(?:tok|inst|verb|state|amt|evt|ctx|tbl|chain|class|date|fv|op|subj|zero)\.[\w.]+"
 )
 BARE_YEAR = re.compile(r"^\s*\(\?i\)\\b\(?\{?fy\}?\)?\s*$|^\s*\(\?i\)\\bfiscal\b\s*$")
+_PIPE_SPLIT = re.compile(r"\|")
+_NON_WORD = re.compile(r"[^a-z ]")
+_REGISTRY_KEY = re.compile(r'"([A-Z][A-Z0-9_]{3,})"\s*:')
+_REGISTRY_ASSIGN = re.compile(r"\b([A-Z][A-Z0-9_]{3,})\s*=\s*[\{\[]")
+_SWAP_WORD = re.compile(r"\bswap\b")
 CEILING = 8
 NEGS_BUDGET = 12
 
 # --- validation-path primitives (B5 step 2) ---
 # Leaf/token forms of the binding audit: dotted leaf names, the
-# tok:NAME citation form, and SlotRef(...) wrappers all parse to
-# the same two-segment leaf name.
+# tok:NAME citation form, and SlotRef(...) wrappers parse alike.
 AUDIT_LEAF = re.compile(r"(?:tok:|SlotRef\()?([a-z][a-z0-9_]*\.[a-z0-9_]+)")
 AUDIT_TOKEN = re.compile(r"[a-z][a-z0-9_]*\.[a-z0-9_]+|NEAR\(\d+\)|AND|OR")
 BARE_WORDS = {
@@ -121,8 +97,8 @@ def banned_operand(name, pattern):
         return False  # figure leaf
     if "notional" in p:
         return False
-    for alt in re.split(r"\|", p):
-        a = re.sub(r"[^a-z ]", "", alt).strip()
+    for alt in _PIPE_SPLIT.split(p):
+        a = _NON_WORD.sub("", alt).strip()
         if a in BARE_WORDS:
             return True
     return name.split(".")[0] in ("fv", "zero") and "fair" not in p
@@ -174,9 +150,7 @@ def defined_registries(raw_texts):
     """ALL-CAPS registry names defined anywhere in the battery
     files' raw text (a JSON key or an assignment target)."""
     raw = "".join(raw_texts)
-    return set(re.findall(r'"([A-Z][A-Z0-9_]{3,})"\s*:', raw)) | set(
-        re.findall(r"\b([A-Z][A-Z0-9_]{3,})\s*=\s*[\{\[]", raw)
-    )
+    return set(_REGISTRY_KEY.findall(raw)) | set(_REGISTRY_ASSIGN.findall(raw))
 
 
 def load_records(path):
@@ -274,7 +248,7 @@ def validation_findings(record, pats, registries):
         convictions.append(f"{fid}: R no positional root")
     # S strict core: product emissions only, certified head swap
     if kind == "governed-product":
-        if "tok.swap" not in leaves and not re.search(r"\bswap\b", expr):
+        if "tok.swap" not in leaves and not _SWAP_WORD.search(expr):
             convictions.append(f"{fid}: S product core not the certified strict head")
     # G undefined registry reference
     text = json.dumps(
@@ -288,10 +262,9 @@ def validation_findings(record, pats, registries):
 
 
 def check(records, exceptions, registries=None):
-    """(convictions, flags) over the battery records. When
-    registries is None the defined set is derived from the
-    records' own JSON text; main() passes the set derived from
-    the named files' raw text."""
+    """(convictions, flags) over the battery records. When registries
+    is None the defined set is derived from the records' own JSON
+    text; main() passes the set from the named files' raw text."""
     if registries is None:
         registries = defined_registries([json.dumps(records)])
     findings, flags = [], []

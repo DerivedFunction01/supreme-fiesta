@@ -16,7 +16,7 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 ## Untracked (regenerable)
 
 - **The raw hit store** — EFTS harvest payloads: regenerable by re-running the harvest from the tracked manifests and battery. Manifests and counts are tracked; payloads are not.
-- **Fixture copies** — the edgar fixture bodies live in edgar-sec's artifact store; this repo references them, never copies them in.
+- **Fixture copies** — the edgar fixture bodies live in the supplier repo's artifact store; this repo references them, never copies them in.
 - **Run scratch** — per-run working files, caches, and anything under a `scratch/` or `tmp/` directory.
 
 Rule of thumb for a new file: if losing it loses a decision, a price, an adjudication, or an import — track it. If losing it loses only compute — don't.

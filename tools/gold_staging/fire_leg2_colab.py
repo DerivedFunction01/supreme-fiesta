@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
 """Leg 2 staging fire, Colab form: lane13-gold-stage-colab.
 
-Re-formed 2026-12-07 under the coordinator's recovery commission: the
-old local form (lane13-gold-stage) died dispatch-blocked / launch_lost
-ten consecutive times (T203538Z, T205543Z, T210555Z, T212104Z, T213607Z,
-T215135Z, T220454Z, T222115Z, T223555Z, T225215Z) — every record still
-'claiming' with its daemon driver dead and no launch begun. The death
-is the local daemonized launch form's, not the extractor's: this fire
-seals the same pinned extractor into a Colab job (wrap entry per the
-raceproof2 precedent, the session-local broker stood up from the
-colab-broker-standup kit) and the gold cron's leg 2 fires this form.
+Seals the same pinned extractor into a Colab job whose wrap entry
+stands the session-local broker up from the runner's standup kit;
+the operational notes stand in this directory's README.
 """
 
 import json
@@ -19,21 +13,42 @@ import subprocess
 import sys
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent
+_SELF = Path(__file__).resolve()
+SRC = _SELF.parent
 REPO = SRC.parents[1]
 JOB = "lane13-gold-stage-colab"
-VENUE = REPO.parent / "supreme-octo-robot" / "pipeline" / "venue"
-DEST = VENUE / "adapters/colab/jobs" / JOB
-KIT = VENUE / "var/colab-broker-standup"
-VR = str(VENUE / "bin/venue-run")
+
+
+def _venue_home():
+    found = []
+    for sibling in sorted(REPO.parent.iterdir()):
+        venue = sibling / "pipeline" / "venue"
+        if (venue / "bin" / "venue-run").is_file():
+            found.append(venue)
+    if len(found) != 1:
+        raise RuntimeError(
+            "expected exactly one sibling checkout carrying "
+            f"pipeline/venue beside {REPO.parent}, found {len(found)}"
+        )
+    return found[0]
+
+
+VENUE = _venue_home()
+DEST = VENUE / "adapters" / "colab" / "jobs" / JOB
+KIT = VENUE / "var" / "colab-broker-standup"
+VR = str(VENUE / "bin" / "venue-run")
 RESULTS = VENUE / "results"
 
-# Session pin: hazel-temple-76 stands (route-check 2026-12-09T14:5xZ:
-# STALE, pulse-failing since 12:56:09Z, last pulse busy at 14:10:39Z;
-# the alternatives price worse: brisk-newt-39 UNKNOWN,
-# teal-mesa-87 STALE, olive-pilot-57 STALE — no OK/BUSY placement
-# stands). The pin is honoured or
-# refused loudly by the lease, never silently retargeted.
+
+def _write_json_atomic(path, payload):
+    text = json.dumps(payload, indent=1)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
+# The session pin is honoured or refused loudly by the lease,
+# never silently retargeted.
 SESSION_PIN = "hazel-temple-76"
 
 KEYS = [
@@ -73,12 +88,9 @@ FILES += [
 
 
 def _terminal_evidence(rid):
-    # TERMINAL-EVIDENCE EXEMPTION (lane 13, 2026-12-08): a candidate
-    # whose run record carries a terminal state, or whose record shows
-    # a live state while its daemon_child_pid is dead on this face,
-    # does not bar the reseal — the T112057Z stale-record bar (a
-    # long-terminal dead fire named in-flight) is the specimen. No
-    # record at all is not evidence; the poll test decides then.
+    # Terminal-evidence exemption: a terminal record, or a live-state
+    # record whose daemon_child_pid is dead on this face, does not bar
+    # the reseal. No record at all is not evidence; the poll decides.
     try:
         d = json.loads((RESULTS / "runs" / (rid + ".json")).read_text())
     except Exception:
@@ -96,18 +108,9 @@ def _terminal_evidence(rid):
 
 
 def in_flight():
-    # TWO-FACE test (cure landed 2026-12-07 after the stacked fires of
-    # 01:53Z/02:09Z): the record face alone goes false-negative on a
-    # live daemon in a silent upload window — --poll verdicted run
-    # 015320Z not-running once its 3-minute claim deadline passed,
-    # while its daemon (pid 18946) was alive and uploading; it launched
-    # at 02:16:15Z, seven minutes after the next fire's re-stage landed
-    # under its upload. So: (1) --poll exit 3 bars the reseal, and a
-    # poll that WAITS past the timeout is itself evidence of a live
-    # run and bars it too; (2) the venue-side face — the newest run
-    # records' daemon_child_pid liveness — bars the reseal regardless
-    # of the record verdict. The install/re-stage below runs only when
-    # both faces clear.
+    # Two-face test: the record face alone can go false-negative on a
+    # live daemon in a silent upload window, so a barring --poll verdict
+    # and daemon_child_pid liveness each bar the reseal independently.
     candidates = []
     try:
         rid = (SRC / "run_id.txt").read_text().strip()
@@ -156,7 +159,7 @@ if live:
     sys.exit(2)
 
 keys_payload = [{"cik": c, "fiscal_year": y} for c, y in KEYS]
-(SRC / "keys.json").write_text(json.dumps(keys_payload, indent=1))
+_write_json_atomic(SRC / "keys.json", keys_payload)
 
 DEST.mkdir(parents=True, exist_ok=True)
 names = []
@@ -164,10 +167,9 @@ for src_dir, name in FILES:
     shutil.copyfile(src_dir / name, DEST / name)
     names.append(name)
     if name.endswith(".py"):
-        # The runner's dispatch guard refuses untracked job scripts in
-        # readable plaintext form; its named remedy is stripping the
-        # read permission (the sealed-population form) — applied here
-        # to every script the fire installs.
+        # The dispatch guard refuses untracked job scripts in readable
+        # plaintext form; stripping read permission is its named remedy,
+        # applied here to every script the fire installs.
         (DEST / name).chmod(0o200)
 
 outputs = [f"{c}_{y}.txt" for c, y in KEYS] + [
@@ -183,16 +185,14 @@ manifest = {
     "name": JOB,
     "outputs": outputs,
     "script": f"adapters/colab/jobs/{JOB}/wrap_colab.py",
-    # Shape: the runner's lease refused "cpu" (standard) for this caller
-    # on the first fire (run lane13-gold-stage-colab-20261208T004920Z:
-    # lease basis refused, agent_classes [high_ram] only) — the fire
-    # takes the admitted High-RAM shape, the raceproof2 precedent's.
+    # The lease admits only the High-RAM shape for this caller;
+    # the fire takes that admitted shape.
     "shape": "cpu-highram",
     "timeout": 3600,
     "units": 1,
     "uploads": [f"adapters/colab/jobs/{JOB}/{n}" for n in names],
 }
-(DEST / "job.json").write_text(json.dumps(manifest, indent=1))
+_write_json_atomic(DEST / "job.json", manifest)
 print("job dir rebuilt:", DEST)
 
 EV = (
@@ -238,13 +238,9 @@ EV = (
     "first interpreter passing the bundle import probe."
 )
 print("EVIDENCE:", EV)
-# LAUNCH-LEG HOLD LIFTED (lane 13, 2026-12-08): the broker class is
-# cured at root in the staging wrap (interpreter probe before launch +
-# broker.log tailed into the wrap log; wrap_colab.py sha256 a327fd3e…,
-# carried at origin 3e1a159e5), and the runner seat's disposition names
-# the cured wrap's clean fire as the hold's end — this fire is that
-# test. The in_flight() terminal-evidence exemption landed in the same
-# act. The hold block and the cron-body passage are removed herewith.
+# The staging wrap carries the broker cure (interpreter probe before
+# launch, broker.log tailed into the wrap log on socket-wait expiry);
+# this fire is the cured wrap's clean-fire test.
 r = subprocess.run(
     [
         VR,

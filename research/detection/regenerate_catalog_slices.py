@@ -1,29 +1,26 @@
-"""Refresh the class-module catalog slices FROM the pooled catalog.
+"""Refresh the class-module catalog slices from the pooled catalog.
 
-LIVE-HOME-ONLY source-refresh tool. Since the Gate 10 cure (F5),
-each class module carries its own slice at
-detection/classes/<class>/catalog.json and registry.verify() is
-slice-internal against detection/catalog-manifest.json; a fresh
-clone needs nothing in this script. This tool's only role is in
-the live ir99 home, where the pooled cascade-catalog-20261217.json
-exists: when the pooled catalog changes, it rewrites each class
+Live-home-only source-refresh tool: it rewrites each class
 module's catalog.json from the pooled file and regenerates the
-manifest (counts + canonical slice hashes), so the modules and
-the manifest move together.
-
-Usage:
-    python3 regenerate_catalog_slices.py [pooled_catalog_path]
-
-Default pooled = <research>/cascade-catalog-20261217.json.
-Verify afterwards with: python3 -m detection.registry verify
+manifest (counts plus canonical slice hashes) with them.
 """
 import json
+import os
 import pathlib
 import sys
 from collections import Counter
 
-RESEARCH = pathlib.Path(__file__).resolve().parent.parent
+_SELF = pathlib.Path(__file__).resolve()
+_HERE = _SELF.parent
+RESEARCH = _HERE.parent
 CLASSES = ["ir", "fx", "cp", "cr", "eq", "general"]
+
+
+def _atomic_write_json(path, text):
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.replace(tmp, path)
 
 
 def main():
@@ -39,7 +36,7 @@ def main():
         "total": 0,
         "per_class": {},
     }
-    det = pathlib.Path(__file__).resolve().parent
+    det = _HERE
     for name in CLASSES:
         slice_candidates = [c for c in candidates if c["risk_class"] == name]
         doc = {
@@ -48,7 +45,7 @@ def main():
             "candidates": slice_candidates,
         }
         out = det / "classes" / name / "catalog.json"
-        out.write_text(json.dumps(doc, indent=1))
+        _atomic_write_json(out, json.dumps(doc, indent=1))
         ordered = sorted(slice_candidates, key=lambda c: c["candidate_id"])
         blob = json.dumps(ordered, sort_keys=True, separators=(",", ":"))
         manifest["per_class"][name] = {
@@ -57,7 +54,7 @@ def main():
         }
         manifest["total"] += len(slice_candidates)
         print(f"{name}: {len(slice_candidates)} -> {out}")
-    (det / "catalog-manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True))
+    _atomic_write_json(det / "catalog-manifest.json", json.dumps(manifest, indent=1, sort_keys=True))
     print(f"total: {manifest['total']} -> {det / 'catalog-manifest.json'}")
     return 0
 

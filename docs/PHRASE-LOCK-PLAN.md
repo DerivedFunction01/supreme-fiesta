@@ -1,6 +1,6 @@
 # PHRASE-LOCK-PLAN — high-precision EFTS phrase sets for the activity boolean
 
-Objective (owner, 2026-11-30): with high precision, find the firm-years with **at least activity** — the Campbell boolean (user / not-user at the activity level), not the ACTIVE_YE / INACTIVE / EXITED_YE trio. The instrument is a designed set of EFTS phrase and NEAR leaves, composed with AND, built from real constructions — the old2 template generator's sentences as inspiration, the mined templates from gold bodies as the corpus source — never from token pairs extracted out of a construction.
+Objective (owner): with high precision, find the firm-years with **at least activity** — the Campbell boolean (user / not-user at the activity level), not the ACTIVE_YE / INACTIVE / EXITED_YE trio. The instrument is a designed set of EFTS phrase and NEAR leaves, composed with AND, built from real constructions — the old2 template generator's sentences as inspiration, the mined templates from gold bodies as the corpus source — never from token pairs extracted out of a construction.
 
 ## The leaf-form grammar
 
@@ -28,7 +28,7 @@ An EXITED reading is a composition, never a single leaf: **closure set (year-loc
 
 The AND + NEAR lock composition is the candidate realization; it is probed before any set is built on it, at the smallest population that can falsify it: on a named set of gold specimens per era, price (a) the phrase leaf unlocked, (b) the phrase leaf ∧ year-NEAR-head leg, (c) the phrase leaf ∧ present-usage-word-NEAR-head leg, (d) per-year enumerated phrase variants where the construction carries the year inside it. The lock that does not cut the mention population at specimen scale is not a lock, and the composition form is re-derived from the probe's numbers. Counts and hit sets in the standing two-condition form.
 
-## Levels: remove and recover (owner, 2026-11-30)
+## Levels: remove and recover (owner)
 
 The precision sets do not fire as one battery; they run as **levels** in a remove-and-recover cascade over the firm-year population — the classifier programme's form. Level 1 is the highest-precision compositions. A firm-year that passes a level is **locked in**: decided on the activity boolean for its class, recorded in the register with the level that claimed it, and removed from the population every later level faces. Level 2 works only on the residue and takes off the next slice; levels continue as mining supplies new compositions.
 
@@ -40,7 +40,7 @@ Admission is per level, per era × class, on the activity boolean: the level's *
 
 The composed sets price against gold per era × class on the **activity boolean only**: precision first (the design's claim is precision), recall stated beside it, J ranking per SPEC §7 where a cell stands at its floor. A set that cannot beat its own unlocked phrase leaf on precision does not compose; a level prices on its residue, per the levels section. The trio's adjudication stays with the decision stage; nothing in this plan relabels a firm-year except a level's lock-in on the activity boolean, recorded as such.
 
-## Seed, then think, then mine (owner, 2026-11-30)
+## Seed, then think, then mine (owner)
 
 The sets are not authored leaf by leaf; they are **composed**. A single construction rarely carries a whole determination — it carries some attributes and lacks others. The plan's working unit is the construction annotated by the attributes it supplies:
 
