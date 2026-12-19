@@ -103,7 +103,7 @@ class RefusalTests(unittest.TestCase):
             SyntaxFact.PHRASE_APOSTROPHE,
         )
         self.assert_refused(
-            EFTSLeafIR(legs=(PhraseLeg("the company’s swaps"),)),
+            EFTSLeafIR(legs=(PhraseLeg("the borrowers' swaps"),)),
             SyntaxFact.PHRASE_APOSTROPHE,
         )
 
