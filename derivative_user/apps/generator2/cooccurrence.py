@@ -12,6 +12,9 @@ from generator2.contracts import PositionState, RiskClass
 from generator2.records import Refusal
 from generator2.state import StateRecord
 
+# Authoring convention: exit legs (partner settled / terminated /
+# novated) are authored at width 10 or above, on the start-distance
+# bucketing of engine._leaf_shapes (measured basis in the Step 2 record).
 WIDTHS = frozenset({6, 8, 10, 15, 20, 35})
 
 PRESENCES = frozenset({"position", "absent", "mention"})
