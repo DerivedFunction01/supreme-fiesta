@@ -116,7 +116,7 @@ def patterns(battery):
 
 
 def dashed(acc):
-    """The hyphenated accession, through edgar's identity type."""
+    """The hyphenated accession, through the vendored identity type."""
     return AccessionNumber.from_any(str(acc)).raw
 
 

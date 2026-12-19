@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Lane13 gold staging (acquisition re-route form): the extractor's
-# resolution leg rides the edgar acquisition system, vendored into
+# resolution leg rides the vendored acquisition system, vendored into
 # the job's pkg.tar.gz (the index-capture exposure form); every fetch
 # routes through the host-local SecBroker, whose package roots are
 # not on a job's default sys.path.

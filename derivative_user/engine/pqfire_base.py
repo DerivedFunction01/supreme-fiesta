@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 import pyarrow as pa
-from edgar_sec.infra.storage import duckdb as edgar_duckdb
+from edgar_sec.infra.storage import duckdb as storage_duckdb
 
 from derivative_user.infra.diskterm import limit_bytes as _limit_bytes
 from derivative_user.infra.diskterm import require_disk_bytes
@@ -205,7 +205,7 @@ def open_db(
     # A fire database standing in the workdir is a dead
     # engine's residue: never resumed, so removed, not adopted.
     remove_scratch(workdir)
-    con = edgar_duckdb.connect(
+    con = storage_duckdb.connect(
         database=str(workdir / "fire.db"),
         threads=threads,
         memory_limit=memory_limit,

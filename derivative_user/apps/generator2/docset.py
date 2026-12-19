@@ -35,7 +35,7 @@ def render_pattern_specimen(pattern_id: str, request: Request, seed: int) -> Spe
 def assemble_docset(request: Request, seed: int) -> Specimen:
     """The docsets surface (M8/M9): a SET of documents, one per registrant, merged as a
     population record; positions carry document/registrant. First: the request's
-    persona; the rest, distinct seeded EDGAR draws."""
+    persona; the rest, distinct seeded registrant draws."""
     if request.documents < 2:
         return assemble(request, seed)
     data = bundle()

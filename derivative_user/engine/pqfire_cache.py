@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 
-from edgar_sec.infra.storage import duckdb as edgar_duckdb
+from edgar_sec.infra.storage import duckdb as storage_duckdb
 
 from derivative_user.engine.pqfire_base import (
     delta_slug,
@@ -137,7 +137,7 @@ class SpansCacheLeg:
             return False
         if manifest.get(key) == 0:
             return True
-        shard_sql = "SELECT DISTINCT pat_key FROM " + edgar_duckdb.sql_literal(
+        shard_sql = "SELECT DISTINCT pat_key FROM " + storage_duckdb.sql_literal(
             str(shard)
         )
         rows = list(query_rows(self.con, shard_sql))

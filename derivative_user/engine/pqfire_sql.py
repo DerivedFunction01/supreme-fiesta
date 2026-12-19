@@ -9,7 +9,7 @@ import time
 from datetime import UTC, datetime
 
 import pyarrow as pa
-from edgar_sec.infra.storage import duckdb as edgar_duckdb
+from edgar_sec.infra.storage import duckdb as storage_duckdb
 
 from derivative_user.engine import hitcache_sql
 from derivative_user.engine.pqfire_base import (
@@ -44,9 +44,9 @@ class SqlEngagementLeg:
         if store_wal.exists():
             store_wal.unlink()
         cache = HitCache(store_path)
-        set_memory = "SET memory_limit=" + edgar_duckdb.sql_literal(self.memory_limit)
+        set_memory = "SET memory_limit=" + storage_duckdb.sql_literal(self.memory_limit)
         cache._con.execute(set_memory)
-        set_temp = "SET temp_directory=" + edgar_duckdb.sql_literal(
+        set_temp = "SET temp_directory=" + storage_duckdb.sql_literal(
             str(self.workdir / "sqltmp")
         )
         cache._con.execute(set_temp)

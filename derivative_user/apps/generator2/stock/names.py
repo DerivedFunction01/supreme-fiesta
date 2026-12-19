@@ -1,4 +1,4 @@
-"""The names seam over the program's own EDGAR population (census S11, §2): persona
+"""The names seam over the program's own registrant population (census S11, §2): persona
 names from the catalog snapshot's profiles of ticker-carrying registrants, baked in as
 data (data/entities/population.parquet), snapshot and derivation in its envelope.
 No other repo, network, or acquisition at runtime; names resolve or do not load.
@@ -31,13 +31,13 @@ def _rows() -> list[dict]:
     try:
         data = load_dataset(POPULATION_PATH)
     except (OSError, ValueError) as exc:
-        raise ImportError(f"baked EDGAR population unreadable: {exc}") from exc
+        raise ImportError(f"baked registrant population unreadable: {exc}") from exc
     return list(data.get("records", []))
 
 
 @lru_cache(maxsize=1)
 def population() -> tuple[CompanyName, ...]:
-    """The EDGAR company population, sorted by name: loader indexes
+    """The registrant company population, sorted by name: loader indexes
     are deterministic and no draw reads filesystem order."""
     companies = []
     for row in _rows():
