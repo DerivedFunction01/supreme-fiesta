@@ -1,6 +1,6 @@
 # Finalized tree
 
-The deliverable tree of the derivative-user front-side panel: finalized
+The deliverable tree of the replication panel: finalized
 modules, proven scanner-clean, in generic form.
 
 Layout: one root package, layered — the house form.

@@ -541,12 +541,12 @@ prices govern.
   ir/cp 42, plus EXITED-bearing tails): the register's own tension
   to resolve (§8). Decided INACTIVE-×5 keys WITH covered hits:
   2,251.
-- **4.16 Campbell panel**: abandoned at corpus level: carried at
+- **4.16 source-study panel**: abandoned at corpus level: carried at
   w=0.35 (agreement 85.4% IR / 88.5% FX / 84.4% CP vs gold);
-  label-noise evidence 30/100 sampled disagreements likely Campbell
-  noise, 11.5% (6/52) of Campbell=0 rows carry strong beacons,
-  22.9% (11/48) of Campbell=1 rows have zero instrument hits;
-  retired permanently at v2.6 (0 Campbell rows invariant). The
+  label-noise evidence 30/100 sampled disagreements likely the source study
+  noise, 11.5% (6/52) of label-0 rows carry strong beacons,
+  22.9% (11/48) of label-1 rows have zero instrument hits;
+  retired permanently at v2.6 (0 source-study rows invariant). The
   frozen frame governs over the plan's starting figures (frame
   ACTIVE_YE 2,153, dedesignated 74; plan figures P .8992 / R .5562
   and 1,932 cells do not reproduce).
@@ -807,7 +807,7 @@ battery term carries oracle backing (§8).
   pre-133. The era's CCIRS surface is the named combined form
   "interest rate and currency swaps" (R-B1 v2's naming clause);
   pre-133 pricing runs on per-FY splits anchored on swap × notional
-  NEAR 20. The Campbell ≥20 density line does not transfer pre-2001
+  NEAR 20. The source-study ≥20 density line does not transfer pre-2001
   and is discharged for pre-133 (52 of 268 panel-0 docs also pass a
   ≥20 density; a ≥3 density catches 217/219 users and 200/268
   non-users: density alone separates nothing).
@@ -836,7 +836,7 @@ battery term carries oracle backing (§8).
   simple-past is ambient (25 has-active vs 10 inactive-only
   filings); "terminate" past-passive 14 has-active vs 3
   inactive-only vs 2 has-exited; "unwind" is nearly absent (86
-  occurrences total: acct-cik's unwind vocabulary does not occur
+  occurrences total: the seed library's unwind vocabulary does not occur
   in this corpus; dropped from leaf lists, kept in local-read
   vocabulary only). Pluperfect and future classes are thin
   everywhere (register counts ≤5): unpriced at this register size,
@@ -893,9 +893,9 @@ battery term carries oracle backing (§8).
   detector would miss the genres almost entire.
 - **5.24 Structures with no EFTS form**: TABLE (no EFTS form;
   contingent-stage candidate only; its killer set is nowhere stated
-  in source: acct-cik never subjects the structural marker to its
+  in source: the seed library never subjects the structural marker to its
   killer logic), UNCAT (the residue counter by definition, not a
-  probe), PNL_REC (a dead tag: declared in acct-cik's enum and
+  probe), PNL_REC (a dead tag: declared in the seed library's enum and
   consumed by the paragraph rollup, but no checker in the scout
   clone ever assigns it): reported as no-form, not priced.
 - **5.25 Defs-census phrase gaps**: battery-missing multi-token
@@ -1018,7 +1018,7 @@ USER_ANY.
   gaps 2–6) stage in locked phrase form with the NEAR as interrupted
   fallback. Exchange-rates and dollar conjunctions are interrupted
   throughout (gaps 2–15, the list construction): NEAR stands as
-  their form, under context/population classification. acct-cik's
+  their form, under context/population classification. The seed library's
   fx_regex names euro/yen only; the program carries all 12
   currencies: no reverse gap.
 
@@ -1309,7 +1309,7 @@ USER_ANY.
   risk/december legs; the CREDITDQ apparatus pairs entire; hypo
   pairs without "derivatives"; the nearest case, credit NEAR8
   support, is a credit-support annex, not "credit risk").
-  Hypothetical-tier forms (acct-cik hypo.py tiers 1–2) are
+  Hypothetical-tier forms (the seed library's hypo.py tiers 1–2) are
   eliminated as evidence for any class verdict (24/36 INACTIVE, and
   the 12 ACTIVE rows cite the hypothetical language as the rejected
   surface). Sensitivity language separates in neither direction in
@@ -1343,7 +1343,7 @@ USER_ANY.
   build (TERM_LOOKAHEAD has no EFTS form): filings whose only
   closure surface is a bare clos-/exercis- verb are outside the
   leaf set's reach. Ded designation vocabulary is absent entire from
-  acct-cik, and completion-as-closure vocabulary (complet* /
+  the seed library, and completion-as-closure vocabulary (complet* /
   finali[sz]*) is absent from its termination lists: both are
   programme-grown gaps, carried at §7.
 - **6.29 Era-cell floors (§4 floor 30)**: cells below floor stand
@@ -1357,7 +1357,7 @@ USER_ANY.
   sub-floor ACTIVE cell on the register basis is cr pre-2001 (25
   standing, §6.16's declaration covers FAS 133 × cr).
 - **6.30 Self-reference subject forms**: "the Bank" and "the Fund"
-  have no subject form anywhere in acct-cik (named gaps; register
+  have no subject form anywhere in the seed library (named gaps; register
   entries stand by specimen: the Bank 97 bodies / 935 mentions over
   the 487 held bodies; the Fund 29 bodies / 217 mentions). "our" is
   partially exposed (inside DET_OPT only) and CLOSED by specimen at
@@ -1561,7 +1561,7 @@ once, here, unless its priced cascade face stands in §4–§6.
   inherited-unprovenanced: hand lists with no test record, and
   nothing inherited rides as if tested (the exclusion_regex set,
   98 entries, and the DO_NOT_MITIGATE sets are exercised inside
-  acct-cik, never reproduced). Guards price only where a named pass
+  the seed library, never reproduced). Guards price only where a named pass
   priced a named set (§5.13).
 - **7.11 Archetypes**: all 20 old2 scenario archetypes stand
   SHELVED, none individually rejected; the uniform revival
@@ -1894,7 +1894,7 @@ Items the read set answers or closes stand in §9, not here.
   slice (the era leg, peel/Hellinger re-prices, guards' separated
   forms, and the form-(a) benchmark's era scope all wait on bodies:
   post-2001 cells at ~30% shard join; 86 of 287 gold accessions in
-  FAS 133 + FAS 161 join the hit matrix); the acct-cik prose capture
+  FAS 133 + FAS 161 join the hit matrix); the seed prose capture
   (`web_data.db`) absent from this checkout (a capture slice landing
   discharges the tagging-corpus stage and the source-level
   form-provenance checks owed with it); 17 missing post-2001 fixture
@@ -1934,7 +1934,7 @@ Items the read set answers or closes stand in §9, not here.
   02's capture / the 500-filing raw-.txt draw (13 of 500 missing,
   all no_10k_in_window; acquiring all 60,904 panel firm-years
   1996–2000 is rejected: a sample extension is a decision, never a
-  drift into the 61K; edgar's other fixture groups were not censused
+  drift into the 61K; the supplier platform's other fixture groups were not censused
   for this era).
 - **8.35 Lane work queues (by seat)**: Lane 02: the document-set
   capture queue (EX-13 exhibits, original bodies, period-pinned
@@ -2071,9 +2071,9 @@ Items the read set answers or closes stand in §9, not here.
   and unadopted, awaiting owner review; its §9 open questions stand
   with it. The SUPPLY-SPEC goal conditions (volume, floors,
   verification cycle, no idle supply) are none of them recorded met
-  in that file; hp-envy stands down at the host end (host C: drive
+  in that file; one local host stands down at the host end (host C: drive
   space; the cure is owner-side at the machine; no placement names
-  hp-envy while it stands down), and MSI disk headroom is a named
+  that host while it stands down), and local-host disk headroom is a named
   pacing constraint. QUERY-TREE-PLAN: the cascade count is unknown
   by design (no budget, staffing plan, or schedule assumes a count
   in advance); Tier 2 ACTIVE_YE is adopted only where it prices at
@@ -2108,13 +2108,13 @@ Items the read set answers or closes stand in §9, not here.
   plural/singular conflation as base candidate, full stemming as
   variant; hazard pairs future/futures, forwards/forward) stand as
   candidates only; adoption follows lane 03's both-readings price.
-  The oracle subset (Campbell Appendix 1) population of
+  The oracle subset (the source study's Appendix 1) population of
   battery_oracle-subset.md waits on a lane sourcing it directly from
   the paper PDF with per-phrase provenance (incl. the "hedge fund"
   adjustment); until it lands no battery term carries oracle
   backing. "the Trust" and "the Corporation" wait on their first
   register specimens; "the Bank" and "the Fund" wait on the
-  acct-cik-side absence cure at lane 02's inventory (§6.30). The
+  seed-side absence cure at lane 02's inventory (§6.30). The
   direct decision-model shelf pricing (Typesafe direct,
   Inference.net direct) waits on a separate connector commission.
   The four-variant venue proof of crossed-viable pruning + the
@@ -2124,7 +2124,7 @@ Items the read set answers or closes stand in §9, not here.
   stands open at lane 02. The azure pin / owner network approval
   stands as a genuine owner-alone item at lane 02 (the re-drive
   queue held at the pin until the host is approved; partially routed
-  around via local-main, the approval itself not recorded as
+  around via the live local venue, the approval itself not recorded as
   granted). The 1518587 widening scan stands without a gap verdict.
   The named proven gaps stand as gaps of record (742248 FY2000,
   1135263 FY2011, 1122991 FY2017, 1083449 FY2000, 1409269 FY2018,
@@ -2203,7 +2203,7 @@ stands in §8 (36 entries).
     double absence (no EX-13 block in acc 0000950144-99-014253; no
     exhibit-only accession in the submissions index over the
     filer's fiscal-year window); its five UNRESOLVED rows are the
-    terminal state on EDGAR evidence.
+    terminal state on supplier-platform evidence.
 19. FF-4 16875_2000: terminal (paper-filed 40-F; no electronic
     carrier exists; a completion read stands only if a carrier
     designation on the 732485 pattern is made and a landing
@@ -2493,7 +2493,7 @@ verdict refuses it.
   boundaries on; a pattern set that contains the battery's own
   metadata strings refuses on its face.
 - **10.25 Raw counts without the decision rule are not a
-  register face**: Campbell's counts serve a stated threshold
+  register face**: the source study's counts serve a stated threshold
   (USER ≥20 occurrences, class ≥3); a stored count face with no
   rule, at a scale where the rule passes ~99% of rows, does not
   discriminate and does not land. The rule is part of the face

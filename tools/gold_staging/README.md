@@ -7,7 +7,7 @@ from a scratch directory).
 Pinned extractor form: `stage_extract.py`, sha256
 727b9775df440007edb111f725ef867354c0c51c60f0ea73e2e6b0317dc1f9e7
 (30,703 B): the acquisition re-route form with the accession-route cure:
-its resolution leg rides the edgar acquisition system
+its resolution leg rides the supplier acquisition system
 (engine.submissions record leg, document_acquisition pinned selection,
 SecBroker transport) with the period-of-report acceptance rule; the
 derivation walk fails a key on a failed governing candidate and accepts
@@ -56,7 +56,7 @@ stage_extract.py module docstring; stage_extract_base.py carries
 the broker, fetch, census, and subject-resolution legs.)
 
 Owner ruling (relayed through the coordinator seat): the
-resolution leg rides the edgar acquisition system: the machinery in
+resolution leg rides the supplier acquisition system: the machinery in
 the supplier repo that resolves a filer and period to the filing and its
 documents, instead of a bespoke submissions-record walk. The
 hand-rolled legs rediscovered acquisition's edge cases one batch at a
@@ -69,7 +69,7 @@ The acquisition surfaces consumed, all vendored verbatim from the
 supplier tree into the job's pkg.tar.gz (fingerprints in
 pkg-manifest.json; the capture legs' exposure form):
 
-- Record leg: edgar_sec.engine.submissions.filings:
+- Record leg: supplier_sec.engine.submissions.filings:
   zip_filing_arrays / normalize_submission_files / dedupe_filings,
   the normalization core the metadata_sync pipeline runs to build
   submission_metadata. The filer's own record entire (recent + every
@@ -84,26 +84,26 @@ pkg-manifest.json; the capture legs' exposure form):
   archive_url). No usable primary on a pre-2000 filing takes
   bundle_scan: the complete submission text fetched once, the one
   sub-document whose SGML <TYPE> matches the form selected by
-  edgar_sec.engine.document.unpacking.streaming; no index page is
+  supplier_sec.engine.document.unpacking.streaming; no index page is
   fetched, because pre-2000 indexes carry no further selection
   evidence; this is the route that closes the era index-fallback
   404s. Otherwise exact_form_with_lazy_index: the accession's
-  -index.html parsed by edgar_sec.engine.index_pages.parser and the
-  primary selected by edgar_sec.pipelines.document_acquisition.
+  -index.html parsed by supplier_sec.engine.index_pages.parser and the
+  primary selected by supplier_sec.pipelines.document_acquisition.
   execution.index_selection.select_index_entry; a bundle_sequence
   selection is extracted from the bundle by sequence with the same
   streaming machinery.
 - Exhibit leg: EX-13 documents enumerated by
-  edgar_sec.engine.index_pages.enumeration.enumerate_index_targets
+  supplier_sec.engine.index_pages.enumeration.enumerate_index_targets
   over the parsed index page.
-- Identity: edgar_sec.domain.identity.AccessionNumber is the one
-  accession form; URLs are edgar_sec.domain.sec_urls'.
+- Identity: supplier_sec.domain.identity.AccessionNumber is the one
+  accession form; URLs are supplier_sec.domain.sec_urls'.
 
 Named residual: the subject route for a filing-agent-prefix accession
 (the filing's documents stand only under the registrant's directory)
 still reads the registrant CIK from the filing's own faces (index
 Filer block; complete-submission header CENTRAL INDEX KEY). No
-acquisition surface names a registrant CIK from an accession: edgar
+acquisition surface names a registrant CIK from an accession: the supplier platform
 resolves subjects through its catalog dataset, which the staging job
 does not carry. The route's output feeds the acquisition census on
 the subject's own record, which is where its resolution lands.

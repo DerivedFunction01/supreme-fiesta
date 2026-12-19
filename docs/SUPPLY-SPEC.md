@@ -1,6 +1,6 @@
 # Supply spec — the combined goal, stated once
 
-**The goal: the supply of processed filings into gold is continuous until the conditions below are met, and nothing idles while any of them is unmet.** Two filling forms feed the one register: the CSV strategy (the stage processing the panel population toward its cap) and pool filling (the drain pool the reader threads empty). This spec is their combined statement; CSV-RUN-PLAN.md carries the run's mechanics and the decision stage's doctrine, STRATEGY-SPEC §7 the strata's rules, and the acct-cik checklist the coverage account they jointly serve.
+**The goal: the supply of processed filings into gold is continuous until the conditions below are met, and nothing idles while any of them is unmet.** Two filling forms feed the one register: the CSV strategy (the stage processing the panel population toward its cap) and pool filling (the drain pool the reader threads empty). This spec is their combined statement; CSV-RUN-PLAN.md carries the run's mechanics and the decision stage's doctrine, STRATEGY-SPEC §7 the strata's rules, and the seed checklist the coverage account they jointly serve.
 
 ## Leg A — the CSV strategy (cap form)
 

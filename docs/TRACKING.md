@@ -18,8 +18,8 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 
 - **The gold register store** — the programme's gold-register bucket on Hugging Face: the register's published relations and catalog. Pointer: `register/PUBLISHED.md`, which names the bucket.
 - **The knowns parts and the lane-03 packet binaries** — the programme's bridge bucket on Hugging Face: the knowns base and delta parts ride the catalog there, and the packet binaries are archived there. Pointers: `register/knowns-catalog.json` and `docs/LANE03-PACKETS.md`, which name the bucket.
-- **The oracle panel** — the imported reference panel inside acct-cik (`main/derivatives_data.csv` in the supplier repo): the 20-hit lineage the programme validates against. This tree carries no copy; `tools/convert_oracle.py` is its conversion path.
-- **Fixture copies** — the edgar fixture bodies live in the supplier repo's artifact store; this repo references them, never copies them in.
+- **The oracle panel** — the imported reference panel inside the seed library (`main/derivatives_data.csv` in the supplier repo): the 20-hit lineage the programme validates against. This tree carries no copy; `tools/convert_oracle.py` is its conversion path.
+- **Fixture copies** — the supplier-platform fixture bodies live in the supplier repo's artifact store; this repo references them, never copies them in.
 
 ## Untracked (regenerable)
 

@@ -1,6 +1,6 @@
-# Docs index: derivative-user program
+# Docs index: the programme
 
-The standing documents of the derivative-user front-side program, each
+The standing documents of the programme, each
 listed once with its present role. Records of past passes stand in
 their own section, marked as records: they state their basis, not the
 present.
