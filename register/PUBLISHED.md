@@ -71,12 +71,13 @@ order of 2026-12-15, the bucket verified standing entire (8 files) at
 the deletion; the catalog wrapper (`register/gold_catalog.py`) reads
 the bucket.
 
-The register store's working life is closed: `register/register.duckdb` and
-the register data faces (the knowns.csv export and the working data files
-named by the finalization plan's register-tree census) are removed from this
-repo, and this doc stands in their place. The register protocol
-(`register/CORE.md`), the feature registry (`register/FEATURES.md`), and the
-register CLI (`register/reg.py`) remain.
+The register store's published life stands as above. In this tree,
+`register/` carries this doc, the catalog wrapper
+(`register/gold_catalog.py`), and the working register faces
+`register/knowns.csv` and `register/counts.csv` in their current forms,
+landed under the Step 1B closure (owner ruling of 2026-12-18: no
+local-only substance, no permanent exceptions).
+`register/register.duckdb` is not carried in this tree.
 
 ## Freeze face (owner ruling, 2026-12-11)
 
