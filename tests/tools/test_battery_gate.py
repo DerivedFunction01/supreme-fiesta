@@ -1,7 +1,6 @@
-"""Battery gate leg proofs on fictional fixture records.
-Each ported validation-path scanner is proven on a record that
-trips it and on the clean record it must allow; D is proven a
-flag that never convicts on its own.
+"""Battery gate leg proofs on fictional fixture records: each ported
+validation-path scanner is proven on a record that trips it and on the
+clean record it must allow; D never convicts on its own.
 """
 
 from __future__ import annotations
@@ -60,9 +59,8 @@ class BatteryGatePortTest(unittest.TestCase):
         )
         findings, _ = self.run_check([r])
         self.assertIn("A", scanners(findings))
-        # The banned leaf is also the only bridge to the claim's
-        # state/zero element, so B's intersect form fires with it,
-        # as on the standing battery's own A records.
+        # The banned leaf is also the only bridge to the claim's state/zero
+        # element, so B's intersect form fires with it, as on the battery's A records.
         self.assertIn("B", scanners(findings))
 
     def test_b_disjoint_claim_elements(self) -> None:

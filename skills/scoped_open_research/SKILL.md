@@ -19,13 +19,13 @@
 
 - Set the depth bound before reading material, defaulting to depth 1, where a hypothesis arises directly from the material in front of the lane.
 
-- Allow deeper branching only with a named justification sent to the commissioning coordinator, and record the decision in the deliverable.
+- Deeper branching follows `deep_research` (Bound the pass).
 
-- Set a budget before starting, covering specimen or population caps, the venue and the time the pass may spend, and name which cap ends the pass first.
+- Budget-setting follows `deep_research` (Bound the pass).
 
 - Write the stop condition down before starting, as a coverage state the pass can recognise, such as every cluster above a stated size priced or the residual reduced to named singletons.
 
-- Carry the scope, depth, budget and stop condition into the deliverable unchanged, so the reader can judge what the pass never looked at.
+- Bound carriage follows `deep_research` (Bound the pass).
 
 ## Census the material before naming categories
 
@@ -35,7 +35,7 @@
 
 - Treat an existing taxonomy as one hypothesis among others, and check the unclassified and residual mass first, because new categories hide there rather than inside the classes that already have names.
 
-- Split a cluster only when its specimens differ on a feature the material itself carries, and merge clusters whose specimens share every feature the census measured.
+- Cluster split/merge follows `deep_research` (Gather at Pole T).
 
 - Keep a running residual count as the census proceeds, so the pass always knows how much of the population no hypothesis yet explains.
 
@@ -47,7 +47,7 @@
 
 - Draw the pricing population from material the hypothesis was not derived from where the corpus allows it, and say plainly when the price is in-sample only.
 
-- Report a hypothesis that prices at zero in its own buckets as a finding, not as a near miss, and keep it in the register with its zero price.
+- Zero-price findings follow `deep_research` (Test and price).
 
 ## Grade the evidence
 
@@ -73,15 +73,15 @@
 
 - Fan the census and pricing out over the material when it partitions into independent slices, using `wide_research` as the fan-out engine with one lane per slice and one shared register shape across lanes.
 
-- Run compute-bound census or clustering work under the caller's stated venue discipline, and author and grade locally where the venue adds nothing.
+- Venue discipline: `deep_research` (Run the pass in lanes).
 
 - Post progress checkpoints at the caller's cadence, each carrying the census coverage so far, the hypotheses derived and the residual count, so a stalled pass is visible from its numbers.
 
-- Stop the whole pass when the stop condition is met or any budget cap is hit, and deliver the register in whatever state it stands, with the unexamined remainder named as residual.
+- Stop rule: `deep_research` (Run the pass in lanes).
 
 ## External services
 
-- External services (such as GitHub) are reached through your harness's connectors and integrations, in whatever form that harness exposes them.
+- See `coding_implementation` for connector and integration access.
 
 ## Alternatives for better results
 
