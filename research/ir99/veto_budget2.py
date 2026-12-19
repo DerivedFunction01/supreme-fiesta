@@ -1,0 +1,157 @@
+"""Phase 2 derivation over the FP docs' carrying sentences.
+Frontier face: variant A + sole-fence legs + pattern vetoes
+(457 TP / 169 FP). For every frontier doc, its carrying units are
+the units of its claiming records across all in-hand collections,
+WITH unit_text. Candidate separators are word unigrams/bigrams
+occurring in carrying units, priced in both signs at the M-b gate:
+  restriction sign: frontier ∧ phrase-present must hold DEV/OOS
+    P>=.9 with full-face TP>=8;
+  veto sign: phrase-present set FP-pure (P<=.1 both halves, FP>=4).
+Composed effects struck for both signs and their union form.
+Checklist discipline: candidates are phrases in carrying sentences
+(anchored by construction to a claiming carrier's unit); shapes the
+checklist convicts (bare interest-rate quantity pairs, stated-intent
+and trade-sector positives) are carrier forms already, not mined
+phrases, and no mined phrase is credited singly — the composed
+restriction is the union over passing phrases, priced as one delta.
+Output: sentence-derive-20261213.json
+"""
+import duckdb, json, re, hashlib
+from collections import defaultdict
+
+import os, sys
+R = os.environ.get('SD_R', '.'); S = os.environ.get('SD_S', R)
+con = duckdb.connect()
+gold = json.load(open(f'{R}/gold_ir.json'))
+ff = json.load(open(f'{R}/fn_features.json')); drawn = ff['drawn']
+doc_records = {d: set(rs) for d, rs in ff['doc_records'].items()}
+gold_active = {d for d in drawn if gold.get(d) == 'ACTIVE_YE'}
+def split(doc): return 'DEV' if int(hashlib.md5(('lane14-sep-split:'+doc).encode()).hexdigest(), 16) % 2 == 0 else 'OOS'
+POS = {'D3-F1','D3-F2','D3-F6','D3-F10','D3-F11','D3-F12','D3-F14','D3-F15','D3-F16','D3-F19',
+       'D3-F22','D3-F2--solely-hedging-variant','P-01','P-11'}
+D1_POS = {r for rs in doc_records.values() for r in rs if r.startswith('D1-') and not r.startswith('D1-F25')}
+N17 = 'D4-F18#17'; F25 = 'D1-F25--fas161'; F4 = {'D3-F4--plan-intend', 'D3-F4--seek'}
+def form_of(r):
+    if r in ('D3-F2', 'D3-F18') or r.startswith('D3-F2--'): return 'D3-F2/F18'
+    m = re.match(r'(D[13]-F\d+)', r); return m.group(1) if m else r
+def claiming_records(d):
+    rs = doc_records.get(d, set())
+    return {r for r in rs if r in POS or r in D1_POS or r == 'P-05::tier0-control'}
+def claiming_forms(d): return {form_of(r) for r in claiming_records(d)}
+
+# frontier: variant A is packet-1 restricted; its saved claimed set already
+# encodes F5/F13 restrictions. Sole-fence + pattern vetoes apply on top
+# using baseline form sets (as struck in packet 2's account).
+varA = set(json.load(open(f'{R}/composition-claimed-20261213.json'))['variantA'])
+sp = json.load(open(f'{R}/shared-patterns-20261213.json'))
+veto_pats = {frozenset(v['pattern']) for v in sp['veto_candidates']}
+def sole_fence(claimed):
+    out = set()
+    for d in claimed:
+        fs = claiming_forms(d)
+        if len(fs) == 1:
+            f = next(iter(fs)); rs = doc_records.get(d, set())
+            if f == 'D3-F2/F18' and F25 in rs: continue
+            if f == 'D3-F16' and F25 in rs: continue
+            if f == 'D1-F5' and not (rs & F4): continue
+            if f == 'D1-F13' and not (rs & F4): continue
+        out.add(d)
+    return out
+frontier = {d for d in sole_fence(varA) if frozenset(claiming_forms(d)) not in veto_pats}
+ftp = len(frontier & gold_active); ffp = len(frontier - gold_active)
+print('frontier:', ftp, 'TP /', ffp, 'FP (expect 457/169)', flush=True)
+
+# carrying units with text, from every collection fn_features used
+def pq(p): return f"read_parquet('{p}')"
+def glob(base, kind): return f"read_parquet('{base}/*--postings--delta-*-{kind}.parquet', union_by_name=true)" if kind else f"read_parquet('{base}/*--postings--delta-*.parquet', union_by_name=true)"
+import glob as _globmod
+def files(pattern): return [pq(p) for p in sorted(_globmod.glob(pattern))]
+sources = [pq(f'{S}/srcs/{n}') for n in json.load(open(f'{R}/batch_manifest.json'))]
+STOP = set('the a an and or of to in for on at by with as is are was were be been it its this that these those from not no'.split())
+def phrases(text):
+    toks = [t for t in re.findall(r"[a-z][a-z\-']+", text.lower())]
+    out = set()
+    for t in toks:
+        if len(t) >= 3 and t not in STOP: out.add(t)
+    for a, b in zip(toks, toks[1:]):
+        if a not in STOP and b not in STOP and len(a) >= 3 and len(b) >= 3: out.add(f'{a} {b}')
+    return out
+con.execute("SET memory_limit='8GB'"); con.execute("SET threads=8")
+doc_phr = defaultdict(set)
+CACHE = f'{R}/cache-in.json'; CACHE_OUT = f'{R}/cache-out.json'
+done_sources = set()
+if __import__('os').path.exists(CACHE):
+    _c = json.load(open(CACHE))
+    for d, ps in _c.get('phrases', {}).items(): doc_phr[d] = set(ps)
+    done_sources = set(_c.get('done_sources', []))
+    print('phrase cache loaded:', len(doc_phr), 'docs;', len(done_sources), 'sources done', flush=True)
+    sources = [s for s in sources if s not in done_sources]
+claim_map = {d: claiming_records(d) for d in frontier}
+for src in sources:
+    try:
+        cur = con.execute(f"SELECT record_id, doc_id, unit_text FROM {src} WHERE doc_id IN (SELECT unnest(?))", [sorted(frontier)])
+        while True:
+            rows = cur.fetchmany(2000)
+            if not rows: break
+            for rid, d, txt in rows:
+                if txt and rid in claim_map.get(d, ()): doc_phr[d] |= phrases(txt)
+    except Exception as e:
+        print('src ERR', str(e)[:100], flush=True); continue
+    print('src done; docs with phrases so far:', len(doc_phr), flush=True)
+    done_sources.add(src)
+    json.dump({'done_sources': sorted(done_sources), 'phrases': {d: sorted(ps) for d, ps in doc_phr.items()}}, open(CACHE_OUT, 'w'))
+if os.environ.get('SD_HARVEST_ONLY'):
+    print('HARVEST DONE', flush=True); sys.exit(0)
+for d in frontier: doc_phr.setdefault(d, set())
+print('frontier docs with carrying units:', sum(1 for d in frontier if doc_phr[d]), 'of', len(frontier), flush=True)
+if sources: json.dump({'done_sources': sorted(done_sources), 'phrases': {d: sorted(ps) for d, ps in doc_phr.items()}}, open(CACHE_OUT, 'w'))
+
+def price(docs_present):
+    out = {}
+    for part in ['DEV', 'OOS', 'ALL']:
+        s = [d for d in docs_present if part == 'ALL' or split(d) == part]
+        tp = sum(1 for d in s if d in gold_active); out[part] = (tp, len(s)-tp)
+    return out
+all_phr = defaultdict(set)
+for d, ps in doc_phr.items():
+    for p in ps: all_phr[p].add(d)
+restr, veto = [], []
+for p, ds in all_phr.items():
+    if len(ds) < 5: continue
+    pr = price(ds)
+    (dtp, dfp), (otp, ofp), (atp, afp) = pr['DEV'], pr['OOS'], pr['ALL']
+    if atp >= 8 and dtp+dfp and otp+ofp and dtp/(dtp+dfp) >= 0.9 and otp/(otp+ofp) >= 0.9:
+        restr.append({'phrase': p, 'dev': pr['DEV'], 'oos': pr['OOS'], 'all': pr['ALL']})
+    if afp >= 4 and atp <= max(1, afp//9) and dtp <= max(1, dfp//9) and otp <= max(1, ofp//9):
+        veto.append({'phrase': p, 'dev': pr['DEV'], 'oos': pr['OOS'], 'all': pr['ALL']})
+print('restriction candidates passing:', len(restr), '| veto candidates passing:', len(veto), flush=True)
+for r in sorted(restr, key=lambda x: -x['all'][0])[:15]: print('  RESTR', r, flush=True)
+for r in sorted(veto, key=lambda x: -x['all'][1])[:15]: print('  VETO', r, flush=True)
+
+def score(c):
+    tp = len(c & gold_active); fp = len(c - gold_active); fn = len(gold_active - c)
+    return {'tp': tp, 'fp': fp, 'fn': fn, 'P': round(tp/(tp+fp), 4) if tp+fp else None, 'R': round(tp/(tp+fn), 4)}
+
+def score(c):
+    tp = len(c & gold_active); fp = len(c - gold_active); fn = len(gold_active - c)
+    return {'tp': tp, 'fp': fp, 'fn': fn, 'P': round(tp/(tp+fp), 4) if tp+fp else None, 'R': round(tp/(tp+fn), 4)}
+
+# Yield ordering: FP removed per TP contacted, descending
+# (ties: ascending TP). Same budgets as the contact ladder.
+order = sorted(veto, key=lambda r: (-(r['all'][1] / max(1, r['all'][0])), r['all'][0], -r['all'][1]))
+rows, admitted, cum_tp = [], set(), 0
+budgets = [0, 5, 10, 20, 40, 80, 120, 181]
+bi = 0
+def snap(budget):
+    docs = set().union(*[all_phr[p] for p in admitted]) if admitted else set()
+    rows.append({'budget_tp_contact': budget, 'phrases_admitted': len(admitted), 'cum_tp_contact': cum_tp, **score(frontier - docs)})
+for r in order:
+    while bi < len(budgets) and cum_tp + r['all'][0] > budgets[bi]:
+        snap(budgets[bi]); bi += 1
+    admitted.add(r['phrase']); cum_tp += r['all'][0]
+while bi < len(budgets):
+    snap(budgets[bi]); bi += 1
+for row in rows: print('YIELD', row, flush=True)
+import json as _json
+_json.dump({'yield_rows': rows}, open(f'{R}/veto-budget-yield-20261215.json', 'w'), indent=1)
+print('saved veto-budget-yield-20261215.json', flush=True)
