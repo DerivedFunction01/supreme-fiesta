@@ -1,28 +1,8 @@
-"""Entry registry for the detection side.
+"""Entry registry for the detection side: the single entry point.
 
-This file is the single entry point. It registers each risk class
-by name; consumers import THIS module, never an individual class
-file. Each class is its own module (detection/classes/<name>/)
-carrying its own sub-registry, so no class becomes a monolith and
-no consumer globs per-class files.
-
-The pooled catalog is a GENERATED VIEW assembled here from the
-class modules: the modules are the source of truth, the pooled
-shape is derived. verify() is slice-internal (Gate 10 cure): it
-assembles the catalog from the class modules' own catalog.json
-slices and checks per-class counts and slice hashes against
-catalog-manifest.json inside this package; it never reads the
-pooled catalog file, so a fresh clone verifies standalone. The
-pooled file the executor loop still reads
-(cascade-catalog-20261217.json) is cross-checked only by the
-optional verify_against_pooled(), in the live home where it
-exists.
-
-Asymmetry is a registry query, not a bespoke harness: coverage()
-answers per class x anchor_family x era x lifecycle from the
-assembled view, so an under-tested class is visible and can be
-staged, priced, and generated against alone (load_class(name))
-without loading or touching any other class.
+Consumers import this module, never an individual class file; each
+class is its own module carrying its own sub-registry, and the
+pooled catalog is a generated view assembled here from them.
 """
 import hashlib
 import importlib
@@ -33,8 +13,10 @@ from pathlib import Path
 
 CLASS_NAMES = ["ir", "fx", "cp", "cr", "eq", "general"]
 
-_POOLED_SOURCE = Path(__file__).resolve().parent.parent / "cascade-catalog-20261217.json"
-_MANIFEST = Path(__file__).resolve().parent / "catalog-manifest.json"
+_SELF = Path(__file__).resolve()
+_HERE = _SELF.parent
+_POOLED_SOURCE = _HERE.parent / "cascade-catalog-20261217.json"
+_MANIFEST = _HERE / "catalog-manifest.json"
 
 
 def _slice_hash(candidates):
@@ -78,22 +60,16 @@ def catalog():
 def coverage():
     """Per-class coverage accounting, keyed by class name.
 
-    Each entry: total candidates plus breakdowns by anchor_family,
-    era, and lifecycle, computed by that class module alone.
+    Each entry carries totals plus anchor_family, era, and
+    lifecycle breakdowns from that class module alone.
     """
     return {name: load_class(name).coverage() for name in CLASS_NAMES}
 
 
 def verify():
     """Slice-internal self-containment check (the default verify).
-
-    Assembles the catalog from the class modules' own data and
-    asserts, against catalog-manifest.json: per-class counts,
-    per-class slice hashes, candidate_id uniqueness across
-    classes, and the recorded total. Reads no pooled catalog
-    file and nothing outside this package, so it passes in a
-    fresh clone / git-archive tree in isolation.
-    Returns (ok, report).
+    Asserts per-class counts, slice hashes, candidate_id uniqueness,
+    and the recorded total against the manifest. Returns (ok, report).
     """
     manifest = json.loads(_MANIFEST.read_text())
     assembled = catalog()
@@ -132,12 +108,8 @@ def verify():
 
 def verify_against_pooled(pooled_path=None):
     """Optional live-home cross-check against the pooled catalog.
-
-    Set-equality of the assembled view against the pooled source
-    file (candidate_id sets, per-class counts, full records).
-    Only meaningful where the pooled file exists (the live ir99
-    home); not part of the self-contained verify path.
-    Returns (ok, report).
+    Set-equality of the assembled view against the pooled source file;
+    only meaningful where that file exists. Returns (ok, report).
     """
     pooled = json.loads((pooled_path or _POOLED_SOURCE).read_text())
     pooled_by_id = {c["candidate_id"]: c for c in pooled["candidates"]}

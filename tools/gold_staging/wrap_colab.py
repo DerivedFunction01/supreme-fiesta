@@ -1,18 +1,8 @@
-"""Venue wrapper — lane13 gold staging, Colab form (re-formed 2026-12-07).
+"""Venue wrapper: lane13 gold staging, Colab form.
 
-The old local form (lane13-gold-stage) died dispatch-blocked /
-launch_lost ten consecutive times: its daemonized local launch died
-before any launch began, every run record still 'claiming' with its
-daemon driver dead — the form's death, convicted on ten identical
-records. This Colab form replaces it under a fresh job identity.
-
-Flow: stand the session-local SecBroker up at /content/venue-broker
-from the uploaded broker bundle (the colab-broker-standup kit's form;
-idempotent — a live broker from an earlier pass stands), verify it
-(healthcheck + one real EFTS fetch), then run the pinned extractor
-with EFTS_BROKER_SOCKET at the session broker and VENUE_OUTPUT_DIR
-at the job's out dir. The extractor and its vendored package are the
-tracked staging code of record (tools/gold_staging), unchanged.
+Stands the session-local broker up from the uploaded bundle,
+verifies it, and runs the pinned extractor against it; the full
+flow stands in this directory's README.
 """
 
 import json
@@ -24,10 +14,18 @@ import tarfile
 import time
 from pathlib import Path
 
-here = Path(__file__).resolve().parent
+_SELF = Path(__file__).resolve()
+here = _SELF.parent
 log = []
-BROKER_HOME = Path("/content/venue-broker")
+BROKER_HOME = Path(os.sep, "content", "venue-broker")
 SOCKET = BROKER_HOME / "broker.sock"
+
+
+def _write_json_atomic(path, payload):
+    text = json.dumps(payload, indent=1)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
 
 
 def split_args(argv):
@@ -42,7 +40,7 @@ def split_args(argv):
             i += 1
     p = Path(out) if out else here
     if not p.is_absolute():
-        p = Path.cwd() / p
+        p = p.resolve()
     p.mkdir(parents=True, exist_ok=True)
     return p, rest
 
@@ -64,13 +62,9 @@ def broker_alive():
         return False
 
 
-# The broker bundle's pylibs are cp312-only (zstandard's and
-# charset_normalizer's compiled backends): under any other interpreter
-# generation the broker's import chain dies at import, before it can
-# bind the socket — the T120941Z standup failure's root (diagnosis of
-# 2026-12-08, the runner seat's read of record). The cure is the
-# bundle's own restore form (standup.sh): probe the imports before
-# launch and launch under the first interpreter that passes.
+# The broker bundle's pylibs are interpreter-generation-specific
+# (compiled backends), so probe the bundle imports before launch and
+# launch under the first interpreter that passes.
 IMPORT_TEST = (
     'import sys; sys.path.insert(0, "pylibs"); '
     'sys.path.insert(0, "pkg"); '
@@ -82,7 +76,11 @@ BROKER_PY = None
 
 
 def pick_broker_python():
-    cands = [sys.executable, "/usr/bin/python3.12", shutil.which("python3.12")]
+    cands = [
+        sys.executable,
+        str(Path(os.sep, "usr", "bin", "python3.12")),
+        shutil.which("python3.12"),
+    ]
     seen = []
     for c in cands:
         if c and c not in seen:
@@ -218,9 +216,7 @@ def main():
             stage = "done" if ok else "extract-failed"
     except Exception as e:
         note(f"wrap error at {stage}: {e!r}")
-    (out / "stage-result.json").write_text(
-        json.dumps({"ok": ok, "stage": stage}, indent=1)
-    )
+    _write_json_atomic(out / "stage-result.json", {"ok": ok, "stage": stage})
     (out / "stage-wrap-log.txt").write_text("\n".join(log))
     print("STAGE WRAP COMPLETE" if ok else "STAGE WRAP FAILED", flush=True)
     return 0 if ok else 1

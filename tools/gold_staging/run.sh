@@ -21,7 +21,7 @@ except ImportError:
     subprocess.run([sys.executable, "-m", "pip", "install", "selectolax"],
                    check=False)
 PYEOF
-export PYTHONPATH="$PWD/pkg:/home/agent/venue-broker/pylibs:/home/agent/venue-broker/pkg${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/pkg:$HOME/venue-broker/pylibs:$HOME/venue-broker/pkg${PYTHONPATH:+:$PYTHONPATH}"
 python3 stage_extract.py
 echo "extract rc=$?"
 ls -la *.txt counts.json stage-report.json 2>/dev/null

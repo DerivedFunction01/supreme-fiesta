@@ -1,26 +1,50 @@
 #!/usr/bin/env python3
-"""Leg 2 staging fire for lane13-gold-stage: install new keys, reseal, fire.
+"""Leg 2 staging fire for lane13-gold-stage.
 
-Tracked home (re-homed 2026-12-06 from the scratch staging directory under
-the escalation of that date): this script lives in tools/gold_staging/ in
-the lifecycle repo and fires from there. The extractor it seals is the
-pinned form named in this directory's README.
+Installs the batch's keys, reseals the job, and fires from this
+tracked home; the sealed extractor is the pinned form named in
+this directory's README.
 """
 
 import json
+import os
 import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent
+_SELF = Path(__file__).resolve()
+SRC = _SELF.parent
 REPO = SRC.parents[1]
 JOB = "lane13-gold-stage"
-VENUE = REPO.parent / "supreme-octo-robot" / "pipeline" / "venue"
-DEST = VENUE / "adapters/local/jobs" / JOB
-VR = str(VENUE / "bin/venue-run")
+
+
+def _venue_home():
+    found = []
+    for sibling in sorted(REPO.parent.iterdir()):
+        venue = sibling / "pipeline" / "venue"
+        if (venue / "bin" / "venue-run").is_file():
+            found.append(venue)
+    if len(found) != 1:
+        raise RuntimeError(
+            "expected exactly one sibling checkout carrying "
+            f"pipeline/venue beside {REPO.parent}, found {len(found)}"
+        )
+    return found[0]
+
+
+VENUE = _venue_home()
+DEST = VENUE / "adapters" / "local" / "jobs" / JOB
+VR = str(VENUE / "bin" / "venue-run")
 RESULTS = VENUE / "results"
+
+
+def _write_json_atomic(path, payload):
+    text = json.dumps(payload, indent=1)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
 
 KEYS = [
     ("797544", "1999"),
@@ -79,7 +103,7 @@ if live:
     sys.exit(2)
 
 keys_payload = [{"cik": c, "fiscal_year": y} for c, y in KEYS]
-(SRC / "keys.json").write_text(json.dumps(keys_payload, indent=1))
+_write_json_atomic(SRC / "keys.json", keys_payload)
 
 for name in FILES:
     shutil.copyfile(SRC / name, DEST / name)
@@ -96,7 +120,7 @@ manifest = {
     "uploads": [f"adapters/local/jobs/{JOB}/{n}" for n in FILES if n != "run.sh"],
     "venue": "local",
 }
-(DEST / "job.json").write_text(json.dumps(manifest, indent=1))
+_write_json_atomic(DEST / "job.json", manifest)
 print("job dir rebuilt:", DEST)
 
 EV = (

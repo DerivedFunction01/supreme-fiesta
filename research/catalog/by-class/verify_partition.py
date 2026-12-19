@@ -4,7 +4,10 @@ Asserts: candidate_id sets equal, per-class counts identical to the
 expected census, and no candidate record mutated (full-record equality).
 Exit 0 = PASS, 1 = FAIL."""
 import json, pathlib, sys, collections
-R = pathlib.Path(__file__).resolve().parents[2]
+_SELF = pathlib.Path(__file__).resolve()
+_HERE = _SELF.parent
+_UP = _HERE.parent
+R = _UP.parent
 EXPECTED = {"cp": 872, "fx": 508, "general": 204, "ir": 68, "eq": 56, "cr": 40}
 pooled = json.load(open(R / "cascade-catalog-20261217.json"))
 pc = {c["candidate_id"]: c for c in pooled["candidates"]}

@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
-"""Shared helpers for ir99-research harnesses (tranche 1, additive).
+"""Shared helpers for the research harnesses (tranche 1, additive).
 
 Canonical home for helpers previously copy-pasted across the flat
-harness home: split() appears in 50+ top-level harnesses and fold()
-in at least loo_exact.py / loo_prune.py (rg "def split|def fold",
-2026-12-18). This module carries the canonical implementations,
-extracted verbatim in semantics from loo_exact.py / queue_price3.py.
-
-Tranche 1 does NOT rewrite any consumer. Tranche 2 (plan
-2026-12-18-risk-class-partition) migrates harnesses to
-`from shared_helpers import split, fold` one class workspace at a
-time, with a per-file equivalence check (same DEV/OOS assignment and
-same folded key on the drawn face) before the local copy is removed.
+harness home: split() and fold() carry the canonical implementations,
+extracted verbatim in semantics from their harness originals.
 """
 import hashlib
 

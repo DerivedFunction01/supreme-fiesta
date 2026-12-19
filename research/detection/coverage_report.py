@@ -1,10 +1,8 @@
 """Asymmetry report: per-class coverage from the entry registry.
 
-A pooled total hides imbalance (1,748 candidates reads as coverage
-while one class holds 40). This report is a registry query, not a
-bespoke harness: it prints per-class totals and the anchor_family
-breakdown per class, and flags the measured imbalance from the
-data. Run: python3 -m detection.coverage_report
+A pooled total hides imbalance, so this report prints per-class
+totals and the anchor_family breakdown per class, and flags the
+measured imbalance. Run: python3 -m detection.coverage_report
 """
 from detection.registry import coverage
 

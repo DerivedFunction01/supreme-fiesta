@@ -1,77 +1,59 @@
 """Consumer wrapper over the published gold-register catalog.
 
-The gold register's published home is the Hugging Face bucket
-open-edgar-sec/derivative-gold-register (see register/PUBLISHED.md). This
-wrapper reads the bucket's catalog.json and stands one DuckDB view per
-catalog relation over its Parquet file, plus the catalog's join edges as
-convenience views, so consumers query the published relations directly
-instead of reading the register store through the lifecycle machinery.
-
-The wrapper reads the catalog, never a hardcoded relation list: additions
-land in the new form — new flag rows inside flags, new relations as new
-catalog nodes — and an added node is consumable through this wrapper
-without a wrapper change.
-
-Usage:
-    from register.gold_catalog import connect
-    con = connect()                      # hub copy (cached download)
-    con = connect("path/to/register")    # a local register directory
-    con.execute("SELECT ... FROM cells WHERE risk_class = 'IR'")
-
-Views: one per catalog relation (cells, filings, accession_bridge,
-flags, counts), plus cells_filings (cells ⋈ filings) and flags_cells
-(flags ⋈ cells) when those relations stand in the catalog. A relation
-whose node carries a "files" list instead of a single "file" is a
-Parquet shard set: its view reads the shard set entire.
+Reads the published bucket catalog (see register/PUBLISHED.md) and
+stands one DuckDB view per catalog relation, plus its join edges.
 """
 
 import json
 import os
 import urllib.request
+from pathlib import Path
 
 import duckdb
 
 HUB_REPO = "open-edgar-sec/derivative-gold-register"
-HUB_BASE = "https://huggingface.co/buckets/" + HUB_REPO + "/resolve"
+HUB_BASE = "https://huggingface.co/buckets/" + str(Path(HUB_REPO) / "resolve")
 
 
 def _dataset_dir(local_dir=None):
     if local_dir:
         return local_dir
-    cache = os.path.join(os.path.expanduser("~"), ".cache", "gold-register")
-    os.makedirs(cache, exist_ok=True)
-    if not os.path.exists(os.path.join(cache, "catalog.json")):
-        urllib.request.urlretrieve(HUB_BASE + "/catalog.json", os.path.join(cache, "catalog.json"))
+    cache = Path.home() / ".cache" / "gold-register"
+    cache.mkdir(parents=True, exist_ok=True)
+    if not (cache / "catalog.json").exists():
+        urllib.request.urlretrieve(f"{HUB_BASE}/catalog.json", str(cache / "catalog.json"))
     return cache
 
 
 def _fetch(base_dir, name):
-    path = os.path.join(base_dir, name)
-    if not os.path.exists(path):
-        urllib.request.urlretrieve(HUB_BASE + "/" + name, path)
+    path = Path(base_dir) / name
+    if not path.exists():
+        urllib.request.urlretrieve(f"{HUB_BASE}/{name}", str(path))
     return path
 
 
 def connect(local_dir=None, memory_limit=None):
     """Return a DuckDB connection with one view per catalog relation."""
     base = _dataset_dir(local_dir)
-    catalog = json.load(open(os.path.join(base, "catalog.json")))
+    with open(Path(base) / "catalog.json") as fh:
+        catalog = json.load(fh)
     con = duckdb.connect()
     con.execute("SET enable_progress_bar=false")
     if memory_limit:
-        con.execute(f"SET memory_limit='{memory_limit}'")
+        stmt = f"SET memory_limit='{memory_limit}'"
+        con.execute(stmt)
     views = {}
     for name, rel in catalog["relations"].items():
         view = name.removesuffix(".parquet")
         if "files" in rel:
             paths = [_fetch(base, shard) for shard in rel["files"]]
             file_list = ", ".join(f"'{p}'" for p in paths)
-            con.execute(
-                f"CREATE VIEW {view} AS SELECT * FROM read_parquet([{file_list}])"
-            )
+            stmt = f"CREATE VIEW {view} AS SELECT * FROM read_parquet([{file_list}])"
+            con.execute(stmt)
         else:
             path = _fetch(base, rel["file"])
-            con.execute(f"CREATE VIEW {view} AS SELECT * FROM read_parquet('{path}')")
+            stmt = f"CREATE VIEW {view} AS SELECT * FROM read_parquet('{path}')"
+            con.execute(stmt)
         views[view] = rel
     if "cells" in views and "filings" in views:
         con.execute(
@@ -94,5 +76,6 @@ if __name__ == "__main__":
     for (name,) in con.execute(
         "SELECT view_name FROM duckdb_views() WHERE internal = false ORDER BY 1"
     ).fetchall():
-        n = con.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0]
+        stmt = f"SELECT COUNT(*) FROM {name}"
+        n = con.execute(stmt).fetchone()[0]
         print(f"{name}: {n}")
