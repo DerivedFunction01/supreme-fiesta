@@ -1,7 +1,7 @@
 # Branch model — transition states, era requirements, and conditional burden
 
 Status: DRAFT, unadopted. A design proposal for the cascade's next form, written for owner review and extension. Nothing in this spec displaces gold production, the register's read-based states, or the standing cascade until a section prices to the register's bar under §7.
-Companions: STRATEGY-SPEC.md (states, eras, sequence), QUERY-TREE-PLAN.md (the boolean tree this model restructures), the precision-pricing rule (bare instrument names price as recall only), the sliding-window pass account and the template emission (phrases as [INSTRUMENT] templates), the termination and nonuse lane records (the exit and nonuse sets), acct-cik's evidence taxonomy (`defs/prefiltered_lib.py`, `defs/verb_core.py`, `defs/acct_std.py`) as the branch grammar's seed — every shape derived from it enters loose, under STRATEGY-SPEC §1's provenance rule.
+Companions: STRATEGY-SPEC.md (states, eras, sequence), QUERY-TREE-PLAN.md (the boolean tree this model restructures), the precision-pricing rule (bare instrument names price as recall only), the sliding-window pass account and the template emission (phrases as [INSTRUMENT] templates), the termination and nonuse lane records (the exit and nonuse sets), the seed library's evidence taxonomy (`defs/prefiltered_lib.py`, `defs/verb_core.py`, `defs/acct_std.py`) as the branch grammar's seed — every shape derived from it enters loose, under STRATEGY-SPEC §1's provenance rule.
 
 ## 0. The claim
 
@@ -54,7 +54,7 @@ Era boundaries are STRATEGY-SPEC §3's; this section states each era's slot set,
 
 ## 4. Era noise inventories — conditional burden
 
-Each noise genre is created by the standards calendar: a new standard floods filings with its own prose for its adoption window, then the language settles into policy boilerplate. The inventory is derivable before any pricing, from the standards calendar, Campbell et al.'s identification design, and the tagger's noise taxonomy (accounting-standard prose is one of its named kill categories).
+Each noise genre is created by the standards calendar: a new standard floods filings with its own prose for its adoption window, then the language settles into policy boilerplate. The inventory is derivable before any pricing, from the standards calendar, the source study's identification design, and the tagger's noise taxonomy (accounting-standard prose is one of its named kill categories).
 
 - **Pre-FAS 133** — SFAS 107 fair-value boilerplate (derivatives named as a *category* of financial instruments in nearly every filing's fair-value footnote); SFAS 133 adoption prose in "recently issued accounting pronouncements" sections (c. 1998–2001); SFAS 130 comprehensive-income discussion.
 - **FAS 133 era** — the standard's own language copied into policy notes ("in accordance with SFAS 133…"); adoption and transition disclosures, including cumulative-effect entries.
@@ -87,14 +87,14 @@ Every branch condition and slot carries one of three dispositions, stated on its
 
 ## 8. Requirements
 
-- **R1 — Requirement checklists.** Per era, the holder-disclosure checklist written from the standard (acct-cik `defs/acct_std.py` as seed, extended per era), each element bound to its as-filed surface forms from that era's prose census.
+- **R1 — Requirement checklists.** Per era, the holder-disclosure checklist written from the standard (the seed library `defs/acct_std.py` as seed, extended per era), each element bound to its as-filed surface forms from that era's prose census.
 - **R2 — Noise genre detectors.** Per era, the §4 genres as detector forms, priced as routers (their measure is the §7 conditional split, not precision).
 - **R3 — Marker families in template form.** The §1 families plus the boilerplate family, emitted as [INSTRUMENT] templates with counts and an EFTS form or disposition per template (§6).
 - **R4 — Gold coverage.** Slot-coverage and conditional-rate pricing need gold ACTIVE and mention-carrying INACTIVE per era × class at the register's standing floors; sub-floor cells (pre-2001/cr named; the standing thin-cell list) are targeted draws, never a stall basis.
 - **R5 — Venue compute only.** All counting runs on the venue fleet over stored bodies and the harvest store; nothing runs on the Muse VM.
 - **R6 — Table slots.** FAS 161-and-later tabular slots are checked over linearized table evidence in captured fixtures; no geometry is preserved or required.
 - **R7 — Sequence.** Noise inventory + conditional-burden pricing first (pre-133 cell), requirement inventories per era second, transition composition third. Nothing in this spec displaces gold production; the branch build staffs alongside it.
-- **R8 — Provenance.** Every acct-cik-derived shape enters loose (STRATEGY-SPEC §1) and is promoted only on stored counts and adjudicated specimens, as elsewhere in the programme.
+- **R8 — Provenance.** Every seed-derived shape enters loose (STRATEGY-SPEC §1) and is promoted only on stored counts and adjudicated specimens, as elsewhere in the programme.
 - **R9 — Depth discipline.** Tree depth grows only where a node prices a split (§7, node value); no level is added by symmetry, completeness, or analogy to another era's tree. Each era's tree is built to that era's inventories and measured population, independently.
 
 ## 9. Open questions — extension points

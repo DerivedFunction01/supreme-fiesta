@@ -1,6 +1,6 @@
 # PHRASE-LOCK-PLAN — high-precision EFTS phrase sets for the activity boolean
 
-Objective (owner): with high precision, find the firm-years with **at least activity** — the Campbell boolean (user / not-user at the activity level), not the ACTIVE_YE / INACTIVE / EXITED_YE trio. The instrument is a designed set of EFTS phrase and NEAR leaves, composed with AND, built from real constructions — the old2 template generator's sentences as inspiration, the mined templates from gold bodies as the corpus source — never from token pairs extracted out of a construction.
+Objective (owner): with high precision, find the firm-years with **at least activity** — the source-study boolean (user / not-user at the activity level), not the ACTIVE_YE / INACTIVE / EXITED_YE trio. The instrument is a designed set of EFTS phrase and NEAR leaves, composed with AND, built from real constructions — the old2 template generator's sentences as inspiration, the mined templates from gold bodies as the corpus source — never from token pairs extracted out of a construction.
 
 ## The leaf-form grammar
 
