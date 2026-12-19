@@ -13,9 +13,8 @@ ruling below; the original publication commit was
 `44072c3c189a8a5ac51f56d1fe69716e62a33c0b`), and moved to the bucket
 under the owner's directive of 2026-12-15 (the store-move face below).
 
-The register is a DAG catalog of Parquet relations — the four core snapshot
-relations cells, filings, accession_bridge, flags, and the counts relation
-as a Parquet shard set under one catalog node — with `catalog.json`
+The register is a DAG catalog of Parquet relations, the four core snapshot
+relations cells, filings, accession_bridge, flags, with `catalog.json`
 (relations, grains, keys, row counts, sha256; join paths as edges), a data
 dictionary in its `README.md`, and `provenance.json` (source store sha256,
 closure counts, per-class state tallies, coalescing report, counts face).
@@ -57,6 +56,17 @@ head. The catalog wrapper (`register/gold_catalog.py`) serves the counts
 node as a shard-set view beside the four core views, verified at the
 restated head (counts 8,463; cells 51,420; filings 10,284;
 accession_bridge 10,284; flags 28,270).
+
+Bucket-era cure (2026-12-19): the counts shards never made the 2026-12-15
+bucket move, so the counts node stood in the bucket's catalog.json pointing
+at absent shards, and a cold-cache connect() failed on the shard 404s. Under
+the owner's 2026-12-09 ruling (the published set is the four snapshot
+relations plus catalog, provenance, and README; counts were never a
+conversion input), the counts node is struck from the bucket's catalog.json.
+The source-study counts stand in the campbell-counts store; the counts
+backfill stands in its completion-batch record. Cold-cache verification at
+the cure: connect() succeeds and reads the frozen tallies (cells 51,420;
+filings 10,284; accession_bridge 10,284; flags 28,270).
 
 Store move (2026-12-15, owner directive): the bucket carries the register
 entire in the register's own shape (.gitattributes, README.md,
