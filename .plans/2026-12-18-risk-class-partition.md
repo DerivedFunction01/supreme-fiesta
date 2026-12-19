@@ -2,10 +2,8 @@
 
 Status: draft, tranches 1 and 1b landed (see Steps); partition form
 revised to the registry/module architecture by owner direction
-2026-12-18 17:41 EST
-Created: 2026-12-18
 Executor: this partition thread, chat 2ae72a7c-ac52-4ff0-bd33-e974599bed0c
-Analysis: 2026-12-18-risk-class-partition-analysis.md
+Analysis: `2026-12-18-risk-class-partition-analysis.md`
 
 ## Objective
 
@@ -18,7 +16,7 @@ lands within its class partition; a new pooled detection artifact is
 a defect on its face, cured by partitioning it in the act that
 creates it.
 
-Revised form (owner direction, 2026-12-18 17:41 EST): the partition
+Revised form (owner direction): the partition
 is a registry/module architecture, not a bunch of loose per-class
 files and not a monolith. Tranche 1's per-class files stand as the
 verified staging step, not the end state.
@@ -73,7 +71,7 @@ verified staging step, not the end state.
 ## Asymmetric testing and queries (first-class consequence)
 
 The catalog is measurably unbalanced: CP 872 candidates against
-CR 40, EQ 56, IR 68 (registry coverage, 2026-12-18), and the skew
+CR 40, EQ 56, IR 68 (registry coverage), and the skew
 runs deeper than totals — EQ and CR are 100% extension
 anchor_family, with no core or specific candidates, while CP is
 784 specific of 872. The battery carries no class field at all, so
@@ -126,8 +124,7 @@ breaks the loop is a defect, not a landing.
 - [x] S5. Consumer smoke: stage_next_batch dry-run stages 0 on the
   exhausted catalog; AST parse green for stage_next_batch.py and
   queue_price3.py. Recorded in catalog/by-class/VERIFICATION.md.
-- [x] S6. Tranche 1b, registry/module skeleton (owner direction
-  2026-12-18 17:41 EST): detection/ package landed — entry registry
+- [x] S6. Tranche 1b, registry/module skeleton (owner direction): detection/ package landed — entry registry
   (registry.py: classes / load_class / catalog / coverage / verify),
   six class modules each with its own sub-registry (typed slots:
   anchors, anchor_families, forms, accepted_forms, eras, battery,
@@ -164,7 +161,7 @@ breaks the loop is a defect, not a landing.
   recurring across the census/sweep harnesses into shared_helpers,
   migrate two consumers as the proof pair, equivalence on counts.
 - [~] F5. Class data re-homing: PARTIALLY LANDED by the Gate 10
-  cure (2026-12-18). Each class module now carries its own slice
+  cure. Each class module now carries its own slice
   at classes/<class>/catalog.json in both homes and its
   sub-registry loads from inside its own package;
   registry.verify() is slice-internal against
@@ -194,14 +191,13 @@ The pooled originals are never deleted by the step that creates a
 partition — deletion is L1/L2 work, after consumers prove equal on
 the partitioned form.
 
-## Sync placement (2026-12-18)
+## Sync placement
 
 The working home is ir99-research (not a git tree). The synced home
 of record, visible to the fork on origin/finalized, is this repo
 under `research/`: `research/detection/` mirrors
 `ir99-research/detection/`, with `research/catalog/by-class/` and
-`research/fireable/by-class/` beside it. Gate 10 cure
-(2026-12-18): the class modules are self-contained — each carries
+`research/fireable/by-class/` beside it. Gate 10 cure: the class modules are self-contained — each carries
 its slice inside its own package
 (`research/detection/classes/<class>/catalog.json`, synced as
 module source data, not regenerable data) and
