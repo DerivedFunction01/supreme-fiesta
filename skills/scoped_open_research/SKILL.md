@@ -19,13 +19,13 @@
 
 - Set the depth bound before reading material, defaulting to depth 1, where a hypothesis arises directly from the material in front of the lane.
 
-- Deeper branching follows `deep_research` (Bound the pass).
+- Deeper branching follows `deep_research` (Bound the pass before starting).
 
-- Budget-setting follows `deep_research` (Bound the pass).
+- Budget-setting follows `deep_research` (Bound the pass before starting).
 
 - Write the stop condition down before starting, as a coverage state the pass can recognise, such as every cluster above a stated size priced or the residual reduced to named singletons.
 
-- Bound carriage follows `deep_research` (Bound the pass).
+- Bound carriage follows `deep_research` (Bound the pass before starting).
 
 ## Census the material before naming categories
 
