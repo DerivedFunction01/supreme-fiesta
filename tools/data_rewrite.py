@@ -118,6 +118,19 @@ def path_blob_census(repo: Path, ref: str, path: str) -> dict[str, list[str]]:
     return census
 
 
+def _require_full_clone(repo: Path) -> None:
+    """Refuse a shallow repository before anything reads its history.
+    A shallow view truncates the walk: its census under-reports and
+    its rebuild dies on a boundary parent the walk never saw.
+    """
+    if _git_text(repo, "rev-parse", "--is-shallow-repository") == "true":
+        raise DataRewriteError(
+            "repository is shallow; refusing to read history from a "
+            "shallow view: a full clone is required (clone without "
+            "--depth, or fetch --unshallow first)"
+        )
+
+
 def _require_clean_tree(repo: Path) -> None:
     out = _git_text(repo, "status", "--porcelain", "--untracked-files=no")
     if out:
@@ -166,6 +179,7 @@ def rewrite_branch(
             raise DataRewriteError(
                 f"changed paths are Parquet stock only; refusing: {path}"
             )
+    _require_full_clone(repo)
     _require_clean_tree(repo)
     old_tip = _git_text(repo, "rev-parse", f"refs/heads/{branch}")
     tip_tree = _git_text(repo, "rev-parse", f"{old_tip}^{{tree}}")
@@ -337,6 +351,7 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv[1:])
     repo = Path(args.repo).resolve()
     try:
+        _require_full_clone(repo)
         if args.range_spec:
             base, _, tip = args.range_spec.partition("..")
             tip = tip.lstrip(".")

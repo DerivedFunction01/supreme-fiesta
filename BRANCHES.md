@@ -31,7 +31,10 @@ ordinary form. The script refuses a dirty tree and an unnamed
 branch, records a pre-rewrite backup ref of the tip before it moves
 anything, and repushes by force-with-lease against the recorded
 tip; running it against finalized is the landing course's own act,
-behind the script's confirmation flag.
+behind the script's confirmation flag. It runs only from a full
+clone: a shallow repository is refused at entry, because a shallow
+view truncates the history the census counts and the rewrite
+rebuilds, so no count or rewrite is ever produced from one.
 
 ## Artificial-gate strike
 

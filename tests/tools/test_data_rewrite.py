@@ -5,6 +5,8 @@ touches a real branch, and the Parquet files are opaque bytes.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import subprocess
 import tempfile
 import unittest
@@ -14,6 +16,7 @@ from tools.data_rewrite import (
     DataRewriteError,
     blob_at,
     derive_changed_paths,
+    main,
     path_blob_census,
     push_branch,
     rewrite_branch,
@@ -214,6 +217,79 @@ class RefusalTest(RepoFixture):
         tip = git(self.repo, "rev-parse", "main")
         with self.assertRaises(DataRewriteError):
             push_branch(self.repo, "finalized", tip)
+
+
+class ShallowRefusalTest(RepoFixture):
+    """A shallow clone is refused at entry, in every mode.
+    The fixture clones over file:// at --depth 2, boundary outside.
+    """
+
+    def clone_shallow(self) -> Path:
+        dest = Path(self._tmp.name) / "shallow"
+        subprocess.run(
+            ["git", "clone", "--depth", "2", f"file://{self.repo}", str(dest)],
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(git(dest, "rev-parse", "--is-shallow-repository"), "true")
+        return dest
+
+    def test_refuses_shallow_rewrite(self) -> None:
+        self.plant_history()
+        shallow = self.clone_shallow()
+        with self.assertRaises(DataRewriteError) as caught:
+            rewrite_branch(shallow, "main", [DATA])
+        self.assertIn("shallow", str(caught.exception))
+        self.assertIn("full clone", str(caught.exception))
+
+    def test_refuses_shallow_dry_run(self) -> None:
+        self.plant_history()
+        shallow = self.clone_shallow()
+        with self.assertRaises(DataRewriteError) as caught:
+            rewrite_branch(shallow, "main", [DATA], dry_run=True)
+        self.assertIn("shallow", str(caught.exception))
+
+    def test_cli_refuses_shallow_and_records_no_backup(self) -> None:
+        self.plant_history()
+        shallow = self.clone_shallow()
+        for extra in ([], ["--dry-run"]):
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                rc = main(
+                    [
+                        "data_rewrite.py",
+                        "--repo",
+                        str(shallow),
+                        "--branch",
+                        "main",
+                        "--paths",
+                        DATA,
+                        *extra,
+                    ]
+                )
+            self.assertEqual(rc, 1)
+            self.assertIn("shallow", stderr.getvalue())
+        refs = git(shallow, "for-each-ref", "--format=%(refname)")
+        self.assertNotIn("data-rewrite", refs)
+
+    def test_full_clone_control_passes_entry(self) -> None:
+        self.plant_history()
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            rc = main(
+                [
+                    "data_rewrite.py",
+                    "--repo",
+                    str(self.repo),
+                    "--branch",
+                    "main",
+                    "--paths",
+                    DATA,
+                    "--dry-run",
+                ]
+            )
+        self.assertEqual(rc, 0)
+        self.assertIn('"dry_run": true', stdout.getvalue())
 
 
 if __name__ == "__main__":
