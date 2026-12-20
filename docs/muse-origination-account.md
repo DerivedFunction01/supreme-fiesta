@@ -31,3 +31,14 @@ Source: same drawn-face FN derivative-bearing sentences (fn-deriv-units-20261218
 | o-0012 | derivatives interest rate lock commitments [use] | 1.0/.0154 (4/0) | 1.0/.0145 (4/0) | 1.0/.0150 (8/0) | adoption_ready — clears full M-b gate; reported only, not adopted |
 
 Headline: o-0008 is this side's second distinct originated gate-clearer (79 TP at P .9186). o-0011 and o-0012 are one nested family on the identical 8-doc claim set, counted once as a family.
+
+## 2026-12-20 — third origination pass (o-0013 to o-0014)
+
+Source: same drawn-face FN derivative-bearing sentences (fn-deriv-units-20261218.json). The 20261219-form miner (top-500 scan, original core set and left window 4) found zero novel forms this run: its 15 distinct mined phrases all stand in the catalog, the prior ledger, or the gemini-delta accounts — that miner form is exhausted on this FN sentence set. This run widened the miner (core term 'protection' added, left window 6), yielding 2 novel forms, each with anchor + lifecycle absent from cascade-catalog-20261217.json, all gemini-delta-account-*.md accounts, and the prior origination ledger. Full faces in origination-pricing-20261220.json; self-audit recompute from saved doc sets: clean, gate re-verified.
+
+| id | form [lifecycle] | DEV P/R (TP/FP) | OOS P/R (TP/FP) | ALL P/R (TP/FP) | disposition |
+|---|---|---|---|---|---|
+| o-0013 | interest rate protection [use] | .7778/.0270 (7/2) | .7143/.0364 (10/4) | .7391/.0318 (17/6) | priced_not_adopted — fails DEV P, OOS P |
+| o-0014 | interest rate protection agreements [use] | .7500/.0232 (6/2) | .7143/.0182 (5/2) | .7333/.0206 (11/4) | priced_not_adopted — fails DEV P, OOS P |
+
+Headline: no originated form clears the M-b gate this pass. The protection family (with singular o-0005, ALL TP 0 / FP 3) prices at P .73-.74 across its forms — a real TP-bearing family (17 TP at the loosest form) whose precision is structurally below the bar, not a zero-hit form.
