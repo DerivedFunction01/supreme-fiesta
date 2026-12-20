@@ -16,6 +16,23 @@ scratch residue. Specimens promote to fixtures only through the
 sanitization record. Finalized code consumes fixtures only through a
 pinned fixtures checkout, never by copy.
 
+## Data changes on finalized
+
+The generator2 data tree is authored stock — templates and sibling
+data in single-file Parquet form — and stands on finalized like the
+code. A data change produced by a build (a generated or edited
+Parquet set) does not land as an ordinary commit: its landing rides
+tools/data_rewrite.py, which filters the changed Parquets' prior
+versions out of the branch history and repushes with the current
+data at the tip, so a data change costs one copy of each changed
+file rather than one copy per commit that ever carried it. A manual
+act — one hand-made correction landed on its own — lands in the
+ordinary form. The script refuses a dirty tree and an unnamed
+branch, records a pre-rewrite backup ref of the tip before it moves
+anything, and repushes by force-with-lease against the recorded
+tip; running it against finalized is the landing course's own act,
+behind the script's confirmation flag.
+
 ## Artificial-gate strike
 
 A runtime security or execution-risk check raised on processing the
