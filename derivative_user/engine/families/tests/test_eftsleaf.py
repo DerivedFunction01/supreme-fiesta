@@ -36,6 +36,11 @@ class ValidFormTests(unittest.TestCase):
     def test_phrase_leaf_accepted(self) -> None:
         validate_leaf(EFTSLeafIR(legs=(PhraseLeg("credit default swap"),)))
 
+    def test_ordinary_phrase_text_accepted(self) -> None:
+        validate_leaf(
+            EFTSLeafIR(legs=(PhraseLeg("derivative contracts ended december 31"),))
+        )
+
     def test_flat_or_series_accepted(self) -> None:
         validate_leaf(EFTSLeafIR(or_series=("swap", "swaps")))
         validate_leaf(
@@ -111,6 +116,24 @@ class RefusalTests(unittest.TestCase):
         self.assert_refused(
             EFTSLeafIR(legs=(PhraseLeg("swap — designated"),)),
             SyntaxFact.PHRASE_NON_ASCII,
+        )
+
+    def test_brace_placeholder_in_phrase_refused(self) -> None:
+        # The v551 repro form: a placeholder inside anchored
+        # phrase text expands nowhere and matches nothing.
+        self.assert_refused(
+            EFTSLeafIR(legs=(PhraseLeg("derivative contracts ended {fy_m1}"),)),
+            SyntaxFact.PHRASE_BRACE_PLACEHOLDER,
+        )
+        self.assert_refused(
+            EFTSLeafIR(legs=(PhraseLeg("derivative contracts ended fy_m1}"),)),
+            SyntaxFact.PHRASE_BRACE_PLACEHOLDER,
+        )
+
+    def test_brace_placeholder_in_or_series_phrase_refused(self) -> None:
+        self.assert_refused(
+            EFTSLeafIR(or_series=("derivative contracts ended {fy_m1}",)),
+            SyntaxFact.PHRASE_BRACE_PLACEHOLDER,
         )
 
     def test_hyphen_and_slash_split_tokens_refused(self) -> None:

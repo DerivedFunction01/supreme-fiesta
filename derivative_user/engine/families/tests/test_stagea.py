@@ -186,6 +186,15 @@ class NodeLoweringTests(unittest.TestCase):
         )
         self.assertEqual(result.refusals[0].facts, ("anchor-missing",))
 
+    def test_brace_placeholder_phrase_refuses(self):
+        result = lower_node(
+            TemplateNode.phrase("derivative contracts ended {fy_m1}"),
+            name="specimen",
+            cls="gen",
+        )
+        self.assertEqual(result.leaves, ())
+        self.assertEqual(result.refusals[0].facts, ("phrase-brace-placeholder",))
+
     def test_nd3l_sequence_is_one_path(self):
         node = TemplateNode.sequence(
             Slot("negation", "clause", SlotRole.AUX_NEG),

@@ -26,6 +26,7 @@ class SyntaxFact(StrEnum):
     NESTED_PARENTHESES = "nested-parentheses"
     PHRASE_APOSTROPHE = "phrase-apostrophe"
     PHRASE_NON_ASCII = "phrase-non-ascii"
+    PHRASE_BRACE_PLACEHOLDER = "phrase-brace-placeholder"
     TOKEN_SPLIT_HYPHEN = "token-split-hyphen"
     TOKEN_SPLIT_SLASH = "token-split-slash"
     OR_SERIES_NOT_FLAT = "or-series-not-flat"
@@ -259,6 +260,15 @@ def _check_phrase_text(text: str, where: str) -> None:
             SyntaxFact.NESTED_PARENTHESES,
             f"{where} {text!r} carries parentheses; parentheses "
             "parse as literal terms and no nesting exists",
+        )
+    if "{" in text or "}" in text:
+        raise LeafRefusedError(
+            SyntaxFact.PHRASE_BRACE_PLACEHOLDER,
+            f"{where} {text!r} carries a brace placeholder; "
+            "nothing expands a placeholder inside phrase text, "
+            "so the brace form would ride as a literal token "
+            "no document contains and the phrase would fail "
+            "silently — refused, never carried literal",
         )
     if any(mark in text for mark in _APOSTROPHES):
         raise LeafRefusedError(

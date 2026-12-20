@@ -16,8 +16,9 @@ import yaml
 
 from derivative_user.engine.llm import schema
 from derivative_user.engine.llm.models import ModelEntry
+from derivative_user.foundation.paths import RootPaths
 
-DEFAULT_DB_PATH = Path("var") / "llm" / "llm.db"
+DEFAULT_DB_PATH = RootPaths.discover().llm_db
 
 
 @dataclass(frozen=True, slots=True)

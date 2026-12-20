@@ -2,16 +2,21 @@
 
 from __future__ import annotations
 
+import inspect
+import os
+import tempfile
 import unittest
 from pathlib import Path
 
 from derivative_user.engine.llm.config import (
+    DEFAULT_DB_PATH,
     ConfigDB,
     export_seed,
     load_seed,
     seed_database,
 )
 from derivative_user.engine.llm.models import candidacy_failures
+from derivative_user.foundation.paths import RootPaths
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 EXAMPLE = ROOT / "derivative_user" / "engine" / "llm" / "llm-config.example.yaml"
@@ -63,6 +68,27 @@ class ConfigSeedTest(unittest.TestCase):
         self.assertEqual(candidacy_failures(jev), [])
         turbo = self.db.model("schematron-turbo")
         self.assertTrue(candidacy_failures(turbo))
+
+
+class DefaultPathTest(unittest.TestCase):
+    def test_default_db_path_is_the_canonical_root_path(self) -> None:
+        self.assertEqual(DEFAULT_DB_PATH, RootPaths.discover().llm_db)
+        self.assertTrue(DEFAULT_DB_PATH.is_absolute())
+
+    def test_default_db_path_ignores_cwd(self) -> None:
+        # The default derives from the tree root, not the
+        # working directory: re-deriving elsewhere agrees.
+        with tempfile.TemporaryDirectory() as other:
+            previous = os.getcwd()
+            os.chdir(other)
+            try:
+                self.assertEqual(RootPaths.discover().llm_db, DEFAULT_DB_PATH)
+            finally:
+                os.chdir(previous)
+
+    def test_config_db_default_is_the_module_default(self) -> None:
+        default = inspect.signature(ConfigDB.__init__).parameters["path"].default
+        self.assertEqual(default, DEFAULT_DB_PATH)
 
 
 if __name__ == "__main__":
