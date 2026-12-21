@@ -288,13 +288,25 @@ class _Resolver:
         filters: dict,
     ) -> SlotFill:
         pinned = filters.get("id") or filters.get("underlying")
+        kind = filters.get("kind")
         if pinned:
             for entity in pool:
                 if entity.id == pinned:
+                    if kind and entity.kind != kind:
+                        raise UnresolvedReference(
+                            f"{self.key}: entity {pinned!r} is kind "
+                            f"{entity.kind!r}, not the {kind!r} this "
+                            "slot admits"
+                        )
                     return SlotFill(name, "entity", source, entity.name, entity.id)
             raise UnresolvedReference(
                 f"{self.key}: entity {pinned!r} is not in the {source!r} set"
             )
+        if kind:
+            # A kind filter admits only that kind of entity: a venue
+            # slot never draws a regulator, a clearing slot never
+            # draws an exchange.
+            pool = tuple(e for e in pool if e.kind == kind)
         drawn = self._drawn.setdefault(source, set())
         candidates = [e for e in pool if e.id not in drawn] or list(pool)
         if not candidates:

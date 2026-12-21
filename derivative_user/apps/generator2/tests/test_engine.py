@@ -683,3 +683,69 @@ def test_agreement_leg_render_carries_the_subjects_auxiliary(data) -> None:
     result = sections.render_leg({key: data.templates[key]}, leg, ctx, random.Random(3))
     assert "we have entered into" in result.text
     assert "we has" not in result.text
+
+
+def _institution_record(filters: dict) -> TemplateRecord:
+    return _record(
+        {
+            "id": "t_institution_kind",
+            "skeleton": "{subject} {institution}.",
+            "slots": {
+                "subject": {"kind": "state", "source": "subject_form"},
+                "institution": {
+                    "kind": "entity",
+                    "source": "institutions",
+                    "filters": filters,
+                },
+            },
+            "fixed_spans": [
+                {
+                    "text": ".",
+                    "reason": "GRAMMAR_FRAME",
+                    "citation": "grammar:statement-terminator",
+                }
+            ],
+        }
+    )
+
+
+def test_entity_draw_kind_filter_admits_only_that_kind(data, persona) -> None:
+    kinds = {e.id: e.kind for e in data.institutions}
+    record = _institution_record({"kind": "clearinghouse"})
+    drawn = set()
+    for seed in range(40):
+        result = engine.render(
+            record,
+            "ir/positions:t_institution_kind",
+            _ctx(data, persona),
+            random.Random(seed),
+        )
+        fill = next(f for f in result.fills if f.slot == "institution")
+        assert kinds[fill.detail] == "clearinghouse"
+        drawn.add(fill.detail)
+    # The clearinghouse pool is plural in the stock: both names draw.
+    assert len(drawn) >= 2
+
+
+def test_entity_draw_kind_filter_no_admissible_kind_refuses(data, persona) -> None:
+    record = _institution_record({"kind": "no_such_kind"})
+    with pytest.raises(UnresolvedReference, match="empty for this render"):
+        engine.render(
+            record,
+            "ir/positions:t_institution_kind",
+            _ctx(data, persona),
+            random.Random(1),
+        )
+
+
+def test_entity_draw_pinned_id_must_match_kind_filter(data, persona) -> None:
+    kinds = {e.id: e.kind for e in data.institutions}
+    exchange_id = next(i for i, k in kinds.items() if k == "exchange")
+    record = _institution_record({"id": exchange_id, "kind": "clearinghouse"})
+    with pytest.raises(UnresolvedReference, match="not the 'clearinghouse'"):
+        engine.render(
+            record,
+            "ir/positions:t_institution_kind",
+            _ctx(data, persona),
+            random.Random(1),
+        )
