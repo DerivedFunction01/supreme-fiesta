@@ -17,7 +17,7 @@
 - A series is progressive only when a step predicts something the prior form did not — a novel capture or a priced frontier move — corroborated on untouched material. Steps that only accommodate known failures are degenerating steps, are recorded as such, and count toward the narrowing tally.
 - Judge decisions ex ante: on the information recorded at the time each was made, stated before outcomes are discussed. Outcome knowledge is named in the record as a bias source wherever it could have coloured a judgment.
 - Stop and shelve only at series level, against a target or a gain-curve criterion set in advance. No single result, and no felt sense of diminishing returns, declares a line degenerating or exhausted.
-- Register, not narrative. Every conclusion lands as a named rejection with its surviving form, a candidate with its price, or a mechanism defect with its specimen. A removal — a prune, a contraction, a deletion in a rebuild — is never recorded as a rejection, because no pricing occurred. Superseded-claim naming follows the rule in `docs/CHECKLIST.md`.
+- Register, not narrative. Every conclusion lands as a named rejection with its surviving form, a candidate with its price, or a mechanism defect with its specimen. A removal — a prune, a contraction, a deletion in a rebuild — is never recorded as a rejection, because no pricing occurred. Any standing claim the retrospective changes is named as superseded in the same record.
 
 ## What counts as a result
 

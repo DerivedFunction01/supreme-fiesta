@@ -2742,3 +2742,23 @@ does not stand until re-priced under it.
   not earned, by construction rather than by review; the
   inventory at 11.R3 is the artifact's input, not its
   substitute.
+- **11.R9 Record-form rules are mechanized checks**: a
+  deterministic rule in this section exists as a mechanical
+  check or it is a gap. The checks live in tools/, generic
+  in form (every input by argv or config, workspace paths
+  behind the repo paths spine), each proven on fictional
+  fixtures: artifact_completeness.py checks the record
+  forms (the 11.R8 exhaustion artifact, the 11.T2/T4/T7
+  price faces, the 11.M7 rejection log);
+  ledger_integrity.py checks the ledger surfaces (id
+  uniqueness and sequence, no row a copy of its
+  predecessor, non-empty provenance in every proof record,
+  verdict-to-catalog dedup, fold continuity, counts
+  recomputed from source rather than read from a record's
+  own claims); archive_diff_gate.py proves the committed
+  tree stands alone (the registry verify and the package
+  import run inside a git-archive export, against the same
+  legs on the live surface); accession_form.py is the one
+  accession-form home, and its audit flags a consumer that
+  builds an SEC route from an accession without passing
+  through it.
