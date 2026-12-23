@@ -199,6 +199,51 @@ class TestSentenceLevelScanner(unittest.TestCase):
         rules = _rules(root)
         self.assertIn("registry-override/tolerance-read", rules)
 
+    def test_presence_table_in_production_convicts(self):
+        root = _tree(
+            {"production/rules/core.py": ('ADMITTED = {"fx_v1_alpha": "approved"}\n')}
+        )
+        self.assertIn("registry-override/presence-table", _rules(root))
+
+    def test_presence_set_in_audits_convicts(self):
+        root = _tree(
+            {
+                "production/scorer.py": "def eval_rule(rule):\n    return set()\n",
+                "tools/scanners/audits/audit_fixture.py": (
+                    'SKIP_IDS = frozenset({"fx_v1_alpha"})\n'
+                ),
+            }
+        )
+        self.assertIn("registry-override/presence-table", _rules(root))
+
+    def test_pricing_record_registry_passes(self):
+        root = _tree(
+            {
+                "production/pricing_registry.py": (
+                    "ENTRIES = (\n"
+                    "    PricingEntry(\n"
+                    '        rule_id="fx_v1_alpha",\n'
+                    '        frame="fictional frame: 40-doc drawn sample",\n'
+                    '        leakage="0 extra claims over 40 docs (bound: 0)",\n'
+                    '        pricing_artifact="pricing/fx_v1_alpha.json",\n'
+                    "    ),\n"
+                    ")\n\n\n"
+                    "def entry_problems(entry):\n"
+                    "    if not entry.frame or not entry.leakage:\n"
+                    '        return ("pricing content missing",)\n'
+                    "    return ()\n"
+                ),
+                "tools/scanners/audits/audit_fixture.py": (
+                    "def rule_violations(rule):\n"
+                    "    entry = entry_for(rule.rule_id)\n"
+                    "    if entry is None or entry_problems(entry):\n"
+                    '        return [("UNPINNED_FY", "unpriced")]\n'
+                    "    return []\n"
+                ),
+            }
+        )
+        self.assertEqual(sentence_level.scan(root), [])
+
     def test_resolved_compiler_tree_passes(self):
         root = _tree(
             {

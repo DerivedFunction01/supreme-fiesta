@@ -1,9 +1,7 @@
-"""Flags sentence-level machinery and override registries.
-
-Doc-level only (CHECKLIST 11.R10): sentence-unit types in the
-production tree and the compiler surface, and per-rule override
-registries in production/, the audits, and the battery gate.
-"""
+"""Flags sentence-level machinery and override registries
+(11.R10): sentence-unit types, and admission or exemption by
+presence under any name. A pricing record whose consumers
+validate its entries' pricing content is not an override (11.R11)."""
 
 from __future__ import annotations
 
@@ -101,6 +99,12 @@ _REGISTRY_PATTERNS = [
     (
         re.compile(r"\blong_exc\b"),
         "registry-override/tolerance-read",
+    ),
+    (
+        re.compile(
+            r"^\s*[A-Z][A-Z0-9_]*\s*=\s*(?:frozenset\(\s*)?[\{\(]\s*\"[a-z]+_v\d"
+        ),
+        "registry-override/presence-table",
     ),
 ]
 

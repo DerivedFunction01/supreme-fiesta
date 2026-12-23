@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
+from production import unpinned_fy_registry as registry
 from production.efts_pure_scorer import (
     EFTSQuery,
     EFTSRule,
@@ -21,6 +23,7 @@ from production.face_compiler import (
     compile_face,
     load_standing_face,
 )
+from production.unpinned_fy_registry import UnpinnedFyEntry
 
 _FY = EToken("{fy}")
 _CORE = EPhrase("interest rate swap")
@@ -174,6 +177,80 @@ class TestValidityModes(unittest.TestCase):
         total = sum(len(ids) for ids in face.rule_ids().values())
         self.assertEqual(total, 23)
         self.assertEqual(len(face.exclusions), 1)
+
+
+class TestRegistryAdmissions(unittest.TestCase):
+    """The UNPINNED_FY pricing registry (11.R11): priced entries
+    admit, missing or unpriced entries convict, nothing is exempted."""
+
+    REGISTERED = _rule("fx_fictional_registered_001", (_CORE,), min_hits=1)
+    PRICED_ENTRY = UnpinnedFyEntry(
+        rule_id="fx_fictional_registered_001",
+        frame="fictional frame: 40-doc drawn sample, pinned-form comparison",
+        leakage="0 extra claims over 40 docs (bound: 0)",
+        pricing_artifact="gw-stage/fictional-pricing-registered-001.json",
+    )
+    UNPRICED = _rule("fx_fictional_unpriced_001", (_CORE,), min_hits=1)
+    UNPRICED_ENTRY = UnpinnedFyEntry(
+        rule_id="fx_fictional_unpriced_001",
+        frame="",
+        leakage="",
+        pricing_artifact="",
+    )
+    REGISTERED_DEFECTIVE = _rule(
+        "fx_fictional_regdef_001",
+        (EPhrase("quarterly earnings report"),),
+        min_hits=1,
+    )
+    REGDEF_ENTRY = UnpinnedFyEntry(
+        rule_id="fx_fictional_regdef_001",
+        frame="fictional frame: 40-doc drawn sample, pinned-form comparison",
+        leakage="1 extra claim over 40 docs (bound: 1)",
+        pricing_artifact="gw-stage/fictional-pricing-regdef-001.json",
+    )
+
+    def test_registered_unpinned_compiles_and_records_admission(self):
+        with mock.patch.object(registry, "ENTRIES", (self.PRICED_ENTRY,)):
+            face = compile_face({"fx": (self.REGISTERED,)}, ValidityMode.FAIL)
+        self.assertEqual(face.rule_ids(), {"fx": [self.REGISTERED.rule_id]})
+        self.assertEqual(face.exclusions, ())
+        admissions = face.artifact()["registry_admissions"]
+        self.assertEqual(len(admissions), 1)
+        self.assertEqual(
+            admissions[0],
+            {
+                "rule_id": self.REGISTERED.rule_id,
+                "risk_class": "fx",
+                "frame": self.PRICED_ENTRY.frame,
+                "leakage": self.PRICED_ENTRY.leakage,
+                "pricing_artifact": self.PRICED_ENTRY.pricing_artifact,
+            },
+        )
+
+    def test_unregistered_unpinned_named_under_fail(self):
+        with mock.patch.object(registry, "ENTRIES", ()):
+            with self.assertRaises(InvalidFaceError) as ctx:
+                compile_face({"fx": (self.REGISTERED,)}, ValidityMode.FAIL)
+            got = {v.invalidity_class for v in ctx.exception.violations}
+            self.assertEqual(got, {"UNPINNED_FY"})
+            face = compile_face({"fx": (self.REGISTERED,)}, ValidityMode.WARN_OVERRIDE)
+        self.assertEqual(face.rule_ids(), {"fx": []})
+        self.assertEqual(face.artifact()["registry_admissions"], [])
+
+    def test_entry_without_pricing_named_under_fail(self):
+        with mock.patch.object(registry, "ENTRIES", (self.UNPRICED_ENTRY,)):
+            with self.assertRaises(InvalidFaceError) as ctx:
+                compile_face({"fx": (self.UNPRICED,)}, ValidityMode.FAIL)
+        violations = ctx.exception.violations
+        self.assertEqual({v.invalidity_class for v in violations}, {"UNPINNED_FY"})
+        self.assertIn("no valid pricing", violations[0].reason)
+
+    def test_registered_rule_still_convicts_other_classes(self):
+        with mock.patch.object(registry, "ENTRIES", (self.REGDEF_ENTRY,)):
+            with self.assertRaises(InvalidFaceError) as ctx:
+                compile_face({"fx": (self.REGISTERED_DEFECTIVE,)}, ValidityMode.FAIL)
+        got = {v.invalidity_class for v in ctx.exception.violations}
+        self.assertEqual(got, {"CORELESS_RULE"})
 
 
 if __name__ == "__main__":

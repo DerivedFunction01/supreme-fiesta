@@ -29,6 +29,12 @@ from production.efts_pure_scorer import (
     EPhrase,
     EToken,
 )
+from production.unpinned_fy_registry import (
+    UnpinnedFyEntry,
+    admission_for,
+    entry_for,
+    entry_problems,
+)
 
 FY_TOKENS = frozenset({"{fy}", "{fy_m1}", "{fy_p1}"})
 
@@ -324,15 +330,34 @@ def has_ep_before_en(rule) -> bool:
     return False
 
 
+def registry_admission(rule) -> UnpinnedFyEntry | None:
+    """The validated registry entry admitting this rule's unpinned
+    form (11.R11), or None: pinned, unregistered, or unpriced.
+    The face compiler records admissions from this helper."""
+    if has_fy_pin(rule.pos):
+        return None
+    return admission_for(rule.rule_id)
+
+
 def rule_violations(rule) -> list[tuple[str, str]]:
     """Per-rule hygiene convictions for one rule, as (class, reason)
-    pairs: the callable form of main()'s per-rule checks; the face
-    compiler consumes this. Convictions are unconditional (11.R10)."""
+    pairs; the face compiler consumes this. UNPINNED_FY reads the
+    pricing registry (11.R11); every other conviction is unconditional."""
     rc = rule.risk_class
     rid = rule.rule_id
     out: list[tuple[str, str]] = []
     if not has_fy_pin(rule.pos):
-        out.append(("UNPINNED_FY", f"{rc}:{rid} lacks {{fy}} pin"))
+        entry = entry_for(rid)
+        if entry is None:
+            out.append(("UNPINNED_FY", f"{rc}:{rid} lacks {{fy}} pin"))
+        elif entry_problems(entry):
+            out.append(
+                (
+                    "UNPINNED_FY",
+                    f"{rc}:{rid} lacks {{fy}} pin; registry entry carries "
+                    f"no valid pricing ({'; '.join(entry_problems(entry))})",
+                )
+            )
     if not has_strict_core(rule.pos):
         out.append(("CORELESS_RULE", f"{rc}:{rid} lacks strict derivative core in pos"))
     if is_unordered_bow(rule.pos):

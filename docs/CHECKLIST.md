@@ -2842,4 +2842,38 @@ does not stand until re-priced under it.
   modes are proven on fictional fixtures in
   tests/production/test_face_compiler.py (one invalid
   rule per consumed class; a valid face compiles
-  byte-identically under both modes).
+  byte-identically under both modes). UNPINNED_FY admits
+  one registered form: an unpinned-{fy} rule is allowed,
+  but it cannot be a shortcut for laziness — it stands
+  exactly when it carries an entry in the exception
+  registry (production/unpinned_fy_registry.py, the one
+  home) whose content is its leakage pricing: the frame
+  the unpinned form was priced on, the leakage measured
+  or bounded for it on that frame, and a pointer to the
+  pricing artifact of record. An unpinned rule with no
+  entry, or an entry without that pricing content, is
+  invalid and is named under FAIL exactly as an
+  unregistered one; consumers validate an entry's
+  pricing content when they rely on it, and the
+  compiled artifact records the registry admissions, so
+  a compiled face shows which rules stand on priced
+  leakage. The registry is a pricing record, not an
+  override: it alters no rule's behavior and exempts no
+  rule from any other validity class — every other class
+  applies to a registered rule in full — and its only
+  effect is that UNPINNED_FY, specifically, reads the
+  pricing record instead of convicting outright; it is
+  therefore not the override-registry form 11.R10
+  forbids. The enforcement scanner holds the distinction
+  structurally, never by a name allowlist: it convicts
+  admission or exemption by presence under any name (a
+  named exception table, a tolerance read, a presence
+  table of rule ids), while the pricing-record form —
+  entries carrying pricing content, consumers
+  validating — does not convict; both directions are
+  proven on fictional fixtures in
+  tests/tools/test_sentence_level_scanner.py and
+  tests/production/test_face_compiler.py. fx_v615
+  stands unregistered: its leakage has never been
+  priced, so FAIL names it and WARN_OVERRIDE excludes
+  it until a pricing act earns the entry.

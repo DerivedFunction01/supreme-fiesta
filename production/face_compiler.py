@@ -74,12 +74,13 @@ def _rule_dump(rule) -> dict:
 @dataclass(frozen=True, slots=True)
 class CompiledFace:
     """The compiled artifact: the face that stands, the mode it
-    compiled under, and the exclusion record (empty unless the
-    mode is WARN_OVERRIDE and invalid rules were excluded)."""
+    compiled under, the exclusion record, and the registry
+    admissions: standing rules admitted on priced leakage (11.R11)."""
 
     rules_by_class: dict[str, tuple]
     mode: ValidityMode
     exclusions: tuple[RuleViolation, ...] = ()
+    admissions: tuple[dict, ...] = ()
 
     def rule_ids(self) -> dict[str, list[str]]:
         return {
@@ -107,6 +108,7 @@ class CompiledFace:
                 }
                 for v in self.exclusions
             ],
+            "registry_admissions": [dict(a) for a in self.admissions],
             "classes": self.rule_ids(),
         }
 
@@ -118,6 +120,14 @@ def _hygiene_violations(rule) -> list[tuple[str, str]]:
     from tools.scanners.audits.audit_extended_hygiene import rule_violations
 
     return rule_violations(rule)
+
+
+def _registry_admission(rule):
+    from tools.scanners.audits.audit_extended_hygiene import (
+        registry_admission,
+    )
+
+    return registry_admission(rule)
 
 
 def _width_violations(rule) -> list[tuple[str, str]]:
@@ -161,6 +171,7 @@ def compile_face(
     if validators is None:
         validators = default_validators()
     violations: list[RuleViolation] = []
+    admissions: list[dict] = []
     kept: dict[str, tuple] = {}
     for rc, rules in rules_by_class.items():
         kept_rules = []
@@ -174,6 +185,17 @@ def compile_face(
                 violations.extend(found)
             else:
                 kept_rules.append(rule)
+                entry = _registry_admission(rule)
+                if entry is not None:
+                    admissions.append(
+                        {
+                            "rule_id": rule.rule_id,
+                            "risk_class": rc,
+                            "frame": entry.frame,
+                            "leakage": entry.leakage,
+                            "pricing_artifact": entry.pricing_artifact,
+                        }
+                    )
         kept[rc] = tuple(kept_rules)
     if violations and mode is ValidityMode.FAIL:
         raise InvalidFaceError(tuple(violations))
@@ -181,6 +203,7 @@ def compile_face(
         rules_by_class=kept,
         mode=mode,
         exclusions=tuple(violations) if mode is ValidityMode.WARN_OVERRIDE else (),
+        admissions=tuple(admissions),
     )
 
 
