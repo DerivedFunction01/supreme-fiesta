@@ -7,6 +7,9 @@ present.
 
 ## Standing documents
 
+- [AGENTS.md](../AGENTS.md): the repo's one instruction source —
+  the entry point, the branch and landing discipline, the gate,
+  the content discipline, and the skills carriage.
 - [STRATEGY-SPEC.md](STRATEGY-SPEC.md): the adopted strategy spec —
   the lifecycle states, the harvest rule, the eras, the sampling
   floors, the scope calls, the sequence, and the execution discipline
