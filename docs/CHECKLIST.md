@@ -2067,9 +2067,10 @@ Items the read set answers or closes stand in §9, not here.
   resolved; no route named beyond the carried flag); the duplication
   census's consolidation candidates at the register seat (a priced
   follow-on in the waiting decision tree).
-- **8.36 Program-level open items**: BRANCH-MODEL-SPEC stands DRAFT
-  and unadopted, awaiting owner review; its §9 open questions stand
-  with it. The SUPPLY-SPEC goal conditions (volume, floors,
+- **8.36 Program-level open items**: the branch-model draft stands
+  taken down unadopted in the doc consolidation; its §9 open
+  questions stand in the preservation archive with its text. The
+  SUPPLY-SPEC goal conditions (volume, floors,
   verification cycle, no idle supply) are none of them recorded met
   in that file; one local host stands down at the host end (host C: drive
   space; the cure is owner-side at the machine; no placement names

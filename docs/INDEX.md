@@ -1,9 +1,12 @@
 # Docs index: the programme
 
 The standing documents of the programme, each
-listed once with its present role. Records of past passes stand in
-their own section, marked as records: they state their basis, not the
-present.
+listed once with its present role. The reading set is small by
+design: AGENTS.md at the root is the entry point, this index is
+the map, and the specs below are the rules. The plan documents
+are referenced method, read when the work they govern is in
+hand, not entry reading. Records of past passes are not carried
+in the tree; they stand in the preservation archive outside it.
 
 ## Standing documents
 
@@ -41,29 +44,18 @@ present.
 - [PHRASE-LOCK-PLAN.md](PHRASE-LOCK-PLAN.md): the phrase-lock plan —
   high-precision phrase sets for the activity boolean: the leaf
   grammar, the lock composition, and the remove-and-recover levels.
-- [BRANCH-MODEL-SPEC.md](BRANCH-MODEL-SPEC.md): the branch model — a
-  draft, unadopted design proposal for the cascade's next form:
-  transition states, era requirement and noise inventories, and
-  conditional burden.
-- [CRON-SPEC.md](CRON-SPEC.md): the agent cron spec — the program's
-  recurring agent jobs, each with its purpose, cadence, inputs,
-  outputs and verdicts, and stop conditions.
 - [TRACKING.md](TRACKING.md): what this repo tracks, and why — the
   tracked sources of record against the actual tree, the untracked
   regenerable classes, and the external homes.
 
 ## Records
 
-- [RECONCILIATION.md](RECONCILIATION.md): a superseded
-  consolidation-sweep record — a past sweep's census, per-lane
-  verdicts, and owed-items restatement on its named basis; it no
-  longer states the present.
-- [LANE03-PACKETS.md](LANE03-PACKETS.md): the archive pointer for the
-  lane-03 packet binaries, whose home is the derivatives-bridge
-  bucket.
-- [muse-origination-account.md](muse-origination-account.md): the
-  origination account — forms originated by this side, priced on the
-  drawn face under the full gate, with their dispositions.
+Records stand outside the tree, in the preservation archive:
+the reconciliation sweep record, the lane-03 packet archive
+pointer, the origination account, the unadopted branch-model
+draft, and the agent cron spec. Citations of a record in the
+standing documents name the record as archived; its text is
+recovered from the archive, never re-carried in the tree.
 
 Cross-reference, not duplication: the carry-over census inventories
 features (what can be expressed); the checklist inventories phrase

@@ -2,7 +2,7 @@
 
 Filters the changed Parquets' prior versions out of a branch's
 history, leaving the current data at the tip; the rule and the
-safety form stand in BRANCHES.md ("Data changes on finalized").
+safety form stand in AGENTS.md (Branch and landing discipline).
 """
 
 from __future__ import annotations

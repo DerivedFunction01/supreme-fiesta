@@ -14,8 +14,7 @@ Layout: one root package, layered — the house form.
 - tests/ — tests for the modules and the scanners, mirroring the
   package layers (foundation/, domain/, infra/, engine/, tools/).
   Fixtures are not vendored here; tests consume them through a
-  pinned fixtures checkout (see the fixtures branch layout and
-  BRANCHES.md).
+  pinned fixtures checkout.
 
 Rules of this tree:
 - No scratch, run output, captured specimens, real filing bodies, live
