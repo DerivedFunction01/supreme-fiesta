@@ -77,7 +77,6 @@ class TestIndexBuilder(unittest.TestCase):
                     rule_id="fixture_ir_swaps",
                     risk_class="ir",
                     pos=EFTSQuery((EPhrase("interest rate swaps"), EToken("{fy}"))),
-                    scope="doc",
                 )
                 self.assertEqual(idx.eval_rule(rule), {0, 2})
 
