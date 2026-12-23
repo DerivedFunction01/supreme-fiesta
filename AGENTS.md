@@ -71,7 +71,10 @@ form; the goal and plan records live outside the tree.
 - `skills/` carries the repo's skill set. A skill shared with
   the starter stays byte-identical to the starter canonical;
   when the starter changes, the change syncs down in the same
-  act. A repo-own skill lives here only.
+  act. A repo-own skill lives here only. The repo's execution
+  flow is owned by its repo-own skills: rule-generation for
+  generation, frame-pricing for analysis, audit-gates for
+  auditing.
 - A skill states its present form: purpose, governing rules,
   procedure, verification. No dates, no changelogs, no trial
   narrative.
