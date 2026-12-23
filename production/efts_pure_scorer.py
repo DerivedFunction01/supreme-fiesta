@@ -17,24 +17,19 @@ from derivative_user.foundation.paths import RootPaths
 REPO_ROOT = RootPaths.discover().root
 DUCK_DB = Path(
     os.environ.get("DERIVATIVE_USER_DUCKDB_PATH")
-    or (
-        REPO_ROOT
-        / "var"
-        / "cache"
-        / "hf_full"
-        / ("hitcache_hf_full" + "." + "duck" + "db")
-    )
+    or (REPO_ROOT / "var" / "cache" / ("efts_hitcache" + "." + "duck" + "db"))
 )
 INDEX_PKL = Path(
     os.environ.get("DERIVATIVE_USER_INDEX_PKL")
-    or (REPO_ROOT / "var" / "cache" / "efts_pos_index_n6050.pkl")
+    or (REPO_ROOT / "var" / "cache" / "efts_pos_index.pkl")
 )
-_HF_KNOWNS_CSV = REPO_ROOT / "var" / "cache" / "hf_full" / "knowns_full_register.csv"
+_CACHE_KNOWNS_CSV = REPO_ROOT / "var" / "cache" / "knowns_register.csv"
 _REGISTER_KNOWNS_CSV = REPO_ROOT / "register" / "knowns.csv"
 KNOWNS_CSV = Path(
     os.environ.get("DERIVATIVE_USER_KNOWNS_CSV")
-    or (_HF_KNOWNS_CSV if _HF_KNOWNS_CSV.exists() else _REGISTER_KNOWNS_CSV)
+    or (_CACHE_KNOWNS_CSV if _CACHE_KNOWNS_CSV.exists() else _REGISTER_KNOWNS_CSV)
 )
+
 
 
 @dataclass(frozen=True)
@@ -172,24 +167,36 @@ class _LazyInvPos:
         return self._idx._duck_pos_cache[tok]
 
 
-FULL_COHORT_MIN_DOCS = 10045
-FULL_COHORT_NAME = "hitcache_hf_full_10077" + "." + "duck" + "db"
-
-
-def enforce_full_cohort(n_docs: int, source_path: str | Path) -> None:
-    """Hard-fail if the loaded HitCache/index is smaller than the full
-    n=10,045 cohort; subset fallback is prohibited unless a fixture
-    script opts in via DERIVATIVE_USER_ALLOW_SUBSET_DB=1.
-    """
+def enforce_full_cohort(
+    n_docs: int,
+    source_path: str | Path,
+    expected_docs: int | None = None,
+    frame_name: str | None = None,
+) -> None:
+    """Hard-fail if the loaded index is smaller than the scored frame's
+    declared full size, or none is declared (no default exists). The
+    subset release valve is DERIVATIVE_USER_ALLOW_SUBSET_DB=1."""
     if os.environ.get("DERIVATIVE_USER_ALLOW_SUBSET_DB") == "1":
         return
     src = Path(source_path)
-    if n_docs < FULL_COHORT_MIN_DOCS:
+    frame = frame_name or str(src)
+    if expected_docs is None:
+        raise RuntimeError(
+            f"[FULL_COHORT_REQUIRED] Refusing to score on cache {src}: "
+            f"the scored frame ({frame}) declares no full cohort size. "
+            f"Declare it at build time (index builder frame declaration), "
+            f"pass expected_docs to the index, or set "
+            f"DERIVATIVE_USER_COHORT_EXPECTED_DOCS; or pass "
+            f"DERIVATIVE_USER_ALLOW_SUBSET_DB=1 explicitly for tiny "
+            f"unit-test/diagnostic fixtures."
+        )
+    if n_docs < expected_docs:
         raise RuntimeError(
             f"[FULL_COHORT_REQUIRED] Refusing to score on subset cache {src} "
-            f"(n={n_docs} < required n={FULL_COHORT_MIN_DOCS} from {FULL_COHORT_NAME}). "
-            f"Set DERIVATIVE_USER_DUCKDB_PATH to {FULL_COHORT_NAME} or pass DERIVATIVE_USER_ALLOW_SUBSET_DB=1 "
-            f"explicitly for tiny unit-test/diagnostic fixtures."
+            f"(n={n_docs} < required n={expected_docs} declared for frame "
+            f"{frame}). Build the frame's full index or pass "
+            f"DERIVATIVE_USER_ALLOW_SUBSET_DB=1 explicitly for tiny "
+            f"unit-test/diagnostic fixtures."
         )
 
 
@@ -198,6 +205,8 @@ class EFTSIndex:
         self,
         pkl_path: Path | None = None,
         duckdb_path: Path | None = None,
+        expected_docs: int | None = None,
+        cohort_frame: str | None = None,
     ) -> None:
         t0 = time.time()
         self._duck_con = None
@@ -243,7 +252,16 @@ class EFTSIndex:
                 for r in rows
             ]
             self.n_docs = len(self.meta)
-            enforce_full_cohort(self.n_docs, resolved_duck)
+            declared = self._declared_frame()
+            self.cohort_expected_docs, self.cohort_frame = self._resolve_frame(
+                expected_docs, cohort_frame, declared
+            )
+            enforce_full_cohort(
+                self.n_docs,
+                resolved_duck,
+                self.cohort_expected_docs,
+                self.cohort_frame,
+            )
             self.inv_docs = _LazyInvDocs(self)  # type: ignore[assignment]
             self.inv_pos = _LazyInvPos(self)  # type: ignore[assignment]
         else:
@@ -252,7 +270,16 @@ class EFTSIndex:
             data = pickle.loads(resolved_pkl.read_bytes())
             self.meta = data["meta"]
             self.n_docs = len(self.meta)
-            enforce_full_cohort(self.n_docs, resolved_pkl)
+            declared = (data.get("expected_docs"), data.get("frame_name"))
+            self.cohort_expected_docs, self.cohort_frame = self._resolve_frame(
+                expected_docs, cohort_frame, declared
+            )
+            enforce_full_cohort(
+                self.n_docs,
+                resolved_pkl,
+                self.cohort_expected_docs,
+                self.cohort_frame,
+            )
             self.inv_docs = data["inv_docs"]
             self.inv_pos = data["inv_pos"]
 
@@ -261,6 +288,39 @@ class EFTSIndex:
         self.fy_m1_strs = [str(m["fy"] - 1) for m in self.meta]
         self.fy_p1_strs = [str(m["fy"] + 1) for m in self.meta]
         self.load_secs = time.time() - t0
+
+    def _declared_frame(self) -> tuple[int | None, str | None]:
+        """The build-time frame declaration recorded in the cache itself
+        (index_frame), or (None, None) when the cache carries none."""
+        try:
+            row = self._duck_con.execute(
+                "SELECT frame_name, expected_docs FROM index_frame LIMIT 1"
+            ).fetchone()
+        except Exception:
+            return None, None
+        if row is None:
+            return None, None
+        return int(row[1]), str(row[0])
+
+    @staticmethod
+    def _resolve_frame(
+        expected_docs: int | None,
+        cohort_frame: str | None,
+        declared: tuple[int | None, str | None],
+    ) -> tuple[int | None, str | None]:
+        """Frame-declaration resolution, most-bound first: caller input,
+        the index's build-time declaration, DERIVATIVE_USER_COHORT_*.
+        No default: unresolved stays None and the guard refuses."""
+        exp = expected_docs
+        if exp is None:
+            exp = declared[0]
+        if exp is None:
+            env_exp = os.environ.get("DERIVATIVE_USER_COHORT_EXPECTED_DOCS")
+            exp = int(env_exp) if env_exp else None
+        frame = cohort_frame or declared[1]
+        if frame is None:
+            frame = os.environ.get("DERIVATIVE_USER_COHORT_FRAME")
+        return exp, frame
 
     def _load_duck_tok(self, tok: str) -> list[int] | None:
         cached = self._duck_docs_cache.get(tok)

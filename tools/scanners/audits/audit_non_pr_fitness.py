@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from production.efts_pure_rules import RULES_BY_CLASS
 from production.efts_pure_scorer import (
-    FULL_COHORT_NAME,
+    DUCK_DB,
     EFTSIndex,
     EFTSRule,
     ENear,
@@ -229,14 +229,13 @@ def main():
                     modified_neg_rules.append((rc, br, r))
 
     if added_rules or modified_neg_rules:
-        hf_duck = Path(
-            os.environ.get("DERIVATIVE_USER_DUCKDB_PATH")
-            or (ROOT / "var" / "cache" / "hf_full" / FULL_COHORT_NAME)
-        )
+        hf_duck = Path(os.environ.get("DERIVATIVE_USER_DUCKDB_PATH") or DUCK_DB)
         if not hf_duck.exists():
-            raise FileNotFoundError(f"Gate 10 requires HF DuckDB HitCache: {hf_duck}")
+            raise FileNotFoundError(f"Gate 10 requires DuckDB HitCache: {hf_duck}")
         idx = EFTSIndex(duckdb_path=hf_duck)
-        enforce_full_cohort(len(idx.meta), hf_duck)
+        enforce_full_cohort(
+            len(idx.meta), hf_duck, idx.cohort_expected_docs, idx.cohort_frame
+        )
         print(f"Gate 10 corpus: {len(idx.meta)} docs ({hf_duck.name})")
         dev_docs = {d for d, m in enumerate(idx.meta) if int(m["cik"]) % 2 == 0}
         fold0 = {d for d in dev_docs if int(idx.meta[d]["cik"]) % 4 == 0}

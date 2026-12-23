@@ -14,11 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 AUDITS = ROOT / "tools" / "scanners" / "audits"
 
-# audit_delta_gaps is the named exception: its imports name
-# modules the bundle itself does not carry (see the packet).
 IMPORTABLE = [
     "audit_bundle_completeness",
     "audit_chainspec_efts_parity",
+    "audit_delta_gaps",
     "audit_domain_semantics",
     "audit_efts_compliance",
     "audit_extended_hygiene",
@@ -49,6 +48,50 @@ class TestMinEffortGateFixtures(unittest.TestCase):
         self.assertEqual(gate.default_min_seconds("v9.9"), 5400.0)
         self.assertEqual(gate.default_min_seconds("v2.6"), 10800.0)
 
+    def test_no_builtin_pass_catalogue(self):
+        gate = importlib.import_module("tools.scanners.audits.check_min_effort_gate")
+        self.assertFalse(hasattr(gate, "REQUIRED" + "_BY_PASS"))
+        self.assertEqual(gate.load_catalogue(None), {})
+
+    def test_catalogue_drives_verify(self):
+        import json
+        import tempfile
+        import time
+        from types import SimpleNamespace
+
+        gate = importlib.import_module("tools.scanners.audits.check_min_effort_gate")
+        catalogue = {
+            "required_by_pass": {"v9.9": ["research/fictional_missing_artifact.json"]},
+            "source_guards": [{"path": "production/fictional_missing.py"}],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            cat_path = Path(td) / "catalogue.json"
+            cat_path.write_text(json.dumps(catalogue))
+            loaded = gate.load_catalogue(str(cat_path))
+            self.assertEqual(loaded, catalogue)
+            state_path = Path(td) / "state.json"
+            state_path.write_text(json.dumps({"start_epoch": time.time()}))
+            args = SimpleNamespace(pass_id="v9.9")
+            buf = io.StringIO()
+            with redirect_stdout(buf), self.assertRaises(SystemExit):
+                gate.cmd_verify(args, state_path, 0.0, loaded)
+            out = buf.getvalue()
+            self.assertIn(
+                "Missing required artifact: research/fictional_missing_artifact.json",
+                out,
+            )
+            self.assertIn(
+                "Missing source-guard file: production/fictional_missing.py", out
+            )
+
+
+class TestDeltaGapsRetired(unittest.TestCase):
+    def test_entry_point_reports_retirement(self):
+        mod = importlib.import_module("tools.scanners.audits.audit_delta_gaps")
+        self.assertEqual(mod.main(), 2)
+        self.assertIn("retired", mod.RETIRED_REASON)
+        self.assertEqual(len(mod.PLAN_1645_FEATURES), 40)
+
 
 class TestGateViolationsAudit(unittest.TestCase):
     def test_conviction_counts_run(self):
@@ -62,12 +105,31 @@ class TestGateViolationsAudit(unittest.TestCase):
 
 
 class TestNoForkWorkspaceHardcoding(unittest.TestCase):
+    # Literals are assembled from pieces so this test does not itself
+    # carry the strings it convicts.
     FORBIDDEN = [
         re.compile(r"/working_dir/"),
         re.compile(r"FIESTA_"),
         re.compile(r"\.gemini"),
         re.compile(r"/home/[a-z]"),
         re.compile(r"/Users/"),
+        # Workspace cache-file names (their cohort's caches as constants).
+        re.compile("hitcache_" + "hf_full"),
+        re.compile("_" + "100" + "77"),
+        re.compile("n" + "6050"),
+        re.compile("corpus_" + "3182"),
+        # Their cohort's size as a hardcoded validity constant.
+        re.compile(r"\b" + "100" + "45" + r"\b"),
+        # The fork's pass-catalogue artifact names as constants.
+        re.compile("research/v2" + "5_"),
+        re.compile("research/v2" + "6_"),
+        # Imports of modules that exist only in their workspace.
+        re.compile(
+            r"(?:from|import)\s+(?:production\.)?(?:feature_"
+            + "matrix|train_era"
+            + "_models|tracks"
+            + r"1_5_unified_pass)"
+        ),
     ]
 
     def test_delta_carries_no_workspace_hardcoding(self):

@@ -1,37 +1,21 @@
 #!/usr/bin/env python3
 """
-Step 1: Prior-Delta & Past-Work Regression Audit (`production/audit_delta_gaps.py`).
-Diffs `production/feature_matrix.py` (v1.2) against `plan_exec_1645_anchored.py` (60 features)
-and priced repo accounts, emitting `research/v2_gap_ledger.json` and `research/v2_residual_errors.json`.
+Step 1: Prior-Delta & Past-Work Regression Audit.
+RETIRED as an entry point (see RETIRED_REASON); its static
+feature-mapping record stands below as data.
 """
 
-import argparse
-import json
 import sys
-from pathlib import Path
 
-try:
-    from derivative_user.foundation.paths import RootPaths as _RootPaths
-
-    REPO_ROOT = _RootPaths.discover().root
-except ImportError:  # bare script: the git toplevel is the root
-    import subprocess as _sp
-
-    REPO_ROOT = Path(
-        _sp.run(
-            ["git", "rev-parse", "--show-toplevel"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-    )
-WS_ROOT = REPO_ROOT.parent
-sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(WS_ROOT))
-
-from production.feature_matrix import evaluate_filing_cascade
-from production.train_era_models import simulate_efts_leaves_on_record
-from tracks1_5_unified_pass import load_all_5class
+RETIRED_REASON = (
+    "audit_delta_gaps is retired: its runtime inputs "
+    "(production.feature_matrix.evaluate_filing_cascade, "
+    "production.train_era_models.simulate_efts_leaves_on_record, "
+    "tracks1_5_unified_pass.load_all_5class, "
+    "production/artifacts/v1.2/manifest.json) exist only in the "
+    "fork's workspace and were never landed; no landed surface "
+    "carries them."
+)
 
 # Exact mapping of 60 features from plan_exec_1645_anchored.py -> v1.2 status
 PLAN_1645_FEATURES = [
@@ -126,83 +110,10 @@ PLAN_1645_FEATURES = [
 ]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="research/v2_gap_ledger.json")
-    args = ap.parse_args()
-
-    dropped = [x for x in PLAN_1645_FEATURES if x[1] == "DROPPED"]
-    partial = [x for x in PLAN_1645_FEATURES if x[1] == "PARTIAL"]
-    present = [x for x in PLAN_1645_FEATURES if x[1] == "PRESENT"]
-
-    v12_manifest = json.loads(
-        (REPO_ROOT / "production" / "artifacts" / "v1.2" / "manifest.json").read_text()
-    )
-    floors = {
-        "plan_exec_1645_oof": {"ir": 3.3805, "fx": 3.4230, "cp": 3.1522},
-        "v1_2_expanded": {
-            rc: v12_manifest["metrics"][rc]["oof_j_hmm"]
-            for rc in ("ir", "fx", "cp", "eq", "cr")
-        },
-        "v2_0_anti_regression_floor": {
-            "ir": 3.3805,
-            "fx": 3.4230,
-            "cp": 3.1522,
-            "clean_gold_target_p": 0.90,
-            "clean_gold_target_r": 0.90,
-        },
-    }
-
-    # Audit residual errors of v1.2 cascade on Gold vs Campbell
-    records, _ = load_all_5class()
-    err_summary = {}
-    for rc in ("ir", "fx", "cp"):
-        g_fn_s01, g_fp_s1, c_fn_s01, c_fp_s1 = 0, 0, 0, 0
-        g_n, c_n = 0, 0
-        for rec in records:
-            if rc not in rec["labels"]:
-                continue
-            y = int(rec["labels"][rc])
-            meta = simulate_efts_leaves_on_record(rec)
-            cr = [c for c in evaluate_filing_cascade(meta) if c.risk_class == rc][0]
-            if rec["source"] == "gold":
-                g_n += 1
-                if y == 1 and cr.resolved_slice in ("S0_ELIM", "S1_REFUSE"):
-                    g_fn_s01 += 1
-                if y != 1 and cr.resolved_slice == "S1_LOCK":
-                    g_fp_s1 += 1
-            else:
-                c_n += 1
-                if y == 1 and cr.resolved_slice in ("S0_ELIM", "S1_REFUSE"):
-                    c_fn_s01 += 1
-                if y != 1 and cr.resolved_slice == "S1_LOCK":
-                    c_fp_s1 += 1
-        err_summary[rc] = {
-            "gold_n": g_n,
-            "gold_hard_fn_s01": g_fn_s01,
-            "gold_hard_fp_s1": g_fp_s1,
-            "camp_n": c_n,
-            "camp_hard_fn_s01": c_fn_s01,
-            "camp_hard_fp_s1": c_fp_s1,
-        }
-
-    ledger = {
-        "counts": {
-            "present": len(present),
-            "partial": len(partial),
-            "dropped": len(dropped),
-        },
-        "dropped_features": [{"name": n, "note": d} for n, _, d in dropped],
-        "partial_features": [{"name": n, "note": d} for n, _, d in partial],
-        "anti_regression_floors": floors,
-        "v1_2_hard_cascade_errors": err_summary,
-    }
-    Path(args.out).write_text(json.dumps(ledger, indent=2))
-    print(
-        f"[Step 1] Gap Ledger: present={len(present)}, partial={len(partial)}, dropped={len(dropped)}"
-    )
-    print("  Hard cascade errors (Gold vs Campbell):", json.dumps(err_summary))
+def main() -> int:
+    print(f"[Step 1] RETIRED: {RETIRED_REASON}", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

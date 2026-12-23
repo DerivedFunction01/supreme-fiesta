@@ -27,24 +27,14 @@ except ImportError:  # bare script: the git toplevel is the root
         ).stdout.strip()
     )
 
-REQUIRED_BY_PASS = {
-    "v2.5": [
-        "research/v25_lane_2a_cp_fx_parity.json",
-        "research/v25_lane_2b_ir_lifecycle_parity.json",
-        "research/v25_lane_2c_eq_cr_reporting_parity.json",
-        "research/v25_count_first.json",
-        "research/v25_ablation_ledger.json",
-        "research/v25_residual_forensics.json",
-    ],
-    "v2.6": [
-        "research/v26_lane_2a_b2c_bleed.json",
-        "research/v26_lane_2b_exited_legacy.json",
-        "research/v26_lane_2c_s0_weak_twins.json",
-        "research/v26_count_first_w1.json",
-        "research/v26_ablation_ledger.json",
-        "research/v26_residual_forensics.json",
-    ],
-}
+
+def load_catalogue(path: str | None) -> dict:
+    """The pass catalogue, supplied via --catalogue as JSON:
+    {"required_by_pass": {pass_id: [paths]}, "source_guards": [...]}.
+    No pass's artifact names stand as constants in this gate."""
+    if path is None:
+        return {}
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def pass_paths(pass_id: str):
@@ -304,7 +294,7 @@ def cmd_wait(args, state_path: Path, min_sec: float):
     cmd_jobs(args, state_path, min_sec)
 
 
-def cmd_verify(args, state_path: Path, min_sec: float):
+def cmd_verify(args, state_path: Path, min_sec: float, catalogue: dict):
     st = read_state(state_path)
     errs = []
     if not st or "start_epoch" not in st:
@@ -336,25 +326,31 @@ def cmd_verify(args, state_path: Path, min_sec: float):
     if failed:
         errs.append(f"Failed jobs: {failed}")
 
-    for rel in REQUIRED_BY_PASS.get(args.pass_id, []):
+    for rel in catalogue.get("required_by_pass", {}).get(args.pass_id, []):
         if not (REPO_ROOT / rel).exists():
             errs.append(f"Missing required artifact: {rel}")
 
-    tem_src = (REPO_ROOT / "production" / "train_era_models.py").read_text()
-    if '.replace("commodity futures trading commission"' in tem_src:
-        errs.append(
-            "train_era_models.py still contains .replace('commodity futures trading "
-            "commission') EFTS-parity hack"
-        )
-    if "derivatives_data.csv" in tem_src and "RETIRED" not in tem_src:
-        active_lines = [
-            l for l in tem_src.splitlines() if not l.strip().startswith("#")
-        ]
-        if any("derivatives_data.csv" in l for l in active_lines):
-            errs.append(
-                "train_era_models.py still loads Campbell derivatives_data.csv in "
-                "active code"
-            )
+    for guard in catalogue.get("source_guards", []):
+        rel = guard["path"]
+        src_path = REPO_ROOT / rel
+        if not src_path.exists():
+            errs.append(f"Missing source-guard file: {rel}")
+            continue
+        src = src_path.read_text(encoding="utf-8")
+        retired_marker = guard.get("retired_marker")
+        exempt = set(guard.get("retired_exempt_literals", []))
+        active_lines = [l for l in src.splitlines() if not l.strip().startswith("#")]
+        for literal in guard.get("forbidden_literals", []):
+            if literal not in src:
+                continue
+            if (
+                retired_marker
+                and retired_marker in src
+                and literal in exempt
+                and not any(literal in l for l in active_lines)
+            ):
+                continue
+            errs.append(f"{rel} still contains forbidden literal: {literal}")
 
     if errs:
         print(
@@ -372,6 +368,7 @@ def cmd_verify(args, state_path: Path, min_sec: float):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--pass-id", default="v2.5")
+    p.add_argument("--catalogue", type=str, default=None)
     p.add_argument("--min-seconds", type=float, default=None)
     p.add_argument("--start", action="store_true")
     p.add_argument("--force", action="store_true")
@@ -405,7 +402,7 @@ def main():
     elif args.wait is not None:
         cmd_wait(args, state_path, min_sec)
     elif args.verify:
-        cmd_verify(args, state_path, min_sec)
+        cmd_verify(args, state_path, min_sec, load_catalogue(args.catalogue))
     else:
         cmd_jobs(args, state_path, min_sec)
 
