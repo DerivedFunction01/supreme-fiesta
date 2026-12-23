@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone job-wrapping duration counter & active-effort closeout gate (v2.5 / v2.6+)."""
+"""Standalone job-wrapping duration counter & active-effort closeout gate (v2.5 / v2.6+).
+
+REQUIRED_BY_PASS catalogue deleted (coordinator's B8 term), with the verify
+leg's former production/train_era_models.py reads (.replace CFTC parity hack;
+derivatives_data.csv Campbell check): that module is absent from the tree.
+"""
 
 import argparse
 import fcntl
@@ -26,15 +31,6 @@ except ImportError:  # bare script: the git toplevel is the root
             check=True,
         ).stdout.strip()
     )
-
-
-def load_catalogue(path: str | None) -> dict:
-    """The pass catalogue, supplied via --catalogue as JSON:
-    {"required_by_pass": {pass_id: [paths]}, "source_guards": [...]}.
-    No pass's artifact names stand as constants in this gate."""
-    if path is None:
-        return {}
-    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def pass_paths(pass_id: str):
@@ -294,7 +290,7 @@ def cmd_wait(args, state_path: Path, min_sec: float):
     cmd_jobs(args, state_path, min_sec)
 
 
-def cmd_verify(args, state_path: Path, min_sec: float, catalogue: dict):
+def cmd_verify(args, state_path: Path, min_sec: float):
     st = read_state(state_path)
     errs = []
     if not st or "start_epoch" not in st:
@@ -326,32 +322,6 @@ def cmd_verify(args, state_path: Path, min_sec: float, catalogue: dict):
     if failed:
         errs.append(f"Failed jobs: {failed}")
 
-    for rel in catalogue.get("required_by_pass", {}).get(args.pass_id, []):
-        if not (REPO_ROOT / rel).exists():
-            errs.append(f"Missing required artifact: {rel}")
-
-    for guard in catalogue.get("source_guards", []):
-        rel = guard["path"]
-        src_path = REPO_ROOT / rel
-        if not src_path.exists():
-            errs.append(f"Missing source-guard file: {rel}")
-            continue
-        src = src_path.read_text(encoding="utf-8")
-        retired_marker = guard.get("retired_marker")
-        exempt = set(guard.get("retired_exempt_literals", []))
-        active_lines = [l for l in src.splitlines() if not l.strip().startswith("#")]
-        for literal in guard.get("forbidden_literals", []):
-            if literal not in src:
-                continue
-            if (
-                retired_marker
-                and retired_marker in src
-                and literal in exempt
-                and not any(literal in l for l in active_lines)
-            ):
-                continue
-            errs.append(f"{rel} still contains forbidden literal: {literal}")
-
     if errs:
         print(
             f"[effort-gate] VERIFY FAIL ({len(errs)} issues) | pass={args.pass_id} | wall={wall:.1f}s ({wall / 60:.1f}m):"
@@ -361,14 +331,13 @@ def cmd_verify(args, state_path: Path, min_sec: float, catalogue: dict):
         sys.exit(1)
 
     print(
-        f"[effort-gate] VERIFY PASS | pass={args.pass_id} | wall={wall:.1f}s ({wall / 60:.1f}m) | jobs={len(jobs)} | checkpoints={len(ckpts)} | zero parity hacks | Campbell retired"
+        f"[effort-gate] VERIFY PASS | pass={args.pass_id} | wall={wall:.1f}s ({wall / 60:.1f}m) | jobs={len(jobs)} | checkpoints={len(ckpts)}"
     )
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--pass-id", default="v2.5")
-    p.add_argument("--catalogue", type=str, default=None)
     p.add_argument("--min-seconds", type=float, default=None)
     p.add_argument("--start", action="store_true")
     p.add_argument("--force", action="store_true")
@@ -402,7 +371,7 @@ def main():
     elif args.wait is not None:
         cmd_wait(args, state_path, min_sec)
     elif args.verify:
-        cmd_verify(args, state_path, min_sec, load_catalogue(args.catalogue))
+        cmd_verify(args, state_path, min_sec)
     else:
         cmd_jobs(args, state_path, min_sec)
 

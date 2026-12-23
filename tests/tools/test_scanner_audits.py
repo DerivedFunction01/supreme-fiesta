@@ -48,41 +48,27 @@ class TestMinEffortGateFixtures(unittest.TestCase):
         self.assertEqual(gate.default_min_seconds("v9.9"), 5400.0)
         self.assertEqual(gate.default_min_seconds("v2.6"), 10800.0)
 
-    def test_no_builtin_pass_catalogue(self):
+    def test_catalogue_mechanism_dropped(self):
         gate = importlib.import_module("tools.scanners.audits.check_min_effort_gate")
         self.assertFalse(hasattr(gate, "REQUIRED" + "_BY_PASS"))
-        self.assertEqual(gate.load_catalogue(None), {})
+        self.assertFalse(hasattr(gate, "load" + "_catalogue"))
 
-    def test_catalogue_drives_verify(self):
+    def test_verify_runs_on_effort_checks_alone(self):
         import json
         import tempfile
         import time
         from types import SimpleNamespace
 
         gate = importlib.import_module("tools.scanners.audits.check_min_effort_gate")
-        catalogue = {
-            "required_by_pass": {"v9.9": ["research/fictional_missing_artifact.json"]},
-            "source_guards": [{"path": "production/fictional_missing.py"}],
-        }
         with tempfile.TemporaryDirectory() as td:
-            cat_path = Path(td) / "catalogue.json"
-            cat_path.write_text(json.dumps(catalogue))
-            loaded = gate.load_catalogue(str(cat_path))
-            self.assertEqual(loaded, catalogue)
             state_path = Path(td) / "state.json"
             state_path.write_text(json.dumps({"start_epoch": time.time()}))
             args = SimpleNamespace(pass_id="v9.9")
             buf = io.StringIO()
             with redirect_stdout(buf), self.assertRaises(SystemExit):
-                gate.cmd_verify(args, state_path, 0.0, loaded)
+                gate.cmd_verify(args, state_path, 0.0)
             out = buf.getvalue()
-            self.assertIn(
-                "Missing required artifact: research/fictional_missing_artifact.json",
-                out,
-            )
-            self.assertIn(
-                "Missing source-guard file: production/fictional_missing.py", out
-            )
+            self.assertIn("Too few tracked jobs", out)
 
 
 class TestDeltaGapsRetired(unittest.TestCase):
