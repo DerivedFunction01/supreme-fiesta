@@ -1,27 +1,10 @@
 """EFTS leaf harvest — venue execution form (lane 02).
-
-Count-first, per DISAMBIGUATION-PLAN.md: a count pass reads every
-leaf x form x year cell (filing dates 2001-01-01..2025-12-31; forms
-10-K, 10-Q, EX-13); cells over the 8,000 safety margin split
-quarter -> month -> week until every harvest cell is under the
-margin. The harvest then paginates each cell's hits UNFILTERED into
-hits.jsonl (accession, CIKs, form, document type, filing date,
-period, names). Nothing is filtered at harvest, for any leaf.
-
-Resumable: counts.json / hits.jsonl / progress.json beside this file
-are the state; cells recorded complete are skipped on re-fire (the
-staging loop re-uploads them). A cell whose EFTS call fails is
-recorded errored in the run's state (query_error in counts for the
-year-count leg, errored_cells in progress for the split leg and
-the hit phase), skipped for this run, and retried on the next
-fire; no one cell's error ends
-a run. The tranche runs leaves in priced
-order (NEAR, then PHRASE, then TERM; classes ir, fx, cp, cr, eq,
-gen) and stops at the soft deadline with coverage recorded.
-
-argv: soft_minutes (tranche budget after counts; 0 = counts only)
+Count-first over leaf x form x year cells; over-margin cells
+split quarter, month, week; hits paginate unfiltered to
+hits.jsonl. argv: soft_minutes (0 = counts only), out dir.
 """
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -30,7 +13,8 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-UA = {"User-Agent": "Muse research (derivative-user front-side replication) contact: agent@muse.local"}
+UA = {"User-Agent": "Muse research (derivative-user front-side "
+      "replication) contact: agent@muse.local"}
 BASE = "https://efts.sec.gov/LATEST/search-index"
 SCRIPT_DIR = Path(__file__).resolve().parent
 # Working/output home: the runner's --out directory (argv[2] from the
@@ -61,13 +45,9 @@ def efts(q, form, start, end, frm=0, size=1):
 
 
 def efts_retry(q, form, start, end, frm=0, size=1, tries=4):
-    # 403/429 from EFTS is fair-access enforcement, not a transient error:
-    # it arrives as a step change when aggregate request volume trips the
-    # wall (measured 2026-11-29: a 15-client wave walled simultaneously on
-    # both locals; the one client whose remainder finished before the wall
-    # completed clean). The cure is a long, jittered backoff that rides the
-    # wall out inside the job instead of four quick retries and a fatal
-    # raise. Other errors keep the short retry form.
+    # 403/429 is fair-access enforcement, not a transient error:
+    # a step change when aggregate volume trips the wall. The cure
+    # is a long, jittered backoff in the job; other errors retry short.
     last = None
     wall_tries = 0
     i = 0
@@ -83,21 +63,20 @@ def efts_retry(q, form, start, end, frm=0, size=1, tries=4):
                 if wall_tries > 10:
                     raise
                 delay = min(480, 60 * (2 ** (wall_tries - 1))) + (wall_tries * 7) % 23
-                log(f"EFTS {exc.code} (fair-access wall); backing off {delay}s (wall try {wall_tries})")
-                # Sleep in <=45 s chunks with a heartbeat write: a
-                # CPU-delta wedge detector reaped two opal jobs on
-                # 2026-11-29 whose only fault was sitting in this
-                # designed sleep (reconcile supplement 2). The
-                # heartbeat file is the liveness signal a
-                # checkpoint-freshness reader can see.
+                log(f"EFTS {exc.code} (fair-access wall); backing off "
+                    f"{delay}s (wall try {wall_tries})")
+                # Sleep in <=45 s chunks with a heartbeat write: the
+                # heartbeat file is the liveness signal a wedge
+                # detector or freshness reader can see in the sleep.
                 left = delay
                 while left > 0:
                     step = min(45, left)
                     time.sleep(step); left -= step
                     try:
-                        (HERE / "efts-heartbeat.json").write_text(
-                            json.dumps({"t": time.time(), "state": "wall-backoff",
-                                        "wall_tries": wall_tries}))
+                        persist_json(HERE / "efts-heartbeat.json",
+                                     {"t": time.time(),
+                                      "state": "wall-backoff",
+                                      "wall_tries": wall_tries})
                     except Exception:
                         pass
                 continue
@@ -127,6 +106,16 @@ def error_text(exc):
     return f"{type(exc).__name__}: {exc}"
 
 
+def persist_json(path, payload, indent=None):
+    """The run state's write form: staged to a sibling temp and
+    renamed over the target, so a state file lands whole or not
+    at all — the stores' atomic form, in-file (no package)."""
+    text = json.dumps(payload, indent=indent)
+    staged = path.with_name(f".{path.name}.tmp-{os.getpid()}")
+    staged.write_text(text)
+    os.replace(staged, path)
+
+
 def count_cell(leaf, form, start, end):
     data = efts_retry(leaf["query"], form, start, end, 0, 1)
     time.sleep(0.22)
@@ -149,7 +138,8 @@ def split_cells(start, end, level):
     elif level == "month":
         cur = s
         while cur <= e:
-            me = (cur.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+            me = cur.replace(day=28) + timedelta(days=4)
+            me = me.replace(day=1) - timedelta(days=1)
             cells.append((cur.isoformat(), min(me, e).isoformat()))
             cur = me + timedelta(days=1)
     elif level == "week":
@@ -167,9 +157,14 @@ def main():
         leaves_path = SCRIPT_DIR / "leaves.json"
     leaves = json.loads(leaves_path.read_text())
     counts_path = HERE / "counts.json"
-    counts = json.loads(counts_path.read_text()) if counts_path.exists() else {}
+    counts = (
+        json.loads(counts_path.read_text()) if counts_path.exists() else {}
+    )
     progress_path = HERE / "efts-progress.json"
-    progress = json.loads(progress_path.read_text()) if progress_path.exists() else {"harvested_cells": []}
+    progress = (
+        json.loads(progress_path.read_text())
+        if progress_path.exists() else {"harvested_cells": []}
+    )
     harvested = set(progress.get("harvested_cells", []))
 
     # ---- Phase C1: year counts
@@ -192,7 +187,7 @@ def main():
                     break
                 except Exception as exc:
                     counts[lid][form][str(y)] = {"error": error_text(exc)}
-            counts_path.write_text(json.dumps(counts, indent=1))
+            persist_json(counts_path, counts, indent=1)
         log(f"C1 {lid} done")
     # ---- Phase C2: splits for over-margin cells
     # Errored split cells ride the hit phase's "errored_cells" record
@@ -216,17 +211,23 @@ def main():
                     subs = []
                     for (s, e) in split_cells(f"{y}-01-01", f"{y}-12-31", "quarter"):
                         v, rel = count_cell(leaf, form, s, e)
-                        entry = {"start": s, "end": e, "total": v, "relation": rel, "level": "quarter"}
+                        entry = {"start": s, "end": e, "total": v,
+                                 "relation": rel, "level": "quarter"}
                         if v > MARGIN or rel == "gte":
                             entry["months"] = []
                             for (ms, me) in split_cells(s, e, "month"):
                                 mv, mrel = count_cell(leaf, form, ms, me)
-                                mentry = {"start": ms, "end": me, "total": mv, "relation": mrel, "level": "month"}
+                                mentry = {"start": ms, "end": me,
+                                          "total": mv, "relation": mrel,
+                                          "level": "month"}
                                 if mv > MARGIN or mrel == "gte":
                                     mentry["weeks"] = []
                                     for (ws, we) in split_cells(ms, me, "week"):
                                         wv, wrel = count_cell(leaf, form, ws, we)
-                                        mentry["weeks"].append({"start": ws, "end": we, "total": wv, "relation": wrel, "level": "week"})
+                                        mentry["weeks"].append(
+                                            {"start": ws, "end": we,
+                                             "total": wv, "relation": wrel,
+                                             "level": "week"})
                                 entry["months"].append(mentry)
                         subs.append(entry)
                     counts[lid]["splits"][key] = subs
@@ -237,21 +238,21 @@ def main():
                     if errored is None:
                         errored = progress["errored_cells"] = {}
                     errored[ckey] = error_text(exc)
-                    progress_path.write_text(json.dumps(progress, indent=1))
+                    persist_json(progress_path, progress, indent=1)
                     log(f"C2 {lid} {key}: CELL ERROR "
                         f"{error_text(exc)} — cell skipped")
                     continue
-                counts_path.write_text(json.dumps(counts, indent=1))
+                persist_json(counts_path, counts, indent=1)
                 if errored and ckey in errored:
                     del errored[ckey]
-                    progress_path.write_text(json.dumps(progress, indent=1))
+                    persist_json(progress_path, progress, indent=1)
                 log(f"C2 {lid} {key}: split into {len(subs)} quarters")
     log("counts phase complete")
 
     # ---- Phase H: hit harvest tranche (priced order, soft deadline)
     if SOFT_MIN <= 0:
         progress["counts_complete"] = True
-        progress_path.write_text(json.dumps(progress, indent=1))
+        persist_json(progress_path, progress, indent=1)
         if errored:
             log(f"errored cells {len(errored)}: {', '.join(sorted(errored))}")
         (HERE / "efts-harvest-log.txt").write_text("\n".join(LOG))
@@ -259,7 +260,8 @@ def main():
     deadline = time.time() + SOFT_MIN * 60
     kind_rank = {"near": 0, "phrase": 1, "term": 2}
     class_rank = {"ir": 0, "fx": 1, "cp": 2, "cr": 3, "eq": 4, "gen": 5, "crypto": 6}
-    ordered = sorted(leaves, key=lambda l: (kind_rank[l["kind"]], class_rank[l["class"]], l["id"]))
+    ordered = sorted(leaves, key=lambda leaf: (
+        kind_rank[leaf["kind"]], class_rank[leaf["class"]], leaf["id"]))
 
     def cells_for(leaf, form, y):
         lid = leaf["id"]
@@ -272,7 +274,8 @@ def main():
             if q.get("months"):
                 for m in q["months"]:
                     if m.get("weeks"):
-                        out.extend((w["start"], w["end"], w["total"]) for w in m["weeks"])
+                        out.extend((w["start"], w["end"], w["total"])
+                                   for w in m["weeks"])
                     else:
                         out.append((m["start"], m["end"], m["total"]))
             else:
@@ -299,7 +302,7 @@ def main():
                     if time.time() > deadline:
                         progress["harvested_cells"] = sorted(harvested)
                         progress["hits_stored"] = nhits
-                        progress_path.write_text(json.dumps(progress, indent=1))
+                        persist_json(progress_path, progress, indent=1)
                         hf.close()
                         if errored:
                             log(f"errored cells {len(errored)}: "
@@ -320,7 +323,8 @@ def main():
                                 hf.write(json.dumps({
                                     "leaf": lid, "form": form, "cell": f"{s}..{e}",
                                     "id": h.get("_id"), "adsh": src.get("adsh"),
-                                    "ciks": src.get("ciks"), "form_doc": src.get("form"),
+                                    "ciks": src.get("ciks"),
+                                    "form_doc": src.get("form"),
                                     "file_type": src.get("file_type"),
                                     "file_date": src.get("file_date"),
                                     "period": src.get("period_of_report"),
@@ -338,7 +342,7 @@ def main():
                             errored = progress["errored_cells"] = {}
                         errored[ckey] = error_text(exc)
                         progress["hits_stored"] = nhits
-                        progress_path.write_text(json.dumps(progress, indent=1))
+                        persist_json(progress_path, progress, indent=1)
                         log(f"H {ckey}: CELL ERROR {error_text(exc)} — cell skipped")
                         continue
                     hf.flush()
@@ -347,12 +351,12 @@ def main():
                     harvested.add(ckey)
                     progress["harvested_cells"] = sorted(harvested)
                     progress["hits_stored"] = nhits
-                    progress_path.write_text(json.dumps(progress, indent=1))
+                    persist_json(progress_path, progress, indent=1)
         log(f"H {lid} done; hits {nhits}")
     hf.close()
     progress["tranche_complete"] = True
     progress["hits_stored"] = nhits
-    progress_path.write_text(json.dumps(progress, indent=1))
+    persist_json(progress_path, progress, indent=1)
     if errored:
         log(f"errored cells {len(errored)}: {', '.join(sorted(errored))}")
     (HERE / "efts-harvest-log.txt").write_text("\n".join(LOG))

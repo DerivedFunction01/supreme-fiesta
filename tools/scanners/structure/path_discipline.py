@@ -56,6 +56,12 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "kind": "the gate harness's own repo-root derivation",
     },
     {
+        "path": "harvest/harvest_efts.py",
+        "kind": "a planted venue script's self-location: the plant "
+        "carries no package, and its input and default state "
+        "home stand beside it",
+    },
+    {
         "path": "derivative_user/domain/spec/data.py",
         "kind": "the spec package's one data-directory derivation, "
         "homed in its data module and consumed by its renderer",
